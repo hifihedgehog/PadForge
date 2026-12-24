@@ -2252,7 +2252,7 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Mba'e'oka tipokuéra</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Mboy are ha salida</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Mboy are</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Mboy are opyta perfil, mando ha mba'e'oka overlay. Mba'e'oka ojeíva overlay opyta mokõi jey are, ha Shift Layer Flyout opyta mboy are icapa omoĩháicha.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Mboy are opyta perfil, mando ha mba'e'oka overlay. Mba'e'oka ojeíva overlay, ha aviso peteĩ mba'e'oka ohechaha ko PC, opyta mokõi jey are. Shift Layer Flyout opyta mboy are icapa omoĩháicha.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Salida</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge ovetã</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -2267,6 +2267,59 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Pumbyry kuéra</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Ndaipóri celular ojoajúva.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Pumbyry ojoajúva ojehechauka ko'ápe ha Mba'e'oka kuéra kuatiaroguépe, ha upépe emoĩ peteĩ mandope.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Remote Play</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Ehecha ha ehendu ko PC ambue mba'e'okápe ha eñembosarái upe guive. Ndaipóri mba'eve emohenda hag̃ua ipype.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Emyendy Remote Play</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Ogue. Ni peteĩ mba'e'oka ndaikatúi ohecha ko PC.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Motor ojejoko. Mba'e'oka kuéra ikatúta ohecha oñepyrũ vove.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Oñepyrũhína…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Ojejoko {0} peve.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Ohechahína ko'ág̃a: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Oĩma. Avave ndohechái hína.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Ambue programa térã Windows oguereko puerto {0}, upévare ni peteĩ mba'e'oka ndaikatúi ombojuruja kuatiarogue. Eiporavo ambue puerto Hetave guýpe.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Ambue programa térã Windows oguereko puerto UDP {0}, upévare ndaikatúi oñemondo ta'ãnga. Eiporavo ambue puerto Hetave guýpe.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Ejoko sapy'a</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 aravo</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 aravo</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 ára</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Emoñepyrũ jey</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Mombyta opavave</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Mombyta ha mbotove</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Ohechahína ko'ág̃a</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Embojoaju peteĩ teléfono, tableta térã PC</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Red peteĩchagua</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Embojoaju mba'e'oka pe red ko PC oĩhápe.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Embojoaju mba'e'oka pe red ZeroTier ko PC oĩhápe.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Elee código icámara reheve, térã embojuruja dirección inavegador-pe.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Navegador omomarandu ndoikuaaiha PadForge certificado. Embojuruja aviso detalle kuéra ha eho tenonde kuatiarogue peve.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Ejopy Emoneĩ ko PC-pe oporandu vove.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>Ndaikatúi oñemboheko HTTPS, upévare PadForge ndaikatúi oikuaa jey peteĩ mba'e'oka ha oporandu hese jey ñavõ.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Mba'e'oka kuéra</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Remoneĩpa “{0}” ohecha ko PC?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Peteĩ navegador guive, dirección {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>{0} guive, peteĩ PC ojoajúva</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Ohecha ko PC pantalla, ohendu ipu ha oñembosarái imando teéva reheve.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Emoneĩ oisãmbyhy avei ko PC</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Toque, mouse ha teclado reheve ikatu ojapo opa mba'e ikatúva rejapo ko'ápe.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Eñongatu ko mba'e'oka peg̃uarã</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Ohecha {0} guive, oñepyrũ {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Ohecha {0} guive, oñepyrũ {1}. Joaju oso. Oguereko mokõi minuto ou jey hag̃ua.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Ikatu oisãmbyhy ko PC.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Ohechahína ko'ág̃a.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Ipaha jehecha {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Ndohechái gueteri.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>PC ojoajúva.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Ko PC ñesãmbyhy</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Ñemoneĩ ohecha hag̃ua</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Akóinte emoneĩ</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Eporandu jey ñavõ</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Ani emoneĩ araka'eve</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play oipuru mando web puerto: TCP kuatiarogue peg̃uarã, UDP ta'ãnga peg̃uarã.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Mando virtual ijeheguíva</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Peteĩ mba'e'oka ohecháva oñembosarái vove pad ipantállape oĩva térã peteĩ mando reheve, PadForge ombojoapy chupe g̃uarã peteĩ mando Xbox 360, ndaha'éiramo peteĩ nde mando virtual oipurúma upe mba'e'oka.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Emokirirĩ ko PC ojehecha aja</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Ko PC ñesẽ predeterminado okirirĩ peteĩ mba'e'oka ohecha aja, ha upe mba'e'oka ohendu gueteri opa mba'e. Avave ndohechavéima vove, pu oiko jey yma oikoháicha. Windows 10 versión 2004 mboyvépe, HDMI ha heta ñesẽ USB ombopu gueteri.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Nde canal</value></data>
   <data name="Extras_RemoteLink_NoPaired" xml:space="preserve"><value>Ndaipóri PC ojoajúva.</value></data>
   <data name="Extras_RemoteLink_PairAnother" xml:space="preserve"><value>Embojoaju ambue PC</value></data>
@@ -2642,6 +2695,7 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="BlissBoxPak_FileFilter" xml:space="preserve"><value>Controller Pak marandurenda (*.mpk)|*.mpk|Opaite marandurenda (*.*)|*.*</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Ambue programa ndive</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Eiporu peteĩ celular térã tablet mando ramo.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Eñembosarái ko PC ñembosarái peteĩ teléfono, tableta térã ambue PC guive.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Emaña nde jerére peteĩ head tracker térã VR headset rupive.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Umi ohecháva ikatu ojopy botón ohaívo chat ryepýpe.</value></data>
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Emoheñói lanzador, script ha pytyvõhára omba'apo hag̃ua PadForge ndive.</value></data>
@@ -2943,6 +2997,7 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="Plugins_TC_RightStick" xml:space="preserve"><value>Stick akatúa</value></data>
   <data name="Plugins_More_Hint" xml:space="preserve"><value>Plugin ryru, ha peteĩ plugin reiporavóva registro</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Emarka grabación</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Mombyta Remote Play</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Aplicación versión</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>SDL versión</value></data>
   <data name="Mapping_MouseTravelSteer_HeldStay" xml:space="preserve"><value>Ojejopy aja ha opyta</value></data>
@@ -3130,6 +3185,8 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Ojoaju: {0}. Eñatõi embojuruja hag̃ua Automation.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Ko PCpe: {0}. Web guive: {1}. Eñatõi embojuruja hag̃ua Automation.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Ojoaju web guive: {0}. Eñatõi embojuruja hag̃ua Automation.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Ohechahína ko PC: {0}. Eikutu rembojuruja hag̃ua Remote Play.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Ohechahína ko PC: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL mapeo</value></data>
   <data name="SdlMapping_Gamepad_Format" xml:space="preserve"><value>Peteĩ gamepad, “{0}”</value></data>
   <data name="SdlMapping_Joystick" xml:space="preserve"><value>Peteĩ joystick. SDL ndoguerekói mapeo chupe.</value></data>
@@ -3448,6 +3505,82 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Oñemokañýva</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Mboguete mba'e'oka kuéra</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} mba'e'oka oñembogueteta mba'e'oka listagui ha iñemboheko ñongatupyre oñehesaráita.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Eporandu jey</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Eha'ã jey</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Ehecha jey</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} {1} rire</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Ojoajuhína</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Ndaipóri gueteri mbohovái</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} nombohovái. PadForge oñeha'ã gueteri.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Ohekahína {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Ko PC ndojoajúi {0} ndive ko'ág̃a. PadForge oheka gueteri.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} oikotevẽ PadForge ipyahuvéva</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Versión oĩva upépe ndoguerekói gueteri Remote Play.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Ohekahína joaju directo {0} ndive.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Ndaipóri joaju directo</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Ta'ãnga oikotevẽ joaju directo {0} ndive, ha ndaipóri gueteri. PadForge oheka gueteri. Peteĩ VPN mokõive PC oĩhápe, ha'eháicha ZeroTier, ome'ẽ chupekuéra upe joaju.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Emoneĩ {0} pantállape</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Peteĩ porandu oĩ {0} pantállape: ohechaukátapa ipantalla ko'ápe. Ejopy Emoneĩ upépe.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Oha'arõ {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Oñepyrũhína ta'ãnga</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Oha'arõhína Windows-pe</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} ohechauka peteĩ porandu seguridad rehegua térã ipantalla de bloqueo, ha Windows oñomi umíva. Ta'ãnga ou jey upe rire.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Ojoaju jeyhína</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Joaju {0} ndive oso.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge oñeha'ã gueteri {0} aja.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Noñemoneĩri</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Mbohovái {0} pantállape ha'e va'ekue Ani emoneĩ.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} ndohechaukái ipantalla ko PC-pe. Ikatu remoambue upéva ikuatiarogue Remote Play rupive.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Ndaipóri mbohovái</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Avave nombohovái porandu {0} pantállape oĩva.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Ani gueteri</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} nomoneĩri ko PC sapy'ami mboyve.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play ojejoko sapy'a</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Ou jey {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Irundy mba'e'oka ohechahína</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} ohechauka ipantalla irundy mba'e'oka peve añoite.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Ambue mba'e'oka oporanduhína</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Embohovái raẽ umi porandu {0} pantállape oĩva.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Oñemombyta {0} guive</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge {0} pegua omombyta ta'ãnga ko'ápe.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Joaju okañy</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} ndoúi jey.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Remote Play ogue</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Emyendy upéva PadForge {0} pegua rehe.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Ndaipóri pantalla</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ndoguerekói pantalla ojoajúva.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Ndaipóri ta'ãnga</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ndaikatúi ojapo ta'ãnga. Oguerekóramo Windows edición N, emohenda upépe Media Feature Pack.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Ta'ãnga opa</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Ko PC ndaikatúi ohechauka</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows decodificador teéva video H.264 peg̃uarã nomba'apói ko'ápe. Windows edición N-pe, emohenda Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Ko PC ndaikatúi ohechauka</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Ko PC tarjeta gráfica ojavy jey jey. Embopyahúramo idriver, ikatu oipytyvõ.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Eikutu ta'ãnga reipuru hag̃ua nde teclado ha mouse {0} ndive.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows oheja nde teclado ha mouse ko PC-pe. Eikutu jey ta'ãnga.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Ejopy Ctrl+Alt+Shift+Z regueru jey hag̃ua nde teclado ha mouse {0} guive.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Reipuru hag̃ua nde teclado ha mouse ko'ápe, emyendy Ko PC ñesãmbyhy PadForge {0} pegua kuatiarogue Remote Play ryepýpe.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Pantalla principal</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Pantalla {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Pu</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Volumen</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Ta'ãnga ñemboheko</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Esẽ pantalla completa-gui</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Calidad</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Ipya'evéva</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Equilibrado</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Ta'ãnga iporãvéva</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Ko PC ndaikatúi ohupyty, upévare {0} omondo chupe sa'ive. Eiporavo peteĩ calidad reha'ã jey hag̃ua ta'ãnga completo.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Pantalla</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Ta'ãnga</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Completo</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Emyenyhẽ ovetã</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Puntero tuichakue</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Ehecha</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Ohechauka upe PC pantalla peteĩ ovetãme ko'ápe, ipu reheve.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Ehecha ambue PC</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Ehecha ha ehendu ko'ápe peteĩ PC ojoajúva, ha eñembosarái ipype nde mando teéva reheve.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Umi PC oñembojoajúva oguerekóva PadForge 7 térã ipyahuvéva ojehechauka ko'ápe oĩ aja joajúpe. Embojoaju peteĩ kuatiarogue [Remote Link] ryepýpe.</value></data>
   <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Clic háptica</value></data>
   <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Peteĩ clic pad oguejy ha ojupi jave</value></data>
   <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Ombopu peteĩ clic mando háptica rupi ko touchpad oñemboguejy jave ha jey ojepoi jave, peteĩ votõicha. Steam Deck ha Steam Controller 2026 pad ndombopúi clic ijehegui PadForge omoñe'ẽ aja chupekuéra, upévare kóva ome'ẽjey jopy rehe iñandu.</value></data>
@@ -3462,4 +3595,8 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
   <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Mbojuruja moñe'ẽrã ryrúpe</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Mando virtual, pu, puerto</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Umi jeike remapeáva añoite ndog̃uahẽi ambue programa-pe. Opa ambue mba'e ohasa.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Remapeáramo jeike tekotevẽtereíva sistema jeporurã (techapyrã, clic asu/akatúa, ñemongu'e X/Y), ikatu ndaikatuvéi reisãmbyhy ne sistema. Eho tenonde reguerekóramo añoite ambue mba'e'oka jeike peg̃uarã. Peteĩ ñembosarái oleéva mouse directo ohupyty gueteri. Ikatu ojeipe'a peteĩ mouse USB Windows-gui {0} rupive.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Ko red ndaikatúi ojapo joaju directo (ojogua peteĩ punto de acceso móvil térã NAT operador mba'évape). Upérõ joaju ohasa peteĩ relay rupive, ha upéva ombotapykue. Peteĩ VPN ha'eháicha ZeroTier, térã banda ancha ógape, ikatu ojoko upéva.</value></data>
 </root>

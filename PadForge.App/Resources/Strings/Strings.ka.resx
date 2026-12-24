@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>ეკრანზე</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>სხვა პროგრამებთან ერთად</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>გამოიყენეთ ტელეფონი ან ტაბლეტი კონტროლერად.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>ითამაშეთ ამ კომპიუტერის თამაშები ტელეფონზე, ტაბლეტზე ან სხვა კომპიუტერზე.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>მიმოიხედეთ თავის ტრეკერით ან VR ჰარნიტურით.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>მიაბით სიჩქარე, პედლები და გადაცემები სარბოლო თამაშებიდან.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>მაყურებლებს ჩატში აკრეფით შეეძლებათ ღილაკების დაჭერა.</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>ლაუნჩერებს, სკრიპტებსა და ასისტენტებს აძლევს PadForge-თან მუშაობის საშუალებას.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>დაამატეთ მოწყობილობები, რომლებსაც პროგრამები უზრუნველყოფენ.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>პორტი, უბრალო HTTP, წვდომის კოდი</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>ვირტუალური კონტროლერი, ხმა, პორტი</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>ავტომატური გადაკავშირება, პორტი, დაწყვილების პირადობა, დაკავშირება მისამართით</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>პორტი, DSX.exe-ის შემცვლელი</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>პორტები, სრული სიჩქარე და საკუთარი ფორმატები</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>მოწყობილობის ტიპები</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>ხანგრძლივობა და გამოტანა</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>ხანგრძლივობა</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>რამდენ ხანს რჩება პროფილის, კონტროლერების და მოწყობილობის გადაფარვები. გათიშვა ორჯერ მეტ ხანს რჩება, ხოლო Shift-შრის ამომხტარი პანელი იმდენ ხანს, რამდენსაც მისი შრე განსაზღვრავს.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>რამდენ ხანს რჩება პროფილის, კონტროლერების და მოწყობილობის გადაფარვები. გათიშვა და შეტყობინება, რომ მოწყობილობა ამ კომპიუტერს უყურებს, ორჯერ მეტ ხანს რჩება. Shift-შრის ამომხტარი პანელი იმდენ ხანს რჩება, რამდენსაც მისი შრე განსაზღვრავს.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>გამოტანა</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge-ის ფანჯარა</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>ტელეფონები</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>ტელეფონი დაკავშირებული არ არის.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>დაკავშირებული ტელეფონი ჩანს აქ და გვერდზე „მოწყობილობები“, სადაც მას კონტროლერზე მიანიჭებთ.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>დისტანციური თამაში</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>ნახეთ და მოისმინეთ ეს კომპიუტერი სხვა მოწყობილობაზე და ითამაშეთ იქიდან. მასზე არაფრის დაყენება არ არის საჭირო.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>დისტანციური თამაშის ჩართვა</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>გამორთულია. ვერცერთი მოწყობილობა ვერ უყურებს ამ კომპიუტერს.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>ძრავა გაჩერებულია. მოწყობილობები ყურებას მისი გაშვებისას შეძლებს.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>ეშვება…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>შეჩერებულია. გაგრძელდება: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>ახლა უყურებს: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>მზადაა. არავინ უყურებს.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>პორტი {0} დაკავებულია სხვა პროგრამით ან Windows-ით, ამიტომ ვერცერთი მოწყობილობა ვერ ხსნის გვერდს. აირჩიეთ სხვა პორტი განყოფილებაში „მეტი“.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>UDP პორტი {0} დაკავებულია სხვა პროგრამით ან Windows-ით, ამიტომ გამოსახულება ვერ იგზავნება. აირჩიეთ სხვა პორტი განყოფილებაში „მეტი“.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>პაუზა</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 საათი</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 საათი</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 დღე</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>გაგრძელება</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>ყველას გაჩერება</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>გაჩერება და დაბლოკვა</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>ახლა უყურებს</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>ტელეფონის, ტაბლეტის ან კომპიუტერის დაკავშირება</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>იგივე ქსელი</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>ჩართეთ მოწყობილობა ამ კომპიუტერთან ერთსა და იმავე ქსელში.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>შეუერთეთ მოწყობილობა იმავე ZeroTier ქსელს, რომელშიც ეს კომპიუტერია.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>დაასკანირეთ კოდი მოწყობილობის კამერით, ან გახსენით მისამართი მის ბრაუზერში.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>ბრაუზერი გაფრთხილებთ, რომ PadForge-ის სერტიფიკატს არ იცნობს. გახსენით გაფრთხილების დეტალები და გადადით გვერდზე.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>როცა ეს კომპიუტერი გკითხავთ, დააჭირეთ „დაშვება“-ს.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS-ის დაყენება ვერ მოხერხდა, ამიტომ PadForge მოწყობილობას ვერ ცნობს და ყოველ ჯერზე კითხულობს მის შესახებ.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>მოწყობილობები</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>მიეცეს მოწყობილობას „{0}“ ამ კომპიუტერის ყურების ნება?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>ბრაუზერიდან, მისამართი: {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>დაწყვილებული კომპიუტერიდან: {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>ის ხედავს ამ კომპიუტერის ეკრანს, ისმენს მის ხმას და თამაშობს საკუთარი კონტროლერით.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>ამ კომპიუტერის მართვაც დაშვებული იყოს</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>შეხებით, მაუსითა და კლავიატურით მას შეუძლია ყველაფერი, რაც თქვენ აქ შეგიძლიათ.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>დამახსოვრება ამ მოწყობილობისთვის</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>კავშირი: {0}, {1} საათიდან.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>კავშირი: {0}, {1} საათიდან. კავშირი გაწყდა. დასაბრუნებლად ორი წუთი აქვს.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>მას შეუძლია ამ კომპიუტერის მართვა.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>ახლა უყურებს.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>ბოლოს უყურა {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>ჯერ არ უყურებია.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>დაწყვილებული კომპიუტერი.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>ამ კომპიუტერის მართვა</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>ყურების ნებართვა</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>ყოველთვის დაშვება</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>ყოველ ჯერზე კითხვა</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>არასდროს დაიშვას</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>დისტანციური თამაში ვებ-კონტროლერის პორტს იყენებს: TCP გვერდისთვის, UDP გამოსახულებისთვის.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>ავტომატური ვირტუალური კონტროლერი</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>როცა მაყურებელი მოწყობილობა ეკრანული პედით ან კონტროლერით თამაშობს, PadForge მისთვის ამატებს Xbox 360 კონტროლერს, თუ რომელიმე თქვენი ვირტუალური კონტროლერი მას უკვე არ იყენებს.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>ამ კომპიუტერის დადუმება სტრიმინგისას</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>სანამ მოწყობილობა უყურებს, ამ კომპიუტერის ნაგულისხმევი გამოსავალი დადუმებულია, მოწყობილობას კი ისევ ყველაფერი ესმის. როცა აღარავინ უყურებს, ხმა ისეთივე ხდება, როგორიც იყო. Windows 10-ზე, 2004 ვერსიამდე, HDMI და ბევრი USB გამოსავალი კვლავ უკრავს.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>თქვენი არხი</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>სიტყვები, რომლებსაც მაყურებელი წერს</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>მაყურებელი წერს სიტყვას, მაგალითად !a, და PadForge აჭერს იმას, რაზეც !a არის მიბმული მოწყობილობების გვერდის Twitch ჩატის რიგში. მიანიჭეთ ეს რიგი კონტროლერს, ნებისმიერი მოწყობილობის მსგავსად.</value></data>
@@ -1318,6 +1373,7 @@
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>პრობლემის ჩანაწერი დროით {0} გელოდებათ წასაკითხად.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>გადახედვა</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>ჩანაწერში ნიშნის დასმა</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>დისტანციური თამაშის გაჩერება</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>აპის ვერსია</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>.NET გაშვების გარემო</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>SDL ვერსია</value></data>
@@ -1729,7 +1785,7 @@
   <data name="Devices_HideTooltip" xml:space="preserve"><value>ამ მოწყობილობას სრულად მალავს სხვა აპლიკაციებისგან HidHide დრაივერის მეშვეობით. როცა PadForge უკვე შეერთებულ USB კონტროლერს მალავს, Windows-ში მას ხელახლა აერთებს, ამიტომ ყველაფერი, რაც მას ხსნიდა, კარგავს მას. Bluetooth კონტროლერი, ან ის, რომელიც მიმღებს სხვა კონტროლერთან იზიარებს, რჩება ყველაფერთან, რაც მას დამალვამდე გახსნიდა, სანამ ის შემდეგ ჯერზე არ დაუკავშირდება.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>ამ პარამეტრის გასააქტიურებლად დააყენეთ HidHide დრაივერი</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>მიბმული შეყვანების ჩახშობა (Hooks)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>ახშობს მხოლოდ მიბმულ კონკრეტულ კლავიშებს/ღილაკებს, ხოლო მიუბმელ შეყვანებს ატარებს</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>სხვა პროგრამებამდე არ უშვებს მხოლოდ თქვენ მიერ მიბმულ შეყვანებს. დანარჩენი ყველაფერი გადის.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>შეყვანების გამოცდა</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>აირჩიეთ მოწყობილობა მისი პარამეტრების სანახავად და შეყვანების გამოსაცდელად.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>ღერძები</value></data>
@@ -1758,7 +1814,7 @@
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>ამ მოწყობილობის მიბმული შეყვანების დაბლოკვა</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (ყველა შეერთებული: {0})</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>თუ ეს ერთადერთი მოწყობილობაა ({0}), სისტემასთან ურთიერთობის შესაძლებლობას დაკარგავთ. გააგრძელეთ მხოლოდ იმ შემთხვევაში, თუ სხვა შეყვანის მოწყობილობა გაქვთ.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>თუ მიაბამთ შეყვანებს, რომლებიც სისტემასთან ურთიერთობისთვის კრიტიკულია (მაგალითად, მარცხენა/მარჯვენა დაწკაპუნება, X/Y მოძრაობა), შეიძლება სისტემის მართვის შესაძლებლობა დაკარგოთ. გააგრძელეთ მხოლოდ იმ შემთხვევაში, თუ სხვა შეყვანის მოწყობილობა გაქვთ.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>თუ მიაბამთ შეყვანებს, რომლებიც სისტემასთან ურთიერთობისთვის კრიტიკულია (მაგალითად, მარცხენა/მარჯვენა დაწკაპუნება, X/Y მოძრაობა), შეიძლება სისტემის მართვის შესაძლებლობა დაკარგოთ. გააგრძელეთ მხოლოდ იმ შემთხვევაში, თუ სხვა შეყვანის მოწყობილობა გაქვთ. თამაში, რომელიც მაუსს პირდაპირ კითხულობს, მას მაინც იღებს. USB მაუსის Windows-ისთვის ჩამორთმევა შესაძლებელია პარამეტრით „{0}“.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>თუ მიაბამთ შეყვანებს, რომლებიც სისტემასთან ურთიერთობისთვის კრიტიკულია (მაგალითად, გავრცელებული კლავიშები), შეიძლება სისტემის მართვის შესაძლებლობა დაკარგოთ. გააგრძელეთ მხოლოდ იმ შემთხვევაში, თუ სხვა შეყვანის მოწყობილობა გაქვთ.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>ეს მოქმედება: {0}{1}.
 
@@ -5379,7 +5435,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>პირდაპირ ვერ მივაღწიეთ მეორე მხარეს. სცადეთ დაკავშირება მისამართით VPN-ის გავლით.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>ამ კომპიუტერის კოდი</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>გაცვალეთ კოდები მეორე პირთან: ჩასვით მისი კოდი ველში „დაკავშირება მისამართით“, „მეტის“ ქვეშ, სანამ ის თქვენსას ჩასვამს, შემდეგ ორივემ დააჭირეთ „დაწყვილება / დაკავშირებას“. ეს პირდაპირ გზას ხსნის ინტერნეტში, VPN საჭირო არ არის. კოდი განახლდება, სანამ დისტანციური კავშირი მუშაობს.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>ამ ქსელს პირდაპირი კავშირების დამყარება არ შეუძლია (როგორც ჩანს, ეს მობილური ჰოტსპოტია ან carrier-grade NAT). გამოიყენეთ VPN, მაგალითად Tailscale, ან დაუკავშირდით სახლის ფართოზოლოვანი ინტერნეტიდან.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>ამ ქსელს პირდაპირი კავშირების დამყარება არ შეუძლია (როგორც ჩანს, ეს მობილური ჰოტსპოტია ან carrier-grade NAT). ასეთ დროს კავშირი რელეს გავლით მუშაობს, რაც დაყოვნებას ამატებს. ამის თავიდან აცილება შესაძლებელია VPN-ით, მაგალითად ZeroTier-ით, ან სახლის ფართოზოლოვანი ინტერნეტით.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>ამ კომპიუტერის საჯარო მისამართი ვერ მოიძებნა (ქსელმა შეიძლება საჭირო ტრაფიკი დაბლოკოს). პირდაპირი კავშირები აქ არ იმუშავებს. გამოიყენეთ VPN ან იმავე ქსელში დაუკავშირდით მისამართით.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>კონტროლერის ბატარეა იცლება</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>კონტროლერი</value></data>
@@ -6698,6 +6754,8 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>დაკავშირებულია: {0}. დააწკაპუნეთ ავტომატიზაციის გასახსნელად.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>ამ კომპიუტერზე: {0}. ვებიდან: {1}. დააწკაპუნეთ ავტომატიზაციის გასახსნელად.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>დაკავშირებულია ვებიდან: {0}. დააწკაპუნეთ ავტომატიზაციის გასახსნელად.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>ამ კომპიუტერს უყურებს: {0}. დააწკაპუნეთ, რომ გაიხსნას „დისტანციური თამაში“.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>ამ კომპიუტერს უყურებს: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL რუკა</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>წაკითხვა როგორც</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>საიდან</value></data>
@@ -7065,6 +7123,82 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>დამალული</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>მოწყობილობების წაშლა</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} მოწყობილობა მოწყობილობების სიიდან წაიშლება და მათი შენახული პარამეტრები დაიკარგება.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>ხელახლა კითხვა</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>ხელახლა ცდა</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>ხელახლა ყურება</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} (დარჩა {1})</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>მიმდინარეობს დაკავშირება</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>პასუხი ჯერ არ არის</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>კომპიუტერი {0} არ პასუხობს. PadForge ცდას აგრძელებს.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>მიმდინარეობს ძებნა: {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>ამ კომპიუტერს ახლა არ აქვს კავშირი კომპიუტერთან {0}. PadForge ძებნას აგრძელებს.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0}: საჭიროა უფრო ახალი PadForge</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>იქაურ ვერსიას ჯერ არ აქვს „დისტანციური თამაში“.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>მიმდინარეობს პირდაპირი კავშირის ძებნა კომპიუტერთან {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>პირდაპირი კავშირი არ არის</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>გამოსახულებას სჭირდება პირდაპირი კავშირი კომპიუტერთან {0}, ასეთი კი ჯერ არ არის. PadForge ძებნას აგრძელებს. VPN, რომელშიც ორივე კომპიუტერია, მაგალითად ZeroTier, ასეთ კავშირს იძლევა.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>დაუშვით კომპიუტერზე {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>კომპიუტერზე {0} გამოჩნდა შეკითხვა, აჩვენოს თუ არა თავისი ეკრანი აქ. დააჭირეთ იქ „დაშვება“-ს.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>ლოდინის დარჩენილი დრო: {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>გამოსახულება ეშვება</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Windows-ის მოლოდინი</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>კომპიუტერი {0} აჩვენებს უსაფრთხოების მოთხოვნას ან დაბლოკვის ეკრანს, Windows კი მათ დაფარულად ტოვებს. გამოსახულება შემდეგ დაბრუნდება.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>მიმდინარეობს ხელახლა დაკავშირება</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>კავშირი კომპიუტერთან {0} გაწყდა.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge-ის ცდების დარჩენილი დრო: {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>არ არის დაშვებული</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>კომპიუტერზე {0} პასუხი იყო „არ დაიშვას“.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>კომპიუტერი {0} ამ კომპიუტერს თავის ეკრანს არ აჩვენებს. ამის შეცვლა მისი „დისტანციური თამაშის“ გვერდზე შეიძლება.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>პასუხი არ არის</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>კომპიუტერზე {0} შეკითხვას არავინ უპასუხა.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>ჯერ არა</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>კომპიუტერმა {0} ცოტა ხნის წინ ამ კომპიუტერს ნება არ დართო.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>დისტანციური თამაში შეჩერებულია</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>დაბრუნდება {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>ოთხი მოწყობილობა უყურებს</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>კომპიუტერი {0} თავის ეკრანს მაქსიმუმ ოთხ მოწყობილობას აჩვენებს.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>სხვა მოწყობილობები ითხოვს ნებართვას</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>ჯერ უპასუხეთ შეკითხვებს კომპიუტერზე {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>გაჩერდა კომპიუტერზე {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge-მა კომპიუტერზე {0} აქ გამოსახულების ჩვენება დაასრულა.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>კავშირი დაიკარგა</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>კომპიუტერი {0} აღარ დაბრუნდა.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>დისტანციური თამაში გამორთულია</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>ჩართეთ ის PadForge-ში კომპიუტერზე {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>ეკრანი არ არის</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>კომპიუტერთან {0} ეკრანი არ არის მიერთებული.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>გამოსახულება არ არის</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>კომპიუტერმა {0} გამოსახულების შექმნა ვერ შეძლო. თუ მასზე Windows-ის N გამოცემაა, დააყენეთ იქ Media Feature Pack.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>გამოსახულება დასრულდა</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>ეს კომპიუტერი ვერ აჩვენებს</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows-ის საკუთარი H.264 ვიდეოდეკოდერი აქ არ მუშაობს. Windows-ის N გამოცემაზე დააყენეთ Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>ეს კომპიუტერი ვერ აჩვენებს</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>აქაურმა ვიდეობარათმა არაერთხელ განიცადა შეფერხება. მისი დრაივერის განახლებამ შეიძლება უშველოს.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>დააწკაპუნეთ გამოსახულებაზე, რომ თქვენი კლავიატურა და მაუსი კომპიუტერზე {0} გამოიყენოთ.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows-მა თქვენი კლავიატურა და მაუსი ამ კომპიუტერზე დატოვა. დააწკაპუნეთ გამოსახულებაზე ხელახლა.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>დააჭირეთ Ctrl+Alt+Shift+Z-ს, რომ თქვენი კლავიატურა და მაუსი დაიბრუნოთ კომპიუტერიდან {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>თქვენი კლავიატურისა და მაუსის აქ გამოსაყენებლად ჩართეთ „ამ კომპიუტერის მართვა“ PadForge-ის „დისტანციური თამაშის“ გვერდზე კომპიუტერზე {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>ძირითადი ეკრანი</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>ეკრანი {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>ხმა</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>ხმის სიმძლავრე</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>გამოსახულების პარამეტრები</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>სრული ეკრანიდან გასვლა</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>ხარისხი</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>მინიმალური დაყოვნება</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>დაბალანსებული</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>საუკეთესო გამოსახულება</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>ეს კომპიუტერი ვერ ასწრებდა, ამიტომ კომპიუტერი {0} მას ნაკლებს უგზავნის. სრული გამოსახულების ხელახლა საცდელად აირჩიეთ ხარისხი.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>ეკრანი</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>გამოსახულება</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>მთლიანი</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>ფანჯრის შევსება</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>მაჩვენებლის ზომა</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>ყურება</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>აჩვენებს იმ კომპიუტერის ეკრანს აქ ფანჯარაში, მის ხმასთან ერთად.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>სხვა კომპიუტერის ყურება</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>ნახეთ და მოისმინეთ დაწყვილებული კომპიუტერი აქ და ითამაშეთ მასზე საკუთარი კონტროლერებით.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>PadForge 7 ან უფრო ახალი ვერსიის მქონე დაწყვილებული კომპიუტერები აქ ჩამოითვლება, სანამ დაკავშირებულია. დააწყვილეთ ერთ-ერთი გვერდზე [დისტანციური კავშირი].</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>განსაკუთრებულ სრულეკრანიან რეჟიმში მყოფი თამაში მალავს პადს „{0}“. ეკრანი: {1}. გაუშვით თამაში ფანჯრულ ან უჩარჩოო რეჟიმში.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>პადი არჩეული არ არის. აირჩიეთ ბარათში გეიმპადები ან შექმენით ღილაკით ახალი პადი.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>არჩეული პედი აღარ არსებობს. აირჩიეთ სხვა განყოფილებაში „პედები“.</value></data>

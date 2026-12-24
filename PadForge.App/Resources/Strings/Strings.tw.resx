@@ -1663,6 +1663,7 @@
   <data name="Extras_OnCount_Format" xml:space="preserve"><value>{0} wɔ {1} mu abue</value></data>
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Wɔ screen so</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Fa phone anaa tablet yɛ controller.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Di PC yi so agodie wɔ phone, tablet anaa PC foforo so.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Ma wɔn a wɔrehwɛ mia buttons denam nsɛm a wɔkyerɛw wɔ chat mu so.</value></data>
   <data name="Extras_Tile_RemoteLink" xml:space="preserve"><value>Fa virtual controllers a ɛwɔ PC foforo so di dwuma.</value></data>
   <data name="Extras_Tile_MotionServer" xml:space="preserve"><value>Soma controller motion kɔ emulators so.</value></data>
@@ -2116,6 +2117,7 @@
   <data name="Plugins_Log_Pick" xml:space="preserve"><value>Paw plugin bi na hwɛ ne log.</value></data>
   <data name="Plugins_Log_Empty" xml:space="preserve"><value>Biribiara nni plugin yi log mu mprempren.</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Hyɛ Recording No Agyirae</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Gyae Remote Play</value></data>
   <data name="Mapping_MouseTravelSteer_HeldStay" xml:space="preserve"><value>Bere a Wokura Mu na Ɛtena Hɔ</value></data>
   <data name="Mapping_MouseBackToCenter" xml:space="preserve"><value>San kɔ mfinimfini</value></data>
   <data name="Mapping_MouseTravelCounts_Centimeters" xml:space="preserve"><value>{0}, {1} cm</value></data>
@@ -2496,6 +2498,82 @@
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Wɔasie</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Yi devices</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Wɔbɛyi devices {0} ne wɔn nhyehyɛe a wɔakora afi device list no mu.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Bisa bio</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Sɔ hwɛ bio</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Hwɛ bio</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} wɔ {1} mu</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Ɛreka ho</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Mmuae biara mmae</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} mmua. PadForge kɔ so sɔ hwɛ.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Ɛrehwehwɛ {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>PC yi ne {0} nni nkitahodi biara seesei. PadForge kɔ so hwehwɛ.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} hia PadForge foforo</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Version a ɛwɔ hɔ no nni Remote Play de besi seesei.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Ɛrehwehwɛ nkitahodi tẽẽ a ɛkɔ {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Nkitahodi tẽẽ biara nni hɔ</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Mfonini no hia nkitahodi tẽẽ a ɛkɔ {0}, na biara nni hɔ de besi seesei. PadForge kɔ so hwehwɛ. VPN a PC abien no nyinaa wɔ so, te sɛ ZeroTier, ma wonya bi.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Ma ho kwan wɔ {0} so</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Asɛmmisa bi a ɛwɔ {0} so bisa sɛ ɛnkyerɛ ne screen wɔ ha anaa. Mia Ma Kwan wɔ hɔ.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Ɛtwɛn {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Mfonini no refi ase</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Ɛretwɛn Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} rekyerɛ security asɛmmisa anaa ne lock screen, na Windows mma obi foforo nhu saa nneɛma no. Mfonini no bɛsan aba akyiri yi.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Ɛresan aka ho</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Nkitahodi a ɛkɔ {0} no atew.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge bɛkɔ so asɔ ahwɛ {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Wɔamma kwan</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Mmuae a wɔmaa wɔ {0} so ne Mma Kwan.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} nkyerɛ PC yi ne screen. Ne Remote Play page no betumi asesa eyi.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Mmuae biara nni hɔ</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Obiara ammua asɛmmisa a ɛwɔ {0} so no.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Ennya nnuu bere</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Ɛnkyɛe koraa na {0} amma PC yi kwan.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Wɔagyae Remote Play kakra</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Ɛbɛsan aba {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Devices anan rehwɛ</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} kyerɛ devices anan pɛ ne screen.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Devices foforo rebisa</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Di kan bua nsɛmmisa a ɛwɔ {0} so no.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Wɔagyae wɔ {0} so</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge a ɛwɔ {0} so no de mfonini a ɛwɔ ha no aba awiei.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Nkitahodi no ayera</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} ansan amma.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Remote Play adum</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Sɔ no wɔ PadForge mu wɔ {0} so.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Display biara nni hɔ</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Display biara nka {0} ho.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Mfonini biara nni hɔ</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} antumi anyɛ mfonini no. Sɛ ɛwɔ Windows N edition a, fa Media Feature Pack gu so wɔ hɔ.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Mfonini no aba awiei</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC yi ntumi nkyerɛ</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows ankasa decoder a ɛwɔ hɔ ma H.264 video no nyɛ adwuma wɔ ha. Wɔ Windows N edition so no, fa Media Feature Pack gu so.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>PC yi ntumi nkyerɛ</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Graphics card a ɛwɔ ha no adi nkogu mpɛn pii. Sɛ woyɛ ne driver no foforo a, ebetumi aboa.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Mia mfonini no so na fa wo keyboard ne mouse di dwuma wɔ {0} so.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows amma wo keyboard ne mouse amfi PC yi so. Mia mfonini no so bio.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Mia Ctrl+Alt+Shift+Z na gye wo keyboard ne mouse fi {0} so.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Sɛ wopɛ sɛ wode wo keyboard ne mouse di dwuma wɔ ha a, sɔ Di PC yi so wɔ PadForge Remote Play page no so wɔ {0} so.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Display titiriw</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Display {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Nnyegyeɛ</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Volume</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Mfonini nhyehyɛe</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Fi Full Screen mu</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Quality</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Twɛn a esua koraa</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Ɛkari pɛ</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Mfonini a eye sen biara</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>PC yi antumi anni so ntɛmntɛm, enti {0} de kakraa bi brɛ no. Paw quality bi na san sɔ mfonini a edi mũ no hwɛ.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Display</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Mfonini</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Ne nyinaa</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Hyɛ window no ma</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Pointer kɛse</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Hwɛ</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Ɛkyerɛ saa PC no screen wɔ window bi mu wɔ ha, ne ne nnyegyeɛ.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Hwɛ PC foforo</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Hwɛ PC a wɔaka abɔ mu na tie ne nnyegyeɛ wɔ ha, na fa w'ankasa controllers di agorɔ wɔ so.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>PCs a wɔaka abɔ mu a ɛwɔ PadForge 7 anaa nea ɛyɛ foforo sen saa no da adi ha bere a ɛka ho. Ka baako bɔ mu wɔ [Remote Link] page no so.</value></data>
   <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Click Wosowosow</value></data>
   <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Click baako bere a pad no kɔ fam ne bere a ɛsan ba soro</value></data>
   <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Ɛbɔ click wɔ controller no wosowosow so bere a wɔmia touchpad yi kɔ mu, na ɛsan bɔ bio bere a wogyae no, te sɛ button. Steam Deck ne Steam Controller 2026 pads mmɔ wɔn ankasa click bere a PadForge kenkan wɔn, enti eyi ma mmiaeɛ no nya ne nkate bio.</value></data>
@@ -2519,7 +2597,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Device ahorow</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Bere ne Output</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Bere</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Bere a profile, controller ne device overlays no tena hɔ. Overlay a ɛka sɛ device atew no tena hɔ mmɔho mmienu, na Shift Layer Flyout no tena hɔ bere tenten a ne layer no ahyɛ.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Bere a profile, controller ne device overlays no tena hɔ. Overlay a ɛka sɛ device atew, ne nea ɛka sɛ device bi rehwɛ PC yi, tena hɔ mmɔho mmienu. Shift Layer Flyout no tena hɔ bere tenten a ne layer no ahyɛ.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Output</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge mfɛnsere</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -2541,4 +2619,63 @@ Wopɛ sɛ PadForge yi wɔn fi hɔ seesei? Eyi hia admin tumi na ebetumi agye ber
   <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
   <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Bue ma nkyerɛwee nnaka</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Virtual controller, nnyegyeɛ, port</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Remote Play</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Hwɛ PC yi na tie ne nnyegyeɛ wɔ device foforo so, na di agorɔ fi hɔ. Biribiara nni hɔ a wode bɛgu so.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Ma Remote Play nyɛ adwuma</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Adum. Device biara ntumi nhwɛ PC yi.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Engine no agyae. Devices betumi ahwɛ bere a ɛbɛfi ase.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Ɛrefi ase…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Wɔagyae kakra kosi {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Ɛrehwɛ seesei: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Ɛyɛ krado. Obiara nni hɔ a ɔrehwɛ.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Program foforo anaa Windows de port {0} redi dwuma, enti device biara ntumi mmue page no. Paw port foforo wɔ More ase.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Program foforo anaa Windows de UDP port {0} redi dwuma, enti wontumi mfa mfonini biara nkɔ. Paw port foforo wɔ More ase.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Gyae kakra</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>Dɔnhwerew 1</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>Nnɔnhwerew 4</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>Da 1</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Toa So</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Gyae ne nyinaa</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Gyae na siw ano</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Ɛrehwɛ seesei</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Fa phone, tablet anaa PC bi ka ho</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Network koro</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Fa device no to network korɔ no ara a PC yi wɔ so.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Fa device no ka ZeroTier network korɔ no ara a PC yi wɔ so no ho.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Fa ne camera scan code no, anaa bue address no wɔ ne browser mu.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Browser no bɔ kɔkɔ sɛ ɛnnim PadForge certificate no. Bue kɔkɔbɔ no mu nsɛm na toa so kɔ page no so.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Mia Ma Kwan wɔ PC yi so bere a ɛbisa.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>Wɔantumi anhyehyɛ HTTPS, enti PadForge ntumi nhu sɛ ɛnim device bi, na ebisa ne ho asɛm bere biara.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Devices</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Wobɛma “{0}” ahwɛ PC yi?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Efi browser bi a ɛwɔ {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Efi {0}, PC a wɔaka abɔ mu</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Ehu PC yi screen, ɛte ne nnyegyeɛ, na ɛde n'ankasa controller di agorɔ.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Ma ɛnni PC yi so nso</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Ɛde touch, mouse ne keyboard betumi ayɛ biribiara a wubetumi ayɛ wɔ ha.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Kae ma device yi</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Efi {0}, ɛfiri {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Efi {0}, ɛfiri {1}. Nkitahodi no atew. Ɛwɔ simma mmienu a ɛde bɛsan aba.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Ebetumi adi PC yi so.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Ɛrehwɛ seesei.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Bere a etwa to a ɛhwɛe: {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Ɛnhwɛɛ da.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>PC a wɔaka abɔ mu.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Di PC yi so</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Kwan a ɛde hwɛ</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Ma kwan daa</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Bisa bere biara</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Mma kwan da</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play de web controller no port di dwuma: TCP ma page no, UDP ma mfonini no.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Virtual controller a ɛba n'ankasa</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Sɛ device a ɛrehwɛ de pad a ɛwɔ ne screen so anaa controller bi di agorɔ a, PadForge de Xbox 360 controller ka ho ma no, gye sɛ wo virtual controllers no mu baako de device no redi dwuma dedaw.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Dum PC yi nnyegyeɛ bere a wɔrehwɛ</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>PC yi default output no yɛ komm bere a device bi rehwɛ, na device no da so te biribiara. Sɛ obiara nhwɛ bio a, nnyegyeɛ no san ba sɛnea na ɛte. Wɔ Windows 10 a ɛdi version 2004 anim so no, HDMI ne USB outputs pii kɔ so bɔ nnyegyeɛ.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Ɛrehwɛ PC yi: {0}. Mia so na bue Remote Play.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Ɛrehwɛ PC yi: {0}</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Inputs a woahyehyɛ no nko ara na ɛmma ennu programs foforo ho. Nea aka nyinaa twam kɔ.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Sɛ wohyehyɛ inputs a ɛho hia ma sɛnea wode system no di dwuma (sɛ nhwɛso no, benkum/nifa click, X/Y akɔneaba) a, ebia worentumi nni wo system no so bio. Kɔ so nko ara sɛ wowɔ input device foforo a. Agodie a ɛkenkan mouse no tẽẽ da so nya. Wobetumi de {0} agye USB mouse afi Windows nsam.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Network yi ntumi nyɛ nkitahodi tẽẽ (ɛte sɛ mobile hotspot anaa carrier-grade NAT). Ɛno nti link no fa relay bi so, na ɛno ma ɛkyɛ kakra. VPN te sɛ ZeroTier, anaa fie broadband, betumi ama woakwati eyi.</value></data>
 </root>

@@ -963,6 +963,7 @@
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>{0} 的一份问题录制正在等你阅读。</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>审阅</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>标记录制</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>停止远程畅玩</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>应用版本</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>.NET 运行时</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>SDL 版本</value></data>
@@ -1162,7 +1163,7 @@
   <data name="Devices_HideTooltip" xml:space="preserve"><value>通过 HidHide 驱动将此设备完全对其他应用程序隐藏。PadForge 隐藏一个已连接的 USB 手柄时，会在 Windows 中将它重新连接，已经打开它的程序会失去它。对于蓝牙手柄，或与另一个手柄共用接收器的手柄，在隐藏之前打开了它的程序会一直占用，直到手柄下次连接。</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>请安装 HidHide 驱动以启用此选项</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>拦截已映射的输入（钩子）</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>仅屏蔽已映射的特定按键/按钮，未映射的输入仍然正常传递</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>仅拦截你映射的输入，使其不传给其他程序。其他所有输入照常传递。</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>测试输入</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>轴</value></data>
   <data name="Devices_Buttons" xml:space="preserve"><value>按钮</value></data>
@@ -1190,7 +1191,7 @@
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>屏蔽此设备已映射的输入</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value>（适用于所有已连接的{0}）</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>如果这是您唯一的{0}，您将无法与系统交互。仅在有其他输入设备时继续。</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>如果您映射了系统交互所需的关键输入（例如左/右键点击、X/Y 移动），您可能无法控制系统。仅在有其他输入设备时继续。</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>如果您映射了系统交互所需的关键输入（例如左/右键点击、X/Y 移动），您可能无法控制系统。仅在有其他输入设备时继续。直接读取鼠标的游戏仍会收到这些输入。可以用“{0}”让 Windows 无法使用 USB 鼠标。</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>如果您映射了系统交互所需的关键输入（例如常用按键），您可能无法控制系统。仅在有其他输入设备时继续。</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>这将{0}{1}。
 
@@ -4127,6 +4128,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Extras_Group_Screen" xml:space="preserve"><value>屏幕上</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>与其他程序配合</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>把手机或平板电脑用作控制器。</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>在手机、平板电脑或另一台电脑上玩这台电脑的游戏。</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>用头部追踪器或 VR 头显环顾四周。</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>映射驾驶游戏中的速度、踏板和档位。</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>让观众通过在聊天中输入来按下按钮。</value></data>
@@ -4142,6 +4144,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>让启动器、脚本和助手与 PadForge 配合使用。</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>添加由程序提供的设备。</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>端口、未加密的 HTTP、访问码</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>虚拟控制器、声音、端口</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>自动重连、端口、配对身份、通过地址连接</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>端口、DSX.exe 替身程序</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>端口、满速和自定义格式</value></data>
@@ -4173,7 +4176,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>设备类型</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>时长与输出</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>时长</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>配置文件、控制器和设备叠加层显示的时长。断开连接的叠加层显示时长加倍，切换层浮出控件的显示时长由其层设定。</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>配置文件、控制器和设备叠加层显示的时长。断开连接的叠加层以及设备正在观看此电脑的提示，显示时长加倍。切换层浮出控件的显示时长由其层设定。</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>输出</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge 的窗口</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -4190,6 +4193,59 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>手机</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>没有已连接的手机。</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>连接的手机会显示在这里和“设备”页面上，你可以在那里把它分配给控制器。</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>远程畅玩</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>在另一台设备上观看和收听此电脑，并在那里游玩。该设备上无需安装任何东西。</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>启用远程畅玩</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>已关闭。没有设备能观看此电脑。</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>引擎已停止。引擎启动后设备即可观看。</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>正在启动…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>已暂停至 {0}。</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>正在观看：{0}。</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>已就绪。无人观看。</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>另一个程序或 Windows 占用了端口 {0}，因此任何设备都无法打开页面。请在“更多”中选择其他端口。</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>另一个程序或 Windows 占用了 UDP 端口 {0}，因此无法发送画面。请在“更多”中选择其他端口。</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>暂停</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 小时</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 小时</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 天</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>继续</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>全部停止</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>停止并阻止</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>正在观看</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>连接手机、平板电脑或电脑</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>同一网络</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>让设备与这台电脑处于同一网络。</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>让设备加入与这台电脑相同的 ZeroTier 网络。</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>用该设备的相机扫描二维码，或在其浏览器中打开地址。</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>浏览器会警告它不认识 PadForge 的证书。请打开警告的详细信息，然后继续访问该页面。</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>在这台电脑弹出询问时按“允许”。</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>无法设置 HTTPS，因此 PadForge 无法识别设备，每次都会询问。</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>设备</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>允许“{0}”观看此电脑吗？</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>来自 {0} 处的浏览器</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>来自 {0}，一台已配对的电脑</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>它会看到此电脑的屏幕，听到其声音，并用自己的控制器游玩。</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>同时允许它控制此电脑</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>借助触控、鼠标和键盘，它能做你在这里能做的一切。</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>记住此设备的选择</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>来自 {0}，开始于 {1}。</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>来自 {0}，开始于 {1}。连接已中断。它有两分钟时间重新连上。</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>它可以控制此电脑。</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>正在观看。</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>上次观看于 {0}。</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>尚未观看过。</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>已配对的电脑。</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>控制此电脑</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>观看权限</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>始终允许</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>每次询问</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>从不允许</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>远程畅玩使用网页控制器的端口：TCP 用于页面，UDP 用于画面。</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>自动虚拟控制器</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>当观看中的设备用其屏幕手柄或控制器游玩时，PadForge 会为它添加一个 Xbox 360 控制器，除非你的某个虚拟控制器已在使用该设备。</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>串流时将此电脑静音</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>设备观看期间，此电脑的默认输出保持静音，而该设备仍能听到所有声音。无人观看后，声音恢复原状。在 2004 版之前的 Windows 10 上，HDMI 和许多 USB 输出仍会继续播放。</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>你的频道</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>观众可输入的词语</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>观众输入 !a 之类的词语，PadForge 就会按下“设备”页面上“Twitch 聊天”行中 !a 所映射的输入。请像分配任何设备一样，把该行分配给控制器。</value></data>
@@ -5440,7 +5496,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>无法直接连接对方。请尝试通过 VPN 使用按地址连接。</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>此电脑的代码</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>与对方交换代码：在“更多”下把对方的代码粘贴到“通过地址连接”，对方也粘贴你的代码，然后双方都点击“配对 / 连接”。这会通过互联网打开一条直连通道，无需 VPN。代码会在 Remote Link 运行时刷新。</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>此网络无法建立直接连接（看起来是移动热点或运营商级 NAT）。请使用 Tailscale 等 VPN，或改用家庭宽带连接。</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>此网络无法建立直接连接（看起来是移动热点或运营商级 NAT）。此时连接会经由中继服务器，从而增加延迟。使用 ZeroTier 等 VPN 或家庭宽带可以避免这种情况。</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>找不到此电脑的公网地址（网络可能屏蔽了所需流量）。此处无法直接连接。请使用 VPN，或在同一网络内按地址连接。</value></data>
   <data name="Dashboard_WebPlainTitle" xml:space="preserve"><value>未加密的 HTTP 地址</value></data>
   <data name="Dashboard_WebPlainDescription" xml:space="preserve"><value>不使用 HTTPS 的第二个地址，供拒绝 PadForge 证书的浏览器使用，也供自带证书的隧道或反向代理使用。手机体感需要 HTTPS，因此在此地址上只能通过提供 HTTPS 的隧道或代理使用。</value></data>
@@ -6792,6 +6848,8 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>已连接：{0}。点击打开“自动化”。</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>这台电脑上：{0}。来自网络：{1}。点击打开“自动化”。</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>来自网络的连接：{0}。点击打开“自动化”。</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>正在观看此电脑：{0}。点击打开远程畅玩。</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>正在观看此电脑：{0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL 映射</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>识别为</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>来源</value></data>
@@ -7153,6 +7211,82 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>已隐藏</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>移除设备</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} 台设备将从设备列表中移除，其保存的设置也将被清除。</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>再次询问</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>重试</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>重新观看</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{1} 后可{0}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>正在连接</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>尚无回应</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} 没有回应。PadForge 会继续尝试。</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>正在查找 {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>此电脑当前未连接到 {0}。PadForge 会继续查找。</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} 需要更新版本的 PadForge</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>那台电脑上的版本尚不支持远程畅玩。</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>正在寻找到 {0} 的直接连接。</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>无直接连接</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>画面需要与 {0} 建立直接连接，目前还没有。PadForge 会继续查找。让两台电脑加入同一个 VPN（如 ZeroTier）即可建立直接连接。</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>请在 {0} 上允许</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>{0} 上的提示框正在询问是否在此处显示其屏幕。请在那里按“允许”。</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>它将等待 {0}。</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>正在启动画面</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>正在等待 Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} 正在显示用户账户控制提示或锁屏界面，Windows 不允许向外显示这些内容。之后画面会恢复。</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>正在重新连接</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>与 {0} 的连接已中断。</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge 将继续尝试 {0}。</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>未获允许</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>{0} 上的回答是“不允许”。</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} 不向此电脑显示其屏幕。可在它的远程畅玩页面上更改此设置。</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>无人回应</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>{0} 上的提示框无人回应。</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>请稍候</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} 刚刚没有允许此电脑。</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>远程畅玩已暂停</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>恢复时间：{0}。</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>已有四台设备在观看</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} 最多向四台设备显示其屏幕。</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>其他设备正在请求</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>请先回应 {0} 上的提示框。</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>已在 {0} 上停止</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>{0} 上的 PadForge 结束了此处的画面。</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>连接已丢失</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} 未能重新连上。</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>远程畅玩已关闭</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>请在 {0} 上的 PadForge 中开启它。</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>无显示器</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} 未连接显示器。</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>无画面</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} 无法生成画面。如果它使用的是 Windows N 版，请在那台电脑上安装媒体功能包。</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>画面已结束</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>此电脑无法显示画面</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows 自带的 H.264 视频解码器在此电脑上无法工作。如果是 Windows N 版，请安装媒体功能包。</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>此电脑无法显示画面</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>此电脑的显卡接连出错。更新显卡驱动程序可能会有帮助。</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>点击画面，即可在 {0} 上使用你的键盘和鼠标。</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows 将你的键盘和鼠标留在了此电脑上。请再次点击画面。</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>按 Ctrl+Alt+Shift+Z，从 {0} 取回你的键盘和鼠标。</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>要在此处使用你的键盘和鼠标，请在 {0} 上 PadForge 的远程畅玩页面中开启“控制此电脑”。</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>主显示器</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>显示器 {0}（{1} x {2}）</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>声音</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>音量</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>画面设置</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>退出全屏</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>质量</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>最低延迟</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>平衡</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>最佳画质</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>此电脑处理不过来，因此 {0} 降低了发送给它的画面。选择一个质量即可重新尝试完整画面。</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>显示器</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>画面</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>完整显示</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>填满窗口</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>指针大小</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>观看</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>在此处的窗口中显示那台电脑的屏幕并播放其声音。</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>观看另一台电脑</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>在此处观看和收听已配对的电脑，并用你自己的控制器在上面游玩。</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>装有 PadForge 7 或更高版本的已配对电脑在连接时会列在此处。请在[Remote Link]页面上配对一台。</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>颜色直接发送到 {0}。颜色循环、随声音变化的颜色等动态颜色无法送达。固定不变的颜色可以。</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>所有文件 (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge 配置文件 (*{0})|*{0}</value></data>

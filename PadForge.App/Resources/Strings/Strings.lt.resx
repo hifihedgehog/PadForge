@@ -439,6 +439,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Ekrane</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Su kitomis programomis</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Naudokite telefoną ar planšetę kaip valdiklį.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Žaiskite šio kompiuterio žaidimus telefone, planšetėje ar kitame kompiuteryje.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Dairykitės judindami galvą su galvos sekikliu ar VR ausinėmis.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Priskirkite greitį, pedalus ir pavaras iš lenktynių žaidimų.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Leiskite žiūrovams spausti mygtukus rašydami pokalbyje.</value></data>
@@ -454,6 +455,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Leiskite paleidimo programoms, scenarijams ir asistentams dirbti su „PadForge“.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Pridėkite įrenginių, kuriuos teikia programos.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Prievadas, paprastas HTTP, prieigos kodas</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Virtualus valdiklis, garsas, prievadas</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Automatinis prisijungimas iš naujo, prievadas, susiejimo tapatybė, prisijungimas adresu</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Prievadas, DSX.exe pakaitalas</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Prievadai, Visas greitis, Pasirinktiniai formatai</value></data>
@@ -485,7 +487,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Įrenginių rūšys</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Trukmė ir išvestis</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Trukmė</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Kiek laiko išlieka profilio, valdiklių ir įrenginių perdangos. Atsijungimo perdanga išlieka dvigubai ilgiau, o Perjungimo sluoksnio iššokantis skydelis išlieka tiek, kiek nustato jo sluoksnis.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Kiek laiko išlieka profilio, valdiklių ir įrenginių perdangos. Atsijungimo perdanga ir pranešimas, kad įrenginys stebi šį kompiuterį, išlieka dvigubai ilgiau. Perjungimo sluoksnio iššokantis skydelis išlieka tiek, kiek nustato jo sluoksnis.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Išvestis</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge langas</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -502,6 +504,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Telefonai</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Telefonų neprijungta.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Prisijungęs telefonas rodomas čia ir puslapyje „Įrenginiai“, kur jį priskiriate valdikliui.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Nuotolinis žaidimas</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Matykite ir girdėkite šį kompiuterį kitame įrenginyje ir žaiskite iš ten. Jame nieko diegti nereikia.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Įjungti nuotolinį žaidimą</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Išjungta. Joks įrenginys negali stebėti šio kompiuterio.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Variklis sustabdytas. Įrenginiai galės stebėti, kai variklis bus paleistas.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Paleidžiama…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Pristabdyta iki {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Dabar stebi: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Parengta. Niekas nestebi.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Prievadą {0} užėmė kita programa arba „Windows“, todėl joks įrenginys negali atverti puslapio. Skiltyje „Daugiau“ pasirinkite kitą prievadą.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>UDP prievadą {0} užėmė kita programa arba „Windows“, todėl vaizdo siųsti negalima. Skiltyje „Daugiau“ pasirinkite kitą prievadą.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Pristabdyti</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 valandai</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 valandoms</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 dienai</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Tęsti</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Stabdyti visus</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Stabdyti ir blokuoti</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Dabar stebi</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Prijunkite telefoną, planšetę ar kompiuterį</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Tas pats tinklas</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Prijunkite įrenginį prie to paties tinklo kaip šis kompiuteris.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Prijunkite įrenginį prie to paties „ZeroTier“ tinklo kaip šis kompiuteris.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Nuskaitykite kodą įrenginio kamera arba atverkite adresą jo naršyklėje.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Naršyklė įspėja, kad nežino „PadForge“ sertifikato. Atverkite išsamią įspėjimo informaciją ir tęskite į puslapį.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Kai šis kompiuteris paklaus, jame paspauskite „Leisti“.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>Nepavyko nustatyti HTTPS, todėl „PadForge“ negali atpažinti įrenginio ir kaskart dėl jo klausia.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Įrenginiai</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Leisti įrenginiui „{0}“ stebėti šį kompiuterį?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Iš naršyklės adresu {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Iš susieto kompiuterio {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Jis mato šio kompiuterio ekraną, girdi jo garsą ir žaidžia savo valdikliu.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Leisti jam ir valdyti šį kompiuterį</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Lietimu, pele ir klaviatūra jis gali daryti viską, ką galite daryti čia.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Įsiminti šiam įrenginiui</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Iš: {0}, nuo {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Iš: {0}, nuo {1}. Ryšys nutrūko. Įrenginys turi dvi minutes sugrįžti.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Jis gali valdyti šį kompiuterį.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Dabar stebi.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Paskutinį kartą stebėta: {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Dar nestebėjo.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>Susietas kompiuteris.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Valdyti šį kompiuterį</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Leidimas stebėti</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Visada leisti</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Klausti kaskart</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Niekada neleisti</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Nuotolinis žaidimas naudoja žiniatinklio valdiklio prievadą: TCP puslapiui, UDP vaizdui.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Automatinis virtualus valdiklis</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Kai stebintis įrenginys žaidžia ekrane rodomu valdikliu arba žaidimų pultu, „PadForge“ prideda jam „Xbox 360“ valdiklį, nebent vienas iš jūsų virtualių valdiklių jį jau naudoja.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Nutildyti šį kompiuterį transliuojant</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Kol įrenginys stebi, numatytoji šio kompiuterio garso išvestis tyli, o įrenginys vis tiek girdi viską. Kai niekas nebestebi, garsas vėl toks, koks buvo. „Windows 10“ sistemoje, senesnėje nei 2004 versija, HDMI ir daugelis USB išvesčių toliau groja.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Jūsų kanalas</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Žodžiai, kuriuos gali rašyti žiūrovai</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Žiūrovas parašo žodį, pavyzdžiui !a, o „PadForge“ paspaudžia tai, kam !a priskirtas puslapio „Įrenginiai“ eilutėje „Twitch“ pokalbis. Priskirkite tą eilutę valdikliui kaip bet kurį įrenginį.</value></data>
@@ -1314,6 +1369,7 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>Problemos įrašas, padarytas {0}, laukia, kol jį perskaitysite.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Peržiūrėti</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Pažymėti įrašą</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Stabdyti nuotolinį žaidimą</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Programos versija</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>.NET vykdymo aplinka</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>SDL versija</value></data>
@@ -1718,7 +1774,7 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Visiškai paslepia šį įrenginį nuo kitų programų naudojant „HidHide“ tvarkyklę. Kai „PadForge“ paslepia jau prijungtą USB valdiklį, valdiklis „Windows“ sistemoje prijungiamas iš naujo, todėl visos jį atidariusios programos jį praranda. „Bluetooth“ valdiklis arba valdiklis, kuris dalijasi imtuvu su kitu valdikliu, lieka pasiekiamas programoms, atidariusioms jį prieš paslepiant, iki kito prisijungimo.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Norėdami įjungti šią parinktį, įdiekite „HidHide“ tvarkyklę</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Sulaikyti priskirtas įvestis (perėmimas)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Sulaiko tik konkrečius priskirtus klavišus / mygtukus, o nepriskirtas įvestis praleidžia</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Nuo kitų programų sulaikomos tik jūsų priskirtos įvestys. Visa kita praleidžiama.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Įvesties bandymas</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Pasirinkite įrenginį, kad pamatytumėte jo nustatymus ir išbandytumėte jo įvestis.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Ašys</value></data>
@@ -1747,7 +1803,7 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>blokuoti priskirtas šio įrenginio įvestis</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (taikoma visiems prijungtiems įrenginiams, tipas: {0})</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Jei tai vienintelė jūsų {0}, nebegalėsite valdyti sistemos. Tęskite tik tada, jei turite kitą įvesties įrenginį.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Jei priskirsite sistemai valdyti būtinas įvestis (pavyzdžiui, kairįjį / dešinįjį spustelėjimą, X/Y judesį), galite nebegalėti valdyti sistemos. Tęskite tik tada, jei turite kitą įvesties įrenginį.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Jei priskirsite sistemai valdyti būtinas įvestis (pavyzdžiui, kairįjį / dešinįjį spustelėjimą, X/Y judesį), galite nebegalėti valdyti sistemos. Tęskite tik tada, jei turite kitą įvesties įrenginį. Žaidimas, skaitantis pelę tiesiogiai, vis tiek ją gauna. USB pelę iš „Windows“ galima atimti naudojant „{0}“.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Jei priskirsite sistemai valdyti būtinas įvestis (pavyzdžiui, dažnai naudojamus klavišus), galite nebegalėti valdyti sistemos. Tęskite tik tada, jei turite kitą įvesties įrenginį.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Ketinate {0}{1}.
 
@@ -5369,7 +5425,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Nepavyko tiesiogiai pasiekti partnerio. Pabandykite prisijungti adresu per VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Šio kompiuterio kodas</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Apsikeiskite kodais su kitu asmeniu: įklijuokite jo kodą į „Prisijungti adresu“ skiltyje „Daugiau“, o jis tuo metu įklijuoja jūsiškį, tada abu spustelėkite „Susieti / prisijungti“. Taip atveriamas tiesioginis kelias internetu be VPN. Kodas atnaujinamas, kol veikia nuotolinis ryšys.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Šis tinklas negali užmegzti tiesioginių ryšių (panašu į mobiliojo ryšio prieigos tašką arba operatoriaus lygio NAT). Naudokite VPN, pavyzdžiui, „Tailscale“, arba junkitės iš namų plačiajuosčio ryšio.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Šis tinklas negali užmegzti tiesioginių ryšių (panašu į mobiliojo ryšio prieigos tašką arba operatoriaus lygio NAT). Tada ryšys eina per tarpinį perdavimo serverį, todėl padidėja delsa. To išvengti gali padėti VPN, pavyzdžiui, „ZeroTier“, arba namų plačiajuostis ryšys.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Nepavyko rasti šio kompiuterio viešojo adreso (tinklas gali blokuoti reikiamą srautą). Tiesioginiai ryšiai čia neveiks. Naudokite VPN arba prisijunkite adresu tame pačiame tinkle.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Senka valdiklio akumuliatorius</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Valdiklis</value></data>
@@ -6686,6 +6742,8 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Prisijungusios: {0}. Spustelėkite, kad atidarytumėte Automatizavimą.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Šiame kompiuteryje: {0}. Iš interneto: {1}. Spustelėkite, kad atidarytumėte Automatizavimą.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Prisijungę iš interneto: {0}. Spustelėkite, kad atidarytumėte Automatizavimą.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Šį kompiuterį stebi: {0}. Spustelėkite, kad atvertumėte puslapį „Nuotolinis žaidimas“.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Šį kompiuterį stebi: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL susiejimas</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Nuskaitoma kaip</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Iš</value></data>
@@ -7052,6 +7110,82 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Paslėpti</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Pašalinti įrenginius</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Bus pašalinta įrenginių: {0}. Jie dings iš įrenginių sąrašo, o jų išsaugoti nustatymai bus pamiršti.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Klausti dar kartą</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Bandyti dar kartą</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Stebėti dar kartą</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} po {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Jungiamasi</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Atsakymo dar nėra</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} neatsako. „PadForge“ bando toliau.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Ieškoma kompiuterio {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Šis kompiuteris šiuo metu neturi ryšio su kompiuteriu {0}. „PadForge“ ieško toliau.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0}: reikia naujesnės „PadForge“ versijos</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Ten esančioje versijoje nuotolinio žaidimo dar nėra.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Ieškoma tiesioginio ryšio su kompiuteriu {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Nėra tiesioginio ryšio</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Vaizdui reikia tiesioginio ryšio su kompiuteriu {0}, o jo dar nėra. „PadForge“ ieško toliau. Toks ryšys atsiranda, kai abu kompiuteriai yra tame pačiame VPN, pavyzdžiui, „ZeroTier“.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Leiskite kompiuteryje {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Kompiuteryje {0} rodoma užklausa, ar rodyti jo ekraną čia. Paspauskite ten „Leisti“.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Laukiama dar {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Paleidžiamas vaizdas</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Laukiama „Windows“</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} rodo saugos raginimą arba užrakinimo ekraną, o „Windows“ jų niekur kitur nerodo. Vėliau vaizdas sugrįš.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Jungiamasi iš naujo</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Ryšys su kompiuteriu {0} nutrūko.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>„PadForge“ bandys dar {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Neleista</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Kompiuteryje {0} atsakyta „Neleisti“.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} nerodo savo ekrano šiam kompiuteriui. Tai galima pakeisti to kompiuterio puslapyje „Nuotolinis žaidimas“.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Nėra atsakymo</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Į užklausą kompiuteryje {0} niekas neatsakė.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Dar ne</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ką tik neleido šiam kompiuteriui.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Nuotolinis žaidimas pristabdytas</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Vėl veiks {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Stebi keturi įrenginiai</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} rodo savo ekraną daugiausia keturiems įrenginiams.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Klausia kiti įrenginiai</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Pirmiausia atsakykite į užklausas kompiuteryje {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Sustabdyta kompiuteryje {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>Kompiuteryje {0} veikianti „PadForge“ nutraukė vaizdo rodymą čia.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Ryšys prarastas</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} nesugrįžo.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Nuotolinis žaidimas išjungtas</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Įjunkite jį programoje „PadForge“ kompiuteryje {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Nėra ekrano</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Prie kompiuterio {0} neprijungtas joks ekranas.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Nėra vaizdo</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} negalėjo sukurti vaizdo. Jei jame yra „Windows“ N leidimas, įdiekite ten „Media Feature Pack“.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Vaizdas baigėsi</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Šis kompiuteris negali jo parodyti</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>„Windows“ H.264 vaizdo dekoderis čia neveikia. Jei naudojate „Windows“ N leidimą, įdiekite „Media Feature Pack“.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Šis kompiuteris negali jo parodyti</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Šio kompiuterio vaizdo plokštė vėl ir vėl patyrė triktį. Gali padėti jos tvarkyklės atnaujinimas.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Spustelėkite vaizdą, kad klaviatūra ir pele naudotumėtės kompiuteryje {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>„Windows“ paliko klaviatūrą ir pelę šiame kompiuteryje. Spustelėkite vaizdą dar kartą.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Paspauskite Ctrl+Alt+Shift+Z, kad susigrąžintumėte klaviatūrą ir pelę iš kompiuterio {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Kad čia galėtumėte naudoti klaviatūrą ir pelę, kompiuteryje {0} programos „PadForge“ puslapyje „Nuotolinis žaidimas“ įjunkite „Valdyti šį kompiuterį“.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Pagrindinis ekranas</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Ekranas {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Garsas</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Garsumas</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Vaizdo nustatymai</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Išeiti iš viso ekrano</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Kokybė</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Mažiausia delsa</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Subalansuota</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Geriausias vaizdas</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Šis kompiuteris nespėjo, todėl {0} siunčia jam mažiau. Pasirinkite kokybę, kad vėl išbandytumėte visą vaizdą.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Ekranas</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Vaizdas</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Visas</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Užpildyti langą</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Žymeklio dydis</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Stebėti</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Parodo to kompiuterio ekraną lange čia, kartu su garsu.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Stebėti kitą kompiuterį</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Matykite ir girdėkite susietą kompiuterį čia ir žaiskite jame savo valdikliais.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Čia rodomi prisijungę susieti kompiuteriai, kuriuose yra „PadForge“ 7 ar naujesnė versija. Susiekite kompiuterį puslapyje [Nuotolinis ryšys].</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Žaidimas išskirtiniu viso ekrano režimu slepia „{0}“ (ekranas: {1}). Paleiskite žaidimą lango arba be rėmelių režimu.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Nepasirinktas joks pultelis. Pasirinkite jį kortelėje „Pads“ arba sukurkite naują per „Naujas pultelis“.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Pasirinktas valdiklis dingo. Pasirinkite kitą skiltyje „Valdikliai“.</value></data>

@@ -898,7 +898,7 @@
   <data name="Devices_HideFromGames" xml:space="preserve"><value>Itago sa mga game (HidHide)</value></data>
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Bug-os nga ginatago ini nga device sa iban nga mga aplikasyon paagi sa HidHide driver. Kon itago sang PadForge ang USB controller nga naka-connect na, ginakonekta ini liwat sa Windows, gani ang bisan ano nga nagabukas sini mawad-an sini. Ang Bluetooth controller, ukon ang controller nga may kaupod nga receiver sa iban nga controller, nagapabilin sa bisan ano nga nagbukas sini antes ini gintago tubtob sa masunod nga pagkonekta sini.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>I-install ang HidHide driver agud mapagana ini nga opsyon</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Ginapugngan lamang ang mga key/button nga naka-map, kag ginapalusot ang mga input nga wala naka-map</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Ginapugngan nga makaabot sa iban nga programa ang mga input lang nga gin-map mo. Ginapalusot ang tanan nga iban.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Pagtest sang mga input</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Pilia ang isa ka device agud makita ang iya mga setting kag matest ang iya mga input.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Mga axis</value></data>
@@ -926,7 +926,7 @@
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>pugngan ang mga naka-map nga input halin sa sini nga device</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (para sa tagsa ka naka-connect nga {0})</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Kon ini lang ang imo {0}, indi ka na makagamit sang imo sistema. Magpadayon lamang kon may iban ka nga input device.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Kon i-map mo ang mga input nga kinahanglanon sa paggamit sang sistema (pareho sang wala/tuo nga click, X/Y nga hulag), mahimo indi mo na makontrol ang imo sistema. Magpadayon lamang kon may iban ka nga input device.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Kon i-map mo ang mga input nga kinahanglanon sa paggamit sang sistema (pareho sang wala/tuo nga click, X/Y nga hulag), mahimo indi mo na makontrol ang imo sistema. Magpadayon lamang kon may iban ka nga input device. Ang hampang nga direkta nga nagabasa sang mouse makabaton gihapon sini. Mahimo nga kuhaon ang USB mouse halin sa Windows paagi sa {0}.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Kon i-map mo ang mga input nga kinahanglanon sa paggamit sang sistema (pareho sang mga sagad nga key), mahimo indi mo na makontrol ang imo sistema. Magpadayon lamang kon may iban ka nga input device.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Ini ang himuon: {0}{1}.
 
@@ -3626,7 +3626,7 @@ Gusto mo bala nga i-uninstall sang PadForge ini subong? Kinahanglan sini ang per
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Indi maabot sing direkta ang peer. Sulayi ang Mag-connect paagi sa address paagi sa VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Code sang sini nga PC</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Magbaylo sang code sa isa pa ka tawo: i-paste ang ila code sa Mag-connect paagi sa address, sa idalom sang More, samtang ginapaste nila ang imo, dayon pareho kamo nga mag-click sang I-pair / Mag-connect. Nagabukas ini sang direkta nga dalan sa internet, wala kinahanglan nga VPN. Nagabag-o ang code samtang nagadalagan ang Remote Link.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Indi makahimo ini nga network sang direkta nga koneksyon (daw mobile hotspot ini ukon carrier grade NAT). Gamita ang VPN pareho sang Tailscale, ukon magkonekta halin sa broadband sa balay.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Indi makahimo ini nga network sang direkta nga koneksyon (daw mobile hotspot ini ukon carrier grade NAT). Nagaagi dayon ang koneksyon sa relay, nga nagadugang sang delay. Malikawan ini paagi sa VPN pareho sang ZeroTier, ukon sa broadband sa balay.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Indi makita ang public address sang sini nga PC (mahimo nga ginapugngan sang network ang kinahanglan nga traffic). Indi magagana diri ang direkta nga koneksyon. Gamita ang VPN, ukon ang Mag-connect paagi sa address sa amo man nga network.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Manubo na ang baterya sang controller</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Controller</value></data>
@@ -4460,6 +4460,7 @@ Gusto mo bala nga i-uninstall sang PadForge ini subong? Kinahanglan sini ang per
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Sa screen</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Upod ang iban nga programa</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Gamita ang telepono ukon tablet subong controller.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Hampanga ang mga hampang sang sini nga PC sa telepono, tablet ukon iban nga PC.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Magtan-aw sa palibot gamit ang head tracker ukon VR headset.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>I-map ang tulin, pedal kag gear gikan sa mga dula sang pagdrayb.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Tuguti ang mga manugtan-aw nga magpindot sang mga button paagi sa pag-type sa chat.</value></data>
@@ -4666,6 +4667,59 @@ Gusto mo bala nga i-uninstall sang PadForge ini subong? Kinahanglan sini ang per
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Mga telepono</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Wala sing telepono nga naka-connect.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Ang telepono nga nag-connect makita diri kag sa Mga device nga pahina, diin imo ini i-assign sa controller.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Remote Play</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Tan-awa kag pamatii ini nga PC sa iban nga device kag maghampang halin didto. Wala sing kinahanglan i-install sa sina nga device.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>I-enable ang Remote Play</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Naka-off. Wala sing device nga makatan-aw sa sini nga PC.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Naka-untat ang engine. Makatan-aw ang mga device kon magsugod ini.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Nagasugod…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Naka-pause tubtob {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Nagatan-aw subong: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Handa na. Wala sing nagatan-aw.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Ginagamit sang iban nga programa ukon sang Windows ang port {0}, gani wala sing device nga makabukas sang pahina. Magpili sang iban nga port sa idalom sang More.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Ginagamit sang iban nga programa ukon sang Windows ang UDP port {0}, gani wala sing laragway nga mapadala. Magpili sang iban nga port sa idalom sang More.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>I-pause</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 ka oras</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 ka oras</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 ka adlaw</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Padayuna</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Untata ang tanan</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Untata kag i-block</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Nagatan-aw subong</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Mag-connect sang telepono, tablet ukon PC</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Pareho nga network</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Ibutang ang device sa pareho nga network sang sini nga PC.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Ipasulod ang device sa pareho nga ZeroTier network sang sini nga PC.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>I-scan ang code gamit ang iya camera, ukon buksi ang address sa iya browser.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Magapaandam ang browser nga wala sini makilal-i ang certificate sang PadForge. Buksi ang mga detalye sang paandam kag magpadayon sa pahina.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Pinduta ang Tuguti sa sini nga PC kon mamangkot ini.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>Wala ma-set up ang HTTPS, gani indi makakilala ang PadForge sang device kag nagapamangkot ini parte sa device kada tion.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Mga device</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Tugutan ang “{0}” nga magtan-aw sa sini nga PC?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Halin sa browser sa {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Halin sa {0}, na-pair nga PC</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Makita sang device ang screen sang sini nga PC, mabatian ang tunog sini, kag makahampang gamit ang kaugalingon nga controller.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Tuguti man ini nga magkontrol sang sini nga PC</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Paagi sa touch, mouse kag keyboard, mahimo sang device ang tanan nga mahimo mo diri.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Dumduma para sa sini nga device</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Halin sa {0} sugod sang {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Halin sa {0} sugod sang {1}. Nautod ang koneksyon. May duha ini ka minuto para magbalik.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Makakontrol ini sang sini nga PC.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Nagatan-aw subong.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Katapusan nga pagtan-aw: {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Wala pa makatan-aw.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>Na-pair nga PC.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Kontrola ini nga PC</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Pagtugot sa pagtan-aw</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Tuguti pirme</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Mamangkot kada tion</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Indi gid pagtuguti</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Ginagamit sang Remote Play ang port sang web controller: TCP para sa pahina, UDP para sa laragway.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Awtomatiko nga virtual controller</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Kon ang nagatan-aw nga device maghampang gamit ang pad sa iya screen ukon ang controller, nagadugang ang PadForge sang Xbox 360 controller para sa sini, luwas kon ginagamit na ini sang isa sa imo mga virtual controller.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>I-mute ini nga PC samtang naga-stream</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Wala sing tunog ang default output sang sini nga PC samtang may device nga nagatan-aw, kag mabatian gihapon sang device ang tanan. Kon wala na sing nagatan-aw, magabalik ang tunog sa kon ano ini sadto. Sa Windows 10 nga mas daan sa version 2004, padayon nga nagatunog ang HDMI kag madamo nga USB output.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Imo nga channel</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Mga pulong nga mahimo i-type sang mga viewer</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Mag-type ang manugtan-aw sang tinaga pareho sang !a, kag ginapindot sang PadForge ang naka-map sa !a sa row sang Chat sang Twitch sa pahina sang Mga device. I-assign ina nga row sa controller pareho sang bisan ano nga device.</value></data>
@@ -5488,6 +5542,7 @@ Gusto mo bala nga i-uninstall sang PadForge ini subong? Kinahanglan sini ang per
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Tuguti ang mga launcher, script kag assistant nga magtrabaho upod sa PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Magdugang sang mga device nga ginahatag sang mga programa.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Port, simple nga HTTP, access code</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Virtual controller, tunog, port</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Auto-Reconnect, port, identidad sa pag-pair, pag-connect paagi sa address</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Ang ngalan sang device nga may mapping kon mag-disconnect ini.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Ang ngalan sang device nga may mapping kag ang mga virtual controller nga ginapadalagan sini, kon mag-connect ini.</value></data>
@@ -5495,7 +5550,7 @@ Gusto mo bala nga i-uninstall sang PadForge ini subong? Kinahanglan sini ang per
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Mga klase sang device</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Kalawigon kag output</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Kalawigon</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Kon daw ano kalawig nagapabilin ang mga overlay sang profile, controller kag device. Ang overlay sang pag-disconnect nagapabilin sing doble ka lawig, kag ang Flyout sang shift layer nagapabilin sing subong kalawig sang ginbutang sang iya layer.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Kon daw ano kalawig nagapabilin ang mga overlay sang profile, controller kag device. Ang overlay sang pag-disconnect, kag ang pahibalo nga may device nga nagatan-aw sa sini nga PC, nagapabilin sing doble ka lawig. Ang Flyout sang shift layer nagapabilin sing subong kalawig sang ginbutang sang iya layer.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Output</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Window sang PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -5882,6 +5937,7 @@ Ara sa sini nga folder ang kopya sang nagligad nga bersyon: {1}</value></data>
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>Ang problem recording halin sa {0} nagahulat nga basahon mo.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Usisaa</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Markahan ang recording</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Untata ang Remote Play</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Bersyon sang app</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>Runtime sang .NET</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>Bersyon sang SDL</value></data>
@@ -5988,6 +6044,8 @@ Ara sa sini nga folder ang kopya sang nagligad nga bersyon: {1}</value></data>
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Naka-connect: {0}. I-click agod buksan ang Automation.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Sa sini nga PC: {0}. Halin sa web: {1}. I-click agod buksan ang Automation.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Naka-connect halin sa web: {0}. I-click agod buksan ang Automation.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Nagatan-aw sa sini nga PC: {0}. I-click para buksan ang Remote Play.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Nagatan-aw sa sini nga PC: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Mapping sang SDL</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Ginabasa subong</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Halin sa</value></data>
@@ -6333,6 +6391,82 @@ Ara sa sini nga folder ang kopya sang nagligad nga bersyon: {1}</value></data>
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Nakatago</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Kuhaa ang mga device</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Pagakuhaon ang {0} ka device sa listahan sang device kag pagakalimtan ang ila natipig nga mga setting.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Mamangkot liwat</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Tilawi liwat</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Magtan-aw liwat</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} pagkatapos sang {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Naga-connect</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Wala pa sing sabat</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>Wala nagasabat ang {0}. Padayon nga nagatilaw ang PadForge.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Ginapangita ang {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Wala sing koneksyon ini nga PC sa {0} subong. Padayon nga nagapangita ang PadForge.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>Kinahanglan sang {0} ang mas bag-o nga PadForge</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Wala pa sing Remote Play ang version didto.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Nagapangita sang direkta nga koneksyon sa {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Wala sing direkta nga koneksyon</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Kinahanglan sang laragway ang direkta nga koneksyon sa {0}, kag wala pa sini. Padayon nga nagapangita ang PadForge. Ang VPN nga ginagamit sang duha ka PC, pareho sang ZeroTier, makahatag sa ila sini.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Tuguti ini sa {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>May pamangkot sa {0} kon ipakita ang iya screen diri. Pinduta ang Tuguti didto.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Magahulat ini sing {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Ginasugdan ang laragway</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Nagahulat sa Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>Nagapakita ang {0} sang security prompt ukon sang iya lock screen, kag ginatago ini sang Windows. Magabalik ang laragway pagkatapos.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Naga-connect liwat</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Nautod ang koneksyon sa {0}.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>Padayon nga magatilaw ang PadForge sing {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Wala gintugutan</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Ang sabat sa {0} amo ang Indi pagtuguti.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>Wala ginapakita sang {0} ang iya screen sa sini nga PC. Mabag-o ini sa iya Remote Play nga pahina.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Wala sing sabat</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Wala sing nagsabat sa pamangkot sa {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Indi pa subong</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Bag-o lang wala gintugutan sang {0} ini nga PC.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Naka-pause ang Remote Play</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Magabalik ini {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Apat ka device ang nagatan-aw</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>Tubtob sa apat lang ka device ang mapakitaan sang {0} sang iya screen.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Nagapamangkot ang iban nga mga device</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Sabta anay ang mga pamangkot sa {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Gin-untat sa {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>Gintapos sang PadForge sa {0} ang laragway diri.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Nadula ang koneksyon</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>Wala nakabalik ang {0}.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Naka-off ang Remote Play</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>I-on ini sa PadForge sa {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Wala sing display</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Wala sing naka-connect nga display sa {0}.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Wala sing laragway</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Wala makahimo ang {0} sang laragway. Kon N edition sang Windows ang ara didto, i-install didto ang Media Feature Pack.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Natapos na ang laragway</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Indi ini mapakita sang sini nga PC</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Wala nagagana diri ang kaugalingon nga decoder sang Windows para sa H.264 nga video. Sa N edition sang Windows, i-install ang Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Indi ini mapakita sang sini nga PC</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Sulitsulit nga nagpalya ang graphics card diri. Makabulig ang pag-update sang iya driver.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>I-click ang laragway para magamit ang imo keyboard kag mouse sa {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Ginpabilin sang Windows ang imo keyboard kag mouse sa sini nga PC. I-click liwat ang laragway.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Pinduta ang Ctrl+Alt+Shift+Z para mabawi ang imo keyboard kag mouse halin sa {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Para magamit ang imo keyboard kag mouse diri, i-on ang Kontrola ini nga PC sa Remote Play nga pahina sang PadForge sa {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Panguna nga display</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Display {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Tunog</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Volume</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Mga setting sang laragway</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Magguwa sa bug-os nga screen</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Kalidad</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Pinakadiutay nga delay</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Balanse</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Pinakamaayo nga laragway</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Indi makalagas ini nga PC, gani ginabuhinan sang {0} ang iya ginapadala diri. Magpili sang kalidad para tilawan liwat ang bug-os nga laragway.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Display</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Laragway</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Bug-os</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Pun-a ang window</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Kadakuon sang pointer</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Tan-awa</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Ginapakita ang screen sang sina nga PC sa window diri, upod ang iya tunog.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Magtan-aw sa iban nga PC</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Tan-awa kag pamatii diri ang na-pair nga PC, kag maghampang didto gamit ang imo kaugalingon nga mga controller.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Ginalista diri ang mga na-pair nga PC nga may PadForge 7 ukon mas bag-o samtang naka-connect sila. Mag-pair sang isa sa [Remote Link] nga pahina.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>Indi matipig sang PadForge ang plugin kit.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Aktibidad {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Tingog{0}</value></data>

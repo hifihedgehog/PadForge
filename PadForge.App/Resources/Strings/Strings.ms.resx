@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Pada Skrin</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Bersama Program Lain</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Gunakan telefon atau tablet sebagai pengawal.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Mainkan permainan PC ini pada telefon, tablet atau PC lain.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Lihat sekeliling dengan penjejak kepala atau set kepala VR.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Petakan kelajuan, pedal dan gear daripada permainan pemanduan.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Benarkan penonton menekan butang dengan menaip dalam sembang.</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Benarkan pelancar, skrip dan pembantu berfungsi dengan PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Tambah peranti yang disediakan oleh program.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Port, HTTP biasa, kod akses</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Pengawal maya, bunyi, port</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Sambung Semula Automatik, port, identiti penggandingan, sambung melalui alamat</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Port, pengganti DSX.exe</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Port, Kelajuan Penuh, Format Tersuai</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Jenis Peranti</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Tempoh dan Output</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Tempoh</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Berapa lama tindihan profil, pengawal dan peranti kekal. Peranti yang terputus kekal dua kali lebih lama, dan Tetingkap Timbul Lapisan Alih kekal selama masa yang ditetapkan oleh lapisannya.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Berapa lama tindihan profil, pengawal dan peranti kekal. Peranti yang terputus, dan makluman bahawa peranti menonton PC ini, kekal dua kali lebih lama. Tetingkap Timbul Lapisan Alih kekal selama masa yang ditetapkan oleh lapisannya.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Output</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Tetingkap PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Telefon</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Tiada telefon bersambung.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Telefon yang bersambung dipaparkan di sini dan pada halaman Peranti, tempat anda menetapkannya kepada pengawal.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Main Jarak Jauh</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Lihat dan dengar PC ini pada peranti lain dan main dari situ. Tiada apa-apa untuk dipasang padanya.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Dayakan Main Jarak Jauh</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Dimatikan. Tiada peranti boleh menonton PC ini.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Enjin dihentikan. Peranti boleh menonton apabila enjin bermula.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Memulakan…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Dijeda sehingga {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Sedang menonton: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Sedia. Tiada sesiapa sedang menonton.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Program lain atau Windows memegang port {0}, jadi tiada peranti boleh membuka halaman itu. Pilih port lain di bawah Lagi.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Program lain atau Windows memegang port UDP {0}, jadi tiada gambar boleh dihantar. Pilih port lain di bawah Lagi.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Jeda</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 Jam</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 Jam</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 Hari</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Sambung</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Hentikan Semua</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Hentikan dan Sekat</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Sedang Menonton</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Sambungkan Telefon, Tablet atau PC</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Rangkaian Sama</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Letakkan peranti pada rangkaian yang sama dengan PC ini.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Masukkan peranti ke dalam rangkaian ZeroTier yang sama dengan PC ini.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Imbas kod dengan kameranya, atau buka alamat dalam pelayarnya.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Pelayar memberi amaran bahawa ia tidak mengenali sijil PadForge. Buka butiran amaran itu dan teruskan ke halaman.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Tekan Benarkan pada PC ini apabila ia bertanya.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS tidak dapat disediakan, jadi PadForge tidak dapat mengecam peranti dan bertanya tentangnya setiap kali.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Peranti</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Benarkan “{0}” menonton PC ini?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Daripada pelayar di {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Daripada {0}, PC yang digandingkan</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Ia melihat skrin PC ini, mendengar bunyinya dan bermain dengan pengawalnya sendiri.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Benarkan Ia Mengawal PC Ini Juga</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Dengan sentuhan, tetikus dan papan kekunci, ia boleh melakukan semua yang anda boleh lakukan di sini.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Ingat untuk Peranti Ini</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Dari {0} sejak {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Dari {0} sejak {1}. Sambungan terputus. Ia ada dua minit untuk kembali.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Ia boleh mengawal PC ini.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Sedang menonton.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Terakhir menonton {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Belum pernah menonton.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>PC digandingkan.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Kawal PC Ini</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Kebenaran Menonton</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Sentiasa Benarkan</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Tanya Setiap Kali</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Jangan Sekali-kali Benarkan</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Main Jarak Jauh menggunakan port pengawal web: TCP untuk halaman, UDP untuk gambar.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Pengawal Maya Automatik</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Apabila peranti yang menonton bermain dengan pad pada skrinnya atau pengawal, PadForge menambah pengawal Xbox 360 untuknya, melainkan salah satu pengawal maya anda sudah menggunakannya.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Bisukan PC Ini Semasa Penstriman</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Output lalai PC ini senyap semasa peranti menonton, dan peranti itu masih mendengar semuanya. Apabila tiada sesiapa menonton lagi, bunyi kembali seperti sedia kala. Pada Windows 10 sebelum versi 2004, HDMI dan banyak output USB terus berbunyi.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Saluran anda</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Perkataan yang Boleh Ditaip Penonton</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Penonton menaip perkataan seperti !a, dan PadForge menekan apa yang dipetakan kepada !a pada baris Sembang Twitch di halaman Peranti. Tetapkan baris itu kepada pengawal seperti mana-mana peranti.</value></data>
@@ -1318,6 +1373,7 @@ Salinan versi sebelumnya berada dalam folder ini: {1}</value></data>
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>Rakaman masalah dari {0} menunggu anda membacanya.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Semak</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Tandakan Rakaman</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Hentikan Main Jarak Jauh</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Versi Apl</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>Masa Jalan .NET</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>Versi SDL</value></data>
@@ -1729,7 +1785,7 @@ Salinan versi sebelumnya berada dalam folder ini: {1}</value></data>
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Menyembunyikan sepenuhnya peranti ini daripada aplikasi lain melalui pemacu HidHide. Apabila PadForge menyembunyikan pengawal USB yang sudah disambungkan, ia menyambungkannya semula dalam Windows, jadi apa-apa yang membukanya kehilangannya. Pengawal Bluetooth, atau yang berkongsi penerima dengan pengawal lain, kekal bersama apa-apa yang membukanya sebelum disembunyikan sehingga ia disambungkan semula.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Pasang pemacu HidHide untuk mendayakan pilihan ini</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Serap Input yang Dipetakan (Hook)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Menyekat hanya kekunci/butang tertentu yang dipetakan, dan membiarkan input yang tidak dipetakan lalu</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Hanya input yang anda petakan dihalang daripada sampai ke program lain. Semua yang lain diteruskan.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Uji Input</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Pilih peranti untuk melihat tetapannya dan menguji inputnya.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Paksi</value></data>
@@ -1758,7 +1814,7 @@ Salinan versi sebelumnya berada dalam folder ini: {1}</value></data>
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>menyekat input terpeta daripada peranti ini</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (terpakai pada semua {0} yang disambungkan)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Jika ini satu-satunya {0} anda, anda akan hilang keupayaan berinteraksi dengan sistem anda. Teruskan hanya jika anda mempunyai peranti input lain.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Jika anda memetakan input yang kritikal untuk interaksi sistem (contohnya, klik kiri/kanan, pergerakan X/Y), anda mungkin hilang keupayaan mengawal sistem anda. Teruskan hanya jika anda mempunyai peranti input lain.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Jika anda memetakan input yang kritikal untuk interaksi sistem (contohnya, klik kiri/kanan, pergerakan X/Y), anda mungkin hilang keupayaan mengawal sistem anda. Teruskan hanya jika anda mempunyai peranti input lain. Permainan yang membaca tetikus secara terus masih menerimanya. Tetikus USB boleh diambil daripada Windows dengan {0}.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Jika anda memetakan input yang kritikal untuk interaksi sistem (contohnya, kekunci biasa), anda mungkin hilang keupayaan mengawal sistem anda. Teruskan hanya jika anda mempunyai peranti input lain.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Ini akan {0}{1}.
 
@@ -5381,7 +5437,7 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Tidak dapat mencapai rakan secara terus. Cuba Sambung melalui Alamat menerusi VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Kod PC Ini</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Tukar kod dengan orang lain: tampal kod mereka ke dalam Sambung melalui Alamat, di bawah Lagi, sementara mereka menampal kod anda, kemudian kedua-duanya klik Gandingkan / Sambung. Itu membuka laluan terus merentasi internet, tanpa memerlukan VPN. Kod disegarkan semasa Pautan Jauh berjalan.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Rangkaian ini tidak dapat membuat sambungan terus (nampaknya tompok panas mudah alih atau NAT gred pembawa). Gunakan VPN seperti Tailscale, atau sambung dari jalur lebar rumah.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Rangkaian ini tidak dapat membuat sambungan terus (nampaknya tompok panas mudah alih atau NAT gred pembawa). Pautan kemudiannya melalui geganti, yang menambah kelewatan. VPN seperti ZeroTier, atau jalur lebar rumah, boleh mengelakkannya.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Tidak dapat mencari alamat awam PC ini (rangkaian mungkin menyekat trafik yang diperlukan). Sambungan terus tidak akan berfungsi di sini. Gunakan VPN, atau Sambung melalui Alamat pada rangkaian yang sama.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Bateri Pengawal Rendah</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Pengawal</value></data>
@@ -6727,6 +6783,8 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Bersambung: {0}. Klik untuk membuka Automasi.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Pada PC ini: {0}. Dari web: {1}. Klik untuk membuka Automasi.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Bersambung dari web: {0}. Klik untuk membuka Automasi.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Menonton PC ini: {0}. Klik untuk membuka Main Jarak Jauh.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Menonton PC ini: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Pemetaan SDL</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Dibaca sebagai</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Daripada</value></data>
@@ -7094,6 +7152,82 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Tersembunyi</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Alih Keluar Peranti</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} peranti akan dialih keluar daripada senarai peranti dan tetapan tersimpannya dilupakan.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Tanya Lagi</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Cuba Lagi</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Tonton Lagi</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} dalam {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Menyambung</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Belum Ada Jawapan</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} tidak menjawab. PadForge terus mencuba.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Mencari {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>PC ini tiada sambungan ke {0} sekarang. PadForge terus mencari.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} Memerlukan PadForge yang Lebih Baharu</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Versi di sana belum mempunyai Main Jarak Jauh.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Mencari sambungan terus ke {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Tiada Sambungan Terus</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Gambar memerlukan sambungan terus ke {0}, dan belum ada. PadForge terus mencari. VPN yang disertai kedua-dua PC, seperti ZeroTier, memberikan sambungan itu.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Benarkan pada {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Gesaan pada {0} bertanya sama ada hendak menunjukkan skrinnya di sini. Tekan Benarkan di sana.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Ia menunggu {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Memulakan Gambar</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Menunggu Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} memaparkan gesaan keselamatan atau skrin kuncinya, dan Windows merahsiakan kedua-duanya. Gambar akan kembali selepas itu.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Menyambung Semula</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Sambungan ke {0} terputus.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge terus mencuba selama {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Tidak Dibenarkan</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Jawapan pada {0} ialah Jangan Benarkan.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} tidak menunjukkan skrinnya kepada PC ini. Halaman Main Jarak Jauh pada PC itu boleh mengubahnya.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Tiada Jawapan</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Tiada sesiapa menjawab gesaan pada {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Belum Lagi</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} tidak membenarkan PC ini sebentar tadi.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Main Jarak Jauh Dijeda</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Ia kembali {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Empat Peranti Sedang Menonton</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} menunjukkan skrinnya kepada paling banyak empat peranti.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Peranti Lain Sedang Meminta</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Jawab gesaan pada {0} dahulu.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Dihentikan pada {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge pada {0} menamatkan gambar di sini.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Sambungan Hilang</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} tidak kembali.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Main Jarak Jauh Dimatikan</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Hidupkannya dalam PadForge pada {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Tiada Paparan</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} tiada paparan yang disambungkan.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Tiada Gambar</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} tidak dapat menghasilkan gambar. Jika ia mempunyai Windows edisi N, pasang Media Feature Pack di sana.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Gambar Telah Tamat</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC Ini Tidak Dapat Menunjukkannya</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Penyahkod Windows sendiri untuk video H.264 tidak berfungsi di sini. Pada Windows edisi N, pasang Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>PC Ini Tidak Dapat Menunjukkannya</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Kad grafik di sini gagal berulang kali. Mengemas kini pemacunya boleh membantu.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Klik gambar untuk menggunakan papan kekunci dan tetikus anda pada {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows mengekalkan papan kekunci dan tetikus anda pada PC ini. Klik gambar sekali lagi.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Tekan Ctrl+Alt+Shift+Z untuk mendapatkan semula papan kekunci dan tetikus anda daripada {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Untuk menggunakan papan kekunci dan tetikus anda di sini, hidupkan Kawal PC Ini pada halaman Main Jarak Jauh PadForge pada {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Paparan Utama</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Paparan {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Bunyi</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Kelantangan</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Tetapan Gambar</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Keluar dari Skrin Penuh</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Kualiti</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Kelewatan Paling Sedikit</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Seimbang</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Gambar Terbaik</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>PC ini tidak dapat mengikut rentak, jadi {0} mengurangkan apa yang dihantar kepadanya. Pilih kualiti untuk mencuba gambar penuh sekali lagi.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Paparan</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Gambar</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Keseluruhan</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Penuhi Tetingkap</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Saiz Penuding</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Tonton</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Menunjukkan skrin PC itu dalam tetingkap di sini, berserta bunyinya.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Tonton PC Lain</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Lihat dan dengar PC yang digandingkan di sini, dan main padanya dengan pengawal anda sendiri.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>PC digandingkan yang mempunyai PadForge 7 atau lebih baharu disenaraikan di sini semasa ia bersambung. Gandingkan satu pada halaman [Pautan Jauh].</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Permainan dalam skrin penuh eksklusif menyembunyikan “{0}” pada {1}. Jalankan permainan dalam mod bertetingkap atau tanpa sempadan.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Tiada pad dipilih. Pilih satu di bawah Pads, atau buat satu dengan Pad Baharu.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Pad yang dipilih sudah tiada. Pilih yang lain di bawah Pad.</value></data>

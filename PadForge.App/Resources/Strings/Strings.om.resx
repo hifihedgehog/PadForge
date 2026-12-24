@@ -2588,7 +2588,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Hiriyaa sana kallattiin qaqqabuun hin danda'amne. VPN irratti Teessoon walqunnamsiisi yaali.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Koodii PC kanaa</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Koodii nama isa kaan waliin wal jijjiiri: kan isaa Teessoon walqunnamsiisi keessatti, Dabalata jalatti, maxxansi, innis kan kee maxxansa, achiis lamaan keessanuu Walqabsiisi / Walqunnamsiisi cuqaasaa. Kun karaa kallattii interneetii irra ni bana, VPN hin barbaachisu. Koodiin yeroo Walqunnamtii fagoo hojjetu ni haaromfama.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Neetworkiin kun walqunnamtii kallattii uumuu hin danda'u (hotspot mobaayilaa ykn NAT dhiyeessaa tajaajilaa fakkaata). VPN akka Tailscale fayyadami, ykn interneetii manaa irraa walqunnamsiisi.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Neetworkiin kun walqunnamtii kallattii uumuu hin danda'u (hotspot mobaayilaa ykn NAT dhiyeessaa tajaajilaa fakkaata). Kanaaf walqunnamtiin sarvarii gidduu jiru keessa darba, kunis turtii dabala. VPN akka ZeroTier, ykn interneetiin manaa, kana hambisuu danda'a.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Teessoon uummataa PC kanaa hin argamne (neetworkiin traafikii barbaachisu dhorkuu danda'a). Walqunnamtiin kallattii asitti hin hojjetu. VPN fayyadami, ykn neetworkii tokko irratti Teessoon walqunnamsiisi fayyadami.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Baatiriin kontirolaa gad bu'eera</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Kontirolaa</value></data>
@@ -3146,6 +3146,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Sagantaaleen jalqabsiisan, iskiriptiiwwan fi gargaartonni PadForge wajjin akka hojjetan hayyami.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Meeshaalee sagantaaleen kennan dabali.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Poortii, HTTP salphaa, koodii seensaa</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Kontirolaa fakkeessaa, sagalee, poortii</value></data>
   <data name="Home_Offer_Format" xml:space="preserve"><value>{0} wal qunnamee jira, garuu hojii irra hin jiru.</value></data>
   <data name="Home_Offer_Use" xml:space="preserve"><value>Itti fayyadami</value></data>
   <data name="Home_FirstRun_Title" xml:space="preserve"><value>Taphoonni maal arguu qabu?</value></data>
@@ -3234,7 +3235,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Gosoota meeshaa</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Turtii fi bahaa</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Turtii</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Oovarleeyiiwwan piroofaayilii, kontirolaa fi meeshaa hammam akka turan. Kan wal qunnamtii kutuu yeroo lama dheeratee tura, Shift Layer Flyout immoo hamma sadarkaan isaa murteessu tura.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Oovarleeyiiwwan piroofaayilii, kontirolaa fi meeshaa hammam akka turan. Kan wal qunnamtii kutuu fi beeksisni meeshaan tokko PC kana daawwachaa jiraachuu ibsu yeroo dachaa lama turu. Shift Layer Flyout immoo hamma sadarkaan isaa murteessu tura.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Bahaa</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Foddaa PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -3251,6 +3252,59 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Bilbilota</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Bilbilli wal qunname hin jiru.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Bilbilli wal qunnamu as fi fuula Meeshaalee irratti mul'ata, achitti kontirolaa tokkoof ramadda.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Tapha fagoo</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>PC kana meeshaa biraa irratti argi, dhaga'i, achi irraas taphadhu. Meeshaa sana irratti wanti fe'amu hin jiru.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Tapha fagoo dandeessisi</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Cufaa dha. Meeshaan kamiyyuu PC kana daawwachuu hin danda'u.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Injiniin dhaabbateera. Yeroo inni jalqabu meeshaaleen daawwachuu danda'u.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Jalqabaa jira…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Hanga {0} ga'utti yeroof dhaabbateera.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Amma kan daawwatan: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Qophaa'eera. Namni daawwachaa jiru hin jiru.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Sagantaan biraa ykn Windows poortii {0} qabatee jira, kanaaf meeshaan kamiyyuu fuulicha banuu hin danda'u. Dabalata jalatti poortii biraa filadhu.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Sagantaan biraa ykn Windows poortii UDP {0} qabatee jira, kanaaf suuraan ergamuu hin danda'u. Dabalata jalatti poortii biraa filadhu.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Yeroof dhaabi</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>Sa'aatii 1</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>Sa'aatii 4</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>Guyyaa 1</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Itti fufi</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Hunda dhaabi</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Dhaabiitii dhowwi</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Amma kan daawwatan</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Bilbila, taabletii ykn PC walqabsiisi</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Neetworkii tokkicha</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Meeshicha neetworkii PC kun irra jiru irratti kaa'i.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Meeshicha neetworkii ZeroTier PC kun irra jirutti dabali.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Koodicha kaameraa isaatiin iskaanii godhi, ykn teessoo sana biraawzarii isaa keessatti bani.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Biraawzarichi sartifikeetii PadForge akka hin beekne akeekkachiisa. Bal'ina akeekkachiisa sanaa banitii gara fuulichaatti darbi.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Yeroo gaaffiin PC kana irratti mul'atu, Hayyami kan jedhu tuqi.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS qindeessuun hin danda'amne, kanaaf PadForge meeshaa tokko adda baasee beekuu hin danda'u, yeroo hundas waa'ee isaa gaafata.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Meeshaalee</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>“{0}” PC kana akka daawwatu hayyamtaa?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Biraawzarii {0} irra jiru irraa</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>{0} irraa, PC walqabsiifame</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Iskiriinii PC kanaa arga, sagalee isaa dhaga'a, kontirolaa mataa isaatiinis taphata.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>PC kana akka to'atus hayyami</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Tuqaa, maawusii fi kiiboordiitiin waan ati asitti gochuu dandeessu hunda gochuu danda'a.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Meeshaa kanaaf yaadadhu</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>{0} irraa, sa'aatii {1} irraa eegalee.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>{0} irraa, sa'aatii {1} irraa eegalee. Walqunnamtiin addaan citeera. Deebi'uuf daqiiqaa lama qaba.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>PC kana to'achuu danda'a.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Amma daawwachaa jira.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Yeroo dhumaaf {0} daawwate.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Hanga ammaatti hin daawwanne.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>PC walqabsiifame.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>PC kana to'adhu</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Hayyama daawwachuu</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Yeroo hunda hayyami</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Yeroo hunda gaafadhu</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Gonkumaa hin hayyamin</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Taphni fagoo poortii kontirolaa weebii fayyadama: TCP fuulichaaf, UDP suuraaf.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Kontirolaa fakkeessaa ofumaan ida'amu</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Yeroo meeshaan daawwachaa jiru paadii iskiriinii isaatiin ykn kontirolaadhaan taphatu, PadForge kontirolaa Xbox 360 isaaf ida'a, yoo kontirolaawwan fakkeessaa kee keessaa tokko duraanuu isa fayyadame malee.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Yeroo suuraan ergamu PC kana callisi</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Yeroo meeshaan tokko daawwatu bahaan sagalee durtii PC kanaa ni callisa, meeshichi garuu ammas hunda dhaga'a. Yeroo namni daawwatu hin jirretti, sagaleen akka duraan turetti deebi'a. Windows 10 veershinii 2004 dura ture irratti, HDMI fi bahaawwan USB baay'een sagalee dhageessisuu itti fufu.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Chaanaalii kee</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Jechoota daawwattoonni barreessuu danda'an</value></data>
   <data name="Extras_RemoteLink_NoPaired" xml:space="preserve"><value>PC walqabsiifame hin jiru.</value></data>
@@ -3555,6 +3609,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Main_DevicesAreBack_Format" xml:space="preserve"><value>Meeshaaleen {0} deebi'aniiru: {1}</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Sagantaalee biroo wajjin</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Bilbila ykn taabletii akka kontirolaatti fayyadami.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Taphoota PC kanaa bilbila, taabletii ykn PC biraa irratti taphadhu.</value></data>
   <data name="Extras_Automation_Card_Assistants" xml:space="preserve"><value>Gargaartota</value></data>
   <data name="Extras_Automation_AssistantsHint" xml:space="preserve"><value>Ida'i PadForge, ogummaa isaa wajjin, gargaaraa sana keessa kaa'a. Sana booda sadarkaa olii irratti hojjeta, jechoonni isaas waan inni akeeku cinaatti, maqaa isaa jalatti mul'atu.</value></data>
   <data name="Extras_Automation_Card_Scripts" xml:space="preserve"><value>Iskiriptoota</value></data>
@@ -3933,6 +3988,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Automation_Pointer_Pick_Format" xml:space="preserve"><value>{0} filadhu.</value></data>
   <data name="Automation_Pointer_ClearSearch" xml:space="preserve"><value>Saanduqa barbaachaa qulqulleessi.</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Waraabbii mallatteessi</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Tapha fagoo dhaabi</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Veershinii appii</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>Runtime .NET</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>Veershinii SDL</value></data>
@@ -3995,6 +4051,8 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Wal qunnamaa: {0}. Automation banuuf cuqaasi.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>PC kana irraa: {0}. Weebii irraa: {1}. Automation banuuf cuqaasi.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Weebii irraa wal qunnamaa: {0}. Automation banuuf cuqaasi.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>PC kana kan daawwatan: {0}. Tapha fagoo banuuf cuqaasi.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>PC kana kan daawwatan: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Walqabsiisa SDL</value></data>
   <data name="SdlMapping_Gamepad_Format" xml:space="preserve"><value>Gamepad, “{0}”</value></data>
   <data name="SdlMapping_Joystick" xml:space="preserve"><value>Joystick. SDL walqabsiisa isaaf hin qabu.</value></data>
@@ -4520,6 +4578,82 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Dhokataa</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Meeshaalee haqi</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Meeshaaleen {0} tarree meeshaalee irraa ni haqamu, qindaa'inni isaanii olkaa'ames ni dagatama.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Irra deebi'ii gaafadhu</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Irra deebi'ii yaali</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Irra deebi'ii daawwadhu</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} {1} booda</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Walqunnamaa jira</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Hanga ammaatti deebiin hin jiru</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} deebii hin kennu. PadForge yaaluu itti fufa.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>{0} barbaadamaa jira</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>PC kun yeroo ammaa {0} waliin walqunnamtii hin qabu. PadForge barbaaduu itti fufa.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} veershinii PadForge haaraa barbaada</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Veershiniin achi jiru hanga ammaatti Tapha fagoo hin qabu.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Walqunnamtiin kallattii {0} waliin barbaadamaa jira.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Walqunnamtiin kallattii hin jiru</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Suuraan {0} waliin walqunnamtii kallattii barbaada, hanga ammaatti garuu hin jiru. PadForge barbaaduu itti fufa. VPN PC lamaanuu irra jiran, kan akka ZeroTier, walqunnamtii kana isaaniif kenna.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>{0} irratti hayyami</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Gaaffiin {0} irra jiru iskiriiniin isaa asitti haa mul'atu moo hin mul'atin jedhee gaafata. Achitti Hayyami tuqi.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Yeroo hafe {0} keessatti deebii eega.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Suuraa jalqabsiisaa jira</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Hanga Windows xumurutti eegaa jira</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} gaaffii nageenyaa ykn iskiriinii qulfii isaa agarsiisaa jira, Windows immoo isaan kana dhuunfaa godhee eega. Suuraan sana booda ni deebi'a.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Irra deebi'ee walqunnamaa jira</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Walqunnamtiin {0} waliin ture addaan citeera.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge yeroo hafe {0} keessatti yaaluu itti fufa.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Hin hayyamamne</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Deebiin {0} irratti kenname Hin hayyamin ture.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} iskiriinii isaa PC kanatti hin agarsiisu. Fuula Tapha fagoo isaa irratti kana jijjiiruun ni danda'ama.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Deebiin hin jiru</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Gaaffii {0} irra jiruuf namni deebii kenne hin jiru.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Ammaaf miti</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} yeroo muraasa dura PC kanaaf hin hayyamne.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Taphni fagoo yeroof dhaabbateera</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Inni {0} ni deebi'a.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Meeshaaleen afur daawwachaa jiru</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} iskiriinii isaa yoo baay'ate meeshaalee afuritti agarsiisa.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Meeshaaleen biroo gaafachaa jiru</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Dura gaaffiiwwan {0} irra jiraniif deebii kenni.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>{0} irratti dhaabbateera</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge {0} irra jiru suuraa asitti mul'atu dhaabeera.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Walqunnamtiin badeera</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} hin deebine.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Taphni fagoo cufaa dha</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>PadForge {0} irra jiru keessatti isa bani.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Iskiriiniin hin jiru</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} iskiriinii itti walqabate hin qabu.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Suuraan hin jiru</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} suuraa uumuu hin dandeenye. Yoo inni maxxansa N kan Windows qabaate, achitti Media Feature Pack fe'i.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Suuraan xumurameera</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC kun agarsiisuu hin danda'u</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Dikoodariin Windows ofii isaa kan viidiyoo H.264 asitti hin hojjetu. Maxxansa N kan Windows irratti, Media Feature Pack fe'i.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>PC kun agarsiisuu hin danda'u</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Kaardiin giraafiksii PC kanaa irra deddeebi'ee hojjechuu dadhabeera. Draayivarii isaa haaromsuun gargaaruu danda'a.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Kiiboordii fi maawusii kee {0} irratti fayyadamuuf suuraa cuqaasi.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows kiiboordii fi maawusii kee PC kana irratti hambiseera. Suuraa irra deebi'ii cuqaasi.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Kiiboordii fi maawusii kee {0} irraa deebifachuuf Ctrl+Alt+Shift+Z tuqi.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Kiiboordii fi maawusii kee asitti fayyadamuuf, fuula Tapha fagoo kan PadForge {0} irra jiruu irratti PC kana to'adhu kan jedhu bani.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Iskiriinii ijoo</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Iskiriinii {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Sagalee</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Hamma sagalee</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Qindaa'ina suuraa</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Iskiriinii guutuu keessaa ba'i</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Qulqullina</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Turtii xiqqaa</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Madaalawaa</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Suuraa hunda caalu</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>PC kun saffisa sana qaqqabuu hin dandeenye, kanaaf {0} xiqqeessee ergaaf. Suuraa guutuu irra deebi'ii yaaluuf qulqullina tokko filadhu.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Iskiriinii</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Suuraa</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Guutuu</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Foddaa guuti</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Guddina akeekaa</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Daawwadhu</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Iskiriinii PC sanaa foddaa as jiru keessatti, sagalee isaa wajjin agarsiisa.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>PC biraa daawwadhu</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>PC walqabsiifame asitti argi, dhaga'i, kontirolaawwan keetiinis isa irratti taphadhu.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>PC walqabsiifaman kan PadForge 7 ykn isa booda qaban yeroo walqunnaman asitti tarreeffamu. Fuula [Walqunnamtii fagoo] irratti tokko walqabsiisi.</value></data>
   <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haaptiksii cuqaasuu</value></data>
   <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Cuqaasuu tokko yeroo paadiin gadi bu'uu fi ol deebi'u</value></data>
   <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Yeroo taachpaadiin kun cuqaafamu fi yeroo gadhiifamu, akkuma qabduu tokkoo, haaptiksii kontirolaa irratti cuqaasuu taphachiisa. Paadiin Steam Deck fi Steam Controller 2026 yeroo PadForge isaan dubbisu cuqaasuu mataa isaanii hin qaban, kanaaf kun cuqaasuun miira isaa akka deebi'u godha.</value></data>
@@ -4537,4 +4671,6 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
   <data name="About_CPythonDesc" xml:space="preserve"><value>Akkaataa plugin ykn script Python tokko itti jalqabamu yeroo faayiliin isaa sagantaa tokkollee hin moggaasne, py launcher fayyadamuun. Sanada qofa ta’ee dubbifame, koodiin tokkollee hin ergamu.</value></data>
   <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Wabiilee Flydigi Vader</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Galteewwan ati walqabsiifte qofa sagantaalee biroo irraa dhowwa. Wanti biraa hundi ni darba.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Yoo galteewwan sirna to'achuuf murteessoo ta'an (fakkeenyaaf, cuqaasa bitaa/mirgaa, sochii X/Y) walqabsiifte, dandeettii sirna kee to'achuu dhabuu dandeessa. Yoo meeshaa galtee biraa qabaatte qofa itti fufi. Taphni maawusii kallattiin dubbisu ammas galtee isaa argata. Maawusiin USB {0} fayyadamuun Windows irraa fudhatamuu danda'a.</value></data>
 </root>

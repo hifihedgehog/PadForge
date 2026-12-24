@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Στην οθόνη</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Με άλλα προγράμματα</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Χρησιμοποιήστε ένα τηλέφωνο ή tablet ως χειριστήριο.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Παίξτε τα παιχνίδια αυτού του υπολογιστή σε τηλέφωνο, tablet ή άλλον υπολογιστή.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Κοιτάξτε γύρω σας με συσκευή παρακολούθησης κεφαλιού ή headset VR.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Αντιστοιχίστε ταχύτητα, πεντάλ και σχέσεις ταχυτήτων από παιχνίδια οδήγησης.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Αφήστε τους θεατές να πατούν κουμπιά πληκτρολογώντας στη συνομιλία.</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Αφήστε εκκινητές, σενάρια και βοηθούς να συνεργάζονται με το PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Προσθέστε συσκευές που παρέχουν προγράμματα.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Θύρα, απλό HTTP, κωδικός πρόσβασης</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Εικονικό χειριστήριο, ήχος, θύρα</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Αυτόματη επανάληψη σύνδεσης, θύρα, ταυτότητα σύζευξης, σύνδεση μέσω διεύθυνσης</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Θύρα, υποκατάστατο DSX.exe</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Θύρες, Πλήρης ταχύτητα, Προσαρμοσμένες μορφές</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Είδη συσκευών</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Διάρκεια και έξοδος</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Διάρκεια</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Πόσο μένουν οι επικαλύψεις προφίλ, χειριστηρίων και συσκευών. Η αποσύνδεση μένει διπλάσιο χρόνο και το Αναδυόμενο πλαίσιο επιπέδου shift μένει για τον χρόνο που ορίζει το επίπεδό του.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Πόσο μένουν οι επικαλύψεις προφίλ, χειριστηρίων και συσκευών. Η αποσύνδεση και η ειδοποίηση ότι μια συσκευή παρακολουθεί αυτόν τον υπολογιστή μένουν διπλάσιο χρόνο. Το Αναδυόμενο πλαίσιο επιπέδου shift μένει για τον χρόνο που ορίζει το επίπεδό του.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Έξοδος</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Παράθυρο του PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Τηλέφωνα</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Δεν υπάρχουν συνδεδεμένα τηλέφωνα.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Ένα τηλέφωνο που συνδέεται εμφανίζεται εδώ και στη σελίδα Συσκευές, όπου το αναθέτετε σε ένα χειριστήριο.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Απομακρυσμένο παιχνίδι</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Δείτε και ακούστε αυτόν τον υπολογιστή σε άλλη συσκευή και παίξτε από εκεί. Δεν χρειάζεται εγκατάσταση σε αυτήν.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Ενεργοποίηση Απομακρυσμένου παιχνιδιού</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Ανενεργό. Καμία συσκευή δεν μπορεί να παρακολουθεί αυτόν τον υπολογιστή.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Η μηχανή είναι σταματημένη. Οι συσκευές μπορούν να παρακολουθούν όταν ξεκινήσει.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Εκκίνηση…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Σε παύση έως τις {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Παρακολούθηση τώρα: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Έτοιμο. Δεν παρακολουθεί κανείς.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Άλλο πρόγραμμα ή τα Windows κρατούν τη θύρα {0}, επομένως καμία συσκευή δεν μπορεί να ανοίξει τη σελίδα. Επιλέξτε άλλη θύρα στα Περισσότερα.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Άλλο πρόγραμμα ή τα Windows κρατούν τη θύρα UDP {0}, επομένως δεν μπορεί να σταλεί εικόνα. Επιλέξτε άλλη θύρα στα Περισσότερα.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Παύση</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 ώρα</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 ώρες</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 ημέρα</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Συνέχιση</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Διακοπή όλων</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Διακοπή και αποκλεισμός</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Παρακολουθούν τώρα</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Σύνδεση τηλεφώνου, tablet ή υπολογιστή</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Ίδιο δίκτυο</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Συνδέστε τη συσκευή στο ίδιο δίκτυο με αυτόν τον υπολογιστή.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Συνδέστε τη συσκευή στο ίδιο δίκτυο ZeroTier με αυτόν τον υπολογιστή.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Σαρώστε τον κωδικό με την κάμερά της ή ανοίξτε τη διεύθυνση στο πρόγραμμα περιήγησής της.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Το πρόγραμμα περιήγησης προειδοποιεί ότι δεν γνωρίζει το πιστοποιητικό του PadForge. Ανοίξτε τις λεπτομέρειες της προειδοποίησης και συνεχίστε στη σελίδα.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Πατήστε «Να επιτραπεί» σε αυτόν τον υπολογιστή όταν ρωτήσει.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>Δεν ήταν δυνατή η ρύθμιση του HTTPS, επομένως το PadForge δεν μπορεί να αναγνωρίσει μια συσκευή και ρωτά για αυτήν κάθε φορά.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Συσκευές</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Να επιτραπεί στη συσκευή «{0}» να παρακολουθεί αυτόν τον υπολογιστή;</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Από πρόγραμμα περιήγησης στη διεύθυνση {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Από τον συζευγμένο υπολογιστή {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Βλέπει την οθόνη αυτού του υπολογιστή, ακούει τον ήχο του και παίζει με το δικό της χειριστήριο.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Να ελέγχει και αυτόν τον υπολογιστή</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Με την αφή, το ποντίκι και το πληκτρολόγιο μπορεί να κάνει ό,τι μπορείτε να κάνετε εδώ.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Απομνημόνευση για αυτήν τη συσκευή</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Από {0} από τις {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Από {0} από τις {1}. Η σύνδεση διακόπηκε. Έχει δύο λεπτά για να επανέλθει.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Μπορεί να ελέγχει αυτόν τον υπολογιστή.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Παρακολουθεί τώρα.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Τελευταία παρακολούθηση {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Δεν έχει παρακολουθήσει ακόμη.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>Συζευγμένος υπολογιστής.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Έλεγχος αυτού του υπολογιστή</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Άδεια παρακολούθησης</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Να επιτρέπεται πάντα</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Ερώτηση κάθε φορά</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Να μην επιτρέπεται ποτέ</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Το Απομακρυσμένο παιχνίδι χρησιμοποιεί τη θύρα του χειριστηρίου web: TCP για τη σελίδα, UDP για την εικόνα.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Αυτόματο εικονικό χειριστήριο</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Όταν μια συσκευή που παρακολουθεί παίζει με τη διάταξη στην οθόνη της ή με χειριστήριο, το PadForge προσθέτει για αυτήν ένα χειριστήριο Xbox 360, εκτός αν τη χρησιμοποιεί ήδη ένα από τα εικονικά χειριστήριά σας.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Σίγαση αυτού του υπολογιστή κατά τη ροή</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Η προεπιλεγμένη έξοδος αυτού του υπολογιστή δεν ακούγεται όσο παρακολουθεί μια συσκευή, ενώ η συσκευή εξακολουθεί να ακούει τα πάντα. Όταν δεν παρακολουθεί πια κανείς, ο ήχος επανέρχεται όπως ήταν. Στα Windows 10 πριν από την έκδοση 2004, το HDMI και πολλές έξοδοι USB συνεχίζουν να παίζουν.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Το κανάλι σας</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Λέξεις που μπορούν να πληκτρολογήσουν οι θεατές</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Ένας θεατής πληκτρολογεί μια λέξη όπως !a και το PadForge πατά ό,τι αντιστοιχεί στο !a στη γραμμή Συνομιλία Twitch της σελίδας Συσκευές. Αναθέστε αυτή τη γραμμή σε ένα χειριστήριο όπως κάθε συσκευή.</value></data>
@@ -1419,6 +1474,7 @@
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>Μια εγγραφή προβλήματος από {0} περιμένει να τη διαβάσετε.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Ανασκόπηση</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Σήμανση της εγγραφής</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Διακοπή Απομακρυσμένου παιχνιδιού</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Έκδοση εφαρμογής</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>Περιβάλλον εκτέλεσης .NET</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>Έκδοση SDL</value></data>
@@ -1858,7 +1914,7 @@
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Αποκρύπτει πλήρως αυτή τη συσκευή από τις άλλες εφαρμογές μέσω του προγράμματος οδήγησης HidHide. Όταν το PadForge αποκρύπτει ένα χειριστήριο USB που ήταν ήδη συνδεδεμένο, το επανασυνδέει στα Windows, οπότε ό,τι το είχε ανοιχτό το χάνει. Ένα χειριστήριο Bluetooth, ή ένα που μοιράζεται δέκτη με άλλο χειριστήριο, παραμένει διαθέσιμο σε ό,τι το άνοιξε πριν από την απόκρυψη, μέχρι την επόμενη σύνδεσή του.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Εγκαταστήστε το πρόγραμμα οδήγησης HidHide για να ενεργοποιηθεί αυτή η επιλογή</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Κατακράτηση αντιστοιχισμένων εισόδων (hooks)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Καταστέλλει μόνο τα συγκεκριμένα πλήκτρα/κουμπιά που έχουν αντιστοιχιστεί και αφήνει τις μη αντιστοιχισμένες εισόδους να περνούν</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Κρατά μακριά από τα άλλα προγράμματα μόνο τις εισόδους που έχετε αντιστοιχίσει. Όλες οι υπόλοιπες περνούν κανονικά.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Δοκιμή εισόδων</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Επιλέξτε μια συσκευή για να δείτε τις ρυθμίσεις της και να δοκιμάσετε τις εισόδους της.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Άξονες</value></data>
@@ -1887,7 +1943,7 @@
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>αποκλείσει τις αντιστοιχισμένες εισόδους αυτής της συσκευής</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (ισχύει για κάθε συνδεδεμένη συσκευή τύπου «{0}»)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Αν αυτό είναι το μοναδικό σας {0}, δεν θα μπορείτε πλέον να αλληλεπιδράτε με το σύστημά σας. Συνεχίστε μόνο αν έχετε διαθέσιμη άλλη συσκευή εισόδου.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Αν αντιστοιχίσετε εισόδους που είναι κρίσιμες για την αλληλεπίδραση με το σύστημα (π.χ. αριστερό/δεξί κλικ, κίνηση X/Y), ίσως χάσετε τη δυνατότητα ελέγχου του συστήματός σας. Συνεχίστε μόνο αν έχετε διαθέσιμη άλλη συσκευή εισόδου.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Αν αντιστοιχίσετε εισόδους που είναι κρίσιμες για την αλληλεπίδραση με το σύστημα (π.χ. αριστερό/δεξί κλικ, κίνηση X/Y), ίσως χάσετε τη δυνατότητα ελέγχου του συστήματός σας. Συνεχίστε μόνο αν έχετε διαθέσιμη άλλη συσκευή εισόδου. Ένα παιχνίδι που διαβάζει απευθείας το ποντίκι εξακολουθεί να το λαμβάνει. Ένα ποντίκι USB μπορεί να αφαιρεθεί από τα Windows με την επιλογή «{0}».</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Αν αντιστοιχίσετε εισόδους που είναι κρίσιμες για την αλληλεπίδραση με το σύστημα (π.χ. συνηθισμένα πλήκτρα), ίσως χάσετε τη δυνατότητα ελέγχου του συστήματός σας. Συνεχίστε μόνο αν έχετε διαθέσιμη άλλη συσκευή εισόδου.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Αυτή η ενέργεια θα {0}{1}.
 
@@ -5495,7 +5551,7 @@
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Δεν ήταν δυνατή η απευθείας επικοινωνία με τον άλλον υπολογιστή. Δοκιμάστε τη «Σύνδεση μέσω διεύθυνσης» μέσω VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Κωδικός αυτού του υπολογιστή</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Ανταλλάξτε κωδικούς με τον άλλον χρήστη: επικολλήστε τον δικό του στο «Σύνδεση μέσω διεύθυνσης», στα Περισσότερα, ενώ εκείνος επικολλά τον δικό σας, και έπειτα κάντε και οι δύο κλικ στη «Σύζευξη / Σύνδεση». Έτσι ανοίγει μια απευθείας διαδρομή μέσω του διαδικτύου, χωρίς να χρειάζεται VPN. Ο κωδικός ανανεώνεται όσο εκτελείται η Απομακρυσμένη σύνδεση.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Αυτό το δίκτυο δεν μπορεί να κάνει απευθείας συνδέσεις (μοιάζει με σημείο πρόσβασης κινητού ή NAT επιπέδου παρόχου). Χρησιμοποιήστε ένα VPN όπως το Tailscale ή συνδεθείτε από οικιακή ευρυζωνική σύνδεση.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Αυτό το δίκτυο δεν μπορεί να κάνει απευθείας συνδέσεις (μοιάζει με σημείο πρόσβασης κινητού ή NAT επιπέδου παρόχου). Η σύνδεση τότε περνά από διακομιστή αναμετάδοσης, κάτι που προσθέτει καθυστέρηση. Ένα VPN όπως το ZeroTier, ή μια οικιακή ευρυζωνική σύνδεση, μπορεί να το αποφύγει αυτό.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Δεν βρέθηκε η δημόσια διεύθυνση αυτού του υπολογιστή (το δίκτυο ίσως αποκλείει την απαραίτητη κίνηση). Οι απευθείας συνδέσεις δεν θα λειτουργούν εδώ. Χρησιμοποιήστε ένα VPN ή τη «Σύνδεση μέσω διεύθυνσης» στο ίδιο δίκτυο.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Χαμηλή μπαταρία χειριστηρίου</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Χειριστήριο</value></data>
@@ -6837,6 +6893,8 @@
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Συνδεδεμένα: {0}. Κάντε κλικ για να ανοίξετε τη σελίδα «Αυτοματισμός».</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Σε αυτόν τον υπολογιστή: {0}. Από τον ιστό: {1}. Κάντε κλικ για να ανοίξετε τη σελίδα «Αυτοματισμός».</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Συνδεδεμένα από τον ιστό: {0}. Κάντε κλικ για να ανοίξετε τη σελίδα «Αυτοματισμός».</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Παρακολούθηση αυτού του υπολογιστή: {0}. Κάντε κλικ για να ανοίξετε το Απομακρυσμένο παιχνίδι.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Παρακολούθηση αυτού του υπολογιστή: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Αντιστοίχιση SDL</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Διαβάζεται ως</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Από</value></data>
@@ -7198,6 +7256,82 @@
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Κρυφές</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Αφαίρεση συσκευών</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Οι συσκευές ({0}) θα αφαιρεθούν από τη λίστα συσκευών και οι αποθηκευμένες ρυθμίσεις τους θα διαγραφούν.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Νέα ερώτηση</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Νέα προσπάθεια</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Νέα παρακολούθηση</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} σε {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Σύνδεση</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Καμία απάντηση ακόμη</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>Ο υπολογιστής {0} δεν απαντά. Το PadForge συνεχίζει να προσπαθεί.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Αναζήτηση του υπολογιστή {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Αυτός ο υπολογιστής δεν έχει τώρα σύνδεση με τον υπολογιστή {0}. Το PadForge συνεχίζει την αναζήτηση.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>Ο υπολογιστής {0} χρειάζεται νεότερο PadForge</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Η έκδοση εκεί δεν διαθέτει ακόμη το Απομακρυσμένο παιχνίδι.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Αναζήτηση απευθείας σύνδεσης με τον υπολογιστή {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Καμία απευθείας σύνδεση</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Η εικόνα χρειάζεται απευθείας σύνδεση με τον υπολογιστή {0} και δεν υπάρχει ακόμη. Το PadForge συνεχίζει την αναζήτηση. Ένα VPN στο οποίο βρίσκονται και οι δύο υπολογιστές, όπως το ZeroTier, τους δίνει μια τέτοια σύνδεση.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Επιτρέψτε το στον υπολογιστή {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Μια ερώτηση στον υπολογιστή {0} ζητά να μάθει αν θα εμφανιστεί εδώ η οθόνη του. Πατήστε εκεί «Να επιτραπεί».</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Περιμένει {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Εκκίνηση της εικόνας</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Αναμονή για τα Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>Ο υπολογιστής {0} εμφανίζει μια προτροπή ασφαλείας ή την οθόνη κλειδώματος και τα Windows τις κρατούν ιδιωτικές. Η εικόνα θα επιστρέψει μετά.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Επανασύνδεση</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Η σύνδεση με τον υπολογιστή {0} διακόπηκε.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>Το PadForge συνεχίζει να προσπαθεί για {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Δεν επιτράπηκε</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Η απάντηση στον υπολογιστή {0} ήταν «Να μην επιτραπεί».</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>Ο υπολογιστής {0} δεν δείχνει την οθόνη του σε αυτόν τον υπολογιστή. Αυτό μπορεί να αλλάξει από τη σελίδα Απομακρυσμένο παιχνίδι εκείνου του υπολογιστή.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Καμία απάντηση</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Κανείς δεν απάντησε στην ερώτηση στον υπολογιστή {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Όχι ακόμη</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Ο υπολογιστής {0} μόλις πριν από λίγο δεν έδωσε άδεια σε αυτόν τον υπολογιστή.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Το Απομακρυσμένο παιχνίδι είναι σε παύση</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Θα είναι ξανά διαθέσιμο {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Παρακολουθούν τέσσερις συσκευές</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>Ο υπολογιστής {0} δείχνει την οθόνη του το πολύ σε τέσσερις συσκευές.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Ρωτούν άλλες συσκευές</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Απαντήστε πρώτα στις ερωτήσεις στον υπολογιστή {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Διακόπηκε στον υπολογιστή {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>Το PadForge στον υπολογιστή {0} τερμάτισε την εικόνα εδώ.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Η σύνδεση χάθηκε</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>Ο υπολογιστής {0} δεν επανήλθε.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Το Απομακρυσμένο παιχνίδι είναι ανενεργό</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Ενεργοποιήστε το στο PadForge του υπολογιστή {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Καμία οθόνη</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Ο υπολογιστής {0} δεν έχει συνδεδεμένη οθόνη.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Καμία εικόνα</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Ο υπολογιστής {0} δεν μπόρεσε να δημιουργήσει την εικόνα. Αν έχει έκδοση N των Windows, εγκαταστήστε εκεί το Media Feature Pack.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Η εικόνα τερματίστηκε</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Αυτός ο υπολογιστής δεν μπορεί να την εμφανίσει</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Ο αποκωδικοποιητής των ίδιων των Windows για βίντεο H.264 δεν λειτουργεί εδώ. Σε έκδοση N των Windows, εγκαταστήστε το Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Αυτός ο υπολογιστής δεν μπορεί να την εμφανίσει</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Η κάρτα γραφικών εδώ απέτυχε ξανά και ξανά. Η ενημέρωση του προγράμματος οδήγησής της μπορεί να βοηθήσει.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Κάντε κλικ στην εικόνα για να χρησιμοποιήσετε το πληκτρολόγιο και το ποντίκι σας στον υπολογιστή {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Τα Windows κράτησαν το πληκτρολόγιο και το ποντίκι σας σε αυτόν τον υπολογιστή. Κάντε ξανά κλικ στην εικόνα.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Πατήστε Ctrl+Alt+Shift+Z για να πάρετε πίσω το πληκτρολόγιο και το ποντίκι σας από τον υπολογιστή {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Για να χρησιμοποιήσετε εδώ το πληκτρολόγιο και το ποντίκι σας, ενεργοποιήστε τον διακόπτη «Έλεγχος αυτού του υπολογιστή» στη σελίδα Απομακρυσμένο παιχνίδι του PadForge στον υπολογιστή {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Κύρια οθόνη</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Οθόνη {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Ήχος</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Ένταση</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Ρυθμίσεις εικόνας</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Έξοδος από πλήρη οθόνη</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Ποιότητα</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Ελάχιστη καθυστέρηση</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Ισορροπημένη</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Καλύτερη εικόνα</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Αυτός ο υπολογιστής δεν προλάβαινε, γι’ αυτό ο υπολογιστής {0} του στέλνει λιγότερα. Επιλέξτε μια ποιότητα για να δοκιμάσετε ξανά την πλήρη εικόνα.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Οθόνη</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Εικόνα</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Ολόκληρη</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Γέμισμα παραθύρου</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Μέγεθος δείκτη</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Παρακολούθηση</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Εμφανίζει εδώ την οθόνη εκείνου του υπολογιστή σε ένα παράθυρο, με τον ήχο του.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Παρακολούθηση άλλου υπολογιστή</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Δείτε και ακούστε εδώ έναν συζευγμένο υπολογιστή και παίξτε σε αυτόν με τα δικά σας χειριστήρια.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Οι συζευγμένοι υπολογιστές με PadForge 7 ή νεότερο εμφανίζονται εδώ όσο είναι συνδεδεμένοι. Κάντε σύζευξη με έναν στη σελίδα [Απομακρυσμένη σύνδεση].</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Τα χρώματα στέλνονται απευθείας στη συσκευή {0}. Τα χρώματα που αλλάζουν, όπως η κυκλική εναλλαγή χρωμάτων ή τα χρώματα που ακολουθούν τον ήχο, δεν φτάνουν σε αυτήν. Ένα χρώμα που μένει σταθερό φτάνει.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Όλα τα αρχεία (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Προφίλ PadForge (*{0})|*{0}</value></data>

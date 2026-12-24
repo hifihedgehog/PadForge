@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>በማያ ገጽ ላይ</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>ከሌሎች ፕሮግራሞች ጋር</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>ስልክን ወይም ታብሌትን እንደ መቆጣጠሪያ ይጠቀሙ።</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>የዚህን ፒሲ ጨዋታዎች በስልክ፣ በታብሌት ወይም በሌላ ፒሲ ላይ ይጫወቱ።</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>በራስ መከታተያ ወይም በVR መነጽር ዙሪያውን ይመልከቱ።</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>ከመንዳት ጨዋታዎች ፍጥነትን፣ ፔዳሎችን እና ማርሾችን ያዛምዱ።</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>ተመልካቾች በቻት ውስጥ በመጻፍ ቁልፎችን እንዲጫኑ ይፍቀዱ።</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>ማስጀመሪያዎች፣ ስክሪፕቶች እና ረዳቶች ከPadForge ጋር እንዲሠሩ ይፍቀዱ።</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>ፕሮግራሞች የሚያቀርቧቸውን መሣሪያዎች ያክሉ።</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>ወደብ፣ ተራ HTTP፣ የመዳረሻ ኮድ</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>ምናባዊ መቆጣጠሪያ፣ ድምጽ፣ ወደብ</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>ራስ-ሰር ዳግም ግንኙነት፣ ወደብ፣ የማጣመሪያ ማንነት፣ በአድራሻ አገናኝ</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>ወደብ፣ የDSX.exe ተተኪ</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>ወደቦች፣ «ሙሉ ፍጥነት»፣ «ብጁ ቅርጸቶች»</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>የመሣሪያ ዓይነቶች</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>ቆይታ እና ውፅዓት</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>ቆይታ</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>የመገለጫ፣ የመቆጣጠሪያ እና የመሣሪያ ተደራቢዎች የሚቆዩበት ጊዜ። የግንኙነት መቋረጥ ተደራቢ በእጥፍ ይቆያል፣ የሺፍት ንብርብር ብቅ-ባይ ደግሞ ንብርብሩ የወሰነውን ያህል ይቆያል።</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>የመገለጫ፣ የመቆጣጠሪያ እና የመሣሪያ ተደራቢዎች የሚቆዩበት ጊዜ። የግንኙነት መቋረጥ ተደራቢ፣ እንዲሁም አንድ መሣሪያ ይህን ፒሲ እየተመለከተ መሆኑን የሚገልጸው ማስታወሻ፣ በእጥፍ ይቆያሉ። የሺፍት ንብርብር ብቅ-ባይ ንብርብሩ የወሰነውን ያህል ይቆያል።</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>ውፅዓት</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>የPadForge መስኮት</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>ስልኮች</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>ምንም ስልክ አልተገናኘም።</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>የሚገናኝ ስልክ እዚህ እና በመሣሪያዎች ገጽ ላይ ይታያል፣ እዚያም ለመቆጣጠሪያ ይመድቡታል።</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>የርቀት ጨዋታ</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>ይህን ፒሲ በሌላ መሣሪያ ላይ ይመልከቱ እና ያዳምጡ፣ ከዚያም ሆነው ይጫወቱ። በመሣሪያው ላይ ምንም መጫን አያስፈልግም።</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>የርቀት ጨዋታን አንቃ</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>ጠፍቷል። ምንም መሣሪያ ይህን ፒሲ መመልከት አይችልም።</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>ሞተሩ ቆሟል። ሲጀምር መሣሪያዎች መመልከት ይችላሉ።</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>በመጀመር ላይ…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>እስከ {0} ድረስ ባለበት ቆሟል።</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>አሁን እየተመለከቱ ያሉ፦ {0}።</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>ዝግጁ ነው። ማንም እየተመለከተ አይደለም።</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>ሌላ ፕሮግራም ወይም Windows ወደብ {0} ይዟል፣ ስለዚህ ምንም መሣሪያ ገጹን መክፈት አይችልም። በ«ተጨማሪ» ሥር ሌላ ወደብ ይምረጡ።</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>ሌላ ፕሮግራም ወይም Windows የUDP ወደብ {0} ይዟል፣ ስለዚህ ምንም ምስል መላክ አይቻልም። በ«ተጨማሪ» ሥር ሌላ ወደብ ይምረጡ።</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>ለአፍታ አቁም</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>ለ1 ሰዓት</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>ለ4 ሰዓታት</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>ለ1 ቀን</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>ቀጥል</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>ሁሉንም አቁም</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>አቁም እና አግድ</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>አሁን እየተመለከቱ ያሉ</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>ስልክ፣ ታብሌት ወይም ፒሲ አገናኝ</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>ተመሳሳይ አውታረ መረብ</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>መሣሪያውን ከዚህ ፒሲ ጋር በአንድ አውታረ መረብ ላይ ያድርጉት።</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>መሣሪያውን ይህ ፒሲ ወዳለበት የZeroTier አውታረ መረብ ያስገቡት።</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>ኮዱን በመሣሪያው ካሜራ ይቃኙ፣ ወይም አድራሻውን በመሣሪያው አሳሽ ውስጥ ይክፈቱ።</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>አሳሹ የPadForgeን ሰርቲፊኬት እንደማያውቀው ያስጠነቅቃል። የማስጠንቀቂያውን ዝርዝሮች ይክፈቱ እና ወደ ገጹ ይቀጥሉ።</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>ይህ ፒሲ ሲጠይቅ «ፍቀድ» የሚለውን ይጫኑ።</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPSን ማዋቀር አልተቻለም፣ ስለዚህ PadForge መሣሪያን ለይቶ ማወቅ አይችልም፣ በእያንዳንዱ ጊዜም ስለ መሣሪያው ይጠይቃል።</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>መሣሪያዎች</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>«{0}» ይህን ፒሲ እንዲመለከት ይፈቀድ?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>በ{0} ላይ ካለ አሳሽ</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>ከተጣመረ ፒሲ፣ {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>መሣሪያው የዚህን ፒሲ ማያ ገጽ ያያል፣ ድምጹን ይሰማል እና በራሱ መቆጣጠሪያ ይጫወታል።</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>ይህን ፒሲ እንዲቆጣጠርም ፍቀድ</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>በንክኪ፣ በመዳፊት እና በቁልፍ ሰሌዳ መሣሪያው እርስዎ እዚህ ማድረግ የሚችሉትን ሁሉ ማድረግ ይችላል።</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>ለዚህ መሣሪያ አስታውስ</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>ከ{0}፣ ከ{1} ጀምሮ።</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>ከ{0}፣ ከ{1} ጀምሮ። ግንኙነቱ ተቋርጧል። መሣሪያው ተመልሶ ለመገናኘት ሁለት ደቂቃ አለው።</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>ይህን ፒሲ መቆጣጠር ይችላል።</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>አሁን እየተመለከተ ነው።</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>መጨረሻ የተመለከተው {0}።</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>እስካሁን አልተመለከተም።</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>የተጣመረ ፒሲ።</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>ይህን ፒሲ ተቆጣጠር</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>የመመልከት ፈቃድ</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>ሁልጊዜ ፍቀድ</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>በእያንዳንዱ ጊዜ ጠይቅ</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>በጭራሽ አትፍቀድ</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>የርቀት ጨዋታ የድር መቆጣጠሪያውን ወደብ ይጠቀማል፦ TCP ለገጹ፣ UDP ለምስሉ።</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>ራስ-ሰር ምናባዊ መቆጣጠሪያ</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>እየተመለከተ ያለ መሣሪያ በማያ ገጹ ላይ ባለው ፓድ ወይም በመቆጣጠሪያ ሲጫወት፣ ከምናባዊ መቆጣጠሪያዎችዎ አንዱ አስቀድሞ መሣሪያውን ካልተጠቀመበት በስተቀር PadForge ለመሣሪያው የXbox 360 መቆጣጠሪያ ያክላል።</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>ምስል በሚተላለፍበት ጊዜ የዚህን ፒሲ ድምጽ አጥፋ</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>አንድ መሣሪያ በሚመለከትበት ጊዜ የዚህ ፒሲ ነባሪ ውጽዓት ድምጽ አይሰጥም፣ መሣሪያው ግን ሁሉንም ነገር ይሰማል። ከዚያ በኋላ ማንም በማይመለከትበት ጊዜ ድምጹ እንደነበረው ይመለሳል። ከስሪት 2004 በፊት ባሉ የWindows 10 ስሪቶች ላይ፣ HDMI እና ብዙ የUSB ውጽዓቶች ማጫወታቸውን ይቀጥላሉ።</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>የእርስዎ ቻናል</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>ተመልካቾች የሚጽፏቸው ቃላት</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>ተመልካች እንደ !a ያለ ቃል ይጽፋል፣ PadForge ደግሞ በመሣሪያዎች ገጽ ላይ ባለው የTwitch ውይይት ረድፍ ላይ !a የተዛመደበትን ይጫናል። ያንን ረድፍ እንደማንኛውም መሣሪያ ለመቆጣጠሪያ ይመድቡ።</value></data>
@@ -1317,6 +1372,7 @@
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>የ{0} የችግር ቀረጻ እንዲያነቡት እየጠበቀዎት ነው።</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>ገምግም</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>ቀረጻውን ምልክት አድርግ</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>የርቀት ጨዋታን አቁም</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>የመተግበሪያ ስሪት</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>.NET ራንታይም</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>የSDL ስሪት</value></data>
@@ -1728,7 +1784,7 @@
   <data name="Devices_HideTooltip" xml:space="preserve"><value>ይህን መሣሪያ በHidHide አሽከርካሪ በኩል ከሌሎች መተግበሪያዎች ሙሉ በሙሉ ይደብቀዋል። PadForge አስቀድሞ የተገናኘን የUSB መቆጣጠሪያ ሲደብቅ፣ በWindows ውስጥ እንደገና ያገናኘዋል፣ ስለዚህ ከፍቶት የነበረ ማንኛውም ነገር ያጣዋል። የBluetooth መቆጣጠሪያ፣ ወይም ከሌላ መቆጣጠሪያ ጋር ተቀባይ የሚጋራ መቆጣጠሪያ፣ ከመደበቁ በፊት ከከፈተው ማንኛውም ነገር ጋር እስከሚቀጥለው ግንኙነቱ ድረስ ይቆያል።</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>ይህን አማራጭ ለማንቃት የHidHide አሽከርካሪውን ጫን</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>የተዛመዱ ግብዓቶችን ዋጥ (መንጠቆዎች)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>የተዛመዱትን ቁልፎች/አዝራሮች ብቻ ያግዳል፣ ያልተዛመዱ ግብዓቶች እንዲያልፉ ያደርጋል</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>ያዛመዷቸው ግብዓቶች ብቻ ወደ ሌሎች ፕሮግራሞች እንዳይደርሱ ያደርጋል። ሌላው ሁሉ ያልፋል።</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>ግብዓቶችን ፈትሽ</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>ቅንብሮቹን ለማየትና ግብዓቶቹን ለመፈተሽ መሣሪያ ምረጥ።</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>ዘንጎች</value></data>
@@ -1757,7 +1813,7 @@
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>ከዚህ መሣሪያ የሚመጡ የተዛመዱ ግብዓቶችን ያግዳል</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (ለእያንዳንዱ የተገናኘ {0} ይሠራል)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>ያለህ ብቸኛ {0} ይህ ከሆነ፣ ስርዓትህን የመጠቀም ችሎታህን ታጣለህ። ሌላ የግብዓት መሣሪያ ካለህ ብቻ ቀጥል።</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>ስርዓቱን ለመጠቀም ወሳኝ የሆኑ ግብዓቶችን (ለምሳሌ፣ ግራ/ቀኝ ጠቅታ፣ X/Y እንቅስቃሴ) ካዛመድክ፣ ስርዓትህን የመቆጣጠር ችሎታህን ልታጣ ትችላለህ። ሌላ የግብዓት መሣሪያ ካለህ ብቻ ቀጥል።</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>ስርዓቱን ለመጠቀም ወሳኝ የሆኑ ግብዓቶችን (ለምሳሌ፣ ግራ/ቀኝ ጠቅታ፣ X/Y እንቅስቃሴ) ካዛመድክ፣ ስርዓትህን የመቆጣጠር ችሎታህን ልታጣ ትችላለህ። ሌላ የግብዓት መሣሪያ ካለህ ብቻ ቀጥል። መዳፊቱን በቀጥታ የሚያነብ ጨዋታ አሁንም ግብዓቱን ያገኛል። የUSB መዳፊትን በ«{0}» ከWindows መውሰድ ይቻላል።</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>ስርዓቱን ለመጠቀም ወሳኝ የሆኑ ግብዓቶችን (ለምሳሌ፣ የተለመዱ ቁልፎችን) ካዛመድክ፣ ስርዓትህን የመቆጣጠር ችሎታህን ልታጣ ትችላለህ። ሌላ የግብዓት መሣሪያ ካለህ ብቻ ቀጥል።</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>ይህ{1} {0}።
 
@@ -5358,7 +5414,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>አቻውን በቀጥታ መድረስ አልተቻለም። በVPN ላይ «በአድራሻ ተገናኝ» ይሞክሩ።</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>የዚህ ኮምፒውተር ኮድ</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>ከሌላው ሰው ጋር ኮዶችን ይለዋወጡ: እነሱ የእርስዎን ሲለጥፉ እርስዎ የእነሱን በተጨማሪ ስር ባለው «በአድራሻ አገናኝ» ውስጥ ይለጥፉ፣ ከዚያ ሁለታችሁም «አጣምር / አገናኝ» ጠቅ ያድርጉ። ይህ በኢንተርኔት ላይ ቀጥተኛ መንገድ ይከፍታል፣ VPN አያስፈልግም። የርቀት ትስስር እየሠራ ሳለ ኮዱ ይታደሳል።</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>ይህ አውታረ መረብ ቀጥተኛ ግንኙነቶችን መፍጠር አይችልም (የሞባይል ሆትስፖት ወይም የአገልግሎት አቅራቢ ደረጃ NAT ይመስላል)። እንደ Tailscale ያለ VPN ይጠቀሙ፣ ወይም ከቤት ብሮድባንድ ይገናኙ።</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>ይህ አውታረ መረብ ቀጥተኛ ግንኙነቶችን መፍጠር አይችልም (የሞባይል ሆትስፖት ወይም የአገልግሎት አቅራቢ ደረጃ NAT ይመስላል)። ስለዚህ ግንኙነቱ በሪሌይ በኩል ያልፋል፣ ይህም መዘግየትን ይጨምራል። እንደ ZeroTier ያለ VPN ወይም የቤት ብሮድባንድ ይህን ሊያስቀር ይችላል።</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>የዚህን ኮምፒውተር ይፋዊ አድራሻ ማግኘት አልተቻለም (አውታረ መረቡ አስፈላጊውን ትራፊክ ሊያግድ ይችላል)። ቀጥተኛ ግንኙነቶች እዚህ አይሠሩም። VPN ይጠቀሙ፣ ወይም በተመሳሳይ አውታረ መረብ ላይ «በአድራሻ ተገናኝ» ይጠቀሙ።</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>የመቆጣጠሪያ ባትሪ ዝቅተኛ ነው</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>መቆጣጠሪያ</value></data>
@@ -6670,6 +6726,8 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>የተገናኙ፦ {0}። የ«አውቶሜሽን» ገጹን ለመክፈት ጠቅ ያድርጉ።</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>በዚህ ፒሲ ላይ፦ {0}። ከድር፦ {1}። የ«አውቶሜሽን» ገጹን ለመክፈት ጠቅ ያድርጉ።</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>ከድር የተገናኙ፦ {0}። የ«አውቶሜሽን» ገጹን ለመክፈት ጠቅ ያድርጉ።</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>ይህን ፒሲ እየተመለከቱ ያሉ፦ {0}። የርቀት ጨዋታን ለመክፈት ጠቅ ያድርጉ።</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>ይህን ፒሲ እየተመለከቱ ያሉ፦ {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL ማዛመጃ</value></data>
   <data name="SdlMapping_Id" xml:space="preserve"><value>መለያ</value></data>
   <data name="SdlMapping_Gamepad_Format" xml:space="preserve"><value>ጌምፓድ፣ «{0}»</value></data>
@@ -7031,6 +7089,82 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>የተደበቁ</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>መሣሪያዎችን አስወግድ</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} መሣሪያዎች ከመሣሪያ ዝርዝሩ ይወገዳሉ፣ የተቀመጡ ቅንብሮቻቸውም ይረሳሉ።</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>እንደገና ጠይቅ</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>እንደገና ሞክር</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>እንደገና ተመልከት</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} ከ{1} በኋላ</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>በመገናኘት ላይ</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>እስካሁን መልስ የለም</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} መልስ አልሰጠም። PadForge መሞከሩን ይቀጥላል።</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>{0} በመፈለግ ላይ</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>ይህ ፒሲ አሁን ከ{0} ጋር ግንኙነት የለውም። PadForge መፈለጉን ይቀጥላል።</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} አዲስ የPadForge ስሪት ያስፈልገዋል</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>እዚያ ያለው ስሪት ገና የርቀት ጨዋታ የለውም።</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>ከ{0} ጋር ቀጥተኛ ግንኙነት በመፈለግ ላይ።</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>ቀጥተኛ ግንኙነት የለም</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>ምስሉ ከ{0} ጋር ቀጥተኛ ግንኙነት ያስፈልገዋል፣ እስካሁን ግን የለም። PadForge መፈለጉን ይቀጥላል። ሁለቱም ፒሲዎች ያሉበት VPN፣ ለምሳሌ ZeroTier፣ ቀጥተኛ ግንኙነት ይሰጣቸዋል።</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>በ{0} ላይ ይፍቀዱ</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>በ{0} ላይ ያለ ጥያቄ ማያ ገጹ እዚህ ይታይ እንደሆነ ይጠይቃል። እዚያ «ፍቀድ» የሚለውን ይጫኑ።</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>ጥያቄው ለ{0} ይጠብቃል።</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>ምስሉን በማስጀመር ላይ</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Windowsን በመጠበቅ ላይ</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} የደህንነት ጥያቄ ወይም የመቆለፊያ ማያ ገጹን እያሳየ ነው፣ Windows ደግሞ እነዚህን ለሌላ አያሳይም። ምስሉ ከዚያ በኋላ ይመለሳል።</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>እንደገና በመገናኘት ላይ</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>ከ{0} ጋር ያለው ግንኙነት ተቋርጧል።</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge ለ{0} መሞከሩን ይቀጥላል።</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>አልተፈቀደም</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>በ{0} ላይ የተሰጠው መልስ «አትፍቀድ» ነበር።</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} ማያ ገጹን ለዚህ ፒሲ አያሳይም። ይህን በዚያ ፒሲ የርቀት ጨዋታ ገጽ ላይ መቀየር ይቻላል።</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>መልስ የለም</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>በ{0} ላይ ላለው ጥያቄ ማንም መልስ አልሰጠም።</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>ገና ነው</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ከጥቂት ጊዜ በፊት ለዚህ ፒሲ አልፈቀደም።</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>የርቀት ጨዋታ ባለበት ቆሟል</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>የሚመለሰው {0} ነው።</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>አራት መሣሪያዎች እየተመለከቱ ነው</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} ማያ ገጹን ቢበዛ ለአራት መሣሪያዎች ያሳያል።</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>ሌሎች መሣሪያዎች እየጠየቁ ነው</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>መጀመሪያ በ{0} ላይ ያሉትን ጥያቄዎች ይመልሱ።</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>በ{0} ላይ ቆሟል</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>በ{0} ላይ ያለው PadForge እዚህ ያለውን ምስል አቁሟል።</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>ግንኙነት ጠፍቷል</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} ተመልሶ አልተገናኘም።</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>የርቀት ጨዋታ ጠፍቷል</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>በ{0} ላይ ባለው PadForge ውስጥ ያብሩት።</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>ማሳያ የለም</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ምንም የተገናኘ ማሳያ የለውም።</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>ምስል የለም</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ምስሉን መፍጠር አልቻለም። እዚያ ያለው የWindows N እትም ከሆነ፣ Media Feature Packን እዚያ ይጫኑ።</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>ምስሉ አብቅቷል</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>ይህ ፒሲ ምስሉን ማሳየት አይችልም</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>የWindows የራሱ የH.264 ቪዲዮ ዲኮደር እዚህ አይሠራም። በWindows N እትም ላይ፣ Media Feature Packን ይጫኑ።</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>ይህ ፒሲ ምስሉን ማሳየት አይችልም</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>እዚህ ያለው የግራፊክስ ካርድ በተደጋጋሚ አልተሳካለትም። አሽከርካሪውን ማዘመን ሊረዳ ይችላል።</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>የቁልፍ ሰሌዳዎን እና መዳፊትዎን በ{0} ላይ ለመጠቀም ምስሉን ጠቅ ያድርጉ።</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows የቁልፍ ሰሌዳዎን እና መዳፊትዎን በዚህ ፒሲ ላይ አቆይቷል። ምስሉን እንደገና ጠቅ ያድርጉ።</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>የቁልፍ ሰሌዳዎን እና መዳፊትዎን ከ{0} ለመመለስ Ctrl+Alt+Shift+Z ይጫኑ።</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>የቁልፍ ሰሌዳዎን እና መዳፊትዎን እዚህ ለመጠቀም፣ በ{0} ላይ ባለው የPadForge የርቀት ጨዋታ ገጽ ላይ «ይህን ፒሲ ተቆጣጠር» የሚለውን ያብሩ።</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>ዋና ማሳያ</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>ማሳያ {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>ድምጽ</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>የድምጽ መጠን</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>የምስል ቅንብሮች</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>ከሙሉ ማያ ገጽ ውጣ</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>ጥራት</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>አነስተኛ መዘግየት</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>የተመጣጠነ</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>ምርጥ ምስል</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>ይህ ፒሲ ከምስሉ ፍጥነት ጋር መሄድ አልቻለም፣ ስለዚህ {0} የሚልክለትን ቀንሷል። ሙሉውን ምስል እንደገና ለመሞከር ጥራት ይምረጡ።</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>ማሳያ</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>ምስል</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>ሙሉ</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>መስኮቱን ሙላ</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>የጠቋሚ መጠን</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>ተመልከት</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>የዚያን ፒሲ ማያ ገጽ ከነድምጹ እዚህ በመስኮት ውስጥ ያሳያል።</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>ሌላ ፒሲ ተመልከት</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>የተጣመረ ፒሲን እዚህ ይመልከቱ እና ያዳምጡ፣ በራስዎ መቆጣጠሪያዎችም በእሱ ላይ ይጫወቱ።</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>PadForge 7 ወይም ከዚያ በኋላ ያለ ስሪት ያላቸው የተጣመሩ ፒሲዎች በተገናኙበት ጊዜ እዚህ ይዘረዘራሉ። በ[የርቀት ትስስር] ገጽ ላይ አንድ ፒሲ ያጣምሩ።</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>በብቸኛ ሙሉ ማያ ገጽ የሚሄድ ጨዋታ በ{1} ላይ “{0}” የተባለውን ፓድ ይደብቃል። ጨዋታውን በመስኮት ወይም ያለ ድንበር ያሂዱት።</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>ምንም ፓድ አልተመረጠም። በ«ፓዶች» ስር አንዱን ይምረጡ፣ ወይም በ«አዲስ ፓድ» አንዱን ይሥሩ።</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>የተመረጠው ፓድ የለም። በ«ፓዶች» ስር ሌላ ይምረጡ።</value></data>

@@ -1175,7 +1175,7 @@ Un kópia di vérson anterior sta na es pasta: {1}</value></data>
   <data name="Devices_HideFromGames" xml:space="preserve"><value>Skondi di jogus (HidHide)</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Instala driver HidHide pa ativa es opson</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Konsumi entradas mapiadu (hooks)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Ta bloka só téklas/botons spesífiku ki sta mapiadu, i ta dexa entradas ka mapiadu pasa</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Só entradas ki bu mapia ka ta txiga na otus programa. Tudu kel restu ta pasa.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Testa entradas</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Skodji un dispozitivu pa odja si konfigurason i testa si entradas.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Eixus</value></data>
@@ -1204,7 +1204,7 @@ Un kópia di vérson anterior sta na es pasta: {1}</value></data>
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>bloka entradas mapiadu di es dispozitivu</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (ta aplika a tudu {0} ligadu)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Si es é bu úniku {0}, bu ta perde kapasidadi di interaji ku bu sistema. Kontinua só si bu ten otu dispozitivu di entrada disponível.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Si bu mapia entradas ki é krítiku pa interason ku sistema (pur izenplu, klik skerdu/direitu, muvimentu X/Y), bu pode perde kontrolu di bu sistema. Kontinua só si bu ten otu dispozitivu di entrada disponível.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Si bu mapia entradas ki é krítiku pa interason ku sistema (pur izenplu, klik skerdu/direitu, muvimentu X/Y), bu pode perde kontrolu di bu sistema. Kontinua só si bu ten otu dispozitivu di entrada disponível. Un jogu ki ta lé mouse diretamenti ta kontinua ta resebe-l. Bu pode tra un mouse USB di Windows ku {0}.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Si bu mapia entradas ki é krítiku pa interason ku sistema (pur izenplu, téklas komun), bu pode perde kontrolu di bu sistema. Kontinua só si bu ten otu dispozitivu di entrada disponível.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Es ta {0}{1}.
 
@@ -4085,7 +4085,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Ka foi posível txiga diretamenti na otu PC. Tenta Konekta pa enderesu atravez di un VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Kódigu di es PC</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Troka kódigu ku otu pesoa: kola di sel na Konekta pa enderesu, na Más, timenti el ta kola di bo, dipos nhos dos klika Emparelha / Konekta. Isu ta abri un kaminhu diretu pa internet, sen meste VPN. Kódigu ta atualiza timenti Remote Link sta ta roda.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Es rede ka pode fazi konekson diretu (e ta parse un hotspot móvel o NAT di operador). Uza un VPN suma Tailscale, o konekta di banda larga di kaza.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Es rede ka pode fazi konekson diretu (e ta parse un hotspot móvel o NAT di operador). Purisu ligason ta pasa pa un relay, ki ta aumenta atrazu. Un VPN suma ZeroTier, o banda larga di kaza, pode evita kel-la.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Ka foi posível atxa enderesu públiku di es PC (rede pode sta ta bloka tráfegu nesesáriu). Konekson diretu ka ta funsiona li. Uza un VPN, o Konekta pa enderesu na mésmu rede.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Bateria di komandu baxu</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Komandu</value></data>
@@ -4866,6 +4866,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Na ekran</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Ku otus programa</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Uza un telemóvel o tablet suma komandu.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Joga jogus di es PC na un telemóvel, tablet o otu PC.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Djobe pa tudu ladu ku un rastreador di kabesa o un óklus VR.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Mapia velosidadi, pedal i mudansa di jogus di kondusón.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Dexa spetadoris primi botãus skrebendu na chat.</value></data>
@@ -4879,6 +4880,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Bu propi mira riba di un jogu.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Un lenti di zoom, un zoom di ekran interu o un foku di lus.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Porta, HTTP simples, kódigu di asesu</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Komandu virtual, son, porta</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Rekonekson otomátiku, porta, identidadi di emparelhamentu, konekta pa enderesu</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Porta, substitutu di DSX.exe</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Portas, Velosidadi máxima, Formatus personalizadu</value></data>
@@ -4950,6 +4952,59 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Telemóvel</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Nenhun telemóvel konektadu.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Un telemóvel ki konekta ta parse li i na página Dispozitivus, undi bu ta atribui-l a un komandu.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Remote Play</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Odja i obi es PC na otu dispozitivu i joga di la. Ka ten nada pa instala nel.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Ativa Remote Play</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Disligadu. Nenhun dispozitivu ka pode odja es PC.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Motor sta paradu. Dispozitivus ta pode odja kantu el kumesa.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Ta kumesa…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Pauzadu ti {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Sta ta odja gosi: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Prontu. Ninguen ka sta ta odja.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Otu programa o Windows sta ta uza porta {0}, purisu nenhun dispozitivu ka pode abri pájina. Skodje otu porta na Más.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Otu programa o Windows sta ta uza porta UDP {0}, purisu nenhun imajen ka pode ser mandadu. Skodje otu porta na Más.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Pauza</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 ora</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 ora</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 dia</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Kontinua</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Para tudu</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Para i bloka</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Sta ta odja gosi</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Konekta un telemóvel, tablet o PC</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Mésmu redi</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Pui dispozitivu na mésmu redi ki es PC.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Pui dispozitivu na mésmu redi ZeroTier ki es PC.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Skania kódigu ku kámara di dispozitivu, o abri enderesu na se navegador.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Navegador ta aviza ma e ka kunxi sertifikadu di PadForge. Abri detalhis di avizu i kontinua pa pájina.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Primi Dexa na es PC ora ki e pergunta.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>Ka foi posível konfigura HTTPS, purisu PadForge ka pode rekonhese un dispozitivu i ta pergunta sobri el kada bês.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Dispozitivus</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Dexa “{0}” odja es PC?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Di un navegador na {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Di {0}, un PC emparelhadu</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>E ta odja ekran di es PC, e ta obi se son i e ta joga ku se propi komandu.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Dexa-l kontrola es PC tanbe</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Ku toki, mouse i tekladu e pode faze tudu kuzê ki bu pode faze li.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Guarda resposta pa es dispozitivu</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Di {0} dizdi {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Di {0} dizdi {1}. Konekson kai. E ten dós minutu pa volta.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>E pode kontrola es PC.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Sta ta odja gosi.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Últimu bês ki odja: {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Inda ka odja.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>PC emparelhadu.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Kontrola es PC</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Permison pa odja</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Dexa sempri</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Pergunta kada bês</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Nunka ka dexa</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play ta uza porta di komandu web: TCP pa pájina, UDP pa imajen.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Komandu virtual automátiku</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Ora ki un dispozitivu ki sta ta odja ta joga ku se pad na ekran o ku un komandu, PadForge ta djunta un komandu Xbox 360 pa el, si nenhun di bu komandus virtual ka sta ta uza-l dja.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Silensia es PC timenti ta transmiti</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Saída padron di es PC ta fika silensiadu timenti un dispozitivu sta ta odja, i dispozitivu ta kontinua ta obi tudu. Ora ki ninguen dja ka sta ta odja, son ta volta suma e staba. Na Windows 10 antis di verson 2004, HDMI i txeu saída USB ta kontinua ta toka.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Bu kanal</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Un spetador ta skrebe un palavra suma !a, i PadForge ta primi kel ki !a sta mapiadu pa el na linha Chat di Twitch na pájina Dispozitivus. Atribui kel linha a un komandu sima kualker dispozitivu.</value></data>
   <data name="Extras_TwitchChat_DisplayTitle" xml:space="preserve"><value>Imajen pa bu transmison</value></data>
@@ -5330,7 +5385,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Tipus di dispozitivu</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Durason i saida</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Durason</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Kantu tenpu ki sobreposison di perfil, di komandu i di dispozitivu ta fika. Un dizkoneson ta fika dobru di tenpu, i Painel di kamada Shift ta fika tenpu ki si kamada ta difini.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Kantu tenpu ki sobreposison di perfil, di komandu i di dispozitivu ta fika. Un dizkoneson, i avizu ma un dispozitivu sta ta odja es PC, ta fika dobru di tenpu. Painel di kamada Shift ta fika tenpu ki si kamada ta difini.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Saida</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Janela di PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -5755,6 +5810,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Automation_Pointer_Pick_Format" xml:space="preserve"><value>Skodje {0}.</value></data>
   <data name="Automation_Pointer_ClearSearch" xml:space="preserve"><value>Limpa kaxa di buska.</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Marka gravason</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Para Remote Play</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Komandus ligadu o disligadu</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Ekran ta lista dispozitivus mapiadu ki ka sta konektadu, ku nómi ki página Dispozitivus ta mostra, i ta fla Tudu konektadu kantu ka falta nenhun.</value></data>
   <data name="KeyboardScreen_PictureFilter" xml:space="preserve"><value>Imajens (*.png, *.jpg, *.bmp, *.gif)|*.png;*.jpg;*.jpeg;*.bmp;*.gif|Tudu fixerus (*.*)|*.*</value></data>
@@ -5829,6 +5885,8 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Konektadu: {0}. Klika pa abri Automatizason.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Na es PC: {0}. Di web: {1}. Klika pa abri Automatizason.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Konektadu di web: {0}. Klika pa abri Automatizason.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Sta ta odja es PC: {0}. Klika pa abri Remote Play.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Sta ta odja es PC: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Mapiamentu SDL</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Lê suma</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Di</value></data>
@@ -6185,6 +6243,82 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Skondidu</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Tira dispozitivus</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} dispozitivu ta rimovidu di lista di dispozitivus i se konfigurason guardadu ta skesidu.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Pergunta otu bês</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Tenta otu bês</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Odja otu bês</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} en {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Ta konekta</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Inda sen resposta</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} ka ta responde. PadForge ta kontinua ta tenta.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Ta buska {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Es PC ka ten konekson ku {0} gosi. PadForge ta kontinua ta buska.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} meste un PadForge más novu</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Verson ki sta la inda ka ten Remote Play.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Ta buska un konekson diretu ku {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Sen konekson diretu</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Imajen meste un konekson diretu ku {0}, i inda ka ten nenhun. PadForge ta kontinua ta buska. Un VPN ki tudu dôs PC sta nel, suma ZeroTier, ta da-s un.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Dexa-l na {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Un kartãu na {0} ta pergunta si pode mostra se ekran li. Primi Dexa la.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>E ta spera {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Ta inisia imajen</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Ta spera Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} sta ta mostra un pididu di siguransa o se ekran di blokeiu, i Windows ta manti es kuzas privadu. Imajen ta volta dipôs.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Ta rikonekta</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Konekson ku {0} kai.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge ta kontinua ta tenta duranti {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Ka dexadu</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Resposta na {0} foi Ka dexa.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} ka ta mostra se ekran pa es PC. Se pájina Remote Play pode muda kel-la.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Sen resposta</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Ninguen ka responde kartãu na {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Inda nau</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ka dexa es PC un momentu atrás.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play sta pauzadu</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>E ta volta {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Kuatu dispozitivu sta ta odja</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} ta mostra se ekran pa kuatu dispozitivu nu máximu.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Otus dispozitivu sta ta pergunta</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Responde primeru kartãus na {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Paradu na {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge na {0} kaba ku imajen li.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Konekson perdedu</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} ka volta.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Remote Play sta disligadu</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Liga-l na PadForge na {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Sen ekran</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ka ten nenhun ekran konektadu.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Sen imajen</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ka konsigi faze imajen. Si e ten un edison N di Windows, instala Media Feature Pack la.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Imajen kaba</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Es PC ka pode mostra-l</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Dekodifikador di Windows pa vídiu H.264 ka ta funsiona li. Na un edison N di Windows, instala Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Es PC ka pode mostra-l</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Plaka gráfiku li faia txeu bês. Atualiza se driver pode djuda.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Klika na imajen pa uza bu tekladu i mouse na {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows manti bu tekladu i mouse na es PC. Klika na imajen otu bês.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Primi Ctrl+Alt+Shift+Z pa toma bu tekladu i mouse di volta di {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Pa uza bu tekladu i mouse li, liga Kontrola es PC na pájina Remote Play di PadForge na {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Ekran prinsipal</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Ekran {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Son</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Volumi</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Konfigurason di imajen</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Sai di ekran interu</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Kualidadi</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Menus atrazu</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Ekilibradu</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Midjor imajen</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Es PC ka konsigi kompanha, purisu {0} ta manda-l menus. Skodje un kualidadi pa tenta imajen kompletu otu bês.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Ekran</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Imajen</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Interu</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Intxi janela</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Tamanhu di ponteru</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Odja</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Ta mostra ekran di kel PC na un janela li, ku se son.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Odja otu PC</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Odja i obi un PC emparelhadu li, i joga nel ku bu propi komandus.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>PCs emparelhadu ku PadForge 7 o más novu ta parse li timenti es sta konektadu. Emparelha un na pájina [Remote Link].</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge ka konsigi guarda kit di plugin.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>Atividadi di PadForge {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Sons{0}</value></data>

@@ -877,7 +877,7 @@ Ao amin'ity lahatahiry ity ny dika mitovy amin'ny version teo aloha: {1}</value>
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Afenina tanteraka amin'ny rindranasa hafa amin'ny alalan'ny driver HidHide ity fitaovana ity. Rehefa manafina contrôleur USB efa mifandray ny PadForge, dia ampifandraisiny indray ao amin'ny Windows izy, ka very izy amin'izay nanokatra azy. Ny contrôleur Bluetooth, na izay mizara récepteur amin'ny contrôleur hafa, dia mijanona amin'izay nanokatra azy talohan'ny nanafenana azy mandra-pifandrany manaraka.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Apetraho ny driver HidHide raha hampandeha ity safidy ity</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Sakano ny fampidirana voa-mapping (Hooks)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Ireo bokotra fitendry/bokotra voa-mapping ihany no sakanana, ary avela handalo ny fampidirana tsy voa-mapping</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Ny fampidirana voa-mapping ihany no sakanana tsy ho tonga any amin'ny programa hafa. Mandalo ny ambiny rehetra.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Andramo ny fampidirana</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Safidio fitaovana iray raha hijery ny fikirakirana azy sy hitsapa ny fampidirana azy.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Axe</value></data>
@@ -906,7 +906,7 @@ Ao amin'ity lahatahiry ity ny dika mitovy amin'ny version teo aloha: {1}</value>
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>hisakana ny fampidirana voa-mapping avy amin'ity fitaovana ity</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (mihatra amin'ny {0} rehetra mifandray)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Raha {0} tokana ihany no anananao, dia tsy ho afaka hifandray amin'ny rafitrao intsony ianao. Aza manohy raha tsy manana fitaovana fampidirana hafa ianao.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Raha manao mapping fampidirana ilaina amin'ny fifandraisana amin'ny rafitra ianao (ohatra, kitika havia/havanana, fihetsehana X/Y), dia mety tsy ho afaka hifehy ny rafitrao intsony ianao. Aza manohy raha tsy manana fitaovana fampidirana hafa ianao.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Raha manao mapping fampidirana ilaina amin'ny fifandraisana amin'ny rafitra ianao (ohatra, kitika havia/havanana, fihetsehana X/Y), dia mety tsy ho afaka hifehy ny rafitrao intsony ianao. Aza manohy raha tsy manana fitaovana fampidirana hafa ianao. Mbola mahazo ny totozy ihany ny lalao mamaky azy mivantana. Ny totozy USB dia azo esorina amin'ny Windows amin'ny {0}.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Raha manao mapping fampidirana ilaina amin'ny fifandraisana amin'ny rafitra ianao (ohatra, bokotra fitendry mahazatra), dia mety tsy ho afaka hifehy ny rafitrao intsony ianao. Aza manohy raha tsy manana fitaovana fampidirana hafa ianao.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Izany dia {0}{1}.
 
@@ -3567,7 +3567,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Tsy tratra mivantana ilay PC hafa. Andramo ny Mifandraisa amin'ny adiresy amin'ny alalan'ny VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Ny kaodin'ity PC ity</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Mifanakaloza kaody amin'ilay olona iray: apetaho ao amin'ny Mifandraisa amin'ny adiresy, ao amin'ny More, ny azy, ary apetany kosa ny anao, avy eo samy manindry ny Ampifandraiso / Mifandraisa ianareo. Manokatra lalana mivantana amin'ny internet izany, tsy ilaina ny VPN. Havaozina hatrany ny kaody raha mandeha ny Remote Link.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Tsy afaka manao fifandraisana mivantana ity tambajotra ity (toa hotspot finday na NAT carrier-grade izy). Mampiasà VPN toy ny Tailscale, na mifandraisa avy amin'ny internet haingam-pandeha an-trano.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Tsy afaka manao fifandraisana mivantana ity tambajotra ity (toa hotspot finday na NAT carrier-grade izy). Mandalo amin'ny relais ny fifandraisana amin'izay, ka mitombo ny fahatarana. Mety hisoroka izany ny VPN toy ny ZeroTier, na ny internet haingam-pandeha an-trano.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Tsy hita ny adiresy ampahibemaso an'ity PC ity (mety manakana ny fifamoivoizana ilaina ny tambajotra). Tsy mandeha eto ny fifandraisana mivantana. Mampiasà VPN, na Mifandraisa amin'ny adiresy amin'ny tambajotra iray ihany.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Efa ho lany ny bateria an'ny contrôleur</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Contrôleur</value></data>
@@ -4453,7 +4453,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Karazana fitaovana</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Faharetana sy fivoahana</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Faharetana</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Ny faharetan'ny overlay profil, contrôleur ary fitaovana. Avo roa heny ny faharetan'ny fanapahana, ary mijanona mandritra ny fotoana napetraky ny layer-ny ny Shift Layer Flyout.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Ny faharetan'ny overlay profil, contrôleur ary fitaovana. Avo roa heny ny faharetan'ny fanapahana sy ny filazana fa misy fitaovana mijery ity PC ity. Mijanona mandritra ny fotoana napetraky ny layer-ny ny Shift Layer Flyout.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Fivoahana</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Varavarankelin'ny PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -4470,6 +4470,59 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Finday</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Tsy misy finday mifandray.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Aseho eto sy ao amin'ny pejy Fitaovana ny finday mifandray, ary any no anendrenao azy ho an'ny contrôleur.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Remote Play</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Jereo sy henoy amin'ny fitaovana hafa ity PC ity, ary milalaova avy any. Tsy misy apetraka amin'ilay fitaovana.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Alefaso ny Remote Play</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Tsy mandeha. Tsy misy fitaovana afaka mijery ity PC ity.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Mijanona ny motera. Afaka mijery ny fitaovana rehefa manomboka izy.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Manomboka…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Miato hatramin'ny {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Mijery izao: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Vonona. Tsy misy mijery.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Ampiasain'ny programa hafa na ny Windows ny port {0}, ka tsy misy fitaovana afaka manokatra ny pejy. Misafidiana port hafa ao amin'ny More.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Ampiasain'ny programa hafa na ny Windows ny port UDP {0}, ka tsy misy sary azo alefa. Misafidiana port hafa ao amin'ny More.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Ampiatoy</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>Adiny 1</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>Adiny 4</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 andro</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Tohizo</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Ajanony daholo</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Ajanony ary sakano</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Mijery izao</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Ampifandraiso finday, tablette na PC</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Tambajotra mitovy</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Ataovy amin'ny tambajotra mitovy amin'ity ordinatera ity ny fitaovana.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Ampidiro amin'ny tambajotra ZeroTier misy ity PC ity ny fitaovana.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Vakio amin'ny fakan-tsariny ny kaody, na sokafy ao amin'ny navigateur-ny ny adiresy.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Mampitandrina ny navigateur fa tsy fantany ny certificat an'i PadForge. Sokafy ny antsipirian'ny fampitandremana dia tohizo mankany amin'ny pejy.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Tsindrio ny Avelao amin'ity PC ity rehefa manontany izy.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>Tsy azo napetraka ny HTTPS, ka tsy afaka mamantatra fitaovana i PadForge ary manontany momba azy isaky ny mandeha.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Fitaovana</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Avela hijery ity PC ity ve ny «{0}»?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Avy amin'ny navigateur ao amin'ny {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Avy amin'ny {0}, PC nampifandraisina</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Mahita ny efijerin'ity PC ity izy, mandre ny feony ary milalao amin'ny contrôleur-ny manokana.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Avelao hifehy ity PC ity koa izy</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Amin'ny fikitihana, totozy ary fitendry, dia afaka manao izay rehetra azonao atao eto izy.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Tadidio ho an'ity fitaovana ity</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Avy amin'ny {0} nanomboka tamin'ny {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Avy amin'ny {0} nanomboka tamin'ny {1}. Tapaka ny fifandraisana. Manana roa minitra izy hiverenana.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Afaka mifehy ity PC ity izy.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Mijery izao.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Nijery farany {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Mbola tsy nijery.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>PC nampifandraisina.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Fehezo ity PC ity</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Alalana hijery</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Avelao foana</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Manontania isaky ny mandeha</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Aza avela mihitsy</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Mampiasa ny port an'ny contrôleur web ny Remote Play: TCP ho an'ny pejy, UDP ho an'ny sary.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Contrôleur virtoaly mandeha ho azy</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Rehefa milalao amin'ny contrôleur eo amin'ny efijeriny na amin'ny contrôleur hafa ny fitaovana mijery, dia manampy contrôleur Xbox 360 ho azy i PadForge, raha tsy efa misy contrôleur virtoalinao mampiasa azy.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Vonoy ny feon'ity PC ity mandritra ny stream</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Mangina ny fivoahana par défaut an'ity PC ity rehefa misy fitaovana mijery, nefa mbola mandre ny zava-drehetra ilay fitaovana. Rehefa tsy misy mijery intsony, dia miverina toy ny teo aloha ny feo. Amin'ny Windows 10 talohan'ny version 2004, dia mbola mamoaka feo ny HDMI sy ny fivoahana USB maro.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Ny fantsonao</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Teny azon'ny mpijery soratana</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Manoratra teny toy ny !a ny mpijery iray, ary tsindrian'i PadForge izay mifanaraka amin'ny !a ao amin'ny andalana Twitch Chat amin'ny pejy Fitaovana. Omeo contrôleur io andalana io toy ny fitaovana hafa rehetra.</value></data>
@@ -4930,10 +4983,12 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Main_DevicesAreBack_Format" xml:space="preserve"><value>Fitaovana {0} tafaverina: {1}</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Miaraka amin'ny programa hafa</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Ampiasao ho contrôleur ny finday na tablette.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Lalaovy amin'ny finday, tablette na PC hafa ny lalao ao amin'ity PC ity.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Mijery ny manodidina amin'ny alalan'ny head tracker na casque VR.</value></data>
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Avelao hiasa amin'ny PadForge ny launcher, ny script ary ny mpanampy.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Ampio fitaovana omen'ny programa.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Port, HTTP tsotra, kaody fidirana</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Contrôleur virtoaly, feo, port</value></data>
   <data name="Extras_Automation_Card_Assistants" xml:space="preserve"><value>Mpanampy</value></data>
   <data name="Extras_Automation_AssistantsHint" xml:space="preserve"><value>Ny Ampio dia mampiditra ny PadForge, miaraka amin'ny skill azy, ao amin'io mpanampy io. Miasa amin'ny ambaratonga etsy ambony izy avy eo, ary miseho eo anilan'izay tondroiny ny teniny, eo ambanin'ny anarany.</value></data>
   <data name="Extras_Automation_Card_Scripts" xml:space="preserve"><value>Script</value></data>
@@ -5369,6 +5424,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Plugins_TC_ReadsPerSecond" xml:space="preserve"><value>Famakiana isan-tsegondra</value></data>
   <data name="Plugins_More_Hint" xml:space="preserve"><value>Ny kit plugin, sy ny log an'ny plugin fidinao</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Asio marika ny firaketana</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Ajanony ny Remote Play</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Version an'ny app</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>Runtime .NET</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>Version SDL</value></data>
@@ -5649,6 +5705,8 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Mifandray: {0}. Tsindrio hanokafana ny Automation.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Eto amin'ity PC ity: {0}. Avy amin'ny web: {1}. Tsindrio hanokafana ny Automation.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Mifandray avy amin'ny web: {0}. Tsindrio hanokafana ny Automation.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Mijery ity PC ity: {0}. Tsindrio hanokafana ny Remote Play.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Mijery ity PC ity: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Mapping SDL</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Vakiana ho</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Loharano</value></data>
@@ -5997,6 +6055,82 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Miafina</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Esory ireo fitaovana</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Hesorina ao amin'ny lisitry ny fitaovana ireo fitaovana {0} ary hadino ny fikirakirana voatahiriny.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Mangataha indray</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Andramo indray</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Jereo indray</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} afaka {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Mampifandray</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Mbola tsy misy valiny</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>Tsy mamaly ny {0}. Mbola manandrana hatrany i PadForge.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Mitady ny {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Tsy mifandray amin'ny {0} ity PC ity amin'izao fotoana izao. Mbola mitady hatrany i PadForge.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>Mila PadForge vaovao kokoa ny {0}</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Mbola tsy manana Remote Play ny version any.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Mitady fifandraisana mivantana amin'ny {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Tsy misy fifandraisana mivantana</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Mila fifandraisana mivantana amin'ny {0} ny sary, ary mbola tsy misy izany. Mbola mitady hatrany i PadForge. Manome izany ny VPN idiran'ny PC roa, toy ny ZeroTier.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Avelao izany ao amin'ny {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Misy fanontaniana ao amin'ny {0} raha haseho eto ny efijeriny. Tsindrio any ny Avelao.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Miandry mandritra ny {0} izy.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Manomboka ny sary</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Miandry ny Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>Mampiseho fanontaniana momba ny fiarovana na ny efijery fanidiana ny {0}, ary tsy avelan'ny Windows ho hita any ivelany ireo. Miverina ny sary avy eo.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Mampifandray indray</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Tapaka ny fifandraisana amin'ny {0}.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>Mbola manandrana mandritra ny {0} i PadForge.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Tsy navela</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Aza avela no valiny tao amin'ny {0}.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>Tsy mampiseho ny efijeriny amin'ity PC ity ny {0}. Azo ovaina ao amin'ny pejy Remote Play any aminy izany.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Tsy misy valiny</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Tsy nisy namaly ny fanontaniana tao amin'ny {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Mbola tsy azo atao</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Vao avy nandà ity PC ity ny {0}.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Miato ny Remote Play</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Hiverina izy {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Fitaovana efatra no mijery</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>Fitaovana efatra fara fahabetsany no ampisehoan'ny {0} ny efijeriny.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Misy fitaovana hafa mangataka</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Valio aloha ny fanontaniana ao amin'ny {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Najanona tao amin'ny {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>Ny PadForge ao amin'ny {0} no nampitsahatra ny sary eto.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Very ny fifandraisana</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>Tsy niverina ny {0}.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Tsy mandeha ny Remote Play</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Alefaso ao amin'ny PadForge ao amin'ny {0} izy.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Tsy misy efijery</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Tsy misy efijery mifandray amin'ny {0}.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Tsy misy sary</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Tsy afaka namorona ny sary ny {0}. Raha édition N an'ny Windows no ao aminy, dia apetraho any ny Media Feature Pack.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Nifarana ny sary</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Tsy afaka mampiseho azy ity PC ity</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Tsy mandeha eto ny décodeur an'ny Windows ho an'ny vidéo H.264. Raha édition N an'ny Windows ity, dia apetraho ny Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Tsy afaka mampiseho azy ity PC ity</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Tsy nety imbetsaka ny carte graphique eto. Mety hanampy ny fanavaozana ny pilote-ny.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Tsindrio ny sary raha hampiasa ny fitendrinao sy ny totozinao amin'ny {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Notazonin'ny Windows ho amin'ity PC ity ny fitendrinao sy ny totozinao. Tsindrio indray ny sary.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Tsindrio Ctrl+Alt+Shift+Z raha haka indray ny fitendrinao sy ny totozinao avy amin'ny {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Raha hampiasa ny fitendrinao sy ny totozinao eto, dia alefaso ny Fehezo ity PC ity ao amin'ny pejy Remote Play an'ny PadForge ao amin'ny {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Efijery fototra</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Efijery {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Feo</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Hamafin'ny feo</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Fikirakirana ny sary</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Hiala amin'ny efijery feno</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Kalitao</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Fahatarana kely indrindra</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Voalanjalanja</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Sary tsara indrindra</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Tsy nahazaka ny hafainganana ity PC ity, ka mandefa kely kokoa ho azy ny {0}. Misafidiana kalitao raha hanandrana indray ny sary feno.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Efijery</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Sary</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Manontolo</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Fenoy ny varavarankely</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Haben'ny tondro</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Jereo</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Mampiseho eto amin'ny varavarankely ny efijerin'io PC io, miaraka amin'ny feony.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Jereo ny PC hafa</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Jereo sy henoy eto ny PC nampifandraisina, ary milalaova ao aminy amin'ny contrôleur-nao manokana.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Voatanisa eto ny PC nampifandraisina manana PadForge 7 na vaovao kokoa rehefa mifandray izy ireo. Mampifandraisa iray ao amin'ny pejy [Remote Link].</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>Tsy afaka nitahiry ny kitapo plugin ny PadForge.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Hetsika {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Feo{0}</value></data>

@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>திரையில்</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>பிற நிரல்களுடன்</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>ஃபோன் அல்லது டேப்லெட்டைக் கட்டுப்படுத்தியாகப் பயன்படுத்தவும்.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>இந்த PC-யின் கேம்களை ஃபோன், டேப்லெட் அல்லது வேறொரு PC-யில் விளையாடவும்.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>ஹெட் டிராக்கர் அல்லது VR ஹெட்செட் மூலம் சுற்றிப் பார்க்கவும்.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>ஓட்டுநர் கேம்களின் வேகம், மிதிகள், கியர்களை மேப் செய்யவும்.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>பார்வையாளர்கள் அரட்டையில் தட்டச்சு செய்து பொத்தான்களை அழுத்தட்டும்.</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>லாஞ்சர்கள், ஸ்கிரிப்ட்கள், உதவியாளர்கள் PadForge உடன் செயல்பட அனுமதிக்கவும்.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>நிரல்கள் வழங்கும் சாதனங்களைச் சேர்க்கவும்.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>போர்ட், சாதாரண HTTP, அணுகல் குறியீடு</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>மெய்நிகர் கட்டுப்படுத்தி, ஒலி, போர்ட்</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>தானியங்கி மறுஇணைப்பு, போர்ட், இணைசேர்ப்பு அடையாளம், முகவரி மூலம் இணை</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>போர்ட், DSX.exe மாற்றுநிரல்</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>போர்ட்டுகள், முழு வேகம், தனிப்பயன் வடிவங்கள்</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>சாதன வகைகள்</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>கால அளவு மற்றும் வெளியீடு</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>கால அளவு</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>சுயவிவர, கட்டுப்படுத்தி, சாதன மேலடுக்குகள் எவ்வளவு நேரம் இருக்கும் என்பது. துண்டிப்பு இரு மடங்கு நேரம் இருக்கும், ஷிஃப்ட் அடுக்கு ஃப்ளைஅவுட் அதன் அடுக்கு அமைக்கும் நேரம் வரை இருக்கும்.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>சுயவிவர, கட்டுப்படுத்தி, சாதன மேலடுக்குகள் எவ்வளவு நேரம் இருக்கும் என்பது. துண்டிப்பும், ஒரு சாதனம் இந்த PC-யைப் பார்க்கிறது என்ற அறிவிப்பும் இரு மடங்கு நேரம் இருக்கும். ஷிஃப்ட் அடுக்கு ஃப்ளைஅவுட் அதன் அடுக்கு அமைக்கும் நேரம் வரை இருக்கும்.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>வெளியீடு</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge-இன் சாளரம்</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>ஃபோன்கள்</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>எந்த ஃபோனும் இணைக்கப்படவில்லை.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>இணையும் ஃபோன் இங்கும் சாதனங்கள் பக்கத்திலும் தோன்றும், அங்கே அதை ஒரு கட்டுப்படுத்திக்கு ஒதுக்கலாம்.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>தொலை விளையாட்டு</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>இந்த PC-யை வேறொரு சாதனத்தில் பார்த்து, கேட்டு, அங்கிருந்தே விளையாடுங்கள். அதில் எதையும் நிறுவ வேண்டாம்.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>தொலை விளையாட்டை இயக்கு</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>அணைக்கப்பட்டுள்ளது. எந்தச் சாதனமும் இந்த PC-யைப் பார்க்க முடியாது.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>எஞ்சின் நிறுத்தப்பட்டுள்ளது. அது தொடங்கும்போது சாதனங்கள் பார்க்கலாம்.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>தொடங்குகிறது…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>இடைநிறுத்தப்பட்டுள்ளது. மீண்டும் தொடங்குவது: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>இப்போது பார்ப்பவை: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>தயார். யாரும் பார்க்கவில்லை.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>வேறொரு நிரல் அல்லது Windows போர்ட் {0}-ஐ வைத்துள்ளது, எனவே எந்தச் சாதனமும் பக்கத்தைத் திறக்க முடியாது. “மேலும்” என்பதன் கீழ் வேறு போர்ட்டைத் தேர்ந்தெடுக்கவும்.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>வேறொரு நிரல் அல்லது Windows UDP போர்ட் {0}-ஐ வைத்துள்ளது, எனவே படத்தை அனுப்ப முடியாது. “மேலும்” என்பதன் கீழ் வேறு போர்ட்டைத் தேர்ந்தெடுக்கவும்.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>இடைநிறுத்து</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 மணிநேரம்</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 மணிநேரம்</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 நாள்</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>தொடரு</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>அனைத்தையும் நிறுத்து</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>நிறுத்தித் தடு</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>இப்போது பார்ப்பவை</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>ஃபோன், டேப்லெட் அல்லது PC-யை இணை</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>அதே நெட்வொர்க்</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>சாதனத்தை இந்த PC உள்ள அதே நெட்வொர்க்கில் வைக்கவும்.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>சாதனத்தை இந்த PC உள்ள அதே ZeroTier நெட்வொர்க்கில் சேர்க்கவும்.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>அதன் கேமராவால் குறியீட்டை ஸ்கேன் செய்யவும், அல்லது அதன் உலாவியில் முகவரியைத் திறக்கவும்.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>PadForge-இன் சான்றிதழ் தனக்குத் தெரியாது என்று உலாவி எச்சரிக்கும். எச்சரிக்கையின் விவரங்களைத் திறந்து பக்கத்திற்குத் தொடர்ந்து செல்லவும்.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>இந்த PC கேட்கும்போது அதில் “அனுமதி” என்பதை அழுத்தவும்.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS அமைக்க முடியவில்லை, எனவே PadForge ஒரு சாதனத்தை அடையாளம் காண முடியாமல் ஒவ்வொரு முறையும் அதைப் பற்றிக் கேட்கும்.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>சாதனங்கள்</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>“{0}” இந்த PC-யைப் பார்க்க அனுமதிக்கவா?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>உலாவியிலிருந்து, முகவரி: {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>கோரிக்கை: {0}, இணைசேர்க்கப்பட்ட PC</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>அது இந்த PC-யின் திரையைப் பார்க்கும், ஒலியைக் கேட்கும், தன் சொந்தக் கட்டுப்படுத்தியால் விளையாடும்.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>இந்த PC-யைக் கட்டுப்படுத்தவும் அனுமதி</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>தொடுதல், சுட்டி, விசைப்பலகை மூலம் நீங்கள் இங்கே செய்யக்கூடிய அனைத்தையும் அதனால் செய்ய முடியும்.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>இந்தச் சாதனத்திற்கு நினைவில் கொள்</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>இடம்: {0}, தொடக்கம்: {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>இடம்: {0}, தொடக்கம்: {1}. இணைப்பு துண்டிக்கப்பட்டது. அது திரும்பி வர இரண்டு நிமிடங்கள் உள்ளன.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>அதனால் இந்த PC-யைக் கட்டுப்படுத்த முடியும்.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>இப்போது பார்க்கிறது.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>கடைசியாகப் பார்த்தது {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>இன்னும் பார்க்கவில்லை.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>இணைசேர்க்கப்பட்ட PC.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>இந்த PC-யைக் கட்டுப்படுத்து</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>பார்ப்பதற்கான அனுமதி</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>எப்போதும் அனுமதி</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>ஒவ்வொரு முறையும் கேள்</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>ஒருபோதும் அனுமதிக்காதே</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>தொலை விளையாட்டு வலைக் கட்டுப்படுத்தியின் போர்ட்டைப் பயன்படுத்துகிறது: பக்கத்திற்கு TCP, படத்திற்கு UDP.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>தானியங்கி மெய்நிகர் கட்டுப்படுத்தி</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>பார்க்கும் சாதனம் அதன் திரைப் பேட் அல்லது ஒரு கட்டுப்படுத்தியால் விளையாடும்போது, PadForge அதற்காக ஒரு Xbox 360 கட்டுப்படுத்தியைச் சேர்க்கும், உங்கள் மெய்நிகர் கட்டுப்படுத்திகளில் ஒன்று ஏற்கனவே அந்தச் சாதனத்தைப் பயன்படுத்தினால் தவிர.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>ஸ்ட்ரீம் செய்யும்போது இந்த PC-யை ஒலியடக்கு</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>ஒரு சாதனம் பார்க்கும்போது இந்த PC-யின் இயல்புநிலை வெளியீடு அமைதியாக இருக்கும், சாதனத்தில் ஒலி முழுவதும் தொடர்ந்து கேட்கும். யாரும் பார்க்காதபோது ஒலி முன்பு இருந்தபடியே திரும்பும். பதிப்பு 2004-க்கு முந்தைய Windows 10-இல், HDMI மற்றும் பல USB வெளியீடுகள் தொடர்ந்து ஒலிக்கும்.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>உங்கள் சேனல்</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>பார்வையாளர்கள் தட்டச்சு செய்யும் சொற்கள்</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>பார்வையாளர் !a போன்ற ஒரு சொல்லைத் தட்டச்சு செய்தால், சாதனங்கள் பக்கத்தின் Twitch அரட்டை வரிசையில் !a எதற்கு மேப் செய்யப்பட்டுள்ளதோ அதை PadForge அழுத்தும். அந்த வரிசையை எந்தச் சாதனத்தையும் போலக் கட்டுப்படுத்திக்கு ஒதுக்கவும்.</value></data>
@@ -1419,6 +1474,7 @@
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>{0} மணிக்கான ஒரு சிக்கல் பதிவு நீங்கள் படிப்பதற்காகக் காத்திருக்கிறது.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>மதிப்பாய்வு</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>பதிவில் குறியிடு</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>தொலை விளையாட்டை நிறுத்து</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>பயன்பாட்டுப் பதிப்பு</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>.NET ரன்டைம்</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>SDL பதிப்பு</value></data>
@@ -1858,7 +1914,7 @@
   <data name="Devices_HideTooltip" xml:space="preserve"><value>HidHide இயக்கி வழியாக இந்தச் சாதனத்தைப் பிற பயன்பாடுகளிடமிருந்து முழுமையாக மறைக்கும். ஏற்கெனவே இணைக்கப்பட்டிருந்த USB கட்டுப்படுத்தியை PadForge மறைக்கும்போது, அதை Windows-இல் மீண்டும் இணைக்கும், எனவே அதைத் திறந்து வைத்திருந்த எதுவும் அதை இழக்கும். Bluetooth கட்டுப்படுத்தி, அல்லது வேறொரு கட்டுப்படுத்தியுடன் ரிசீவரைப் பகிரும் கட்டுப்படுத்தி, அடுத்த முறை இணையும் வரை, மறைக்கப்படுவதற்கு முன் அதைத் திறந்த எதனுடனும் தொடர்ந்து இருக்கும்.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>இந்த விருப்பத்தை இயக்க HidHide இயக்கியை நிறுவவும்</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>மேப் செய்யப்பட்ட உள்ளீடுகளைத் தடு (ஹூக்குகள்)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>மேப் செய்யப்பட்ட குறிப்பிட்ட விசைகள்/பொத்தான்களை மட்டும் தடுக்கும், மேப் செய்யப்படாத உள்ளீடுகள் கடந்து செல்லும்</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>நீங்கள் மேப் செய்த உள்ளீடுகளை மட்டும் பிற நிரல்களுக்குச் செல்லாமல் தடுக்கும். மற்ற அனைத்தும் கடந்து செல்லும்.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>உள்ளீடுகளைச் சோதி</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>சாதனத்தின் அமைப்புகளைக் காணவும் உள்ளீடுகளைச் சோதிக்கவும் ஒரு சாதனத்தைத் தேர்ந்தெடுக்கவும்.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>அச்சுகள்</value></data>
@@ -1887,7 +1943,7 @@
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>இந்தச் சாதனத்திலிருந்து வரும் மேப் செய்யப்பட்ட உள்ளீடுகளைத் தடுக்கும்</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (இணைக்கப்பட்ட எல்லா {0} சாதனங்களுக்கும் பொருந்தும்)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>இது உங்களிடமுள்ள ஒரே {0} என்றால், உங்கள் கணினியுடன் ஊடாட முடியாமல் போகும். வேறொரு உள்ளீட்டுச் சாதனம் இருந்தால் மட்டுமே தொடரவும்.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>கணினியுடன் ஊடாடுவதற்கு இன்றியமையாத உள்ளீடுகளை (எ.கா. இடது/வலது கிளிக், X/Y நகர்வு) மேப் செய்தால், உங்கள் கணினியைக் கட்டுப்படுத்த முடியாமல் போகலாம். வேறொரு உள்ளீட்டுச் சாதனம் இருந்தால் மட்டுமே தொடரவும்.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>கணினியுடன் ஊடாடுவதற்கு இன்றியமையாத உள்ளீடுகளை (எ.கா. இடது/வலது கிளிக், X/Y நகர்வு) மேப் செய்தால், உங்கள் கணினியைக் கட்டுப்படுத்த முடியாமல் போகலாம். வேறொரு உள்ளீட்டுச் சாதனம் இருந்தால் மட்டுமே தொடரவும். சுட்டியை நேரடியாகப் படிக்கும் கேமுக்கு அது இன்னும் கிடைக்கும். “{0}” மூலம் USB சுட்டியை Windows-இடமிருந்து எடுத்துவிடலாம்.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>கணினியுடன் ஊடாடுவதற்கு இன்றியமையாத உள்ளீடுகளை (எ.கா. பொதுவான விசைகள்) மேப் செய்தால், உங்கள் கணினியைக் கட்டுப்படுத்த முடியாமல் போகலாம். வேறொரு உள்ளீட்டுச் சாதனம் இருந்தால் மட்டுமே தொடரவும்.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>இது {0}{1}.
 
@@ -5495,7 +5551,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>பியரை நேரடியாக அணுக முடியவில்லை. VPN வழியாக முகவரி மூலம் இணை என்பதை முயலவும்.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>இந்த PC-யின் குறியீடு</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>மற்றவருடன் குறியீடுகளைப் பரிமாறிக்கொள்ளுங்கள்: அவர் உங்களுடையதை ஒட்டும்போது, நீங்கள் அவருடையதை மேலும் என்பதன் கீழ் உள்ள முகவரி மூலம் இணை என்பதில் ஒட்டுங்கள், பிறகு இருவரும் இணைசேர் / இணை என்பதைக் கிளிக் செய்யுங்கள். இது இணையம் வழியாக ஒரு நேரடிப் பாதையைத் திறக்கும், VPN தேவையில்லை. தொலை இணைப்பு இயங்கும்போது குறியீடு புதுப்பிக்கப்படும்.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>இந்த நெட்வொர்க்கால் நேரடி இணைப்புகளை உருவாக்க முடியாது (இது மொபைல் ஹாட்ஸ்பாட் அல்லது கேரியர்-கிரேடு NAT போலத் தெரிகிறது). Tailscale போன்ற VPN-ஐப் பயன்படுத்தவும், அல்லது வீட்டு பிராட்பேண்டிலிருந்து இணைக்கவும்.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>இந்த நெட்வொர்க்கால் நேரடி இணைப்புகளை உருவாக்க முடியாது (இது மொபைல் ஹாட்ஸ்பாட் அல்லது கேரியர்-கிரேடு NAT போலத் தெரிகிறது). அப்போது இணைப்பு ஒரு ரிலே சேவையகம் வழியாக இயங்கும், அது தாமதத்தைக் கூட்டும். ZeroTier போன்ற VPN அல்லது வீட்டு பிராட்பேண்ட் மூலம் இதைத் தவிர்க்கலாம்.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>இந்த PC-யின் பொது முகவரியைக் கண்டறிய முடியவில்லை (தேவையான போக்குவரத்தை நெட்வொர்க் தடுக்கக்கூடும்). நேரடி இணைப்புகள் இங்கே வேலை செய்யாது. VPN-ஐப் பயன்படுத்தவும், அல்லது அதே நெட்வொர்க்கில் முகவரி மூலம் இணை என்பதைப் பயன்படுத்தவும்.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>கட்டுப்படுத்தி பேட்டரி குறைவு</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>கட்டுப்படுத்தி</value></data>
@@ -6837,6 +6893,8 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>இணைந்தவை: {0}. தானியக்கம் பக்கத்தைத் திறக்கச் சொடுக்கவும்.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>இந்த PC-யில்: {0}. இணையத்திலிருந்து: {1}. தானியக்கம் பக்கத்தைத் திறக்கச் சொடுக்கவும்.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>இணையத்திலிருந்து இணைந்தவை: {0}. தானியக்கம் பக்கத்தைத் திறக்கச் சொடுக்கவும்.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>இந்த PC-யைப் பார்ப்பவை: {0}. தொலை விளையாட்டைத் திறக்கக் கிளிக் செய்யவும்.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>இந்த PC-யைப் பார்ப்பவை: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL மேப்பிங்</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>படிக்கப்படுவது</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>மூலம்</value></data>
@@ -7198,6 +7256,82 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>மறைக்கப்பட்டவை</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>சாதனங்களை அகற்று</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} சாதனங்கள் சாதனப் பட்டியலிலிருந்து அகற்றப்படும், அவற்றின் சேமித்த அமைப்புகளும் நீக்கப்படும்.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>மீண்டும் கேள்</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>மீண்டும் முயல்</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>மீண்டும் பார்</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0}: {1} கழித்து</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>இணைக்கிறது</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>இன்னும் பதில் இல்லை</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} பதிலளிக்கவில்லை. PadForge தொடர்ந்து முயல்கிறது.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>தேடப்படுகிறது: {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>இந்த PC-க்கு {0} உடன் இப்போது இணைப்பு இல்லை. PadForge தொடர்ந்து தேடுகிறது.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0}: புதிய PadForge தேவை</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>அங்குள்ள பதிப்பில் தொலை விளையாட்டு இன்னும் இல்லை.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>{0} உடன் நேரடி இணைப்பு தேடப்படுகிறது.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>நேரடி இணைப்பு இல்லை</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>படத்திற்கு {0} உடன் நேரடி இணைப்பு தேவை, இதுவரை அது இல்லை. PadForge தொடர்ந்து தேடுகிறது. ZeroTier போன்ற, இரு PC-களும் சேர்ந்துள்ள ஒரு VPN அவற்றுக்கு நேரடி இணைப்பைத் தரும்.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>{0} என்ற PC-யில் அனுமதியுங்கள்</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>{0} என்ற PC-யின் திரையை இங்கே காட்டலாமா என்ற கேள்வி அங்கே காட்டப்படுகிறது. அங்கே “அனுமதி” என்பதை அழுத்தவும்.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>அது காத்திருக்கும் நேரம்: {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>படம் தொடங்குகிறது</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Windows-க்காகக் காத்திருக்கிறது</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} ஒரு பாதுகாப்பு அனுமதிக் கோரிக்கையை அல்லது அதன் பூட்டுத் திரையைக் காட்டுகிறது, Windows அவற்றை மறைவாக வைக்கும். அதன் பிறகு படம் திரும்பும்.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>மீண்டும் இணைக்கிறது</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>{0} உடனான இணைப்பு துண்டிக்கப்பட்டது.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge இன்னும் {0} நேரம் முயலும்.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>அனுமதிக்கப்படவில்லை</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>{0} என்ற PC-யில் அளிக்கப்பட்ட பதில்: “அனுமதிக்காதே”.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} தன் திரையை இந்த PC-க்குக் காட்டாது. அதன் “தொலை விளையாட்டு” பக்கத்தில் இதை மாற்றலாம்.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>பதில் இல்லை</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>{0} என்ற PC-யில் கேள்விக்கு யாரும் பதிலளிக்கவில்லை.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>இன்னும் இல்லை</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} சற்று முன் இந்த PC-யை அனுமதிக்கவில்லை.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>தொலை விளையாட்டு இடைநிறுத்தப்பட்டுள்ளது</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>அது {0} திரும்பும்.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>நான்கு சாதனங்கள் பார்க்கின்றன</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} அதிகபட்சம் நான்கு சாதனங்களுக்குத் தன் திரையைக் காட்டும்.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>பிற சாதனங்கள் கேட்கின்றன</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>முதலில் {0} என்ற PC-யில் உள்ள கேள்விகளுக்குப் பதிலளிக்கவும்.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>{0} என்ற PC-யில் நிறுத்தப்பட்டது</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>{0} என்ற PC-யில் உள்ள PadForge இங்கே படத்தை முடித்தது.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>இணைப்பு இழக்கப்பட்டது</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} திரும்பி வரவில்லை.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>தொலை விளையாட்டு அணைக்கப்பட்டுள்ளது</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>{0} என்ற PC-யில் PadForge-இல் அதை ஆன் செய்யவும்.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>காட்சி இல்லை</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} உடன் எந்தக் காட்சியும் இணைக்கப்படவில்லை.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>படம் இல்லை</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} என்ற PC-யால் படத்தை உருவாக்க முடியவில்லை. அதில் Windows-இன் N பதிப்பு இருந்தால், அங்கே Media Feature Pack-ஐ நிறுவவும்.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>படம் முடிந்தது</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>இந்த PC-யால் அதைக் காட்ட முடியாது</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>H.264 வீடியோவுக்கான Windows-இன் சொந்த டிகோடர் இங்கே வேலை செய்யவில்லை. Windows-இன் N பதிப்பில், Media Feature Pack-ஐ நிறுவவும்.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>இந்த PC-யால் அதைக் காட்ட முடியாது</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>இங்குள்ள கிராபிக்ஸ் கார்டு மீண்டும் மீண்டும் தோல்வியடைந்தது. அதன் இயக்கியைப் புதுப்பிப்பது உதவலாம்.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>உங்கள் விசைப்பலகையையும் சுட்டியையும் {0} என்ற PC-யில் பயன்படுத்தப் படத்தைக் கிளிக் செய்யவும்.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows உங்கள் விசைப்பலகையையும் சுட்டியையும் இந்த PC-யிலேயே வைத்துக்கொண்டது. படத்தை மீண்டும் கிளிக் செய்யவும்.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>{0} என்ற PC-யிலிருந்து உங்கள் விசைப்பலகையையும் சுட்டியையும் திரும்பப் பெற Ctrl+Alt+Shift+Z அழுத்தவும்.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>உங்கள் விசைப்பலகையையும் சுட்டியையும் இங்கே பயன்படுத்த, {0} என்ற PC-யில் PadForge-இன் “தொலை விளையாட்டு” பக்கத்தில் “இந்த PC-யைக் கட்டுப்படுத்து” என்பதை ஆன் செய்யவும்.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>முதன்மைக் காட்சி</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>காட்சி {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>ஒலி</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>ஒலியளவு</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>பட அமைப்புகள்</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>முழுத்திரையிலிருந்து வெளியேறு</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>தரம்</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>குறைந்தபட்ச தாமதம்</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>சமநிலை</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>சிறந்த படம்</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>இந்த PC-யால் ஈடுகொடுக்க முடியவில்லை, எனவே {0} இதற்குக் குறைவாக அனுப்புகிறது. முழுப் படத்தை மீண்டும் முயல ஒரு தரத்தைத் தேர்ந்தெடுக்கவும்.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>காட்சி</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>படம்</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>முழுப் படம்</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>சாளரத்தை நிரப்பு</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>சுட்டிக்குறி அளவு</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>பார்</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>அந்த PC-யின் திரையை, அதன் ஒலியுடன், இங்கே ஒரு சாளரத்தில் காட்டும்.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>வேறொரு PC-யைப் பார்</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>இணைசேர்க்கப்பட்ட PC-யை இங்கே பார்த்து, கேட்டு, உங்கள் சொந்தக் கட்டுப்படுத்திகளால் அதில் விளையாடுங்கள்.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>PadForge 7 அல்லது அதற்குப் பிந்தைய பதிப்பு உள்ள இணைசேர்க்கப்பட்ட PC-கள், இணைப்பில் இருக்கும்போது இங்கே பட்டியலிடப்படும். [தொலை இணைப்பு] பக்கத்தில் ஒன்றை இணைசேர்க்கவும்.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>நிறங்கள் நேரடியாக {0}-க்குச் செல்லும். நிறச் சுழற்சி அல்லது ஒலியைப் பின்தொடரும் நிறங்கள் போன்ற மாறும் நிறங்கள் அதைச் சென்றடையாது. மாறாத நிறம் சென்றடையும்.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>அனைத்துக் கோப்புகள் (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge சுயவிவரம் (*{0})|*{0}</value></data>

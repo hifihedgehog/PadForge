@@ -848,7 +848,7 @@
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Ilemmengna a naan-anay daytoy a device kadagiti sabali nga aplikasion babaen ti HidHide a driver. No ilemmeng ti PadForge ti USB controller a nakakonekta ngaminen, ikonektana manen daytoy iti Windows, isu a maawan daytoy iti aniaman a nanglukat iti dayta. Ti Bluetooth controller, wenno ti controller a makibingay iti receiver iti sabali a controller, ket agtalinaed iti aniaman a nanglukat iti dayta sakbay a nailemmeng agingga iti sumaruno a panagkonektana.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Ikabil ti HidHide a driver tapno maisindi daytoy a pagpilian</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Lapdan dagiti na-map nga input (Hooks)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Lapdanna laeng dagiti espesipiko a key/butones a na-map, ket palubosanna a lumasat dagiti saan a na-map nga input</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Dagiti laeng input nga in-map-mo ti lapdanna a makadanon kadagiti sabali a programa. Lumasat ti amin a sabali.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Subokan dagiti input</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Mangpili iti device tapno makita dagiti settings-na ken masubok dagiti input-na.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Dagiti axis</value></data>
@@ -872,7 +872,7 @@
   <data name="Devices_Gyro" xml:space="preserve"><value>Gyro</value></data>
   <data name="Devices_Nfc" xml:space="preserve"><value>NFC</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>No daytoy laeng ti {0} nga adda kenka, maawan ti kabaelam a mangusar iti sistemam. Ituloy laeng no adda sabali nga input device a magun-odmo.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>No i-map mo dagiti input a kasapulan iti panangusar iti sistema (kas pagarigan, kannigid/kannawan a click, X/Y a panaggaraw), mabalin a maawan ti kabaelam a mangkontrol iti sistemam. Ituloy laeng no adda sabali nga input device a magun-odmo.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>No i-map mo dagiti input a kasapulan iti panangusar iti sistema (kas pagarigan, kannigid/kannawan a click, X/Y a panaggaraw), mabalin a maawan ti kabaelam a mangkontrol iti sistemam. Ituloy laeng no adda sabali nga input device a magun-odmo. Ti ay-ayam a direkta a mangbasa iti mouse ket maawatna latta daytoy. Mabalin nga ikkaten ti USB mouse iti Windows babaen ti {0}.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>No i-map mo dagiti input a kasapulan iti panangusar iti sistema (kas pagarigan, dagiti gagangay a key), mabalin a maawan ti kabaelam a mangkontrol iti sistemam. Ituloy laeng no adda sabali nga input device a magun-odmo.</value></data>
   <data name="Devices_DeviceKind_Mouse" xml:space="preserve"><value>mouse</value></data>
   <data name="Devices_DeviceKind_Keyboard" xml:space="preserve"><value>keyboard</value></data>
@@ -4188,7 +4188,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Kita ti device</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Kaatiddog ken output</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Kaatiddog</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>No kasano kaatiddog nga agtalinaed dagiti overlay ti profile, controller ken device. Mamindua ti kaatiddog ti overlay ti panagdiskonekta, ken agtalinaed ti Shift Layer Flyout iti kaatiddog nga ikabil ti layer-na.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>No kasano kaatiddog nga agtalinaed dagiti overlay ti profile, controller ken device. Mamindua ti kaatiddog ti overlay ti panagdiskonekta ken ti pakaammo nga adda device nga agbuybuya iti daytoy a PC. Agtalinaed ti Shift Layer Flyout iti kaatiddog nga ikabil ti layer-na.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Output</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Window ti PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -4205,6 +4205,59 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Dagiti telepono</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Awan ti nakakonekta a telepono.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Ti telepono a sumilpo ket agparang ditoy ken iti panid a Dagiti device, a pangisaadam kenkuana iti maysa a controller.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Remote Play</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Kitaen ken denggen daytoy a PC iti sabali a device ken agay-ayam manipud sadiay. Awan ti maikabil iti dayta a device.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>I-enable ti Remote Play</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Nakaiddep. Awan ti device a makabuya iti daytoy a PC.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Nakasardeng ti engine. Makabuya dagiti device inton mangrugi daytoy.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Mangrugrugi…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Naipasardeng agingga iti {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Agbuybuya ita: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Nakasagana. Awan ti agbuybuya.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Us-usaren ti sabali a programa wenno ti Windows ti port {0}, isu nga awan ti device a makalukat iti panid. Mangpili iti sabali a port iti Ad-adu pay.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Us-usaren ti sabali a programa wenno ti Windows ti UDP port {0}, isu nga awan ti ladawan a maipatulod. Mangpili iti sabali a port iti Ad-adu pay.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Ipasardeng</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 nga oras</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 nga oras</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 nga aldaw</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Ituloy</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Isardeng amin</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Isardeng ken lapdan</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Agbuybuya ita</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Ikonekta ti telepono, tablet wenno PC</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Isu met laeng a network</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Ikabil ti device iti isu met laeng a network ti daytoy a PC.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Isilpo ti device iti isu met laeng a ZeroTier network ti daytoy a PC.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>I-scan ti code babaen ti camera-na, wenno lukatan ti address iti browser-na.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Mamakdaar ti browser a saanna nga am-ammo ti certificate ti PadForge. Lukatan dagiti detalye ti pakdaar ken agtuloy iti panid.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Pindutem ti Ipalubos iti daytoy a PC inton agsaludsod daytoy.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>Saan a naisagana ti HTTPS, isu a saan a mailasin ti PadForge ti device ken agsaludsod maipapan iti dayta iti tunggal gundaway.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Dagiti device</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Palubosan ti “{0}” a mangbuya iti daytoy a PC?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Manipud iti browser iti {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Manipud iti {0}, na-pair a PC</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Makitana ti screen daytoy a PC, mangngegna ti uni daytoy, ken agay-ayam babaen ti bukodna a controller.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Palubosan met a mangkontrol iti daytoy a PC</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Babaen ti touch, mouse ken keyboard, maaramidna ti amin a maaramidmo ditoy.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Laglagipen para iti daytoy a device</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Manipud iti {0}, sipud pay iti {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Manipud iti {0}, sipud pay iti {1}. Napugsat ti koneksion. Adda dua a minutona nga agsubli.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Makontrolna daytoy a PC.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Agbuybuya ita.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Naudi a nagbuya: {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Saan pay a nagbuya.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>Na-pair a PC.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Kontrolen daytoy a PC</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Pammalubos nga agbuya</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Kanayon nga ipalubos</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Agsaludsod iti tunggal gundaway</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Saan a pulos nga ipalubos</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Usaren ti Remote Play ti port ti web controller: TCP para iti panid, UDP para iti ladawan.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Automatiko a virtual controller</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>No ti agbuybuya a device ket agay-ayam babaen ti pad iti screen-na wenno controller, manginayon ti PadForge iti Xbox 360 controller para iti dayta, malaksid no us-usaren dayta ti maysa kadagiti virtual controller-mo.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>I-mute daytoy a PC bayat ti streaming</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Naulimek ti default nga output daytoy a PC bayat nga agbuybuya ti device, ken mangngeg latta ti device ti amin. Inton awanen ti agbuybuya, agsubli ti uni iti dati a kasasaadna. Iti Windows 10 sakbay ti bersion 2004, agtultuloy nga agtokar ti HDMI ken ti adu nga USB output.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Ti channel-mo</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Dagiti sao a mabalin nga i-type dagiti agbuybuya</value></data>
   <data name="Extras_TwitchChat_DisplayTitle" xml:space="preserve"><value>Ladawan para iti broadcast-mo</value></data>
@@ -4753,10 +4806,12 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Status_SteamVRRunningCloseFirst" xml:space="preserve"><value>Agtartaray ti SteamVR. Irikepmo daytoy sakbay nga ikkatem.</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Kadua dagiti sabali a programa</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Usaren ti telepono wenno tablet a kas controller.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Ayamen dagiti ay-ayam daytoy a PC iti telepono, tablet wenno sabali a PC.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Kumita iti aglawlaw babaen ti head tracker wenno VR headset.</value></data>
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Ipalubos kadagiti launcher, script ken assistant nga agtrabaho iti PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Agnayon kadagiti device nga ited dagiti programa.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Port, HTTP nga awan ti encryption, code ti panagserrek</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Virtual controller, uni, port</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Ipalubos dagiti programa iti ruar</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Ti mabalin nga aramiden dagiti programa</value></data>
   <data name="Extras_Automation_Level" xml:space="preserve"><value>Level</value></data>
@@ -4990,6 +5045,7 @@ Adda kopia ti napalabas a bersion iti daytoy a folder: {1}</value></data>
   <data name="Automation_Pointer_Pick_Format" xml:space="preserve"><value>Pilien ti {0}.</value></data>
   <data name="Automation_Pointer_ClearSearch" xml:space="preserve"><value>Ikkaten dagiti sao iti kahon ti panagbiruk.</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Markaan ti recording</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Isardeng ti Remote Play</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Bersion ti app</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>Bersion ti SDL</value></data>
   <data name="Mapping_MouseTravelCounts_Tooltip_Dpi" xml:space="preserve"><value>No naikeddeng ti DPI ti mouse iti panel ti device-na, agparang met ti travel iti sentimetro.</value></data>
@@ -5277,6 +5333,8 @@ Adda kopia ti napalabas a bersion iti daytoy a folder: {1}</value></data>
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Nakakonekta: {0}. I-click tapno lukatan ti Automasion.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Iti daytoy a PC: {0}. Manipud iti web: {1}. I-click tapno lukatan ti Automasion.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Nakakonekta manipud iti web: {0}. I-click tapno lukatan ti Automasion.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Agbuybuya iti daytoy a PC: {0}. I-click tapno lukatan ti Remote Play.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Agbuybuya iti daytoy a PC: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL Mapping</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Basaen a kas</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Manipud</value></data>
@@ -5622,6 +5680,82 @@ Adda kopia ti napalabas a bersion iti daytoy a folder: {1}</value></data>
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Nailemmeng</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Ikkaten dagiti device</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Maikkat ti {0} a device iti listaan dagiti device ket malipatan dagiti naidulin a settings-da.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Agdawat manen</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Padasen manen</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Buyaen manen</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} kalpasan ti {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Kumonkonekta</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Awan pay ti sungbat</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>Saan a sumungbat ti {0}. Agtultuloy a mangpadas ti PadForge.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Birbiroken ti {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Awan ita ti koneksion daytoy a PC iti {0}. Agtultuloy nga agbirok ti PadForge.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>Kasapulan ti {0} ti nabarbaro a PadForge</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Awan pay ti Remote Play iti bersion sadiay.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Agbirbirok iti direkta a koneksion iti {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Awan ti direkta a koneksion</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Kasapulan ti ladawan ti direkta a koneksion iti {0}, ket awan pay ti kasta. Agtultuloy nga agbirok ti PadForge. Ti VPN a pakaikonektaan ti dua a PC, kas iti ZeroTier, ket mangted iti direkta a koneksion.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Ipalubos iti {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Adda saludsod iti {0} no ipakitana ti screen-na ditoy. Pindutem ti Ipalubos sadiay.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Aguray daytoy iti {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Mangrugrugi ti ladawan</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Ur-urayen ti Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>Ipakpakita ti {0} ti saludsod ti seguridad wenno ti lock screen-na, ket saan nga ipakita ti Windows dagita iti sabali. Agsubli ti ladawan kalpasanna.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Kumonkonekta manen</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Napugsat ti koneksion iti {0}.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>Agtultuloy a mangpadas ti PadForge iti uneg ti {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Saan a naipalubos</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Ti sungbat iti {0} ket Saan nga ipalubos.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>Saan nga ipakita ti {0} ti screen-na iti daytoy a PC. Mabaliwan dayta iti panid a Remote Play sadiay.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Awan ti sungbat</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Awan ti simmungbat iti saludsod iti {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Saan pay</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Itay laeng, saan a pinalubosan ti {0} daytoy a PC.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Naipasardeng ti Remote Play</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Agsublinto daytoy: {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Agbuybuya ti uppat a device</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>Agingga laeng iti uppat a device ti pangipakitaan ti {0} iti screen-na.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Agdawdawat dagiti sabali a device</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Sungbatam nga umuna dagiti saludsod iti {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Naisardeng iti {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>Insardeng ti PadForge iti {0} ti ladawan ditoy.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Napukaw ti koneksion</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>Saan a nagsubli ti {0}.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Nakaiddep ti Remote Play</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Sindiam daytoy iti PadForge iti {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Awan ti display</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Awan ti display a nakakonekta iti {0}.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Awan ti ladawan</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Saan a naaramid ti {0} ti ladawan. No addaan daytoy iti N edition ti Windows, ikabil ti Media Feature Pack sadiay.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Nagpatingga ti ladawan</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Saan a maipakita daytoy a PC ti ladawan</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Saan nga agandar ditoy ti bukod a decoder ti Windows para iti H.264 a video. Iti N edition ti Windows, ikabil ti Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Saan a maipakita daytoy a PC ti ladawan</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Namin-adu a napaay ti graphics card ditoy. Mabalin a makatulong ti panang-update iti driver-na.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>I-click ti ladawan tapno usaren ti keyboard ken mouse-mo iti {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Pinagtalinaed ti Windows ti keyboard ken mouse-mo iti daytoy a PC. I-click manen ti ladawan.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Pindutem ti Ctrl+Alt+Shift+Z tapno maisubli ti keyboard ken mouse-mo manipud iti {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Tapno mausar ti keyboard ken mouse-mo ditoy, sindiam ti Kontrolen daytoy a PC iti panid a Remote Play ti PadForge iti {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Kangrunaan a display</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Display {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Uni</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Volume</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Dagiti setting ti ladawan</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Rummuar iti sibubukel a screen</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Kalidad</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Kabassitan a panaguray</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Balanse</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Kasayaatan a ladawan</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Saan a nakakamakam daytoy a PC, isu a basbassit ti ipatulod ti {0}. Mangpili iti kalidad tapno padasen manen ti naan-anay a ladawan.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Display</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Ladawan</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Sibubukel</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Punnuen ti window</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Kadakkel ti pointer</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Buyaen</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Ipakitana ti screen dayta a PC iti maysa a window ditoy, agraman ti unina.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Buyaen ti sabali a PC</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Kitaen ken denggen ditoy ti na-pair a PC, ken agay-ayam iti dayta babaen kadagiti bukodmo a controller.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Mailista ditoy dagiti na-pair a PC nga addaan iti PadForge 7 wenno nabarbaro bayat a nakakonektada. Mangi-pair iti maysa iti panid a [Remote Link].</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>Saan a naidulin ti PadForge ti plugin kit.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Aktibidad {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Uni{0}</value></data>
@@ -5686,4 +5820,5 @@ Adda kopia ti napalabas a bersion iti daytoy a folder: {1}</value></data>
   <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>Agus-usar ti PadForge iti HIDMaestro ket saanen a kasapulan dagiti daan a driver: {0}.
 
 Kayatmo kadi nga i-uninstall ti PadForge dagitoy ita? Kasapulan daytoy ti pammalubos ti administrator ket mabalin a mabayag bassit.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Saan a makaaramid daytoy a network kadagiti direkta a koneksion (kasla mobile hotspot wenno carrier-grade NAT daytoy). Lumasat ngarud ti link iti maysa a relay, a mangnayon iti panaguray. Maliklikan dayta babaen ti VPN a kas iti ZeroTier, wenno ti broadband iti balay.</value></data>
 </root>

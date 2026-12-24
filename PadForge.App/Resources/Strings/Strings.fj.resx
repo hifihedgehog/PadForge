@@ -358,6 +358,7 @@
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>E dua na rekodi ni leqa mai na {0} e waraki iko tiko mo wilika.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Raica tale</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Vakatakilakilataka na rekoti</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Tarova na Remote Play</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Vosa</value></data>
   <data name="Settings_LanguageDesc" xml:space="preserve"><value>Digitaka na vosa o taleitaka me vakaraitaki.</value></data>
   <data name="About_UpToDate" xml:space="preserve"><value>Sa vakavoutaki.</value></data>
@@ -507,7 +508,7 @@
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>tarova na input e map mai na iyaya qo</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (me baleta na {0} kece e semati tiko)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Ke qo ga na nomu {0}, ena sega ni rawa ni o vakayagataka na nomu sisitemu. Toso ga ke tu vei iko e dua tale na iyaya ni input.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Ke o map na input e bibi me baleta na nomu vakayagataka na sisitemu (me kena ivakaraitaki, na kiliki imawi/imatau, na toso X/Y), e rawa ni sega ni rawa ni o lewa na nomu sisitemu. Toso ga ke tu vei iko e dua tale na iyaya ni input.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Ke o map na input e bibi me baleta na nomu vakayagataka na sisitemu (me kena ivakaraitaki, na kiliki imawi/imatau, na toso X/Y), e rawa ni sega ni rawa ni o lewa na nomu sisitemu. Toso ga ke tu vei iko e dua tale na iyaya ni input. E dua na qito e wilika vakadodonu na mouse e taura tiko ga na kena input. E rawa ni kau tani mai na Windows e dua na mouse USB ena {0}.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Ke o map na input e bibi me baleta na nomu vakayagataka na sisitemu (me kena ivakaraitaki, na key e vakayagataki vakalevu), e rawa ni sega ni rawa ni o lewa na nomu sisitemu. Toso ga ke tu vei iko e dua tale na iyaya ni input.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Qo ena {0}{1}.
 
@@ -1959,7 +1960,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Mataqali iyaya</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Balavu ni gauna kei na output</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Balavu ni gauna</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Na balavu ni gauna e tiko kina na overlay ni profile, ni controller kei na iyaya. E tiko vakarua na balavu na overlay ni iyaya e sega ni semati, ia na Shift Layer Flyout e tiko ena gauna e lewa na kena layer.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Na balavu ni gauna e tiko kina na overlay ni profile, ni controller kei na iyaya. E tiko vakarua na balavu na overlay ni iyaya e sega ni semati, kei na kena e tukuna ni vakaraica tiko na PC oqo e dua na iyaya. Na Shift Layer Flyout e tiko ena gauna e lewa na kena layer.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Output</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Window ni PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -1974,6 +1975,59 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Talevoni</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>E sega ni dua na talevoni e semati.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Na talevoni e sema e basika eke kei na tabana Devices, ka o lesia kina ki na dua na controller.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Remote Play</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Raica ka rogoca na PC oqo ena dua tale na iyaya, ka qito mai kina. E sega ni dua na ka me vakacurumi kina.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Vakacilava na Remote Play</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Sa vakamatei. E sega ni dua na iyaya e rawa ni vakaraica na PC oqo.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Sa tarovi na engine. E rawa ni vakaraica na iyaya ni tekivu.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Sa tekivu tiko…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Sa vakacegui me yacova na {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>E vakaraica tiko qo: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Sa vakarau. E sega ni dua e vakaraica tiko.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>E taura tiko na port {0} e dua tale na program se na Windows, sa sega kina ni rawa ni dolava na tabana e dua na iyaya. Digitaka e dua tale na port ena Eso tale.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>E taura tiko na port UDP {0} e dua tale na program se na Windows, sa sega kina ni rawa ni vakauti e dua na iyaloyalo. Digitaka e dua tale na port ena Eso tale.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Vakacegua</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 na aua</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 na aua</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 na siga</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Tomana</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Tarova kece</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Tarova ka vakatabuya</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>E vakaraica tiko qo</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Semata e dua na talevoni, tablet se PC</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Network vata</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Biuta na iyaya ena network e tiko kina na PC oqo.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Semata na iyaya ki na network ni ZeroTier e tiko kina na PC oqo.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Scan na code ena nona kamera, se dolava na address ena nona browser.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>E veivakasalataki na browser ni sega ni kila na setifiketi ni PadForge. Dolava na ivakamacala ni ivakasala, qai toso yani ki na tabana.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Tabaka na Vakatara ena PC oqo ni taroga.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>E sega ni rawa ni vakarautaki na HTTPS, sa sega kina ni rawa ni kila na PadForge e dua na iyaya, ka taroga ena veigauna kece.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Iyaya</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Vakatara na “{0}” me vakaraica na PC oqo?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Mai na dua na browser ena {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Mai na {0}, e dua na PC e pair</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>E raica na sikirini ni PC oqo, rogoca na kena rorogo, ka qito ena nona controller.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Vakatara talega me lewa na PC oqo</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Ena touch, mouse kei na keyboard, e rawa ni cakava na veika kece o rawa ni cakava eke.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Nanuma me baleta na iyaya oqo</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Mai na {0}, tekivu ena {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Mai na {0}, tekivu ena {1}. Sa mudu na isema. E rua na miniti me lesu tale mai kina.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>E rawa ni lewa na PC oqo.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>E vakaraica tiko qo.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Vakaraica vakaotioti {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Se bera ni vakaraica.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>PC e pair.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Lewa na PC oqo</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Veivakatarai me vakaraica</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Vakatara ena veigauna kece</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Taroga ena veigauna kece</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Kakua vakadua ni vakatara</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>E vakayagataka na Remote Play na port ni Web Controller: TCP me baleta na tabana, UDP me baleta na iyaloyalo.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Controller vakaivakarau e vakuri vakataki koya</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Ni qito e dua na iyaya e vakaraica tiko na PC oqo ena pad ena nona sikirini se ena dua na controller, e vakuria na PadForge e dua na controller Xbox 360 me nona, vakavo ke sa vakayagataka tiko na iyaya oya e dua na nomu controller vakaivakarau.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Vakagaluya na PC oqo ni vakaraici tiko</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>E galu na output taumada ni PC oqo ni vakaraica tiko e dua na iyaya, ia e rogoca tiko ga na iyaya na veika kece. Ni sa sega ni dua e vakaraica tiko, e lesu tale na rorogo me vaka e liu. Ena Windows 10 ni bera na version 2004, e rogo tiko ga na HDMI kei na levu na output USB.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Nomu channel</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>E vola e dua na dausarasara e dua na vosa me vaka na !a, ka tabaka na PadForge na ka e map kina na !a ena laini Twitch Chat ena tabana Devices. Lesia na laini oqo ki na dua na controller me vaka e dua tale na iyaya.</value></data>
   <data name="Extras_RemoteLink_NoPaired" xml:space="preserve"><value>E sega ni dua na PC e pair.</value></data>
@@ -2374,6 +2428,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Extras_Subtitle" xml:space="preserve"><value>Na veika o rawa ni digitaka. E sega ni cakacaka e dua me yacova ni o vakacilava.</value></data>
   <data name="Extras_OnCount_Format" xml:space="preserve"><value>{0} mai na {1} e vakayagataki</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Vakayagataka e dua na talevoni se tablet me controller.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Qitora na qito ni PC oqo ena dua na talevoni, tablet se dua tale na PC.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Rai wavoki ena dua na head tracker se VR headset.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Map na totolo, na pedal kei na gear mai na qito ni draiva.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Vakatara me ra tabaka na bulukau ko ira era sarava, ena nodra vola ena chat.</value></data>
@@ -3198,6 +3253,8 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Sa semati: {0}. Tabaka me dolavi na Automation.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Ena PC oqo: {0}. Mai na web: {1}. Tabaka me dolavi na Automation.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Sa semati mai na web: {0}. Tabaka me dolavi na Automation.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>E vakaraica tiko na PC oqo: {0}. Kiliki mo dolava na Remote Play.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>E vakaraica tiko na PC oqo: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL Mapping</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Mai</value></data>
   <data name="SdlMapping_Id" xml:space="preserve"><value>ID</value></data>
@@ -3262,6 +3319,82 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Vunitaki</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Kauta tani na iyaya sa digitaki</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>E {0} na iyaya ena kau tani mai na lisi ni iyaya, ka na guilecavi na nodra setting e maroroi.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Taroga tale</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Tovolea tale</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Vakaraica tale</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} ni oti e {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Sa vakasemati tiko</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Se sega ni dua na isau</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>E sega ni sauma na {0}. E tovolea tiko ga na PadForge.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Vakasaqarai tiko na {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>E sega ni semati tiko na PC oqo ki na {0} ena gauna qo. E vakasaqara tiko ga na PadForge.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>E gadreva na {0} e dua na PadForge vou cake</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Se sega ni tiko na Remote Play ena version e tu kina.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Vakasaqarai tiko e dua na isema vakadodonu ki na {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Sega na isema vakadodonu</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>E gadreva na iyaloyalo e dua na isema vakadodonu ki na {0}, ka se sega ni dua. E vakasaqara tiko ga na PadForge. E dua na VPN erau tiko vata kina na PC ruarua, me vaka na ZeroTier, e solia vei rau e dua.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Vakatara ena {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>E dua na card ni taro ena {0} e taroga se me vakaraitaka na nona sikirini eke. Tabaka na Vakatara e kea.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>E waraka tiko me {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Sa tekivu tiko na iyaloyalo</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Waraki tiko na Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>E vakaraitaka tiko na {0} e dua na taro ni veitaqomaki se na nona lock screen, ka vunia oqori na Windows. Ena qai lesu tale mai na iyaloyalo.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Sa vakasemati tale tiko</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Sa mudu na isema ki na {0}.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>E tovolea tiko ga na PadForge me {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Sega ni vakatarai</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Na isau ena {0} na Kakua ni vakatara.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>E sega ni vakaraitaka na {0} na nona sikirini ki na PC oqo. E rawa ni veisautaki oya ena nona tabana Remote Play.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Sega na isau</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>E sega ni dua e sauma na card ni taro ena {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Se bera</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>E se qai sega ga ni vakatara na {0} na PC oqo.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Sa vakacegui na Remote Play</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>E lesu tale mai {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>E va na iyaya e vakaraica tiko</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>E vakaraitaka na {0} na nona sikirini ki na va na iyaya na kena levu duadua.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>E taroga tiko eso tale na iyaya</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Sauma taumada na card ni taro ena {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Sa tarovi ena {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>Sa tarova na iyaloyalo eke na PadForge ena {0}.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Sa yali na isema</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>E sega ni lesu tale mai na {0}.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Sa vakamatei na Remote Play</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Vakacilava ena PadForge ena {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Sega na sikirini</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>E sega ni dua na sikirini e semati ki na {0}.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Sega na iyaloyalo</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>E sega ni rawa ni cakava na iyaloyalo na {0}. Ke tu kina e dua na Windows N, vakacuruma kina na Media Feature Pack.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Sa oti na iyaloyalo</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>E sega ni rawa ni vakaraitaka na PC oqo</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>E sega ni cakacaka eke na decoder ni Windows me baleta na vidio H.264. Ena dua na Windows N, vakacuruma na Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>E sega ni rawa ni vakaraitaka na PC oqo</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>E cala vakavuqa na graphics card eke. E rawa ni veivuke na kena vakavoui na kena driver.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Kiliki na iyaloyalo mo vakayagataka na nomu keyboard kei na mouse ena {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>E taura tiko ga na Windows na nomu keyboard kei na mouse ena PC oqo. Kiliki tale na iyaloyalo.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Tabaka na Ctrl+Alt+Shift+Z me lesu tale mai na nomu keyboard kei na mouse mai na {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Mo vakayagataka eke na nomu keyboard kei na mouse, vakacilava na Lewa na PC oqo ena tabana Remote Play ni PadForge ena {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Sikirini levu</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Sikirini {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Rorogo</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Volume</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Setting ni iyaloyalo</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Biuta na sikirini taucoko</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Ivakatagedegede</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Totolo duadua</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Veiraurau</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Iyaloyalo vinaka duadua</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>E sega ni rawa ni muria na PC oqo, sa vakalailaitaka kina na {0} na ka e vakauta mai. Digitaka e dua na ivakatagedegede mo tovolea tale na iyaloyalo taucoko.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Sikirini</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Iyaloyalo</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Taucoko</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Vakasinaita na katubaleka</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Levu ni pointer</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Vakaraica</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>E vakaraitaka na sikirini ni PC oya ena dua na katubaleka eke, kei na kena rorogo.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Vakaraica e dua tale na PC</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Raica ka rogoca eke e dua na PC e pair, ka qito kina ena nomu controller.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Na PC e pair ka tu kina na PadForge 7 se vou cake e lisi eke ni semati tiko. Pair e dua ena tabana [Remote Link].</value></data>
   <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Yavavala ni kiliki</value></data>
   <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>E dua na kiliki ni tabaki sobu kei na lesu cake na pad</value></data>
   <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>E vakatagitaka e dua na kiliki ena yavavala ni controller ni tabaki sobu na touchpad oqo, kei na dua tale ni sereki, me vaka e dua na bulukau. Ni wilika tiko na PadForge na pad ni Steam Deck kei na Steam Controller 2026, era sega ni kiliki vakataki ira, sa vakalesuya kina oqo na vakila ni tabaki.</value></data>
@@ -3285,4 +3418,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>Na motion ni Vader 3 kei na Vader 3 Pro ena fork ni SDL, mai na vader-3-pro-gyro i fishchev (e sega ni tabaki e dua na laiseni) kei na ivolavola i openflydigi (MIT). Ivakamacala ga, e sega ni dua na code e vakauta.</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Yavavala ni trigger mai na bass ni rorogo</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Dolava ena kato ni volavola</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Controller vakaivakarau, rorogo, port</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>E sega ni yacova na program tale eso na input ga o map. Na input kece tale e curu yani.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>E sega ni rawa ni cakava na isema vakadodonu na network oqo (e vaka me dua na mobile hotspot se carrier-grade NAT). E qai lako na isema ena dua na relay, ka vakaberaberataka. E rawa ni levei oya ena dua na VPN me vaka na ZeroTier, se na broadband ni vale.</value></data>
 </root>

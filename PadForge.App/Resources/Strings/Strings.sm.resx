@@ -440,6 +440,7 @@
   <data name="Review_SaveNotWritten" xml:space="preserve"><value>Na le faʻatagaina e Windows ona tusi le faila iina.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Toe iloilo</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Faʻailoga le pueina</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Taofi le Taʻalo Mamao</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Lomiga o le App</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>Runtime .NET</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>Lomiga SDL</value></data>
@@ -2704,6 +2705,7 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="Extras_Group_Screen" xml:space="preserve"><value>I luga o le lau</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Faʻatasi ma Isi Polokalame</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Faʻaaoga se telefoni poʻo se tablet o se controller.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Taʻalo i taʻaloga a lenei PC i se telefoni, tablet poʻo se isi PC.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Tuʻu e tagata matamata ona oomi faʻamau e ala i le tusi i le talanoaga.</value></data>
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Ave aafiaga o trigger ma moli mai mod o taʻaloga.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Faʻaali menu, layer, suiga o profile ma fesoʻotaʻiga o masini a o e taʻalo.</value></data>
@@ -2811,6 +2813,59 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Telefoni</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Leai ni telefoni ua fesoʻotaʻi.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>O se telefoni e fesoʻotaʻi e faʻaali iinei ma i le itulau Masini, lea e te tuʻuina atu ai i se controller.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Taʻalo Mamao</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Vaʻai ma faʻalogo i lenei PC i se isi masini ma taʻalo mai ai. E leai se mea e faʻapipiʻi i lena masini.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Faʻagaoioi le Taʻalo Mamao</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Ua tape. E leai se masini e mafai ona matamata i lenei PC.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Ua taofi le enisini. E mafai ona matamata masini pe a amata.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>O loʻo amata…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Ua taofi seʻia oʻo i le {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>O loʻo matamata nei: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Ua sauni. E leai se tasi o loʻo matamata.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>O loʻo faʻaaogā le port {0} e se isi polokalame poʻo Windows, o lea e leai ai se masini e mafai ona tatalaina le itulau. Filifili se isi port i lalo o le Isi mea.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>O loʻo faʻaaogā le port UDP {0} e se isi polokalame poʻo Windows, o lea e lē mafai ai ona auina atu se ata. Filifili se isi port i lalo o le Isi mea.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Taofi mo se taimi</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 itula</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 itula</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 aso</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Toe Faʻaauau</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Taofi uma</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Taofi ma poloka</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>O loʻo matamata nei</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Faʻafesoʻotaʻi se Telefoni, Tablet poʻo se PC</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Fesoʻotaʻiga lava e tasi</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Tuʻu le masini i le fesoʻotaʻiga lava e tasi ma lenei PC.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Faʻaulu le masini i le fesoʻotaʻiga ZeroTier lava e tasi ma lenei PC.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Scan le code i le mea pueata a le masini, pe tatala le tuatusi i lona browser.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>E lapataʻi atu le browser e na te lē iloa le tusi faʻamaonia a le PadForge. Tatala faʻamatalaga auiliili o le lapataʻiga ona faʻaauau lea i le itulau.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Oomi le Faʻataga i lenei PC pe a fesili atu.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>Na lē mafai ona seti le HTTPS, o lea e lē mafai ai e PadForge ona iloa se masini ma e fesili ai e uiga i ai i taimi uma.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Masini</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Faʻataga “{0}” e matamata i lenei PC?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Mai se browser i le {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Mai {0}, o se PC ua pair</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>E vaʻai le masini i le lau o lenei PC, faʻalogo i ona leo, ma taʻalo i lana lava controller.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Faʻataga foʻi e pulea lenei PC</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>O le lau paʻi, mouse ma le keyboard e mafai ai e le masini ona fai mea uma e mafai ona e faia iinei.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Manatua mo lenei masini</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Mai {0} talu mai le {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Mai {0} talu mai le {1}. Ua motu le fesoʻotaʻiga. E lua minute e mafai ai ona toe foʻi mai le masini.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>E mafai e le masini ona pulea lenei PC.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>O loʻo matamata nei.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Matamata mulimuli {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>E leʻi matamata lava.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>PC ua pair.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Pulea lenei PC</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Faʻatagaga e matamata</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Faʻataga i taimi uma</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Fesili i taimi uma</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Aua lava le faʻatagaina</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>E faʻaaogā e le Taʻalo Mamao le port o le controller web: TCP mo le itulau, UDP mo le ata.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Masini taʻalo faʻafoliga otometi</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Pe a taʻalo se masini o loʻo matamata i lana pad i luga o le lau poʻo se controller, e faʻaopoopo e PadForge se controller Xbox 360 mo lena masini, seʻi vagana ua faʻaaogā e se tasi o au masini taʻalo faʻafoliga.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Tapuni le leo o lenei PC aʻo auina atu le ata</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>E leai se leo o le output masani a lenei PC aʻo matamata se masini, ae faʻalogo pea le masini i mea uma. A leai se tasi o loʻo toe matamata, e toe foʻi le leo i lona tulaga muamua. I le Windows 10 aʻo leʻi oʻo i le lomiga 2004, e faʻaauau pea ona taina le leo i le HDMI ma le tele o output USB.</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Upu e Mafai ona Tusi e Tagata Matamata</value></data>
   <data name="Extras_RemoteLink_PairAnother" xml:space="preserve"><value>Pair se isi PC</value></data>
   <data name="Extras_Crosshair_Style" xml:space="preserve"><value>Sitaili</value></data>
@@ -3249,7 +3304,7 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Ituaiga Masini</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Umi ma le Mea e Alu i ai</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Umi</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Le umi e tumau ai overlay o le profile, o le controller ma le masini. O le motusia e tumau faʻalua le umi, ma o le Shift Layer Flyout e tumau e tusa ma le umi e seti e lona layer.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Le umi e tumau ai overlay o le profile, o le controller ma le masini. O le motusia, ma le faʻaaliga o loʻo matamata se masini i lenei PC, e tumau faʻalua le umi. O le Shift Layer Flyout e tumau e tusa ma le umi e seti e lona layer.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Mea e Alu i ai</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Faʻamalama o PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -3810,6 +3865,8 @@ O loʻo i lenei pusa faila se kopi o le lomiga muamua: {1}</value></data>
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Ua fesoʻotaʻi: {0}. Kiliki e tatala ai le Automation.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>I lenei PC: {0}. Mai le upega: {1}. Kiliki e tatala ai le Automation.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Ua fesoʻotaʻi mai le upega: {0}. Kiliki e tatala ai le Automation.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>O loʻo matamata i lenei PC: {0}. Kiliki e tatala le Taʻalo Mamao.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>O loʻo matamata i lenei PC: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Faʻafanua a SDL</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Mai</value></data>
   <data name="SdlMapping_Id" xml:space="preserve"><value>ID</value></data>
@@ -4136,6 +4193,82 @@ O loʻo i lenei pusa faila se kopi o le lomiga muamua: {1}</value></data>
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Natia</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Aveʻese masini</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>O le a aveʻese masini e {0} mai le lisi o masini, ma tapeʻese o latou faʻatulagaga na faʻasaoina.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Toe fesili</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Toe taumafai</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Toe matamata</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} i le {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>O loʻo fesoʻotaʻi</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>E leʻi i ai se tali</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>E lē o tali mai {0}. O loʻo taumafai pea PadForge.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>O loʻo suʻe {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>E leai se fesoʻotaʻiga a lenei PC ma {0} i le taimi nei. O loʻo suʻe pea e PadForge.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>E manaʻomia e {0} se PadForge fou atu</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>E leʻi i ai le Taʻalo Mamao i le lomiga o loʻo i lena PC.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>O loʻo suʻe se fesoʻotaʻiga tuʻusaʻo i {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Leai se fesoʻotaʻiga tuʻusaʻo</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>E manaʻomia e le ata se fesoʻotaʻiga tuʻusaʻo i {0}, ae e leʻi i ai se fesoʻotaʻiga faapena. O loʻo suʻe pea e PadForge. O se VPN o loʻo i ai PC uma e lua, e pei o ZeroTier, e maua ai le fesoʻotaʻiga lea.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Faʻataga i {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>O loʻo i ai se fesili i le lau o {0} pe faʻaali lona lau iinei. Oomi le Faʻataga i lena PC.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>E faʻatali le fesili mo le {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>O loʻo amata le ata</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>O loʻo faʻatali mo Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>O loʻo faʻaali e {0} se fesili tau saogalemu poʻo lona lau loka, ma e lē faʻaalia e Windows na mea i se isi mea. E toe foʻi mai le ata pe a uma.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>O loʻo toe fesoʻotaʻi</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Ua motu le fesoʻotaʻiga i {0}.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>O loʻo taumafai pea PadForge mo le {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>E leʻi faʻatagaina</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>O le tali i {0} o le Aua le Faʻatagaina.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>E lē faʻaali e {0} lona lau i lenei PC. E mafai ona suia lena mea i lana itulau Taʻalo Mamao.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Leai se tali</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>E leai se tasi na tali i le fesili i le lau o {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>E leʻi oʻo i le taimi</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>E leʻi leva ona teʻena e {0} lenei PC.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Ua taofi mo se taimi le Taʻalo Mamao</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>E toe faʻaauau {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>E fa masini o loʻo matamata</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>E faʻaali e {0} lona lau i masini e fa i le tele.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>O loʻo fesili isi masini</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Tali muamua fesili i le lau o {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Ua taofi i {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>Na faʻamuta e le PadForge i {0} le ata iinei.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Ua motu le fesoʻotaʻiga</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>E leʻi toe foʻi mai {0}.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Ua tape le Taʻalo Mamao</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Faʻaola i le PadForge i {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Leai se lau</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>E leai se lau o fesoʻotaʻi i {0}.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Leai se ata</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Na lē mafai e {0} ona fai le ata. Afai o loʻo i ai se lomiga N o Windows i lena PC, faʻapipiʻi i ai le Media Feature Pack.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Ua uma le ata</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>E lē mafai e lenei PC ona faʻaali</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>E lē o galue iinei le decoder a Windows mo vitio H.264. I se lomiga N o Windows, faʻapipiʻi le Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>E lē mafai e lenei PC ona faʻaali</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Ua toe lē manuia soʻo le graphics card iinei. E ono fesoasoani le faʻafouina o lona driver.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Kiliki le ata e faʻaaogā ai lau keyboard ma le mouse i {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Na taofia e Windows lau keyboard ma le mouse i lenei PC. Toe kiliki le ata.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Oomi Ctrl+Alt+Shift+Z e toe maua mai ai lau keyboard ma le mouse mai {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Ina ia faʻaaogā lau keyboard ma le mouse iinei, faʻaola le Pulea lenei PC i le itulau Taʻalo Mamao a le PadForge i {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Lau autu</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Lau {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Leo</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Maualuga o le leo</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Faʻatulagaga o le ata</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Tuua le Lau Atoa</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Tulaga lelei</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Itiiti le faʻatuai</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Paleni</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Ata aupito lelei</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Na lē mafai e lenei PC ona tutusa ma le saoasaoa o le ata, o lea ua faʻaitiitia ai e {0} le ata e auina mai. Filifili se tulaga lelei e toe taumafai ai i le ata atoa.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Lau</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Ata</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Atoa</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Faʻatumu le faʻamalama</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Tele o le faʻasino</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Matamata</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>E faʻaali le lau o lena PC i se faʻamalama iinei, faʻatasi ma ona leo.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Matamata i se isi PC</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Vaʻai ma faʻalogo iinei i se PC ua pair, ma taʻalo ai i au lava controller.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>O PC ua pair e i ai le PadForge 7 poʻo se lomiga mulimuli ane e lisi iinei aʻo fesoʻotaʻi. Pair se tasi i le itulau [Fesoʻotaʻiga Mamao].</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>Na le mafai e PadForge ona faʻasao le Pusa Plugin.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Gaioiga {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Leo{0}</value></data>
@@ -4227,4 +4360,8 @@ E te manaʻo e aveʻese e PadForge i latou nei? E manaʻomia ai le faʻatagaga a
   <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>O le gaioiga a Vader 3 ma Vader 3 Pro i le fork SDL, mai le vader-3-pro-gyro a fishchev (e leai se laisene ua faʻasalalauina) ma faʻamatalaga a openflydigi (MIT). Na o faʻamatalaga, e leai se code e aofia ai.</value></data>
   <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Tick haptic o le swipe, le malosi o le tick ma le click o le touchpad ma le pad e taina ai poloaiga haptic taʻitasi, bits o faʻamau o le lipoti 0x42, le poloaiga e tape ai, ma le relay o le dongle, na faitau mai libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), ma SteamlessController (MIT). Na o faʻamatalaga, e leai se code GPL poʻo AGPL e aofia ai.</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Tatala mo pusa tusitusi</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Masini taʻalo faʻafoliga, leo, port</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>E taofia naʻo input ua e tofia ina ia lē oʻo atu i isi polokalame. O isi mea uma e oʻo atu pea.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Afai e te tofia input e tāua mo le faʻaaogāina o le PC (mo se faʻataʻitaʻiga, kiliki agavale/taumatau, gaioiga X/Y), e ono lē mafai ona e toe pulea lau PC. Faʻaauau naʻo pe afai e i ai sau isi masini input e mafai ona faʻaaogā. O se taʻaloga e faitau saʻo le mouse e maua pea ana faʻaoga. E mafai ona aveʻese se mouse USB mai Windows e ala i le {0}.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>E lē mafai e lenei fesoʻotaʻiga initaneti ona faia ni fesoʻotaʻiga tuʻusaʻo (e foliga mai o se hotspot telefoni poʻo se NAT a le kamupani o fesoʻotaʻiga). Ona ui atu lea o le fesoʻotaʻiga i se relay, ma e faʻateleina ai le faʻatuai. E mafai ona ʻalofia lena mea i se VPN e pei o ZeroTier, poʻo se initaneti broadband i le fale.</value></data>
 </root>

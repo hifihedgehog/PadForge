@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Ar y Sgrin</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Gyda Rhaglenni Eraill</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Defnyddiwch ffôn neu lechen fel rheolydd.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Chwaraewch gemau'r PC hwn ar ffôn, llechen neu PC arall.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Edrychwch o gwmpas gyda thraciwr pen neu glustffon VR.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Mapiwch gyflymder, pedalau a gerau o gemau gyrru.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Gadewch i wylwyr wasgu botymau trwy deipio yn y sgwrs.</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Gadewch i lanswyr, sgriptiau a chynorthwywyr weithio gyda PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Ychwanegwch ddyfeisiau y mae rhaglenni'n eu darparu.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Porth, HTTP plaen, cod mynediad</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Rheolydd rhithwir, sain, porth</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Ailgysylltu Awtomatig, porth, hunaniaeth paru, cysylltu drwy gyfeiriad</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Porth, dirprwy DSX.exe</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Porthladdoedd, Cyflymder Llawn, Fformatau Personol</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Mathau o Ddyfais</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Hyd ac Allbwn</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Hyd</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Pa mor hir y mae'r troshaenau proffil, rheolyddion a dyfeisiau yn aros. Mae datgysylltu yn aros ddwywaith mor hir, ac mae Naidlen haen symud yn aros am yr amser y mae ei haen yn ei osod.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Pa mor hir y mae'r troshaenau proffil, rheolyddion a dyfeisiau yn aros. Mae datgysylltu, a'r nodyn bod dyfais yn gwylio'r PC hwn, yn aros ddwywaith mor hir. Mae Naidlen haen symud yn aros am yr amser y mae ei haen yn ei osod.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Allbwn</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Ffenestr PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Ffonau</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Dim ffonau wedi'u cysylltu.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Mae ffôn sy'n cysylltu yn ymddangos yma ac ar y dudalen Dyfeisiau, lle rydych yn ei neilltuo i reolydd.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Chwarae o Bell</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Gwelwch a chlywch y PC hwn ar ddyfais arall a chwaraewch oddi yno. Dim byd i'w osod arni.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Galluogi Chwarae o Bell</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Wedi'i ddiffodd. Ni all unrhyw ddyfais wylio'r PC hwn.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Mae'r injan wedi'i stopio. Gall dyfeisiau wylio pan fydd yn cychwyn.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Yn cychwyn…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Wedi'i oedi tan {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Yn gwylio nawr: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Yn barod. Nid oes neb yn gwylio.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Mae rhaglen arall neu Windows yn dal porth {0}, felly ni all unrhyw ddyfais agor y dudalen. Dewiswch borth arall o dan Mwy.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Mae rhaglen arall neu Windows yn dal porth UDP {0}, felly nid oes modd anfon llun. Dewiswch borth arall o dan Mwy.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Oedi</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 Awr</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 Awr</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 Diwrnod</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Parhau</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Stopio Pob Un</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Stopio a Rhwystro</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Yn Gwylio Nawr</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Cysylltu Ffôn, Llechen neu PC</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Yr Un Rhwydwaith</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Rhowch y ddyfais ar yr un rhwydwaith â'r PC hwn.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Ymunwch y ddyfais â'r un rhwydwaith ZeroTier â'r PC hwn.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Sganiwch y cod gyda'i chamera, neu agorwch y cyfeiriad yn ei phorwr.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Mae'r porwr yn rhybuddio nad yw'n adnabod tystysgrif PadForge. Agorwch fanylion y rhybudd ac ewch ymlaen i'r dudalen.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Pwyswch Caniatáu ar y PC hwn pan fydd yn gofyn.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>Nid oedd modd gosod HTTPS, felly ni all PadForge adnabod dyfais ac mae'n gofyn amdani bob tro.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Dyfeisiau</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Gadael i “{0}” wylio'r PC hwn?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>O borwr yn {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>O {0}, PC wedi'i baru</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Mae'n gweld sgrin y PC hwn, yn clywed ei sain ac yn chwarae gyda'i rheolydd ei hun.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Gadael iddi Reoli'r PC Hwn Hefyd</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Gyda chyffwrdd, llygoden a bysellfwrdd gall wneud popeth y gallwch chi ei wneud yma.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Cofio ar gyfer y Ddyfais Hon</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>O {0} ers {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>O {0} ers {1}. Torrodd y cysylltiad. Mae ganddi ddwy funud i ddod yn ôl.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Gall reoli'r PC hwn.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Yn gwylio nawr.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Gwyliodd ddiwethaf {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Nid yw wedi gwylio eto.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>PC wedi'i baru.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Rheoli'r PC Hwn</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Caniatâd i Wylio</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Caniatáu Bob Amser</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Gofyn Bob Tro</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Byth Caniatáu</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Mae Chwarae o Bell yn defnyddio porth y rheolydd gwe: TCP ar gyfer y dudalen, UDP ar gyfer y llun.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Rheolydd Rhithwir Awtomatig</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Pan fydd dyfais sy'n gwylio yn chwarae gyda'i phad ar y sgrin neu gyda rheolydd, mae PadForge yn ychwanegu rheolydd Xbox 360 ar ei chyfer, oni bai bod un o'ch rheolyddion rhithwir yn ei defnyddio eisoes.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Tewi'r PC Hwn Wrth Ffrydio</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Mae allbwn rhagosodedig y PC hwn yn dawel tra bo dyfais yn gwylio, ac mae'r ddyfais yn dal i glywed popeth. Pan nad oes neb yn gwylio mwyach, mae'r sain yn ôl fel yr oedd. Ar Windows 10 cyn fersiwn 2004, mae HDMI a llawer o allbynnau USB yn dal i chwarae.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Eich sianel</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Geiriau y Gall Gwylwyr eu Teipio</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Mae gwyliwr yn teipio gair fel !a, ac mae PadForge yn pwyso'r hyn y mae !a wedi'i fapio iddo ar res Sgwrs Twitch y dudalen Dyfeisiau. Neilltuwch y rhes honno i reolydd fel unrhyw ddyfais.</value></data>
@@ -1318,6 +1373,7 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>Mae recordiad problem o {0} yn aros i chi ei ddarllen.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Adolygu</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Nodi'r Recordiad</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Stopio Chwarae o Bell</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Fersiwn yr Ap</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>Amser Rhedeg .NET</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>Fersiwn SDL</value></data>
@@ -1727,7 +1783,7 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Yn cuddio'r ddyfais hon yn llwyr rhag rhaglenni eraill drwy yrrwr HidHide. Pan fydd PadForge yn cuddio rheolydd USB a oedd eisoes wedi'i gysylltu, mae'n ei ailgysylltu yn Windows, felly mae unrhyw beth a'i hagorodd yn ei golli. Mae rheolydd Bluetooth, neu un sy'n rhannu derbynnydd â rheolydd arall, yn aros gyda beth bynnag a'i hagorodd cyn iddo gael ei guddio nes iddo gysylltu nesaf.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Gosodwch yrrwr HidHide i alluogi'r opsiwn hwn</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Atal Mewnbynnau wedi'u Mapio (Bachau)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Yn atal dim ond y bysellau/botymau penodol sydd wedi'u mapio, gan adael i fewnbynnau heb eu mapio fynd drwodd</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Dim ond y mewnbynnau rydych wedi'u mapio sy'n cael eu cadw oddi wrth raglenni eraill. Mae popeth arall yn mynd drwodd.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Profi Mewnbynnau</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Dewiswch ddyfais i weld ei gosodiadau a phrofi ei mewnbynnau.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Echelinau</value></data>
@@ -1756,7 +1812,7 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>rhwystro mewnbynnau wedi'u mapio o'r ddyfais hon</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (yn berthnasol i bob {0} sydd wedi cysylltu)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Os mai dyma'ch unig {0}, byddwch yn colli'r gallu i ryngweithio â'ch system. Ewch ymlaen dim ond os oes gennych ddyfais fewnbwn arall ar gael.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Os byddwch yn mapio mewnbynnau sy'n hanfodol i ryngweithio â'r system (er enghraifft, clic chwith/dde, symudiad X/Y), efallai y byddwch yn colli'r gallu i reoli eich system. Ewch ymlaen dim ond os oes gennych ddyfais fewnbwn arall ar gael.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Os byddwch yn mapio mewnbynnau sy'n hanfodol i ryngweithio â'r system (er enghraifft, clic chwith/dde, symudiad X/Y), efallai y byddwch yn colli'r gallu i reoli eich system. Ewch ymlaen dim ond os oes gennych ddyfais fewnbwn arall ar gael. Mae gêm sy'n darllen y llygoden yn uniongyrchol yn dal i'w derbyn. Gellir cymryd llygoden USB oddi wrth Windows gyda {0}.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Os byddwch yn mapio mewnbynnau sy'n hanfodol i ryngweithio â'r system (er enghraifft, bysellau cyffredin), efallai y byddwch yn colli'r gallu i reoli eich system. Ewch ymlaen dim ond os oes gennych ddyfais fewnbwn arall ar gael.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Bydd hyn yn {0}{1}.
 
@@ -5381,7 +5437,7 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Methu cyrraedd y cymar yn uniongyrchol. Rhowch gynnig ar Cysylltu drwy Gyfeiriad dros VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Cod y PC Hwn</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Cyfnewidiwch godau â'r person arall: gludwch eu cod nhw i'r maes Cysylltu drwy Gyfeiriad, o dan Mwy, tra byddant yn gludo'ch un chi, yna mae'r ddau ohonoch yn clicio Paru / Cysylltu. Mae hynny'n agor llwybr uniongyrchol ar draws y rhyngrwyd, heb angen VPN. Mae'r cod yn adnewyddu tra bydd Dolen Bell yn rhedeg.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Ni all y rhwydwaith hwn wneud cysylltiadau uniongyrchol (mae'n edrych fel man problemus symudol neu NAT gradd cludwr). Defnyddiwch VPN fel Tailscale, neu cysylltwch o fand eang cartref.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Ni all y rhwydwaith hwn wneud cysylltiadau uniongyrchol (mae'n edrych fel man problemus symudol neu NAT gradd cludwr). Yna mae'r ddolen yn rhedeg drwy weinydd cyfnewid, sy'n ychwanegu oedi. Gall VPN fel ZeroTier, neu fand eang cartref, osgoi hynny.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Methu dod o hyd i gyfeiriad cyhoeddus y PC hwn (efallai bod y rhwydwaith yn rhwystro'r traffig angenrheidiol). Ni fydd cysylltiadau uniongyrchol yn gweithio yma. Defnyddiwch VPN, neu Cysylltu drwy Gyfeiriad ar yr un rhwydwaith.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Batri'r Rheolydd yn Isel</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Rheolydd</value></data>
@@ -6715,6 +6771,8 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Wedi cysylltu: {0}. Cliciwch i agor Awtomeiddio.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Ar y PC hwn: {0}. O'r we: {1}. Cliciwch i agor Awtomeiddio.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Wedi cysylltu o'r we: {0}. Cliciwch i agor Awtomeiddio.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Yn gwylio'r PC hwn: {0}. Cliciwch i agor Chwarae o Bell.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Yn gwylio'r PC hwn: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Mapiad SDL</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Darllen fel</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>O</value></data>
@@ -7082,6 +7140,82 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Wedi'u Cuddio</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Tynnu Dyfeisiau</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Caiff y dyfeisiau eu tynnu o'r rhestr dyfeisiau ac anghofir eu gosodiadau cadw. Nifer: {0}.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Gofyn Eto</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Rhoi Cynnig Arall</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Gwylio Eto</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} ymhen {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Yn cysylltu</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Dim Ateb Eto</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>Nid yw {0} yn ateb. Mae PadForge yn dal i geisio.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Yn chwilio am {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Nid oes gan y PC hwn gysylltiad â {0} ar hyn o bryd. Mae PadForge yn dal i chwilio.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>Mae Angen PadForge Mwy Newydd ar {0}</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Nid yw Chwarae o Bell yn y fersiwn sydd yno eto.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Yn chwilio am gysylltiad uniongyrchol â {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Dim Cysylltiad Uniongyrchol</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Mae angen cysylltiad uniongyrchol â {0} ar y llun, ac nid oes un eto. Mae PadForge yn dal i chwilio. Mae VPN y mae'r ddau PC arno, fel ZeroTier, yn rhoi un iddynt.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Caniatewch hyn ar {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Mae cwestiwn ar {0} yn gofyn a ddylid dangos ei sgrin yma. Pwyswch Caniatáu yno.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Mae'n aros {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Yn Cychwyn y Llun</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Yn Aros am Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>Mae {0} yn dangos anogwr diogelwch neu ei sgrin glo, ac mae Windows yn cadw'r rheini'n breifat. Bydd y llun yn dod yn ôl wedyn.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Yn ailgysylltu</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Torrodd y cysylltiad â {0}.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>Mae PadForge yn dal i geisio am {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Heb ei Ganiatáu</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Yr ateb ar {0} oedd Peidio â Chaniatáu.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>Nid yw {0} yn dangos ei sgrin i'r PC hwn. Gall ei dudalen Chwarae o Bell newid hynny.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Dim Ateb</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Ni atebodd neb y cwestiwn ar {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Ddim Eto</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Ni chaniataodd {0} y PC hwn funud yn ôl.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Mae Chwarae o Bell wedi'i Oedi</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Bydd yn ôl {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Mae Pedair Dyfais yn Gwylio</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>Mae {0} yn dangos ei sgrin i bedair dyfais ar y mwyaf.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Mae Dyfeisiau Eraill yn Gofyn</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Atebwch y cwestiynau ar {0} yn gyntaf.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Wedi'i Stopio ar {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>Daeth PadForge ar {0} â'r llun yma i ben.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Collwyd y Cysylltiad</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>Ni ddaeth {0} yn ôl.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Mae Chwarae o Bell wedi'i Ddiffodd</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Trowch ef ymlaen yn PadForge ar {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Dim Arddangosfa</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Nid oes arddangosfa wedi'i chysylltu â {0}.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Dim Llun</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Ni allai {0} wneud y llun. Os oes ganddo rifyn N o Windows, gosodwch y Media Feature Pack yno.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Mae'r Llun wedi Dod i Ben</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Ni All y PC Hwn ei Ddangos</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Nid yw datgodiwr Windows ei hun ar gyfer fideo H.264 yn gweithio yma. Ar rifyn N o Windows, gosodwch y Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Ni All y PC Hwn ei Ddangos</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Methodd y cerdyn graffeg yma dro ar ôl tro. Gall diweddaru ei yrrwr helpu.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Cliciwch y llun i ddefnyddio'ch bysellfwrdd a'ch llygoden ar {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Cadwodd Windows eich bysellfwrdd a'ch llygoden ar y PC hwn. Cliciwch y llun eto.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Pwyswch Ctrl+Alt+Shift+Z i gael eich bysellfwrdd a'ch llygoden yn ôl o {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>I ddefnyddio'ch bysellfwrdd a'ch llygoden yma, trowch Rheoli'r PC Hwn ymlaen ar dudalen Chwarae o Bell PadForge ar {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Arddangosfa gynradd</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Arddangosfa {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Sain</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Lefel Sain</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Gosodiadau Llun</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Gadael Sgrin Lawn</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Ansawdd</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Lleiaf o Oedi</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Cytbwys</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Llun Gorau</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Ni allai'r PC hwn gadw i fyny, felly mae {0} yn anfon llai ato. Dewiswch ansawdd i roi cynnig ar y llun llawn eto.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Arddangosfa</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Llun</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Cyfan</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Llenwi'r Ffenestr</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Maint y Pwyntydd</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Gwylio</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Yn dangos sgrin y PC hwnnw mewn ffenestr yma, gyda'i sain.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Gwylio PC Arall</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Gwelwch a chlywch PC wedi'i baru yma, a chwaraewch arno gyda'ch rheolyddion eich hun.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Mae PCs wedi'u paru sydd â PadForge 7 neu ddiweddarach yn cael eu rhestru yma tra byddant wedi'u cysylltu. Parwch un ar y dudalen [Dolen Bell].</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Mae gêm sgrin lawn neilltuedig yn cuddio “{0}” ar {1}. Rhedwch y gêm mewn ffenestr neu heb ymyl.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Nid oes pad wedi'i ddewis. Dewiswch un o dan Pads, neu gwnewch un gyda Pad Newydd.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Mae'r pad a ddewiswyd wedi mynd. Dewiswch un arall o dan Pads.</value></data>

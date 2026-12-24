@@ -1744,7 +1744,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Ebika by'ebyuma</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Ebbanga n'ekifo we birabikira</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Ebbanga</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Ebbanga overlay za profile, za controller n'ez'ebyuma lye zimala. Overlay y'ekyuma ekisaliddwako emala emirundi ebiri, ate Shift Layer Flyout emala ebbanga layer yaayo ly'eteekawo.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Ebbanga overlay za profile, za controller n'ez'ebyuma lye zimala. Overlay y'ekyuma ekisaliddwako, n'eyo eraga nti ekyuma kiraba PC eno, zimala emirundi ebiri. Shift Layer Flyout emala ebbanga layer yaayo ly'eteekawo.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Ekifo we birabikira</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Eddirisa lya PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -1761,6 +1761,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Essimu</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Tewali ssimu eyungiddwa.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Essimu eyungiddwa erabikira wano ne ku lupapula lwa Ebyuma, w'ogigaba eri controller.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Remote Play</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Laba era owulire PC eno ku kyuma ekirala, era ozannyire okwo. Tewali kya kuteeka ku kyuma ekyo.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Ssaako Remote Play</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Eggyiddwako. Tewali kyuma kisobola kulaba PC eno.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Yingini eyimiriziddwa. Ebyuma bisobola okulaba yingini bw'etandika.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Etandika…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Eyimiriziddwamu okutuusa {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Ebiraba kati: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Yeetegese. Tewali alaba.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Pulogulaamu endala oba Windows ekozesa port {0}, n'olwekyo tewali kyuma kisobola kuggulawo lupapula. Londa port endala wansi wa Ebirala.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Pulogulaamu endala oba Windows ekozesa UDP port {0}, n'olwekyo tewali kifaananyi kisobola kusindikibwa. Londa port endala wansi wa Ebirala.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Yimirizaamu</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>Okumala essaawa 1</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>Okumala essaawa 4</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>Okumala olunaku 1</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Weeyongereyo</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Yimiriza byonna</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Yimiriza oziyize</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Ebiraba kati</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Yunga essimu, tabuleti oba PC</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Omutimbagano gwe gumu</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Teeka ekyuma ku mutimbagano gwe gumu ne PC eno.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Yunga ekyuma ku mutimbagano gwa ZeroTier gwe gumu ne PC eno.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Sikaani koodi ne kkamera yaakyo, oba ggulawo endagiriro mu browser yaakyo.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Browser erabula nti temanyi satifikeeti ya PadForge. Ggulawo ebisingawo ku kulabula okwo, weeyongereyo ku lupapula.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Nyiga Kkiriza ku PC eno bw'ebuuza.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS tesobodde kuteekebwateekebwa, n'olwekyo PadForge tesobola kutegeera kyuma era ekibuuzaako buli mulundi.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Ebyuma</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Kkiriza “{0}” okulaba PC eno?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Okuva mu browser ku {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Okuva ku {0}, kompyuta ekwataganyiziddwa</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Ekyuma kiraba ssirini ya PC eno, kiwulira eddoboozi lyayo era kizannya ne controller yaakyo.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Kkiriza ekyuma n'okufuga PC eno</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Nga kikozesa okukwatako, maawusi ne kiibodi, ekyuma kisobola okukola byonna by'osobola okukolera wano.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Jjukira ku kyuma kino</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Kiraba okuva ku {0}, kyatandika ku {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Kiraba okuva ku {0}, kyatandika ku {1}. Okuyunga kusaliddwako. Kirina eddakiika bbiri okukomawo.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Kisobola okufuga PC eno.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Kiraba kati.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Kyasembayo okulaba {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Tekinnalaba.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>Kompyuta ekwataganyiziddwa.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Fuga PC eno</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Olukusa lw'okulaba</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Kkiriza bulijjo</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Buuza buli mulundi</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Tokkirizanga</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play ekozesa port ya controller ey'oku mukutu: TCP y'olupapula, UDP y'ekifaananyi.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Virtual controller egattibwako yokka</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Ekyuma ekiraba bwe kizannya ne pad yaakyo ey'oku ssirini oba ne controller, PadForge ekigattirako controller ya Xbox 360, okuggyako ng'emu ku virtual controller zo ekikozesa dda.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Siriikiriza PC eno ng'esindika ekifaananyi n'eddoboozi</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Ekifulumya eddoboozi ekya bulijjo ekya PC eno kisirika ng'ekyuma kiraba, naye ekyuma kisigala kiwulira byonna. Bwe wataba akyalaba, eddoboozi lidda nga bwe lyabadde. Ku Windows 10 ey'enkyusa ezaasooka 2004, HDMI n'ebifulumya eddoboozi bingi ebya USB bisigala bivuga.</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Ebigambo abalabi bye basobola okuwandiika</value></data>
   <data name="Extras_RemoteLink_PairAnother" xml:space="preserve"><value>Gatta PC endala</value></data>
   <data name="Extras_TouchpadOverlay_LookAndPlace" xml:space="preserve"><value>Endabika n'ekifo</value></data>
@@ -2008,6 +2061,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Ku ssirini</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Ne pulogulaamu endala</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Kozesa essimu oba tabuleti nga controller.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Zannyira emizannyo gya PC eno ku ssimu, tabuleti oba PC endala.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Tunula wonna ng'okozesa head tracker oba VR headset.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Leka abalaba banyige amapeesa nga bawandiika mu chat.</value></data>
   <data name="Extras_Tile_MotionServer" xml:space="preserve"><value>Sindika entambula ya controller eri emulators.</value></data>
@@ -2437,6 +2491,7 @@
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ne DependencyInjection.Abstractions, MCP C# SDK kw'ezimbiddwa, okuva eri Microsoft.</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Ssaako Akabonero mu Kukwata</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Yimiriza Remote Play</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Enkyusa ya app</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>Runtime ya .NET</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>Enkyusa ya SDL</value></data>
@@ -2887,6 +2942,82 @@
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Ebikwekeddwa</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Ggyawo ebyuma</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Ebyuma {0} bijja kuggibwa ku lukalala lw'ebyuma, era ensengeka zaabyo ezaaterekebwa zijja kwerabirwa.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Buuza nate</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Gezaako nate</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Laba nate</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} mu {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Tuyunga</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Tewannabaawo kuddamu</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} teddamu. PadForge ekyagezaako.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Tunoonya {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>PC eno teyungiddwa ku {0} kati. PadForge ekyanoonya.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} yeetaaga enkyusa ya PadForge empya</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Enkyusa eriyo tennabaamu Remote Play.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Tunoonya okuyunga okw'obutereevu ku {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Tewali kuyunga kwa butereevu</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Ekifaananyi kyetaaga okuyunga okw'obutereevu ku {0}, era tekunnabaawo. PadForge ekyanoonya. VPN PC zombi kwe ziri, nga ZeroTier, eziwa okuyunga okwo.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Kkiriza ku {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Kaadi eri ku {0} ebuuza oba ssirini ya PC eyo eragibwa wano. Nyiga Kkiriza ku PC eyo.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Erindirira okumala {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Ekifaananyi kitandika</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Tulindirira Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} eraga ekibuuzo eky'obukuumi oba ssirini yaayo enzigale, era ebyo Windows ebikuuma nga bya kyama. Ekifaananyi kikomawo oluvannyuma.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Tuddamu okuyunga</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Okuyunga ku {0} kusaliddwako.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge ekyagezaako okumala {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Tekikkiriziddwa</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Okuddamu ku {0} kwabadde Tokkiriza.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} teraga PC eno ssirini yaayo. Ekyo osobola okukikyusiza ku lupapula lwayo olwa Remote Play.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Tewali kuddamu</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Tewali muntu yazzeemu kaadi eri ku {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Obudde tebunnatuuka</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} tekkirizza PC eno akaseera katono akayise.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play eyimiriziddwamu</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Eddamu okukola {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Ebyuma bina biraba</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} eraga ssirini yaayo ku byuma ebitasukka bina.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Ebyuma ebirala bibuuza</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Sooka oddemu kaadi eziri ku {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Kiyimiriziddwa ku {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge eri ku {0} ekomezza ekifaananyi wano.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Okuyunga kubuze</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} tekomyewo.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Remote Play eggyiddwako</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Gisseeko mu PadForge ku {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Tewali ssirini</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} terina ssirini eyungiddwako.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Tewali kifaananyi</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} tesobodde kukola kifaananyi. Bw'eba erina Windows N edition, teeka Media Feature Pack ku PC eyo.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Ekifaananyi kiwedde</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC eno tesobola kukiraga</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Decoder ya Windows yennyini eya vidiyo za H.264 tekola wano. Ku Windows N edition, teekamu Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>PC eno tesobola kukiraga</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Graphics card ya PC eno egaanye okukola emirundi n'emirundi. Okuzza obuggya driver yaayo kiyinza okuyamba.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Nyiga ku kifaananyi okukozesa kiibodi yo ne maawusi yo ku {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows ekuumidde kiibodi yo ne maawusi yo ku PC eno. Nyiga ku kifaananyi nate.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Nyiga Ctrl+Alt+Shift+Z okuzza kiibodi yo ne maawusi yo okuva ku {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Okukozesa kiibodi yo ne maawusi yo wano, ssaako Fuga PC eno ku lupapula lwa Remote Play mu PadForge ku {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Ssirini enkulu</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Ssirini {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Eddoboozi</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Obunene bw'eddoboozi</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Ensengeka z'ekifaananyi</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Fuluma mu ssirini yonna</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Omutindo</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Okulwawo okusinga obutono</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Ogwa wakati</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Ekifaananyi ekisinga obulungi</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>PC eno tesobodde kugendera ku sipiidi, n'olwekyo {0} egisindikira bitono. Londa omutindo okugezaako nate ekifaananyi ekijjuvu.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Ssirini</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Ekifaananyi</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Kyonna</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Jjuza eddirisa</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Obunene bw'akasonga</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Laba</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Eraga ssirini ya PC eyo mu ddirisa wano, n'eddoboozi lyayo.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Laba PC endala</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Laba era owulire kompyuta ekwataganyiziddwa wano, era ogizannyireko ne controller zo.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Kompyuta ezikwataganyiziddwa ezirina PadForge 7 oba empya okusingawo ziragibwa wano nga ziyungiddwa. Kwataganya emu ku lupapula lwa [Remote Link].</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge teyasobodde kutereka Ekisanduuko kya Plugin.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Ebikoleddwa {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Amaloboozi{0}</value></data>
@@ -2947,4 +3078,10 @@ Oyagala PadForge ziggyeemu kati? Kino kyetaaga olukusa lwa administrator era kiy
   <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
   <data name="About_CPythonDesc" xml:space="preserve"><value>Engeri plugin oba script ya Python gy'etandikibwamu fayiro yaayo bw'etayogera ku pulogulaamu yonna, nga eyita mu py launcher. Yasomebwa ng'ebiwandiiko byokka, tewali koodi eweerezebwa.</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Ggulawo olw'ebifo by'okuwandiikamu</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Virtual controller, eddoboozi, port</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Ebiraba PC eno: {0}. Nyiga okuggulawo Remote Play.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Ebiraba PC eno: {0}</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Kiziyiza ebiyingizibwa bye wateekako byokka okutuuka ku pulogulaamu endala. Ebirala byonna biyitawo.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Bw'oteekako ebiyingizibwa ebyetaagisa ennyo mu kukozesa sisitemu (okugeza, okunyiga kwa kkono/ddyo, okutambula kwa X/Y), oyinza okufiirwa obusobozi bw'okufuga sisitemu yo. Weeyongereyo kyokka ng'olina ekyuma ekirala eky'okuyingiza. Omuzannyo ogusoma maawusi obutereevu gusigala gugifuna. Maawusi ya USB esobola okuggyibwa ku Windows ng'okozesa {0}.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Omutimbagano guno tegusobola kukola kuyunga kwa butereevu (gulabika nga hotspot y'essimu oba NAT ya kampuni ya yintaneeti). Okuyunga olwo kuyita mu relay, era ekyo kyongera okulwawo. VPN nga ZeroTier, oba yintaneeti y'awaka, esobola okukiziyiza.</value></data>
 </root>

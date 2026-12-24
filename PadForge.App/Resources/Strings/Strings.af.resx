@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Op die skerm</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Met ander programme</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Gebruik 'n foon of tablet as 'n controller.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Speel hierdie rekenaar se speletjies op 'n foon, tablet of 'n ander rekenaar.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Kyk rond met 'n kopnasporer of VR-bril.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Wys spoed, pedale en rade van bestuurspeletjies toe.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Laat kykers knoppies druk deur in die klets te tik.</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Laat lanseerders, skrifte en assistente met PadForge werk.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Voeg toestelle by wat programme verskaf.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Poort, gewone HTTP, toegangskode</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Virtuele controller, klank, poort</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Outo-herkoppel, poort, paringsidentiteit, koppel via adres</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Poort, DSX.exe-plaasvervanger</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Poorte, Volspoed, Pasgemaakte formate</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Toestelsoorte</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Duur en uitvoer</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Duur</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Hoe lank die profiel-, controller- en toestel-overlays bly. 'n Ontkoppeling bly twee keer so lank, en die Shift-laag-flyout bly so lank as wat sy laag instel.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Hoe lank die profiel-, controller- en toestel-overlays bly. 'n Ontkoppeling, en die kennisgewing dat 'n toestel na hierdie rekenaar kyk, bly twee keer so lank. Die Shift-laag-flyout bly so lank as wat sy laag instel.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Uitvoer</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge se venster</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Fone</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Geen fone gekoppel nie.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>'n Foon wat koppel, verskyn hier en op die Toestelle-bladsy, waar jy dit aan 'n controller toewys.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Afstandspel</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Sien en hoor hierdie rekenaar op 'n ander toestel en speel van daar af. Niks om daarop te installeer nie.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Skakel Afstandspel aan</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Af. Geen toestel kan na hierdie rekenaar kyk nie.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Die enjin is gestop. Toestelle kan kyk wanneer dit begin.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Begin tans…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Onderbreek tot {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Kyk nou: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Gereed. Niemand kyk nie.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>'n Ander program of Windows hou poort {0}, daarom kan geen toestel die bladsy oopmaak nie. Kies 'n ander poort onder Meer.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>'n Ander program of Windows hou UDP-poort {0}, daarom kan geen beeld gestuur word nie. Kies 'n ander poort onder Meer.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Laat wag</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 uur</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 uur</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 dag</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Hervat</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Stop almal</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Stop en blokkeer</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Kyk nou</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Koppel 'n foon, tablet of rekenaar</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Dieselfde netwerk</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Sit die toestel op dieselfde netwerk as hierdie rekenaar.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Laat die toestel by dieselfde ZeroTier-netwerk as hierdie rekenaar aansluit.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Skandeer die kode met sy kamera, of maak die adres in sy blaaier oop.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Die blaaier waarsku dat dit nie PadForge se sertifikaat ken nie. Maak die besonderhede van die waarskuwing oop en gaan voort na die bladsy.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Druk Laat toe op hierdie rekenaar wanneer dit vra.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS kon nie opgestel word nie, daarom kan PadForge nie 'n toestel herken nie en vra dit elke keer daaroor.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Toestelle</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Laat “{0}” toe om na hierdie rekenaar te kyk?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Vanaf 'n blaaier by {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Vanaf {0}, 'n gepaarde rekenaar</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Dit sien hierdie rekenaar se skerm, hoor sy klank en speel met sy eie controller.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Laat dit ook hierdie rekenaar beheer</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Met raak, muis en sleutelbord kan dit alles doen wat jy hier kan doen.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Onthou vir hierdie toestel</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Vanaf {0} sedert {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Vanaf {0} sedert {1}. Die verbinding is verbreek. Dit het twee minute om terug te kom.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Dit kan hierdie rekenaar beheer.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Kyk nou.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Laas gekyk {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Het nog nie gekyk nie.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>Gepaarde rekenaar.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Beheer hierdie rekenaar</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Toestemming om te kyk</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Laat altyd toe</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Vra elke keer</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Moet nooit toelaat nie</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Afstandspel gebruik die webcontroller se poort: TCP vir die bladsy, UDP vir die beeld.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Outomatiese virtuele controller</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Wanneer 'n toestel wat kyk met sy skermbeheerder of 'n controller speel, voeg PadForge 'n Xbox 360-controller daarvoor by, tensy een van jou virtuele controllers dit reeds gebruik.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Demp hierdie rekenaar tydens stroming</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Hierdie rekenaar se verstekuitvoer is stil terwyl 'n toestel kyk, en die toestel hoor steeds alles. Wanneer niemand meer kyk nie, is die klank terug soos dit was. Op Windows 10 voor weergawe 2004 bly HDMI en baie USB-uitvoere speel.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Jou kanaal</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Woorde wat kykers kan tik</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>'n Kyker tik 'n woord soos !a, en PadForge druk waarna !a gekarteer is op die Twitch-klets-ry van die Toestelle-bladsy. Wys daardie ry aan 'n controller toe soos enige toestel.</value></data>
@@ -1318,6 +1373,7 @@
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>'n Probleemopname van {0} wag dat jy dit lees.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Hersien</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Merk die opname</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Stop Afstandspel</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Toepassingweergawe</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>.NET-looptyd</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>SDL-weergawe</value></data>
@@ -1728,7 +1784,7 @@
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Versteek hierdie toestel heeltemal vir ander toepassings deur die HidHide-drywer. As PadForge 'n USB-controller versteek wat reeds gekoppel was, koppel dit dit weer in Windows, so enigiets wat dit oop gehad het, verloor dit. 'n Bluetooth-controller, of een wat 'n ontvanger met 'n ander controller deel, bly by enigiets wat dit oopgemaak het voordat dit versteek is, tot dit weer koppel.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Installeer die HidHide-drywer om hierdie opsie te aktiveer</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Verbruik toegewysde inset (hake)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Onderdruk net die spesifieke sleutels/knoppies wat toegewys is, en laat ontoegewysde inset deur</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Hou net die inset wat jy toegewys het weg van ander programme. Alles anders gaan deur.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Toets invoere</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Kies 'n toestel om sy instellings te sien en sy invoere te toets.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Asse</value></data>
@@ -1757,7 +1813,7 @@
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>toegewysde inset van hierdie toestel blokkeer</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (geld vir elke gekoppelde {0})</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>As dit jou enigste {0} is, sal jy die vermoë verloor om met jou stelsel te werk. Gaan net voort as jy 'n ander toestel vir inset beskikbaar het.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>As jy inset toewys wat krities is vir stelselinteraksie (byvoorbeeld links-/regsklik, X/Y-beweging), kan jy die vermoë verloor om jou stelsel te beheer. Gaan net voort as jy 'n ander toestel vir inset beskikbaar het.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>As jy inset toewys wat krities is vir stelselinteraksie (byvoorbeeld links-/regsklik, X/Y-beweging), kan jy die vermoë verloor om jou stelsel te beheer. Gaan net voort as jy 'n ander toestel vir inset beskikbaar het. 'n Speletjie wat die muis direk lees, kry dit steeds. 'n USB-muis kan met {0} van Windows weggeneem word.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>As jy inset toewys wat krities is vir stelselinteraksie (byvoorbeeld algemene sleutels), kan jy die vermoë verloor om jou stelsel te beheer. Gaan net voort as jy 'n ander toestel vir inset beskikbaar het.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Dit sal {0}{1}.
 
@@ -5279,7 +5335,7 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Kon nie die portuur direk bereik nie. Probeer Verbind per adres oor 'n VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Hierdie rekenaar se kode</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Ruil kodes met die ander persoon: plak hulle s'n in Koppel via adres, onder Meer, terwyl hulle joune plak, dan klik julle albei Paar / Koppel. Dit open 'n direkte pad oor die internet, geen VPN nodig nie. Die kode verfris terwyl Afstandskakel loop.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Hierdie netwerk kan nie direkte verbindings maak nie (dit lyk na 'n mobiele hotspot of carrier-grade NAT). Gebruik 'n VPN soos Tailscale, of verbind vanaf huisbreëband.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Hierdie netwerk kan nie direkte verbindings maak nie (dit lyk na 'n mobiele hotspot of carrier-grade NAT). Die skakel loop dan deur 'n aflosbediener, wat vertraging byvoeg. 'n VPN soos ZeroTier, of huisbreëband, kan dit vermy.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Kon nie hierdie rekenaar se openbare adres vind nie (die netwerk blokkeer dalk die nodige verkeer). Direkte verbindings sal nie hier werk nie. Gebruik 'n VPN, of Verbind per adres op dieselfde netwerk.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Controller-battery laag</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Controller</value></data>
@@ -6514,6 +6570,8 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Gekoppel: {0}. Klik om Outomatisering oop te maak.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Op hierdie rekenaar: {0}. Van die web af: {1}. Klik om Outomatisering oop te maak.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Van die web af gekoppel: {0}. Klik om Outomatisering oop te maak.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Kyk na hierdie rekenaar: {0}. Klik om Afstandspel oop te maak.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Kyk na hierdie rekenaar: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL-toewysing</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Gelees as</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Van</value></data>
@@ -6881,6 +6939,82 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Versteek</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Verwyder toestelle</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} toestelle sal uit die toestellys verwyder word en hul gestoorde instellings vergeet.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Vra weer</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Probeer weer</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Kyk weer</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} oor {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Koppel tans</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Nog geen antwoord nie</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} antwoord nie. PadForge hou aan probeer.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Soek tans na {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Hierdie rekenaar het nou geen verbinding met {0} nie. PadForge hou aan soek.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} benodig 'n nuwer PadForge</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Die weergawe daar het nog nie Afstandspel nie.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Soek tans na 'n direkte verbinding met {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Geen direkte verbinding nie</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Die beeld benodig 'n direkte verbinding met {0}, en daar is nog nie een nie. PadForge hou aan soek. 'n VPN waarop albei rekenaars is, soos ZeroTier, gee hulle een.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Laat dit toe op {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>'n Vraag op {0} vra of sy skerm hier gewys moet word. Druk Laat toe daar.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Dit wag {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Begin tans die beeld</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Wag tans vir Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} wys 'n sekuriteitsvraag of sy sluitskerm, en Windows hou dit privaat. Die beeld kom daarna terug.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Herkoppel tans</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Die verbinding met {0} is verbreek.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge hou aan probeer vir {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Nie toegelaat nie</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Die antwoord op {0} was Moenie toelaat nie.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} wys nie sy skerm aan hierdie rekenaar nie. Sy Afstandspel-bladsy kan dit verander.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Geen antwoord nie</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Niemand het die vraag op {0} beantwoord nie.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Nog nie</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} het hierdie rekenaar 'n oomblik gelede nie toegelaat nie.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Afstandspel is onderbreek</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Dit is {0} terug.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Vier toestelle kyk tans</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} wys sy skerm aan hoogstens vier toestelle.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Ander toestelle vra tans</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Beantwoord eers die vrae op {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Gestop op {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge op {0} het die beeld hier beëindig.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Verbinding verloor</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} het nie teruggekom nie.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Afstandspel is af</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Skakel dit aan in PadForge op {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Geen skerm nie</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} het geen skerm gekoppel nie.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Geen beeld nie</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} kon nie die beeld maak nie. As dit 'n N-uitgawe van Windows het, installeer die Media Feature Pack daar.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Die beeld is beëindig</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Hierdie rekenaar kan dit nie wys nie</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows se eie dekodeerder vir H.264-video werk nie hier nie. Installeer die Media Feature Pack op 'n N-uitgawe van Windows.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Hierdie rekenaar kan dit nie wys nie</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Die grafikakaart hier het keer op keer gefaal. Dit kan help om sy drywer op te dateer.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Klik op die beeld om jou sleutelbord en muis op {0} te gebruik.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows het jou sleutelbord en muis op hierdie rekenaar gehou. Klik weer op die beeld.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Druk Ctrl+Alt+Shift+Z om jou sleutelbord en muis van {0} af terug te kry.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Om jou sleutelbord en muis hier te gebruik, skakel Beheer hierdie rekenaar aan op PadForge se Afstandspel-bladsy op {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Primêre skerm</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Skerm {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Klank</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Volume</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Beeldinstellings</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Verlaat volskerm</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Gehalte</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Minste vertraging</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Gebalanseerd</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Beste beeld</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Hierdie rekenaar kon nie byhou nie, daarom stuur {0} vir hom minder. Kies 'n gehalte om weer die volle beeld te probeer.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Skerm</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Beeld</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Heel</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Vul die venster</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Wysergrootte</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Kyk</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Wys daardie rekenaar se skerm in 'n venster hier, met sy klank.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Kyk na 'n ander rekenaar</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Sien en hoor 'n gepaarde rekenaar hier, en speel daarop met jou eie controllers.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Gepaarde rekenaars met PadForge 7 of later word hier gelys terwyl hulle gekoppel is. Paar een op die [Afstandskakel]-bladsy.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>'n Speletjie in eksklusiewe volskerm versteek “{0}” op {1}. Laat die speletjie in 'n venster of randloos loop.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Geen pad is gekies nie. Kies een onder Controllers, of maak een met Nuwe pad.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Die gekose skermbeheerder bestaan nie meer nie. Kies ’n ander onder Controllers.</value></data>

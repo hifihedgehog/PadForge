@@ -1000,7 +1000,7 @@ Otu mbipụta nke ụdị gara aga dị na folda a: {1}</value></data>
   <data name="Devices_HideFromGames" xml:space="preserve"><value>Zoo ya n'egwuregwu (HidHide)</value></data>
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Na-ezo ngwaọrụ a kpamkpam n'anya mmemme ndị ọzọ site na driver HidHide. Mgbe PadForge zoro controller USB jikọrọlarị, ọ na-ejikọ ya ọzọ na Windows, ya mere ihe ọ bụla mepere ya na-atụfu ya. Controller Bluetooth, ma ọ bụ nke ya na controller ọzọ na-ekerịta receiver, na-anọgide n'aka ihe ọ bụla mepere ya tupu e zoo ya ruo mgbe ọ jikọrọ ọzọ.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Wụnye driver HidHide ka ị gbanye nhọrọ a</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Na-egbochi naanị key/bọtịn a hazịrị, ma hapụ input ndị a na-ahazighị ka ha gafee</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Na-egbochi naanị input ndị ị haziri ka ha ghara iru mmemme ndị ọzọ. Ihe ndị ọzọ niile na-agafe.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Nwalee input</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Họrọ ngwaọrụ iji hụ ntọala ya ma nwalee input ya.</value></data>
   <data name="Devices_Buttons" xml:space="preserve"><value>Bọtịn</value></data>
@@ -1020,7 +1020,7 @@ Otu mbipụta nke ụdị gara aga dị na folda a: {1}</value></data>
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>gbochie input a hazịrị site na ngwaọrụ a</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (na-emetụta {0} ọ bụla jikọrọ)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Ọ bụrụ na nke a bụ naanị {0} gị, ị ga-atụfu ike iji sistemụ gị rụọ ọrụ. Gaa n'ihu naanị ma ọ bụrụ na i nwere ngwaọrụ input ọzọ.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Ọ bụrụ na ị hazie input dị mkpa maka iji sistemụ rụọ ọrụ (dịka ọmụmaatụ, ịpị aka ekpe/aka nri, mmegharị X/Y), ị nwere ike ịtụfu ike ịchịkwa sistemụ gị. Gaa n'ihu naanị ma ọ bụrụ na i nwere ngwaọrụ input ọzọ.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Ọ bụrụ na ị hazie input dị mkpa maka iji sistemụ rụọ ọrụ (dịka ọmụmaatụ, ịpị aka ekpe/aka nri, mmegharị X/Y), ị nwere ike ịtụfu ike ịchịkwa sistemụ gị. Gaa n'ihu naanị ma ọ bụrụ na i nwere ngwaọrụ input ọzọ. Egwuregwu na-agụ mouse kpọmkwem ka na-enweta ya. Enwere ike iji {0} napụ Windows mouse USB.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Ọ bụrụ na ị hazie input dị mkpa maka iji sistemụ rụọ ọrụ (dịka ọmụmaatụ, key ndị a na-ejikarị), ị nwere ike ịtụfu ike ịchịkwa sistemụ gị. Gaa n'ihu naanị ma ọ bụrụ na i nwere ngwaọrụ input ọzọ.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Ihe a ga-eme: {0}{1}.
 
@@ -3627,6 +3627,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Na ihuenyo</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Ya na mmemme ndị ọzọ</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Jiri ekwentị ma ọ bụ tablet dị ka controller.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Gwuo egwuregwu PC a na ekwentị, tablet ma ọ bụ PC ọzọ.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Lee anya gburugburu site na head tracker ma ọ bụ headset VR.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Kenye ọsọ, pedal na gear sitere na egwuregwu ịkwọ ụgbọala.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Kwe ka ndị na-ekiri pịa bọtịn site n'ide ihe na chat.</value></data>
@@ -3810,6 +3811,59 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Ekwentị</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Ọ dịghị ekwentị jikọrọ.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Ekwentị jikọrọ na-egosi ebe a na na peeji Ngwaọrụ, ebe ị na-ekenye ya controller.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Egwuregwu dị anya</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Hụ ma nụ PC a na ngwaọrụ ọzọ, sikwa ebe ahụ gwuo egwu. Ọ dịghị ihe ị ga-awụnye na ya.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Gbanye Egwuregwu dị anya</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Agbanyụrụ ya. Ọ dịghị ngwaọrụ nwere ike ile PC a.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Engine kwụsịrị. Ngwaọrụ ga-enwe ike ile mgbe ọ malitere.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Na-amalite…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Akwụsịtụla ruo {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Na-ele ugbu a: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Ọ dị njikere. Ọ dịghị onye na-ele.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Mmemme ọzọ ma ọ bụ Windows ji port {0}, ya mere ọ dịghị ngwaọrụ nwere ike imepe peeji ahụ. Họrọ port ọzọ n'okpuru Ọzọ.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Mmemme ọzọ ma ọ bụ Windows ji port UDP {0}, ya mere enweghị ike izipu onyonyo. Họrọ port ọzọ n'okpuru Ọzọ.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Kwụsịtụ</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>Awa 1</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>Awa 4</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>Ụbọchị 1</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Gaa n'ihu</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Kwụsị ha niile</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Kwụsị ma gbochie</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Na-ele ugbu a</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Jikọọ ekwentị, tablet ma ọ bụ PC</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Otu netwọk</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Tinye ngwaọrụ ahụ na otu netwọk ahụ PC a nọ.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Tinye ngwaọrụ ahụ na otu netwọk ZeroTier ahụ PC a nọ.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Jiri igwefoto ya gụọ koodu ahụ, ma ọ bụ mepee adreesị ahụ na browser ya.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Browser ahụ ga-adọ aka ná ntị na ọ maghị asambodo PadForge. Mepee nkọwa ịdọ aka ná ntị ahụ ma gaa n'ihu na peeji ahụ.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Pịa Kwe na PC a mgbe ọ jụrụ.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>Enweghị ike ịhazi HTTPS, ya mere PadForge enweghị ike ịmata ngwaọrụ, ọ na-ajụkwa maka ya oge ọ bụla.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Ngwaọrụ</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Ị ga-ekwe ka “{0}” lelee PC a?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Site na browser dị na {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Site na {0}, PC ejikọtara</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Ọ na-ahụ ihuenyo PC a, na-anụ ụda ya, jirikwa controller nke ya na-egwu egwu.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Kwe ka ọ chịkwaa PC a kwa</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Site na mmetụ aka, mouse na keyboard, o nwere ike ime ihe niile i nwere ike ime ebe a.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Cheta maka ngwaọrụ a</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Site na {0} kemgbe elekere {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Site na {0} kemgbe elekere {1}. Njikọ ahụ kwụsịrị. O nwere nkeji abụọ ịlọghachi.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>O nwere ike ịchịkwa PC a.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Na-ele ugbu a.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>O lere ikpeazụ {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>O lebeghị.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>PC ejikọtara.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Chịkwaa PC a</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Ikike ile</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Kwe mgbe niile</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Jụọ oge ọ bụla</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Ekwela ma ọlị</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Egwuregwu dị anya na-eji port nke Controller weebụ: TCP maka peeji ahụ, UDP maka onyonyo.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Controller virtual na-akpaghị aka</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Mgbe ngwaọrụ na-ele ji pad dị na ihuenyo ya ma ọ bụ controller na-egwu egwu, PadForge na-agbakwunyere ya controller Xbox 360, ma ọ bụrụ na otu n'ime controller virtual gị ejibeghị ya.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Mechie ụda PC a mgbe a na-ele ya</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Output ndabara nke PC a na-anọ jụụ mgbe ngwaọrụ na-ele, ngwaọrụ ahụ ka na-anụkwa ihe niile. Mgbe ọ na-enweghịzi onye na-ele, ụda na-alọghachi otú ọ dị na mbụ. Na Windows 10 nke dị tupu ụdị 2004, HDMI na ọtụtụ output USB na-aga n'ihu na-akpọ ụda.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Channel gị</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Okwu ndị na-ekiri nwere ike ide</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Onye na-ekiri na-ede okwu dị ka !a, PadForge na-apịkwa ihe e kenyere !a na ahịrị Chat Twitch nke peeji Ngwaọrụ. Kenye ahịrị ahụ controller dị ka ngwaọrụ ọ bụla.</value></data>
@@ -4304,6 +4358,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Kwe ka launcher, script na assistant rụọ ọrụ ya na PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Tinye ngwaọrụ ndị mmemme na-enye.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Port, HTTP nkịtị, koodu nnweta</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Controller virtual, ụda, port</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Auto-Reconnect, port, njirimara njikọ, jikọọ site na adreesị</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Aha ngwaọrụ e kenyere mgbe ọ kwụsịrị njikọ.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Aha ngwaọrụ e kenyere na controller virtual ndị ọ na-achịkwa, mgbe ọ jikọrọ.</value></data>
@@ -4311,7 +4366,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Ụdị ngwaọrụ</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Ogologo oge na ebe o na-egosi</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Ogologo oge</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Ogologo oge overlay profile, controller na ngwaọrụ na-anọ. Nke ngwaọrụ kwụsịrị njikọ na-anọ okpukpu abụọ ya, Shift Layer Flyout na-anọkwa ogologo oge layer ya debere.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Ogologo oge overlay profile, controller na ngwaọrụ na-anọ. Nke ngwaọrụ kwụsịrị njikọ, na nke na-ekwu na ngwaọrụ na-ele PC a, na-anọ okpukpu abụọ ya. Shift Layer Flyout na-anọ ogologo oge layer ya debere.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Ebe o na-egosi</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Window PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -4521,6 +4576,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Plugins_TC_ReadsPerSecond" xml:space="preserve"><value>Ọgụgụ kwa sekọnd</value></data>
   <data name="Plugins_More_Hint" xml:space="preserve"><value>Kit plugin, na log nke plugin ị họọrọ</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Tinye akara na ndekọ</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Kwụsị Egwuregwu dị anya</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Ụdị ngwa</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>Runtime .NET</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>Ụdị SDL</value></data>
@@ -4813,6 +4869,8 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Ejikọrọ: {0}. Pịa iji mepee Automation.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Na PC a: {0}. Site na web: {1}. Pịa iji mepee Automation.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Ejikọrọ site na web: {0}. Pịa iji mepee Automation.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Na-ele PC a: {0}. Pịa ka imepe Egwuregwu dị anya.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Na-ele PC a: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Mapping SDL</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Gụọ dị ka</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Site na</value></data>
@@ -5199,6 +5257,82 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Ezoro ezo</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Wepụ ngwaọrụ ndị a</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>A ga-ewepụ ngwaọrụ {0} na ndepụta ngwaọrụ, a ga-echefukwa ntọala ha e chekwara.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Jụọ ọzọ</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Nwaa ọzọ</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Lelee ọzọ</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} n'ime {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Na-ejikọ</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Azịza adịbeghị</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} anaghị aza. PadForge ka na-anwale.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Na-achọ {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>PC a enweghị njikọ na {0} ugbu a. PadForge ka na-achọ.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} chọrọ PadForge ka ọhụrụ</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Ụdị dị ebe ahụ enwebeghị Egwuregwu dị anya.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Na-achọ njikọ kpọmkwem na {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Enweghị njikọ kpọmkwem</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Onyonyo ahụ chọrọ njikọ kpọmkwem na {0}, ma o nwebeghị nke dị. PadForge ka na-achọ. VPN nke PC abụọ ahụ nọ na ya, dịka ZeroTier, na-enye ha otu.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Kwe ya na {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Ajụjụ dị na {0} na-ajụ ma a ga-egosi ihuenyo ya ebe a. Pịa Kwe ebe ahụ.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Ọ ka ga-eche {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Na-amalite onyonyo</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Na-eche Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} na-egosi ajụjụ nchekwa ma ọ bụ ihuenyo mkpọchi ya, Windows anaghịkwa ekwe ka e gosi ha ebe ọzọ. Onyonyo ahụ ga-alọghachi ma nke ahụ gachaa.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Na-ejikọ ọzọ</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Njikọ na {0} kwụsịrị.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge ga na-anwale n'ime {0} na-abịa.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>E kweghị ya</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Azịza e nyere na {0} bụ Ekwela.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} anaghị egosi PC a ihuenyo ya. Peeji Egwuregwu dị anya nke ya nwere ike ịgbanwe nke ahụ.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Enweghị azịza</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Ọ dịghị onye zara ajụjụ dị na {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Oge erubeghị</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} jụrụ PC a obere oge gara aga.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Akwụsịtụla Egwuregwu dị anya</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Ọ ga-alọghachi {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Ngwaọrụ anọ na-ele</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} na-egosi ihuenyo ya na ngwaọrụ anọ kacha.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Ngwaọrụ ndị ọzọ na-ajụ</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Buru ụzọ zaa ajụjụ ndị dị na {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Akwụsịrị ya na {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge dị na {0} kwụsịrị onyonyo dị ebe a.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Njikọ furu efu</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} alọghachighị.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Agbanyụrụ Egwuregwu dị anya</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Gbanye ya na PadForge dị na {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Enweghị ihuenyo</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} enweghị ihuenyo ejikọrọ na ya.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Enweghị onyonyo</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} enweghị ike imepụta onyonyo ahụ. Ọ bụrụ na o nwere mbipụta N nke Windows, wụnye Media Feature Pack ebe ahụ.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Onyonyo ahụ agwụla</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC a enweghị ike igosi ya</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Decoder nke Windows n'onwe ya maka vidiyo H.264 anaghị arụ ọrụ ebe a. Na mbipụta N nke Windows, wụnye Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>PC a enweghị ike igosi ya</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Kaadị graphics dị ebe a dara ugboro ugboro. Imelite driver ya nwere ike inye aka.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Pịa onyonyo ahụ ka iji keyboard na mouse gị na {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows debere keyboard na mouse gị na PC a. Pịa onyonyo ahụ ọzọ.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Pịa Ctrl+Alt+Shift+Z ka i si na {0} nwetaghachi keyboard na mouse gị.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Iji keyboard na mouse gị ebe a, gbanye Chịkwaa PC a na peeji Egwuregwu dị anya nke PadForge dị na {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Ihuenyo bụ isi</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Ihuenyo {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Ụda</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Olu</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Ntọala onyonyo</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Pụọ n'ihuenyo zuru oke</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Ogo</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Igbu oge kacha nta</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Nke etiti</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Onyonyo kacha mma</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Onyonyo ahụ karịrị ike PC a, ya mere {0} na-ezitere ya obere. Họrọ ogo ka ịnwale onyonyo zuru ezu ọzọ.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Ihuenyo</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Onyonyo</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Ya niile</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Mejupụta windo</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Nha pointer</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Lelee</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Na-egosi ihuenyo PC ahụ na windo ebe a, ya na ụda ya.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Lelee PC ọzọ</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Hụ ma nụ PC ejikọtara ebe a, jirikwa controller nke gị gwuo egwu na ya.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>A na-edepụta PC ejikọtara nwere PadForge 7 ma ọ bụ nke ka ọhụrụ ebe a mgbe ha nọ na njikọ. Jikọọ otu na peeji [Njikọ dị anya].</value></data>
   <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haptics ịpị</value></data>
   <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Ịpị mgbe pad na-agbada na mgbe ọ na-ebili</value></data>
   <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Na-akpọ ịpị na haptics nke controller mgbe a pịrị touchpad a, ọzọ mgbe a hapụrụ ya, dị ka bọtịnụ. Pad nke Steam Deck na nke Steam Controller 2026 anaghị enye ịpị nke ha mgbe PadForge na-agụ ha, ya mere nke a na-eweghachi mmetụta ịpị.</value></data>
@@ -5221,4 +5355,5 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
   <data name="About_CPythonDesc" xml:space="preserve"><value>Otu esi amalite plugin ma ọ bụ script Python mgbe faịlụ ya akpọghị aha mmemme ọ bụla, site na py launcher. A gụrụ ya dị ka akwụkwọ naanị, enweghị koodu a na-ebu.</value></data>
   <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Ntụaka Flydigi Vader</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Netwọk a enweghị ike ime njikọ kpọmkwem (o yiri hotspot ekwentị ma ọ bụ NAT nke ụlọ ọrụ netwọk). Njikọ ahụ na-esizi na relay gafee, nke na-agbakwunye igbu oge. VPN dịka ZeroTier, ma ọ bụ broadband ụlọ, nwere ike izere nke ahụ.</value></data>
 </root>

@@ -438,6 +438,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Um Bildschierm</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Mat anere Programmer</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>En Handy oder Tablet als Controller benotzen.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>D'Spiller vun dësem PC op engem Handy, engem Tablet oder engem anere PC spillen.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Mat engem Head-Tracker oder VR-Headset ronderëm kucken.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Vitess, Pedalen a Gäng aus Rennspiller zouuerdnen.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Zuschauer Knäpp drécke loossen, andeems se am Chat tippen.</value></data>
@@ -453,6 +454,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Launcher, Scripten an Assistente mat PadForge schaffe loossen.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Apparater derbäisetzen, déi Programmer liwweren.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Port, onverschlësselt HTTP, Zougangscode</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Virtuelle Controller, Toun, Port</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Automatescht Neiverbannen, Port, Koppelungsidentitéit, iwwer eng Adress verbannen</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Port, DSX.exe-Ersatz</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Ports, Maximal Vitess, Benotzerdefinéiert Formater</value></data>
@@ -484,7 +486,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Apparatarten</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Dauer an Ausgab</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Dauer</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Wéi laang d'Overlays fir Profil, Controller an Apparater bleiwen. Den Overlay bei enger Trennung bleift duebel sou laang, an den Ëmschaltschicht-Flyout bleift sou laang, wéi seng Schicht et festleet.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Wéi laang d'Overlays fir Profil, Controller an Apparater bleiwen. Den Overlay bei enger Trennung an den Hiweis, datt en Apparat dëse PC kuckt, bleiwen duebel sou laang. Den Ëmschaltschicht-Flyout bleift sou laang, wéi seng Schicht et festleet.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Ausgab</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge-Fënster</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -501,6 +503,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Handyen</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Keng Handyen verbonnen.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>En Handy, dee sech verbënnt, erschéngt hei an op der Säit Apparater, wou Dir en engem Controller zouweist.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Remote Play</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Dëse PC op engem aneren Apparat gesinn an héieren a vun do aus spillen. Do muss näischt installéiert ginn.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Remote Play aktivéieren</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Aus. Keen Apparat kann dëse PC kucken.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>D'Engine ass gestoppt. Apparater kënne kucken, soubal d'Engine start.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Gëtt gestart…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Pauséiert bis {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Am Gaang ze kucken: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Prett. Et kuckt keen.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>En anere Programm oder Windows beleet de Port {0}, dofir ka keen Apparat d'Säit opmaachen. Wielt en anere Port ënner Méi.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>En anere Programm oder Windows beleet den UDP-Port {0}, dofir ka kee Bild geschéckt ginn. Wielt en anere Port ënner Méi.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Pauséieren</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 Stonn</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 Stonnen</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 Dag</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Weidermaachen</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>All stoppen</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Stoppen a blockéieren</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Am Gaang ze kucken</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>En Handy, Tablet oder PC verbannen</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Datselwecht Netzwierk</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Setzt den Apparat an datselwecht Netzwierk wéi dëse PC.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Verbannt den Apparat mat deemselwechten ZeroTier-Netzwierk wéi dëse PC.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Scannt de Code mat senger Kamera oder maacht d'Adress a sengem Browser op.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>De Browser warnt, datt en d'Zertifikat vu PadForge net kennt. Maacht d'Detailer vun der Warnung op a gitt weider op d'Säit.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Dréckt op dësem PC op Erlaben, wann e freet.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS konnt net ageriicht ginn, dofir ka PadForge keen Apparat erëmerkennen a freet all Kéier no.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Apparater</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>„{0}“ dëse PC kucke loossen?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Aus engem Browser op {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Vun {0}, engem gekoppelte PC</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>E gesäit de Bildschierm vun dësem PC, héiert säin Toun a spillt mat sengem eegene Controller.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Dëse PC och steiere loossen</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Mat Touchscreen, Maus an Tastatur kann en alles maachen, wat Dir hei maache kënnt.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Äntwert fir dësen Apparat verhalen</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Vun {0} zënter {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Vun {0} zënter {1}. D'Verbindung ass ofgebrach. Den Apparat huet zwou Minutten Zäit, fir erëmzekommen.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>E kann dëse PC steieren.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Kuckt elo.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Fir d'lescht {0} gekuckt.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Huet nach net gekuckt.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>Gekoppelte PC.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Dëse PC steieren</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Erlaabnis fir ze kucken</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Ëmmer erlaben</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>All Kéier froen</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Ni erlaben</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play benotzt de Port vum Web-Controller: TCP fir d'Säit, UDP fir d'Bild.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Automatesche virtuelle Controller</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Wann en Apparat, dee kuckt, mat sengem Pad um Schierm oder mat engem Controller spillt, setzt PadForge en Xbox 360-Controller dofir derbäi, ausser ee vun Äre virtuelle Controller benotzt en Apparat schonn.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Toun vun dësem PC beim Streamen ausschalten</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>D'Standardausgab vun dësem PC ass stomm, soulaang en Apparat kuckt, an den Apparat héiert trotzdeem alles. Wa kee méi kuckt, ass den Toun nees wéi virdrun. Op Windows 10 virun der Versioun 2004 spillen HDMI a vill USB-Ausgabe weider.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Äre Kanal</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Wierder fir d'Zuschauer</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>En Zuschauer tippt e Wuert wéi !a, a PadForge dréckt dat, wat !a op der Zeil Twitch-Chat op der Säit Apparater zougeuerdnet ass. Weist dës Zeil engem Controller zou wéi all aneren Apparat.</value></data>
@@ -1313,6 +1368,7 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>Eng Problemopnam vun {0} waart drop, datt Dir se liest.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Iwwerpréiwen</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>D'Opnam markéieren</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Remote Play stoppen</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>App-Versioun</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>.NET-Runtime</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>SDL-Versioun</value></data>
@@ -1720,7 +1776,7 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Verstoppt dësen Apparat iwwer den HidHide-Treiber komplett virun aneren Applikatiounen. Wann PadForge en USB-Controller verstoppt, dee schonn ugeschloss war, verbënnt et en a Windows nei, sou datt alles, wat en op hat, en verléiert. E Bluetooth-Controller, oder een, deen en Empfänger mat engem anere Controller deelt, bleift bei allem, wat en virum Verstoppen opgemaach hat, bis e sech déi nächst Kéier verbënnt.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Installéiert den HidHide-Treiber, fir dës Optioun z'aktivéieren</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Zougeuerdnet Agabe blockéieren (Hooks)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Ënnerdréckt nëmmen déi Tasten/Knäppercher, déi zougeuerdnet sinn, a léisst net zougeuerdnet Agaben duerch</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Hält nëmmen déi Agaben, déi Dir zougeuerdnet hutt, vun anere Programmer ewech. Alles anert geet duerch.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Agaben testen</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Wielt en Apparat, fir seng Astellungen ze gesinn a seng Agaben ze testen.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Achsen</value></data>
@@ -1749,7 +1805,7 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>zougeuerdnet Agabe vun dësem Apparat blockéieren</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (gëllt fir all ugeschlossen {0}-Apparater)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Wann dëst Ären eenzegen {0}-Apparat ass, kënnt Dir net méi mat Ärem System interagéieren. Maacht nëmme weider, wann Dir nach en aneren Agabapparat hutt.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Wann Dir Agaben zouuerdnet, déi fir d'Bedienung vum System néideg sinn (zum Beispill Lénks-/Rietsklick, X/Y-Beweegung), kënnt Dir d'Kontroll iwwer Äre System verléieren. Maacht nëmme weider, wann Dir nach en aneren Agabapparat hutt.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Wann Dir Agaben zouuerdnet, déi fir d'Bedienung vum System néideg sinn (zum Beispill Lénks-/Rietsklick, X/Y-Beweegung), kënnt Dir d'Kontroll iwwer Äre System verléieren. Maacht nëmme weider, wann Dir nach en aneren Agabapparat hutt. E Spill, dat d'Maus direkt ausliest, kritt se trotzdeem. Eng USB-Maus kann Dir Windows mat {0} ewechhuelen.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Wann Dir Agaben zouuerdnet, déi fir d'Bedienung vum System néideg sinn (zum Beispill gängeg Tasten), kënnt Dir d'Kontroll iwwer Äre System verléieren. Maacht nëmme weider, wann Dir nach en aneren Agabapparat hutt.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Dëst wäert {0}{1}.
 
@@ -5361,7 +5417,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>De Peer war net direkt z'erreechen. Probéiert „Iwwer Adress verbannen“ iwwer e VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Code vun dësem PC</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Tauscht Coden mat der anerer Persoun: setzt hire Code ënner Méi an „Iwwer eng Adress verbannen“ an, wärend si Ären asetzt, dann klickt Dir allen zwee op „Koppelen / Verbannen“. Dat mécht en direkte Wee iwwer den Internet op, ouni VPN. De Code gëtt aktualiséiert, soulaang Remote Link leeft.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Dëst Netzwierk kann keng direkt Verbindunge maachen (et gesäit aus wéi e mobillen Hotspot oder Carrier-Grade-NAT). Benotzt e VPN wéi Tailscale, oder verbannt Iech vun engem Breetband-Uschloss doheem.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Dëst Netzwierk kann keng direkt Verbindunge maachen (et gesäit aus wéi e mobillen Hotspot oder Carrier-Grade-NAT). D'Verbindung leeft dann iwwer e Relais, an dat mécht méi Verspéidung. E VPN wéi ZeroTier oder e Breetband-Uschloss doheem kann dat verhënneren.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Déi ëffentlech Adress vun dësem PC gouf net fonnt (d'Netzwierk blockéiert eventuell den néidegen Traffic). Direkt Verbindunge funktionéieren hei net. Benotzt e VPN, oder „Iwwer Adress verbannen“ am selwechten Netzwierk.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Controller-Batterie schwaach</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Controller</value></data>
@@ -6682,6 +6738,8 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Verbonnen: {0}. Klickt, fir Automatiséierung opzemaachen.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Op dësem PC: {0}. Vum Web: {1}. Klickt, fir Automatiséierung opzemaachen.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Vum Web verbonnen: {0}. Klickt, fir Automatiséierung opzemaachen.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Am Gaang, dëse PC ze kucken: {0}. Klickt, fir Remote Play opzemaachen.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Am Gaang, dëse PC ze kucken: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL-Zouuerdnung</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Liesen als</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Vun</value></data>
@@ -7049,6 +7107,82 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Verstoppt</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Apparater ewechhuelen</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} Apparater ginn aus der Apparatlëscht ewechgeholl an hir gespäichert Astellunge ginn vergiess.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Nach eng Kéier froen</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Nach eng Kéier probéieren</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Nach eng Kéier kucken</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} an {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Verbindung gëtt opgebaut</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Nach keng Äntwert</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} äntwert net. PadForge probéiert weider.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>{0} gëtt gesicht</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Dëse PC huet am Moment keng Verbindung mat {0}. PadForge sicht weider.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} brauch eng méi nei Versioun vu PadForge</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>D'Versioun do huet Remote Play nach net.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Et gëtt eng direkt Verbindung mat {0} gesicht.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Keng direkt Verbindung</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>D'Bild brauch eng direkt Verbindung mat {0}, an et gëtt nach keng. PadForge sicht weider. Iwwer e gemeinsame VPN, wéi zum Beispill ZeroTier, kréien déi zwee PCen eng.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Erlaabt et op {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Eng Meldung op {0} freet, ob säi Bildschierm hei soll gewise ginn. Dréckt do op Erlaben.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Si waart nach {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>D'Bild gëtt gestart</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Waarden op Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} weist eng Sécherheetsufro oder säi Spärbildschierm, a Windows hält déi privat. Duerno kënnt d'Bild erëm.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Verbindung gëtt nees opgebaut</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>D'Verbindung mat {0} ass ofgebrach.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge probéiert et nach {0} laang.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Net erlaabt</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Op {0} war d'Äntwert Net erlaben.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} weist dësem PC säi Bildschierm net. Op senger Säit Remote Play kann een dat änneren.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Keng Äntwert</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Keen huet op d'Meldung op {0} geäntwert.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Nach net</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} huet dëse PC grad eréischt refuséiert.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play ass pauséiert</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Et ass {0} nees do.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Véier Apparater kucken</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} weist säi Bildschierm héchstens véier Apparater.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Aner Apparater froe grad</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Äntwert fir d'éischt op d'Meldungen op {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Op {0} gestoppt</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge op {0} huet d'Bild hei gestoppt.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Verbindung verluer</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} ass net erëmkomm.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Remote Play ass aus</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Schalt et am PadForge op {0} un.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Kee Bildschierm</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Un {0} ass kee Bildschierm ugeschloss.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Kee Bild</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} konnt d'Bild net erstellen. Wann do eng N-Editioun vu Windows leeft, installéiert do de Media Feature Pack.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>D'Bild ass gestoppt</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Dëse PC kann et net weisen</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Den agebaute Windows-Decoder fir H.264-Video funktionéiert hei net. Bei enger N-Editioun vu Windows installéiert de Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Dëse PC kann et net weisen</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>D'Grafikkaart hei huet ëmmer nees versot. En Update vun hirem Treiber kann hëllefen.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Klickt op d'Bild, fir Är Tastatur a Maus op {0} ze benotzen.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows huet Är Tastatur a Maus op dësem PC behalen. Klickt nach eng Kéier op d'Bild.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Dréckt Ctrl+Alt+Shift+Z, fir Är Tastatur a Maus vun {0} zréckzekréien.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Fir Är Tastatur a Maus hei ze benotzen, schalt Dëse PC steieren op der Säit Remote Play vu PadForge op {0} un.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Haaptbildschierm</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Bildschierm {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Toun</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Lautstäerkt</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Bildastellungen</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Vollbild verloossen</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Qualitéit</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Mannst Verspéidung</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Ausgeglach</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Bescht Bild</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Dëse PC ass net nokomm, dofir schéckt {0} him manner. Wielt eng Qualitéit, fir dat vollt Bild nach eng Kéier ze probéieren.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Bildschierm</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Bild</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Ganz</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Fënster ausfëllen</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Gréisst vum Mauszeiger</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Kucken</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Weist de Bildschierm vun deem PC hei an enger Fënster, mat sengem Toun.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>En anere PC kucken</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>E gekoppelte PC hei gesinn an héieren an op him mat Ären eegene Controller spillen.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Gekoppelt PCe mat PadForge 7 oder méi nei stinn hei, soulaang se verbonne sinn. Koppelt een op der Säit [Remote Link].</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>E Spill am exklusive Vollbild verstoppt „{0}“ op {1}. Loosst d'Spill an enger Fënster oder randlos lafen.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Kee Pad ass ausgewielt. Wielt eent ënner „Pads“ aus, oder maacht eent mat „Neit Pad“.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>De gewielte Pad ass net méi do. Wielt en aneren ënner Pads.</value></data>

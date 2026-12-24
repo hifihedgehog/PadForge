@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Ekrānā</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Ar citām programmām</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Izmantojiet tālruni vai planšetdatoru kā kontrolleri.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Spēlējiet šī datora spēles tālrunī, planšetdatorā vai citā datorā.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Skatieties apkārt ar galvas izsekotāju vai VR austiņām.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Piesaistiet ātrumu, pedāļus un pārnesumus no braukšanas spēlēm.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Ļaujiet skatītājiem nospiest pogas, rakstot tērzētavā.</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Ļaujiet palaidējiem, skriptiem un asistentiem strādāt ar PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Pievienojiet ierīces, ko nodrošina programmas.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Ports, vienkāršs HTTP, piekļuves kods</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Virtuālais kontrolleris, skaņa, ports</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Automātiska atkārtota savienošana, ports, savienošanas identitāte, savienoties pēc adreses</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Ports, DSX.exe aizstājējs</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Porti, Pilns ātrums, Pielāgoti formāti</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Ierīču veidi</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Ilgums un izvade</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Ilgums</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Cik ilgi paliek profila, kontrolleru un ierīču pārklājumi. Atvienošanās paliek divreiz ilgāk, bet Slāņa uznirstošais panelis paliek tik ilgi, cik nosaka tā slānis.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Cik ilgi paliek profila, kontrolleru un ierīču pārklājumi. Atvienošanās un paziņojums, ka ierīce skatās šo datoru, paliek divreiz ilgāk. Slāņa uznirstošais panelis paliek tik ilgi, cik nosaka tā slānis.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Izvade</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge logs</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Tālruņi</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Nav pievienotu tālruņu.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Tālrunis, kas pievienojas, parādās šeit un lapā Ierīces, kur to piešķir kontrollerim.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Attālā spēlēšana</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Skatieties un klausieties šo datoru citā ierīcē un spēlējiet no tās. Tajā nekas nav jāinstalē.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Iespējot Attālo spēlēšanu</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Izslēgta. Neviena ierīce nevar skatīties šo datoru.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Dzinējs ir apturēts. Ierīces varēs skatīties, kad tas startēs.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Notiek palaišana…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Pauze līdz {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Pašlaik skatās: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Gatava. Neviens neskatās.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Cita programma vai Windows aizņem portu {0}, tāpēc neviena ierīce nevar atvērt lapu. Izvēlieties citu portu sadaļā Vairāk.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Cita programma vai Windows aizņem UDP portu {0}, tāpēc attēlu nevar nosūtīt. Izvēlieties citu portu sadaļā Vairāk.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Pauze</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 stunda</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 stundas</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 diena</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Turpināt</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Apturēt visus</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Apturēt un bloķēt</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Pašlaik skatās</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Pievienot tālruni, planšetdatoru vai datoru</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Tas pats tīkls</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Pievienojiet ierīci tam pašam tīklam, kurā ir šis dators.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Pievienojiet ierīci tam pašam ZeroTier tīklam, kurā ir šis dators.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Noskenējiet kodu ar ierīces kameru vai atveriet adresi tās pārlūkprogrammā.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Pārlūkprogramma brīdina, ka nepazīst PadForge sertifikātu. Atveriet brīdinājuma detalizēto informāciju un turpiniet uz lapu.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Kad šis dators pajautā, nospiediet tajā Atļaut.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS neizdevās iestatīt, tāpēc PadForge nevar atpazīt ierīci un jautā par to katru reizi.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Ierīces</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Vai ļaut ierīcei „{0}” skatīties šo datoru?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>No pārlūkprogrammas, adrese {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>No pārī savienota datora {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Tā redz šī datora ekrānu, dzird tā skaņu un spēlē ar savu kontrolleri.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Ļaut tai arī vadīt šo datoru</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Ar skārienekrānu, peli un tastatūru tā var darīt visu, ko šeit varat darīt jūs.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Atcerēties šai ierīcei</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Avots: {0}, kopš {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Avots: {0}, kopš {1}. Savienojums pārtrūka. Ierīcei ir divas minūtes, lai atgrieztos.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Tā var vadīt šo datoru.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Pašlaik skatās.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Pēdējo reizi skatījās {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Vēl nav skatījusies.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>Pārī savienots dators.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Vadīt šo datoru</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Atļauja skatīties</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Vienmēr atļaut</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Jautāt katru reizi</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Nekad neatļaut</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Attālā spēlēšana izmanto tīmekļa kontrollera portu: TCP lapai, UDP attēlam.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Automātisks virtuālais kontrolleris</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Kad ierīce, kas skatās, spēlē ar savu ekrāna paneli vai kontrolleri, PadForge tai pievieno Xbox 360 kontrolleri, ja vien kāds no jūsu virtuālajiem kontrolleriem to jau neizmanto.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Izslēgt šī datora skaņu straumēšanas laikā</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Kamēr ierīce skatās, šī datora noklusējuma izvade klusē, bet ierīce joprojām dzird visu. Kad vairs neviens neskatās, skaņa ir tāda pati kā iepriekš. Windows 10 versijās pirms 2004 HDMI un daudzas USB izvades turpina atskaņot.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Jūsu kanāls</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Vārdi, ko var rakstīt skatītāji</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Skatītājs ieraksta vārdu, piemēram, !a, un PadForge nospiež to, kam !a ir piesaistīts Ierīces lapas rindā Twitch tērzēšana. Piešķiriet šo rindu kontrollerim kā jebkuru ierīci.</value></data>
@@ -1419,6 +1474,7 @@ Iepriekšējās versijas kopija atrodas šajā mapē: {1}</value></data>
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>Problēmas ieraksts no {0} gaida, lai jūs to izlasītu.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Pārskatīt</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Atzīmēt ierakstā</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Apturēt Attālo spēlēšanu</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Lietotnes versija</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>.NET izpildlaiks</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>SDL versija</value></data>
@@ -1858,7 +1914,7 @@ Iepriekšējās versijas kopija atrodas šajā mapē: {1}</value></data>
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Pilnībā paslēpj šo ierīci no citām lietojumprogrammām, izmantojot HidHide draiveri. Kad PadForge paslēpj jau pievienotu USB kontrolleri, tas to atkārtoti pievieno sistēmā Windows, tāpēc ikviena programma, kurā tas bija atvērts, to zaudē. Bluetooth kontrolleris vai kontrolleris, kas koplieto uztvērēju ar citu kontrolleri, paliek pieejams programmām, kas to atvēra pirms paslēpšanas, līdz nākamajai savienošanai.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Instalējiet HidHide draiveri, lai iespējotu šo opciju</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Pārtvert piesaistīto ievadi (āķi)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Bloķē tikai konkrētos piesaistītos taustiņus/pogas, ļaujot nepiesaistītajai ievadei iziet cauri</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Citas programmas nesaņem tikai to ievadi, kas ir piesaistīta. Viss pārējais tām tiek nodots.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Ievades pārbaude</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Atlasiet ierīci, lai redzētu tās iestatījumus un pārbaudītu ievades.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Asis</value></data>
@@ -1887,7 +1943,7 @@ Iepriekšējās versijas kopija atrodas šajā mapē: {1}</value></data>
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>bloķēs šīs ierīces piesaistīto ievadi</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (attiecas uz visām pievienotajām ierīcēm, kuru veids ir „{0}”)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Ja šī ir jūsu vienīgā {0}, jūs zaudēsiet iespēju mijiedarboties ar sistēmu. Turpiniet tikai tad, ja jums ir pieejama cita ievades ierīce.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Ja piesaistāt ievadi, kas ir būtiska darbam ar sistēmu (piemēram, kreiso/labo klikšķi, X/Y kustību), jūs varat zaudēt iespēju vadīt sistēmu. Turpiniet tikai tad, ja jums ir pieejama cita ievades ierīce.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Ja piesaistāt ievadi, kas ir būtiska darbam ar sistēmu (piemēram, kreiso/labo klikšķi, X/Y kustību), jūs varat zaudēt iespēju vadīt sistēmu. Turpiniet tikai tad, ja jums ir pieejama cita ievades ierīce. Spēle, kas peli nolasa tieši, joprojām saņem tās ievadi. USB peli var atņemt Windows ar slēdzi „{0}”.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Ja piesaistāt ievadi, kas ir būtiska darbam ar sistēmu (piemēram, bieži lietotus taustiņus), jūs varat zaudēt iespēju vadīt sistēmu. Turpiniet tikai tad, ja jums ir pieejama cita ievades ierīce.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Šī darbība {0}{1}.
 
@@ -5495,7 +5551,7 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Nevarēja tieši sasniegt otru datoru. Mēģiniet savienoties pēc adreses, izmantojot VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Šī datora kods</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Apmainieties ar kodiem ar otru personu: ielīmējiet tās kodu laukā Savienoties pēc adreses sadaļā Vairāk, kamēr tā ielīmē jūsējo, pēc tam abi noklikšķiniet uz Savienot pārī / savienoties. Tas atver tiešu ceļu caur internetu bez VPN. Kods atjaunojas, kamēr darbojas Attālais savienojums.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Šajā tīklā nevar izveidot tiešus savienojumus (tas izskatās pēc mobilā tīklāja vai operatora līmeņa NAT). Izmantojiet VPN, piemēram, Tailscale, vai savienojieties no mājas platjoslas interneta.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Šajā tīklā nevar izveidot tiešus savienojumus (tas izskatās pēc mobilā tīklāja vai operatora līmeņa NAT). Tad savienojums notiek caur releju, kas rada aizkavi. No tā var izvairīties ar VPN, piemēram, ZeroTier, vai mājas platjoslas internetu.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Nevarēja atrast šī datora publisko adresi (tīkls, iespējams, bloķē nepieciešamo datplūsmu). Tieši savienojumi šeit nedarbosies. Izmantojiet VPN vai savienojieties pēc adreses tajā pašā tīklā.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Zems kontrollera akumulatora līmenis</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Kontrolleris</value></data>
@@ -6837,6 +6893,8 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Pievienotās programmas: {0}. Noklikšķiniet, lai atvērtu lapu Automatizācija.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Šajā datorā: {0}. No tīmekļa: {1}. Noklikšķiniet, lai atvērtu lapu Automatizācija.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Pievienots no tīmekļa: {0}. Noklikšķiniet, lai atvērtu lapu Automatizācija.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Šo datoru skatās: {0}. Noklikšķiniet, lai atvērtu Attālo spēlēšanu.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Šo datoru skatās: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL piesaiste</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Nolasa kā</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>No</value></data>
@@ -7198,6 +7256,82 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Paslēptās</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Noņemt ierīces</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Ierīču skaits: {0}. Tās tiks noņemtas no ierīču saraksta, un to saglabātie iestatījumi tiks aizmirsti.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Jautāt vēlreiz</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Mēģināt vēlreiz</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Skatīties vēlreiz</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} pēc {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Notiek savienošana</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Vēl nav atbildes</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>Dators {0} neatbild. PadForge turpina mēģināt.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Tiek meklēts dators {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Šim datoram pašlaik nav savienojuma ar datoru {0}. PadForge turpina meklēt.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>Datoram {0} vajag jaunāku PadForge</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Tur esošajā versijā vēl nav Attālās spēlēšanas.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Tiek meklēts tiešs savienojums ar datoru {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Nav tieša savienojuma</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Attēlam vajag tiešu savienojumu ar datoru {0}, bet tāda vēl nav. PadForge turpina meklēt. To nodrošina VPN, kurā ir abi datori, piemēram, ZeroTier.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Atļaujiet to datorā {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Datorā {0} parādīts jautājums, vai rādīt tā ekrānu šeit. Nospiediet tur Atļaut.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Atbilde tiek gaidīta vēl {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Attēls tiek palaists</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Tiek gaidīta Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>Datorā {0} redzama drošības uzvedne vai bloķēšanas ekrāns, un Windows tos nerāda citur. Pēc tam attēls atgriezīsies.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Notiek atkārtota savienošana</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Savienojums ar datoru {0} pārtrūka.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge turpina mēģināt vēl {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Nav atļauts</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Datorā {0} tika atbildēts Neatļaut.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>Dators {0} nerāda savu ekrānu šim datoram. To var mainīt tā lapā Attālā spēlēšana.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Nav atbildes</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Neviens neatbildēja uz jautājumu datorā {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Vēl ne</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Dators {0} nupat neatļāva šo datoru.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Attālā spēlēšana ir apturēta</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Tā atgriezīsies {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Skatās četras ierīces</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>Dators {0} rāda savu ekrānu ne vairāk kā četrām ierīcēm.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Jautā citas ierīces</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Vispirms atbildiet uz jautājumiem datorā {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Apturēts datorā {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge datorā {0} pārtrauca attēla rādīšanu šeit.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Savienojums zudis</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>Dators {0} neatgriezās.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Attālā spēlēšana ir izslēgta</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Ieslēdziet to PadForge datorā {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Nav displeja</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Datoram {0} nav pievienots neviens displejs.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Nav attēla</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Dators {0} nevarēja izveidot attēlu. Ja tajā ir Windows N izdevums, instalējiet tur Media Feature Pack.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Attēls ir beidzies</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Šis dators to nevar parādīt</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows iebūvētais H.264 video dekodētājs šeit nedarbojas. Windows N izdevumā instalējiet Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Šis dators to nevar parādīt</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Šī datora grafikas karte vairākkārt pievīla. Var palīdzēt tās draivera atjaunināšana.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Noklikšķiniet uz attēla, lai lietotu savu tastatūru un peli datorā {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows atstāja jūsu tastatūru un peli šajā datorā. Vēlreiz noklikšķiniet uz attēla.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Nospiediet Ctrl+Alt+Shift+Z, lai atgūtu tastatūru un peli no datora {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Lai šeit lietotu savu tastatūru un peli, ieslēdziet Vadīt šo datoru PadForge lapā Attālā spēlēšana datorā {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Galvenais displejs</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Displejs {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Skaņa</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Skaļums</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Attēla iestatījumi</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Iziet no pilnekrāna</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Kvalitāte</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Mazākā aizkave</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Līdzsvarots</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Labākais attēls</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Šis dators netika līdzi, tāpēc dators {0} tam sūta mazāk. Izvēlieties kvalitāti, lai atkal mēģinātu saņemt pilnu attēlu.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Displejs</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Attēls</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Viss</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Aizpildīt logu</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Rādītāja lielums</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Skatīties</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Rāda šeit logā tā datora ekrānu ar skaņu.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Skatīties citu datoru</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Skatieties un klausieties šeit pārī savienotu datoru un spēlējiet tajā ar saviem kontrolleriem.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Pārī savienotie datori ar PadForge 7 vai jaunāku versiju ir redzami šeit, kamēr tie ir savienoti. Savienojiet datoru pārī lapā [Attālais savienojums].</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Krāsas tiek sūtītas tieši uz {0}. Mainīgas krāsas, piemēram, krāsu cikls vai skaņai sekojošas krāsas, tai nenonāk. Nemainīga krāsa nonāk.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Visi faili (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge profils (*{0})|*{0}</value></data>

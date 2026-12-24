@@ -707,7 +707,7 @@ Muaj ib daim theej ntawm version qub nyob hauv nplaub tshev no: {1}</value></dat
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Zais lub khoom siv no tag nrho ntawm lwm cov application los ntawm HidHide driver. Thaum PadForge zais ib lub controller USB uas twb txuas lawm, nws rov txuas nws dua hauv Windows, yog li txhua yam uas qhib nws lawm poob nws. Ib lub controller Bluetooth, los sis ib lub uas sib koom ib lub receiver nrog lwm lub controller, tseem nyob nrog txhua yam uas qhib nws ua ntej nws raug zais kom txog thaum nws txuas zaum tom ntej.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Nruab HidHide driver kom siv tau qhov kev xaiv no</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Thaiv cov input uas map lawm (Hooks)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Thaiv tsuas yog cov key thiab khawm uas map lawm, cia cov input uas tsis tau map dhau mus</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Tsuas thaiv cov input uas koj map lawm kom tsis txhob mus txog lwm cov program. Lwm yam tag nrho dhau mus tau.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Sim cov input</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Xaiv ib lub khoom siv kom pom nws cov kev teeb tsa thiab sim nws cov input.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Cov axis</value></data>
@@ -728,7 +728,7 @@ Muaj ib daim theej ntawm version qub nyob hauv nplaub tshev no: {1}</value></dat
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>thaiv cov input uas map lawm ntawm lub khoom siv no</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (siv rau txhua lub {0} uas txuas)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Yog tias qhov no yog koj tib lub {0}, koj yuav tswj tsis tau koj lub computer. Tsuas mus ntxiv yog koj muaj lwm lub khoom siv input.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Yog tias koj map cov input uas tseem ceeb rau kev tswj lub computer (piv txwv, nias sab laug/xis, kev txav X/Y), koj yuav tswj tsis tau koj lub computer. Tsuas mus ntxiv yog koj muaj lwm lub khoom siv input.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Yog tias koj map cov input uas tseem ceeb rau kev tswj lub computer (piv txwv, nias sab laug/xis, kev txav X/Y), koj yuav tswj tsis tau koj lub computer. Tsuas mus ntxiv yog koj muaj lwm lub khoom siv input. Ib qho game uas nyeem lub mouse ncaj qha tseem tau txais nws. Siv {0} kom Windows tsis tau txais ib lub mouse USB.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Yog tias koj map cov input uas tseem ceeb rau kev tswj lub computer (piv txwv, cov key siv ntau), koj yuav tswj tsis tau koj lub computer. Tsuas mus ntxiv yog koj muaj lwm lub khoom siv input.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Qhov no yuav {0}{1}.
 
@@ -3147,7 +3147,7 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Mus txog tsis tau lwm lub PC ncaj qha. Sim Txuas los ntawm qhov chaw nyob hla VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Code ntawm lub PC no</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Sib pauv code nrog lwm tus: muab lawv li code tso rau hauv Txuas los ntawm qhov chaw nyob, hauv Ntxiv, thaum lawv muab koj li tso, ces neb ob leeg nias Pair / Txuas. Qhov ntawd qhib ib txoj kev ncaj qha hla internet, tsis tas siv VPN. Code hloov tshiab thaum Remote Link khiav.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Lub network no ua tsis tau kev txuas ncaj qha (zoo li nws yog mobile hotspot lossis NAT ntawm lub tuam txhab xov tooj). Siv VPN xws li Tailscale, lossis txuas los ntawm broadband hauv tsev.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Lub network no ua tsis tau kev txuas ncaj qha (zoo li nws yog mobile hotspot lossis NAT ntawm lub tuam txhab xov tooj). Kev txuas thiaj hla ib lub server nyob nruab nrab, uas ua rau ncua sijhawm ntxiv. Ib lub VPN xws li ZeroTier, lossis broadband hauv tsev, zam tau qhov ntawd.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Nrhiav tsis tau public address ntawm lub PC no (tej zaum lub network thaiv kev sib txuas uas xav tau). Kev txuas ncaj qha yuav tsis ua haujlwm ntawm no. Siv VPN, lossis Txuas los ntawm qhov chaw nyob hauv tib lub network.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Roj teeb controller tsawg lawm</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Controller</value></data>
@@ -3689,6 +3689,7 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Saum lub vijtsam</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Nrog lwm cov program</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Siv lub xov tooj los sis tablet ua controller.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Ua si cov game ntawm lub PC no hauv xov tooj, tablet los sis lwm lub PC.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Saib ib ncig nrog lub head tracker los sis VR headset.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Map qhov ceev, cov pedal thiab cov gear los ntawm cov game tsav tsheb.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Cia cov neeg saib nias khawm los ntawm kev ntaus ntawv hauv chat.</value></data>
@@ -3704,6 +3705,7 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Cia cov launcher, script thiab assistant ua haujlwm nrog PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Ntxiv cov khoom siv uas cov program muab.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Port, HTTP xwb, code nkag</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Controller virtual, suab, port</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Port, sawv cev rau DSX.exe</value></data>
   <data name="Extras_More_Automation" xml:space="preserve"><value>Lwm cov assistant, cov assistant hauv web thiab hauv lub network no</value></data>
   <data name="Extras_PageLine_HeadTracking" xml:space="preserve"><value>Saib ib ncig nrog lub head tracker los sis VR headset thaum ob tug ntiv tes xoo tseem nyob ntawm cov khawm.</value></data>
@@ -3851,7 +3853,7 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Hom khoom siv</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Sij hawm thiab qhov chaw tso tawm</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Sij hawm</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Cov overlay profile, controller thiab khoom siv nyob ntev npaum li cas. Ib qho txiav txuas nyob ntev ob npaug, thiab Flyout layer shift nyob ntev npaum li nws lub layer teeb.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Cov overlay profile, controller thiab khoom siv nyob ntev npaum li cas. Ib qho txiav txuas, thiab kab lus tias ib lub khoom siv tab tom saib lub PC no, nyob ntev ob npaug. Flyout layer shift nyob ntev npaum li nws lub layer teeb.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Qhov chaw tso tawm</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Lub qhov rais PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -3868,6 +3870,59 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Cov xov tooj</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Tsis muaj xov tooj txuas.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Lub xov tooj uas txuas los yuav tshwm ntawm no thiab hauv nplooj Cov khoom siv, qhov uas koj muab nws rau ib lub controller.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Remote Play</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Pom thiab hnov lub PC no ntawm lwm lub khoom siv thiab ua si ntawm qhov ntawd. Tsis tas nruab dab tsi rau ntawm nws.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Qhib Remote Play</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Kaw lawm. Tsis muaj khoom siv twg saib tau lub PC no.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Lub engine nres lawm. Cov khoom siv saib tau thaum nws pib.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Tab tom pib…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Nres ib pliag txog {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Tab tom saib tam sim no: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Npaj txhij lawm. Tsis muaj leej twg tab tom saib.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Lwm qhov program los sis Windows tuav port {0}, yog li tsis muaj khoom siv twg qhib tau nplooj ntawv. Xaiv lwm lub port hauv Ntxiv.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Lwm qhov program los sis Windows tuav UDP port {0}, yog li xa tsis tau duab. Xaiv lwm lub port hauv Ntxiv.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Nres ib pliag</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 teev</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 teev</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 hnub</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Txuas ntxiv</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Nres tag nrho</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Nres thiab thaiv</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Tab tom saib tam sim no</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Txuas ib lub xov tooj, tablet los sis PC</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Tib lub network</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Muab lub khoom siv txuas rau tib lub network li lub PC no.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Muab lub khoom siv koom rau tib lub network ZeroTier li lub PC no.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Scan tus code nrog nws lub koob yees duab, los sis qhib qhov chaw nyob hauv nws lub browser.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Lub browser ceeb toom tias nws tsis paub PadForge daim certificate. Qhib cov ntsiab lus ntawm qhov ceeb toom thiab mus ntxiv rau nplooj ntawv.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Nias Tso cai ntawm lub PC no thaum nws nug.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>Teeb tsis tau HTTPS, yog li PadForge cim tsis tau ib lub khoom siv thiab nug txog nws txhua zaus.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Cov khoom siv</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Cia “{0}” saib lub PC no?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Los ntawm ib lub browser ntawm {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Los ntawm {0}, ib lub PC uas pair lawm</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Nws pom lub PC no lub vijtsam, hnov lub PC no lub suab thiab ua si nrog nws tus kheej lub controller.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Cia nws tswj lub PC no thiab</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Nrog kev kov vijtsam, mouse thiab keyboard nws ua tau txhua yam uas koj ua tau ntawm no.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Nco ntsoov rau lub khoom siv no</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Los ntawm {0} txij thaum {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Los ntawm {0} txij thaum {1}. Kev txuas poob lawm. Nws muaj ob feeb los txuas rov qab.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Nws tswj tau lub PC no.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Tab tom saib tam sim no.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Saib zaum kawg {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Tseem tsis tau saib dua.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>PC uas pair lawm.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Tswj lub PC no</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Kev tso cai saib</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Ib txwm tso cai</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Nug txhua zaus</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Yeej tsis tso cai</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play siv lub port ntawm web controller: TCP rau nplooj ntawv, UDP rau duab.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Controller virtual tshwm nws tus kheej</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Thaum ib lub khoom siv uas tab tom saib ua si nrog lub pad ntawm nws lub vijtsam los sis ib lub controller, PadForge ntxiv ib lub controller Xbox 360 rau nws, tshwj tsis yog ib lub ntawm koj cov controller virtual twb siv nws lawm.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Kaw suab ntawm lub PC no thaum tab tom xa duab thiab suab</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Qhov tso suab default ntawm lub PC no ntsiag to thaum ib lub khoom siv tab tom saib, thiab lub khoom siv tseem hnov txhua yam. Thaum tsis muaj leej twg saib lawm, lub suab rov qab zoo li qub. Ntawm Windows 10 ua ntej version 2004, HDMI thiab ntau qhov tso suab USB tseem muaj suab.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Koj lub channel</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Cov lus uas cov neeg saib ntaus tau</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Ib tug neeg saib ntaus ib lo lus xws li !a, thiab PadForge nias qhov uas !a raug map rau ntawm kab Twitch Chat ntawm nplooj Cov khoom siv. Muab kab ntawd rau ib lub controller ib yam li lwm lub khoom siv.</value></data>
@@ -4875,6 +4930,7 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Automation_Pointer_Pick_Format" xml:space="preserve"><value>Xaiv {0}.</value></data>
   <data name="Automation_Pointer_ClearSearch" xml:space="preserve"><value>Tshem lub npov nrhiav kom khoob.</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Cim rau hauv qhov kev kaw cia</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Nres Remote Play</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Version app</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>Version SDL</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Controller qhib los yog kaw</value></data>
@@ -5100,6 +5156,8 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Txuas lawm: {0}. Nias kom qhib Automation.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Ntawm lub PC no: {0}. Los ntawm web: {1}. Nias kom qhib Automation.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Txuas los ntawm web: {0}. Nias kom qhib Automation.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Tab tom saib lub PC no: {0}. Nyem kom qhib Remote Play.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Tab tom saib lub PC no: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Mapping SDL</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Nyeem ua</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Los ntawm</value></data>
@@ -5490,6 +5548,82 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Zais lawm</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Tshem cov khoom siv</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} lub khoom siv yuav raug tshem tawm ntawm daim ntawv teev khoom siv thiab lawv cov kev teeb tsa uas khaws cia yuav raug hnov qab.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Nug dua</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Sim dua</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Saib dua</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} hauv {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Tab tom txuas</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Tseem tsis tau teb</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} tsis teb. PadForge tseem sim ntxiv.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Tab tom nrhiav {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Lub PC no tsis muaj kev txuas rau {0} tam sim no. PadForge tseem nrhiav ntxiv.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} yuav tsum muaj PadForge tshiab dua</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Version nyob qhov ntawd tseem tsis tau muaj Remote Play.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Tab tom nrhiav kev txuas ncaj qha rau {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Tsis muaj kev txuas ncaj qha</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Cov duab yuav tsum muaj kev txuas ncaj qha rau {0}, thiab tseem tsis tau muaj. PadForge tseem nrhiav ntxiv. Ib lub VPN uas ob lub PC nyob hauv, xws li ZeroTier, ua rau muaj kev txuas ncaj qha.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Tso cai ntawm {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Ib lo lus nug ntawm {0} nug seb puas qhia nws lub vijtsam ntawm no. Nias Tso cai ntawm qhov ntawd.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Nws tos {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Tab tom pib cov duab</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Tab tom tos Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} tab tom qhia ib lo lus nug txog kev ruaj ntseg los sis nws lub vijtsam xauv, thiab Windows tsis pub lwm tus pom cov ntawd. Cov duab yuav rov qab los tom qab ntawd.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Tab tom txuas dua</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Kev txuas rau {0} poob lawm.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge tseem sim ntxiv li {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Tsis tau kev tso cai</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Lo lus teb ntawm {0} yog Tsis tso cai.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} tsis qhia nws lub vijtsam rau lub PC no. Nws nplooj Remote Play hloov tau qhov ntawd.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Tsis muaj lus teb</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Tsis muaj leej twg teb lo lus nug ntawm {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Tseem tsis tau txog sijhawm</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} nyuam qhuav tsis tso cai rau lub PC no.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play nres ib pliag lawm</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Nws rov qab los {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Plaub lub khoom siv tab tom saib</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} qhia nws lub vijtsam rau plaub lub khoom siv ntau tshaj.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Lwm cov khoom siv tab tom nug</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Teb cov lus nug ntawm {0} ua ntej.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Raug nres ntawm {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge ntawm {0} tau nres cov duab ntawm no.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Kev txuas ploj lawm</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} tsis rov qab los.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Remote Play kaw lawm</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Qhib nws hauv PadForge ntawm {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Tsis muaj vijtsam</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} tsis muaj vijtsam txuas rau.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Tsis muaj duab</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ua tsis tau cov duab. Yog nws siv Windows N edition, nruab Media Feature Pack rau ntawm qhov ntawd.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Cov duab xaus lawm</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Lub PC no qhia tsis tau cov duab</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows tus kheej lub decoder rau video H.264 tsis ua haujlwm ntawm no. Ntawm Windows N edition, nruab Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Lub PC no qhia tsis tau cov duab</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Daim graphics card ntawm no ua tsis tau haujlwm ntau zaus. Hloov nws tus driver tshiab tej zaum yuav pab tau.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Nyem cov duab kom siv koj lub keyboard thiab mouse ntawm {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows khaws koj lub keyboard thiab mouse cia rau ntawm lub PC no. Nyem cov duab dua.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Nias Ctrl+Alt+Shift+Z kom tau koj lub keyboard thiab mouse rov qab los ntawm {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Yog xav siv koj lub keyboard thiab mouse ntawm no, qhib Tswj lub PC no hauv PadForge nplooj Remote Play ntawm {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Vijtsam tseem ceeb</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Vijtsam {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Suab</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Suab nrov</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Kev teeb tsa duab</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Tawm ntawm puv vijtsam</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Qhov zoo ntawm duab</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Ncua tsawg tshaj</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Sib npaug</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Duab zoo tshaj</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Lub PC no ua tsis tau raws li qhov ceev, yog li {0} xa tsawg dua rau nws. Xaiv ib qho ntawm cov kev xaiv no kom sim cov duab tag nrho dua.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Vijtsam</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Duab</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Tag nrho</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Puv lub qhov rais</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Loj me ntawm tus pointer</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Saib</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Qhia lub PC ntawd lub vijtsam hauv ib lub qhov rais ntawm no, nrog nws lub suab.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Saib lwm lub PC</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Pom thiab hnov ib lub PC uas pair lawm ntawm no, thiab ua si rau ntawm nws nrog koj tus kheej cov controller.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Cov PC uas pair lawm thiab muaj PadForge 7 los sis tshiab dua yuav tshwm ntawm no thaum lawv txuas nrog. Pair ib lub hauv nplooj [Remote Link].</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Cov ntaub ntawv siv rau tus kos npe rau program</value></data>
   <data name="About_TouchControllerRefs" xml:space="preserve"><value>Cov ntaub ntawv siv rau Controller kov</value></data>
   <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>

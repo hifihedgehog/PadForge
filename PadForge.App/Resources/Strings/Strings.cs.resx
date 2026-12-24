@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Na obrazovce</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>S dalšími programy</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Použijte telefon nebo tablet jako ovladač.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Hrajte hry z tohoto počítače na telefonu, tabletu nebo jiném počítači.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Rozhlížejte se pomocí sledování hlavy nebo headsetu VR.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Mapujte rychlost, pedály a převodovku z jízdních her.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Diváci mohou mačkat tlačítka psaním do chatu.</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Nechte spouštěče, skripty a asistenty spolupracovat s programem PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Přidejte zařízení, která poskytují programy.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Port, nešifrované HTTP, přístupový kód</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Virtuální ovladač, zvuk, port</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Automatické opětovné připojení, port, identita párování, připojení pomocí adresy</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Port, zástupný DSX.exe</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Porty, Plná rychlost, Vlastní formáty</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Druhy zařízení</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Doba zobrazení a výstup</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Doba zobrazení</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Jak dlouho zůstávají na obrazovce překrytí profilu, ovladačů a zařízení. Odpojení zůstává dvakrát déle a Plovoucí panel vrstvy Shift tak dlouho, jak určí jeho vrstva.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Jak dlouho zůstávají na obrazovce překrytí profilu, ovladačů a zařízení. Odpojení a upozornění, že nějaké zařízení sleduje tento počítač, zůstávají dvakrát déle. Plovoucí panel vrstvy Shift zůstává tak dlouho, jak určí jeho vrstva.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Výstup</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Okno PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Telefony</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Nejsou připojeny žádné telefony.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Telefon, který se připojí, se zobrazí tady a na stránce Zařízení, kde ho přiřadíte k ovladači.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Remote Play</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Sledujte a poslouchejte tento počítač na jiném zařízení a hrajte z něj. Na zařízení není nic potřeba instalovat.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Povolit Remote Play</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Vypnuto. Žádné zařízení nemůže tento počítač sledovat.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Engine je zastaven. Zařízení budou moci sledovat po jeho spuštění.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Spouštění…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Pozastaveno do {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Sledující zařízení: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Připraveno. Nikdo nesleduje.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Port {0} drží jiný program nebo systém Windows, takže žádné zařízení nemůže otevřít stránku. Zvolte jiný port v části Více.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Port UDP {0} drží jiný program nebo systém Windows, takže nelze odesílat obraz. Zvolte jiný port v části Více.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Pozastavit</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 hodina</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 hodiny</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 den</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Pokračovat</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Zastavit vše</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Zastavit a zablokovat</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Právě sledují</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Připojení telefonu, tabletu nebo počítače</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Stejná síť</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Připojte zařízení ke stejné síti jako tento počítač.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Připojte zařízení ke stejné síti ZeroTier jako tento počítač.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Naskenujte kód jeho fotoaparátem, nebo otevřete adresu v jeho prohlížeči.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Prohlížeč upozorní, že nezná certifikát programu PadForge. Otevřete podrobnosti upozornění a pokračujte na stránku.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Až se tento počítač zeptá, stiskněte na něm Povolit.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS se nepodařilo nastavit, takže PadForge nedokáže zařízení rozpoznat a ptá se na něj pokaždé.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Zařízení</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Povolit zařízení „{0}“ sledovat tento počítač?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Z prohlížeče na adrese {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Ze spárovaného počítače {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Uvidí obrazovku tohoto počítače, uslyší jeho zvuk a bude hrát vlastním ovladačem.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Povolit mu také ovládat tento počítač</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Dotykem, myší a klávesnicí může dělat všechno, co tady můžete vy.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Zapamatovat pro toto zařízení</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Odkud: {0}, od {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Odkud: {0}, od {1}. Připojení se přerušilo. Na obnovení jsou dvě minuty.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Může ovládat tento počítač.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Právě sleduje.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Poslední sledování {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Zatím žádné sledování.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>Spárovaný počítač.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Ovládat tento počítač</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Oprávnění ke sledování</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Vždy povolit</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Pokaždé se zeptat</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Nikdy nepovolit</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play používá port webového ovladače: TCP pro stránku, UDP pro obraz.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Automatický virtuální ovladač</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Když sledující zařízení hraje pomocí padu na obrazovce nebo ovladače, PadForge pro něj přidá ovladač Xbox 360, pokud už toto zařízení není přiřazené k některému z vašich virtuálních ovladačů.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Ztlumit tento počítač při streamování</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Dokud nějaké zařízení sleduje, výchozí výstup tohoto počítače mlčí a zařízení přitom slyší všechno. Když už nikdo nesleduje, zvuk se vrátí do původního stavu. Ve Windows 10 před verzí 2004 hrají HDMI a mnoho výstupů USB dál.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Váš kanál</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Slova, která mohou diváci psát</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Divák napíše slovo, například !a, a PadForge stiskne to, na co je !a namapováno na řádku Twitch Chat na stránce Zařízení. Přiřaďte tento řádek ovladači jako kterékoli zařízení.</value></data>
@@ -1419,6 +1474,7 @@ Kopie předchozí verze je v této složce: {1}</value></data>
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>Nahrávka problému z {0} čeká, až si ji přečtete.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Zkontrolovat</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Označit nahrávku</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Zastavit Remote Play</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Verze aplikace</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>Běhové prostředí .NET</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>Verze SDL</value></data>
@@ -1858,7 +1914,7 @@ Kopie předchozí verze je v této složce: {1}</value></data>
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Zcela skryje toto zařízení před ostatními aplikacemi pomocí systémového ovladače HidHide. Když PadForge skryje ovladač USB, který už byl připojený, znovu ho ve Windows připojí, takže o něj přijde všechno, co ho mělo otevřené. Ovladač Bluetooth nebo ovladač, který sdílí přijímač s jiným ovladačem, zůstane všemu, co ho otevřelo před skrytím, dostupný až do příštího připojení.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Chcete-li tuto možnost povolit, nainstalujte systémový ovladač HidHide</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Pohlcovat namapované vstupy (zachytávání)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Potlačí jen ty klávesy a tlačítka, které jsou namapované, a nenamapované vstupy propustí dál</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Před ostatními programy skryje jen ty vstupy, které jste namapovali. Všechno ostatní propustí dál.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Test vstupů</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Vyberte zařízení a uvidíte jeho nastavení a můžete otestovat jeho vstupy.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Osy</value></data>
@@ -1887,7 +1943,7 @@ Kopie předchozí verze je v této složce: {1}</value></data>
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>zablokujete namapované vstupy z tohoto zařízení</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (platí pro všechna připojená zařízení druhu „{0}“)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Pokud je to vaše jediná {0}, ztratíte možnost ovládat systém. Pokračujte jen tehdy, pokud máte k dispozici jiné vstupní zařízení.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Pokud namapujete vstupy, které jsou pro ovládání systému nezbytné (např. levé/pravé kliknutí, pohyb X/Y), můžete ztratit možnost systém ovládat. Pokračujte jen tehdy, pokud máte k dispozici jiné vstupní zařízení.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Pokud namapujete vstupy, které jsou pro ovládání systému nezbytné (např. levé/pravé kliknutí, pohyb X/Y), můžete ztratit možnost systém ovládat. Pokračujte jen tehdy, pokud máte k dispozici jiné vstupní zařízení. Hra, která čte myš přímo, ji dostává i nadále. Myš USB lze systému Windows odebrat volbou {0}.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Pokud namapujete vstupy, které jsou pro ovládání systému nezbytné (např. běžné klávesy), můžete ztratit možnost systém ovládat. Pokračujte jen tehdy, pokud máte k dispozici jiné vstupní zařízení.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Tímto {0}{1}.
 
@@ -5495,7 +5551,7 @@ Má je PadForge teď odinstalovat? Vyžaduje to zvýšená oprávnění a může
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>K protějšku se nepodařilo připojit přímo. Zkuste připojení pomocí adresy přes VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Kód tohoto počítače</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Vyměňte si kódy s druhou osobou: vložte její kód do pole Připojit pomocí adresy pod Více, zatímco ona vloží váš, a pak oba kliknete na Spárovat / připojit. Tím se otevře přímá cesta přes internet, bez potřeby VPN. Kód se obnovuje, dokud Vzdálené propojení běží.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Tato síť neumí navazovat přímá spojení (vypadá to na mobilní hotspot nebo NAT na úrovni operátora). Použijte VPN, například Tailscale, nebo se připojte z domácího internetu.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Tato síť neumí navazovat přímá spojení (vypadá to na mobilní hotspot nebo NAT na úrovni operátora). Spojení pak vede přes přenosový server, což přidává zpoždění. Pomoci může VPN, například ZeroTier, nebo domácí internet.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Nepodařilo se zjistit veřejnou adresu tohoto počítače (síť možná blokuje potřebný provoz). Přímá spojení tu fungovat nebudou. Použijte VPN nebo připojení pomocí adresy ve stejné síti.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Slabá baterie ovladače</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Ovladač</value></data>
@@ -6837,6 +6893,8 @@ Má je PadForge teď odinstalovat? Vyžaduje to zvýšená oprávnění a může
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Připojeno: {0}. Kliknutím otevřete stránku Automatizace.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Na tomto PC: {0}. Z webu: {1}. Kliknutím otevřete stránku Automatizace.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Připojeno z webu: {0}. Kliknutím otevřete stránku Automatizace.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Sledování tohoto počítače: {0}. Kliknutím otevřete Remote Play.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Sledování tohoto počítače: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Mapování SDL</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Čteno jako</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Zdroj</value></data>
@@ -7198,6 +7256,82 @@ Má je PadForge teď odinstalovat? Vyžaduje to zvýšená oprávnění a může
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Skryto</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Odebrat zařízení</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Zařízení budou odebrána ze seznamu zařízení a jejich uložené nastavení zapomenuto (počet: {0}).</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Zeptat se znovu</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Zkusit znovu</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Sledovat znovu</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} za {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Připojování</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Zatím žádná odpověď</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>Počítač {0} neodpovídá. PadForge to zkouší dál.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Hledání počítače {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Tento počítač teď nemá připojení k počítači {0}. PadForge hledá dál.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>Počítač {0} potřebuje novější PadForge</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Tamní verze ještě neobsahuje Remote Play.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Hledání přímého spojení s počítačem {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Žádné přímé spojení</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Obraz potřebuje přímé spojení s počítačem {0} a to zatím neexistuje. PadForge hledá dál. Takové spojení zajistí VPN, ve které jsou oba počítače, například ZeroTier.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Povolte to na počítači {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Na počítači {0} se zobrazil dotaz, zda sem má ukázat svou obrazovku. Stiskněte tam Povolit.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Na odpověď zbývá {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Spouštění obrazu</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Čekání na Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>Počítač {0} zobrazuje výzvu zabezpečení nebo zamykací obrazovku a ty systém Windows nikomu dalšímu neukazuje. Obraz se potom vrátí.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Obnovování připojení</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Připojení k počítači {0} se přerušilo.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge to bude zkoušet ještě {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Nepovoleno</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Na počítači {0} byla zvolena odpověď Nepovolit.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>Počítač {0} tomuto počítači svou obrazovku neukazuje. Změnit to lze na jeho stránce Remote Play.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Žádná odpověď</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Na dotaz na počítači {0} nikdo neodpověděl.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Ještě ne</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Počítač {0} to tomuto počítači před chvílí nepovolil.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play je pozastaveno</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Znovu bude k dispozici {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Sledují už čtyři zařízení</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>Počítač {0} ukazuje svou obrazovku nejvýše čtyřem zařízením.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Ptají se jiná zařízení</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Nejprve odpovězte na dotazy na počítači {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Zastaveno na počítači {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge na počítači {0} ukončil přenos obrazu sem.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Připojení ztraceno</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>Počítač {0} se už neozval.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Remote Play je vypnuto</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Zapněte ho v programu PadForge na počítači {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Žádný monitor</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>K počítači {0} není připojen žádný monitor.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Žádný obraz</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Počítač {0} nedokázal vytvořit obraz. Pokud má edici Windows N, nainstalujte na něm sadu Media Feature Pack.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Obraz skončil</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Tento počítač to nedokáže zobrazit</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Dekodér videa H.264, který je součástí systému Windows, tady nefunguje. V edici Windows N nainstalujte sadu Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Tento počítač to nedokáže zobrazit</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Grafická karta tady opakovaně selhala. Pomoci může aktualizace jejího ovladače.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Klikněte na obraz a vaše klávesnice a myš budou fungovat na počítači {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Systém Windows ponechal vaši klávesnici a myš na tomto počítači. Klikněte na obraz znovu.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Stisknutím Ctrl+Alt+Shift+Z získáte klávesnici a myš zpět z počítače {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Chcete-li tady používat klávesnici a myš, zapněte na počítači {0} volbu Ovládat tento počítač na stránce Remote Play programu PadForge.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Hlavní monitor</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Monitor {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Zvuk</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Hlasitost</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Nastavení obrazu</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Ukončit celou obrazovku</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Kvalita</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Nejmenší zpoždění</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Vyvážená</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Nejlepší obraz</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Tento počítač nestíhal, takže mu počítač {0} posílá méně. Výběrem kvality znovu zkusíte plný obraz.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Monitor</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Obraz</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Celý</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Vyplnit okno</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Velikost ukazatele</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Sledovat</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Zobrazí obrazovku toho počítače v okně zde, i se zvukem.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Sledovat jiný počítač</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Sledujte a poslouchejte tady spárovaný počítač a hrajte na něm vlastními ovladači.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Spárované počítače s programem PadForge 7 nebo novějším se tu zobrazují, dokud jsou připojené. Spárovat je můžete na stránce [Vzdálené propojení].</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Barvy jdou přímo do zařízení {0}. Měnící se barvy, například cyklus barev nebo barvy reagující na zvuk, se k němu nedostanou. Barva, která se nemění, ano.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Všechny soubory (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Profil PadForge (*{0})|*{0}</value></data>

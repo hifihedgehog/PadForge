@@ -3254,6 +3254,59 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Extras_Overlays_WhatShows" xml:space="preserve"><value>Ibigaragara</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Izina rya profili iyo profili ihindutse.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Telefone ihuye igaragara hano no ku rupapuro rwa Ibikoresho, aho uyiha kontorola.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Gukinira kure</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Reba kandi wumve iyi PC ku kindi gikoresho, ukinireho. Nta kintu cyo kugishyiramo.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Fungura Gukinira kure</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Birazimye. Nta gikoresho gishobora kureba iyi PC.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Moteri yahagaze. Ibikoresho bishobora kureba iyo itangiye.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Biratangira…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Byahagaritswe by'agateganyo kugeza {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Ibikoresho bireba ubu: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Biriteguye. Nta gikoresho kireba.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Indi porogaramu cyangwa Windows irimo gukoresha port {0}, bityo nta gikoresho gishobora gufungura urupapuro. Hitamo indi port munsi ya Ibindi.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Indi porogaramu cyangwa Windows irimo gukoresha port ya UDP {0}, bityo nta shusho ishobora koherezwa. Hitamo indi port munsi ya Ibindi.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Hagarika by'agateganyo</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>Isaha 1</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>Amasaha 4</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>Umunsi 1</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Komeza</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Hagarika byose</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Hagarika unakumire</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Ibikoresho bireba ubu</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Huza telefone, tablet cyangwa PC</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Umuyoboro umwe</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Shyira igikoresho ku muyoboro umwe n'iyi PC.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Injiza igikoresho mu muyoboro wa ZeroTier umwe n'uw'iyi PC.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Soma kode ukoresheje kamera yacyo, cyangwa ufungure aderesi muri mushakisha yacyo.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Mushakisha iburira ko itazi icyemezo cya PadForge. Fungura ibisobanuro by'uwo muburo maze ukomeze ku rupapuro.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Kanda Emera kuri iyi PC igihe ibajije.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS ntiyashoboye gutegurwa, bityo PadForge ntishobora kumenya igikoresho kandi ikibazaho buri gihe.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Ibikoresho</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Wemerera “{0}” kureba iyi PC?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Biturutse muri mushakisha iri kuri {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Biturutse kuri {0}, PC ihujwe</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Kibona ecran y'iyi PC, kikumva ijwi ryayo kandi kigakina gikoresheje kontorola yacyo.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Cyemerere no kugenzura iyi PC</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Gikoresheje gukoraho, imbeba na mwandikisho, gishobora gukora ibyo ushobora gukorera hano byose.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Ibuka igisubizo cy'iki gikoresho</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Biturutse kuri {0} kuva saa {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Biturutse kuri {0} kuva saa {1}. Ihuza ryacitse. Gifite iminota ibiri yo kugaruka.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Gishobora kugenzura iyi PC.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Kirareba ubu.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Cyarebye bwa nyuma {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Ntikirareba na rimwe.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>PC ihujwe.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Genzura iyi PC</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Uruhushya rwo kureba</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Emera buri gihe</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Baza buri gihe</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Ntukemere na rimwe</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Gukinira kure gukoresha port ya kontorola yo kuri web: TCP ku rupapuro, UDP ku ishusho.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Kontorola y'ikoranabuhanga yikora</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Iyo igikoresho kireba gikinishije pad yo kuri ecran yacyo cyangwa kontorola, PadForge icyongereraho kontorola ya Xbox 360, keretse imwe muri kontorola zawe z'ikoranabuhanga isanzwe igikoresha.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Funga ijwi ry'iyi PC mu gihe cyo kohereza ishusho</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Aho ijwi risohokera ha mburabuzi kuri iyi PC haraceceka mu gihe igikoresho kireba, kandi icyo gikoresho gikomeza kumva byose. Iyo nta gikoresho kikireba, ijwi risubira uko ryari riri. Kuri Windows 10 itaragera kuri verisiyo 2004, HDMI n'ibisohora ijwi byinshi bya USB bikomeza kuvuga.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Umuyoboro wawe</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Amagambo abareba bashobora kwandika</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Umureba yandika ijambo nka !a, maze PadForge igakanda icyo !a ihujweho ku murongo wa Ikiganiro cya Twitch ku rupapuro rwa Ibikoresho. Huza uwo murongo na kontorola nk'ikindi gikoresho cyose.</value></data>
@@ -3794,9 +3847,11 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Main_VR_Max_Format" xml:space="preserve"><value>VR (ntarengwa {0})</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Hamwe n'izindi porogaramu</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Koresha telefoni cyangwa tablet nka kontorola.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Kinira imikino y'iyi PC kuri telefone, tablet cyangwa indi PC.</value></data>
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Reka porogaramu zitangiza imikino, scripts n'abafasha bakorane na PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Ongeramo ibikoresho porogaramu zitanga.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Port, HTTP isanzwe, kode yo kwinjira</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Kontorola y'ikoranabuhanga, ijwi, port</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Kongera guhuza byikora, port, umwirondoro wo guhuza, guhuza ukoresheje aderesi</value></data>
   <data name="Extras_More_Automation" xml:space="preserve"><value>Abandi bafasha, abafasha bo kuri interineti no kuri uyu muyoboro</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Izina ry'igikoresho gihujwe iyo kivuyeho.</value></data>
@@ -3805,7 +3860,7 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Ubwoko bw'ibikoresho</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Igihe n'aho bigaragara</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Igihe</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Igihe overlay z'umwirondoro, iza kontorola n'iz'ibikoresho zimara. Overlay y'igikoresho kivuyeho imara igihe gikubye kabiri, naho Shift Layer Flyout imara igihe urwego rwayo rushyiraho.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Igihe overlay z'umwirondoro, iza kontorola n'iz'ibikoresho zimara. Overlay y'igikoresho kivuyeho n'imenyesha ry'uko igikoresho kireba iyi PC bimara igihe gikubye kabiri. Shift Layer Flyout imara igihe urwego rwayo rushyiraho.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Aho bigaragara</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Idirishya rya PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -4080,6 +4135,7 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Automation_Pointer_Pick_Format" xml:space="preserve"><value>Hitamo {0}.</value></data>
   <data name="Automation_Pointer_ClearSearch" xml:space="preserve"><value>Siba ibiri mu gasanduku ko gushakisha.</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Shyira ikimenyetso mu ifatwa</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Hagarika Gukinira kure</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Overlay itondeka ibikoresho bifite ihuzwa ariko bitahujwe, ku mazina urupapuro Ibikoresho rwerekana, kandi ikandika Byose bihujwe iyo nta na kimwe kibura.</value></data>
   <data name="ScreenOverlay_Blank_NoPicture" xml:space="preserve"><value>Nta foto yatoranyijwe.</value></data>
   <data name="ScreenOverlay_Blank_NoLightbar" xml:space="preserve"><value>Nta bara rya lightbar ya DualShock 4 cyangwa DualSense ryo kwerekana.</value></data>
@@ -4125,6 +4181,8 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Bihujwe: {0}. Kanda ufungure Automation.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Kuri iyi mudasobwa: {0}. Kuri interineti: {1}. Kanda ufungure Automation.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Bihujwe binyuze kuri interineti: {0}. Kanda ufungure Automation.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Ibikoresho bireba iyi PC: {0}. Kanda kugira ngo ufungure Gukinira kure.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Ibikoresho bireba iyi PC: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Ihuzwa rya SDL</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Bisomwa nka</value></data>
   <data name="SdlMapping_Id" xml:space="preserve"><value>ID</value></data>
@@ -4462,6 +4520,82 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Byahishwe</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Kuraho ibikoresho</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Ibikoresho {0} bizakurwa ku rutonde rw'ibikoresho kandi igenamiterere ryabyo ryabitswe ryibagirwe.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Ongera ubaze</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Ongera ugerageze</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Ongera urebe</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} nyuma ya {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Kwihuza</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Nta gisubizo kiraboneka</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} ntisubiza. PadForge ikomeza kugerageza.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Gushakisha {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Iyi PC nta huza ifitanye na {0} ubu. PadForge ikomeza gushakisha.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} ikeneye PadForge nshya kurushaho</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Verisiyo iriyo ntiragira Gukinira kure.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Gushakisha ihuza ritaziguye na {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Nta huza ritaziguye</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Ishusho ikeneye ihuza ritaziguye na {0}, kandi ntiriraboneka. PadForge ikomeza gushakisha. VPN izo PC zombi ziriho, nka ZeroTier, irizihesha.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Byemere kuri {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Ubutumwa buri kuri {0} burabaza niba ecran yayo yerekanwa hano. Kanda Emera kuri iyo PC.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Burategereza {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Gutangiza ishusho</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Gutegereza Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} irerekana ubutumwa bw'umutekano cyangwa ecran ifunze, kandi Windows ntiyemera ko bigaragara ahandi. Ishusho igaruka nyuma yaho.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Kongera kwihuza</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Ihuza na {0} ryacitse.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge ikomeza kugerageza mu gihe cya {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Ntibyemewe</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Igisubizo cyatanzwe kuri {0} ni Ntubyemere.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} ntiyereka iyi PC ecran yayo. Urupapuro rwayo rwa Gukinira kure rushobora guhindura ibyo.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Nta gisubizo</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Nta muntu wasubije ubutumwa buri kuri {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Igihe ntikiragera</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} yanze iyi PC mu kanya gashize.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Gukinira kure kwahagaritswe by'agateganyo</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Kuragaruka {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Ibikoresho bine birareba</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} yereka ecran yayo ibikoresho bitarenze bine.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Ibindi bikoresho birabaza</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Banza usubize ubutumwa buri kuri {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Byahagarikiwe kuri {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge yo kuri {0} yahagaritse ishusho hano.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Ihuza ryatakaye</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} ntiyagarutse.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Gukinira kure kurazimye</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Gufungure muri PadForge kuri {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Nta ecran</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Nta ecran icometse kuri {0}.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Nta shusho</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ntiyashoboye gukora ishusho. Niba ifite Windows yo mu bwoko bwa N, yishyiremo Media Feature Pack.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Ishusho yarangiye</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Iyi PC ntishobora kuyerekana</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Decoder ya Windows ubwayo ya videwo ya H.264 ntikora hano. Kuri Windows yo mu bwoko bwa N, shyiramo Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Iyi PC ntishobora kuyerekana</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Ikarita y'amashusho y'iyi PC yananiwe inshuro nyinshi. Kuvugurura driver yayo bishobora gufasha.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Kanda ku ishusho kugira ngo ukoreshe mwandikisho n'imbeba byawe kuri {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows yagumishije mwandikisho n'imbeba byawe kuri iyi PC. Ongera ukande ku ishusho.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Kanda Ctrl+Alt+Shift+Z kugira ngo uvane mwandikisho n'imbeba byawe kuri {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Kugira ngo ukoreshe mwandikisho n'imbeba byawe hano, fungura Genzura iyi PC ku rupapuro rwa Gukinira kure rwa PadForge kuri {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Ecran y'ibanze</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Ecran {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Ijwi</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Ingano y'ijwi</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Igenamiterere ry'ishusho</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Sohoka muri ecran yuzuye</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Ubwiza</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Gutinda guke cyane</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Biringaniye</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Ishusho nziza cyane</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Iyi PC ntiyashoboye kujyana n'umuvuduko, bityo {0} iyoherereza bike. Hitamo ubwiza kugira ngo wongere ugerageze ishusho yuzuye.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Ecran</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Ishusho</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Yose</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Uzuza idirishya</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Ingano y'akamenyetso k'imbeba</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Reba</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Yerekana ecran y'iyo PC mu idirishya hano, hamwe n'ijwi ryayo.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Reba indi PC</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Reba kandi wumve PC ihujwe uri hano, kandi uyikinireho ukoresheje kontorola zawe.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>PC zihujwe zifite PadForge 7 cyangwa verisiyo iyikurikira zigaragara hano igihe ziri ku murongo. Huza imwe ku rupapuro rwa [Ihuza rya kure].</value></data>
   <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Kunyeganyega ko gukanda</value></data>
   <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Gukomanga iyo touchpad imanutse n'iyo izamutse</value></data>
   <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Ikomanga ku kunyeganyega kwa kontorola iyo iyi touchpad ikanzwe, ikongera iyo irekuwe, nka buto. Touchpad za Steam Deck na Steam Controller 2026 ntizikomanga ubwazo igihe PadForge izisoma, bityo ibi bisubiza gukanda uko kwiyumvaga.</value></data>
@@ -4482,4 +4616,7 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
 
 Urashaka ko PadForge izikuramo ubu? Ibi bisaba uburenganzira bw'umuyobozi kandi bishobora gutwara akanya gato.</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Fungura ku masanduku y'inyandiko</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Ibyinjizwa wahuje gusa ni byo bibuzwa kugera ku zindi porogaramu. Ibindi byose birahita.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Niba uhuje ibyinjizwa bya ngombwa mu gukoresha sisitemu (urugero, gukanda ibumoso/iburyo, kugenda kwa X/Y), ushobora gutakaza ubushobozi bwo kugenzura sisitemu yawe. Komeza gusa niba ufite ikindi gikoresho cyo kwinjiza. Umukino usoma imbeba mu buryo butaziguye ukomeza kuyibona. Imbeba ya USB ishobora gukurwa kuri Windows ukoresheje {0}.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Uyu muyoboro ntushobora gukora amahuza ataziguye (usa na hotspot ya telefone cyangwa carrier-grade NAT). Icyo gihe ihuza rinyura kuri seriveri yo hagati, kandi ibyo byongera gutinda. VPN nka ZeroTier, cyangwa interineti yo mu rugo, ishobora kubyirinda.</value></data>
 </root>

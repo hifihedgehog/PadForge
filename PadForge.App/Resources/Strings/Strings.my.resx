@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>ဖန်သားပြင်ပေါ်တွင်</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>အခြားပရိုဂရမ်များနှင့်အတူ</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>ဖုန်း သို့မဟုတ် တက်ဘလက်ကို ကွန်ထရိုလာအဖြစ် အသုံးပြုပါ။</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>ဤ PC ၏ ဂိမ်းများကို ဖုန်း၊ တက်ဘလက် သို့မဟုတ် အခြား PC တွင် ကစားပါ။</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>ခေါင်းခြေရာခံကိရိယာ သို့မဟုတ် VR ခေါင်းစွပ်ဖြင့် ပတ်ပတ်လည် ကြည့်ပါ။</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>ကားမောင်းဂိမ်းများမှ အမြန်နှုန်း၊ ခြေနင်းများနှင့် ဂီယာများကို မက်ပ်လုပ်ပါ။</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>ကြည့်ရှုသူများကို ချတ်တွင် စာရိုက်၍ ခလုတ်များ နှိပ်ခွင့်ပြုပါ။</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>လွှင့်တင်ပရိုဂရမ်များ၊ စခရစ်များနှင့် အကူအညီပေး ပရိုဂရမ်များကို PadForge နှင့် တွဲလုပ်ခွင့်ပေးပါ။</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>ပရိုဂရမ်များ ပံ့ပိုးသော စက်ပစ္စည်းများကို ထည့်ပါ။</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>ပေါ့တ်၊ ရိုးရိုး HTTP၊ ဝင်ရောက်ခွင့်ကုဒ်</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>ဗာချွယ်ကွန်ထရိုလာ၊ အသံ၊ ပေါ့တ်</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>အလိုအလျောက် ပြန်ချိတ်ဆက်၊ ပေါ့တ်၊ တွဲချိတ်မှု အထောက်အထား၊ လိပ်စာဖြင့် ချိတ်ဆက်ရန်</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>ပေါ့တ်၊ DSX.exe အစားထိုး ပရိုဂရမ်</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>ပေါ့တ်၊ အပြည့် အမြန်နှုန်း၊ စိတ်ကြိုက် ဖော်မတ်များ</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>စက်ပစ္စည်း အမျိုးအစားများ</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>ကြာချိန်နှင့် ပြသမည့်နေရာ</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>ကြာချိန်</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>ပရိုဖိုင်၊ ကွန်ထရိုလာနှင့် စက်ပစ္စည်း အုပ်ထပ်ပြကွက်များ ပြသနေမည့် ကြာချိန်။ ချိတ်ဆက်မှု ပြတ်ကြောင်း အုပ်ထပ်ပြကွက်သည် နှစ်ဆ ကြာကြာ ပြသပြီး ရှစ်ဖ် အလွှာ ပေါ်လာကွက်သည် ၎င်း၏ အလွှာ သတ်မှတ်ထားသည့် ကြာချိန်အတိုင်း ပြသသည်။</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>ပရိုဖိုင်၊ ကွန်ထရိုလာနှင့် စက်ပစ္စည်း အုပ်ထပ်ပြကွက်များ ပြသနေမည့် ကြာချိန်။ ချိတ်ဆက်မှု ပြတ်ကြောင်း အုပ်ထပ်ပြကွက်နှင့် စက်ပစ္စည်းတစ်ခုက ဤ PC ကို ကြည့်ရှုနေကြောင်း အသိပေးချက်တို့သည် နှစ်ဆ ကြာကြာ ပြသသည်။ ရှစ်ဖ် အလွှာ ပေါ်လာကွက်သည် ၎င်း၏ အလွှာ သတ်မှတ်ထားသည့် ကြာချိန်အတိုင်း ပြသသည်။</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>ပြသမည့်နေရာ</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge ၏ ဝင်းဒိုး</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>ဖုန်းများ</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>ချိတ်ဆက်ထားသော ဖုန်း မရှိပါ။</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>ချိတ်ဆက်လာသော ဖုန်းသည် ဤနေရာနှင့် စက်ပစ္စည်းများ စာမျက်နှာတွင် ပေါ်လာပြီး ထိုနေရာတွင် ကွန်ထရိုလာတစ်ခုသို့ သတ်မှတ်နိုင်သည်။</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>အဝေးမှ ကစားခြင်း</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>ဤ PC ၏ မျက်နှာပြင်နှင့် အသံကို အခြားစက်ပစ္စည်းတွင် ကြည့်ရှုနားထောင်ပြီး ထိုနေရာမှ ကစားပါ။ ထိုစက်ပစ္စည်းတွင် ဘာမှ ထည့်သွင်းရန် မလိုပါ။</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>အဝေးမှ ကစားခြင်းကို ဖွင့်ရန်</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>ပိတ်ထားသည်။ မည်သည့် စက်ပစ္စည်းကမျှ ဤ PC ကို ကြည့်ရှု၍ မရပါ။</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>အင်ဂျင် ရပ်ထားသည်။ အင်ဂျင် စတင်သည်နှင့် စက်ပစ္စည်းများက ကြည့်ရှုနိုင်မည်။</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>စတင်နေသည်…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>ခဏရပ်ထားသည်။ ပြန်စမည့်အချိန်: {0}။</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>ယခု ကြည့်ရှုနေသည်: {0}။</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>အသင့်ဖြစ်ပြီ။ မည်သူမျှ ကြည့်ရှုမနေပါ။</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>ပေါ့တ် {0} ကို အခြားပရိုဂရမ်တစ်ခု သို့မဟုတ် Windows က ယူထားသဖြင့် မည်သည့် စက်ပစ္စည်းကမျှ စာမျက်နှာကို ဖွင့်၍ မရပါ။ “နောက်ထပ်” အောက်တွင် အခြားပေါ့တ်တစ်ခု ရွေးပါ။</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>UDP ပေါ့တ် {0} ကို အခြားပရိုဂရမ်တစ်ခု သို့မဟုတ် Windows က ယူထားသဖြင့် ရုပ်ထွက်ကို ပို့၍ မရပါ။ “နောက်ထပ်” အောက်တွင် အခြားပေါ့တ်တစ်ခု ရွေးပါ။</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>ခဏရပ်ရန်</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 နာရီ</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 နာရီ</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 ရက်</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>ဆက်လုပ်ရန်</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>အားလုံး ရပ်</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>ရပ်ပြီး ပိတ်ဆို့ရန်</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>ယခု ကြည့်ရှုနေသည်</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>ဖုန်း၊ တက်ဘလက် သို့မဟုတ် PC တစ်လုံး ချိတ်ဆက်ရန်</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>တူညီသော ကွန်ရက်</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>စက်ပစ္စည်းကို ဤ PC နှင့် တူညီသော ကွန်ရက်ပေါ်တွင် ထားပါ။</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>စက်ပစ္စည်းကို ဤ PC နှင့် တူညီသော ZeroTier ကွန်ရက်သို့ ချိတ်ဆက်ပါ။</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>စက်ပစ္စည်း၏ ကင်မရာဖြင့် ကုဒ်ကို စကင်ဖတ်ပါ သို့မဟုတ် ၎င်း၏ ဘရောက်ဇာတွင် လိပ်စာကို ဖွင့်ပါ။</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>ဘရောက်ဇာက PadForge ၏ လက်မှတ်ကို မသိကြောင်း သတိပေးသည်။ သတိပေးချက်၏ အသေးစိတ်ကို ဖွင့်ပြီး စာမျက်နှာသို့ ဆက်သွားပါ။</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>ဤ PC က မေးသည့်အခါ ဤ PC တွင် “ခွင့်ပြုရန်” ကို နှိပ်ပါ။</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS ကို စနစ်ထည့်သွင်း၍ မရသဖြင့် PadForge သည် စက်ပစ္စည်းကို မမှတ်မိနိုင်ဘဲ အကြိမ်တိုင်း မေးသည်။</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>စက်ပစ္စည်းများ</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>“{0}” အား ဤ PC ကို ကြည့်ရှုခွင့် ပေးမလား။</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>{0} ရှိ ဘရောက်ဇာမှ</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>တွဲချိတ်ထားသော PC ဖြစ်သည့် {0} မှ</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>၎င်းသည် ဤ PC ၏ မျက်နှာပြင်ကို မြင်ရပြီး အသံကို ကြားရကာ ကိုယ်ပိုင် ကွန်ထရိုလာဖြင့် ကစားသည်။</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>ဤ PC ကိုပါ ထိန်းချုပ်ခွင့်ပြုရန်</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>ထိတွေ့မှု၊ မောက်စ်နှင့် ကီးဘုတ်ဖြင့် ၎င်းသည် သင် ဤနေရာတွင် လုပ်နိုင်သမျှ အားလုံးကို လုပ်နိုင်သည်။</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>ဤစက်ပစ္စည်းအတွက် မှတ်ထားရန်</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>{0} မှ ကြည့်ရှုနေသည်၊ စတင်ချိန် {1}။</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>{0} မှ ကြည့်ရှုနေသည်၊ စတင်ချိန် {1}။ ချိတ်ဆက်မှု ပြတ်သွားသည်။ နှစ်မိနစ်အတွင်း ပြန်ချိတ်ဆက်နိုင်သည်။</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>၎င်းသည် ဤ PC ကို ထိန်းချုပ်နိုင်သည်။</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>ယခု ကြည့်ရှုနေသည်။</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>နောက်ဆုံး ကြည့်ရှုခဲ့သည်: {0}။</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>မကြည့်ရှုဖူးသေးပါ။</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>တွဲချိတ်ထားသော PC။</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>ဤ PC ကို ထိန်းချုပ်ရန်</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>ကြည့်ရှုခွင့်</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>အမြဲ ခွင့်ပြုရန်</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>အကြိမ်တိုင်း မေးရန်</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>ဘယ်တော့မှ ခွင့်မပြုပါ</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>အဝေးမှ ကစားခြင်းသည် ဝဘ်ကွန်ထရိုလာ၏ ပေါ့တ်ကို အသုံးပြုသည်။ စာမျက်နှာအတွက် TCP နှင့် ရုပ်ထွက်အတွက် UDP ဖြစ်သည်။</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>အလိုအလျောက် ဗာချွယ်ကွန်ထရိုလာ</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>ကြည့်ရှုနေသော စက်ပစ္စည်းက ၎င်း၏ မျက်နှာပြင်ပေါ်ရှိ ပက် သို့မဟုတ် ကွန်ထရိုလာတစ်ခုဖြင့် ကစားသည့်အခါ PadForge သည် ၎င်းအတွက် Xbox 360 ကွန်ထရိုလာတစ်ခု ထည့်ပေးသည်။ သင့် ဗာချွယ်ကွန်ထရိုလာတစ်ခုက ထိုစက်ပစ္စည်းကို အသုံးပြုနေပြီးဖြစ်လျှင် မထည့်ပါ။</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>ထုတ်လွှင့်နေစဉ် ဤ PC ကို အသံပိတ်ရန်</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>စက်ပစ္စည်းတစ်ခုက ကြည့်ရှုနေစဉ် ဤ PC ၏ မူလ အထွက်သည် အသံတိတ်နေပြီး ထိုစက်ပစ္စည်းကမူ အသံအားလုံးကို ဆက်ကြားရသည်။ မည်သူမျှ မကြည့်ရှုတော့သည့်အခါ အသံသည် မူလအတိုင်း ပြန်ဖြစ်သည်။ ဗားရှင်း 2004 မတိုင်မီ Windows 10 တွင် HDMI နှင့် USB အထွက်အများအပြားက အသံ ဆက်ထွက်နေသည်။</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>သင့်ချန်နယ်</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>ကြည့်ရှုသူများ ရိုက်နိုင်သော စကားလုံးများ</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>ကြည့်ရှုသူက !a ကဲ့သို့ စကားလုံးတစ်ခု ရိုက်လျှင် PadForge သည် စက်ပစ္စည်းများ စာမျက်နှာရှိ Twitch ချတ် အတန်းတွင် !a ကို မက်ပ်လုပ်ထားသည့်အရာကို နှိပ်သည်။ ထိုအတန်းကို အခြားစက်ပစ္စည်းများကဲ့သို့ ကွန်ထရိုလာတစ်ခုသို့ သတ်မှတ်ပါ။</value></data>
@@ -1318,6 +1373,7 @@
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>{0} မှ ပြဿနာ မှတ်တမ်းတင်ချက်သည် သင် ဖတ်ရန် စောင့်နေသည်။</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>ပြန်စစ်ရန်</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>မှတ်တမ်းတင်ချက်တွင် အမှတ်အသား ထည့်ရန်</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>အဝေးမှ ကစားခြင်းကို ရပ်ရန်</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>အက်ပ် ဗားရှင်း</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>.NET ရန်တိုင်း</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>SDL ဗားရှင်း</value></data>
@@ -1729,7 +1785,7 @@
   <data name="Devices_HideTooltip" xml:space="preserve"><value>HidHide ဒရိုက်ဗာမှတစ်ဆင့် ဤစက်ပစ္စည်းကို အခြားအက်ပလီကေးရှင်းများထံမှ လုံးဝ ဝှက်ထားသည်။ ချိတ်ဆက်ပြီးသား USB ကွန်ထရိုလာကို PadForge က ဝှက်သည့်အခါ Windows တွင် ၎င်းကို ပြန်ချိတ်ဆက်သဖြင့် ၎င်းကို ဖွင့်ထားသော မည်သည့်အရာမဆို ၎င်းကို ဆုံးရှုံးသည်။ Bluetooth ကွန်ထရိုလာ သို့မဟုတ် အခြားကွန်ထရိုလာနှင့် လက်ခံကိရိယာ မျှဝေသုံးသော ကွန်ထရိုလာသည် ဝှက်ခြင်းမပြုမီ ၎င်းကို ဖွင့်ထားသော အရာများထံတွင် နောက်တစ်ကြိမ် ချိတ်ဆက်သည်အထိ ဆက်ရှိနေသည်။</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>ဤရွေးချယ်မှုကို ဖွင့်ရန် HidHide ဒရိုက်ဗာကို ထည့်သွင်းပါ</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>မက်ပင်းလုပ်ထားသော ထည့်သွင်းမှုများကို ပိတ်ဆို့ရန် (Hooks)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>မက်ပင်းလုပ်ထားသော ကီး/ခလုတ်များကိုသာ ပိတ်ဆို့ပြီး မက်ပင်းမလုပ်ထားသော ထည့်သွင်းမှုများကို ဖြတ်သန်းခွင့်ပြုသည်</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>သင် မက်ပင်းလုပ်ထားသော ထည့်သွင်းမှုများကိုသာ အခြားပရိုဂရမ်များထံ မရောက်အောင် ပိတ်ဆို့သည်။ ကျန်အားလုံးကို ဖြတ်သန်းခွင့်ပြုသည်။</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>အဝင်များ စမ်းသပ်ရန်</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>၎င်း၏ ဆက်တင်များကို ကြည့်ရန်နှင့် အဝင်များကို စမ်းသပ်ရန် စက်ပစ္စည်းတစ်ခု ရွေးပါ။</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>ဝင်ရိုးများ</value></data>
@@ -1758,7 +1814,7 @@
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>ဤစက်ပစ္စည်းမှ မက်ပင်းလုပ်ထားသော ထည့်သွင်းမှုများကို ပိတ်ဆို့</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (ချိတ်ဆက်ထားသော {0} တိုင်းနှင့် သက်ဆိုင်သည်)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>ဤသည်မှာ သင်၏ တစ်ခုတည်းသော {0} ဖြစ်ပါက စနစ်ကို အသုံးပြုနိုင်စွမ်း ဆုံးရှုံးမည်။ အခြား ထည့်သွင်းကိရိယာ ရှိမှသာ ဆက်လုပ်ပါ။</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>စနစ်ကို အသုံးပြုရန် အရေးကြီးသော ထည့်သွင်းမှုများ (ဥပမာ ဘယ်/ညာ ကလစ်၊ X/Y ရွေ့လျားမှု) ကို မက်ပင်းလုပ်ပါက စနစ်ကို ထိန်းချုပ်နိုင်စွမ်း ဆုံးရှုံးနိုင်သည်။ အခြား ထည့်သွင်းကိရိယာ ရှိမှသာ ဆက်လုပ်ပါ။</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>စနစ်ကို အသုံးပြုရန် အရေးကြီးသော ထည့်သွင်းမှုများ (ဥပမာ ဘယ်/ညာ ကလစ်၊ X/Y ရွေ့လျားမှု) ကို မက်ပင်းလုပ်ပါက စနစ်ကို ထိန်းချုပ်နိုင်စွမ်း ဆုံးရှုံးနိုင်သည်။ အခြား ထည့်သွင်းကိရိယာ ရှိမှသာ ဆက်လုပ်ပါ။ မောက်စ်ကို တိုက်ရိုက်ဖတ်သော ဂိမ်းသည် မောက်စ်အဝင်ကို ဆက်ရနေမည်။ USB မောက်စ်ကို “{0}” ဖြင့် Windows ထံမှ ယူထားနိုင်သည်။</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>စနစ်ကို အသုံးပြုရန် အရေးကြီးသော ထည့်သွင်းမှုများ (ဥပမာ အသုံးများသော ကီးများ) ကို မက်ပင်းလုပ်ပါက စနစ်ကို ထိန်းချုပ်နိုင်စွမ်း ဆုံးရှုံးနိုင်သည်။ အခြား ထည့်သွင်းကိရိယာ ရှိမှသာ ဆက်လုပ်ပါ။</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>ဤသို့ပြုလုပ်ပါက{1} {0}ပါမည်။
 
@@ -5373,7 +5429,7 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>တစ်ဖက်စက်ကို တိုက်ရိုက် မရောက်နိုင်ပါ။ VPN မှတစ်ဆင့် “လိပ်စာဖြင့် ချိတ်ဆက်ရန်” ကို စမ်းကြည့်ပါ။</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>ဤ PC ၏ ကုဒ်</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>တစ်ဖက်လူနှင့် ကုဒ်ချင်းလဲပါ: ၎င်းတို့က သင့်ကုဒ်ကို ကူးထည့်နေစဉ် သင်က ၎င်းတို့၏ကုဒ်ကို နောက်ထပ် အောက်ရှိ “လိပ်စာဖြင့် ချိတ်ဆက်ရန်” ထဲ ကူးထည့်ပြီး နှစ်ဦးစလုံး “တွဲချိတ် / ချိတ်ဆက်” ကို နှိပ်ပါ။ ၎င်းက အင်တာနက်ဖြတ်၍ တိုက်ရိုက်လမ်းကြောင်းကို ဖွင့်ပေးပြီး VPN မလိုအပ်ပါ။ အဝေးချိတ်ဆက်မှု လည်ပတ်နေစဉ် ကုဒ်သည် ပြန်လည်ဆန်းသစ်သည်။</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>ဤကွန်ရက်သည် တိုက်ရိုက်ချိတ်ဆက်မှုများ မပြုလုပ်နိုင်ပါ (မိုဘိုင်းဟော့စပေါ့ သို့မဟုတ် carrier-grade NAT ဖြစ်ပုံရသည်)။ Tailscale ကဲ့သို့ VPN ကို အသုံးပြုပါ၊ သို့မဟုတ် အိမ်ဘရော့ဘန်းမှ ချိတ်ဆက်ပါ။</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>ဤကွန်ရက်သည် တိုက်ရိုက်ချိတ်ဆက်မှုများ မပြုလုပ်နိုင်ပါ (မိုဘိုင်းဟော့စပေါ့ သို့မဟုတ် carrier-grade NAT ဖြစ်ပုံရသည်)။ ထိုအခါ ချိတ်ဆက်မှုသည် ကြားခံဆာဗာမှတစ်ဆင့် သွားပြီး နှောင့်နှေးမှု ပိုများစေသည်။ ZeroTier ကဲ့သို့ VPN သို့မဟုတ် အိမ်ဘရော့ဘန်းဖြင့် ၎င်းကို ရှောင်နိုင်သည်။</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>ဤ PC ၏ အများသုံးလိပ်စာကို ရှာမတွေ့ပါ (ကွန်ရက်က လိုအပ်သော ဒေတာစီးဆင်းမှုကို ပိတ်ဆို့ထားနိုင်သည်)။ တိုက်ရိုက်ချိတ်ဆက်မှုများ ဤနေရာတွင် အလုပ်မလုပ်ပါ။ VPN ကို အသုံးပြုပါ၊ သို့မဟုတ် တူညီသော ကွန်ရက်ပေါ်တွင် “လိပ်စာဖြင့် ချိတ်ဆက်ရန်” ကို အသုံးပြုပါ။</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>ကွန်ထရိုလာ ဘက်ထရီ နည်းနေသည်</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>ကွန်ထရိုလာ</value></data>
@@ -6687,6 +6743,8 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>ချိတ်ဆက်ထားသည်: {0}။ “အလိုအလျောက်လုပ်ဆောင်ခြင်း” ကို ဖွင့်ရန် နှိပ်ပါ။</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>ဤ PC ပေါ်တွင်: {0}။ ဝဘ်မှ: {1}။ “အလိုအလျောက်လုပ်ဆောင်ခြင်း” ကို ဖွင့်ရန် နှိပ်ပါ။</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>ဝဘ်မှ ချိတ်ဆက်ထားသည်: {0}။ “အလိုအလျောက်လုပ်ဆောင်ခြင်း” ကို ဖွင့်ရန် နှိပ်ပါ။</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>ဤ PC ကို ကြည့်ရှုနေသည်: {0}။ အဝေးမှ ကစားခြင်းကို ဖွင့်ရန် နှိပ်ပါ။</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>ဤ PC ကို ကြည့်ရှုနေသည်: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL မက်ပင်း</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>ဖတ်သည့်ပုံစံ</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>ရင်းမြစ်</value></data>
@@ -7051,6 +7109,82 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>ဝှက်ထားသည်</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>စက်ပစ္စည်းများ ဖယ်ရှားရန်</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>စက်ပစ္စည်း {0} ခုကို စက်ပစ္စည်းစာရင်းမှ ဖယ်ရှားပြီး ၎င်းတို့၏ သိမ်းထားသော ဆက်တင်များကို မေ့ပစ်မည်။</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>ထပ်မေးရန်</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>ထပ်ကြိုးစားရန်</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>ထပ်ကြည့်ရှုရန်</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{1} အကြာတွင် {0}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>ချိတ်ဆက်နေသည်</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>အဖြေ မရသေးပါ</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} က မဖြေပါ။ PadForge က ဆက်ကြိုးစားနေသည်။</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>{0} ကို ရှာနေသည်</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>ဤ PC သည် ယခု {0} နှင့် ချိတ်ဆက်မထားပါ။ PadForge က ဆက်ရှာနေသည်။</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} တွင် ပိုသစ်သော PadForge လိုအပ်သည်</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>ထို PC ရှိ ဗားရှင်းတွင် အဝေးမှ ကစားခြင်း မပါသေးပါ။</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>{0} သို့ တိုက်ရိုက်ချိတ်ဆက်မှုကို ရှာနေသည်။</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>တိုက်ရိုက်ချိတ်ဆက်မှု မရှိပါ</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>ရုပ်ထွက်အတွက် {0} သို့ တိုက်ရိုက်ချိတ်ဆက်မှု လိုအပ်ပြီး ယခု မရှိသေးပါ။ PadForge က ဆက်ရှာနေသည်။ PC နှစ်လုံးစလုံး ပါဝင်သော ZeroTier ကဲ့သို့ VPN က တိုက်ရိုက်ချိတ်ဆက်မှု ပေးသည်။</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>{0} တွင် ခွင့်ပြုပါ</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>{0} ပေါ်ရှိ မေးခွန်းက ၎င်း၏ မျက်နှာပြင်ကို ဤနေရာတွင် ပြသရန် ခွင့်ပြုမလား မေးနေသည်။ ထိုနေရာတွင် “ခွင့်ပြုရန်” ကို နှိပ်ပါ။</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>စောင့်ဆိုင်းမည့် ကျန်ချိန်: {0}။</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>ရုပ်ထွက်ကို စတင်နေသည်</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Windows ကို စောင့်နေသည်</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} သည် လုံခြုံရေး မေးမြန်းချက် သို့မဟုတ် လော့ခ်မျက်နှာပြင်ကို ပြသနေပြီး Windows က ၎င်းတို့ကို အခြားနေရာတွင် မပြသစေပါ။ ပြီးသွားသည့်အခါ ရုပ်ထွက် ပြန်ပေါ်လာမည်။</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>ပြန်ချိတ်ဆက်နေသည်</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>{0} သို့ ချိတ်ဆက်မှု ပြတ်သွားသည်။</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge က ဆက်ကြိုးစားမည့် ကျန်ချိန်: {0}။</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>ခွင့်မပြုထားပါ</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>{0} တွင် ပေးခဲ့သော အဖြေမှာ “ခွင့်မပြုပါ” ဖြစ်သည်။</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} သည် ၎င်း၏ မျက်နှာပြင်ကို ဤ PC သို့ မပြသပါ။ ထို PC ၏ အဝေးမှ ကစားခြင်း စာမျက်နှာတွင် ပြောင်းနိုင်သည်။</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>အဖြေ မရှိပါ</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>{0} ပေါ်ရှိ မေးခွန်းကို မည်သူမျှ မဖြေခဲ့ပါ။</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>မရသေးပါ</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} က ဤ PC ကို ခုနကပင် ခွင့်မပြုခဲ့ပါ။</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>အဝေးမှ ကစားခြင်းကို ခဏရပ်ထားသည်</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>{0} ပြန်လည် အသုံးပြုနိုင်မည်။</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>စက်ပစ္စည်း လေးခု ကြည့်ရှုနေသည်</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} သည် ၎င်း၏ မျက်နှာပြင်ကို စက်ပစ္စည်း အများဆုံး လေးခုသို့ ပြသသည်။</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>အခြားစက်ပစ္စည်းများက မေးနေသည်</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>{0} ပေါ်ရှိ မေးခွန်းများကို အရင် ဖြေပါ။</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>{0} တွင် ရပ်လိုက်သည်</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>{0} ရှိ PadForge က ဤနေရာရှိ ရုပ်ထွက်ကို ရပ်လိုက်သည်။</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>ချိတ်ဆက်မှု ပြတ်တောက်သွားသည်</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} ပြန်မချိတ်ဆက်လာပါ။</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>အဝေးမှ ကစားခြင်းကို ပိတ်ထားသည်</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>{0} ရှိ PadForge တွင် ၎င်းကို ဖွင့်ပါ။</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>ဖန်သားပြင် မရှိပါ</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} တွင် ဖန်သားပြင် ချိတ်ဆက်မထားပါ။</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>ရုပ်ထွက် မရှိပါ</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} က ရုပ်ထွက်ကို မဖန်တီးနိုင်ခဲ့ပါ။ ထို PC တွင် Windows N ဗားရှင်း ရှိလျှင် ထိုနေရာတွင် Media Feature Pack ကို ထည့်သွင်းပါ။</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>ရုပ်ထွက် ပြီးဆုံးသွားသည်</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>ဤ PC က မပြသနိုင်ပါ</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows ၏ ကိုယ်ပိုင် H.264 ဗီဒီယို ဒီကုဒ်ဒါသည် ဤနေရာတွင် အလုပ်မလုပ်ပါ။ Windows N ဗားရှင်းတွင် Media Feature Pack ကို ထည့်သွင်းပါ။</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>ဤ PC က မပြသနိုင်ပါ</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>ဤ PC ၏ ဂရပ်ဖစ်ကတ်သည် အကြိမ်ကြိမ် ချို့ယွင်းခဲ့သည်။ ၎င်း၏ ဒရိုင်ဘာကို အပ်ဒိတ်လုပ်ခြင်းက ကူညီနိုင်သည်။</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>သင့်ကီးဘုတ်နှင့် မောက်စ်ကို {0} တွင် အသုံးပြုရန် ရုပ်ထွက်ကို နှိပ်ပါ။</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows က သင့်ကီးဘုတ်နှင့် မောက်စ်ကို ဤ PC တွင်သာ ထားခဲ့သည်။ ရုပ်ထွက်ကို ထပ်နှိပ်ပါ။</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>သင့်ကီးဘုတ်နှင့် မောက်စ်ကို {0} မှ ပြန်ယူရန် Ctrl+Alt+Shift+Z ကို နှိပ်ပါ။</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>သင့်ကီးဘုတ်နှင့် မောက်စ်ကို ဤနေရာတွင် အသုံးပြုရန် {0} ရှိ PadForge ၏ အဝေးမှ ကစားခြင်း စာမျက်နှာတွင် “ဤ PC ကို ထိန်းချုပ်ရန်” ကို ဖွင့်ပါ။</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>ပင်မ ဖန်သားပြင်</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>ဖန်သားပြင် {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>အသံ</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>အသံအတိုးအကျယ်</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>ရုပ်ထွက် ဆက်တင်များ</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>မျက်နှာပြင်အပြည့်မှ ထွက်ရန်</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>အရည်အသွေး</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>နှောင့်နှေးမှု အနည်းဆုံး</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>မျှတ</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>ရုပ်ထွက် အကောင်းဆုံး</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>ဤ PC က အမီမလိုက်နိုင်သဖြင့် {0} က ရုပ်ထွက်ကို လျှော့ပို့နေသည်။ ရုပ်ထွက်အပြည့်ကို ထပ်စမ်းရန် အရည်အသွေးတစ်ခု ရွေးပါ။</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>ဖန်သားပြင်</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>ရုပ်ထွက်</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>အပြည့်အစုံ</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>ဝင်းဒိုးအပြည့် ဖြည့်ရန်</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>ညွှန်ပြတံ အရွယ်အစား</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>ကြည့်ရှုရန်</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>ထို PC ၏ မျက်နှာပြင်ကို အသံနှင့်တကွ ဤနေရာရှိ ဝင်းဒိုးတစ်ခုတွင် ပြသသည်။</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>အခြား PC ကို ကြည့်ရှုရန်</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>တွဲချိတ်ထားသော PC ၏ မျက်နှာပြင်နှင့် အသံကို ဤနေရာတွင် ကြည့်ရှုနားထောင်ပြီး သင့်ကိုယ်ပိုင် ကွန်ထရိုလာများဖြင့် ထို PC တွင် ကစားပါ။</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>PadForge 7 သို့မဟုတ် နောက်ပိုင်းဗားရှင်း ရှိသော တွဲချိတ်ထားသည့် PC များကို ချိတ်ဆက်ထားစဉ် ဤနေရာတွင် ဖော်ပြသည်။ [အဝေးချိတ်ဆက်မှု] စာမျက်နှာတွင် PC တစ်လုံး တွဲချိတ်ပါ။</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>သီးသန့် ဖန်သားပြင်အပြည့်မုဒ်ရှိ ဂိမ်းက {1} ပေါ်ရှိ “{0}” ကို ဖုံးကွယ်ထားသည်။ ဂိမ်းကို ဝင်းဒိုးမုဒ် သို့မဟုတ် နယ်စပ်မဲ့မုဒ်ဖြင့် ဖွင့်ပါ။</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>ပက်ဒ် ရွေးထားခြင်း မရှိပါ။ ပက်ဒ်များ အောက်တွင် တစ်ခု ရွေးပါ သို့မဟုတ် ပက်ဒ်အသစ်ဖြင့် တစ်ခု ပြုလုပ်ပါ။</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>ရွေးထားသော ပက် မရှိတော့ပါ။ “ပက်များ” အောက်တွင် နောက်တစ်ခုကို ရွေးပါ။</value></data>

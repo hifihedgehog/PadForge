@@ -699,7 +699,7 @@
   <data name="Devices_Gyro" xml:space="preserve"><value>Giroscopio</value></data>
   <data name="Devices_Nfc" xml:space="preserve"><value>NFC</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Kayqa sapalla {0} kaqtinqa, sistemaykiwan llamk'ayta atiyta chinkachinki. Wak input dispositivoyki kaqtinlla ñawpaqman riy.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Sistemawan llamk'anapaq ancha necesario inputkunata asignaqtiyki (ahinataq, lluq'i/paña click, X/Y kuyuy), sistemaykita kamachiyta atiyta chinkachiwaq. Wak input dispositivoyki kaqtinlla ñawpaqman riy.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Sistemawan llamk'anapaq ancha necesario inputkunata asignaqtiyki (ahinataq, lluq'i/paña click, X/Y kuyuy), sistemaykita kamachiyta atiyta chinkachiwaq. Wak input dispositivoyki kaqtinlla ñawpaqman riy. Mouseta chiqanmanta ñawinchaq pukllayqa chaskillanpuni. USB mouseta Windows-manta {0} nisqawan qhichuyta atikun.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Sistemawan llamk'anapaq ancha necesario inputkunata asignaqtiyki (ahinataq, sapa kuti llamk'achisqa teclakuna), sistemaykita kamachiyta atiyta chinkachiwaq. Wak input dispositivoyki kaqtinlla ñawpaqman riy.</value></data>
   <data name="Devices_DeviceKind_Mouse" xml:space="preserve"><value>mouse</value></data>
   <data name="Devices_DeviceKind_Keyboard" xml:space="preserve"><value>teclado</value></data>
@@ -3428,6 +3428,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Pantallapi</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Huk programakunawan</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Huk celularta utaq tabletta control hina llamk'achiy.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Kay PC-pa pukllayninkunata celularpi, tabletpi utaq huk PC-pi pukllay.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Huk head trackerwan utaq VR headsetwan muyuriqta qhaway.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Carro pukllaykunamanta velocidadta, pedalkunata, cambiokunatapas asignay.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Qhawaqkunata chatpi qillqaspa botonkunata ñit'inankupaq saqiy.</value></data>
@@ -3611,6 +3612,59 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Extras_Overlays_MenuHint" xml:space="preserve"><value>Huk menúpa muyunin, cuadrículan utaq barran kicharisqa kachkaptin.</value></data>
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>Perfil t'ikrakuqtin, perfilpa sutin.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Tinkikuq celularqa kaypi, Dispositivokuna paginapipas rikhurin, chaypi huk controlman asignanki.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Remote Play</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Kay PC-ta huk dispositivopi qhaway, uyariy, chaymantataq pukllay. Chay dispositivopi mana imatapas instalanaykichu.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Remote Play hap'ichiy</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Wañuchisqa. Mana ima dispositivopas kay PC-ta qhawayta atinchu.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Motorqa sayachisqa. Dispositivokunaqa motor qallariqtin qhawayta atinqanku.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Qallarichkan…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Sayachisqa, {0} nisqakama.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Kunan qhawachkan: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Wakichisqa. Mana pipas qhawachkanchu.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Huk programa utaq Windows {0} puertota llamk'achichkan, chayrayku mana ima dispositivopas paginata kichayta atinchu. Astawan nisqapi huk puertota akllay.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Huk programa utaq Windows UDP {0} puertota llamk'achichkan, chayrayku rikch'ayta mana kachayta atikunchu. Astawan nisqapi huk puertota akllay.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Huk ratu sayachiy</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 hora</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 hora</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 p'unchaw</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Qatipay</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Llapanta sayachiy</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Sayachiy, hark'aypas</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Kunan qhawachkan</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Celularta, tabletta utaq PC-ta tinkichiy</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Kikin red</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Dispositivota kay PC-pa kikin redninman tinkichiy.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Dispositivota kay PC-pa kikin ZeroTier redninman tinkichiy.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Códigota camaranwan escaneay, utaq direcciónta navegadorninpi kichay.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Navegadorqa PadForge-pa certificadonta mana riqsisqanmanta willan. Chay willaypa detallesninta kichay, chaymanta paginaman riy.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Kay PC tapuqtin, Saqiy nisqata ñit'iy.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS mana wakichiyta atikurqanchu, chayrayku PadForge mana dispositivota riqsiyta atinchu, sapa kutitaq chaymanta tapun.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Dispositivokuna</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>“{0}” kay PC-ta qhawananta saqinkichu?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Huk navegadormanta, {0} direcciónpi</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>{0} nisqamanta, emparejasqa PC</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Kay PC-pa pantallanta qhawan, sonidonta uyarin, kikin controlninwantaq pukllan.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Kay PC-ta kamachinantapas saqiy</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Pantalla llamiywan, mousewan, tecladowan kaypi tukuy ruway atisqaykita ruwayta atin.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Kay dispositivopaq yuyariy</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>{0} nisqamanta, {1} horamanta pacha.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>{0} nisqamanta, {1} horamanta pacha. Tinkiyqa t'aqakurqan. Kutimunanpaq iskay minutoyuq.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Kay PC-ta kamachiyta atin.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Kunan qhawachkan.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Qhipa qhawasqan: {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Manaraq qhawarqanchu.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>Emparejasqa PC.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Kay PC-ta kamachiy</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Qhawanapaq permiso</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Sapa kuti saqiy</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Sapa kuti tapuy</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Ama hayk'aqpas saqiychu</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play nisqaqa web controlpa puertonta llamk'achin: TCP paginapaq, UDP rikch'aypaq.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Kikillanmanta control virtual</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Qhawaq dispositivo pantallanpi kaq padwan utaq huk controlwan pukllaqtin, PadForge chaypaq huk Xbox 360 controlta yapan, mana mayqin control virtualniykipas chay dispositivota llamk'achichkaqtinña.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Kachachkaspa kay PC-ta upallachiy</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Huk dispositivo qhawachkaqtin, kay PC-pa predeterminado salidanqa upalla kachkan, dispositivotaq tukuyta uyarillanpuni. Manaña pipas qhawaqtin, sonidoqa ñawpaq hina kutimun. Windows 10 nisqapi, 2004 versiónmanta ñawpaqpi, HDMI, achka USB salidakunapas uyarikullankupuni.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Canalniyki</value></data>
   <data name="Extras_RemoteLink_NoPaired" xml:space="preserve"><value>Mana emparejasqa PC kanchu.</value></data>
   <data name="Extras_RemoteLink_PairAnother" xml:space="preserve"><value>Huk PC-ta emparejay</value></data>
@@ -4100,7 +4154,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Dispositivokunap layan</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Unaynin, maypi rikuchina ima</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Unaynin</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Perfil, control, dispositivo overlaykuna hayk'a unay rikhurinku. T'aqakuy overlayqa iskay kuti aswan unay rikhurin, Shift Layer Flyout nisqataq capan churasqanman hina rikhurin.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Perfil, control, dispositivo overlaykuna hayk'a unay rikhurinku. T'aqakuy overlay, huk dispositivo kay PC-ta qhawasqanmanta willaypas, iskay kuti aswan unay rikhurinku. Shift Layer Flyout nisqataq capan churasqanman hina rikhurin.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Maypi rikuchina</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge-pa ventanan</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -4499,6 +4553,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Plugins_TC_RightTrigger" xml:space="preserve"><value>Paña gatillo</value></data>
   <data name="Plugins_More_Hint" xml:space="preserve"><value>Plugin kit, akllasqayki pluginpa registronpas</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Grabaciónta marcay</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Remote Play sayachiy</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>App versión</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>SDL versión</value></data>
   <data name="Mapping_MouseTravelSteer_HeldStay" xml:space="preserve"><value>Hap'ishaqtin, kikinpi qhipakun</value></data>
@@ -4716,6 +4771,8 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Tinkisqa: {0}. Automation kichanapaq click ñit'iy.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Kay PC-pi: {0}. Webmanta: {1}. Automation kichanapaq click ñit'iy.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Webmanta tinkisqa: {0}. Automation kichanapaq click ñit'iy.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Kay PC-ta qhawachkan: {0}. Remote Play kichanaykipaq ñit'iy.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Kay PC-ta qhawachkan: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL asignación</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Maymanta</value></data>
   <data name="SdlMapping_Id" xml:space="preserve"><value>ID</value></data>
@@ -5098,6 +5155,82 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Pakasqa</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Dispositivokunata urquy</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} dispositivo dispositivokunapa listanmanta urqusqa kanqa, waqaychasqa allinchayninkunataq qunqasqa kanqa.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Yapamanta tapuy</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Yapamanta ruway</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Yapamanta qhaway</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0}, {1} qhipanta</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Tinkichkan</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Manaraq kutichiy kanchu</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} mana kutichinchu. PadForge ruwallanpuni.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>{0} nisqata maskachkan</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Kay PC-qa kunan mana {0} nisqawan tinkisqachu. PadForge maskallanpuni.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} aswan musuq PadForge nisqata munan</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Chaypi kaq versiónqa manaraq Remote Play nisqayuqchu.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>{0} nisqawan chiqan tinkiyta maskachkan.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Mana chiqan tinkiy kanchu</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Rikch'aypaqqa {0} nisqawan chiqan tinkiy kanan tiyan, manaraqtaq kanchu. PadForge maskallanpuni. Iskaynin PC-kuna huk kikin VPN nisqapi kaqtinku, ZeroTier hina, chiqan tinkiyniyuq kanku.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>{0} nisqapi saqiy</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>{0} nisqapi huk willay tapuchkan, pantallanta kaypi rikuchinanmanta. Chaypi Saqiy nisqata ñit'iy.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>{0} suyanqa.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Rikch'ay qallarichkan</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Windows nisqata suyachkan</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} seguridad tapuyta utaq bloqueo pantallanta rikuchichkan, Windows-taq chaykunata mana hukkunaman rikuchinchu. Chaymanta rikch'ayqa kutimunqa.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Yapamanta tinkichkan</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>{0} nisqawan tinkiyqa t'aqakurqan.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge {0} ruwallanqapuni.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Mana saqisqachu</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>{0} nisqapi kutichiyqa Ama saqiychu karqan.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} mana pantallanta kay PC-man rikuchinchu. Chaypi Remote Play paginapi chayta t'ikrayta atikun.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Mana kutichiy kanchu</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Mana pipas {0} nisqapi willayman kutichirqanchu.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Manaraq</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} huk ratu ñawpaqta kay PC-ta mana saqirqanchu.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play sayachisqa kachkan</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Kutimunqa {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Tawa dispositivokuna qhawachkanku</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} pantallanta tawa dispositivokunallaman rikuchin.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Huk dispositivokuna tapuchkanku</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Ñawpaqta {0} nisqapi willaykunaman kutichiy.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>{0} nisqapi sayachisqa</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>{0} nisqapi PadForge kaypi rikch'ayta tukuchirqan.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Tinkiy chinkasqa</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} mana kutimurqanchu.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Remote Play wañuchisqa kachkan</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>{0} nisqapi, PadForge ukhupi hap'ichiy.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Mana pantalla kanchu</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} mana tinkisqa pantallayuqchu.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Mana rikch'ay kanchu</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} mana rikch'ayta ruwayta atirqanchu. Windows N ediciónniyuq kaqtinqa, chaypi Media Feature Pack nisqata instalay.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Rikch'ay tukukunña</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Kay PC mana rikuchiyta atinchu</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows-pa kikin H.264 video decodificadorninqa kaypi mana llamk'anchu. Windows N ediciónpiqa, Media Feature Pack nisqata instalay.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Kay PC mana rikuchiyta atinchu</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Kaypi tarjeta gráficaqa kuti kutita pantarqan. Driverninta musuqyachiyqa yanapayta atin.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Tecladoykita, mouseniykita {0} nisqapi llamk'achinaykipaq rikch'ayta ñit'iy.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows tecladoykita, mouseniykita kay PC-pi hap'illarqanpuni. Rikch'ayta yapamanta ñit'iy.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Tecladoykita, mouseniykita {0} nisqamanta kutichinaykipaq Ctrl+Alt+Shift+Z ñit'iy.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Tecladoykita, mouseniykita kaypi llamk'achinaykipaq, {0} nisqapi PadForge-pa Remote Play paginanpi Kay PC-ta kamachiy nisqata hap'ichiy.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Principal pantalla</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Pantalla {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Sonido</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Volumen</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Rikch'aypa allinchayninkuna</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Hunt'asqa pantallamanta lluqsiy</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Calidad</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Aswan pisi suyay</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Equilibrasqa</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Aswan allin rikch'ay</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Kay PC-qa mana taripayta atirqanchu, chayrayku {0} aswan pisillata kachamuchkan. Hunt'asqa rikch'ayta yapamanta chaskinaykipaq huk calidadta akllay.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Pantalla</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Rikch'ay</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Tukuynin</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Ventanata hunt'achiy</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Punteropa sayaynin</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Qhaway</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Chay PC-pa pantallanta kaypi huk ventanapi rikuchin, sonidontinta.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Huk PC-ta qhaway</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Emparejasqa PC-ta kaypi qhaway, uyariy, kikin controlniykikunawantaq chaypi pukllay.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>PadForge 7 utaq aswan musuq versiónniyuq emparejasqa PC-kunaqa tinkisqa kachkaqtinku kaypi rikhurinku. [Remote Link] paginapi hukta emparejay.</value></data>
   <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Ñit'iy háptica</value></data>
   <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Touchpad uraykuqtin, kutirimuqtinpas huk ñit'iy</value></data>
   <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Kay touchpad ñit'isqa kaqtin, kacharisqa kaqtinpas, controlpa hápticanpi huk ñit'iyta uyarichin, botón hina. Steam Deck-pa, Steam Controller 2026-pa touchpadninkunaqa PadForge ñawirichkaqtin mana kikin ñit'iyninkuta qunkuchu, chayrayku kayqa ñit'iyman kikin kayninta kutichipun.</value></data>
@@ -5113,4 +5246,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge-qa kunanqa kay PC-pi pantallata mana ñawinchayta atinchu, watiqmanta watiqmanta kallpachakun. Allinchaykunapi Save a Snapshot imaraykuchus kasqanta waqaychan.</value></data>
   <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Texto cajakunapaq kichay</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Control virtual, sonido, puerto</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Asignasqayki inputkunallata huk programakunamanta hark'an. Tukuy wakin inputkunaqa pasanku.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Kay redqa mana chiqan tinkiykunata ruwayta atinchu (celularpa hotspotnin utaq operadorpa NAT nisqan hina rikch'akun). Chayrayku tinkiyqa chawpi servidorninta purin, chaytaq suyayta yapan. ZeroTier hina VPN, utaq wasipi banda ancha internet, chayta hark'ayta atin.</value></data>
 </root>

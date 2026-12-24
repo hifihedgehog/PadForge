@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Ekraanil</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Koos teiste programmidega</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Kasutage telefoni või tahvelarvutit kontrollerina.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Mängige selle arvuti mänge telefonis, tahvelarvutis või teises arvutis.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Vaadake ringi peajälgija või VR-peakomplektiga.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Vastendage sõidumängude kiirus, pedaalid ja käigud.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Laske vaatajatel vestluses tippides nuppe vajutada.</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Laske käivitajatel, skriptidel ja assistentidel töötada koos programmiga PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Lisage seadmeid, mida programmid pakuvad.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Port, tavaline HTTP, pääsukood</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Virtuaalne kontroller, heli, port</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Automaatne taasühendus, port, sidumisidentiteet, ühendamine aadressi järgi</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Port, DSX.exe asendaja</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Pordid, Täiskiirus, Kohandatud vormingud</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Seadmetüübid</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Kestus ja väljund</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Kestus</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Kui kaua profiili, kontrollerite ja seadmete ülekatted püsivad. Ühenduse katkemise ülekate püsib kaks korda kauem ning Shift-kihi hüpikpaan püsib nii kaua, kui selle kiht määrab.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Kui kaua profiili, kontrollerite ja seadmete ülekatted püsivad. Ühenduse katkemise ülekate ja teade, et mõni seade vaatab seda arvutit, püsivad kaks korda kauem. Shift-kihi hüpikpaan püsib nii kaua, kui selle kiht määrab.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Väljund</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge'i aken</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Telefonid</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Telefone pole ühendatud.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Ühendunud telefon ilmub siia ja lehele Seadmed, kus saate selle kontrollerile määrata.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Kaugmäng</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Vaadake ja kuulake seda arvutit teises seadmes ning mängige sealt. Sellesse pole midagi installida vaja.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Luba kaugmäng</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Väljas. Ükski seade ei saa seda arvutit vaadata.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Mootor on peatatud. Seadmed saavad vaadata, kui mootor käivitub.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Käivitamine…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Pausil kuni {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Praegu vaatavad: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Valmis. Keegi ei vaata.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Teine programm või Windows hoiab porti {0} kinni, seega ei saa ükski seade lehte avada. Valige jaotises Rohkem teine port.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Teine programm või Windows hoiab UDP-porti {0} kinni, seega ei saa pilti saata. Valige jaotises Rohkem teine port.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Paus</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 tund</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 tundi</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 päev</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Jätka</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Peata kõik</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Peata ja blokeeri</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Praegu vaatavad</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Ühendage telefon, tahvelarvuti või arvuti</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Sama võrk</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Pange seade samasse võrku, kus on see arvuti.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Liitke seade sama ZeroTier võrguga, milles on see arvuti.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Skannige kood seadme kaameraga või avage aadress selle brauseris.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Brauser hoiatab, et ei tunne PadForge'i sertifikaati. Avage hoiatuse üksikasjad ja liikuge edasi lehele.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Kui see arvuti küsib, vajutage selles nuppu Luba.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS-i ei õnnestunud seadistada, seega ei tunne PadForge seadet ära ja küsib selle kohta iga kord.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Seadmed</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Kas lubada seadmel „{0}“ seda arvutit vaadata?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Brauserist aadressil {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Seotud arvutist {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Seade näeb selle arvuti ekraani, kuuleb selle heli ja mängib oma kontrolleriga.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Luba seadmel ka seda arvutit juhtida</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Puute, hiire ja klaviatuuriga saab seade teha kõike, mida teie saate siin teha.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Jäta selle seadme jaoks meelde</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Asukoht {0}, alates {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Asukoht {0}, alates {1}. Ühendus katkes. Seadmel on tagasitulekuks kaks minutit.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Seade saab seda arvutit juhtida.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Vaatab praegu.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Viimati vaatas {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Pole veel vaadanud.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>Seotud arvuti.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Selle arvuti juhtimine</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Vaatamisluba</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Luba alati</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Küsi iga kord</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Ära luba kunagi</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Kaugmäng kasutab veebikontrolleri porti: TCP lehe jaoks, UDP pildi jaoks.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Automaatne virtuaalne kontroller</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Kui vaatav seade mängib ekraanil oleva puldiga või kontrolleriga, lisab PadForge sellele Xbox 360 kontrolleri, välja arvatud juhul, kui mõni teie virtuaalne kontroller seda seadet juba kasutab.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Vaigista see arvuti voogesituse ajal</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Sel ajal, kui seade vaatab, on selle arvuti vaikeväljund vaikne, kuid seade kuuleb endiselt kõike. Kui keegi enam ei vaata, on heli jälle nagu enne. Windows 10 versioonides enne 2004 mängivad HDMI ja paljud USB-väljundid edasi.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Teie kanal</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Sõnad, mida vaatajad võivad tippida</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Vaataja tipib sõna, näiteks !a, ja PadForge vajutab seda, millele !a on lehe Seadmed reale Twitch'i vestlus vastendatud. Määrake see rida kontrollerile nagu iga seade.</value></data>
@@ -1318,6 +1373,7 @@ Eelmise versiooni koopia on selles kaustas: {1}</value></data>
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>Probleemisalvestis ajast {0} ootab, et selle läbi loeksite.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Vaata läbi</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Märgi salvestis</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Peata kaugmäng</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Rakenduse versioon</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>.NET-i käituskeskkond</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>SDL-i versioon</value></data>
@@ -1724,7 +1780,7 @@ Eelmise versiooni koopia on selles kaustas: {1}</value></data>
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Peidab selle seadme draiveri HidHide abil täielikult teiste rakenduste eest. Kui PadForge peidab juba ühendatud USB-kontrolleri, ühendab ta selle Windowsis uuesti, nii et kõik, mis selle avatuna hoidsid, kaotavad selle. Bluetooth-kontroller või kontroller, mis jagab vastuvõtjat teise kontrolleriga, jääb nendele, kes selle enne peitmist avasid, kuni selle järgmise ühendamiseni.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Selle valiku lubamiseks installige draiver HidHide</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Neela vastendatud sisendid (konksud)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Summutab ainult need klahvid/nupud, mis on vastendatud, ja laseb vastendamata sisendid läbi</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Hoiab teistest programmidest eemal ainult teie vastendatud sisendid. Kõik muu jõuab nendeni.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Testi sisendeid</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Valige seade, et näha selle sätteid ja testida sisendeid.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Teljed</value></data>
@@ -1753,7 +1809,7 @@ Eelmise versiooni koopia on selles kaustas: {1}</value></data>
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>blokeerib selle seadme vastendatud sisendid</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (kehtib kõigi ühendatud seadmete kohta, mille tüüp on {0})</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Kui see on teie ainus {0}, kaotate võimaluse süsteemiga suhelda. Jätkake ainult siis, kui teil on saadaval mõni muu sisendseade.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Kui vastendate sisendeid, mis on süsteemi kasutamiseks hädavajalikud (näiteks vasak-/paremklõps, X/Y liikumine), võite kaotada võimaluse süsteemi juhtida. Jätkake ainult siis, kui teil on saadaval mõni muu sisendseade.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Kui vastendate sisendeid, mis on süsteemi kasutamiseks hädavajalikud (näiteks vasak-/paremklõps, X/Y liikumine), võite kaotada võimaluse süsteemi juhtida. Jätkake ainult siis, kui teil on saadaval mõni muu sisendseade. Mäng, mis loeb hiirt otse, saab selle sisendi endiselt kätte. USB-hiire saab Windowsilt ära võtta valikuga „{0}“.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Kui vastendate sisendeid, mis on süsteemi kasutamiseks hädavajalikud (näiteks tavalised klahvid), võite kaotada võimaluse süsteemi juhtida. Jätkake ainult siis, kui teil on saadaval mõni muu sisendseade.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>See {0}{1}.
 
@@ -5375,7 +5431,7 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Partneriga ei õnnestunud otse ühendust saada. Proovige VPN-i kaudu ühendamist aadressi järgi.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Selle arvuti kood</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Vahetage teise inimesega koode: kleepige tema kood jaotises Rohkem olevasse kasti Ühenda aadressi järgi, samal ajal kui tema kleebib teie oma, seejärel klõpsake mõlemad Seo / Ühenda. See avab otsetee üle interneti, VPN-i pole vaja. Kood uueneb, kuni kaugühendus töötab.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>See võrk ei saa otseühendusi luua (see näib olevat mobiilne kuumkoht või operaatoritaseme NAT). Kasutage VPN-i, näiteks Tailscale'i, või looge ühendus kodusest lairibavõrgust.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>See võrk ei saa otseühendusi luua (see näib olevat mobiilne kuumkoht või operaatoritaseme NAT). Ühendus käib siis läbi vahendusserveri, mis lisab viivitust. VPN, näiteks ZeroTier, või kodune lairibavõrk aitab seda vältida.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Selle arvuti avalikku aadressi ei leitud (võrk võib vajaliku liikluse blokeerida). Otseühendused siin ei tööta. Kasutage VPN-i või ühendage samas võrgus aadressi järgi.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Kontrolleri aku on tühjenemas</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Kontroller</value></data>
@@ -6719,6 +6775,8 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Ühendatud: {0}. Klõpsake, et avada Automatiseerimine.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Sellel arvutil: {0}. Veebist: {1}. Klõpsake, et avada Automatiseerimine.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Ühendatud veebist: {0}. Klõpsake, et avada Automatiseerimine.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Seda arvutit vaatavad: {0}. Kaugmängu avamiseks klõpsake.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Seda arvutit vaatavad: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL vastendus</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Loetakse kui</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Allikas</value></data>
@@ -7086,6 +7144,82 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Peidetud</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Eemalda seadmed</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} seadet eemaldatakse seadmeloendist ja nende salvestatud sätted unustatakse.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Küsi uuesti</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Proovi uuesti</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Vaata uuesti</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} {1} pärast</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Ühendamine</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Vastust veel pole</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>Arvuti {0} ei vasta. PadForge proovib edasi.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Otsitakse arvutit {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Sellel arvutil pole praegu ühendust arvutiga {0}. PadForge otsib edasi.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>Arvuti {0} vajab uuemat PadForge'i</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Sealsel versioonil pole veel kaugmängu.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Otsitakse otseühendust arvutiga {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Otseühendus puudub</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Pilt vajab otseühendust arvutiga {0}, aga seda veel pole. PadForge otsib edasi. VPN, kuhu kuuluvad mõlemad arvutid, näiteks ZeroTier, loob neile otseühenduse.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Lubage see arvutis {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Arvutis {0} küsitakse, kas näidata selle ekraani siin. Vajutage seal nuppu Luba.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Vastust oodatakse veel {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Pildi käivitamine</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Oodatakse Windowsi</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>Arvuti {0} kuvab turbeviipa või lukustuskuva ja Windows hoiab need privaatsena. Pilt tuleb pärast tagasi.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Taasühendamine</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Ühendus arvutiga {0} katkes.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge proovib veel {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Pole lubatud</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Arvutis {0} vastati „Ära luba“.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>Arvuti {0} ei näita sellele arvutile oma ekraani. Seda saab muuta tolle arvuti lehel Kaugmäng.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Vastust ei tulnud</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Arvutis {0} ei vastanud keegi küsimusele.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Veel mitte</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Arvuti {0} ei andnud sellele arvutile hetk tagasi luba.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Kaugmäng on pausil</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>See on tagasi {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Neli seadet vaatab</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>Arvuti {0} näitab oma ekraani kuni neljale seadmele.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Teised seadmed küsivad luba</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Vastake kõigepealt küsimustele arvutis {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Peatatud arvutis {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge arvutis {0} lõpetas siin pildi näitamise.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Ühendus kadus</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>Arvuti {0} ei tulnud tagasi.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Kaugmäng on välja lülitatud</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Lülitage see sisse PadForge'is arvutis {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Ekraan puudub</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Arvutiga {0} pole ühtegi ekraani ühendatud.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Pilt puudub</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Arvuti {0} ei suutnud pilti luua. Kui selles on Windowsi N-väljaanne, installige sinna Media Feature Pack.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Pilt on lõppenud</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>See arvuti ei saa seda näidata</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windowsi enda H.264-video dekooder siin ei tööta. Windowsi N-väljaande korral installige Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>See arvuti ei saa seda näidata</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Siinne graafikakaart tõrkus korduvalt. Abi võib olla selle draiveri värskendamisest.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Klõpsake pilti, et kasutada oma klaviatuuri ja hiirt arvutis {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows jättis teie klaviatuuri ja hiire sellesse arvutisse. Klõpsake uuesti pilti.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Klaviatuuri ja hiire tagasisaamiseks arvutist {0} vajutage Ctrl+Alt+Shift+Z.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Oma klaviatuuri ja hiire siin kasutamiseks lülitage arvutis {0} PadForge'i lehel Kaugmäng sisse „Selle arvuti juhtimine“.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Põhiekraan</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Ekraan {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Heli</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Helitugevus</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Pildi seaded</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Välju täisekraanilt</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Kvaliteet</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Väikseim viivitus</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Tasakaalustatud</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Parim pilt</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>See arvuti ei jõudnud järele, seega saadab arvuti {0} sellele vähem. Täispildi uuesti proovimiseks valige kvaliteet.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Ekraan</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Pilt</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Tervik</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Täida aken</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Kursori suurus</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Vaata</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Näitab siin aknas tolle arvuti ekraani koos heliga.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Vaata teist arvutit</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Vaadake ja kuulake siin seotud arvutit ning mängige seal oma kontrolleritega.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Siin loetletakse seotud arvutid, milles on PadForge 7 või uuem, sel ajal kui need on ühendatud. Siduge arvuti lehel [Kaugühendus].</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Ainult täisekraanil töötav mäng peidab puldi „{0}” kuval {1}. Käivitage mäng aknas või ääristeta režiimis.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Pulti pole valitud. Valige üks jaotises Pads või looge pult nupuga Uus pult.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Valitud pulti enam pole. Valige jaotises Pultid mõni teine.</value></data>

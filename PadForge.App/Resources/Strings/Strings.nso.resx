@@ -520,7 +520,7 @@ Khophi ya phetolelo ya pele e ka foldareng ye: {1}</value></data>
   <data name="Devices_Nfc" xml:space="preserve"><value>NFC</value></data>
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>thibela ditsenyo tše di mapilwego go tšwa go sedirišwa se</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Ge e le gore ye ke {0} ya gago e nnoši, o tla lahlegelwa ke bokgoni bja go šomiša sistemo ya gago. Tšwela pele fela ge o na le sedirišwa se sengwe sa tsenyo.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Ge o mapa ditsenyo tše bohlokwa go šomiša sistemo (go swana le go klika ka lanngele/lagoja, motšhikinyego wa X/Y), o ka lahlegelwa ke bokgoni bja go laola sistemo ya gago. Tšwela pele fela ge o na le sedirišwa se sengwe sa tsenyo.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Ge o mapa ditsenyo tše bohlokwa go šomiša sistemo (go swana le go klika ka lanngele/lagoja, motšhikinyego wa X/Y), o ka lahlegelwa ke bokgoni bja go laola sistemo ya gago. Tšwela pele fela ge o na le sedirišwa se sengwe sa tsenyo. Papadi yeo e balago mouse thwii e sa e hwetša. Mouse ya USB e ka tlošwa go Windows ka {0}.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Ge o mapa ditsenyo tše bohlokwa go šomiša sistemo (go swana le dikhii tše di tlwaelegilego), o ka lahlegelwa ke bokgoni bja go laola sistemo ya gago. Tšwela pele fela ge o na le sedirišwa se sengwe sa tsenyo.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Se se tla {0}{1}.
 
@@ -2724,7 +2724,7 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Mehuta ya didirišwa</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Nako le tšweletšo</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Nako</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Nako yeo di-overlay tša profaele, tša khontroulara le tša sedirišwa di dulago. Overlay ya go kgaogana e dula nako ye telele gabedi, gomme Shift Layer Flyout e dula nako yeo layer ya yona e e beakanyago.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Nako yeo di-overlay tša profaele, tša khontroulara le tša sedirišwa di dulago. Overlay ya go kgaogana, le molaetša wa gore sedirišwa se bogela PC ye, di dula nako ye telele gabedi. Shift Layer Flyout e dula nako yeo layer ya yona e e beakanyago.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Tšweletšo</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Lefasetere la PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -2741,6 +2741,59 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Megala</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Ga go difounu tšeo di kgokagantšwego.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Mogala wo o kgokaganago o bonagala mo le letlakaleng la Didirišwa, moo o o abelago khontroulara.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Remote Play</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Bona o be o kwe PC ye go sedirišwa se sengwe gomme o bapale o le moo. Ga go selo sa go tsenywa go sona.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Bula Remote Play</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>E timilwe. Ga go sedirišwa seo se ka bogelago PC ye.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Enjene e emišitšwe. Didirišwa di ka bogela ge e thoma.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>E a thoma…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>E emišitšwe nakwana go fihla {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Tše di bogelago bjale: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>E lokile. Ga go yo a bogelago.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Lenaneo le lengwe goba Windows e swere port {0}, ka gona ga go sedirišwa seo se ka bulago letlakala. Kgetha port ye nngwe ka fase ga Tše dingwe.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Lenaneo le lengwe goba Windows e swere port ya UDP {0}, ka gona ga go seswantšho seo se ka romelwago. Kgetha port ye nngwe ka fase ga Tše dingwe.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Emiša nakwana</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>Iri ye 1</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>Diiri tše 4</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>Letšatši le 1</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Tšwela pele</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Emiša ka moka</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Emiša o be o thibele</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Tše di bogelago bjale</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Kgokaganya founu, thebolete goba PC</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Neteweke ye tee</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Bea sedirišwa go neteweke ye tee le PC ye.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Tsenya sedirišwa go neteweke ye tee ya ZeroTier le PC ye.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Skena khoutu ka khamera ya sona, goba o bule aterese ka browser ya sona.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Browser e lemoša gore ga e tsebe setifikeiti sa PadForge. Bula dintlha tša temošo gomme o tšwele pele go ya letlakaleng.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Tobetša Dumelela go PC ye ge e botšiša.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS ga se ya kgona go beakanywa, ka gona PadForge ga e kgone go lemoga sedirišwa gomme e botšiša ka sona nako le nako.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Didirišwa</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Na o dumelela “{0}” go bogela PC ye?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Go tšwa go browser ya {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Go tšwa go {0}, PC ye e kopantšwego</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Se bona sekirini sa PC ye, se kwa modumo wa yona gomme se bapala ka khontroulara ya sona.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Se dumelele go laola PC ye le gona</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Ka go kgoma, mouse le khiboto se ka dira se sengwe le se sengwe seo o ka se dirago mo.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Gopola bakeng sa sedirišwa se</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Go tšwa go {0} go tloga ka {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Go tšwa go {0} go tloga ka {1}. Kgokagano e kgaogile. Se na le metsotso ye mebedi ya go boa.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Se ka laola PC ye.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Se bogela bjale.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Go bogela ga mafelelo: {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Ga se se eso bogele.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>PC ye e kopantšwego.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Laola PC ye</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Tumelelo ya go bogela</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Dumelela ka mehla</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Botšiša nako le nako</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>O se dumelele le gatee</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play e šomiša port ya khontroulara ya wepe: TCP bakeng sa letlakala, UDP bakeng sa seswantšho.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Khontroulara ya virtual ya go itiragalela</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Ge sedirišwa seo se bogelago se bapala ka phedi ya sona ya sekirining goba ka khontroulara, PadForge e se okeletša khontroulara ya Xbox 360, ntle le ge ye nngwe ya dikhontroulara tša gago tša virtual e šetše e se šomiša.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Homotša PC ye ge e romela seswantšho le modumo</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Tšweletšo ya tlwaelo ya modumo ya PC ye e homotše ge sedirišwa se bogela, gomme sedirišwa se sa kwa tšohle. Ge go se sa na yo a bogelago, modumo o boela ka mo o bego o le ka gona. Go Windows 10 ya pele ga phetolelo ya 2004, HDMI le ditšweletšo tše ntši tša USB di tšwela pele go lla.</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Mantšu ao babogedi ba ka a ngwalago</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Mmogedi o ngwala lentšu bjalo ka !a, gomme PadForge e tobetša seo !a se mapilwego go sona mothalading wa Chat ya Twitch letlakaleng la Didirišwa. Abela mothaladi woo go khontroulara bjalo ka sedirišwa sefe goba sefe.</value></data>
   <data name="Extras_RemoteLink_NoPaired" xml:space="preserve"><value>Ga go di-PC tše di kopantšwego.</value></data>
@@ -3175,6 +3228,7 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="Main_DevicesDisconnectedNamed_Format" xml:space="preserve"><value>Didirišwa di kgaogantšwe ({0}): {1}</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Le mananeo a mangwe</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Šomiša founu goba thebolete bjalo ka khontroulara.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Bapala dipapadi tša PC ye go founu, thebolete goba PC ye nngwe.</value></data>
   <data name="Extras_Automation_Card_Assistants" xml:space="preserve"><value>Bathuši</value></data>
   <data name="Extras_Automation_AssistantsHint" xml:space="preserve"><value>Oketša e tsenya PadForge, le bokgoni bja yona, go mothuši yoo. Ke moka o šoma ka legato le le lego ka godimo, gomme mantšu a gagwe a bontšhwa kgauswi le seo a se šupago, ka fase ga leina la gagwe.</value></data>
   <data name="Extras_Automation_Card_Scripts" xml:space="preserve"><value>Disekripte</value></data>
@@ -3492,6 +3546,7 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="Plugins_TC_ByHand" xml:space="preserve"><value>Ka seatla</value></data>
   <data name="Plugins_More_Hint" xml:space="preserve"><value>Sephuthelwana sa diplagini, le logo ya plagini yeo o e kgethago</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Swaya rekhoto</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Emiša Remote Play</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Phetolelo ya tirišo</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>Phetolelo ya SDL</value></data>
   <data name="Mapping_MouseTravelSteer_HeldStay" xml:space="preserve"><value>Ge o swere, e dula moo</value></data>
@@ -3626,6 +3681,8 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>E kgokagantšwe: {0}. Kgotla go bula Automation.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Go PC ye: {0}. Go tšwa wepeng: {1}. Kgotla go bula Automation.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>E kgokagantšwe go tšwa wepeng: {0}. Kgotla go bula Automation.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Tše di bogelago PC ye: {0}. Klika go bula Remote Play.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Tše di bogelago PC ye: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Mmapo wa SDL</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Bala bjalo ka</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Go tšwa go</value></data>
@@ -3969,6 +4026,82 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Di utilwe</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Tloša didirišwa</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Didirišwa tše {0} di tla tlošwa lenaneong la didirišwa gomme dipeakanyo tša tšona tše di bolokilwego di lebalwe.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Kgopela gape</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Leka gape</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Bogela gape</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} ka morago ga {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>E a kgokagana</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Ga go karabo ga bjale</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} ga e arabe. PadForge e tšwela pele go leka.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>E nyaka {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>PC ye ga e na kgokagano le {0} ga bjale. PadForge e tšwela pele go nyaka.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} e hloka PadForge ye mpsha</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Phetolelo ya moo ga e eso be le Remote Play.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>E nyaka kgokagano ya thwii le {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Ga go kgokagano ya thwii</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Seswantšho se hloka kgokagano ya thwii le {0}, gomme ga e eso be gona. PadForge e tšwela pele go nyaka. VPN yeo di-PC ka bobedi di lego go yona, bjalo ka ZeroTier, e di fa yona.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>E dumelele go {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Potšišo go {0} e botšiša ge eba e ka bontšha sekirini sa yona mo. Tobetša Dumelela moo.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Nako ye e šetšego ya go araba: {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Seswantšho se a thoma</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>E letetše Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} e bontšha potšišo ya tšhireletšo goba sekirini sa yona sa go notlela, gomme Windows e boloka tšeo e le sephiri. Seswantšho se boa ka morago.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>E kgokagana gape</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Kgokagano le {0} e kgaogile.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge e tšwela pele go leka. Nako ye e šetšego: {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Ga se ya dumelelwa</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Karabo go {0} e bile O se dumelele.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} ga e bontšhe PC ye sekirini sa yona. Letlakala la yona la Remote Play le ka fetoša seo.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Ga go karabo</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Ga go yo a arabilego potšišo go {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>E sego ga bjale</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ga se ya dumelela PC ye nakwana ye e fetilego.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play e emišitšwe nakwana</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>E tla boa {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Didirišwa tše nne di a bogela</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} e bontšha sekirini sa yona go didirišwa tše nne fela.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Didirišwa tše dingwe di a kgopela</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Araba dipotšišo go {0} pele.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Go emišitšwe go {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge go {0} e fedišitše seswantšho mo.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Kgokagano e lahlegile</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} ga se ya boa.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Remote Play e timilwe</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>E bule ka go PadForge go {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Ga go sekrini</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ga e na sekrini se se kgokagantšwego.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Ga go seswantšho</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ga se ya kgona go dira seswantšho. Ge e na le kgatišo ya N ya Windows, tsenya Media Feature Pack moo.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Seswantšho se fedile</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC ye ga e kgone go se bontšha</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Decoder ya Windows ka boyona ya bidio ya H.264 ga e šome mo. Go kgatišo ya N ya Windows, tsenya Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>PC ye ga e kgone go se bontšha</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Karata ya dikerafiki mo e paletšwe leboelela. Go mpshafatša draebara ya yona go ka thuša.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Klika seswantšho gore o šomiše khiboto le mouse ya gago go {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows e bolokile khiboto le mouse ya gago go PC ye. Klika seswantšho gape.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Tobetša Ctrl+Alt+Shift+Z go bušetša khiboto le mouse ya gago go tšwa go {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Gore o šomiše khiboto le mouse ya gago mo, bula Laola PC ye letlakaleng la Remote Play la PadForge go {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Sekrini se segolo</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Sekrini {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Modumo</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Bogolo bja modumo</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Dipeakanyo tša seswantšho</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Tšwa go Sekirini ka moka</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Boleng</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Tiego ye nnyane</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Go lekalekana</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Seswantšho se sekaone</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>PC ye ga se ya kgona go sepela ka lebelo leo, ka gona {0} e e romela tše nnyane. Kgetha boleng go leka seswantšho ka botlalo gape.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Sekrini</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Seswantšho</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Ka moka</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Tlatša lefasetere</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Bogolo bja pointer</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Bogela</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>E bontšha sekirini sa PC yeo ka lefasetereng mo, le modumo wa yona.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Bogela PC ye nngwe</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Bona o be o kwe PC ye e kopantšwego mo, gomme o bapale go yona ka dikhontroulara tša gago.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Di-PC tše di kopantšwego tša go ba le PadForge 7 goba ya ka morago di bontšhwa mo ge di kgokagantšwe. Kopanya e tee letlakaleng la [Remote Link].</value></data>
   <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haptics ya klika</value></data>
   <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Klika ge pad e theoga le ge e rotoga</value></data>
   <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>E bapala klika go haptics ya controller ge touchpad ye e tobetšwa le gape ge e tlogelwa, go swana le konope. Di-pad tša Steam Deck le tša Steam Controller 2026 ga di bapale klika ya tšona ge PadForge e di bala, ka gona se se bušetša kwagalo ya go tobetša.</value></data>
@@ -3997,4 +4130,7 @@ Na o nyaka gore PadForge e di tloše bjale? Se se hloka ditokelo tša molaodi go
   <data name="About_CPythonDesc" xml:space="preserve"><value>Ka fao plugin goba script ya Python e thongwago ka gona ge faele ya yona e sa bolele lenaneo, ka py launcher. E badilwe bjalo ka ditokumente fela, ga go khoutu yeo e romelwago.</value></data>
   <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Ditšhupetšo tša Flydigi Vader</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Bula bakeng sa mabokose a mongwalo</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Khontroulara ya virtual, modumo, port</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>E thibela fela ditsenyo tšeo o di mapilego gore di se fihle go mananeo a mangwe. Tše dingwe ka moka di a feta.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Neteweke ye ga e kgone go dira dikgokagano tša thwii (e bonala e le hotspot ya mogala goba NAT ya moabi wa neteweke). Ka gona kgokagano e feta ka seabara sa magareng, seo se okeletšago tiego. VPN ya go swana le ZeroTier, goba inthanete ya ka gae, e ka efoga seo.</value></data>
 </root>

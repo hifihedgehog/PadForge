@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>På skærmen</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Med andre programmer</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Brug en telefon eller tablet som controller.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Spil denne pc's spil på en telefon, tablet eller en anden pc.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Se dig omkring med en hovedsporer eller et VR-headset.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Tildel hastighed, pedaler og gear fra kørespil.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Lad seere trykke på knapper ved at skrive i chatten.</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Lad launchere, scripts og assistenter arbejde sammen med PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Tilføj enheder, som programmer leverer.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Port, almindelig HTTP, adgangskode</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Virtuel controller, lyd, port</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Automatisk genforbindelse, port, parringsidentitet, forbindelse via adresse</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Port, DSX.exe-stedfortræder</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Porte, Fuld hastighed, Brugerdefinerede formater</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Enhedstyper</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Varighed og output</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Varighed</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Hvor længe overlays for profil, controllere og enheder vises. En frakobling vises dobbelt så længe, og Pop op-panel for skiftelag vises, så længe laget angiver.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Hvor længe overlays for profil, controllere og enheder vises. En frakobling og beskeden om, at en enhed ser med på denne pc, vises dobbelt så længe. Pop op-panel for skiftelag vises, så længe laget angiver.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Output</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge-vinduet</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Telefoner</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Ingen telefoner tilsluttet.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>En telefon, der tilsluttes, vises her og på siden Enheder, hvor du tildeler den til en controller.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Remote Play</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Se og hør denne pc på en anden enhed, og spil derfra. Der skal ikke installeres noget på den.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Aktiver Remote Play</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Fra. Ingen enhed kan se med på denne pc.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Motoren er stoppet. Enheder kan se med, når den starter.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Starter…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>På pause indtil {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Ser med nu: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Klar. Ingen ser med.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Et andet program eller Windows optager port {0}, så ingen enhed kan åbne siden. Vælg en anden port under Mere.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Et andet program eller Windows optager UDP-port {0}, så der ikke kan sendes noget billede. Vælg en anden port under Mere.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Pause</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 time</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 timer</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 dag</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Fortsæt</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Stop alle</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Stop og bloker</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Ser med nu</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Tilslut en telefon, tablet eller pc</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Samme netværk</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Sæt enheden på samme netværk som denne pc.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Tilslut enheden til det samme ZeroTier-netværk som denne pc.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Scan koden med dens kamera, eller åbn adressen i dens browser.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Browseren advarer om, at den ikke kender certifikatet fra PadForge. Åbn detaljerne i advarslen, og fortsæt til siden.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Tryk på Tillad på denne pc, når den spørger.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS kunne ikke sættes op, så PadForge kan ikke genkende en enhed og spørger om den hver gang.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Enheder</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Lad ”{0}” se med på denne pc?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Fra en browser på {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Fra {0}, en parret pc</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Den ser skærmen på denne pc, hører dens lyd og spiller med sin egen controller.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Lad den også styre denne pc</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Med berøring, mus og tastatur kan den gøre alt, hvad du kan gøre her.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Husk for denne enhed</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Fra {0} siden kl. {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Fra {0} siden kl. {1}. Forbindelsen blev afbrudt. Den har to minutter til at komme tilbage.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Den kan styre denne pc.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Ser med nu.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Så sidst med {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Har ikke set med endnu.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>Parret pc.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Styr denne pc</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Tilladelse til at se med</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Tillad altid</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Spørg hver gang</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Tillad aldrig</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play bruger webcontrollerens port: TCP til siden, UDP til billedet.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Automatisk virtuel controller</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Når en enhed, der ser med, spiller med sin skærmpad eller en controller, tilføjer PadForge en Xbox 360-controller til den, medmindre en af dine virtuelle controllere allerede bruger den.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Slå lyden fra på denne pc under streaming</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Standardoutputtet på denne pc er tavst, mens en enhed ser med, og enheden hører stadig det hele. Når ingen længere ser med, er lyden tilbage, som den var. På Windows 10 før version 2004 bliver HDMI og mange USB-output ved med at spille.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Din kanal</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Ord seere kan skrive</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>En seer skriver et ord som !a, og PadForge trykker på det, !a er tildelt på rækken Twitch-chat på siden Enheder. Tildel den række til en controller som en hvilken som helst enhed.</value></data>
@@ -1419,6 +1474,7 @@ Der ligger en kopi af den tidligere version i denne mappe: {1}</value></data>
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>En problemoptagelse fra {0} venter på, at du læser den.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Gennemgå</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Markér optagelsen</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Stop Remote Play</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Programversion</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>.NET-kørselsmiljø</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>SDL-version</value></data>
@@ -1858,7 +1914,7 @@ Der ligger en kopi af den tidligere version i denne mappe: {1}</value></data>
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Skjuler denne enhed fuldstændigt for andre programmer via HidHide-driveren. Når PadForge skjuler en USB-controller, der allerede var tilsluttet, genforbinder programmet den i Windows, så alt, der havde den åben, mister den. En Bluetooth-controller, eller en, der deler modtager med en anden controller, forbliver hos alt, der åbnede den, før den blev skjult, indtil den forbinder næste gang.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Installer HidHide-driveren for at aktivere denne indstilling</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Bloker tildelte input (hooks)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Undertrykker kun de bestemte taster/knapper, der er tildelt, og lader input uden tildeling passere</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Holder kun de input, du har tildelt, væk fra andre programmer. Alt andet slipper igennem.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Test input</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Vælg en enhed for at se dens indstillinger og teste dens input.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Akser</value></data>
@@ -1887,7 +1943,7 @@ Der ligger en kopi af den tidligere version i denne mappe: {1}</value></data>
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>blokere tildelte input fra denne enhed</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (gælder for alle tilsluttede enheder af typen {0})</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Hvis du ikke har nogen anden enhed af typen {0}, mister du muligheden for at betjene dit system. Fortsæt kun, hvis du har en anden inputenhed til rådighed.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Hvis du tildeler input, der er afgørende for at betjene systemet (for eksempel venstre-/højreklik eller X/Y-bevægelse), kan du miste muligheden for at styre dit system. Fortsæt kun, hvis du har en anden inputenhed til rådighed.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Hvis du tildeler input, der er afgørende for at betjene systemet (for eksempel venstre-/højreklik eller X/Y-bevægelse), kan du miste muligheden for at styre dit system. Fortsæt kun, hvis du har en anden inputenhed til rådighed. Et spil, der læser musen direkte, får den stadig. En USB-mus kan tages fra Windows med {0}.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Hvis du tildeler input, der er afgørende for at betjene systemet (for eksempel almindelige taster), kan du miste muligheden for at styre dit system. Fortsæt kun, hvis du har en anden inputenhed til rådighed.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Dette vil {0}{1}.
 
@@ -5495,7 +5551,7 @@ Vil du have, at PadForge afinstallerer dem nu? Det kræver administratorrettighe
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Kunne ikke nå modparten direkte. Prøv at oprette forbindelse via adresse over et VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Denne pc's kode</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Udveksl koder med den anden person: indsæt deres i Opret forbindelse via adresse under Mere, mens de indsætter din, og klik derefter begge på Par / Forbind. Det åbner en direkte vej over internettet uden behov for VPN. Koden fornyes, mens Fjernlink kører.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Dette netværk kan ikke oprette direkte forbindelser (det ligner et mobilt hotspot eller carrier-grade NAT). Brug et VPN som Tailscale, eller opret forbindelse fra bredbånd derhjemme.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Dette netværk kan ikke oprette direkte forbindelser (det ligner et mobilt hotspot eller carrier-grade NAT). Forbindelsen går så gennem et relæ, hvilket giver forsinkelse. Et VPN som ZeroTier eller bredbånd derhjemme kan undgå det.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Kunne ikke finde denne pc's offentlige adresse (netværket blokerer måske den nødvendige trafik). Direkte forbindelser virker ikke her. Brug et VPN, eller opret forbindelse via adresse på samme netværk.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Lavt batteri i controller</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Controller</value></data>
@@ -6837,6 +6893,8 @@ Vil du have, at PadForge afinstallerer dem nu? Det kræver administratorrettighe
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Tilsluttet: {0}. Klik for at åbne Automatisering.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>På denne pc: {0}. Fra nettet: {1}. Klik for at åbne Automatisering.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Tilsluttet fra nettet: {0}. Klik for at åbne Automatisering.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Ser med på denne pc: {0}. Klik for at åbne Remote Play.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Ser med på denne pc: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL-mapping</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Læses som</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Fra</value></data>
@@ -7198,6 +7256,82 @@ Vil du have, at PadForge afinstallerer dem nu? Det kræver administratorrettighe
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Skjult</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Fjern enheder</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} enheder fjernes fra enhedslisten, og deres gemte indstillinger glemmes.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Spørg igen</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Prøv igen</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Se med igen</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} om {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Opretter forbindelse</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Intet svar endnu</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} svarer ikke. PadForge bliver ved med at prøve.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Leder efter {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Denne pc har ingen forbindelse til {0} lige nu. PadForge bliver ved med at lede.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} kræver en nyere PadForge</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Versionen dér har ikke Remote Play endnu.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Leder efter en direkte forbindelse til {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Ingen direkte forbindelse</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Billedet kræver en direkte forbindelse til {0}, og der er ingen endnu. PadForge bliver ved med at lede. Et VPN, som begge pc'er er på, f.eks. ZeroTier, giver dem en.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Tillad det på {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>En besked på {0} spørger, om skærmen må vises her. Tryk på Tillad dér.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Den venter {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Starter billedet</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Venter på Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} viser en sikkerhedsprompt eller sin låseskærm, og dem holder Windows private. Billedet kommer tilbage bagefter.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Opretter forbindelse igen</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Forbindelsen til {0} blev afbrudt.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge bliver ved med at prøve i {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Ikke tilladt</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Svaret på {0} var Tillad ikke.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} viser ikke sin skærm til denne pc. Det kan ændres på dens Remote Play-side.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Intet svar</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Ingen svarede på beskeden på {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Ikke endnu</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} afviste denne pc for et øjeblik siden.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play er sat på pause</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Den er tilbage {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Fire enheder ser med</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} viser sin skærm til højst fire enheder.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Andre enheder spørger</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Svar først på beskederne på {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Stoppet på {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge på {0} afsluttede billedet her.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Forbindelsen gik tabt</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} kom ikke tilbage.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Remote Play er slået fra</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Slå den til i PadForge på {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Ingen skærm</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} har ingen skærm tilsluttet.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Intet billede</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} kunne ikke danne billedet. Hvis den har en N-udgave af Windows, skal du installere Media Feature Pack dér.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Billedet er afsluttet</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Denne pc kan ikke vise det</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows’ egen dekoder til H.264-video virker ikke her. Installer Media Feature Pack på en N-udgave af Windows.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Denne pc kan ikke vise det</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Grafikkortet her fejlede igen og igen. Det kan hjælpe at opdatere dets driver.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Klik på billedet for at bruge dit tastatur og din mus på {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows beholdt dit tastatur og din mus på denne pc. Klik på billedet igen.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Tryk på Ctrl+Alt+Skift+Z for at få dit tastatur og din mus tilbage fra {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Hvis du vil bruge dit tastatur og din mus her, skal du slå Styr denne pc til på siden Remote Play i PadForge på {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Primær skærm</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Skærm {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Lyd</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Lydstyrke</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Billedindstillinger</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Afslut fuld skærm</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Kvalitet</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Mindst forsinkelse</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Afbalanceret</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Bedste billede</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Denne pc kunne ikke følge med, så {0} sender mindre til den. Vælg en kvalitet for at prøve det fulde billede igen.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Skærm</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Billede</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Hele</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Udfyld vinduet</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Markørstørrelse</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Se med</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Viser den pc's skærm i et vindue her, med lyd.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Se med på en anden pc</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Se og hør en parret pc her, og spil på den med dine egne controllere.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Parrede pc'er med PadForge 7 eller nyere vises her, mens de har forbindelse. Par en på siden [Fjernlink].</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Farverne sendes direkte til {0}. Skiftende farver, for eksempel et farveskift eller farver, der følger lyd, når den ikke. En farve, der forbliver den samme, gør.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Alle filer (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge-profil (*{0})|*{0}</value></data>

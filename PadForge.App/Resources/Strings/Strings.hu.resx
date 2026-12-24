@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>A képernyőn</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Más programokkal</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Telefon vagy táblagép használata kontrollerként.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Játsszon ennek a számítógépnek a játékaival telefonon, táblagépen vagy másik számítógépen.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Körbenézés fejkövetővel vagy VR-headsettel.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Sebesség, pedálok és sebességfokozatok hozzárendelése autós játékokból.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>A nézők gombokat nyomhatnak a csevegésbe írva.</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Indítóprogramok, szkriptek és asszisztensek együttműködése a PadForge-dzsal.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Programok által biztosított eszközök hozzáadása.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Port, sima HTTP, hozzáférési kód</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Virtuális kontroller, hang, port</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Auto-újracsatlakozás, port, párosítási identitás, csatlakozás cím alapján</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Port, DSX.exe helyettesítő</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Portok, Teljes sebesség, Egyéni formátumok</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Eszközfajták</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Időtartam és kimenet</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Időtartam</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Meddig maradnak látszani a profil, a kontroller és az eszköz átfedései. A lecsatlakozás kétszer ennyi ideig marad, a Váltóréteg felugró panelje pedig addig, ameddig a rétege megadja.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Meddig maradnak látszani a profil, a kontroller és az eszköz átfedései. A lecsatlakozás, valamint az a jelzés, hogy egy eszköz nézi ezt a számítógépet, kétszer ennyi ideig marad. A Váltóréteg felugró panelje addig marad, ameddig a rétege megadja.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Kimenet</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>A PadForge ablaka</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Telefonok</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Nincs csatlakoztatott telefon.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>A csatlakozó telefon itt és az Eszközök oldalon jelenik meg, ahol hozzárendelheti egy kontrollerhez.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Távoli játék</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Lássa és hallja ezt a számítógépet egy másik eszközön, és játsszon onnan. Az eszközre nem kell semmit telepíteni.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Távoli játék engedélyezése</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Kikapcsolva. Egyetlen eszköz sem nézheti ezt a számítógépet.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>A motor le van állítva. Az eszközök az indítása után nézhetik ezt a számítógépet.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Indítás…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Szüneteltetve eddig: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Most nézi: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Kész. Senki sem nézi.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Egy másik program vagy a Windows foglalja a(z) {0} portot, ezért egyetlen eszköz sem tudja megnyitni az oldalt. Válasszon másik portot a Továbbiak alatt.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Egy másik program vagy a Windows foglalja a(z) {0} UDP-portot, ezért nem küldhető kép. Válasszon másik portot a Továbbiak alatt.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Szünet</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 óra</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 óra</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 nap</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Folytatás</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Összes leállítása</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Leállítás és tiltás</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Most nézik</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Telefon, táblagép vagy PC csatlakoztatása</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Azonos hálózat</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Tegye az eszközt ugyanarra a hálózatra, mint ez a számítógép.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Léptesse be az eszközt ugyanabba a ZeroTier-hálózatba, amelyben ez a számítógép van.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Olvassa be a kódot az eszköz kamerájával, vagy nyissa meg a címet a böngészőjében.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>A böngésző arra figyelmeztet, hogy nem ismeri a PadForge tanúsítványát. Nyissa meg a figyelmeztetés részleteit, és lépjen tovább az oldalra.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Amikor ez a számítógép rákérdez, nyomja meg rajta az Engedélyezés gombot.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>A HTTPS beállítása nem sikerült, ezért a PadForge nem ismeri fel az eszközöket, és minden alkalommal rákérdez.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Eszközök</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Engedi, hogy „{0}” nézze ezt a számítógépet?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Böngészőből, innen: {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Innen: {0}, párosított számítógép</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Látja ennek a számítógépnek a képernyőjét, hallja a hangját, és a saját kontrollerével játszik.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Vezérelhesse is ezt a számítógépet</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Érintéssel, egérrel és billentyűzettel mindent megtehet, amit Ön itt megtehet.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Megjegyzés ennél az eszköznél</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Innen nézi: {0}, ekkortól: {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Innen nézi: {0}, ekkortól: {1}. A kapcsolat megszakadt. Két perce van a visszatérésre.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Vezérelheti ezt a számítógépet.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Most nézi.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Legutóbb nézte: {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Még nem nézte.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>Párosított számítógép.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Ennek a gépnek a vezérlése</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Nézési engedély</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Mindig engedélyezett</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Rákérdezés minden alkalommal</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Soha nem engedélyezett</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>A Távoli játék a webes kontroller portját használja: TCP az oldalhoz, UDP a képhez.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Automatikus virtuális kontroller</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Amikor egy néző eszköz a képernyőn lévő paddal vagy egy kontrollerrel játszik, a PadForge hozzáad neki egy Xbox 360 kontrollert, kivéve, ha valamelyik virtuális kontrollere már használja az eszközt.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Számítógép némítása közvetítés közben</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Amíg egy eszköz nézi, ennek a számítógépnek az alapértelmezett kimenete néma, az eszköz pedig továbbra is mindent hall. Amikor már senki sem nézi, a hang visszaáll az eredeti állapotába. A 2004-es verzió előtti Windows 10 rendszeren a HDMI és sok USB-kimenet tovább szól.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Az Ön csatornája</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Nézők által beírható szavak</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>A néző beír egy szót, például !a, a PadForge pedig megnyomja azt, amihez az !a hozzá van rendelve az Eszközök oldal Twitch-csevegés sorában. Ezt a sort bármely eszközhöz hasonlóan rendelje egy kontrollerhez.</value></data>
@@ -1419,6 +1474,7 @@ Az előző verzió egy példánya ebben a mappában található: {1}</value></da
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>Egy problémafelvétel ebből az időből ({0}) arra vár, hogy elolvassa.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Átnézés</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>A felvétel megjelölése</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Távoli játék leállítása</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Alkalmazásverzió</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>.NET-futtatókörnyezet</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>SDL-verzió</value></data>
@@ -1858,7 +1914,7 @@ Az előző verzió egy példánya ebben a mappában található: {1}</value></da
   <data name="Devices_HideTooltip" xml:space="preserve"><value>A HidHide illesztőprogrammal teljesen elrejti ezt az eszközt a többi alkalmazás elől. Amikor a PadForge egy már csatlakoztatott USB-kontrollert rejt el, újracsatlakoztatja azt a Windowsban, így minden program elveszíti, amely addig megnyitva tartotta. A Bluetooth-kontrollert, illetve azt, amely más kontrollerrel közös vevőegységet használ, a következő csatlakozásáig továbbra is elérik azok a programok, amelyek az elrejtés előtt megnyitották.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>A beállítás engedélyezéséhez telepítse a HidHide illesztőprogramot</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Hozzárendelt bemenetek elnyelése (hookok)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Csak a hozzárendelt billentyűket/gombokat nyeli el, a nem hozzárendelt bemeneteket átengedi</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Csak a hozzárendelt bemeneteket tartja vissza a többi programtól. Minden mást átenged.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Bemenetek tesztelése</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Válasszon ki egy eszközt a beállításai megtekintéséhez és a bemenetei teszteléséhez.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Tengelyek</value></data>
@@ -1887,7 +1943,7 @@ Az előző verzió egy példánya ebben a mappában található: {1}</value></da
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>blokkolja az erről az eszközről érkező hozzárendelt bemeneteket</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (minden csatlakoztatott {0} esetében érvényes)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Ha ez az egyetlen csatlakoztatott {0}, nem fogja tudni kezelni a rendszert. Csak akkor folytassa, ha van másik elérhető beviteli eszköze.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Ha a rendszer kezeléséhez nélkülözhetetlen bemeneteket rendel hozzá (pl. bal/jobb kattintás, X/Y mozgás), elveszítheti a rendszer irányításának lehetőségét. Csak akkor folytassa, ha van másik elérhető beviteli eszköze.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Ha a rendszer kezeléséhez nélkülözhetetlen bemeneteket rendel hozzá (pl. bal/jobb kattintás, X/Y mozgás), elveszítheti a rendszer irányításának lehetőségét. Csak akkor folytassa, ha van másik elérhető beviteli eszköze. Az egeret közvetlenül olvasó játék ezeket továbbra is megkapja. Az USB-egeret a(z) {0} kapcsolóval lehet elvenni a Windowstól.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Ha a rendszer kezeléséhez nélkülözhetetlen bemeneteket rendel hozzá (pl. gyakori billentyűk), elveszítheti a rendszer irányításának lehetőségét. Csak akkor folytassa, ha van másik elérhető beviteli eszköze.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Ez a művelet {0}{1}.
 
@@ -5495,7 +5551,7 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Nem sikerült közvetlenül elérni a partnert. Próbálja a cím alapján történő csatlakozást VPN-en keresztül.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>A számítógép kódja</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Cseréljen kódot a másik személlyel: illessze be az övét a Csatlakozás cím alapján mezőbe a Továbbiak alatt, ő pedig az Önét, majd mindketten kattintsanak a Párosítás / csatlakozás gombra. Így közvetlen útvonal nyílik az interneten keresztül, VPN nélkül. A kód frissül, amíg a Távoli kapcsolat fut.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Ez a hálózat nem tud közvetlen kapcsolatokat létrehozni (mobil hotspotnak vagy szolgáltatói szintű NAT-nak tűnik). Használjon VPN-t, például a Tailscale-t, vagy csatlakozzon otthoni szélessávú internetről.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Ez a hálózat nem tud közvetlen kapcsolatokat létrehozni (mobil hotspotnak vagy szolgáltatói szintű NAT-nak tűnik). A kapcsolat ilyenkor egy közvetítő kiszolgálón halad át, ami növeli a késleltetést. Ezt egy VPN (például ZeroTier) vagy otthoni szélessávú internet elkerülheti.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Nem található a számítógép nyilvános címe (lehet, hogy a hálózat blokkolja a szükséges forgalmat). A közvetlen kapcsolatok itt nem működnek. Használjon VPN-t, vagy csatlakozzon cím alapján ugyanazon a hálózaton.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>A kontroller akkumulátora lemerülőben</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Kontroller</value></data>
@@ -6837,6 +6893,8 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Csatlakozva: {0}. Kattintson az Automatizálás megnyitásához.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Ezen a számítógépen: {0}. A webről: {1}. Kattintson az Automatizálás megnyitásához.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Csatlakozva a webről: {0}. Kattintson az Automatizálás megnyitásához.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Ezt a számítógépet nézi: {0}. Kattintson a Távoli játék megnyitásához.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Ezt a számítógépet nézi: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL-leképezés</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Olvasva mint</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Forrás</value></data>
@@ -7198,6 +7256,82 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Rejtett</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Eszközök eltávolítása</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} eszköz törlődik az eszközlistáról, és a mentett beállításaik elvesznek.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Újrakérés</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Újrapróbálás</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Újranézés</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} {1} múlva</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Csatlakozás</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Még nincs válasz</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>A(z) {0} nem válaszol. A PadForge tovább próbálkozik.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>{0} keresése</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Ennek a számítógépnek most nincs kapcsolata ezzel: {0}. A PadForge tovább keres.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0}: újabb PadForge szükséges</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Az ottani verzióban még nincs Távoli játék.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Közvetlen kapcsolat keresése ezzel: {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Nincs közvetlen kapcsolat</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>A képhez közvetlen kapcsolat kell ezzel: {0}, és ilyen még nincs. A PadForge tovább keres. Egy olyan VPN, amelyben mindkét számítógép benne van, például a ZeroTier, közvetlen kapcsolatot ad.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Engedélyezze a(z) {0} gépen</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>A(z) {0} gépen egy kérdés jelent meg arról, hogy megjelenjen-e itt a képernyője. Nyomja meg ott az Engedélyezés gombot.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Még ennyi ideig vár: {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>A kép indítása</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Várakozás a Windowsra</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>A(z) {0} biztonsági figyelmeztetést vagy a zárolási képernyőt mutatja, és ezeket a Windows nem adja tovább. A kép utána visszatér.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Újracsatlakozás</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Megszakadt a kapcsolat ezzel: {0}.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>A PadForge még ennyi ideig próbálkozik: {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Nem engedélyezett</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>A(z) {0} gépen az Elutasítás volt a válasz.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>A(z) {0} nem mutatja meg a képernyőjét ennek a számítógépnek. Ezt az ottani Távoli játék oldalon lehet módosítani.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Nincs válasz</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>A(z) {0} gépen senki sem válaszolt a kérdésre.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Még nem</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>A(z) {0} az imént elutasította ezt a számítógépet.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>A Távoli játék szünetel</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Újra elérhető: {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Már négy eszköz nézi</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>A(z) {0} legfeljebb négy eszköznek mutatja a képernyőjét.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Más eszközök is kérik</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Először válaszoljon a kérdésekre a(z) {0} gépen.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Leállítva a(z) {0} gépen</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>A(z) {0} gépen futó PadForge befejezte az itteni képet.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>A kapcsolat elveszett</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>A(z) {0} nem tért vissza.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>A Távoli játék ki van kapcsolva</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Kapcsolja be a(z) {0} gépen futó PadForge-ban.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Nincs kijelző</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>A(z) {0} géphez nincs kijelző csatlakoztatva.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Nincs kép</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>A(z) {0} nem tudta előállítani a képet. Ha N kiadású Windows fut rajta, telepítse ott a Media Feature Pack csomagot.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>A kép véget ért</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Ez a számítógép nem tudja megjeleníteni</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>A Windows saját H.264 videodekódere itt nem működik. N kiadású Windows esetén telepítse a Media Feature Pack csomagot.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Ez a számítógép nem tudja megjeleníteni</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Az itteni videokártya többször is hibázott. Az illesztőprogramjának frissítése segíthet.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Kattintson a képre, hogy a billentyűzetét és egerét ezen a gépen használja: {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>A Windows ezen a számítógépen tartotta a billentyűzetét és egerét. Kattintson újra a képre.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Nyomja meg a Ctrl+Alt+Shift+Z billentyűket, hogy visszakapja a billentyűzetét és egerét innen: {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Ha itt szeretné használni a billentyűzetét és egerét, a(z) {0} gépen a PadForge Távoli játék oldalán kapcsolja be ezt: Ennek a gépnek a vezérlése.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Fő kijelző</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>{0}. kijelző ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Hang</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Hangerő</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Képbeállítások</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Kilépés a teljes képernyőből</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Minőség</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Legkisebb késleltetés</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Kiegyensúlyozott</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Legjobb kép</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Ez a számítógép nem bírta a tempót, ezért a(z) {0} kevesebbet küld neki. Válasszon minőséget a teljes kép újbóli kipróbálásához.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Kijelző</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Kép</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Teljes</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Ablak kitöltése</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Mutató mérete</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Nézés</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Annak a számítógépnek a képernyőjét mutatja itt egy ablakban, a hangjával együtt.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Másik számítógép nézése</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Lásson és halljon itt egy párosított számítógépet, és játsszon rajta a saját kontrollereivel.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>A PadForge 7 vagy újabb verzióját futtató párosított számítógépek itt jelennek meg, amíg csatlakoztatva vannak. A [Távoli kapcsolat] oldalon párosíthat egyet.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>A színek közvetlenül ide jutnak: {0}. A változó színek, például a színváltás vagy a hangot követő színek nem jutnak el hozzá. Az állandó szín igen.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Minden fájl (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge-profil (*{0})|*{0}</value></data>

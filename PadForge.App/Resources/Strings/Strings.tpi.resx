@@ -1046,7 +1046,7 @@ Kopi bilong olpela vesen i stap long dispela folda: {1}</value></data>
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Haitim dispela masin long ol narapela program long HidHide draiva. Taim PadForge i haitim wanpela USB kontrola i konek pinis, em i konektim gen long Windows, olsem na olgeta samting i opim em i lusim em. Wanpela Bluetooth kontrola, o wanpela i yusim wanpela risiva wantaim narapela kontrola, i stap yet wantaim samting i opim em bipo long em i hait, inap long em i konek gen.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Putim HidHide draiva bilong yusim dispela</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Pasim ol input i gat mapin (Hooks)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Pasim tasol ol ki o baten i gat mapin, na larim ol input i no gat mapin i go</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Pasim ol input yu mapim tasol, bai ol i no go long ol narapela program. Olgeta arapela input i go yet.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Traim ol input</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Makim wanpela masin bilong lukim ol seting bilong en na traim ol input bilong en.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Ol eksis</value></data>
@@ -1074,7 +1074,7 @@ Kopi bilong olpela vesen i stap long dispela folda: {1}</value></data>
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>pasim ol input i gat mapin long dispela masin</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (long olgeta {0} i konek)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Sapos dispela em i wanpela {0} tasol yu gat, bai yu no inap yusim kompiuta bilong yu. Go het tasol sapos yu gat narapela masin bilong input.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Sapos yu mapim ol input kompiuta i mas gat (olsem klik long lephan o raithan, muv X/Y), bai yu no inap kontrolim kompiuta bilong yu. Go het tasol sapos yu gat narapela masin bilong input.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Sapos yu mapim ol input kompiuta i mas gat (olsem klik long lephan o raithan, muv X/Y), bai yu no inap kontrolim kompiuta bilong yu. Go het tasol sapos yu gat narapela masin bilong input. Gem i ridim maus stret i kisim ol input bilong en yet. Yu ken rausim USB maus long Windows wantaim {0}.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Sapos yu mapim ol input kompiuta i mas gat (olsem ol ki yu save yusim), bai yu no inap kontrolim kompiuta bilong yu. Go het tasol sapos yu gat narapela masin bilong input.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Dispela bai {0}{1}.
 
@@ -3636,7 +3636,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>I no inap kisim narapela PC stret. Traim “Konek long adres” long VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Kod bilong dispela PC</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Senisim kod wantaim narapela man: putim kod bilong em long “Konek long adres”, aninit long More, na em i putim kod bilong yu, na bihain yupela tupela i klikim “Pairim / Konektim”. Dispela i opim rot stret long intanet, yu no nidim VPN. Kod i kamap nupela taim “Konek longwe” i ran.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Dispela netwok i no inap mekim konek stret (em i luk olsem mobail hotspot o NAT bilong kampani). Yusim VPN olsem Tailscale, o konek long broadband bilong haus.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Dispela netwok i no inap mekim konek stret (em i luk olsem mobail hotspot o NAT bilong kampani). Olsem na konek i go long wanpela relay seva namel, na dispela i mekim wet i longpela moa. VPN olsem ZeroTier, o broadband bilong haus, inap abrusim dispela.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>I no inap painim pablik adres bilong dispela PC (netwok i ken pasim rot). Konek stret bai i no wok hia. Yusim VPN, o “Konek long adres” long wankain netwok.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Bateri bilong kontrola i laik pinis</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Kontrola</value></data>
@@ -4376,6 +4376,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Long skrin</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Wantaim ol narapela program</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Yusim wanpela fon o tablet olsem kontrola.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Pilaim ol gem bilong dispela PC long fon, tablet o narapela PC.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Lukluk raun wantaim hed traka o VR hedset.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Mapim spit, ol pedal na ol gia i kam long ol gem bilong draivim kar.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Larim ol manmeri i lukluk i presim ol baten taim ol i raitim long chat.</value></data>
@@ -4557,6 +4558,59 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Ol fon</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>I no gat fon i konek.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Fon i konek i soim hia na long pes Ol masin, we yu givim long wanpela kontrola.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Pilai longwe</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Lukim na harim dispela PC long narapela masin na pilai long hap. Yu no nid long instolim wanpela samting long en.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Onim Pilai longwe</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Em i of. I no gat masin inap lukim dispela PC.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Injin i stop. Ol masin inap lukim dispela PC taim em i stat.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Em i stat nau…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>I stop liklik inap long {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>I lukim nau: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Em i redi. I no gat man i lukim nau.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Narapela program o Windows i holim pot {0}, olsem na i no gat masin inap opim pes. Makim narapela pot long Moa.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Narapela program o Windows i holim UDP pot {0}, olsem na piksa i no inap go. Makim narapela pot long Moa.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Stop liklik</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 aua</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 aua</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 de</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Go het gen</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Stopim olgeta</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Stopim na tambuim</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>I lukim nau</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Konekim wanpela fon, tablet o PC</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Wankain netwok</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Putim masin long wankain netwok olsem dispela PC.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Putim masin long wankain ZeroTier netwok olsem dispela PC.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Skenim kod wantaim kamera bilong en, o opim adres long brausa bilong en.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Brausa i tok lukaut olsem em i no save long setifiket bilong PadForge. Opim ol moa tok bilong dispela tok lukaut na go het long pes.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Presim Orait long dispela PC taim em i askim.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS i no inap stat, olsem na PadForge i no inap luksave long wanpela masin na em i askim long en olgeta taim.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Ol masin</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Larim “{0}” i lukim dispela PC?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Long wanpela brausa long {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Long {0}, wanpela PC yu pairim</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Em i lukim skrin bilong dispela PC, harim saun bilong PC na pilai wantaim kontrola bilong em yet.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Larim em i bosim dispela PC tu</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Wantaim tas, maus na kibod em inap mekim olgeta samting yu inap mekim hia.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Holim bekim bilong dispela masin</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Long {0}, stat long {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Long {0}, stat long {1}. Konek i bruk. Masin i gat tupela minit long kam bek.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Em inap bosim dispela PC.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Em i lukim nau.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Las lukluk {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Em i no lukim yet.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>PC yu pairim.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Bosim dispela PC</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Tok orait long lukim</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Orait olgeta taim</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Askim olgeta taim</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>No ken tru</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Pilai longwe i yusim pot bilong web kontrola: TCP bilong pes, UDP bilong piksa.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Otomatik virtual kontrola</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Taim wanpela masin i lukim dispela PC na i pilai wantaim kontrola long skrin bilong en o wantaim narapela kontrola, PadForge i putim wanpela Xbox 360 kontrola bilong en. Em i no mekim olsem sapos wanpela virtual kontrola bilong yu i yusim dispela masin pinis.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Pasim nois bilong dispela PC taim em i salim piksa</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Default autput bilong dispela PC i no gat nois taim wanpela masin i lukim, na masin i harim olgeta samting yet. Taim i no gat man i lukim moa, saun i kam bek olsem bipo. Long Windows 10 bipo long vesen 2004, HDMI na planti USB autput i pilai yet.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Sanel bilong yu</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Ol tok ol man i lukluk i ken raitim</value></data>
   <data name="Extras_TwitchChat_LiveTitle" xml:space="preserve"><value>Taim yu stap laiv</value></data>
@@ -4985,6 +5039,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Larim ol launcher, skrip na asistan i wok wantaim PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Putim ol masin we ol program i givim.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Pot, HTTP nating, kod bilong go insait</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Virtual kontrola, saun, pot</value></data>
   <data name="Extras_More_Automation" xml:space="preserve"><value>Ol narapela asistan, ol asistan long web na long dispela netwok</value></data>
   <data name="Extras_PageLine_HeadTracking" xml:space="preserve"><value>Lukluk raun wantaim hed traka o VR hedset taim tupela bikpela pinga i stap yet long ol baten.</value></data>
   <data name="Extras_PageLine_GameTelemetry" xml:space="preserve"><value>Mapim spit, ol pedal na ol gia gem bilong draivim kar i salim, olsem narapela input.</value></data>
@@ -4995,7 +5050,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Ol kain masin</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Hamas taim na we em i soim</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Hamas taim</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Hamas taim ol overlay bilong profail, kontrola na masin i stap. Overlay bilong masin i no konek moa i stap tupela taim moa, na Liklik windo bilong Shift lea i stap inap long taim lea bilong en i setim.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Hamas taim ol overlay bilong profail, kontrola na masin i stap. Overlay bilong masin i no konek moa, na tok olsem wanpela masin i lukim dispela PC, i stap tupela taim moa. Liklik windo bilong Shift lea i stap inap long taim lea bilong en i setim.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>We em i soim</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Windo bilong PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -5215,6 +5270,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Automation_Pointer_Pick_Format" xml:space="preserve"><value>Makim {0}.</value></data>
   <data name="Automation_Pointer_ClearSearch" xml:space="preserve"><value>Rausim ol rait long bokis bilong painim.</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Makim rekoding</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Stopim Pilai longwe</value></data>
   <data name="Mapping_MouseTravelSteer_HeldStay" xml:space="preserve"><value>Taim yu holim na i stap</value></data>
   <data name="Mapping_MouseBackToCenter" xml:space="preserve"><value>Go bek long senta</value></data>
   <data name="Mapping_MousePositionAnchor" xml:space="preserve"><value>Stat long hap stia i stat</value></data>
@@ -5305,6 +5361,8 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>I konek: {0}. Klik long opim Automation.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Long dispela PC: {0}. Long web: {1}. Klik long opim Automation.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>I konek long web: {0}. Klik long opim Automation.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>I lukim dispela PC: {0}. Klikim bilong opim Pilai longwe.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>I lukim dispela PC: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Mep bilong SDL</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Ritim olsem</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Long</value></data>
@@ -5645,6 +5703,82 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>I hait</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Rausim ol masin</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} masin bai i lusim lis bilong ol masin na ol seting bilong ol bai lus.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Askim gen</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Traim gen</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Lukim gen</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} bihain long {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>I konek nau</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>I no gat bekim yet</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} i no bekim. PadForge i traim yet.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>I painim {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Dispela PC i no gat konek long {0} nau. PadForge i painim yet.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} i nidim nupela PadForge moa</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Vesen long hap i no gat Pilai longwe yet.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>I painim stretpela konek long {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>I no gat stretpela konek</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Piksa i nidim stretpela konek long {0}, na i no gat wanpela yet. PadForge i painim yet. Sapos tupela PC wantaim i stap long wanpela VPN, olsem ZeroTier, em i givim tupela stretpela konek.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Tok orait long {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Wanpela askim long skrin bilong {0} i laik save sapos em i ken soim skrin bilong en hia. Presim Orait long hap.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Em i wet {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Piksa i stat nau</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>I wetim Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} i soim wanpela askim bilong sekiuriti o lok skrin bilong en, na Windows i no larim narapela PC i lukim ol dispela samting. Piksa i kam bek bihain.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>I konek gen nau</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Konek long {0} i bruk.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge i traim yet inap {0} i pinis.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>I no gat tok orait</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Bekim long {0} em No ken.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} i no soim skrin bilong en long dispela PC. Pes Pilai longwe bilong en inap senisim dispela.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>I no gat bekim</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>I no gat man i bekim askim long skrin bilong {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>I no taim yet</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} i tok no long dispela PC liklik taim i go pinis.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Pilai longwe i stop liklik</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Em i kam bek {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Fopela masin i lukim nau</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} i soim skrin bilong en long fopela masin tasol, i no moa.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Ol narapela masin i askim nau</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Bekim ol askim long skrin bilong {0} pastaim.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>I stop long {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge long {0} i pinisim piksa hia.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Konek i lus</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} i no kam bek.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Pilai longwe i of</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Onim long PadForge long {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>I no gat skrin</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} i no gat skrin i konek long en.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>I no gat piksa</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} i no inap wokim piksa. Sapos em i gat N edition bilong Windows, instolim Media Feature Pack long hap.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Piksa i pinis</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Dispela PC i no inap soim piksa</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Decoder bilong Windows yet bilong H.264 vidio i no wok hia. Long N edition bilong Windows, instolim Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Dispela PC i no inap soim piksa</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Grafiks kad hia i pundaun planti taim. Sapos yu apdeitim draiva bilong en, dispela inap helpim.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Klikim piksa bilong yusim kibod na maus bilong yu long {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows i holim kibod na maus bilong yu long dispela PC. Klikim piksa gen.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Presim Ctrl+Alt+Shift+Z bilong kisim bek kibod na maus bilong yu long {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Bilong yusim kibod na maus bilong yu hia, onim Bosim dispela PC long pes Pilai longwe bilong PadForge long {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Namba wan skrin</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Skrin {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Saun</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Volium</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Ol seting bilong piksa</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Lusim Pulap skrin</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Kwaliti</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Liklik wet tasol</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Namel</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Gutpela piksa tru</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Dispela PC i no inap ran wantaim piksa, olsem na {0} i salim liklik tasol long en. Makim wanpela kwaliti bilong traim olgeta piksa gen.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Skrin</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Piksa</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Olgeta hap</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Pulapim windo</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Sais bilong pointa</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Lukim</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Soim skrin bilong dispela narapela PC long wanpela windo hia, wantaim saun bilong en.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Lukim narapela PC</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Lukim na harim wanpela PC yu pairim hia, na pilai long en wantaim ol kontrola bilong yu yet.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Ol PC yu pairim i gat PadForge 7 o nupela moa i kamap hia taim ol i konek. Pairim wanpela long pes [Konek longwe].</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge i no inap seivim kit bilong plagin.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Ol wok {0}.txt</value></data>
   <data name="Extras_Plugins_Title" xml:space="preserve"><value>Ol plagin</value></data>

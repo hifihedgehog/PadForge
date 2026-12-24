@@ -1135,7 +1135,7 @@ Un kopia di e vershon anterior ta den e map aki: {1}</value></data>
   <data name="Devices_HideFromGames" xml:space="preserve"><value>Skonde for di wega (HidHide)</value></data>
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Ta skonde e aparato aki kompletamente for di otro aplikashon via e driver HidHide. Ora PadForge skonde un kontrol USB ku tabata konektá kaba, e ta konektá e atrobe den Windows, pesei kualke kos ku tabatin e habrí ta pèrdè e. Un kontrol Bluetooth, òf un ku ta kompartí un risibidó ku otro kontrol, ta keda ku kualke kos ku a habri e promé ku e a wòrdu skondí, te e siguiente biaha ku e konektá.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Instalá e driver HidHide pa aktivá e opshon aki</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Ta blòki solamente e teklanan/botònnan spesífiko ku ta asigná, i ta laga input no asigná pasa</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Ta tene solamente e inputnan ku bo a asigná leu for di otro programa. Tur otro input ta pasa.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Purba input</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Skohe un aparato pa mira su konfigurashon i purba su input.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Ejenan</value></data>
@@ -1164,7 +1164,7 @@ Un kopia di e vershon anterior ta den e map aki: {1}</value></data>
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>blòki input asigná di e aparato aki</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (ta konta pa tur {0} konektá)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Si esaki ta bo úniko {0}, lo bo pèrdè e posibilidat di interaktuá ku bo sistema. Sigui solamente si bo tin otro aparato di input disponibel.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Si bo asigná input ku ta nesesario pa interaktuá ku e sistema (por ehempel klek robes/drechi, movementu X/Y), bo por pèrdè e kontrol di bo sistema. Sigui solamente si bo tin otro aparato di input disponibel.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Si bo asigná input ku ta nesesario pa interaktuá ku e sistema (por ehempel klek robes/drechi, movementu X/Y), bo por pèrdè e kontrol di bo sistema. Sigui solamente si bo tin otro aparato di input disponibel. Un wega ku ta lesa e mouse direktamente ta sigui hañ'é. Bo por kita un mouse USB for di Windows ku {0}.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Si bo asigná input ku ta nesesario pa interaktuá ku e sistema (por ehempel teklanan komun), bo por pèrdè e kontrol di bo sistema. Sigui solamente si bo tin otro aparato di input disponibel.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Esaki lo {0}{1}.
 
@@ -4121,7 +4121,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>No por a alkansá e otro PC direktamente. Purba Konektá via adrès ku un VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Kódigo di e PC aki</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Kambia kódigo ku e otro persona: pega esun di dje den Konektá via adrès, bou di Mas, miéntras e ta pega esun di bo, despues boso tur dos ta primi Pair / Connect. Esei ta habri un kaminda direkto via internet, sin mester di VPN. E kódigo ta renobá miéntras Remote Link ta kore.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>E red aki no por traha konekshon direkto (e ta parse un hotspot mobil òf NAT di proveedor). Usa un VPN manera Tailscale, òf konektá for di internet di kas.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>E red aki no por traha konekshon direkto (e ta parse un hotspot mobil òf NAT di proveedor). E konekshon ta pasa anto via un relay, ku ta agregá atraso. Un VPN manera ZeroTier, òf internet di kas, por evitá esei.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>No por a haña e adrès públiko di e PC aki (e red por ta blokiá e tráfiko nesesario). Konekshon direkto lo no traha aki. Usa un VPN, òf Konektá via adrès riba e mesun red.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Bateria di kontrol abou</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Kontrol</value></data>
@@ -4947,6 +4947,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Riba pantaya</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Ku otro programa</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Usa un telefòn òf tablet komo kontrol.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Hunga e weganan di e PC aki riba un telefòn, tablet òf otro PC.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Wak rònt ku un head tracker òf un headset di VR.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Asigná velosidat, pedalnan i marchanan for di wega di kore.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Laga spektadónan primi botòn dor di tipiá den chat.</value></data>
@@ -4960,6 +4961,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Bo mes crosshair riba un wega.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Un lèns di zoom, un zoom di pantaya kompleto òf un spotlight.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Pòrt, HTTP simpel, kódigo di akseso</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Kontrol virtual, zonido, pòrt</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Rekonekshon outomátiko, pòrt, identidat di pareamentu, konektá pa medio di adrès</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Pòrt, sustituto di DSX.exe</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Pòrtnan, Velosidat máksimo, Formatonan personalisá</value></data>
@@ -5069,7 +5071,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Tipo di aparato</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Durashon i salida</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Durashon</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Kuantu tempu e overlaynan di perfil, kontrol i aparato ta keda. Un deskonekshon ta keda dos biaha mas largu, i e Panel di kapa di shift ta keda pa e tempu ku su kapa ta stipulá.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Kuantu tempu e overlaynan di perfil, kontrol i aparato ta keda. Un deskonekshon, i e aviso ku un aparato ta wak e PC aki, ta keda dos biaha mas largu. E Panel di kapa di shift ta keda pa e tempu ku su kapa ta stipulá.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Salida</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Bentana di PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -5086,6 +5088,59 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Telefòn</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>No tin telefòn konektá.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Un telefòn ku konektá ta mustra aki i na e página Aparatonan, kaminda bo ta asign'é na un kontrol.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Remote Play</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Wak i tende e PC aki riba un otro aparato i hunga for di einan. No mester instalá nada riba dje.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Aktivá Remote Play</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Pagá. Ningun aparato por wak e PC aki.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>E motor a para. Aparatonan por wak ora e kuminsá.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Ta kuminsá…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Pousá te {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Ta wak awor: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Kla. Ningun hende no ta wak.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Otro programa òf Windows ta usando pòrt {0}, p'esei ningun aparato por habri e página. Skohe otro pòrt bou di Mas.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Otro programa òf Windows ta usando pòrt UDP {0}, p'esei no por manda imágen. Skohe otro pòrt bou di Mas.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Pousa</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 ora</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 ora</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 dia</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Sigui</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Para tur</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Para i bloká</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Ta wak awor</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Konektá un telefòn, tablet òf PC</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Mesun red</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Pone e aparato riba e mesun red ku e PC aki.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Konektá e aparato na e mesun red di ZeroTier ku e PC aki.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Skèn e kódigo ku su kámara, òf habri e adrès den su navegadó.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>E navegadó ta avisá ku e no konosé e sertifikado di PadForge. Habri e detayenan di e aviso i sigui pa e página.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Primi Permití riba e PC aki ora e puntra.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>No por a konfigurá HTTPS, p'esei PadForge no por rekonosé un aparato i ta puntra pa dje kada biaha.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Aparatonan</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Laga “{0}” wak e PC aki?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>For di un navegadó na {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>For di {0}, un PC pareá</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>E ta mira e pantaya di e PC aki, ta tende su zonido i ta hunga ku su mes kontrol.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Lag'é manehá e PC aki tambe</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Ku touch, mouse i teklado e por hasi tur loke bo por hasi aki.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Kòrda esaki pa e aparato aki</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>For di {0} desde {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>For di {0} desde {1}. E konekshon a kòrta. E tin dos minüt pa bolbe.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>E por manehá e PC aki.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Ta wak awor.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Último biaha ku a wak {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Ainda no a wak.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>PC pareá.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Manehá e PC aki</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Pèrmit pa wak</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Semper permití</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Puntra kada biaha</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Nunka permití</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play ta usa e pòrt di e kontrol web: TCP pa e página, UDP pa e imágen.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Kontrol virtual outomátiko</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Ora un aparato ku ta wak hunga ku su pad riba pantaya òf ku un kontrol, PadForge ta agregá un kontrol di Xbox 360 p'e, a ménos ku un di bo kontrolnan virtual ta us'é kaba.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Silensiá e PC aki durante transmishon</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>E output standard di e PC aki ta keda ketu miéntras un aparato ta wak, i e aparato ta sigui tende tur kos. Ora ningun hende no ta wak mas, e zonido ta bolbe manera e tabata. Riba Windows 10 promé ku vershon 2004, HDMI i hopi output USB ta sigui toka.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Bo kanal</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Un spektador ta tipiá un palabra manera !a, i PadForge ta primi loke !a ta asigná na dje riba e fila Chat di Twitch di e página di Aparatonan. Asigná e fila ei na un kontrol manera kualke aparato.</value></data>
   <data name="Extras_TwitchChat_DisplayTitle" xml:space="preserve"><value>Potrèt pa bo transmishon</value></data>
@@ -5768,6 +5823,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Automation_Pointer_Pick_Format" xml:space="preserve"><value>Skohe {0}.</value></data>
   <data name="Automation_Pointer_ClearSearch" xml:space="preserve"><value>Limpia e kaha di buskeda.</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Marka e grabashon</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Para Remote Play</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>E pantaya ta mustra e aparatonan asigná ku no ta konektá, ku e nòmbernan ku e página Aparatonan ta mustra, i ta bisa Tur konektá ora ningun no ta faltando.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>E overlay ta mustra e aparatonan asigná ku no ta konektá, ku e nòmbernan ku e página Aparatonan ta mustra, i ta bisa Tur konektá ora ningun no ta faltando.</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Overlay di pantaya {0}</value></data>
@@ -5834,6 +5890,8 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Konektá: {0}. Klek pa habri Automation.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Riba e PC aki: {0}. For di web: {1}. Klek pa habri Automation.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Konektá for di web: {0}. Klek pa habri Automation.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Ta wak e PC aki: {0}. Klik pa habri Remote Play.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Ta wak e PC aki: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Asignashon SDL</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Lesa komo</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>For di</value></data>
@@ -6182,6 +6240,82 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Skondí</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Kita aparatonan</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} aparato lo ser kitá for di e lista di aparato i nan konfigurashon wardá lo ser lubidá.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Puntra atrobe</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Purba atrobe</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Wak atrobe</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} den {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Ta konektá</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Ainda no tin kontesta</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} no ta kontestá. PadForge ta sigui purba.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Ta buska {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>E PC aki no tin konekshon ku {0} na e momento aki. PadForge ta sigui buska.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} mester di un PadForge mas nobo</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>E vershon einan no tin Remote Play ainda.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Ta buska un konekshon direkto ku {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>No tin konekshon direkto</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>E imágen mester di un konekshon direkto ku {0}, i ainda no tin ningun. PadForge ta sigui buska. Un VPN ku tur dos PC ta riba dje, manera ZeroTier, ta duna nan un.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Permití esaki riba {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Un mensahe riba {0} ta puntra si e por mustra su pantaya aki. Primi Permití einan.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>E ta warda {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Ta kuminsá e imágen</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Ta warda riba Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} ta mustra un pregunta di seguridat òf su pantaya di blokeo, i Windows ta tene esakinan privá. Despues e imágen ta bolbe.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Ta konektá atrobe</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>E konekshon ku {0} a kòrta.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge ta sigui purba pa {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>No ta permití</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>E kontesta riba {0} tabata No permití.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} no ta mustra su pantaya na e PC aki. Bo por kambia esei riba su página Remote Play.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>No tin kontesta</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Ningun hende no a kontestá e mensahe riba {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Ainda no</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Un ratu pasá {0} no a permití e PC aki.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play ta pousá</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>E ta bolbe {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Kuater aparato ta wak</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} ta mustra su pantaya na máksimo kuater aparato.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Otro aparatonan ta puntra</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Kontestá e mensahenan riba {0} promé.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Pará riba {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge riba {0} a kaba ku e imágen aki.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Konekshon pèrdí</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} no a bolbe.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Remote Play ta pagá</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Send'é den PadForge riba {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>No tin pantaya</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} no tin pantaya konektá.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>No tin imágen</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} no por a traha e imágen. Si e tin un edishon N di Windows, instalá Media Feature Pack einan.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>E imágen a kaba</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>E PC aki no por mustr'é</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>E dekodifikadó di Windows mes pa video H.264 no ta funshoná aki. Riba un edishon N di Windows, instalá Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>E PC aki no por mustr'é</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>E karchi gráfiko aki a faya bes tras bes. Aktualisá su driver por yuda.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Klik riba e imágen pa usa bo teklado i mouse riba {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows a tene bo teklado i mouse riba e PC aki. Klik riba e imágen atrobe.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Primi Ctrl+Alt+Shift+Z pa haña bo teklado i mouse bèk for di {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Pa usa bo teklado i mouse aki, sende Manehá e PC aki riba e página Remote Play di PadForge riba {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Pantaya prinsipal</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Pantaya {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Zonido</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Volúmen</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Konfigurashon di imágen</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Sali for di pantaya kompleto</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Kalidat</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Ménos atraso</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Balansá</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Mihó imágen</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>E PC aki no por a sigui e ritmo, p'esei {0} ta mand'é ménos. Skohe un kalidat pa purba e imágen kompleto atrobe.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Pantaya</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Imágen</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Kompleto</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Yena e bentana</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Tamaño di puntero</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Wak</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Ta mustra e pantaya di e PC ei den un bentana aki, ku su zonido.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Wak otro PC</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Wak i tende un PC pareá aki, i hunga riba dje ku bo mes kontrolnan.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>PC pareá ku PadForge 7 òf mas nobo ta wòrdu mustrá aki miéntras nan ta konektá. Pareá un riba e página [Remote Link].</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge no por a warda e kit di plugin.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Aktividat {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Zonidonan{0}</value></data>

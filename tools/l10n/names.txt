@@ -224,6 +224,7 @@ GR
 GunCon
 guncon2
 GunconUSB
+H.264
 HallEffectAnalogMapper
 HallJoy
 HaloDaemon-plugins
@@ -583,6 +584,7 @@ Z
 ZeeClient
 zeemoted
 Zergatul.Obs.InputOverlay
+ZeroTier
 ZL
 ZR
 ZstdSharp

@@ -439,6 +439,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Kwenye Skrini</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Pamoja na Programu Nyingine</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Tumia simu au tableti kama kidhibiti.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Cheza michezo ya PC hii kwenye simu, tableti au PC nyingine.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Tazama pande zote kwa kifuatiliaji cha kichwa au kifaa cha VR.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Ramani ya kasi, kanyagio na gia kutoka kwenye michezo ya kuendesha.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Ruhusu watazamaji kubonyeza vitufe kwa kuandika kwenye gumzo.</value></data>
@@ -454,6 +455,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Ruhusu vizindua, hati na wasaidizi kufanya kazi na PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Ongeza vifaa vinavyotolewa na programu.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Mlango, HTTP ya kawaida, msimbo wa ufikiaji</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Kidhibiti pepe, sauti, mlango</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Unganisha upya kiotomatiki, mlango, utambulisho wa kuoanisha, unganisha kwa anwani</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Mlango, mbadala wa DSX.exe</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Milango, Kasi Kamili, Miundo Maalum</value></data>
@@ -485,7 +487,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Aina za Vifaa</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Muda na Pato</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Muda</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Muda ambao overlay za wasifu, vidhibiti na vifaa hukaa. Kutenganishwa hukaa mara mbili zaidi, na Dirisha la Tabaka la Shift hukaa kwa muda ambao tabaka lake huweka.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Muda ambao overlay za wasifu, vidhibiti na vifaa hukaa. Kutenganishwa, na arifa kwamba kifaa kinatazama PC hii, hukaa mara mbili zaidi. Dirisha la Tabaka la Shift hukaa kwa muda ambao tabaka lake huweka.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Pato</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Dirisha la PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -502,6 +504,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Simu</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Hakuna simu zilizounganishwa.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Simu inayounganisha huonekana hapa na kwenye ukurasa wa Vifaa, ambako unaigawia kidhibiti.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Remote Play</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Ona na usikie PC hii kwenye kifaa kingine na ucheze kutoka hapo. Hakuna cha kusakinisha kwenye kifaa hicho.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Washa Remote Play</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Imezimwa. Hakuna kifaa kinachoweza kutazama PC hii.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Injini imesimamishwa. Vifaa vinaweza kutazama injini inapoanza.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Inaanza…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Imesitishwa hadi {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Vinavyotazama sasa: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Tayari. Hakuna anayetazama.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Programu nyingine au Windows inashikilia mlango {0}, kwa hiyo hakuna kifaa kinachoweza kufungua ukurasa. Chagua mlango mwingine chini ya Zaidi.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Programu nyingine au Windows inashikilia mlango wa UDP {0}, kwa hiyo hakuna picha inayoweza kutumwa. Chagua mlango mwingine chini ya Zaidi.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Sitisha</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>Saa 1</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>Saa 4</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>Siku 1</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Endelea</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Simamisha Vyote</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Simamisha na Uzuie</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Vinavyotazama Sasa</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Unganisha Simu, Tableti au PC</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Mtandao Uleule</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Weka kifaa kwenye mtandao uleule na PC hii.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Unganisha kifaa kwenye mtandao uleule wa ZeroTier na PC hii.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Skani msimbo kwa kamera yake, au fungua anwani katika kivinjari chake.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Kivinjari kinaonya kwamba hakijui cheti cha PadForge. Fungua maelezo ya onyo kisha uendelee kwenye ukurasa.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Bonyeza Ruhusu kwenye PC hii inapouliza.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS haikuweza kusanidiwa, kwa hiyo PadForge haiwezi kutambua kifaa na huuliza kuhusu kifaa hicho kila mara.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Vifaa</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Uruhusu “{0}” itazame PC hii?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Kutoka kwa kivinjari kwenye {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Kutoka {0}, PC iliyooanishwa</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Kifaa hiki huona skrini ya PC hii, husikia sauti yake na hucheza kwa kidhibiti chake chenyewe.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Kiruhusu Kidhibiti PC Hii Pia</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Kwa mguso, kipanya na kibodi kinaweza kufanya kila kitu unachoweza kufanya hapa.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Kumbuka kwa Kifaa Hiki</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Kutoka {0} tangu {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Kutoka {0} tangu {1}. Muunganisho umekatika. Kina dakika mbili za kurudi.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Kinaweza kudhibiti PC hii.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Kinatazama sasa.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Mara ya mwisho kutazama: {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Bado hakijatazama.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>PC iliyooanishwa.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Dhibiti PC Hii</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Ruhusa ya Kutazama</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Ruhusu Kila Wakati</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Uliza Kila Mara</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Usiruhusu Kamwe</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play hutumia mlango wa kidhibiti cha wavuti: TCP kwa ukurasa, UDP kwa picha.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Kidhibiti Pepe cha Kiotomatiki</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Kifaa kinachotazama kinapocheza kwa padi yake ya kwenye skrini au kwa kidhibiti, PadForge hukiongezea kidhibiti cha Xbox 360, isipokuwa kimoja cha vidhibiti vyako pepe kinakitumia tayari.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Nyamazisha PC Hii Wakati wa Kutiririsha</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Towe chaguomsingi la PC hii hukaa kimya kifaa kinapotazama, na kifaa bado husikia kila kitu. Hakuna anayetazama tena, sauti hurudi kama ilivyokuwa. Kwenye Windows 10 kabla ya toleo la 2004, HDMI na matoe mengi ya USB huendelea kucheza.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Chaneli yako</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Maneno ya Watazamaji</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Mtazamaji huandika neno kama !a, na PadForge hubonyeza kile !a kimewekewa ramani kwenye safu ya Gumzo la Twitch ya ukurasa wa Vifaa. Igawie safu hiyo kidhibiti kama kifaa chochote.</value></data>
@@ -1314,6 +1369,7 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>Rekodi ya tatizo ya {0} inakusubiri uisome.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Kagua</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Weka Alama kwenye Rekodi</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Simamisha Remote Play</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Toleo la programu</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>Runtime ya .NET</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>Toleo la SDL</value></data>
@@ -1725,7 +1781,7 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Huficha kabisa kifaa hiki kisionekane na programu nyingine kupitia kiendeshi cha HidHide. PadForge inapoficha kidhibiti cha USB kilichokuwa tayari kimeunganishwa, hukiunganisha tena kwenye Windows, kwa hivyo chochote kilichokuwa kimekifungua hukipoteza. Kidhibiti cha Bluetooth, au kinachoshiriki kipokezi na kidhibiti kingine, hubaki na chochote kilichokifungua kabla hakijafichwa hadi kitakapounganishwa tena.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Sakinisha kiendeshi cha HidHide ili kuwezesha chaguo hili</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Tumia Ingizo Zilizo na Ramani (Hooks)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Huzuia tu vitufe na vifungo maalum vilivyo na ramani, na kuacha ingizo zisizo na ramani zipite</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Huzuia tu ingizo ulizoziwekea ramani zisifikie programu nyingine. Kila kitu kingine kinapita.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Jaribu Ingizo</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Chagua kifaa ili kuona mipangilio yake na kujaribu ingizo lake.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Mihimili</value></data>
@@ -1754,7 +1810,7 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>kuzuia maingizo yaliyo na ramani kutoka kwenye kifaa hiki</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (inatumika kwa kila kifaa kilichounganishwa cha aina ya {0})</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Ikiwa hiki ndicho kifaa chako pekee cha aina ya {0}, utapoteza uwezo wa kutumia mfumo wako. Endelea tu ikiwa una kifaa kingine cha ingizo.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Ukiweka ramani za ingizo muhimu kwa matumizi ya mfumo (kwa mfano, kubofya kushoto/kulia, mwendo wa X/Y), unaweza kupoteza uwezo wa kudhibiti mfumo wako. Endelea tu ikiwa una kifaa kingine cha ingizo.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Ukiweka ramani za ingizo muhimu kwa matumizi ya mfumo (kwa mfano, kubofya kushoto/kulia, mwendo wa X/Y), unaweza kupoteza uwezo wa kudhibiti mfumo wako. Endelea tu ikiwa una kifaa kingine cha ingizo. Mchezo unaosoma kipanya moja kwa moja bado unakipata. Kipanya cha USB kinaweza kuondolewa kwa Windows kwa kutumia {0}.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Ukiweka ramani za ingizo muhimu kwa matumizi ya mfumo (kwa mfano, vitufe vya kawaida), unaweza kupoteza uwezo wa kudhibiti mfumo wako. Endelea tu ikiwa una kifaa kingine cha ingizo.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Hii itafanya yafuatayo: {0}{1}.
 
@@ -5376,7 +5432,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Haikuweza kufikia mwenzi moja kwa moja. Jaribu Unganisha kwa Anwani kupitia VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Msimbo wa PC Hii</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Badilishaneni misimbo na mtu mwingine: bandika wake kwenye Unganisha kwa Anwani, chini ya Zaidi, huku yeye akibandika wako, kisha nyote mbofye Oanisha / Unganisha. Hilo hufungua njia ya moja kwa moja kupitia intaneti, bila VPN. Msimbo husasishwa Remote Link inapoendesha.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Mtandao huu hauwezi kufanya miunganisho ya moja kwa moja (inaonekana kama hotspot ya simu au NAT ya kiwango cha mtoa huduma). Tumia VPN kama Tailscale, au unganisha kutoka broadband ya nyumbani.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Mtandao huu hauwezi kufanya miunganisho ya moja kwa moja (inaonekana kama hotspot ya simu au NAT ya kiwango cha mtoa huduma). Kwa hiyo muunganisho hupitia seva ya kati (relay), jambo linaloongeza ucheleweshaji. VPN kama ZeroTier, au broadband ya nyumbani, inaweza kuepusha hilo.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Haikuweza kupata anwani ya umma ya PC hii (mtandao unaweza kuzuia trafiki inayohitajika). Miunganisho ya moja kwa moja haitafanya kazi hapa. Tumia VPN, au Unganisha kwa Anwani kwenye mtandao uleule.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Betri ya Kidhibiti Iko Chini</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Kidhibiti</value></data>
@@ -6692,6 +6748,8 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Zilizounganishwa: {0}. Bofya kufungua Uendeshaji otomatiki.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Kwenye kompyuta hii: {0}. Kutoka wavuti: {1}. Bofya kufungua Uendeshaji otomatiki.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Zilizounganishwa kutoka wavuti: {0}. Bofya kufungua Uendeshaji otomatiki.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Vinavyotazama PC hii: {0}. Bofya ili kufungua Remote Play.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Vinavyotazama PC hii: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Ramani ya SDL</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Isome kama</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Kutoka</value></data>
@@ -7058,6 +7116,82 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Vilivyofichwa</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Ondoa Vifaa</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Vifaa {0} vitaondolewa kwenye orodha ya vifaa na mipangilio yake iliyohifadhiwa itasahaulika.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Uliza Tena</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Jaribu Tena</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Tazama Tena</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} baada ya {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Inaunganisha</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Bado Hakuna Jibu</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} haijibu. PadForge inaendelea kujaribu.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Inatafuta {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>PC hii haina muunganisho na {0} kwa sasa. PadForge inaendelea kutafuta.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} Inahitaji PadForge Mpya Zaidi</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Toleo lililoko huko bado halina Remote Play.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Inatafuta muunganisho wa moja kwa moja na {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Hakuna Muunganisho wa Moja kwa Moja</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Picha inahitaji muunganisho wa moja kwa moja na {0}, na bado haupo. PadForge inaendelea kutafuta. VPN ambayo PC zote mbili zimo, kama ZeroTier, huzipa muunganisho huo.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Ruhusu Kwenye {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Swali kwenye {0} linauliza kama ionyeshe skrini yake hapa. Bonyeza Ruhusu huko.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Linasubiri {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Inaanzisha Picha</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Inasubiri Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} inaonyesha kidokezo cha usalama au skrini iliyofungwa, na Windows huweka hizo kuwa za faragha. Picha itarudi baadaye.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Inaunganisha Upya</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Muunganisho na {0} umekatika.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge itaendelea kujaribu kwa {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Hairuhusiwi</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Jibu kwenye {0} lilikuwa Usiruhusu.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} haionyeshi skrini yake kwa PC hii. Ukurasa wake wa Remote Play unaweza kubadilisha hilo.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Hakuna Jibu</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Hakuna aliyejibu swali kwenye {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Bado</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} haikuruhusu PC hii muda mfupi uliopita.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play Imesitishwa</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Itarudi {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Vifaa Vinne Vinatazama</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} huonyesha skrini yake kwa vifaa visivyozidi vinne.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Vifaa Vingine Vinauliza</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Kwanza jibu maswali kwenye {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Imesimamishwa kwenye {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge kwenye {0} imekomesha picha hapa.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Muunganisho Umepotea</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} haikurudi.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Remote Play Imezimwa</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Iwashe katika PadForge kwenye {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Hakuna Skrini</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} haina skrini iliyounganishwa.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Hakuna Picha</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} haikuweza kutengeneza picha. Ikiwa ina toleo la N la Windows, sakinisha Media Feature Pack huko.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Picha Imeisha</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC Hii Haiwezi Kuionyesha</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Kisimbuzi cha Windows yenyewe cha video ya H.264 hakifanyi kazi hapa. Kwenye toleo la N la Windows, sakinisha Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>PC Hii Haiwezi Kuionyesha</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Kadi ya michoro ya hapa imeshindwa tena na tena. Kusasisha kiendeshi chake kunaweza kusaidia.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Bofya picha ili utumie kibodi na kipanya chako kwenye {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows imebakiza kibodi na kipanya chako kwenye PC hii. Bofya picha tena.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Bonyeza Ctrl+Alt+Shift+Z ili kurudisha kibodi na kipanya chako kutoka {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Ili utumie kibodi na kipanya chako hapa, washa Dhibiti PC Hii kwenye ukurasa wa Remote Play wa PadForge kwenye {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Skrini Kuu</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Skrini {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Sauti</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Kiwango cha Sauti</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Mipangilio ya Picha</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Ondoka Skrini Nzima</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Ubora</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Ucheleweshaji Mdogo</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Sawia</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Picha Bora</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>PC hii haikuweza kwenda sambamba, kwa hiyo {0} inaipunguzia picha. Chagua ubora ili kujaribu picha kamili tena.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Skrini</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Picha</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Nzima</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Jaza Dirisha</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Ukubwa wa Kielekezi</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Tazama</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Huonyesha skrini ya PC hiyo katika dirisha hapa, pamoja na sauti yake.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Tazama PC Nyingine</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Ona na usikie PC iliyooanishwa hapa, na ucheze kwenye PC hiyo kwa vidhibiti vyako mwenyewe.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Kompyuta zilizooanishwa zenye PadForge 7 au mpya zaidi huorodheshwa hapa zikiwa zimeunganishwa. Oanisha moja kwenye ukurasa wa [Remote Link].</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Mchezo wa skrini nzima ya kipekee huficha “{0}” kwenye {1}. Endesha mchezo kwa dirisha au bila mipaka.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Hakuna padi iliyochaguliwa. Chagua moja chini ya Pedi, au tengeneza moja kwa Padi Mpya.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Padi iliyochaguliwa haipo tena. Chagua nyingine chini ya Padi.</value></data>

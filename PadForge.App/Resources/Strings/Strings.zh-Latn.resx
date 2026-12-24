@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Píngmù xiǎnshì</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Yǔ qítā chéngxù xiézuò</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Jiāng shǒujī huò píngbǎn diànnǎo yòngzuò kòngzhìqì.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Zài shǒujī, píngbǎn diànnǎo huò lìng yì tái diànnǎo shàng wán zhè tái diànnǎo de yóuxì.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Tōngguò tóubù zhuīzōngqì huò VR tóuxiǎn huánshì sìzhōu.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Yìngshè sàichē yóuxì zhōng de chēsù, tàbǎn hé dǎngwèi.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Ràng guānzhòng zài liáotiān zhōng dǎzì lái àn jiàn.</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Ràng qǐdòngqì, jiǎoběn hé zhùshǒu yǔ PadForge xiézuò.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Tiānjiā yóu chéngxù tígōng de shèbèi.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Duānkǒu, wèi jiāmì de HTTP, fǎngwènmǎ</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Xūnǐ kòngzhìqì, shēngyīn, duānkǒu</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Zìdòng chóngliánjiē, duānkǒu, pèiduì shēnfèn, tōngguò dìzhǐ liánjiē</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Duānkǒu, DSX.exe tìshēn chéngxù</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Duānkǒu, Mǎnfú chēsù, Zìdìngyì géshì</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Shèbèi lèixíng</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Chíxù shíjiān hé shūchū</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Chíxù shíjiān</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Pèizhì wénjiàn, kòngzhìqì hé shèbèi diéjiācéng de chíxù shíjiān. Duànkāi liánjiē de diéjiācéng chíxù liǎng bèi shíjiān, Qiēhuàn céng fúchū kòngjiàn de chíxù shíjiān zé yóu qí céng shèdìng.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Pèizhì wénjiàn, kòngzhìqì hé shèbèi diéjiācéng de chíxù shíjiān. Duànkāi liánjiē de diéjiācéng hé shèbèi zhèngzài guānkàn cǐ diànnǎo de tíshì chíxù liǎng bèi shíjiān. Qiēhuàn céng fúchū kòngjiàn de chíxù shíjiān zé yóu qí céng shèdìng.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Shūchū</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge chuāngkǒu</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Shǒujī</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Wèi liánjiē shǒujī.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Liánjiē de shǒujī huì xiǎnshì zài cǐ chù hé Shèbèi yèmiàn shàng, nín kě zài nàlǐ jiāng qí fēnpèi gěi kòngzhìqì.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Yuǎnchéng chàngwán</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Zài lìng yì tái shèbèi shàng guānkàn hé shōutīng cǐ diànnǎo, bìng zài nàlǐ yóuwán. Gāi shèbèi shàng wúxū ānzhuāng rènhé dōngxi.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Qǐyòng Yuǎnchéng chàngwán</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Yǐ guānbì. Méiyǒu shèbèi néng guānkàn cǐ diànnǎo.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Yǐnqíng yǐ tíngzhǐ. Yǐnqíng qǐdòng hòu, shèbèi jí kě guānkàn.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Zhèngzài qǐdòng…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Yǐ zàntíng zhì {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Zhèngzài guānkàn: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Yǐ jiùxù. Wúrén guānkàn.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Lìng yí gè chéngxù huò Windows zhànyòng le duānkǒu {0}, yīncǐ rènhé shèbèi dōu wúfǎ dǎkāi yèmiàn. Qǐng zài “Gèngduō” zhōng xuǎnzé qítā duānkǒu.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Lìng yí gè chéngxù huò Windows zhànyòng le UDP duānkǒu {0}, yīncǐ wúfǎ fāsòng huàmiàn. Qǐng zài “Gèngduō” zhōng xuǎnzé qítā duānkǒu.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Zàntíng</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 xiǎoshí</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 xiǎoshí</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 tiān</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Jìxù</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Quánbù tíngzhǐ</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Tíngzhǐ bìng zǔzhǐ</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Zhèngzài guānkàn</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Liánjiē shǒujī, píngbǎn diànnǎo huò diànnǎo</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Tóng yī wǎngluò</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Ràng shèbèi yǔ zhè tái diànnǎo liánrù tóng yī wǎngluò.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Ràng shèbèi jiārù yǔ zhè tái diànnǎo xiāngtóng de ZeroTier wǎngluò.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Yòng gāi shèbèi de xiàngjī sǎomiáo cǐ èrwéimǎ, huò zài qí liúlǎnqì zhōng dǎkāi dìzhǐ.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Liúlǎnqì huì jǐnggào tā bú rènshi PadForge de zhèngshū. Qǐng dǎkāi jǐnggào de xiángxì xìnxī, ránhòu jìxù fǎngwèn gāi yèmiàn.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Zhè tái diànnǎo xúnwèn shí, qǐng àn “Yǔnxǔ”.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>Wúfǎ shèzhì HTTPS, yīncǐ PadForge wúfǎ shíbié shèbèi, měi cì dōu huì xúnwèn.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Shèbèi</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Yǔnxǔ “{0}” guānkàn cǐ diànnǎo ma?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Láizì {0} chù de liúlǎnqì</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Láizì {0}, yì tái yǐ pèiduì de diànnǎo</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Tā huì kàndào cǐ diànnǎo de píngmù, tīngdào qí shēngyīn, bìng yòng zìjǐ de kòngzhìqì yóuwán.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Tóngshí yǔnxǔ tā kòngzhì cǐ diànnǎo</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Tōngguò chùkòng, shǔbiāo hé jiànpán, tā néng zuò nín zài zhèlǐ néng zuò de yíqiè.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Jìzhù duì cǐ shèbèi de xuǎnzé</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Láizì {0}, kāishǐ yú {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Láizì {0}, kāishǐ yú {1}. Liánjiē yǐ zhōngduàn. Tā yǒu liǎng fēnzhōng shíjiān chóngxīn liánjiē.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Tā kěyǐ kòngzhì cǐ diànnǎo.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Zhèngzài guānkàn.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Shàng cì guānkàn: {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Shàngwèi guānkàn guo.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>Yǐ pèiduì de diànnǎo.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Kòngzhì cǐ diànnǎo</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Guānkàn quánxiàn</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Shǐzhōng yǔnxǔ</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Měi cì xúnwèn</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Cóng bù yǔnxǔ</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Yuǎnchéng chàngwán shǐyòng wǎngyè kòngzhìqì de duānkǒu: TCP yòngyú yèmiàn, UDP yòngyú huàmiàn.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Zìdòng xūnǐ kòngzhìqì</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Dāng zhèngzài guānkàn de shèbèi yòng qí píngmù shàng de shǒubǐng huò kòngzhìqì yóuwán shí, PadForge huì wèi tā tiānjiā yí gè Xbox 360 kòngzhìqì, chúfēi nín de mǒu gè xūnǐ kòngzhìqì yǐ zài shǐyòng gāi shèbèi.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Chuànliú shí jiāng cǐ diànnǎo jìngyīn</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Shèbèi guānkàn qījiān, cǐ diànnǎo de mòrèn shūchū bǎochí jìngyīn, ér gāi shèbèi réng néng tīngdào suǒyǒu shēngyīn. Wúrén guānkàn hòu, shēngyīn huīfù yuánzhuàng. Zài 2004 bǎn zhīqián de Windows 10 shàng, HDMI hé xǔduō USB shūchū réng huì jìxù bōfàng.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Nín de píndào</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Guānzhòng kě shūrù de cí</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Guānzhòng shūrù !a zhèyàng de cí, PadForge jiù huì ànxià Shèbèi yèmiàn Twitch liáotiān xíng zhōng !a suǒ yìngshè de nèiróng. Xiàng rènhé shèbèi yíyàng, jiāng gāi xíng fēnpèi gěi kòngzhìqì.</value></data>
@@ -1318,6 +1373,7 @@ Zhī qián bǎnběn de fùběn wèiyú cǐ wénjiànjiā: {1}</value></data>
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>Lùzhì yú {0} de wèntí lùzhì zhèngzài děngdài nín yuèdú.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Chákàn</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Biāojì lùzhì</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Tíngzhǐ Yuǎnchéng chàngwán</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Yìngyòng bǎnběn</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>.NET yùnxíngshí</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>SDL bǎnběn</value></data>
@@ -1728,7 +1784,7 @@ Zhī qián bǎnběn de fùběn wèiyú cǐ wénjiànjiā: {1}</value></data>
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Tōngguò HidHide qūdòng chéngxù jiāng cǐ shèbèi duì qítā yìngyòng chéngxù wánquán yǐncáng. PadForge yǐncáng yí gè yǐ liánjiē de USB kòngzhìqì shí, huì zài Windows zhōng chóngxīn liánjiē tā, yǐjīng dǎkāi tā de chéngxù huì shīqù tā. Lányá kòngzhìqì, huò yǔ lìng yí gè kòngzhìqì gòngyòng jiēshōuqì de kòngzhìqì, zài yǐncáng zhīqián dǎkāi tā de chéngxù huì yìzhí zhànyòng tā, zhídào tā xià cì liánjiē.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Qǐng ānzhuāng HidHide qūdòng chéngxù yǐ qǐyòng cǐ xuǎnxiàng</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Lánjié yǐ yìngshè de shūrù (gōuzi)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Zhǐ píngbì yǐ yìngshè de tèdìng àn jiàn/ànniǔ, wèi yìngshè de shūrù réng zhèngcháng chuándì</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Jǐn lánjié nín yìngshè de shūrù, shǐ qí bù chuán gěi qítā chéngxù. Qítā suǒyǒu shūrù zhàocháng chuándì.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Cèshì shūrù</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Xuǎnzé yí gè shèbèi yǐ chákàn qí shèzhì bìng cèshì qí shūrù.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Zhóu</value></data>
@@ -1757,7 +1813,7 @@ Zhī qián bǎnběn de fùběn wèiyú cǐ wénjiànjiā: {1}</value></data>
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>píngbì láizì cǐ shèbèi de yǐ yìngshè shūrù</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (shìyòng yú suǒyǒu yǐ liánjiē de {0})</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Rúguǒ zhè shì nǐ wéiyī de {0}, nǐ jiāng wúfǎ yǔ xìtǒng jiāohù. Jǐn zài yǒu qítā shūrù shèbèi shí jìxù.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Rúguǒ nǐ yìngshè le duì xìtǒng jiāohù zhìguān zhòngyào de shūrù (lìrú zuǒ/yòu jiàn diǎnjī, X/Y yídòng), kěnéng wúfǎ kòngzhì xìtǒng. Jǐn zài yǒu qítā shūrù shèbèi shí jìxù.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Rúguǒ nǐ yìngshè le duì xìtǒng jiāohù zhìguān zhòngyào de shūrù (lìrú zuǒ/yòu jiàn diǎnjī, X/Y yídòng), kěnéng wúfǎ kòngzhì xìtǒng. Jǐn zài yǒu qítā shūrù shèbèi shí jìxù. Zhíjiē dúqǔ shǔbiāo de yóuxì réng huì shōudào zhèxiē shūrù. Kěyǐ yòng “{0}” ràng Windows wúfǎ shǐyòng USB shǔbiāo.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Rúguǒ nǐ yìngshè le duì xìtǒng jiāohù zhìguān zhòngyào de shūrù (lìrú chángyòng àn jiàn), kěnéng wúfǎ kòngzhì xìtǒng. Jǐn zài yǒu qítā shūrù shèbèi shí jìxù.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Zhè jiāng {0}{1}.
 
@@ -5368,7 +5424,7 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Wúfǎ zhíjiē liánjiē duìfāng. Qǐng chángshì zài VPN shang shǐyòng “Àn dìzhǐ liánjiē”.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Cǐ diànnǎo de dàimǎ</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Yǔ duìfāng jiāohuàn dàimǎ: bǎ duìfāng de dàimǎ zhàntiē dào Gèngduō xià de “Tōngguò dìzhǐ liánjiē”, duìfāng yě zhàntiē nǐ de dàimǎ, ránhòu shuāngfāng dōu diǎnjī “Pèiduì / liánjiē”. Zhè huì tōngguò hùliánwǎng dǎkāi yī tiáo zhílián tōngdào, wúxū VPN. Dàimǎ huì zài Remote Link yùnxíng qījiān shuāxīn.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Cǐ wǎngluò wúfǎ jiànlì zhíjiē liánjiē (kàn qǐlái shì yídòng rèdiǎn huò yùnyíngshāng jí NAT). Qǐng shǐyòng Tailscale děng VPN, huò gǎi yòng jiātíng kuāndài liánjiē.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Cǐ wǎngluò wúfǎ jiànlì zhíjiē liánjiē (kàn qǐlái shì yídòng rèdiǎn huò yùnyíngshāng jí NAT). Cǐ shí liánjiē huì jīngyóu zhōngjì fúwùqì, cóng'ér zēngjiā yánchí. Shǐyòng ZeroTier děng VPN huò jiātíng kuāndài kěyǐ bìmiǎn zhè zhǒng qíngkuàng.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Zhǎo bu dào cǐ diànnǎo de gōngwǎng dìzhǐ (wǎngluò kěnéng lánjié le suǒxū de liúliàng). Cǐ chù wúfǎ zhíjiē liánjiē. Qǐng shǐyòng VPN, huò zài tóngyī wǎngluò nèi àn dìzhǐ liánjiē.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Kòngzhìqì diànliàng bùzú</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Kòngzhìqì</value></data>
@@ -6686,6 +6742,8 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Yǐ liánjiē: {0}. Diǎnjī dǎkāi Zìdònghuà.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Cǐ diànnǎo shàng: {0}. Láizì wǎngluò: {1}. Diǎnjī dǎkāi Zìdònghuà.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Láizì wǎngluò de liánjiē: {0}. Diǎnjī dǎkāi Zìdònghuà.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Zhèngzài guānkàn cǐ diànnǎo: {0}. Diǎnjī dǎkāi Yuǎnchéng chàngwán.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Zhèngzài guānkàn cǐ diànnǎo: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL yìngshè</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Dúqǔ wéi</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Láiyuán</value></data>
@@ -7052,6 +7110,82 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Yǐ yǐncáng</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Yíchú suǒ xuǎn shèbèi</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} gè shèbèi jiāng cóng shèbèi lièbiǎo zhōng yíchú, qí bǎocún de shèzhì yě jiāng bèi qīngchú.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Zàicì xúnwèn</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Chóngshì</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Chóngxīn guānkàn</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} ({1} hòu)</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Zhèngzài liánjiē</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Shàng wú huídá</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} méiyǒu huídá. PadForge huì jìxù chángshì.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Zhèngzài cházhǎo {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Cǐ diànnǎo dāngqián wèi liánjiē dào {0}. PadForge huì jìxù cházhǎo.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} xūyào gèng xīn bǎnběn de PadForge</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Nà tái diànnǎo shàng de bǎnběn hái méiyǒu Yuǎnchéng chàngwán.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Zhèngzài cházhǎo yǔ {0} de zhíjiē liánjiē.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Wú zhíjiē liánjiē</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Huàmiàn xūyào yǔ {0} jiànlì zhíjiē liánjiē, mùqián hái méiyǒu. PadForge huì jìxù cházhǎo. Ràng liǎng tái diànnǎo jiārù tóng yí gè VPN (lìrú ZeroTier), jí kě jiànlì zhíjiē liánjiē.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Qǐng zài {0} shàng yǔnxǔ</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>{0} shàng de tíshìkuàng zhèngzài xúnwèn shìfǒu zài cǐ chù xiǎnshì qí píngmù. Qǐng zài nàlǐ àn “Yǔnxǔ”.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Tā jiāng děngdài {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Zhèngzài qǐdòng huàmiàn</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Zhèngzài děngdài Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} zhèngzài xiǎnshì yònghù zhànghù kòngzhì tíshì huò suǒpíng jièmiàn, Windows bù yǔnxǔ xiàng wài xiǎnshì zhèxiē nèiróng. Zhīhòu huàmiàn huì huīfù.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Zhèngzài chóngxīn liánjiē</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Yǔ {0} de liánjiē yǐ zhōngduàn.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge jiāng jìxù chángshì {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Wèi huò yǔnxǔ</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>{0} shàng de huídá shì “Bù yǔnxǔ”.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} bú xiàng cǐ diànnǎo xiǎnshì qí píngmù. Kě zài tā de Yuǎnchéng chàngwán yèmiàn shàng gēnggǎi cǐ shèzhì.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Wúrén huídá</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>{0} shàng de tíshìkuàng wúrén huídá.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Qǐng shāohòu</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} gānggāng méiyǒu yǔnxǔ cǐ diànnǎo.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Yuǎnchéng chàngwán yǐ zàntíng</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Jiāng {0} huīfù.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Yǐ yǒu sì tái shèbèi zài guānkàn</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} zuì duō xiàng sì tái shèbèi xiǎnshì qí píngmù.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Qítā shèbèi zhèngzài qǐngqiú</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Qǐng xiān huídá {0} shàng de tíshìkuàng.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Yǐ zài {0} shàng tíngzhǐ</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>{0} shàng de PadForge jiéshù le cǐ chù de huàmiàn.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Liánjiē yǐ diūshī</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} wèi néng chóngxīn liánjiē.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Yuǎnchéng chàngwán yǐ guānbì</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Qǐng zài {0} shàng de PadForge zhōng kāiqǐ tā.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Wú xiǎnshìqì</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} wèi liánjiē xiǎnshìqì.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Wú huàmiàn</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} wúfǎ shēngchéng huàmiàn. Rúguǒ tā shǐyòng de shì Windows N bǎn, qǐng zài nà tái diànnǎo shàng ānzhuāng méitǐ gōngnéngbāo.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Huàmiàn yǐ jiéshù</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Cǐ diànnǎo wúfǎ xiǎnshì huàmiàn</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows zì dài de H.264 shìpín jiěmǎqì zài cǐ diànnǎo shàng wúfǎ gōngzuò. Rúguǒ shì Windows N bǎn, qǐng ānzhuāng méitǐ gōngnéngbāo.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Cǐ diànnǎo wúfǎ xiǎnshì huàmiàn</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Cǐ diànnǎo de xiǎnkǎ liánxù chūcuò. Gēngxīn xiǎnkǎ qūdòng chéngxù kěnéng huì yǒu bāngzhù.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Diǎnjī huàmiàn, jí kě zài {0} shàng shǐyòng nín de jiànpán hé shǔbiāo.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows jiāng nín de jiànpán hé shǔbiāo liú zài le cǐ diànnǎo shàng. Qǐng zàicì diǎnjī huàmiàn.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Àn Ctrl+Alt+Shift+Z, cóng {0} qǔ huí nín de jiànpán hé shǔbiāo.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Yào zài cǐ chù shǐyòng nín de jiànpán hé shǔbiāo, qǐng zài {0} shàng PadForge de Yuǎnchéng chàngwán yèmiàn zhōng kāiqǐ “Kòngzhì cǐ diànnǎo”.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Zhǔ xiǎnshìqì</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Xiǎnshìqì {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Shēngyīn</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Yīnliàng</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Huàmiàn shèzhì</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Tuìchū quánpíng</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Zhìliàng</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Zuì dī yánchí</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Pínghéng</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Zuì jiā huàzhì</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Cǐ diànnǎo chǔlǐ bú guòlái, yīncǐ {0} jiǎnshǎo le fāsòng gěi tā de huàmiàn shùjù. Xuǎnzé yí gè zhìliàng, jí kě chóngxīn chángshì wánzhěng huàmiàn.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Xiǎnshìqì</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Huàmiàn</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Wánzhěng xiǎnshì</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Tiánmǎn chuāngkǒu</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Zhǐzhēn dàxiǎo</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Guānkàn</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Zài cǐ chù de chuāngkǒu zhōng xiǎnshì nà tái diànnǎo de píngmù, bìng bōfàng qí shēngyīn.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Guānkàn lìng yì tái diànnǎo</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Zài cǐ chù guānkàn hé shōutīng yǐ pèiduì de diànnǎo, bìng yòng nín zìjǐ de kòngzhìqì zài shàngmiàn yóuwán.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Zhuāng yǒu PadForge 7 huò gèng gāo bǎnběn de yǐ pèiduì diànnǎo zài liánjiē shí huì liè zài cǐ chù. Qǐng zài [Remote Link] yèmiàn shàng pèiduì yì tái.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Dúzhàn quánpíng de yóuxì huì zài {1} shàng zhēdǎng “{0}”. Qǐng yǐ chuāngkǒu huà huò wúbiānkuàng móshì yùnxíng yóuxì.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Wèi xuǎnzé shǒubǐng. Qǐng zài “Pads” zhōng xuǎnzé yí gè, huò yòng “Xīnjiàn shǒubǐng” chuàngjiàn yí gè.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Suǒ xuǎn de shǒubǐng yǐ bù cúnzài. Qǐng zài “Shǒubǐng” xià xuǎnzé lìng yí gè.</value></data>

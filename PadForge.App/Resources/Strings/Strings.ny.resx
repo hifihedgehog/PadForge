@@ -680,7 +680,7 @@
   <data name="Devices_Nfc" xml:space="preserve"><value>NFC</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (imagwira ntchito pa {0} iliyonse yolumikizidwa)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Ngati iyi ndi {0} yanu yokhayo, simudzatha kugwiritsa ntchito kompyuta yanu. Pitirizani pokhapokha muli ndi chipangizo china cholowetsera.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Mukapanga mapping ya zolowetsa zofunika pogwiritsa ntchito kompyuta (mwachitsanzo, kudina kumanzere/kumanja, kusuntha kwa X/Y), mutha kulephera kuwongolera kompyuta yanu. Pitirizani pokhapokha muli ndi chipangizo china cholowetsera.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Mukapanga mapping ya zolowetsa zofunika pogwiritsa ntchito kompyuta (mwachitsanzo, kudina kumanzere/kumanja, kusuntha kwa X/Y), mutha kulephera kuwongolera kompyuta yanu. Pitirizani pokhapokha muli ndi chipangizo china cholowetsera. Masewera omwe amawerenga mbewa mwachindunji amailandirabe. Mbewa ya USB ikhoza kuchotsedwa ku Windows ndi {0}.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Mukapanga mapping ya zolowetsa zofunika pogwiritsa ntchito kompyuta (mwachitsanzo, makiyi wamba), mutha kulephera kuwongolera kompyuta yanu. Pitirizani pokhapokha muli ndi chipangizo china cholowetsera.</value></data>
   <data name="Devices_DeviceKind_Mouse" xml:space="preserve"><value>mbewa</value></data>
   <data name="Devices_DeviceKind_Keyboard" xml:space="preserve"><value>kiibodi</value></data>
@@ -3644,7 +3644,7 @@ Kodi mukufuna kuti PadForge iwachotse tsopano? Izi zimafuna chilolezo cha woyang
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Mitundu ya zipangizo</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Nthawi ndi malo oonetsera</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Nthawi</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Nthawi yomwe ma overlay a mbiri, a makontrola ndi a zipangizo amakhala. Overlay ya chipangizo chikachotsedwa imakhala nthawi yowirikiza kawiri, ndipo Shift Layer Flyout imakhala nthawi yomwe layer yake imakhazikitsa.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Nthawi yomwe ma overlay a mbiri, a makontrola ndi a zipangizo amakhala. Overlay ya chipangizo chikachotsedwa, ndi uthenga woti chipangizo chikuonera PC iyi, zimakhala nthawi yowirikiza kawiri. Shift Layer Flyout imakhala nthawi yomwe layer yake imakhazikitsa.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Malo oonetsera</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Zenera la PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -3660,6 +3660,59 @@ Kodi mukufuna kuti PadForge iwachotse tsopano? Izi zimafuna chilolezo cha woyang
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Mafoni</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Palibe mafoni olumikizidwa.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Foni yolumikizidwa imaonekera pano ndi pa tsamba la Zipangizo, pomwe mumaipatsa kontrola.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Kusewera patali</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Onani ndi kumva PC iyi pa chipangizo china ndipo sewerani muli kumeneko. Palibe choti muike pa chipangizocho.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Yatsani Kusewera patali</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Kwazimitsidwa. Palibe chipangizo chomwe chingaonere PC iyi.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Injini yaima. Zipangizo zitha kuonera ikayamba.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Kukuyamba…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Kwaimitsidwa kaye mpaka {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Akuonera tsopano: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Kwakonzeka. Palibe amene akuonera.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Pulogalamu ina kapena Windows ikugwiritsa ntchito poti {0}, choncho palibe chipangizo chomwe chingatsegule tsambalo. Sankhani poti ina pansi pa Zina.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Pulogalamu ina kapena Windows ikugwiritsa ntchito poti ya UDP {0}, choncho palibe chithunzi chomwe chingatumizidwe. Sankhani poti ina pansi pa Zina.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Imitsani kaye</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>Ola 1</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>Maola 4</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>Tsiku 1</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Pitirizani</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Imitsani zonse</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Imitsani ndi kuletsa</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Akuonera tsopano</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Lumikizani foni, tabuleti kapena PC</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Netiweki imodzi</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Ikani chipangizo pa netiweki imodzi ndi PC iyi.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Lowetsani chipangizo mu netiweki ya ZeroTier imodzi ndi PC iyi.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Sikanani khodi ndi kamera ya chipangizocho, kapena tsegulani adilesi mu msakatuli wake.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Msakatuli amachenjeza kuti sadziwa satifiketi ya PadForge. Tsegulani zambiri za chenjezolo ndipo pitirizani ku tsambalo.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Dinani Lolani pa PC iyi ikafunsa.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS sinathe kukhazikitsidwa, choncho PadForge singazindikire chipangizo ndipo imafunsa za chipangizocho nthawi iliyonse.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Zipangizo</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Kodi mulole “{0}” kuonera PC iyi?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Kuchokera mu msakatuli pa {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Kuchokera ku {0}, PC yogwirizanitsidwa</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Chipangizochi chimaona sikirini ya PC iyi, chimamva mawu ake ndipo chimasewera ndi kontrola yakeyake.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Chiloleni kuwongoleranso PC iyi</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Ndi kukhudza, mbewa ndi kiyibodi, chikhoza kuchita chilichonse chomwe inu mungachite pano.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Kumbukirani pa chipangizo ichi</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Kuchokera ku {0} kuyambira {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Kuchokera ku {0} kuyambira {1}. Kulumikizana kwaduka. Chipangizochi chili ndi mphindi ziwiri kuti chibwerere.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Chikhoza kuwongolera PC iyi.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Chikuonera tsopano.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Chinaonera komaliza: {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Sichinaonerepo.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>PC yogwirizanitsidwa.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Wongolerani PC iyi</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Chilolezo choonera</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Lolani nthawi zonse</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Funsani nthawi iliyonse</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Musalole konse</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Kusewera patali kumagwiritsa ntchito poti ya Kontrola ya pa webusaiti: TCP ya tsamba, UDP ya chithunzi.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Onjezani kontrola ya pakompyuta zokha</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Chipangizo chomwe chikuonera chikamasewera ndi pad ya pa sikirini yake kapena kontrola, PadForge imachiwonjezera kontrola ya Xbox 360, pokhapokha ngati imodzi mwa makontrola anu a pakompyuta ikuchigwiritsa ntchito kale.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Tsekani mawu a PC iyi potumiza chithunzi</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Chotulutsa mawu chokhazikika cha PC iyi chimakhala chete pamene chipangizo chikuonera, ndipo chipangizocho chimamvabe zonse. Ngati palibenso amene akuonera, mawu amabwerera monga analili. Pa Windows 10 ya mtundu wakale kuposa 2004, HDMI ndi zotulutsa mawu zambiri za USB zimapitiriza kuimba.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Chaneli yanu</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Mawu omwe owonera angalembe</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Wowonera amalemba mawu ngati !a, ndipo PadForge imakanikiza chomwe !a chili ndi mapu pa mzere wa Macheza a Twitch patsamba la Zipangizo. Perekani mzerewo ku kontrola ngati chipangizo china chilichonse.</value></data>
@@ -3891,6 +3944,7 @@ Kodi mukufuna kuti PadForge iwachotse tsopano? Izi zimafuna chilolezo cha woyang
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Pa sikirini</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Ndi mapulogalamu ena</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Gwiritsani ntchito foni kapena tabuleti ngati kontrola.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Sewerani masewera a PC iyi pa foni, tabuleti kapena PC ina.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Lolani owonera kukanikiza mabatani polemba mu macheza.</value></data>
   <data name="Extras_Tile_RemoteLink" xml:space="preserve"><value>Yendetsani makontrola a virtual pa PC ina.</value></data>
   <data name="Extras_Tile_MotionServer" xml:space="preserve"><value>Tumizani kayendedwe ka kontrola ku ma emulator.</value></data>
@@ -4600,6 +4654,7 @@ Kopi ya mtundu wakale ili mu foda iyi: {1}</value></data>
   <data name="Plugins_TC_ByHand_Help" xml:space="preserve"><value>Imaimitsa kayendedwe. Khazikitsani zolowetsa zake m’munsimu ndi mbewa.</value></data>
   <data name="Plugins_TC_ReadsPerSecond" xml:space="preserve"><value>Kuwerenga pa sekondi</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Ikani chizindikiro pa kujambula</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Imitsani Kusewera patali</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Mtundu wa pulogalamu</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>Mtundu wa SDL</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Sikirini imalemba zipangizo zopangidwa mapu zomwe sizinalumikizidwe, ndi mayina omwe tsamba la Zipangizo limaonetsa, ndipo imanena Zonse zalumikizidwa ngati palibe chomwe chikusowa.</value></data>
@@ -4844,6 +4899,8 @@ Kopi ya mtundu wakale ili mu foda iyi: {1}</value></data>
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Zalumikizidwa: {0}. Dinani kuti mutsegule Automation.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Pa PC iyi: {0}. Kuchokera pa intaneti: {1}. Dinani kuti mutsegule Automation.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Zalumikizidwa kuchokera pa intaneti: {0}. Dinani kuti mutsegule Automation.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Akuonera PC iyi: {0}. Dinani kuti mutsegule Kusewera patali.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Akuonera PC iyi: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Mapu a SDL</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Werengedwa ngati</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Kuchokera</value></data>
@@ -5217,6 +5274,82 @@ Kopi ya mtundu wakale ili mu foda iyi: {1}</value></data>
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Zobisika</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Chotsani zipangizo</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Zipangizo {0} zidzachotsedwa pamndandanda wa zipangizo, ndipo zokonda zawo zosungidwa zidzaiwalika.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Funsaninso</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Yesaninso</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Oneraninso</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} pakatha {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Ikulumikiza</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Palibe yankho pakadali pano</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} sikuyankha. PadForge ikupitiriza kuyesa.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Ikufufuza {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>PC iyi siyolumikizidwa ndi {0} pakadali pano. PadForge ikupitiriza kufufuza.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} ikufunika PadForge yatsopano</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Mtundu womwe uli kumeneko ulibe Kusewera patali pakadali pano.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Ikufufuza kulumikizana kwachindunji ndi {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Palibe kulumikizana kwachindunji</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Chithunzi chimafuna kulumikizana kwachindunji ndi {0}, ndipo pakadali pano palibe. PadForge ikupitiriza kufufuza. VPN yomwe ma PC onse awiri alimo, monga ZeroTier, imawapatsa kulumikizanako.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Lolani pa {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Funso pa {0} likufunsa ngati sikirini yake ingaonetsedwe pano. Dinani Lolani kumeneko.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Funsolo lidikira {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Chithunzi chikuyamba</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Ikudikira Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} ikuonetsa funso la chitetezo kapena sikirini yake yokhoma, ndipo Windows imasunga zimenezo mwachinsinsi. Chithunzi chibwerera pambuyo pake.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Ikulumikizanso</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Kulumikizana ndi {0} kwaduka.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge ipitiriza kuyesa kwa {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Sizinaloledwe</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Yankho pa {0} linali Musalole.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} siionetsa sikirini yake ku PC iyi. Mungasinthe zimenezi pa tsamba lake la Kusewera patali.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Palibe yankho</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Palibe amene anayankha funso pa {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Dikirani kaye</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} yangokana kumene kulola PC iyi.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Kusewera patali kwaimitsidwa kaye</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Kudzabwerera {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Zipangizo zinayi zikuonera</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} imaonetsa sikirini yake ku zipangizo zosapitirira zinayi.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Zipangizo zina zikufunsa</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Yambani mwayankha mafunso pa {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Chaimitsidwa pa {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge pa {0} yathetsa chithunzi pano.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Kulumikizana kwatha</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} sinabwerere.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Kusewera patali kwazimitsidwa</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Kuyatseni mu PadForge pa {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Palibe sikirini</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ilibe sikirini yolumikizidwa.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Palibe chithunzi</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} sinathe kupanga chithunzi. Ngati ili ndi Windows ya mtundu wa N, ikani Media Feature Pack kumeneko.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Chithunzi chatha</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC iyi singathe kuchionetsa</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Decoder ya Windows ya kanema wa H.264 sikugwira ntchito pano. Pa Windows ya mtundu wa N, ikani Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>PC iyi singathe kuchionetsa</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Graphics card ya pano yalephera mobwerezabwereza. Kusintha dalaivala yake kukhala yatsopano kungathandize.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Dinani chithunzi kuti mugwiritse ntchito kiyibodi ndi mbewa yanu pa {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows yasunga kiyibodi ndi mbewa yanu pa PC iyi. Dinaninso chithunzicho.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Kanikizani Ctrl+Alt+Shift+Z kuti mubweze kiyibodi ndi mbewa yanu kuchokera ku {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Kuti mugwiritse ntchito kiyibodi ndi mbewa yanu pano, yatsani Wongolerani PC iyi pa tsamba la Kusewera patali la PadForge pa {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Sikirini yaikulu</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Sikirini {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Mawu</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Voliyumu</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Zokonda za chithunzi</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Tulukani mu sikirini yonse</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Ubwino</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Kuchedwa kochepa</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Zapakatikati</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Chithunzi chabwino kwambiri</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>PC iyi sinathe kuyendera limodzi ndi chithunzi, choncho {0} ikuitumizira zochepa. Sankhani ubwino kuti muyesenso chithunzi chonse.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Sikirini</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Chithunzi</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Chonse</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Dzazani zenera</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Kukula kwa cholozera</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Onerani</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Imaonetsa sikirini ya PC imeneyo pa zenera pano, pamodzi ndi mawu ake.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Onerani PC ina</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Onani ndi kumva PC yogwirizanitsidwa pano, ndipo sewerani pa PC imeneyo ndi makontrola anuanu.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Ma PC ogwirizanitsidwa omwe ali ndi PadForge 7 kapena yatsopano kuposa pamenepo amaonekera pano akalumikizidwa. Gwirizanitsani imodzi pa tsamba la [Ulalo wakutali].</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge sinathe kusunga zida za pulagini.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Zochitika {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Mawu{0}</value></data>
@@ -5296,4 +5429,7 @@ Kopi ya mtundu wakale ili mu foda iyi: {1}</value></data>
   <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
   <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
   <data name="About_CPythonDesc" xml:space="preserve"><value>Momwe plugin kapena script ya Python imayambira pamene fayilo yake sitchula pulogalamu iliyonse, kudzera pa py launcher. Zawerengedwa ngati zolemba zokha, palibe khodi yomwe imatumizidwa.</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Kontrola ya pakompyuta, mawu, poti</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Imaletsa zolowetsa zokhazo zomwe mwazipangira mapping kuti zisafike ku mapulogalamu ena. Zina zonse zimadutsa.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Netiweki iyi singathe kupanga kulumikizana kwachindunji (ikuoneka ngati hotspot ya foni kapena NAT ya kampani ya intaneti). Zikatero ulalo umadutsa pa seva yapakati, yomwe imawonjezera kuchedwa. VPN monga ZeroTier, kapena intaneti ya broadband ya kunyumba, ikhoza kupewa zimenezo.</value></data>
 </root>

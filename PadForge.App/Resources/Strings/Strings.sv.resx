@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>På skärmen</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Med andra program</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Använd en telefon eller surfplatta som handkontroll.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Spela den här datorns spel på en telefon, surfplatta eller annan dator.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Titta runt med en huvudspårare eller ett VR-headset.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Mappa hastighet, pedaler och växlar från racingspel.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Låt tittare trycka på knappar genom att skriva i chatten.</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Låt startprogram, skript och assistenter arbeta med PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Lägg till enheter som program tillhandahåller.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Port, vanlig HTTP, åtkomstkod</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Virtuell handkontroll, ljud, port</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Automatisk återanslutning, port, parkopplingsidentitet, anslut via adress</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Port, DSX.exe-ersättare</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Portar, full hastighet och anpassade format</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Enhetstyper</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Varaktighet och utdata</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Varaktighet</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Hur länge överläggen för profil, handkontroller och enheter visas. Ett överlägg vid frånkoppling visas dubbelt så länge, och Utfällbar ruta för skiftlager visas så länge som lagret anger.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Hur länge överläggen för profil, handkontroller och enheter visas. Ett överlägg vid frånkoppling, och meddelandet om att en enhet tittar på den här datorn, visas dubbelt så länge. Utfällbar ruta för skiftlager visas så länge som lagret anger.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Utdata</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge-fönstret</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Telefoner</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Inga telefoner anslutna.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>En telefon som ansluter visas här och på sidan Enheter, där du tilldelar den till en handkontroll.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Fjärrspel</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Se och hör den här datorn på en annan enhet och spela därifrån. Inget behöver installeras på den.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Aktivera Fjärrspel</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Av. Ingen enhet kan titta på den här datorn.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Motorn är stoppad. Enheter kan titta när den startar.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Startar…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Pausad till {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Tittar just nu: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Redo. Ingen tittar.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Ett annat program eller Windows upptar port {0}, så ingen enhet kan öppna sidan. Välj en annan port under Mer.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Ett annat program eller Windows upptar UDP-port {0}, så ingen bild kan skickas. Välj en annan port under Mer.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Pausa</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 timme</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 timmar</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 dag</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Fortsätt</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Stoppa alla</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Stoppa och blockera</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Tittar just nu</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Anslut en telefon, surfplatta eller dator</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Samma nätverk</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Anslut enheten till samma nätverk som den här datorn.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Anslut enheten till samma ZeroTier-nätverk som den här datorn.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Skanna koden med dess kamera eller öppna adressen i dess webbläsare.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Webbläsaren varnar för att den inte känner till certifikatet från PadForge. Öppna varningens detaljer och gå vidare till sidan.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Tryck på Tillåt på den här datorn när den frågar.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS kunde inte konfigureras, så PadForge kan inte känna igen en enhet och frågar om den varje gång.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Enheter</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Låta ”{0}” titta på den här datorn?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Från en webbläsare på {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Från {0}, en parkopplad dator</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Den ser den här datorns skärm, hör dess ljud och spelar med sin egen handkontroll.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Låt den även styra den här datorn</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Med pekskärm, mus och tangentbord kan den göra allt du kan göra här.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Kom ihåg för den här enheten</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Från {0} sedan {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Från {0} sedan {1}. Anslutningen bröts. Den har två minuter på sig att komma tillbaka.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Den kan styra den här datorn.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Tittar just nu.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Tittade senast {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Har inte tittat än.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>Parkopplad dator.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Styr den här datorn</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Behörighet att titta</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Tillåt alltid</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Fråga varje gång</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Tillåt aldrig</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Fjärrspel använder webbhandkontrollens port: TCP för sidan, UDP för bilden.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Automatisk virtuell handkontroll</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>När en enhet som tittar spelar med sin skärmpad eller en handkontroll lägger PadForge till en Xbox 360-handkontroll för den, om inte en av dina virtuella handkontroller redan använder den.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Stäng av ljudet på den här datorn under strömning</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Den här datorns standardutdata är tyst medan en enhet tittar, och enheten hör ändå allt. När ingen längre tittar är ljudet som det var. På Windows 10 före version 2004 fortsätter HDMI och många USB-utgångar att spela.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Din kanal</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Ord som tittare kan skriva</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>En tittare skriver ett ord som !a, och PadForge trycker på det som !a är mappat till på raden Twitch-chatt på sidan Enheter. Tilldela raden till en handkontroll som vilken enhet som helst.</value></data>
@@ -1419,6 +1474,7 @@ En kopia av den föregående versionen finns i den här mappen: {1}</value></dat
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>En probleminspelning från {0} väntar på att du läser den.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Granska</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Markera inspelningen</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Stoppa Fjärrspel</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Appversion</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>.NET-körmiljö</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>SDL-version</value></data>
@@ -1858,7 +1914,7 @@ En kopia av den föregående versionen finns i den här mappen: {1}</value></dat
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Döljer den här enheten helt för andra program via HidHide-drivrutinen. När PadForge döljer en USB-handkontroll som redan var ansluten återansluts den i Windows, så allt som hade den öppen förlorar den. En Bluetooth-handkontroll, eller en som delar mottagare med en annan handkontroll, förblir tillgänglig för allt som öppnade den innan den doldes, tills den ansluter nästa gång.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Installera HidHide-drivrutinen för att aktivera det här alternativet</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Fånga upp mappade inmatningar (hookar)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Undertrycker bara de tangenter/knappar som är mappade och släpper igenom omappade inmatningar</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Håller bara de inmatningar du har mappat borta från andra program. Allt annat släpps igenom.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Testa inmatningar</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Välj en enhet för att se dess inställningar och testa dess inmatningar.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Axlar</value></data>
@@ -1887,7 +1943,7 @@ En kopia av den föregående versionen finns i den här mappen: {1}</value></dat
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>blockera mappade inmatningar från den här enheten</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (gäller alla anslutna enheter av typen {0})</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Om det här är din enda enhet av typen {0} kan du inte längre styra systemet. Fortsätt bara om du har en annan inmatningsenhet tillgänglig.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Om du mappar inmatningar som är nödvändiga för att styra systemet (t.ex. vänster-/högerklick, X/Y-rörelse) kan du förlora möjligheten att styra systemet. Fortsätt bara om du har en annan inmatningsenhet tillgänglig.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Om du mappar inmatningar som är nödvändiga för att styra systemet (t.ex. vänster-/högerklick, X/Y-rörelse) kan du förlora möjligheten att styra systemet. Fortsätt bara om du har en annan inmatningsenhet tillgänglig. Ett spel som läser musen direkt får ändå dess inmatningar. En USB-mus kan tas ifrån Windows med {0}.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Om du mappar inmatningar som är nödvändiga för att styra systemet (t.ex. vanliga tangenter) kan du förlora möjligheten att styra systemet. Fortsätt bara om du har en annan inmatningsenhet tillgänglig.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Detta kommer att {0}{1}.
 
@@ -5495,7 +5551,7 @@ Vill du att PadForge avinstallerar dem nu? Detta kräver förhöjd behörighet o
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Kunde inte nå motparten direkt. Prova Anslut via adress över en VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Den här datorns kod</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Byt koder med den andra personen: klistra in deras kod i Anslut via adress, under Mer, medan de klistrar in din, och klicka sedan båda på Parkoppla / anslut. Det öppnar en direkt väg över internet, utan att någon VPN behövs. Koden förnyas medan Fjärrlänk körs.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Det här nätverket kan inte upprätta direkta anslutningar (det ser ut som en mobil surfzon eller NAT på operatörsnivå). Använd en VPN som Tailscale, eller anslut från ett bredband i hemmet.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Det här nätverket kan inte upprätta direkta anslutningar (det ser ut som en mobil surfzon eller NAT på operatörsnivå). Länken går då via en reläserver, vilket ger mer fördröjning. En VPN som ZeroTier, eller ett bredband i hemmet, kan undvika det.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Kunde inte hitta den här datorns offentliga adress (nätverket kan blockera den trafik som behövs). Direkta anslutningar fungerar inte här. Använd en VPN, eller Anslut via adress i samma nätverk.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Låg batterinivå i handkontrollen</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Handkontroll</value></data>
@@ -6837,6 +6893,8 @@ Vill du att PadForge avinstallerar dem nu? Detta kräver förhöjd behörighet o
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Anslutna: {0}. Klicka för att öppna Automatisering.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>På den här datorn: {0}. Från webben: {1}. Klicka för att öppna Automatisering.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Anslutna från webben: {0}. Klicka för att öppna Automatisering.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Tittar på den här datorn: {0}. Klicka för att öppna Fjärrspel.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Tittar på den här datorn: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL-mappning</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Läses som</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Från</value></data>
@@ -7198,6 +7256,82 @@ Vill du att PadForge avinstallerar dem nu? Detta kräver förhöjd behörighet o
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Dolda</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Ta bort enheter</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Antal enheter som tas bort från enhetslistan och vars sparade inställningar glöms: {0}.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Fråga igen</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Försök igen</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Titta igen</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} om {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Ansluter</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Inget svar än</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} svarar inte. PadForge fortsätter försöka.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Söker efter {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Den här datorn har ingen anslutning till {0} just nu. PadForge fortsätter söka.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} behöver en nyare version av PadForge</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Versionen där har inte Fjärrspel än.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Söker efter en direktanslutning till {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Ingen direktanslutning</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Bilden kräver en direktanslutning till {0}, och det finns ingen än. PadForge fortsätter söka. En VPN som båda datorerna är med i, till exempel ZeroTier, ger dem en.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Tillåt det på {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>En ruta på {0} frågar om dess skärm ska visas här. Tryck på Tillåt där.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Den väntar i {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Startar bilden</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Väntar på Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} visar en säkerhetsfråga eller sin låsskärm, och Windows håller dem privata. Bilden kommer tillbaka efteråt.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Återansluter</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Anslutningen till {0} bröts.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge fortsätter försöka i {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Inte tillåtet</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Svaret på {0} var Tillåt inte.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} visar inte sin skärm för den här datorn. Det kan ändras på sidan Fjärrspel där.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Inget svar</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Ingen svarade på rutan på {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Inte än</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} tillät inte den här datorn för en liten stund sedan.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Fjärrspel är pausat</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Det är tillbaka {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Fyra enheter tittar</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} visar sin skärm för högst fyra enheter.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Andra enheter frågar</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Svara på rutorna på {0} först.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Stoppat på {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge på {0} avslutade bilden här.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Anslutningen förlorad</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} kom inte tillbaka.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Fjärrspel är av</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Slå på det i PadForge på {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Ingen skärm</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} har ingen skärm ansluten.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Ingen bild</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} kunde inte skapa bilden. Om den har en N-utgåva av Windows, installera Media Feature Pack där.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Bilden har avslutats</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Den här datorn kan inte visa den</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows egen avkodare för H.264-video fungerar inte här. Installera Media Feature Pack på en N-utgåva av Windows.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Den här datorn kan inte visa den</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Grafikkortet här har slutat fungera gång på gång. Det kan hjälpa att uppdatera dess drivrutin.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Klicka på bilden för att använda ditt tangentbord och din mus på {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows behöll ditt tangentbord och din mus på den här datorn. Klicka på bilden igen.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Tryck på Ctrl+Alt+Skift+Z för att få tillbaka ditt tangentbord och din mus från {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Om du vill använda ditt tangentbord och din mus här, slå på Styr den här datorn på sidan Fjärrspel i PadForge på {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Huvudskärm</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Skärm {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Ljud</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Volym</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Bildinställningar</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Lämna helskärm</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Kvalitet</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Minst fördröjning</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Balanserad</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Bäst bild</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Den här datorn hann inte med, så {0} skickar mindre till den. Välj en kvalitet för att prova full bild igen.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Skärm</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Bild</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Hela</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Fyll fönstret</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Pekarstorlek</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Titta</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Visar den datorns skärm i ett fönster här, med dess ljud.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Titta på en annan dator</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Se och hör en parkopplad dator här och spela på den med dina egna handkontroller.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Parkopplade datorer med PadForge 7 eller senare visas här medan de är anslutna. Parkoppla en på sidan [Fjärrlänk].</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Färgerna skickas direkt till {0}. Färger som ändras, till exempel en färgcykel eller färger som följer ljud, når inte fram. En färg som förblir densamma gör det.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Alla filer (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge-profil (*{0})|*{0}</value></data>

@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Näytöllä</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Muiden ohjelmien kanssa</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Käytä puhelinta tai tablettia ohjaimena.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Pelaa tämän tietokoneen pelejä puhelimella, tabletilla tai toisella tietokoneella.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Katsele ympärillesi pääseurantalaitteella tai VR-kuulokkeilla.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Yhdistä ajopelien nopeus, polkimet ja vaihteet ohjaimen toimintoihin.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Anna katsojien painaa painikkeita kirjoittamalla chattiin.</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Anna käynnistimien, skriptien ja avustajien toimia PadForge-sovelluksen kanssa.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Lisää laitteita, joita ohjelmat tarjoavat.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Portti, salaamaton HTTP, pääsykoodi</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Virtuaaliohjain, ääni, portti</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Automaattinen uudelleenyhdistys, portti, pariliitoksen tunniste, yhdistäminen osoitteella</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Portti, DSX.exe-korvike</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Portit, Täysi nopeus, Mukautetut formaatit</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Laitetyypit</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Kesto ja tulostus</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Kesto</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Kuinka kauan profiilin, ohjainten ja laitteiden peittokuvat näkyvät. Yhteyden katkeaminen näkyy kaksi kertaa pidempään, ja Vaihtokerroksen ponnahdusikkuna näkyy niin kauan kuin sen kerros määrittää.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Kuinka kauan profiilin, ohjainten ja laitteiden peittokuvat näkyvät. Yhteyden katkeaminen ja ilmoitus siitä, että laite katselee tätä tietokonetta, näkyvät kaksi kertaa pidempään. Vaihtokerroksen ponnahdusikkuna näkyy niin kauan kuin sen kerros määrittää.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Tulostus</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge-sovelluksen ikkuna</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Puhelimet</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Ei yhdistettyjä puhelimia.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Yhdistyvä puhelin näkyy tässä ja Laitteet-sivulla, jossa liität sen ohjaimeen.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Etäpeli</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Näe ja kuule tämä tietokone toisella laitteella ja pelaa sillä. Siihen ei tarvitse asentaa mitään.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Ota Etäpeli käyttöön</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Pois käytöstä. Mikään laite ei voi katsella tätä tietokonetta.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Moottori on pysäytetty. Laitteet voivat katsella, kun se käynnistyy.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Käynnistetään…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Keskeytetty {0} asti.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Katselee nyt: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Valmis. Kukaan ei katsele.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Toinen ohjelma tai Windows varaa porttia {0}, joten mikään laite ei voi avata sivua. Valitse toinen portti kohdassa Lisää.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Toinen ohjelma tai Windows varaa UDP-porttia {0}, joten kuvaa ei voi lähettää. Valitse toinen portti kohdassa Lisää.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Keskeytä</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 tunti</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 tuntia</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 päivä</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Jatka</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Pysäytä kaikki</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Pysäytä ja estä</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Katselee nyt</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Yhdistä puhelin, tabletti tai tietokone</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Sama verkko</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Aseta laite samaan verkkoon kuin tämä tietokone.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Liitä laite samaan ZeroTier-verkkoon kuin tämä tietokone.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Skannaa koodi sen kameralla tai avaa osoite sen selaimessa.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Selain varoittaa, ettei se tunne PadForge-sovelluksen varmennetta. Avaa varoituksen lisätiedot ja jatka sivulle.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Paina Salli tällä tietokoneella, kun se kysyy.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS:ää ei voitu ottaa käyttöön, joten PadForge ei pysty tunnistamaan laitetta ja kysyy siitä joka kerta.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Laitteet</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Saako ”{0}” katsella tätä tietokonetta?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Selaimesta osoitteessa {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Lähde: {0}, pariliitetty tietokone</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Se näkee tämän tietokoneen näytön, kuulee sen äänet ja pelaa omalla ohjaimellaan.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Salli sen myös hallita tätä tietokonetta</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Kosketuksella, hiirellä ja näppäimistöllä se voi tehdä kaiken, mitä sinä voit tehdä tässä.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Muista tämän laitteen kohdalla</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Lähde: {0}, alkaen klo {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Lähde: {0}, alkaen klo {1}. Yhteys katkesi. Sillä on kaksi minuuttia aikaa palata.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Se voi hallita tätä tietokonetta.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Katselee nyt.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Viimeksi katsellut {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Ei ole vielä katsellut.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>Pariliitetty tietokone.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Hallitse tätä tietokonetta</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Katselulupa</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Salli aina</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Kysy joka kerta</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Älä salli koskaan</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Etäpeli käyttää web-ohjaimen porttia: TCP sivulle, UDP kuvalle.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Automaattinen virtuaaliohjain</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Kun katseleva laite pelaa näytöllä näkyvällä ohjaimellaan tai peliohjaimella, PadForge lisää sille Xbox 360 -ohjaimen, ellei jokin virtuaaliohjaimistasi jo käytä sitä.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Mykistä tämä tietokone suoratoiston ajaksi</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Tämän tietokoneen oletuslähtö on hiljaa, kun jokin laite katselee, ja laite kuulee silti kaiken. Kun kukaan ei enää katsele, ääni palaa ennalleen. Windows 10:ssä ennen versiota 2004 HDMI-lähtö ja monet USB-lähdöt jatkavat toistoa.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Kanavasi</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Sanat, joita katsojat voivat kirjoittaa</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Katsoja kirjoittaa sanan, kuten !a, ja PadForge painaa sitä, mihin !a on yhdistetty Laitteet-sivun Twitch-chat-rivillä. Liitä rivi ohjaimeen kuten mikä tahansa laite.</value></data>
@@ -1419,6 +1474,7 @@ Kopio edellisestä versiosta on tässä kansiossa: {1}</value></data>
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>Ongelmatallenne ajalta {0} odottaa, että luet sen.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Tarkastele</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Merkitse tallenteeseen</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Pysäytä Etäpeli</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Sovelluksen versio</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>.NET-ajoympäristö</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>SDL-versio</value></data>
@@ -1858,7 +1914,7 @@ Kopio edellisestä versiosta on tässä kansiossa: {1}</value></data>
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Piilottaa tämän laitteen kokonaan muilta sovelluksilta HidHide-ajurin avulla. Kun PadForge piilottaa jo yhdistetyn USB-ohjaimen, se yhdistää ohjaimen uudelleen Windowsissa, joten kaikki sen auki pitäneet ohjelmat menettävät sen. Bluetooth-ohjain tai ohjain, joka jakaa vastaanottimen toisen ohjaimen kanssa, pysyy ennen piilotusta sen avanneiden ohjelmien käytössä seuraavaan yhdistämiseen asti.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Asenna HidHide-ajuri, jotta voit käyttää tätä asetusta</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Estä määritetyt syötteet (koukut)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Estää vain ne näppäimet/painikkeet, jotka on määritetty, ja päästää määrittämättömät syötteet läpi</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Vain määrittämäsi syötteet pidetään poissa muiden ohjelmien ulottuvilta. Kaikki muu pääsee läpi.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Testaa syötteitä</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Valitse laite nähdäksesi sen asetukset ja testataksesi sen syötteitä.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Akselit</value></data>
@@ -1887,7 +1943,7 @@ Kopio edellisestä versiosta on tässä kansiossa: {1}</value></data>
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>estää tämän laitteen määritetyt syötteet</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (koskee kaikkia yhdistettyjä laitteita, joiden tyyppi on {0})</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Jos tämä on ainoa {0}, et voi enää käyttää järjestelmääsi. Jatka vain, jos käytettävissäsi on toinen syöttölaite.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Jos määrität syötteitä, jotka ovat välttämättömiä järjestelmän käytölle (esimerkiksi vasen/oikea napsautus, X/Y-liike), saatat menettää järjestelmäsi hallinnan. Jatka vain, jos käytettävissäsi on toinen syöttölaite.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Jos määrität syötteitä, jotka ovat välttämättömiä järjestelmän käytölle (esimerkiksi vasen/oikea napsautus, X/Y-liike), saatat menettää järjestelmäsi hallinnan. Jatka vain, jos käytettävissäsi on toinen syöttölaite. Hiirtä suoraan lukeva peli saa sen syötteet silti. USB-hiiren voi ottaa pois Windowsilta kytkimellä {0}.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Jos määrität syötteitä, jotka ovat välttämättömiä järjestelmän käytölle (esimerkiksi yleisiä näppäimiä), saatat menettää järjestelmäsi hallinnan. Jatka vain, jos käytettävissäsi on toinen syöttölaite.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Toiminto {0}{1}.
 
@@ -5495,7 +5551,7 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Vertaiseen ei saatu suoraa yhteyttä. Kokeile yhdistämistä osoitteella VPN:n kautta.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Tämän tietokoneen koodi</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Vaihda koodeja toisen henkilön kanssa: liitä hänen koodinsa kohtaan Yhdistä osoitteella, kohdassa Lisää, samalla kun hän liittää sinun koodisi, ja valitkaa sitten kumpikin Muodosta pari / yhdistä. Näin avautuu suora yhteys internetin yli ilman VPN:ää. Koodi päivittyy Etälinkin ollessa käynnissä.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Tämä verkko ei pysty muodostamaan suoria yhteyksiä (se näyttää mobiilitukiasemalta tai operaattoritason NAT-verkolta). Käytä VPN:ää, kuten Tailscalea, tai yhdistä kotilaajakaistalta.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Tämä verkko ei pysty muodostamaan suoria yhteyksiä (se näyttää mobiilitukiasemalta tai operaattoritason NAT-verkolta). Tällöin yhteys kulkee välityspalvelimen kautta, mikä lisää viivettä. Sen voi välttää VPN-verkolla, kuten ZeroTier, tai kotilaajakaistalla.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Tämän tietokoneen julkista osoitetta ei löytynyt (verkko saattaa estää tarvittavan liikenteen). Suorat yhteydet eivät toimi täällä. Käytä VPN:ää tai yhdistä osoitteella samassa verkossa.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Ohjaimen akku vähissä</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Ohjain</value></data>
@@ -6837,6 +6893,8 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Yhdistetty: {0}. Avaa Automaatio napsauttamalla.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Tässä tietokoneessa: {0}. Verkosta: {1}. Avaa Automaatio napsauttamalla.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Yhdistetty verkosta: {0}. Avaa Automaatio napsauttamalla.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Tätä tietokonetta katselee: {0}. Avaa Etäpeli napsauttamalla.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Tätä tietokonetta katselee: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL-määritys</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Luetaan nimellä</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Lähde</value></data>
@@ -7198,6 +7256,82 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Piilotettu</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Poista laitteet</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} laitetta poistetaan laiteluettelosta, ja niiden tallennetut asetukset unohdetaan.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Kysy uudelleen</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Yritä uudelleen</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Katsele uudelleen</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} {1} kuluttua</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Yhdistetään</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Ei vielä vastausta</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} ei vastaa. PadForge jatkaa yrittämistä.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Etsitään: {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Tällä tietokoneella ei juuri nyt ole yhteyttä tietokoneeseen {0}. PadForge jatkaa etsimistä.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} tarvitsee uudemman PadForge-version</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Siellä olevassa versiossa ei vielä ole Etäpeliä.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Etsitään suoraa yhteyttä tietokoneeseen {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Ei suoraa yhteyttä</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Kuva vaatii suoran yhteyden tietokoneeseen {0}, eikä sellaista vielä ole. PadForge jatkaa etsimistä. VPN, jossa molemmat tietokoneet ovat, kuten ZeroTier, antaa sellaisen.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Salli se tietokoneella {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Tietokoneella {0} näkyy kysymys, saako sen näytön näyttää täällä. Paina siellä Salli.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Se odottaa {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Käynnistetään kuvaa</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Odotetaan Windowsia</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} näyttää Käyttäjätilien valvonnan kehotteen tai lukitusnäytön, ja Windows pitää ne yksityisinä. Kuva palaa sen jälkeen.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Yhdistetään uudelleen</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Yhteys tietokoneeseen {0} katkesi.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge yrittää vielä {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Ei sallittu</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Vastaus tietokoneella {0} oli Älä salli.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} ei näytä näyttöään tälle tietokoneelle. Sen Etäpeli-sivulla voi muuttaa tämän.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Ei vastausta</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Kukaan ei vastannut kysymykseen tietokoneella {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Ei vielä</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ei hetki sitten sallinut tätä tietokonetta.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Etäpeli on keskeytetty</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Se on taas käytössä {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Neljä laitetta katselee</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} näyttää näyttönsä enintään neljälle laitteelle.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Muut laitteet kysyvät</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Vastaa ensin kysymyksiin tietokoneella {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Pysäytetty tietokoneella {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>Tietokoneella {0} oleva PadForge lopetti kuvan näyttämisen täällä.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Yhteys menetettiin</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} ei palannut.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Etäpeli on pois käytöstä</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Ota se käyttöön PadForge-sovelluksessa tietokoneella {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Ei näyttöä</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Tietokoneeseen {0} ei ole liitetty näyttöä.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Ei kuvaa</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ei pystynyt muodostamaan kuvaa. Jos siinä on Windowsin N-versio, asenna sinne Media Feature Pack.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Kuva on päättynyt</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Tämä tietokone ei voi näyttää sitä</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windowsin oma H.264-videon purkaja ei toimi tässä. Jos käytössä on Windowsin N-versio, asenna Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Tämä tietokone ei voi näyttää sitä</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Tämän koneen näytönohjain epäonnistui toistuvasti. Sen ohjaimen päivittäminen voi auttaa.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Napsauta kuvaa, niin näppäimistösi ja hiiresi toimivat tietokoneella {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows piti näppäimistösi ja hiiresi tällä tietokoneella. Napsauta kuvaa uudelleen.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Saat näppäimistösi ja hiiresi takaisin tietokoneelta {0} painamalla Ctrl+Alt+Vaihto+Z.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Jos haluat käyttää näppäimistöäsi ja hiirtäsi täällä, ota Hallitse tätä tietokonetta käyttöön PadForge-sovelluksen Etäpeli-sivulla tietokoneella {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Ensisijainen näyttö</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Näyttö {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Ääni</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Äänenvoimakkuus</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Kuva-asetukset</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Poistu koko näytöstä</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Laatu</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Pienin viive</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Tasapainotettu</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Paras kuva</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Tämä tietokone ei pysynyt mukana, joten {0} lähettää sille vähemmän. Valitse laatu, niin täyttä kuvaa yritetään uudelleen.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Näyttö</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Kuva</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Kokonainen</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Täytä ikkuna</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Osoittimen koko</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Katsele</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Näyttää kyseisen tietokoneen näytön ikkunassa täällä äänineen.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Katsele toista tietokonetta</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Näe ja kuule pariliitetty tietokone täällä ja pelaa sillä omilla ohjaimillasi.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Pariliitetyt tietokoneet, joissa on PadForge 7 tai uudempi, näkyvät tässä, kun ne ovat yhteydessä. Muodosta pari [Etälinkki]-sivulla.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Värit lähetetään suoraan laitteeseen {0}. Muuttuvat värit, kuten värikierto tai ääntä seuraavat värit, eivät pääse perille. Muuttumaton väri pääsee.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Kaikki tiedostot (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge-profiili (*{0})|*{0}</value></data>

@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Trên màn hình</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Với chương trình khác</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Dùng điện thoại hoặc máy tính bảng làm tay cầm.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Chơi trò chơi của PC này trên điện thoại, máy tính bảng hoặc PC khác.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Nhìn quanh bằng thiết bị theo dõi đầu hoặc kính VR.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Ánh xạ tốc độ, bàn đạp và số từ các trò chơi lái xe.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Cho người xem nhấn nút bằng cách gõ trong chat.</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Cho trình khởi chạy, tập lệnh và trợ lý làm việc với PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Thêm thiết bị do chương trình cung cấp.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Cổng, HTTP thường, mã truy cập</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Tay cầm ảo, âm thanh, cổng</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Tự động kết nối lại, cổng, danh tính ghép đôi, kết nối bằng địa chỉ</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Cổng, DSX.exe thay thế</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Cổng, Tốc độ tối đa, Định dạng tùy chỉnh</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Loại thiết bị</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Thời lượng và đầu ra</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Thời lượng</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Thời gian các lớp phủ hồ sơ, tay cầm và thiết bị được giữ lại. Lớp phủ ngắt kết nối được giữ lâu gấp đôi, còn Cửa sổ bật lên của lớp shift được giữ theo thời gian mà lớp đó đặt.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Thời gian các lớp phủ hồ sơ, tay cầm và thiết bị được giữ lại. Lớp phủ ngắt kết nối và thông báo có thiết bị đang xem PC này được giữ lâu gấp đôi. Cửa sổ bật lên của lớp shift được giữ theo thời gian mà lớp đó đặt.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Đầu ra</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Cửa sổ của PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Điện thoại</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Chưa có điện thoại nào kết nối.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Điện thoại khi kết nối sẽ hiện ở đây và trên trang Thiết bị, nơi bạn gán nó cho một tay cầm.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Chơi từ xa</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Xem và nghe PC này trên thiết bị khác rồi chơi từ đó. Không cần cài gì trên thiết bị đó.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Bật Chơi từ xa</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Đang tắt. Không thiết bị nào xem được PC này.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Công cụ đang dừng. Thiết bị có thể xem khi công cụ chạy.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Đang khởi động…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Tạm dừng đến {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Hiện đang xem: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Sẵn sàng. Chưa có ai đang xem.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Một chương trình khác hoặc Windows đang giữ cổng {0} nên không thiết bị nào mở được trang. Hãy chọn cổng khác trong mục Thêm.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Một chương trình khác hoặc Windows đang giữ cổng UDP {0} nên không gửi được hình ảnh. Hãy chọn cổng khác trong mục Thêm.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Tạm dừng</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 giờ</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 giờ</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 ngày</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Tiếp tục</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Dừng tất cả</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Dừng và chặn</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Đang xem</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Kết nối điện thoại, máy tính bảng hoặc PC</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Cùng mạng</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Đặt thiết bị cùng mạng với PC này.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Cho thiết bị tham gia cùng mạng ZeroTier với PC này.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Quét mã bằng camera của thiết bị, hoặc mở địa chỉ trong trình duyệt của nó.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Trình duyệt cảnh báo rằng nó không biết chứng chỉ của PadForge. Hãy mở phần chi tiết của cảnh báo rồi tiếp tục đến trang.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Nhấn Cho phép trên PC này khi được hỏi.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>Không thiết lập được HTTPS, nên PadForge không nhận ra được thiết bị và lần nào cũng hỏi về nó.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Thiết bị</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Cho “{0}” xem PC này?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Từ một trình duyệt tại {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Từ {0}, một PC đã ghép đôi</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Thiết bị này sẽ thấy màn hình của PC này, nghe âm thanh của PC này và chơi bằng tay cầm riêng của nó.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Cho phép nó điều khiển cả PC này</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Với cảm ứng, chuột và bàn phím, nó làm được mọi việc bạn làm được tại đây.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Ghi nhớ cho thiết bị này</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Từ {0}, bắt đầu lúc {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Từ {0}, bắt đầu lúc {1}. Kết nối đã bị ngắt. Thiết bị có hai phút để quay lại.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Nó có thể điều khiển PC này.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Đang xem.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Xem lần cuối {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Chưa xem lần nào.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>PC đã ghép đôi.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Điều khiển PC này</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Quyền xem</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Luôn cho phép</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Hỏi mỗi lần</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Không bao giờ cho phép</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Chơi từ xa dùng cổng của tay cầm web: TCP cho trang, UDP cho hình ảnh.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Tay cầm ảo tự động</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Khi một thiết bị đang xem chơi bằng bảng nút trên màn hình hoặc bằng tay cầm, PadForge thêm một tay cầm Xbox 360 cho nó, trừ khi một trong các tay cầm ảo của bạn đã dùng nó.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Tắt tiếng PC này khi phát trực tuyến</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Đầu ra mặc định của PC này im lặng khi có thiết bị đang xem, còn thiết bị đó vẫn nghe được mọi thứ. Khi không còn ai xem, âm thanh trở lại như trước. Trên Windows 10 trước phiên bản 2004, HDMI và nhiều đầu ra USB vẫn tiếp tục phát.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Kênh của bạn</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Từ người xem có thể gõ</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Người xem gõ một từ như !a, và PadForge nhấn nút mà !a được ánh xạ tới trên hàng Chat Twitch của trang Thiết bị. Hãy gán hàng đó cho một tay cầm như mọi thiết bị.</value></data>
@@ -1419,6 +1474,7 @@ Bản sao của phiên bản trước nằm trong thư mục này: {1}</value></
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>Một bản ghi sự cố từ {0} đang chờ bạn đọc.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Xem lại</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Đánh dấu bản ghi</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Dừng Chơi từ xa</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Phiên bản ứng dụng</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>.NET Runtime</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>Phiên bản SDL</value></data>
@@ -1858,7 +1914,7 @@ Bản sao của phiên bản trước nằm trong thư mục này: {1}</value></
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Ẩn hoàn toàn thiết bị này khỏi các ứng dụng khác thông qua trình điều khiển HidHide. Khi PadForge ẩn một tay cầm USB đã kết nối từ trước, nó kết nối lại tay cầm đó trong Windows, nên mọi chương trình đang mở tay cầm sẽ mất nó. Tay cầm Bluetooth, hoặc tay cầm dùng chung đầu thu với tay cầm khác, vẫn ở lại với những chương trình đã mở nó trước khi bị ẩn cho đến lần kết nối tiếp theo.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Hãy cài đặt trình điều khiển HidHide để bật tùy chọn này</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Chặn các đầu vào đã ánh xạ (hook)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Chỉ chặn những phím/nút đã được ánh xạ, cho phép các đầu vào chưa ánh xạ đi qua</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Chỉ những đầu vào bạn đã ánh xạ mới bị chặn khỏi các chương trình khác. Mọi đầu vào còn lại vẫn đi qua.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Kiểm tra đầu vào</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Chọn một thiết bị để xem thiết lập và kiểm tra đầu vào của nó.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Trục</value></data>
@@ -1887,7 +1943,7 @@ Bản sao của phiên bản trước nằm trong thư mục này: {1}</value></
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>chặn các đầu vào đã ánh xạ từ thiết bị này</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (áp dụng cho mọi {0} đang kết nối)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Nếu đây là {0} duy nhất của bạn, bạn sẽ mất khả năng tương tác với hệ thống. Chỉ tiếp tục nếu bạn có sẵn một thiết bị đầu vào khác.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Nếu bạn ánh xạ các đầu vào thiết yếu cho việc tương tác với hệ thống (ví dụ nhấp chuột trái/phải, di chuyển X/Y), bạn có thể mất khả năng điều khiển hệ thống. Chỉ tiếp tục nếu bạn có sẵn một thiết bị đầu vào khác.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Nếu bạn ánh xạ các đầu vào thiết yếu cho việc tương tác với hệ thống (ví dụ nhấp chuột trái/phải, di chuyển X/Y), bạn có thể mất khả năng điều khiển hệ thống. Chỉ tiếp tục nếu bạn có sẵn một thiết bị đầu vào khác. Trò chơi đọc chuột trực tiếp vẫn nhận được tín hiệu của chuột. Có thể tách chuột USB khỏi Windows bằng {0}.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Nếu bạn ánh xạ các đầu vào thiết yếu cho việc tương tác với hệ thống (ví dụ các phím thông dụng), bạn có thể mất khả năng điều khiển hệ thống. Chỉ tiếp tục nếu bạn có sẵn một thiết bị đầu vào khác.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Thao tác này sẽ {0}{1}.
 
@@ -5495,7 +5551,7 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Không kết nối trực tiếp được đến máy ngang hàng. Hãy thử Kết nối bằng địa chỉ qua VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Mã của PC này</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Hãy trao đổi mã với người kia: dán mã của họ vào Kết nối bằng địa chỉ, trong mục Thêm, trong khi họ dán mã của bạn, rồi cả hai cùng nhấp Ghép đôi / Kết nối. Thao tác đó mở một đường trực tiếp qua internet, không cần VPN. Mã được làm mới trong lúc Liên kết từ xa đang chạy.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Mạng này không tạo được kết nối trực tiếp (có vẻ là điểm phát sóng di động hoặc NAT cấp nhà mạng). Hãy dùng VPN như Tailscale, hoặc kết nối từ mạng băng thông rộng tại nhà.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Mạng này không tạo được kết nối trực tiếp (có vẻ là điểm phát sóng di động hoặc NAT cấp nhà mạng). Khi đó liên kết chạy qua máy chủ chuyển tiếp, làm tăng độ trễ. Một VPN như ZeroTier, hoặc mạng băng thông rộng tại nhà, có thể tránh được điều đó.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Không tìm được địa chỉ công khai của PC này (mạng có thể đang chặn lưu lượng cần thiết). Kết nối trực tiếp sẽ không hoạt động ở đây. Hãy dùng VPN, hoặc Kết nối bằng địa chỉ trong cùng một mạng.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Pin tay cầm yếu</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Tay cầm</value></data>
@@ -6837,6 +6893,8 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Đang kết nối: {0}. Bấm để mở Tự động hóa.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Trên PC này: {0}. Từ web: {1}. Bấm để mở Tự động hóa.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Kết nối từ web: {0}. Bấm để mở Tự động hóa.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Đang xem PC này: {0}. Nhấp để mở Chơi từ xa.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Đang xem PC này: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Ánh xạ SDL</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Được đọc là</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Từ</value></data>
@@ -7198,6 +7256,82 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Đã ẩn</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Gỡ bỏ các thiết bị</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} thiết bị sẽ bị gỡ khỏi danh sách thiết bị và các thiết lập đã lưu của chúng sẽ bị xóa.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Hỏi lại</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Thử lại</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Xem lại</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} sau {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Đang kết nối</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Chưa có trả lời</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} không trả lời. PadForge vẫn đang thử.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Đang tìm {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>PC này hiện không có kết nối đến {0}. PadForge vẫn đang tìm.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} cần PadForge mới hơn</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Phiên bản trên PC đó chưa có Chơi từ xa.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Đang tìm kết nối trực tiếp đến {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Không có kết nối trực tiếp</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Hình ảnh cần kết nối trực tiếp đến {0}, mà hiện chưa có. PadForge vẫn đang tìm. Một VPN mà cả hai PC cùng tham gia, chẳng hạn ZeroTier, sẽ tạo được kết nối đó.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Hãy cho phép trên {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Một hộp thoại trên {0} đang hỏi có hiển thị màn hình của PC đó ở đây không. Hãy nhấn Cho phép trên PC đó.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Hộp thoại chờ thêm {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Đang bắt đầu hình ảnh</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Đang chờ Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} đang hiện lời nhắc bảo mật hoặc màn hình khóa, và Windows giữ riêng tư những màn hình đó. Hình ảnh sẽ trở lại sau đó.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Đang kết nối lại</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Kết nối đến {0} đã bị ngắt.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge sẽ tiếp tục thử trong {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Không được phép</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Câu trả lời trên {0} là Không cho phép.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} không hiển thị màn hình của nó cho PC này. Có thể thay đổi điều đó trên trang Chơi từ xa của PC đó.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Không có trả lời</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Không ai trả lời hộp thoại trên {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Chưa được</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} vừa mới không cho phép PC này.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Chơi từ xa đang tạm dừng</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Chơi từ xa sẽ hoạt động lại {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Bốn thiết bị đang xem</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} hiển thị màn hình của nó cho tối đa bốn thiết bị.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Các thiết bị khác đang hỏi</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Hãy trả lời các hộp thoại trên {0} trước.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Đã dừng trên {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge trên {0} đã kết thúc hình ảnh ở đây.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Mất kết nối</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} không quay lại.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Chơi từ xa đang tắt</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Hãy bật tính năng này trong PadForge trên {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Không có màn hình hiển thị</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} không gắn màn hình hiển thị nào.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Không có hình ảnh</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} không tạo được hình ảnh. Nếu PC đó dùng phiên bản N của Windows, hãy cài Media Feature Pack trên PC đó.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Hình ảnh đã kết thúc</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC này không hiển thị được</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Bộ giải mã video H.264 của Windows không hoạt động trên PC này. Trên phiên bản N của Windows, hãy cài Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>PC này không hiển thị được</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Card đồ họa trên PC này đã lỗi nhiều lần. Cập nhật trình điều khiển của card có thể giúp ích.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Nhấp vào hình ảnh để dùng bàn phím và chuột của bạn trên {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows đã giữ bàn phím và chuột của bạn lại trên PC này. Hãy nhấp vào hình ảnh lần nữa.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Nhấn Ctrl+Alt+Shift+Z để lấy lại bàn phím và chuột của bạn từ {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Để dùng bàn phím và chuột của bạn ở đây, hãy bật Điều khiển PC này trên trang Chơi từ xa của PadForge trên {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Màn hình chính</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Màn hình hiển thị {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Âm thanh</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Âm lượng</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Cài đặt hình ảnh</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Thoát toàn màn hình</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Chất lượng</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Trễ ít nhất</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Cân bằng</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Hình ảnh đẹp nhất</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>PC này không theo kịp nên {0} đang gửi ít hơn. Chọn một mức chất lượng để thử lại hình ảnh đầy đủ.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Màn hình hiển thị</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Hình ảnh</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Toàn bộ</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Lấp đầy cửa sổ</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Kích thước con trỏ</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Xem</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Hiển thị màn hình của PC đó trong một cửa sổ ở đây, kèm âm thanh.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Xem PC khác</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Xem và nghe một PC đã ghép đôi ngay tại đây, và chơi trên PC đó bằng tay cầm của bạn.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Các PC đã ghép đôi có PadForge 7 trở lên được liệt kê ở đây khi đang kết nối. Hãy ghép đôi một PC trên trang [Liên kết từ xa].</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Màu được gửi thẳng đến {0}. Các màu thay đổi, như màu chuyển vòng hoặc màu theo âm thanh, sẽ không đến được thiết bị. Màu giữ nguyên thì vẫn đến.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Tất cả tệp (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Hồ sơ PadForge (*{0})|*{0}</value></data>

@@ -764,7 +764,7 @@
   <data name="Devices_HideTooltip" xml:space="preserve"><value>HidHide driver se ii device ke dusra application se pura chhupaawe hai. Jab PadForge ek USB controller ke chhupaawe hai jon pahile se connect rahaa, uu ise Windows me fir se connect kare hai, isliye jon program ise khol ke rakhis rahaa, uu ise kho dewe hai. Ek Bluetooth controller, ya jon dusra controller ke saath receiver share kare hai, chhupe se pahile jon program ise kholis, uske saath agla connect tak rahe hai.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Ii option chalu kare ke liye HidHide driver install karo</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Map karaa input consume karo (hook)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Khaali uu key aur button ke roke hai jon map hai, aur bina map wala input ke paar jaawe de hai</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Khaali uu input ke dusra program se door rakhe hai jon aap map karaa. Baaki sab input paar jaawe hai.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Input test karo</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Ek device select karo, iske settings dekhe aur iske input test kare ke liye.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Axis</value></data>
@@ -793,7 +793,7 @@
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>ii device se map karaa input roko</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (har connect karaa {0} pe lage hai)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Agar ii aap ke ekke {0} hai, to aap apan system ke control nai kare sake. Khaali tab aage badho jab aap ke paas dusra input device hai.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Agar aap system chalaae ke liye zaroori input map karo (jaise left/right click, X/Y movement), to aap apan system ke control nai kare sake. Khaali tab aage badho jab aap ke paas dusra input device hai.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Agar aap system chalaae ke liye zaroori input map karo (jaise left/right click, X/Y movement), to aap apan system ke control nai kare sake. Khaali tab aage badho jab aap ke paas dusra input device hai. Jon game mouse ke seedha padhe hai, uske tab bhi mouse ke input mile hai. USB mouse ke Windows se “{0}” use karke hataawa jaae sake hai.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Agar aap system chalaae ke liye zaroori input map karo (jaise aam key), to aap apan system ke control nai kare sake. Khaali tab aage badho jab aap ke paas dusra input device hai.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Ii kaam: {0}{1}.
 
@@ -3411,7 +3411,7 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Peer tak seedha nai pahunche sakis. VPN pe Address se connect karo ke try karo.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Ii PC ke code</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Dusra aadmi ke saath code badlo: unke wala More ke neeche Address se connect karo me paste karo, jab uu tumhar wala paste kare, phir tum dono Pair / Connect click karo. Isse internet ke paar ek seedha raasta khule hai, koi VPN nai chahi. Remote Link chale tak code naya hoe rahe hai.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Ii network seedha connection nai banaae sake (ii mobile hotspot ya carrier grade NAT jaisa lage hai). Tailscale jaisa ek VPN use karo, ya ghar ke broadband se connect karo.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Ii network seedha connection nai banaae sake (ii mobile hotspot ya carrier grade NAT jaisa lage hai). Tab link ek relay se jaawe hai, jisse deri badhe hai. ZeroTier jaisa VPN, ya ghar ke broadband, isse bachae sake hai.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Ii PC ke public address nai mila (network shayad jaruri traffic ke rok de hai). Seedha connection yahan nai chale. Ek VPN use karo, ya wahi network pe Address se connect karo.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Controller ke battery kam hai</value></data>
   <data name="Battery_LowText_Format" xml:space="preserve"><value>{0}: {1}% battery bachaa hai</value></data>
@@ -4514,6 +4514,59 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Phone</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Koi phone connect nai hai.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Jon phone connect kare, uu hiyan aur Device page pe dikhe, jahan tum uske controller ke assign karo.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Remote Play</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Ii PC ke dusra device pe dekho aur suno, aur wahan se khelo. Uu device pe kuch install nai kare ke hai.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Remote Play chalu karo</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Off hai. Koi device ii PC ke nai dekhe sake hai.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Engine ruka hai. Engine shuru hoe pe device dekhe sake hai.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Shuru hoe rahaa…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>{0} tak pause hai.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Abhi dekhe hai: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Taiyaar hai. Koi nai dekhe hai.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Port {0} ke dusra program ya Windows use kare hai, isliye koi device page nai khole sake hai. Aur ke neeche dusra port chuno.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>UDP port {0} ke dusra program ya Windows use kare hai, isliye picture nai bheja jaae sake hai. Aur ke neeche dusra port chuno.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Pause</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 ghanta</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 ghanta</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 din</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Fir se chalao</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Sab ke roko</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Roko aur block karo</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Abhi dekhe hai</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Phone, tablet ya PC connect karo</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Ek hi network</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Device ke ii PC wala network pe rakho.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Device ke ii PC wala ZeroTier network me join karo.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Uske camera se code scan karo, ya uske browser me address kholo.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Browser warning de hai ki uu PadForge ke certificate nai jaane. Warning ke details kholo aur page pe aage jaao.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Jab ii PC puche, tab ii PC pe Allow karo dabao.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS set up nai hoe sakis, isliye PadForge device ke nai pahichaane sake hai aur har baar uske baare me puche hai.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Device</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>“{0}” ke ii PC dekhe do?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>{0} pe ek browser se</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>{0} se, ek pair karaa PC</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Uu device ii PC ke screen dekhe hai, iske awaaz sune hai aur apan controller se khele hai.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Uske ii PC control bhi kare do</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Touch, mouse aur keyboard se uu device sab kuch kare sake hai jon aap yahan kare sako.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Ii device ke liye yaad rakho</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>{0} se dekhe hai, {1} baje se.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>{0} se dekhe hai, {1} baje se. Connection tuut gais. Uske lage wapas aae ke liye do minute hai.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Uu ii PC ke control kare sake hai.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Abhi dekhe hai.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Aakhri baar {0} dekhis.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Abhi tak nai dekhis.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>Pair karaa PC.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Ii PC control karo</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Dekhe ke permission</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Hamesa allow karo</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Har baar pucho</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Kabhi allow mat karo</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play web controller ke port use kare hai: page ke liye TCP, picture ke liye UDP.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Automatic virtual controller</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Jab dekhe wala device apan screen wala pad ya controller se khele hai, PadForge uske liye ek Xbox 360 controller add kare hai, agar aap ke koi virtual controller uske pahile se use nai kare hai.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Streaming ke time ii PC ke awaaz band karo</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Jab tak koi device dekhe hai, ii PC ke default output se awaaz nai aawe hai, aur device tab bhi sab kuch sune hai. Jab koi nai dekhe hai, awaaz pahile ke rakam wapas aae jaawe hai. Version 2004 se pahile wala Windows 10 pe, HDMI aur bahut USB output bajte rahe hai.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Aap ke channel</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Shabd jon viewer type kar sake</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Ek viewer !a jaisan word type kare hai, aur PadForge uu cheez dabaawe hai jon Device page ke Twitch chat row pe !a se map hai. Uu row ke koi bhi device ke rakam ek controller ke assign karo.</value></data>
@@ -5150,10 +5203,12 @@ PadForge details ke PadForge.exe ke bagal me crash.log me nai likh sakis. Iske r
   <data name="Status_RemovingBthPS3" xml:space="preserve"><value>BthPS3 hat rahaa…</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Dusra program ke saathe</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Phone ya tablet ke controller ke rakam use karo.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Ii PC ke game phone, tablet ya dusra PC pe khelo.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Head tracker ya VR headset se chaaro taraf dekho.</value></data>
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Launcher, script aur assistant ke PadForge ke saathe kaam kare do.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Program jon device dete hai, uu add karo.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Port, saadha HTTP, access code</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Virtual controller, awaaz, port</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Auto-Reconnect, port, pairing identity, address se connect</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Mapping wala device ke naam jab uu disconnect hoe.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Mapping wala device ke naam aur jon virtual controller ke uu chalaawe hai, jab uu connect hoe.</value></data>
@@ -5161,7 +5216,7 @@ PadForge details ke PadForge.exe ke bagal me crash.log me nai likh sakis. Iske r
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Device ke kisam</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Kitna der aur output</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Kitna der</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Profile, controller aur device ke overlay kitna der rahe. Disconnect wala dugna der rahe, aur Shift layer flyout utna der rahe jitna uske layer set kare hai.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Profile, controller aur device ke overlay kitna der rahe. Disconnect wala, aur uu note ki ek device ii PC ke dekhe hai, dugna der rahe. Shift layer flyout utna der rahe jitna uske layer set kare hai.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Output</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge ke window</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -5597,6 +5652,7 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="Automation_Pointer_Pick_Format" xml:space="preserve"><value>{0} chuno.</value></data>
   <data name="Automation_Pointer_ClearSearch" xml:space="preserve"><value>Search box khaali karo.</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Recording me nisaan lagaao</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Remote Play roko</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>App version</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>.NET runtime</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>SDL version</value></data>
@@ -5962,6 +6018,8 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Connect hai: {0}. Automation khole ke liye click karo.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Ii PC pe: {0}. Web se: {1}. Automation khole ke liye click karo.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Web se connect hai: {0}. Automation khole ke liye click karo.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Ii PC ke dekhe hai: {0}. Remote Play khole ke click karo.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Ii PC ke dekhe hai: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL mapping</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Aise padha</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Kahan se</value></data>
@@ -6366,4 +6424,80 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Chhupa hai</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Sab device hatao</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} device, device list se hataawa jaai aur unke save karaa settings bhula dewa jaai.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Fir se pucho</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Fir se try karo</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Fir se dekho</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0}, {1} me</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Connect hoe rahaa hai</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Abhi tak jawaab nai</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} jawaab nai de hai. PadForge try karte rahe hai.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>{0} ke khoje hai</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Ii PC ke abhi {0} se connection nai hai. PadForge khojte rahe hai.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} ke naya PadForge chahi</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Wahan wala version me abhi Remote Play nai hai.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>{0} se seedha connection khoje hai.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Seedha connection nai hai</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Picture ke liye {0} se seedha connection chahi, aur abhi koi nai hai. PadForge khojte rahe hai. Ek VPN jisme dono PC hai, jaise ZeroTier, seedha connection de hai.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>{0} pe allow karo</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>{0} pe ek sawaal puche hai ki uske screen yahan dikhaawe ki nai. Wahan Allow karo dabao.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Sawaal {0} tak rahi.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Picture shuru hoe rahaa hai</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Windows ke intazaar</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} pe security prompt ya lock screen hai, aur Windows uske private rakhe hai. Uske baad picture wapas aai.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Fir se connect hoe rahaa hai</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>{0} se connection tuut gais.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge aur {0} tak try kari.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Allow nai karaa gais</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>{0} pe jawaab rahaa: Allow mat karo.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} apan screen ii PC ke nai dikhaawe hai. Uske Remote Play page pe ii badla jaae sake hai.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Koi jawaab nai</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>{0} pe sawaal ke koi jawaab nai dis.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Abhi nai</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} thoda der pahile ii PC ke allow nai karis.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play pause hai</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Uu {0} wapas aai.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Chaar device dekhe hai</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} apan screen jaada se jaada chaar device ke dikhaawe hai.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Dusra device puche hai</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Pahile {0} pe sab sawaal ke jawaab do.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>{0} pe roka gais</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>{0} pe PadForge yahan ke picture band kar dis.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Connection tuut gais</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} wapas nai aais.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Remote Play Off hai</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>{0} pe PadForge me uske On karo.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Koi display nai</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} me koi display nai laga hai.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Koi picture nai</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} picture nai banae sakis. Agar uspe Windows ke N edition hai, to wahan Media Feature Pack install karo.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Picture khatam hoe gais</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Ii PC picture nai dikhae sake hai</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>H.264 video ke liye Windows ke apan decoder yahan kaam nai kare hai. Windows ke N edition pe Media Feature Pack install karo.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Ii PC picture nai dikhae sake hai</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Yahan ke graphics card baar baar fail hoe gais. Uske driver update kare se madad mile sake hai.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>{0} pe apan keyboard aur mouse use kare ke liye picture pe click karo.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows aap ke keyboard aur mouse ii PC pe rakhis. Picture pe fir se click karo.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>{0} se apan keyboard aur mouse wapas lewe ke liye Ctrl+Alt+Shift+Z dabao.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Yahan apan keyboard aur mouse use kare ke liye, {0} pe PadForge ke Remote Play page me “Ii PC control karo” On karo.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Main display</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Display {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Awaaz</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Volume</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Picture ke setting</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Full screen band karo</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Quality</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Sab se kam deri</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Balance</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Sab se achchha picture</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Ii PC picture ke saath nai chale sakis, isliye {0} kam bheje hai. Pura picture fir se try kare ke liye ek quality chuno.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Display</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Picture</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Pura</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Window bharo</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Pointer ke size</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Dekho</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Uu PC ke screen yahan ek window me dikhaawe hai, uske awaaz ke saath.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Dusra PC dekho</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Pair karaa PC ke yahan dekho aur suno, aur uspe apan controller se khelo.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>PadForge 7 ya uske baad wala version ke pair karaa PC yahan dikhe hai jab tak uu connect hai. [Remote Link] page pe ek PC pair karo.</value></data>
 </root>

@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Á skjánum</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Með öðrum forritum</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Notaðu síma eða spjaldtölvu sem leikjastýringu.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Spilaðu leiki þessarar tölvu í síma, spjaldtölvu eða annarri tölvu.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Horfðu í kringum þig með höfuðrakningartæki eða sýndarveruleikagleraugum.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Varpaðu hraða, pedulum og gírum úr akstursleikjum.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Leyfðu áhorfendum að ýta á hnappa með því að skrifa í spjallið.</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Leyfðu ræsiforritum, skriftum og aðstoðarforritum að vinna með PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Bættu við tækjum sem forrit útvega.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Gátt, ódulkóðað HTTP, aðgangskóði</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Sýndarstýring, hljóð, gátt</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Sjálfvirk endurtenging, gátt, paraauðkenni, tengjast með vistfangi</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Gátt, staðgengill DSX.exe</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Gáttir, Fullur hraði, Sérsniðin snið</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Gerðir tækja</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Tímalengd og úttak</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Tímalengd</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Hve lengi yfirlög sniðs, stýringa og tækja haldast. Aftenging helst tvöfalt lengur og Sprettigluggi lags helst eins lengi og lagið ákveður.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Hve lengi yfirlög sniðs, stýringa og tækja haldast. Aftenging og tilkynningin um að tæki horfi á þessa tölvu haldast tvöfalt lengur. Sprettigluggi lags helst eins lengi og lagið ákveður.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Úttak</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Gluggi PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Símar</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Enginn sími tengdur.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Sími sem tengist birtist hér og á síðunni Tæki, þar sem þú úthlutar honum á leikjastýringu.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Fjarspilun</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Sjáðu og heyrðu þessa tölvu í öðru tæki og spilaðu þaðan. Ekkert þarf að setja upp í því.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Virkja Fjarspilun</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Slökkt. Ekkert tæki getur horft á þessa tölvu.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Vélin er stöðvuð. Tæki geta horft þegar hún ræsist.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Ræsir…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Í hléi til {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Áhorf núna: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Tilbúin. Enginn er að horfa.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Gátt {0} er í notkun hjá öðru forriti eða Windows, svo ekkert tæki getur opnað síðuna. Veldu aðra gátt undir Meira.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>UDP-gátt {0} er í notkun hjá öðru forriti eða Windows, svo ekki er hægt að senda neina mynd. Veldu aðra gátt undir Meira.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Hlé</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 klukkustund</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 klukkustundir</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 dagur</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Halda áfram</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Stöðva öll</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Stöðva og útiloka</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Áhorf núna</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Tengdu síma, spjaldtölvu eða tölvu</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Sama net</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Settu tækið á sama net og þessa tölvu.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Tengdu tækið við sama ZeroTier-net og þessa tölvu.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Skannaðu kóðann með myndavél þess eða opnaðu vistfangið í vafra þess.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Vafrinn varar við því að hann þekki ekki skilríki PadForge. Opnaðu nánari upplýsingar í viðvöruninni og haltu áfram á síðuna.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Ýttu á Leyfa á þessari tölvu þegar hún spyr.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>Ekki tókst að setja upp HTTPS, svo PadForge getur ekki þekkt tæki aftur og spyr um það í hvert sinn.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Tæki</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Leyfa „{0}“ að horfa á þessa tölvu?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Úr vafra á {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Frá {0}, paraðri tölvu</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Það sér skjá þessarar tölvu, heyrir hljóð hennar og spilar með eigin stýringu.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Leyfa því líka að stjórna þessari tölvu</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Með snertingu, mús og lyklaborði getur það gert allt sem þú getur gert hér.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Muna fyrir þetta tæki</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Frá {0} síðan {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Frá {0} síðan {1}. Tengingin rofnaði. Það hefur tvær mínútur til að koma aftur.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Það getur stjórnað þessari tölvu.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Horfir núna.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Horfði síðast {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Hefur ekki horft enn.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>Pöruð tölva.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Stjórna þessari tölvu</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Leyfi til að horfa</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Alltaf leyfa</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Spyrja í hvert sinn</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Aldrei leyfa</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Fjarspilun notar gátt vefstýringarinnar: TCP fyrir síðuna, UDP fyrir myndina.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Sjálfvirk sýndarstýring</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Þegar tæki sem horfir spilar með stýriborðinu á skjánum eða með leikjastýringu bætir PadForge við Xbox 360-stýringu fyrir það, nema ein af sýndarstýringunum þínum noti það nú þegar.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Þagga þessa tölvu meðan streymt er</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Sjálfgefið úttak þessarar tölvu er hljótt á meðan tæki horfir og tækið heyrir samt allt. Þegar enginn horfir lengur verður hljóðið eins og það var. Á Windows 10 fyrir útgáfu 2004 halda HDMI og mörg USB-úttök áfram að spila.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Rásin þín</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Orð sem áhorfendur geta skrifað</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Áhorfandi skrifar orð eins og !a og PadForge ýtir á það sem !a er varpað á í línunni Twitch-spjall á síðunni Tæki. Úthlutaðu þeirri línu á leikjastýringu eins og hverju öðru tæki.</value></data>
@@ -1419,6 +1474,7 @@ Afrit af fyrri útgáfu er í þessari möppu: {1}</value></data>
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>Vandamálsupptaka frá {0} bíður þess að þú lesir hana.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Yfirfara</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Merkja upptökuna</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Stöðva Fjarspilun</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Útgáfa forrits</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>.NET-keyrsluumhverfi</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>Útgáfa SDL</value></data>
@@ -1858,7 +1914,7 @@ Afrit af fyrri útgáfu er í þessari möppu: {1}</value></data>
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Felur þetta tæki alveg fyrir öðrum forritum með HidHide-reklinum. Þegar PadForge felur USB-leikjastýringu sem var þegar tengd tengir það hana aftur í Windows, svo öll forrit sem höfðu hana opna missa hana. Bluetooth-leikjastýring, eða leikjastýring sem deilir móttakara með annarri, helst hjá forritum sem opnuðu hana áður en hún var falin þar til hún tengist næst.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Settu upp HidHide-rekilinn til að virkja þennan valkost</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Gleypa varpað inntak (krókar)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Bælir aðeins niður þá lykla/hnappa sem er varpað og hleypir óvörpuðu inntaki í gegn</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Aðeins inntakinu sem þú hefur varpað er haldið frá öðrum forritum. Allt annað kemst í gegn.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Prófa inntak</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Veldu tæki til að sjá stillingar þess og prófa inntak þess.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Ásar</value></data>
@@ -1887,7 +1943,7 @@ Afrit af fyrri útgáfu er í þessari möppu: {1}</value></data>
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>loka á varpað inntak frá þessu tæki</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (á við öll tengd tæki af gerðinni {0})</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Ef þetta er eina tækið þitt af gerðinni {0} missir þú getuna til að stjórna kerfinu. Haltu aðeins áfram ef þú hefur annað inntakstæki tiltækt.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Ef þú varpar inntaki sem er nauðsynlegt til að stjórna kerfinu (til dæmis vinstri/hægri smelli, X/Y-hreyfingu) gætir þú misst stjórn á kerfinu. Haltu aðeins áfram ef þú hefur annað inntakstæki tiltækt.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Ef þú varpar inntaki sem er nauðsynlegt til að stjórna kerfinu (til dæmis vinstri/hægri smelli, X/Y-hreyfingu) gætir þú misst stjórn á kerfinu. Haltu aðeins áfram ef þú hefur annað inntakstæki tiltækt. Leikur sem les músina beint fær inntakið samt. Hægt er að taka USB-mús frá Windows með „{0}“.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Ef þú varpar inntaki sem er nauðsynlegt til að stjórna kerfinu (til dæmis algengum lyklum) gætir þú misst stjórn á kerfinu. Haltu aðeins áfram ef þú hefur annað inntakstæki tiltækt.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Þetta mun {0}{1}.
 
@@ -5495,7 +5551,7 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Ekki náðist beint í jafningjann. Prófaðu „Tengjast með vistfangi“ um VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Kóði þessarar tölvu</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Skiptist á kóðum við hinn aðilann: límdu kóðann hans í „Tengjast með vistfangi“ undir Meira á meðan hann límir þinn, og smellið svo bæði á „Para / tengjast“. Það opnar beina leið yfir internetið, án VPN. Kóðinn endurnýjast á meðan Fjartenging er í gangi.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Þetta net getur ekki myndað beinar tengingar (það virðist vera heitur reitur í farsíma eða NAT hjá fjarskiptafyrirtæki). Notaðu VPN eins og Tailscale, eða tengstu frá heimilistengingu.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Þetta net getur ekki myndað beinar tengingar (það virðist vera heitur reitur í farsíma eða NAT hjá fjarskiptafyrirtæki). Tengingin fer þá um endurvarpsþjón, sem eykur töfina. VPN eins og ZeroTier, eða heimilistenging, getur komið í veg fyrir það.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Ekki fannst opinbert vistfang þessarar tölvu (netið gæti lokað á nauðsynlega umferð). Beinar tengingar virka ekki hér. Notaðu VPN, eða „Tengjast með vistfangi“ á sama neti.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Lítil hleðsla á leikjastýringu</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Stýring</value></data>
@@ -6837,6 +6893,8 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Tengd: {0}. Smelltu til að opna Sjálfvirkni.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Á þessari tölvu: {0}. Af vefnum: {1}. Smelltu til að opna Sjálfvirkni.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Tengd af vefnum: {0}. Smelltu til að opna Sjálfvirkni.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Áhorf á þessa tölvu: {0}. Smelltu til að opna Fjarspilun.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Áhorf á þessa tölvu: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL-vörpun</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Lesið sem</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Frá</value></data>
@@ -7198,6 +7256,82 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Falin</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Fjarlægja tæki</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Tæki sem verða fjarlægð af tækjalistanum: {0}. Vistaðar stillingar þeirra hverfa.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Spyrja aftur</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Reyna aftur</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Horfa aftur</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} eftir {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Tengist</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Ekkert svar enn</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} svarar ekki. PadForge heldur áfram að reyna.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Leitar að {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Þessi tölva er ekki með neina tengingu við {0} eins og er. PadForge heldur áfram að leita.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} þarf nýrra PadForge</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Útgáfan þar er ekki enn með Fjarspilun.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Leitar að beinni tengingu við {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Engin bein tenging</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Myndin þarf beina tengingu við {0} og hún er ekki til staðar enn. PadForge heldur áfram að leita. VPN sem báðar tölvurnar eru á, eins og ZeroTier, gefur þeim slíka tengingu.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Leyfðu það á {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Gluggi á {0} spyr hvort sýna eigi skjá þeirrar tölvu hér. Ýttu á Leyfa þar.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Hann bíður í {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Myndin er að hefjast</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Beðið eftir Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} sýnir öryggisbeiðni eða lásskjáinn og Windows heldur þeim leyndum. Myndin kemur aftur á eftir.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Tengist aftur</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Tengingin við {0} rofnaði.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge heldur áfram að reyna í {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Ekki leyft</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Svarið á {0} var Ekki leyfa.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} sýnir þessari tölvu ekki skjáinn sinn. Því má breyta á síðunni Fjarspilun þar.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Ekkert svar</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Enginn svaraði glugganum á {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Ekki strax</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} leyfði þessari tölvu þetta ekki rétt áðan.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Fjarspilun er í hléi</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Hún verður aftur í boði {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Fjögur tæki eru að horfa</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} sýnir skjáinn sinn í mesta lagi fjórum tækjum.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Önnur tæki eru að spyrja</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Svaraðu fyrst gluggunum á {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Stöðvað á {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge á {0} batt enda á myndina hér.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Tengingin tapaðist</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} kom ekki aftur.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Slökkt er á Fjarspilun</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Kveiktu á henni í PadForge á {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Enginn skjár</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Enginn skjár er tengdur við {0}.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Engin mynd</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} gat ekki búið til myndina. Ef þar er N-útgáfa af Windows skaltu setja upp Media Feature Pack þar.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Myndinni er lokið</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Þessi tölva getur ekki sýnt myndina</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Afkóðari Windows fyrir H.264-myndefni virkar ekki hér. Á N-útgáfu af Windows skaltu setja upp Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Þessi tölva getur ekki sýnt myndina</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Skjákortið hér bilaði aftur og aftur. Það getur hjálpað að uppfæra rekil þess.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Smelltu á myndina til að nota lyklaborðið og músina á {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows hélt lyklaborðinu og músinni á þessari tölvu. Smelltu aftur á myndina.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Ýttu á Ctrl+Alt+Shift+Z til að fá lyklaborðið og músina aftur frá {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Til að nota lyklaborðið og músina hér skaltu kveikja á Stjórna þessari tölvu á síðunni Fjarspilun í PadForge á {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Aðalskjár</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Skjár {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Hljóð</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Hljóðstyrkur</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Myndstillingar</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Loka heilskjá</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Gæði</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Minnsta töf</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Jafnvægi</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Besta myndin</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Þessi tölva hafði ekki undan, svo {0} sendir henni minna. Veldu gæði til að reyna fulla mynd aftur.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Skjár</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Mynd</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Öll</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Fylla gluggann</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Stærð bendils</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Horfa</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Sýnir skjá þeirrar tölvu í glugga hér, ásamt hljóði hennar.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Horfa á aðra tölvu</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Sjáðu og heyrðu paraða tölvu hér og spilaðu á henni með þínum eigin stýringum.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Paraðar tölvur með PadForge 7 eða nýrra birtast hér á meðan þær eru tengdar. Paraðu tölvu á síðunni [Fjartenging].</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Litir fara beint til {0}. Breytilegir litir, eins og litahringrás eða litir sem fylgja hljóði, berast ekki til þess. Litur sem helst óbreyttur gerir það.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Allar skrár (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge-snið (*{0})|*{0}</value></data>

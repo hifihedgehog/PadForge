@@ -1206,7 +1206,7 @@ Ikhophi yenguqulo yangaphambilini ikule folda: {1}</value></data>
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Ifihla ngokuphelele le divayisi kwezinye izinhlelo ngedrayiva ye-HidHide. Uma i-PadForge ifihla isilawuli se-USB esasivele sixhunyiwe, iyasixhuma kabusha ku-Windows, ngakho noma yini eyayisivulile iyasilahlekelwa. Isilawuli se-Bluetooth, noma esabelana ngesamukeli nesinye isilawuli, sihlala nanoma yini eyasivula ngaphambi kokuba sifihlwe kuze kube sixhuma ngokulandelayo.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Faka umshayeli we-HidHide ukuze uvule le nketho</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Vimba okokufaka okumaphiwe (ama-hook)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Ivimba okhiye/izinkinobho ezithile ezimaphiwe kuphela, ivumele okokufaka okungamaphiwe kudlule</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Ivimba kuphela okokufaka okumaphile ukuthi kungafinyeleli kwezinye izinhlelo. Konke okunye kuyadlula.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Hlola okokufaka</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Khetha idivayisi ukuze ubone izilungiselelo zayo futhi uhlole okokufaka kwayo.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Ama-eksisi</value></data>
@@ -1235,7 +1235,7 @@ Ikhophi yenguqulo yangaphambilini ikule folda: {1}</value></data>
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>vimba okokufaka okumaphiwe kule divayisi</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (kusebenza kukho konke okuxhunyiwe: {0})</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Uma le kuwukuphela kwedivayisi yalolu hlobo onayo ({0}), uzolahlekelwa amandla okusebenzisa isistimu yakho. Qhubeka kuphela uma unenye idivayisi yokufaka etholakalayo.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Uma umapha okokufaka okubalulekile ekusebenziseni isistimu (isibonelo, ukuchofoza kwesokunxele/kwesokudla, ukunyakaza kwe-X/Y), ungalahlekelwa amandla okulawula isistimu yakho. Qhubeka kuphela uma unenye idivayisi yokufaka etholakalayo.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Uma umapha okokufaka okubalulekile ekusebenziseni isistimu (isibonelo, ukuchofoza kwesokunxele/kwesokudla, ukunyakaza kwe-X/Y), ungalahlekelwa amandla okulawula isistimu yakho. Qhubeka kuphela uma unenye idivayisi yokufaka etholakalayo. Umdlalo ofunda igundane ngokuqondile usalithola. Igundane le-USB lingathathwa ku-Windows nge-{0}.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Uma umapha okokufaka okubalulekile ekusebenziseni isistimu (isibonelo, okhiye abavamile), ungalahlekelwa amandla okulawula isistimu yakho. Qhubeka kuphela uma unenye idivayisi yokufaka etholakalayo.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Lokhu kuzokwenza lokhu: {0}{1}.
 
@@ -4337,7 +4337,7 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Ayikwazanga ukufinyelela kwenye i-PC ngqo. Zama okuthi Xhuma ngekheli nge-VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Ikhodi yale PC</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Shintshanani ngamakhodi nomunye umuntu: namathisela eyakhe kokuthi Xhuma ngekheli, ngaphansi kokuthi Okuningi, ngenkathi yena enamathisela eyakho, bese nobabili nichofoza okuthi Bhangqa / Xhuma. Lokho kuvula indlela eqondile nge-inthanethi, akudingeki i-VPN. Ikhodi iyavuselelwa ngenkathi Isixhumanisi sakude sisebenza.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Le nethiwekhi ayikwazi ukwenza ukuxhumana okuqondile (ibukeka njenge-hotspot yeselula noma i-NAT yenkampani yenethiwekhi). Sebenzisa i-VPN efana ne-Tailscale, noma uxhume nge-broadband yasekhaya.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Le nethiwekhi ayikwazi ukwenza ukuxhumana okuqondile (ibukeka njenge-hotspot yeselula noma i-NAT yenkampani yenethiwekhi). Ukuxhumana kube sekudlula kuseva emaphakathi, okwengeza ukubambezeleka. I-VPN efana ne-ZeroTier, noma i-broadband yasekhaya, ingakugwema lokho.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Ayikwazanga ukuthola ikheli lomphakathi lale PC (inethiwekhi ingase ivimbe ithrafikhi edingekayo). Ukuxhumana okuqondile ngeke kusebenze lapha. Sebenzisa i-VPN, noma okuthi Xhuma ngekheli kunethiwekhi efanayo.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Ibhethri lesilawuli liphansi</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Isilawuli</value></data>
@@ -5032,6 +5032,7 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Esikrinini</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Nezinye izinhlelo</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Sebenzisa ifoni noma ithebulethi njengesilawuli.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Dlala imidlalo yale PC efonini, kuthebhulethi noma kwenye i-PC.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Bheka nxazonke ngesilandeleli sekhanda noma ngehedsethi ye-VR.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Mepha isivinini, amaphedali namagiya emidlalweni yokushayela.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Vumela ababukeli bacindezele izinkinobho ngokuthayipha engxoxweni.</value></data>
@@ -5045,6 +5046,7 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>I-crosshair yakho phezu komdlalo.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Ilensi yokusondeza, ukusondeza isikrini esigcwele noma i-spotlight.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Imbobo, i-HTTP evamile, ikhodi yokungena</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Isilawuli esibonakalayo, umsindo, imbobo</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Ukuxhuma kabusha okuzenzakalelayo, imbobo, ubunikazi bokubhangqa, xhuma ngekheli</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Imbobo, i-DSX.exe engumbambeli</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Izimbobo, Isivinini esiphelele, Amafomethi angokwezifiso</value></data>
@@ -5125,7 +5127,7 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Izinhlobo zamadivayisi</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Ubude besikhathi nendawo yokubonisa</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Ubude besikhathi</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Isikhathi ama-overlay ephrofayela, ezilawuli namadivayisi ahlala ngaso. Eyokunqamuka ihlala isikhathi esiphindwe kabili, futhi i-Shift Layer Flyout ihlala isikhathi esisethwa ungqimba lwayo.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Isikhathi ama-overlay ephrofayela, ezilawuli namadivayisi ahlala ngaso. Eyokunqamuka, kanye nesaziso sokuthi idivayisi ibuka le PC, zihlala isikhathi esiphindwe kabili. I-Shift Layer Flyout ihlala isikhathi esisethwa ungqimba lwayo.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Indawo yokubonisa</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Iwindi le-PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -5142,6 +5144,59 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Amafoni</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Awekho amafoni axhunyiwe.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Ifoni exhumayo ivela lapha nasekhasini elithi Amadivayisi, lapho uyabela khona isilawuli.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Ukudlala ukude</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Bona futhi uzwe le PC kwenye idivayisi, udlale ukulapho. Akukho okufakwayo kuyo.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Vula ukudlala ukude</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Kuvaliwe. Ayikho idivayisi engabuka le PC.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Injini imisiwe. Amadivayisi angabuka lapho injini iqala.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Kuyaqala…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Kumisiwe okwesikhashana kuze kube {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Okubukayo manje: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Kulungile. Akekho obukayo.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Imbobo {0} isetshenziswa olunye uhlelo noma yi-Windows, ngakho ayikho idivayisi engavula ikhasi. Khetha enye imbobo ngaphansi kokuthi Okuningi.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Imbobo ye-UDP {0} isetshenziswa olunye uhlelo noma yi-Windows, ngakho asikho isithombe esingathunyelwa. Khetha enye imbobo ngaphansi kokuthi Okuningi.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Misa isikhashana</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>Ihora elingu-1</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>Amahora angu-4</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>Usuku olungu-1</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Qhubeka</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Misa wonke</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Misa futhi uvimbe</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Okubukayo manje</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Xhuma ifoni, ithebhulethi noma i-PC</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Inethiwekhi efanayo</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Faka idivayisi kunethiwekhi efanayo nale PC.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Xhuma idivayisi kunethiwekhi ye-ZeroTier efanayo nale PC.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Skena ikhodi ngekhamera yayo, noma uvule ikheli esipheqululini sayo.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Isiphequluli siyaxwayisa ukuthi asisazi isitifiketi se-PadForge. Vula imininingwane yesixwayiso bese uqhubekela ekhasini.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Cindezela okuthi Vumela kule PC uma ibuza.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>I-HTTPS ayikwazanga ukusethwa, ngakho i-PadForge ayikwazi ukuhlonza idivayisi futhi ibuza ngayo ngaso sonke isikhathi.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Amadivayisi</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Vumela idivayisi “{0}” ibuke le PC?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Ivela esipheqululini esiku-{0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Ivela ku-{0}, i-PC ebhangqiwe</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Ibona isikrini sale PC, izwa umsindo wale PC futhi idlala ngesilawuli sayo uqobo.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Yivumele nokulawula le PC</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Ngokuthinta, igundane nekhibhodi ingenza konke ongakwenza lapha.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Khumbula ngale divayisi</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Ivela ku-{0}, kusukela ngo-{1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Ivela ku-{0}, kusukela ngo-{1}. Ukuxhumana kunqamukile. Inemizuzu emibili yokubuya.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Ingalawula le PC.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Ibuka manje.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Igcine ukubuka {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Ayikaze ibuke.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>I-PC ebhangqiwe.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Lawula le PC</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Imvume yokubuka</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Vumela njalo</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Buza ngaso sonke isikhathi</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Ungalokothi uvumele</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Ukudlala ukude kusebenzisa imbobo yesilawuli sewebhu: i-TCP yekhasi, i-UDP yesithombe.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Isilawuli esibonakalayo esizenzakalelayo</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Uma idivayisi ebukayo idlala ngephedi yayo esesikrinini noma ngesilawuli, i-PadForge iyengezela isilawuli se-Xbox 360, ngaphandle uma esinye sezilawuli zakho ezibonakalayo sesivele siyisebenzisa.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Thulisa le PC ngenkathi isakaza</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Okukhiphayo okuzenzakalelayo kwale PC kuthule ngenkathi idivayisi ibuka, kodwa idivayisi isazwa konke. Uma kungasekho obukayo, umsindo ubuyela kulokho obuyikho. Ku-Windows 10 engaphambi kwenguqulo 2004, i-HDMI nokuningi okukhiphayo kwe-USB kuyaqhubeka kudlala.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Isiteshi sakho</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Amagama ababukeli abangawabhala</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Umbukeli uthayipha igama elifana no-!a, bese i-PadForge icindezela okumephwe ku-!a emgqeni weNgxoxo ye-Twitch ekhasini lamadivayisi. Nikeza lowo mugqa kusilawuli njenganoma iyiphi idivayisi.</value></data>
@@ -5707,6 +5762,7 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>Okuqoshiwe kwenkinga kusukela ku-{0} kulinde ukuthi ukufunde.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Bukeza</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Maka okuqoshwayo</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Misa ukudlala ukude</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>I-overlay ibala amadivayisi amephiwe angaxhunyiwe, ngamagama akhasi elithi Amadivayisi awabonisayo, futhi ithi Konke kuxhunyiwe uma kungekho elishodayo.</value></data>
   <data name="KeyboardScreen_Zoom_Label" xml:space="preserve"><value>Sondeza</value></data>
   <data name="ScreenOverlay_Blank_NoPicture" xml:space="preserve"><value>Asikho isithombe esikhethiwe.</value></data>
@@ -5770,6 +5826,8 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Kuxhunyiwe: {0}. Chofoza ukuze uvule Ukuzenzakalela.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Kule PC: {0}. Kusuka kuwebhu: {1}. Chofoza ukuze uvule Ukuzenzakalela.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Kuxhunywe kusuka kuwebhu: {0}. Chofoza ukuze uvule Ukuzenzakalela.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Okubuka le PC: {0}. Chofoza ukuze uvule Ukudlala ukude.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Okubuka le PC: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Ukumaphwa kwe-SDL</value></data>
   <data name="SdlMapping_Id" xml:space="preserve"><value>I-ID</value></data>
   <data name="SdlMapping_Gamepad_Format" xml:space="preserve"><value>I-gamepad, “{0}”</value></data>
@@ -6100,6 +6158,82 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Kufihliwe</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Susa amadivayisi</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Amadivayisi angu-{0} azosuswa ohlwini lwamadivayisi, futhi izilungiselelo zawo ezilondoloziwe zizokhohlwa.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Buza futhi</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Zama futhi</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Buka futhi</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} ngemva kuka-{1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Iyaxhuma</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Ayikabikho impendulo</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} ayiphenduli. I-PadForge iyaqhubeka izama.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Ifuna i-{0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Le PC ayixhunyiwe ku-{0} njengamanje. I-PadForge iyaqhubeka ifuna.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} idinga inguqulo entsha ye-PadForge</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Inguqulo ekhona lapho ayikabi nakho Ukudlala ukude.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Ifuna ukuxhumana okuqondile ku-{0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Akukho ukuxhumana okuqondile</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Isithombe sidinga ukuxhumana okuqondile ku-{0}, kodwa akukabikho. I-PadForge iyaqhubeka ifuna. Uma womabili ama-PC eku-VPN efanayo, njenge-ZeroTier, athola ukuxhumana okuqondile.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Kuvumele ku-{0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Umlayezo ku-{0} ubuza ukuthi isikrini sayo siboniswe yini lapha. Cindezela okuthi Vumela lapho.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Ulinda isikhathi esingu-{0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Kuqalwa isithombe</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Kulindwe i-Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} ibonisa isicelo sokuphepha noma isikrini sayo sokukhiya, futhi i-Windows ikugcina kuyimfihlo lokho. Isithombe sizobuya ngemva kwalokho.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Ixhuma kabusha</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Ukuxhumana ku-{0} kunqamukile.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>I-PadForge izoqhubeka izame isikhathi esingu-{0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Akuvunyelwanga</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Impendulo ku-{0} ibithi Ungavumeli.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} ayisibonisi isikrini sayo kule PC. Ikhasi layo elithi Ukudlala ukude lingakushintsha lokho.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Ayikho impendulo</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Akekho ophendule umlayezo ku-{0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Akukabi yisikhathi</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} isanda kwenqaba le PC.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Ukudlala ukude kumisiwe okwesikhashana</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Kuzobuya {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Amadivayisi amane ayabuka</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} ibonisa isikrini sayo kumadivayisi angeqi kwamane.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Amanye amadivayisi ayabuza</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Phendula imilayezo eku-{0} kuqala.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Kumisiwe ku-{0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>I-PadForge eku-{0} imise isithombe lapha.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Ukuxhumana kulahlekile</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} ayibuyanga.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Ukudlala ukude kuvaliwe</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Kuvule ku-PadForge eku-{0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Asikho isikrini</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ayinaso isikrini esixhunyiwe.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Asikho isithombe</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ayikwazanga ukwenza isithombe. Uma inenguqulo N ye-Windows, faka i-Media Feature Pack lapho.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Isithombe siphelile</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Le PC ayikwazi ukusibonisa</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>I-decoder ye-Windows uqobo yevidiyo ye-H.264 ayisebenzi lapha. Kunguqulo N ye-Windows, faka i-Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Le PC ayikwazi ukusibonisa</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Ikhadi lezithombe lapha lehluleke ngokuphindaphindiwe. Ukubuyekeza idrayiva yalo kungasiza.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Chofoza isithombe ukuze usebenzise ikhibhodi yakho negundane lakho ku-{0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>I-Windows igcine ikhibhodi yakho negundane lakho kule PC. Chofoza isithombe futhi.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Cindezela u-Ctrl+Alt+Shift+Z ukuze ubuyise ikhibhodi yakho negundane lakho kusuka ku-{0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Ukuze usebenzise ikhibhodi yakho negundane lakho lapha, vula okuthi Lawula le PC ekhasini le-PadForge elithi Ukudlala ukude ku-{0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Isikrini esiyinhloko</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Isikrini {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Umsindo</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Ivolumu</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Izilungiselelo zesithombe</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Phuma esikrinini esigcwele</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Ikhwalithi</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Ukubambezeleka okuncane kakhulu</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Okulinganiselayo</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Isithombe esihle kakhulu</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Le PC ayikwazanga ukuhambisana nesivinini, ngakho {0} iyithumelela okuncane. Khetha ikhwalithi ukuze uzame isithombe esigcwele futhi.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Isikrini</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Isithombe</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Sonke</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Gcwalisa iwindi</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Usayizi wesikhombi</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Buka</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Ibonisa isikrini saleyo PC ewindini lapha, nomsindo wayo.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Buka enye i-PC</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Bona futhi uzwe i-PC ebhangqiwe lapha, udlale kuyo ngezilawuli zakho.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Ama-PC abhangqiwe ane-PadForge 7 noma entsha kunaleyo abonakala lapha ngenkathi exhunyiwe. Bhangqa eyodwa ekhasini elithi [Isixhumanisi sakude].</value></data>
   <data name="Profiles_ShortcutDevice_NotConnected_Format" xml:space="preserve"><value>{0} (ayixhunyiwe)</value></data>
   <data name="Profiles_ShortcutDevice_Removed" xml:space="preserve"><value>Idivayisi engekho ekhasini elithi Amadivayisi</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>I-PadForge ayikwazanga ukulondoloza ikhithi ye-plugin.</value></data>

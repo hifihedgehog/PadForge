@@ -1484,6 +1484,7 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Plugins_TC_LeftTrigger" xml:space="preserve"><value>Trigger peliefefin</value></data>
   <data name="Plugins_TC_RightTrigger" xml:space="preserve"><value>Trigger peliemwán</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Esissina ewe Recording</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Aúkú Remote Play</value></data>
   <data name="Mapping_MouseTravelCounts_Centimeters" xml:space="preserve"><value>{0}, {1} cm</value></data>
   <data name="Mapping_Preview_Right" xml:space="preserve"><value>{0}% peliemwán</value></data>
   <data name="Mapping_Preview_Left" xml:space="preserve"><value>{0}% peliefefin</value></data>
@@ -1817,6 +1818,82 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Mi isóló</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Amóeló ekkewe device</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} device repwe amóeló seni ewe list an device, me ekkewe settings mi isoni an ir repwe pwal amóeló.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Eis sefál</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Sótuni sefál</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Katon sefál</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} mwirin {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>A connect</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Esor mwo pólúwen</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} ese pélúweni. PadForge a chök sótuni.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>A kútta {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Ei PC ese riri ngeni {0} iei. PadForge a chök kútta.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} a lamot ngeni eú PadForge mi fö</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Esor mwo Remote Play lón ewe version ikenan.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>A kútta eú riri mi wenechar ngeni {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Esor riri mi wenechar</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Ewe sasing a lamot ngeni eú riri mi wenechar ngeni {0}, nge esor mwo. PadForge a chök kútta. Eú VPN ekkewe ruu PC ra nóm won, usun ZeroTier, epwe ngeni ir eú.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Mwútátá won {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Eú kaat won {0} a eis ika epwe pwári an screen ikei. Tiki Mwútátá ikenan.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>A witiwit {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Ewe sasing a poputá</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>A witi Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} a pwári eú security prompt are an lock screen, nge Windows ese mútátá an epwe pwá ikei. Ewe sasing epwe liwinsefál mwirin.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>A connect sefál</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Ewe riri ngeni {0} a mwúchútiw.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge epwe chök sótuni lón {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Ese mwútátá</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Ewe pólúwen won {0}: Don’t Allow.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} ese pwári an screen ngeni ei PC. An page Remote Play a tongeni siwili ena.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Esor pólúwen</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Esor emén a pélúweni ewe kaat won {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Esáán mwo</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ese mwútátá ngeni ei PC ekis fansoun me mwan.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play a úkútiw ekis</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Epwe liwinsefál {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Rúánú device ra katon</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} a tongeni pwári an screen ngeni rúánú device chök.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Pwal ekkóch device ra eis</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Akkomw pélúweni ekkewe kaat won {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>A úkútiw won {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge won {0} a aúkú ewe sasing ikei.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Ewe riri a muchuló</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} ese liwinsefál.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Remote Play a off</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Kawora lón PadForge won {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Esor display</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Esor display a riri ngeni {0}.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Esor sasing</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ese tongeni féri ewe sasing. Ika a wor eú N edition an Windows won, install ewe Media Feature Pack ikenan.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Ewe sasing a wes</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Ei PC ese tongeni pwári</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Pwisin decoder an Windows ren H.264 video ese angang ikei. Won eú N edition an Windows, install ewe Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Ei PC ese tongeni pwári</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Ewe graphics card ikei a mwáál fán chómmóng. Eli epwe álillis ika ka afööló an driver.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Click ewe sasing pwe kopwe áeá om keyboard me mouse won {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows a amwéchú om keyboard me mouse won ei PC. Click sefál ewe sasing.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Tiki Ctrl+Alt+Shift+Z pwe kopwe angei sefál om keyboard me mouse seni {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Ika ka mochen áeá om keyboard me mouse ikei, kawora Nemeni ei PC won ewe page Remote Play an PadForge won {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Display mi lap</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Display {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Sound</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Volume</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Settings ren ewe sasing</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Towu seni full screen</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Quality</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Mwittir seni meinisin</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Lukanap</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Sasing mi éch seni meinisin</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>A kon mmang ei PC, ina minne {0} a akúkkúnú met a tinala. Filatá eú quality pwe kopwe sótuni sefál ewe unusen sasing.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Display</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Sasing</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Unusen</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Amasoua ewe window</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Úkúkún ewe pointer</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Katon</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>A pwári ewe screen an ena PC lón eú window ikei, fiti an sound.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Katon pwal eú PC</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Kúna me rongorong eú PC mi pair ikei, me urumwot won ren pwisin om kewe controller.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Ekkewe PC mi pair me a wor PadForge 7 are mi fö seni repwe pwá ikei lupwen ra riri. Pair eú won ewe page [Remote Link].</value></data>
   <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Chechchechen click</value></data>
   <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>Eú click lupwen ewe touchpad a feitiw me feitá</value></data>
   <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>Kawora chechchechen click</value></data>
@@ -1830,7 +1907,7 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Sókkun device</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Úkúkún fansoun me output</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Úkúkún fansoun</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Ifa langattamen an ekkewe overlay an profile, controller me device ra nómottiw. Ewe overlay lupwen eú device a mwúchútiw a nómottiw fán ruu, nge ewe Shift Layer Flyout a nómottiw ren ewe fansoun an layer a awora.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Ifa langattamen an ekkewe overlay an profile, controller me device ra nómottiw. Ewe overlay lupwen eú device a mwúchútiw, me ewe overlay lupwen eú device a katon ei PC, ra nómottiw fán ruu. Ewe Shift Layer Flyout a nómottiw ren ewe fansoun an layer a awora.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Output</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Window an PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -1850,4 +1927,64 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Epwe nóm</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Trigger rumble seni ewe audio bass</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Suuki fán iten ekkewe text box</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Urumwot ren ekkewe game an ei PC won eú phone, tablet are pwal eú PC.</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Virtual controller, sound, port</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Remote Play</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Kúna me rongorong ei PC won pwal eú device me urumwot seni ikena. Esor met epwe install won.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Kawora Remote Play</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>A off. Esor device a tongeni katon ei PC.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Ewe engine a úkútiw. Ekkewe device repwe tongeni katon lupwen a poputá.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>A poputá…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>A úkútiw ekis tori {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Mi katon iei: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>A mmólnetá. Esor emén a katon.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Pwal eú program are Windows a amwéchú port {0}, ina minne esor device a tongeni suuki ewe page. Filatá pwal eú port fán More.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Pwal eú program are Windows a amwéchú UDP port {0}, ina minne ese tongeni tinala ewe sasing. Filatá pwal eú port fán More.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Aúkú ekis</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 awa</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 awa</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 rán</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Poputá sefál</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Aúkú meinisin</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Aúkú me pinei</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Mi katon iei</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Connect eú phone, tablet are PC</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Ewe chök network</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Connect ewe device ngeni ewe chök network ei PC a nóm won.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Connect ewe device ngeni ewe chök ZeroTier network ei PC a nóm won.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Scan ewe code ren an camera, are suuki ewe address lón an browser.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Ewe browser epwe apasa pwe ese silei ewe certificate an PadForge. Suuki ewe details an ena kapas me feiló ngeni ewe page.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Tiki Mwútátá won ei PC lupwen a eis.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>Ese tongeni akkota HTTPS, ina minne PadForge ese tongeni esina eú device me a eis usun iteiten fán.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Ekkewe device</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Mwútátá ngeni “{0}” an epwe katon ei PC?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Seni eú browser won {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Seni {0}, eú PC mi pair</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>A kúna ewe screen an ei PC, a rongorong an sound me a urumwot ren pwisin an controller.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Mwútátá an epwe pwal nemeni ei PC</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Ren touch, mouse me keyboard a tongeni féri meinisin met ka tongeni féri ikei.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Chechchemeni ren ei device</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Seni {0}, a poputá {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Seni {0}, a poputá {1}. Ewe riri a mwúchútiw. A wor ruu minich an epwe liwinsefál.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>A tongeni nemeni ei PC.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>A katon iei.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>A katon le sópwólóón {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Ese mwo katon.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>PC mi pair.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Nemeni ei PC</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Mwútátá an epwe katon</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Mwútátá fansoun meinisin</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Eis iteiten fán</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Esap fókkun mwútátá</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play a áeá ewe port an ewe web controller: TCP ren ewe page, UDP ren ewe sasing.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Virtual controller mi pwisin apachaatá</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Lupwen eú device mi katon a urumwot ren ewe pad won an screen are eú controller, PadForge a apachaatá eú Xbox 360 controller fán itan, nge esap féri ika eú me lein om kewe virtual controller a fen áeá.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Aúkú sound won ei PC lupwen eú device a katon</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Esor sound won ewe default output an ei PC lupwen eú device a katon, nge ewe device a chúen rongorong meinisin. Lupwen esor emén a chúen katon, ewe sound a liwinsefál usun me mwan. Won Windows 10 me mwen version 2004, HDMI me chómmóng USB output ra chúen wor ar sound.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Mi katon ei PC: {0}. Click pwe kopwe suuki Remote Play.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Mi katon ei PC: {0}</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>A pinei chök ekkewe input ka map seni ekkoch program. Meinisin ekkewe ese map ra chök tori ir.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Ika ka map ekkewe input mi lamot ren om áeá ewe system (usun click peliefefin/peliemwán, mwékútúkút X/Y), eli kosap chúen tongeni nemeni om system. Kopwe chök sopwólóó ika a wor pwal eú om input device. Eú game mi pwisin álleani ewe mouse a chúen angei. Ka tongeni atoui eú USB mouse seni Windows ren {0}.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Ei network ese tongeni féri riri mi wenechar (a usun eú mobile hotspot are carrier-grade NAT). Ina minne ewe riri a fetál ren eú relay, ina popun a kon mmang. Eú VPN usun ZeroTier, are home broadband, a tongeni pinei ena.</value></data>
 </root>

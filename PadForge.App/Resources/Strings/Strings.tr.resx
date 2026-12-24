@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Ekranda</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Diğer programlarla</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Telefonu veya tableti kontrolcü olarak kullanın.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Bu bilgisayardaki oyunları telefonda, tablette veya başka bir bilgisayarda oynayın.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Kafa takip cihazı veya VR gözlüğüyle etrafa bakın.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Sürüş oyunlarındaki hızı, pedalları ve vitesleri eşleyin.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>İzleyiciler sohbete yazarak düğmelere bassın.</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Başlatıcıların, betiklerin ve asistanların PadForge ile çalışmasına izin verin.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Programların sağladığı cihazları ekleyin.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Port, düz HTTP, erişim kodu</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Sanal kontrolcü, ses, port</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Otomatik yeniden bağlan, port, eşleştirme kimliği, adresle bağlan</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Port, DSX.exe vekili</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Portlar, Tam hız, Özel biçimler</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Cihaz türleri</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Süre ve çıkış</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Süre</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Profil, kontrolcü ve cihaz kaplamalarının ne kadar süre kaldığı. Bağlantı kesilmesi iki kat uzun kalır, Shift katmanı açılır bildirimi ise katmanın belirlediği süre kadar kalır.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Profil, kontrolcü ve cihaz kaplamalarının ne kadar süre kaldığı. Bağlantı kesilmesi ve bir cihazın bu bilgisayarı izlediğini bildiren not iki kat uzun kalır. Shift katmanı açılır bildirimi ise katmanın belirlediği süre kadar kalır.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Çıkış</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge penceresi</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Telefonlar</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Bağlı telefon yok.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Bağlanan telefon burada ve Cihazlar sayfasında görünür, orada onu bir kontrolcüye atarsınız.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Uzaktan Oynama</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Bu bilgisayarı başka bir cihazda görün, duyun ve oradan oynayın. O cihaza hiçbir şey kurmanız gerekmez.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Uzaktan Oynama'yı etkinleştir</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Kapalı. Hiçbir cihaz bu bilgisayarı izleyemez.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Motor durdu. Cihazlar, motor başlayınca izleyebilir.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Başlatılıyor…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Duraklatma bitişi: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Şu anda izleyenler: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Hazır. Kimse izlemiyor.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>{0} numaralı portu başka bir program veya Windows tutuyor, bu yüzden hiçbir cihaz sayfayı açamıyor. Daha fazla bölümünden başka bir port seçin.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>{0} numaralı UDP portunu başka bir program veya Windows tutuyor, bu yüzden görüntü gönderilemiyor. Daha fazla bölümünden başka bir port seçin.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Duraklat</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 saat</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 saat</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 gün</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Sürdür</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Tümünü durdur</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Durdur ve engelle</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Şu anda izleyenler</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Telefon, tablet veya bilgisayar bağla</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Aynı ağ</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Cihazı bu bilgisayarla aynı ağa bağlayın.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Cihazı bu bilgisayarla aynı ZeroTier ağına katın.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Kodu cihazın kamerasıyla tarayın veya adresi tarayıcısında açın.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Tarayıcı, PadForge'un sertifikasını tanımadığı konusunda uyarır. Uyarının ayrıntılarını açın ve sayfaya devam edin.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Bu bilgisayar sorduğunda İzin ver düğmesine basın.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS kurulamadı, bu yüzden PadForge cihazları tanıyamıyor ve her seferinde yeniden soruyor.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Cihazlar</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>“{0}” bu bilgisayarı izlesin mi?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>{0} adresindeki bir tarayıcıdan</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Kaynak: {0}, eşleştirilmiş bir bilgisayar</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Bu bilgisayarın ekranını görür, sesini duyar ve kendi kontrolcüsüyle oynar.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Bu bilgisayarı kontrol etmesine de izin ver</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Dokunma, fare ve klavyeyle burada sizin yapabildiğiniz her şeyi yapabilir.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Bu cihaz için hatırla</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Kaynak: {0}, başlangıç: {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Kaynak: {0}, başlangıç: {1}. Bağlantı koptu. Geri dönmesi için iki dakikası var.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Bu bilgisayarı kontrol edebilir.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Şu anda izliyor.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Son izleme: {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Henüz izlemedi.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>Eşleştirilmiş bilgisayar.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Bu bilgisayarı kontrol et</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>İzleme izni</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Her zaman izin ver</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Her seferinde sor</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Asla izin verme</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Uzaktan Oynama, web kontrolcüsünün portunu kullanır: sayfa için TCP, görüntü için UDP.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Otomatik sanal kontrolcü</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>İzleyen bir cihaz ekrandaki pad veya bir kontrolcü ile oynadığında PadForge onun için bir Xbox 360 kontrolcüsü ekler. Sanal kontrolcülerinizden biri o cihazı zaten kullanıyorsa eklemez.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Yayın sırasında bu bilgisayarın sesini kapat</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Bir cihaz izlerken bu bilgisayarın varsayılan çıkışı sessizdir ve cihaz yine de her şeyi duyar. Artık kimse izlemediğinde ses eski haline döner. 2004 sürümünden önceki Windows 10'da HDMI ve birçok USB çıkışı çalmaya devam eder.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Kanalınız</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>İzleyicilerin yazabileceği sözcükler</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>İzleyici !a gibi bir sözcük yazar, PadForge da Cihazlar sayfasındaki Twitch sohbeti satırında !a'ya eşlenmiş olanı basar. Bu satırı herhangi bir cihaz gibi bir kontrolcüye atayın.</value></data>
@@ -1419,6 +1474,7 @@
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>{0} tarihli bir sorun kaydı, sizin okumanızı bekliyor.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>İncele</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Kaydı işaretle</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Uzaktan Oynama'yı durdur</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Uygulama sürümü</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>.NET çalışma zamanı</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>SDL sürümü</value></data>
@@ -1858,7 +1914,7 @@
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Bu cihazı HidHide sürücüsü aracılığıyla diğer uygulamalardan tamamen gizler. PadForge zaten bağlı olan bir USB kontrolcüyü gizlediğinde onu Windows'ta yeniden bağlar ve kontrolcüyü açık tutan her şey onu kaybeder. Bir Bluetooth kontrolcü veya alıcısını başka bir kontrolcüyle paylaşan bir kontrolcü ise, bir sonraki bağlanışına kadar, gizlenmeden önce onu açmış olan uygulamalarda kalır.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Bu seçeneği etkinleştirmek için HidHide sürücüsünü kurun</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Eşlenmiş girişleri tüket (kancalar)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Yalnızca eşlenmiş belirli tuşları/düğmeleri bastırır, eşlenmemiş girişler geçer</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Yalnızca eşlediğiniz girişler diğer programlardan uzak tutulur. Geri kalan her şey onlara geçer.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Girişleri test et</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Ayarlarını görmek ve girişlerini test etmek için bir cihaz seçin.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Eksenler</value></data>
@@ -1887,7 +1943,7 @@
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>bu cihazdan gelen eşlenmiş girişleri engeller</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (bağlı her {0} için geçerlidir)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Tek {0} cihazınız buysa sisteminizle etkileşim kuramaz hale gelirsiniz. Yalnızca kullanabileceğiniz başka bir giriş cihazınız varsa devam edin.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Sistemle etkileşim için kritik olan girişleri (ör. sol/sağ tıklama, X/Y hareketi) eşlerseniz sisteminizi kontrol edemez hale gelebilirsiniz. Yalnızca kullanabileceğiniz başka bir giriş cihazınız varsa devam edin.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Sistemle etkileşim için kritik olan girişleri (ör. sol/sağ tıklama, X/Y hareketi) eşlerseniz sisteminizi kontrol edemez hale gelebilirsiniz. Yalnızca kullanabileceğiniz başka bir giriş cihazınız varsa devam edin. Fareyi doğrudan okuyan bir oyun fare girişini yine de alır. Bir USB fare, {0} seçeneğiyle Windows'tan alınabilir.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Sistemle etkileşim için kritik olan girişleri (ör. sık kullanılan tuşlar) eşlerseniz sisteminizi kontrol edemez hale gelebilirsiniz. Yalnızca kullanabileceğiniz başka bir giriş cihazınız varsa devam edin.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Bu işlem {0}{1}.
 
@@ -5495,7 +5551,7 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Eşe doğrudan ulaşılamadı. Bir VPN üzerinden Adresle bağlan seçeneğini deneyin.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Bu bilgisayarın kodu</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Karşı tarafla kodlarınızı değiş tokuş edin: o sizin kodunuzu yapıştırırken siz de onun kodunu Daha fazla altındaki Adresle bağlan kutusuna yapıştırın, ardından ikiniz de Eşleştir / Bağlan'a tıklayın. Bu, VPN gerekmeden internet üzerinden doğrudan bir yol açar. Kod, Uzak Bağlantı çalışırken yenilenir.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Bu ağ doğrudan bağlantı kuramıyor (mobil erişim noktası veya operatör düzeyinde NAT gibi görünüyor). Tailscale gibi bir VPN kullanın veya ev internetinizden bağlanın.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Bu ağ doğrudan bağlantı kuramıyor (mobil erişim noktası veya operatör düzeyinde NAT gibi görünüyor). Bağlantı bu durumda bir aktarma sunucusu üzerinden kurulur ve bu gecikme ekler. ZeroTier gibi bir VPN veya ev interneti bunu önleyebilir.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Bu bilgisayarın genel adresi bulunamadı (ağ gerekli trafiği engelliyor olabilir). Doğrudan bağlantılar burada çalışmaz. Bir VPN kullanın veya aynı ağda Adresle bağlan seçeneğini kullanın.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Kontrolcü pili zayıf</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Kontrolcü</value></data>
@@ -6837,6 +6893,8 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Bağlı: {0}. Otomasyon sayfasını açmak için tıklayın.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Bu bilgisayarda: {0}. Web'den: {1}. Otomasyon sayfasını açmak için tıklayın.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Web'den bağlı: {0}. Otomasyon sayfasını açmak için tıklayın.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Bu bilgisayarı izleyenler: {0}. Uzaktan Oynama'yı açmak için tıklayın.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Bu bilgisayarı izleyenler: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL eşlemesi</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Okunuşu</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Kaynak</value></data>
@@ -7198,6 +7256,82 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Gizli</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Cihazları kaldır</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} cihaz cihaz listesinden kaldırılacak ve kayıtlı ayarları unutulacak.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Yeniden sor</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Yeniden dene</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Yeniden izle</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} ({1} sonra)</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Bağlanılıyor</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Henüz yanıt yok</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} yanıt vermiyor. PadForge denemeyi sürdürüyor.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>{0} aranıyor</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Bu bilgisayarın şu anda {0} ile bağlantısı yok. PadForge aramayı sürdürüyor.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} için daha yeni bir PadForge gerekiyor</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Oradaki sürümde henüz Uzaktan Oynama yok.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>{0} ile doğrudan bağlantı aranıyor.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Doğrudan bağlantı yok</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Görüntü için {0} ile doğrudan bağlantı gerekiyor ve henüz böyle bir bağlantı yok. PadForge aramayı sürdürüyor. İki bilgisayarın da bağlı olduğu ZeroTier gibi bir VPN bu bağlantıyı sağlar.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>{0} üzerinde izin verin</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>{0} üzerindeki bir soru penceresi, ekranının burada gösterilip gösterilmeyeceğini soruyor. Orada İzin ver düğmesine basın.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Bekleme süresi: {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Görüntü başlatılıyor</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Windows bekleniyor</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} bir güvenlik istemi veya kilit ekranı gösteriyor ve Windows bunları gizli tutuyor. Görüntü ardından geri gelir.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Yeniden bağlanılıyor</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>{0} ile bağlantı koptu.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge {0} boyunca denemeyi sürdürür.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>İzin verilmedi</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>{0} üzerinde verilen yanıt: İzin verme.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0}, ekranını bu bilgisayara göstermiyor. Bu, oradaki Uzaktan Oynama sayfasından değiştirilebilir.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Yanıt yok</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>{0} üzerindeki soru penceresini kimse yanıtlamadı.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Henüz değil</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} az önce bu bilgisayara izin vermedi.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Uzaktan Oynama duraklatıldı</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Yeniden açılacağı zaman: {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Dört cihaz izliyor</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0}, ekranını en fazla dört cihaza gösterir.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Başka cihazlar soruyor</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Önce {0} üzerindeki soru pencerelerini yanıtlayın.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>{0} üzerinde durduruldu</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>{0} üzerindeki PadForge buradaki görüntüyü sonlandırdı.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Bağlantı kesildi</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} geri dönmedi.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Uzaktan Oynama kapalı</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>{0} üzerindeki PadForge'da bu özelliği açın.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Ekran yok</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} bilgisayarına bağlı bir ekran yok.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Görüntü yok</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} görüntüyü oluşturamadı. Orada Windows'un bir N sürümü varsa oraya Medya Özellik Paketi'ni yükleyin.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Görüntü sona erdi</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Bu bilgisayar gösteremiyor</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows'un kendi H.264 video kod çözücüsü burada çalışmıyor. Windows'un N sürümlerinde Medya Özellik Paketi'ni yükleyin.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Bu bilgisayar gösteremiyor</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Buradaki ekran kartı art arda hata verdi. Sürücüsünü güncellemek yardımcı olabilir.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Klavyenizi ve farenizi {0} üzerinde kullanmak için görüntüye tıklayın.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows klavyenizi ve farenizi bu bilgisayarda tuttu. Görüntüye yeniden tıklayın.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Klavyenizi ve farenizi {0} bilgisayarından geri almak için Ctrl+Alt+Shift+Z tuşlarına basın.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Klavyenizi ve farenizi burada kullanmak için {0} üzerinde PadForge'un Uzaktan Oynama sayfasındaki Bu bilgisayarı kontrol et seçeneğini açın.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Ana ekran</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Ekran {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Ses</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Ses düzeyi</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Görüntü ayarları</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Tam ekrandan çık</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Kalite</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>En az gecikme</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Dengeli</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>En iyi görüntü</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Bu bilgisayar yetişemedi, bu yüzden {0} ona daha azını gönderiyor. Tam görüntüyü yeniden denemek için bir kalite seçin.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Ekran</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Görüntü</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Tamamı</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Pencereyi doldur</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>İşaretçi boyutu</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>İzle</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>O bilgisayarın ekranını sesiyle birlikte burada bir pencerede gösterir.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Başka bir bilgisayarı izle</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Eşleştirilmiş bir bilgisayarı burada görün, duyun ve kendi kontrolcülerinizle orada oynayın.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>PadForge 7 veya sonrasını kullanan eşleştirilmiş bilgisayarlar, bağlı oldukları sürece burada listelenir. [Uzak Bağlantı] sayfasından bir bilgisayar eşleştirin.</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Renkler doğrudan {0} cihazına gider. Renk döngüsü veya sese uyan renkler gibi değişen renkler ona ulaşmaz. Sabit kalan bir renk ulaşır.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Tüm dosyalar (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge profili (*{0})|*{0}</value></data>

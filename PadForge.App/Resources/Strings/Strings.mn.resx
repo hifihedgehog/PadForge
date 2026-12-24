@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Дэлгэц дээр</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Бусад програмуудтай</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Утас эсвэл таблетыг контроллер болгон ашиглана.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Энэ компьютерийн тоглоомыг утас, таблет эсвэл өөр компьютер дээр тоглоно.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Толгой хянагч эсвэл VR дуулгаар эргэн тойрноо харна.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Уралдааны тоглоомын хурд, дөрөө, арааг онооно.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Үзэгчдэд чатад бичиж товчлуур дарах боломж олгоно.</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Лаунчер, скрипт болон туслахуудад PadForge-тай ажиллах боломж олгоно.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Програмуудын нийлүүлдэг төхөөрөмжүүдийг нэмнэ.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Порт, энгийн HTTP, нэвтрэх код</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Виртуал контроллер, дуу, порт</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Автомат дахин холболт, порт, хослуулалтын таних мэдээлэл, хаягаар холбогдох</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Порт, DSX.exe орлуулагч</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Портууд, Бүрэн хурд, Өөрийн форматууд</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Төхөөрөмжийн төрлүүд</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Үргэлжлэх хугацаа ба гаралт</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Үргэлжлэх хугацаа</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Профайл, контроллер, төхөөрөмжийн оверлейнүүд хэр удаан харагдах. Салгагдсан тухай оверлей хоёр дахин удаан харагдах ба Давхарга сэлгэх гарч ирэх цонх нь давхаргынхаа тохируулсан хугацаанд харагдана.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Профайл, контроллер, төхөөрөмжийн оверлейнүүд хэр удаан харагдах. Салгагдсан тухай болон төхөөрөмж энэ компьютерийг үзэж байгаа тухай оверлей хоёр дахин удаан харагдана. Давхарга сэлгэх гарч ирэх цонх нь давхаргынхаа тохируулсан хугацаанд харагдана.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Гаралт</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge-ийн цонх</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Утаснууд</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Холбогдсон утас алга.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Холбогдсон утас энд болон Төхөөрөмжүүд хуудсанд харагдах бөгөөд тэнд та түүнийг контроллерт онооно.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Алсаас тоглох</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Энэ компьютерийн дэлгэцийг өөр төхөөрөмж дээр үзэж, дууг нь сонсож, тэндээсээ тоглоно. Тэр төхөөрөмж дээр юу ч суулгах шаардлагагүй.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Алсаас тоглохыг идэвхжүүлэх</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Унтраалттай. Ямар ч төхөөрөмж энэ компьютерийг үзэх боломжгүй.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Хөдөлгүүр зогссон байна. Хөдөлгүүр эхлэхэд төхөөрөмжүүд үзэх боломжтой болно.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Эхэлж байна…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Түр зогсоосон, дахин эхлэх хугацаа: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Одоо үзэж байгаа: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Бэлэн. Хэн ч үзээгүй байна.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>{0} портыг өөр програм эсвэл Windows эзэлсэн тул ямар ч төхөөрөмж хуудсыг нээх боломжгүй. “Бусад” хэсгээс өөр порт сонгоно уу.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>UDP {0} портыг өөр програм эсвэл Windows эзэлсэн тул дүрс илгээх боломжгүй. “Бусад” хэсгээс өөр порт сонгоно уу.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Түр зогсоох</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 цаг</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 цаг</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 өдөр</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Үргэлжлүүлэх</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Бүгдийг зогсоох</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Зогсоож, хориглох</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Одоо үзэж байгаа</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Утас, таблет эсвэл компьютер холбох</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Ижил сүлжээ</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Төхөөрөмжөө энэ компьютертой ижил сүлжээнд холбоно уу.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Төхөөрөмжөө энэ компьютертой ижил ZeroTier сүлжээнд нэгтгэнэ үү.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Төхөөрөмжийнхөө камераар кодыг уншуулах эсвэл хөтчөөр нь хаягийг нээнэ үү.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Хөтөч PadForge-ийн гэрчилгээг танихгүй байна гэж анхааруулна. Анхааруулгын дэлгэрэнгүйг нээгээд хуудас руу үргэлжлүүлэн орно уу.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Энэ компьютер асуухад “Зөвшөөрөх” товчийг дарна уу.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS тохируулж чадаагүй тул PadForge төхөөрөмжийг таних боломжгүй бөгөөд түүний талаар тухай бүрд нь асууна.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Төхөөрөмжүүд</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>“{0}” төхөөрөмжид энэ компьютерийг үзэхийг зөвшөөрөх үү?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>{0} хаяг дээрх хөтчөөс</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>{0} нэртэй хослуулсан компьютерээс</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Тэр төхөөрөмж энэ компьютерийн дэлгэцийг харж, дууг нь сонсож, өөрийн контроллероор тоглоно.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Энэ компьютерийг удирдахыг мөн зөвшөөрөх</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Мэдрэгч дэлгэц, хулгана, гараар тэр төхөөрөмж таны энд хийж чадах бүхнийг хийж чадна.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Энэ төхөөрөмжид зориулж санах</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Хаанаас: {0}, эхэлсэн цаг: {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Хаанаас: {0}, эхэлсэн цаг: {1}. Холболт тасарсан. Төхөөрөмж хоёр минутын дотор эргэн холбогдох боломжтой.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Тэр төхөөрөмж энэ компьютерийг удирдаж чадна.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Одоо үзэж байна.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Сүүлд үзсэн: {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Хараахан үзээгүй.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>Хослуулсан компьютер.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Энэ компьютерийг удирдах</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Үзэх зөвшөөрөл</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Үргэлж зөвшөөрөх</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Тухай бүр асуух</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Хэзээ ч зөвшөөрөхгүй</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Алсаас тоглох нь веб контроллерийн портыг ашиглана: хуудсанд TCP, дүрсэд UDP.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Автомат виртуал контроллер</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Үзэж буй төхөөрөмж дэлгэц дээрх самбараараа эсвэл контроллероор тоглоход PadForge түүнд зориулж Xbox 360 контроллер нэмнэ. Таны виртуал контроллеруудын аль нэг нь тэр төхөөрөмжийг аль хэдийн ашиглаж байвал нэмэхгүй.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Дамжуулах үед энэ компьютерийн дууг хаах</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Төхөөрөмж үзэж байх үед энэ компьютерийн үндсэн гаралт дуугүй байх ба тэр төхөөрөмжид бүх дуу сонсогдсон хэвээр байна. Үзэж байгаа төхөөрөмж үлдээгүй үед дуу өмнөх байдалдаа буцна. Windows 10-ын 2004-өөс өмнөх хувилбарт HDMI болон олон USB гаралт дуугарсаар байна.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Таны суваг</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Үзэгчдийн бичих үгс</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Үзэгч !a гэх мэт үг бичихэд PadForge нь Төхөөрөмжүүд хуудасны Twitch чат мөрөнд !a үгэнд оноосон зүйлийг дарна. Тэр мөрийг бусад төхөөрөмжийн адил контроллерт онооно уу.</value></data>
@@ -1318,6 +1373,7 @@
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>Асуудлын бичлэг ({0}) таныг уншихыг хүлээж байна.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Хянах</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Бичлэгт тэмдэг тавих</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Алсаас тоглохыг зогсоох</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Програмын хувилбар</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>.NET ажиллах орчин</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>SDL хувилбар</value></data>
@@ -1729,7 +1785,7 @@
   <data name="Devices_HideTooltip" xml:space="preserve"><value>HidHide драйвераар дамжуулан энэ төхөөрөмжийг бусад програмаас бүрэн нууна. PadForge аль хэдийн холбогдсон USB контроллерийг нуухдаа түүнийг Windows-д дахин холбодог тул түүнийг нээсэн байсан бүх зүйл түүнийг алдана. Bluetooth контроллер, эсвэл өөр контроллертой хүлээн авагч хуваалцдаг контроллер нь нуугдахаас өмнө түүнийг нээсэн бүх зүйлд дараагийн холболт хүртэл харагдсаар байна.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Энэ сонголтыг идэвхжүүлэхийн тулд HidHide драйверийг суулгана уу</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Оноосон оролтыг шингээх (дэгээ)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Зөвхөн оноосон товчлуур/товчнуудыг хааж, оноогоогүй оролтуудыг нэвтрүүлнэ</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Зөвхөн таны оноосон оролтыг бусад програмд хүргэхгүй. Бусад бүх оролт хэвийн дамжина.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Оролтыг турших</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Тохиргоог нь харж, оролтыг нь турших бол төхөөрөмж сонгоно уу.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Тэнхлэгүүд</value></data>
@@ -1758,7 +1814,7 @@
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>энэ төхөөрөмжийн оноосон оролтуудыг хаах</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (холбогдсон бүх {0} төхөөрөмжид)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Хэрэв энэ таны цорын ганц {0} бол системтэйгээ харилцах боломжоо алдана. Өөр оролтын төхөөрөмж байгаа тохиолдолд л үргэлжлүүлнэ үү.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Системтэй харилцахад чухал оролтуудыг (жишээ нь, зүүн/баруун товшилт, X/Y хөдөлгөөн) оноовол системээ удирдах боломжоо алдаж магадгүй. Өөр оролтын төхөөрөмж байгаа тохиолдолд л үргэлжлүүлнэ үү.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Системтэй харилцахад чухал оролтуудыг (жишээ нь, зүүн/баруун товшилт, X/Y хөдөлгөөн) оноовол системээ удирдах боломжоо алдаж магадгүй. Өөр оролтын төхөөрөмж байгаа тохиолдолд л үргэлжлүүлнэ үү. Хулганыг шууд уншдаг тоглоомд түүний оролт хүрсэн хэвээр байна. USB хулганыг “{0}” сонголтоор Windows-оос салгаж авч болно.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Системтэй харилцахад чухал оролтуудыг (жишээ нь, түгээмэл товчлуурууд) оноовол системээ удирдах боломжоо алдаж магадгүй. Өөр оролтын төхөөрөмж байгаа тохиолдолд л үргэлжлүүлнэ үү.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Та {0}{1} гэж байна.
 
@@ -5380,7 +5436,7 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Нөгөө талтай шууд холбогдож чадсангүй. VPN-ээр дамжуулан хаягаар холбогдохыг оролдоно уу.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Энэ компьютерийн код</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Нөгөө хүнтэй кодоо солилцоно уу: тэд таны кодыг оруулах зуур та тэдний кодыг Бусад доторх Хаягаар холбогдох талбарт буулгаад, хоёулаа Хослуулах / Холбогдох дээр дарна. Ингэснээр интернэтээр шууд зам нээгдэх тул VPN хэрэггүй. Алсын холболт ажиллаж байх үед код шинэчлэгдэнэ.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Энэ сүлжээ шууд холболт хийх боломжгүй (мобайл хотспот эсвэл операторын түвшний NAT бололтой). Tailscale зэрэг VPN ашиглах, эсвэл гэрийн өргөн зурвасын интернэтээс холбогдоно уу.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Энэ сүлжээ шууд холболт хийх боломжгүй (мобайл хотспот эсвэл операторын түвшний NAT бололтой). Ийм үед холболт дамжуулагч серверээр дамждаг тул саатал нэмэгдэнэ. ZeroTier зэрэг VPN эсвэл гэрийн өргөн зурвасын интернэт ашиглавал үүнээс зайлсхийж болно.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Энэ компьютерийн нийтийн хаягийг олж чадсангүй (сүлжээ шаардлагатай урсгалыг хааж байж магадгүй). Энд шууд холболт ажиллахгүй. VPN ашиглах, эсвэл ижил сүлжээнд хаягаар холбогдоно уу.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Контроллерын батерей бага байна</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Контроллер</value></data>
@@ -6700,6 +6756,8 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Холбогдсон: {0}. Автоматжуулалт хуудсыг нээхийн тулд дарна уу.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Энэ компьютер дээр: {0}. Вэбээс: {1}. Автоматжуулалт хуудсыг нээхийн тулд дарна уу.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Вэбээс холбогдсон: {0}. Автоматжуулалт хуудсыг нээхийн тулд дарна уу.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Энэ компьютерийг үзэж байгаа: {0}. “Алсаас тоглох” хуудсыг нээхийн тулд дарна уу.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Энэ компьютерийг үзэж байгаа: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL оноолт</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Уншигдах хэлбэр</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Эх сурвалж</value></data>
@@ -7067,6 +7125,82 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Нуугдсан</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Төхөөрөмжүүдийг хасах</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} төхөөрөмж төхөөрөмжийн жагсаалтаас хасагдаж, тэдгээрийн хадгалсан тохиргоо устгагдана.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Дахин асуух</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Дахин оролдох</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Дахин үзэх</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Холбогдож байна</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Хариу хараахан ирээгүй</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} хариу өгөхгүй байна. PadForge үргэлжлүүлэн оролдож байна.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Хайж байна: {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Энэ компьютер одоогоор {0} компьютертой холбогдоогүй байна. PadForge үргэлжлүүлэн хайж байна.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} компьютерт илүү шинэ PadForge хэрэгтэй</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Тэнд байгаа хувилбарт “Алсаас тоглох” хараахан байхгүй.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>{0} компьютертой шууд холбогдох замыг хайж байна.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Шууд холболт алга</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Дүрс харуулахад {0} компьютертой шууд холбогдсон байх шаардлагатай боловч тийм холболт хараахан алга. PadForge үргэлжлүүлэн хайж байна. Хоёр компьютер хоёулаа холбогдсон ZeroTier зэрэг VPN тэднийг шууд холбоно.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>{0} компьютер дээр зөвшөөрнө үү</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>{0} компьютер дээр дэлгэцийг нь энд харуулах эсэх тухай асуулт гарсан. Тэнд “Зөвшөөрөх” товчийг дарна уу.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Хариу хүлээх хугацаа: {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Дүрсийг эхлүүлж байна</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Windows-ийг хүлээж байна</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} аюулгүй байдлын асуулт эсвэл түгжээний дэлгэцээ харуулж байгаа бөгөөд Windows эдгээрийг өөр газар харуулдаггүй. Үүний дараа дүрс эргэн гарч ирнэ.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Дахин холбогдож байна</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>{0} компьютертой холбосон холболт тасарсан.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge үргэлжлүүлэн оролдоно, үлдсэн хугацаа: {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Зөвшөөрөөгүй</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>{0} компьютер дээр “Зөвшөөрөхгүй” гэж хариулсан.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} дэлгэцээ энэ компьютерт харуулдаггүй. Үүнийг тэр компьютерийн “Алсаас тоглох” хуудсанд өөрчилж болно.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Хариу алга</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>{0} компьютер дээрх асуултад хэн ч хариулсангүй.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Арай болоогүй</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} энэ компьютерт дөнгөж сая зөвшөөрөл өгөөгүй.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>“Алсаас тоглох” түр зогссон</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>{0} дахин ажиллана.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Дөрвөн төхөөрөмж үзэж байна</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} дэлгэцээ хамгийн ихдээ дөрвөн төхөөрөмжид харуулна.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Өөр төхөөрөмжүүд асууж байна</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Эхлээд {0} компьютер дээрх асуултуудад хариулна уу.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>{0} компьютер дээр зогсоосон</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>{0} компьютер дээрх PadForge энд харуулж байсан дүрсийг зогсоосон.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Холболт тасарсан</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} эргэн холбогдсонгүй.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>“Алсаас тоглох” унтраалттай</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Үүнийг {0} компьютер дээрх PadForge дотор асаана уу.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Дэлгэц алга</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} компьютерт дэлгэц холбогдоогүй байна.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Дүрс алга</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} дүрсийг үүсгэж чадсангүй. Хэрэв тэр компьютер Windows-ийн N хувилбартай бол тэнд Media Feature Pack суулгана уу.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Дүрс дууссан</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Энэ компьютер дүрсийг харуулж чадахгүй</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows-ийн өөрийн H.264 видео декодер энд ажиллахгүй байна. Windows-ийн N хувилбар дээр Media Feature Pack суулгана уу.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Энэ компьютер дүрсийг харуулж чадахгүй</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Энд байгаа график карт дахин дахин алдаа гаргасан. Драйверийг нь шинэчлэх нь тус болж магадгүй.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Гар, хулганаа {0} компьютер дээр ашиглахын тулд дүрс дээр товшино уу.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows таны гар, хулганыг энэ компьютер дээр үлдээсэн. Дүрс дээр дахин товшино уу.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Гар, хулганаа {0} компьютерээс буцааж авахын тулд Ctrl+Alt+Shift+Z дарна уу.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Гар, хулганаа энд ашиглахын тулд {0} компьютер дээрх PadForge-ийн “Алсаас тоглох” хуудсанд “Энэ компьютерийг удирдах” сонголтыг асаана уу.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Үндсэн дэлгэц</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Дэлгэц {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Дуу</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Дууны түвшин</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Дүрсийн тохиргоо</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Бүтэн дэлгэцээс гарах</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Чанар</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Хамгийн бага саатал</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Тэнцвэртэй</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Хамгийн сайн дүрс</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Энэ компьютер гүйцэж чадаагүй тул {0} бага өгөгдөл илгээж байна. Бүрэн дүрсийг дахин туршихын тулд чанараа сонгоно уу.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Дэлгэц</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Дүрс</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Бүтнээр</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Цонхыг дүүргэх</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Заагчийн хэмжээ</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Үзэх</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Тэр компьютерийн дэлгэцийг энд цонхонд дуутай нь харуулна.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Өөр компьютер үзэх</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Хослуулсан компьютерийн дэлгэцийг энд үзэж, дууг нь сонсож, өөрийн контроллеруудаар түүн дээр тоглоно.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>PadForge 7 ба түүнээс хойшх хувилбартай хослуулсан компьютерүүд холбогдсон үедээ энд жагсана. Компьютерийг [Алсын холболт] хуудсанд хослуулна уу.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Онцгой бүтэн дэлгэцийн горимтой тоглоом {1} дээрх “{0}” падыг нуудаг. Тоглоомоо цонхон эсвэл хүрээгүй горимоор ажиллуулна уу.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Пад сонгоогүй байна. Геймпадууд хэсгээс нэгийг сонгох эсвэл Шинэ пад товчоор шинээр үүсгэнэ үү.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Сонгосон самбар алга болсон. Самбарууд хэсгээс өөр нэгийг сонгоно уу.</value></data>

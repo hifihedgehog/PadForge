@@ -976,7 +976,7 @@ Kei tēnei kōpaki tētahi tārua o te putanga o mua: {1}</value></data>
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>aukati i ngā tāuru kua maheretia mai i tēnei pūrere</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (ka pā ki ia {0} kua tūhono)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Mēnā koinei anake tō {0}, ka kore e taea e koe te whakahaere i tō pūnaha. Haere tonu anake mēnā kei a koe tētahi atu pūrere tāurunga.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Mēnā ka whakaritea e koe he mapping mō ngā tāurunga e hiahiatia ana hei whakahaere i te pūnaha (hei tauira, te pāwhiri mauī/matau, te nekehanga X/Y), tērā pea ka kore e taea e koe te whakahaere i tō pūnaha. Haere tonu anake mēnā kei a koe tētahi atu pūrere tāurunga.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Mēnā ka whakaritea e koe he mapping mō ngā tāurunga e hiahiatia ana hei whakahaere i te pūnaha (hei tauira, te pāwhiri mauī/matau, te nekehanga X/Y), tērā pea ka kore e taea e koe te whakahaere i tō pūnaha. Haere tonu anake mēnā kei a koe tētahi atu pūrere tāurunga. Ka whiwhi tonu i te kiore tētahi kēmu e pānui tōtika ana i a ia. Ka taea te tango i tētahi kiore USB i a Windows mā {0}.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Mēnā ka whakaritea e koe he mapping mō ngā tāurunga e hiahiatia ana hei whakahaere i te pūnaha (hei tauira, ngā pātuhi e whakamahia nuitia ana), tērā pea ka kore e taea e koe te whakahaere i tō pūnaha. Haere tonu anake mēnā kei a koe tētahi atu pūrere tāurunga.</value></data>
   <data name="Devices_DeviceKind_Mouse" xml:space="preserve"><value>kiore</value></data>
   <data name="Devices_DeviceKind_Keyboard" xml:space="preserve"><value>papapātuhi</value></data>
@@ -3132,7 +3132,7 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Kāore i taea te toro tōtika ki te hoa. Whakamātauria a Tūhono mā te wāhitau mā tētahi VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Te waehere o tēnei PC</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Whakawhitihia ngā waehere me tērā atu tangata: whakapiria tōna ki Tūhono mā te wāhitau, i raro i te More, i a ia e whakapiri ana i tōu, kātahi ka pāwhiri kōrua i Hono / Tūhono. Ka whakatuwhera tēnei i tētahi ara tōtika puta noa i te ipurangi, kāore he VPN e hiahiatia. Ka whakahou te waehere i te wā e rere ana a Hono mamao.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Kāore e taea e tēnei whatunga te hanga hononga tōtika (te āhua nei he hotspot pūkoro, he NAT kaiwhakarato rānei). Whakamahia tētahi VPN pērā i a Tailscale, hono atu rānei mai i te ipurangi whānui o te kāinga.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Kāore e taea e tēnei whatunga te hanga hononga tōtika (te āhua nei he hotspot pūkoro, he NAT kaiwhakarato rānei). Nō reira ka haere te hononga mā tētahi tūmau takawaenga, ka whakaroa ake ai. Ka taea tēnā te karo mā tētahi VPN pērā i a ZeroTier, mā te ipurangi whānui rānei o te kāinga.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Kāore i kitea te wāhitau tūmatanui o tēnei PC (tērā pea kei te ārai te whatunga i ngā raraunga e hiahiatia ana). Kāore e mahi ngā hononga tōtika i konei. Whakamahia tētahi VPN, Tūhono mā te wāhitau rānei i te whatunga kotahi.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Kua iti te pūhiko o te controller</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Controller</value></data>
@@ -3909,7 +3909,7 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Ngā momo pūrere</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Te roanga me te putanga</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Roanga</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Te roanga e noho ai ngā whakaaturanga kōtaha, controller, pūrere hoki. Ka rua whakarea te roanga o tētahi momotu, ā, ka noho te Shift Layer Flyout mō te roanga e tautuhia ana e tōna paparanga.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Te roanga e noho ai ngā whakaaturanga kōtaha, controller, pūrere hoki. Ka rua whakarea te roanga o tētahi momotu, me te pānui e mātakitaki ana tētahi pūrere i tēnei PC. Ka noho te Shift Layer Flyout mō te roanga e tautuhia ana e tōna paparanga.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Putanga</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Te matapihi o PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -3926,6 +3926,59 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Ngā waea</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Kāore he waea kua hono.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Ka puta mai tētahi waea ka hono ki konei, ki te whārangi Ngā pūrere hoki, ki reira tautapa ai ki tētahi controller.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Pūrei mamao</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Tirohia, whakarongohia tēnei PC i tētahi atu pūrere, ka pūrei mai i reira. Kāore he mea hei tāuta ki taua pūrere.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Whakahohe i te Pūrei mamao</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Kua weto. Kāore e taea e tētahi pūrere te mātakitaki i tēnei PC.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Kua mutu te pūkaha. Ka taea e ngā pūrere te mātakitaki ina tīmata ia.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>E tīmata ana…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Kua okioki tae noa ki {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>E mātakitaki ana ināianei: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Kua rite. Kāore tētahi e mātakitaki ana.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Kei te puritia te port {0} e tētahi atu hōtaka, e Windows rānei, nō reira kāore e taea e tētahi pūrere te huaki i te whārangi. Kōwhiria tētahi atu port i raro i Ētahi atu.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Kei te puritia te port UDP {0} e tētahi atu hōtaka, e Windows rānei, nō reira kāore e taea te tuku pikitia. Kōwhiria tētahi atu port i raro i Ētahi atu.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Okioki</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 hāora</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 hāora</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 rā</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Haere tonu</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Whakamutua katoatia</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Whakamutu me te aukati</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>E mātakitaki ana ināianei</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Honoa tētahi waea, papa rorohiko, PC rānei</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Whatunga ōrite</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Honoa te pūrere ki te whatunga ōrite ki tō tēnei PC.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Honoa te pūrere ki te whatunga ZeroTier ōrite ki tō tēnei PC.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Matawaitia te waehere ki tōna kāmera, huakina rānei te wāhitau i tōna pūtirotiro.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Ka whakatūpato te pūtirotiro kāore ia e mōhio ki te tiwhikete a PadForge. Huakina ngā taipitopito o te whakatūpato, ka haere tonu ki te whārangi.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Pēhia a Whakaae i tēnei PC ina pātai ia.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>Kāore i taea te whakarite i te HTTPS, nō reira kāore e taea e PadForge te mōhio anō ki tētahi pūrere, ā, ka pātai ia mō taua pūrere i ngā wā katoa.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Ngā pūrere</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Kia mātakitaki a “{0}” i tēnei PC?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Mai i tētahi pūtirotiro i {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Mai i a {0}, he PC kua honoa</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Ka kite ia i te mata o tēnei PC, ka rongo i ōna oro, ka pūrei hoki ki tāna ake controller.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Tukuna kia whakahaere hoki ia i tēnei PC</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Mā te pā, te kiore me te papapātuhi ka taea e ia ngā mea katoa ka taea e koe i konei.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Maharatia mō tēnei pūrere</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Mai i {0}, i tīmata i te {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Mai i {0}, i tīmata i te {1}. Kua motu te hononga. E rua meneti tōna hei hoki mai.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Ka taea e ia te whakahaere i tēnei PC.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>E mātakitaki ana ināianei.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Te mātakitaki whakamutunga: {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Kāore anō kia mātakitaki.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>PC kua honoa.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Whakahaere i tēnei PC</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Whakaaetanga ki te mātakitaki</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Whakaae i ngā wā katoa</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Pātai i ia wā</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Kaua rawa e whakaae</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Ka whakamahi te Pūrei mamao i te port o te controller tukutuku: ko TCP mō te whārangi, ko UDP mō te pikitia.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Controller mariko aunoa</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Ina pūrei tētahi pūrere e mātakitaki ana ki te pad i tōna mata, ki tētahi controller rānei, ka tāpiri a PadForge i tētahi controller Xbox 360 mōna, ki te kore tētahi o ō controller mariko e whakamahi kē ana i a ia.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Wahangūtia tēnei PC i te wā e tuku ana</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Ka wahangū te putanga taunoa o tēnei PC i te wā e mātakitaki ana tētahi pūrere, ā, ka rongo tonu te pūrere i ngā mea katoa. Ina kore tētahi e mātakitaki ana, ka hoki te oro ki tōna āhua o mua. I Windows 10 i mua i te putanga 2004, ka pūrei tonu a HDMI me te maha o ngā putanga USB.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Tō hongere</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Ngā kupu ka taea e ngā kaimātakitaki te pato</value></data>
   <data name="Extras_TwitchChat_LiveTitle" xml:space="preserve"><value>I a koe e pāho ana</value></data>
@@ -4298,9 +4351,11 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Main_VR_Max_Format" xml:space="preserve"><value>VR (mōrahi {0})</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Me ētahi atu hōtaka</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Whakamahia tētahi waea, papa rorohiko rānei hei controller.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Pūreitia ngā kēmu o tēnei PC ki tētahi waea, papa rorohiko, tētahi atu PC rānei.</value></data>
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Tukua ngā kaiwhakarewa, ngā hōtuhi me ngā kaiāwhina kia mahi tahi me PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Tāpiritia ngā pūrere e whakaratohia ana e ngā hōtaka.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Port, HTTP noa, waehere uru</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Controller mariko, oro, port</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Whakaaetia ngā hōtaka o waho</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Ngā mea ka āhei ngā hōtaka te mahi</value></data>
   <data name="Extras_Automation_Level" xml:space="preserve"><value>Taumata</value></data>
@@ -4538,6 +4593,7 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Plugins_TC_RightTrigger" xml:space="preserve"><value>Trigger matau</value></data>
   <data name="Plugins_TC_ReadsPerSecond" xml:space="preserve"><value>Ngā pānui ia hēkona</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Tohua te hopukanga</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Whakamutua te Pūrei mamao</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Ka rārangi te paparua i ngā pūrere kua maheretia kāore i te hono, mā ngā ingoa e whakaaturia ana e te whārangi Ngā pūrere, ā, ka kī Kua hono katoa ina kāore he mea e ngaro ana.</value></data>
   <data name="ScreenOverlay_Blank_NoPicture" xml:space="preserve"><value>Kāore he pikitia i kōwhiria.</value></data>
   <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Ngā pātene</value></data>
@@ -4709,6 +4765,8 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Kua hono: {0}. Pāwhiritia kia huakina a Automation.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>I tēnei PC: {0}. Mai i te ipurangi: {1}. Pāwhiritia kia huakina a Automation.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Kua hono mai i te ipurangi: {0}. Pāwhiritia kia huakina a Automation.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>E mātakitaki ana i tēnei PC: {0}. Pāwhiri hei huaki i te Pūrei mamao.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>E mātakitaki ana i tēnei PC: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Mahere SDL</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Pānuitia hei</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Mai i</value></data>
@@ -5080,6 +5138,82 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Kua hunaia</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Tango ngā pūrere</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Ka tangohia ngā pūrere e {0} i te rārangi pūrere, ā, ka warewaretia ō rātou tautuhinga kua tiakina.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Pātai anō</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Ngana anō</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Mātakitaki anō</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} i roto i te {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>E hono ana</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Kāore anō he whakautu</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>Kāore a {0} e whakautu ana. Kei te ngana tonu a PadForge.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>E rapu ana i a {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Kāore he hononga o tēnei PC ki a {0} ināianei. Kei te rapu tonu a PadForge.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>Me hou ake te PadForge i {0}</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Kāore anō te Pūrei mamao i te putanga i reira.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>E rapu ana i tētahi hononga tōtika ki a {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Kāore he hononga tōtika</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Me whai hononga tōtika te pikitia ki a {0}, ā, kāore anō he hononga pērā. Kei te rapu tonu a PadForge. Ki te noho ngā PC e rua ki tētahi VPN kotahi, pērā i a ZeroTier, ka whiwhi rāua i taua hononga.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Whakaaetia i {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Kei te mata o {0} tētahi pātai mēnā ka whakaaturia tōna mata ki konei. Pēhia a Whakaae i reira.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Ka tatari ia mō te {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>E tīmata ana te pikitia</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>E tatari ana ki a Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>Kei te whakaatu a {0} i tētahi pātai haumarutanga, i tōna mata maukati rānei, ā, ka noho tūmataiti ērā i a Windows. Ka hoki mai te pikitia ā muri iho.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>E hono anō ana</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Kua motu te hononga ki a {0}.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>Ka ngana tonu a PadForge mō te {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Kāore i whakaaetia</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Ko te whakautu i {0} ko Kaua e whakaae.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>Kāore a {0} e whakaatu i tōna mata ki tēnei PC. Ka taea tēnā te huri i tōna whārangi Pūrei mamao.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Kāore he whakautu</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Kāore tētahi i whakautu i te pātai i {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Taihoa</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Kāore a {0} i whakaae ki tēnei PC i mua tata nei.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Kua okioki te Pūrei mamao</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Ka hoki mai {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>E whā ngā pūrere e mātakitaki ana</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>Ka whakaatu a {0} i tōna mata ki ngā pūrere e whā te nui rawa.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>E pātai ana ētahi atu pūrere</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Whakautua ngā pātai i {0} i te tuatahi.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>I whakamutua i {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>Nā PadForge i {0} i whakamutu i te pikitia i konei.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Kua ngaro te hononga</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>Kāore a {0} i hoki mai.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Kua weto te Pūrei mamao</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Whakakāhia i PadForge i {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Kāore he mata</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Kāore he mata e hono ana ki a {0}.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Kāore he pikitia</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Kāore i taea e {0} te hanga i te pikitia. Mēnā he putanga N o Windows tōna, tāutahia te Media Feature Pack i reira.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Kua mutu te pikitia</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Kāore e taea e tēnei PC te whakaatu</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Kāore te wetewaehere ake a Windows mō te ataata H.264 e mahi i konei. Mēnā he putanga N o Windows, tāutahia te Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Kāore e taea e tēnei PC te whakaatu</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>I rahua tonutia te kāri whakairoiro i konei. Tērā pea ka āwhina te whakahōu i tōna taraiwa.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Pāwhiria te pikitia hei whakamahi i tō papapātuhi me tō kiore i {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>I puritia e Windows tō papapātuhi me tō kiore ki tēnei PC. Pāwhiria anō te pikitia.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Pēhia Ctrl+Alt+Shift+Z hei whakahoki mai i tō papapātuhi me tō kiore i a {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Hei whakamahi i tō papapātuhi me tō kiore i konei, whakakāhia a Whakahaere i tēnei PC i te whārangi Pūrei mamao o PadForge i {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Mata matua</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Mata {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Oro</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Rōrahi</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Ngā tautuhinga pikitia</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Puta i te mata katoa</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Kounga</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Whakaroa iti rawa</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Taurite</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Pikitia pai rawa</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Kāore i taea e tēnei PC te whai atu, nō reira he iti iho te mea ka tukuna mai e {0}. Kōwhiria tētahi kounga hei whakamātau anō i te pikitia katoa.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Mata</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Pikitia</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Katoa</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Whakakī i te matapihi</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Rahi o te pehu</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Mātakitaki</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Ka whakaatu i te mata o taua PC i tētahi matapihi i konei, me ōna oro.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Mātakitaki i tētahi atu PC</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Tirohia, whakarongohia tētahi PC kua honoa i konei, ka pūrei ki reira ki ō ake controller.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Ka rārangitia ki konei ngā PC kua honoa kei a rātou a PadForge 7, he putanga hou ake rānei, i te wā e hono ana rātou. Honoa tētahi i te whārangi [Hono mamao].</value></data>
   <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haptics pāwhiri</value></data>
   <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>He pāwhiri ina heke te pad, ina hoki ake anō</value></data>
   <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Ka pūrei i tētahi pāwhiri i ngā haptics o te controller ina pēhia tēnei touchpad, ā, i tētahi atu ina tukuna, pērā i tētahi pātene. Kāore he pāwhiri ake i ngā pad o te Steam Deck me te Steam Controller 2026 i te wā e pānui ana a PadForge i a rāua, nō reira ka whakahoki tēnei i te rongo o te pēhi.</value></data>
@@ -5103,4 +5237,5 @@ Kei te pīrangi koe kia wetetāutahia e PadForge ēnei ināianei? Me whai mana k
   <data name="About_CPythonDesc" xml:space="preserve"><value>Te āhua o te tīmata o tētahi mono, hōtuhi rānei Python ina kāore tōna kōnae e whakaingoa i tētahi hōtaka, mā te py launcher. I pānuitia hei tuhinga anake, kāore he waehere e tukuna ana.</value></data>
   <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Ngā tohutoro Flydigi Vader</value></data>
   <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>Te nekehanga o Vader 3 me Vader 3 Pro i te fork SDL, mai i te vader-3-pro-gyro a fishchev (kāore he raihana i whakaputaina) me ngā tuhipoka a openflydigi (MIT). He tuhinga anake, kāore he waehere e tukuna ana.</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Ko ngā tāuru anake i maheretia e koe ka puritia kia kore e tae ki ētahi atu hōtaka. Ka tukuna tonutia ērā atu katoa.</value></data>
 </root>

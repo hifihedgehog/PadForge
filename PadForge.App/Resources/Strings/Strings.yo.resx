@@ -880,6 +880,7 @@
   <data name="Devices_WarnHideHid_Mouse" xml:space="preserve"><value>Windows ń bá a lọ láti fi máòsì yìí gbé atọ́ka nínú gbogbo ìṣàfilọ́lẹ̀, pẹ̀lú àwọn eré. A lè gba máòsì USB lọ́wọ́ Windows pẹ̀lú {0}.</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (ó kan gbogbo {0} tí ó ti sopọ̀)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Tí èyí bá jẹ́ {0} rẹ kan ṣoṣo, o máa pàdánù agbára láti darí kọ̀ǹpútà rẹ. Tẹ̀síwájú kìkì tí o bá ní ẹ̀rọ ìtẹ̀wọlé míràn.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Bí o bá so àwọn ìgbéwọlé tí ó ṣe pàtàkì fún lílo sístẹ́mù pọ̀ (fún àpẹẹrẹ, títẹ òsì tàbí ọ̀tún, ìrìn X/Y), o lè pàdánù agbára láti darí sístẹ́mù rẹ. Tẹ̀síwájú nìkan bí o bá ní ẹ̀rọ ìgbéwọlé míràn tí o lè lò. Eré tí ń ka máòsì ní tààrà yóò ṣì máa gbà á. O lè fi {0} gba máòsì USB kúrò lọ́wọ́ Windows.</value></data>
   <data name="Devices_DeviceKind_Mouse" xml:space="preserve"><value>máòsì</value></data>
   <data name="Devices_DeviceKind_Keyboard" xml:space="preserve"><value>pátákó ìtẹ̀wé</value></data>
 
@@ -3157,7 +3158,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>A kò lè dé ọ̀dọ̀ ẹlẹgbẹ́ náà tààrà. Gbìyànjú Sopọ̀ nípasẹ̀ àdírẹ́sì lórí VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Kóòdù PC yìí</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Pàṣípààrọ̀ kóòdù pẹ̀lú ẹni kejì: lẹ kóòdù wọn sínú Sopọ̀ nípasẹ̀ àdírẹ́sì, lábẹ́ Síi, nígbà tí wọ́n ń lẹ tìrẹ, lẹ́yìn náà ẹ̀yin méjèèjì tẹ So pọ̀ / Sopọ̀. Èyí ń ṣí ọ̀nà tààrà kọjá íńtánẹ́ẹ̀tì, kò nílò VPN. Kóòdù náà ń sọ ara rẹ̀ dọ̀tun nígbà tí Remote Link bá ń ṣiṣẹ́.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Nẹ́tíwọ̀ọ̀kì yìí kò lè ṣe ìsopọ̀ tààrà (ó dà bí hotspot alágbèéká tàbí NAT ti ilé iṣẹ́ ìbánisọ̀rọ̀). Lo VPN bí Tailscale, tàbí so pọ̀ láti broadband ilé.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Nẹ́tíwọ̀ọ̀kì yìí kò lè ṣe ìsopọ̀ tààrà (ó dà bí hotspot alágbèéká tàbí NAT ti ilé iṣẹ́ ìbánisọ̀rọ̀). Nítorí náà ìsopọ̀ náà ń gba inú olupin agbedeméjì kọjá, èyí tí ó ń fi ìdádúró kún un. VPN bíi ZeroTier, tàbí broadband ilé, lè yẹra fún ìyẹn.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>A kò rí àdírẹ́sì gbangba PC yìí (nẹ́tíwọ̀ọ̀kì náà lè máa dí ìrìnnà tí a nílò). Ìsopọ̀ tààrà kò ní ṣiṣẹ́ níbí. Lo VPN, tàbí Sopọ̀ nípasẹ̀ àdírẹ́sì lórí nẹ́tíwọ̀ọ̀kì kan náà.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Bátìrì ẹ̀rọ ìdarí ti lọ sílẹ̀</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Ẹ̀rọ ìdarí</value></data>
@@ -3996,6 +3997,59 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Àwọn fóònù</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Kò sí fóònù tí ó sopọ̀.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Fóònù tí ó bá sopọ̀ yóò hàn níbí àti lójú ìwé Àwọn ẹ̀rọ, níbi tí o ti lè yàn án fún ẹ̀rọ ìdarí kan.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Remote Play</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Wo PC yìí kí o sì gbọ́ ohùn rẹ̀ lórí ẹ̀rọ míràn, kí o sì ṣeré láti ibẹ̀. Kò sí ohun tí o máa fi sórí ẹ̀rọ náà.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Mú Remote Play ṣiṣẹ́</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Ó wà ní pípa. Kò sí ẹ̀rọ tí ó lè wo PC yìí.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Ẹ́ńjìnnì ti dúró. Àwọn ẹ̀rọ yóò lè wò ó nígbà tí ẹ́ńjìnnì bá bẹ̀rẹ̀.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Ó ń bẹ̀rẹ̀…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Ó ti dádúró títí di {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Àwọn tí ń wò ó báyìí: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Ó ti ṣetán. Kò sí ẹni tí ń wò ó.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Ìṣàfilọ́lẹ̀ mìíràn tàbí Windows ń lo pọ́ọ̀tì {0}, nítorí náà kò sí ẹ̀rọ tí ó lè ṣí ojú ìwé náà. Yan pọ́ọ̀tì mìíràn lábẹ́ Síi.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Ìṣàfilọ́lẹ̀ mìíràn tàbí Windows ń lo pọ́ọ̀tì UDP {0}, nítorí náà a kò lè fi àwòrán kankan ránṣẹ́. Yan pọ́ọ̀tì mìíràn lábẹ́ Síi.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Dádúró</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>Wákàtí 1</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>Wákàtí 4</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>Ọjọ́ 1</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Tẹ̀síwájú</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Dá gbogbo rẹ̀ dúró</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Dá a dúró kí o sì dí i</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Àwọn tí ń wò ó báyìí</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>So fóònù, tábúlẹ́ẹ̀tì tàbí PC kan pọ̀</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Nẹ́tíwọ́ọ̀kì kan náà</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Fi ẹ̀rọ náà sórí nẹ́tíwọ́ọ̀kì kan náà pẹ̀lú PC yìí.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>So ẹ̀rọ náà mọ́ nẹ́tíwọ́ọ̀kì ZeroTier kan náà pẹ̀lú PC yìí.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Fi kámẹ́rà rẹ̀ ka kóòdù náà, tàbí ṣí àdírẹ́sì náà nínú aṣàwákiri rẹ̀.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Aṣàwákiri náà yóò kìlọ̀ pé òun kò mọ ìwé ẹ̀rí PadForge. Ṣí àlàyé ìkìlọ̀ náà kí o sì tẹ̀síwájú sí ojú ìwé náà.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Tẹ Gbà á láàyè lórí PC yìí nígbà tí ó bá béèrè.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>A kò lè ṣètò HTTPS, nítorí náà PadForge kò lè dá ẹ̀rọ kankan mọ̀, yóò sì máa béèrè nípa rẹ̀ ní gbogbo ìgbà.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Àwọn ẹ̀rọ</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Ṣé kí “{0}” máa wo PC yìí?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Láti inú aṣàwákiri ní {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Láti ọ̀dọ̀ {0}, PC tí a so pọ̀</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Yóò rí ìbòjú PC yìí, yóò gbọ́ ohùn rẹ̀, yóò sì fi ẹ̀rọ ìdarí tirẹ̀ ṣeré.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Jẹ́ kí ó darí PC yìí pẹ̀lú</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Pẹ̀lú ìfọwọ́kàn, máòsì àti pátákó ìtẹ̀wé, ó lè ṣe gbogbo ohun tí o lè ṣe níbí.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Rántí rẹ̀ fún ẹ̀rọ yìí</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Láti {0} bẹ̀rẹ̀ ní {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Láti {0} bẹ̀rẹ̀ ní {1}. Ìsopọ̀ náà ti já. Ó ní ìṣẹ́jú méjì láti padà.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Ó lè darí PC yìí.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Ó ń wò ó báyìí.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Wíwò tó kẹ́yìn: {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Kò tíì wò ó rí.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>PC tí a so pọ̀.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Darí PC yìí</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Àyè láti wò ó</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Gbà á láàyè nígbà gbogbo</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Béèrè ní gbogbo ìgbà</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Má ṣe gbà á láàyè rárá</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play ń lo pọ́ọ̀tì ẹ̀rọ ìdarí wẹ́ẹ̀bù: TCP fún ojú ìwé náà, UDP fún àwòrán náà.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Ẹ̀rọ ìdarí àfarawé aládàáṣe</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Nígbà tí ẹ̀rọ tí ń wo PC yìí bá ń fi pádì orí ìbòjú rẹ̀ tàbí ẹ̀rọ ìdarí ṣeré, PadForge máa ń fi ẹ̀rọ ìdarí Xbox 360 kan kún un fún un, àyàfi tí ọ̀kan nínú àwọn ẹ̀rọ ìdarí àfarawé rẹ bá ti ń lò ó tẹ́lẹ̀.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Pa ohùn PC yìí nígbà tí a bá ń wò ó</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Ìjáde ohùn àìyípadà PC yìí máa ń dákẹ́ nígbà tí ẹ̀rọ kan bá ń wò ó, ẹ̀rọ náà sì ń gbọ́ gbogbo ohùn síbẹ̀. Nígbà tí kò bá sí ẹni tí ń wò ó mọ́, ohùn náà yóò padà sí bí ó ṣe wà. Lórí Windows 10 tí ó ṣáájú ẹ̀yà 2004, HDMI àti ọ̀pọ̀ ìjáde ohùn USB kì í dákẹ́.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Ìkànnì rẹ</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Àwọn ọ̀rọ̀ tí àwọn òǹwòran lè tẹ̀</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Olùwòran kan kọ ọ̀rọ̀ bíi !a, PadForge sì tẹ ohun tí a so !a mọ́ lórí ìlà Twitch Chat ojú ìwé Àwọn ẹ̀rọ. Yan ìlà náà fún ẹ̀rọ ìdarí kan bí ẹ̀rọ èyíkéyìí.</value></data>
@@ -4465,16 +4519,18 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Status_DownloadingInstallingMidi" xml:space="preserve"><value>A ń gba runtime Windows MIDI Services wálẹ̀, a sì ń fi sórí ẹ̀rọ, pẹ̀lú Visual C++ Redistributable ti Microsoft ní àkọ́kọ́ tí PC yìí bá nílò rẹ̀…</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Pẹ̀lú àwọn ìṣàfilọ́lẹ̀ míràn</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Lo fóònù tàbí tábúlẹ́ẹ̀tì gẹ́gẹ́ bí ẹ̀rọ ìdarí.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Ṣe àwọn eré PC yìí lórí fóònù, tábúlẹ́ẹ̀tì tàbí PC míràn.</value></data>
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Jẹ́ kí àwọn olùṣí eré, àwọn ìwé àṣẹ àti àwọn olùrànlọ́wọ́ ṣiṣẹ́ pẹ̀lú PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Fi àwọn ẹ̀rọ tí àwọn ìṣàfilọ́lẹ̀ pèsè kún un.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Pọ́ọ̀tì, HTTP lásán, kóòdù ìwọlé</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Ẹ̀rọ ìdarí àfarawé, ohùn, pọ́ọ̀tì</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Orúkọ ẹ̀rọ tí a so pọ̀ nígbà tí kò bá sopọ̀ mọ́.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Orúkọ ẹ̀rọ tí a so pọ̀ àti àwọn ẹ̀rọ ìdarí àfarawé tí ó ń darí, nígbà tí ó bá sopọ̀.</value></data>
   <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Orúkọ ẹ̀rọ kan nígbà tí ó bá sopọ̀ tí kò sì sí ẹ̀rọ ìdarí àfarawé kankan tí ń lò ó.</value></data>
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Irú ẹ̀rọ</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Àkókò àti ìjáde</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Àkókò</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Bí àwọn overlay profaili, ẹ̀rọ ìdarí àti ẹ̀rọ ṣe ń pẹ́ tó. Overlay ẹ̀rọ tí kò sopọ̀ mọ́ ń pẹ́ ní ìlọ́po méjì, Shift Layer Flyout sì ń pẹ́ fún àkókò tí ìpele rẹ̀ ṣètò.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Bí àwọn overlay profaili, ẹ̀rọ ìdarí àti ẹ̀rọ ṣe ń pẹ́ tó. Overlay ẹ̀rọ tí kò sopọ̀ mọ́, àti èyí tí ó sọ pé ẹ̀rọ kan ń wo PC yìí, ń pẹ́ ní ìlọ́po méjì. Shift Layer Flyout ń pẹ́ fún àkókò tí ìpele rẹ̀ ṣètò.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Ìjáde</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Fèrèsé PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -4737,6 +4793,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Automation_Pointer_Pick_Format" xml:space="preserve"><value>Yan {0}.</value></data>
   <data name="Automation_Pointer_ClearSearch" xml:space="preserve"><value>Pa ọ̀rọ̀ inú àpótí ìwákiri rẹ́.</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Sàmì sí gbígbàsílẹ̀ náà</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Dá Remote Play dúró</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Ẹ̀yà ìṣàfilọ́lẹ̀</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>Ẹ̀yà SDL</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Ojú ìbòjú náà ń ṣe àkójọ àwọn ẹ̀rọ tí a so pọ̀ tí kò sopọ̀, pẹ̀lú orúkọ tí ojú ìwé Àwọn ẹ̀rọ ń fi hàn, ó sì ń sọ Gbogbo wọn ti sopọ̀ nígbà tí kò sí èyí tí ó sọnù.</value></data>
@@ -4798,6 +4855,8 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Ti sopọ̀: {0}. Tẹ̀ láti ṣí Automation.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Lórí PC yìí: {0}. Láti wẹ́ẹ̀bù: {1}. Tẹ̀ láti ṣí Automation.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Ti sopọ̀ láti wẹ́ẹ̀bù: {0}. Tẹ̀ láti ṣí Automation.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Àwọn tí ń wo PC yìí: {0}. Tẹ̀ láti ṣí Remote Play.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Àwọn tí ń wo PC yìí: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Ìsopọ̀ SDL</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Kà á bí</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Láti</value></data>
@@ -5136,6 +5195,82 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>A fi pamọ́</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Yọ àwọn ẹ̀rọ kúrò</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>A máa yọ àwọn ẹ̀rọ {0} kúrò nínú àkójọ ẹ̀rọ, a sì máa gbàgbé ètò wọn tí a fi pamọ́.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Tún béèrè</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Tún gbìyànjú</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Tún wò ó</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} lẹ́yìn {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Ó ń sopọ̀</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Kò tíì sí ìdáhùn</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} kò dáhùn. PadForge ṣì ń gbìyànjú.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Ó ń wá {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>PC yìí kò ní ìsopọ̀ sí {0} lọ́wọ́lọ́wọ́. PadForge ṣì ń wá a.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} nílò PadForge tuntun jù</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Ẹ̀yà tí ó wà níbẹ̀ kò tíì ní Remote Play.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Ó ń wá ìsopọ̀ tààrà sí {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Kò sí ìsopọ̀ tààrà</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Àwòrán náà nílò ìsopọ̀ tààrà sí {0}, kò sì tíì sí ọ̀kankan. PadForge ṣì ń wá a. VPN tí PC méjèèjì wà lórí rẹ̀, bíi ZeroTier, yóò fún wọn ní ọ̀kan.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Gbà á láàyè lórí {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Ìbéèrè kan lórí {0} ń béèrè bóyá kí ó fi ìbòjú rẹ̀ hàn níbí. Tẹ Gbà á láàyè níbẹ̀.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Yóò dúró fún {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Àwòrán náà ń bẹ̀rẹ̀</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Ó ń dúró de Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} ń fi ìbéèrè ààbò tàbí ìbòjú títìpa rẹ̀ hàn, Windows kì í sì í fi àwọn wọ̀nyẹn han ẹlòmíràn. Àwòrán náà yóò padà lẹ́yìn náà.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Ó ń tún sopọ̀</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Ìsopọ̀ sí {0} ti já.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge yóò máa gbìyànjú fún {0} sí i.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>A kò gbà á láàyè</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Ìdáhùn lórí {0} ni Má ṣe gbà á láàyè.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} kì í fi ìbòjú rẹ̀ han PC yìí. O lè yí ìyẹn padà lójú ìwé Remote Play rẹ̀.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Kò sí ìdáhùn</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Kò sí ẹni tí ó dáhùn ìbéèrè lórí {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Kò tíì tó àkókò</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} kò gba PC yìí láàyè ní ìṣẹ́jú díẹ̀ sẹ́yìn.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play ti dádúró</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Yóò padà {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Ẹ̀rọ mẹ́rin ń wò ó</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} ń fi ìbòjú rẹ̀ han ẹ̀rọ mẹ́rin ní pupọ̀ jù.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Àwọn ẹ̀rọ míràn ń béèrè</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Kọ́kọ́ dáhùn àwọn ìbéèrè lórí {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>A ti dá a dúró lórí {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge lórí {0} ti dá àwòrán tí ó wà níbí dúró.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Ìsopọ̀ ti já</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} kò padà.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Remote Play wà ní pípa</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Tàn án nínú PadForge lórí {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Kò sí ìbòjú</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Kò sí ìbòjú tí a so mọ́ {0}.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Kò sí àwòrán</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} kò lè ṣe àwòrán náà. Bí ó bá ní ẹ̀yà N ti Windows, fi Media Feature Pack sórí rẹ̀.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Àwòrán náà ti parí</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC yìí kò lè fi í hàn</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Apá Windows tí ń ka fídíò H.264 kò ṣiṣẹ́ níbí. Lórí ẹ̀yà N ti Windows, fi Media Feature Pack sórí ẹ̀rọ.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>PC yìí kò lè fi í hàn</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Káàdì àwòrán PC yìí kùnà léraléra. Ṣíṣe ìmúdójúìwọ̀n awakọ̀ rẹ̀ lè ṣèrànwọ́.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Tẹ àwòrán náà láti lo pátákó ìtẹ̀wé àti máòsì rẹ lórí {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows kò jẹ́ kí pátákó ìtẹ̀wé àti máòsì rẹ kúrò lórí PC yìí. Tún tẹ àwòrán náà.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Tẹ Ctrl+Alt+Shift+Z láti gba pátákó ìtẹ̀wé àti máòsì rẹ padà láti ọ̀dọ̀ {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Láti lo pátákó ìtẹ̀wé àti máòsì rẹ níbí, tan Darí PC yìí lójú ìwé Remote Play ti PadForge lórí {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Ìbòjú àkọ́kọ́</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Ìbòjú {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Ohùn</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Ariwo</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Ètò àwòrán</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Kúrò ní ìbòjú kíkún</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Dídára</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Ìdádúró tó kéré jù</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Dọ́gba</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Àwòrán tó dára jù</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>PC yìí kò lè bá a mu, nítorí náà {0} ń fi èyí tí ó kéré ránṣẹ́ sí i. Yan dídára kan láti tún gbìyànjú àwòrán kíkún.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Ìbòjú</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Àwòrán</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Gbogbo rẹ̀</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Kún fèrèsé náà</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Ìwọ̀n atọ́ka</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Wò ó</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Ó ń fi ìbòjú PC yẹn hàn nínú fèrèsé kan níbí, pẹ̀lú ohùn rẹ̀.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Wo PC míràn</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Wo PC tí a so pọ̀ kí o sì gbọ́ ohùn rẹ̀ níbí, kí o sì fi àwọn ẹ̀rọ ìdarí tìrẹ ṣeré lórí rẹ̀.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Àwọn PC tí a so pọ̀ tí wọ́n ní PadForge 7 tàbí èyí tí ó tuntun jù ú lọ máa ń hàn níbí nígbà tí wọ́n bá sopọ̀. So ọ̀kan pọ̀ lójú ìwé [Remote Link].</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge kò lè fi àpò irinṣẹ́ ohun ìfikún pamọ́.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Àwọn ìṣe {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Àwọn ohùn{0}</value></data>
@@ -5386,4 +5521,5 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay ẹ̀rọ tí a kò so pọ̀</value></data>
   <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay ẹ̀rọ tí kò sopọ̀ mọ́</value></data>
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay ẹ̀rọ tí ó sopọ̀</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Ó ń jẹ́ kí àwọn ìgbéwọlé tí o ti so pọ̀ nìkan má ṣe dé ọ̀dọ̀ àwọn ìṣàfilọ́lẹ̀ míràn. Gbogbo ìyókù ń kọjá lọ.</value></data>
 </root>

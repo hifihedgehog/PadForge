@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Bo cenedril</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Adh curu egel</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Maetho carf palan sui maethas.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Maetho i theliais PC hen bo carf palan, carf palan beleg egor PC egel.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Tiro os ah tirith dol egor thôl VR.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Sesto lagor, tellyn a rind o thelias noriod.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Davo i dírar nista sarn ah teithad ben glavras.</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Davo curu iestad, teithais a sedryn maetha PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Goianno cerf i anna curu.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Fen, HTTP ú-gwistannen, peth minnad</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Maethas nem, lhôn, fen</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Ianno ad, fen, eneth ialthad, ianno o sad</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Fen, sui DSX.exe</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Fin, lagor pân, cant i cerig</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Cant cerf</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Lû tanad a etholad</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Lû tanad</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>I lû ir dartha in esgail panu, maethais a cherf. Esgal carf dannodannen dartha anann tad lû, a Esgal gwistad talan dartha an i lû sesta i talan în.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>I lû ir dartha in esgail panu, maethais a cherf. Esgal carf dannodannen, a i esgal i garf tíra PC hen, darthar anann tad lû. Esgal gwistad talan dartha an i lû sesta i talan în.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Etholad</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Henneth PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Cerf palan</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Pen carf palan iannen.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Carf palan i ianna tana sí a vi Phalt Cerf, ennas annal hon na maethas.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Remote Play</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Ceno a lhasso PC hen bo carf egel, a maetho i theliais o ennas. Alnad na banad vi carf egel.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Echuido Remote Play</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Lorn. Pen carf pol tíra PC hen.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>I naur postannen. Cerf polir tíra ir i naur iesta.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Iestad…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Postannen naden {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Tírad sí: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Ferui. Alphen tíra.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Curu egel egor Windows maetha fen {0}, sui pen carf pol edra i balt. Cilo fen egel nu Am.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Curu egel egor Windows maetha fen UDP {0}, sui PadForge ú pol menna i em. Cilo fen egel nu Am.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Posto</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 oreth</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 oreth</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 aur</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Iesto dan</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Posto pân</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Posto a bodo</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Cerf i tírar sí</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Ianno carf palan, carf palan beleg egor PC</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Raew ain</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Panno i garf vi ain raew sui PC hen.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Ianno i garf na ain raew ZeroTier sui PC hen.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Tiro i dêw adh i hent în, egor edro i had vi carf lhing în.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>I garf lhing anna gorad, an ennais PadForge ú-sinnen na hon. Edro pân gorad hen a meno na i balt.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Nisto Davo bo PC hen ir mabed.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>PadForge ú-agor HTTPS, sui pân carf ú-sinnen na hon, a mabed mi pân lû.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Cerf</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Davach tírad PC hen o “{0}”?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>O garf lhing, sad {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>O {0}, PC ialthannen</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Cen cenedril PC hen, lhassa lhôn dîn a maetha i theliais adh maethas în.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Davo maethad PC hen eithro</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Adh aphad, nigol a pan ledil, pol car pân i le pol car sí.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Reno an carf hen</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>O {0} ab {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>O {0} ab {1}. Iannad dannodannen. Gar tâd luig an dandoled.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Pol maetha PC hen.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Tíra sí.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Tírant medui {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Ú-dírant eno.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>PC ialthannen.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Maethad PC hen</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Davad an tírad</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Davo anuir</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Mabedo mi pân lû</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Allu davo</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play maetha i fen maethas lhing: TCP an i balt, UDP an i em.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Maethas nem erui</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Ir carf i tíra maetha i blad bo genedril dîn egor maethas, PadForge goianna maethas Xbox 360 an hon, pi maethas nem lín ú maetha hon eno.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Caro PC hen dîn lo tírad</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>I etholad senu PC hen dîn lo carf tíra, a i garf lhassa ilnad eno. Ir alphen tíra, i lhôn dandol sui nui. Bo Windows 10 nui noth 2004, HDMI a etholad USB laew leniar eno.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Celf lín</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Peth i deitha i dirion</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Tiron teitha peth sui !a, a PadForge nista i theinas o !a vi rib Twitch Chat i Phalt Cerf. Anno i rib hen na maethas sui pân carf.</value></data>
@@ -1419,6 +1474,7 @@ Lammad o PadForge iaur vi colch hen: {1}</value></data>
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>Teithad press o {0} dartha an le henna hon.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Ceno</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Sesto taith mi teithad</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Posto Remote Play</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Noth i guru</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>Curu .NET</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>Noth SDL</value></data>
@@ -1858,7 +1914,7 @@ Lammad o PadForge iaur vi colch hen: {1}</value></data>
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Tobla carf hen o il curu egel ah maeth HidHide. Ir PadForge tobla maethas USB i gwí iannen, ianna ten ad mi Windows, a il curu i edrant ten lítha ten. Maethas Bluetooth, egor er i maetha lathron gu maethas egel, dar gu il curu i edrant ten nui toblannen, naden i iannad abor.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Panno i maeth HidHide an echuidad cilith hen</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Posto minnad sestannen (gamp)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Posta ero i ledil/sarn sestannen, a i minnad ú-sestannen tolar na lang</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Heb ero i minnad sestannen o guru egel. Ilnad egel tôl na lang.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Tasto minnad</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Cilo carf an cenad i gilith în a tastad i minnad în.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Tholosath</value></data>
@@ -1887,7 +1943,7 @@ Lammad o PadForge iaur vi colch hen: {1}</value></data>
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>postad i minnad sestannen o i garf hen</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (mi bân {0} iannen)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Pi sen {0} lín ero, ú-pol maetho i garf nediad lín. Tolo ero pi carf minnad egel lín.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Pi sestach minnad i maethach carf nediad lín (sui sarn hair a fuir, mîn X/Y), ú-pol maetho i garf nediad lín. Tolo ero pi carf minnad egel lín.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Pi sestach minnad i maethach carf nediad lín (sui sarn hair a fuir, mîn X/Y), ú-pol maetho i garf nediad lín. Tolo ero pi carf minnad egel lín. Telias i henna i nigol pen Windows gar hon eno. Le pol haeda nigol USB o Windows gu {0}.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Pi sestach minnad i maethach carf nediad lín (sui ledil senu), ú-pol maetho i garf nediad lín. Tolo ero pi carf minnad egel lín.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Sen: {0}{1}.
 
@@ -5516,7 +5572,7 @@ Dangara PadForge hain sí? Sen aníra maeth orchal a lû dithen.</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Ú polin raetha i garf nediad egel. Devo Ianno adh sad na VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Têw i garf nediad hen</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Anno têw na i pen egel: tegil în mi Ianno adh sad, nu Am, ir tegil têw lín, a le a hon nisto Ialtho / Ianno. Hen edra râd na i raew, ú baura VPN. I têw ola sain lo Remote Link nor.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Hen raew ú pol ianna thar (nev sui raew cair o NAT taer). Maetho VPN sui Tailscale, o ianno o bar.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Hen raew ú pol ianna thar (nev sui raew cair o NAT taer). Sí i iannad mena ah pethron mi enedh, i goianna hebiad. VPN sui ZeroTier, egor raew bar, pol posta hen.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Ú hirin i sad i garf nediad hen (i raew pol hol i lang). Iannad thar ú bol sí. Maetho VPN, o Ianno adh sad mi i raew ain.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Tund i vaethas haug</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Maethas</value></data>
@@ -6913,6 +6969,8 @@ Dangara PadForge hain sí? Sen aníra maeth orchal a lû dithen.</value></data>
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Iannannen: {0}. Nisto an edra Maethad Curu.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Mi PC hen: {0}. O lhing: {1}. Nisto an edra Maethad Curu.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Iannannen o lhing: {0}. Nisto an edra Maethad Curu.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Tírad PC hen: {0}. Nisto an edrad Remote Play.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Tírad PC hen: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Theinas SDL</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Hennannen sui</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>O</value></data>
@@ -7274,4 +7332,80 @@ Dangara PadForge hain sí? Sen aníra maeth orchal a lû dithen.</value></data>
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Toblannen</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Haedo cerf</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} cerf haedathar o narth i cherf, a i gilith haudhannen în líthathar.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Mabedo ad</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Ritho ad</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Tíro ad</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} ab {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Iannad</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Alnad dangweth eno</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} ú dambed. PadForge ritha eno.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Cestad {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>PC hen ú iannannen na {0} sí. PadForge cesta eno.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} baura PadForge cîr</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>I noth ennas ú gar Remote Play eno.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Cestad iannad thar na {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Pen iannad thar</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>I em baura iannad thar na {0}, a alnad eno. PadForge cesta eno. VPN sui ZeroTier i maethar i PCs tad anna hon na hain.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Davo hon bo {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Sam bo {0} mabed ce tana i genedril dîn sí. Nisto Davo ennas.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Dartha {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Iestad i em</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Dartha an Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} tana sam varn egor i genedril hollen în, a Windows heb hain thurin. I em dandol ab hen.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Iannad ad</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Iannad na {0} dannodannen.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge ritha eno {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Ú-davannen</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>I dangweth bo {0} nî Ú-davo.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} ú tana i genedril în na PC hen. Palt Remote Play dîn pol gwista hen.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Alnad dangweth</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Alphen dambedant i ham bo {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Ú eno</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ú-davant PC hen gwí.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play postannen</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Dandol {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Canad cerf tírar</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} tana i genedril în na ganad cerf ero.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Cerf egel mabedir</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Dambedo i samath bo {0} minui.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Postannen bo {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge bo {0} postant i em sí.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Iannad lithannen</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} ú-iannant ad.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Remote Play lorn</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Echuido hon mi PadForge bo {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Pen cenedril</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ú gar cenedril iannannen.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Pen em</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ú-agor i em. Pi gar Windows N, panno Media Feature Pack ennas.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>I em telant</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC hen ú pol tana hon</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>I guru an mínem H.264 o Windows ú maetha sí. Bo Windows N, panno Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>PC hen ú pol tana hon</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>I garf em sí dewant ad a ad. Cŷl maeth în pol gresta.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Nisto i em an maethad pan ledil a nigol lín bo {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows hebant pan ledil a nigol lín bo PC hen. Nisto i em ad.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Nisto Ctrl+Alt+Shift+Z an gedad pan ledil a nigol lín dan o {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>An maethad pan ledil a nigol lín sí, echuido Maethad PC hen bo palt Remote Play mi PadForge bo {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Cenedril minui</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Cenedril {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Lhôn</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Raeth lhôn</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Cilith em</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Haeno o genedril pân</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Maeras</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Hebiad rothent</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Colthannen</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Em rovaer</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>PC hen ú lim farn, sui {0} menna em dithen. Cilo maeras an tastad i em pant ad.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Cenedril</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Em</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Pân</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Panno i henneth</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Raeth till</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Tíro</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Tana cenedril PC sen mi henneth sí, adh lhôn dîn.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Tíro PC egel</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Ceno a lhasso PC ialthannen sí, a maetho i theliais dîn adh maethais lín.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>PCs ialthannen adh PadForge 7 egor cîw nar sí lo iannannen. Ialtho min bo palt [Remote Link].</value></data>
 </root>

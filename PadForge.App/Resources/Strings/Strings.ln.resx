@@ -997,7 +997,7 @@
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Ebombaka appareil oyo mobimba na ba application mosusu na nzela ya pilote HidHide. Ntango PadForge ebombi manette USB oyo esilaki kokangama, ekangisaka yango lisusu na Windows, yango wana eloko nyonso oyo efungolaki yango ebungisaka yango. Manette Bluetooth, to oyo ekabolaka récepteur moko na manette mosusu, etikalaka na eloko nyonso oyo efungolaki yango liboso ebombama, kino ntango ekokangama lisusu.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Tia pilote HidHide mpo na kopelisa option oyo</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Kopekisa ba input oyo eassignami (hooks)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Epekisaka kaka ba touche to ba bouton oyo eassignami, mpe etikaka ba input mosusu eleka</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Kaka ba input oyo eassignami nde ekomaka na ba programme mosusu te. Nyonso mosusu elekaka.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Komeka ba input</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Pona appareil moko mpo na komona ba paramètre na yango mpe komeka ba input na yango.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Ba axe</value></data>
@@ -1026,7 +1026,7 @@
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>kopekisa ba input oyo eassignami uta na appareil oyo</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (mpo na {0} nyonso oyo ekangani)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Soki oyo ezali kaka {0} moko oyo ozali na yango, okozala lisusu na makoki ya kosalela système na yo te. Kobi kaka soki ozali na appareil mosusu ya input.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Soki oassigner ba input oyo esengeli mpo na kosalela système (na ndakisa, clic ya gauche to ya droite, mouvement X/Y), okoki kozanga makoki ya kotambwisa système na yo. Kobi kaka soki ozali na appareil mosusu ya input.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Soki oassigner ba input oyo esengeli mpo na kosalela système (na ndakisa, clic ya gauche to ya droite, mouvement X/Y), okoki kozanga makoki ya kotambwisa système na yo. Kobi kaka soki ozali na appareil mosusu ya input. Lisano oyo etangaka souris semba ezwaka yango kaka. Okoki kolongola souris USB na maboko ya Windows na nzela ya {0}.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Soki oassigner ba input oyo esengeli mpo na kosalela système (na ndakisa, ba touche oyo esalelamaka mingi), okoki kozanga makoki ya kotambwisa système na yo. Kobi kaka soki ozali na appareil mosusu ya input.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Oyo ekosala boye: {0}{1}.
 
@@ -3723,7 +3723,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Kokoma epai ya peer na semba elongi te. Meka Kokangana na adresse na nzela ya VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Code ya PC oyo</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Bokabolana ba code na moto mosusu: tia ya ye na Kokangana na adresse, na Mingi, ntango ye azali kotia ya yo, sima bino mibale bofina Kokangisa / Kokangana. Yango efungolaka nzela ya semba na internet, VPN esengeli te. Code ebongwanaka ntango Lien ya mosika ezali kotambola.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Réseau oyo ekoki kosala ba connexion ya semba te (emonani lokola hotspot mobile to NAT ya opérateur). Salela VPN lokola Tailscale, to kangana uta na internet ya ndako.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Réseau oyo ekoki kosala ba connexion ya semba te (emonani lokola hotspot mobile to NAT ya opérateur). Na bongo lien elekaka na relais, oyo ebakisaka retard. VPN lokola ZeroTier, to internet ya ndako, ekoki kopekisa yango.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Adresse publique ya PC oyo emonani te (réseau ekoki kopekisa trafic oyo esengeli). Ba connexion ya semba ekosala awa te. Salela VPN, to Kokangana na adresse na réseau moko.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Batterie ya manette ekiti</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Manette</value></data>
@@ -4698,6 +4698,59 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Ba telefone</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Telefone moko te ekangani.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Telefone oyo ekangani emonanaka awa mpe na lokasa Ba appareil, epai okotia yango na manette.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Kosakana na mosika</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Tala mpe yoka PC oyo na appareil mosusu mpe sakana uta kuna. Eloko moko te ya kotia na yango.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Kopelisa Kosakana na mosika</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Ezimami. Appareil moko te ekoki kotala PC oyo.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Moteur etelemi. Ba appareil ekoki kotala ntango ekobanda.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Kobanda…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Ezali na pause kino {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Ezali kotala sikoyo: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Ebongi. Moto moko te azali kotala.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Programme mosusu to Windows ezali kosalela port {0}, yango wana appareil moko te ekoki kofungola lokasa. Pona port mosusu na nse ya More.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Programme mosusu to Windows ezali kosalela port UDP {0}, yango wana elili moko te ekoki kotindama. Pona port mosusu na nse ya More.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Pause</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>Ngonga 1</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>Ngonga 4</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>Mokolo 1</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Kokoba</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Kotelemisa nyonso</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Kotelemisa mpe kopekisa</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Ezali kotala sikoyo</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Kokangisa telefone, tablette to PC</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Réseau moko</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Tia appareil na réseau moko na PC oyo.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Kotisa appareil na réseau ZeroTier moko na PC oyo.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Scanne code na caméra na yango, to fungola adresse na navigateur na yango.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Navigateur ekebisaka ete eyebi certificat ya PadForge te. Fungola makambo mosusu ya likebisi yango mpe kende kino na lokasa.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Fina Kondima na PC oyo ntango ekotuna.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS ekokaki kobongisama te, yango wana PadForge ekoki koyeba appareil lisusu te mpe etunaka mpo na yango mbala nyonso.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Ba appareil</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Ondimi ete “{0}” etala PC oyo?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Euti na navigateur na {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Euti na {0}, PC oyo ekangisami</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Emonaka écran ya PC oyo, eyokaka son na yango mpe esakanaka na manette na yango moko.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Kondima ete etambwisa mpe PC oyo</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Na écran tactile, souris mpe clavier, ekoki kosala nyonso oyo okoki kosala awa.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Kobomba eyano mpo na appareil oyo</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Uta na {0} banda {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Uta na {0} banda {1}. Connexion ekatani. Ezali na miniti mibale mpo na kozonga.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Ekoki kotambwisa PC oyo.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Ezali kotala sikoyo.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Etalaki mbala ya suka {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Etali naino te.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>PC oyo ekangisami.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Kotambwisa PC oyo</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Ndingisa ya kotala</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Kondima ntango nyonso</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Kotuna mbala nyonso</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Kondima ata mokolo te</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Kosakana na mosika esalelaka port ya manette web: TCP mpo na lokasa, UDP mpo na elili.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Manette virtuelle oyo eyaka yango moko</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Ntango appareil oyo ezali kotala esakanaka na manette ya écran na yango to na manette mosusu, PadForge ebakisaka manette Xbox 360 mpo na yango, longola kaka soki moko ya ba manette virtuelle na yo esili kosalela yango.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Kozimisa son ya PC oyo ntango ya stream</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Sortie par défaut ya PC oyo ebetaka son te ntango appareil ezali kotala, mpe appareil yango eyokaka kaka nyonso. Ntango moto moko te azali kotala lisusu, son ezongaka ndenge ezalaki. Na Windows 10 liboso ya version 2004, HDMI mpe ba sortie USB mingi ekobaka kobeta son.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Chaîne na yo</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Maloba oyo bataleli bakoki kokoma</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Spectateur akomi liloba lokola !a, mpe PadForge efinaka oyo !a ezali na assignation na yango na molongo Chat Twitch ya page Ba appareil. Pesa molongo yango na manette lokola appareil nyonso.</value></data>
@@ -5228,16 +5281,18 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Main_DevicesAreBack_Format" xml:space="preserve"><value>Ba appareil {0} ezongi: {1}</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Elongo na ba programme mosusu</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Salela telefone to tablette lokola manette.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Sakana masano ya PC oyo na telefone, tablette to PC mosusu.</value></data>
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Tika ba lanceur, ba script mpe ba assistant básala elongo na PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Bakisa ba appareil oyo ba programme epesaka.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Port, HTTP kaka, code ya kokota</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Manette virtuelle, son, port</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Nkombo ya appareil oyo ezali na assignation ntango ekatani.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Nkombo ya appareil oyo ezali na assignation mpe ba manette virtuelle oyo ezali kotambwisa, ntango ekangani.</value></data>
   <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Nkombo ya appareil ntango ekangani mpe manette virtuelle moko te ezali kosalela yango.</value></data>
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Ba lolenge ya appareil</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Ntango mpe sortie</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Ntango</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Ntango oyo ba overlay ya profil, ya manette mpe ya appareil etikalaka. Overlay ya appareil oyo ekatani etikalaka ntango mbala mibale, mpe Shift Layer Flyout etikalaka ntango oyo couche na yango etii.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Ntango oyo ba overlay ya profil, ya manette mpe ya appareil etikalaka. Overlay ya appareil oyo ekatani, mpe oyo elobi ete appareil ezali kotala PC oyo, etikalaka ntango mbala mibale. Shift Layer Flyout etikalaka ntango oyo couche na yango etii.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Sortie</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Fenêtre ya PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -5563,6 +5618,7 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="Plugins_TC_ReadsPerSecond" xml:space="preserve"><value>Mbala ya kotanga na sekonde</value></data>
   <data name="Plugins_More_Hint" xml:space="preserve"><value>Kit ya plugin, mpe journal ya plugin oyo oponi</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Kotia elembo na enregistrement</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Kotelemisa Kosakana na mosika</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Version ya application</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>Runtime .NET</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>Version ya SDL</value></data>
@@ -5831,6 +5887,8 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Ekangani: {0}. Sala clic mpo na kofungola Automation.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Na PC oyo: {0}. Uta na web: {1}. Sala clic mpo na kofungola Automation.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Ekangani uta na web: {0}. Sala clic mpo na kofungola Automation.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Ezali kotala PC oyo: {0}. Fina mpo na kofungola Kosakana na mosika.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Ezali kotala PC oyo: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Assignation ya SDL</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Etangami lokola</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Uta na</value></data>
@@ -6182,6 +6240,82 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Ebombami</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Longola ba appareil</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Ba appareil {0} ekolongolama na liste ya ba appareil mpe ba paramètre na yango oyo ebombami ekobungisama.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Kotuna lisusu</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Komeka lisusu</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Kotala lisusu</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} nsima ya {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Ezali kokangana</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Eyano ezali naino te</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} ezali koyanola te. PadForge ekobi komeka.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Ezali koluka {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>PC oyo ezali na connexion na {0} te sikoyo. PadForge ekobi koluka.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} esengeli na PadForge ya sika koleka</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Version oyo ezali kuna ezali naino na Kosakana na mosika te.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Ezali koluka connexion ya semba na {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Connexion ya semba ezali te</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Elili esengeli na connexion ya semba na {0}, mpe ezali naino te. PadForge ekobi koluka. VPN oyo ba PC nyonso mibale ezali na kati, lokola ZeroTier, epesaka yango.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Ndima yango na {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Carte ya motuna na {0} ezali kotuna soki elakisa écran na yango awa. Fina Kondima kuna.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Ezali kozela {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Elili ezali kobanda</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Ezali kozela Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} ezali kolakisa motuna ya sécurité to écran ya verrouillage na yango, mpe Windows etikaka te ete emonana na esika mosusu. Elili ekozonga na nsima.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Ezali kokangana lisusu</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Connexion na {0} ekatani.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge ekokoba komeka na boumeli ya {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Endimami te</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Eyano na {0} ezalaki Kondima te.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} elakisaka écran na yango na PC oyo te. Lokasa Kosakana na mosika na yango ekoki kobongola yango.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Eyano ezali te</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Moto moko te ayanolaki carte ya motuna na {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Naino te</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} eboyaki PC oyo kala mingi te.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Kosakana na mosika ezali na pause</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Ekozonga {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Ba appareil minei ezali kotala</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} elakisaka écran na yango na ba appareil koleka minei te.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Ba appareil mosusu ezali kotuna</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Yanola liboso ba carte ya motuna na {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Etelemisami na {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge na {0} esilisaki elili awa.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Connexion ebungi</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} ezongaki te.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Kosakana na mosika ezimami</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Pelisa yango na PadForge na {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Écran ezali te</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ezali na écran moko te oyo ekangami na yango.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Elili ezali te</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ekokaki kosala elili te. Soki ezali na édition N ya Windows, tia Media Feature Pack kuna.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Elili esili</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC oyo ekoki kolakisa yango te</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Décodeur ya Windows moko mpo na vidéo H.264 ezali kosala te awa. Na édition N ya Windows, tia Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>PC oyo ekoki kolakisa yango te</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Carte graphique ya awa ekweaki mbala na mbala. Kosala mise à jour ya pilote na yango ekoki kosalisa.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Fina elili mpo na kosalela clavier mpe souris na yo na {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows ebatelaki clavier mpe souris na yo na PC oyo. Fina elili lisusu.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Fina Ctrl+Alt+Shift+Z mpo na kozongisa clavier mpe souris na yo uta na {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Mpo na kosalela clavier mpe souris na yo awa, pelisa Kotambwisa PC oyo na lokasa Kosakana na mosika ya PadForge na {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Écran principal</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Écran {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Son</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Volume</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Ba paramètre ya elili</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Kobima na écran mobimba</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Qualité</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Retard moke koleka</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Na katikati</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Elili ya malamu koleka</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>PC oyo ekokaki kolanda te, yango wana {0} ezali kotindela yango moke. Pona qualité moko mpo na komeka lisusu elili mobimba.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Écran</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Elili</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Mobimba</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Kotondisa fenêtre</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Bonene ya pointeur</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Kotala</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Elakisaka écran ya PC wana na fenêtre awa, elongo na son na yango.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Kotala PC mosusu</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Tala mpe yoka awa PC oyo ekangisami, mpe sakana na yango na ba manette na yo moko.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Ba PC oyo ekangisami mpe ezali na PadForge 7 to ya sika koleka emonanaka awa ntango ekangani. Kangisa moko na lokasa [Lien ya mosika].</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge ekokaki kobomba kit ya ba plugin te.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Misala {0}.txt</value></data>
   <data name="Extras_Automation_Note" xml:space="preserve"><value>Ntango programme moko na Kotanga to likolo ekangani, emonaka oyo efinami na appareil nyonso, ata ba clavier.</value></data>

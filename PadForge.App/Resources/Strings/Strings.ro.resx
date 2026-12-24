@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Pe ecran</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Cu alte programe</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Folosiți un telefon sau o tabletă ca controler.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Jucați jocurile de pe acest PC pe un telefon, o tabletă sau alt PC.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Priviți în jur cu un dispozitiv de urmărire a capului sau cu o cască VR.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Mapați viteza, pedalele și treptele de viteză din jocurile de condus.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Lăsați spectatorii să apese butoane scriind în chat.</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Permiteți lansatoarelor, scripturilor și asistenților să lucreze cu PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Adăugați dispozitive furnizate de programe.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Port, HTTP simplu, cod de acces</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Controler virtual, sunet, port</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Reconectare automată, port, identitate de asociere, conectare după adresă</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Port, substitut DSX.exe</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Porturi, Viteză maximă, Formate personalizate</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Tipuri de dispozitive</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Durată și ieșire</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Durată</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Cât timp rămân suprapunerile pentru profil, controlere și dispozitive. O deconectare rămâne de două ori mai mult, iar Panou flotant strat de comutare rămâne pe durata stabilită de stratul său.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Cât timp rămân suprapunerile pentru profil, controlere și dispozitive. O deconectare și nota că un dispozitiv urmărește acest PC rămân de două ori mai mult. Panou flotant strat de comutare rămâne pe durata stabilită de stratul său.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Ieșire</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Fereastra PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Telefoane</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Niciun telefon conectat.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Un telefon care se conectează apare aici și în pagina Dispozitive, unde îl atribuiți unui controler.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Remote Play</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Vedeți și auziți acest PC pe alt dispozitiv și jucați de acolo. Nu trebuie instalat nimic pe el.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Activare Remote Play</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Dezactivat. Niciun dispozitiv nu poate urmări acest PC.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Motorul este oprit. Dispozitivele pot urmări când pornește.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Se pornește…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>În pauză până la {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Urmărit acum de: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Pregătit. Nu urmărește nimeni.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Alt program sau Windows ocupă portul {0}, așa că niciun dispozitiv nu poate deschide pagina. Alegeți alt port la Mai multe.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Alt program sau Windows ocupă portul UDP {0}, așa că nu se poate trimite nicio imagine. Alegeți alt port la Mai multe.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Pauză</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 oră</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 ore</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 zi</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Reluare</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Oprire toate</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Oprire și blocare</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Urmăresc acum</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Conectare telefon, tabletă sau PC</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Aceeași rețea</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Puneți dispozitivul în aceeași rețea cu acest PC.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Conectați dispozitivul la aceeași rețea ZeroTier ca acest PC.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Scanați codul cu camera lui sau deschideți adresa în browserul lui.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Browserul avertizează că nu cunoaște certificatul PadForge. Deschideți detaliile avertismentului și continuați către pagină.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Apăsați Permitere pe acest PC când vi se cere.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS nu a putut fi configurat, așa că PadForge nu poate recunoaște un dispozitiv și întreabă despre el de fiecare dată.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Dispozitive</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Permiteți ca „{0}” să urmărească acest PC?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>De la un browser de la adresa {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>De la {0}, un PC asociat</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Vede ecranul acestui PC, îi aude sunetul și joacă cu propriul controler.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Se permite și controlul acestui PC</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Cu atingere, mouse și tastatură poate face tot ce puteți face dvs. aici.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Memorare pentru acest dispozitiv</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>De la {0} din {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>De la {0} din {1}. Conexiunea s-a întrerupt. Are două minute să revină.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Poate controla acest PC.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Urmărește acum.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Ultima urmărire {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Nu a urmărit încă.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>PC asociat.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Controlul acestui PC</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Permisiune de urmărire</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Permitere întotdeauna</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Întrebare de fiecare dată</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Nu se permite niciodată</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play folosește portul controlerului web: TCP pentru pagină, UDP pentru imagine.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Controler virtual automat</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Când un dispozitiv care urmărește joacă folosind panoul de pe ecran sau un controler, PadForge adaugă un controler Xbox 360 pentru el, cu excepția cazului în care unul dintre controlerele dvs. virtuale îl folosește deja.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Fără sunet pe acest PC în timpul transmisiei</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Ieșirea implicită a acestui PC nu redă sunet cât timp un dispozitiv urmărește, iar dispozitivul aude în continuare tot. Când nu mai urmărește nimeni, sunetul revine cum era. Pe Windows 10 anterior versiunii 2004, ieșirile HDMI și multe ieșiri USB continuă să redea.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Canalul dumneavoastră</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Cuvinte pe care le pot scrie spectatorii</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Un spectator scrie un cuvânt precum !a, iar PadForge apasă ce este mapat pe !a pe rândul Chat Twitch din pagina Dispozitive. Atribuiți acest rând unui controler ca orice dispozitiv.</value></data>
@@ -1419,6 +1474,7 @@ O copie a versiunii anterioare se află în acest folder: {1}</value></data>
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>O înregistrare de problemă din {0} așteaptă să o citiți.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Citire</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Marcare în înregistrare</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Oprire Remote Play</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Versiune aplicație</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>Mediu de execuție .NET</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>Versiune SDL</value></data>
@@ -1858,7 +1914,7 @@ O copie a versiunii anterioare se află în acest folder: {1}</value></data>
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Ascunde complet acest dispozitiv față de alte aplicații prin driverul HidHide. Când PadForge ascunde un controler USB care era deja conectat, îl reconectează în Windows, așa că orice program care îl avea deschis îl pierde. Un controler Bluetooth sau unul care partajează un receptor cu alt controler rămâne disponibil pentru programele care l-au deschis înainte de a fi ascuns, până la următoarea conectare.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Instalați driverul HidHide pentru a activa această opțiune</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Blocare intrări mapate (interceptări)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Suprimă doar tastele/butoanele mapate, lăsând să treacă intrările nemapate</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Numai intrările pe care le-ați mapat sunt ținute departe de alte programe. Tot restul trece mai departe.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Testare intrări</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Selectați un dispozitiv pentru a-i vedea setările și a-i testa intrările.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Axe</value></data>
@@ -1887,7 +1943,7 @@ O copie a versiunii anterioare se află în acest folder: {1}</value></data>
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>bloca intrările mapate de la acest dispozitiv</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (se aplică tuturor dispozitivelor de tip {0} conectate)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Dacă acesta este singurul dvs. dispozitiv de tip {0}, veți pierde posibilitatea de a interacționa cu sistemul. Continuați doar dacă aveți la dispoziție un alt dispozitiv de intrare.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Dacă mapați intrări esențiale pentru interacțiunea cu sistemul (de exemplu, clic stânga/dreapta, mișcarea X/Y), puteți pierde controlul asupra sistemului. Continuați doar dacă aveți la dispoziție un alt dispozitiv de intrare.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Dacă mapați intrări esențiale pentru interacțiunea cu sistemul (de exemplu, clic stânga/dreapta, mișcarea X/Y), puteți pierde controlul asupra sistemului. Continuați doar dacă aveți la dispoziție un alt dispozitiv de intrare. Un joc care citește direct mouse-ul îl primește în continuare. Un mouse USB poate fi luat de la Windows cu {0}.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Dacă mapați intrări esențiale pentru interacțiunea cu sistemul (de exemplu, taste uzuale), puteți pierde controlul asupra sistemului. Continuați doar dacă aveți la dispoziție un alt dispozitiv de intrare.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Această acțiune va {0}{1}.
 
@@ -5495,7 +5551,7 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Partenerul nu a putut fi accesat direct. Încercați conectarea după adresă printr-un VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Codul acestui PC</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Schimbați codurile cu cealaltă persoană: lipiți codul ei în Conectare după adresă, la Mai multe, în timp ce ea îl lipește pe al dvs., apoi faceți amândoi clic pe Asociere / Conectare. Astfel se deschide o cale directă prin internet, fără VPN. Codul se reîmprospătează cât timp rulează Legătura la distanță.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Această rețea nu poate realiza conexiuni directe (pare un hotspot mobil sau un NAT de operator). Folosiți un VPN precum Tailscale sau conectați-vă din rețeaua de bandă largă de acasă.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Această rețea nu poate realiza conexiuni directe (pare un hotspot mobil sau un NAT de operator). Conexiunea trece atunci printr-un releu, ceea ce adaugă întârziere. Un VPN precum ZeroTier sau banda largă de acasă poate evita acest lucru.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Adresa publică a acestui PC nu a putut fi găsită (rețeaua poate bloca traficul necesar). Conexiunile directe nu vor funcționa aici. Folosiți un VPN sau conectarea după adresă în aceeași rețea.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Baterie controler descărcată</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Controler</value></data>
@@ -6837,6 +6893,8 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Conectate: {0}. Faceți clic pentru a deschide Automatizare.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Pe acest PC: {0}. De pe web: {1}. Faceți clic pentru a deschide Automatizare.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Conectate de pe web: {0}. Faceți clic pentru a deschide Automatizare.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Acest PC este urmărit de: {0}. Faceți clic pentru a deschide Remote Play.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Acest PC este urmărit de: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Mapare SDL</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Citit ca</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Din</value></data>
@@ -7198,6 +7256,82 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Ascunse</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Eliminare dispozitive</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Din lista de dispozitive vor fi eliminate dispozitivele selectate ({0}), iar setările lor salvate vor fi șterse.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Solicitare din nou</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Încercare din nou</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Urmărire din nou</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} peste {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Se conectează</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Niciun răspuns încă</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} nu răspunde. PadForge încearcă în continuare.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Se caută {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Acest PC nu are acum nicio conexiune cu {0}. PadForge caută în continuare.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} necesită un PadForge mai nou</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Versiunea de acolo nu are încă Remote Play.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Se caută o conexiune directă cu {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Nicio conexiune directă</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Imaginea necesită o conexiune directă cu {0} și încă nu există una. PadForge caută în continuare. Un VPN în care sunt ambele PC-uri, precum ZeroTier, le oferă o astfel de conexiune.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Permiteți accesul pe {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Un mesaj pe {0} întreabă dacă să își arate ecranul aici. Apăsați Permitere acolo.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Așteaptă {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Se pornește imaginea</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Se așteaptă Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} afișează o solicitare de securitate sau ecranul de blocare, iar Windows le păstrează private. Imaginea revine după aceea.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Se reconectează</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Conexiunea cu {0} s-a întrerupt.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge mai încearcă timp de {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Nepermis</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Răspunsul pe {0} a fost Refuzare.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} nu își arată ecranul acestui PC. Pagina sa Remote Play poate schimba asta.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Niciun răspuns</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Nimeni nu a răspuns la mesajul de pe {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Încă nu</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} nu a dat permisiunea acestui PC cu puțin timp în urmă.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play este în pauză</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Revine {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Patru dispozitive urmăresc</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} își arată ecranul la cel mult patru dispozitive.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Alte dispozitive fac solicitări</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Răspundeți mai întâi la mesajele de pe {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Oprit pe {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge de pe {0} a încheiat imaginea aici.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Conexiune pierdută</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} nu a revenit.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Remote Play este dezactivat</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Activați-l în PadForge pe {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Niciun afișaj</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} nu are niciun afișaj conectat.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Nicio imagine</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} nu a putut crea imaginea. Dacă are o ediție N de Windows, instalați acolo Media Feature Pack.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Imaginea s-a încheiat</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Acest PC nu o poate afișa</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Decodorul propriu al Windows pentru video H.264 nu funcționează aici. Pe o ediție N de Windows, instalați Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Acest PC nu o poate afișa</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Placa grafică de aici a cedat de mai multe ori. Actualizarea driverului ei poate ajuta.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Faceți clic pe imagine pentru a folosi tastatura și mouse-ul pe {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows a păstrat tastatura și mouse-ul pe acest PC. Faceți din nou clic pe imagine.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Apăsați Ctrl+Alt+Shift+Z pentru a recupera tastatura și mouse-ul de la {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Pentru a folosi tastatura și mouse-ul aici, activați Controlul acestui PC în pagina Remote Play din PadForge pe {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Afișaj principal</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Afișaj {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Sunet</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Volum</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Setări imagine</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Ieșire din ecran complet</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Calitate</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Întârziere minimă</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Echilibrat</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Cea mai bună imagine</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Acest PC nu a putut ține pasul, așa că {0} îi trimite mai puțin. Alegeți o calitate pentru a încerca din nou imaginea completă.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Afișaj</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Imagine</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Întreagă</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Umplere fereastră</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Dimensiune indicator</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Urmărire</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Arată ecranul acelui PC într-o fereastră aici, cu sunetul său.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Urmărire alt PC</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Vedeți și auziți aici un PC asociat și jucați pe el cu propriile controlere.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>PC-urile asociate cu PadForge 7 sau mai nou sunt listate aici cât timp sunt conectate. Asociați unul din pagina [Legătură la distanță].</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Culorile ajung direct la {0}. Culorile care se schimbă, cum ar fi un ciclu de culori sau culorile care urmează sunetul, nu ajung la el. O culoare fixă ajunge.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Toate fișierele (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Profil PadForge (*{0})|*{0}</value></data>

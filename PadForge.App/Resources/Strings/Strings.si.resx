@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>තිරය මත</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>වෙනත් වැඩසටහන් සමඟ</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>දුරකථනයක් හෝ ටැබ්ලටයක් පාලකයක් ලෙස භාවිත කරන්න.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>මෙම පරිගණකයේ ක්‍රීඩා දුරකථනයක, ටැබ්ලටයක හෝ වෙනත් පරිගණකයක ක්‍රීඩා කරන්න.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>හිස් ලුහුබැඳීමේ උපකරණයකින් හෝ VR හෙඩ්සෙට් එකකින් වටපිට බලන්න.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>රිය පැදවීමේ ක්‍රීඩාවලින් වේගය, පැඩල සහ ගියර සිතියම්ගත කරන්න.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>චැට් එකේ ටයිප් කිරීමෙන් බොත්තම් එබීමට නරඹන්නන්ට ඉඩ දෙන්න.</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>දියත්කරුවන්ට, ස්ක්‍රිප්ට්වලට සහ සහායකයින්ට PadForge සමඟ වැඩ කිරීමට ඉඩ දෙන්න.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>වැඩසටහන් සපයන උපාංග එක් කරන්න.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>තොට, සරල HTTP, ප්‍රවේශ කේතය</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>අතථ්‍ය පාලකය, ශබ්දය, තොට</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>ස්වයංක්‍රීය නැවත සම්බන්ධ වීම, තොට, යුගල කිරීමේ අනන්‍යතාව, ලිපිනයෙන් සම්බන්ධ වන්න</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>තොට, DSX.exe ආදේශකය</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>තොටවල්, සම්පූර්ණ වේගය (km/h), අභිරුචි ආකෘති</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>උපාංග වර්ග</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>කාලසීමාව සහ ප්‍රතිදානය</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>කාලසීමාව</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>පැතිකඩ, පාලක සහ උපාංග ඕවර්ලේ තිරය මත රැඳෙන කාලය. විසන්ධි වීමක් දෙගුණයක් කාලයක් රැඳෙන අතර, මාරු ස්ථර උත්පතනය එහි ස්ථරය සකසන තාක් කල් රැඳේ.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>පැතිකඩ, පාලක සහ උපාංග ඕවර්ලේ තිරය මත රැඳෙන කාලය. විසන්ධි වීමක් සහ උපාංගයක් මෙම පරිගණකය නරඹන බවට වන දැන්වීම දෙගුණයක් කාලයක් රැඳේ. මාරු ස්ථර උත්පතනය එහි ස්ථරය සකසන තාක් කල් රැඳේ.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>ප්‍රතිදානය</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge කවුළුව</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>දුරකථන</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>කිසිදු දුරකථනයක් සම්බන්ධ වී නැත.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>සම්බන්ධ වන දුරකථනයක් මෙහි සහ උපාංග පිටුවේ පෙන්වයි, එහිදී ඔබ එය පාලකයකට පවරයි.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>දුරස්ථ ක්‍රීඩාව</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>වෙනත් උපාංගයකින් මෙම පරිගණකය බලමින්, එහි ශබ්දය අසමින් එතැන සිට ක්‍රීඩා කරන්න. එම උපාංගයේ කිසිවක් ස්ථාපනය කිරීමට අවශ්‍ය නැත.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>දුරස්ථ ක්‍රීඩාව සබල කරන්න</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>ක්‍රියා විරහිතයි. කිසිදු උපාංගයකට මෙම පරිගණකය නැරඹිය නොහැක.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>එන්ජිම නවතා ඇත. එය ආරම්භ වූ විට උපාංගවලට නැරඹිය හැක.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>ආරම්භ වෙමින්…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>විරාම කර ඇත. නැවත ඇරඹෙන්නේ: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>දැන් නරඹන්නේ: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>සූදානම්. කිසිවෙක් නරඹන්නේ නැත.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>තොට {0} වෙනත් වැඩසටහනක් හෝ Windows භාවිත කරයි, එබැවින් කිසිදු උපාංගයකට පිටුව විවෘත කළ නොහැක. “තවත්” යටතේ වෙනත් තොටක් තෝරන්න.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>UDP තොට {0} වෙනත් වැඩසටහනක් හෝ Windows භාවිත කරයි, එබැවින් කිසිදු රූපයක් යැවිය නොහැක. “තවත්” යටතේ වෙනත් තොටක් තෝරන්න.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>විරාම කරන්න</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>පැය 1</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>පැය 4</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>දින 1</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>නැවත අරඹන්න</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>සියල්ල නවත්වන්න</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>නවත්වා අවහිර කරන්න</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>දැන් නරඹන උපාංග</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>දුරකථනයක්, ටැබ්ලටයක් හෝ පරිගණකයක් සම්බන්ධ කරන්න</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>එකම ජාලය</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>උපාංගය මෙම පරිගණකය ඇති ජාලයටම සම්බන්ධ කරන්න.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>උපාංගය මෙම පරිගණකය ඇති ZeroTier ජාලයටම එක් කරන්න.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>එහි කැමරාවෙන් කේතය ස්කෑන් කරන්න, නැතහොත් එහි බ්‍රවුසරයෙන් ලිපිනය විවෘත කරන්න.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>PadForge හි සහතිකය නොදන්නා බවට බ්‍රවුසරය අනතුරු අඟවයි. අනතුරු ඇඟවීමේ විස්තර විවෘත කර පිටුවට ඉදිරියට යන්න.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>මෙම පරිගණකය විමසන විට එහි “ඉඩ දෙන්න” ඔබන්න.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS සැකසිය නොහැකි විය, එබැවින් PadForge හට උපාංගයක් හඳුනාගත නොහැකි අතර සෑම විටම ඒ ගැන විමසයි.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>උපාංග</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>“{0}” හට මෙම පරිගණකය නැරඹීමට ඉඩ දෙන්නද?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>{0} හි බ්‍රවුසරයකින්</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>යුගල කළ පරිගණකයක් වන {0} වෙතින්</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>එය මෙම පරිගණකයේ තිරය දකියි, මෙහි ශබ්දය අසයි, තමන්ගේම පාලකයෙන් ක්‍රීඩා කරයි.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>මෙම පරිගණකය පාලනය කිරීමටද ඉඩ දෙන්න</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>ස්පර්ශය, මූසිකය සහ යතුරුපුවරුව මඟින් ඔබට මෙහි කළ හැකි සියල්ල එයටද කළ හැක.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>මෙම උපාංගය සඳහා මතක තබාගන්න</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>{0} වෙතින්, {1} සිට.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>{0} වෙතින්, {1} සිට. සම්බන්ධතාව බිඳ වැටුණි. නැවත සම්බන්ධ වීමට එයට මිනිත්තු දෙකක් ඇත.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>එයට මෙම පරිගණකය පාලනය කළ හැක.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>දැන් නරඹයි.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>අවසන් වරට නැරඹුවේ: {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>තවමත් නරඹා නැත.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>යුගල කළ පරිගණකයකි.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>මෙම පරිගණකය පාලනය කරන්න</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>නැරඹීමට අවසරය</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>සැමවිටම ඉඩ දෙන්න</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>සෑම වරකම විමසන්න</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>කිසිවිටෙක ඉඩ නොදෙන්න</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>දුරස්ථ ක්‍රීඩාව වෙබ් පාලකයේ තොට භාවිත කරයි: පිටුව සඳහා TCP, රූපය සඳහා UDP.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>ස්වයංක්‍රීය අතථ්‍ය පාලකය</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>නරඹන උපාංගයක් එහි තිරයේ ඇති පෑඩ් එකෙන් හෝ පාලකයකින් ක්‍රීඩා කරන විට, ඔබේ අතථ්‍ය පාලකයක් දැනටමත් එම උපාංගය භාවිත නොකරන්නේ නම්, PadForge ඒ සඳහා Xbox 360 පාලකයක් එක් කරයි.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>ප්‍රවාහය අතරතුර මෙම පරිගණකය නිහඬ කරන්න</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>උපාංගයක් නරඹන අතරතුර මෙම පරිගණකයේ පෙරනිමි ප්‍රතිදානය නිහඬව පවතින අතර, උපාංගයට තවමත් සියල්ල ඇසේ. තවදුරටත් කිසිවෙක් නොනරඹන විට, ශබ්දය පෙර තිබූ පරිදිම නැවත පැමිණේ. 2004 අනුවාදයට පෙර Windows 10 හි, HDMI සහ බොහෝ USB ප්‍රතිදාන දිගටම වාදනය වේ.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>ඔබේ නාලිකාව</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>නරඹන්නන්ට ටයිප් කළ හැකි වචන</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>නරඹන්නෙක් !a වැනි වචනයක් ටයිප් කරයි, එවිට උපාංග පිටුවේ Twitch කතාබහ පේළියේ !a සිතියම්ගත කර ඇති දේ PadForge ඔබයි. ඕනෑම උපාංගයක් මෙන් එම පේළිය පාලකයකට පවරන්න.</value></data>
@@ -1318,6 +1373,7 @@
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>{0} ට කළ ගැටලු පටිගත කිරීමක් ඔබ එය කියවන තෙක් රැඳී සිටී.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>සමාලෝචනය කරන්න</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>පටිගත කිරීම සලකුණු කරන්න</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>දුරස්ථ ක්‍රීඩාව නවත්වන්න</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>යෙදුම් අනුවාදය</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>.NET ධාවන කාලය</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>SDL අනුවාදය</value></data>
@@ -1728,7 +1784,7 @@
   <data name="Devices_HideTooltip" xml:space="preserve"><value>HidHide ධාවකය හරහා මෙම උපාංගය අනෙකුත් යෙදුම්වලින් සම්පූර්ණයෙන්ම සඟවයි. දැනටමත් සම්බන්ධ කර තිබූ USB පාලකයක් PadForge සඟවන විට, එය Windows තුළ නැවත සම්බන්ධ කරයි, එබැවින් එය විවෘත කර තිබූ ඕනෑම දෙයකට එය අහිමි වේ. Bluetooth පාලකයක්, හෝ වෙනත් පාලකයක් සමඟ ග්‍රාහකයක් බෙදා ගන්නා පාලකයක්, සැඟවීමට පෙර එය විවෘත කළ ඕනෑම දෙයක් සමඟ ඊළඟ වතාවේ සම්බන්ධ වන තෙක් පවතී.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>මෙම විකල්පය සක්‍රිය කිරීමට HidHide ධාවකය ස්ථාපනය කරන්න</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>සිතියම්ගත ආදාන අවශෝෂණය කරන්න (හුක්ස්)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>සිතියම්ගත කර ඇති යතුරු/බොත්තම් පමණක් යටපත් කරයි. සිතියම්ගත නොකළ ආදාන හරහා යයි.</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>ඔබ සිතියම්ගත කළ ආදාන පමණක් වෙනත් වැඩසටහන් වෙත යාම වළක්වයි. අනෙක් සියල්ල හරහා යයි.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>ආදාන පරීක්ෂා කරන්න</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>උපාංගයක සැකසීම් බැලීමට සහ එහි ආදාන පරීක්ෂා කිරීමට එය තෝරන්න.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>අක්ෂ</value></data>
@@ -1757,7 +1813,7 @@
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>මෙම උපාංගයෙන් එන සිතියම්ගත ආදාන අවහිර කරනු ඇත</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (සම්බන්ධ කර ඇති සියලු {0} උපාංගවලට අදාළ වේ)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>මෙය ඔබේ එකම {0} උපාංගය නම්, ඔබේ පද්ධතිය සමඟ අන්තර්ක්‍රියා කිරීමේ හැකියාව ඔබට අහිමි වනු ඇත. ඔබට වෙනත් ආදාන උපාංගයක් තිබේ නම් පමණක් ඉදිරියට යන්න.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>පද්ධතිය සමඟ අන්තර්ක්‍රියා කිරීමට අත්‍යවශ්‍ය ආදාන (උදාහරණයක් ලෙස, වම්/දකුණු ක්ලික් කිරීම, X/Y චලනය) ඔබ සිතියම්ගත කළහොත්, ඔබේ පද්ධතිය පාලනය කිරීමේ හැකියාව ඔබට අහිමි විය හැක. ඔබට වෙනත් ආදාන උපාංගයක් තිබේ නම් පමණක් ඉදිරියට යන්න.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>පද්ධතිය සමඟ අන්තර්ක්‍රියා කිරීමට අත්‍යවශ්‍ය ආදාන (උදාහරණයක් ලෙස, වම්/දකුණු ක්ලික් කිරීම, X/Y චලනය) ඔබ සිතියම්ගත කළහොත්, ඔබේ පද්ධතිය පාලනය කිරීමේ හැකියාව ඔබට අහිමි විය හැක. ඔබට වෙනත් ආදාන උපාංගයක් තිබේ නම් පමණක් ඉදිරියට යන්න. මූසිකය සෘජුව කියවන ක්‍රීඩාවකට එය තවමත් ලැබේ. “{0}” මඟින් USB මූසිකයක් Windows වෙතින් ඉවත් කර ගත හැක.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>පද්ධතිය සමඟ අන්තර්ක්‍රියා කිරීමට අත්‍යවශ්‍ය ආදාන (උදාහරණයක් ලෙස, පොදු යතුරු) ඔබ සිතියම්ගත කළහොත්, ඔබේ පද්ධතිය පාලනය කිරීමේ හැකියාව ඔබට අහිමි විය හැක. ඔබට වෙනත් ආදාන උපාංගයක් තිබේ නම් පමණක් ඉදිරියට යන්න.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>මෙය {0}{1}.
 
@@ -5362,7 +5418,7 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>අනෙක් පරිගණකයට සෘජුව ළඟා විය නොහැකි විය. VPN එකක් හරහා "ලිපිනය මඟින් සම්බන්ධ වන්න" උත්සාහ කරන්න.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>මෙම පරිගණකයේ කේතය</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>අනෙක් පුද්ගලයා සමඟ කේත හුවමාරු කරගන්න: ඔවුන් ඔබේ කේතය අලවන අතරතුර ඔබ ඔවුන්ගේ කේතය තවත් යටතේ ඇති "ලිපිනයෙන් සම්බන්ධ වන්න" වෙත අලවන්න, පසුව දෙදෙනාම "යුගල කරන්න / සම්බන්ධ වන්න" ක්ලික් කරන්න. එමඟින් අන්තර්ජාලය හරහා සෘජු මාර්ගයක් විවෘත වේ, VPN අවශ්‍ය නොවේ. දුරස්ථ සබැඳිය ක්‍රියාත්මක වන අතරතුර කේතය යාවත්කාලීන වේ.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>මෙම ජාලයට සෘජු සම්බන්ධතා ඇති කළ නොහැක (එය ජංගම හොට්ස්පොට් එකක් හෝ වාහක මට්ටමේ NAT එකක් ලෙස පෙනේ). Tailscale වැනි VPN එකක් භාවිත කරන්න, නැතහොත් නිවසේ බ්‍රෝඩ්බෑන්ඩ් සම්බන්ධතාවකින් සම්බන්ධ වන්න.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>මෙම ජාලයට සෘජු සම්බන්ධතා ඇති කළ නොහැක (එය ජංගම හොට්ස්පොට් එකක් හෝ වාහක මට්ටමේ NAT එකක් ලෙස පෙනේ). එවිට සබැඳිය රිලේ සේවාදායකයක් හරහා ක්‍රියා කරන අතර, එය ප්‍රමාදයක් එක් කරයි. ZeroTier වැනි VPN එකකින් හෝ නිවසේ බ්‍රෝඩ්බෑන්ඩ් සම්බන්ධතාවකින් එය වළක්වා ගත හැක.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>මෙම පරිගණකයේ පොදු ලිපිනය සොයාගත නොහැකි විය (අවශ්‍ය දත්ත ගමනාගමනය ජාලය විසින් අවහිර කරනවා විය හැක). මෙහි සෘජු සම්බන්ධතා ක්‍රියා නොකරයි. VPN එකක් භාවිත කරන්න, නැතහොත් එම ජාලයේම "ලිපිනය මඟින් සම්බන්ධ වන්න" භාවිත කරන්න.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>පාලකයේ බැටරිය අඩුයි</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>පාලකය</value></data>
@@ -6687,6 +6743,8 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>සම්බන්ධිත: {0}. ස්වයංක්‍රීයකරණය විවෘත කිරීමට ක්ලික් කරන්න.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>මෙම පරිගණකයේ: {0}. වෙබයෙන්: {1}. ස්වයංක්‍රීයකරණය විවෘත කිරීමට ක්ලික් කරන්න.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>වෙබයෙන් සම්බන්ධිත: {0}. ස්වයංක්‍රීයකරණය විවෘත කිරීමට ක්ලික් කරන්න.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>මෙම පරිගණකය නරඹන්නේ: {0}. දුරස්ථ ක්‍රීඩාව විවෘත කිරීමට ක්ලික් කරන්න.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>මෙම පරිගණකය නරඹන්නේ: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL සිතියම්ගත කිරීම</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>ලෙස කියවන්න</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>සිට</value></data>
@@ -7054,6 +7112,82 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>සැඟවූ</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>උපාංග ඉවත් කරන්න</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>උපාංග ලැයිස්තුවෙන් උපාංග {0} ඉවත් කරනු ලබන අතර ඒවායේ සුරැකි සැකසීම් අමතක කරනු ලැබේ.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>නැවත විමසන්න</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>නැවත උත්සාහ කරන්න</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>නැවත නරඹන්න</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{1} කින් {0}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>සම්බන්ධ වෙමින්</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>තවමත් පිළිතුරක් නැත</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} පිළිතුරු නොදෙයි. PadForge දිගටම උත්සාහ කරයි.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>{0} සොයමින්</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>මෙම පරිගණකයට දැනට {0} වෙත සම්බන්ධතාවක් නැත. PadForge දිගටම සොයයි.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} සඳහා වඩා නව PadForge අනුවාදයක් අවශ්‍යයි</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>එහි ඇති අනුවාදයේ තවමත් දුරස්ථ ක්‍රීඩාව නැත.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>{0} වෙත සෘජු සම්බන්ධතාවක් සොයමින් පවතී.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>සෘජු සම්බන්ධතාවක් නැත</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>රූපය සඳහා {0} වෙත සෘජු සම්බන්ධතාවක් අවශ්‍ය අතර, තවමත් එවැන්නක් නැත. PadForge දිගටම සොයයි. පරිගණක දෙකම සම්බන්ධ වී ඇති ZeroTier වැනි VPN එකක් ඒවාට සෘජු සම්බන්ධතාවක් ලබා දෙයි.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>{0} හි එයට ඉඩ දෙන්න</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>{0} හි තිරය මෙහි පෙන්විය යුතුදැයි එහි පණිවිඩයක් විමසයි. එහි “ඉඩ දෙන්න” ඔබන්න.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>එය තව රැඳී සිටින කාලය: {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>රූපය ආරම්භ කරමින්</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Windows සඳහා රැඳී සිටිමින්</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} ආරක්ෂක විමසුමක් හෝ එහි අගුළු තිරය පෙන්වන අතර, Windows ඒවා පෞද්ගලිකව තබයි. රූපය ඉන් පසු නැවත පැමිණේ.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>නැවත සම්බන්ධ වෙමින්</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>{0} වෙත වූ සම්බන්ධතාව බිඳ වැටුණි.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge තව උත්සාහ කරන කාලය: {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>ඉඩ දුන්නේ නැත</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>{0} හි පිළිතුර වූයේ “ඉඩ නොදෙන්න” යන්නයි.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} එහි තිරය මෙම පරිගණකයට නොපෙන්වයි. එහි දුරස්ථ ක්‍රීඩාව පිටුවෙන් එය වෙනස් කළ හැක.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>පිළිතුරක් නැත</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>{0} හි පණිවිඩයට කිසිවෙක් පිළිතුරු දුන්නේ නැත.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>තවම නොවේ</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} මොහොතකට පෙර මෙම පරිගණකයට ඉඩ දුන්නේ නැත.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>දුරස්ථ ක්‍රීඩාව විරාම කර ඇත</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>එය {0} නැවත ආරම්භ වේ.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>උපාංග හතරක් නරඹයි</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} එහි තිරය පෙන්වන්නේ උපරිම වශයෙන් උපාංග හතරකට පමණි.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>වෙනත් උපාංග විමසයි</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>පළමුව {0} හි පණිවිඩවලට පිළිතුරු දෙන්න.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>{0} හිදී නවත්වන ලදී</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>{0} හි PadForge මෙහි රූපය අවසන් කළේය.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>සම්බන්ධතාව අහිමි විය</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} නැවත සම්බන්ධ වූයේ නැත.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>දුරස්ථ ක්‍රීඩාව ක්‍රියා විරහිතයි</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>{0} හි PadForge තුළ එය ක්‍රියාත්මක කරන්න.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>සංදර්ශකයක් නැත</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} වෙත සංදර්ශකයක් සම්බන්ධ කර නැත.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>රූපයක් නැත</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} හට රූපය සෑදිය නොහැකි විය. එහි ඇත්තේ Windows හි N සංස්කරණයක් නම්, එහි Media Feature Pack ස්ථාපනය කරන්න.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>රූපය අවසන් විය</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>මෙම පරිගණකයට එය පෙන්විය නොහැක</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>H.264 වීඩියෝ සඳහා Windows හි ඇති විකේතකය මෙහි ක්‍රියා නොකරයි. Windows හි N සංස්කරණයක නම්, Media Feature Pack ස්ථාපනය කරන්න.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>මෙම පරිගණකයට එය පෙන්විය නොහැක</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>මෙහි ග්‍රැෆික්ස් කාඩ්පත නැවත නැවතත් අසාර්ථක විය. එහි ධාවකය යාවත්කාලීන කිරීම උපකාරී විය හැක.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>ඔබේ යතුරුපුවරුව සහ මූසිකය {0} හි භාවිත කිරීමට රූපය ක්ලික් කරන්න.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows ඔබේ යතුරුපුවරුව සහ මූසිකය මෙම පරිගණකයේම තබා ගත්තේය. රූපය නැවත ක්ලික් කරන්න.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>ඔබේ යතුරුපුවරුව සහ මූසිකය {0} වෙතින් ආපසු ලබා ගැනීමට Ctrl+Alt+Shift+Z ඔබන්න.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>ඔබේ යතුරුපුවරුව සහ මූසිකය මෙහි භාවිත කිරීමට, {0} හි PadForge තුළ දුරස්ථ ක්‍රීඩාව පිටුවේ “මෙම පරිගණකය පාලනය කරන්න” ක්‍රියාත්මක කරන්න.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>ප්‍රධාන සංදර්ශකය</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>සංදර්ශකය {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>ශබ්දය</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>හඬ පරිමාව</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>රූප සැකසීම්</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>සම්පූර්ණ තිරයෙන් ඉවත් වන්න</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>ගුණත්වය</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>අවම ප්‍රමාදය</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>සමබර</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>හොඳම රූපය</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>මෙම පරිගණකයට රූපයේ වේගයට සරිලන ලෙස ක්‍රියා කළ නොහැකි විය, එබැවින් {0} එයට අඩුවෙන් යවයි. සම්පූර්ණ රූපය නැවත උත්සාහ කිරීමට ගුණත්වයක් තෝරන්න.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>සංදර්ශකය</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>රූපය</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>සම්පූර්ණයෙන්</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>කවුළුව පුරවන්න</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>දර්ශකයේ ප්‍රමාණය</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>නරඹන්න</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>එම පරිගණකයේ තිරය එහි ශබ්දය සමඟ මෙහි කවුළුවක පෙන්වයි.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>වෙනත් පරිගණකයක් නරඹන්න</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>යුගල කළ පරිගණකයක් මෙහි සිට බලමින්, එහි ශබ්දය අසමින් ඔබේම පාලකවලින් එහි ක්‍රීඩා කරන්න.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>PadForge 7 හෝ ඊට පසු අනුවාදයක් ඇති යුගල කළ පරිගණක සම්බන්ධ වී ඇති අතරතුර මෙහි ලැයිස්තුගත වේ. [දුරස්ථ සබැඳිය] පිටුවේ එකක් යුගල කරන්න.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>සුවිශේෂී සම්පූර්ණ තිරයේ ධාවනය වන ක්‍රීඩාවක් {1} මත “{0}” සඟවයි. ක්‍රීඩාව කවුළුගත හෝ මායිම් රහිත ලෙස ධාවනය කරන්න.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>කිසිදු පෑඩ් එකක් තෝරා නැත. Pads යටතේ එකක් තෝරන්න, නැතහොත් නව පෑඩ් මගින් එකක් සාදන්න.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>තෝරාගත් පෑඩ් එක නැත. “පෑඩ්” යටතේ වෙනත් එකක් තෝරන්න.</value></data>

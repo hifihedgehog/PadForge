@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>На екрана</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>С други програми</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Използвайте телефон или таблет като контролер.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Играйте игрите на този компютър на телефон, таблет или друг компютър.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Оглеждайте се с проследяващо устройство за глава или VR шлем.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Съпоставяйте скорост, педали и предавки от състезателни игри.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Позволете на зрителите да натискат бутони, като пишат в чата.</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Позволете на стартери, скриптове и асистенти да работят с PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Добавяйте устройства, които предоставят програми.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Порт, обикновен HTTP, код за достъп</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Виртуален контролер, звук, порт</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Автоматично повторно свързване, порт, идентичност при сдвояване, свързване по адрес</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Порт, заместник DSX.exe</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Портове, Пълна скорост, Персонализирани формати</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Видове устройства</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Продължителност и изход</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Продължителност</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Колко дълго стоят наслагванията за профила, контролерите и устройствата. Разкачването стои два пъти по-дълго, а Изскачащ панел за слоя стои толкова, колкото зададе слоят.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Колко дълго стоят наслагванията за профила, контролерите и устройствата. Разкачването и бележката, че устройство гледа този компютър, стоят два пъти по-дълго. Изскачащ панел за слоя стои толкова, колкото зададе слоят.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Изход</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Прозорецът на PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Телефони</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Няма свързани телефони.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Телефонът, който се свърже, се показва тук и на страницата Устройства, където го назначавате към контролер.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Отдалечена игра</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Вижте и чуйте този компютър на друго устройство и играйте оттам. На него не се инсталира нищо.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Включи Отдалечена игра</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Изключено. Никое устройство не може да гледа този компютър.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Енджинът е спрян. Устройствата могат да гледат, щом тръгне.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Стартиране…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>На пауза до {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Гледащи в момента: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Готово. Никой не гледа.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Друга програма или Windows заема порт {0}, затова никое устройство не може да отвори страницата. Изберете друг порт под „Още“.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Друга програма или Windows заема UDP порт {0}, затова не може да се изпрати картина. Изберете друг порт под „Още“.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Пауза</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 час</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 часа</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 ден</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Продължи</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Спри всички</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Спри и блокирай</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Гледат в момента</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Свържете телефон, таблет или компютър</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Същата мрежа</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Свържете устройството към същата мрежа като този компютър.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Присъединете устройството към същата мрежа на ZeroTier като този компютър.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Сканирайте кода с камерата му или отворете адреса в браузъра му.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Браузърът предупреждава, че не познава сертификата на PadForge. Отворете подробностите на предупреждението и продължете към страницата.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Натиснете „Разреши“ на този компютър, когато той попита.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS не можа да бъде настроен, затова PadForge не може да разпознае устройство и пита за него всеки път.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Устройства</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Да се разреши ли на „{0}“ да гледа този компютър?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>От браузър на адрес {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>От {0}, сдвоен компютър</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Устройството вижда екрана на този компютър, чува звука му и играе със собствен контролер.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Разреши и управление на този компютър</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>С докосване, мишка и клавиатура то може да прави всичко, което вие можете да правите тук.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Запомни за това устройство</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>От {0}. Начало: {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>От {0}. Начало: {1}. Връзката прекъсна. Устройството има две минути да се върне.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Може да управлява този компютър.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Гледа в момента.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Последно гледане {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Още не е гледало.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>Сдвоен компютър.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Управление на този компютър</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Разрешение за гледане</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Винаги разрешавай</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Питай всеки път</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Никога не разрешавай</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Отдалечена игра използва порта на уеб контролера: TCP за страницата, UDP за картината.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Автоматичен виртуален контролер</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Когато гледащо устройство играе с екранния си пад или с контролер, PadForge добавя за него контролер Xbox 360, освен ако някой от вашите виртуални контролери вече не използва устройството.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Заглушаване на този компютър при стрийминг</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Изходът по подразбиране на този компютър мълчи, докато устройство гледа, а устройството пак чува всичко. Когато вече никой не гледа, звукът е както преди. На Windows 10 преди версия 2004 HDMI и много USB изходи продължават да възпроизвеждат.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Вашият канал</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Думи, които зрителите могат да пишат</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Зрителят пише дума като !a, а PadForge натиска това, към което !a е съпоставена в реда „Twitch чат“ на страницата Устройства. Назначете този ред на контролер като всяко устройство.</value></data>
@@ -1419,6 +1474,7 @@
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>Запис на проблем от {0} чака да го прочетете.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Преглед</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Отбелязване в записа</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Спри Отдалечена игра</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Версия на приложението</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>Среда за изпълнение .NET</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>Версия на SDL</value></data>
@@ -1858,7 +1914,7 @@
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Скрива напълно това устройство от другите приложения чрез драйвера HidHide. Когато PadForge скрие USB контролер, който вече е бил свързан, той го свързва отново в Windows, така че всичко, което го е отворило, го губи. Bluetooth контролер или контролер, който споделя приемник с друг контролер, остава достъпен за всичко, което го е отворило преди скриването, до следващото му свързване.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Инсталирайте драйвера HidHide, за да включите тази опция</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Поглъщане на съпоставените входове (прихващане)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Потиска само конкретните съпоставени клавиши/бутони, а несъпоставените входове преминават</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Само входовете, които сте съпоставили, не достигат до другите програми. Всичко останало преминава.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Тест на входовете</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Изберете устройство, за да видите настройките му и да изпробвате входовете му.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Оси</value></data>
@@ -1887,7 +1943,7 @@
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>блокира съпоставените входове от това устройство</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (важи за всяко свързано устройство от тип „{0}“)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Ако това е единствената ви {0}, ще загубите възможността да работите със системата. Продължете само ако разполагате с друго входно устройство.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Ако съпоставите входове, които са критични за работата със системата (например ляво/дясно щракване, движение по X/Y), може да загубите възможността да управлявате системата. Продължете само ако разполагате с друго входно устройство.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Ако съпоставите входове, които са критични за работата със системата (например ляво/дясно щракване, движение по X/Y), може да загубите възможността да управлявате системата. Продължете само ако разполагате с друго входно устройство. Игра, която чете мишката директно, пак получава тези входове. С „{0}“ Windows губи достъп до USB мишка.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Ако съпоставите входове, които са критични за работата със системата (например често използвани клавиши), може да загубите възможността да управлявате системата. Продължете само ако разполагате с друго входно устройство.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Тази настройка ще {0}{1}.
 
@@ -5495,7 +5551,7 @@ PadForge не можа да запише подробностите в crash.log
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Няма директна връзка с другия компютър. Опитайте свързване по адрес през VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Код на този компютър</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Разменете кодовете си с другия човек: поставете неговия в „Свързване по адрес“, под „Още“, докато той поставя вашия, след което и двамата щракнете „Сдвои / Свържи“. Така се отваря директна връзка през интернет, без да е нужен VPN. Кодът се обновява, докато Отдалечена връзка работи.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Тази мрежа не може да осъществява директни връзки (изглежда като мобилна гореща точка или NAT на ниво оператор). Използвайте VPN, например Tailscale, или се свържете от домашен интернет.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Тази мрежа не може да осъществява директни връзки (изглежда като мобилна гореща точка или NAT на ниво оператор). Тогава връзката минава през реле, което добавя забавяне. VPN, например ZeroTier, или домашен интернет може да избегне това.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Не може да бъде открит публичният адрес на този компютър (мрежата може да блокира нужния трафик). Директните връзки няма да работят тук. Използвайте VPN или свързване по адрес в същата мрежа.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Изтощена батерия на контролера</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Контролер</value></data>
@@ -6837,6 +6893,8 @@ PadForge не можа да запише подробностите в crash.log
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Свързани: {0}. Щракнете, за да отворите Автоматизация.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>На този компютър: {0}. От уеб: {1}. Щракнете, за да отворите Автоматизация.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Свързани от уеб: {0}. Щракнете, за да отворите Автоматизация.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Този компютър се гледа от: {0}. Щракнете, за да отворите Отдалечена игра.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Този компютър се гледа от: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL съпоставяне</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Чете се като</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Откъде</value></data>
@@ -7198,6 +7256,82 @@ PadForge не можа да запише подробностите в crash.log
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Скрити</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Премахване на устройства</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} устройства ще бъдат премахнати от списъка с устройства, а записаните им настройки ще бъдат забравени.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Попитай отново</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Опитай отново</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Гледай отново</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} след {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Свързване</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Още няма отговор</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} не отговаря. PadForge продължава да опитва.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Търсене на {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>В момента този компютър няма връзка с {0}. PadForge продължава да търси.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} се нуждае от по-нова версия на PadForge</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Версията там още няма Отдалечена игра.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Търсене на директна връзка с {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Няма директна връзка</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Картината изисква директна връзка с {0}, а такава още няма. PadForge продължава да търси. VPN, в която са и двата компютъра, например ZeroTier, им осигурява такава.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Разрешете го на {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>На {0} се показва въпрос дали екранът му да се вижда тук. Натиснете „Разреши“ там.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Въпросът чака още {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Картината се стартира</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Изчакване на Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} показва подкана за защита или заключения си екран, а Windows ги пази скрити. Картината ще се върне след това.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Повторно свързване</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Връзката с {0} прекъсна.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge продължава да опитва още {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Не е разрешено</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Отговорът на {0} беше „Не разрешавай“.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} не показва екрана си на този компютър. Това може да се промени от страницата му Отдалечена игра.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Няма отговор</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Никой не отговори на въпроса на {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Още не</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} току-що отказа достъп на този компютър.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Отдалечена игра е на пауза</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Ще бъде отново достъпна {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Гледат четири устройства</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} показва екрана си най-много на четири устройства.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Други устройства питат</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Първо отговорете на въпросите на {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Спряно на {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge на {0} спря картината тук.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Връзката е изгубена</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} не се върна.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Отдалечена игра е изключена</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Включете я в PadForge на {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Няма дисплей</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Към {0} не е свързан дисплей.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Няма картина</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} не можа да създаде картината. Ако там Windows е издание N, инсталирайте на него Media Feature Pack.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Картината приключи</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Този компютър не може да я покаже</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Собственият декодер на Windows за видео H.264 не работи тук. При издание N на Windows инсталирайте Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Този компютър не може да я покаже</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Графичната карта тук даде грешка многократно. Актуализирането на драйвера ѝ може да помогне.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Щракнете върху картината, за да използвате клавиатурата и мишката си на {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows задържа клавиатурата и мишката ви на този компютър. Щракнете отново върху картината.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Натиснете Ctrl+Alt+Shift+Z, за да си върнете клавиатурата и мишката от {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>За да използвате клавиатурата и мишката си тук, включете „Управление на този компютър“ на страницата Отдалечена игра в PadForge на {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Основен дисплей</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Дисплей {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Звук</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Сила на звука</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Настройки на картината</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Изход от цял екран</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Качество</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Най-малко забавяне</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Балансирано</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Най-добра картина</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Този компютър не смогваше, затова {0} му изпраща по-малко. Изберете качество, за да опитате отново пълната картина.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Дисплей</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Картина</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Цялата</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Запълване на прозореца</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Размер на показалеца</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Гледай</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Показва екрана на онзи компютър в прозорец тук, заедно със звука му.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Гледане на друг компютър</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Вижте и чуйте сдвоен компютър тук и играйте на него със собствените си контролери.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Тук се изброяват сдвоените компютри с PadForge 7 или по-нова версия, докато са свързани. Сдвоете компютър от страницата [Отдалечена връзка].</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Цветовете се изпращат директно към {0}. Променящите се цветове, като цикъл на цветовете или цветове, които следват звука, не стигат до него. Цвят, който не се променя, стига.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Всички файлове (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Профил на PadForge (*{0})|*{0}</value></data>

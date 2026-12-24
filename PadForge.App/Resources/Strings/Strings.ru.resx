@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>На экране</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Работа с другими программами</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Используйте телефон или планшет как контроллер.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Играйте в игры этого ПК на телефоне, планшете или другом ПК.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Осматривайтесь с помощью трекера головы или VR-шлема.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Назначайте скорость, педали и передачи из гоночных игр.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Пусть зрители нажимают кнопки, печатая в чате.</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Позвольте лаунчерам, скриптам и ассистентам работать с PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Добавляйте устройства, которые предоставляют программы.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Порт, обычный HTTP, код доступа</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Виртуальный контроллер, звук, порт</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Автопереподключение, порт, удостоверение сопряжения, подключение по адресу</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Порт, заглушка DSX.exe</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Порты, Полная скорость, Свои форматы</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Типы устройств</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Длительность и вывод</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Длительность</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Как долго остаются оверлеи профиля, контроллеров и устройств. Оверлей отключения остается вдвое дольше, а Всплывающая панель слоя остается на время, которое задает слой.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Как долго остаются оверлеи профиля, контроллеров и устройств. Оверлей отключения и сообщение о том, что устройство смотрит экран этого ПК, остаются вдвое дольше. Всплывающая панель слоя остается на время, которое задает слой.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Вывод</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Окно PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Телефоны</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Телефоны не подключены.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Подключившийся телефон появляется здесь и на странице «Устройства», где его назначают контроллеру.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Дистанционная игра</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Смотрите и слушайте этот ПК на другом устройстве и играйте оттуда. Ничего устанавливать на него не нужно.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Включить Дистанционную игру</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Выключено. Ни одно устройство не может смотреть экран этого ПК.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Движок остановлен. Устройства смогут смотреть экран после его запуска.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Запуск…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Пауза до {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Сейчас смотрят: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Готово. Никто не смотрит.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Порт {0} занят другой программой или Windows, поэтому ни одно устройство не может открыть страницу. Выберите другой порт в разделе «Дополнительно».</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Порт UDP {0} занят другой программой или Windows, поэтому изображение передать нельзя. Выберите другой порт в разделе «Дополнительно».</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Пауза</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 час</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 часа</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 день</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Продолжить</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Остановить все</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Остановить и заблокировать</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Сейчас смотрят</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Подключите телефон, планшет или ПК</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Та же сеть</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Подключите устройство к той же сети, что и этот ПК.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Подключите устройство к той же сети ZeroTier, что и этот ПК.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Отсканируйте код его камерой или откройте адрес в его браузере.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Браузер предупредит, что ему неизвестен сертификат PadForge. Откройте подробности предупреждения и перейдите на страницу.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Когда этот ПК задаст вопрос, нажмите на нем «Разрешить».</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>Настроить HTTPS не удалось, поэтому PadForge не может узнать устройство и спрашивает о нем каждый раз.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Устройства</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Разрешить устройству «{0}» смотреть экран этого ПК?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Из браузера по адресу {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>От сопряженного ПК {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Устройство видит экран этого ПК, слышит его звук и играет своим контроллером.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Разрешить также управлять этим ПК</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>С помощью касаний, мыши и клавиатуры устройство может делать все то же, что и вы здесь.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Запомнить для этого устройства</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Смотрит с {0}, начало: {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Смотрит с {0}, начало: {1}. Соединение прервалось. На восстановление есть две минуты.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Может управлять этим ПК.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Смотрит сейчас.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Последний просмотр {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Просмотров еще не было.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>Сопряженный ПК.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Управление этим ПК</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Разрешение на просмотр</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Всегда разрешать</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Спрашивать каждый раз</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Никогда не разрешать</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Дистанционная игра использует порт веб-контроллера: TCP для страницы, UDP для изображения.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Автоматический виртуальный контроллер</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Когда смотрящее устройство играет с помощью экранной панели или контроллера, PadForge добавляет для него контроллер Xbox 360, если это устройство еще не назначено одному из ваших виртуальных контроллеров.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Отключать звук этого ПК при трансляции</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Пока устройство смотрит, устройство вывода по умолчанию на этом ПК молчит, а смотрящее устройство по-прежнему слышит все. Когда никто больше не смотрит, звук возвращается в прежнее состояние. В Windows 10 до версии 2004 HDMI и многие USB-выходы продолжают воспроизводить звук.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Ваш канал</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Слова, доступные зрителям</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Зритель вводит слово вроде !a, и PadForge нажимает то, что назначено на !a в строке «Чат Twitch» на странице «Устройства». Назначьте эту строку контроллеру, как любое устройство.</value></data>
@@ -1419,6 +1474,7 @@
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>Запись проблемы от {0} ждет, пока вы ее прочтете.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Просмотреть</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Отметить в записи</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Остановить Дистанционную игру</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Версия приложения</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>Среда выполнения .NET</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>Версия SDL</value></data>
@@ -1858,7 +1914,7 @@
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Полностью скрывает это устройство от других приложений через драйвер HidHide. Когда PadForge скрывает уже подключенный контроллер USB, он переподключает его в Windows, поэтому все программы, которые держали его открытым, его теряют. Контроллер Bluetooth или контроллер, который делит приемник с другим контроллером, остается доступен программам, открывшим его до скрытия, до своего следующего подключения.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Установите драйвер HidHide, чтобы включить этот параметр</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Поглощать назначенный ввод (перехватчики)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Подавляет только те клавиши и кнопки, у которых есть назначения, а остальной ввод пропускает</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Не пропускает в другие программы только тот ввод, которому вы дали назначения. Все остальное проходит как обычно.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Проверка ввода</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Выберите устройство, чтобы посмотреть его настройки и проверить его ввод.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Оси</value></data>
@@ -1887,7 +1943,7 @@
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>заблокирует назначенный ввод с этого устройства</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (действует для всех подключенных устройств типа «{0}»)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Если это ваша единственная {0}, вы не сможете управлять системой. Продолжайте, только если у вас есть другое устройство ввода.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Если назначить ввод, без которого системой не управлять (например, левый и правый щелчок, движение по X/Y), вы можете потерять управление системой. Продолжайте, только если у вас есть другое устройство ввода.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Если назначить ввод, без которого системой не управлять (например, левый и правый щелчок, движение по X/Y), вы можете потерять управление системой. Продолжайте, только если у вас есть другое устройство ввода. Игра, которая читает мышь напрямую, все равно получает этот ввод. USB-мышь можно отнять у Windows переключателем «{0}».</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Если назначить ввод, без которого системой не управлять (например, часто используемые клавиши), вы можете потерять управление системой. Продолжайте, только если у вас есть другое устройство ввода.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Это действие {0}{1}.
 
@@ -5495,7 +5551,7 @@ PadForge не смог записать подробности в crash.log ря
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Не удалось связаться с узлом напрямую. Попробуйте «Подключиться по адресу» через VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Код этого ПК</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Обменяйтесь кодами с другим человеком: вставьте его код в «Подключение по адресу» в разделе «Дополнительно», а он пусть вставит ваш, затем оба нажмите «Сопрячь / подключиться». Это открывает прямой путь через интернет, VPN не нужен. Код обновляется, пока работает Удаленная связь.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>В этой сети прямые подключения невозможны (похоже на мобильную точку доступа или NAT на стороне оператора). Используйте VPN, например Tailscale, или подключитесь через домашний широкополосный интернет.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>В этой сети прямые подключения невозможны (похоже на мобильную точку доступа или NAT на стороне оператора). Тогда связь идет через ретранслятор, а это добавляет задержку. Избежать этого можно с помощью VPN, например ZeroTier, или домашнего широкополосного интернета.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Не удалось определить публичный адрес этого ПК (возможно, сеть блокирует нужный трафик). Прямые подключения здесь работать не будут. Используйте VPN или «Подключиться по адресу» в одной сети.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Низкий заряд контроллера</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Контроллер</value></data>
@@ -6837,6 +6893,8 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Подключены: {0}. Нажмите, чтобы открыть страницу «Автоматизация».</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>На этом ПК: {0}. Из сети: {1}. Нажмите, чтобы открыть страницу «Автоматизация».</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Подключены из сети: {0}. Нажмите, чтобы открыть страницу «Автоматизация».</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Экран этого ПК смотрят: {0}. Нажмите, чтобы открыть страницу «Дистанционная игра».</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Экран этого ПК смотрят: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Сопоставление SDL</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Читается как</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Источник</value></data>
@@ -7198,6 +7256,82 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Скрыты</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Убрать устройства</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Устройств: {0}. Они будут убраны из списка устройств, а их сохраненные настройки удалены.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Спросить снова</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Повторить попытку</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Смотреть снова</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} через {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Подключение</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Ответа пока нет</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} не отвечает. PadForge продолжает попытки.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Поиск {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Сейчас у этого ПК нет соединения с {0}. PadForge продолжает поиск.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>На {0} нужна более новая версия PadForge</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>В установленной там версии еще нет функции «Дистанционная игра».</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Поиск прямого соединения с {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Нет прямого соединения</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Для изображения нужно прямое соединение с {0}, а его пока нет. PadForge продолжает поиск. Такое соединение дает VPN, к которой подключены оба ПК, например ZeroTier.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Разрешите это на {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>На {0} открыт запрос: показать ли здесь экран того ПК. Нажмите там «Разрешить».</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Запрос ждет ответа еще {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Запуск изображения</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Ожидание Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} показывает запрос контроля учетных записей или экран блокировки, а Windows не дает их передавать. Потом изображение вернется.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Переподключение</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Соединение с {0} прервалось.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge будет пытаться еще {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Не разрешено</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>На {0} выбран ответ «Не разрешать».</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} не показывает свой экран этому ПК. Это можно изменить там на странице «Дистанционная игра».</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Нет ответа</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>На запрос на {0} никто не ответил.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Пока рано</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Только что на {0} этому ПК отказали.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Дистанционная игра приостановлена</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Она вернется {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Уже смотрят четыре устройства</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} показывает свой экран не более чем четырем устройствам.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Запросы от других устройств</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Сначала ответьте на запросы на {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Остановлено на {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge на {0} прекратил показ изображения здесь.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Соединение потеряно</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>Связь с {0} не восстановилась.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Дистанционная игра выключена</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Включите ее в PadForge на {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Нет дисплея</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>К {0} не подключен ни один дисплей.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Нет изображения</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>На {0} не удалось создать изображение. Если там установлена редакция N Windows, установите на том ПК Media Feature Pack.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Показ изображения завершен</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Этот ПК не может это показать</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Встроенный декодер Windows для видео H.264 здесь не работает. В редакции N Windows установите Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Этот ПК не может это показать</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Видеокарта этого ПК несколько раз подряд дала сбой. Может помочь обновление ее драйвера.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Щелкните изображение, чтобы ваши клавиатура и мышь работали на {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows оставила клавиатуру и мышь на этом ПК. Щелкните изображение еще раз.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Нажмите Ctrl+Alt+Shift+Z, чтобы вернуть клавиатуру и мышь с {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Чтобы использовать здесь клавиатуру и мышь, включите «Управление этим ПК» на странице «Дистанционная игра» в PadForge на {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Основной дисплей</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Дисплей {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Звук</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Громкость</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Настройки изображения</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Выйти из полного экрана</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Качество</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Минимальная задержка</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Сбалансированное</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Лучшее изображение</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Этот ПК не успевал, поэтому {0} передает ему меньше данных. Выберите качество, чтобы снова попробовать полное изображение.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Дисплей</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Изображение</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Целиком</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Заполнить окно</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Размер указателя</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Смотреть</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Показывает экран того ПК в окне здесь, вместе со звуком.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Смотреть другой ПК</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Смотрите и слушайте сопряженный ПК здесь и играйте на нем своими контроллерами.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Здесь появляются сопряженные ПК с PadForge 7 или новее, пока они подключены. Выполните сопряжение на странице [Удаленная связь].</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Цвета идут напрямую на {0}. Меняющиеся цвета, например смена цветов по кругу или цвета, следующие за звуком, до него не доходят. Неизменный цвет доходит.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Все файлы (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>Профиль PadForge (*{0})|*{0}</value></data>

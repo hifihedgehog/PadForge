@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Në ekran</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Me programe të tjera</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Përdor një telefon ose tablet si kontrollues.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Luaj lojërat e këtij PC në një telefon, tablet ose PC tjetër.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Shiko përreth me një gjurmues koke ose kufje VR.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Hartëzo shpejtësinë, pedalet dhe marshet nga lojërat e drejtimit.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Lejo shikuesit të shtypin butona duke shkruar në bisedë.</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Lejo nisësit, skriptet dhe asistentët të punojnë me PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Shto pajisje që ofrojnë programet.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Porta, HTTP e thjeshtë, kodi i qasjes</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Kontrolluesi virtual, zëri, porta</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Rilidhja automatike, porta, identiteti i çiftimit, lidhja me adresë</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Porta, zëvendësuesi DSX.exe</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Portat, Shpejtësia e plotë, Formate të personalizuara</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Llojet e pajisjeve</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Kohëzgjatja dhe dalja</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Kohëzgjatja</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Sa kohë qëndrojnë mbivendosjet e profilit, të kontrolluesve dhe të pajisjeve. Një shkëputje qëndron dy herë më gjatë, ndërsa Dalja e shtresës së ndërrimit qëndron aq sa e cakton shtresa e saj.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Sa kohë qëndrojnë mbivendosjet e profilit, të kontrolluesve dhe të pajisjeve. Një shkëputje dhe njoftimi që një pajisje po shikon këtë PC qëndrojnë dy herë më gjatë. Dalja e shtresës së ndërrimit qëndron aq sa e cakton shtresa e saj.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Dalja</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Dritarja e PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Telefonat</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Nuk ka telefona të lidhur.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Një telefon që lidhet shfaqet këtu dhe te faqja Pajisjet, ku e cakton te një kontrollues.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Luajtja në distancë</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Shiko dhe dëgjo këtë PC në një pajisje tjetër dhe luaj prej saj. Nuk duhet të instalosh asgjë në të.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Aktivizo luajtjen në distancë</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>E fikur. Asnjë pajisje nuk mund ta shikojë këtë PC.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Motori është ndalur. Pajisjet mund të shikojnë kur të niset.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Po niset…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Në pauzë deri në {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Duke shikuar tani: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Gati. Askush nuk po shikon.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Një program tjetër ose Windows e mban portën {0}, ndaj asnjë pajisje nuk mund ta hapë faqen. Zgjidh një portë tjetër te Më shumë.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Një program tjetër ose Windows e mban portën UDP {0}, ndaj nuk mund të dërgohet figura. Zgjidh një portë tjetër te Më shumë.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Pusho</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 orë</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 orë</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 ditë</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Vazhdo</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Ndalo të gjitha</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Ndalo dhe blloko</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Duke shikuar tani</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Lidh një telefon, tablet ose PC</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>I njëjti rrjet</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Vendose pajisjen në të njëjtin rrjet me këtë PC.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Bashkoje pajisjen me të njëjtin rrjet ZeroTier si ky PC.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Skano kodin me kamerën e saj, ose hap adresën në shfletuesin e saj.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Shfletuesi paralajmëron se nuk e njeh certifikatën e PadForge. Hap hollësitë e paralajmërimit dhe vazhdo te faqja.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Shtyp Lejo në këtë PC kur të pyesë.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS nuk mundi të konfigurohej, ndaj PadForge nuk mund ta njohë një pajisje dhe pyet për të çdo herë.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Pajisjet</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Të lejohet „{0}“ të shikojë këtë PC?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Nga një shfletues në {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Nga {0}, një PC i çiftuar</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Ajo sheh ekranin e këtij PC, dëgjon zërin e tij dhe luan me kontrolluesin e vet.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Lejoje edhe të kontrollojë këtë PC</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Me prekje, maus dhe tastierë ajo mund të bëjë gjithçka që mund të bësh ti këtu.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Mbaje mend për këtë pajisje</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Nga {0} që nga {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Nga {0} që nga {1}. Lidhja u shkëput. Ka dy minuta për t’u kthyer.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Ajo mund ta kontrollojë këtë PC.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Duke shikuar tani.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Shikimi i fundit {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Nuk ka shikuar ende.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>PC i çiftuar.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Kontrollo këtë PC</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Leja për të shikuar</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Lejo gjithmonë</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Pyet çdo herë</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Mos lejo kurrë</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Luajtja në distancë përdor portën e kontrolluesit në web: TCP për faqen, UDP për figurën.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Kontrollues virtual automatik</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Kur një pajisje që shikon luan me padin e saj në ekran ose me një kontrollues, PadForge shton për të një kontrollues Xbox 360, përveç nëse një nga kontrolluesit e tu virtualë e përdor tashmë.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Hesht këtë PC gjatë transmetimit</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Dalja e parazgjedhur e këtij PC hesht ndërsa një pajisje shikon, dhe pajisja vazhdon të dëgjojë gjithçka. Kur nuk shikon më askush, zëri kthehet siç ishte. Në Windows 10 para versionit 2004, HDMI dhe shumë dalje USB vazhdojnë të luajnë.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Kanali yt</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Fjalët që mund të shkruajnë shikuesit</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Një shikues shkruan një fjalë si !a dhe PadForge shtyp atë që !a është hartëzuar te rreshti Biseda Twitch i faqes Pajisjet. Cakto atë rresht te një kontrollues si çdo pajisje.</value></data>
@@ -1318,6 +1373,7 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>Një regjistrim problemi nga {0} pret që ta lexosh.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Shqyrto</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Shëno regjistrimin</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Ndalo luajtjen në distancë</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Versioni i aplikacionit</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>.NET Runtime</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>Versioni SDL</value></data>
@@ -1729,7 +1785,7 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <data name="Devices_HideTooltip" xml:space="preserve"><value>E fsheh plotësisht këtë pajisje nga aplikacionet e tjera përmes drajverit HidHide. Kur PadForge fsheh një kontrollues USB që ishte lidhur tashmë, e rilidh në Windows, kështu që çdo gjë që e kishte të hapur e humb. Një kontrollues Bluetooth, ose një që ndan marrës me një kontrollues tjetër, mbetet te çdo gjë që e hapi para se të fshihej deri sa të lidhet përsëri.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Instaloni drajverin HidHide për ta aktivizuar këtë opsion</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Konsumo hyrjet e hartëzuara (grepa)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Shtyp vetëm tastet/butonat e veçantë që janë hartëzuar, duke lënë hyrjet e pahartëzuara të kalojnë</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Vetëm hyrjet që keni hartëzuar mbahen larg programeve të tjera. Gjithçka tjetër kalon.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Provo hyrjet</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Zgjidh një pajisje për të parë cilësimet e saj dhe për të provuar hyrjet e saj.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Boshtet</value></data>
@@ -1758,7 +1814,7 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>bllokojë hyrjet e hartëzuara nga kjo pajisje</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (vlen për çdo pajisje të lidhur të llojit {0})</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Nëse kjo është pajisja juaj e vetme e llojit {0}, do të humbni mundësinë të ndërveproni me sistemin. Vazhdoni vetëm nëse keni një pajisje tjetër hyrjeje.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Nëse hartëzoni hyrje kritike për ndërveprimin me sistemin (për shembull, klikimi majtas/djathtas, lëvizja X/Y), mund të humbni mundësinë të kontrolloni sistemin. Vazhdoni vetëm nëse keni një pajisje tjetër hyrjeje.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Nëse hartëzoni hyrje kritike për ndërveprimin me sistemin (për shembull, klikimi majtas/djathtas, lëvizja X/Y), mund të humbni mundësinë të kontrolloni sistemin. Vazhdoni vetëm nëse keni një pajisje tjetër hyrjeje. Një lojë që e lexon mausin drejtpërdrejt e merr prapëseprapë. Një maus USB mund t’i hiqet Windows-it me {0}.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Nëse hartëzoni hyrje kritike për ndërveprimin me sistemin (për shembull, tastet e zakonshme), mund të humbni mundësinë të kontrolloni sistemin. Vazhdoni vetëm nëse keni një pajisje tjetër hyrjeje.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Kjo do të {0}{1}.
 
@@ -5342,7 +5398,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Nuk u arrit dot pika tjetër drejtpërdrejt. Provoni Lidhu me adresë përmes një VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Kodi i këtij kompjuteri</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Shkëmbeni kodet me personin tjetër: ngjitni kodin e tij te Lidhu me adresë, nën Më shumë, ndërsa ai ngjit tuajin, pastaj të dy klikoni Çifto / Lidhu. Kjo hap një rrugë të drejtpërdrejtë nëpër internet, pa nevojë për VPN. Kodi rifreskohet ndërsa Lidhja në distancë është aktive.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Ky rrjet nuk mund të bëjë lidhje të drejtpërdrejta (duket si hotspot celular ose NAT i nivelit të operatorit). Përdorni një VPN si Tailscale, ose lidhuni nga internet shtëpie.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Ky rrjet nuk mund të bëjë lidhje të drejtpërdrejta (duket si hotspot celular ose NAT i nivelit të operatorit). Lidhja atëherë kalon përmes një releje, gjë që shton vonesë. Një VPN si ZeroTier, ose interneti i shtëpisë, mund ta shmangë këtë.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Nuk u gjet adresa publike e këtij kompjuteri (rrjeti mund ta bllokojë trafikun e nevojshëm). Lidhjet e drejtpërdrejta nuk do të funksionojnë këtu. Përdorni një VPN, ose Lidhu me adresë në të njëjtin rrjet.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Bateria e kontrolluesit është e ulët</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Kontrolluesi</value></data>
@@ -6687,6 +6743,8 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Të lidhur: {0}. Kliko për të hapur Automatizimin.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Në këtë PC: {0}. Nga uebi: {1}. Kliko për të hapur Automatizimin.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Të lidhur nga uebi: {0}. Kliko për të hapur Automatizimin.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Duke shikuar këtë PC: {0}. Kliko për të hapur Luajtjen në distancë.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Duke shikuar këtë PC: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Hartëzimi SDL</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Lexo si</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Nga</value></data>
@@ -7054,6 +7112,82 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Të fshehura</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Hiq pajisjet</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} pajisje do të hiqen nga lista e pajisjeve dhe cilësimet e ruajtura të tyre do të harrohen.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Pyet përsëri</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Provo përsëri</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Shiko përsëri</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} pas {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Po lidhet</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Ende pa përgjigje</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} nuk përgjigjet. PadForge vazhdon të provojë.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Po kërkohet {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Ky PC nuk ka lidhje me {0} për momentin. PadForge vazhdon të kërkojë.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} ka nevojë për një PadForge më të ri</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Versioni atje nuk e ka ende Luajtjen në distancë.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Po kërkohet një lidhje e drejtpërdrejtë me {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Nuk ka lidhje të drejtpërdrejtë</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Figura ka nevojë për një lidhje të drejtpërdrejtë me {0}, dhe ende nuk ka. PadForge vazhdon të kërkojë. Një VPN ku janë të dy PC-të, si ZeroTier, u jep një të tillë.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Lejoje në {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Një pyetje në {0} kërkon të dijë nëse ekrani i atjeshëm të shfaqet këtu. Shtyp Lejo atje.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Pret edhe {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Po niset figura</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Në pritje të Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} po shfaq një kërkesë sigurie ose ekranin e kyçjes, dhe Windows i mban private. Figura kthehet më pas.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Po rilidhet</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Lidhja me {0} u shkëput.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge vazhdon të provojë edhe për {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Nuk u lejua</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Përgjigjja në {0} ishte Mos lejo.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} nuk ia shfaq ekranin këtij PC. Kjo mund të ndryshohet nga faqja atje e Luajtjes në distancë.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Pa përgjigje</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Askush nuk iu përgjigj pyetjes në {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Ende jo</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} nuk e lejoi këtë PC pak çaste më parë.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Luajtja në distancë është në pauzë</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Kthehet {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Katër pajisje po shikojnë</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} ua shfaq ekranin më së shumti katër pajisjeve.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Pajisje të tjera po pyesin</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Përgjigju së pari pyetjeve në {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>U ndal në {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge në {0} e ndërpreu figurën këtu.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Lidhja humbi</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} nuk u kthye.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Luajtja në distancë është e fikur</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Ndize te PadForge në {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Nuk ka ekran</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} nuk ka asnjë ekran të lidhur.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Nuk ka figurë</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} nuk mundi ta krijonte figurën. Nëse ka një edicion N të Windows, instalo atje Media Feature Pack.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Figura mbaroi</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Ky PC nuk mund ta shfaqë</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Dekoduesi i vetë Windows për video H.264 nuk funksionon këtu. Në një edicion N të Windows, instalo Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Ky PC nuk mund ta shfaqë</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Karta grafike këtu dështoi vazhdimisht. Përditësimi i drajverit të saj mund të ndihmojë.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Kliko figurën për të përdorur tastierën dhe mausin në {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows i mbajti tastierën dhe mausin në këtë PC. Kliko përsëri figurën.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Shtyp Ctrl+Alt+Shift+Z për të marrë mbrapsht tastierën dhe mausin nga {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Për të përdorur tastierën dhe mausin këtu, aktivizo Kontrollo këtë PC te faqja Luajtja në distancë e PadForge në {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Ekrani kryesor</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Ekrani {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Zëri</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Volumi</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Cilësimet e figurës</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Dil nga ekrani i plotë</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Cilësia</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Vonesa më e vogël</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>I balancuar</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Figura më e mirë</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Ky PC nuk mundi t’i mbante hapin, ndaj {0} po i dërgon më pak. Zgjidh një cilësi për të provuar përsëri figurën e plotë.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Ekrani</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Figura</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>E plotë</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Mbush dritaren</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Madhësia e treguesit</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Shiko</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Shfaq ekranin e atij PC në një dritare këtu, bashkë me zërin e tij.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Shiko një PC tjetër</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Shiko dhe dëgjo këtu një PC të çiftuar, dhe luaj në të me kontrolluesit e tu.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>PC-të e çiftuara me PadForge 7 ose më të ri renditen këtu ndërsa janë të lidhura. Çifto një te faqja [Lidhja në distancë].</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Një lojë në ekran të plotë ekskluziv fsheh “{0}”, ekrani: {1}. Ekzekutoje lojën në dritare ose pa kornizë.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Nuk është zgjedhur asnjë pad. Zgjidh një te Pads ose krijo një me Pad i ri.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Padi i zgjedhur nuk ekziston më. Zgjidhni një tjetër te Padët.</value></data>

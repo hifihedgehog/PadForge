@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>لەسەر شاشە</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>لەگەڵ بەرنامەکانی تر</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>مۆبایل یان تابلێت وەک کۆنترۆڵەر بەکاربهێنە.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>یارییەکانی ئەم کۆمپیوتەرە لەسەر مۆبایل، تابلێت یان کۆمپیوتەرێکی تر بکە.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>بە شوێنپێهەڵگرەری سەر یان کڵاوی VR بە دەوروبەردا بڕوانە.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>خێرایی، پێدال و گێڕەکانی یارییەکانی لێخوڕین ببەستەوە.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>با بینەران بە نووسین لە چاتدا دوگمەکان دابگرن.</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>ڕێگە بدە لانچەر، سکریپت و یاریدەدەرەکان لەگەڵ PadForge کار بکەن.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>ئەو ئامێرانە زیاد بکە کە بەرنامەکان دابینیان دەکەن.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>پۆرت، HTTP ی سادە، کۆدی دەستگەیشتن</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>کۆنترۆڵەری مەجازی، دەنگ، پۆرت</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>دووبارە پەیوەستبوونەوەی خۆکار، پۆرت، ناسنامەی جووتکردن، پەیوەستبوون بە ناونیشان</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>پۆرت، جێگرەوەی DSX.exe</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>پۆرت، خێرایی تەواو، فۆرماتە دڵخوازەکان</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>جۆرەکانی ئامێر</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>ماوە و دەرچوون</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>ماوە</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>ماوەی مانەوەی ئۆڤەرلەیەکانی پرۆفایل، کۆنترۆڵەر و ئامێر. ئۆڤەرلەی پچڕانی پەیوەندی دوو هێندە دەمێنێتەوە، و پەنجەرە بچووکەی چینی شیفت بە ئەندازەی ئەو ماوەیە دەمێنێتەوە کە چینەکەی دیاری دەکات.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>ماوەی مانەوەی ئۆڤەرلەیەکانی پرۆفایل، کۆنترۆڵەر و ئامێر. ئۆڤەرلەی پچڕانی پەیوەندی، و ئاگاداریی ئەوەی کە ئامێرێک سەیری ئەم کۆمپیوتەرە دەکات، دوو هێندە دەمێننەوە. پەنجەرە بچووکەی چینی شیفت بە ئەندازەی ئەو ماوەیە دەمێنێتەوە کە چینەکەی دیاری دەکات.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>دەرچوون</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>پەنجەرەی PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>مۆبایلەکان</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>هیچ مۆبایلێک پەیوەست نییە.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>مۆبایلێک کە پەیوەست دەبێت لێرە و لە پەڕەی ئامێرەکان دەردەکەوێت، لەوێ بە کۆنترۆڵەرێکی دەبەخشیت.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>یاریکردن لە دوورەوە</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>ئەم کۆمپیوتەرە لەسەر ئامێرێکی تر ببینە و ببیستە و لەوێوە یاری بکە. هیچ شتێک لەسەر ئەو ئامێرە دامەزراندنی ناوێت.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>چالاککردنی یاریکردن لە دوورەوە</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>کوژاوەیە. هیچ ئامێرێک ناتوانێت سەیری ئەم کۆمپیوتەرە بکات.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>بزوێنەرەکە وەستاوە. ئامێرەکان کاتێک بزوێنەر دەست پێدەکات دەتوانن سەیر بکەن.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>دەستپێکردن…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>ڕاگیراوە تا {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>سەیرکردن لە ئێستادا: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>ئامادەیە. کەس سەیر ناکات.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>بەرنامەیەکی تر یان Windows پۆرتی {0} بەکاردەهێنێت، بۆیە هیچ ئامێرێک ناتوانێت پەڕەکە بکاتەوە. لە «زیاتر» پۆرتێکی تر هەڵبژێرە.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>بەرنامەیەکی تر یان Windows پۆرتی UDP {0} بەکاردەهێنێت، بۆیە هیچ وێنەیەک ناتوانرێت بنێردرێت. لە «زیاتر» پۆرتێکی تر هەڵبژێرە.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>ڕاگرتن</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 کاتژمێر</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 کاتژمێر</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 ڕۆژ</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>بەردەوامبوون</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>وەستاندنی هەموو</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>وەستاندن و بلۆککردن</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>سەیرکردن لە ئێستادا</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>پەیوەستکردنی مۆبایل، تابلێت یان کۆمپیوتەرێک</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>هەمان تۆڕ</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>ئامێرەکە بخە سەر هەمان تۆڕی ئەم کۆمپیوتەرە.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>ئامێرەکە بخە سەر هەمان تۆڕی ZeroTier ی ئەم کۆمپیوتەرە.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>کۆدەکە بە کامێراکەی بپشکنە، یان ناونیشانەکە لە وێبگەڕەکەیدا بکەرەوە.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>وێبگەڕەکە ئاگادارت دەکاتەوە کە بڕوانامەی PadForge ناناسێت. وردەکارییەکانی ئاگادارییەکە بکەرەوە و بەردەوام بە بۆ پەڕەکە.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>کاتێک ئەم کۆمپیوتەرە دەپرسێت، «ڕێگەدان» لەسەری دابگرە.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS نەتوانرا ڕێک بخرێت، بۆیە PadForge ناتوانێت ئامێرێک بناسێتەوە و هەموو جارێک دەربارەی دەپرسێت.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>ئامێرەکان</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>ڕێگە بە «{0}» دەدەیت سەیری ئەم کۆمپیوتەرە بکات؟</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>لە وێبگەڕێکەوە لە ناونیشانی {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>لە {0}، کۆمپیوتەرێکی جووتکراو</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>ئامێرەکە شاشەی ئەم کۆمپیوتەرە دەبینێت، گوێی لە دەنگەکەی دەبێت و بە کۆنترۆڵەری خۆی یاری دەکات.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>با ئەم کۆمپیوتەرەش کۆنترۆڵ بکات</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>بە دەستلێدان، ماوس و کیبۆرد دەتوانێت هەموو ئەو شتانە بکات کە تۆ لێرە دەتوانیت بیانکەیت.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>بیرهێشتنەوە بۆ ئەم ئامێرە</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>سەرچاوە: {0}، لە کاتژمێر {1} بەدواوە.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>سەرچاوە: {0}، لە کاتژمێر {1} بەدواوە. پەیوەندییەکە پچڕا. ئامێرەکە دوو خولەکی هەیە بۆ گەڕانەوە.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>دەتوانێت ئەم کۆمپیوتەرە کۆنترۆڵ بکات.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>ئێستا سەیر دەکات.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>دوایین سەیرکردن {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>هێشتا سەیری نەکردووە.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>کۆمپیوتەری جووتکراو.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>کۆنترۆڵکردنی ئەم کۆمپیوتەرە</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>مۆڵەتی سەیرکردن</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>هەمیشە ڕێگەدان</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>هەموو جارێک پرسین</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>هەرگیز ڕێگە نەدان</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>«یاریکردن لە دوورەوە» پۆرتی کۆنترۆڵەری وێب بەکاردەهێنێت: TCP بۆ پەڕەکە، UDP بۆ وێنەکە.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>کۆنترۆڵەری مەجازیی خۆکار</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>کاتێک ئامێرێکی سەیرکەر بە پادی سەر شاشەکەی یان بە کۆنترۆڵەرێک یاری دەکات، PadForge کۆنترۆڵەرێکی Xbox 360 ی بۆ زیاد دەکات، مەگەر یەکێک لە کۆنترۆڵەرە مەجازییەکانت پێشتر ئەو ئامێرە بەکاربهێنێت.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>بێدەنگکردنی ئەم کۆمپیوتەرە لە کاتی پەخشکردندا</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>دەرچوونی بنەڕەتیی ئەم کۆمپیوتەرە بێدەنگە کاتێک ئامێرێک سەیر دەکات، و ئامێرەکە هێشتا گوێی لە هەموو شتێک دەبێت. کاتێک چیتر کەس سەیر ناکات، دەنگەکە دەگەڕێتەوە وەک خۆی. لە Windows 10 ی پێش وەشانی 2004، HDMI و زۆرێک لە دەرچوونەکانی USB هەر دەنگ لێدەدەن.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>کەناڵەکەت</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>ئەو وشانەی بینەران دەینووسن</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>بینەرێک وشەیەک وەک !a دەنووسێت، و PadForge ئەوە دادەگرێت کە !a پێی بەستراوە لە ڕیزی چاتی Twitch لە پەڕەی ئامێرەکان. ئەو ڕیزە وەک هەر ئامێرێکی تر بە کۆنترۆڵەرێک ببەخشە.</value></data>
@@ -1318,6 +1373,7 @@
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>تۆماری کێشەیەک لە {0} چاوەڕێتە بیخوێنیتەوە.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>پێداچوونەوە</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>نیشانەکردنی تۆمارەکە</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>وەستاندنی یاریکردن لە دوورەوە</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>وەشانی بەرنامە</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>ڕەنتایمی .NET</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>وەشانی SDL</value></data>
@@ -1726,7 +1782,7 @@
   <data name="Devices_HideTooltip" xml:space="preserve"><value>ئەم ئامێرە لە ڕێگەی درایڤەری HidHide بە تەواوی لە بەرنامەکانی تر دەشارێتەوە. کاتێک PadForge کۆنترۆڵەرێکی USB دەشارێتەوە کە پێشتر بەسترابوو، لە ویندۆزدا دووبارە پەیوەندی پێدەکاتەوە، بۆیە هەر شتێک کە کردبوویەوە لەدەستی دەدات. کۆنترۆڵەرێکی بلووتووس، یان یەکێک کە وەرگرێک لەگەڵ کۆنترۆڵەرێکی تر هاوبەش دەکات، تا پەیوەندیکردنی داهاتووی لەلای هەر شتێک دەمێنێتەوە کە پێش شاردنەوەی کردبوویەوە.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>درایڤەری HidHide دابمەزرێنە بۆ چالاککردنی ئەم هەڵبژاردەیە</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>ڕێگرتن لە تێخستنە بەستراوەکان (Hooks)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>تەنها ئەو کلیل/دوگمانە ڕادەگرێت کە بەستراونەتەوە، و ڕێگە دەدات تێخستنە نەبەستراوەکان تێپەڕن</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>تەنها ئەو تێخستنانەی کە بەستوونتەتەوە لە بەرنامەکانی تر دوور دەخاتەوە. هەموو شتێکی تر تێدەپەڕێت.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>تاقیکردنەوەی تێخستنەکان</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>ئامێرێک هەڵبژێرە بۆ بینینی ڕێکخستنەکانی و تاقیکردنەوەی تێخستنەکانی.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>تەوەرەکان</value></data>
@@ -1755,7 +1811,7 @@
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>ڕێگرتن لە تێخستنە بەستراوەکانی ئەم ئامێرە</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (ئەمە هەموو ئامێرە پەیوەستکراوەکانی جۆری {0} دەگرێتەوە)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>ئەگەر ئەمە تاکە {0}ەکەت بێت، توانای کارلێککردن لەگەڵ سیستەمەکەت لەدەست دەدەیت. تەنها ئەگەر ئامێرێکی تێخستنی ترت بەردەستە بەردەوام بە.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>ئەگەر ئەو تێخستنانە ببەستیتەوە کە بۆ کارلێک لەگەڵ سیستەم گرنگن (بۆ نموونە، کلیکی چەپ/ڕاست، جووڵەی X/Y)، لەوانەیە توانای کۆنترۆڵکردنی سیستەمەکەت لەدەست بدەیت. تەنها ئەگەر ئامێرێکی تێخستنی ترت بەردەستە بەردەوام بە.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>ئەگەر ئەو تێخستنانە ببەستیتەوە کە بۆ کارلێک لەگەڵ سیستەم گرنگن (بۆ نموونە، کلیکی چەپ/ڕاست، جووڵەی X/Y)، لەوانەیە توانای کۆنترۆڵکردنی سیستەمەکەت لەدەست بدەیت. تەنها ئەگەر ئامێرێکی تێخستنی ترت بەردەستە بەردەوام بە. یارییەک کە ڕاستەوخۆ ماوسەکە دەخوێنێتەوە هێشتا وەریدەگرێت. دەتوانرێت ماوسێکی USB بە «{0}» لە Windows وەربگیرێتەوە.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>ئەگەر ئەو تێخستنانە ببەستیتەوە کە بۆ کارلێک لەگەڵ سیستەم گرنگن (بۆ نموونە، کلیلە باوەکان)، لەوانەیە توانای کۆنترۆڵکردنی سیستەمەکەت لەدەست بدەیت. تەنها ئەگەر ئامێرێکی تێخستنی ترت بەردەستە بەردەوام بە.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>ئەمە دەبێتە هۆی {0}{1}.
 
@@ -5367,7 +5423,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>نەتوانرا ڕاستەوخۆ بگاتە لایەنەکەی تر. پەیوەندیکردن بە ناونیشان لە ڕێگەی VPN تاقی بکەرەوە.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>کۆدی ئەم کۆمپیوتەرە</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>کۆدەکان لەگەڵ کەسەکەی تر ئاڵوگۆڕ بکەن: کۆدەکەی ئەو لە «پەیوەستبوون بە ناونیشان»، لە ژێر زیاتر، دابنێ لەکاتێکدا ئەو کۆدەکەی تۆ دادەنێت، پاشان هەردووکتان کلیک لە «جووتکردن / پەیوەستبوون» بکەن. ئەمە ڕێگەیەکی ڕاستەوخۆ بە ناو ئینتەرنێتدا دەکاتەوە، پێویستی بە VPN نییە. کۆدەکە نوێ دەبێتەوە لەکاتێکدا بەستەری دوور کار دەکات.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>ئەم تۆڕە ناتوانێت پەیوەندیی ڕاستەوخۆ دروست بکات (وا دیارە هۆتسپۆتی مۆبایل یان NAT ی ئاستی کۆمپانیای پەیوەندی بێت). VPN بەکاربهێنە وەک Tailscale، یان لە ئینتەرنێتی ماڵەوە پەیوەندی بکە.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>ئەم تۆڕە ناتوانێت پەیوەندیی ڕاستەوخۆ دروست بکات (وا دیارە هۆتسپۆتی مۆبایل یان NAT ی ئاستی کۆمپانیای پەیوەندی بێت). ئەو کاتە بەستەرەکە بە ڕیلەیەکدا تێدەپەڕێت، کە دواکەوتن زیاد دەکات. VPN ێکی وەک ZeroTier، یان ئینتەرنێتی ماڵەوە، دەتوانێت ڕێگە لەوە بگرێت.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>ناونیشانی گشتیی ئەم کۆمپیوتەرە نەدۆزرایەوە (لەوانەیە تۆڕەکە ڕێگری لە هاتوچۆی پێویست بکات). پەیوەندیی ڕاستەوخۆ لێرەدا کار ناکات. VPN بەکاربهێنە، یان پەیوەندیکردن بە ناونیشان لەسەر هەمان تۆڕ.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>پاتریی کۆنترۆڵەر کەمە</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>کۆنترۆڵەر</value></data>
@@ -6686,6 +6742,8 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>پەیوەستکراو: {0}. کرتە بکە بۆ کردنەوەی خۆکارکردن.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>لەم کۆمپیوتەرە: {0}. لە وێبەوە: {1}. کرتە بکە بۆ کردنەوەی خۆکارکردن.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>پەیوەستکراو لە وێبەوە: {0}. کرتە بکە بۆ کردنەوەی خۆکارکردن.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>سەیرکردنی ئەم کۆمپیوتەرە: {0}. کلیک بکە بۆ کردنەوەی «یاریکردن لە دوورەوە».</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>سەیرکردنی ئەم کۆمپیوتەرە: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>نەخشەی SDL</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>خوێندنەوە وەک</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>لە</value></data>
@@ -7053,6 +7111,82 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>شاراوە</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>لابردنی ئامێرەکان</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} ئامێر لە لیستی ئامێرەکان لادەبرێن و ڕێکخستنە پاشەکەوتکراوەکانیان لەبیر دەکرێن.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>دووبارە پرسین</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>دووبارە هەوڵدان</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>دووبارە سەیرکردن</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} دوای {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>پەیوەستبوون</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>هێشتا وەڵام نییە</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} وەڵام ناداتەوە. PadForge بەردەوام هەوڵ دەدات.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>گەڕان بەدوای {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>ئەم کۆمپیوتەرە لە ئێستادا پەیوەندیی لەگەڵ {0} نییە. PadForge بەردەوام دەگەڕێت.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} پێویستی بە PadForge ی نوێتر هەیە</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>وەشانەکەی ئەوێ هێشتا «یاریکردن لە دوورەوە»ی تێدا نییە.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>گەڕان بەدوای پەیوەندییەکی ڕاستەوخۆ لەگەڵ {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>پەیوەندیی ڕاستەوخۆ نییە</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>وێنەکە پێویستی بە پەیوەندییەکی ڕاستەوخۆ لەگەڵ {0} هەیە، و هێشتا هیچ نییە. PadForge بەردەوام دەگەڕێت. VPN ێک کە هەردوو کۆمپیوتەرەکەی لەسەر بن، وەک ZeroTier، ئەو پەیوەندییەیان پێدەدات.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>لەسەر {0} ڕێگەی پێ بدە</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>پەیامێک لەسەر {0} دەپرسێت ئایا شاشەکەی لێرە پیشان بدرێت. لەوێ «ڕێگەدان» دابگرە.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>بۆ ماوەی {0} چاوەڕێ دەکات.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>دەستپێکردنی وێنەکە</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>چاوەڕوانی Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} پرسیارێکی ئاسایش یان شاشەی قوفڵەکەی پیشان دەدات، و Windows ئەوانە بە تایبەتی دەهێڵێتەوە. وێنەکە دواتر دەگەڕێتەوە.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>دووبارە پەیوەستبوونەوە</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>پەیوەندی لەگەڵ {0} پچڕا.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge بۆ ماوەی {0} بەردەوام هەوڵ دەدات.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>ڕێگەی پێ نەدرا</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>وەڵامەکە لەسەر {0} «ڕێگە نەدان» بوو.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} شاشەکەی پیشانی ئەم کۆمپیوتەرە نادات. لە پەڕەی «یاریکردن لە دوورەوە»ی ئەوێ دەتوانرێت ئەمە بگۆڕدرێت.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>وەڵام نییە</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>کەس وەڵامی پەیامەکەی سەر {0} نەدایەوە.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>هێشتا نا</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} کەمێک لەمەوبەر ڕێگەی بەم کۆمپیوتەرە نەدا.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>یاریکردن لە دوورەوە ڕاگیراوە</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>{0} دەگەڕێتەوە.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>چوار ئامێر سەیر دەکەن</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} شاشەکەی پیشانی ئەوپەڕی چوار ئامێر دەدات.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>ئامێرەکانی تر دەپرسن</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>سەرەتا وەڵامی پەیامەکانی سەر {0} بدەرەوە.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>لەسەر {0} وەستێنرا</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge لەسەر {0} کۆتایی بە وێنەکەی ئێرە هێنا.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>پەیوەندی لەدەستچوو</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} نەگەڕایەوە.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>یاریکردن لە دوورەوە کوژاوەیە</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>لە PadForge لەسەر {0} هەڵیبکە.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>شاشە نییە</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} هیچ شاشەیەکی پێوە نەبەستراوە.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>وێنە نییە</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} نەیتوانی وێنەکە دروست بکات. ئەگەر وەشانی N ی Windows ی هەیە، Media Feature Pack لەوێ دابمەزرێنە.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>وێنەکە کۆتایی هات</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>ئەم کۆمپیوتەرە ناتوانێت پیشانی بدات</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>دیکۆدەری خودی Windows بۆ ڤیدیۆی H.264 لێرە کار ناکات. لەسەر وەشانی N ی Windows، Media Feature Pack دابمەزرێنە.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>ئەم کۆمپیوتەرە ناتوانێت پیشانی بدات</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>کارتی گرافیکی ئێرە چەند جارێک لەسەر یەک شکستی هێنا. نوێکردنەوەی درایڤەرەکەی لەوانەیە یارمەتیدەر بێت.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>کلیک لە وێنەکە بکە بۆ بەکارهێنانی کیبۆرد و ماوسەکەت لەسەر {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows کیبۆرد و ماوسەکەتی لەسەر ئەم کۆمپیوتەرە هێشتەوە. دووبارە کلیک لە وێنەکە بکە.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Ctrl+Alt+Shift+Z دابگرە بۆ وەرگرتنەوەی کیبۆرد و ماوسەکەت لە {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>بۆ بەکارهێنانی کیبۆرد و ماوسەکەت لێرە، «کۆنترۆڵکردنی ئەم کۆمپیوتەرە» لە پەڕەی «یاریکردن لە دوورەوە»ی PadForge لەسەر {0} هەڵبکە.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>شاشەی سەرەکی</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>شاشەی {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>دەنگ</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>ئاستی دەنگ</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>ڕێکخستنەکانی وێنە</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>دەرچوون لە پڕبەشاشە</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>کوالێتی</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>کەمترین دواکەوتن</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>هاوسەنگ</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>باشترین وێنە</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>ئەم کۆمپیوتەرە پێی ڕانەگەیشت، بۆیە {0} کەمتری بۆ دەنێرێت. کوالێتییەک هەڵبژێرە بۆ ئەوەی دووبارە وێنەی تەواو تاقی بکەیتەوە.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>شاشە</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>وێنە</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>هەموو وێنەکە</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>پڕکردنەوەی پەنجەرەکە</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>قەبارەی نیشاندەر</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>سەیرکردن</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>شاشەی ئەو کۆمپیوتەرە لێرە لە پەنجەرەیەکدا پیشان دەدات، لەگەڵ دەنگەکەی.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>سەیرکردنی کۆمپیوتەرێکی تر</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>کۆمپیوتەرێکی جووتکراو لێرە ببینە و ببیستە، و بە کۆنترۆڵەرەکانی خۆت یاری لەسەر بکە.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>کۆمپیوتەرە جووتکراوەکان کە PadForge 7 یان نوێتریان هەیە، تا پەیوەست بن لێرە لیست دەکرێن. لە پەڕەی [بەستەری دوور] یەکێک جووت بکە.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>یارییەک لە دۆخی شاشەی تەواوی تایبەتدا “{0}” لەسەر {1} دەشارێتەوە. یارییەکە بە پەنجەرەیی یان بێ چوارچێوە کاری پێبکە.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>هیچ پادێک هەڵنەبژێردراوە. یەکێک لە پادەکان هەڵبژێرە، یان بە پادی نوێ یەکێک دروست بکە.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>پادە هەڵبژێردراوەکە نەماوە. یەکێکی تر لە «پادەکان» هەڵبژێرە.</value></data>

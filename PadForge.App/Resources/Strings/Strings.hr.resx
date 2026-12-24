@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Na zaslonu</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>S drugim programima</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Koristite telefon ili tablet kao kontroler.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Igrajte igre s ovog računala na telefonu, tabletu ili drugom računalu.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Gledajte oko sebe uređajem za praćenje glave ili VR slušalicama.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Mapirajte brzinu, pedale i stupnjeve prijenosa iz igara vožnje.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Neka gledatelji pritišću tipke tipkanjem u chatu.</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Neka pokretači, skripte i asistenti rade s programom PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Dodajte uređaje koje pružaju programi.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Priključak, obični HTTP, pristupni kôd</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Virtualni kontroler, zvuk, priključak</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Automatsko ponovno povezivanje, priključak, identitet uparivanja, povezivanje putem adrese</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Priključak, zamjena DSX.exe</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Priključci, Puna brzina, Prilagođeni formati</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Vrste uređaja</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Trajanje i izlaz</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Trajanje</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Koliko dugo ostaju prekrivni prikazi profila, kontrolera i uređaja. Odspajanje ostaje dvostruko dulje, a Skočni prozor sloja ostaje onoliko dugo koliko odredi njegov sloj.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Koliko dugo ostaju prekrivni prikazi profila, kontrolera i uređaja. Odspajanje i obavijest da uređaj gleda ovo računalo ostaju dvostruko dulje. Skočni prozor sloja ostaje onoliko dugo koliko odredi njegov sloj.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Izlaz</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Prozor programa PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Telefoni</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Nijedan telefon nije povezan.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Telefon koji se poveže prikazuje se ovdje i na stranici Uređaji, gdje ga dodjeljujete kontroleru.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Igranje na daljinu</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Gledajte i slušajte ovo računalo na drugom uređaju i igrajte s njega. Na njega ne treba ništa instalirati.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Omogući Igranje na daljinu</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Isključeno. Nijedan uređaj ne može gledati ovo računalo.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Mehanizam je zaustavljen. Uređaji mogu gledati kad se pokrene.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Pokretanje…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Pauzirano do {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Uređaji koji sada gledaju: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Spremno. Nitko ne gleda.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Drugi program ili Windows zauzima priključak {0} pa nijedan uređaj ne može otvoriti stranicu. Odaberite drugi priključak pod Više.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Drugi program ili Windows zauzima UDP priključak {0} pa se slika ne može slati. Odaberite drugi priključak pod Više.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Pauziraj</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 sat</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 sata</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 dan</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Nastavi</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Zaustavi sve</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Zaustavi i blokiraj</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Sada gledaju</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Povežite telefon, tablet ili računalo</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Ista mreža</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Spojite uređaj na istu mrežu kao ovo računalo.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Pridružite uređaj istoj ZeroTier mreži kao ovo računalo.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Skenirajte kôd njegovom kamerom ili otvorite adresu u njegovu pregledniku.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Preglednik upozorava da ne poznaje certifikat programa PadForge. Otvorite pojedinosti upozorenja i nastavite na stranicu.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Na ovom računalu pritisnite Dopusti kad se pojavi upit.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS se nije mogao postaviti pa PadForge ne može prepoznati uređaj i svaki put pita za njega.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Uređaji</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Dopustiti uređaju „{0}” da gleda ovo računalo?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Iz preglednika na adresi {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>S uparenog računala {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Uređaj vidi zaslon ovog računala, čuje njegov zvuk i igra vlastitim kontrolerom.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Dopusti mu i upravljanje ovim računalom</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Dodirom, mišem i tipkovnicom može raditi sve što i vi možete ovdje.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Zapamti za ovaj uređaj</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Izvor: {0}, od {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Izvor: {0}, od {1}. Veza je prekinuta. Uređaj ima dvije minute da se vrati.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Može upravljati ovim računalom.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Upravo gleda.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Posljednje gledanje: {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Još nije bilo gledanja.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>Upareno računalo.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Upravljanje ovim računalom</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Dopuštenje za gledanje</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Uvijek dopusti</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Pitaj svaki put</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Nikad ne dopusti</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Igranje na daljinu koristi priključak web-kontrolera: TCP za stranicu, UDP za sliku.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Automatski virtualni kontroler</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Kad uređaj koji gleda igra svojim zaslonskim padom ili kontrolerom, PadForge mu doda Xbox 360 kontroler, osim ako jedan od vaših virtualnih kontrolera već koristi taj uređaj.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Isključi zvuk ovog računala tijekom prijenosa</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Zadani izlaz ovog računala šuti dok uređaj gleda, a uređaj i dalje čuje sve. Kad više nitko ne gleda, zvuk je opet kao prije. HDMI i mnogi USB izlazi i dalje reproduciraju zvuk na sustavu Windows 10 prije verzije 2004.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Vaš kanal</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Riječi koje gledatelji mogu upisati</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Gledatelj upiše riječ poput !a, a PadForge pritisne ono na što je !a mapirano u retku Twitch Chat na stranici Uređaji. Taj redak dodijelite kontroleru kao i svaki uređaj.</value></data>
@@ -1318,6 +1373,7 @@ Kopija prethodne verzije nalazi se u ovoj mapi: {1}</value></data>
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>Snimka problema iz {0} čeka da je pročitate.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Pregledaj</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Označi snimku</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Zaustavi Igranje na daljinu</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Verzija aplikacije</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>Okruženje .NET</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>Verzija SDL-a</value></data>
@@ -1729,7 +1785,7 @@ Kopija prethodne verzije nalazi se u ovoj mapi: {1}</value></data>
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Potpuno skriva ovaj uređaj od drugih aplikacija putem upravljačkog programa HidHide. Kada PadForge sakrije USB kontroler koji je već bio povezan, ponovno ga povezuje u sustavu Windows pa ga gubi sve što ga je imalo otvorenog. Bluetooth kontroler, ili onaj koji dijeli prijamnik s drugim kontrolerom, ostaje dostupan svemu što ga je otvorilo prije skrivanja sve do sljedećeg povezivanja.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Instalirajte upravljački program HidHide da biste omogućili ovu opciju</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Blokiraj mapirane ulaze (kuke)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Potiskuje samo mapirane tipke/gumbe, a nemapirani ulazi prolaze dalje</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Drugim programima uskraćuje samo ulaze koje ste mapirali. Sve ostalo prolazi dalje.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Provjera ulaza</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Odaberite uređaj da biste vidjeli njegove postavke i provjerili njegove ulaze.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Osi</value></data>
@@ -1758,7 +1814,7 @@ Kopija prethodne verzije nalazi se u ovoj mapi: {1}</value></data>
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>blokirati mapirane ulaze s ovog uređaja</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (vrijedi za sve povezane uređaje, vrsta: {0})</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Ako vam je ovo jedini uređaj vrste {0}, izgubit ćete mogućnost upravljanja sustavom. Nastavite samo ako imate dostupan drugi ulazni uređaj.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Ako mapirate ulaze koji su ključni za upravljanje sustavom (na primjer lijevi/desni klik, pomicanje po X/Y), mogli biste izgubiti mogućnost upravljanja sustavom. Nastavite samo ako imate dostupan drugi ulazni uređaj.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Ako mapirate ulaze koji su ključni za upravljanje sustavom (na primjer lijevi/desni klik, pomicanje po X/Y), mogli biste izgubiti mogućnost upravljanja sustavom. Nastavite samo ako imate dostupan drugi ulazni uređaj. Igra koja izravno čita miš i dalje prima njegov unos. USB miš može se oduzeti sustavu Windows prekidačem „{0}”.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Ako mapirate ulaze koji su ključni za upravljanje sustavom (na primjer uobičajene tipke), mogli biste izgubiti mogućnost upravljanja sustavom. Nastavite samo ako imate dostupan drugi ulazni uređaj.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Ovime ćete {0}{1}.
 
@@ -5383,7 +5439,7 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Nije moguće izravno doći do drugog računala. Pokušajte Poveži se putem adrese preko VPN-a.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Kôd ovog računala</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Razmijenite kôdove s drugom osobom: zalijepite njezin kôd u Poveži putem adrese, pod Više, dok ona lijepi vaš, a zatim oboje kliknite Upari / Poveži. Time se otvara izravna veza preko interneta, bez potrebe za VPN-om. Kôd se osvježava dok Udaljena veza radi.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Ova mreža ne može uspostaviti izravne veze (izgleda kao mobilna pristupna točka ili NAT na razini operatera). Upotrijebite VPN kao što je Tailscale ili se povežite s kućnog širokopojasnog interneta.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Ova mreža ne može uspostaviti izravne veze (izgleda kao mobilna pristupna točka ili NAT na razini operatera). Veza tada ide preko relejnog poslužitelja, što povećava kašnjenje. VPN kao što je ZeroTier ili kućni širokopojasni internet mogu to izbjeći.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Nije moguće pronaći javnu adresu ovog računala (mreža možda blokira potreban promet). Izravne veze ovdje neće raditi. Upotrijebite VPN ili Poveži se putem adrese na istoj mreži.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Niska razina baterije kontrolera</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Kontroler</value></data>
@@ -6709,6 +6765,8 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Povezano: {0}. Kliknite za otvaranje stranice Automatizacija.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Na ovom računalu: {0}. S weba: {1}. Kliknite za otvaranje stranice Automatizacija.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Povezano s weba: {0}. Kliknite za otvaranje stranice Automatizacija.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Uređaji koji gledaju ovo računalo: {0}. Kliknite da otvorite stranicu Igranje na daljinu.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Uređaji koji gledaju ovo računalo: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL mapiranje</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Čita se kao</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Iz</value></data>
@@ -7075,6 +7133,82 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Skriveno</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Ukloni uređaje</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Uređaji će biti uklonjeni s popisa uređaja, a njihove spremljene postavke zaboravljene. Broj uređaja: {0}.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Pitaj ponovno</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Pokušaj ponovno</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Gledaj ponovno</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} za {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Povezivanje</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Još nema odgovora</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>Računalo {0} ne odgovara. PadForge i dalje pokušava.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Traženje računala {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Ovo računalo trenutačno nema vezu s računalom {0}. PadForge i dalje traži.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>Računalo {0} treba noviji PadForge</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Tamošnja verzija još nema Igranje na daljinu.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Traženje izravne veze s računalom {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Nema izravne veze</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Za sliku je potrebna izravna veza s računalom {0}, a još je nema. PadForge i dalje traži. VPN u kojem su oba računala, na primjer ZeroTier, daje im takvu vezu.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Dopustite to na računalu {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Na računalu {0} prikazuje se upit treba li njegov zaslon prikazati ovdje. Ondje pritisnite Dopusti.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Čeka još {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Pokretanje slike</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Čeka se Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>Računalo {0} prikazuje sigurnosni upit ili zaključani zaslon, a Windows ih drži privatnima. Slika se poslije vraća.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Ponovno povezivanje</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Veza s računalom {0} je prekinuta.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge pokušava još {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Nije dopušteno</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Odgovor na računalu {0} bio je Ne dopusti.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>Računalo {0} ne prikazuje svoj zaslon ovom računalu. To se može promijeniti na njegovoj stranici Igranje na daljinu.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Nema odgovora</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Nitko nije odgovorio na upit na računalu {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Još ne</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>Računalo {0} maloprije je odbilo ovo računalo.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Igranje na daljinu je pauzirano</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Vraća se {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Gledaju četiri uređaja</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>Računalo {0} prikazuje svoj zaslon najviše četirima uređajima.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Drugi uređaji čekaju odgovor</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Najprije odgovorite na upite na računalu {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Zaustavljeno na računalu {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge na računalu {0} prekinuo je sliku ovdje.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Veza je izgubljena</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>Računalo {0} nije se vratilo.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Igranje na daljinu je isključeno</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Uključite ga u programu PadForge na računalu {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Nema zaslona</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>Na računalo {0} nije priključen nijedan zaslon.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Nema slike</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>Računalo {0} nije moglo stvoriti sliku. Ako ima izdanje N sustava Windows, ondje instalirajte Media Feature Pack.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Slika je završila</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Ovo računalo ne može prikazati sliku</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Vlastiti dekoder sustava Windows za H.264 videozapise ovdje ne radi. Na izdanju N sustava Windows instalirajte Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Ovo računalo ne može prikazati sliku</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Grafička kartica ovog računala više je puta zakazala. Ažuriranje njezina upravljačkog programa može pomoći.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Kliknite sliku da biste svoju tipkovnicu i miš koristili na računalu {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows je zadržao vašu tipkovnicu i miš na ovom računalu. Ponovno kliknite sliku.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Pritisnite Ctrl+Alt+Shift+Z da vratite tipkovnicu i miš s računala {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Da biste ovdje koristili tipkovnicu i miš, uključite Upravljanje ovim računalom na stranici Igranje na daljinu u programu PadForge na računalu {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Primarni zaslon</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Zaslon {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Zvuk</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Glasnoća</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Postavke slike</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Izađi iz cijelog zaslona</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Kvaliteta</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Najmanje kašnjenje</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Uravnoteženo</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Najbolja slika</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Ovo računalo nije moglo pratiti pa mu računalo {0} šalje manje. Odaberite kvalitetu da ponovno isprobate punu sliku.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Zaslon</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Slika</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Cijela</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Ispuni prozor</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Veličina pokazivača</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Gledaj</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Prikazuje zaslon tog računala u prozoru ovdje, sa zvukom.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Gledajte drugo računalo</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Gledajte i slušajte upareno računalo ovdje i igrajte na njemu vlastitim kontrolerima.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Uparena računala s programom PadForge 7 ili novijim navedena su ovdje dok su povezana. Uparite jedno na stranici [Udaljena veza].</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Igra u isključivom cijelom zaslonu skriva pad „{0}” na zaslonu: {1}. Pokrenite igru u prozoru ili bez okvira.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Nijedan pad nije odabran. Odaberite ga u kartici Kontroleri ili napravite novi pomoću Novi pad.</value></data>
   <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Mehanizam je zaustavljen. Pad se prikazuje kad se pokrene.</value></data>

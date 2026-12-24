@@ -439,6 +439,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>En pantalla</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Amb altres programes</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Fes servir un telèfon o una tauleta com a comandament.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Juga als jocs d'aquest PC en un telèfon, una tauleta o un altre PC.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Mira al teu voltant amb un sensor de moviment del cap o uns cascos de RV.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Assigna la velocitat, els pedals i les marxes dels jocs de conducció.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Deixa que els espectadors premin botons escrivint al xat.</value></data>
@@ -454,6 +455,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Deixa que llançadors, scripts i assistents treballin amb PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Afegeix dispositius que ofereixen els programes.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Port, HTTP sense xifrar, codi d'accés</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Comandament virtual, so, port</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Reconnexió automàtica, port, identitat d'aparellament, connexió per adreça</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Port, substitut de DSX.exe</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Ports, Velocitat màxima, Formats personalitzats</value></data>
@@ -485,7 +487,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Tipus de dispositiu</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Durada i sortida</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Durada</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Quant de temps es mantenen les superposicions de perfil, de comandaments i de dispositius. Una desconnexió es manté el doble, i l'Avís emergent de canvi de capa es manté el temps que estableix la seva capa.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Quant de temps es mantenen les superposicions de perfil, de comandaments i de dispositius. Una desconnexió i l'avís que un dispositiu veu aquest PC es mantenen el doble. L'Avís emergent de canvi de capa es manté el temps que estableix la seva capa.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Sortida</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Finestra de PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -502,6 +504,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Telèfons</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Cap telèfon connectat.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Un telèfon que es connecta apareix aquí i a la pàgina Dispositius, on l'assignes a un comandament.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Joc remot</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Veu i sent aquest PC en un altre dispositiu i juga des d'allà. No cal instal·lar-hi res.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Activa el Joc remot</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Desactivat. Cap dispositiu no pot veure aquest PC.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>El motor està aturat. Els dispositius el podran veure quan s'iniciï.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>S'està iniciant…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>En pausa fins a: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>S'està veient des de: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>A punt. Ningú no l'està veient.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Un altre programa o Windows té ocupat el port {0}, així que cap dispositiu no pot obrir la pàgina. Tria un altre port a Més.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Un altre programa o Windows té ocupat el port UDP {0}, així que no es pot enviar cap imatge. Tria un altre port a Més.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Pausa</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 hora</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 hores</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 dia</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Reprèn</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Atura-ho tot</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Atura i bloqueja</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Visualització en curs</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Connecta un telèfon, una tauleta o un PC</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Mateixa xarxa</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Posa el dispositiu a la mateixa xarxa que aquest PC.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Uneix el dispositiu a la mateixa xarxa ZeroTier que aquest PC.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Escaneja el codi amb la seva càmera o obre l'adreça al seu navegador.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>El navegador avisa que no coneix el certificat de PadForge. Obre els detalls de l'avís i continua fins a la pàgina.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Prem Permet en aquest PC quan t'ho pregunti.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>No s'ha pogut configurar HTTPS, així que PadForge no pot reconèixer cap dispositiu i ho pregunta cada vegada.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Dispositius</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Vols permetre que «{0}» vegi aquest PC?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Des d'un navegador a {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Origen: {0}, un PC aparellat</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Veu la pantalla d'aquest PC, en sent el so i juga amb el seu propi comandament.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Permet que també controli aquest PC</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Amb el tacte, el ratolí i el teclat pot fer tot el que tu pots fer aquí.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Recorda-ho per a aquest dispositiu</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Origen: {0}. Inici: {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Origen: {0}. Inici: {1}. S'ha tallat la connexió. Té dos minuts per tornar.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Pot controlar aquest PC.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Visualització en curs.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Última visualització: {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Encara no ha vist aquest PC.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>PC aparellat.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Controla aquest PC</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Permís per veure</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Permet sempre</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Pregunta cada vegada</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>No permetis mai</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>El Joc remot fa servir el port del comandament web: TCP per a la pàgina, UDP per a la imatge.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Comandament virtual automàtic</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Quan un dispositiu que està veient aquest PC juga amb el seu comandament en pantalla o amb un comandament, PadForge hi afegeix un comandament Xbox 360, tret que un dels teus comandaments virtuals ja utilitzi aquest dispositiu.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Silencia aquest PC durant la transmissió</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>La sortida per defecte d'aquest PC queda en silenci mentre un dispositiu el veu, i el dispositiu continua sentint-ho tot. Quan ja ningú no el veu, el so torna a ser com abans. Al Windows 10 anterior a la versió 2004, les sortides HDMI i moltes sortides USB continuen sonant.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>El teu canal</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Paraules que poden escriure els espectadors</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Un espectador escriu una paraula com !a, i PadForge prem el que !a té assignat a la fila Xat de Twitch de la pàgina Dispositius. Assigna aquesta fila a un comandament com qualsevol dispositiu.</value></data>
@@ -1314,6 +1369,7 @@ Hi ha una còpia de la versió anterior en aquesta carpeta: {1}</value></data>
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>Una gravació de problema de {0} t'espera perquè la llegeixis.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Revisa</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Marca la gravació</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Atura el Joc remot</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Versió de l'aplicació</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>Entorn d'execució .NET</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>Versió d'SDL</value></data>
@@ -1725,7 +1781,7 @@ Hi ha una còpia de la versió anterior en aquesta carpeta: {1}</value></data>
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Amaga completament aquest dispositiu a les altres aplicacions mitjançant el controlador HidHide. Quan PadForge amaga un comandament USB que ja estava connectat, el torna a connectar a Windows, així que qualsevol programa que el tingués obert el perd. Un comandament Bluetooth, o un que comparteix receptor amb un altre comandament, continua disponible per als programes que l'havien obert abans d'amagar-lo fins que es torni a connectar.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Instal·la el controlador HidHide per activar aquesta opció</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Consumeix les entrades assignades (ganxos)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Suprimeix només les tecles/botons concrets que estan assignats i deixa passar les entrades sense assignar</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Només impedeix que arribin als altres programes les entrades que has assignat. Tota la resta hi arriba.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Prova les entrades</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Selecciona un dispositiu per veure'n la configuració i provar-ne les entrades.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Eixos</value></data>
@@ -1754,7 +1810,7 @@ Hi ha una còpia de la versió anterior en aquesta carpeta: {1}</value></data>
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>bloquejarà les entrades assignades d'aquest dispositiu</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (s'aplica a tots els dispositius de tipus {0} connectats)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Si és el teu únic {0}, perdràs la capacitat d'interactuar amb el sistema. Continua només si tens un altre dispositiu d'entrada disponible.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Si assignes entrades imprescindibles per interactuar amb el sistema (per exemple, el clic esquerre/dret o el moviment X/Y), pots perdre la capacitat de controlar el sistema. Continua només si tens un altre dispositiu d'entrada disponible.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Si assignes entrades imprescindibles per interactuar amb el sistema (per exemple, el clic esquerre/dret o el moviment X/Y), pots perdre la capacitat de controlar el sistema. Continua només si tens un altre dispositiu d'entrada disponible. Un joc que llegeix el ratolí directament el continua rebent. Un ratolí USB es pot retirar de Windows amb {0}.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Si assignes entrades imprescindibles per interactuar amb el sistema (per exemple, tecles d'ús habitual), pots perdre la capacitat de controlar el sistema. Continua només si tens un altre dispositiu d'entrada disponible.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Això {0}{1}.
 
@@ -5379,7 +5435,7 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>No s'ha pogut arribar directament a l'altre equip. Prova de connectar per adreça a través d'una VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Codi d'aquest PC</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Intercanvia els codis amb l'altra persona: enganxa el seu a Connecta per adreça, sota Més, mentre ella enganxa el teu, i després feu clic tots dos a Aparella / Connecta. Així s'obre un camí directe per internet, sense necessitat de VPN. El codi s'actualitza mentre l'Enllaç remot està en funcionament.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Aquesta xarxa no pot establir connexions directes (sembla un punt d'accés mòbil o un NAT d'operador). Fes servir una VPN com Tailscale o connecta't des d'una connexió de banda ampla domèstica.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Aquesta xarxa no pot establir connexions directes (sembla un punt d'accés mòbil o un NAT d'operador). Llavors l'enllaç passa per un servidor de retransmissió, que afegeix retard. Una VPN com ZeroTier, o una connexió de banda ampla domèstica, ho pot evitar.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>No s'ha pogut trobar l'adreça pública d'aquest PC (pot ser que la xarxa bloquegi el trànsit necessari). Aquí no funcionaran les connexions directes. Fes servir una VPN, o connecta per adreça a la mateixa xarxa.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Bateria del comandament baixa</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Comandament</value></data>
@@ -6729,6 +6785,8 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Connectats: {0}. Fes clic per obrir Automatització.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>En aquest PC: {0}. Des del web: {1}. Fes clic per obrir Automatització.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Connectats des del web: {0}. Fes clic per obrir Automatització.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Aquest PC s'està veient des de: {0}. Fes clic per obrir el Joc remot.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Aquest PC s'està veient des de: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Assignació SDL</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Llegeix com a</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Des de</value></data>
@@ -7096,6 +7154,82 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Amagats</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Elimina els dispositius</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} dispositius s'eliminaran de la llista de dispositius i se n'oblidarà la configuració desada.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Torna a demanar-ho</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Torna-ho a provar</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Torna a visualitzar</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} d'aquí a {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>S'està connectant</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Encara sense resposta</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} no respon. PadForge continua intentant-ho.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>S'està cercant {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Aquest PC no té connexió amb {0} ara mateix. PadForge continua cercant.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} necessita un PadForge més nou</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>La versió que hi ha allà encara no té el Joc remot.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>S'està cercant una connexió directa amb {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>No hi ha connexió directa</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>La imatge necessita una connexió directa amb {0}, i encara no n'hi ha cap. PadForge continua cercant. Una VPN on siguin tots dos PC, com ara ZeroTier, els en dona una.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Permet-ho a {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Un missatge a {0} pregunta si ha de mostrar la seva pantalla aquí. Prem Permet allà.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>El missatge espera {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>S'està iniciant la imatge</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>S'està esperant Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} mostra una sol·licitud de seguretat o la pantalla de bloqueig, i Windows les manté privades. La imatge tornarà després.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>S'està tornant a connectar</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>S'ha tallat la connexió amb {0}.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge continua intentant-ho durant {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>No permès</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>La resposta a {0} ha estat No permetis.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} no mostra la seva pantalla a aquest PC. Es pot canviar a la seva pàgina Joc remot.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Sense resposta</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Ningú no ha respost el missatge a {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Encara no</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} no ha permès l'accés a aquest PC fa un moment.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>El Joc remot està en pausa</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Tornarà {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Quatre dispositius ja l'estan veient</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} mostra la seva pantalla a quatre dispositius com a màxim.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Altres dispositius ho estan demanant</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Respon primer els missatges a {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Aturat a {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge a {0} ha posat fi a la imatge aquí.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>S'ha perdut la connexió</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} no ha tornat.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>El Joc remot està desactivat</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Activa'l a PadForge a {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Sense pantalla</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} no té cap pantalla connectada.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Sense imatge</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} no ha pogut generar la imatge. Si té una edició N de Windows, instal·la-hi el Media Feature Pack.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>La imatge s'ha acabat</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Aquest PC no la pot mostrar</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>El descodificador de vídeo H.264 del mateix Windows no funciona aquí. En una edició N de Windows, instal·la el Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Aquest PC no la pot mostrar</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>La targeta gràfica d'aquí ha fallat repetidament. Actualitzar-ne el controlador pot ajudar.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Fes clic a la imatge per fer servir el teclat i el ratolí a {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows ha mantingut el teclat i el ratolí en aquest PC. Torna a fer clic a la imatge.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Prem Ctrl+Alt+Maj+Z per recuperar el teclat i el ratolí de {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Per fer servir el teclat i el ratolí aquí, activa Controla aquest PC a la pàgina Joc remot de PadForge a {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Pantalla principal</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Pantalla {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>So</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Volum</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Configuració de la imatge</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Surt de la pantalla completa</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Qualitat</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Mínim retard</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Equilibrat</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Millor imatge</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Aquest PC no podia seguir el ritme, així que {0} li envia menys. Tria una qualitat per tornar a provar la imatge completa.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Pantalla</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Imatge</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Sencera</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Omple la finestra</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Mida del punter</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Visualitza</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Mostra la pantalla d'aquell PC en una finestra aquí, amb el so.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Visualitza un altre PC</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Veu i sent aquí un PC aparellat, i juga-hi amb els teus propis comandaments.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Els PC aparellats amb PadForge 7 o posterior apareixen aquí mentre estan connectats. Aparella'n un a la pàgina [Enllaç remot].</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Un joc en pantalla completa exclusiva amaga «{0}» a {1}. Executa el joc en mode finestra o sense vores.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>No hi ha cap pad triat. Tria'n un a Comandaments o crea'n un amb Nou pad.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>El comandament triat ja no hi és. Tria'n un altre a Comandaments.</value></data>

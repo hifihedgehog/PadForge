@@ -963,6 +963,7 @@ Eine Kopie der vorherigen Version liegt in diesem Ordner: {1}</value></data>
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>Eine Problemaufnahme von {0} wartet darauf, dass Sie sie lesen.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Ansehen</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Aufnahme markieren</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Remote Play stoppen</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>App-Version</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>.NET-Laufzeit</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>SDL-Version</value></data>
@@ -1162,7 +1163,7 @@ Eine Kopie der vorherigen Version liegt in diesem Ordner: {1}</value></data>
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Verbirgt dieses Gerät vollständig vor anderen Anwendungen über den HidHide-Treiber. Verbirgt PadForge einen USB-Controller, der bereits verbunden war, verbindet es ihn in Windows neu, sodass alles, was ihn geöffnet hatte, ihn verliert. Ein Bluetooth-Controller oder einer, der sich einen Empfänger mit einem anderen Controller teilt, bleibt bei allem, was ihn schon vor dem Verbergen geöffnet hatte, bis er sich das nächste Mal verbindet.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Installieren Sie den HidHide-Treiber, um diese Option zu aktivieren</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Zugeordnete Eingaben verbrauchen (Hooks)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Unterdrückt nur die spezifischen Tasten/Buttons, die zugeordnet sind, und lässt nicht zugeordnete Eingaben durch</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Hält nur die zugeordneten Eingaben von anderen Programmen fern. Alles andere wird durchgelassen.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Eingaben testen</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Achsen</value></data>
   <data name="Devices_Buttons" xml:space="preserve"><value>Tasten</value></data>
@@ -1190,7 +1191,7 @@ Eine Kopie der vorherigen Version liegt in diesem Ordner: {1}</value></data>
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>zugeordnete Eingaben dieses Geräts blockieren</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (gilt für alle angeschlossenen Geräte vom Typ {0})</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Wenn dies Ihr einziges {0}-Gerät ist, verlieren Sie die Möglichkeit, mit Ihrem System zu interagieren. Fahren Sie nur fort, wenn Sie ein anderes Eingabegerät haben.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Wenn Sie systemkritische Eingaben zuweisen (z.B. Links-/Rechtsklick, X/Y-Bewegung), verlieren Sie möglicherweise die Kontrolle über Ihr System. Fahren Sie nur fort, wenn Sie ein anderes Eingabegerät haben.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Wenn Sie systemkritische Eingaben zuweisen (z.B. Links-/Rechtsklick, X/Y-Bewegung), verlieren Sie möglicherweise die Kontrolle über Ihr System. Fahren Sie nur fort, wenn Sie ein anderes Eingabegerät haben. Ein Spiel, das die Maus direkt ausliest, erhält sie trotzdem. Eine USB-Maus lässt sich Windows mit „{0}“ entziehen.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Wenn Sie systemkritische Eingaben zuweisen (z.B. häufig verwendete Tasten), verlieren Sie möglicherweise die Kontrolle über Ihr System. Fahren Sie nur fort, wenn Sie ein anderes Eingabegerät haben.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Dies wird {0}{1}.
 
@@ -4127,6 +4128,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Auf dem Bildschirm</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Mit anderen Programmen</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Smartphone oder Tablet als Controller verwenden.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Die Spiele dieses PCs auf Smartphone, Tablet oder einem anderen PC spielen.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Sich mit einem Head-Tracker oder VR-Headset umsehen.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Geschwindigkeit, Pedale und Gänge aus Fahrspielen zuordnen.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Zuschauer können per Chat Tasten drücken.</value></data>
@@ -4142,6 +4144,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Launcher, Skripte und Assistenten mit PadForge arbeiten lassen.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Geräte hinzufügen, die Programme bereitstellen.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Port, unverschlüsseltes HTTP, Zugangscode</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Virtueller Controller, Ton, Port</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Automatisch neu verbinden, Port, Kopplungsidentität, Verbinden per Adresse</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Port, Stellvertreter für DSX.exe</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Ports, Volle Geschwindigkeit, Eigene Formate</value></data>
@@ -4173,7 +4176,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Gerätearten</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Dauer und Ausgabe</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Dauer</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Wie lange die Profil-, Controller- und Geräte-Overlays angezeigt bleiben. Ein Trennen bleibt doppelt so lange, und das Umschaltebenen-Flyout bleibt so lange, wie seine Ebene festlegt.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Wie lange die Profil-, Controller- und Geräte-Overlays angezeigt bleiben. Ein Trennen und der Hinweis, dass ein Gerät diesem PC zusieht, bleiben doppelt so lange. Das Umschaltebenen-Flyout bleibt so lange, wie seine Ebene festlegt.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Ausgabe</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge-Fenster</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -4190,6 +4193,59 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Smartphones</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Keine Smartphones verbunden.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Ein Smartphone, das sich verbindet, erscheint hier und auf der Seite Geräte, wo Sie es einem Controller zuweisen.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Remote Play</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Diesen PC auf einem anderen Gerät sehen und hören und von dort aus spielen. Auf dem Gerät muss nichts installiert werden.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Remote Play aktivieren</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Aus. Kein Gerät kann diesen PC ansehen.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Die Engine ist angehalten. Geräte können zusehen, sobald sie startet.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Wird gestartet…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Pausiert bis {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Sehen gerade zu: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Bereit. Niemand sieht zu.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Ein anderes Programm oder Windows belegt Port {0}, daher kann kein Gerät die Seite öffnen. Unter Mehr einen anderen Port wählen.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Ein anderes Programm oder Windows belegt UDP-Port {0}, daher kann kein Bild gesendet werden. Unter Mehr einen anderen Port wählen.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Pausieren</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 Stunde</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 Stunden</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 Tag</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Fortsetzen</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Alle stoppen</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Stoppen und blockieren</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Sehen gerade zu</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Smartphone, Tablet oder PC verbinden</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Gleiches Netzwerk</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Das Gerät mit demselben Netzwerk wie diesen PC verbinden.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Mit dem Gerät demselben ZeroTier-Netzwerk wie dieser PC beitreten.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Den Code mit der Kamera des Geräts scannen oder die Adresse in seinem Browser öffnen.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Der Browser warnt, dass er das Zertifikat von PadForge nicht kennt. Die Details der Warnung öffnen und weiter zur Seite gehen.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Auf diesem PC Zulassen wählen, wenn er fragt.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS konnte nicht eingerichtet werden. Daher kann PadForge ein Gerät nicht wiedererkennen und fragt jedes Mal nach.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Geräte</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>„{0}“ diesen PC ansehen lassen?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Von einem Browser unter {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Von {0}, einem gekoppelten PC</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Das Gerät sieht den Bildschirm dieses PCs, hört dessen Ton und spielt mit seinem eigenen Controller.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Auch diesen PC steuern lassen</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Mit Touch, Maus und Tastatur kann das Gerät alles tun, was Sie hier tun können.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Für dieses Gerät merken</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Von {0} seit {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Von {0} seit {1}. Die Verbindung wurde unterbrochen. Das Gerät hat zwei Minuten, um zurückzukehren.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Es kann diesen PC steuern.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Sieht gerade zu.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Zuletzt zugesehen {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Hat noch nicht zugesehen.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>Gekoppelter PC.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Diesen PC steuern</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Erlaubnis zum Ansehen</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Immer zulassen</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Jedes Mal fragen</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Nie zulassen</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play verwendet den Port des Web-Controllers: TCP für die Seite, UDP für das Bild.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Automatischer virtueller Controller</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Wenn ein zusehendes Gerät mit seinem Bildschirm-Pad oder einem Controller spielt, fügt PadForge dafür einen Xbox 360 Controller hinzu, sofern nicht schon einer Ihrer virtuellen Controller das Gerät verwendet.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Diesen PC beim Streaming stummschalten</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Die Standardausgabe dieses PCs ist stumm, während ein Gerät zusieht, und das Gerät hört trotzdem alles. Sobald niemand mehr zusieht, ist der Ton wieder wie vorher. Unter Windows 10 vor Version 2004 spielen HDMI und viele USB-Ausgänge weiter.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Ihr Kanal</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Wörter für Zuschauer</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Ein Zuschauer tippt ein Wort wie !a, und PadForge drückt, was !a in der Zeile Twitch-Chat auf der Seite Geräte zugeordnet ist. Weisen Sie diese Zeile wie jedes Gerät einem Controller zu.</value></data>
@@ -5440,7 +5496,7 @@ Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann e
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Peer nicht direkt erreichbar. Versuchen Sie Verbindung per Adresse über ein VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Code dieses PCs</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Tauschen Sie Codes mit der anderen Person: Fügen Sie deren Code unter Mehr in Per Adresse verbinden ein, während sie Ihren einfügt, dann klicken beide auf Koppeln / Verbinden. Das öffnet eine direkte Verbindung über das Internet, ohne VPN. Der Code wird aktualisiert, solange Remote Link läuft.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Dieses Netzwerk erlaubt keine Direktverbindungen (vermutlich ein Mobil-Hotspot oder Carrier-Grade-NAT). Nutzen Sie ein VPN wie Tailscale oder verbinden Sie über einen Heim-Breitbandanschluss.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Dieses Netzwerk erlaubt keine Direktverbindungen (vermutlich ein Mobil-Hotspot oder Carrier-Grade-NAT). Die Verbindung läuft dann über ein Relay, was Verzögerung hinzufügt. Ein VPN wie ZeroTier oder ein Heim-Breitbandanschluss kann das vermeiden.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Die öffentliche Adresse dieses PCs wurde nicht gefunden (das Netzwerk blockiert möglicherweise den nötigen Datenverkehr). Direktverbindungen funktionieren hier nicht. Nutzen Sie ein VPN oder Verbindung per Adresse im selben Netzwerk.</value></data>
   <data name="Dashboard_WebPlainTitle" xml:space="preserve"><value>Unverschlüsselte HTTP-Adresse</value></data>
   <data name="Dashboard_WebPlainDescription" xml:space="preserve"><value>Eine zweite Adresse ohne HTTPS, für Browser, die das Zertifikat von PadForge ablehnen, und für einen Tunnel oder Reverse-Proxy mit eigenem Zertifikat. Die Bewegungssensoren des Smartphones brauchen HTTPS und funktionieren hier nur über einen Tunnel oder Proxy, der HTTPS bereitstellt.</value></data>
@@ -6792,6 +6848,8 @@ Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann e
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Verbunden: {0}. Klicken, um Automation zu öffnen.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>An diesem PC: {0}. Aus dem Web: {1}. Klicken, um Automation zu öffnen.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Aus dem Web verbunden: {0}. Klicken, um Automation zu öffnen.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Sehen diesem PC zu: {0}. Klicken, um Remote Play zu öffnen.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Sehen diesem PC zu: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL-Zuordnung</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Gelesen als</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Herkunft</value></data>
@@ -7153,6 +7211,82 @@ Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann e
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Ausgeblendet</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Geräte entfernen</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} Geräte werden aus der Geräteliste entfernt und ihre gespeicherten Einstellungen verworfen.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Erneut fragen</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Erneut versuchen</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Erneut ansehen</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} in {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Verbindung wird hergestellt</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Noch keine Antwort</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} antwortet nicht. PadForge versucht es weiter.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Suche nach {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Dieser PC hat gerade keine Verbindung zu {0}. PadForge sucht weiter.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} braucht ein neueres PadForge</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Die Version dort hat noch kein Remote Play.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Eine direkte Verbindung zu {0} wird gesucht.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Keine direkte Verbindung</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Das Bild braucht eine direkte Verbindung zu {0}, und es gibt noch keine. PadForge sucht weiter. Ein VPN, in dem beide PCs sind, etwa ZeroTier, stellt eine her.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Auf {0} zulassen</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Eine Anfrage auf {0} will wissen, ob der Bildschirm hier gezeigt werden darf. Wählen Sie dort Zulassen.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Die Anfrage wartet {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Bild wird gestartet</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Warten auf Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} zeigt eine Sicherheitsabfrage oder den Sperrbildschirm, und Windows hält diese privat. Das Bild kommt danach zurück.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Verbindung wird wiederhergestellt</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Die Verbindung zu {0} wurde unterbrochen.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge versucht es noch {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Nicht zugelassen</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Die Antwort auf {0} war Nicht zulassen.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} zeigt diesem PC seinen Bildschirm nicht. Auf der dortigen Seite Remote Play lässt sich das ändern.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Keine Antwort</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Niemand hat die Anfrage auf {0} beantwortet.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Noch nicht</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} hat diesen PC gerade eben nicht zugelassen.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play ist pausiert</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Weiter geht es {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Vier Geräte sehen zu</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} zeigt den Bildschirm höchstens vier Geräten.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Andere Geräte fragen an</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Beantworten Sie zuerst die Anfragen auf {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Auf {0} gestoppt</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge auf {0} hat das Bild hier beendet.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Verbindung verloren</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} ist nicht zurückgekehrt.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Remote Play ist aus</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Schalten Sie es in PadForge auf {0} ein.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Keine Anzeige</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>An {0} ist keine Anzeige angeschlossen.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Kein Bild</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} konnte das Bild nicht erzeugen. Läuft dort eine N-Edition von Windows, installieren Sie dort das Media Feature Pack.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Das Bild wurde beendet</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Dieser PC kann es nicht zeigen</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Der Windows-eigene Decoder für H.264-Video funktioniert hier nicht. Installieren Sie auf einer N-Edition von Windows das Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Dieser PC kann es nicht zeigen</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Die Grafikkarte hier ist immer wieder ausgefallen. Ein Update ihres Treibers kann helfen.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Klicken Sie auf das Bild, um Tastatur und Maus auf {0} zu verwenden.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows hat Tastatur und Maus auf diesem PC behalten. Klicken Sie erneut auf das Bild.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Drücken Sie Strg+Alt+Umschalt+Z, um Tastatur und Maus von {0} zurückzuholen.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Um Tastatur und Maus hier zu verwenden, schalten Sie auf {0} Diesen PC steuern auf der Seite Remote Play von PadForge ein.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Hauptanzeige</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Anzeige {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Ton</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Lautstärke</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Bildeinstellungen</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Vollbild verlassen</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Qualität</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Geringste Verzögerung</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Ausbalanciert</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Bestes Bild</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Dieser PC kam nicht mit, daher sendet {0} ihm weniger. Wählen Sie eine Qualität, um das volle Bild erneut zu versuchen.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Anzeige</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Bild</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Ganz</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Fenster füllen</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Zeigergröße</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Ansehen</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Zeigt den Bildschirm dieses anderen PCs mit Ton in einem Fenster hier.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Anderen PC ansehen</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Einen gekoppelten PC hier sehen und hören und mit den eigenen Controllern darauf spielen.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Gekoppelte PCs mit PadForge 7 oder neuer werden hier aufgelistet, solange sie verbunden sind. Koppeln Sie einen auf der Seite [Remote Link].</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Die Farben gehen direkt an {0}. Wechselnde Farben, etwa ein Farbwechsel oder Farben, die dem Ton folgen, kommen dort nicht an. Eine gleichbleibende Farbe schon.</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>Alle Dateien (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge-Profil (*{0})|*{0}</value></data>

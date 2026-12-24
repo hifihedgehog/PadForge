@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>ເທິງໜ້າຈໍ</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>ກັບໂປຣແກຣມອື່ນ</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>ໃຊ້ໂທລະສັບ ຫຼື ແທັບເລັດເປັນຕົວຄວບຄຸມ.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>ຫຼິ້ນເກມຂອງ PC ນີ້ໃນໂທລະສັບ, ແທັບເລັດ ຫຼື PC ອື່ນ.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>ຫັນມຸມມອງໃນເກມດ້ວຍເຄື່ອງຕິດຕາມຫົວ ຫຼື ແວ່ນ VR.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>ແມັບຄວາມໄວ, ແປ້ນຢຽບ ແລະ ເກຍຈາກເກມຂັບລົດ.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>ໃຫ້ຜູ້ຊົມກົດປຸ່ມໂດຍການພິມໃນແຊັດ.</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>ໃຫ້ຕົວເປີດເກມ, ສະຄຣິບ ແລະ ຜູ້ຊ່ວຍເຮັດວຽກກັບ PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>ເພີ່ມອຸປະກອນທີ່ໂປຣແກຣມສະໜອງໃຫ້.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>ພອດ, HTTP ທຳມະດາ, ລະຫັດເຂົ້າເຖິງ</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>ຕົວຄວບຄຸມສະເໝືອນ, ສຽງ, ພອດ</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>ການເຊື່ອມຕໍ່ຄືນອັດຕະໂນມັດ, ພອດ, ຕົວຕົນການຈັບຄູ່, ເຊື່ອມຕໍ່ດ້ວຍທີ່ຢູ່</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>ພອດ, DSX.exe ຕົວແທນ</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>ພອດ, ຄວາມໄວເຕັມ (ກມ/ຊມ), ຮູບແບບກຳນົດເອງ</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>ປະເພດອຸປະກອນ</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>ໄລຍະເວລາ ແລະ ຜົນອອກ</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>ໄລຍະເວລາ</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>ໄລຍະເວລາທີ່ໂອເວີເລໂປຣໄຟລ໌, ຕົວຄວບຄຸມ ແລະ ອຸປະກອນຢູ່ເທິງໜ້າຈໍ. ການຕັດການເຊື່ອມຕໍ່ຢູ່ດົນເປັນສອງເທົ່າ, ແລະ ປ້າຍແຈ້ງການປ່ຽນຊັ້ນຢູ່ດົນເທົ່າທີ່ຊັ້ນຂອງມັນກຳນົດ.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>ໄລຍະເວລາທີ່ໂອເວີເລໂປຣໄຟລ໌, ຕົວຄວບຄຸມ ແລະ ອຸປະກອນຢູ່ເທິງໜ້າຈໍ. ການຕັດການເຊື່ອມຕໍ່ ແລະ ການແຈ້ງວ່າມີອຸປະກອນກຳລັງເບິ່ງ PC ນີ້ ຢູ່ດົນເປັນສອງເທົ່າ. ປ້າຍແຈ້ງການປ່ຽນຊັ້ນຢູ່ດົນເທົ່າທີ່ຊັ້ນຂອງມັນກຳນົດ.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>ຜົນອອກ</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>ໜ້າຕ່າງຂອງ PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>ໂທລະສັບ</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>ບໍ່ມີໂທລະສັບເຊື່ອມຕໍ່.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>ໂທລະສັບທີ່ເຊື່ອມຕໍ່ຈະສະແດງຢູ່ນີ້ ແລະ ໃນໜ້າ ອຸປະກອນ, ບ່ອນທີ່ທ່ານກຳນົດມັນໃຫ້ຕົວຄວບຄຸມ.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>ການຫຼິ້ນທາງໄກ</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>ເບິ່ງ ແລະ ຟັງ PC ນີ້ໃນອຸປະກອນອື່ນ ແລະ ຫຼິ້ນຈາກບ່ອນນັ້ນ. ບໍ່ຕ້ອງຕິດຕັ້ງຫຍັງໃນອຸປະກອນນັ້ນ.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>ເປີດໃຊ້ການຫຼິ້ນທາງໄກ</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>ປິດຢູ່. ບໍ່ມີອຸປະກອນໃດເບິ່ງ PC ນີ້ໄດ້.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>ເອັນຈິນຢຸດຢູ່. ອຸປະກອນຈະເບິ່ງໄດ້ເມື່ອເອັນຈິນເລີ່ມ.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>ກຳລັງເລີ່ມ…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>ຢຸດຊົ່ວຄາວຈົນຮອດ {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>ກຳລັງເບິ່ງຢູ່ຕອນນີ້: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>ພ້ອມແລ້ວ. ບໍ່ມີໃຜກຳລັງເບິ່ງ.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>ໂປຣແກຣມອື່ນ ຫຼື Windows ກຳລັງໃຊ້ພອດ {0}, ສະນັ້ນບໍ່ມີອຸປະກອນໃດເປີດໜ້າເວັບໄດ້. ເລືອກພອດອື່ນໃນ ເພີ່ມເຕີມ.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>ໂປຣແກຣມອື່ນ ຫຼື Windows ກຳລັງໃຊ້ພອດ UDP {0}, ສະນັ້ນຈຶ່ງສົ່ງພາບບໍ່ໄດ້. ເລືອກພອດອື່ນໃນ ເພີ່ມເຕີມ.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>ຢຸດຊົ່ວຄາວ</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 ຊົ່ວໂມງ</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 ຊົ່ວໂມງ</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 ມື້</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>ສືບຕໍ່</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>ຢຸດທັງໝົດ</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>ຢຸດ ແລະ ບລັອກ</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>ກຳລັງເບິ່ງຢູ່ຕອນນີ້</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>ເຊື່ອມຕໍ່ໂທລະສັບ, ແທັບເລັດ ຫຼື PC</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>ເຄືອຂ່າຍດຽວກັນ</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>ໃຫ້ອຸປະກອນຢູ່ໃນເຄືອຂ່າຍດຽວກັນກັບ PC ນີ້.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>ໃຫ້ອຸປະກອນເຂົ້າຮ່ວມເຄືອຂ່າຍ ZeroTier ດຽວກັນກັບ PC ນີ້.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>ສະແກນລະຫັດດ້ວຍກ້ອງຂອງອຸປະກອນ ຫຼື ເປີດທີ່ຢູ່ໃນບຣາວເຊີຂອງມັນ.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>ບຣາວເຊີຈະເຕືອນວ່າມັນບໍ່ຮູ້ຈັກໃບຮັບຮອງຂອງ PadForge. ເປີດລາຍລະອຽດຂອງຄຳເຕືອນ ແລ້ວສືບຕໍ່ໄປທີ່ໜ້າເວັບ.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>ກົດ ອະນຸຍາດ ໃນ PC ນີ້ເມື່ອມັນຖາມ.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>ຕັ້ງຄ່າ HTTPS ບໍ່ສຳເລັດ, ສະນັ້ນ PadForge ຈຶ່ງຈື່ອຸປະກອນບໍ່ໄດ້ ແລະ ຈະຖາມກ່ຽວກັບມັນທຸກຄັ້ງ.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>ອຸປະກອນ</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>ໃຫ້ “{0}” ເບິ່ງ PC ນີ້ບໍ?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>ຈາກບຣາວເຊີທີ່ {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>ຈາກ {0}, PC ທີ່ຈັບຄູ່ແລ້ວ</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>ອຸປະກອນນັ້ນຈະເຫັນໜ້າຈໍຂອງ PC ນີ້, ໄດ້ຍິນສຽງຂອງ PC ນີ້ ແລະ ຫຼິ້ນດ້ວຍຕົວຄວບຄຸມຂອງຕົນເອງ.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>ໃຫ້ມັນຄວບຄຸມ PC ນີ້ນຳ</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>ດ້ວຍການສຳຜັດ, ເມົ້າ ແລະ ແປ້ນພິມ, ມັນສາມາດເຮັດໄດ້ທຸກຢ່າງທີ່ທ່ານເຮັດໄດ້ຢູ່ນີ້.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>ຈື່ໄວ້ສຳລັບອຸປະກອນນີ້</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>ຈາກ {0} ຕັ້ງແຕ່ {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>ຈາກ {0} ຕັ້ງແຕ່ {1}. ການເຊື່ອມຕໍ່ຫຼຸດ. ມັນມີເວລາສອງນາທີເພື່ອກັບມາ.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>ມັນສາມາດຄວບຄຸມ PC ນີ້ໄດ້.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>ກຳລັງເບິ່ງຢູ່ຕອນນີ້.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>ເບິ່ງຄັ້ງລ່າສຸດເມື່ອ {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>ຍັງບໍ່ເຄີຍເບິ່ງ.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>PC ທີ່ຈັບຄູ່ແລ້ວ.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>ຄວບຄຸມ PC ນີ້</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>ການອະນຸຍາດໃຫ້ເບິ່ງ</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>ອະນຸຍາດສະເໝີ</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>ຖາມທຸກຄັ້ງ</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>ບໍ່ອະນຸຍາດເລີຍ</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>ການຫຼິ້ນທາງໄກໃຊ້ພອດຂອງຕົວຄວບຄຸມເວັບ: TCP ສຳລັບໜ້າເວັບ, UDP ສຳລັບພາບ.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>ຕົວຄວບຄຸມສະເໝືອນອັດຕະໂນມັດ</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>ເມື່ອອຸປະກອນທີ່ກຳລັງເບິ່ງຫຼິ້ນດ້ວຍແພດເທິງໜ້າຈໍຂອງມັນ ຫຼື ດ້ວຍຕົວຄວບຄຸມ, PadForge ຈະເພີ່ມຕົວຄວບຄຸມ Xbox 360 ໃຫ້ອຸປະກອນນັ້ນ, ຍົກເວັ້ນເມື່ອຕົວຄວບຄຸມສະເໝືອນຂອງທ່ານໃຊ້ອຸປະກອນນັ້ນຢູ່ແລ້ວ.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>ປິດສຽງ PC ນີ້ໃນຂະນະທີ່ສະຕຣີມ</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>ຂາອອກຄ່າເລີ່ມຕົ້ນຂອງ PC ນີ້ຈະງຽບໃນຂະນະທີ່ມີອຸປະກອນເບິ່ງ, ແລະ ອຸປະກອນນັ້ນຍັງໄດ້ຍິນທຸກຢ່າງ. ເມື່ອບໍ່ມີໃຜເບິ່ງແລ້ວ, ສຽງຈະກັບມາຄືເກົ່າ. ໃນ Windows 10 ກ່ອນເວີຊັນ 2004, ຂາອອກ HDMI ແລະ ຂາອອກ USB ຫຼາຍອັນຍັງມີສຽງຢູ່.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>ຊ່ອງຂອງທ່ານ</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>ຄຳທີ່ຜູ້ຊົມພິມໄດ້</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>ຜູ້ຊົມພິມຄຳເຊັ່ນ !a ແລ້ວ PadForge ຈະກົດສິ່ງທີ່ !a ແມັບໄວ້ໃນແຖວ ແຊັດ Twitch ຂອງໜ້າ ອຸປະກອນ. ກຳນົດແຖວນັ້ນໃຫ້ຕົວຄວບຄຸມຄືກັບອຸປະກອນອື່ນໆ.</value></data>
@@ -1318,6 +1373,7 @@
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>ການບັນທຶກບັນຫາຈາກ {0} ກຳລັງລໍຖ້າໃຫ້ທ່ານອ່ານ.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>ກວດທົບທວນ</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>ໝາຍການບັນທຶກ</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>ຢຸດການຫຼິ້ນທາງໄກ</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>ເວີຊັນແອັບ</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>ຣັນທາມ .NET</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>ເວີຊັນ SDL</value></data>
@@ -1728,7 +1784,7 @@
   <data name="Devices_HideTooltip" xml:space="preserve"><value>ເຊື່ອງອຸປະກອນນີ້ຈາກແອັບພລິເຄຊັນອື່ນທັງໝົດຜ່ານໄດຣເວີ HidHide. ເມື່ອ PadForge ເຊື່ອງຕົວຄວບຄຸມ USB ທີ່ເຊື່ອມຕໍ່ຢູ່ແລ້ວ, ມັນຈະເຊື່ອມຕໍ່ຕົວຄວບຄຸມນັ້ນຄືນໃໝ່ໃນ Windows, ສະນັ້ນໂປຣແກຣມໃດທີ່ເປີດມັນຢູ່ຈະເສຍມັນໄປ. ຕົວຄວບຄຸມ Bluetooth ຫຼື ຕົວທີ່ໃຊ້ຕົວຮັບສັນຍານຮ່ວມກັບຕົວຄວບຄຸມອື່ນ ຈະຍັງຢູ່ກັບໂປຣແກຣມທີ່ເປີດມັນກ່ອນຖືກເຊື່ອງ ຈົນກວ່າມັນຈະເຊື່ອມຕໍ່ຄັ້ງຕໍ່ໄປ.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>ຕິດຕັ້ງໄດຣເວີ HidHide ເພື່ອເປີດໃຊ້ຕົວເລືອກນີ້</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>ສະກັດການປ້ອນຂໍ້ມູນທີ່ແມັບໄວ້ (Hooks)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>ສະກັດສະເພາະປຸ່ມທີ່ແມັບໄວ້ ແລະ ປ່ອຍໃຫ້ການປ້ອນຂໍ້ມູນທີ່ບໍ່ໄດ້ແມັບຜ່ານໄປ</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>ກັນສະເພາະການປ້ອນຂໍ້ມູນທີ່ທ່ານແມັບໄວ້ບໍ່ໃຫ້ໄປຮອດໂປຣແກຣມອື່ນ. ສ່ວນອື່ນທັງໝົດຜ່ານໄປໄດ້.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>ທົດສອບອິນພຸດ</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>ເລືອກອຸປະກອນເພື່ອເບິ່ງການຕັ້ງຄ່າ ແລະ ທົດສອບອິນພຸດຂອງມັນ.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>ແກນ</value></data>
@@ -1757,7 +1813,7 @@
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>ສະກັດການປ້ອນຂໍ້ມູນທີ່ແມັບໄວ້ຈາກອຸປະກອນນີ້</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (ໃຊ້ກັບ{0}ທັງໝົດທີ່ເຊື່ອມຕໍ່ຢູ່)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>ຖ້ານີ້ແມ່ນ{0}ອັນດຽວຂອງທ່ານ, ທ່ານຈະບໍ່ສາມາດໃຊ້ງານລະບົບໄດ້. ດຳເນີນການຕໍ່ສະເພາະເມື່ອທ່ານມີອຸປະກອນປ້ອນຂໍ້ມູນອື່ນ.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>ຖ້າທ່ານແມັບການປ້ອນຂໍ້ມູນທີ່ຈຳເປັນສຳລັບການໃຊ້ງານລະບົບ (ຕົວຢ່າງ: ຄລິກຊ້າຍ/ຂວາ, ການເຄື່ອນທີ່ X/Y), ທ່ານອາດຈະບໍ່ສາມາດຄວບຄຸມລະບົບໄດ້. ດຳເນີນການຕໍ່ສະເພາະເມື່ອທ່ານມີອຸປະກອນປ້ອນຂໍ້ມູນອື່ນ.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>ຖ້າທ່ານແມັບການປ້ອນຂໍ້ມູນທີ່ຈຳເປັນສຳລັບການໃຊ້ງານລະບົບ (ຕົວຢ່າງ: ຄລິກຊ້າຍ/ຂວາ, ການເຄື່ອນທີ່ X/Y), ທ່ານອາດຈະບໍ່ສາມາດຄວບຄຸມລະບົບໄດ້. ດຳເນີນການຕໍ່ສະເພາະເມື່ອທ່ານມີອຸປະກອນປ້ອນຂໍ້ມູນອື່ນ. ເກມທີ່ອ່ານເມົ້າໂດຍກົງຍັງໄດ້ຮັບຂໍ້ມູນຈາກມັນຢູ່. ເມົ້າ USB ສາມາດຖືກເອົາອອກຈາກ Windows ໄດ້ດ້ວຍ {0}.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>ຖ້າທ່ານແມັບການປ້ອນຂໍ້ມູນທີ່ຈຳເປັນສຳລັບການໃຊ້ງານລະບົບ (ຕົວຢ່າງ: ປຸ່ມທີ່ໃຊ້ທົ່ວໄປ), ທ່ານອາດຈະບໍ່ສາມາດຄວບຄຸມລະບົບໄດ້. ດຳເນີນການຕໍ່ສະເພາະເມື່ອທ່ານມີອຸປະກອນປ້ອນຂໍ້ມູນອື່ນ.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>ການນີ້ຈະ{0}{1}.
 
@@ -5365,7 +5421,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>ເຊື່ອມຕໍ່ຫາອີກຝ່າຍໂດຍກົງບໍ່ໄດ້ ລອງ “ເຊື່ອມຕໍ່ດ້ວຍທີ່ຢູ່” ຜ່ານ VPN</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>ລະຫັດຂອງ PC ນີ້</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>ແລກລະຫັດກັບອີກຝ່າຍ: ວາງລະຫັດຂອງເຂົາໃສ່ “ເຊື່ອມຕໍ່ດ້ວຍທີ່ຢູ່” ພາຍໃຕ້ ເພີ່ມເຕີມ ໃນຂະນະທີ່ເຂົາວາງລະຫັດຂອງທ່ານ ແລ້ວທັງສອງຄລິກ “ຈັບຄູ່ / ເຊື່ອມຕໍ່”. ວິທີນີ້ເປີດເສັ້ນທາງໂດຍກົງຜ່ານອິນເຕີເນັດ ໂດຍບໍ່ຕ້ອງໃຊ້ VPN. ລະຫັດຈະປ່ຽນໃໝ່ໃນຂະນະທີ່ການເຊື່ອມຕໍ່ທາງໄກກຳລັງເຮັດວຽກ.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>ເຄືອຂ່າຍນີ້ເຊື່ອມຕໍ່ໂດຍກົງບໍ່ໄດ້ (ເບິ່ງຄືເປັນຮັອດສະປອດມືຖື ຫຼື NAT ລະດັບຜູ້ໃຫ້ບໍລິການ) ໃຊ້ VPN ເຊັ່ນ Tailscale ຫຼື ເຊື່ອມຕໍ່ຈາກອິນເຕີເນັດບ້ານ</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>ເຄືອຂ່າຍນີ້ເຊື່ອມຕໍ່ໂດຍກົງບໍ່ໄດ້ (ເບິ່ງຄືເປັນຮັອດສະປອດມືຖື ຫຼື NAT ລະດັບຜູ້ໃຫ້ບໍລິການ). ດັ່ງນັ້ນການເຊື່ອມຕໍ່ຈຶ່ງຜ່ານເຊີບເວີຣີເລ, ເຊິ່ງເພີ່ມຄວາມໜ່ວງ. VPN ເຊັ່ນ ZeroTier ຫຼື ອິນເຕີເນັດບ້ານ ສາມາດຫຼີກເວັ້ນສິ່ງນັ້ນໄດ້.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>ຊອກຫາທີ່ຢູ່ສາທາລະນະຂອງ PC ນີ້ບໍ່ພົບ (ເຄືອຂ່າຍອາດບລັອກການຮັບສົ່ງຂໍ້ມູນທີ່ຈຳເປັນ) ການເຊື່ອມຕໍ່ໂດຍກົງຈະໃຊ້ບໍ່ໄດ້ຢູ່ນີ້ ໃຊ້ VPN ຫຼື “ເຊື່ອມຕໍ່ດ້ວຍທີ່ຢູ່” ໃນເຄືອຂ່າຍດຽວກັນ</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>ແບັດເຕີຣີຕົວຄວບຄຸມໃກ້ໝົດ</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>ຕົວຄວບຄຸມ</value></data>
@@ -6670,6 +6726,8 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>ເຊື່ອມຕໍ່ແລ້ວ: {0}. ຄລິກເພື່ອເປີດ ລະບົບອັດຕະໂນມັດ.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>ໃນ PC ນີ້: {0}. ຈາກເວັບ: {1}. ຄລິກເພື່ອເປີດ ລະບົບອັດຕະໂນມັດ.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>ເຊື່ອມຕໍ່ຈາກເວັບ: {0}. ຄລິກເພື່ອເປີດ ລະບົບອັດຕະໂນມັດ.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>ກຳລັງເບິ່ງ PC ນີ້: {0}. ຄລິກເພື່ອເປີດ ການຫຼິ້ນທາງໄກ.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>ກຳລັງເບິ່ງ PC ນີ້: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>ການແມັບ SDL</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>ອ່ານເປັນ</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>ຈາກ</value></data>
@@ -7034,6 +7092,82 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>ເຊື່ອງໄວ້</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>ລຶບອຸປະກອນທີ່ເລືອກ</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>ອຸປະກອນ {0} ລາຍການ ຈະຖືກລຶບອອກຈາກລາຍການອຸປະກອນ ແລະ ການຕັ້ງຄ່າທີ່ບັນທຶກໄວ້ຂອງພວກມັນຈະຖືກລຶບ.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>ຖາມອີກຄັ້ງ</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>ລອງອີກຄັ້ງ</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>ເບິ່ງອີກຄັ້ງ</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} ໃນອີກ {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>ກຳລັງເຊື່ອມຕໍ່</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>ຍັງບໍ່ມີຄຳຕອບ</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} ບໍ່ຕອບ. PadForge ຈະລອງຕໍ່ໄປ.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>ກຳລັງຊອກຫາ {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>ຕອນນີ້ PC ນີ້ບໍ່ມີການເຊື່ອມຕໍ່ກັບ {0}. PadForge ຈະຊອກຫາຕໍ່ໄປ.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} ຕ້ອງໃຊ້ PadForge ທີ່ໃໝ່ກວ່າ</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>ເວີຊັນຢູ່ບ່ອນນັ້ນຍັງບໍ່ມີການຫຼິ້ນທາງໄກ.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>ກຳລັງຊອກຫາການເຊື່ອມຕໍ່ໂດຍກົງກັບ {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>ບໍ່ມີການເຊື່ອມຕໍ່ໂດຍກົງ</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>ພາບຕ້ອງມີການເຊື່ອມຕໍ່ໂດຍກົງກັບ {0}, ແຕ່ຍັງບໍ່ມີເທື່ອ. PadForge ຈະຊອກຫາຕໍ່ໄປ. VPN ທີ່ PC ທັງສອງຢູ່ນຳກັນ ເຊັ່ນ ZeroTier ຈະໃຫ້ການເຊື່ອມຕໍ່ນັ້ນ.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>ອະນຸຍາດໃນ {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>ຄຳຖາມໃນ {0} ຖາມວ່າຈະສະແດງໜ້າຈໍຂອງມັນຢູ່ນີ້ບໍ. ກົດ ອະນຸຍາດ ຢູ່ບ່ອນນັ້ນ.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>ມັນຈະລໍຖ້າອີກ {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>ກຳລັງເລີ່ມພາບ</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>ກຳລັງລໍຖ້າ Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} ກຳລັງສະແດງຂໍ້ຄວາມຢືນຢັນຄວາມປອດໄພ ຫຼື ໜ້າຈໍລັອກຂອງມັນ, ແລະ Windows ບໍ່ໃຫ້ສະແດງສິ່ງເຫຼົ່ານັ້ນຢູ່ບ່ອນອື່ນ. ພາບຈະກັບມາຫຼັງຈາກນັ້ນ.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>ກຳລັງເຊື່ອມຕໍ່ຄືນ</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>ການເຊື່ອມຕໍ່ກັບ {0} ຫຼຸດ.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge ຈະລອງຕໍ່ໄປອີກ {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>ບໍ່ໄດ້ຮັບອະນຸຍາດ</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>ຄຳຕອບໃນ {0} ແມ່ນ ບໍ່ອະນຸຍາດ.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} ບໍ່ສະແດງໜ້າຈໍຂອງມັນໃຫ້ PC ນີ້. ປ່ຽນສິ່ງນີ້ໄດ້ໃນໜ້າ ການຫຼິ້ນທາງໄກ ຂອງມັນ.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>ບໍ່ມີຄຳຕອບ</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>ບໍ່ມີໃຜຕອບຄຳຖາມໃນ {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>ຍັງບໍ່ທັນໄດ້</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ບໍ່ໄດ້ອະນຸຍາດໃຫ້ PC ນີ້ເມື່ອບໍ່ດົນມານີ້.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>ການຫຼິ້ນທາງໄກຢຸດຊົ່ວຄາວຢູ່</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>ມັນຈະກັບມາ {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>ມີສີ່ອຸປະກອນກຳລັງເບິ່ງຢູ່</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} ສະແດງໜ້າຈໍຂອງມັນໃຫ້ໄດ້ສູງສຸດສີ່ອຸປະກອນ.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>ອຸປະກອນອື່ນກຳລັງຖາມຢູ່</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>ຕອບຄຳຖາມໃນ {0} ກ່ອນ.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>ຖືກຢຸດໃນ {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge ໃນ {0} ໄດ້ຢຸດພາບຢູ່ນີ້.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>ຂາດການເຊື່ອມຕໍ່</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} ບໍ່ໄດ້ກັບມາ.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>ການຫຼິ້ນທາງໄກປິດຢູ່</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>ເປີດມັນໃນ PadForge ຢູ່ {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>ບໍ່ມີຈໍສະແດງຜົນ</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ບໍ່ມີຈໍສະແດງຜົນຕໍ່ຢູ່.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>ບໍ່ມີພາບ</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ບໍ່ສາມາດສ້າງພາບໄດ້. ຖ້າມັນໃຊ້ Windows ລຸ້ນ N, ໃຫ້ຕິດຕັ້ງ Media Feature Pack ຢູ່ບ່ອນນັ້ນ.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>ພາບສິ້ນສຸດແລ້ວ</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC ນີ້ສະແດງພາບບໍ່ໄດ້</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>ຕົວຖອດລະຫັດວິດີໂອ H.264 ຂອງ Windows ເອງບໍ່ເຮັດວຽກຢູ່ນີ້. ໃນ Windows ລຸ້ນ N, ໃຫ້ຕິດຕັ້ງ Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>PC ນີ້ສະແດງພາບບໍ່ໄດ້</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>ກາດຈໍຢູ່ນີ້ຂັດຂ້ອງຊ້ຳແລ້ວຊ້ຳອີກ. ການອັບເດດໄດຣເວີຂອງມັນອາດຊ່ວຍໄດ້.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>ຄລິກທີ່ພາບເພື່ອໃຊ້ແປ້ນພິມ ແລະ ເມົ້າຂອງທ່ານໃນ {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows ຍັງຮັກສາແປ້ນພິມ ແລະ ເມົ້າຂອງທ່ານໄວ້ໃນ PC ນີ້. ຄລິກທີ່ພາບອີກຄັ້ງ.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>ກົດ Ctrl+Alt+Shift+Z ເພື່ອເອົາແປ້ນພິມ ແລະ ເມົ້າຂອງທ່ານຄືນຈາກ {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>ເພື່ອໃຊ້ແປ້ນພິມ ແລະ ເມົ້າຂອງທ່ານຢູ່ນີ້, ໃຫ້ເປີດ ຄວບຄຸມ PC ນີ້ ໃນໜ້າ ການຫຼິ້ນທາງໄກ ຂອງ PadForge ຢູ່ {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>ຈໍສະແດງຜົນຫຼັກ</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>ຈໍສະແດງຜົນ {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>ສຽງ</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>ລະດັບສຽງ</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>ການຕັ້ງຄ່າພາບ</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>ອອກຈາກເຕັມຈໍ</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>ຄຸນນະພາບ</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>ໜ່ວງໜ້ອຍທີ່ສຸດ</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>ສົມດຸນ</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>ພາບດີທີ່ສຸດ</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>PC ນີ້ຮັບພາບບໍ່ທັນ, ສະນັ້ນ {0} ຈຶ່ງສົ່ງໃຫ້ມັນໜ້ອຍລົງ. ເລືອກຄຸນນະພາບເພື່ອລອງພາບເຕັມອີກຄັ້ງ.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>ຈໍສະແດງຜົນ</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>ພາບ</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>ທັງພາບ</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>ເຕັມໜ້າຕ່າງ</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>ຂະໜາດຕົວຊີ້</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>ເບິ່ງ</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>ສະແດງໜ້າຈໍຂອງ PC ນັ້ນໃນໜ້າຕ່າງຢູ່ນີ້, ພ້ອມສຽງຂອງມັນ.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>ເບິ່ງ PC ອື່ນ</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>ເບິ່ງ ແລະ ຟັງ PC ທີ່ຈັບຄູ່ແລ້ວຢູ່ນີ້, ແລະ ຫຼິ້ນໃນ PC ນັ້ນດ້ວຍຕົວຄວບຄຸມຂອງທ່ານເອງ.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>PC ທີ່ຈັບຄູ່ແລ້ວທີ່ມີ PadForge 7 ຫຼື ໃໝ່ກວ່າຈະສະແດງຢູ່ນີ້ໃນຂະນະທີ່ພວກມັນເຊື່ອມຕໍ່ຢູ່. ຈັບຄູ່ PC ໃນໜ້າ [ການເຊື່ອມຕໍ່ທາງໄກ].</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>ເກມທີ່ເປັນເຕັມໜ້າຈໍແບບສະເພາະຈະບັງ “{0}” ໃນ {1}. ໃຫ້ແລ່ນເກມແບບໜ້າຕ່າງ ຫຼື ແບບບໍ່ມີຂອບ.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>ຍັງບໍ່ໄດ້ເລືອກແພດ. ເລືອກແພດໜຶ່ງໃນ Pads, ຫຼື ສ້າງແພດດ້ວຍ ແພດໃໝ່.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>ແພດທີ່ເລືອກໄວ້ບໍ່ມີແລ້ວ. ເລືອກແພດອື່ນໃນສ່ວນແພດ.</value></data>

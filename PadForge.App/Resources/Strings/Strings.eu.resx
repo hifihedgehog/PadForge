@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Pantailan</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Beste programekin</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Erabili telefonoa edo tableta kontrolagailu gisa.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Jokatu PC honetako jokoetara telefono, tableta edo beste PC batean.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Begiratu inguruan buru-jarraipeneko gailu batekin edo VR betaurrekoekin.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Esleitu gidatze-jokoetako abiadura, pedalak eta martxak.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Utzi ikusleei botoiak sakatzen txatean idatzita.</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Utzi abiarazleei, script-ei eta laguntzaileei PadForge-rekin lan egiten.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Gehitu programek eskaintzen dituzten gailuak.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Ataka, HTTP arrunta, sarbide-kodea</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Kontrolagailu birtuala, soinua, ataka</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Birkonexio automatikoa, ataka, parekatze-identitatea, helbidearen bidez konektatzea</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Ataka, DSX.exe ordezkoa</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Atakak, Abiadura osoa, Formatu pertsonalizatuak</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Gailu motak</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Iraupena eta irteera</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Iraupena</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Profilaren, kontrolagailuen eta gailuen gainjartzeek zenbat denbora irauten duten. Deskonexio batek bi aldiz gehiago irauten du, eta Aldaketa-geruzaren oharrak bere geruzak ezartzen duen denbora irauten du.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Profilaren, kontrolagailuen eta gailuen gainjartzeek zenbat denbora irauten duten. Deskonexio batek, eta gailu bat PC hau ikusten ari dela dioen oharrak, bi aldiz gehiago irauten dute. Aldaketa-geruzaren oharrak bere geruzak ezartzen duen denbora irauten du.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Irteera</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge-ren leihoa</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Telefonoak</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Ez dago telefonorik konektatuta.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Konektatzen den telefono bat hemen eta Gailuak orrian agertzen da, non kontrolagailu bati esleitzen diozun.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Urruneko jokoa</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Ikusi eta entzun PC hau beste gailu batean eta jokatu handik. Ez da ezer instalatu behar bertan.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Gaitu Urruneko jokoa</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Desaktibatuta. Gailu batek ere ezin du PC hau ikusi.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Motorra geldituta dago. Gailuek abiarazten denean ikus dezakete.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Abiarazten…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>{0} arte pausatuta.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Orain ikusten: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Prest. Inor ez dago ikusten.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Beste programa batek edo Windows-ek {0} ataka du hartuta, beraz gailu batek ere ezin du orria ireki. Aukeratu beste ataka bat Gehiago atalean.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Beste programa batek edo Windows-ek {0} UDP ataka du hartuta, beraz ezin da irudirik bidali. Aukeratu beste ataka bat Gehiago atalean.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Pausatu</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>Ordu 1</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 ordu</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>Egun 1</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Berrekin</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Gelditu denak</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Gelditu eta blokeatu</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Orain ikusten</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Konektatu telefono, tableta edo PC bat</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Sare bera</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Jarri gailua PC honen sare berean.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Sartu gailua PC honen ZeroTier sare berean.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Eskaneatu kodea haren kamerarekin, edo ireki helbidea haren nabigatzailean.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Nabigatzaileak abisatzen du ez duela PadForge-ren ziurtagiria ezagutzen. Ireki abisuaren xehetasunak eta jarraitu orrira.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Sakatu Baimendu PC honetan galdetzen duenean.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>Ezin izan da HTTPS konfiguratu, beraz PadForge-k ezin du gailu bat ezagutu eta aldiro galdetzen du hari buruz.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Gailuak</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Utzi «{0}» gailuari PC hau ikusten?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Nabigatzaile batetik: {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Jatorria: {0}, PC parekatua</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>PC honen pantaila ikusten du, haren soinua entzuten du eta bere kontrolagailuarekin jokatzen du.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Utzi PC hau kontrolatzen ere</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Ukimenarekin, saguarekin eta teklatuarekin, zuk hemen egin dezakezun guztia egin dezake.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Gogoratu gailu honetarako</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Jatorria: {0}. Hasiera: {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Jatorria: {0}. Hasiera: {1}. Konexioa eten da. Bi minutu ditu itzultzeko.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>PC hau kontrola dezake.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Orain ikusten ari da.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Azken ikustaldia: {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Oraindik ez du ikusi.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>PC parekatua.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Kontrolatu PC hau</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Ikusteko baimena</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Baimendu beti</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Galdetu aldiro</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Ez baimendu inoiz</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Urruneko jokoak web-kontrolagailuaren ataka erabiltzen du: TCP orrirako, UDP irudirako.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Kontrolagailu birtual automatikoa</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Ikusten ari den gailu bat bere pantailako panelarekin edo kontrolagailu batekin jokatzen ari denean, PadForge-k Xbox 360 kontrolagailu bat gehitzen du harentzat, zure kontrolagailu birtualetako batek jada gailu hori erabiltzen ez badu.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Isilarazi PC hau transmititu bitartean</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>PC honen irteera lehenetsia isilik dago gailu bat ikusten ari den bitartean, eta gailuak dena entzuten jarraitzen du. Inor ikusten ari ez denean, soinua lehen bezala itzultzen da. 2004 bertsioa baino lehenagoko Windows 10-en, HDMI eta USB irteera askok jotzen jarraitzen dute.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Zure kanala</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Ikusleek idatz ditzaketen hitzak</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Ikusle batek !a bezalako hitz bat idazten du, eta PadForge-k Gailuak orriko Twitch txata errenkadan !a-ri esleitutakoa sakatzen du. Esleitu errenkada hori kontrolagailu bati, edozein gailu bezala.</value></data>
@@ -1318,6 +1373,7 @@ Aurreko bertsioaren kopia bat karpeta honetan dago: {1}</value></data>
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>{0}(e)ko arazo-grabaketa bat zain dago zuk irakur dezazun.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Berrikusi</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Markatu grabaketa</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Gelditu Urruneko jokoa</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Aplikazioaren bertsioa</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>.NET exekuzio-ingurunea</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>SDL bertsioa</value></data>
@@ -1729,7 +1785,7 @@ Aurreko bertsioaren kopia bat karpeta honetan dago: {1}</value></data>
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Gailu hau beste aplikazioetatik guztiz ezkutatzen du HidHide kontrolatzailearen bidez. PadForge-k dagoeneko konektatuta zegoen USB kontrolagailu bat ezkutatzen duenean, Windows-en birkonektatzen du, eta irekita zeukan edozerk galdu egiten du. Bluetooth kontrolagailu batek, edo beste kontrolagailu batekin hartzailea partekatzen duenak, ezkutatu aurretik ireki zuen edozerekin jarraitzen du hurrengo aldiz konektatu arte.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Instalatu HidHide kontrolatzailea aukera hau gaitzeko</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Kontsumitu esleitutako sarrerak (kakoak)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Esleituta dauden tekla/botoi zehatzak soilik blokeatzen ditu, eta esleitu gabeko sarrerak pasatzen uzten ditu</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Esleitu dituzun sarrerak soilik ez dira beste programetara iristen. Gainerako guztia pasatu egiten da.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Sarreren proba</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Hautatu gailu bat haren ezarpenak ikusteko eta sarrerak probatzeko.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Ardatzak</value></data>
@@ -1758,7 +1814,7 @@ Aurreko bertsioaren kopia bat karpeta honetan dago: {1}</value></data>
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>gailu honetako esleitutako sarrerak blokeatuko dira</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (konektatutako {0} guztiei aplikatzen zaie)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Hau zure {0} bakarra bada, sistemarekin elkarreragiteko gaitasuna galduko duzu. Jarraitu soilik beste sarrera-gailu bat erabilgarri baduzu.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Sistemarekin elkarreragiteko ezinbestekoak diren sarrerak esleitzen badituzu (adibidez, ezkerreko/eskuineko klika, X/Y mugimendua), sistema kontrolatzeko gaitasuna gal dezakezu. Jarraitu soilik beste sarrera-gailu bat erabilgarri baduzu.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Sistemarekin elkarreragiteko ezinbestekoak diren sarrerak esleitzen badituzu (adibidez, ezkerreko/eskuineko klika, X/Y mugimendua), sistema kontrolatzeko gaitasuna gal dezakezu. Jarraitu soilik beste sarrera-gailu bat erabilgarri baduzu. Sagua zuzenean irakurtzen duen joko batek jaso egiten du hala ere. USB sagu bat Windows-i ken diezaiokezu {0} aukeraren bidez.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Sistemarekin elkarreragiteko ezinbestekoak diren sarrerak esleitzen badituzu (adibidez, ohiko teklak), sistema kontrolatzeko gaitasuna gal dezakezu. Jarraitu soilik beste sarrera-gailu bat erabilgarri baduzu.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Ekintza honen ondorioz, {0}{1}.
 
@@ -5378,7 +5434,7 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Ezin izan da parekidea zuzenean lortu. Saiatu Konektatu helbidearen bidez VPN baten gainean.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>PC honen kodea</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Trukatu kodeak beste pertsonarekin: itsatsi berea «Konektatu helbidearen bidez» koadroan, Gehiago atalean, berak zurea itsasten duen bitartean, eta gero biek Parekatu / Konektatu sakatu. Horrek zuzeneko bide bat irekitzen du internet zeharka, eta ez da VPN-rik behar. Kodea eguneratu egiten da Urruneko lotura martxan dagoen bitartean.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Sare honek ezin ditu zuzeneko konexioak egin (mugikorreko sare-puntu bat edo operadorearen mailako NAT bat dirudi). Erabili VPN bat, Tailscale bezalakoa, edo konektatu etxeko banda zabaletik.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Sare honek ezin ditu zuzeneko konexioak egin (mugikorreko sare-puntu bat edo operadorearen mailako NAT bat dirudi). Orduan lotura errele baten bidez doa, eta horrek atzerapena gehitzen du. ZeroTier bezalako VPN batek edo etxeko banda zabalak hori saihets dezake.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Ezin izan da PC honen helbide publikoa aurkitu (sareak beharrezko trafikoa blokeatu dezake). Hemen ez dute zuzeneko konexioek funtzionatuko. Erabili VPN bat, edo Konektatu helbidearen bidez sare berean.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Kontrolagailuaren bateria baxua</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Kontrolagailua</value></data>
@@ -6697,6 +6753,8 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Konektatuta: {0}. Egin klik Automatizazioa irekitzeko.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>PC honetan: {0}. Webetik: {1}. Egin klik Automatizazioa irekitzeko.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Webetik konektatuta: {0}. Egin klik Automatizazioa irekitzeko.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>PC hau ikusten: {0}. Egin klik Urruneko jokoa irekitzeko.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>PC hau ikusten: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL mapaketa</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Irakurri honela</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Nondik</value></data>
@@ -7063,6 +7121,82 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Ezkutuan</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Kendu gailuak</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} gailu gailu-zerrendatik kenduko dira, eta gordetako ezarpenak ahaztu egingo dira.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Galdetu berriro</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Saiatu berriro</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Ikusi berriro</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0}: {1} barru</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Konektatzen</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Erantzunik ez oraindik</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} ordenagailuak ez du erantzuten. PadForge-k saiatzen jarraitzen du.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Bilatzen: {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>PC honek ez du konexiorik {0} ordenagailuarekin une honetan. PadForge-k bilatzen jarraitzen du.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} ordenagailuak PadForge berriagoa behar du</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Hango bertsioak ez dauka Urruneko jokoa oraindik.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>{0} ordenagailurako konexio zuzen baten bila.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Konexio zuzenik ez</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Irudiak {0} ordenagailurako konexio zuzena behar du, eta oraindik ez dago. PadForge-k bilatzen jarraitzen du. Bi PCak VPN berean badaude, ZeroTier adibidez, konexio zuzena izango dute.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Baimendu {0} ordenagailuan</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>{0} ordenagailuko galdera batek bere pantaila hemen erakutsi behar den galdetzen du. Sakatu han Baimendu.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Itxaronaldia: {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Irudia abiarazten</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Windows-en zain</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} ordenagailua segurtasun-galdera bat edo blokeo-pantaila erakusten ari da, eta Windows-ek horiek pribatu mantentzen ditu. Irudia ondoren itzultzen da.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Birkonektatzen</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>{0} ordenagailurako konexioa eten da.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge-k saiatzen jarraitzen du. Geratzen den denbora: {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Ez da baimendu</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>{0} ordenagailuan emandako erantzuna Ez baimendu izan da.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} ordenagailuak ez dio bere pantaila PC honi erakusten. Haren Urruneko jokoa orrian alda daiteke hori.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Erantzunik ez</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Inork ez dio erantzun {0} ordenagailuko galderari.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Oraindik ez</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ordenagailuak ez dio PC honi baimenik eman duela une bat.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Urruneko jokoa pausatuta dago</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Berriro erabilgarri: {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Lau gailu ari dira ikusten</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} ordenagailuak gehienez lau gailuri erakusten die pantaila.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Beste gailu batzuk galdezka ari dira</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Erantzun lehenik {0} ordenagailuko galderei.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>{0} ordenagailuan geldituta</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>{0} ordenagailuko PadForge-k hemengo irudia amaitu du.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Konexioa galdu da</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} ordenagailua ez da itzuli.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Urruneko jokoa desaktibatuta dago</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Aktibatu {0} ordenagailuko PadForge-n.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Pantailarik ez</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} ordenagailuak ez du pantailarik konektatuta.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Irudirik ez</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ordenagailuak ezin izan du irudia sortu. Windows-en N edizio bat badu, instalatu han Media Feature Pack.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Irudia amaitu da</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>PC honek ezin du erakutsi</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>H.264 bideorako Windows-en deskodetzailea ez dabil hemen. Windows-en N edizio batean, instalatu Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>PC honek ezin du erakutsi</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Hemengo txartel grafikoak behin eta berriz huts egin du. Haren kontrolatzailea eguneratzeak lagun dezake.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Egin klik irudian teklatua eta sagua {0} ordenagailuan erabiltzeko.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows-ek teklatua eta sagua PC honetan utzi ditu. Egin klik irudian berriro.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Sakatu Ctrl+Alt+Maius+Z teklatua eta sagua {0} ordenagailutik berreskuratzeko.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Teklatua eta sagua hemen erabiltzeko, aktibatu Kontrolatu PC hau aukera {0} ordenagailuko PadForge-ren Urruneko jokoa orrian.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Pantaila nagusia</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>{0}. pantaila ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Soinua</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Bolumena</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Irudiaren ezarpenak</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Irten pantaila osotik</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Kalitatea</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Atzerapen txikiena</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Orekatua</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Irudirik onena</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>PC honek ezin izan du erritmoa jarraitu, beraz {0} ordenagailuak gutxiago bidaltzen dio. Hautatu kalitate bat irudi osoa berriro probatzeko.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Pantaila</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Irudia</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Osorik</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Bete leihoa</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Erakuslearen tamaina</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Ikusi</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>PC horren pantaila leiho batean erakusten du hemen, soinuarekin.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Ikusi beste PC bat</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Ikusi eta entzun PC parekatu bat hemen, eta jokatu bertan zure kontrolagailuekin.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>PadForge 7 edo berriagoa duten PC parekatuak hemen zerrendatzen dira konektatuta dauden bitartean. Parekatu bat [Urruneko lotura] orrian.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Pantaila oso esklusiboko jokoek “{0}” ezkutatzen dute ({1}). Exekutatu jokoa leiho moduan edo ertzik gabe.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Ez dago padik hautatuta. Hautatu bat Pads atalean, edo sortu bat Pad berria botoiarekin.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Aukeratutako panela ez dago jada. Aukeratu beste bat Panelak atalean.</value></data>

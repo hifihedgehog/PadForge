@@ -963,6 +963,7 @@
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>{0} の問題の記録が、読まれるのを待っています。</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>確認</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>記録に印を付ける</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>リモートプレイを停止</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>アプリバージョン</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>.NET ランタイム</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>SDL バージョン</value></data>
@@ -1162,7 +1163,7 @@
   <data name="Devices_HideTooltip" xml:space="preserve"><value>HidHide ドライバー経由でこのデバイスを他のアプリケーションから完全に隠します。すでに接続されていた USB コントローラーを隠すと、PadForge は Windows 上でそれを接続し直すため、開いていたものはそれを失います。Bluetooth コントローラーや、別のコントローラーとレシーバーを共有しているコントローラーは、隠す前に開いていたものが、コントローラーが次に接続するまで保持し続けます。</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>このオプションを有効にするには HidHide ドライバーをインストールしてください</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>マッピング済み入力を消費する (フック)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>マッピングされた特定のキー/ボタンのみを抑制し、マッピングされていない入力はそのまま通過させます</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>マッピングした入力だけを、ほかのプログラムに届かないようにします。それ以外の入力はすべてそのまま通過します。</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>入力テスト</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>軸</value></data>
   <data name="Devices_Buttons" xml:space="preserve"><value>ボタン</value></data>
@@ -1190,7 +1191,7 @@
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>このデバイスからのマッピング済み入力をブロック</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (接続中のすべての{0}が対象)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>これが唯一の{0}である場合、システムを操作できなくなります。別の入力デバイスがある場合のみ続行してください。</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>システム操作に不可欠な入力 (左/右クリック、X/Y 移動など) を割り当てると、システムを制御できなくなる可能性があります。別の入力デバイスがある場合のみ続行してください。</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>システム操作に不可欠な入力 (左/右クリック、X/Y 移動など) を割り当てると、システムを制御できなくなる可能性があります。別の入力デバイスがある場合のみ続行してください。マウスを直接読み取るゲームには、引き続き入力が届きます。USB マウスは「{0}」で Windows から切り離せます。</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>システム操作に不可欠な入力 (よく使うキーなど) を割り当てると、システムを制御できなくなる可能性があります。別の入力デバイスがある場合のみ続行してください。</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>{0}します{1}。
 
@@ -4127,6 +4128,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Extras_Group_Screen" xml:space="preserve"><value>画面表示</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>他のプログラムと連携</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>スマートフォンやタブレットをコントローラーとして使います。</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>この PC のゲームをスマートフォン、タブレット、別の PC でプレイします。</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>ヘッドトラッカーや VR ヘッドセットで見回します。</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>ドライビングゲームの速度、ペダル、ギアをマッピングします。</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>視聴者がチャットに入力してボタンを押せるようにします。</value></data>
@@ -4142,6 +4144,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>ランチャー、スクリプト、アシスタントから PadForge を操作できるようにします。</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>プログラムが提供するデバイスを追加します。</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>ポート、暗号化なしの HTTP、アクセス コード</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>仮想コントローラー、サウンド、ポート</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>自動再接続、ポート、ペアリング ID、アドレスを指定して接続</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>ポート、DSX.exe の代替プログラム</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>ポート、「最高速度」、「カスタム形式」</value></data>
@@ -4173,7 +4176,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>デバイスの種類</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>表示時間と出力先</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>表示時間</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>プロファイル、コントローラー、デバイスのオーバーレイを表示しておく時間。切断のオーバーレイは2倍の時間表示され、シフト レイヤー フライアウトはレイヤーごとの設定に従います。</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>プロファイル、コントローラー、デバイスのオーバーレイを表示しておく時間。切断のオーバーレイと、デバイスがこの PC の画面を表示していることを知らせる通知は、2倍の時間表示されます。シフト レイヤー フライアウトはレイヤーごとの設定に従います。</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>出力先</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge のウィンドウ</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -4190,6 +4193,59 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>スマートフォン</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>接続中のスマートフォンはありません。</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>接続したスマートフォンはこことデバイスページに表示され、そこでコントローラーに割り当てます。</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>リモートプレイ</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>この PC の画面と音声を別のデバイスで視聴しながら、そこからプレイできます。そのデバイスには何もインストールする必要はありません。</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>リモートプレイを有効にする</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>オフです。どのデバイスもこの PC の画面を表示できません。</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>エンジンが停止しています。開始するとデバイスで画面を表示できます。</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>開始しています…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>{0} まで一時停止中です。</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>画面を表示中: {0}。</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>準備完了です。画面を表示しているデバイスはありません。</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>別のプログラムまたは Windows がポート {0} を使用しているため、どのデバイスもページを開けません。「その他」で別のポートを選んでください。</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>別のプログラムまたは Windows が UDP ポート {0} を使用しているため、映像を送信できません。「その他」で別のポートを選んでください。</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>一時停止</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1時間</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4時間</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1日</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>再開</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>すべて停止</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>停止してブロック</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>表示中のデバイス</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>スマートフォン、タブレット、PC を接続</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>同じネットワーク</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>デバイスをこの PC と同じネットワークに接続します。</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>デバイスをこの PC と同じ ZeroTier ネットワークに参加させます。</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>デバイスのカメラでコードを読み取るか、デバイスのブラウザーでアドレスを開きます。</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>ブラウザーは PadForge の証明書を認識できないという警告を表示します。警告の詳細を開き、そのままページに進んでください。</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>この PC に確認が表示されたら「許可」を押してください。</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS を設定できなかったため、PadForge はデバイスを識別できず、毎回確認します。</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>デバイス</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>「{0}」にこの PC の画面の表示を許可しますか？</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>{0} のブラウザーから</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>ペアリング済みの PC {0} から</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>このデバイスは、この PC の画面を表示し、音声を聞き、デバイス側のコントローラーでプレイします。</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>この PC の操作も許可する</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>タッチ、マウス、キーボードを使って、ここでできることはすべてそのデバイスからもできます。</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>このデバイスの回答を記憶する</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>接続元は {0}、開始は {1}。</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>接続元は {0}、開始は {1}。接続が切れました。2分以内なら復帰できます。</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>この PC を操作できます。</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>画面を表示中です。</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>最後の表示は {0}。</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>まだ画面を表示していません。</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>ペアリング済みの PC。</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>この PC を操作</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>画面表示の許可</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>常に許可</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>毎回確認</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>常に拒否</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>リモートプレイは Web コントローラーのポートを使用します。ページには TCP、映像には UDP を使います。</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>仮想コントローラーの自動追加</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>画面を表示しているデバイスが画面上のパッドかコントローラーでプレイすると、PadForge はそのデバイス用に Xbox 360 コントローラーを追加します。そのデバイスをすでに使用している仮想コントローラーがある場合は追加しません。</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>ストリーミング中はこの PC をミュート</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>デバイスが画面を表示している間、この PC の既定の出力は無音になりますが、デバイスではすべての音声が聞こえます。どのデバイスも表示しなくなると、サウンドは元の状態に戻ります。バージョン 2004 より前の Windows 10 では、HDMI と多くの USB 出力は鳴り続けます。</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>あなたのチャンネル</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>視聴者が入力できる言葉</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>視聴者が !a のような言葉を入力すると、PadForge は、デバイスページの「Twitch チャット」行で !a に割り当てられた入力を押します。この行は、通常のデバイスと同様にコントローラーへ割り当ててください。</value></data>
@@ -5440,7 +5496,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>相手に直接接続できませんでした。VPN経由のアドレス接続をお試しください。</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>このPCのコード</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>相手とコードを交換します。相手のコードを「その他」の「アドレスを指定して接続」に貼り付け、相手もあなたのコードを貼り付けたら、両者が「ペアリング / 接続」をクリックします。これで VPN なしにインターネット越しの直接経路が開きます。コードは Remote Link の実行中に更新されます。</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>このネットワークは直接接続に対応していません（モバイルホットスポットまたはキャリアグレードNATのようです）。Tailscaleなどの VPN を使うか、自宅の固定回線から接続してください。</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>このネットワークは直接接続に対応していません（モバイルホットスポットまたはキャリアグレードNATのようです）。この場合、接続はリレーサーバーを経由するため、遅延が増えます。ZeroTier などの VPN や自宅の固定回線を使うと、これを避けられます。</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>このPCの公開アドレスが見つかりませんでした（必要な通信がブロックされている可能性があります）。ここでは直接接続はできません。VPN を使うか、同じネットワーク内でアドレス接続を使ってください。</value></data>
   <data name="Dashboard_WebPlainTitle" xml:space="preserve"><value>暗号化なしの HTTP アドレス</value></data>
   <data name="Dashboard_WebPlainDescription" xml:space="preserve"><value>HTTPS を使わない 2 つ目のアドレスです。PadForge の証明書を受け付けないブラウザーや、独自の証明書を持つトンネルやリバース プロキシ向けです。スマートフォンのモーションには HTTPS が必要なため、このアドレスでは HTTPS を提供するトンネルやプロキシ経由でのみ機能します。</value></data>
@@ -6792,6 +6848,8 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>接続中: {0}。クリックして オートメーションを開きます。</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>この PC: {0}。Web から: {1}。クリックして オートメーションを開きます。</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Web から接続中: {0}。クリックして オートメーションを開きます。</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>この PC の画面を表示中: {0}。クリックするとリモートプレイを開きます。</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>この PC の画面を表示中: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL マッピング</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>認識される種類</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>取得元</value></data>
@@ -7153,6 +7211,82 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>非表示</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>デバイスを削除</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} 台のデバイスはデバイス一覧から削除され、保存された設定も破棄されます。</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>もう一度リクエスト</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>再試行</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>もう一度表示</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{1} 後に{0}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>接続しています</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>まだ応答がありません</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} が応答しません。PadForge は再試行を続けます。</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>{0} を検索しています</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>現在、この PC は {0} に接続されていません。PadForge は検索を続けます。</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} には新しい PadForge が必要です</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>接続先のバージョンには、まだリモートプレイがありません。</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>{0} への直接接続を探しています。</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>直接接続できません</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>映像には {0} への直接接続が必要ですが、まだ接続経路がありません。PadForge は検索を続けます。ZeroTier などの VPN に両方の PC が参加すると、直接接続できます。</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>{0} で許可してください</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>{0} に、画面をこの PC に表示するかどうかの確認メッセージが出ています。そちらで「許可」を押してください。</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>応答の受付は残り {0} です。</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>映像を開始しています</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Windows を待っています</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} でセキュリティ プロンプトかロック画面が表示されています。Windows はこれらを外部に表示させません。終わると映像が戻ります。</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>再接続しています</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>{0} との接続が切れました。</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge はあと {0} 再試行を続けます。</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>許可されませんでした</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>{0} での回答は「許可しない」でした。</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} は、この PC に画面を表示しない設定です。相手の PC の「リモートプレイ」ページで変更できます。</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>応答がありません</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>{0} の確認メッセージに誰も応答しませんでした。</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>まだリクエストできません</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} は、先ほどこの PC を許可しませんでした。</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>リモートプレイは一時停止中です</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>{0} に再開します。</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>4台のデバイスが表示中です</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} が画面を表示できるデバイスは最大4台です。</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>ほかのデバイスがリクエスト中です</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>先に {0} の確認メッセージに応答してください。</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>{0} で停止されました</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>{0} の PadForge が、この PC への映像を終了しました。</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>接続が失われました</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} との接続は回復しませんでした。</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>リモートプレイはオフです</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>{0} の PadForge でオンにしてください。</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>ディスプレイがありません</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} にはディスプレイが接続されていません。</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>映像がありません</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} は映像を作成できませんでした。そちらが Windows の N エディションの場合は、Media Feature Pack をインストールしてください。</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>映像が終了しました</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>この PC では表示できません</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>H.264 ビデオ用の Windows 標準デコーダーが、この PC では動作しません。Windows の N エディションでは、Media Feature Pack をインストールしてください。</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>この PC では表示できません</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>この PC のグラフィックス カードでエラーが繰り返し発生しました。ドライバーを更新すると改善する場合があります。</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>映像をクリックすると、キーボードとマウスで {0} を操作できます。</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows がキーボードとマウスをこの PC に残しました。もう一度映像をクリックしてください。</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>{0} からキーボードとマウスを戻すには、Ctrl+Alt+Shift+Z を押してください。</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>ここでキーボードとマウスを使うには、{0} の PadForge の「リモートプレイ」ページで「この PC を操作」をオンにしてください。</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>プライマリディスプレイ</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>ディスプレイ {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>サウンド</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>音量</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>映像の設定</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>全画面表示を終了</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>画質</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>低遅延優先</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>バランス</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>画質優先</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>この PC の処理が追いつかなかったため、{0} は送信量を減らしています。画質を選ぶと、フル品質の映像をもう一度試します。</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>ディスプレイ</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>映像</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>全体</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>ウィンドウ全体に拡大</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>ポインターのサイズ</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>画面を表示</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>その PC の画面を、音声と一緒にこの PC のウィンドウに表示します。</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>別の PC の画面を表示</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>ペアリング済みの PC の画面と音声をこの PC で視聴し、手元のコントローラーでプレイできます。</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>接続中で PadForge 7 以降を使っているペアリング済みの PC が、ここに表示されます。[Remote Link] ページでペアリングしてください。</value></data>
   <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>色は {0} に直接送られます。カラーサイクルや音に追従する色のような変化する色は届きません。変化しない色は届きます。</value></data>
   <data name="FileDialog_AllFilesFilter" xml:space="preserve"><value>すべてのファイル (*.*)|*.*</value></data>
   <data name="FileDialog_ProfileFilter_Format" xml:space="preserve"><value>PadForge プロファイル (*{0})|*{0}</value></data>

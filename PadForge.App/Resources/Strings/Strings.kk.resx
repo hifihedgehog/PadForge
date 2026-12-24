@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Экранда</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Басқа бағдарламалармен</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Телефонды немесе планшетті контроллер ретінде пайдаланыңыз.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Осы компьютердегі ойындарды телефонда, планшетте немесе басқа компьютерде ойнаңыз.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Бас трекерімен немесе VR гарнитурасымен айналаңызға қараңыз.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Жарыс ойындарындағы жылдамдықты, педальдерді және берілістерді тағайындаңыз.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Көрермендер чатқа жазу арқылы түймелерді бассын.</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Лаунчерлерге, скрипттерге және көмекшілерге PadForge-пен жұмыс істеуге рұқсат етіңіз.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Бағдарламалар ұсынатын құрылғыларды қосыңыз.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Порт, қарапайым HTTP, кіру коды</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Виртуалды контроллер, дыбыс, порт</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Автоматты қайта қосылу, порт, жұптастыру сәйкестендіруі, мекенжай арқылы қосылу</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Порт, DSX.exe алмастырғышы</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Порттар, Толық жылдамдық, Теңшелетін пішімдер</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Құрылғы түрлері</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Ұзақтығы және шығару</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Ұзақтығы</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Профиль, контроллер және құрылғы оверлейлерінің қанша уақыт тұратыны. Ажыратылу екі есе ұзақ көрсетіледі, ал Қабатты ауыстырудың қалқымалы терезесі өз қабаты белгілеген уақыт бойы тұрады.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Профиль, контроллер және құрылғы оверлейлерінің қанша уақыт тұратыны. Ажыратылу және құрылғының бұл компьютерді көріп жатқаны туралы хабарлама екі есе ұзақ тұрады. Қабатты ауыстырудың қалқымалы терезесі өз қабаты белгілеген уақыт бойы тұрады.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Шығару</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge-тың терезесі</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Телефондар</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Телефондар қосылмаған.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Қосылған телефон осында және Құрылғылар бетінде көрінеді, онда оны контроллерге тағайындайсыз.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Қашықтан ойнау</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Осы компьютерді басқа құрылғыдан көріп, естіп, сол жерден ойнаңыз. Оған ештеңе орнатудың қажеті жоқ.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Қашықтан ойнауды қосу</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Өшірулі. Бұл компьютерді ешбір құрылғы көре алмайды.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Қозғалтқыш тоқтатылған. Ол іске қосылғанда құрылғылар көре алады.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Іске қосылуда…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Кідіртілген. Кідіріс аяқталатын уақыт: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Қазір көріп жатқандар: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Дайын. Ешкім көріп жатқан жоқ.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>{0} портын басқа бағдарлама немесе Windows ұстап тұр, сондықтан ешбір құрылғы бетті аша алмайды. «Қосымша» бөлімінде басқа порт таңдаңыз.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>{0} UDP портын басқа бағдарлама немесе Windows ұстап тұр, сондықтан кескін жіберу мүмкін емес. «Қосымша» бөлімінде басқа порт таңдаңыз.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Үзіліс</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 сағат</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 сағат</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 күн</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Жалғастыру</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Барлығын тоқтату</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Тоқтату және бұғаттау</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Қазір көріп жатқандар</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Телефонды, планшетті немесе компьютерді қосу</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Бір желі</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Құрылғыны осы компьютермен бір желіге қосыңыз.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Құрылғыны осы компьютер қосылған ZeroTier желісіне қосыңыз.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Кодты құрылғы камерасымен сканерлеңіз немесе мекенжайды оның браузерінде ашыңыз.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Браузер PadForge сертификатын танымайтыны туралы ескертеді. Ескертудің егжей-тегжейін ашып, бетке өтіңіз.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Осы компьютер сұрағанда, онда «Рұқсат ету» түймесін басыңыз.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS орнату мүмкін болмады, сондықтан PadForge құрылғыны тани алмайды және ол туралы әр жолы сұрайды.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Құрылғылар</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>«{0}» құрылғысына бұл компьютерді көруге рұқсат ету керек пе?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Браузерден, мекенжайы: {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Жұптастырылған компьютерден: {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Ол осы компьютердің экранын көреді, дыбысын естиді және өз контроллерімен ойнайды.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Бұл компьютерді басқаруға да рұқсат ету</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Сенсор, тінтуір және пернетақта арқылы ол сіз осында істей алатынның бәрін істей алады.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Осы құрылғы үшін есте сақтау</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Қайдан: {0}. Басталған уақыты: {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Қайдан: {0}. Басталған уақыты: {1}. Байланыс үзілді. Қайта қосылуға екі минуты бар.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Ол бұл компьютерді басқара алады.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Қазір көріп жатыр.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Соңғы көрген уақыты: {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Әлі көрген жоқ.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>Жұптастырылған компьютер.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Бұл компьютерді басқару</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Көруге рұқсат</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Әрқашан рұқсат ету</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Әр жолы сұрау</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Ешқашан рұқсат бермеу</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Қашықтан ойнау веб-контроллер портын пайдаланады: бет үшін TCP, кескін үшін UDP.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Автоматты виртуалды контроллер</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Көріп жатқан құрылғы экрандағы падпен немесе контроллермен ойнағанда, PadForge оған Xbox 360 контроллерін қосады, егер виртуалды контроллерлеріңіздің бірі оны әлдеқашан пайдаланып тұрмаса.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Трансляция кезінде бұл компьютердің дыбысын өшіру</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Құрылғы көріп жатқанда осы компьютердің әдепкі дыбыс шығысы үнсіз болады, ал құрылғы бәрін бұрынғыдай естиді. Ешкім көрмей қалғанда дыбыс бұрынғы қалпына келеді. 2004 нұсқасынан бұрынғы Windows 10 жүйесінде HDMI және көптеген USB шығыстары ойната береді.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Сіздің арнаңыз</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Көрермендер жаза алатын сөздер</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Көрермен !a сияқты сөзді жазады, ал PadForge Құрылғылар бетіндегі Twitch чаты жолында !a сәйкестендірілген әрекетті басады. Бұл жолды кез келген құрылғы сияқты контроллерге тағайындаңыз.</value></data>
@@ -1318,6 +1373,7 @@
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>{0} кезіндегі ақау жазбасы сіздің оқуыңызды күтуде.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Қарап шығу</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Жазбаға белгі қою</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Қашықтан ойнауды тоқтату</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Қолданба нұсқасы</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>.NET орындау ортасы</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>SDL нұсқасы</value></data>
@@ -1729,7 +1785,7 @@
   <data name="Devices_HideTooltip" xml:space="preserve"><value>HidHide драйвері арқылы бұл құрылғыны басқа қолданбалардан толығымен жасырады. PadForge бұрыннан қосылып тұрған USB контроллерін жасырғанда, оны Windows жүйесінде қайта қосады, сондықтан оны ашып тұрған кез келген бағдарлама одан айырылады. Bluetooth контроллері немесе қабылдағышты басқа контроллермен бөлісетін контроллер келесі рет қосылғанша, жасырылмай тұрып оны ашқан бағдарламалармен қала береді.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Бұл параметрді қосу үшін HidHide драйверін орнатыңыз</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Тағайындалған кірістерді бөгеу (ілмектер)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Тек тағайындалған нақты пернелер/түймелерді бөгейді, тағайындалмаған кірістер ары қарай өте береді</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Тек өзіңіз тағайындаған кірістерді басқа бағдарламалардан бөгейді. Қалғанының бәрі ары қарай өте береді.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Кірістерді сынау</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Құрылғының параметрлерін көру және кірістерін сынау үшін оны таңдаңыз.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Осьтер</value></data>
@@ -1758,7 +1814,7 @@
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>осы құрылғыдан келетін тағайындалған кірістерді бөгейді</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (барлық қосылған {0} құрылғылары үшін)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Егер бұл жалғыз {0} құрылғыңыз болса, жүйені басқару мүмкіндігінен айырыласыз. Басқа енгізу құрылғыңыз болса ғана жалғастырыңыз.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Жүйені басқаруға аса қажет кірістерді (мысалы, сол/оң жақ шерту, X/Y қозғалысы) тағайындасаңыз, жүйені басқару мүмкіндігінен айырылуыңыз мүмкін. Басқа енгізу құрылғыңыз болса ғана жалғастырыңыз.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Жүйені басқаруға аса қажет кірістерді (мысалы, сол/оң жақ шерту, X/Y қозғалысы) тағайындасаңыз, жүйені басқару мүмкіндігінен айырылуыңыз мүмкін. Басқа енгізу құрылғыңыз болса ғана жалғастырыңыз. Тінтуірді тікелей оқитын ойын оны бәрібір алады. USB тінтуірін «{0}» арқылы Windows жүйесінен ажыратып алуға болады.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Жүйені басқаруға аса қажет кірістерді (мысалы, жиі қолданылатын пернелерді) тағайындасаңыз, жүйені басқару мүмкіндігінен айырылуыңыз мүмкін. Басқа енгізу құрылғыңыз болса ғана жалғастырыңыз.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Бұл әрекет {0}{1}.
 
@@ -5380,7 +5436,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Екінші жаққа тікелей жету мүмкін болмады. VPN арқылы Мекенжай бойынша қосылуды көріңіз.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Осы компьютердің коды</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Екінші адаммен кодтарды алмасыңыз: оның кодын Қосымша астындағы Мекенжай арқылы қосылу жолына қойыңыз, ол сіздікін қойсын, содан кейін екеуіңіз де Жұптастыру / Қосылу түймесін басыңыз. Бұл интернет арқылы тікелей жол ашады, VPN қажет емес. Код Қашықтан байланыс жұмыс істеп тұрғанда жаңарады.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Бұл желі тікелей қосылымдар жасай алмайды (ұялы байланыс хотспоты немесе carrier-grade NAT сияқты). Tailscale сияқты VPN қолданыңыз немесе үйдегі кең жолақты желіден қосылыңыз.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Бұл желі тікелей қосылымдар жасай алмайды (ұялы байланыс хотспоты немесе carrier-grade NAT сияқты). Ондай жағдайда байланыс аралық сервер арқылы өтеді, бұл кідіріс қосады. ZeroTier сияқты VPN немесе үйдегі кең жолақты желі мұны болдырмауы мүмкін.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Осы компьютердің жалпыға ортақ мекенжайын табу мүмкін болмады (желі қажетті трафикті бөгеуі мүмкін). Тікелей қосылымдар мұнда жұмыс істемейді. VPN қолданыңыз немесе сол желіде Мекенжай бойынша қосылуды қолданыңыз.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Контроллер батареясы аз</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Контроллер</value></data>
@@ -6705,6 +6761,8 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Қосылғандар: {0}. Автоматтандыру бетін ашу үшін басыңыз.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Осы компьютерде: {0}. Вебтен: {1}. Автоматтандыру бетін ашу үшін басыңыз.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Вебтен қосылғандар: {0}. Автоматтандыру бетін ашу үшін басыңыз.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Бұл компьютерді көріп жатқандар: {0}. «Қашықтан ойнау» бетін ашу үшін басыңыз.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Бұл компьютерді көріп жатқандар: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL тағайындауы</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Оқылуы</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Қайдан</value></data>
@@ -7071,6 +7129,82 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Жасырылған</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Құрылғыларды алып тастау</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} құрылғы құрылғылар тізімінен алынып тасталады, ал олардың сақталған параметрлері жойылады.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Қайта сұрау</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Қайталап көру</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Қайта көру</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} ({1} қалды)</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Қосылуда</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Әзірге жауап жоқ</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} компьютері жауап бермейді. PadForge әрекетін жалғастыруда.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>{0} компьютері ізделуде</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Бұл компьютердің қазір {0} компьютерімен байланысы жоқ. PadForge іздеуді жалғастыруда.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} компьютеріне жаңарақ PadForge қажет</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Ондағы нұсқада «Қашықтан ойнау» әлі жоқ.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>{0} компьютерімен тікелей байланыс ізделуде.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Тікелей байланыс жоқ</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Кескін үшін {0} компьютерімен тікелей байланыс қажет, ал ол әзірге жоқ. PadForge іздеуді жалғастыруда. Екі компьютер де қосылған VPN, мысалы ZeroTier, оларға тікелей байланыс береді.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>{0} компьютерінде рұқсат етіңіз</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>{0} компьютеріндегі сұрау оның экранын осында көрсету керек пе деп сұрап тұр. Сол жерде «Рұқсат ету» түймесін басыңыз.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Жауап күту уақыты: {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Кескін іске қосылуда</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Windows күтілуде</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} компьютерінде қауіпсіздік сұрауы немесе құлыптау экраны көрсетіліп тұр, ал Windows оларды жасырын ұстайды. Кескін кейін қайта оралады.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Қайта қосылуда</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>{0} компьютерімен байланыс үзілді.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge әрекетін жалғастыруда. Қалған уақыт: {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Рұқсат берілмеді</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>{0} компьютерінде «Рұқсат бермеу» деп жауап берілді.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} компьютері өз экранын бұл компьютерге көрсетпейді. Мұны оның «Қашықтан ойнау» бетінде өзгертуге болады.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Жауап жоқ</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>{0} компьютеріндегі сұрауға ешкім жауап бермеді.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Әлі ерте</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} компьютері жаңа ғана бұл компьютерге рұқсат бермеді.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Қашықтан ойнау кідіртілген</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Қайта қосылатын уақыты: {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Төрт құрылғы көріп жатыр</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} компьютері өз экранын ең көбі төрт құрылғыға көрсетеді.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Басқа құрылғылар сұрап жатыр</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Алдымен {0} компьютеріндегі сұрауларға жауап беріңіз.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>{0} компьютерінде тоқтатылды</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>{0} компьютеріндегі PadForge мұнда кескін көрсетуді тоқтатты.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Байланыс жоғалды</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} компьютері қайта қосылмады.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Қашықтан ойнау өшірулі</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Оны {0} компьютеріндегі PadForge бағдарламасында қосыңыз.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Дисплей жоқ</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} компьютеріне дисплей қосылмаған.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Кескін жоқ</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} компьютері кескінді жасай алмады. Егер онда Windows жүйесінің N шығарылымы болса, сол компьютерге Media Feature Pack орнатыңыз.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Кескін аяқталды</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Бұл компьютер оны көрсете алмайды</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows жүйесінің H.264 бейнесіне арналған өз декодері мұнда жұмыс істемейді. Windows жүйесінің N шығарылымында Media Feature Pack орнатыңыз.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Бұл компьютер оны көрсете алмайды</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Мұндағы графикалық карта қайта-қайта істен шықты. Оның драйверін жаңарту көмектесуі мүмкін.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Пернетақта мен тінтуірді {0} компьютерінде пайдалану үшін кескінді басыңыз.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows пернетақта мен тінтуірді осы компьютерде қалдырды. Кескінді қайта басыңыз.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Пернетақта мен тінтуірді {0} компьютерінен қайтарып алу үшін Ctrl+Alt+Shift+Z пернелерін басыңыз.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Пернетақта мен тінтуірді осында пайдалану үшін {0} компьютерінде PadForge бағдарламасының «Қашықтан ойнау» бетінде «Бұл компьютерді басқару» параметрін қосыңыз.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Негізгі дисплей</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>{0}-дисплей ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Дыбыс</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Дыбыс деңгейі</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Кескін параметрлері</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Толық экраннан шығу</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Сапа</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Ең аз кідіріс</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Теңдестірілген</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Үздік кескін</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Бұл компьютер үлгере алмады, сондықтан {0} компьютері оған азырақ жібереді. Толық кескінді қайта байқап көру үшін сапаны таңдаңыз.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Дисплей</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Кескін</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Тұтас</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Терезені толтыру</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Меңзер өлшемі</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Көру</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Сол компьютердің экранын дыбысымен бірге осындағы терезеде көрсетеді.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Басқа компьютерді көру</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Жұптастырылған компьютерді осында көріп, естіп, онда өз контроллерлеріңізбен ойнаңыз.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>PadForge 7 немесе одан кейінгі нұсқасы бар жұптастырылған компьютерлер қосылып тұрғанда осында тізіледі. Біреуін [Қашықтан байланыс] бетінде жұптастырыңыз.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Эксклюзивті толық экрандағы ойын {1} дисплейіндегі “{0}” пэдін жасырады. Ойынды терезелі немесе жиексіз режимде іске қосыңыз.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Пэд таңдалмаған. Геймпадтар бөлімінен таңдаңыз немесе Жаңа пэд арқылы жасаңыз.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Таңдалған пад жоқ. Падтар астынан басқасын таңдаңыз.</value></data>

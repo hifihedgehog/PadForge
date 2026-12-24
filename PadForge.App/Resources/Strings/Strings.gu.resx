@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>સ્ક્રીન પર</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>અન્ય પ્રોગ્રામ સાથે</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>ફોન કે ટેબ્લેટને કંટ્રોલર તરીકે વાપરો.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>આ PC ની રમતો ફોન, ટેબ્લેટ કે બીજા PC પર રમો.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>હેડ ટ્રૅકર કે VR હેડસેટથી આસપાસ જુઓ.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>ડ્રાઇવિંગ ગેમમાંથી ઝડપ, પેડલ અને ગિયર મેપ કરો.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>દર્શકોને ચેટમાં ટાઇપ કરીને બટન દબાવવા દો.</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>લૉન્ચર, સ્ક્રિપ્ટ અને સહાયકોને PadForge સાથે કામ કરવા દો.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>પ્રોગ્રામ આપે તેવા ઉપકરણો ઉમેરો.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>પોર્ટ, સાદું HTTP, ઍક્સેસ કોડ</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>વર્ચ્યુઅલ કંટ્રોલર, અવાજ, પોર્ટ</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>આપોઆપ ફરી જોડાવું, પોર્ટ, પેરિંગ ઓળખ, સરનામાથી જોડાવું</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>પોર્ટ, DSX.exe સ્ટેન્ડઇન</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>પોર્ટ, પૂર્ણ ઝડપ, કસ્ટમ ફોર્મેટ્સ</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>ઉપકરણના પ્રકાર</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>સમયગાળો અને આઉટપુટ</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>સમયગાળો</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>પ્રોફાઇલ, કંટ્રોલર અને ઉપકરણ ઓવરલે કેટલો સમય રહે છે. ડિસ્કનેક્ટ બમણો સમય રહે છે, અને શિફ્ટ લેયર ફ્લાયઆઉટ તેનું લેયર નક્કી કરે તેટલો સમય રહે છે.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>પ્રોફાઇલ, કંટ્રોલર અને ઉપકરણ ઓવરલે કેટલો સમય રહે છે. ડિસ્કનેક્ટ, અને કોઈ ઉપકરણ આ PC જોઈ રહ્યું છે તે નોંધ, બમણો સમય રહે છે. શિફ્ટ લેયર ફ્લાયઆઉટ તેનું લેયર નક્કી કરે તેટલો સમય રહે છે.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>આઉટપુટ</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge ની વિન્ડો</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>ફોન</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>કોઈ ફોન કનેક્ટ થયેલ નથી.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>કનેક્ટ થતો ફોન અહીં અને ઉપકરણો પૃષ્ઠ પર દેખાય છે, જ્યાં તમે તેને કંટ્રોલર સોંપો છો.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>રિમોટ પ્લે</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>બીજા ઉપકરણ પર આ PC ને જુઓ અને સાંભળો, અને ત્યાંથી રમો. તેના પર કંઈ ઇન્સ્ટૉલ કરવાની જરૂર નથી.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>રિમોટ પ્લે સક્ષમ કરો</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>બંધ છે. કોઈ ઉપકરણ આ PC જોઈ શકતું નથી.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>એન્જિન બંધ છે. તે શરૂ થાય ત્યારે ઉપકરણો જોઈ શકે છે.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>શરૂ થઈ રહ્યું છે…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>{0} સુધી થોભાવેલું છે.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>હમણાં જોઈ રહ્યાં છે: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>તૈયાર છે. કોઈ જોઈ રહ્યું નથી.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>બીજા પ્રોગ્રામે અથવા Windows એ પોર્ટ {0} રોકી રાખ્યો છે, તેથી કોઈ ઉપકરણ પૃષ્ઠ ખોલી શકતું નથી. વધુ હેઠળ બીજો પોર્ટ પસંદ કરો.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>બીજા પ્રોગ્રામે અથવા Windows એ UDP પોર્ટ {0} રોકી રાખ્યો છે, તેથી કોઈ ચિત્ર મોકલી શકાતું નથી. વધુ હેઠળ બીજો પોર્ટ પસંદ કરો.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>થોભાવો</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 કલાક</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 કલાક</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 દિવસ</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>ફરી શરૂ કરો</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>બધા રોકો</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>રોકો અને અવરોધો</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>હમણાં જોઈ રહ્યાં છે</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>ફોન, ટેબ્લેટ કે PC કનેક્ટ કરો</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>સમાન નેટવર્ક</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>ઉપકરણને આ PC ના જ નેટવર્ક પર રાખો.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>ઉપકરણને આ PC વાળા જ ZeroTier નેટવર્કમાં જોડો.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>તેના કેમેરાથી કોડ સ્કૅન કરો, અથવા તેના બ્રાઉઝરમાં સરનામું ખોલો.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>બ્રાઉઝર ચેતવણી આપે છે કે તે PadForge નું પ્રમાણપત્ર ઓળખતું નથી. ચેતવણીની વિગતો ખોલો અને પૃષ્ઠ પર આગળ વધો.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>આ PC પૂછે ત્યારે તેના પર મંજૂરી આપો દબાવો.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS સેટ કરી શકાયું નહીં, તેથી PadForge કોઈ ઉપકરણને ઓળખી શકતું નથી અને દર વખતે તેના વિશે પૂછે છે.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>ઉપકરણો</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>“{0}” ને આ PC જોવા દેવું છે?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>{0} પરના બ્રાઉઝરમાંથી</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>{0} તરફથી, એક પેર કરેલું PC</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>તે આ PC ની સ્ક્રીન જુએ છે, તેનો અવાજ સાંભળે છે અને પોતાના કંટ્રોલરથી રમે છે.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>તેને આ PC નિયંત્રિત પણ કરવા દો</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>ટચ, માઉસ અને કીબોર્ડથી તે એ બધું કરી શકે છે જે તમે અહીં કરી શકો છો.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>આ ઉપકરણ માટે યાદ રાખો</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>{0} પરથી, {1} થી.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>{0} પરથી, {1} થી. કનેક્શન તૂટી ગયું. તેને પાછા આવવા માટે બે મિનિટ છે.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>તે આ PC નિયંત્રિત કરી શકે છે.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>હમણાં જોઈ રહ્યું છે.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>છેલ્લે {0} જોયું.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>હજી સુધી જોયું નથી.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>પેર કરેલું PC.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>આ PC નિયંત્રિત કરો</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>જોવાની પરવાનગી</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>હંમેશાં મંજૂરી આપો</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>દર વખતે પૂછો</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>ક્યારેય મંજૂરી ન આપો</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>રિમોટ પ્લે વેબ કંટ્રોલરનો પોર્ટ વાપરે છે: પૃષ્ઠ માટે TCP, ચિત્ર માટે UDP.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>આપોઆપ વર્ચ્યુઅલ કંટ્રોલર</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>જોઈ રહેલું ઉપકરણ તેના ઑન-સ્ક્રીન પેડ કે કંટ્રોલરથી રમે ત્યારે PadForge તેના માટે Xbox 360 કંટ્રોલર ઉમેરે છે, સિવાય કે તમારા વર્ચ્યુઅલ કંટ્રોલરમાંથી કોઈ એક તેનો ઉપયોગ પહેલેથી કરતું હોય.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>સ્ટ્રીમિંગ વખતે આ PC મ્યૂટ કરો</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>કોઈ ઉપકરણ જોતું હોય ત્યારે આ PC નું ડિફોલ્ટ આઉટપુટ શાંત રહે છે, અને ઉપકરણને તોપણ બધું સંભળાય છે. કોઈ ન જોતું હોય ત્યારે અવાજ પહેલાં જેવો થઈ જાય છે. આવૃત્તિ 2004 પહેલાંના Windows 10 પર, HDMI અને ઘણા USB આઉટપુટ વાગતા રહે છે.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>તમારી ચેનલ</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>દર્શકો ટાઇપ કરી શકે તે શબ્દો</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>દર્શક !a જેવો શબ્દ ટાઇપ કરે છે, અને PadForge ઉપકરણો પૃષ્ઠની Twitch ચેટ પંક્તિ પર !a ને જે મેપ કર્યું હોય તે દબાવે છે. તે પંક્તિને કોઈપણ ઉપકરણની જેમ કંટ્રોલરને સોંપો.</value></data>
@@ -1318,6 +1373,7 @@
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>{0} ની સમસ્યાની રેકોર્ડિંગ તમારા વાંચવાની રાહ જુએ છે.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>સમીક્ષા</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>રેકોર્ડિંગમાં નિશાન કરો</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>રિમોટ પ્લે રોકો</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>ઍપ સંસ્કરણ</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>.NET રનટાઇમ</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>SDL સંસ્કરણ</value></data>
@@ -1726,7 +1782,7 @@
   <data name="Devices_HideTooltip" xml:space="preserve"><value>HidHide ડ્રાઇવર દ્વારા આ ઉપકરણને અન્ય એપ્લિકેશનોથી સંપૂર્ણપણે છુપાવે છે. PadForge પહેલેથી જોડાયેલા USB કંટ્રોલરને છુપાવે ત્યારે તેને Windows માં ફરી કનેક્ટ કરે છે, તેથી જેણે તેને ખોલેલું હોય તે તેને ગુમાવે છે. બ્લૂટૂથ કંટ્રોલર, અથવા રિસીવર અન્ય કંટ્રોલર સાથે વહેંચતું કંટ્રોલર, છુપાવાયા પહેલાં જેણે તેને ખોલ્યું હોય તેની સાથે તે ફરી કનેક્ટ થાય ત્યાં સુધી રહે છે.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>આ વિકલ્પ ચાલુ કરવા HidHide ડ્રાઇવર ઇન્સ્ટોલ કરો</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>મેપ કરેલા ઇનપુટ અવરોધો (હૂક્સ)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>ફક્ત મેપ કરેલી ચોક્કસ કી/બટનોને દબાવી દે છે, મેપ ન કરેલા ઇનપુટને પસાર થવા દે છે</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>ફક્ત તમે મેપ કરેલા ઇનપુટને જ બીજા પ્રોગ્રામથી દૂર રાખે છે. બાકીનું બધું પસાર થાય છે.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>ઇનપુટ ચકાસો</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>તેના સેટિંગ્સ જોવા અને ઇનપુટ ચકાસવા ઉપકરણ પસંદ કરો.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>અક્ષ</value></data>
@@ -1755,7 +1811,7 @@
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>આ ઉપકરણના મેપ કરેલા ઇનપુટ અવરોધાશે</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (બધા જોડાયેલા {0} માટે)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>જો {0} ફક્ત આ જ હોય, તો તમે તમારી સિસ્ટમ સાથે ક્રિયાપ્રતિક્રિયા કરવાની ક્ષમતા ગુમાવશો. તમારી પાસે બીજું ઇનપુટ ઉપકરણ ઉપલબ્ધ હોય તો જ આગળ વધો.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>જો તમે સિસ્ટમ સાથે ક્રિયાપ્રતિક્રિયા માટે મહત્ત્વના ઇનપુટ (ઉદાહરણ તરીકે ડાબું/જમણું ક્લિક, X/Y હલનચલન) મેપ કરો, તો તમે તમારી સિસ્ટમ પર નિયંત્રણ ગુમાવી શકો છો. તમારી પાસે બીજું ઇનપુટ ઉપકરણ ઉપલબ્ધ હોય તો જ આગળ વધો.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>જો તમે સિસ્ટમ સાથે ક્રિયાપ્રતિક્રિયા માટે મહત્ત્વના ઇનપુટ (ઉદાહરણ તરીકે ડાબું/જમણું ક્લિક, X/Y હલનચલન) મેપ કરો, તો તમે તમારી સિસ્ટમ પર નિયંત્રણ ગુમાવી શકો છો. તમારી પાસે બીજું ઇનપુટ ઉપકરણ ઉપલબ્ધ હોય તો જ આગળ વધો. માઉસને સીધું વાંચતી રમતને તે તોપણ મળે છે. {0} વડે USB માઉસને Windows પાસેથી લઈ શકાય છે.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>જો તમે સિસ્ટમ સાથે ક્રિયાપ્રતિક્રિયા માટે મહત્ત્વના ઇનપુટ (ઉદાહરણ તરીકે સામાન્ય કી) મેપ કરો, તો તમે તમારી સિસ્ટમ પર નિયંત્રણ ગુમાવી શકો છો. તમારી પાસે બીજું ઇનપુટ ઉપકરણ ઉપલબ્ધ હોય તો જ આગળ વધો.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>આનાથી {0}{1}.
 
@@ -5376,7 +5432,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>પીયર સુધી સીધા પહોંચી શકાયું નહીં. VPN પર સરનામા દ્વારા કનેક્ટ કરી જુઓ.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>આ PC નો કોડ</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>બીજી વ્યક્તિ સાથે કોડની અદલાબદલી કરો: તેમનો કોડ વધુ હેઠળ સરનામાથી જોડાઓ માં પેસ્ટ કરો જ્યારે તેઓ તમારો પેસ્ટ કરે, પછી બંને પેર / કનેક્ટ કરો ક્લિક કરો. તેનાથી ઇન્ટરનેટ પર સીધો માર્ગ ખુલે છે, VPN ની જરૂર નથી. રિમોટ લિંક ચાલે ત્યાં સુધી કોડ તાજો થતો રહે છે.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>આ નેટવર્ક સીધા કનેક્શન બનાવી શકતું નથી (તે મોબાઇલ હોટસ્પોટ કે કેરિયર-ગ્રેડ NAT જેવું લાગે છે). Tailscale જેવું VPN વાપરો, અથવા ઘરના બ્રૉડબૅન્ડથી કનેક્ટ કરો.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>આ નેટવર્ક સીધા કનેક્શન બનાવી શકતું નથી (તે મોબાઇલ હોટસ્પોટ કે કેરિયર-ગ્રેડ NAT જેવું લાગે છે). ત્યારે લિંક રિલે મારફતે ચાલે છે, જેનાથી વિલંબ વધે છે. ZeroTier જેવું VPN, અથવા ઘરનું બ્રૉડબૅન્ડ, તે ટાળી શકે છે.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>આ PC નું સાર્વજનિક સરનામું મળ્યું નહીં (નેટવર્ક જરૂરી ટ્રાફિક અવરોધતું હોઈ શકે). અહીં સીધા કનેક્શન કામ કરશે નહીં. VPN વાપરો, અથવા સમાન નેટવર્ક પર સરનામા દ્વારા કનેક્ટ કરો.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>કંટ્રોલર બેટરી ઓછી</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>કંટ્રોલર</value></data>
@@ -6722,6 +6778,8 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>જોડાયેલા: {0}. ઓટોમેશન ખોલવા ક્લિક કરો.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>આ PC પર: {0}. વેબ પરથી: {1}. ઓટોમેશન ખોલવા ક્લિક કરો.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>વેબ પરથી જોડાયેલા: {0}. ઓટોમેશન ખોલવા ક્લિક કરો.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>આ PC જોઈ રહ્યાં છે: {0}. રિમોટ પ્લે ખોલવા ક્લિક કરો.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>આ PC જોઈ રહ્યાં છે: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL મેપિંગ</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>આ રીતે વાંચ્યું</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>માંથી</value></data>
@@ -7089,6 +7147,82 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>છુપાવેલા</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>ઉપકરણો દૂર કરો</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>{0} ઉપકરણોને ઉપકરણ યાદીમાંથી દૂર કરવામાં આવશે અને તેમના સાચવેલા સેટિંગ્સ ભૂલી જવામાં આવશે.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>ફરી પૂછો</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>ફરી પ્રયાસ કરો</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>ફરી જુઓ</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{1} પછી {0}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>કનેક્ટ થઈ રહ્યું છે</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>હજી કોઈ જવાબ નથી</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} જવાબ આપતું નથી. PadForge પ્રયાસ કરતું રહે છે.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>{0} ને શોધી રહ્યાં છીએ</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>આ PC નું {0} સાથે હમણાં કોઈ કનેક્શન નથી. PadForge શોધતું રહે છે.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} ને વધુ નવા PadForge ની જરૂર છે</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>ત્યાંની આવૃત્તિમાં હજી રિમોટ પ્લે નથી.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>{0} સાથે સીધું કનેક્શન શોધી રહ્યાં છીએ.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>કોઈ સીધું કનેક્શન નથી</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>ચિત્ર માટે {0} સાથે સીધું કનેક્શન જોઈએ, અને હજી એવું કોઈ નથી. PadForge શોધતું રહે છે. ZeroTier જેવું VPN, જેના પર બંને PC હોય, તેમને સીધું કનેક્શન આપે છે.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>{0} પર તેને મંજૂરી આપો</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>{0} પરનો એક પ્રશ્ન પૂછે છે કે તેની સ્ક્રીન અહીં બતાવવી કે નહીં. ત્યાં મંજૂરી આપો દબાવો.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>તે {0} રાહ જુએ છે.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>ચિત્ર શરૂ થઈ રહ્યું છે</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Windows ની રાહ જોવાય છે</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} પર સુરક્ષા પ્રોમ્પ્ટ કે લૉક સ્ક્રીન દેખાય છે, અને Windows તેને ખાનગી રાખે છે. પછી ચિત્ર પાછું આવે છે.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>ફરી કનેક્ટ થઈ રહ્યું છે</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>{0} સાથેનું કનેક્શન તૂટી ગયું.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge હજી {0} સુધી પ્રયાસ કરતું રહેશે.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>મંજૂરી નથી</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>{0} પર જવાબ મંજૂરી ન આપો હતો.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} આ PC ને તેની સ્ક્રીન બતાવતું નથી. તેનું રિમોટ પ્લે પૃષ્ઠ તે બદલી શકે છે.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>કોઈ જવાબ નથી</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>{0} પરના પ્રશ્નનો કોઈએ જવાબ આપ્યો નહીં.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>હજી નહીં</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} એ થોડી વાર પહેલાં આ PC ને મંજૂરી આપી ન હતી.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>રિમોટ પ્લે થોભાવેલું છે</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>તે {0} પાછું આવશે.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>ચાર ઉપકરણો જોઈ રહ્યાં છે</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} વધુમાં વધુ ચાર ઉપકરણોને તેની સ્ક્રીન બતાવે છે.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>બીજા ઉપકરણો પૂછી રહ્યાં છે</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>પહેલાં {0} પરના પ્રશ્નોના જવાબ આપો.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>{0} પર રોક્યું</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>{0} પરના PadForge એ અહીં ચિત્ર બંધ કર્યું.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>કનેક્શન ખોવાયું</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} પાછું આવ્યું નહીં.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>રિમોટ પ્લે બંધ છે</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>{0} પરના PadForge માં તેને ચાલુ કરો.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>કોઈ ડિસ્પ્લે નથી</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} સાથે કોઈ ડિસ્પ્લે જોડાયેલ નથી.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>કોઈ ચિત્ર નથી</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ચિત્ર બનાવી શક્યું નહીં. જો તેમાં Windows ની N આવૃત્તિ હોય, તો ત્યાં Media Feature Pack ઇન્સ્ટૉલ કરો.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>ચિત્ર સમાપ્ત થયું છે</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>આ PC તે બતાવી શકતું નથી</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>H.264 વિડિયો માટેનું Windows નું પોતાનું ડીકોડર અહીં કામ કરતું નથી. Windows ની N આવૃત્તિ પર, Media Feature Pack ઇન્સ્ટૉલ કરો.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>આ PC તે બતાવી શકતું નથી</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>અહીંનું ગ્રાફિક્સ કાર્ડ વારંવાર નિષ્ફળ ગયું. તેનું ડ્રાઇવર અપડેટ કરવાથી મદદ મળી શકે.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>તમારાં કીબોર્ડ અને માઉસ {0} પર વાપરવા ચિત્ર પર ક્લિક કરો.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows એ તમારાં કીબોર્ડ અને માઉસને આ PC પર જ રાખ્યાં. ચિત્ર પર ફરી ક્લિક કરો.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>{0} પરથી તમારાં કીબોર્ડ અને માઉસ પાછાં મેળવવા Ctrl+Alt+Shift+Z દબાવો.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>તમારાં કીબોર્ડ અને માઉસ અહીં વાપરવા, {0} પર PadForge ના રિમોટ પ્લે પૃષ્ઠ પર આ PC નિયંત્રિત કરો ચાલુ કરો.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>મુખ્ય ડિસ્પ્લે</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>ડિસ્પ્લે {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>અવાજ</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>વૉલ્યુમ</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>ચિત્ર સેટિંગ્સ</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>પૂર્ણ સ્ક્રીનમાંથી બહાર નીકળો</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>ગુણવત્તા</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>સૌથી ઓછો વિલંબ</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>સંતુલિત</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>શ્રેષ્ઠ ચિત્ર</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>આ PC ગતિ જાળવી શક્યું નહીં, તેથી {0} તેને ઓછું મોકલે છે. પૂરું ચિત્ર ફરી અજમાવવા કોઈ ગુણવત્તા પસંદ કરો.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>ડિસ્પ્લે</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>ચિત્ર</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>આખું</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>વિન્ડો ભરો</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>પોઇન્ટરનું કદ</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>જુઓ</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>તે PC ની સ્ક્રીન તેના અવાજ સાથે અહીં એક વિન્ડોમાં બતાવે છે.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>બીજું PC જુઓ</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>પેર કરેલા PC ને અહીં જુઓ અને સાંભળો, અને તમારા પોતાના કંટ્રોલરથી તેના પર રમો.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>PadForge 7 કે તે પછીની આવૃત્તિવાળા પેર કરેલા PC જોડાયેલા હોય ત્યારે અહીં સૂચિમાં દેખાય છે. [રિમોટ લિંક] પૃષ્ઠ પર એક પેર કરો.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>એક્સક્લૂઝિવ ફુલ સ્ક્રીનમાં ગેમ {1} પર “{0}” છુપાવી દે છે. ગેમને વિન્ડો અથવા બૉર્ડરલેસ મોડમાં ચલાવો.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>કોઈ પૅડ પસંદ કર્યું નથી. Pads હેઠળ એક પસંદ કરો અથવા નવું પૅડમાંથી બનાવો.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>પસંદ કરેલું પેડ હવે નથી. પેડ્સ હેઠળ બીજું પસંદ કરો.</value></data>

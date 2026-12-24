@@ -2111,6 +2111,59 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Nā kelepona</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>ʻAʻohe kelepona i hoʻopili ʻia.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Hōʻike ʻia ke kelepona e hoʻopili mai ma ʻaneʻi a ma ka ʻaoʻao Nā hāmeʻa, kahi āu e hāʻawi ai iā ia i kekahi controller.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Pāʻani mamao</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>E nānā a e hoʻolohe i kēia PC ma kekahi hāmeʻa ʻē aʻe a e pāʻani mai laila. ʻAʻohe mea e hoʻokomo ai ma ia hāmeʻa.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Hoʻā i ka Pāʻani mamao</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Ua pio. ʻAʻohe hāmeʻa e hiki ke nānā i kēia PC.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Ua kū ka ʻenekini. Hiki i nā hāmeʻa ke nānā ke hoʻomaka ia.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Ke hoʻomaka nei…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Hoʻomaha ʻia a hiki i {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Ke nānā nei: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Mākaukau. ʻAʻohe mea e nānā nei.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Ke paʻa nei ka port {0} i kekahi polokalamu ʻē aʻe a i ʻole iā Windows, no laila ʻaʻohe hāmeʻa e hiki ke wehe i ka ʻaoʻao. E koho i kekahi port ʻē aʻe ma lalo o “Hou aku”.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Ke paʻa nei ka port UDP {0} i kekahi polokalamu ʻē aʻe a i ʻole iā Windows, no laila ʻaʻohe kiʻi e hiki ke hoʻouna ʻia. E koho i kekahi port ʻē aʻe ma lalo o “Hou aku”.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Hoʻomaha</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 hola</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 hola</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 lā</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Hoʻomau</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Hoʻōki i nā mea a pau</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Hoʻōki a pāpā</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Ke nānā nei</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Hoʻopili i kekahi kelepona, tablet a i ʻole PC</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Pūnaewele like</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>E hoʻokomo i ka hāmeʻa ma ka pūnaewele like me kēia PC.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>E hoʻokomo i ka hāmeʻa ma ka pūnaewele ZeroTier like me kēia PC.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>E scan i ke code me kona pahupaʻikiʻi, a i ʻole e wehe i ka helu wahi ma kona polokalamu kele pūnaewele.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>E aʻo mai ana ka polokalamu kele pūnaewele ʻaʻole ia i ʻike i ka palapala hōʻoia o PadForge. E wehe i nā kikoʻī o ia ʻōlelo aʻo a e hoʻomau i ka ʻaoʻao.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>E kaomi iā “ʻAe” ma kēia PC ke nīnau mai ia.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>ʻAʻole i hiki ke hoʻonohonoho i ka HTTPS, no laila ʻaʻole hiki iā PadForge ke hoʻomaopopo i kekahi hāmeʻa a nīnau ia no ia hāmeʻa i nā manawa a pau.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Nā hāmeʻa</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>E ʻae iā “{0}” e nānā i kēia PC?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Mai kekahi polokalamu kele pūnaewele ma {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Mai {0}, he PC i hoʻopili ʻia</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>ʻIke ia i ka pale o kēia PC, lohe i kona kani a pāʻani me kāna controller ponoʻī.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>E ʻae pū iā ia e hoʻokele i kēia PC</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Me ka hoʻopā, ka ʻiole a me ka papa pihi, hiki iā ia ke hana i nā mea a pau e hiki ai iā ʻoe ke hana ma ʻaneʻi.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Hoʻomanaʻo no kēia hāmeʻa</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Mai {0}, mai ka hola {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Mai {0}, mai ka hola {1}. Ua moku ka pilina. He ʻelua minuke kona e hoʻi mai ai.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Hiki iā ia ke hoʻokele i kēia PC.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Ke nānā nei.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Ka nānā hope ʻana: {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>ʻAʻole i nānā i kēia manawa.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>PC i hoʻopili ʻia.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Hoʻokele i kēia PC</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>ʻAe e nānā</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>ʻAe mau</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Nīnau i nā manawa a pau</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Mai ʻae iki</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Hoʻohana ka Pāʻani mamao i ka port o ka controller pūnaewele: TCP no ka ʻaoʻao, UDP no ke kiʻi.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Controller virtual ʻakomi</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Ke pāʻani kekahi hāmeʻa e nānā ana me kona pad ma ka pale a i ʻole me kekahi controller, hoʻohui ʻo PadForge i kekahi controller Xbox 360 nona, ke ʻole kekahi o kāu mau controller virtual e hoʻohana mua ana iā ia.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Hoʻohāmau i kēia PC i ka wā e hoʻouna ana</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Hāmau ka puka kani paʻamau o kēia PC i ka wā e nānā ana kekahi hāmeʻa, a lohe mau nō ka hāmeʻa i nā mea a pau. Ke pau ka nānā ʻana o nā mea a pau, hoʻi ke kani e like me ma mua. Ma Windows 10 ma mua o ka mana 2004, hoʻomau ke kani o ka HDMI a me nā puka kani USB he nui.</value></data>
   <data name="Extras_Crosshair_Style_Circle" xml:space="preserve"><value>Pōʻai</value></data>
   <data name="Extras_Crosshair_Style_Dot" xml:space="preserve"><value>Kiko</value></data>
   <data name="Extras_Crosshair_Style_Image" xml:space="preserve"><value>Kiʻi</value></data>
@@ -2837,6 +2890,7 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="Automation_Pointer_Pick_Format" xml:space="preserve"><value>E koho iā {0}.</value></data>
   <data name="Automation_Pointer_ClearSearch" xml:space="preserve"><value>E holoi i ka pahu huli.</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Kaha i ka hoʻopaʻa ʻana</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Hoʻōki i ka Pāʻani mamao</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Mana o ka app</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>Runtime .NET</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>Mana SDL</value></data>
@@ -3294,6 +3348,82 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Ua hūnā ʻia</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Holoi i nā hāmeʻa</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>E holoi ʻia he {0} hāmeʻa mai ka papa inoa hāmeʻa a e poina ʻia ko lākou mau hoʻonohonoho i mālama ʻia.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Noi hou</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Hoʻāʻo hou</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Nānā hou</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} i loko o {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Ke hoʻopili nei</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>ʻAʻohe pane i kēia manawa</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>ʻAʻole pane mai ʻo {0}. Ke hoʻāʻo mau nei ʻo PadForge.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Ke ʻimi nei iā {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>ʻAʻohe pilina o kēia PC iā {0} i kēia manawa. Ke ʻimi mau nei ʻo PadForge.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>Pono ʻo {0} i kekahi PadForge hou aʻe</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>ʻAʻohe Pāʻani mamao o ka mana ma laila i kēia manawa.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Ke ʻimi nei i kekahi pilina pololei iā {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>ʻAʻohe pilina pololei</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Pono ke kiʻi i kekahi pilina pololei iā {0}, a ʻaʻohe pilina o ia ʻano i kēia manawa. Ke ʻimi mau nei ʻo PadForge. Hāʻawi kekahi VPN i komo ai nā PC ʻelua, e like me ZeroTier, i pilina pololei no lāua.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>E ʻae ma {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Nīnau kekahi kāleka ma {0} inā e hōʻike i kona pale ma ʻaneʻi. E kaomi iā “ʻAe” ma laila.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Kali ia no {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Ke hoʻomaka nei i ke kiʻi</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Ke kali nei iā Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>Ke hōʻike nei ʻo {0} i kekahi nīnau palekana a i ʻole i kona pale laka, a mālama pilikino ʻo Windows i ia mau mea. Hoʻi mai ke kiʻi ma hope o ia.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Ke hoʻopili hou nei</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Ua moku ka pilina iā {0}.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>E hoʻāʻo mau ana ʻo PadForge no {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>ʻAʻole i ʻae ʻia</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>ʻO “Mai ʻae” ka pane ma {0}.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>ʻAʻole hōʻike ʻo {0} i kona pale i kēia PC. Hiki ke hoʻololi i kēlā ma kona ʻaoʻao Pāʻani mamao.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>ʻAʻohe pane</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>ʻAʻohe mea i pane i ke kāleka ma {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>ʻAʻole i kēia manawa</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>ʻAʻole i ʻae ʻo {0} i kēia PC i kēia manawa iho nei.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Ua hoʻomaha ʻia ka Pāʻani mamao</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>E hoʻi mai ana ia {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Ke nānā nei nā hāmeʻa ʻehā</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>Hōʻike ʻo {0} i kona pale i ʻehā hāmeʻa ka nui loa.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Ke noi nei nā hāmeʻa ʻē aʻe</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>E pane mua i nā kāleka ma {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Ua hoʻōki ʻia ma {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>Ua hoʻopau ʻo PadForge ma {0} i ke kiʻi ma ʻaneʻi.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Ua nalo ka pilina</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>ʻAʻole i hoʻi mai ʻo {0}.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Ua pio ka Pāʻani mamao</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>E hoʻā iā ia ma PadForge ma {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>ʻAʻohe papakaumaka</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>ʻAʻohe papakaumaka i hoʻopili ʻia iā {0}.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>ʻAʻohe kiʻi</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>ʻAʻole i hiki iā {0} ke hana i ke kiʻi. Inā he mana N o Windows kona, e hoʻokomo iā Media Feature Pack ma laila.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Ua pau ke kiʻi</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>ʻAʻole hiki i kēia PC ke hōʻike</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>ʻAʻole hana ka decoder ponoʻī o Windows no ke wikiō H.264 ma ʻaneʻi. Ma kekahi mana N o Windows, e hoʻokomo iā Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>ʻAʻole hiki i kēia PC ke hōʻike</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Ua hāʻule pinepine ke kāleka graphics ma ʻaneʻi. Hiki i ka hoʻohou ʻana i kona driver ke kōkua.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>E kaomi i ke kiʻi e hoʻohana i kāu papa pihi a me kāu ʻiole ma {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Ua paʻa iā Windows kāu papa pihi a me kāu ʻiole ma kēia PC. E kaomi hou i ke kiʻi.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>E kaomi iā Ctrl+Alt+Shift+Z e hoʻihoʻi mai i kāu papa pihi a me kāu ʻiole mai {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>No ka hoʻohana ʻana i kāu papa pihi a me kāu ʻiole ma ʻaneʻi, e hoʻā iā “Hoʻokele i kēia PC” ma ka ʻaoʻao Pāʻani mamao o PadForge ma {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Papakaumaka nui</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Papakaumaka {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Kani</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Nui o ke kani</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Nā hoʻonohonoho kiʻi</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Haʻalele i ka pale piha</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Kūlana kiʻi</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Lohi liʻiliʻi loa</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Kaulike</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Kiʻi maikaʻi loa</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>ʻAʻole i hiki i kēia PC ke hahai i ka māmā o ke kiʻi, no laila ua hoʻēmi ʻo {0} i ka mea āna e hoʻouna mai ai. E koho i kekahi kūlana kiʻi e hoʻāʻo hou i ke kiʻi piha.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Papakaumaka</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Kiʻi</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Holoʻokoʻa</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Hoʻopiha i ka pukaaniani</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Nui o ke kuhi</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Nānā</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Hōʻike i ka pale o kēlā PC ma kekahi pukaaniani ma ʻaneʻi, me kona kani.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Nānā i kekahi PC ʻē aʻe</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>E nānā a e hoʻolohe i kekahi PC i hoʻopili ʻia ma ʻaneʻi, a e pāʻani ma ia PC me kāu mau controller ponoʻī.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>Helu ʻia ma ʻaneʻi nā PC i hoʻopili ʻia me PadForge 7 a i ʻole kekahi mana hou aʻe, i ka wā e pili ana lākou. E hoʻopili i kekahi PC ma ka ʻaoʻao [Loulou mamao].</value></data>
   <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>Haʻalulu kaomi</value></data>
   <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>He kaomi i ka iho ʻana a me ka piʻi ʻana o ka pad</value></data>
   <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>Hoʻokani i kahi kaomi ma ka haʻalulu o ka controller ke kaomi ʻia kēia touchpad, a hoʻokahi hou ke hoʻokuʻu ʻia, e like me ka pihi. ʻAʻohe kaomi ponoʻī o nā pad o ka Steam Deck a me ka Steam Controller 2026 ʻoiai e heluhelu ana ʻo PadForge iā lāua, no laila hoʻihoʻi kēia i ke ʻano o ke kaomi.</value></data>
@@ -3315,7 +3445,7 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Nā ʻano hāmeʻa</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Ka lōʻihi a me ka hoʻopuka</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Ka lōʻihi</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Ka lōʻihi e noho ai nā pale uhi o ka profile, ka controller a me ka hāmeʻa. Noho ka pale uhi o ka hoʻokaʻawale ʻana i ka lōʻihi pālua, a noho ka Shift Layer Flyout no ka manawa a kona papa e hoʻonohonoho ai.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Ka lōʻihi e noho ai nā pale uhi o ka profile, ka controller a me ka hāmeʻa. Noho pālua ka lōʻihi o ka pale uhi o ka hoʻokaʻawale ʻana a me ka ʻōlelo hoʻomaopopo e nānā ana kekahi hāmeʻa i kēia PC. Noho ka Shift Layer Flyout no ka manawa a kona papa e hoʻonohonoho ai.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Hoʻopuka</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Ka pukaaniani o PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -3332,4 +3462,11 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
   <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Wehe no nā pahu kikokikona</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>E pāʻani i nā pāʻani o kēia PC ma kekahi kelepona, tablet a i ʻole PC ʻē aʻe.</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Controller virtual, kani, port</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Ke nānā nei i kēia PC: {0}. E kaomi e wehe i ka Pāʻani mamao.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Ke nānā nei i kēia PC: {0}</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Kāohi ʻia mai nā polokalamu ʻē aʻe nā hoʻokomo wale nō āu i hoʻonohonoho ai. Hele aku nā mea ʻē aʻe a pau.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Inā hoʻonohonoho ʻoe i nā hoʻokomo e pono ai ka hoʻohana ʻana i ka ʻōnaehana (no ka laʻana, ke kaomi hema/ʻākau, ka neʻe X/Y), e nalo paha ka hiki iā ʻoe ke hoʻokele i kāu ʻōnaehana. E hoʻomau wale nō inā loaʻa kekahi hāmeʻa hoʻokomo ʻē aʻe iā ʻoe. Loaʻa mau nō ka ʻiole i kekahi pāʻani e heluhelu pololei ana iā ia. Hiki ke lawe ʻia kekahi ʻiole USB mai Windows aku me “{0}”.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>ʻAʻole hiki i kēia pūnaewele ke hana i nā pilina pololei (me he mea lā he hotspot kelepona a i ʻole he carrier-grade NAT). A laila holo ka pilina ma o kekahi relay, a hoʻonui ia i ka lohi. Hiki i kekahi VPN e like me ZeroTier, a i ʻole i ka broadband o ka home, ke pale i kēlā.</value></data>
 </root>

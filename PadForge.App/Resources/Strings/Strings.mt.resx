@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Fuq l-iskrin</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Ma' programmi oħra</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Uża telefown jew tablet bħala kontrollur.</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Ilgħab il-logħob ta' dan il-PC fuq telefon, tablet jew PC ieħor.</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Dur madwar b'apparat tat-traċċar tar-ras jew headset tal-VR.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Mappja l-veloċità, il-pedali u l-ingranaġġi minn logħob tas-sewqan.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Ħalli lill-ispettaturi jagħfsu buttuni billi jittajpjaw fiċ-chat.</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Ħalli launchers, skripts u assistenti jaħdmu ma' PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Żid apparati li jipprovdu programmi.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Port, HTTP sempliċi, kodiċi ta' aċċess</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Kontrollur virtwali, ħoss, port</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Rikonnessjoni awtomatika, port, identità tal-ippearjar, qabbad bl-indirizz</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Port, sostitut ta' DSX.exe</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Ports, Veloċità Sħiħa, Formati Personalizzati</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Tipi ta' apparat</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Tul ta' żmien u output</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Tul ta' żmien</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Kemm idumu l-overlays tal-profil, tal-kontrollur u tal-apparat. Meta apparat ma jibqax imqabbad, l-overlay idum darbtejn aktar, u l-Avviż tas-saff tax-shift idum kemm jistabbilixxi s-saff tiegħu.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Kemm idumu l-overlays tal-profil, tal-kontrollur u tal-apparat. L-overlay ta' apparat li ma jibqax imqabbad, u l-avviż li apparat qed jara dan il-PC, idumu darbtejn aktar. L-Avviż tas-saff tax-shift idum kemm jistabbilixxi s-saff tiegħu.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Output</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>It-tieqa ta' PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Telefons</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>L-ebda telefon imqabbad.</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Telefon li jqabbad jidher hawn u fil-paġna Apparati, fejn tassenjah lil kontrollur.</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Remote Play</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Ara u isma' dan il-PC fuq apparat ieħor u ilgħab minn hemm. M'hemm xejn x'tinstalla fuqu.</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Attiva Remote Play</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Mitfi. L-ebda apparat ma jista' jara dan il-PC.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>L-engine waqaf. L-apparati jistgħu jaraw meta jibda.</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Qed jibda…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Fi pawża sa {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Qed jaraw bħalissa: {0}.</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Lest. Ħadd mhu qed jara.</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Programm ieħor jew Windows qed iżomm il-port {0}, għalhekk l-ebda apparat ma jista' jiftaħ il-paġna. Agħżel port ieħor taħt Aktar.</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Programm ieħor jew Windows qed iżomm il-port UDP {0}, għalhekk ma tista' tintbagħat l-ebda immaġni. Agħżel port ieħor taħt Aktar.</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Pawża</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>Siegħa 1</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 sigħat</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>Jum 1</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Kompli</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Waqqaf kollox</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Waqqaf u imblokka</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Qed jaraw bħalissa</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Qabbad telefon, tablet jew PC</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>L-istess netwerk</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Poġġi l-apparat fuq l-istess netwerk ta' dan il-PC.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Daħħal l-apparat fl-istess netwerk ZeroTier ta' dan il-PC.</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Skennja l-kodiċi bil-kamera tiegħu, jew iftaħ l-indirizz fil-browser tiegħu.</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Il-browser iwissi li ma jafx iċ-ċertifikat ta' PadForge. Iftaħ id-dettalji tat-twissija u kompli għall-paġna.</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Agħfas Ippermetti fuq dan il-PC meta jistaqsik.</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS ma setax jiġi stabbilit, għalhekk PadForge ma jistax jagħraf apparat u jistaqsi dwaru kull darba.</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Apparati</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Tħalli lil “{0}” jara dan il-PC?</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Minn browser fi {0}</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>Minn {0}, PC ippearjat</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Jara l-iskrin ta' dan il-PC, jisma' l-ħoss tiegħu u jilgħab bil-kontrollur tiegħu stess.</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Ħallih jikkontrolla dan il-PC ukoll</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Bil-mess, bil-maws u bit-tastiera jista' jagħmel kull ma tista' tagħmel int hawn.</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Ftakar għal dan l-apparat</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Minn {0} sa minn {1}.</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Minn {0} sa minn {1}. Il-konnessjoni nqatgħet. Għandu żewġ minuti biex jerġa' lura.</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Jista' jikkontrolla dan il-PC.</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Qed jara bħalissa.</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Ra l-aħħar {0}.</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Għadu qatt ma ra.</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>PC ippearjat.</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Ikkontrolla dan il-PC</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Permess biex jara</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Ippermetti dejjem</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Staqsi kull darba</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Qatt tippermetti</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play juża l-port tal-web controller: TCP għall-paġna, UDP għall-immaġni.</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Kontrollur virtwali awtomatiku</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Meta apparat li qed jara jilgħab bil-pad fuq l-iskrin tiegħu jew b'kontrollur, PadForge iżid kontrollur Xbox 360 għalih, sakemm wieħed mill-kontrolluri virtwali tiegħek ma jkunx diġà jużah.</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Sikket dan il-PC waqt l-istreaming</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Il-ħruġ default ta' dan il-PC ikun sieket waqt li apparat qed jara, u l-apparat xorta jisma' kollox. Meta ħadd ma jibqa' jara, il-ħoss jerġa' kif kien. Fuq Windows 10 qabel il-verżjoni 2004, HDMI u ħafna outputs USB jibqgħu jdoqqu.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Il-kanal tiegħek</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Kliem li jistgħu jittajpjaw l-ispettaturi</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Spettatur jittajpja kelma bħal !a, u PadForge jagħfas dak li !a hija mmappjata għalih fuq ir-ringiela Chat ta' Twitch tal-paġna Apparati. Assenja dik ir-ringiela lil kontrollur bħal kull apparat.</value></data>
@@ -1318,6 +1373,7 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>Reġistrazzjoni ta' problema minn {0} tistenna li taqraha.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Irrieżamina</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Immarka r-reġistrazzjoni</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Waqqaf Remote Play</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Verżjoni tal-app</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>Runtime .NET</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>Verżjoni SDL</value></data>
@@ -1729,7 +1785,7 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Jaħbi dan l-apparat kompletament mill-applikazzjonijiet l-oħra permezz tad-driver HidHide. Meta PadForge jaħbi kontrollur USB li kien diġà konness, jerġa' jqabbdu f'Windows, għalhekk kull ma kien qed jużah jitilfu. Kontrollur Bluetooth, jew wieħed li jaqsam riċevitur ma' kontrollur ieħor, jibqa' ma' dak li fetħu qabel ma nħeba sakemm jerġa' jikkonnettja.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Installa d-driver HidHide biex tattiva din l-għażla</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Imblokka l-inputs immappjati (hooks)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Jimblokka biss it-tasti/buttuni speċifiċi li huma mmappjati, u jħalli l-inputs mhux immappjati jgħaddu</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Iżomm 'il bogħod minn programmi oħra biss l-inputs li mmappjajt. Kull ħaġa oħra tgħaddi.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Ittestja l-inputs</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Agħżel apparat biex tara s-settings tiegħu u tittestja l-inputs tiegħu.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Assijiet</value></data>
@@ -1758,7 +1814,7 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>jimblokka l-inputs immappjati minn dan l-apparat</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (japplika għal kull {0} li hemm fuq il-kompjuter)</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Jekk m'għandekx {0} għajr dan, titlef il-kontroll tas-sistema tiegħek. Kompli biss jekk għandek apparat ieħor tal-input disponibbli.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Jekk timmappja inputs li huma meħtieġa biex tħaddem is-sistema (per eżempju, klikk xellug/lemin, moviment X/Y), tista' titlef il-kontroll tas-sistema tiegħek. Kompli biss jekk għandek apparat ieħor tal-input disponibbli.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Jekk timmappja inputs li huma meħtieġa biex tħaddem is-sistema (per eżempju, klikk xellug/lemin, moviment X/Y), tista' titlef il-kontroll tas-sistema tiegħek. Kompli biss jekk għandek apparat ieħor tal-input disponibbli. Logħba li taqra l-maws direttament xorta tirċievih. Maws USB jista' jitneħħa minn Windows permezz ta' “{0}”.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Jekk timmappja inputs li huma meħtieġa biex tħaddem is-sistema (per eżempju, tasti komuni), tista' titlef il-kontroll tas-sistema tiegħek. Kompli biss jekk għandek apparat ieħor tal-input disponibbli.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Dan se {0}{1}.
 
@@ -5351,7 +5407,7 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Il-peer ma setax jintlaħaq direttament. Ipprova Qabbad bl-indirizz fuq VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Il-kodiċi ta' dan il-PC</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Ibdel il-kodiċijiet mal-persuna l-oħra: waħħal tagħhom f'Qabbad bl-indirizz, taħt Aktar, waqt li huma jwaħħlu tiegħek, imbagħad it-tnejn tikklikkjaw Ippeara / Qabbad. Dan jiftaħ mogħdija diretta mal-internet, mingħajr bżonn ta' VPN. Il-kodiċi jiġġedded waqt li Remote Link ikun għaddej.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Dan in-netwerk ma jistax jagħmel konnessjonijiet diretti (jidher qisu hotspot mobbli jew NAT tal-operatur). Uża VPN bħal Tailscale, jew qabbad mill-broadband tad-dar.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Dan in-netwerk ma jistax jagħmel konnessjonijiet diretti (jidher qisu hotspot mobbli jew NAT tal-operatur). Il-link imbagħad jgħaddi minn relay, li jżid id-dewmien. VPN bħal ZeroTier, jew il-broadband tad-dar, jistgħu jevitaw dan.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>L-indirizz pubbliku ta' dan il-PC ma nstabx (in-netwerk jista' jkun qed jimblokka t-traffiku meħtieġ). Il-konnessjonijiet diretti mhux se jaħdmu hawn. Uża VPN, jew Qabbad bl-indirizz fuq l-istess netwerk.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Batterija tal-kontrollur baxxa</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Kontrollur</value></data>
@@ -6660,6 +6716,8 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Imqabbdin: {0}. Ikklikkja biex tiftaħ Awtomazzjoni.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Fuq dan il-PC: {0}. Mill-web: {1}. Ikklikkja biex tiftaħ Awtomazzjoni.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Imqabbdin mill-web: {0}. Ikklikkja biex tiftaħ Awtomazzjoni.</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Qed jaraw dan il-PC: {0}. Ikklikkja biex tiftaħ Remote Play.</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Qed jaraw dan il-PC: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Immappjar SDL</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Aqra bħala</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Minn</value></data>
@@ -7026,6 +7084,82 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Moħbijin</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Neħħi l-apparati</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Apparati li se jitneħħew mil-lista tal-apparati u s-settings salvati tagħhom jintesew: {0}.</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Staqsi mill-ġdid</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Erġa' pprova</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Ara mill-ġdid</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} fi żmien {1}</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Qed jitqabbad</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Għad m'hemmx tweġiba</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} mhux qed iwieġeb. PadForge jibqa' jipprova.</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Qed jiġi mfittex {0}</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Dan il-PC bħalissa m'għandux konnessjoni ma' {0}. PadForge jibqa' jfittex.</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} jeħtieġ PadForge aktar ġdid</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Il-verżjoni hemmhekk għad m'għandhiex Remote Play.</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Qed tiġi mfittxija konnessjoni diretta ma' {0}.</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>L-ebda konnessjoni diretta</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>L-immaġni teħtieġ konnessjoni diretta ma' {0}, u għad m'hemm l-ebda waħda. PadForge jibqa' jfittex. VPN li fuqha jkunu ż-żewġ PCs, bħal ZeroTier, tagħtihom waħda.</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Ippermettiha fuq {0}</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>Mistoqsija fuq {0} tistaqsi jekk għandux juri l-iskrin tiegħu hawn. Agħfas Ippermetti hemmhekk.</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Tistenna {0}.</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Qed tinbeda l-immaġni</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Qed jistenna lil Windows</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} qed juri talba ta' sigurtà jew l-iskrin tal-illokkjar tiegħu, u Windows iżommhom privati. L-immaġni terġa' lura wara.</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Qed jerġa' jitqabbad</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Il-konnessjoni ma' {0} nqatgħet.</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge jibqa' jipprova għal {0}.</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Mhux permess</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>It-tweġiba fuq {0} kienet “Ma tippermettix”.</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} ma jurix l-iskrin tiegħu lil dan il-PC. Il-paġna Remote Play tiegħu tista' tibdel dan.</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>L-ebda tweġiba</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Ħadd ma wieġeb il-mistoqsija fuq {0}.</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Għadu mhux il-waqt</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} ma ppermettiex lil dan il-PC ftit ilu.</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Remote Play jinsab fi pawża</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Jerġa' lura {0}.</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Erba' apparati qed jaraw</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} juri l-iskrin tiegħu lil mhux aktar minn erba' apparati.</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Apparati oħra qed jistaqsu</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>L-ewwel wieġeb il-mistoqsijiet fuq {0}.</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Twaqqaf fuq {0}</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>PadForge fuq {0} temm l-immaġni hawn.</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Il-konnessjoni ntilfet</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} ma ġiex lura.</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Remote Play huwa mitfi</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Ixgħelu f'PadForge fuq {0}.</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>L-ebda skrin</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} m'għandux skrin imqabbad.</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>L-ebda immaġni</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} ma setax jagħmel l-immaġni. Jekk għandu edizzjoni N ta' Windows, installa l-Media Feature Pack hemmhekk.</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>L-immaġni ntemmet</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Dan il-PC ma jistax jurih</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Id-dekowder ta' Windows stess għall-vidjo H.264 ma jaħdimx hawn. Fuq edizzjoni N ta' Windows, installa l-Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Dan il-PC ma jistax jurih</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Il-graphics card hawn falliet ripetutament. L-aġġornament tad-driver tagħha jista' jgħin.</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Ikklikkja l-immaġni biex tuża t-tastiera u l-maws tiegħek fuq {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows żamm it-tastiera u l-maws tiegħek fuq dan il-PC. Erġa' kklikkja l-immaġni.</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Agħfas Ctrl+Alt+Shift+Z biex tieħu lura t-tastiera u l-maws tiegħek minn {0}.</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Biex tuża t-tastiera u l-maws tiegħek hawn, ixgħel Ikkontrolla dan il-PC fil-paġna Remote Play ta' PadForge fuq {0}.</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Skrin primarju</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Skrin {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Ħoss</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Volum</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Settings tal-immaġni</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Oħroġ minn skrin sħiħ</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Kwalità</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>L-inqas dewmien</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Bilanċjat</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>L-aħjar immaġni</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Dan il-PC ma laħħaqx, għalhekk {0} qed jibagħtlu inqas. Agħżel kwalità biex terġa' tipprova l-immaġni sħiħa.</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Skrin</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Immaġni</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Sħiħa</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Imla t-tieqa</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Daqs tal-pointer</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Ara</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Juri l-iskrin ta' dak il-PC f'tieqa hawn, bil-ħoss tiegħu.</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Ara PC ieħor</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Ara u isma' PC ippearjat hawn, u ilgħab fuqu bil-kontrolluri tiegħek.</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>PCs ippearjati b'PadForge 7 jew aktar tard jidhru hawn waqt li jkunu mqabbdin. Ippeara wieħed fil-paġna [Remote Link].</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Logħba fi skrin sħiħ esklussiv taħbi “{0}” fuq {1}. Ħaddem il-logħba b'tieqa jew bla fruntiera.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Ebda pad ma ntgħażel. Agħżel wieħed taħt Pads, jew ibni wieħed b'Pad ġdid.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Il-pad magħżul m'għadux hemm. Agħżel ieħor taħt Pads.</value></data>

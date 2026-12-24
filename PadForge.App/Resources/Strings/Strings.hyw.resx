@@ -443,6 +443,7 @@
   <data name="Extras_Group_Screen" xml:space="preserve"><value>Պաստառի վրայ</value></data>
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Այլ ծրագիրներու հետ</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Հեռախօս կամ թապլեթ գործածեցէք իբրեւ կառավարիչ։</value></data>
+  <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Այս համակարգիչին խաղերը խաղացէք հեռախօսի, թապլեթի կամ ուրիշ համակարգիչի մը վրայ։</value></data>
   <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Շուրջը նայեցէք գլխու հետեւիչով կամ VR սաղաւարտով։</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Վարելու խաղերէն արագութիւնը, ոտնակները եւ փոխանցումները համապատասխանեցուցէք։</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Թոյլ տուէք, որ դիտողները կոճակներ սեղմեն՝ զրուցարանին մէջ գրելով։</value></data>
@@ -458,6 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Թոյլ տուէք, որ գործարկիչները, սքրիփթները եւ օգնականները աշխատին PadForge-ի հետ։</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Աւելցուցէք ծրագիրներու տրամադրած սարքեր։</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Փորթ, պարզ HTTP, մուտքի ծածկագիր</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Վիրթուալ կառավարիչ, ձայն, փորթ</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Ինքնաշխատ վերակապում, փորթ, զուգաւորման ինքնութիւն, միանալ հասցէով</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Փորթ, DSX.exe փոխարինող</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Փորթեր, Լրիւ արագութիւն, Անհատական ձեւաչափեր</value></data>
@@ -489,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Սարքերու տեսակներ</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Տեւողութիւն եւ ելք</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Տեւողութիւն</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Որքան ատեն կը մնան փրոֆիլի, կառավարիչի եւ սարքի վերադիրները։ Անջատման վերադիրը կը մնայ երկու անգամ աւելի երկար, իսկ Շերտի ելնող պատուհանը կը մնայ այնքան, որքան իր շերտը կը սահմանէ։</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Որքան ատեն կը մնան փրոֆիլի, կառավարիչի եւ սարքի վերադիրները։ Անջատման վերադիրը եւ այն վերադիրը, որ կը յայտնէ, թէ սարք մը կը դիտէ այս համակարգիչը, կը մնան երկու անգամ աւելի երկար։ Շերտի ելնող պատուհանը կը մնայ այնքան, որքան իր շերտը կը սահմանէ։</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Ելք</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge-ի պատուհան</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -506,6 +508,59 @@
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Հեռախօսներ</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>Միացած հեռախօս չկայ։</value></data>
   <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Միացող հեռախօսը կ՚երեւի հոս եւ Սարքեր էջին վրայ, ուր զայն կառավարիչի մը կը նշանակէք։</value></data>
+  <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Հեռակայ խաղ</value></data>
+  <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Տեսէք եւ լսեցէք այս համակարգիչը ուրիշ սարքի մը վրայ եւ խաղացէք անկէ։ Անոր վրայ ոչինչ պէտք է տեղադրել։</value></data>
+  <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Միացնել Հեռակայ խաղը</value></data>
+  <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Անջատուած է։ Ոչ մէկ սարք կրնայ դիտել այս համակարգիչը։</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Շարժիչը կեցած է։ Սարքերը կրնան դիտել, երբ ան գործարկուի։</value></data>
+  <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Կը սկսի…</value></data>
+  <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Դադրեցուած է մինչեւ {0}։</value></data>
+  <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Հիմա դիտող՝ {0}։</value></data>
+  <data name="Extras_RemotePlay_Status_Ready" xml:space="preserve"><value>Պատրաստ է։ Ոչ ոք կը դիտէ։</value></data>
+  <data name="Extras_RemotePlay_Status_PagePortHeld_Format" xml:space="preserve"><value>Ուրիշ ծրագիր մը կամ Windows-ը գրաւած է {0} փորթը, ուստի ոչ մէկ սարք կրնայ էջը բանալ։ Ուրիշ փորթ մը ընտրեցէք «Աւելին» բաժինին մէջ։</value></data>
+  <data name="Extras_RemotePlay_Status_PortHeld_Format" xml:space="preserve"><value>Ուրիշ ծրագիր մը կամ Windows-ը գրաւած է UDP {0} փորթը, ուստի ոչ մէկ պատկեր կրնայ ղրկուիլ։ Ուրիշ փորթ մը ընտրեցէք «Աւելին» բաժինին մէջ։</value></data>
+  <data name="Extras_RemotePlay_Pause" xml:space="preserve"><value>Դադրեցնել</value></data>
+  <data name="Extras_RemotePlay_Pause_Hour" xml:space="preserve"><value>1 ժամ</value></data>
+  <data name="Extras_RemotePlay_Pause_FourHours" xml:space="preserve"><value>4 ժամ</value></data>
+  <data name="Extras_RemotePlay_Pause_Day" xml:space="preserve"><value>1 օր</value></data>
+  <data name="Extras_RemotePlay_Resume" xml:space="preserve"><value>Շարունակել</value></data>
+  <data name="Extras_RemotePlay_StopAll" xml:space="preserve"><value>Կեցնել բոլորը</value></data>
+  <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Կեցնել եւ արգիլել</value></data>
+  <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Հիմա կը դիտեն</value></data>
+  <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Միացնել հեռախօս, թապլեթ կամ համակարգիչ մը</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Նոյն ցանցը</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
+  <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Սարքը միացուցէք նոյն ցանցին, որուն միացած է այս համակարգիչը։</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Սարքը միացուցէք ZeroTier-ի նոյն ցանցին, որուն միացած է այս համակարգիչը։</value></data>
+  <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Ծածկագիրը սքանաւորեցէք անոր տեսախցիկով, կամ հասցէն բացէք անոր դիտարկիչին մէջ։</value></data>
+  <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>Դիտարկիչը կը զգուշացնէ, որ չի ճանչնար PadForge-ի վկայականը։ Բացէք զգուշացումին մանրամասնութիւնները եւ շարունակեցէք դէպի էջը։</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Սեղմեցէք «Թոյլատրել» այս համակարգիչին վրայ, երբ ան հարցնէ։</value></data>
+  <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>Կարելի չեղաւ HTTPS-ը պատրաստել, ուստի PadForge-ը չի կրնար սարք մը ճանչնալ եւ ամէն անգամ կը հարցնէ անոր մասին։</value></data>
+  <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>Սարքեր</value></data>
+  <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>Թոյլատրե՞լ, որ «{0}» դիտէ այս համակարգիչը</value></data>
+  <data name="Extras_RemotePlay_Ask_FromBrowser_Format" xml:space="preserve"><value>Դիտարկիչէ մը՝ {0} հասցէէն</value></data>
+  <data name="Extras_RemotePlay_Ask_FromPc_Format" xml:space="preserve"><value>{0} զուգաւորուած համակարգիչէն</value></data>
+  <data name="Extras_RemotePlay_Ask_Detail" xml:space="preserve"><value>Ան կը տեսնէ այս համակարգիչին պաստառը, կը լսէ անոր ձայնը եւ կը խաղայ իր սեփական կառավարիչով։</value></data>
+  <data name="Extras_RemotePlay_Ask_Control" xml:space="preserve"><value>Թոյլատրել, որ նաեւ կառավարէ այս համակարգիչը</value></data>
+  <data name="Extras_RemotePlay_Ask_ControlNote" xml:space="preserve"><value>Հպումով, մուկով եւ ստեղնաշարով ան կրնայ ընել ամէն ինչ, որ դուք կրնաք ընել հոս։</value></data>
+  <data name="Extras_RemotePlay_Ask_Remember" xml:space="preserve"><value>Յիշել այս սարքին համար</value></data>
+  <data name="Extras_RemotePlay_Watch_Format" xml:space="preserve"><value>Աղբիւրը՝ {0}, սկիզբը՝ ժամը {1}։</value></data>
+  <data name="Extras_RemotePlay_Dropped_Format" xml:space="preserve"><value>Աղբիւրը՝ {0}, սկիզբը՝ ժամը {1}։ Կապը խզուեցաւ։ Սարքը երկու վայրկեան ունի վերամիանալու համար։</value></data>
+  <data name="Extras_RemotePlay_Watch_Control" xml:space="preserve"><value>Ան կրնայ կառավարել այս համակարգիչը։</value></data>
+  <data name="Extras_RemotePlay_Device_Watching" xml:space="preserve"><value>Հիմա կը դիտէ։</value></data>
+  <data name="Extras_RemotePlay_Device_Last_Format" xml:space="preserve"><value>Վերջին դիտումը՝ {0}։</value></data>
+  <data name="Extras_RemotePlay_Device_Never" xml:space="preserve"><value>Տակաւին չէ դիտած։</value></data>
+  <data name="Extras_RemotePlay_Device_PairedPc" xml:space="preserve"><value>Զուգաւորուած համակարգիչ։</value></data>
+  <data name="Extras_RemotePlay_Control" xml:space="preserve"><value>Կառավարել այս համակարգիչը</value></data>
+  <data name="Extras_RemotePlay_Permission" xml:space="preserve"><value>Դիտելու արտօնութիւն</value></data>
+  <data name="Extras_RemotePlay_Permission_Always" xml:space="preserve"><value>Միշտ թոյլատրել</value></data>
+  <data name="Extras_RemotePlay_Permission_Ask" xml:space="preserve"><value>Ամէն անգամ հարցնել</value></data>
+  <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Երբեք չթոյլատրել</value></data>
+  <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Հեռակայ խաղը կը գործածէ ցանցային կառավարիչին փորթը՝ TCP էջին համար, UDP պատկերին համար։</value></data>
+  <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Ինքնաշխատ վիրթուալ կառավարիչ</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>Երբ դիտող սարք մը խաղայ իր պաստառի վահանակով կամ կառավարիչով մը, PadForge-ը անոր համար Xbox 360 կառավարիչ մը կ՚աւելցնէ, բացի եթէ ձեր վիրթուալ կառավարիչներէն մէկը արդէն կը գործածէ այդ սարքը։</value></data>
+  <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Լռեցնել այս համակարգիչը հեռարձակման ատեն</value></data>
+  <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>Այս համակարգիչին լռելեայն ելքը լուռ է, մինչ սարք մը կը դիտէ, իսկ սարքը կը շարունակէ լսել ամէն ինչ։ Երբ այլեւս ոչ ոք դիտէ, ձայնը կը վերադառնայ իր նախկին վիճակին։ Windows 10-ի վրայ, 2004 տարբերակէն առաջ, HDMI ելքերը եւ շատ մը USB ելքեր կը շարունակեն հնչել։</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Ձեր ալիքը</value></data>
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Դիտողներուն բառերը</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Դիտող մը կը գրէ !a բառին նման բառ մը, եւ PadForge կը սեղմէ այն, ինչ որ !a բառին համապատասխանեցուած է Սարքեր էջին Twitch-ի զրուցարան տողին վրայ։ Այդ տողը կառավարիչի մը նշանակեցէք որեւէ սարքի պէս։</value></data>
@@ -1318,6 +1373,7 @@
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>{0}-ի խնդրի արձանագրում մը կը սպասէ, որ զայն կարդաք։</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Վերանայել</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Նշել արձանագրումը</value></data>
+  <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Կեցնել Հեռակայ խաղը</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Յաւելուածի տարբերակ</value></data>
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>.NET գործարկման միջավայր</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>SDL-ի տարբերակ</value></data>
@@ -1727,7 +1783,7 @@
   <data name="Devices_HideTooltip" xml:space="preserve"><value>HidHide վարիչին միջոցով այս սարքը ամբողջովին կը թաքցնէ այլ ծրագիրներէն։ Երբ PadForge կը թաքցնէ արդէն միացած USB կառավարիչ մը, զայն Windows-ի մէջ կը վերամիացնէ, ուստի զայն բացած ամէն ծրագիր զայն կը կորսնցնէ։ Bluetooth կառավարիչ մը, կամ ուրիշ կառավարիչի հետ ընդունիչ մը բաժնող կառավարիչ մը, կը մնայ զինք թաքցուելէն առաջ բացած ծրագիրներուն քով՝ մինչեւ իր յաջորդ միացումը։</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Տեղադրեցէք HidHide վարիչը՝ այս ընտրանքը գործածելու համար</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Կլանել համապատասխանեցուած մուտքերը (կեռիկներ)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Կ'արգելափակէ միայն համապատասխանեցուած ստեղները/կոճակները, իսկ չհամապատասխանեցուած մուտքերը կ'անցնին</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Միայն ձեր համապատասխանեցուցած մուտքերը հեռու կը պահէ ուրիշ ծրագիրներէ։ Մնացած ամէն ինչ կ՚անցնի։</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Փորձարկել մուտքերը</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Ընտրեցէք սարք մը՝ անոր կարգաւորումները տեսնելու եւ մուտքերը փորձարկելու համար։</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Առանցքներ</value></data>
@@ -1756,7 +1812,7 @@
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>արգելափակել այս սարքին համապատասխանեցուած մուտքերը</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (կ՚ընդգրկէ ամէն միացուած {0})</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>Եթէ ասիկա ձեր միակ {0}ն է, պիտի կորսնցնէք ձեր համակարգին հետ գործելու կարելիութիւնը։ Շարունակեցէք միայն եթէ ուրիշ մուտքի սարք մը ունիք։</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Եթէ համակարգին հետ գործելու համար անհրաժեշտ մուտքեր համապատասխանեցնէք (օրինակ՝ ձախ/աջ կտտոց, X/Y շարժում), կրնաք կորսնցնել ձեր համակարգը կառավարելու կարելիութիւնը։ Շարունակեցէք միայն եթէ ուրիշ մուտքի սարք մը ունիք։</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Եթէ համակարգին հետ գործելու համար անհրաժեշտ մուտքեր համապատասխանեցնէք (օրինակ՝ ձախ/աջ կտտոց, X/Y շարժում), կրնաք կորսնցնել ձեր համակարգը կառավարելու կարելիութիւնը։ Շարունակեցէք միայն եթէ ուրիշ մուտքի սարք մը ունիք։ Մուկը ուղղակի կարդացող խաղ մը տակաւին կը ստանայ զայն։ USB մուկ մը կարելի է Windows-էն առնել «{0}» ընտրանքով։</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>Եթէ համակարգին հետ գործելու համար անհրաժեշտ մուտքեր համապատասխանեցնէք (օրինակ՝ սովորական ստեղներ), կրնաք կորսնցնել ձեր համակարգը կառավարելու կարելիութիւնը։ Շարունակեցէք միայն եթէ ուրիշ մուտքի սարք մը ունիք։</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>Ասիկա պիտի կատարէ հետեւեալը՝ {0}{1}։
 
@@ -5349,7 +5405,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Կարելի չեղաւ ուղղակի հասնիլ միւս կողմին։ Փորձեցէք «Միանալ հասցէով» VPN-ի վրայով։</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Այս համակարգիչին ծածկագիրը</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Ծածկագիրները փոխանակեցէք միւս անձին հետ՝ անոր ծածկագիրը փակցուցէք Աւելին բաժինին տակի «Միանալ հասցէով» դաշտին մէջ, մինչ ան կը փակցնէ ձերը, ապա երկուքդ ալ սեղմեցէք «Զուգաւորել / միանալ»։ Ասիկա համացանցին վրայով ուղղակի ուղի կը բանայ՝ առանց VPN-ի։ Ծածկագիրը կը թարմանայ, մինչ Հեռակայ կապը կ'աշխատի։</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Այս ցանցը չի կրնար ուղղակի կապեր հաստատել (կը նմանի բջջային հեռախօսի ցանցի մը կամ մատակարարի մակարդակի NAT-ի)։ Գործածեցէք VPN մը, օրինակ՝ Tailscale, կամ միացէք տան լայնաշերտ կապէն։</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Այս ցանցը չի կրնար ուղղակի կապեր հաստատել (կը նմանի բջջային հեռախօսի ցանցի մը կամ մատակարարի մակարդակի NAT-ի)։ Այդ պարագային կապը կ՚անցնի միջնորդ սպասարկիչէ մը, որ ուշացում կ՚աւելցնէ։ VPN մը, օրինակ՝ ZeroTier, կամ տան լայնաշերտ կապը կրնայ ատիկա կանխել։</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Կարելի չեղաւ գտնել այս համակարգիչին հանրային հասցէն (ցանցը հաւանաբար կ'արգիլէ անհրաժեշտ երթեւեկը)։ Ուղղակի կապերը հոս պիտի չաշխատին։ Գործածեցէք VPN մը, կամ «Միանալ հասցէով»՝ նոյն ցանցին վրայ։</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Կառավարիչին մարտկոցը ցած է</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Կառավարիչ</value></data>
@@ -6664,6 +6720,8 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Միացած՝ {0}։ Սեղմեցէք՝ «Ինքնաշխատացում»-ը բանալու համար։</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Այս համակարգիչին վրայ՝ {0}։ Վեբէն՝ {1}։ Սեղմեցէք՝ «Ինքնաշխատացում»-ը բանալու համար։</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Վեբէն միացած՝ {0}։ Սեղմեցէք՝ «Ինքնաշխատացում»-ը բանալու համար։</value></data>
+  <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Այս համակարգիչը դիտող՝ {0}։ Սեղմեցէք՝ Հեռակայ խաղը բանալու համար։</value></data>
+  <data name="Main_Watched_Format" xml:space="preserve"><value>Այս համակարգիչը դիտող՝ {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL համապատասխանեցում</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Կարդալ որպէս</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Աղբիւր</value></data>
@@ -7028,6 +7086,82 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Devices_Group_Hidden" xml:space="preserve"><value>Թաքցուած</value></data>
   <data name="Devices_RemoveDevices" xml:space="preserve"><value>Հեռացնել սարքերը</value></data>
   <data name="Devices_RemoveDevicesConfirm_Format" xml:space="preserve"><value>Ընտրուած {0} սարքերը պիտի հեռացուին սարքերու ցանկէն, եւ անոնց պահուած կարգաւորումները պիտի մոռցուին։</value></data>
+  <data name="Watch_AskAgain" xml:space="preserve"><value>Կրկին հարցնել</value></data>
+  <data name="Watch_TryAgain" xml:space="preserve"><value>Կրկին փորձել</value></data>
+  <data name="Watch_WatchAgain" xml:space="preserve"><value>Կրկին դիտել</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0}՝ {1} ետք</value></data>
+  <data name="Watch_Connecting" xml:space="preserve"><value>Կը միանայ</value></data>
+  <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Տակաւին պատասխան չկայ</value></data>
+  <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} համակարգիչը չի պատասխաներ։ PadForge-ը կը շարունակէ փորձել։</value></data>
+  <data name="Watch_Unlinked_Title_Format" xml:space="preserve"><value>Կը փնտռուի {0} համակարգիչը</value></data>
+  <data name="Watch_Unlinked_Line_Format" xml:space="preserve"><value>Այս համակարգիչը հիմա կապ չունի {0} համակարգիչին հետ։ PadForge-ը կը շարունակէ փնտռել։</value></data>
+  <data name="Watch_Unsupported_Title_Format" xml:space="preserve"><value>{0} համակարգիչը աւելի նոր PadForge-ի պէտք ունի</value></data>
+  <data name="Watch_Unsupported_Line" xml:space="preserve"><value>Հոն եղող տարբերակը տակաւին չունի Հեռակայ խաղը։</value></data>
+  <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Ուղղակի կապ կը փնտռուի {0} համակարգիչին հետ։</value></data>
+  <data name="Watch_NoPath_Title" xml:space="preserve"><value>Ուղղակի կապ չկայ</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>Պատկերը ուղղակի կապի պէտք ունի {0} համակարգիչին հետ, իսկ այդպիսի կապ տակաւին չկայ։ PadForge-ը կը շարունակէ փնտռել։ VPN մը, որուն միացած են երկու համակարգիչները, օրինակ՝ ZeroTier, այդպիսի կապ մը կու տայ անոնց։</value></data>
+  <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Թոյլատրեցէք {0} համակարգիչին վրայ</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>{0} համակարգիչին վրայ հարցում մը կայ, թէ անոր պաստառը պիտի ցուցադրուի՞ հոս։ Հոն սեղմեցէք «Թոյլատրել»։</value></data>
+  <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>Հարցումին մնացած ժամանակը՝ {0}։</value></data>
+  <data name="Watch_Starting" xml:space="preserve"><value>Պատկերը կը սկսի</value></data>
+  <data name="Watch_Held_Title" xml:space="preserve"><value>Կը սպասուի Windows-ին</value></data>
+  <data name="Watch_Held_Line_Format" xml:space="preserve"><value>{0} համակարգիչը կը ցուցադրէ ապահովութեան հարցում մը կամ իր կղպման պաստառը, եւ Windows-ը զանոնք գաղտնի կը պահէ։ Պատկերը ատկէ ետք կը վերադառնայ։</value></data>
+  <data name="Watch_Reconnecting" xml:space="preserve"><value>Կը վերամիանայ</value></data>
+  <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>{0} համակարգիչին հետ կապը խզուեցաւ։</value></data>
+  <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge-ը կը շարունակէ փորձել։ Մնացած ժամանակը՝ {0}։</value></data>
+  <data name="Watch_Refused_Title" xml:space="preserve"><value>Չթոյլատրուեցաւ</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>{0} համակարգիչին վրայ տրուած պատասխանն էր «Չթոյլատրել»։</value></data>
+  <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} համակարգիչը իր պաստառը չի ցուցադրեր այս համակարգիչին։ Ատիկա կարելի է փոխել անոր Հեռակայ խաղ էջին վրայ։</value></data>
+  <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Պատասխան չկայ</value></data>
+  <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Ոչ ոք պատասխանեց {0} համակարգիչին վրայի հարցումին։</value></data>
+  <data name="Watch_TooSoon_Title" xml:space="preserve"><value>Տակաւին ոչ</value></data>
+  <data name="Watch_TooSoon_Line_Format" xml:space="preserve"><value>{0} համակարգիչը քիչ առաջ չթոյլատրեց այս համակարգիչին։</value></data>
+  <data name="Watch_Paused_Title" xml:space="preserve"><value>Հեռակայ խաղը դադրեցուած է</value></data>
+  <data name="Watch_Paused_Line_Format" xml:space="preserve"><value>Կը վերսկսի {0}։</value></data>
+  <data name="Watch_Full_Title" xml:space="preserve"><value>Չորս սարք կը դիտէ</value></data>
+  <data name="Watch_Full_Line_Format" xml:space="preserve"><value>{0} համակարգիչը իր պաստառը կը ցուցադրէ առաւելագոյնը չորս սարքի։</value></data>
+  <data name="Watch_Busy_Title" xml:space="preserve"><value>Ուրիշ սարքեր կը հարցնեն</value></data>
+  <data name="Watch_Busy_Line_Format" xml:space="preserve"><value>Նախ պատասխանեցէք {0} համակարգիչին վրայի հարցումներուն։</value></data>
+  <data name="Watch_Stopped_Title_Format" xml:space="preserve"><value>Կեցուած է {0} համակարգիչին վրայ</value></data>
+  <data name="Watch_Stopped_Line_Format" xml:space="preserve"><value>{0} համակարգիչին PadForge-ը վերջ տուաւ հոս ցուցադրուող պատկերին։</value></data>
+  <data name="Watch_Lost_Title" xml:space="preserve"><value>Կապը կորսուեցաւ</value></data>
+  <data name="Watch_Lost_Line_Format" xml:space="preserve"><value>{0} համակարգիչը չվերադարձաւ։</value></data>
+  <data name="Watch_Off_Title" xml:space="preserve"><value>Հեռակայ խաղը անջատուած է</value></data>
+  <data name="Watch_Off_Line_Format" xml:space="preserve"><value>Միացուցէք զայն {0} համակարգիչին PadForge-ին մէջ։</value></data>
+  <data name="Watch_NoScreen_Title" xml:space="preserve"><value>Պաստառ չկայ</value></data>
+  <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} համակարգիչին միացած պաստառ չկայ։</value></data>
+  <data name="Watch_Failed_Title" xml:space="preserve"><value>Պատկեր չկայ</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} համակարգիչը չկրցաւ պատկերը պատրաստել։ Եթէ ան Windows-ի N հրատարակութիւն մը ունի, հոն տեղադրեցէք Media Feature Pack-ը։</value></data>
+  <data name="Watch_Ended_Title" xml:space="preserve"><value>Պատկերը վերջացաւ</value></data>
+  <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>Այս համակարգիչը չի կրնար զայն ցուցադրել</value></data>
+  <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>H.264 տեսանիւթի համար Windows-ի սեփական վերծանիչը հոս չ՚աշխատիր։ Windows-ի N հրատարակութեան մը վրայ տեղադրեցէք Media Feature Pack-ը։</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>Այս համակարգիչը չի կրնար զայն ցուցադրել</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>Այս համակարգիչին գրաֆիկական քարտը կրկին ու կրկին ձախողեցաւ։ Անոր վարիչը թարմացնելը կրնայ օգնել։</value></data>
+  <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Սեղմեցէք պատկերին վրայ՝ ձեր ստեղնաշարը եւ մուկը {0} համակարգիչին վրայ գործածելու համար։</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows-ը ձեր ստեղնաշարը եւ մուկը պահեց այս համակարգիչին վրայ։ Կրկին սեղմեցէք պատկերին վրայ։</value></data>
+  <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Սեղմեցէք Ctrl+Alt+Shift+Z՝ ձեր ստեղնաշարը եւ մուկը {0} համակարգիչէն ետ առնելու համար։</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>Ձեր ստեղնաշարը եւ մուկը հոս գործածելու համար {0} համակարգիչին վրայ, PadForge-ի Հեռակայ խաղ էջին մէջ, միացուցէք «Կառավարել այս համակարգիչը»։</value></data>
+  <data name="Watch_Display_Primary" xml:space="preserve"><value>Գլխաւոր պաստառ</value></data>
+  <data name="Watch_Display_Format" xml:space="preserve"><value>Պաստառ {0} ({1} x {2})</value></data>
+  <data name="Watch_Sound" xml:space="preserve"><value>Ձայն</value></data>
+  <data name="Watch_Volume" xml:space="preserve"><value>Ձայնի ուժգնութիւն</value></data>
+  <data name="Watch_Settings" xml:space="preserve"><value>Պատկերի կարգաւորումներ</value></data>
+  <data name="Watch_LeaveFullScreen" xml:space="preserve"><value>Ելլել ամբողջ պաստառէն</value></data>
+  <data name="Watch_Quality" xml:space="preserve"><value>Որակ</value></data>
+  <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Նուազագոյն ուշացում</value></data>
+  <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Հաւասարակշռուած</value></data>
+  <data name="Watch_Quality_Best" xml:space="preserve"><value>Լաւագոյն պատկեր</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>Այս համակարգիչը չկրցաւ հետեւիլ պատկերին արագութեան, ուստի {0} համակարգիչը անոր նուազ կը ղրկէ։ Որակ մը ընտրեցէք՝ ամբողջական պատկերը կրկին փորձելու համար։</value></data>
+  <data name="Watch_Display" xml:space="preserve"><value>Պաստառ</value></data>
+  <data name="Watch_Fit" xml:space="preserve"><value>Պատկեր</value></data>
+  <data name="Watch_Fit_Whole" xml:space="preserve"><value>Ամբողջական</value></data>
+  <data name="Watch_Fit_Fill" xml:space="preserve"><value>Լեցնել պատուհանը</value></data>
+  <data name="Watch_Pointer" xml:space="preserve"><value>Ցուցիչի չափ</value></data>
+  <data name="Watch_Button" xml:space="preserve"><value>Դիտել</value></data>
+  <data name="Watch_Button_ToolTip" xml:space="preserve"><value>Այդ համակարգիչին պաստառը կը ցուցադրէ հոս՝ պատուհանի մը մէջ, իր ձայնով։</value></data>
+  <data name="Watch_Card_Title" xml:space="preserve"><value>Դիտել ուրիշ համակարգիչ մը</value></data>
+  <data name="Watch_Card_Line" xml:space="preserve"><value>Հոս տեսէք եւ լսեցէք զուգաւորուած համակարգիչ մը, եւ անոր վրայ խաղացէք ձեր սեփական կառավարիչներով։</value></data>
+  <data name="Watch_Card_None" xml:space="preserve"><value>PadForge 7 կամ աւելի նոր տարբերակ ունեցող զուգաւորուած համակարգիչները հոս կ՚երեւին, մինչ միացած են։ Համակարգիչ մը զուգաւորեցէք [Հեռակայ կապ] էջին վրայ։</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Բացառիկ ամբողջական պաստառով խաղ մը կը թաքցնէ «{0}» վահանակը ({1})։ Խաղը աշխատցուցէք պատուհանային կամ առանց շրջանակի կերպով։</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Ոչ մէկ վահանակ ընտրուած է։ Ընտրեցէք մէկը «Կառավարիչներ» քարտէն կամ ստեղծեցէք մէկը «Նոր վահանակ» կոճակով։</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Ընտրուած վահանակը այլեւս չկայ։ Ընտրեցէք ուրիշ մը վահանակներու ցանկէն։</value></data>

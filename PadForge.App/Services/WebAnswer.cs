@@ -215,11 +215,11 @@ namespace PadForge.Services
 
         /// <summary>The web controller's base address with a host the page
         /// takes from a phone: its own when it is a private IPv4 address,
-        /// else this PC's first private address. The controller names the
-        /// address its route to the internet leaves from, which can be a
-        /// VPN's or Tailscale's, or localhost, and the page refuses a peer
-        /// and a Host outside this PC's networks (IsNearby, NamesThisPc).
-        /// Null when this PC has no private address.</summary>
+        /// else this PC's first private address. Where no card has a router
+        /// the controller names localhost, or a mobile connection's or a VPN's
+        /// address (PcAddresses), and the page refuses a peer and a Host
+        /// outside this PC's networks (IsNearby, NamesThisPc). Null when this
+        /// PC has no private address.</summary>
         internal static string NearbyBase(string httpsBase)
         {
             if (string.IsNullOrEmpty(httpsBase) || !Uri.TryCreate(httpsBase, UriKind.Absolute, out var uri)) return null;

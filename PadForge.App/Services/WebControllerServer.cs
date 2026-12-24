@@ -5,7 +5,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Net;
-using System.Net.Sockets;
+using System.Net.NetworkInformation;
 using System.Net.WebSockets;
 using System.Reflection;
 using System.Text;
@@ -117,6 +117,7 @@ namespace PadForge.Services
             {
                 if (thread != null && thread != Thread.CurrentThread) thread.Join(3000);
             });
+            _addressQuiet = new Timer(_ => FollowAddresses(), null, Timeout.Infinite, Timeout.Infinite);
         }
 
         internal bool IsRunning => _running;
@@ -165,6 +166,8 @@ namespace PadForge.Services
         private volatile bool _running;
         private int _port;
         private string _localIp;
+        private string _zeroTierIp;
+        private readonly Timer _addressQuiet;
         private bool _https;
         /// <summary>The pages this run serves. <see cref="SetPages"/> changes
         /// them under <see cref="_registrationLock"/> while it runs, so a
@@ -231,6 +234,34 @@ namespace PadForge.Services
 
         /// <summary>The URL the server is listening on.</summary>
         public string Url => _localIp != null ? $"{(_https ? "https" : "http")}://{_localIp}:{_port}" : null;
+
+        /// <summary>The same at this PC's address in a ZeroTier network, or null
+        /// while it is in none.</summary>
+        internal string ZeroTierUrl => _zeroTierIp != null ? $"{(_https ? "https" : "http")}://{_zeroTierIp}:{_port}" : null;
+
+        /// <summary>Reads this PC's addresses. A test has its own.</summary>
+        internal Func<(string Network, string ZeroTier)> Addresses { get; init; } = PcAddresses.Read;
+
+        /// <summary>Windows says that this PC's addresses changed, several times
+        /// for one change. They are read once half a second passed without
+        /// another word.</summary>
+        internal void OnAddressChanged(object sender, EventArgs e) => _addressQuiet.Change(500, Timeout.Infinite);
+
+        /// <summary>The addresses the pages show follow this PC to another
+        /// network, and to its first one where PadForge started before
+        /// it.</summary>
+        internal void FollowAddresses()
+        {
+            long generation = Generation;
+            if (!_running) return;
+            var now = Addresses();
+            lock (_lifecycleLock)
+            {
+                if (!_running || generation != _startGeneration || now == (_localIp, _zeroTierIp)) return;
+                (_localIp, _zeroTierIp) = now;
+            }
+            RaiseStatus(generation, RunningText());
+        }
 
         /// <summary>True when serving HTTPS (a secure context, required for the
         /// phone motion sensors, #296 phase 0).</summary>
@@ -464,7 +495,7 @@ namespace PadForge.Services
                     WebControllerTls.Failure.BindFailed => HttpsFallback.BindFailed,
                     _ => HttpsFallback.None,
                 };
-                string localIp = GetLocalIpAddress();
+                var addresses = Addresses();
                 lock (_lifecycleLock)
                     if (_disposed || generation != _startGeneration) return false;
 
@@ -530,7 +561,7 @@ namespace PadForge.Services
                     // The new thread waits on IsServing until publication releases this lock.
                     _startThread(acceptThread);
                     _port = port;
-                    _localIp = localIp;
+                    (_localIp, _zeroTierIp) = addresses;
                     _https = https;
                     _httpsFallback = httpsFallback;
                     _plain = plainServed;
@@ -541,6 +572,10 @@ namespace PadForge.Services
                     // Under the lifecycle lock, so a later Stop's removal is
                     // queued after this and wins. Best effort, like the rule.
                     try { _plainFirewall(plainServed); } catch { }
+                    try { NetworkChange.NetworkAddressChanged += OnAddressChanged; }
+                    catch (NetworkInformationException) { /* the address stays as it was read */ }
+                    // One that changed since the read above was told to nobody.
+                    OnAddressChanged(null, EventArgs.Empty);
                     _listener = pending;
                     _acceptThread = acceptThread;
                     _acceptLifetime = pendingLifetime;
@@ -621,6 +656,7 @@ namespace PadForge.Services
                 if (_stopping || !_running) return;
                 _stopping = true;
                 _running = false;
+                NetworkChange.NetworkAddressChanged -= OnAddressChanged;
                 listener = _listener;
                 _listener = null;
                 acceptThread = _acceptThread;
@@ -2872,24 +2908,6 @@ namespace PadForge.Services
             catch
             {
                 try { ctx.Response.Close(); } catch { }
-            }
-        }
-
-        // ─────────────────────────────────────────────
-        //  Network utility
-        // ─────────────────────────────────────────────
-
-        private static string GetLocalIpAddress()
-        {
-            try
-            {
-                using var socket = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, 0);
-                socket.Connect("8.8.8.8", 80);
-                return ((IPEndPoint)socket.LocalEndPoint).Address.ToString();
-            }
-            catch
-            {
-                return "localhost";
             }
         }
 

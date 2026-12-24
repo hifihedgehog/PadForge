@@ -503,6 +503,8 @@
   "Views/ExtrasPage.xaml \u003CTextBlock\u003E Text:Line = Free",
   "Views/ExtrasPage.xaml \u003CButton\u003E id:{Binding StopId} = Free",
   "Views/ExtrasPage.xaml \u003CButton\u003E id:{Binding BlockId} = UsersOwn",
+  "Views/ExtrasPage.xaml \u003CRadioButton\u003E id:RemotePlay_Way_Network = Free",
+  "Views/ExtrasPage.xaml \u003CRadioButton\u003E id:RemotePlay_Way_ZeroTier = Free",
   "Views/ExtrasPage.xaml \u003CImage\u003E Source:RemotePlay.Qr = Free",
   "Views/ExtrasPage.xaml \u003CTextBlock\u003E Text:RemotePlay.Address = Free",
   "Views/ExtrasPage.xaml \u003CButton\u003E id:RemotePlay_CopyAddress = Free",

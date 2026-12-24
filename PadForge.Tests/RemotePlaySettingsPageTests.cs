@@ -625,6 +625,39 @@ namespace PadForge.Tests
             Assert.Equal((null, false, false, false), (page.Address, page.HasAddress, page.HasQr, page.IsWithoutHttps));
         }
 
+        /// <summary>A PC in a ZeroTier network has a second address, for a
+        /// device away from home. The card offers it beside the first one, with
+        /// its own code, and goes back to the first when the network is gone.</summary>
+        [Fact]
+        public void AZeroTierNetwork_GivesTheCardASecondAddress()
+        {
+            const string Home = "https://192.168.1.20:8080/play", Away = "https://10.147.17.5:8080/play";
+            var page = new Rig().Page;
+            Assert.Equal((false, true, false), (page.HasZeroTier, page.IsAtHome, page.IsAway));
+
+            page.ShowAddress(Home, null, https: true, Away);
+            Assert.Equal((true, Home), (page.HasZeroTier, page.Address));
+            var code = page.Qr;
+            var raised = new List<string>();
+            ((INotifyPropertyChanged)page).PropertyChanged += (_, e) => raised.Add(e.PropertyName);
+            page.IsAway = true;
+            Assert.Equal((Away, false, true), (page.Address, page.IsAtHome, page.IsAway));
+            Assert.NotSame(code, page.Qr);
+            foreach (string name in new[] { nameof(page.Address), nameof(page.Qr), nameof(page.IsAtHome), nameof(page.IsAway) }) Assert.Contains(name, raised);
+
+            // The two buttons of the choice each write their own part.
+            page.IsAtHome = false;
+            Assert.Equal(Away, page.Address);
+            page.IsAtHome = true;
+            Assert.Equal((Home, false), (page.Address, page.IsAway));
+
+            page.IsAway = true;
+            page.ShowAddress(Home, null, https: true);
+            Assert.Equal((false, Home, true, false), (page.HasZeroTier, page.Address, page.IsAtHome, page.IsAway));
+            page.ShowAddress(null, null, https: false);
+            Assert.Equal((null, false, false), (page.Address, page.HasQr, page.HasZeroTier));
+        }
+
         /// <summary>The rows are in the catalog, where Search and programs find
         /// them. A program may stop a picture. What gives or takes a right has
         /// nothing it could press or write.</summary>

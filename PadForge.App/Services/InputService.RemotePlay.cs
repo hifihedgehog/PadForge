@@ -103,7 +103,8 @@ namespace PadForge.Services
         private void ShowPlayAddress(WebControllerServer server, string why)
         {
             bool served = server is { IsRunning: true } && server.Pages.HasFlag(ServedPages.Play);
-            _mainVm.Dashboard.RemotePlay.ShowAddress(served ? server.Url + RemotePlayWeb.RoutePath : null, why, served && server.IsHttps);
+            string Page(string url) => served && url != null ? url + RemotePlayWeb.RoutePath : null;
+            _mainVm.Dashboard.RemotePlay.ShowAddress(Page(server?.Url), why, served && server.IsHttps, Page(server?.ZeroTierUrl));
         }
 
         /// <summary>Remote Play is wanted and nothing serves its page, so a

@@ -528,7 +528,10 @@
   <data name="Extras_RemotePlay_StopBlock" xml:space="preserve"><value>Stop and Block</value></data>
   <data name="Extras_RemotePlay_Card_Watching" xml:space="preserve"><value>Watching Now</value></data>
   <data name="Extras_RemotePlay_ConnectTitle" xml:space="preserve"><value>Connect a Phone, Tablet or PC</value></data>
+  <data name="Extras_RemotePlay_Way_Network" xml:space="preserve"><value>Same Network</value></data>
+  <data name="Extras_RemotePlay_Way_ZeroTier" xml:space="preserve"><value>ZeroTier</value></data>
   <data name="Extras_RemotePlay_Step1" xml:space="preserve"><value>Put the device on the same network as this PC.</value></data>
+  <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>Join the device to the same ZeroTier network as this PC.</value></data>
   <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>Scan the code with its camera, or open the address in its browser.</value></data>
   <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>The browser warns that it does not know PadForge’s certificate. Open the details of the warning and go on to the page.</value></data>
   <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>Press Allow on this PC when it asks.</value></data>
@@ -7342,7 +7345,7 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Watch_Unsupported_Line" xml:space="preserve"><value>The version there does not have Remote Play yet.</value></data>
   <data name="Watch_Searching_Line_Format" xml:space="preserve"><value>Looking for a direct connection to {0}.</value></data>
   <data name="Watch_NoPath_Title" xml:space="preserve"><value>No Direct Connection</value></data>
-  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>The picture needs a direct connection to {0}, and there is none yet. PadForge keeps looking. A VPN that both PCs are on gives them one.</value></data>
+  <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>The picture needs a direct connection to {0}, and there is none yet. PadForge keeps looking. A VPN that both PCs are on, such as ZeroTier, gives them one.</value></data>
   <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>Allow It on {0}</value></data>
   <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>A card on {0} asks whether to show its screen here. Press Allow there.</value></data>
   <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>It waits {0}.</value></data>

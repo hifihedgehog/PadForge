@@ -325,6 +325,15 @@ namespace PadForge.Tests
                 rig.Until(() => page.HasAddress);
                 Assert.Equal(rig.Server.Url + "/play", page.Address);
                 Assert.Equal(rig.Server.IsHttps, !page.IsWithoutHttps);
+                // The PC joins a ZeroTier network meanwhile.
+                Assert.False(page.HasZeroTier);
+                rig.Addresses = ("192.168.1.20", "10.147.17.5");
+                rig.Server.FollowAddresses();
+                rig.Until(() => page.HasZeroTier);
+                page.IsAway = true;
+                Assert.Equal((rig.Server.ZeroTierUrl + "/play", "http://10.147.17.5:" + Port), (page.Address, rig.Server.ZeroTierUrl));
+                page.IsAway = false;
+                Assert.Equal((rig.Server.Url + "/play", "http://192.168.1.20:" + Port), (page.Address, rig.Server.Url));
                 Assert.Equal(Strings.Instance.Extras_RemotePlay_Status_Ready, page.StatusLine);
                 rig.Turn(play: false);
                 rig.Until(() => !page.HasAddress);
@@ -593,6 +602,8 @@ namespace PadForge.Tests
             public Action Lease = () => { };
             /// <summary>Whether another program holds the port.</summary>
             public Func<bool> Refuses = () => false;
+            /// <summary>This PC's addresses.</summary>
+            public (string, string) Addresses = ("192.168.1.10", null);
             private readonly List<int> _opened = new();
 
             /// <summary>The ports the firewall was opened at.</summary>
@@ -633,7 +644,7 @@ namespace PadForge.Tests
                 Answers = rig.Answers, PlaySessions = rig.Sessions, PlayFirewall = rig.Open,
                 WebServerFactory = () =>
                 {
-                    var server = new WebControllerServer(_ => { rig.Lease(); return null; }, () => new Listener(rig.Refuses), plainFirewall: _ => { });
+                    var server = new WebControllerServer(_ => { rig.Lease(); return null; }, () => new Listener(rig.Refuses), plainFirewall: _ => { }) { Addresses = () => rig.Addresses };
                     rig.Made.Add(server);
                     return server;
                 },

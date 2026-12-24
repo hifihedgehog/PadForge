@@ -811,6 +811,9 @@ namespace PadForge.Tests
                 dash.EnableRemotePlay = true;
                 dash.RemotePlay.ShowAddress(Url, null, true);
                 drawing.Picture(ground, "remoteplay-ready.png", Board, 760);
+                dash.RemotePlay.ShowAddress(Url, null, true, "https://10.147.17.5:8080/play");
+                drawing.Picture(ground, "remoteplay-zerotier.png", Board, 760, () => dash.RemotePlay.IsAway = true);
+                drawing.Picture(ground, "remoteplay-zerotier-900.png", Least, 760, () => dash.RemotePlay.IsAway = false);
                 var more = (Expander)page.FindName("RemotePlayMore");
                 dash.RemotePlay.ShowAddress("http://192.168.1.20:8080/play", null, false);
                 drawing.Picture(ground, "remoteplay-no-https.png", Board, 900, () => more.IsExpanded = true);

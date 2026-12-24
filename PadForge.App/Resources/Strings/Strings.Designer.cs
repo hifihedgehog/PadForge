@@ -709,7 +709,10 @@ public class Strings : INotifyPropertyChanged
     public string Extras_RemotePlay_StopBlock => Get("Extras_RemotePlay_StopBlock");
     public string Extras_RemotePlay_Card_Watching => Get("Extras_RemotePlay_Card_Watching");
     public string Extras_RemotePlay_ConnectTitle => Get("Extras_RemotePlay_ConnectTitle");
+    public string Extras_RemotePlay_Way_Network => Get("Extras_RemotePlay_Way_Network");
+    public string Extras_RemotePlay_Way_ZeroTier => Get("Extras_RemotePlay_Way_ZeroTier");
     public string Extras_RemotePlay_Step1 => Get("Extras_RemotePlay_Step1");
+    public string Extras_RemotePlay_Step1_ZeroTier => Get("Extras_RemotePlay_Step1_ZeroTier");
     public string Extras_RemotePlay_Step2 => Get("Extras_RemotePlay_Step2");
     public string Extras_RemotePlay_Step2_Warning => Get("Extras_RemotePlay_Step2_Warning");
     public string Extras_RemotePlay_Step3 => Get("Extras_RemotePlay_Step3");

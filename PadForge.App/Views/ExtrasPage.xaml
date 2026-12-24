@@ -992,6 +992,22 @@
                 <Border x:Name="RemotePlayConnectCard" Style="{StaticResource ExtraCard}" Padding="20,14,20,20">
                     <StackPanel>
                         <TextBlock Text="{Binding Extras_RemotePlay_ConnectTitle, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraCardTitle}"/>
+                        <!-- Where the device is, while this PC has an address
+                             in a ZeroTier network too. -->
+                        <Border x:Name="RemotePlayWays" Style="{StaticResource SegmentTrack}" HorizontalAlignment="Left" Margin="0,10,0,0"
+                                AutomationProperties.Name="{Binding Extras_RemotePlay_ConnectTitle, Source={x:Static strings:Strings.Instance}}"
+                                Visibility="{Binding RemotePlay.HasZeroTier, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton GroupName="RemotePlayWay" Style="{StaticResource SegmentRadio}" IsChecked="{Binding RemotePlay.IsAtHome}"
+                                             AutomationProperties.AutomationId="RemotePlay_Way_Network">
+                                    <TextBlock Text="{Binding Extras_RemotePlay_Way_Network, Source={x:Static strings:Strings.Instance}}"/>
+                                </RadioButton>
+                                <RadioButton GroupName="RemotePlayWay" Style="{StaticResource SegmentRadio}" IsChecked="{Binding RemotePlay.IsAway}"
+                                             AutomationProperties.AutomationId="RemotePlay_Way_ZeroTier">
+                                    <TextBlock Text="{Binding Extras_RemotePlay_Way_ZeroTier, Source={x:Static strings:Strings.Instance}}"/>
+                                </RadioButton>
+                            </StackPanel>
+                        </Border>
                         <controls:FlexLinePanel Margin="0,14,0,0" Gap="28" LineGap="20">
                             <!-- White, so it scans in either theme. -->
                             <Border Width="168" Height="168" CornerRadius="10" Background="White" Padding="6" VerticalAlignment="Center"
@@ -1007,7 +1023,10 @@
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
                                     <TextBlock Text="1." Style="{StaticResource ExtraStatusText}" TextAlignment="Right" Margin="0,0,5,0"/>
-                                    <TextBlock Grid.Column="1" Text="{Binding Extras_RemotePlay_Step1, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraStatusText}"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Extras_RemotePlay_Step1, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraStatusText}"
+                                               Visibility="{Binding RemotePlay.IsAtHome, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Extras_RemotePlay_Step1_ZeroTier, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource ExtraStatusText}"
+                                               Visibility="{Binding RemotePlay.IsAway, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                 </Grid>
                                 <Grid Margin="0,0,0,8">
                                     <Grid.ColumnDefinitions>

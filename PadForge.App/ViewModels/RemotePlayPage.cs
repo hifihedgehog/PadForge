@@ -363,12 +363,35 @@ namespace PadForge.ViewModels
         //  The address
         // ─────────────────────────────────────────────
 
-        /// <summary>What a device opens, or null while there is
-        /// none.</summary>
+        private string _home, _zeroTier;
+        private bool _away;
+
+        /// <summary>What a device opens, or null while there is none: this PC's
+        /// address in its own network, or the one in its ZeroTier network where
+        /// the user picked that.</summary>
         public string Address { get; private set; }
         public bool HasAddress => Address != null;
         public ImageSource Qr { get; private set; }
         public bool HasQr => Qr != null;
+
+        /// <summary>This PC is in a ZeroTier network, where a device away from
+        /// home can open the page as well.</summary>
+        public bool HasZeroTier => _zeroTier != null;
+
+        /// <summary>The card shows the address in the ZeroTier network. The
+        /// pick is the page's own and is not saved.</summary>
+        public bool IsAway
+        {
+            get => _away && HasZeroTier;
+            set
+            {
+                if (IsAway == value) return;
+                _away = value;
+                ShowAddress();
+            }
+        }
+
+        public bool IsAtHome { get => !IsAway; set => IsAway = !value; }
 
         /// <summary>The address is plain HTTP: a browser there brings no key
         /// PadForge could know it by.</summary>
@@ -380,10 +403,19 @@ namespace PadForge.ViewModels
 
         /// <summary>The address as the web listener serves it now, or why it
         /// serves none.</summary>
-        internal void ShowAddress(string url, string why, bool https)
+        /// <param name="zeroTier">The same page at this PC's address in a
+        /// ZeroTier network, or null while it is in none.</param>
+        internal void ShowAddress(string url, string why, bool https, string zeroTier = null)
         {
             _why = why;
             _https = https;
+            (_home, _zeroTier) = (url, zeroTier);
+            ShowAddress();
+        }
+
+        private void ShowAddress()
+        {
+            string url = IsAway ? _zeroTier : _home;
             if (Address != url)
             {
                 Address = url;
@@ -393,6 +425,9 @@ namespace PadForge.ViewModels
                 OnPropertyChanged(nameof(Qr));
                 OnPropertyChanged(nameof(HasQr));
             }
+            OnPropertyChanged(nameof(HasZeroTier));
+            OnPropertyChanged(nameof(IsAway));
+            OnPropertyChanged(nameof(IsAtHome));
             OnPropertyChanged(nameof(IsWithoutHttps));
             OnPropertyChanged(nameof(BrowserWarns));
             RaiseStatus();

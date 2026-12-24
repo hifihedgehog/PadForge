@@ -94,24 +94,29 @@ namespace PadForge.Tests
             public void GiveBack(int number) => Volatile.Write(ref _streams[number], null);
         }
 
-        /// <summary>The PC that is watched. It allows every request at once and
-        /// sends the pictures the test gives it.</summary>
+        /// <summary>The PC that is watched. It sends the pictures the test gives
+        /// it.</summary>
         internal sealed class OtherPc
         {
             private MediaSender _sender;
+            public volatile LinkTalk Talk;
             public volatile LinkStream Stream;
             public readonly ConcurrentQueue<string> Heard = new();
             public volatile bool WantsKey;
             public volatile int Asks, Reports;
 
-            public OtherPc(Pc pc) => pc.Opened = talk =>
+            /// <param name="answer">What it says to a request, or null when it
+            /// allows each one at once.</param>
+            public OtherPc(Pc pc, string answer = null) => pc.Opened = talk =>
             {
+                Talk = talk;
                 talk.MessageArrived = json =>
                 {
                     Heard.Enqueue(json);
                     var message = JsonDocument.Parse(json).RootElement;
                     switch (message.GetProperty("type").GetString())
                     {
+                        case "ask" when answer != null: talk.Say(answer); break;
                         case "ask": Allow(talk, LinkStreamWish.Read(message).Value.Slot); break;
                         case "leave": talk.End(); break;
                     }
@@ -244,12 +249,16 @@ namespace PadForge.Tests
             /// <param name="mostWait">How long a picture waits for the decoder at
             /// most. It is no limit on a busy PC unless a test is about
             /// it.</param>
-            public ThisPc(Func<StreamGpu> open, Func<long> card = null, DecoderMaker decoder = null, SpeakerMaker speak = null, long mostWait = long.MaxValue)
+            /// <param name="linked">The other PC is linked.</param>
+            /// <param name="answer">What the other PC says to a request in place
+            /// of allowing it.</param>
+            public ThisPc(Func<StreamGpu> open, Func<long> card = null, DecoderMaker decoder = null, SpeakerMaker speak = null, long mostWait = long.MaxValue,
+                bool linked = true, string answer = null)
             {
                 Pc here = new(_wire), there = new(_wire);
                 (here.Other, there.Other) = (there, here);
-                There = new OtherPc(there);
-                Watch = new LinkWatch((out LinkTalks talks) => { talks = here.Talks; return true; }, 320, 180, 60) { StateChanged = States.Enqueue };
+                There = new OtherPc(there, answer);
+                Watch = new LinkWatch((out LinkTalks talks) => { talks = here.Talks; return linked; }, 320, 180, 60) { StateChanged = States.Enqueue };
                 Player = new WatchPlayer(Watch, _ =>
                 {
                     var display = new MadeUpDisplay(open, card?.Invoke() ?? 1);
@@ -296,6 +305,17 @@ namespace PadForge.Tests
             public bool Everything => There.Idle && _wire.Empty;
 
             public void Network(bool on) => _wire.Cut = !on;
+
+            /// <summary>The window goes to the taskbar. It is not shown, so only
+            /// its word for that changes.</summary>
+            public void Minimize()
+            {
+                const nint Minimized = 0x20000000; // WS_MINIMIZE
+                SetWindowLongPtrW(Window.Handle, Style, GetWindowLongPtrW(Window.Handle, Style) | Minimized);
+            }
+
+            /// <summary>What the other PC heard last about a rest.</summary>
+            public string Rest() => There.Heard.LastOrDefault(said => said.Contains("rest"));
 
             public void Dispose()
             {
@@ -650,21 +670,95 @@ namespace PadForge.Tests
         [Fact]
         public void AMinimizedWindow_LetsTheOtherPcRest() => OnSta(() =>
         {
-            const nint Minimized = 0x20000000;
             using var card = new Card();
             using var pc = new ThisPc(card.Gpu.Share);
-            string Rest() => pc.There.Heard.LastOrDefault(m => m.Contains("rest"));
             pc.See(10);
             Until(() => pc.Display.On, "the display may go off");
-            Assert.Null(Rest());
-            nint style = GetWindowLongPtrW(pc.Window.Handle, Style);
-            SetWindowLongPtrW(pc.Window.Handle, Style, style | Minimized); // it is not shown, and only its word for it changes
-            Until(() => Rest() == "{\"type\":\"rest\",\"on\":true}" && !pc.Display.On, "the other PC does not rest");
+            Assert.Null(pc.Rest());
+            pc.Minimize();
+            Until(() => pc.Rest() == "{\"type\":\"rest\",\"on\":true}" && !pc.Display.On, "the other PC does not rest");
             // Windows takes that bit back only from a window that it shows. So the picture goes to another one.
             using var other = new HwndSource(new HwndSourceParameters("PadForge test") { WindowStyle = ThisPc.Popup, Width = 320, Height = 180 });
             pc.Window.RootVisual = null;
             other.RootVisual = pc.Player.Element;
-            Until(() => Rest() == "{\"type\":\"rest\",\"on\":false}" && pc.Display.On, "the other PC still rests");
+            Until(() => pc.Rest() == "{\"type\":\"rest\",\"on\":false}" && pc.Display.On, "the other PC still rests");
+        });
+
+        /// <summary>The player wakes as often as something can be due. A stream
+        /// needs that every 5 ms. While the other PC is looked for, or asked for
+        /// an answer, it is ten times a second. It is four times while somebody
+        /// there is asked, or while the window here is minimized. After the end
+        /// it sleeps.</summary>
+        [Theory]
+        [InlineData(LinkWatchState.Unlinked, 10)]
+        [InlineData(LinkWatchState.Asking, 10)]
+        [InlineData(LinkWatchState.Interrupted, 10)]
+        [InlineData(LinkWatchState.Waiting, 4)]
+        [InlineData(LinkWatchState.Watching, 4)]
+        [InlineData(LinkWatchState.Ended, 0)]
+        public void WithNothingDue_ThePlayerSleeps(LinkWatchState state, int aSecond) => OnSta(() =>
+        {
+            using var card = new Card();
+            using var pc = new ThisPc(card.Gpu.Share, linked: state != LinkWatchState.Unlinked,
+                answer: state == LinkWatchState.Waiting ? """{"type":"waiting","seconds":60}""" : state == LinkWatchState.Asking ? "{}" : null);
+            switch (state)
+            {
+                case LinkWatchState.Interrupted:
+                    pc.See(1);
+                    pc.Network(false);
+                    Until(() => pc.Watch.Input == null, "the stream runs on");
+                    break;
+                case LinkWatchState.Watching:
+                    pc.See(1);
+                    pc.Minimize();
+                    Until(() => pc.Rest() != null, "the other PC does not rest");
+                    break;
+                case LinkWatchState.Ended:
+                    pc.See(1);
+                    pc.There.Talk.End("""{"type":"ended","why":"stopped"}""");
+                    break;
+            }
+            Until(() => pc.Watch.State == state, "it does not come to that");
+            int before = pc.Player.Turns;
+            var clock = Stopwatch.StartNew();
+            Thread.Sleep(2000);
+            int turns = pc.Player.Turns - before;
+            Assert.InRange(turns, 0, 1.5 * aSecond * clock.Elapsed.TotalSeconds + 2); // half as many again, for a timer that comes early
+        });
+
+        /// <summary>A key comes up as the window goes to the taskbar, and the
+        /// other PC has not heard of it. The player stays awake to say it again,
+        /// because the key is down over there.</summary>
+        [Fact]
+        public void AKeyThatIsNotHeardYet_KeepsThePlayerAwake() => OnSta(() =>
+        {
+            using var card = new Card();
+            using var pc = new ThisPc(card.Gpu.Share);
+            pc.See(1);
+            Assert.True(pc.Watch.Input.Event(new PlayInputEvent(PlayInputKind.KeyUp, false, 0x41, 0x1E), 0, 0, MediaClock.Now)); // nobody takes it there
+            pc.Minimize();
+            Until(() => pc.Rest() != null, "the other PC does not rest");
+            int before = pc.Player.Turns;
+            Until(() => pc.Player.Turns - before > 500, "it sleeps");
+        });
+
+        /// <summary>The player sleeps, here after the end. What the other PC says
+        /// wakes it at once, and so does its own window that goes to the taskbar
+        /// or comes back.</summary>
+        [Fact]
+        public void AMessageAndTheWindow_WakeThePlayer() => OnSta(() =>
+        {
+            using var card = new Card();
+            using var pc = new ThisPc(card.Gpu.Share);
+            pc.See(1);
+            pc.There.Talk.End("""{"type":"ended","why":"stopped"}""");
+            Until(() => pc.Watch.State == LinkWatchState.Ended, "the watch goes on");
+            foreach (Action wakes in new Action[] { () => pc.Watch.MessageArrived("{}"), pc.Player.LookNow })
+            {
+                int before = pc.Player.Turns;
+                wakes();
+                Until(() => pc.Player.Turns > before, "it sleeps on");
+            }
         });
 
         /// <summary>The other PC's sound comes with its picture. The user turns

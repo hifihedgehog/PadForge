@@ -40,7 +40,7 @@ public readonly record struct LinkWatchNumbers(long RoundTrip, long Packets, lon
 /// The watching PC's side: asks another PC for its picture, receives picture
 /// and sound, sends the reports the other PC steers by, and asks again when
 /// the way was lost. It has no thread. Whoever shows the picture calls
-/// <see cref="Tick"/> every 5 ms.
+/// <see cref="Tick"/>.
 /// </summary>
 public sealed class LinkWatch : IDisposable
 {
@@ -132,7 +132,10 @@ public sealed class LinkWatch : IDisposable
 
     private Request Current { get { lock (_gate) return _request; } }
 
-    /// <summary>Does what is due: asks, reports, asks for lost packets again, notices a lost way. One thread calls it, every 5 ms.</summary>
+    /// <summary>Does what is due: asks, reports, asks for lost packets again, notices a lost way. One thread calls it, every 5 ms while
+    /// <see cref="Input"/> is there, else ten times a second. Four times are enough while the user of the other PC is asked, or while that PC
+    /// rests and has heard all input. An answer shows in <see cref="State"/> after the next call, so whoever waits for one calls it at once
+    /// after <see cref="MessageArrived"/>.</summary>
     /// <param name="now">The media clock's time.</param>
     public void Tick(long now)
     {

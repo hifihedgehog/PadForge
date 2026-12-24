@@ -93,6 +93,7 @@ namespace PadForge.Views
             // A new one may run already when the end of the last one is told.
             _capture.Ended += _ => Session.Captured = _capture.Runs;
             Stage.SizeChanged += (_, _) => TellRoom();
+            StateChanged += (_, _) => _player?.LookNow();
             Strip.FullScreenAsked += () => IsFullScreen = true;
             Bar.FullScreenAsked += () => IsFullScreen = false;
             // In the middle of the top edge. From right to left, a target's

@@ -11,8 +11,8 @@ namespace PadForge.Engine.RemotePlay.Link;
 ///
 /// <para>It has no thread and no socket. The network thread gives it the
 /// packets, and whoever shows the picture calls <see cref="Tick"/> every
-/// 5 ms. One lock covers both, and the handlers are called under it, so they
-/// put what they get into a queue and return.</para>
+/// 5 ms while pictures come. One lock covers both, and the handlers are called
+/// under it, so they put what they get into a queue and return.</para>
 ///
 /// <para>No picture waits here for an even pace. Each one goes out as soon as
 /// it and all before it are whole. The bytes come from another PC, so every
@@ -122,7 +122,7 @@ internal sealed class StreamReceiver
         }
     }
 
-    /// <summary>Every 5 ms: asks again for what is still missing, and reports what came.</summary>
+    /// <summary>Asks again for what is still missing, and reports what came.</summary>
     public void Tick(long now)
     {
         lock (_gate)

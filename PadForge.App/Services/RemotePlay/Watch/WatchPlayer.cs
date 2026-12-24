@@ -18,7 +18,7 @@ namespace PadForge.Services.RemotePlay.Watch
     /// <see cref="Still"/>.
     ///
     /// <para>While the window is minimized the other PC is asked to rest. What
-    /// goes on then is the watch's Tick, 20 times a second, which keeps the
+    /// goes on then is the watch's Tick, four times a second, which keeps the
     /// connection.</para>
     /// </summary>
     internal sealed class WatchPlayer : IDisposable
@@ -34,7 +34,11 @@ namespace PadForge.Services.RemotePlay.Watch
         /// be no picture. A graphics driver is updated in less.</summary>
         private const int MostFailures = 10;
 
-        private const long Quick = 5 * MediaClock.Millisecond, Slow = 50 * MediaClock.Millisecond;
+        /// <summary>The times between two calls of the watch's Tick: while a
+        /// stream runs, while the other PC is looked for or asked, and while
+        /// there is only to wait. The second is also the time between two looks
+        /// at the window. <see cref="LookNow"/> cuts them short.</summary>
+        private const long Quick = 5 * MediaClock.Millisecond, Slow = 100 * MediaClock.Millisecond, Slowest = 250 * MediaClock.Millisecond;
 
         private readonly LinkWatch _watch;
         private readonly WatchHost _host;
@@ -50,6 +54,7 @@ namespace PadForge.Services.RemotePlay.Watch
         private readonly Queue<(LinkPicture Picture, long Since)> _waiting = new();
         private readonly long _mostWait;
         private int _late;
+        private bool _due;
         private TaskCompletionSource<(uint[] Pixels, int Width, int Height)> _still;
         private volatile bool _fill, _over;
 
@@ -61,8 +66,9 @@ namespace PadForge.Services.RemotePlay.Watch
         private WatchPace _pace;
         private WatchLoad _load;
         private bool _minimized, _rests, _awake, _busy, _asked, _current, _told, _failed;
-        private long _nextTick, _nextLook, _decoded, _shown;
+        private long _nextTick, _nextLook, _nextTry, _decoded, _shown;
         private int _changes, _failures;
+        private volatile int _turns;
 
         /// <param name="find">Test seam: finds the display that a window is
         /// on.</param>
@@ -76,9 +82,10 @@ namespace PadForge.Services.RemotePlay.Watch
             _find = find ?? (window => new WatchDisplay(window));
             _decoder = new WatchDecoder(NeedKeyFrame, open);
             _wait = new MediaWait(_done);
-            _host = new WatchHost(_wait.Wake);
+            _host = new WatchHost(LookNow);
             _sound = new WatchSound(speak);
             (watch.PictureReady, watch.SoundReady) = (OnPicture, _sound.Put);
+            watch.MessageArrived += _ => LookNow();
             new Thread(Run) { IsBackground = true, Name = "Remote Play watch", Priority = ThreadPriority.Highest }.Start();
         }
 
@@ -149,6 +156,18 @@ namespace PadForge.Services.RemotePlay.Watch
             return still;
         }
 
+        /// <summary>The other PC said something, or the window was made, minimized
+        /// or brought back. The picture's thread would notice that a moment later
+        /// by itself.</summary>
+        internal void LookNow()
+        {
+            Volatile.Write(ref _due, true);
+            _wait.Wake();
+        }
+
+        /// <summary>How often the picture's thread has woken.</summary>
+        internal int Turns => _turns;
+
         /// <summary>Ends the watch too. It returns at once, and
         /// <see cref="Element"/> goes a moment later.</summary>
         public void Dispose()
@@ -212,7 +231,7 @@ namespace PadForge.Services.RemotePlay.Watch
                 {
                     SdlDiagLog.WriteLine("REMOTE PLAY watch: " + e);
                     LetGoOfAll();
-                    _nextLook = MediaClock.Now + MediaClock.Second;
+                    _nextTry = MediaClock.Now + MediaClock.Second;
                     if (++_failures >= MostFailures) Fail(NoGraphics);
                     Thread.Sleep(50);
                 }
@@ -225,7 +244,7 @@ namespace PadForge.Services.RemotePlay.Watch
             _host.Dispatcher.InvokeAsync(_host.Dispose); // not before the swap chain has left the window
             _wait.Dispose();
             _done.Dispose();
-            SdlDiagLog.WriteLine($"REMOTE PLAY watch: {_shown} pictures shown, {_decoded - _shown} left out, {_late} times too late");
+            SdlDiagLog.WriteLine($"REMOTE PLAY watch: {_shown} pictures shown, {_decoded - _shown} left out, {_late} times too late, {_turns} turns");
         }
 
         /// <summary>Everything of one device, which works or fails
@@ -253,16 +272,24 @@ namespace PadForge.Services.RemotePlay.Watch
             while (Next() is { } picture) picture.Dispose();
         }
 
+        /// <summary>How long nothing is due for the watch. While a stream runs,
+        /// packets are asked for again and reported. The other PC may also not
+        /// have heard yet that a key is up, when the window is already
+        /// minimized.</summary>
+        private long Beat => _watch.Input is { } input && (!_rests || input.Unheard > 0) ? Quick
+            : _minimized || _state == LinkWatchState.Waiting ? Slowest : Slow;
+
         private void Turn()
         {
+            _turns++;
             long now = MediaClock.Now;
-            if (now >= _nextTick)
+            bool due = Interlocked.Exchange(ref _due, false);
+            if (due || now >= _nextTick)
             {
-                _nextTick = now + (_state is LinkWatchState.Asking or LinkWatchState.Interrupted
-                    || _state is LinkWatchState.Starting or LinkWatchState.Watching && !_rests ? Quick : Slow);
                 _watch.Tick(now);
                 Follow(_watch.State);
-                if (now >= _nextLook)
+                _nextTick = now + Beat;
+                if (due || now >= _nextLook)
                 {
                     _nextLook = now + Slow;
                     Look(now);
@@ -320,12 +347,12 @@ namespace PadForge.Services.RemotePlay.Watch
             if (awake != _awake) _display?.StayOn(_awake = awake);
             if (_card?.Gpu.Ended == true) throw new InvalidOperationException("the driver ended the device");
             if (minimized || _failed || window == 0 || !plays && _state is not (LinkWatchState.Asking or LinkWatchState.Waiting or LinkWatchState.Starting)) return;
-            if (_card?.Window == window && _display.Holds(window)) return;
+            if (_card?.Window == window && _display.Holds(window) || now < _nextTry) return;
 
             try { _display = _find(window); }
             catch (ScreenGrabberUnavailable)
             {
-                _nextLook = now + MediaClock.Second; // no display is on, and nobody sees the picture
+                _nextTry = now + MediaClock.Second; // no display is on, and nobody sees the picture
                 return;
             }
             _beat?.Dispose();

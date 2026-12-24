@@ -27,7 +27,9 @@ namespace PadForge.Common
     /// Declared German would turn a typed "0.5" into 5. So a language is
     /// declared only when its culture writes numbers as en-US does, which
     /// <see cref="WritesNumbersAsEnUsDoes"/> checks and UiLanguageTests
-    /// holds against every number format in the markup.</para>
+    /// holds against every number format in the markup. A comma typed or
+    /// pasted into a decimal number's box is taken as the point
+    /// (<see cref="DecimalComma"/>).</para>
     ///
     /// <para>The direction is for Arabic, Persian, Urdu and Central Kurdish
     /// (#505). A window laid out right to left mirrors its panels. Drawings
@@ -109,6 +111,7 @@ namespace PadForge.Common
             EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent,
                 new RoutedEventHandler(OnWindowLoaded));
             TextDirection.Start();
+            DecimalComma.Start();
             PadForge.Resources.Strings.Strings.CultureChanged += Apply;
             Apply();
         }

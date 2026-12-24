@@ -578,6 +578,14 @@ namespace PadForge.Services.RemotePlay
             }
         }
 
+        /// <summary>The device has other room for the picture now, or cannot
+        /// keep up. Nobody picked that, so it is not kept.</summary>
+        internal void Fit(RemotePlayLine line, int width, int height, int fps)
+        {
+            lock (_sync)
+                if (line?.Session is { } session && ReferenceEquals(session.Line, line)) session.Stream?.Fit(width, height, fps);
+        }
+
         /// <summary>There can be no picture for the session this stream belongs
         /// to. One that another stream has replaced ends nothing.</summary>
         internal void End(IRemotePlayStream stream, RemotePlayEnd why) => End(s => ReferenceEquals(s.Stream, stream), why);

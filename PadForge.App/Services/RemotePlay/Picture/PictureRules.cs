@@ -16,22 +16,29 @@ namespace PadForge.Services.RemotePlay.Picture
                 Math.Clamp(fps, 30, 120), (float)view.Pointer);
     }
 
-    /// <summary>The most a quality gives: lines, pictures a second and bits a
-    /// second.</summary>
-    internal readonly record struct QualityLimits(int Lines, int Fps, int Rate)
+    /// <summary>The most a quality gives: lines, pictures a second, bits a
+    /// second, and bits for one pixel of one picture.</summary>
+    internal readonly record struct QualityLimits(int Lines, int Fps, int Rate, double Each)
     {
         public static QualityLimits Of(RemotePlayQuality quality) => quality switch
         {
-            RemotePlayQuality.Best => new(int.MaxValue, 120, 50_000_000),
-            RemotePlayQuality.Fastest => new(720, 120, 10_000_000),
-            _ => new(1080, 60, 20_000_000),
+            RemotePlayQuality.Best => new(int.MaxValue, 120, 50_000_000, 0.4),
+            RemotePlayQuality.Fastest => new(720, 120, 10_000_000, 0.2),
+            _ => new(1080, 60, 20_000_000, 0.2),
         };
 
         /// <summary>The same where the processor encodes. 1080 lines 60 times a
         /// second cost a whole core of a fast one, and either half of that costs
         /// half.</summary>
         public static QualityLimits OnProcessor(RemotePlayQuality quality)
-            => quality == RemotePlayQuality.Best ? new(1080, 30, 20_000_000) : new(720, 60, 10_000_000);
+            => quality == RemotePlayQuality.Best ? new(1080, 30, 20_000_000, 0.4) : new(720, 60, 10_000_000, 0.2);
+
+        /// <summary>The most bits a second for pictures of that size. More would
+        /// add little to them, and a slow device has to take them all. Moonlight
+        /// starts 720 lines at 60 pictures a second with 10 Mbit/s and 1080 with
+        /// 20 (app/settings/streamingpreferences.cpp).</summary>
+        public int RateOf((int Width, int Height) size, int fps)
+            => (int)Math.Clamp(Each * size.Width * size.Height * fps, 1_000_000, Rate);
     }
 
     internal static class PictureSize

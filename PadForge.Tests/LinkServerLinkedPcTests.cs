@@ -201,6 +201,8 @@ namespace PadForge.Tests
             Assert.True(pc.Watched.TryDequeue(out var watched));
             Assert.True(await WaitUntil(() => !watched.Viewer.Starting, 5000));
             Assert.Equal((FirstDisplay, 2532, 1170), (watched.Display, watched.Viewer.Wish.Long, watched.Viewer.Wish.Short));
+            Assert.True(page.Talk.Say("""{"type":"view","stream":{"width":1152,"height":720,"rate":60}}"""));
+            Assert.True(await WaitUntil(() => (watched.Viewer.Wish.Long, watched.Viewer.Wish.Short) == (1152, 720), 5000), watched.Viewer.Wish.ToString());
 
             Assert.True(page.Talk.Say("""{"type":"leave"}"""));
             Assert.Equal("left", Of(page.Hears("ended"), "why"));

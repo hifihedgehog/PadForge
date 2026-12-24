@@ -2,6 +2,7 @@ using System.Net;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using PadForge.Engine.RemotePlay;
+using PadForge.Engine.RemotePlay.Link;
 
 namespace PadForge.Services.RemotePlay
 {
@@ -13,8 +14,11 @@ namespace PadForge.Services.RemotePlay
     /// <para>The device speaks first:
     /// <c>{type:"ask", name, resume, pad, view}</c>, then
     /// <c>{type:"view", view}</c> for each change and <c>{type:"leave"}</c> to
-    /// stop. It hears <c>waiting</c>, <c>allowed</c> and <c>ended</c>, each once
-    /// it is so. Once a browser is allowed it makes a WebRTC offer,
+    /// stop. In <c>{type:"view", stream:{width, height, rate}}</c> its room for
+    /// the picture is another one, or it takes fewer pictures a second because
+    /// it could not keep up. It hears <c>waiting</c>, <c>allowed</c> and
+    /// <c>ended</c>, each once it is so. Once a browser is allowed it makes a
+    /// WebRTC offer,
     /// <c>{type:"offer", turn, sdp, width, height, fps}</c>, and hears
     /// <c>{type:"answer", turn, sdp}</c>. The picture goes past the talk from
     /// then on. <c>{type:"rest", on}</c> says that nobody looks at the picture,
@@ -73,7 +77,10 @@ namespace PadForge.Services.RemotePlay
                     if (host.Answer(line, local(message), Text(message, "sdp") ?? "", Whole(message, "width"), Whole(message, "height"), Whole(message, "fps")) is { } sdp)
                         line.Tell(new RemotePlayAnswer(Whole(message, "turn"), sdp));
                     break;
-                case "view" when message.TryGetProperty("view", out var view): sessions.Look(line, v => v.With(view)); break;
+                case "view":
+                    if (message.TryGetProperty("view", out var view)) sessions.Look(line, v => v.With(view));
+                    if (LinkStreamWish.Read(message) is { } room) sessions.Fit(line, room.Width, room.Height, (int)Math.Round(room.Rate));
+                    break;
                 case "rest": sessions.Rest(line, message.TryGetProperty("on", out var on) && on.ValueKind == JsonValueKind.True); break;
                 case "leave": sessions.Leave(line); break;
                 case "pointer": sessions.InputOf(line)?.AskPointer(); break;

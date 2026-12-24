@@ -70,6 +70,7 @@ namespace PadForge.Services.RemotePlay.Picture
         private int _wantsWhole, _wishes;
         private Task<Encoding> _opening;
         private long _openAt, _lastTime, _nextLines;
+        private int _mostRate;
         /// <summary>The device whose card this viewer has left for the
         /// processor, for how long, and when it tries the card again.</summary>
         private StreamGpu _left;
@@ -113,7 +114,6 @@ namespace PadForge.Services.RemotePlay.Picture
             set
             {
                 _wish = value;
-                _sender.Rate.SetMost(QualityLimits.Of(value.Quality).Rate);
                 // The pointer may have another size on a screen that stands still.
                 Interlocked.Increment(ref _wishes);
                 Wake?.Invoke();
@@ -256,14 +256,16 @@ namespace PadForge.Services.RemotePlay.Picture
             var limits = processor ? QualityLimits.OnProcessor(wish.Quality) : QualityLimits.Of(wish.Quality);
             int fps = Math.Min(limits.Fps, wish.Fps);
             (int Width, int Height) Size(int lines) => PictureSize.Fit(pictures.Width, pictures.Height, wish, Math.Min(limits.Lines, lines));
+            var full = Size(int.MaxValue);
+            int most = limits.RateOf(full, fps);
+            if (most != _mostRate) _sender.Rate.SetMost(_mostRate = most);
             if (now >= _nextLines && _encoding is { } e)
             {
                 _nextLines = now + 100 * MediaClock.Millisecond;
-                var full = Size(int.MaxValue);
                 _lines.Look(Math.Min(full.Width, full.Height), lines => PictureLines.Least(Size(lines), fps), _sender.Rate.Target, e.Rate.Lately(now), e.Rate.Over, now);
             }
             var (width, height) = Size(_lines.Most);
-            return new EncoderPlan(width, height, fps, limits.Rate, _profile);
+            return new EncoderPlan(width, height, fps, most, _profile);
         }
 
         /// <summary>An encoder failed or did not open. The card lets a program

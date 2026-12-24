@@ -53,6 +53,20 @@ namespace PadForge.Tests
         public void ThePicture_FitsTheViewersScreen(int width, int height, int longer, int shorter, int lines, int right, int down)
             => Assert.Equal((right, down), PictureSize.Fit(width, height, new StreamWish(RemotePlayQuality.Best, longer, shorter, 60, 1), lines));
 
+        /// <summary>A quality's rate is for the largest pictures it gives.
+        /// Smaller ones get fewer bits, which a slow device has to take as
+        /// well.</summary>
+        [Theory]
+        [InlineData(RemotePlayQuality.Balanced, 1728, 1080, 60, 20_000_000)]
+        [InlineData(RemotePlayQuality.Balanced, 1152, 720, 60, 9_953_280)]
+        [InlineData(RemotePlayQuality.Balanced, 864, 540, 60, 5_598_720)]
+        [InlineData(RemotePlayQuality.Balanced, 256, 128, 30, 1_000_000)]
+        [InlineData(RemotePlayQuality.Fastest, 1280, 720, 60, 10_000_000)]
+        [InlineData(RemotePlayQuality.Best, 2560, 1600, 60, 50_000_000)]
+        [InlineData(RemotePlayQuality.Best, 1152, 720, 60, 19_906_560)]
+        public void SmallPictures_GetFewerBits(RemotePlayQuality quality, int width, int height, int fps, int rate)
+            => Assert.Equal(rate, QualityLimits.Of(quality).RateOf((width, height), fps));
+
         // ─────────────────────────────────────────────
         //  Pace and rate
         // ─────────────────────────────────────────────

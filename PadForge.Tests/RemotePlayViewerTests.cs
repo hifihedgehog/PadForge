@@ -316,6 +316,33 @@ namespace PadForge.Tests
         }
 
         // ─────────────────────────────────────────────
+        //  Its size
+        // ─────────────────────────────────────────────
+
+        /// <summary>A viewer that asks for less gets smaller pictures, fewer of
+        /// them, and fewer bits. More room than the display fills changes
+        /// nothing, so the encoder stays.</summary>
+        [Fact]
+        public void LessRoom_IsASmallerPictureWithFewerBits()
+        {
+            using var rig = new Rig();
+            var maker = new Maker();
+            var viewer = rig.Watch(maker);
+            var rate = ((MediaSender)Get(viewer, "_sender")).Rate;
+            rig.Until(() => maker.Shows != null);
+            Assert.Equal(new EncoderPlan(640, 360, 60, 2_764_800, "640c"), maker.Shows.Plan);
+            Assert.InRange(rate.Target, 2_700_000, 2_764_800);
+
+            viewer.Wish = viewer.Wish with { Long = 2532, Short = 1170 };
+            rig.Until(() => rig.Rests(viewer));
+            Assert.Single(maker.Tries);
+            viewer.Wish = viewer.Wish with { Long = 600, Short = 300, Fps = 50 };
+            rig.Until(() => maker.Made.Count == 2 && maker.Shows != null);
+            Assert.Equal(new EncoderPlan(532, 300, 50, 1_596_000, "640c"), maker.Shows.Plan);
+            Assert.InRange(rate.Target, 1_500_000, 1_596_000);
+        }
+
+        // ─────────────────────────────────────────────
         //  An encoder in trouble
         // ─────────────────────────────────────────────
 

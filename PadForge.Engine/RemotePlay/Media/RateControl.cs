@@ -77,7 +77,7 @@ public sealed class RateControl
         }
     }
 
-    /// <summary>Another most, when the viewer picks another quality.</summary>
+    /// <summary>Another most, for another quality or for pictures of another size.</summary>
     public void SetMost(int most)
     {
         lock (_sent)

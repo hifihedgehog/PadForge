@@ -273,6 +273,68 @@ namespace PadForge.Tests
             if (can != null) Assert.Equal("[1920,1080,120]", page.Json("[asked.video.width, asked.video.height, asked.video.framerate]"));
         }
 
+        private const string Rooms = "sockets[0].sent.splice(0).map(function (m) { return [m.type, m.stream || m.view]; })";
+
+        /// <summary>A device whose decoder takes fewer pictures than arrive
+        /// gets smaller ones, a step at a time, and its menu says so. The size
+        /// holds for the next connection too, and is no pick: this browser does
+        /// not keep it. A quality that is picked again brings the whole picture
+        /// back.</summary>
+        [Fact]
+        public void ADeviceThatIsTooSlow_GetsSmallerPictures()
+        {
+            var page = Playing().Run("nodes.picture.videoWidth = 1728; nodes.picture.videoHeight = 1080");
+            page.Second(60, 50, times: 6);
+            Assert.Equal(("[]", true), (page.Json(Rooms), page.Is("nodes.qualityNote.hidden")));
+            page.Second(60, 50);
+            Assert.Equal("""[["view",{"width":1152,"height":720,"rate":60}]]""", page.Json(Rooms));
+            Assert.False(page.Is("nodes.qualityNote.hidden"));
+
+            // The new size gets its time before it is judged.
+            page.Run("nodes.picture.videoWidth = 1152; nodes.picture.videoHeight = 720").Second(60, 50, times: 5);
+            Assert.Equal("[]", page.Json(Rooms));
+            page.Second(60, 50);
+            Assert.Equal("""[["view",{"width":864,"height":540,"rate":60}]]""", page.Json(Rooms));
+            page.Run("nodes.picture.videoWidth = 864; nodes.picture.videoHeight = 540").Second(60, 10, times: 20);
+            Assert.Equal("[]", page.Json(Rooms));
+
+            page.Run("ends(0); advance(500)");
+            Assert.Equal("[864,540,60]", page.Json("sockets[0].sent.splice(0).map(function (m) { return [m.width, m.height, m.fps]; })[0]"));
+            Assert.DoesNotContain("540", page.Text("localStorage.getItem('padforge_play')"));
+            page.Pick("quality", "balanced");
+            Assert.Equal(("""[["view",{"width":2532,"height":1170,"rate":60}]]""", true), (page.Json(Rooms), page.Is("nodes.qualityNote.hidden")));
+            page.Run("reply(0, 2); nodes.picture.frame()").Run("nodes.picture.videoHeight = 1080").Second(60, 40, times: 7);
+            page.Run("sockets[0].sent = []").Pick("quality", "best");
+            Assert.Equal("""[["view",{"quality":"best"}],["view",{"width":2532,"height":1170,"rate":60}]]""", page.Json(Rooms));
+        }
+
+        /// <summary>At more than 60 pictures a second, a device that is too slow
+        /// first gets 60, of the same size.</summary>
+        [Fact]
+        public void ATooFastStream_GetsSlowerFirst()
+        {
+            var page = Playing().Run("nodes.picture.videoWidth = 1152; nodes.picture.videoHeight = 720").Second(110, 90, times: 7);
+            Assert.Equal("""[["view",{"width":2532,"height":1170,"rate":60}]]""", page.Json(Rooms));
+            page.Second(60, 50, times: 6);
+            Assert.Equal("""[["view",{"width":864,"height":540,"rate":60}]]""", page.Json(Rooms));
+        }
+
+        /// <summary>A device that keeps up keeps its picture. One or two
+        /// pictures may still be in its decoder, what the network lost is not its
+        /// fault, a still screen says nothing, and a hitch passes.</summary>
+        [Theory]
+        [InlineData("60 58 0")]
+        [InlineData("60 40 2")]
+        [InlineData("15 5 0")]
+        [InlineData("60 40 0, 60 40 0, 60 70 0")]
+        public void ADeviceThatKeepsUp_KeepsItsPicture(string seconds)
+        {
+            var page = Playing().Run("nodes.picture.videoWidth = 1728; nodes.picture.videoHeight = 1080");
+            for (int i = 0; i < 10; i++)
+                foreach (var s in seconds.Split(", ").Select(s => s.Split(' ').Select(int.Parse).ToArray())) page.Second(s[0], s[1], s[2]);
+            Assert.Equal(("[]", true), (page.Json(Rooms), page.Is("nodes.qualityNote.hidden")));
+        }
+
         /// <summary>A picture that is already running goes on under a dropped
         /// line's card until the next one has its first. An answer to the offer
         /// before is not the new one's.</summary>
@@ -1324,6 +1386,15 @@ namespace PadForge.Tests
             public Page Finger(string kind, params (int Finger, double X, double Y)[] at)
                 => Run("touch(nodes.picture, '" + kind + "', " + JsonSerializer.Serialize(at.Select(f => new[] { f.Finger, f.X, f.Y })) + ")");
 
+            /// <summary>Seconds in which so many pictures arrived, so many came
+            /// out of the browser's decoder, and so many packets had to be asked
+            /// for again.</summary>
+            public Page Second(int came, int shown, int lost = 0, int times = 1)
+            {
+                while (times-- > 0) Run($"second({came}, {shown}, {lost})");
+                return this;
+            }
+
             /// <summary>What went to the PC on the talk's line since the last
             /// look, one touch written as its phase and place.</summary>
             public string Said()
@@ -1432,7 +1503,13 @@ namespace PadForge.Tests
             window.devicePixelRatio = 3;
             function HTMLVideoElement() { }
             HTMLVideoElement.prototype.requestVideoFrameCallback = function () { };
-            function RTCPeerConnection() { this.takes = []; this.closed = false; this.connectionState = "new"; this.line = { state: "new", onstatechange: null }; }
+            function RTCPeerConnection() {
+                this.takes = [];
+                this.closed = false;
+                this.connectionState = "new";
+                this.line = { state: "new", onstatechange: null };
+                this.counts = { framesReceived: 0, framesDecoded: 0, nackCount: 0, packetsLost: 0 };
+            }
             RTCPeerConnection.prototype = {
                 addTransceiver: function (kind, how) { if (!this.takes.length) peers.push(this); this.takes.push(kind + " " + how.direction); },
                 createOffer: function () { return Promise.resolve({ type: "offer", sdp: SDP }); },
@@ -1443,7 +1520,12 @@ namespace PadForge.Tests
                     for (var i = 0; i < this.takes.length; i++) this.ontrack({ streams: [stream] });
                     return Promise.resolve();
                 },
-                getReceivers: function () { return [{ transport: this.line }]; },
+                getReceivers: function () {
+                    var counts = this.counts;
+                    return [{ transport: this.line, getStats: function () {
+                        return Promise.resolve(new Map([["C1", { type: "codec" }], ["I1", Object.assign({ type: "inbound-rtp", timestamp: clock }, counts)]]));
+                    } }];
+                },
                 close: function () { this.closed = true; this.line.state = "closed"; }
             };
             nodes.picture.paused = true;
@@ -1457,6 +1539,13 @@ namespace PadForge.Tests
             // The PC's answer on a socket, and its goodbye to a peer.
             function reply(index, turn) { emit(index, "message", { type: "answer", turn: turn, sdp: "the PC's" }); }
             function ends(index) { var line = peers[index].line; line.state = "closed"; line.onstatechange(); }
+            function second(came, shown, lost) {
+                var counts = peers[peers.length - 1].counts;
+                counts.framesReceived += came;
+                counts.framesDecoded += shown;
+                counts.nackCount += lost;
+                advance(1000);
+            }
 
             function emit(index, kind, what) {
                 var socket = sockets[index];

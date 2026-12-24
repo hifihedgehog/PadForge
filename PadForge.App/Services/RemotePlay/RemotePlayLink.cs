@@ -73,11 +73,7 @@ namespace PadForge.Services.RemotePlay
                 if (_wish is { } wish)
                 {
                     if (RemotePlayTalk.Text(message, "type") == "offer") return;
-                    if (LinkStreamWish.Read(message) is { } room)
-                    {
-                        _wish = wish with { Width = room.Width, Height = room.Height };
-                        _stream?.Fit(room.Width, room.Height);
-                    }
+                    if (LinkStreamWish.Read(message) is { } room) _wish = room with { Slot = wish.Slot, Rate = room.Rate > 0 ? room.Rate : wish.Rate };
                 }
                 link._words.Hear(_line, message, Local);
             }

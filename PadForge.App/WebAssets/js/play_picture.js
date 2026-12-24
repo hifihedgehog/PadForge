@@ -6,6 +6,7 @@
 //       offer:   function (sdp, turn) {},   // for the PC, whose answer carries the same turn
 //       playing: function () {},            // a picture is on the screen
 //       tap:     function () {},            // this browser plays nothing before a tap
+//       slow:    function (less) {},        // this device cannot keep up: the width and height or the fps it needs instead
 //       over:    function () {}             // the connection ended, and not by stop() or hold()
 //   });
 //
@@ -14,6 +15,8 @@
 var PlayPicture = function (video, on) {
     "use strict";
     var pc = null, last = null, turn = 0, wanted = false, tapped = false, drawn = false;
+    var STEPS = [1440, 1080, 720, 540];              // the lines of a picture that a slow device gets instead
+    var looking = 0, before = null, slow = 0;        // seconds in a row in which this device was too slow
 
     function start() {
         hold();
@@ -31,6 +34,9 @@ var PlayPicture = function (video, on) {
             drawn = false;
             video.requestVideoFrameCallback(function () { if (pc === mine) { drawn = true; ready(); } });
             play();
+            before = null;
+            slow = -3;
+            looking = setInterval(look, 1000);
         };
         mine.onconnectionstatechange = function () { if (mine.connectionState === "failed") over(mine); };
         mine.createOffer().then(function (offer) {
@@ -56,8 +62,33 @@ var PlayPicture = function (video, on) {
         on.over();
     }
 
+    // A decoder that is too slow takes fewer pictures than arrive. The others wait, so the picture comes late, until the
+    // browser drops them. Three seconds of that in a row, and the device gets 60 pictures a second at most, or smaller
+    // ones. A new size has three seconds to start. A still screen sends few pictures, so it says nothing, and what the
+    // network loses is not this device's fault. The PC sees that and sends less by itself.
+    function look() {
+        var mine = pc;
+        mine.getReceivers()[0].getStats().then(function (report) {
+            var was = before, now = null;
+            report.forEach(function (entry) { if (entry.type === "inbound-rtp") now = entry; });
+            if (pc !== mine) return;
+            before = now;
+            if (!was || !now) return;
+            var came = now.framesReceived - was.framesReceived, shown = now.framesDecoded - was.framesDecoded;
+            var lost = now.nackCount !== was.nackCount || now.packetsLost !== was.packetsLost;
+            slow = came > 20 && shown < 0.95 * came && !lost ? slow + 1 : 0;
+            if (slow < 3) return;
+            slow = -3;
+            if (came * 1000 / (now.timestamp - was.timestamp) > 75) { on.slow({ fps: 60 }); return; }
+            var w = video.videoWidth, h = video.videoHeight, low = Math.min(w, h);
+            var lines = STEPS.filter(function (s) { return s < low; })[0];
+            if (lines) on.slow({ width: Math.round(w * lines / low), height: Math.round(h * lines / low) });
+        }).catch(function () { });
+    }
+
     // Leaves the connection, and its last picture on the screen until the next one's first. A closed one shows black.
     function hold() {
+        clearInterval(looking);
         if (last && pc) pc.close(); else last = pc || last;
         pc = null;
     }

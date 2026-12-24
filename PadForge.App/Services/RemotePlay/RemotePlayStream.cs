@@ -14,6 +14,12 @@ namespace PadForge.Services.RemotePlay
         /// <summary>Whether nobody looks at the device's page now.</summary>
         void Rest(bool on);
 
+        /// <summary>The device has other room for the picture now, or cannot
+        /// keep up with what it gets.</summary>
+        /// <param name="fps">The most pictures a second it takes, or 0 when that
+        /// stays.</param>
+        void Fit(int width, int height, int fps);
+
         /// <summary>What the device does on this PC.</summary>
         RemotePlayInput Input { get; }
 
@@ -37,9 +43,8 @@ namespace PadForge.Services.RemotePlay
         private readonly MediaSender _sender;
         private readonly Action _hangUp;
         private readonly string _profile;
-        private readonly int _fps;
         private readonly bool _hears;
-        private int _width, _height;
+        private int _width, _height, _fps;
         private StreamViewer _viewer;
         private RemotePlayView _view;
         private string _display;
@@ -107,13 +112,11 @@ namespace PadForge.Services.RemotePlay
             }
         }
 
-        /// <summary>The device's room for the picture is another one
-        /// now.</summary>
-        internal void Fit(int width, int height)
+        public void Fit(int width, int height, int fps)
         {
             lock (_gate)
             {
-                (_width, _height) = (width, height);
+                (_width, _height, _fps) = (width, height, fps > 0 ? fps : _fps);
                 if (_view != null) Look();
             }
         }

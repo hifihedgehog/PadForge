@@ -426,6 +426,11 @@ namespace PadForge.Tests
             Assert.True(first.HearsGoodbye(Soon));
             await Say(page, """{"type":"view","view":{"quality":"fastest"}}""");
             await Until(() => next.Wish.Quality == RemotePlayQuality.Fastest);
+            // A phone that cannot keep up asks for less, and names its pictures a second only when it wants fewer of them.
+            await Say(page, """{"type":"view","stream":{"width":1152,"height":720,"rate":30}}""");
+            await Until(() => next.Wish == new StreamWish(RemotePlayQuality.Fastest, 1152, 720, 30, 2));
+            await Say(page, """{"type":"view","view":{"quality":"best"},"stream":{"width":864,"height":540}}""");
+            await Until(() => next.Wish == new StreamWish(RemotePlayQuality.Best, 864, 540, 30, 2));
             next.Held(true);
             var held = await Hear(page);
             Assert.Equal(("held", true), (Text(held, "type"), held.GetProperty("on").GetBoolean()));

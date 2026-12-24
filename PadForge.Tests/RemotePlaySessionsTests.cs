@@ -756,6 +756,7 @@ namespace PadForge.Tests
             public RemotePlayInput Input { get; } = new(new TouchOutput(_ => 0));
             public void See(RemotePlayView view) => Told.Add(view.Quality.ToString());
             public void Rest(bool on) => Told.Add(on ? "rest" : "go on");
+            public void Fit(int width, int height, int fps) => Told.Add($"{width}x{height} at {fps}");
             public void End() => Told.Add("end");
         }
 
@@ -778,19 +779,22 @@ namespace PadForge.Tests
             rig.Sessions.Look(line, v => v.With(Json("""{"quality":"best"}""")));
             rig.Sessions.Rest(line, true);
             rig.Sessions.Rest(line, false);
-            Assert.Equal(new[] { "Balanced", "Best", "rest", "go on" }, first.Told);
+            rig.Sessions.Fit(line, 1152, 720, 60);
+            Assert.Equal(new[] { "Balanced", "Best", "rest", "go on", "1152x720 at 60" }, first.Told);
 
             rig.Sessions.Lost(line);
             rig.Sessions.Rest(line, true);
+            rig.Sessions.Fit(line, 1, 1, 1);
+            rig.Sessions.Fit(null, 1, 1, 1);
             Assert.False(rig.Sessions.Show(line, second));
-            Assert.Equal(4, first.Told.Count);
+            Assert.Equal(5, first.Told.Count);
             var next = rig.Ask(rig.Key);
             Assert.Equal((false, true), (rig.Sessions.MayWatch(line), rig.Sessions.MayWatch(next)));
             rig.Sessions.Look(next, v => v.With(Json("""{"quality":"fastest"}""")));
             Assert.Equal("Fastest", first.Told.Last());
 
             Assert.True(rig.Sessions.Show(next, second));
-            Assert.Equal((6, "end"), (first.Told.Count, first.Told.Last()));
+            Assert.Equal((7, "end"), (first.Told.Count, first.Told.Last()));
             rig.Sessions.End(first, RemotePlayEnd.Failed);
             Assert.Equal(RemotePlayState.Allowed, rig.Entry.State);
             rig.Sessions.End(second, RemotePlayEnd.Unreachable);

@@ -321,11 +321,13 @@
     // js/play_picture.js makes it. A connection that ends while the PC still
     // talks is made again, three times without a picture at most.
     var starts = 0, again = null, most = PlayPicture.possible ? PlayPicture.most() : null;
+    var room = most;         // the same, or less once this device could not keep up
     var picture = PlayPicture($("picture"), {
         offer: function (sdp, turn) {
             if (!/ H264\/90000/i.test(sdp)) { giveUp("noBrowser"); return; }
-            most.then(function (m) { tell({ type: "offer", turn: turn, sdp: sdp, width: m.width, height: m.height, fps: m.fps }); });
+            room.then(function (m) { tell({ type: "offer", turn: turn, sdp: sdp, width: m.width, height: m.height, fps: m.fps }); });
         },
+        slow: function (less) { refit(room.then(function (m) { return Object.assign({}, m, less); })); },
         playing: function () { starts = 0; show(covered ? "held" : "playing"); },
         tap: function () { show("tap"); },
         over: function () {
@@ -335,6 +337,13 @@
             again = setTimeout(function () { show("lost"); startPicture(); }, 500);
         }
     });
+
+    // The PC sends its picture for that room from now on.
+    function refit(to) {
+        room = to;
+        $("qualityNote").hidden = room === most;
+        room.then(function (m) { tell({ type: "view", stream: { width: m.width, height: m.height, rate: m.fps } }); });
+    }
 
     function giveUp(reason) {
         tell({ type: "leave" });
@@ -481,6 +490,8 @@
 
     // ── What is picked ──
     function pick(name, value) {
+        // A quality that is picked, or picked again, is for the whole screen.
+        if (name === "quality" && room !== most) refit(most);
         if (view[name] === value) return;
         view[name] = value;
         if (heard) {

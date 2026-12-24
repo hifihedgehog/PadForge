@@ -709,11 +709,13 @@
         if (shown) at = freePlace(across, down, count * BAR_BUTTON[0], BAR_BUTTON[1]);
         else {
             var room = input.room(), tall = count * BAR_BUTTON[1];
-            column = room.under - (stage.clientHeight - box.offsetTop - down) < BAR_BUTTON[1];
-            barOver = column && room.beside < BAR_BUTTON[0];
+            // The pad's box has nothing of what a notch and a phone's bottom line take.
+            var beside = room.beside - (stage.clientWidth - box.offsetLeft - across), under = room.under - (stage.clientHeight - box.offsetTop - down);
+            column = under < BAR_BUTTON[1];
+            barOver = column && beside < BAR_BUTTON[0];
             at = !column ? [(across - count * BAR_BUTTON[0]) / 2, down - BAR_BUTTON[1]]
                 : barOver ? [across - BAR_BUTTON[0], (down - tall) / 2]
-                : [stage.clientWidth - box.offsetLeft - (room.beside + BAR_BUTTON[0]) / 2, stage.clientHeight - box.offsetTop - CORNER - tall];
+                : [across - (beside + BAR_BUTTON[0]) / 2, stage.clientHeight - box.offsetTop - CORNER - tall];
         }
         bar.classList.toggle("column", column);
         bar.style.left = box.offsetLeft + at[0] + "px";

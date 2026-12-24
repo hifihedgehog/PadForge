@@ -1333,6 +1333,19 @@ namespace PadForge.Tests
             Assert.Equal((x, y, column ? 64 : 128, column ? 88 : 44), (Math.Round(page.Bar.X, 2), Math.Round(page.Bar.Y, 2), page.Bar.Width, page.Bar.Height));
         }
 
+        /// <summary>An iPhone held sideways keeps 47 pixels free at both
+        /// sides, because its notch is at one of them, and 21 at the bottom. The
+        /// bar has none of that. From the Home Screen the rest beside the
+        /// picture is too narrow for it, and in a tab it is not.</summary>
+        [Theory]
+        [InlineData(390, 733, 118.5)]
+        [InlineData(340, 728.61, 188)]
+        public void TheBar_KeepsOffANotch(int height, double x, double y)
+        {
+            var page = Playing(new Page(width: 844, height: height, before: $"nodes.pad.at = {{ left: 47, top: 0, width: 750, height: {height - 21} }}"), input: true).Click("padButton");
+            Assert.Equal((x, y, 64, 132), (Math.Round(page.Bar.X, 2), Math.Round(page.Bar.Y, 2), page.Bar.Width, page.Bar.Height));
+        }
+
         /// <summary>A built pad the PC no longer has is the standard one. The
         /// page draws the pad it last had before the PC has spoken.</summary>
         [Fact]

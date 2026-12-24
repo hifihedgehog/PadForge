@@ -105,6 +105,120 @@ public sealed class VirtualControllerLifecycleAudit16Tests : IDisposable
         Assert.False(Field<bool[]>(im, "_extendedAppliedCustomize")[a]);
     }
 
+    private const string PadP = "reorder-probe-p", PadQ = "reorder-probe-q";
+
+    /// <summary>A pad with a controller that is registered as a create
+    /// leaves it, its game rumbling at <paramref name="left"/>.</summary>
+    private static HMaestroVirtualController Rumbling(InputManager im, string profile, int pad, ushort left)
+    {
+        im.SlotControllerTypes[pad] = VirtualControllerType.Extended;
+        im.SlotProfileIds[pad] = profile;
+        var vc = Hm(profile, pad);
+        typeof(HMaestroVirtualController).GetField("_deckLock", Private)!.SetValue(vc, new object());
+        vc.RegisterFeedbackCallback(pad, im.VibrationStates);
+        Publish(im, pad, vc);
+        GameRumble(vc, left);
+        return vc;
+    }
+
+    /// <summary>The game's rumble as the output handler takes it: a Steam
+    /// Deck's 0xEB, which needs no device.</summary>
+    private static void GameRumble(HMaestroVirtualController vc, ushort left)
+    {
+        var report = new byte[64];
+        report[0] = 0xEB;
+        report[5] = (byte)left;
+        report[6] = (byte)(left >> 8);
+        vc.DecodeDeckFeature(report, vc.Motors);
+    }
+
+    private static ushort Left(InputManager im, int pad) => im.VibrationStates[pad].LeftMotorSpeed;
+
+    /// <summary>A rumble that runs while two controllers change places goes
+    /// with its controller. It used to stay on the old slot, where the game
+    /// that set it could not stop it, and a game with one player never
+    /// writes to the controller that slot has now.</summary>
+    [Fact]
+    public void AReorderMovesARunningRumbleWithItsController()
+    {
+        const int a = 9, b = 10;
+        var im = new InputManager();
+        _managers.Add(im);
+        var vcA = Rumbling(im, PadP, a, 40000);
+        Rumbling(im, PadP, b, 0);
+        var set = im.VibrationStates[a];
+        set.HasDirectionalData = true;
+        set.SignedMagnitude = 5000;
+
+        im.RerouteVirtualControllersForReorder(VirtualControllerType.Extended,
+            new[] { a, b }, new[] { b, a });
+
+        Assert.Same(vcA, Field<IVirtualController[]>(im, "_virtualControllers")[b]);
+        Assert.Equal((0, 40000), ((int)Left(im, a), (int)Left(im, b)));
+        Assert.False(im.VibrationStates[a].HasDirectionalData);
+        // A test rumble's stop holds the object it wrote to.
+        Assert.Same(set, im.VibrationStates[b]);
+
+        GameRumble(vcA, 0);
+        Assert.Equal((0, 0), ((int)Left(im, a), (int)Left(im, b)));
+    }
+
+    /// <summary>A, B, C to B, C, A with C on another profile: A's controller
+    /// goes to B with its rumble, and B's and C's are destroyed. No slot keeps
+    /// a rumble whose controller is gone or went elsewhere.</summary>
+    [Fact]
+    public void AReorderThatDestroysControllersLeavesNoRumbleBehind()
+    {
+        const int a = 9, b = 10, c = 11;
+        var im = new InputManager();
+        _managers.Add(im);
+        var vcA = Rumbling(im, PadP, a, 10000);
+        Rumbling(im, PadP, b, 20000);
+        Rumbling(im, PadQ, c, 30000);
+
+        im.RerouteVirtualControllersForReorder(VirtualControllerType.Extended,
+            new[] { a, b, c }, new[] { b, c, a });
+
+        Assert.Same(vcA, Field<IVirtualController[]>(im, "_virtualControllers")[b]);
+        Assert.Equal((0, 10000, 0), ((int)Left(im, a), (int)Left(im, b), (int)Left(im, c)));
+        GameRumble(vcA, 0);
+        Assert.Equal(0, Left(im, b));
+    }
+
+    /// <summary>Two reorders while a slot's controller is still being made
+    /// give the slot other motors than the ones that controller registered
+    /// with. Once it is published its game's rumble is the slot's.</summary>
+    [Fact]
+    public void AControllerPublishedAfterAReorderStillReachesItsSlot()
+    {
+        const int pad = 9;
+        var im = new InputManager();
+        _managers.Add(im);
+        im.SlotControllerTypes[pad] = VirtualControllerType.Extended;
+        im.SlotProfileIds[pad] = PadP;
+        var vc = Hm(PadP, pad);
+        typeof(HMaestroVirtualController).GetField("_deckLock", Private)!.SetValue(vc, new object());
+        vc.RegisterFeedbackCallback(pad, im.VibrationStates);
+        im.VibrationStates[pad] = new Vibration();
+
+        Assert.True(im.TryPublishCreatedController(pad, vc, out var prior, out _));
+        Assert.Null(prior);
+        GameRumble(vc, 40000);
+        Assert.Equal(40000, Left(im, pad));
+    }
+
+    /// <summary>The two output handlers write to the controller's own motors.
+    /// They are subscribed on the SDK controller, which the test host never
+    /// makes, so the writes are read from the source.</summary>
+    [Fact]
+    public void NoOutputHandlerFindsItsMotorsByPadIndex()
+    {
+        string src = ExtrasPageTests.RepoText("PadForge.App", "Common", "Input", "HMaestroVirtualController.cs");
+        int handlers = src.IndexOf("_controller.OutputDecoded += (ctrl, e) =>", StringComparison.Ordinal);
+        Assert.True(handlers > 0, "the decoded-output handler moved");
+        Assert.DoesNotContain("vibrationStates", src[handlers..]);
+    }
+
     private sealed class ThrowingPad : IVirtualController
     {
         public bool Throws = true;

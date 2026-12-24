@@ -34,7 +34,13 @@ namespace PadForge.Common.Input
         // The latch _target is, or null.
         private HMaestroRefusalLatch _latch;
         private HMaestroFfbDecoder _ffbDecoder;
-        private Vibration[] _fbVibrationStates; // for the per-tick FFB re-evaluation
+        /// <summary>The motors this controller's game sets: the element
+        /// InputManager.VibrationStates holds for its pad. A reorder moves the
+        /// element with the controller, so a write needs no pad index and
+        /// cannot land on another controller's motors. Null before the
+        /// registration and once the controller is unregistered.</summary>
+        private volatile Vibration _motors;
+        internal Vibration Motors => _motors;
         private DualSensePassthroughDispatcher _ds5Dispatcher;
         private UserEffectsDispatcher _userEffectsDispatcher;
         // Guards _userEffectsDispatcher against the attach/teardown race:
@@ -1001,13 +1007,11 @@ namespace PadForge.Common.Input
         /// per-tick Submit path; no-op for non-PID profiles.</summary>
         public void TickFfb()
         {
-            var vibs = _fbVibrationStates;
-            int idx = FeedbackPadIndex;
-            if (_ffbDecoder == null || vibs == null || idx < 0 || idx >= vibs.Length) return;
-            // A null element makes Apply a no-op; returning here keeps the
-            // pack write below from re-publishing a stale computed pair.
-            if (vibs[idx] == null) return;
-            _ffbDecoder.ApplyIfDue(vibs[idx]);
+            // With no motors Apply does nothing, and the pack write below
+            // would publish a stale computed pair again.
+            var motors = _motors;
+            if (_ffbDecoder == null || motors == null) return;
+            _ffbDecoder.ApplyIfDue(motors);
 
             // Inbound pack (#236, owner directive: EVERY feedback source we
             // support is an LFE source): the PID / vendor FFB lane feeds
@@ -1662,41 +1666,43 @@ namespace PadForge.Common.Input
         /// DestroyVirtualController BEFORE the motor zero: the driver-side
         /// OutputDecoded / OutputReceived handlers die only when the async
         /// dispose reaches _controller.Dispose() (seconds later for
-        /// xinputhid), and every one of them guards on FeedbackPadIndex,
-        /// so parking it at -1 makes late callbacks no-op instead of
-        /// repopulating a slot this VC no longer owns.</summary>
+        /// xinputhid), and every one of them guards on FeedbackPadIndex
+        /// and on its motors, so parking the one at -1 and dropping the
+        /// other makes late callbacks no-op instead of repopulating a slot
+        /// this VC no longer owns.</summary>
         public void UnregisterFeedback()
         {
             int pad = FeedbackPadIndex;
             FeedbackPadIndex = -1;
-            _fbVibrationStates = null;
+            _motors = null;
             Peripherals.GameLightbarCapture.Withdraw(pad, _gameLightbar);
         }
 
-        /// <summary>Plays a Steam Deck haptic command on the slot's two
-        /// motors (#338). Steam drives a Deck's rumble with vendor feature
-        /// commands on the controller interface, decoded byte-for-byte per
+        /// <summary>Plays a Steam Deck haptic command on this controller's
+        /// two <paramref name="motors"/> (#338). Steam drives a Deck's
+        /// rumble with vendor feature commands on the controller
+        /// interface, decoded byte-for-byte per
         /// HandheldCompanion's SteamDeckTarget.HandleOutput (proven against
         /// live Steam): 0xEB trigger rumble (u16 speeds at 5/7), 0xEA haptic
         /// (intensity at 4 plus signed gain at 5, x8), 0x8F the classic pulse
         /// train (period u16 at 5, count u16 at 7, gain at 9). The persona's
         /// reports are id-less, so the command byte is data[0].</summary>
-        internal void DecodeDeckFeature(int idx, ReadOnlySpan<byte> data, Vibration[] vibrationStates)
+        internal void DecodeDeckFeature(ReadOnlySpan<byte> data, Vibration motors)
         {
             switch (data[0])
             {
                 case 0xEB when data.Length >= 9:
                     // HC scales /256 to a byte then back out. The motors
                     // here take the u16 as it is.
-                    PlayDeckMotors(idx, (ushort)(data[5] | (data[6] << 8)),
-                        (ushort)(data[7] | (data[8] << 8)), -1, vibrationStates);
+                    PlayDeckMotors(motors, (ushort)(data[5] | (data[6] << 8)),
+                        (ushort)(data[7] | (data[8] << 8)), -1);
                     break;
                 case 0xEA when data.Length >= 6:
                 {
                     int durMs = DeckHapticMs(data);
                     int v = durMs == 0 ? 0 : data[4] + unchecked((sbyte)data[5]) * 8;
                     ushort mag = (ushort)(Math.Clamp(v, 0, 255) * 257);
-                    PlayDeckMotors(idx, mag, mag, durMs, vibrationStates);
+                    PlayDeckMotors(motors, mag, mag, durMs);
                     break;
                 }
                 case 0x8F when data.Length >= 10:
@@ -1706,7 +1712,7 @@ namespace PadForge.Common.Input
                     ushort mag = (ushort)(Math.Min(255, count * 16 + data[9]) * 257);
                     // A pulse train is finite: stop when it ends, the way HC does.
                     int durMs = Math.Max(1, (int)Math.Ceiling(period * (long)count / 1000.0));
-                    PlayDeckMotors(idx, mag, mag, durMs, vibrationStates);
+                    PlayDeckMotors(motors, mag, mag, durMs);
                     break;
                 }
                 // An unrecognized command (settings writes, mappings,
@@ -1742,9 +1748,9 @@ namespace PadForge.Common.Input
             _ => 150,
         };
 
-        /// <summary>Sets the slot's two motors for a Deck command and stops
-        /// them after <paramref name="durMs"/>, unless a newer command came by
-        /// then. 0 and below arm no stop.
+        /// <summary>Sets the two <paramref name="motors"/> for a Deck command
+        /// and stops them after <paramref name="durMs"/>, unless a newer
+        /// command came by then. 0 and below arm no stop.
         ///
         /// <para>The yield used to be a magnitude compare, which cannot tell a
         /// newer pulse of equal amplitude from the one it queued against: two
@@ -1752,20 +1758,19 @@ namespace PadForge.Common.Input
         /// other short. The generation is stamped by every command, so only
         /// the one that queued this stop can still own it.</para>
         ///
-        /// <para>The slot is re-read rather than captured, too. Unregister
-        /// parks the index at -1 precisely so late callbacks no-op, and a
-        /// reorder moves it, so a captured index landed on whatever successor
-        /// held that slot durMs later. The pack is this controller's own and
-        /// moves with it, so it goes silent wherever the controller is
-        /// by then.</para></summary>
-        private void PlayDeckMotors(int idx, ushort left, ushort right, int durMs, Vibration[] vibrationStates)
+        /// <para>The motors and the pack are this controller's own and move
+        /// with it at a reorder, so the stop ends both wherever the
+        /// controller is by then. Once it is unregistered the motors are the
+        /// ones of the slot's next controller, and the stop leaves them
+        /// alone.</para></summary>
+        private void PlayDeckMotors(Vibration motors, ushort left, ushort right, int durMs)
         {
             long myGen;
             lock (_deckLock)
             {
                 myGen = ++_feedbackGeneration;
-                vibrationStates[idx].LeftMotorSpeed = left;
-                vibrationStates[idx].RightMotorSpeed = right;
+                motors.LeftMotorSpeed = left;
+                motors.RightMotorSpeed = right;
                 System.Threading.Volatile.Write(ref _inboundRumblePack,
                     Engine.Common.LfeOutputState.Pack(left, right, 0, 0));
             }
@@ -1776,9 +1781,9 @@ namespace PadForge.Common.Input
                 {
                     if (_feedbackGeneration != myGen) return;
                     System.Threading.Volatile.Write(ref _inboundRumblePack, 0);
-                    if (FeedbackPadIndex != idx) return;
-                    vibrationStates[idx].LeftMotorSpeed = 0;
-                    vibrationStates[idx].RightMotorSpeed = 0;
+                    if (_motors == null) return;
+                    motors.LeftMotorSpeed = 0;
+                    motors.RightMotorSpeed = 0;
                 }
             });
         }
@@ -1786,15 +1791,15 @@ namespace PadForge.Common.Input
         public void RegisterFeedbackCallback(int padIndex, Vibration[] vibrationStates)
         {
             FeedbackPadIndex = padIndex;
-            // Keep the registration for the per-tick FFB re-evaluation —
-            // the packet callback below only runs when the game SENDS
+            // The per-tick FFB re-evaluation needs the motors too. The
+            // packet callback below only runs when the game SENDS
             // something, but PID effect durations expire on the device
             // clock. Without a periodic Apply, the last computed vibration
             // latches on the physical pad the moment a game goes quiet
             // (discussion #125: Jedi Outcast's stuck rumble — the field log
             // showed Apply timestamps exactly matching packet arrivals and
             // nothing after the final packet).
-            _fbVibrationStates = vibrationStates;
+            _motors = vibrationStates[padIndex];
             if (_controller == null) return;
 
             // Virtual DualSense slots get a per-VC pass-through dispatcher
@@ -1828,9 +1833,9 @@ namespace PadForge.Common.Input
             // where the old code read the reserved byte instead of
             // leftMotor.
             //
-            // vibrationStates is written for every Sony virtual regardless
+            // The motors are written for every Sony virtual regardless
             // of whether a DualSense passthrough is in flight. Step 2's
-            // ApplyForceFeedback reads it to fire SDL_RumbleJoystick on
+            // ApplyForceFeedback reads them to fire SDL_RumbleJoystick on
             // non-Sony devices on the same slot (Xbox, third-party, etc.).
             // Double-fire on the real DualSense is prevented at a different
             // layer: UserEffectsDispatcher's gameDrivenRumble branch zeroes
@@ -1842,7 +1847,8 @@ namespace PadForge.Common.Input
             _controller.OutputDecoded += (ctrl, e) =>
             {
                 int idx = FeedbackPadIndex;
-                if (idx < 0 || idx >= vibrationStates.Length) return;
+                var motors = _motors;
+                if (idx < 0 || motors == null) return;
 
                 int declaredSize = _profile.ExtendedOutputReport?.Size ?? -1;
 
@@ -1980,8 +1986,8 @@ namespace PadForge.Common.Input
                     // unconditional trust: the flag semantics are Sony's.
                     if (MotorWriteAllowed(_profile.VendorId, sonyMotorsValid || sonyRelease))
                     {
-                        vibrationStates[idx].LeftMotorSpeed  = (ushort)(motorLeft  * 257);
-                        vibrationStates[idx].RightMotorSpeed = (ushort)(motorRight * 257);
+                        motors.LeftMotorSpeed  = (ushort)(motorLeft  * 257);
+                        motors.RightMotorSpeed = (ushort)(motorRight * 257);
                     }
 
                     if (sonyMotorsValid || sonyRelease)
@@ -2016,8 +2022,8 @@ namespace PadForge.Common.Input
                 else if (TryDualShock3Motors(e.Fields, e.RawBytes.Length, declaredSize,
                              out ushort ds3Large, out ushort ds3Small))
                 {
-                    vibrationStates[idx].LeftMotorSpeed = ds3Large;
-                    vibrationStates[idx].RightMotorSpeed = ds3Small;
+                    motors.LeftMotorSpeed = ds3Large;
+                    motors.RightMotorSpeed = ds3Small;
                     System.Threading.Volatile.Write(ref _inboundRumblePack,
                         Engine.Common.LfeOutputState.Pack(ds3Large, ds3Small, 0, 0));
                 }
@@ -2072,7 +2078,8 @@ namespace PadForge.Common.Input
                     }
                 }
 
-                if (idx < 0 || idx >= vibrationStates.Length) return;
+                var motors = _motors;
+                if (idx < 0 || motors == null) return;
 
                 var data = pkt.Data.Span;
                 bool isXbox = HMaestroProfileCatalog.IsXboxProfile(_profile);
@@ -2141,13 +2148,13 @@ namespace PadForge.Common.Input
                     if (data.Length == 5 && (data[4] & 0x02) == 0 && (data[4] & 0x01) != 0)
                         return;
 
-                    vibrationStates[idx].LeftMotorSpeed = (ushort)(data[2] * 257);
-                    vibrationStates[idx].RightMotorSpeed = (ushort)(data[3] * 257);
+                    motors.LeftMotorSpeed = (ushort)(data[2] * 257);
+                    motors.RightMotorSpeed = (ushort)(data[3] * 257);
 
                     // This wire carries no trigger motors, so an XUSB
                     // vibration write always clears them.
-                    vibrationStates[idx].LeftTriggerMotorSpeed = 0;
-                    vibrationStates[idx].RightTriggerMotorSpeed = 0;
+                    motors.LeftTriggerMotorSpeed = 0;
+                    motors.RightTriggerMotorSpeed = 0;
                     // Inbound pack (#236): same decode, controller-local.
                     // Zeros pass through unfiltered (the square-wave duty
                     // cycle note above applies to the audio path too).
@@ -2167,7 +2174,7 @@ namespace PadForge.Common.Input
                     && DecodesDeckFeatureFeedback(_profile.Id)
                     && data.Length >= 1)
                 {
-                    DecodeDeckFeature(idx, data, vibrationStates);
+                    DecodeDeckFeature(data, motors);
                     return;
                 }
 
@@ -2191,10 +2198,10 @@ namespace PadForge.Common.Input
                     && data.Length >= 4
                     && data.Length < 8)
                 {
-                    vibrationStates[idx].LeftTriggerMotorSpeed = (ushort)(data[0] * 655);
-                    vibrationStates[idx].RightTriggerMotorSpeed = (ushort)(data[1] * 655);
-                    vibrationStates[idx].LeftMotorSpeed = (ushort)(data[2] * 655);
-                    vibrationStates[idx].RightMotorSpeed = (ushort)(data[3] * 655);
+                    motors.LeftTriggerMotorSpeed = (ushort)(data[0] * 655);
+                    motors.RightTriggerMotorSpeed = (ushort)(data[1] * 655);
+                    motors.LeftMotorSpeed = (ushort)(data[2] * 655);
+                    motors.RightMotorSpeed = (ushort)(data[3] * 655);
                     // Inbound pack (#236): same decode, controller-local.
                     System.Threading.Volatile.Write(ref _inboundRumblePack,
                         Engine.Common.LfeOutputState.Pack(
@@ -2209,8 +2216,8 @@ namespace PadForge.Common.Input
                     && pkt.Source == HMOutputSource.HidOutput
                     && data.Length >= 8)
                 {
-                    vibrationStates[idx].LeftMotorSpeed = (ushort)(data[5] * 257);
-                    vibrationStates[idx].RightMotorSpeed = (ushort)(data[6] * 257);
+                    motors.LeftMotorSpeed = (ushort)(data[5] * 257);
+                    motors.RightMotorSpeed = (ushort)(data[6] * 257);
                     // Inbound pack (#236): body motors only, exactly like
                     // the physical decode above. This packet shape carries
                     // no trigger bytes, so the trigger voices PRESERVE
@@ -2241,7 +2248,7 @@ namespace PadForge.Common.Input
                     if (pkt.Source == HMOutputSource.HidOutput)
                     {
                         _ffbDecoder.OnHidOutput(pkt.ReportId, data);
-                        _ffbDecoder.Apply(vibrationStates[idx]);
+                        _ffbDecoder.Apply(motors);
                         return;
                     }
                     if (pkt.Source == HMOutputSource.HidFeature)

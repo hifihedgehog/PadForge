@@ -30,11 +30,11 @@ namespace PadForge.Tests
 
         public DeckHapticStopTests()
         {
-            // The decode needs its lock and the pad index. No device is made.
+            // The decode needs its lock and its motors. No device is made.
             _vc = (HMaestroVirtualController)RuntimeHelpers.GetUninitializedObject(typeof(HMaestroVirtualController));
             typeof(HMaestroVirtualController).GetField("_deckLock", BindingFlags.Instance | BindingFlags.NonPublic)!
                 .SetValue(_vc, _deckLock);
-            _vc.FeedbackPadIndex = Slot;
+            _vc.RegisterFeedbackCallback(Slot, _slots);
         }
 
         /// <summary>A 0xEA feature report as Steam sends it: 64 bytes, 13 of
@@ -53,7 +53,7 @@ namespace PadForge.Tests
             return report;
         }
 
-        private void Send(byte[] report) => _vc.DecodeDeckFeature(Slot, report, _slots);
+        private void Send(byte[] report) => _vc.DecodeDeckFeature(report, _vc.Motors);
 
         private void AssertLevel(ushort left, ushort right)
         {
@@ -148,22 +148,38 @@ namespace PadForge.Tests
             AssertLevel(0x1234, 0x5678);
         }
 
-        /// <summary>A slot moved between a tick and its stop: the
-        /// controller's own pack goes silent wherever it is, and the motors
-        /// of the slot it is on now belong to whoever set them.</summary>
-        [Theory]
-        [InlineData(5)]
-        [InlineData(-1)]
-        public void AStopAfterAMoveSilencesTheControllerAndNotTheNewSlot(int movedTo)
+        /// <summary>A controller moved to another slot between a tick and
+        /// its stop: a reorder moves its motors with it, and the tick ends
+        /// there.</summary>
+        [Fact]
+        public void AStopAfterAMoveEndsTheHapticOnTheNewSlot()
         {
-            _slots[5].LeftMotorSpeed = _slots[5].RightMotorSpeed = 0x4321;
             lock (_deckLock)
             {
                 Send(Haptic(Tick, 0));
-                _vc.FeedbackPadIndex = movedTo;
+                (_slots[5], _slots[Slot]) = (_slots[Slot], new Vibration());
+                _vc.FeedbackPadIndex = 5;
+                Assert.Equal((Level, Level), (_slots[5].LeftMotorSpeed, _slots[5].RightMotorSpeed));
+            }
+            Assert.True(SpinWait.SpinUntil(() => _slots[5].LeftMotorSpeed == 0
+                && _slots[5].RightMotorSpeed == 0 && _vc.InboundRumblePack == 0, 10_000), "the haptic did not end");
+        }
+
+        /// <summary>A controller taken away between a tick and its stop: its
+        /// pack goes silent, and the motors belong to the slot's next
+        /// controller.</summary>
+        [Fact]
+        public void AStopAfterTheControllerIsGoneLeavesTheNextOnesMotors()
+        {
+            lock (_deckLock)
+            {
+                Send(Haptic(Tick, 0));
+                _vc.UnregisterFeedback();
+                _slots[Slot].LeftMotorSpeed = _slots[Slot].RightMotorSpeed = 0x4321;
             }
             Assert.True(SpinWait.SpinUntil(() => _vc.InboundRumblePack == 0, 10_000), "the pack kept the tick");
-            Assert.Equal((0x4321, 0x4321), ((int)_slots[5].LeftMotorSpeed, (int)_slots[5].RightMotorSpeed));
+            lock (_deckLock) { } // the stop has let go
+            Assert.Equal((0x4321, 0x4321), ((int)_slots[Slot].LeftMotorSpeed, (int)_slots[Slot].RightMotorSpeed));
         }
 
         /// <summary>The handler hands a Deck persona's feature reports to the
@@ -174,7 +190,7 @@ namespace PadForge.Tests
         {
             string src = ExtrasPageTests.RepoText("PadForge.App", "Common", "Input", "HMaestroVirtualController.cs").Replace("\r", "");
             int gate = src.IndexOf("&& DecodesDeckFeatureFeedback(_profile.Id)", StringComparison.Ordinal);
-            int call = src.IndexOf("DecodeDeckFeature(idx, data, vibrationStates);", StringComparison.Ordinal);
+            int call = src.IndexOf("DecodeDeckFeature(data, motors);", StringComparison.Ordinal);
             Assert.True(gate > 0 && call > gate && call - gate < 200, "the handler no longer calls the decode behind its gate");
         }
     }

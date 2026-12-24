@@ -51,7 +51,8 @@ namespace PadForge.Common.Input
         //      _extendedAppliedProductString, _extendedAppliedLayout,
         //      _extendedAppliedFfbEnabled, _extendedAppliedCustomize,
         //      _extendedAppliedVendorId, _extendedAppliedProductId,
-        //      _oemOverrideClaimedVidPid, _lastAppliedOemLabel.
+        //      _oemOverrideClaimedVidPid, _lastAppliedOemLabel. So does
+        //      the element of VibrationStates its game writes to.
         //
         //  (e) Different-profile positions destroy + recreate.
         //      Only the positions whose profile actually changed.
@@ -3409,7 +3410,13 @@ namespace PadForge.Common.Input
                 // Construction here does no provider walk or physical output.
                 // A constructor failure leaves the controller unpublished.
                 if (controller is HMaestroVirtualController hm)
+                {
                     effects = hm.PrepareDeviceEffectsForPublication(_deviceSlotConfigs[padIndex]);
+                    // The pad's motors are the ones this controller's game
+                    // writes to. It took them when it registered, and a
+                    // reorder may have given the pad others since.
+                    if (hm.Motors is { } motors) VibrationStates[padIndex] = motors;
+                }
                 else if (_deviceSlotConfigs[padIndex] != null)
                 {
                     effects = new UserEffectsDispatcher(padIndex, _deviceSlotConfigs[padIndex], startTimer: false);
@@ -3872,10 +3879,10 @@ namespace PadForge.Common.Input
         /// <list type="bullet">
         /// <item>If the VC at position V (pre-reorder) and the new pad
         /// at position V (post-reorder) share the same profile slug,
-        /// reuse the VC. Pointer-only swap: <c>_virtualControllers</c>
-        /// and per-VC state arrays move together; <c>FeedbackPadIndex</c>
-        /// is updated so feedback callbacks find the right vibration
-        /// entry. No teardown.</item>
+        /// reuse the VC. Pointer-only swap: <c>_virtualControllers</c>,
+        /// the per-VC state arrays and the element of
+        /// <c>VibrationStates</c> move together, and
+        /// <c>FeedbackPadIndex</c> follows. No teardown.</item>
         /// <item>If the profiles differ, the VC at position V is
         /// destroyed (via the regular async-dispose path). Pass 2's
         /// visual-order gate plus <c>ApplyAscendingIndexPreemption</c>
@@ -3947,6 +3954,7 @@ namespace PadForge.Common.Input
             var stateExtendedAppliedProductId = new int[n];
             var stateOemOverrideClaimedVidPid = new uint[n];
             var stateLastAppliedOemLabel = new string[n];
+            var stateVibration = new Vibration[n];
             var destroyOldPads = new List<int>();
 
             for (int V = 0; V < n; V++)
@@ -3987,6 +3995,7 @@ namespace PadForge.Common.Input
                     stateExtendedAppliedProductId[V] = _extendedAppliedProductId[oldPad];
                     stateOemOverrideClaimedVidPid[V] = _oemOverrideClaimedVidPid[oldPad];
                     stateLastAppliedOemLabel[V] = _lastAppliedOemLabel[oldPad];
+                    stateVibration[V] = VibrationStates[oldPad];
                 }
                 else
                 {
@@ -4022,13 +4031,19 @@ namespace PadForge.Common.Input
                 _extendedAppliedProductId[oldPad] = 0;
                 _oemOverrideClaimedVidPid[oldPad] = 0;
                 _lastAppliedOemLabel[oldPad] = null;
+                // The motors go with the controller, whose game is the only one
+                // that stops them. Left here, a rumble that ran during the
+                // reorder went on for as long as the pad's new controller got
+                // none of its own. The object moves and not its values, so a
+                // stop that holds it, a test rumble's for one, still finds the
+                // motors it set.
+                VibrationStates[oldPad] = new Vibration();
             }
 
             // Step 3: Write the new arrangement. For each reused VC,
             // its destination pad gets the VC pointer + the snapshot of
-            // its per-VC state; its FeedbackPadIndex is updated so
-            // vibration callbacks write to the correct VibrationStates
-            // entry.
+            // its per-VC state, its motors among them. FeedbackPadIndex
+            // follows in RetargetToPad below.
             for (int V = 0; V < n; V++)
             {
                 int newPad = newOrder[V];
@@ -4056,6 +4071,7 @@ namespace PadForge.Common.Input
                 _extendedAppliedProductId[newPad] = stateExtendedAppliedProductId[V];
                 _oemOverrideClaimedVidPid[newPad] = stateOemOverrideClaimedVidPid[V];
                 _lastAppliedOemLabel[newPad] = stateLastAppliedOemLabel[V];
+                VibrationStates[newPad] = stateVibration[V];
             }
             var audioMoves = new List<(AudioPassthroughService.PersonaFeed Feed, int Slot)>();
             for (int v = 0; v < n; v++)

@@ -1355,8 +1355,8 @@ namespace PadForge.Tests
             int branch = body.IndexOf("else if (TryDualShock3Motors(e.Fields, e.RawBytes.Length, declaredSize,", StringComparison.Ordinal);
             Assert.True(branch >= 0, "the DualShock 3 motor branch is gone");
             string tail = body[branch..];
-            Assert.Contains("vibrationStates[idx].LeftMotorSpeed = ds3Large;", tail);
-            Assert.Contains("vibrationStates[idx].RightMotorSpeed = ds3Small;", tail);
+            Assert.Contains("motors.LeftMotorSpeed = ds3Large;", tail);
+            Assert.Contains("motors.RightMotorSpeed = ds3Small;", tail);
             Assert.Contains("LfeOutputState.Pack(ds3Large, ds3Small, 0, 0)", tail);
         }
 

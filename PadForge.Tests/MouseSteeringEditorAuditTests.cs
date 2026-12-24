@@ -3,12 +3,14 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
+using System.Reflection;
 using PadForge.Common;
 using PadForge.Common.Input;
 using PadForge.Engine;
 using PadForge.Engine.Common.Mapping;
 using PadForge.Engine.Data;
 using PadForge.Resources.Strings;
+using PadForge.Services;
 using PadForge.ViewModels;
 using Xunit;
 
@@ -175,6 +177,30 @@ namespace PadForge.Tests
                 Strings.ChangeCulture(before);
                 row.PropertyChanged -= onRow;
                 added.PropertyChanged -= onAdded;
+            }
+        }
+
+        // ── The slot's list ──
+
+        /// <summary>A slot's Source picker lists the inputs of each of its
+        /// devices. A mouse's come with the line that says what they do and
+        /// with their Preview.</summary>
+        [Fact]
+        public void TheSlotsList_KeepsAMousesWordsAndItsPreview()
+        {
+            var vm = new MainViewModel();
+            var service = new InputService(vm) { SettingsService = new SettingsService(vm) };
+            var mouse = SettingsManager.UserDevices.Items.Single(d => d.InstanceGuid == _mouse);
+            typeof(InputService).GetMethod("PopulateAvailableInputs", BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(service, new object[] { vm.Pads[0], mouse });
+
+            var described = MappingDisplayResolver.BuildInputChoices(mouse).Where(c => c.HasDescription).ToArray();
+            Assert.Contains(described, c => c.HasPreview);
+            foreach (var made in described)
+            {
+                var shown = vm.Pads[0].SlotAvailableInputs.Single(c => c.Descriptor == made.Descriptor && c.DeviceGuid == _mouse.ToString());
+                Assert.Equal(made.Description, shown.Description);
+                Assert.Equal(made.PreviewFamily, shown.PreviewFamily);
             }
         }
 

@@ -9176,6 +9176,8 @@ namespace PadForge.Services
                         DisplayName = c.DisplayName,
                         DeviceGuid = key,
                         DeviceLabel = label,
+                        Description = c.Description,
+                        PreviewFamily = c.PreviewFamily,
                     });
                 }
 

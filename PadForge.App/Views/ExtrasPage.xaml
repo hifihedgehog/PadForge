@@ -1903,7 +1903,9 @@
                                                            Command="{Binding ConnectCommand}"
                                                            Content="{Binding Dashboard_RemoteLinkConnectButton, Source={x:Static strings:Strings.Instance}}"
                                                            Visibility="{Binding CanConnect, Converter={StaticResource BoolToVisibilityConverter}}"/>
-                                                <Button Style="{StaticResource ExtraButton}" Command="{Binding WatchCommand}"
+                                                <!-- It listens on nothing, so it does not ask for
+                                                     the page's reason. -->
+                                                <Button Style="{StaticResource ExtraButton}" common:Reach.Class="Asks" Command="{Binding WatchCommand}"
                                                         Content="{Binding Watch_Button, Source={x:Static strings:Strings.Instance}}"
                                                         ToolTip="{Binding Watch_Button_ToolTip, Source={x:Static strings:Strings.Instance}}"
                                                         AutomationProperties.AutomationId="{Binding ShortId, StringFormat='RemoteLink_Watch_{0}'}"

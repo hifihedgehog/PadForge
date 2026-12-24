@@ -10,6 +10,7 @@ using System.Windows.Threading;
 using PadForge.Common;
 using PadForge.Engine.RemoteLink;
 using PadForge.Engine.RemotePlay.Link;
+using PadForge.Search;
 using PadForge.Services.Catalog;
 using PadForge.Services.RemotePlay;
 using PadForge.Services.RemotePlay.Watch;
@@ -101,6 +102,8 @@ namespace PadForge.Tests
             Assert.Equal(("remoteplay/watch/" + rig.Office[..8], LiveKind.Action, "Office: " + Strings.Instance.Watch_Button, ReachClass.Asks), (item.Id, item.Kind, item.Words, item.Reach));
             item.Press();
             Assert.Equal([(rig.Office, "Office")], rig.Asked);
+            // The buttons in the two pages' rows are no entries themselves, so this is the only way for a program.
+            Assert.DoesNotContain(SearchIndexBuilder.Build(SearchSources.Load()), e => e.Label?.Key == nameof(Strings.Watch_Button));
         }
 
         // ─────────────────────────────────────────────

@@ -245,11 +245,12 @@ namespace PadForge.Tests
             // pad's Remove, behind its question, and for Windows' Touch
             // settings, a place (#599). A watching window's Try Again asks,
             // since it shows a card on the other PC, and so does Watch on
-            // Remote Play's page. Remote Link's page asks as a whole.
+            // Remote Play's page and in a PC's row on Remote Link's. The rest
+            // of Remote Link's page asks because it listens on the network.
             Assert.Equal(new[]
             {
                 "AboutPage.xaml OpensPlace x1", "CommunityConfigsPanel.xaml OpensPlace x1", "ConfirmDialog.xaml - x1",
-                "DevicesPage.xaml Drivers x4", "DevicesPage.xaml OpensPlace x2", "DevicesPage.xaml UseOnly x2", "ExtrasPage.xaml - x2",
+                "DevicesPage.xaml Drivers x4", "DevicesPage.xaml OpensPlace x2", "DevicesPage.xaml UseOnly x2", "ExtrasPage.xaml - x3",
                 "ExtrasPage.xaml Network x9", "ExtrasPage.xaml OpensPlace x1", "GetProfilesDialog.xaml ImportsProfile x1", "ImportConfigDialog.xaml ImportsProfile x1",
                 "KeepDriverDialog.xaml Drivers x1", "PadPage.xaml - x30", "PadPage.xaml ImportsProfile x2", "PadPage.xaml RunsProgram x1", "PadPage.xaml SendsInput x31",
                 "ProfileDialog.xaml Network x1", "ProfilesPage.xaml ImportsProfile x1", "ProfilesPage.xaml Network x1",

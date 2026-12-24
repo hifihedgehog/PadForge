@@ -38,6 +38,9 @@ namespace PadForge.Tests
             private readonly HashSet<int> _held = new();
             private int _x, _y;
             internal volatile bool IsCut;
+            /// <summary>Whoever has it lets nothing through to the other
+            /// PC.</summary>
+            internal readonly object Way = new();
 
             internal OtherPc()
             {
@@ -48,6 +51,7 @@ namespace PadForge.Tests
             private void Arrive(ReadOnlySpan<byte> packet)
             {
                 if (IsCut) return;
+                lock (Way) { }
                 Span<byte> answer = stackalloc byte[PlayInputWire.AnswerSize];
                 if (_receiver.OnMessage(packet, MediaClock.Now, answer)) Sender.OnAnswer(answer);
             }
@@ -366,6 +370,28 @@ namespace PadForge.Tests
             Key(VkA, false);
             _pc.Does("KeyDown 41 at 0,0", "KeyUp 41 at 0,0");
             Assert.Empty(_ends);
+        }
+
+        /// <summary>The network hangs, and the other PC is a whole capture
+        /// behind. A click into the picture begins the next one all the same,
+        /// because the hooks are in for it by then. Its first key ends it, and
+        /// nothing needs the hooks any more.</summary>
+        [Fact]
+        public void AClickWhileTheOtherPcIsBehind_LeavesNoHooks()
+        {
+            var capture = Watch();
+            lock (_pc.Way)
+            {
+                capture.Start(Window);
+                for (int i = 0; i < 100 && capture.Runs; i++) { Key(VkA, true); Key(VkA, false); }
+                Assert.False(capture.Runs);
+                Assert.True(capture.Start(Window));
+                Assert.True(Key(VkB, true) && Key(VkB, false));
+                Assert.False(capture.Runs || InputHookManager.Capture.NeedsHooks);
+            }
+            RunPosted();
+            Assert.Equal([WatchCaptureEnd.NotHeard, WatchCaptureEnd.NotHeard], _ends);
+            Assert.False(_isHidden);
         }
 
         // ── The hooks of the program ────────────────────────────────────

@@ -18,12 +18,13 @@ namespace PadForge.Tests
     public sealed class InputCaptureTests
     {
         /// <summary>A key as the keyboard hook names it.</summary>
-        internal readonly record struct Key(string Name, int Vk, uint Scan, bool E0 = false)
+        internal readonly record struct Key(string Name, int Vk, uint Scan, bool E0 = false, bool IsSent = false)
         {
             internal int Index => RawInputListener.KeyIndex(Vk, (int)Scan, E0);
             /// <summary>Where it is on the keyboard. The Ctrl that Windows makes
-            /// up is at a place of its own.</summary>
-            internal int Place => (int)(Scan == 0x21D ? Scan : Scan & 0xFF) | (E0 ? 0x100 : 0);
+            /// up is at a place of its own. A key that a program sends has
+            /// nothing but its name.</summary>
+            internal int Place => IsSent ? 0x1000 | Index : (int)(Scan == 0x21D ? Scan : Scan & 0xFF) | (E0 ? 0x100 : 0);
             internal int Identity => new PlayInputEvent(PlayInputKind.KeyDown, E0, (ushort)Vk, (ushort)Scan).Identity;
         }
 
@@ -142,8 +143,8 @@ namespace PadForge.Tests
             /// of questions. True when this PC's programs get it.</summary>
             internal bool Say(Key key, bool isDown)
             {
-                if (Capture.Shortcut(key.Vk, key.Scan, key.E0, isDown, Time)) return false;
-                if (Capture.Key(key.Vk, key.Scan, key.E0, isDown, Time) == CaptureVerdict.Swallow) return false;
+                if (Capture.Shortcut(key.Vk, key.Scan, key.E0, isDown, Time, key.IsSent)) return false;
+                if (Capture.Key(key.Vk, key.Scan, key.E0, isDown, Time, key.IsSent) == CaptureVerdict.Swallow) return false;
                 Got(key.Place, isDown);
                 return true;
             }
@@ -1004,20 +1005,26 @@ namespace PadForge.Tests
         /// after each one: nothing is down on a PC that the user does not hold,
         /// no new press reaches this PC while the other one has the keyboard,
         /// and none reaches the other PC without a capture. With everything let
-        /// go, this PC is its user's own.
+        /// go, this PC is its user's own. The same when a remote control program
+        /// sends all of it and gives its keys one scan code.
         /// </summary>
         [Theory]
-        [InlineData(1)]
-        [InlineData(2)]
-        [InlineData(3)]
-        [InlineData(4)]
-        [InlineData(5)]
-        [InlineData(6)]
-        [InlineData(7)]
-        [InlineData(8)]
-        public void WhateverTheUserDoes_NothingStaysDown(int seed)
+        [InlineData(1, false)]
+        [InlineData(2, false)]
+        [InlineData(3, false)]
+        [InlineData(4, false)]
+        [InlineData(5, false)]
+        [InlineData(6, false)]
+        [InlineData(7, false)]
+        [InlineData(8, false)]
+        [InlineData(1, true)]
+        [InlineData(2, true)]
+        [InlineData(3, true)]
+        [InlineData(4, true)]
+        public void WhateverTheUserDoes_NothingStaysDown(int seed, bool isSent)
         {
             var random = new Random(seed);
+            var madeUpCtrl = MadeUpCtrl with { IsSent = isSent };
             // The keys under the user's fingers. A key repeats with the name it
             // has at that moment.
             Key[] keys = [LeftCtrl, RightCtrl, LeftAlt, RightAlt, LeftShift, RightShift, Z, Y, A, Enter, PadEnter, Pad8, Tab, Windows];
@@ -1071,7 +1078,8 @@ namespace PadForge.Tests
                         else if (other != null) other.Room = random.Next(4);
                         break;
                     case 18:
-                        isGerman = !isGerman;
+                        // A program's key that changes its name is another key.
+                        isGerman = !isGerman && !isSent;
                         _pc.Capture.Wheel(random.Next(3) - 1, random.Next(2) == 0);
                         break;
                     case 19 when random.Next(6) == 0:
@@ -1079,13 +1087,13 @@ namespace PadForge.Tests
                         held.RemoveAll(_ => random.Next(2) == 0);
                         buttons.Clear();
                         var still = held.Select(Now).ToList();
-                        if (held.Contains(RightAlt)) still.Add(MadeUpCtrl);
+                        if (held.Contains(RightAlt)) still.Add(madeUpCtrl);
                         _pc.LockAndUnlock([.. still]);
                         noted = still.Select(k => k.Index).ToHashSet();
                         break;
                 }
-                var down = held.Select(k => k.Place).Concat(buttons.Select(b => ~b)).ToHashSet();
-                if (held.Contains(RightAlt)) down.Add(MadeUpCtrl.Place);
+                var down = held.Select(k => Now(k).Place).Concat(buttons.Select(b => ~b)).ToHashSet();
+                if (held.Contains(RightAlt)) down.Add(madeUpCtrl.Place);
                 Assert.Subset(down, _pc.Held);
                 if (other != null)
                 {
@@ -1106,7 +1114,7 @@ namespace PadForge.Tests
                 if (isNew) names[key] = new();
                 names[key].Add(Now(key).Identity);
                 bool isNoted = noted.Contains(Now(key).Index);
-                if (key == RightAlt) Say(MadeUpCtrl, true);
+                if (key == RightAlt) Say(madeUpCtrl, true);
                 bool isHere = Say(Now(key), true);
                 if (isNew && runs && !isNoted) Assert.False(isHere, key.Name);
                 // The Z that a German layout makes of a Y counts as the Z that
@@ -1116,7 +1124,7 @@ namespace PadForge.Tests
 
             void Up(Key key)
             {
-                if (key == RightAlt) Say(MadeUpCtrl, false);
+                if (key == RightAlt) Say(madeUpCtrl, false);
                 Say(Now(key), false);
             }
 
@@ -1127,7 +1135,8 @@ namespace PadForge.Tests
             }
 
             // Shift makes an arrow of the number pad's 8.
-            Key Now(Key key) => key == Pad8 && (held.Contains(LeftShift) || held.Contains(RightShift)) ? PadUp
+            Key Now(Key key) => isSent ? key with { Scan = 0x1D, IsSent = true }
+                : key == Pad8 && (held.Contains(LeftShift) || held.Contains(RightShift)) ? PadUp
                 : isGerman && key == Y ? YInGerman : isGerman && key == Z ? ZInGerman : key;
         }
     }

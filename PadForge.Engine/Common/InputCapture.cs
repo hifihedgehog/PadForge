@@ -8,8 +8,8 @@ namespace PadForge.Engine.Common
     /// <summary>Why the keyboard and the mouse came back to this PC.</summary>
     public enum WatchCaptureEnd
     {
-        /// <summary>The program asked, for example because its window
-        /// closes.</summary>
+        /// <summary>The program asked, for example because its window closes or
+        /// the other PC took the permission back.</summary>
         Asked,
         /// <summary>The user pressed Ctrl+Alt+Shift+Z.</summary>
         Shortcut,
@@ -20,8 +20,6 @@ namespace PadForge.Engine.Common
         OtherDesktop,
         /// <summary>The stream is over, or it stands still.</summary>
         StreamOver,
-        /// <summary>The other PC took the permission back.</summary>
-        NotAllowed,
         /// <summary>Too much of what was typed did not arrive at the other
         /// PC.</summary>
         NotHeard,

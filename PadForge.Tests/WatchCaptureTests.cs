@@ -240,7 +240,7 @@ namespace PadForge.Tests
         /// hang meanwhile: it only gets the word afterwards.
         /// </summary>
         [Theory]
-        [InlineData("the window says so", WatchCaptureEnd.NotAllowed)]
+        [InlineData("the window says so", WatchCaptureEnd.Asked)]
         [InlineData("another window is in front", WatchCaptureEnd.OtherWindow)]
         [InlineData("the lock screen", WatchCaptureEnd.OtherDesktop)]
         [InlineData("the stream is over", WatchCaptureEnd.StreamOver)]

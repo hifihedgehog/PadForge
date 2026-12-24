@@ -298,6 +298,10 @@
                 showView();
                 hint();
                 break;
+            case "released":
+                // The PC heard nothing for a second, so everything went up there.
+                letGo();
+                break;
             case "pointer":
                 input.pointer(news);
                 mouse.pointer(news);

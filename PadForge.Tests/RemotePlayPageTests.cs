@@ -1024,6 +1024,26 @@ namespace PadForge.Tests
             Assert.True(page.Is("nodes.menu.hidden && document.activeElement === document.body"));
         }
 
+        /// <summary>The PC lets go of everything after a second without a
+        /// word, as when the network stands still, and says so. The row shows
+        /// no key as held then, and keys, buttons and fingers that are still
+        /// down here count for nothing.</summary>
+        [Fact]
+        public void WhenThePcHasLetGo_NothingCountsAsHeld()
+        {
+            const string Released = """{"type":"released"}""";
+            var page = Playing(new Page(width: 390, height: 844), "d1", input: true).Click("menuButton").Click("keysOpen")
+                .Run("var ctrl = nodes.keys.children[1].children[1]; fire(ctrl, 'click'); fire(ctrl, 'click')");
+            Assert.Equal(("Ctrl", "true"), (page.Text("ctrl.textContent"), page.Text("ctrl.attributes['aria-pressed']")));
+            page.Hear(Released).Run("sockets[0].sent = []; nodes.typing.value += 'c'; fire(nodes.typing, 'input', { inputType: 'insertText' }); advance(1000)");
+            Assert.Equal(("false", """["text"]"""), (page.Text("ctrl.attributes['aria-pressed']"), page.Said()));
+
+            page = AComputer().Run("key('keydown', 'KeyW'); mouse('pointerdown', 9, 9, 1)").Hear(Released).Run("sockets[0].sent = []");
+            Assert.Equal("[]", page.Run("advance(1000); key('keydown', 'KeyW', { repeat: true }); key('keyup', 'KeyW')").Said());
+            page = Playing(new Page(width: 800, height: 450), input: true).Finger("touchstart", (1, 400, 180)).Hear(Released).Run("sockets[0].sent = []");
+            Assert.Equal("[]", page.Finger("touchmove", (1, 480, 180)).Run("advance(1000)").Finger("touchend", (1, 480, 180)).Said());
+        }
+
         /// <summary>The keys are the PC's, so the page's menu has a chord of
         /// its own. What was down on the PC goes up.</summary>
         [Fact]

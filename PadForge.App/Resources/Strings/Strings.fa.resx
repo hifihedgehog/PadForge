@@ -5341,7 +5341,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Pad_Section_Macros" xml:space="preserve"><value>ماکروها و منوها</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>لرزاننده‌های بیس</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>لرزش بازی را به‌صورت تُن‌های بم از طریق لرزاننده‌های بیس یا یک ساب‌ووفر پخش می‌کند.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>دستگاه خروجی، کانال‌ها، بهره، صدای هر موتور</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>دستگاه خروجی، کانال‌ها، بهره، حداقل خروجی، منحنی پاسخ، صدای هر موتور</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>با کنترلرهای مجازی Xbox، DualShock 3، DualShock 4 / DualSense و Nintendo Switch Pro کار می‌کند، و نیز با کنترلرهای مجازی گسترش‌یافته دارای فورس فیدبک مانند فرمان‌های مسابقه. همچنین با Steam Deck Controller (Composite)، SInput Gamepad و Joypad-OS Steam Input Gamepad کار می‌کند. بازخورد بازی و «آزمایش لرزش» از خروجی صدا پخش می‌شوند. لرزش ماکرو روی کنترلر می‌ماند.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>بازنشانی لرزش به صدا</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>هدایت لرزش به یک خروجی صدا</value></data>
@@ -5362,6 +5362,13 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>بهره اصلی</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>بلندی کلی که پس از بهره هر صدا اعمال می‌شود. حاشیه کافی نگه دارید تا چهار صدا هنگام پخش هم‌زمان دچار بریدگی نشوند.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>بازنشانی بهره اصلی</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>حداقل خروجی</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>هر تُن به محض آنکه موتورش لرزشی دریافت کند با این شدت شروع می‌شود. آن را بالا ببرید تا لرزش ضعیف لرزاننده را تکان دهد. هیچ تُنی با شدتی بیشتر از بهره‌هایی که تنظیم کرده‌اید پخش نمی‌شود، بنابراین لرزش کامل همان‌طور که هست می‌ماند. 0% یعنی خاموش.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>ضعیف‌ترین لرزش را روی تُن موتور بم به مدت 1.5 ثانیه پخش می‌کند.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>بازنشانی حداقل خروجی</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>منحنی پاسخ</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>چگونگی افزایش هر تُن از ضعیف‌ترین لرزش تا قوی‌ترین. 1 خط مستقیم است. مقادیر پایین‌تر لرزش ضعیف و متوسط را قوی‌تر می‌کنند و لرزش کامل را همان‌طور که هست باقی می‌گذارند.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>بازنشانی منحنی پاسخ</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>موتور بم</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>موتور زیر</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>ماشه چپ</value></data>
@@ -5665,7 +5672,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>رشته‌های شناسایی رایانه‌های دستی و یادداشت‌های گزارش سازنده که برای یادگیرنده دکمه‌های پنهان تطبیق داده شده‌اند. فقط به‌عنوان مستندات خوانده شده و هیچ کد GPL عرضه نمی‌شود.</value>
+    <value>رشته‌های شناسایی رایانه‌های دستی و یادداشت‌های گزارش سازنده که برای یادگیرنده دکمه‌های پنهان تطبیق داده شده‌اند، و همچنین مدت‌زمان هپتیک‌های تیک و کلیک Steam Deck. فقط به‌عنوان مستندات خوانده شده و هیچ کد GPL عرضه نمی‌شود.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook و WiimoteHook</value>

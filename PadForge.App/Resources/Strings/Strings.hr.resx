@@ -5229,7 +5229,7 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Makroi i izbornici</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Taktilni pretvarači</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Reproducira vibraciju igre kao niske tonove kroz taktilne pretvarače ili subwoofer.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Izlazni uređaj, kanali, pojačanje, ton za svaki motor</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Izlazni uređaj, kanali, pojačanje, minimalni izlaz, krivulja odziva, ton za svaki motor</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Radi s virtualnim kontrolerima Xbox, DualShock 3, DualShock 4 / DualSense i Nintendo Switch Pro, s Proširenim virtualnim kontrolerima s povratnom silom, kao što su trkaći volani. Radi i s kontrolerima Steam Deck Controller (Composite), SInput Gamepad i Joypad-OS Steam Input Gamepad. Povratna reakcija igre i Testiraj vibraciju reproduciraju se kroz izlaz zvuka. Vibracija iz makroa ostaje na kontroleru.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Vrati vibraciju u zvuk na zadano</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Usmjeri vibraciju na izlaz zvuka</value></data>
@@ -5250,6 +5250,13 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Glavno pojačanje</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Ukupna glasnoća primijenjena nakon vlastitog pojačanja svakog glasa. Ostavite rezervu kako se četiri glasa ne bi izobličila kada sviraju zajedno.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Vrati glavno pojačanje na zadano</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Minimalni izlaz</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Svaki ton počinje ovom jačinom čim njegov motor dobije bilo kakvu vibraciju. Povećavajte je dok slaba vibracija ne pokrene pretvarač. Nijedan se ton ne reproducira jače od pojačanja koja ste postavili, pa puna vibracija ostaje kakva jest. 0% je isključeno.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Reproducira najslabiju vibraciju na tonu niskog motora 1.5 sekundi.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Vrati minimalni izlaz na zadano</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Krivulja odziva</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Kako svaki ton raste od najslabije do najjače vibracije. 1 je ravna crta. Niže vrijednosti pojačavaju slabu i srednju vibraciju, a punu ostavljaju kakva jest.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Vrati krivulju odziva na zadano</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Niski motor</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Visoki motor</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Lijevi okidač</value></data>
@@ -5550,7 +5557,7 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Identifikacijski nizovi ručnih računala i bilješke o izvješćima proizvođača, provjereni za alat za učenje skrivenih gumba. Korišteno samo kao dokumentacija, ne isporučuje se nikakav GPL kôd.</value>
+    <value>Identifikacijski nizovi ručnih računala i bilješke o izvješćima proizvođača, provjereni za alat za učenje skrivenih gumba. Provjereno je i trajanje haptičkog otkucaja i klika uređaja Steam Deck. Korišteno samo kao dokumentacija, ne isporučuje se nikakav GPL kôd.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook i WiimoteHook</value>

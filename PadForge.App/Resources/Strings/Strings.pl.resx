@@ -5341,7 +5341,7 @@ PadForge nie mógł zapisać szczegółów w pliku crash.log obok pliku PadForge
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Makra i menu</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Bass shakery</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Odtwarza wibracje z gry jako niskie tony przez bass shakery lub subwoofer.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Urządzenie wyjściowe, kanały, wzmocnienie, ton dla każdego silnika</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Urządzenie wyjściowe, kanały, wzmocnienie, minimalne wyjście, krzywa odpowiedzi, ton dla każdego silnika</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Działa z wirtualnymi kontrolerami Xbox, DualShock 3, DualShock 4 / DualSense i Nintendo Switch Pro, a także z wirtualnymi kontrolerami Rozszerzony z force feedback, takimi jak kierownice wyścigowe. Działa też ze Steam Deck Controller (Composite), SInput Gamepad i Joypad-OS Steam Input Gamepad. Efekty z gry i funkcja Testuj wibracje są odtwarzane przez wyjście dźwiękowe. Wibracje z makr pozostają na kontrolerze.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Resetuj wibracje na dźwięk</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Kieruj wibracje do wyjścia dźwiękowego</value></data>
@@ -5362,6 +5362,13 @@ PadForge nie mógł zapisać szczegółów w pliku crash.log obok pliku PadForge
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Wzmocnienie główne</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Ogólna głośność stosowana po własnym wzmocnieniu każdego głosu. Zostaw zapas, aby cztery głosy nie były przesterowane, gdy grają razem.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Resetuj wzmocnienie główne</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Minimalne wyjście</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Każdy ton zaczyna się od tej siły, gdy tylko jego silnik otrzyma jakiekolwiek wibracje. Zwiększaj tę wartość, aż słabe wibracje zaczną poruszać shaker. Żaden ton nie jest odtwarzany mocniej, niż pozwalają ustawione wzmocnienia, więc pełne wibracje pozostają bez zmian. 0% oznacza wyłączone.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Odtwarza najsłabsze wibracje na tonie silnika niskotonowego przez 1.5 sekundy.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Resetuj minimalne wyjście</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Krzywa odpowiedzi</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Jak każdy ton narasta od najsłabszych wibracji do najsilniejszych. 1 to linia prosta. Niższe wartości wzmacniają słabe i średnie wibracje, a pełne pozostawiają bez zmian.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Resetuj krzywą odpowiedzi</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Silnik niskotonowy</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Silnik wysokotonowy</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Lewy spust</value></data>
@@ -5665,7 +5672,7 @@ Czy PadForge ma je teraz odinstalować? Wymaga to uprawnień administratora i mo
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Ciągi identyfikacyjne handheldów PC i notatki o raportach producentów, zweryfikowane krzyżowo na potrzeby modułu rozpoznawania ukrytych przycisków. Wykorzystane wyłącznie jako dokumentacja, kod na licencji GPL nie jest rozpowszechniany.</value>
+    <value>Ciągi identyfikacyjne handheldów PC i notatki o raportach producentów, zweryfikowane krzyżowo na potrzeby modułu rozpoznawania ukrytych przycisków, a także czasy trwania haptycznego tyknięcia i kliknięcia urządzenia Steam Deck. Wykorzystane wyłącznie jako dokumentacja, kod na licencji GPL nie jest rozpowszechniany.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook i WiimoteHook</value>

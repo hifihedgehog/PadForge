@@ -5341,7 +5341,7 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="Pad_Section_Macros" xml:space="preserve"><value>మాక్రోలు &amp; మెనూలు</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>బాస్ షేకర్లు</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>గేమ్ రంబుల్ను బాస్ షేకర్లు లేదా సబ్వూఫర్ ద్వారా తక్కువ ఫ్రీక్వెన్సీ టోన్లుగా వినిపిస్తుంది.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>అవుట్పుట్ పరికరం, ఛానెల్‌లు, గెయిన్, ప్రతి మోటార్‌కు ఒక స్వరం</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>అవుట్పుట్ పరికరం, ఛానెల్‌లు, గెయిన్, కనీస అవుట్‌పుట్, ప్రతిస్పందన వక్రరేఖ, ప్రతి మోటార్‌కు ఒక స్వరం</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Xbox, DualShock 3, DualShock 4 / DualSense, Nintendo Switch Pro వర్చువల్ కంట్రోలర్లతో, అలాగే రేసింగ్ వీల్స్ వంటి ఫోర్స్ ఫీడ్బ్యాక్ ఉన్న ఎక్స్టెండెడ్ వర్చువల్ కంట్రోలర్లతో పనిచేస్తుంది. అలాగే Steam Deck Controller (Composite), SInput Gamepad, Joypad-OS Steam Input Gamepad లతో కూడా పనిచేస్తుంది. గేమ్ ఫీడ్బ్యాక్, టెస్ట్ రంబుల్ ఆడియో అవుట్పుట్ ద్వారా వినిపిస్తాయి. మాక్రో రంబుల్ కంట్రోలర్లోనే ఉంటుంది.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>ఆడియోకు రంబుల్ రీసెట్ చేయి</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>రంబుల్ను ఆడియో అవుట్పుట్కు పంపు</value></data>
@@ -5362,6 +5362,13 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>మాస్టర్ గెయిన్</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>ప్రతి వాయిస్ సొంత గెయిన్ తర్వాత వర్తించే మొత్తం శబ్ద స్థాయి. నాలుగు వాయిస్లు కలిసి ప్లే అయినప్పుడు క్లిప్ కాకుండా ఉండేలా హెడ్రూమ్ ఉంచండి.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>మాస్టర్ గెయిన్ రీసెట్ చేయి</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>కనీస అవుట్‌పుట్</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>ప్రతి టోన్ దాని మోటార్‌కు ఏ కొంచెం రంబుల్ వచ్చినా వెంటనే ఈ బలంతో మొదలవుతుంది. బలహీనమైన రంబుల్ షేకర్‌ను కదిలించే వరకు దీన్ని పెంచండి. ఏ టోన్ కూడా మీరు సెట్ చేసిన గెయిన్‌ల కంటే గట్టిగా ప్లే కాదు, కాబట్టి పూర్తి రంబుల్ ఉన్నది ఉన్నట్లే ఉంటుంది. 0% అంటే ఆఫ్.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>తక్కువ మోటార్ టోన్‌పై అత్యంత బలహీనమైన రంబుల్‌ను 1.5 సెకన్ల పాటు ప్లే చేస్తుంది.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>కనీస అవుట్‌పుట్ రీసెట్ చేయి</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>ప్రతిస్పందన వక్రరేఖ</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>అత్యంత బలహీనమైన రంబుల్ నుండి అత్యంత బలమైన దాని వరకు ప్రతి టోన్ ఎలా పెరుగుతుందో. 1 అంటే సరళ రేఖ. తక్కువ విలువలు బలహీనమైన, మధ్యస్థ రంబుల్‌ను బలంగా చేస్తాయి, పూర్తి రంబుల్‌ను అలాగే ఉంచుతాయి.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>ప్రతిస్పందన వక్రరేఖ రీసెట్ చేయి</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>తక్కువ మోటార్</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>ఎక్కువ మోటార్</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>ఎడమ ట్రిగ్గర్</value></data>
@@ -5665,7 +5672,7 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>దాచిన-బటన్ లెర్నర్ కోసం క్రాస్-చెక్ చేసిన హ్యాండ్హెల్డ్ PC గుర్తింపు స్ట్రింగ్లు మరియు వెండర్-రిపోర్ట్ గమనికలు. డాక్యుమెంటేషన్గా మాత్రమే చదవబడింది, GPL కోడ్ ఏదీ పంపిణీ చేయబడదు.</value>
+    <value>దాచిన-బటన్ లెర్నర్ కోసం క్రాస్-చెక్ చేసిన హ్యాండ్హెల్డ్ PC గుర్తింపు స్ట్రింగ్లు మరియు వెండర్-రిపోర్ట్ గమనికలు, అలాగే Steam Deck టిక్, క్లిక్ హాప్టిక్స్ వ్యవధులు. డాక్యుమెంటేషన్గా మాత్రమే చదవబడింది, GPL కోడ్ ఏదీ పంపిణీ చేయబడదు.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook మరియు WiimoteHook</value>

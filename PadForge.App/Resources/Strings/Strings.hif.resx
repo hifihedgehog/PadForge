@@ -3495,7 +3495,7 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   <data name="About_InputPlumber" xml:space="preserve">
     <value>InputPlumber</value>
   </data>
-  <data name="About_InputPlumberDesc" xml:space="preserve"><value>Hidden button learner ke khatir check kara handheld PC identity string aur vendor report note. Khaali documentation jaisa padha, koi GPL code saath nai aawe hai.</value></data>
+  <data name="About_InputPlumberDesc" xml:space="preserve"><value>Hidden button learner ke khatir check kara handheld PC identity string aur vendor report note, aur Steam Deck ke tick aur click haptics ke duration. Khaali documentation jaisa padha, koi GPL code saath nai aawe hai.</value></data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook aur WiimoteHook</value>
   </data>
@@ -4200,7 +4200,7 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Macro aur Menu</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Bass shaker</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Game rumble ke low tone jaisan bass shaker ya subwoofer se bajaawe hai.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Output device, channel, gain, har motor ke liye ek tone</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Output device, channel, gain, minimum output, response curve, har motor ke liye ek tone</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Xbox, DualShock 3, DualShock 4 / DualSense, aur Nintendo Switch Pro virtual controller ke saath kaam kare hai, aur force feedback waala Extended virtual controller, jaise racing wheel. Steam Deck Controller (Composite), SInput Gamepad aur Joypad-OS Steam Input Gamepad ke saath bhi kaam kare hai. Game feedback aur Rumble test karo audio output se baje hai. Macro rumble controller pe rahe hai.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Rumble se audio reset karo</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Rumble ke ek audio output pe bhejo</value></data>
@@ -4221,6 +4221,13 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Master gain</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Har voice ke apan gain ke baad lage waala pura awaaz. Jagah chhodo taaki chaaro voice ek saath baje pe clip nahi kare.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Master gain reset karo</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Minimum output</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Jaise hi motor ke koi bhi rumble mile hai, uske tone etna taakat se suru hoe hai. Ise tab tak badhao jab tak kamjor rumble shaker ke hilaae nahi lage. Koi tone tumhar set kara gain se jaada jor se nai baje hai, isliye pura rumble jaise hai waise rahe hai. 0% pe ii off hai.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Low motor ke tone pe sab se kamjor rumble 1.5 second tak bajaawe hai.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Minimum output reset karo</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Response curve</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Sab se kamjor rumble se sab se jor waala rumble tak har tone kaise badhe hai. 1 ek seedha line hai. Kam value kamjor aur medium rumble ke jor kare hai, aur pura rumble ke waise hi chhode hai.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Response curve reset karo</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Low motor</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>High motor</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Left trigger</value></data>

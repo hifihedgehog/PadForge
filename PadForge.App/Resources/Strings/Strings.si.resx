@@ -5212,7 +5212,7 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="Pad_Section_Macros" xml:space="preserve"><value>මැක්‍රෝ සහ මෙනු</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>බාස් ෂේකර්</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>ක්‍රීඩා කම්පනය බාස් ෂේකර් හෝ සබ්වූෆරයක් හරහා අඩු සංඛ්‍යාත නාද ලෙස වාදනය කරයි.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>ප්‍රතිදාන උපාංගය, නාලිකා, ලාභය, එක් එක් මෝටරයට නාදයක්</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>ප්‍රතිදාන උපාංගය, නාලිකා, ලාභය, අවම ප්‍රතිදානය, ප්‍රතිචාර වක්‍රය, එක් එක් මෝටරයට නාදයක්</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Xbox, DualShock 3, DualShock 4 / DualSense, සහ Nintendo Switch Pro අතථ්‍ය පාලක සමඟත්, ධාවන සුක්කානම් වැනි බල ප්‍රතිපෝෂණය සහිත Extended අතථ්‍ය පාලක සමඟත් ක්‍රියා කරයි. එය Steam Deck Controller (Composite), SInput Gamepad සහ Joypad-OS Steam Input Gamepad සමඟද ක්‍රියා කරයි. ක්‍රීඩා ප්‍රතිපෝෂණය සහ කම්පන පරීක්ෂණය ශ්‍රව්‍ය ප්‍රතිදානය හරහා වාදනය වේ. මැක්‍රෝ කම්පනය පාලකය මතම පවතී.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>කම්පනය ශ්‍රව්‍යයට යළි සකසන්න</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>කම්පනය ශ්‍රව්‍ය ප්‍රතිදානයකට යොමු කරන්න</value></data>
@@ -5233,6 +5233,13 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>ප්‍රධාන ලාභය</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>එක් එක් හඬේ ලාභයෙන් පසු යොදන සමස්ත ශබ්දය. හඬ හතර එකට වාදනය වන විට ක්ලිප් නොවන ලෙස ඉඩ තබන්න.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>ප්‍රධාන ලාභය යළි සකසන්න</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>අවම ප්‍රතිදානය</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>එක් එක් ස්වරය එහි මෝටරයට කිසියම් කම්පනයක් ලැබුණු වහාම මෙම ප්‍රබලතාවෙන් ආරම්භ වේ. දුර්වල කම්පනය ෂේකරය චලනය කරන තෙක් මෙය වැඩි කරන්න. කිසිදු ස්වරයක් ඔබ සකසන ලාභ අගයන්ට වඩා ප්‍රබලව වාදනය නොවේ, එබැවින් පූර්ණ කම්පනය පෙර පරිදිම පවතී. 0% විට එය ක්‍රියාවිරහිතයි.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>අඩු මෝටරයේ ස්වරයෙන් දුර්වලම කම්පනය තත්පර 1.5ක් වාදනය කරයි.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>අවම ප්‍රතිදානය යළි සකසන්න</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>ප්‍රතිචාර වක්‍රය</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>දුර්වලම කම්පනයේ සිට ප්‍රබලම කම්පනය දක්වා එක් එක් ස්වරය වැඩි වන ආකාරය. 1 සරල රේඛාවකි. අඩු අගයන් දුර්වල සහ මධ්‍යම කම්පනය වඩා ප්‍රබල කරන අතර පූර්ණ කම්පනය එලෙසම තබයි.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>ප්‍රතිචාර වක්‍රය යළි සකසන්න</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>අඩු මෝටරය</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>ඉහළ මෝටරය</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>වම් ට්‍රිගරය</value></data>
@@ -5529,7 +5536,7 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>සැඟවුණු බොත්තම් ඉගෙනීමේ මෙවලම සඳහා හරස් පරීක්ෂා කළ, අතේ ගෙන යා හැකි පරිගණක හැඳුනුම් පෙළ සහ නිෂ්පාදක වාර්තා සටහන්. ලේඛන ලෙස පමණක් කියවන ලදී, කිසිදු GPL කේතයක් ඇතුළත් නොවේ.</value>
+    <value>සැඟවුණු බොත්තම් ඉගෙනීමේ මෙවලම සඳහා හරස් පරීක්ෂා කළ, අතේ ගෙන යා හැකි පරිගණක හැඳුනුම් පෙළ සහ නිෂ්පාදක වාර්තා සටහන්. එමෙන්ම Steam Deck හි ටික් සහ ක්ලික් හැප්ටික්ස්වල කාලසීමා. ලේඛන ලෙස පමණක් කියවන ලදී, කිසිදු GPL කේතයක් ඇතුළත් නොවේ.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook සහ WiimoteHook</value>

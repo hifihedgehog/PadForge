@@ -5223,7 +5223,7 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Макроси і меню</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Бас-шейкери</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Відтворює вібрацію гри у вигляді низьких тонів через бас-шейкери або сабвуфер.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Пристрій виводу, режим каналів, підсилення, тон для кожного мотора</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Пристрій виводу, режим каналів, підсилення, мінімальний вихід, крива відгуку, тон для кожного мотора</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Працює з віртуальними контролерами Xbox, DualShock 3, DualShock 4 / DualSense і Nintendo Switch Pro, а також із розширеними віртуальними контролерами із силовим зворотним зв'язком, як-от гоночні керма. Також працює зі Steam Deck Controller (Composite), SInput Gamepad і Joypad-OS Steam Input Gamepad. Відгук від гри та «Перевірити вібрацію» відтворюються через аудіовихід. Вібрація з макросів залишається на контролері.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Скинути «Вібрація у звук»</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Спрямовувати вібрацію на аудіовихід</value></data>
@@ -5244,6 +5244,13 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Загальне підсилення</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Загальна гучність, що застосовується після власного підсилення кожного голосу. Залиште запас, щоб чотири голоси не перевантажувалися, коли звучать разом.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Скинути загальне підсилення</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Мінімальний вихід</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Кожен тон починається з цієї сили, щойно його мотор отримує будь-яку вібрацію. Збільшуйте значення, доки слабка вібрація не почне рухати шейкер. Жоден тон не відтворюється сильніше, ніж задають установлені вами підсилення, тому повна вібрація залишається без змін. 0% означає вимкнено.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Відтворює найслабшу вібрацію на тоні низькочастотного мотора протягом 1.5 секунди.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Скинути мінімальний вихід</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Крива відгуку</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Як кожен тон наростає від найслабшої вібрації до найсильнішої. 1 дає пряму лінію. Нижчі значення підсилюють слабку й середню вібрацію, а повну залишають без змін.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Скинути криву відгуку</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Низькочастотний мотор</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Високочастотний мотор</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Лівий тригер</value></data>
@@ -5543,7 +5550,7 @@ PadForge не зміг записати подробиці в crash.log пору
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Ідентифікаційні рядки портативних ПК і нотатки про звіти виробників, звірені для модуля вивчення прихованих кнопок. Використано лише як документацію, код під GPL не постачається.</value>
+    <value>Ідентифікаційні рядки портативних ПК і нотатки про звіти виробників, звірені для модуля вивчення прихованих кнопок, а також тривалість тактильного імпульсу й тактильного кліка на Steam Deck. Використано лише як документацію, код під GPL не постачається.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook і WiimoteHook</value>

@@ -5226,7 +5226,7 @@ PadForge ला तपशील PadForge.exe च्या शेजारील 
   <data name="Pad_Section_Macros" xml:space="preserve"><value>मॅक्रो आणि मेनू</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>बास शेकर</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>गेम कंपन बास शेकर किंवा सबवूफरमधून खालच्या स्वरांत वाजवते.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>आउटपुट डिव्हाइस, चॅनेल, गेन, प्रत्येक मोटरसाठी एक स्वर</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>आउटपुट डिव्हाइस, चॅनेल, गेन, किमान आउटपुट, प्रतिसाद वक्र, प्रत्येक मोटरसाठी एक स्वर</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Xbox, DualShock 3, DualShock 4 / DualSense आणि Nintendo Switch Pro व्हर्च्युअल कंट्रोलरसोबत चालते, तसेच रेसिंग व्हीलसारखे फोर्स फीडबॅक असलेले एक्स्टेंडेड व्हर्च्युअल कंट्रोलर. हे Steam Deck Controller (Composite), SInput Gamepad आणि Joypad-OS Steam Input Gamepad सोबतही चालते. गेम फीडबॅक आणि टेस्ट रंबल ऑडिओ आउटपुटवरून वाजतात. मॅक्रो कंपन कंट्रोलरवरच राहते.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>कंपन ते ऑडिओ रीसेट करा</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>कंपन ऑडिओ आउटपुटकडे पाठवा</value></data>
@@ -5247,6 +5247,13 @@ PadForge ला तपशील PadForge.exe च्या शेजारील 
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>मास्टर गेन</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>प्रत्येक आवाजाच्या स्वतःच्या गेननंतर लागू होणारा एकूण लाऊडनेस. चारही आवाज एकत्र वाजताना क्लिप होऊ नयेत म्हणून हेडरूम ठेवा.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>मास्टर गेन रीसेट करा</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>किमान आउटपुट</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>मोटरला कोणतेही कंपन मिळताच तिचा टोन या तीव्रतेपासून सुरू होतो. हलक्या कंपनाने शेकर हलेपर्यंत हे वाढवा. कोणताही टोन तुम्ही सेट केलेल्या गेनपेक्षा जास्त जोरात वाजत नाही, त्यामुळे पूर्ण कंपन आहे तसेच राहते. 0% म्हणजे बंद.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>लो मोटरच्या टोनवर सर्वात हलके कंपन 1.5 सेकंद वाजवते.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>किमान आउटपुट रीसेट करा</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>प्रतिसाद वक्र</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>प्रत्येक टोन सर्वात हलक्या कंपनापासून सर्वात तीव्र कंपनापर्यंत कसा वाढतो. 1 म्हणजे सरळ रेषा. कमी मूल्यांमुळे हलके आणि मध्यम कंपन अधिक तीव्र होते आणि पूर्ण कंपन आहे तसेच राहते.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>प्रतिसाद वक्र रीसेट करा</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>लो मोटर</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>हाय मोटर</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>डावा ट्रिगर</value></data>
@@ -5547,7 +5554,7 @@ PadForge ने ते आता अनइन्स्टॉल करावे�
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>लपवलेले-बटण लर्नरसाठी तपासलेल्या हँडहेल्ड PC ओळख स्ट्रिंग आणि व्हेंडर-रिपोर्ट टिपा. फक्त दस्तऐवजीकरण म्हणून वाचले, कोणताही GPL कोड समाविष्ट नाही.</value>
+    <value>लपवलेले-बटण लर्नरसाठी तपासलेल्या हँडहेल्ड PC ओळख स्ट्रिंग आणि व्हेंडर-रिपोर्ट टिपा, तसेच Steam Deck च्या टिक आणि क्लिक हॅप्टिक्सचे कालावधी. फक्त दस्तऐवजीकरण म्हणून वाचले, कोणताही GPL कोड समाविष्ट नाही.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook आणि WiimoteHook</value>

@@ -3006,7 +3006,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Macro àti àkójọ àṣàyàn</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Àwọn bass shaker</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Ó ń mú ìmìtìtì eré dún gẹ́gẹ́ bí ohùn ìsàlẹ̀ nípasẹ̀ àwọn bass shaker tàbí subwoofer.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Ẹ̀rọ ìjáde, àwọn ikanni, agbára, ohùn kan fún mọ́tò kọ̀ọ̀kan</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Ẹ̀rọ ìjáde, àwọn ikanni, agbára, ìjáde tí ó kéré jù, ìtẹ̀ ìdáhùn, ohùn kan fún mọ́tò kọ̀ọ̀kan</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Ó ń ṣiṣẹ́ pẹ̀lú àwọn ẹ̀rọ ìdarí àfarawé Xbox, DualShock 3, DualShock 4 / DualSense àti Nintendo Switch Pro, pẹ̀lú àwọn ẹ̀rọ ìdarí àfarawé Extended tí ó ní force feedback, bí kẹ̀kẹ́ eré-ìje. Ó tún ń ṣiṣẹ́ pẹ̀lú Steam Deck Controller (Composite), SInput Gamepad àti Joypad-OS Steam Input Gamepad. Ìmìtìtì eré àti Dán ìmìtìtì wò ń dún nípasẹ̀ ìjáde ohùn. Ìmìtìtì macro wà lórí ẹ̀rọ ìdarí.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Tún ìmìtìtì sí ohùn tò</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Darí ìmìtìtì sí ìjáde ohùn</value></data>
@@ -3027,6 +3027,13 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Agbára ohùn gbogbogbò</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Ariwo gbogbogbò tí a lò lẹ́yìn agbára ohùn kọ̀ọ̀kan. Fi àyè sílẹ̀ kí àwọn ohùn mẹ́rin má baà gé nígbà tí wọ́n bá ń dún papọ̀.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Tún agbára ohùn gbogbogbò tò</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Ìjáde tí ó kéré jù</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Ohùn kọ̀ọ̀kan máa ń bẹ̀rẹ̀ ní agbára yìí ní kété tí mọ́tò rẹ̀ bá gba ìmìtìtì èyíkéyìí. Gbé e sókè títí ìmìtìtì tí kò lágbára yóò fi mi shaker náà. Kò sí ohùn tí ó ń dún ju agbára ohùn tí o ṣètò lọ, nítorí náà ìmìtìtì kíkún kò yí padà. 0% túmọ̀ sí pípa.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Ó ń mú ìmìtìtì tí agbára rẹ̀ kéré jù lọ dún lórí ohùn mọ́tò kékeré fún ìṣẹ́jú àáyá 1.5.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Tún ìjáde tí ó kéré jù tò</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Ìtẹ̀ ìdáhùn</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Bí ohùn kọ̀ọ̀kan ṣe ń pọ̀ sí i láti ìmìtìtì tí agbára rẹ̀ kéré jù lọ dé èyí tí ó lágbára jù lọ. 1 jẹ́ ìlà títọ́. Àwọn iye tí ó kéré sí i máa ń mú ìmìtìtì tí kò lágbára àti ti àárín lágbára sí i, wọ́n sì máa ń fi ìmìtìtì kíkún sílẹ̀ bí ó ṣe wà.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Tún ìtẹ̀ ìdáhùn tò</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Mọ́tò kékeré</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Mọ́tò gíga</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Tírígà òsì</value></data>

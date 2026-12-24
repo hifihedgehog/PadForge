@@ -5218,7 +5218,7 @@ PadForge-ന് വിശദാംശങ്ങൾ PadForge.exe-ന് അടു�
   <data name="Pad_Section_Macros" xml:space="preserve"><value>മാക്രോകൾ &amp; മെനുകൾ</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>ബാസ് ഷേക്കറുകൾ</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>ഗെയിം റംബിൾ ബാസ് ഷേക്കറുകളിലൂടെയോ ഒരു സബ്വൂഫറിലൂടെയോ കുറഞ്ഞ ആവൃത്തിയിലുള്ള ടോണുകളായി പ്ലേ ചെയ്യുന്നു.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>ഔട്ട്പുട്ട് ഉപകരണം, ചാനലുകൾ, ഗെയിൻ, ഓരോ മോട്ടോറിനും ഒരു ടോൺ</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>ഔട്ട്പുട്ട് ഉപകരണം, ചാനലുകൾ, ഗെയിൻ, കുറഞ്ഞ ഔട്ട്പുട്ട്, പ്രതികരണ കർവ്, ഓരോ മോട്ടോറിനും ഒരു ടോൺ</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Xbox, DualShock 3, DualShock 4 / DualSense, Nintendo Switch Pro വെർച്വൽ കൺട്രോളറുകൾക്കൊപ്പവും, റേസിംഗ് വീലുകൾ പോലെ ഫോഴ്സ് ഫീഡ്ബാക്കുള്ള എക്സ്റ്റെൻഡഡ് വെർച്വൽ കൺട്രോളറുകൾക്കൊപ്പവും പ്രവർത്തിക്കുന്നു. Steam Deck Controller (Composite), SInput Gamepad, Joypad-OS Steam Input Gamepad എന്നിവയ്ക്കൊപ്പവും ഇത് പ്രവർത്തിക്കുന്നു. ഗെയിം ഫീഡ്ബാക്കും ടെസ്റ്റ് റംബിളും ഓഡിയോ ഔട്ട്പുട്ടിലൂടെ പ്ലേ ചെയ്യുന്നു. മാക്രോ റംബിൾ കൺട്രോളറിൽ തന്നെ തുടരും.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>റംബിൾ ഓഡിയോയിലേക്ക് പുനഃസജ്ജമാക്കുക</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>റംബിൾ ഒരു ഓഡിയോ ഔട്ട്പുട്ടിലേക്ക് റൂട്ട് ചെയ്യുക</value></data>
@@ -5239,6 +5239,13 @@ PadForge-ന് വിശദാംശങ്ങൾ PadForge.exe-ന് അടു�
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>മാസ്റ്റർ ഗെയിൻ</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>ഓരോ വോയ്സിന്റെയും സ്വന്തം ഗെയിനിന് ശേഷം പ്രയോഗിക്കുന്ന മൊത്തത്തിലുള്ള ഉച്ചത. നാല് വോയ്സുകളും ഒരുമിച്ച് പ്ലേ ചെയ്യുമ്പോൾ ക്ലിപ്പ് ആകാതിരിക്കാൻ ഹെഡ്റൂം നിലനിർത്തുക.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>മാസ്റ്റർ ഗെയിൻ പുനഃസജ്ജമാക്കുക</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>കുറഞ്ഞ ഔട്ട്പുട്ട്</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>ഓരോ ടോണും അതിന്റെ മോട്ടോറിന് എന്തെങ്കിലും റംബിൾ ലഭിക്കുന്ന ഉടനെ ഈ ശക്തിയിൽ തുടങ്ങുന്നു. ദുർബലമായ റംബിൾ ഷേക്കറിനെ ചലിപ്പിക്കുന്നതുവരെ ഇത് കൂട്ടുക. ഒരു ടോണും നിങ്ങൾ സജ്ജമാക്കിയ ഗെയിനുകളേക്കാൾ ശക്തിയിൽ പ്ലേ ചെയ്യില്ല, അതിനാൽ പൂർണ്ണ റംബിൾ ഉള്ളതുപോലെ തന്നെ തുടരും. 0% എന്നാൽ ഓഫ്.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>ഏറ്റവും ദുർബലമായ റംബിൾ ലോ മോട്ടോറിന്റെ ടോണിൽ 1.5 സെക്കൻഡ് പ്ലേ ചെയ്യുന്നു.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>കുറഞ്ഞ ഔട്ട്പുട്ട് പുനഃസജ്ജമാക്കുക</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>പ്രതികരണ കർവ്</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>ഏറ്റവും ദുർബലമായ റംബിൾ മുതൽ ഏറ്റവും ശക്തമായത് വരെ ഓരോ ടോണും എങ്ങനെ വളരുന്നു എന്നത്. 1 ഒരു നേർവരയാണ്. കുറഞ്ഞ മൂല്യങ്ങൾ ദുർബലവും ഇടത്തരവുമായ റംബിളിനെ കൂടുതൽ ശക്തമാക്കുകയും പൂർണ്ണ റംബിളിനെ അതേപടി വിടുകയും ചെയ്യുന്നു.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>പ്രതികരണ കർവ് പുനഃസജ്ജമാക്കുക</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>ലോ മോട്ടോർ</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>ഹൈ മോട്ടോർ</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>ഇടത് ട്രിഗർ</value></data>
@@ -5539,7 +5546,7 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>ഹിഡൻ-ബട്ടൺ ലേണറിനായി പരിശോധിച്ചുറപ്പിച്ച ഹാൻഡ്ഹെൽഡ് PC ഐഡന്റിറ്റി സ്ട്രിംഗുകളും വെണ്ടർ-റിപ്പോർട്ട് കുറിപ്പുകളും. ഡോക്യുമെന്റേഷനായി മാത്രം വായിച്ചത്, GPL കോഡ് ഒന്നും ഉൾപ്പെടുത്തുന്നില്ല.</value>
+    <value>ഹിഡൻ-ബട്ടൺ ലേണറിനായി പരിശോധിച്ചുറപ്പിച്ച ഹാൻഡ്ഹെൽഡ് PC ഐഡന്റിറ്റി സ്ട്രിംഗുകളും വെണ്ടർ-റിപ്പോർട്ട് കുറിപ്പുകളും. കൂടാതെ ഒരു Steam Deck-ന്റെ ടിക്ക്, ക്ലിക്ക് ഹാപ്റ്റിക്സിന്റെ ദൈർഘ്യവും. ഡോക്യുമെന്റേഷനായി മാത്രം വായിച്ചത്, GPL കോഡ് ഒന്നും ഉൾപ്പെടുത്തുന്നില്ല.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook and WiimoteHook</value>

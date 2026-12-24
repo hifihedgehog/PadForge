@@ -5157,7 +5157,7 @@ PadForge kon nie die besonderhede na crash.log langs PadForge.exe skryf nie. Om 
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Makro's en kieslyste</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Bass shakers</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Speel spelvibrasie as lae tone deur bass shakers of ’n subwoofer.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Uitvoertoestel, kanale, versterking, 'n toon vir elke motor</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Uitvoertoestel, kanale, versterking, minimum uitset, reaksiekurwe, 'n toon vir elke motor</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Werk met virtuele Xbox-, DualShock 3-, DualShock 4 / DualSense- en Nintendo Switch Pro-controllers, plus Uitgebreide virtuele controllers met kragterugvoer, soos wedrenstuurwiele. Dit werk ook met die Steam Deck Controller (Composite), die SInput Gamepad en die Joypad-OS Steam Input Gamepad. Spelterugvoer en Toets vibrasie speel deur die oudio-uitvoer. Makrovibrasie bly op die controller.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Stel vibrasie na oudio terug</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Stuur vibrasie na ’n oudio-uitvoer</value></data>
@@ -5178,6 +5178,13 @@ PadForge kon nie die besonderhede na crash.log langs PadForge.exe skryf nie. Om 
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Hoofversterking</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Algehele luidheid wat ná elke stem se eie versterking toegepas word. Los speelruimte sodat die vier stemme nie klip wanneer hulle saam speel nie.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Stel hoofversterking terug</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Minimum uitset</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Elke toon begin teen hierdie sterkte sodra sy motor enige vibrasie kry. Verhoog dit totdat swak vibrasie die shaker beweeg. Geen toon speel sterker as die versterkings wat jy stel nie, so volle vibrasie bly soos dit is. 0% is af.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Speel die swakste vibrasie 1.5 sekondes lank op die lae motor se toon.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Stel minimum uitset terug</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Reaksiekurwe</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Hoe elke toon groei van die swakste vibrasie tot die sterkste. 1 is ’n reguit lyn. Laer waardes maak swak en medium vibrasie sterker en los volle vibrasie soos dit is.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Stel reaksiekurwe terug</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Lae motor</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Hoë motor</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Linker sneller</value></data>
@@ -7108,7 +7115,7 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="About_MouseArtDesc" xml:space="preserve"><value>Muiskunswerk in die Sleutelbord + Muis-visualisering, deur Igor Budzhak.</value></data>
   <data name="About_ColoreDesc" xml:space="preserve"><value>Bevestiging van Razer Chroma REST API-raamwerk vir Razer-beligting, deur Adam Hellberg en Brandon Scott. Slegs dokumentasie, geen kode word gelewer nie.</value></data>
   <data name="About_LegionToolkitDesc" xml:space="preserve"><value>Die Lenovo WMI-nutsgebeurtenisklas waarop die handheld se versteekte-knoppie-leerder inteken, en die verhoogde IPC-bedienerpatroon agter eksterne profielbeheer. Slegs as dokumentasie gelees, geen GPL-kode word gelewer nie.</value></data>
-  <data name="About_InputPlumberDesc" xml:space="preserve"><value>Handheld-rekenaar-identiteitstringe en verkopersverslagnotas wat vir die versteekte-knoppie-leerder gekruiskontroleer is. Slegs as dokumentasie gelees, geen GPL-kode word gelewer nie.</value></data>
+  <data name="About_InputPlumberDesc" xml:space="preserve"><value>Handheld-rekenaar-identiteitstringe en verkopersverslagnotas wat vir die versteekte-knoppie-leerder gekruiskontroleer is, en die lengtes van 'n Steam Deck se haptiese tik en klik. Slegs as dokumentasie gelees, geen GPL-kode word gelewer nie.</value></data>
   <data name="About_AntiMicroXDesc" xml:space="preserve"><value>Strategie- en werkskerm-beginprofieluitlegte, en die turbogedrag wat die drukgeskaleerde turbo vermy. Slegs as dokumentasie gelees, geen GPL-kode word gelewer nie.</value></data>
   <data name="About_AudioEndPointLibraryDesc" xml:space="preserve"><value>Verwysing deur Antoine Aflalo vir die uitleg van Windows se ongedokumenteerde IPolicyConfig-koppelvlak, wat PadForge gebruik om 'n beheerder se klankeindpunt weer te aktiveer. Slegs dokumentasie, geen kode word gelewer nie.</value></data>
   <data name="About_AutoEqDesc" xml:space="preserve"><value>Die parametriese EKW-profielformaat wat 'n beheerder se Parametriese EKW invoer, deur Jaakko Pasanen. Slegs dokumentasie, geen kode word gelewer nie.</value></data>

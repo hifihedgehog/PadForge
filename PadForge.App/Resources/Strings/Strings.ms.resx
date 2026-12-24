@@ -5227,7 +5227,7 @@ PadForge tidak dapat menulis butirannya ke crash.log di sebelah PadForge.exe. Un
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Makro &amp; Menu</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Bass Shaker</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Memainkan getaran permainan sebagai nada rendah melalui bass shaker atau subwoofer.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Peranti output, saluran, gandaan, nada untuk setiap motor</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Peranti output, saluran, gandaan, output minimum, lengkung sambutan, nada untuk setiap motor</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Berfungsi dengan pengawal maya Xbox, DualShock 3, DualShock 4 / DualSense dan Nintendo Switch Pro, serta pengawal maya Extended dengan maklum balas daya, seperti roda lumba. Ia juga berfungsi dengan Steam Deck Controller (Composite), SInput Gamepad dan Joypad-OS Steam Input Gamepad. Maklum balas permainan dan Uji Getaran dimainkan melalui output audio. Getaran makro kekal pada pengawal.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Tetap Semula Getaran ke Audio</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Halakan Getaran ke Output Audio</value></data>
@@ -5248,6 +5248,13 @@ PadForge tidak dapat menulis butirannya ke crash.log di sebelah PadForge.exe. Un
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Gandaan Utama</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Kelantangan keseluruhan yang dikenakan selepas gandaan setiap suara sendiri. Sediakan ruang kepala supaya keempat-empat suara tidak terpotong apabila dimainkan bersama.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Tetap Semula Gandaan Utama</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Output Minimum</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Setiap nada bermula pada kekuatan ini sebaik sahaja motornya menerima sebarang getaran. Naikkannya sehingga getaran lemah menggerakkan shaker. Tiada nada dimainkan lebih kuat daripada gandaan yang anda tetapkan, jadi getaran penuh kekal seperti sedia ada. 0% ialah mati.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Memainkan getaran paling lemah pada nada Motor Rendah selama 1.5 saat.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Tetap Semula Output Minimum</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Lengkung Sambutan</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Cara setiap nada meningkat daripada getaran paling lemah kepada yang paling kuat. 1 ialah garis lurus. Nilai yang lebih rendah menguatkan getaran lemah dan sederhana serta membiarkan getaran penuh seperti sedia ada.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Tetap Semula Lengkung Sambutan</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Motor Rendah</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Motor Tinggi</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Pencetus Kiri</value></data>
@@ -5548,7 +5555,7 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Rentetan identiti PC pegang tangan dan nota laporan vendor disemak silang untuk pembelajar butang tersembunyi. Dibaca sebagai dokumentasi sahaja, tiada kod GPL disertakan.</value>
+    <value>Rentetan identiti PC pegang tangan dan nota laporan vendor disemak silang untuk pembelajar butang tersembunyi, serta tempoh haptik detik dan klik pada Steam Deck. Dibaca sebagai dokumentasi sahaja, tiada kod GPL disertakan.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook dan WiimoteHook</value>

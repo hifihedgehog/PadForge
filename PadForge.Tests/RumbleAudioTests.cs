@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Text.RegularExpressions;
 using System.Xml.Serialization;
 using PadForge.Engine;
 using PadForge.Engine.Common;
@@ -193,13 +194,19 @@ namespace PadForge.Tests
 
         // ─── MappingSet persistence ───
 
-        private static MappingSet XmlRoundTrip(MappingSet ms)
+        private static MappingSet XmlRoundTrip(MappingSet ms) => FromXml(ToXml(ms));
+
+        private static string ToXml(MappingSet ms)
         {
-            var ser = new XmlSerializer(typeof(MappingSet));
             using var sw = new StringWriter();
-            ser.Serialize(sw, ms);
-            using var sr = new StringReader(sw.ToString());
-            return (MappingSet)ser.Deserialize(sr);
+            new XmlSerializer(typeof(MappingSet)).Serialize(sw, ms);
+            return sw.ToString();
+        }
+
+        private static MappingSet FromXml(string xml)
+        {
+            using var sr = new StringReader(xml);
+            return (MappingSet)new XmlSerializer(typeof(MappingSet)).Deserialize(sr);
         }
 
         [Fact]
@@ -212,6 +219,8 @@ namespace PadForge.Tests
                     Enabled = true,
                     EndpointId = "{0.0.0.00000000}.{abc}",
                     MasterGainPercent = 35,
+                    MinimumOutputPercent = 18,
+                    ResponseCurvePercent = 45,
                     ChannelMode = "Stereo",
                 },
             };
@@ -228,12 +237,37 @@ namespace PadForge.Tests
             Assert.True(back.RumbleAudio.Enabled);
             Assert.Equal("{0.0.0.00000000}.{abc}", back.RumbleAudio.EndpointId);
             Assert.Equal(35, back.RumbleAudio.MasterGainPercent);
+            Assert.Equal(18, back.RumbleAudio.MinimumOutputPercent);
+            Assert.Equal(45, back.RumbleAudio.ResponseCurvePercent);
             Assert.Equal("Stereo", back.RumbleAudio.ChannelMode);
             var v = Assert.Single(back.RumbleAudio.Voices);
             Assert.Equal("Rumble Low", v.Source);
             Assert.False(v.Enabled);
             Assert.Equal(70, v.GainPercent);
             Assert.Equal(45, v.FrequencyHz);
+        }
+
+        /// <summary>A file from before the minimum output and the response
+        /// curve (#631) has neither, and plays as it did: no
+        /// minimum and a straight line.</summary>
+        [Fact]
+        public void OldXml_WithoutTheMinimumAndTheCurve_LoadsTheirDefaults()
+        {
+            string now = ToXml(new MappingSet
+            {
+                RumbleAudio = new RumbleAudioConfig
+                {
+                    Enabled = true, MasterGainPercent = 100, MinimumOutputPercent = 18, ResponseCurvePercent = 45,
+                },
+            });
+            string old = Regex.Replace(now, " (MinimumOutputPercent|ResponseCurvePercent)=\"\\d+\"", "");
+            Assert.Equal(now.Length - " MinimumOutputPercent=\"18\" ResponseCurvePercent=\"45\"".Length, old.Length);
+
+            var back = FromXml(old).RumbleAudio;
+            Assert.True(back.Enabled);
+            Assert.Equal(100, back.MasterGainPercent);
+            Assert.Equal(0, back.MinimumOutputPercent);
+            Assert.Equal(100, back.ResponseCurvePercent);
         }
 
         [Fact]
@@ -264,6 +298,8 @@ namespace PadForge.Tests
                 Enabled = true,
                 EndpointId = "ep",
                 MasterGainPercent = 42,
+                MinimumOutputPercent = 21,
+                ResponseCurvePercent = 65,
                 ChannelMode = "Stereo",
             };
             cfg.Voices.Add(new RumbleAudioVoice { Source = "Rumble High", Enabled = false, GainPercent = 9, FrequencyHz = 99 });
@@ -274,6 +310,8 @@ namespace PadForge.Tests
             Assert.True(copy.Enabled);
             Assert.Equal("ep", copy.EndpointId);
             Assert.Equal(42, copy.MasterGainPercent);
+            Assert.Equal(21, copy.MinimumOutputPercent);
+            Assert.Equal(65, copy.ResponseCurvePercent);
             Assert.Equal("Stereo", copy.ChannelMode);
             Assert.Equal("Rumble High", copy.Voices[0].Source);
             Assert.False(copy.Voices[0].Enabled);

@@ -5341,7 +5341,7 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Макрои и менији</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Бас шејкери</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Репродукује вибрацију игре као ниске тонове преко бас шејкера или сабвуфера.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Излазни уређај, канали, појачање, тон за сваки мотор</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Излазни уређај, канали, појачање, минимални излаз, крива одзива, тон за сваки мотор</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Ради са Xbox, DualShock 3, DualShock 4 / DualSense и Nintendo Switch Pro виртуелним контролерима, као и са проширеним виртуелним контролерима са повратном силом, као што су тркачки волани. Ради и са Steam Deck Controller (Composite), SInput Gamepad и Joypad-OS Steam Input Gamepad. Повратна информација игре и „Тестирај вибрацију“ репродукују се преко аудио излаза. Вибрација из макроа остаје на контролеру.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Ресетуј вибрацију у звук</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Усмери вибрацију на аудио излаз</value></data>
@@ -5362,6 +5362,13 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Главно појачање</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Укупна гласноћа која се примењује после сопственог појачања сваког гласа. Оставите резерву да четири гласа не би изобличила звук када свирају заједно.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Ресетуј главно појачање</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Минимални излаз</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Сваки тон почиње овом јачином чим његов мотор добије било какву вибрацију. Повећавајте је док слаба вибрација не покрене шејкер. Ниједан тон се не репродукује јаче од појачања која сте подесили, па пуна вибрација остаје иста. 0% је искључено.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Репродукује најслабију вибрацију на тону нискофреквентног мотора 1.5 секунди.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Ресетуј минимални излаз</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Крива одзива</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Како сваки тон расте од најслабије до најјаче вибрације. 1 је права линија. Ниже вредности појачавају слабу и средњу вибрацију, а пуну остављају какву јесте.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Ресетуј криву одзива</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Нискофреквентни мотор</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Високофреквентни мотор</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Леви окидач</value></data>
@@ -5665,7 +5672,7 @@ PadForge није могао да упише детаље у crash.log поре�
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Идентификациони низови ручних рачунара и белешке о извештајима произвођача, упоређени за учење скривене дугмади. Коришћено само као документација, не испоручује се GPL код.</value>
+    <value>Идентификациони низови ручних рачунара и белешке о извештајима произвођача, упоређени за учење скривене дугмади. Одатле су и трајања хаптичког откуцаја и клика на уређају Steam Deck. Коришћено само као документација, не испоручује се GPL код.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook и WiimoteHook</value>

@@ -5222,7 +5222,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Pad_Section_Macros" xml:space="preserve"><value>મેક્રો અને મેનૂ</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>બાસ શેકર</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>રમતના રમ્બલને બાસ શેકર અથવા સબવૂફર દ્વારા નીચા ટોન તરીકે વગાડે છે.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>આઉટપુટ ઉપકરણ, ચેનલ, ગેઇન, દરેક મોટર માટે એક ટોન</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>આઉટપુટ ઉપકરણ, ચેનલ, ગેઇન, ન્યૂનતમ આઉટપુટ, પ્રતિસાદ વળાંક, દરેક મોટર માટે એક ટોન</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Xbox, DualShock 3, DualShock 4 / DualSense અને Nintendo Switch Pro વર્ચ્યુઅલ કંટ્રોલર સાથે, ઉપરાંત રેસિંગ વ્હીલ જેવા ફોર્સ ફીડબેક ધરાવતા Extended વર્ચ્યુઅલ કંટ્રોલર સાથે કામ કરે છે. તે Steam Deck Controller (Composite), SInput Gamepad અને Joypad-OS Steam Input Gamepad સાથે પણ કામ કરે છે. રમતનો ફીડબેક અને રમ્બલ ચકાસો ઑડિયો આઉટપુટ દ્વારા વાગે છે. મેક્રો રમ્બલ કંટ્રોલર પર રહે છે.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>રમ્બલ થી ઑડિયો રીસેટ કરો</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>રમ્બલને ઑડિયો આઉટપુટ પર મોકલો</value></data>
@@ -5243,6 +5243,13 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>માસ્ટર ગેઇન</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>દરેક અવાજના પોતાના ગેઇન પછી લાગુ થતી એકંદર લાઉડનેસ. ચારેય અવાજ સાથે વાગે ત્યારે ક્લિપ ન થાય તે માટે હેડરૂમ રાખો.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>માસ્ટર ગેઇન રીસેટ કરો</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>ન્યૂનતમ આઉટપુટ</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>દરેક ટોન તેની મોટરને કોઈપણ રમબલ મળે કે તરત આ તીવ્રતાથી શરૂ થાય છે. નબળો રમબલ શેકરને હલાવે ત્યાં સુધી તેને વધારો. કોઈ પણ ટોન તમે સેટ કરેલા ગેઇન અને માસ્ટર ગેઇન કરતાં વધુ તીવ્ર વાગતો નથી, તેથી પૂરો રમબલ જેમ છે તેમ જ રહે છે. 0% બંધ છે.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>નીચી મોટરના ટોન પર સૌથી નબળો રમબલ 1.5 સેકન્ડ માટે વગાડે છે.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>ન્યૂનતમ આઉટપુટ રીસેટ કરો</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>પ્રતિસાદ વળાંક</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>દરેક ટોન સૌથી નબળા રમબલથી સૌથી મજબૂત રમબલ સુધી કેવી રીતે વધે છે. 1 સીધી રેખા છે. ઓછાં મૂલ્યો નબળા અને મધ્યમ રમબલને વધુ મજબૂત બનાવે છે અને પૂરા રમબલને જેમ છે તેમ રાખે છે.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>પ્રતિસાદ વળાંક રીસેટ કરો</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>નીચી મોટર</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>ઊંચી મોટર</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>ડાબું ટ્રિગર</value></data>
@@ -5543,7 +5550,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>હિડન-બટન લર્નર માટે ક્રોસ-ચેક કરેલ હૅન્ડહેલ્ડ PC ઓળખ સ્ટ્રિંગ અને વેન્ડર-રિપોર્ટ નોંધો. માત્ર દસ્તાવેજીકરણ તરીકે વાંચ્યું, કોઈ GPL કોડ આવતો નથી.</value>
+    <value>હિડન-બટન લર્નર માટે ક્રોસ-ચેક કરેલ હૅન્ડહેલ્ડ PC ઓળખ સ્ટ્રિંગ અને વેન્ડર-રિપોર્ટ નોંધો, તેમજ Steam Deck ના ટિક અને ક્લિક હૅપ્ટિક્સનો સમયગાળો. માત્ર દસ્તાવેજીકરણ તરીકે વાંચ્યું, કોઈ GPL કોડ આવતો નથી.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook અને WiimoteHook</value>

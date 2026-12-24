@@ -2196,7 +2196,7 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="Dashboard_MenuOverlay" xml:space="preserve"><value>Overlay o le menu</value></data>
   <data name="Dashboard_Overlays" xml:space="preserve"><value>Overlay</value></data>
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>O faʻailoga i luga o le lau e faʻaali e PadForge a o e taʻalo. O le tapeina o se tasi e le suia ai se gaioiga, ae naʻo le faʻaalia pe leai.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Masini e alu i ai, auala leo, malosi, se leo mo afi taʻitasi</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Masini e alu i ai, auala leo, malosi, malosi aupito maualalo, piʻo o le tali, se leo mo afi taʻitasi</value></data>
   <data name="Pad_RumbleAudio_Status_Active_Format" xml:space="preserve"><value>O loʻo taina i le {0}.</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Afi maualalo</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Afi maualuga</value></data>
@@ -4385,4 +4385,11 @@ E te manaʻo e aveʻese e PadForge i latou nei? E manaʻomia ai le faʻatagaga a
   <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Puʻe soʻo se axis se lua e foeuli ai le menu, e tulei taʻitasi i tua atu o le Engage Deadzone. A taʻu mai e le laina i lalo o le Tatala i, e tatala foʻi e lea tuleiga le menu. O le auala lea e faʻaaogā ai menu e joystick, foeuli, ma isi masini e lē o ni gamepad.</value></data>
   <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Mo stick, o le mamao e tulei ai aʻo leʻi faʻailogaina sela o le mama, ma aʻo leʻi tatala le menu pe afai o le tuleiga e tatala ai. I menu Radial, o le vaega ogatotonu foʻi lea mo stick ma touchpad: i totonu o lea vaega, e filifilia le sela ogatotonu pe a iai se tasi.</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Soʻo se input i se masini ua tofia i lenei slot, e aofia ai se gesture o le touchpad po o se sela o se menu, po o ni input se lua e uu faʻatasi. O le input lava lea e tasi e tapuni ai le keyboard, seʻi vagana ua faʻaaogā foʻi e se pule o le keyboard. A gaogao, e leai se input a le keyboard lava ia e tatala ai.</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Malosi aupito maualalo</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>E amata leo taʻitasi i lenei malosi i le taimi lava e maua ai e lona afi soʻo se gatete. Siʻitia seʻia lulu le shaker i le gatete vaivai. E leai se leo e taina i se malosi e sili atu i tulaga o le malosi na e setiina, o lea e tumau ai le gatete atoa e pei ona iai. O le 0% ua tape.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>E taina le gatete aupito vaivai i le leo o le afi maualalo mo le 1.5 sekone.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Toe setiina le malosi aupito maualalo</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Piʻo o le tali</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>O le ala e siʻitia ai leo taʻitasi mai le gatete aupito vaivai i le gatete aupito malosi. O le 1 o se laina saʻo. O numera e maualalo ifo e faʻamalosia ai le gatete vaivai ma le gatete feololo, ae tuʻu pea le gatete atoa e pei ona iai.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Toe setiina le piʻo o le tali</value></data>
 </root>

@@ -2975,7 +2975,7 @@ Gusto mo daw na i-uninstall na ini kan PadForge ngunyan? Kaipuhan ini nin elevat
   <data name="About_InputPlumber" xml:space="preserve">
     <value>InputPlumber</value>
   </data>
-  <data name="About_InputPlumberDesc" xml:space="preserve"><value>Mga identity string kan handheld PC asin mga nota sa vendor report na pinag-cross-check para sa hidden-button learner. Binasa bilang dokumentasyon sana, mayong GPL code na kaiba.</value></data>
+  <data name="About_InputPlumberDesc" xml:space="preserve"><value>Mga identity string kan handheld PC asin mga nota sa vendor report na pinag-cross-check para sa hidden-button learner, asin an kahaloyan kan haptics na tick asin click kan Steam Deck. Binasa bilang dokumentasyon sana, mayong GPL code na kaiba.</value></data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook asin WiimoteHook</value>
   </data>
@@ -3751,7 +3751,7 @@ Gusto mo daw na i-uninstall na ini kan PadForge ngunyan? Kaipuhan ini nin elevat
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Mga macro asin menu</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Mga bass shaker</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Ipinapatanog an rumble kan game bilang hababang tono paagi sa mga bass shaker o subwoofer.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Output device, mga channel, gain, tono para sa kada motor</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Output device, mga channel, gain, minimum na output, response curve, tono para sa kada motor</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Gumagana sa mga virtual na controller na Xbox, DualShock 3, DualShock 4 / DualSense, asin Nintendo Switch Pro, pati sa mga Extended na virtual na controller na igwang force feedback, arog kan mga racing wheel. Gumagana man ini sa Steam Deck Controller (Composite), sa SInput Gamepad asin sa Joypad-OS Steam Input Gamepad. An feedback kan game asin an Testingon an rumble nagtatanog paagi sa audio output. An rumble kan macro nananatili sa controller.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>I-reset an rumble sa audio</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Ipadara an rumble sa audio output</value></data>
@@ -3772,6 +3772,13 @@ Gusto mo daw na i-uninstall na ini kan PadForge ngunyan? Kaipuhan ini nin elevat
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Master na gain</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Bilog na kakusogan kan tanog na inaaplay pagkatapos kan sadiring gain kan kada voice. Magtada nin headroom tanganing dai mag-clip an apat na voice kun sabay sindang nagtatanog.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>I-reset an master na gain</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Minimum na output</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Nagpupuon an kada tono sa kusog na ini pagkaresibi kan motor kaini nin ano man na rumble. Pataason ini sagkod na mapahiro kan maluyang rumble an shaker. Mayong tono na nagtatanog nin mas makusog sa mga gain na itinakda mo, kaya dai nagbabago an todong rumble. An 0% nangangahulugan na patay ini.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Ipinapatanog an pinakamaluyang rumble sa tono kan hababang motor nin 1.5 segundo.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>I-reset an minimum na output</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Response curve</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Kun paano nagkukusog an kada tono hale sa pinakamaluyang rumble sagkod sa pinakamakusog. An 1 sarong tanos na linya. An mas hababang halaga nagpapakusog kan maluya asin katamtaman na rumble asin dai nagbabago kan todong rumble.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>I-reset an response curve</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Hababang motor</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Halangkaw na motor</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Kaliwang trigger</value></data>

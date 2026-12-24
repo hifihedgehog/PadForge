@@ -5224,7 +5224,7 @@ PadForge-k ezin izan ditu xehetasunak crash.log fitxategian idatzi, PadForge.exe
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Makroak eta menuak</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Bass shaker-ak</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Jokoaren bibrazioa tonu baxu gisa erreproduzitzen du, bass shaker-en edo subwoofer baten bidez.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Irteera-gailua, kanalak, irabazia, motor bakoitzaren tonua</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Irteera-gailua, kanalak, irabazia, gutxieneko irteera, erantzun-kurba, motor bakoitzaren tonua</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Xbox, DualShock 3, DualShock 4 / DualSense eta Nintendo Switch Pro kontrolagailu birtualekin funtzionatzen du, baita indar-atzeraelikadura duten kontrolagailu birtual Hedatuekin ere, hala nola lasterketa-bolanteekin. Steam Deck Controller (Composite), SInput Gamepad eta Joypad-OS Steam Input Gamepad gailuekin ere funtzionatzen du. Jokoaren atzeraelikadura eta Bibrazio-proba audio-irteeratik entzuten dira. Makroen bibrazioa kontrolagailuan geratzen da.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Berrezarri bibrazioa audiora</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Bideratu bibrazioa audio-irteera batera</value></data>
@@ -5245,6 +5245,13 @@ PadForge-k ezin izan ditu xehetasunak crash.log fitxategian idatzi, PadForge.exe
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Irabazi nagusia</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Ahots bakoitzaren irabaziaren ondoren aplikatzen den bolumen orokorra. Utzi tartea, lau ahotsak batera jotzean saturatu ez daitezen.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Berrezarri irabazi nagusia</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Gutxieneko irteera</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Tonu bakoitza indar honetan hasten da bere motorrak edozein bibrazio jaso bezain laster. Igo ezazu bibrazio ahulak shaker-a mugitu arte. Tonu bakar bat ere ez da ezarritako irabaziak baino indartsuago erreproduzitzen, beraz bibrazio osoa bere horretan geratzen da. 0% desaktibatuta dago.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Bibraziorik ahulena motor baxuaren tonuan erreproduzitzen du 1.5 segundoz.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Berrezarri gutxieneko irteera</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Erantzun-kurba</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Tonu bakoitza nola hazten den bibraziorik ahulenetik indartsuenera. 1 lerro zuzena da. Balio txikiagoek bibrazio ahula eta ertaina indartzen dute, eta bibrazio osoa dagoen bezala uzten dute.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Berrezarri erantzun-kurba</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Motor baxua</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Motor altua</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Ezkerreko katua</value></data>
@@ -5545,7 +5552,7 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Eskuko PCen identitate-kateak eta fabrikatzailearen txostenen oharrak, botoi ezkutuen ikaslearentzat gurutzatuta egiaztatuak. Dokumentazio gisa soilik irakurria, ez da GPL koderik banatzen.</value>
+    <value>Eskuko PCen identitate-kateak eta fabrikatzailearen txostenen oharrak, botoi ezkutuen ikaslearentzat gurutzatuta egiaztatuak, eta Steam Deck baten tik eta klik haptikoen iraupenak. Dokumentazio gisa soilik irakurria, ez da GPL koderik banatzen.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook eta WiimoteHook</value>

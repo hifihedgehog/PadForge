@@ -5229,7 +5229,7 @@ PadForge дэлгэрэнгүйг PadForge.exe-ийн хажууд байгаа 
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Макро ба цэсүүд</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Басс шейкерүүд</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Тоглоомын чичиргээг басс шейкер эсвэл сабвуфер ашиглан нам давтамжийн дуу болгон тоглуулна.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Гаралтын төхөөрөмж, суваг, өсгөлт, мотор бүрийн ая</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Гаралтын төхөөрөмж, суваг, өсгөлт, хамгийн бага гаралт, хариу үйлдлийн муруй, мотор бүрийн ая</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Xbox, DualShock 3, DualShock 4 / DualSense, Nintendo Switch Pro виртуал контроллерууд, мөн жолооны хүрд зэрэг хүчний хариу үйлдэлтэй Extended виртуал контроллеруудтай ажиллана. Мөн Steam Deck Controller (Composite), SInput Gamepad болон Joypad-OS Steam Input Gamepad-тай ажиллана. Тоглоомын чичиргээ болон Чичиргээг турших нь аудио гаралтаар тоглогдоно. Макроны чичиргээ контроллер дээр үлдэнэ.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Аудио чичиргээг дахин тохируулах</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Чичиргээг аудио гаралт руу чиглүүлэх</value></data>
@@ -5250,6 +5250,13 @@ PadForge дэлгэрэнгүйг PadForge.exe-ийн хажууд байгаа 
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Ерөнхий өсгөлт</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Дуу бүрийн өөрийн өсгөлтийн дараа хэрэглэгдэх нийт чанга байдал. Дөрвөн дуу зэрэг тоглоход гажихгүй байхаар нөөц үлдээнэ үү.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Ерөнхий өсгөлтийг дахин тохируулах</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Хамгийн бага гаралт</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Мотор нь ямар нэг чичиргээ авмагц дуу бүр энэ хүчээр эхэлнэ. Сул чичиргээ шейкерийг хөдөлгөдөг болтол нэмнэ үү. Ямар ч дуу таны тохируулсан өсгөлтөөс чанга тоглохгүй тул бүрэн чичиргээ хэвээрээ байна. 0% үед унтраалттай.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Бага давтамжийн моторын дуугаар хамгийн сул чичиргээг 1.5 секунд тоглуулна.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Хамгийн бага гаралтыг дахин тохируулах</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Хариу үйлдлийн муруй</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Хамгийн сул чичиргээнээс хамгийн хүчтэй хүртэл дуу бүр хэрхэн өсөхийг заана. 1 нь шулуун шугам. Түүнээс бага утга сул болон дунд зэргийн чичиргээг хүчтэй болгож, бүрэн чичиргээг хэвээр үлдээнэ.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Хариу үйлдлийн муруйг дахин тохируулах</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Бага давтамжийн мотор</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Өндөр давтамжийн мотор</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Зүүн гох</value></data>
@@ -5547,7 +5554,7 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Нуугдмал товч сурагчид зориулан тулган шалгасан гарт баригдах компьютерийн таних мөрүүд ба үйлдвэрлэгчийн тайлангийн тэмдэглэлүүд. Зөвхөн баримт бичиг болгон уншсан, GPL код багтаагүй.</value>
+    <value>Нуугдмал товч сурах хэсэгт зориулан тулган шалгасан гарт баригдах компьютерийн таних мөрүүд ба үйлдвэрлэгчийн тайлангийн тэмдэглэлүүд, мөн Steam Deck-ийн тачигнал ба дарлтын хаптикийн үргэлжлэх хугацаа. Зөвхөн баримт бичиг болгон уншсан, GPL код багтаагүй.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook ба WiimoteHook</value>

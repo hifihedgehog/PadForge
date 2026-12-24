@@ -5341,7 +5341,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Макрасы і меню</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Басавыя шэйкеры</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Прайграе вібрацыю гульні нізкімі тонамі праз басавыя шэйкеры або сабвуфер.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Прылада вываду, каналы, узмацненне, тон для кожнага матора</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Прылада вываду, каналы, узмацненне, мінімальны вывад, крывая водгуку, тон для кожнага матора</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Працуе з віртуальнымі кантролерамі Xbox, DualShock 3, DualShock 4 / DualSense і Nintendo Switch Pro, а таксама з пашыранымі віртуальнымі кантролерамі з сілавой зваротнай сувяззю, такімі як гоначныя рулі. Таксама працуе са Steam Deck Controller (Composite), SInput Gamepad і Joypad-OS Steam Input Gamepad. Зваротная сувязь гульні і тэставая вібрацыя іграюць праз аўдыявыхад. Вібрацыя макрасаў застаецца на кантролеры.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Скінуць вібрацыю ў гук</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Накіроўваць вібрацыю на аўдыявыхад</value></data>
@@ -5362,6 +5362,13 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Агульнае ўзмацненне</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Агульная гучнасць, якая ўжываецца пасля ўласнага ўзмацнення кожнага голасу. Пакіньце запас, каб чатыры галасы не перагружаліся, калі іграюць разам.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Скінуць агульнае ўзмацненне</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Мінімальны вывад</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Кожны тон пачынаецца з гэтай сілы, як толькі яго матор атрымлівае хоць якую вібрацыю. Павялічвайце, пакуль слабая вібрацыя не пачне рухаць шэйкер. Ніводзін тон не прайграецца мацней, чым задаюць вашы ўзмацненні, таму поўная вібрацыя застаецца без змен. 0% азначае выключана.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Прайгравае самую слабую вібрацыю тонам нізкага матора 1.5 секунды.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Скінуць мінімальны вывад</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Крывая водгуку</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Як кожны тон нарастае ад самай слабой вібрацыі да самай моцнай. 1 азначае прамую лінію. Меншыя значэнні ўзмацняюць слабую і сярэднюю вібрацыю, а поўную пакідаюць як ёсць.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Скінуць крывую водгуку</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Нізкі матор</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Высокі матор</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Левы курок</value></data>
@@ -5665,7 +5672,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Радкі ідэнтыфікацыі партатыўных ПК і заўвагі пра справаздачы вытворцы, звераныя для вывучальніка схаваных кнопак. Чытаецца толькі як дакументацыя, код GPL не пастаўляецца.</value>
+    <value>Радкі ідэнтыфікацыі партатыўных ПК і заўвагі пра справаздачы вытворцы, звераныя для вывучальніка схаваных кнопак, а таксама працягласць кароткага імпульсу і пстрычкі тактыльнай аддачы Steam Deck. Чытаецца толькі як дакументацыя, код GPL не пастаўляецца.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook і WiimoteHook</value>

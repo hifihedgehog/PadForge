@@ -5207,7 +5207,7 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Makroen an Menüen</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Bass-Shaker</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Spillt d'Vibratioun vum Spill als déif Téin iwwer Bass-Shaker oder e Subwoofer of.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Ausgabapparat, Kanalmodus, Verstäerkung, en Toun fir all Motor</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Ausgabapparat, Kanalmodus, Verstäerkung, minimal Ausgab, Äntwertkurv, en Toun fir all Motor</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Funktionéiert mat virtuellen Xbox-, DualShock 3-, DualShock 4- / DualSense- an Nintendo-Switch-Pro-Controller, an och mat erweiderte virtuelle Controller mat Force Feedback, wéi Rennsteierrieder. Et funktionéiert och mam Steam Deck Controller (Composite), dem SInput Gamepad an dem Joypad-OS Steam Input Gamepad. Feedback vum Spill an Test-Vibratioun lafen iwwer d'Audio-Ausgab. Makro-Vibratioun bleift um Controller.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Vibratioun op Audio zrécksetzen</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Vibratioun op eng Audio-Ausgab leeden</value></data>
@@ -5228,6 +5228,13 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Gesamtverstäerkung</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Gesamtlautstäerkt, déi no der eegener Verstäerkung vun all Stëmm applizéiert gëtt. Loosst Reserve, fir datt déi véier Stëmmen net iwwersteieren, wa se zesumme spillen.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Gesamtverstäerkung zrécksetzen</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Minimal Ausgab</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>All Toun fänkt mat dëser Stäerkt un, soubal säi Motor iergendeng Vibratioun kritt. Erhéicht de Wäert, bis schwaach Vibratioun de Shaker beweegt. Keen Toun spillt méi staark wéi d'Verstäerkungen, déi Dir agestallt hutt, dofir bleift voll Vibratioun, wéi se ass. 0% ass aus.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Spillt déi schwaachst Vibratioun 1.5 Sekonne laang mam Toun vum déiwe Motor.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Minimal Ausgab zrécksetzen</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Äntwertkurv</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Wéi all Toun vun der schwaachster bis zur stäerkster Vibratioun wiisst. 1 ass eng riicht Linn. Méi niddreg Wäerter maache schwaach a mëttelstaark Vibratioun méi staark a loossen déi voll Vibratioun, wéi se ass.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Äntwertkurv zrécksetzen</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Déiwe Motor</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Héije Motor</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Lénken Trigger</value></data>
@@ -5528,7 +5535,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Identitéitsstrings vun Handheld-PCen an Notizen zu Hiersteller-Reporten, fir de Léiermodus fir verstoppt Knäppercher iwwerpréift. Nëmmen als Dokumentatioun gelies, et gëtt kee GPL-Code matgeliwwert.</value>
+    <value>Identitéitsstrings vun Handheld-PCen an Notizen zu Hiersteller-Reporten, fir de Léiermodus fir verstoppt Knäppercher iwwerpréift, souwéi d'Dauer vum Haptik-Tick a vum Haptik-Klick um Steam Deck. Nëmmen als Dokumentatioun gelies, et gëtt kee GPL-Code matgeliwwert.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook a WiimoteHook</value>

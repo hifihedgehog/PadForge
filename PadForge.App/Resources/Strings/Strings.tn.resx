@@ -3079,6 +3079,7 @@ A o batla gore PadForge e di tlose jaanong? Se se tlhoka tetla ya admin mme se k
   <data name="Pad_Section_Lights" xml:space="preserve"><value>Lesedi le modumo</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Di bass shaker</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>E tshameka rumble ya motshameko jaaka medumo e e kwa tlase ka di bass shaker kgotsa subwoofer.</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Sedirisiwa sa output, ditsela, gain, output e e kwa tlase thata, curve ya tsibogo, modumo wa motor nngwe le nngwe</value></data>
   <data name="Pad_RumbleAudio_OutputDevice" xml:space="preserve"><value>Sedirisiwa sa output</value></data>
   <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Sedirisiwa sa go tshameka se se amogelang medumo ya go roroma. Default ya tsamaiso e latela sedirisiwa sa go tshameka sa default sa Windows. Fa sedirisiwa se se tlhophilweng se nyelela, audio e nna e timile go fitlha se boa.</value></data>
   <data name="Pad_RumbleAudio_ResetOutputDevice" xml:space="preserve"><value>Busetsa sedirisiwa sa output</value></data>
@@ -4716,4 +4717,11 @@ Khopi ya phetolelo e e fetileng e mo foldareng e: {1}</value></data>
   <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Rekota di-axis dipe fela tse pedi go tsamaisa menu, nngwe le nngwe e kgorometswa go feta Engage Deadzone. Fa mola o o fa tlase ga “E bulwa ka” o bolela jalo, go kgorometsa moo go bula menu gape. Ke ka moo di-joystick, mabili le didirisiwa tse dingwe tse e seng gamepad di dirisang di menu ka teng.</value></data>
   <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Mo di-stick, se ke bokgakala jo o tshwanetseng go kgarametsa stick ka jone pele ga disele tsa ring di tshwaiwa, le pele ga menu e bulwa fa e bulwa ke go kgarametsa stick. Mo di menu tsa radial gape ke karolo ya bogare ya di-stick le di touchpad: mo teng ga yone, sele ya bogare e a tlhophiwa fa e le teng.</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Input nngwe le nngwe mo sedirisiweng se se abetsweng slot e, go akaretsa motsamao wa touchpad kgotsa sele ya menu, kgotsa tse pedi tse di tshwerweng mmogo. Input e e tshwanang e tswala keyboard, ntle le fa taolo ya keyboard le yone e e dirisa. Fa go se na sepe fano, keyboard ga e na input ya yone e e e bulang.</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Output e e kwa tlase thata</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Modumo mongwe le mongwe o simolola ka maatla a ka bonako fa motor ya one e amogela rumble epe fela. Oketsa thulaganyo e go fitlha rumble e e bokoa e tshikinya shaker. Ga go modumo ope o o tshamekang ka maatla a a fetang di gain tse o di beileng, ka jalo rumble e e tletseng e nna jaaka e ntse. 0% e raya gore e timilwe.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>E tshameka rumble e e bokoa thata ka modumo wa motor ya kwa tlase ka metsotswana e le 1.5.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Busetsa output e e kwa tlase thata</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Curve ya tsibogo</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Kafa modumo mongwe le mongwe o golang ka teng go tloga kwa rumble e e bokoa thata go ya kwa go e e maatla thata. 1 ke mola o o tlhamaletseng. Dipalo tse di kwa tlase di oketsa maatla a rumble e e bokoa le e e magareng, mme di tlogela rumble e e tletseng e ntse jaaka e ntse.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Busetsa curve ya tsibogo</value></data>
 </root>

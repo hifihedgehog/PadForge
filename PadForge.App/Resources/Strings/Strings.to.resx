@@ -1945,6 +1945,7 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Pad_Section_Lights" xml:space="preserve"><value>Maama mo e Leʻo</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Ngaahi bass shaker</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>ʻOku ne fakalele ʻa e rumble ʻo e vaʻinga ko ha ngaahi leʻo māʻulalo ʻi he ngaahi bass shaker pe ha subwoofer.</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Naunau output, channel, gain, output siʻisiʻi taha, piko ʻo e tali, leʻo ki he motor taki taha</value></data>
   <data name="Pad_RumbleAudio_Status_Active_Format" xml:space="preserve"><value>ʻOku fakalele ki he {0}.</value></data>
   <data name="Pad_RumbleAudio_BluetoothHint" xml:space="preserve"><value>ʻOku tānaki ʻe he ngaahi naunau leʻo Bluetooth ha toloi ʻoku ongoʻi.</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Motor māʻulalo</value></data>
@@ -3335,4 +3336,11 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Ko ha input pē ʻi ha naunau kuo vaheʻi ki he slot ni, kau ai ha gesture ʻo e touchpad pe ha puha ʻo ha menu, pe ko ha input ʻe ua ʻoku puke fakataha. ʻOku fili ʻe he Opens On ʻa e founga ʻoku fakaava mo tāpuni ai ʻe hono lomi ʻa e menu, pea ʻoku hiki pē leva ʻe he Steer With ʻa e puha ʻoku fakamaamaʻi. Kapau ʻoku ʻatā ʻa e Fakaava ʻaki, ʻoku fakahā ʻe he laine ʻi lalo ai ʻa e meʻa ʻoku ne fakaava ʻa e menu.</value></data>
   <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Ko e input ʻoku ne fakaʻuli ʻa e menu ni, ʻoku lau mei he ngaahi controller moʻoni kuo vaheʻi ki he slot. ʻI he taimi ʻoku pehē ai ʻe he laine ʻi lalo ʻi he Fakaava ʻaki, ʻoku ne fakaava foki ʻa e menu: ko ha stick ʻi hono teke ʻo laka ʻi he Engage Deadzone, ko ha touchpad ʻi hono ala ki ai.</value></data>
   <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Lekooti ha axis pē ʻe ua ke fakaʻuli ʻa e menu, ʻo teke taki taha ke laka ʻi he Engage Deadzone. ʻI he taimi ʻoku pehē ai ʻe he laine ʻi lalo ʻi he Fakaava ʻaki, ʻoku fakaava foki ʻe he teke ko ia ʻa e menu. Ko e founga ʻeni ʻoku ngāueʻaki ai ʻa e ngaahi menu ʻi he ngaahi joystick, veʻeteka mo e ngaahi naunau kehe ʻoku ʻikai ko ha gamepad.</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Output siʻisiʻi taha</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>ʻOku kamata ʻa e leʻo taki taha ʻi he mālohi ko ʻeni ʻi he taimi pē ʻoku maʻu ai ʻe hono motor ha rumble. Hiki ia ki ʻolunga kae ʻoua kuo ngaue ʻa e shaker ʻi he rumble vaivai. ʻOku ʻikai ha leʻo ʻe mālohi ange ʻi he ngaahi gain ʻoku ke fokotuʻu, ko ia ʻoku ʻikai liliu ʻa e rumble kakato. Ko e 0% ʻoku tāmateʻi ia.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>ʻOku ne fakalele ʻa e rumble vaivai taha ʻi he leʻo ʻo e motor māʻulalo ʻi he sekoni ʻe 1.5.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Fakafoki ʻa e output siʻisiʻi taha</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Piko ʻo e tali</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Ko e anga ʻo e tupu ʻa e leʻo taki taha mei he rumble vaivai taha ki he mālohi taha. Ko e 1 ko ha laine hangatonu. ʻOku ngaohi ʻe he ngaahi mataʻifika māʻulalo ange ʻa e rumble vaivai mo e lotoloto ke mālohi ange, kae ʻikai liliu ʻa e rumble kakato.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Fakafoki ʻa e piko ʻo e tali</value></data>
 </root>

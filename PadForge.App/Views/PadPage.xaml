@@ -8642,6 +8642,39 @@
                                                 ToolTip="{Binding Pad_RumbleAudio_ResetMasterGain, Source={x:Static strings:Strings.Instance}}"/>
                                     </controls:SettingRow>
 
+                                    <!-- Minimum Output row (#631), what the weakest rumble plays
+                                         at. Its Test plays that rumble, as a tone's Test plays
+                                         the strongest. -->
+                                    <controls:SettingRow MinHeight="44">
+                                        <TextBlock Text="{Binding Pad_RumbleAudio_MinimumOutput, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource DzLabel}"
+                                                   ToolTip="{Binding Pad_RumbleAudio_MinimumOutput_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
+                                        <Slider Value="{Binding RumbleAudioMinimumOutput, Mode=TwoWay}" Minimum="0" Maximum="50"
+                                                Style="{StaticResource DzSlider}" TickFrequency="1" IsEnabled="{Binding DataContext.RumbleAudioEnabled, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"/>
+                                        <TextBox Text="{Binding RumbleAudioMinimumOutput, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                                 Style="{StaticResource DzValueEdit}" IsEnabled="{Binding DataContext.RumbleAudioEnabled, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"/>
+                                        <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
+                                        <Button Content="{Binding Pad_RumbleAudio_Test, Source={x:Static strings:Strings.Instance}}"
+                                                Command="{Binding RumbleAudioTestMinimumCommand}" Style="{StaticResource QuietPlainButton}"
+                                                MinHeight="30" Padding="10,0" FontSize="13" Margin="12,0,0,0" VerticalAlignment="Center"
+                                                ToolTip="{Binding Pad_RumbleAudio_TestMinimumOutput_Tooltip, Source={x:Static strings:Strings.Instance}}" IsEnabled="{Binding DataContext.RumbleAudioEnabled, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"/>
+                                        <ui:Button Command="{Binding ResetRumbleAudioMinimumOutputCommand}" Style="{StaticResource ResetButton}"
+                                                ToolTip="{Binding Pad_RumbleAudio_ResetMinimumOutput, Source={x:Static strings:Strings.Instance}}"/>
+                                    </controls:SettingRow>
+
+                                    <!-- Response Curve row (#631): the exponent, 1 straight. -->
+                                    <controls:SettingRow MinHeight="44">
+                                        <TextBlock Text="{Binding Pad_RumbleAudio_ResponseCurve, Source={x:Static strings:Strings.Instance}}"
+                                                   Style="{StaticResource DzLabel}"
+                                                   ToolTip="{Binding Pad_RumbleAudio_ResponseCurve_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
+                                        <Slider Value="{Binding RumbleAudioResponseCurve, Mode=TwoWay}" Minimum="0.2" Maximum="1" SmallChange="0.05" LargeChange="0.2"
+                                                Style="{StaticResource DzSlider}" TickFrequency="0.05" IsEnabled="{Binding DataContext.RumbleAudioEnabled, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"/>
+                                        <TextBox Text="{Binding RumbleAudioResponseCurve, Mode=TwoWay, StringFormat=F2, UpdateSourceTrigger=LostFocus}"
+                                                 Style="{StaticResource DzValueEdit}" IsEnabled="{Binding DataContext.RumbleAudioEnabled, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"/>
+                                        <ui:Button Command="{Binding ResetRumbleAudioResponseCurveCommand}" Style="{StaticResource ResetButton}"
+                                                ToolTip="{Binding Pad_RumbleAudio_ResetResponseCurve, Source={x:Static strings:Strings.Instance}}"/>
+                                    </controls:SettingRow>
+
                                     <!-- The four fixed tones (low, high, trigger left, trigger
                                          right), as the board draws one: the tone's row is its
                                          check box with its name, its carrier frequency, Test, and

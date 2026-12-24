@@ -33,6 +33,8 @@ namespace PadForge.Tests
                 Enabled = true,
                 EndpointId = "{0.0.0.00000000}.{aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee}",
                 MasterGainPercent = 73,
+                MinimumOutputPercent = 18,
+                ResponseCurvePercent = 45,
                 ChannelMode = "Stereo",
             },
             SocdMode = "Neutral",
@@ -91,6 +93,8 @@ namespace PadForge.Tests
             Assert.NotNull(got.RumbleAudio);
             Assert.True(got.RumbleAudio.Enabled);
             Assert.Equal(73, got.RumbleAudio.MasterGainPercent);
+            Assert.Equal(18, got.RumbleAudio.MinimumOutputPercent);
+            Assert.Equal(45, got.RumbleAudio.ResponseCurvePercent);
             Assert.Equal("Stereo", got.RumbleAudio.ChannelMode);
             Assert.Equal("Neutral", got.SocdMode);
             Assert.Equal("DPadLeft|DPadRight", got.SocdPairs);

@@ -267,6 +267,9 @@ Live places have IDs of their own: `page/Home` and the other pages, `controller/
 - Output Device (Bass Shakers): choice, free, under More. `pad/BassShakersMore/Pad_RumbleAudio_OutputDevice`
 - Channel Mode (Bass Shakers): choice, free, under More. `pad/BassShakersMore/Pad_RumbleAudio_ChannelMode`
 - Master Gain (Bass Shakers): number, free, under More. `pad/BassShakersMore/Pad_RumbleAudio_MasterGain`
+- Test Minimum Output (Bass Shakers): action, free, under More. `pad.action/BassShakersMore/Pad_RumbleAudio_Test#Pad_RumbleAudio_MinimumOutput`
+- Minimum Output (Bass Shakers): number, free, under More. `pad/BassShakersMore/Pad_RumbleAudio_MinimumOutput`
+- Response Curve (Bass Shakers): number, free, under More. `pad/BassShakersMore/Pad_RumbleAudio_ResponseCurve`
 - Frequency Sweep Check the Shakers (Bass Shakers): action, free, under More. `pad.action/BassShakersMore/Pad_RumbleAudio_Sweep#Pad_RumbleAudio_CheckShakers`
 - Stop Check the Shakers (Bass Shakers): action, free, under More. `pad.action/BassShakersMore/Pad_RumbleAudio_StopTest#Pad_RumbleAudio_CheckShakers`
 

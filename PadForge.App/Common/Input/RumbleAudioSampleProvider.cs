@@ -26,8 +26,14 @@ namespace PadForge.Common.Input
     /// normalizer: an amplitude-dependent AGC ducks an already-playing
     /// voice when a second one starts.</description></item>
     /// <item><description>No synthetic deadzone: the game-feedback value
-    /// is digital, and a floor would suppress intentional weak rumble.
+    /// is digital, and a threshold would suppress intentional weak rumble.
     /// Exact zero below an epsilon envelope so silence is bit-silent.</description></item>
+    /// <item><description>The minimum output and the response curve
+    /// (#631) shape a voice's TARGET, ahead of the ramp
+    /// (<see cref="TargetFor"/>). The ramp still runs from and to zero, so
+    /// a rumble that starts at the minimum clicks no more than a strong one
+    /// did. Each voice is shaped alone, so a second voice never moves one
+    /// that already plays.</description></item>
     /// <item><description><see cref="Read"/> always fills and returns
     /// <c>count</c>; a starved or stopped producer renders silence, never
     /// a short read.</description></item>
@@ -78,6 +84,8 @@ namespace PadForge.Common.Input
             public int VoiceIndex;        // LfeOutputState voice 0..3
             public int FrequencyHz;       // clamped 20..120 by the builder
             public float Gain;            // voiceGain * masterGain, linear 0..1
+            public float Minimum;         // strength at the weakest rumble, 0..Gain
+            public float Curve = 1f;      // exponent on the 0..1 rumble value
             public bool ToLeft;
             public bool ToRight;
             public float Envelope;        // render-thread only
@@ -113,6 +121,25 @@ namespace PadForge.Common.Input
         /// silence within a few buffers.</summary>
         public void BeginFadeOut() => _fadeOut = true;
 
+        /// <summary>The amplitude a voice aims for at one channel value
+        /// (#631). 0 stays 0. Anything above it starts at the
+        /// voice's minimum and reaches its gain at full rumble, along the
+        /// value raised to the voice's curve: at full gain that is
+        /// minimum + (1 - minimum) * value^curve. The exponent comes first,
+        /// so the minimum is exact at every curve (the order of
+        /// SourceCoercion's curve and anti-deadzone). The gain is the top
+        /// of the range and does not scale the minimum: what a shaker needs
+        /// to start moving is a strength at the output, whatever the gains
+        /// are. With no minimum and a curve of 1 this is value times gain,
+        /// the same bits as before the two settings. Pure.</summary>
+        internal static float TargetFor(Voice voice, ushort value)
+        {
+            if (value == 0) return 0f;
+            float level = value / 65535f;
+            if (voice.Curve != 1f) level = MathF.Pow(level, voice.Curve);
+            return Math.Min(voice.Gain, voice.Minimum + (voice.Gain - voice.Minimum) * level);
+        }
+
         public int Read(byte[] buffer, int offset, int count)
         {
             var voices = _voices;
@@ -133,7 +160,7 @@ namespace PadForge.Common.Input
                 {
                     long pack = RumbleAudioService.ReadPack(vc.Slot);
                     if (pack != 0 && nowMs - RumbleAudioService.ReadLastPublishMs(vc.Slot) <= WatchdogMs)
-                        target = LfeOutputState.Voice(pack, vc.VoiceIndex) / 65535f * vc.Gain;
+                        target = TargetFor(vc, LfeOutputState.Voice(pack, vc.VoiceIndex));
 
                     // Test lane (UI test tone / sweep): mixed as extra
                     // target amplitude, never through the published packs,
@@ -141,7 +168,7 @@ namespace PadForge.Common.Input
                     long testPack = RumbleAudioService.ReadTestPack(vc.Slot, out int sweepHz);
                     if (testPack != 0)
                     {
-                        float testAmp = LfeOutputState.Voice(testPack, vc.VoiceIndex) / 65535f * vc.Gain;
+                        float testAmp = TargetFor(vc, LfeOutputState.Voice(testPack, vc.VoiceIndex));
                         if (testAmp > target) target = testAmp;
                         if (sweepHz > 0 && testAmp > 0f) carrier = sweepHz;
                     }

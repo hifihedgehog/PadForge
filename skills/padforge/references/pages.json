@@ -2750,6 +2750,39 @@
     "under_more": true
   },
   {
+    "id": "pad.action/BassShakersMore/Pad_RumbleAudio_Test#Pad_RumbleAudio_MinimumOutput",
+    "page": "A controller's page",
+    "place": "Rumble & Haptics",
+    "card": "Bass Shakers",
+    "words": "Test Minimum Output",
+    "kind": "action",
+    "reach": "free",
+    "why": null,
+    "under_more": true
+  },
+  {
+    "id": "pad/BassShakersMore/Pad_RumbleAudio_MinimumOutput",
+    "page": "A controller's page",
+    "place": "Rumble & Haptics",
+    "card": "Bass Shakers",
+    "words": "Minimum Output",
+    "kind": "number",
+    "reach": "free",
+    "why": null,
+    "under_more": true
+  },
+  {
+    "id": "pad/BassShakersMore/Pad_RumbleAudio_ResponseCurve",
+    "page": "A controller's page",
+    "place": "Rumble & Haptics",
+    "card": "Bass Shakers",
+    "words": "Response Curve",
+    "kind": "number",
+    "reach": "free",
+    "why": null,
+    "under_more": true
+  },
+  {
     "id": "pad.action/BassShakersMore/Pad_RumbleAudio_Sweep#Pad_RumbleAudio_CheckShakers",
     "page": "A controller's page",
     "place": "Rumble & Haptics",

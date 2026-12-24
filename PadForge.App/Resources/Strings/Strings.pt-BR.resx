@@ -5279,7 +5279,7 @@ O PadForge não conseguiu gravar os detalhes em crash.log ao lado de PadForge.ex
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Macros e Menus</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Bass Shakers</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Reproduz a vibração do jogo como tons graves em bass shakers ou em um subwoofer.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Dispositivo de saída, canais, ganho, um tom para cada motor</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Dispositivo de saída, canais, ganho, saída mínima, curva de resposta, um tom para cada motor</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Funciona com controles virtuais Xbox, DualShock 3, DualShock 4 / DualSense e Nintendo Switch Pro, além de controles virtuais Estendido com force feedback, como volantes de corrida. Também funciona com o Steam Deck Controller (Composite), o SInput Gamepad e o Joypad-OS Steam Input Gamepad. O feedback do jogo e a vibração de teste passam pela saída de áudio. A vibração de macro fica no controle.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Restaurar Vibração para Áudio</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Enviar a Vibração para uma Saída de Áudio</value></data>
@@ -5300,6 +5300,13 @@ O PadForge não conseguiu gravar os detalhes em crash.log ao lado de PadForge.ex
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Ganho Geral</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Volume geral aplicado depois do ganho de cada voz. Deixe folga para as quatro vozes não saturarem juntas.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Restaurar Ganho Geral</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Saída Mínima</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Cada tom começa nesta intensidade assim que o seu motor recebe qualquer vibração. Aumente até que uma vibração fraca mova o shaker. Nenhum tom toca mais forte do que os ganhos que você definiu, então a vibração total continua como está. 0% é desativado.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Reproduz a vibração mais fraca no tom do motor de baixa frequência por 1.5 segundo.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Restaurar Saída Mínima</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Curva de Resposta</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Como cada tom cresce da vibração mais fraca até a mais forte. 1 é uma linha reta. Valores menores deixam a vibração fraca e média mais forte e mantêm a vibração total como está.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Restaurar Curva de Resposta</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Motor de Baixa Frequência</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Motor de Alta Frequência</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Gatilho Esquerdo</value></data>
@@ -5614,7 +5621,7 @@ Deseja que o PadForge os desinstale agora? Isso exige elevação e pode levar um
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Cadeias de identidade de PCs portáteis e notas de relatórios do fabricante, conferidas para o aprendizado de botões ocultos. Lido apenas como documentação, nenhum código GPL é distribuído.</value>
+    <value>Cadeias de identidade de PCs portáteis e notas de relatórios do fabricante, conferidas para o aprendizado de botões ocultos, além das durações da háptica de tick e de clique de um Steam Deck. Lido apenas como documentação, nenhum código GPL é distribuído.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook and WiimoteHook</value>

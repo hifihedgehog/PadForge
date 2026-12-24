@@ -4351,7 +4351,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Pad_Touchpad_MouseSensitivityX_Tooltip" xml:space="preserve"><value>Mpampitombo ny delta mitsivalana touchpad → totozy. Ambanin'ny 1.0 dia mampiadana ny curseur. Ambonin'ny 1.0 dia manafaingana azy.</value></data>
   <data name="Pad_Touchpad_MouseSensitivityY" xml:space="preserve"><value>Sensibilité totozy Y</value></data>
   <data name="Pad_Touchpad_MouseSensitivityY_Tooltip" xml:space="preserve"><value>Mpampitombo ny delta mitsangana touchpad → totozy.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Fitaovana fivoahana, fantsona, tanjaka, feo iray isaky ny motera</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Fitaovana fivoahana, fantsona, tanjaka, fivoahana farany ambany, fiolahan'ny valiny, feo iray isaky ny motera</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Averina ny vibration amin'ny feo</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Alefaso amin'ny fivoahana feo ny vibration</value></data>
   <data name="Pad_RumbleAudio_ResetEnable" xml:space="preserve"><value>Averina ny fandefasana vibration</value></data>
@@ -6256,4 +6256,11 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Manokatra ny iray amin'ireo menu an'ity slot ity toy ny hoe notsindriana ny “Sokafana amin'ny” azy. Mikatona ny menu nisokatra teo amin'ity slot ity, ary mikatona araka ny fikirakirana azy manokana ilay vaovao. Raha mbola tsy mavitrika ny layer misy azy, dia tsy misy na inona na inona mitranga.</value></data>
   <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Raketo ny axe roa na iza na iza hitarihana ny menu, samy atosika mihoatra ny Engage Deadzone. Rehefa izany no lazain'ny andalana eo ambanin'ny “Sokafana amin'ny”, io fanosehana io koa no manokatra ny menu. Izany no ahafahan'ny joystick, ny familiana ary ny fitaovana hafa tsy gamepad mampiasa menu.</value></data>
   <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Ho an'ny stick, ny halaviran'ny fanosehana azy vao misongadina ny selan'ny peratra, ary vao misokatra ny menu rehefa ny fanosehana no manokatra azy. Amin'ny menu radial, izy io koa no faritra afovoany ho an'ny stick sy ny touchpad: ao anatiny, ny sela afovoany no voafidy raha misy.</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Fivoahana farany ambany</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Manomboka amin'ity hery ity ny feo tsirairay raha vao mahazo vibration na dia kely aza ny moteur-ny. Ampiakaro izy mandra-pampihetsiky ny vibration malemy ny shaker. Tsy misy feo mandeha mafy kokoa noho ny gain napetrakao, ka tsy miova ny vibration feno. Raha 0% dia tsy miasa.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Mandefa ny vibration malemy indrindra amin'ny feon'ny moteur ambany mandritra ny 1.5 segondra.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Averina ny fivoahana farany ambany</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Fiolahan'ny valiny</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Ny fomba itomboan'ny feo tsirairay manomboka amin'ny vibration malemy indrindra ka hatramin'ny mahery indrindra. Ny 1 dia tsipika mahitsy. Ny sanda ambany kokoa dia manamafy ny vibration malemy sy antonony ary mamela ny vibration feno tsy hiova.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Averina ny fiolahan'ny valiny</value></data>
 </root>

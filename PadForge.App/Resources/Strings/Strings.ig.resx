@@ -3667,7 +3667,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Macro na Menu</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Shaker bass</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Na-akpọ ịma jijiji egwuregwu dị ka ụda dị ala site na shaker bass ma ọ bụ subwoofer.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Ngwaọrụ output, channel, gain, ụda maka motor ọ bụla</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Ngwaọrụ output, channel, gain, output kacha nta, curve nzaghachi, ụda maka motor ọ bụla</value></data>
   <data name="Pad_RumbleAudio_Status_Active_Format" xml:space="preserve"><value>Na-akpọ na {0}.</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Motor dị ala</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Motor dị elu</value></data>
@@ -5371,4 +5371,11 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Gbochie {0}</value></data>
   <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
   <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Sub-menu ya ghọrọ menu nọọrọ onwe ha. Nke ọ bụla na-emepe mgbe ị hapụrụ stick ahụ na slot ya.</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Output kacha nta</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Ụda ọ bụla na-amalite n'ike a ozugbo motor ya nwetara ịma jijiji ọ bụla. Bulie ya elu ruo mgbe ịma jijiji na-adịghị ike na-akwagharị shaker ahụ. Ọ dịghị ụda na-akpọ n'ike karịrị ike ndị ị tọrọ, ya mere ịma jijiji zuru oke na-anọgide otú ọ dị. 0% pụtara na ọ gbanyụrụ.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Na-akpọ ịma jijiji kacha nta n'ụda nke motor dị ala ruo sekọnd 1.5.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Tọgharịa output kacha nta</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Curve nzaghachi</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Otú ụda ọ bụla si eto site n'ịma jijiji kacha nta ruo nke kacha ike. 1 bụ ahịrị ziri ezi. Uru ndị dị ala karịa na-eme ka ịma jijiji na-adịghị ike na nke dị n'etiti sikwuo ike ma na-ahapụ ịma jijiji zuru oke otú ọ dị.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Tọgharịa curve nzaghachi</value></data>
 </root>

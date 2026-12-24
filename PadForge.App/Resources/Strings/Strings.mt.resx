@@ -5199,7 +5199,7 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Makros u Menus</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Bass shakers</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Idoqq ir-rumble tal-logħba bħala toni baxxi permezz ta' bass shakers jew subwoofer.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Apparat tal-output, kanali, gain, ton għal kull mutur</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Apparat tal-output, kanali, gain, output minimu, kurva ta' rispons, ton għal kull mutur</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Jaħdem mal-kontrolluri virtwali Xbox, DualShock 3, DualShock 4 / DualSense u Nintendo Switch Pro, kif ukoll mal-kontrolluri virtwali Extended b'force feedback, bħal roti tas-sewqan. Jaħdem ukoll mas-Steam Deck Controller (Composite), mas-SInput Gamepad u mal-Joypad-OS Steam Input Gamepad. Il-feedback tal-logħba u Ittestja r-rumble jindaqqu permezz tal-output tal-awdjo. Ir-rumble tal-makros jibqa' fuq il-kontrollur.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Irrisettja Rumble għall-awdjo</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Ibgħat ir-rumble lejn output tal-awdjo</value></data>
@@ -5220,6 +5220,13 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Gain ġenerali</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Il-volum ġenerali applikat wara l-gain ta' kull vuċi. Ħalli marġni biex l-erba' vuċijiet ma jagħmlux clipping meta jdoqqu flimkien.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Irrisettja l-gain ġenerali</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Output minimu</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Kull ton jibda b'din il-qawwa malli l-mutur tiegħu jirċievi xi rumble. Għolliha sakemm rumble dgħajjef iċaqlaq ix-shaker. Ebda ton ma jindaqq aktar b'saħħtu mill-gains li ssettjajt, u għalhekk rumble sħiħ jibqa' kif inhu. 0% ifisser mitfi.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Idoqq l-aktar rumble dgħajjef fuq it-ton tal-Mutur baxx għal 1.5 sekondi.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Irrisettja l-output minimu</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Kurva ta' rispons</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Kif kull ton jikber mill-aktar rumble dgħajjef sal-aktar wieħed qawwi. 1 huwa linja dritta. Valuri aktar baxxi jagħmlu rumble dgħajjef u medju aktar qawwi u jħallu rumble sħiħ kif inhu.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Irrisettja l-kurva ta' rispons</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Mutur baxx</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Mutur għoli</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Trigger tax-xellug</value></data>
@@ -5518,7 +5525,7 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>L-istrings tal-identità tal-PCs handheld u n-noti dwar ir-rapporti tal-manifatturi, ikkontrollati għall-identifikatur tal-buttuni moħbija. Moqri bħala dokumentazzjoni biss, l-ebda kodiċi GPL ma jiġi inkluż.</value>
+    <value>L-istrings tal-identità tal-PCs handheld u n-noti dwar ir-rapporti tal-manifatturi, ikkontrollati għall-identifikatur tal-buttuni moħbija. Minnu ttieħdu wkoll it-tulijiet ta' żmien tal-haptics tat-tick u tal-klikk ta' Steam Deck. Moqri bħala dokumentazzjoni biss, l-ebda kodiċi GPL ma jiġi inkluż.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook u WiimoteHook</value>

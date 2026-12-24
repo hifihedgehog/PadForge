@@ -5341,7 +5341,7 @@ PadForge kunne ikke skrive detaljene til crash.log ved siden av PadForge.exe. Fo
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Makroer og menyer</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Bass shakers</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Spiller av vibrasjonen fra spillet som dype toner gjennom bass shakers eller en subwoofer.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Utgangsenhet, kanaler, forsterkning, en tone for hver motor</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Utgangsenhet, kanaler, forsterkning, minimumsutgang, responskurve, en tone for hver motor</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Fungerer med virtuelle kontrollere av typen Xbox, DualShock 3, DualShock 4 / DualSense og Nintendo Switch Pro, i tillegg til utvidede virtuelle kontrollere med force feedback, som racingratt. Den fungerer også med Steam Deck Controller (Composite), SInput Gamepad og Joypad-OS Steam Input Gamepad. Tilbakemelding fra spillet og Test vibrasjon spilles av gjennom lydutgangen. Makrovibrasjon blir på kontrolleren.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Tilbakestill vibrasjon til lyd</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Send vibrasjon til en lydutgang</value></data>
@@ -5362,6 +5362,13 @@ PadForge kunne ikke skrive detaljene til crash.log ved siden av PadForge.exe. Fo
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Hovedforsterkning</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Total lydstyrke som brukes etter hver stemmes egen forsterkning. Hold av nok takhøyde slik at de fire stemmene ikke klipper når de spilles samtidig.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Tilbakestill hovedforsterkning</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Minimumsutgang</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Hver tone starter på denne styrken så snart motoren dens får vibrasjon. Øk den til svak vibrasjon beveger shakeren. Ingen tone spilles sterkere enn forsterkningen du har angitt, så full vibrasjon forblir som den er. 0% er av.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Spiller av den svakeste vibrasjonen på tonen for Lav motor i 1.5 sekunder.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Tilbakestill minimumsutgang</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Responskurve</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Hvordan hver tone vokser fra den svakeste vibrasjonen til den sterkeste. 1 er en rett linje. Lavere verdier gjør svak og middels vibrasjon sterkere og lar full vibrasjon være som den er.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Tilbakestill responskurve</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Lav motor</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Høy motor</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Venstre avtrekker</value></data>
@@ -5665,7 +5672,7 @@ Vil du at PadForge skal avinstallere dem nå? Dette krever administratorrettighe
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Identitetsstrenger for håndholdte PC-er og notater om leverandørrapporter, dobbeltsjekket for funksjonen som lærer skjulte knapper. Kun lest som dokumentasjon, ingen GPL-kode følger med.</value>
+    <value>Identitetsstrenger for håndholdte PC-er og notater om leverandørrapporter, dobbeltsjekket for funksjonen som lærer skjulte knapper. Varigheten av haptikken for tikk og klikk på en Steam Deck er også dobbeltsjekket. Kun lest som dokumentasjon, ingen GPL-kode følger med.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook og WiimoteHook</value>

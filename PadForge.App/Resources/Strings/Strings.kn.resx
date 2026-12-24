@@ -5219,7 +5219,7 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="Pad_Section_Macros" xml:space="preserve"><value>ಮ್ಯಾಕ್ರೋಗಳು ಮತ್ತು ಮೆನುಗಳು</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>ಬಾಸ್ ಶೇಕರ್‌ಗಳು</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>ಆಟದ ಕಂಪನವನ್ನು ಬಾಸ್ ಶೇಕರ್‌ಗಳು ಅಥವಾ ಸಬ್‌ವೂಫರ್ ಮೂಲಕ ಕಡಿಮೆ ಆವರ್ತನದ ಸ್ವರಗಳಾಗಿ ಪ್ಲೇ ಮಾಡುತ್ತದೆ.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>ಔಟ್‌ಪುಟ್ ಸಾಧನ, ಚಾನೆಲ್‌ಗಳು, ಗೇನ್, ಪ್ರತಿ ಮೋಟಾರ್‌ಗೆ ಒಂದು ಸ್ವರ</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>ಔಟ್‌ಪುಟ್ ಸಾಧನ, ಚಾನೆಲ್‌ಗಳು, ಗೇನ್, ಕನಿಷ್ಠ ಔಟ್‌ಪುಟ್, ಪ್ರತಿಕ್ರಿಯೆ ವಕ್ರರೇಖೆ, ಪ್ರತಿ ಮೋಟಾರ್‌ಗೆ ಒಂದು ಸ್ವರ</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Xbox, DualShock 3, DualShock 4 / DualSense ಮತ್ತು Nintendo Switch Pro ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ಗಳೊಂದಿಗೆ, ಜೊತೆಗೆ ರೇಸಿಂಗ್ ವೀಲ್‌ಗಳಂತಹ ಫೋರ್ಸ್ ಫೀಡ್‌ಬ್ಯಾಕ್ ಇರುವ ವಿಸ್ತೃತ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ಗಳೊಂದಿಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ. ಇದು Steam Deck Controller (Composite), SInput Gamepad ಮತ್ತು Joypad-OS Steam Input Gamepad ನೊಂದಿಗೆ ಕೂಡ ಕೆಲಸ ಮಾಡುತ್ತದೆ. ಆಟದ ಫೀಡ್‌ಬ್ಯಾಕ್ ಮತ್ತು ಕಂಪನ ಪರೀಕ್ಷೆ ಆಡಿಯೊ ಔಟ್‌ಪುಟ್ ಮೂಲಕ ಪ್ಲೇ ಆಗುತ್ತವೆ. ಮ್ಯಾಕ್ರೋ ಕಂಪನ ಕಂಟ್ರೋಲರ್‌ನಲ್ಲೇ ಉಳಿಯುತ್ತದೆ.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>ಕಂಪನ ಆಡಿಯೊಗೆ ಮರುಹೊಂದಿಸಿ</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>ಕಂಪನವನ್ನು ಆಡಿಯೊ ಔಟ್‌ಪುಟ್‌ಗೆ ರವಾನಿಸಿ</value></data>
@@ -5240,6 +5240,13 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>ಮಾಸ್ಟರ್ ಗೇನ್</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>ಪ್ರತಿ ಧ್ವನಿಯ ಸ್ವಂತ ಗೇನ್ ನಂತರ ಅನ್ವಯಿಸುವ ಒಟ್ಟು ಧ್ವನಿಮಟ್ಟ. ನಾಲ್ಕು ಧ್ವನಿಗಳು ಒಟ್ಟಿಗೆ ಪ್ಲೇ ಆದಾಗ ಕ್ಲಿಪ್ ಆಗದಂತೆ ಹೆಡ್‌ರೂಮ್ ಉಳಿಸಿ.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>ಮಾಸ್ಟರ್ ಗೇನ್ ಮರುಹೊಂದಿಸಿ</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>ಕನಿಷ್ಠ ಔಟ್‌ಪುಟ್</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>ಪ್ರತಿ ಸ್ವರದ ಮೋಟಾರ್‌ಗೆ ಯಾವುದೇ ರಂಬಲ್ ಸಿಕ್ಕ ಕೂಡಲೇ ಆ ಸ್ವರವು ಈ ತೀವ್ರತೆಯಿಂದ ಆರಂಭವಾಗುತ್ತದೆ. ದುರ್ಬಲ ರಂಬಲ್ ಶೇಕರ್ ಅನ್ನು ಚಲಿಸುವವರೆಗೆ ಇದನ್ನು ಹೆಚ್ಚಿಸಿ. ಯಾವುದೇ ಸ್ವರವು ನೀವು ಹೊಂದಿಸಿದ ಗೇನ್‌ಗಳಿಗಿಂತ ಜೋರಾಗಿ ಪ್ಲೇ ಆಗುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಪೂರ್ಣ ರಂಬಲ್ ಇದ್ದ ಹಾಗೆಯೇ ಇರುತ್ತದೆ. 0% ಎಂದರೆ ಆಫ್.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>ಕಡಿಮೆ ಮೋಟಾರ್‌ನ ಸ್ವರದಲ್ಲಿ ಅತ್ಯಂತ ದುರ್ಬಲ ರಂಬಲ್ ಅನ್ನು 1.5 ಸೆಕೆಂಡ್ ಪ್ಲೇ ಮಾಡುತ್ತದೆ.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>ಕನಿಷ್ಠ ಔಟ್‌ಪುಟ್ ಮರುಹೊಂದಿಸಿ</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>ಪ್ರತಿಕ್ರಿಯೆ ವಕ್ರರೇಖೆ</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>ಅತ್ಯಂತ ದುರ್ಬಲ ರಂಬಲ್‌ನಿಂದ ಅತ್ಯಂತ ಪ್ರಬಲ ರಂಬಲ್‌ವರೆಗೆ ಪ್ರತಿ ಸ್ವರ ಹೇಗೆ ಹೆಚ್ಚುತ್ತದೆ ಎಂಬುದು. 1 ಎಂದರೆ ಸರಳರೇಖೆ. ಕಡಿಮೆ ಮೌಲ್ಯಗಳು ದುರ್ಬಲ ಮತ್ತು ಮಧ್ಯಮ ರಂಬಲ್ ಅನ್ನು ಪ್ರಬಲಗೊಳಿಸುತ್ತವೆ ಮತ್ತು ಪೂರ್ಣ ರಂಬಲ್ ಅನ್ನು ಇದ್ದಂತೆಯೇ ಬಿಡುತ್ತವೆ.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>ಪ್ರತಿಕ್ರಿಯೆ ವಕ್ರರೇಖೆ ಮರುಹೊಂದಿಸಿ</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>ಕಡಿಮೆ ಮೋಟಾರ್</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>ಹೆಚ್ಚಿನ ಮೋಟಾರ್</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>ಎಡ ಟ್ರಿಗರ್</value></data>
@@ -5540,7 +5547,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>ಗುಪ್ತ-ಬಟನ್ ಕಲಿಕೆಗಾಗಿ ಪರಿಶೀಲಿಸಿದ ಹ್ಯಾಂಡ್‌ಹೆಲ್ಡ್ PC ಗುರುತಿನ ಸ್ಟ್ರಿಂಗ್‌ಗಳು ಮತ್ತು ಮಾರಾಟಗಾರ-ರಿಪೋರ್ಟ್ ಟಿಪ್ಪಣಿಗಳು. ದಾಖಲೆಯಾಗಿ ಮಾತ್ರ ಓದಲಾಗಿದೆ, ಯಾವುದೇ GPL ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value>
+    <value>ಗುಪ್ತ-ಬಟನ್ ಕಲಿಕೆಗಾಗಿ ಪರಿಶೀಲಿಸಿದ ಹ್ಯಾಂಡ್‌ಹೆಲ್ಡ್ PC ಗುರುತಿನ ಸ್ಟ್ರಿಂಗ್‌ಗಳು ಮತ್ತು ಮಾರಾಟಗಾರ-ರಿಪೋರ್ಟ್ ಟಿಪ್ಪಣಿಗಳು, ಮತ್ತು Steam Deck ನ ಟಿಕ್ ಹಾಗೂ ಕ್ಲಿಕ್ ಹ್ಯಾಪ್ಟಿಕ್‌ಗಳ ಅವಧಿಗಳು. ದಾಖಲೆಯಾಗಿ ಮಾತ್ರ ಓದಲಾಗಿದೆ, ಯಾವುದೇ GPL ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook ಮತ್ತು WiimoteHook</value>

@@ -3967,7 +3967,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Dagiti macro ken menu</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Dagiti bass shaker</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Ipatokarna ti rumble ti ay-ayam a kas nababa a tono babaen kadagiti bass shaker wenno subwoofer.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Device ti output, dagiti channel, gain, maysa a tono para iti tunggal motor</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Device ti output, dagiti channel, gain, kababaan nga output, kurba ti sungbat, maysa a tono para iti tunggal motor</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>I-reset ti rumble a mapan iti audio</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Ipan ti rumble iti audio output</value></data>
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>Ipatokarna ti rumble ti ay-ayam ken force feedback nga awaten daytoy a virtual a controller a kas nababa a frequency a tono iti napili nga audio output. No iddepem daytoy, maidulin amin a setting.</value></data>
@@ -5840,4 +5840,11 @@ Kayatmo kadi nga i-uninstall ti PadForge dagitoy ita? Kasapulan daytoy ti pammal
   <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Mangi-record iti aniaman a dua nga axis tapno maiturong ti menu, a tunggal maysa ket maiduron a lumabes iti Engage Deadzone. No kasta ti ibaga ti linia iti baba ti “Malukatan babaen ti”, dayta a panangiduron ket lukatanna met ti menu. Kastoy ti panangpaandar iti menu dagiti joystick, manibela, ken dadduma pay a device a saan a gamepad.</value></data>
   <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Para kadagiti stick, no kasano kaadayo ti panangiduron sakbay a maitampok dagiti cell ti ring, ken sakbay a malukatan ti menu no ti panangiduron ti manglukat iti daytoy. Kadagiti radial a menu, isu met ti paset iti tengnga para kadagiti stick ken touchpad: iti uneg daytoy, mapili ti cell iti tengnga no adda.</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Aniaman nga input iti device a naituding iti daytoy a slot, agraman ti gesture ti touchpad wenno cell ti menu, wenno dua a sabay a maiggaman. Ti isu met laeng nga input ti mangrikep iti keyboard, malaksid no us-usaren met dayta ti maysa a kontrol ti keyboard. No awan ti naikabil, awan ti bukod nga input ti keyboard a manglukat iti daytoy.</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Kababaan nga output</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Mangrugi ti tunggal tono iti daytoy a pigsa apaman nga umawat ti motor-na iti aniaman a rumble. Ingatom agingga a ti nakapsut a rumble ket garawenna ti shaker. Awan ti tono nga agtokar a napigpigsa ngem dagiti gain nga inkabilmo, isu a saan nga agbaliw ti naan-anay a rumble. Naiddep no 0%.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Ipatokarna ti kakapsutan a rumble iti tono ti nababa a motor iti 1.5 a segundo.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>I-reset ti kababaan nga output</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Kurba ti sungbat</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>No kasano a pumigsa ti tunggal tono manipud iti kakapsutan a rumble agingga iti kapigsaan. Ti 1 ket tuwid a linia. Dagiti nababbaba a pateg ket papigsaenda ti nakapsut ken kalalainganna a rumble ken saanda a baliwan ti naan-anay a rumble.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>I-reset ti kurba ti sungbat</value></data>
 </root>

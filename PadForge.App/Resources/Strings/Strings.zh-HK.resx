@@ -5341,7 +5341,7 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="Pad_Section_Macros" xml:space="preserve"><value>巨集與選單</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>低音震動器</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>透過低音震動器或超低音喇叭，以低頻音調播放遊戲震動。</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>輸出裝置、聲道、增益、各馬達的音調</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>輸出裝置、聲道、增益、最低輸出、反應曲線、各馬達的音調</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>適用於 Xbox、DualShock 3、DualShock 4 / DualSense 和 Nintendo Switch Pro 虛擬控制器，以及具備力回饋的擴充虛擬控制器（例如賽車方向盤）。亦適用於 Steam Deck Controller (Composite)、SInput Gamepad 和 Joypad-OS Steam Input Gamepad。遊戲回饋和「測試震動」會經音訊輸出播放。巨集震動則留在控制器上。</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>重設震動轉音訊</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>把震動轉送到音訊輸出</value></data>
@@ -5362,6 +5362,13 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>主增益</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>在各聲部本身的增益之後套用的整體響度。請保留餘量，以免四個聲部同時播放時出現削波。</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>重設主增益</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>最低輸出</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>只要馬達收到任何震動，其音調便會即時從這個強度開始。調高此值，直至微弱震動也能推動震動器。任何音調的播放強度都不會超過你所設定的增益，因此全力震動維持原樣。0% 即為關閉。</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>以低頻馬達的音調播放最弱的震動 1.5 秒。</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>重設最低輸出</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>反應曲線</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>各音調由最弱震動至最強震動的增長方式。1 為直線。較低的數值會令微弱和中等震動變強，全力震動則維持不變。</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>重設反應曲線</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>低頻馬達</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>高頻馬達</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>左扳機</value></data>
@@ -5665,7 +5672,7 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>為隱藏按鈕學習功能交叉核對的掌上電腦識別字串和廠商報告筆記。只作文件閱讀，並無隨附任何 GPL 程式碼。</value>
+    <value>為隱藏按鈕學習功能交叉核對的掌上電腦識別字串和廠商報告筆記，以及 Steam Deck 的滴答和點擊觸覺回饋的持續時間。只作文件閱讀，並無隨附任何 GPL 程式碼。</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook 和 WiimoteHook</value>

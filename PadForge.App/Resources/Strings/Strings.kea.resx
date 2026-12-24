@@ -3902,7 +3902,7 @@ PadForge ka konsigi skrebe detalhis na crash.log djuntu di PadForge.exe. Pa repo
   <data name="Pad_Section_Lights" xml:space="preserve"><value>Lus i Son</value></data>
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Makrus i Menu</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Ta toka vibrason di jogu suma tons baxu atravez di bass shakers o un subwoofer.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Dispozitivu di saída, kanal, ganhu, un tom pa kada motor</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Dispozitivu di saída, kanal, ganhu, saída mínimu, kurva di risposta, un tom pa kada motor</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Ta funsiona ku komandus virtual Xbox, DualShock 3, DualShock 4 / DualSense i Nintendo Switch Pro, i tanbe ku komandus virtual Extended ku force feedback, suma volantis di korida. E ta funsiona tanbe ku Steam Deck Controller (Composite), SInput Gamepad i Joypad-OS Steam Input Gamepad. Feedback di jogu i Testa vibrason ta toka na saída di áudiu. Vibrason di makru ta fika na komandu.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Ripoi vibrason pa áudiu</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Manda vibrason pa un saída di áudiu</value></data>
@@ -3923,6 +3923,13 @@ PadForge ka konsigi skrebe detalhis na crash.log djuntu di PadForge.exe. Pa repo
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Ganhu jeral</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Volumi jeral aplikadu dipos di ganhu própi di kada vos. Dexa folga pa kuatu vos ka satura kantu es ta toka djuntu.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Ripoi ganhu jeral</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Saída mínimu</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Kada tom ta kumesa na es forsa asin ki se motor ta resebe kualker vibrason. Aumenta-l ti ki vibrason fraku ta mexe shaker. Nenhun tom ka ta toka más forti ki ganhus ki bu difini, pur isu vibrason máximu ta fika sima e sta. 0% é disligadu.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Ta toka vibrason más fraku na tom di motor baxu pa 1.5 sigundu.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Ripoi saída mínimu</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Kurva di risposta</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Modi ki kada tom ta aumenta di vibrason más fraku ti kel más forti. 1 é un linha retu. Valoris más baxu ta faze vibrason fraku i médiu más forti i ta dexa vibrason máximu suma e sta.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Ripoi kurva di risposta</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Motor baxu</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Motor altu</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Gatilhu skerdu</value></data>
@@ -4168,7 +4175,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="About_InputPlumber" xml:space="preserve">
     <value>InputPlumber</value>
   </data>
-  <data name="About_InputPlumberDesc" xml:space="preserve"><value>Strings di identidadi di PC portátil i notas di relatóriu di fabrikanti konferidu pa aprendis di botãu skondidu. Lidu só suma dokumentason, nenhun kódigu GPL ka ta bai djuntu.</value></data>
+  <data name="About_InputPlumberDesc" xml:space="preserve"><value>Strings di identidadi di PC portátil i notas di relatóriu di fabrikanti konferidu pa aprendis di botãu skondidu, i durason di háptika di tik i di klik di un Steam Deck. Lidu só suma dokumentason, nenhun kódigu GPL ka ta bai djuntu.</value></data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook i WiimoteHook</value>
   </data>

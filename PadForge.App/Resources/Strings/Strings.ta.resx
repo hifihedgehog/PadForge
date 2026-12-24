@@ -5341,7 +5341,7 @@ PadForge-ஆல் PadForge.exe அருகில் உள்ள crash.log இ
   <data name="Pad_Section_Macros" xml:space="preserve"><value>மேக்ரோக்கள் &amp; மெனுக்கள்</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>பாஸ் ஷேக்கர்கள்</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>கேம் அதிர்வைப் பாஸ் ஷேக்கர்கள் அல்லது சப்வூஃபர் வழியாகக் குறைந்த தொனிகளாக இயக்கும்.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>வெளியீட்டுச் சாதனம், சேனல்கள், கெயின், ஒவ்வொரு மோட்டாருக்கும் ஒரு ஒலி</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>வெளியீட்டுச் சாதனம், சேனல்கள், கெயின், குறைந்தபட்ச வெளியீடு, துலங்கல் வளைவு, ஒவ்வொரு மோட்டாருக்கும் ஒரு ஒலி</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Xbox, DualShock 3, DualShock 4 / DualSense, Nintendo Switch Pro மெய்நிகர் கட்டுப்படுத்திகளுடனும், ரேசிங் வீல்கள் போன்ற ஃபோர்ஸ் ஃபீட்பேக் கொண்ட விரிவாக்கப்பட்ட மெய்நிகர் கட்டுப்படுத்திகளுடனும் வேலை செய்யும். Steam Deck Controller (Composite), SInput Gamepad, Joypad-OS Steam Input Gamepad ஆகியவற்றுடனும் இது வேலை செய்யும். கேம் ஃபீட்பேக்கும் அதிர்வைச் சோதி என்பதும் ஆடியோ வெளியீடு வழியாக ஒலிக்கும். மேக்ரோ அதிர்வு கட்டுப்படுத்தியிலேயே இருக்கும்.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>அதிர்விலிருந்து ஆடியோவை மீட்டமை</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>அதிர்வை ஓர் ஆடியோ வெளியீட்டுக்கு அனுப்பு</value></data>
@@ -5362,6 +5362,13 @@ PadForge-ஆல் PadForge.exe அருகில் உள்ள crash.log இ
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>முதன்மை கெயின்</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>ஒவ்வொரு குரலின் சொந்த கெயினுக்குப் பிறகு பொருந்தும் ஒட்டுமொத்த ஒலியளவு. நான்கு குரல்களும் ஒன்றாக ஒலிக்கும்போது கிளிப் ஆகாமல் இருக்க, போதுமான இடைவெளியை வைத்திருக்கவும்.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>முதன்மை கெயினை மீட்டமை</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>குறைந்தபட்ச வெளியீடு</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>ஒவ்வொரு தொனியும் அதன் மோட்டாருக்கு ஏதேனும் ரம்பிள் கிடைத்தவுடனேயே இந்த வலுவிலிருந்து தொடங்கும். பலவீனமான ரம்பிள் ஷேக்கரை அசைக்கும் வரை இதை உயர்த்தவும். எந்தத் தொனியும் நீங்கள் அமைத்த கெயின்களை விட வலுவாக ஒலிக்காது, எனவே முழு ரம்பிள் உள்ளபடியே இருக்கும். 0% என்றால் செயலில் இல்லை.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>குறைந்த மோட்டாரின் தொனியில் மிகப் பலவீனமான ரம்பிளை 1.5 வினாடிகள் இயக்கும்.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>குறைந்தபட்ச வெளியீட்டை மீட்டமை</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>துலங்கல் வளைவு</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>ஒவ்வொரு தொனியும் மிகப் பலவீனமான ரம்பிளிலிருந்து மிக வலுவானது வரை எப்படி உயர்கிறது என்பது. 1 என்பது நேர்கோடு. குறைந்த மதிப்புகள் பலவீனமான மற்றும் நடுத்தர ரம்பிளை வலுவாக்கும், முழு ரம்பிளை அப்படியே விடும்.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>துலங்கல் வளைவை மீட்டமை</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>குறைந்த மோட்டார்</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>உயர் மோட்டார்</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>இடது டிரிகர்</value></data>
@@ -5665,7 +5672,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>மறைந்த-பொத்தான் கற்றல் கருவிக்காகச் சரிபார்க்கப்பட்ட கையடக்க PC அடையாளச் சரங்களும் தயாரிப்பாளர்-ரிப்போர்ட் குறிப்புகளும். ஆவணமாக மட்டுமே படிக்கப்பட்டது, GPL குறியீடு எதுவும் சேர்க்கப்படவில்லை.</value>
+    <value>மறைந்த-பொத்தான் கற்றல் கருவிக்காகச் சரிபார்க்கப்பட்ட கையடக்க PC அடையாளச் சரங்களும் தயாரிப்பாளர்-ரிப்போர்ட் குறிப்புகளும். அத்துடன் Steam Deck-இன் டிக் மற்றும் கிளிக் ஹாப்டிக்ஸின் கால அளவுகளும். ஆவணமாக மட்டுமே படிக்கப்பட்டது, GPL குறியீடு எதுவும் சேர்க்கப்படவில்லை.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook மற்றும் WiimoteHook</value>

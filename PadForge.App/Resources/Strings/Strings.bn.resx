@@ -5341,7 +5341,7 @@ PadForge বিস্তারিত PadForge.exe-এর পাশের crash.l
   <data name="Pad_Section_Macros" xml:space="preserve"><value>ম্যাক্রো ও মেনু</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>বেস শেকার</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>গেমের রাম্বল বেস শেকার বা সাবউফারে নিম্ন-ফ্রিকোয়েন্সির টোন হিসেবে বাজায়।</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>আউটপুট ডিভাইস, চ্যানেল, গেইন, প্রতিটি মোটরের সুর</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>আউটপুট ডিভাইস, চ্যানেল, গেইন, ন্যূনতম আউটপুট, রেসপন্স কার্ভ, প্রতিটি মোটরের সুর</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Xbox, DualShock 3, DualShock 4 / DualSense ও Nintendo Switch Pro ভার্চুয়াল কন্ট্রোলারের সঙ্গে কাজ করে, এ ছাড়া ফোর্স ফিডব্যাকসহ বর্ধিত ভার্চুয়াল কন্ট্রোলার, যেমন রেসিং হুইল। এটি Steam Deck Controller (Composite), SInput Gamepad ও Joypad-OS Steam Input Gamepad-এর সঙ্গেও কাজ করে। গেমের ফিডব্যাক ও “রাম্বল পরীক্ষা করুন” অডিও আউটপুটে বাজে। ম্যাক্রোর রাম্বল কন্ট্রোলারেই থাকে।</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>“রাম্বল থেকে অডিও” রিসেট করুন</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>রাম্বল একটি অডিও আউটপুটে পাঠান</value></data>
@@ -5362,6 +5362,13 @@ PadForge বিস্তারিত PadForge.exe-এর পাশের crash.l
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>মাস্টার গেইন</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>প্রতিটি ভয়েসের নিজস্ব গেইনের পরে প্রয়োগ করা সামগ্রিক জোর। কিছুটা হেডরুম রাখুন, যাতে চারটি ভয়েস একসঙ্গে বাজলে ক্লিপ না করে।</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>মাস্টার গেইন রিসেট করুন</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>ন্যূনতম আউটপুট</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>প্রতিটি টোনের মোটর কোনো রাম্বল পাওয়ামাত্র টোনটি এই জোর থেকে শুরু হয়। দুর্বল রাম্বলে শেকার না নড়া পর্যন্ত এটি বাড়ান। কোনো টোন আপনার সেট করা গেইনের চেয়ে জোরে বাজে না, তাই পূর্ণ রাম্বল যেমন আছে তেমনই থাকে। 0% মানে বন্ধ।</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>নিম্ন মোটরের টোনে সবচেয়ে দুর্বল রাম্বল 1.5 সেকেন্ড বাজায়।</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>ন্যূনতম আউটপুট রিসেট করুন</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>রেসপন্স কার্ভ</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>সবচেয়ে দুর্বল থেকে সবচেয়ে জোরালো রাম্বল পর্যন্ত প্রতিটি টোন কীভাবে বাড়ে। 1 মানে সরল রেখা। কম মান দুর্বল ও মাঝারি রাম্বলকে জোরালো করে এবং পূর্ণ রাম্বল যেমন আছে তেমন রাখে।</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>রেসপন্স কার্ভ রিসেট করুন</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>নিম্ন মোটর</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>উচ্চ মোটর</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>বাম ট্রিগার</value></data>
@@ -5665,7 +5672,7 @@ PadForge কি এখনই সেগুলো আনইনস্টল কর�
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>লুকানো বোতাম শেখার অংশের জন্য মিলিয়ে দেখা হ্যান্ডহেল্ড পিসির পরিচয়সূচক স্ট্রিং ও ভেন্ডর-রিপোর্টের নোট। কেবল ডকুমেন্টেশন হিসেবে পড়া হয়েছে, কোনো GPL কোড সঙ্গে আসে না।</value>
+    <value>লুকানো বোতাম শেখার অংশের জন্য মিলিয়ে দেখা হ্যান্ডহেল্ড পিসির পরিচয়সূচক স্ট্রিং ও ভেন্ডর-রিপোর্টের নোট, এবং Steam Deck-এর টিক ও ক্লিক হ্যাপটিক্সের স্থায়িত্বকাল। কেবল ডকুমেন্টেশন হিসেবে পড়া হয়েছে, কোনো GPL কোড সঙ্গে আসে না।</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook ও WiimoteHook</value>

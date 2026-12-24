@@ -3710,7 +3710,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="About_InputPlumber" xml:space="preserve">
     <value>InputPlumber</value>
   </data>
-  <data name="About_InputPlumberDesc" xml:space="preserve"><value>Ol nem bilong Handheld PC na ol nots bilong ripot bilong kampani, i sekim long lainim haitpela baten. Ritim olsem pepa tasol, nogat GPL kod i go insait.</value></data>
+  <data name="About_InputPlumberDesc" xml:space="preserve"><value>Ol nem bilong Handheld PC na ol nots bilong ripot bilong kampani, i sekim long lainim haitpela baten, na tu hamas taim haptics bilong tik na klik bilong Steam Deck i kisim. Ritim olsem pepa tasol, nogat GPL kod i go insait.</value></data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook na WiimoteHook</value>
   </data>
@@ -4415,7 +4415,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Ol makro na menu</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Ol bass shaker</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Em i pilaim guria bilong gem olsem nois i daun tru long ol bass shaker o subwoofer.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Masin bilong autput, ol senel, strong, wanpela saun bilong wanwan mota</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Masin bilong autput, ol senel, strong, aut daunbilo tru, kev bilong respons, wanpela saun bilong wanwan mota</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Em i wok wantaim ol virtual kontrola Xbox, DualShock 3, DualShock 4 / DualSense, na Nintendo Switch Pro, na tu ol Extended virtual kontrola i gat force feedback, olsem ol stiaring wil. Em i wok tu wantaim Steam Deck Controller (Composite), SInput Gamepad na Joypad-OS Steam Input Gamepad. Guria bilong gem na “Traim guria” i pilai long aut bilong odio. Guria bilong macro i stap long kontrola.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Reset guria i go long odio</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Salim guria i go long aut bilong odio</value></data>
@@ -4436,6 +4436,13 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Gain bilong olgeta</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Strong bilong nois long olgeta, em i kam bihain long gain bilong olgeta vois. Lusim spes liklik olsem na ol fopela vois i no klip taim ol i pilai wantaim.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Reset gain bilong olgeta</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Aut daunbilo tru</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Wanwan nois i stat long dispela strong taim mota bilong en i kisim liklik guria. Apim inap long guria i no strong i muvim bass shaker. Nogat nois i pilai strong moa long ol gain yu putim, olsem na guria i strong olgeta i no senis. 0% em i of.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Em i pilaim guria i liklik tru long nois bilong Mota bilong daun inap 1.5 sekon.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Reset aut daunbilo tru</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Kev bilong respons</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Pasin bilong wanwan nois long kamap strong moa, stat long guria i liklik tru i go inap long guria i strong olgeta. 1 em i stretpela lain. Namba i daun moa i mekim guria i no strong na guria namel i kamap strong moa, na i no senisim guria i strong olgeta.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Reset kev bilong respons</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Mota bilong daun</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Mota bilong antap</value></data>
   <data name="Pad_LockFeedback_FoldHint" xml:space="preserve"><value>Saen taim stiaring i kamap long las hap</value></data>

@@ -5225,7 +5225,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Pad_Section_Macros" xml:space="preserve"><value>ម៉ាក្រូ និងម៉ឺនុយ</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>ឧបករណ៍រំញ័របាស</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>ចាក់ការញ័រពីហ្គេមជាសំឡេងទាប តាមឧបករណ៍រំញ័របាស ឬសាប់វូហ្វឺរ។</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>ឧបករណ៍លទ្ធផល, ឆានែល, កម្រិតពង្រីក, សំឡេងសម្រាប់ម៉ូទ័រនីមួយៗ</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>ឧបករណ៍លទ្ធផល, ឆានែល, កម្រិតពង្រីក, លទ្ធផលអប្បបរមា, ខ្សែកោងឆ្លើយតប, សំឡេងសម្រាប់ម៉ូទ័រនីមួយៗ</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>ដំណើរការជាមួយឧបករណ៍បញ្ជានិម្មិត Xbox, DualShock 3, DualShock 4 / DualSense និង Nintendo Switch Pro ព្រមទាំងឧបករណ៍បញ្ជានិម្មិត Extended ដែលមានកម្លាំងតប ដូចជាចង្កូតប្រណាំង។ វាក៏ដំណើរការជាមួយ Steam Deck Controller (Composite), SInput Gamepad និង Joypad-OS Steam Input Gamepad ផងដែរ។ មតិតបពីហ្គេម និង «សាកល្បងការញ័រ» លេងតាមលទ្ធផលសំឡេង។ ការញ័រពីម៉ាក្រូនៅតែនៅលើឧបករណ៍បញ្ជា។</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>កំណត់ការញ័រទៅសំឡេងឡើងវិញ</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>បញ្ជូនការញ័រទៅលទ្ធផលសំឡេង</value></data>
@@ -5246,6 +5246,13 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>កម្រិតពង្រីកមេ</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>កម្រិតសំឡេងរួមដែលអនុវត្តបន្ទាប់ពីកម្រិតពង្រីករបស់ផ្លូវសំឡេងនីមួយៗ។ ទុកចន្លោះសល់ ដើម្បីកុំឱ្យផ្លូវសំឡេងទាំងបួនខូចសំឡេងនៅពេលលេងជាមួយគ្នា។</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>កំណត់កម្រិតពង្រីកមេឡើងវិញ</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>លទ្ធផលអប្បបរមា</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>សំឡេងនីមួយៗចាប់ផ្ដើមពីកម្លាំងនេះភ្លាមៗ ពេលម៉ូទ័ររបស់វាទទួលបានការញ័រណាមួយ។ ដំឡើងវារហូតដល់ការញ័រខ្សោយធ្វើឱ្យឧបករណ៍រំញ័រកម្រើក។ គ្មានសំឡេងណាលេងខ្លាំងជាងកម្រិតពង្រីកដែលអ្នកបានកំណត់ទេ ដូច្នេះការញ័រពេញកម្លាំងនៅដដែល។ 0% គឺបិទ។</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>ចាក់ការញ័រខ្សោយបំផុតតាមសំឡេងរបស់ម៉ូទ័រទាប រយៈពេល 1.5 វិនាទី។</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>កំណត់លទ្ធផលអប្បបរមាឡើងវិញ</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>ខ្សែកោងឆ្លើយតប</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>របៀបដែលសំឡេងនីមួយៗកើនឡើង ពីការញ័រខ្សោយបំផុតដល់ខ្លាំងបំផុត។ 1 គឺជាបន្ទាត់ត្រង់។ តម្លៃទាបជាងនេះធ្វើឱ្យការញ័រខ្សោយ និងមធ្យមកាន់តែខ្លាំង ហើយទុកការញ័រពេញកម្លាំងឱ្យនៅដដែល។</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>កំណត់ខ្សែកោងឆ្លើយតបឡើងវិញ</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>ម៉ូទ័រទាប</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>ម៉ូទ័រខ្ពស់</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>ទ្រីហ្គឺឆ្វេង</value></data>
@@ -5545,7 +5552,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>ខ្សែអក្សរអត្តសញ្ញាណ PC យួរដៃ និងកំណត់ចំណាំរបាយការណ៍អ្នកលក់ ដែលបានផ្ទៀងផ្ទាត់សម្រាប់កម្មវិធីរៀនប៊ូតុងលាក់។ អានជាឯកសារតែប៉ុណ្ណោះ មិនមានកូដ GPL ណាមួយត្រូវបានដាក់បញ្ចូលទេ។</value>
+    <value>ខ្សែអក្សរអត្តសញ្ញាណ PC យួរដៃ និងកំណត់ចំណាំរបាយការណ៍អ្នកលក់ ដែលបានផ្ទៀងផ្ទាត់សម្រាប់កម្មវិធីរៀនប៊ូតុងលាក់ ព្រមទាំងរយៈពេលនៃការញ័រលម្អិតពីរប្រភេទរបស់ Steam Deck គឺការញ័រខ្លី និងការញ័រដូចការចុច។ អានជាឯកសារតែប៉ុណ្ណោះ មិនមានកូដ GPL ណាមួយត្រូវបានដាក់បញ្ចូលទេ។</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook និង WiimoteHook</value>

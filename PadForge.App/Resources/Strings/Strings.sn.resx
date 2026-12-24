@@ -2951,6 +2951,7 @@ Unoda here kuti PadForge iabvise izvozvi? Izvi zvinoda mvumo yeadmin uye zvinogo
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Mamacro neMenyu</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Mashaker ebass</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Inoridza kudedera kwemutambo semanzwi akaderera kuburikidza nemashaker ebass kana subwoofer.</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Mudziyo wekubudisa, machannel, gain, output yepasi pasi, curve yemhinduro, izwi remota imwe neimwe</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Inoshanda nemakontiroura enhema eXbox, DualShock 3, DualShock 4 / DualSense neNintendo Switch Pro, pamwe nemakontiroura enhema eExtended ane force feedback, akadai semavhiri emujaho. Inoshandawo neSteam Deck Controller (Composite), SInput Gamepad neJoypad-OS Steam Input Gamepad. Feedback yemutambo uye Edza kudedera zvinoridzwa kuburikidza neaudio output. Kudedera kwemacro kunoramba kuri pakontiroura.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Dzorera kudedera kuaudio</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Tumira kudedera kuaudio output</value></data>
@@ -2971,6 +2972,13 @@ Unoda here kuti PadForge iabvise izvozvi? Izvi zvinoda mvumo yeadmin uye zvinogo
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Gain huru</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Ruzha rwese runoiswa mushure megain yeizwi rimwe nerimwe. Siya nzvimbo kuti manzwi mana arege kuclip paanoridza pamwe chete.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Dzorera gain huru</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Output yepasi pasi</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Izwi rimwe nerimwe rinotanga nesimba iri mota yaro painongotanga kugamuchira kudedera kupi zvako. Wedzera simba iri kusvikira kudedera kusina simba kwafambisa shaker. Hapana izwi rinoridzwa nesimba rinopfuura magain awakaisa, saka kudedera kwakazara hakuchinji. 0% zvinoreva kuti yadzimwa.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Inoridza kudedera kusina simba zvikuru paizwi remota yakaderera kwemasekondi 1.5.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Dzorera output yepasi pasi</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Curve yemhinduro</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Makuriro anoita izwi rimwe nerimwe kubva pakudedera kusina simba zvikuru kusvika pakudedera kwakasimba zvikuru. 1 mutsara wakatwasuka. Nhamba dziri pasi payo dzinosimbisa kudedera kusina simba nekwepakati nepakati, dzichisiya kudedera kwakazara kusina kuchinja.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Dzorera curve yemhinduro</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Mota yakaderera</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Mota yakakwira</value></data>
   <data name="Pad_LockFeedback_FoldHint" xml:space="preserve"><value>Chiratidzo kana kutyaira kwasvika pamugumo</value></data>

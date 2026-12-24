@@ -3624,4 +3624,12 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Egraba oimeraẽ mokõi eje reisãmbyhy hag̃ua menú, peteĩteĩ ojemyañáva Engage Deadzone ári. Línea oĩva Opens With guýpe he'i ramo, upe ñemyaña ombojuruja avei menú. Péicha joystick, volante ha ambue mba'e'oka ndaha'éiva gamepad oguereko menú.</value></data>
   <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Palancakuérape g̃uarã, mboy peve ojemyañava'erã celdakuéra círculo pegua ojehechauka mboyve, ha menú ojejuruja mboyve ñemyaña ombojurujárõ chupe. Menú radialkuérape ha'e avei región mbytegua palanca ha touchpad-pe g̃uarã: hyepýpe, ojeporavo celda mbytegua oĩ jave.</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Oimeraẽ jeike peteĩ mba'e'oka oñemoĩva ko tendápe guive, peteĩ touchpad gesto térã menú celda avei, térã mokõi ojejopýva oñondive. Upe jeikénte avei omboty teclado, ndaha'éiramo peteĩ teclado control oipurúva avei upéva. Nandi ramo, ndaipóri ijeike tee ombojurujáva chupe.</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Ñesẽ michĩvéva</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Peteĩteĩ tono oñepyrũ ko mbarete reheve imotor ohupyty vove oimeraẽ vibración. Ehupi vibración ikangýva omomýi peve bass shaker. Ni peteĩ tono naimbaretevéi umi Gain ha Master Gain remoĩva'ekuégui, upévare vibración imbaretevéva opyta oĩháicha. 0% oñembogue.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Ombopu vibración ikangyvéva Low Motor tono-pe 1.5 segundo aja.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Restablecer ñesẽ michĩvéva</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Curva ñembohovái</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Mba'éichapa okakuaa peteĩteĩ tono vibración ikangyvéva guive imbaretevéva peve. 1 ha'e peteĩ línea recta. Umi valor michĩvéva omombarete vibración ikangýva ha mbyteguáva, ha oheja imbaretevéva oĩháicha.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Restablecer curva ñembohovái</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Ñesẽ mba'e'oka, canal, Gain, ñesẽ michĩvéva, curva ñembohovái, peteĩ tono peteĩteĩ motorpe g̃uarã</value></data>
 </root>

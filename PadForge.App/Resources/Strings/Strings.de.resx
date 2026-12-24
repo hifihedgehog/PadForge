@@ -5285,7 +5285,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Makros &amp; Menüs</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Bass-Shaker</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Gibt die Spiel-Vibration als tiefe Töne über Bass-Shaker oder einen Subwoofer wieder.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Ausgabegerät, Kanäle, Verstärkung, ein Ton pro Motor</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Ausgabegerät, Kanäle, Verstärkung, Mindestausgabe, Ansprechkurve, ein Ton pro Motor</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Funktioniert mit virtuellen Xbox-, DualShock-3-, DualShock-4- / DualSense- und Nintendo-Switch-Pro-Controllern sowie virtuellen Erweitert-Controllern mit Force Feedback, etwa Rennlenkrädern. Außerdem funktioniert es mit dem Steam Deck Controller (Composite), dem SInput Gamepad und dem Joypad-OS Steam Input Gamepad. Spiel-Feedback und Test-Vibration laufen über den Audioausgang. Makro-Vibration bleibt auf dem Controller.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Vibration zu Audio zurücksetzen</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Vibration an einen Audioausgang leiten</value></data>
@@ -5306,6 +5306,13 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Gesamtverstärkung</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Gesamtlautstärke nach der Verstärkung der einzelnen Stimmen. Etwas Reserve lassen, damit die vier Stimmen zusammen nicht übersteuern.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Gesamtverstärkung zurücksetzen</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Mindestausgabe</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Jeder Ton beginnt mit dieser Stärke, sobald sein Motor irgendeine Vibration erhält. Erhöhen, bis schwache Vibration den Shaker bewegt. Kein Ton spielt lauter, als es die eingestellten Verstärkungen vorgeben, volle Vibration bleibt also unverändert. 0% ist aus.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Spielt die schwächste Vibration 1.5 Sekunden lang auf dem Ton des Niederfrequenz-Motors.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Mindestausgabe zurücksetzen</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Ansprechkurve</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Wie jeder Ton von der schwächsten bis zur stärksten Vibration anwächst. 1 ist eine gerade Linie. Niedrigere Werte verstärken schwache und mittlere Vibration und lassen volle Vibration, wie sie ist.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Ansprechkurve zurücksetzen</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Niederfrequenz-Motor</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Hochfrequenz-Motor</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Linker Trigger</value></data>
@@ -5620,7 +5627,7 @@ Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann e
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Identitätszeichenketten von Handheld-PCs und Notizen zu Herstellerberichten, gegengeprüft für den Lernmodus versteckter Tasten. Nur als Dokumentation gelesen, kein GPL-Code wird ausgeliefert.</value>
+    <value>Identitätszeichenketten von Handheld-PCs und Notizen zu Herstellerberichten, gegengeprüft für den Lernmodus versteckter Tasten, sowie die Dauer der Tick- und Klick-Haptik eines Steam Deck. Nur als Dokumentation gelesen, kein GPL-Code wird ausgeliefert.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook and WiimoteHook</value>

@@ -3462,6 +3462,13 @@ Wala masulat sang PadForge ang mga detalye sa crash.log sa tupad sang PadForge.e
   <data name="Pad_RumbleAudio_ResetChannelMode" xml:space="preserve"><value>I-reset ang mode sang channel</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Kabug-os nga kabaskog nga ginaaplay pagkatapos sang kaugalingon nga gain sang kada voice. Magbilin sang headroom para ang apat ka voice indi mag-clip kon dungan sila nga nagatukar.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>I-reset ang master gain</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Pinakanubo nga output</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Ang kada tono nagasugod sa sini nga kabaskog dayon kon makabaton ang iya motor sang bisan ano nga rumble. Pataasa ini tubtob mapahulag sang maluya nga rumble ang shaker. Wala sing tono nga nagatukar sing mas mabaskog sangsa mga gain nga gin-set mo, gani wala nagabag-o ang bug-os nga rumble. Ang 0% naka-off.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Ginatukar ang pinakamaluya nga rumble sa tono sang nubo nga motor sa sulod sang 1.5 segundo.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>I-reset ang pinakanubo nga output</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Response curve</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Kon paano nagabaskog ang kada tono halin sa pinakamaluya nga rumble tubtob sa pinakamabaskog. Ang 1 tadlong nga linya. Ang mas nubo nga mga value nagapabaskog sang maluya kag kasarangan nga rumble kag wala nagabag-o sang bug-os nga rumble.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>I-reset ang response curve</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Nubo nga motor</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Mataas nga motor</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Wala nga trigger</value></data>
@@ -3708,7 +3715,7 @@ Gusto mo bala nga i-uninstall sang PadForge ini subong? Kinahanglan sini ang per
   <data name="About_InputPlumber" xml:space="preserve">
     <value>InputPlumber</value>
   </data>
-  <data name="About_InputPlumberDesc" xml:space="preserve"><value>Mga identity string sang handheld PC kag mga nota sa vendor report nga gintsek para sa hidden button learner. Ginabasa subong dokumentasyon lang, wala sing GPL nga code nga ginaupod.</value></data>
+  <data name="About_InputPlumberDesc" xml:space="preserve"><value>Mga identity string sang handheld PC kag mga nota sa vendor report nga gintsek para sa hidden button learner, kag ang kalawigon sang haptics sang tick kag click sang Steam Deck. Ginabasa subong dokumentasyon lang, wala sing GPL nga code nga ginaupod.</value></data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook kag WiimoteHook</value>
   </data>
@@ -4608,7 +4615,7 @@ Gusto mo bala nga i-uninstall sang PadForge ini subong? Kinahanglan sini ang per
   <data name="Pad_More_ImpulseTriggers" xml:space="preserve"><value>Gain sang kada trigger, pagbaylo sang motor, adaptive trigger nga vibration, Constant Trigger Force</value></data>
   <data name="Pad_ImpulseTriggers_Subtitle" xml:space="preserve"><value>Ginapadala ang mga motor command sang kada trigger (Xbox Impulse Triggers) halin sa virtual controller pakadto sa naka-assign nga pisikal nga Xbox One, Elite, ukon Series controller. Ang rumble sang trigger halin sa game nagalusot sing awtomatiko. Ang mga kontrol sa idalom nagaadjust sang kusog sang kada trigger.</value></data>
   <data name="Pad_ImpulseTriggers_Subtitle_Flydigi" xml:space="preserve"><value>Ginapadalagan ang mga motor command sang kada trigger (Xbox Impulse Triggers) halin sa virtual controller subong vibration sa mga trigger sang sini nga controller. Ang rumble sang trigger halin sa game nagalusot sing awtomatiko. Ang mga kontrol sa idalom nagaadjust sang kusog sang kada trigger.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Output nga device, mga channel, gain, tono para sa kada motor</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Output nga device, mga channel, gain, pinakanubo nga output, response curve, tono para sa kada motor</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Nagaobra sa Xbox, DualShock 3, DualShock 4 / DualSense, kag Nintendo Switch Pro nga mga virtual controller, kag sa Extended nga mga virtual controller nga may force feedback, pareho sang racing wheel. Nagaobra man ini sa Steam Deck Controller (Composite), sa SInput Gamepad kag sa Joypad-OS Steam Input Gamepad. Ang feedback sang game kag ang Testingan ang rumble ginatukar paagi sa audio output. Ang rumble sang macro nagapabilin sa controller.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>I-reset ang rumble sa audio</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Ipadala ang rumble sa audio output</value></data>

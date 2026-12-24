@@ -4210,7 +4210,7 @@ I-PadForge ayikwazanga ukubhala imininingwane ku-crash.log eceleni kwe-PadForge.
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Ama-macro namamenyu</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Ama-bass shaker</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Idlala ukudlidliza komdlalo njengamathoni aphansi ngama-bass shaker noma nge-subwoofer.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Idivayisi yokukhipha, iziteshi, amandla, ithoni yemoto ngayinye</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Idivayisi yokukhipha, iziteshi, amandla, okukhiphayo okuncane kakhulu, ijika lempendulo, ithoni yemoto ngayinye</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Setha kabusha ukudlidliza kuya emsindweni</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Thumela ukudlidliza kokukhiphayo komsindo</value></data>
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>Idlala ukudlidliza komdlalo nempendulo yamandla lesi silawuli esibonakalayo esikutholayo njengamathoni efrikhwensi ephansi kokukhiphayo komsindo okukhethiwe. Ukukuvala kugcina zonke izilungiselelo.</value></data>
@@ -4230,6 +4230,13 @@ I-PadForge ayikwazanga ukubhala imininingwane ku-crash.log eceleni kwe-PadForge.
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>I-gain eyinhloko</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Ukuzwakala okuphelele okusetshenziswa ngemva kwe-gain yezwi ngalinye. Shiya isikhala esanele ukuze amazwi amane anganqamuki lapho edlala ndawonye.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Setha kabusha i-gain eyinhloko</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Okukhiphayo okuncane kakhulu</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Ithoni ngayinye iqala kula mandla lapho nje imoto yayo ithola noma yikuphi ukudlidliza. Wakhuphule kuze kube yilapho ukudlidliza okubuthakathaka kunyakazisa i-shaker. Ayikho ithoni edlala ngamandla angaphezu kwama-gain owasethile, ngakho ukudlidliza okugcwele kuhlala kunjengoba kunjalo. U-0% usho ukuthi kuvaliwe.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Idlala ukudlidliza okubuthakathaka kakhulu ngethoni yemoto ephansi imizuzwana engu-1.5.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Setha kabusha okukhiphayo okuncane kakhulu</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Ijika lempendulo</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Indlela ithoni ngayinye ekhula ngayo kusuka ekudlidlizeni okubuthakathaka kakhulu kuya kokunamandla kakhulu. U-1 ungumugqa oqondile. Amanani aphansi enza ukudlidliza okubuthakathaka nokumaphakathi kube namandla kakhudlwana futhi ashiya ukudlidliza okugcwele kunjengoba kunjalo.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Setha kabusha ijika lempendulo</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Imoto ephansi</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Imoto ephezulu</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Ithrigha yesobunxele</value></data>

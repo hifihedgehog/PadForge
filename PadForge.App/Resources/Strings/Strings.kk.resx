@@ -5228,7 +5228,7 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Макростар және мәзірлер</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Бас шейкерлері</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Ойын дірілін бас шейкерлері немесе сабвуфер арқылы төмен тондар ретінде ойнатады.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Шығыс құрылғысы, арна, күшейту, әр мотор үшін тон</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Шығыс құрылғысы, арна, күшейту, ең төмен шығыс, жауап қисығы, әр мотор үшін тон</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Xbox, DualShock 3, DualShock 4 / DualSense және Nintendo Switch Pro виртуалды контроллерлерімен, сондай-ақ рөлдер сияқты күштік кері байланысы бар кеңейтілген виртуалды контроллерлермен жұмыс істейді. Сонымен қатар Steam Deck Controller (Composite), SInput Gamepad және Joypad-OS Steam Input Gamepad құрылғыларымен де жұмыс істейді. Ойын кері байланысы мен Дірілді сынау дыбыс шығысы арқылы ойнайды. Макростың дірілі контроллерде қалады.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Дірілді дыбысқа беруді қалпына келтіру</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Дірілді дыбыс шығысына бағыттау</value></data>
@@ -5249,6 +5249,13 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Негізгі күшейту</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Әр дауыстың өз күшейтуінен кейін қолданылатын жалпы дыбыс деңгейі. Төрт дауыс бірге ойналғанда бұрмаланбауы үшін қор қалдырыңыз.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Негізгі күшейтуді қалпына келтіру</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Ең төмен шығыс</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Әр тон өз моторы кез келген діріл алған бойда осы күштен басталады. Әлсіз діріл шейкерді қозғалтқанша оны арттырыңыз. Ешбір тон сіз орнатқан күшейтулерден қаттырақ ойналмайды, сондықтан толық діріл сол күйінде қалады. 0% өшірулі дегенді білдіреді.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Төмен мотор тонында ең әлсіз дірілді 1.5 секунд ойнатады.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Ең төмен шығысты қалпына келтіру</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Жауап қисығы</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Әр тонның ең әлсіз дірілден ең күштісіне дейін қалай өсетіні. 1 түзу сызықты білдіреді. Төменірек мәндер әлсіз және орташа дірілді күшейтеді, ал толық дірілді сол күйінде қалдырады.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Жауап қисығын қалпына келтіру</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Төмен мотор</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Жоғары мотор</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Сол жақ триггер</value></data>
@@ -5547,7 +5554,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Жасырын түймелерді үйрену функциясы үшін салыстырылған қол ДК идентификация жолдары мен жеткізуші есебі туралы жазбалар. Тек құжаттама ретінде оқылған, GPL коды жеткізілмейді.</value>
+    <value>Жасырын түймелерді үйрену функциясы үшін салыстырылған қол ДК идентификация жолдары мен жеткізуші есебі туралы жазбалар. Сондай-ақ Steam Deck хаптикасының тықылы мен шыртының ұзақтығы алынған. Тек құжаттама ретінде оқылған, GPL коды жеткізілмейді.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook және WiimoteHook</value>

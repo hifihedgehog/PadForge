@@ -344,7 +344,8 @@ namespace PadForge.Common.Input
                     if (pack != 0)
                     {
                         // Per-voice enable masks (the four fixed unipolar
-                        // evals). Gain and carrier are render-side DSP.
+                        // evals). Gain, minimum, curve and carrier are
+                        // render-side DSP.
                         var voices = cfg.Voices;
                         if (voices != null && voices.Count > 0)
                         {

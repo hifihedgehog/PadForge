@@ -119,19 +119,25 @@ namespace PadForge.Common.Input
         private static readonly long[] _sweepStartMs = new long[MaxSlots];
         private static readonly long[] _sweepEndMs = new long[MaxSlots];
 
-        /// <summary>Plays the given voice at full authored gain for
-        /// <paramref name="durationMs"/> (ramped by the provider's normal
-        /// click-suppression envelope). UI thread.</summary>
-        public static void PulseTestVoice(int slot, int voice, int durationMs)
+        /// <summary>The weakest rumble a gamepad's report can carry: one
+        /// step of an 8-bit motor value, widened as the feedback handlers
+        /// widen it.</summary>
+        internal const ushort WeakestRumble = 257;
+
+        /// <summary>Plays the given voice for <paramref name="durationMs"/>
+        /// as a rumble of <paramref name="value"/> plays it (ramped by the
+        /// provider's normal click-suppression envelope). Full rumble, the
+        /// default, is the voice's authored gain. UI thread.</summary>
+        public static void PulseTestVoice(int slot, int voice, int durationMs, ushort value = 65535)
         {
             if ((uint)slot >= MaxSlots || (uint)voice >= 4) return;
             long now = Environment.TickCount64;
             Volatile.Write(ref _testPacks[slot],
                 Engine.Common.LfeOutputState.Pack(
-                    voice == 0 ? (ushort)65535 : (ushort)0,
-                    voice == 1 ? (ushort)65535 : (ushort)0,
-                    voice == 2 ? (ushort)65535 : (ushort)0,
-                    voice == 3 ? (ushort)65535 : (ushort)0));
+                    voice == 0 ? value : (ushort)0,
+                    voice == 1 ? value : (ushort)0,
+                    voice == 2 ? value : (ushort)0,
+                    voice == 3 ? value : (ushort)0));
             Volatile.Write(ref _testExpiryMs[slot], now + Math.Clamp(durationMs, 100, 10000));
             Volatile.Write(ref _sweepStartMs[slot], 0L);
             Volatile.Write(ref _sweepEndMs[slot], 0L);
@@ -386,32 +392,7 @@ namespace PadForge.Common.Input
                     wanted[resolvedId] = entry;
                 }
 
-                bool stereo = string.Equals(cfg.ChannelMode, "Stereo", StringComparison.OrdinalIgnoreCase);
-                float master = Math.Clamp(cfg.MasterGainPercent, 0, 100) / 100f;
-                for (int voice = 0; voice < 4; voice++)
-                {
-                    string source = RumbleAudioConfig.SourceOrder[voice];
-                    var authored = cfg.FindVoice(source);
-                    bool enabled = authored?.Enabled ?? true;
-                    int freq = authored?.FrequencyHz ?? RumbleAudioConfig.DefaultFrequencyHz[voice];
-                    int gainPct = authored?.GainPercent ?? 100;
-                    if (!enabled || gainPct <= 0 || master <= 0f) continue;
-                    freq = Math.Clamp(freq, RumbleAudioConfig.MinFrequencyHz, RumbleAudioConfig.MaxFrequencyHz);
-                    // Controller stereo: low + left trigger on the left
-                    // channel, high + right trigger on the right. Mono:
-                    // every voice on both.
-                    bool toLeft = !stereo || voice == 0 || voice == 2;
-                    bool toRight = !stereo || voice == 1 || voice == 3;
-                    entry.Voices.Add(new RumbleAudioSampleProvider.Voice
-                    {
-                        Slot = slot,
-                        VoiceIndex = voice,
-                        FrequencyHz = freq,
-                        Gain = Math.Clamp(gainPct, 0, 100) / 100f * master,
-                        ToLeft = toLeft,
-                        ToRight = toRight,
-                    });
-                }
+                AddVoices(entry.Voices, slot, cfg);
             }
 
             // 3. Diff against live players: retire, retarget, create.
@@ -504,6 +485,49 @@ namespace PadForge.Common.Input
             }
 
             foreach (var p in toDispose) FadeStopDispose(p);
+        }
+
+        /// <summary>Adds the voices a slot's config makes audible, clamped
+        /// to their ranges. A muted voice and one without gain are left
+        /// out, and a source the config never authored plays as its default
+        /// voice. Pure over the config.</summary>
+        internal static void AddVoices(List<RumbleAudioSampleProvider.Voice> voices, int slot, RumbleAudioConfig cfg)
+        {
+            bool stereo = string.Equals(cfg.ChannelMode, "Stereo", StringComparison.OrdinalIgnoreCase);
+            float master = Math.Clamp(cfg.MasterGainPercent, 0, 100) / 100f;
+            float minimum = Math.Clamp(cfg.MinimumOutputPercent, 0,
+                RumbleAudioConfig.MaxMinimumOutputPercent) / 100f;
+            float curve = Math.Clamp(cfg.ResponseCurvePercent, RumbleAudioConfig.MinResponseCurvePercent,
+                RumbleAudioConfig.MaxResponseCurvePercent) / 100f;
+            for (int voice = 0; voice < 4; voice++)
+            {
+                string source = RumbleAudioConfig.SourceOrder[voice];
+                var authored = cfg.FindVoice(source);
+                bool enabled = authored?.Enabled ?? true;
+                int freq = authored?.FrequencyHz ?? RumbleAudioConfig.DefaultFrequencyHz[voice];
+                int gainPct = authored?.GainPercent ?? 100;
+                if (!enabled || gainPct <= 0 || master <= 0f) continue;
+                freq = Math.Clamp(freq, RumbleAudioConfig.MinFrequencyHz, RumbleAudioConfig.MaxFrequencyHz);
+                float gain = Math.Clamp(gainPct, 0, 100) / 100f * master;
+                // Controller stereo: low + left trigger on the left
+                // channel, high + right trigger on the right. Mono:
+                // every voice on both.
+                bool toLeft = !stereo || voice == 0 || voice == 2;
+                bool toRight = !stereo || voice == 1 || voice == 3;
+                voices.Add(new RumbleAudioSampleProvider.Voice
+                {
+                    Slot = slot,
+                    VoiceIndex = voice,
+                    FrequencyHz = freq,
+                    Gain = gain,
+                    // The gain stays the ceiling: a voice set quieter than
+                    // the minimum plays every rumble at its gain.
+                    Minimum = Math.Min(minimum, gain),
+                    Curve = curve,
+                    ToLeft = toLeft,
+                    ToRight = toRight,
+                });
+            }
         }
 
         private static EndpointPlayer BuildPlayer(string endpointId, string name,

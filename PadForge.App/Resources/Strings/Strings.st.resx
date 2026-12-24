@@ -2925,7 +2925,7 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="About_InputPlumber" xml:space="preserve">
     <value>InputPlumber</value>
   </data>
-  <data name="About_InputPlumberDesc" xml:space="preserve"><value>Mantswe a boitsebiso a PC ya handheld le dintlha tsa di-report tsa barekisi tse hlahlobilweng bakeng sa sesebediswa sa ho ithuta dikonopo tse patilweng. E badilwe e le ditokomane feela, ha ho khoutu ya GPL e romelwang.</value></data>
+  <data name="About_InputPlumberDesc" xml:space="preserve"><value>Mantswe a boitsebiso a PC ya handheld le dintlha tsa di-report tsa barekisi tse hlahlobilweng bakeng sa sesebediswa sa ho ithuta dikonopo tse patilweng, le nako eo haptics tsa tick le tsa click tsa Steam Deck di e nkang. E badilwe e le ditokomane feela, ha ho khoutu ya GPL e romelwang.</value></data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook le WiimoteHook</value>
   </data>
@@ -3576,7 +3576,7 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Macros le Dimenyu</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Di-shaker tsa bass</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>E bapala ho thothomela ha papadi e le medumo e tlase ka di-shaker tsa bass kapa subwoofer.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Sesebediswa sa output, dikanale, gain, molumo bakeng sa motor ka nngwe</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Sesebediswa sa output, dikanale, gain, bonyane ba output, curve ya karabelo, molumo bakeng sa motor ka nngwe</value></data>
   <data name="Pad_RumbleAudio_Status_Active_Format" xml:space="preserve"><value>E bapala ho {0}.</value></data>
   <data name="Pad_RumbleAudio_BluetoothHint" xml:space="preserve"><value>Disebediswa tsa molumo tsa Bluetooth di eketsa tieho e hlokomelehang.</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Trigger ya letshehadi</value></data>
@@ -5422,4 +5422,11 @@ Na o batla hore PadForge e di tlose hona jwale? Sena se hloka tumello ya motsama
   <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Di-sub-menu tsa yona di fetohile dimenyu tse ikemetseng. E nngwe le e nngwe e bulwa ha o lokolla stick ho slot ya yona.</value></data>
   <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Rekota di-axis dife kapa dife tse pedi ho kganna menyu, e nngwe le e nngwe e sutumeditswe ho feta Engage Deadzone. Ha mola o ka tlasa E bulwa ka o re ho jwalo, ho sutumetsa hoo le hona ho bula menyu. Ke kamoo di-joystick, mabidi a ho kganna le disebediswa tse ding tseo e seng di-gamepad di tshwarang dimenyu kateng.</value></data>
   <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Bakeng sa di-stick, hore na stick e tlameha ho sutumetswa hakae pele disele tsa lesale di kgantshwa, le pele menyu e bulwa ha e le hore e bulwa ke ho sutumetsa hoo. Dimenyung tsa radial hape ke sebaka sa bohareng bakeng sa di-stick le di-touchpad: ka hare ho sona, sele ya bohareng e a kgethwa ha e le teng.</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Bonyane ba output</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Modumo ka mong o qala ka matla ana hang ha motor ya wona e fumana ho thothomela hofe kapa hofe. Eketsa boemo bona ho fihlela ho thothomela ho fokolang ho sisinya shaker. Ha ho modumo o bapalang ka matla a fetang di-gain tseo o di behileng, kahoo ho thothomela ho feletseng ho dula ho le jwalo. 0% e a e tima.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>E bapala ho thothomela ho fokolang ka ho fetisisa ka modumo wa Low Motor metsotswana e 1.5.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Reset bonyane ba output</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Curve ya karabelo</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Kamoo modumo ka mong o holang kateng ho tloha ho thothomeleng ho fokolang ka ho fetisisa ho isa ho ho matla ka ho fetisisa. 1 ke mola o otlolohileng. Dipalo tse tlase di matlafatsa ho thothomela ho fokolang le ho mahareng, mme di siya ho thothomela ho feletseng ho le jwalo.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Reset curve ya karabelo</value></data>
 </root>

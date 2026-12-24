@@ -5341,7 +5341,7 @@ PadForge ei voinut kirjoittaa tietoja tiedostoon crash.log PadForge.exe-tiedosto
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Makrot ja valikot</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Bassotäristimet</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Toistaa pelin tärinän matalina sävyinä bassotäristimien tai subwooferin kautta.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Lähtölaite, kanavat, vahvistus, sävel kullekin moottorille</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Lähtölaite, kanavat, vahvistus, vähimmäisteho, vastekäyrä, sävel kullekin moottorille</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Toimii Xbox-, DualShock 3-, DualShock 4- / DualSense- ja Nintendo Switch Pro -virtuaaliohjainten sekä voimapalautteella varustettujen laajennettujen virtuaaliohjainten, kuten kilpa-ajorattien, kanssa. Toimii myös Steam Deck Controller (Composite) -ohjaimen, SInput Gamepad -ohjaimen ja Joypad-OS Steam Input Gamepad -ohjaimen kanssa. Pelin palaute ja Testaa tärinää toistetaan äänilähdön kautta. Makrojen tärinä pysyy ohjaimessa.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Palauta Tärinä ääneksi</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Reititä tärinä äänilähtöön</value></data>
@@ -5362,6 +5362,13 @@ PadForge ei voinut kirjoittaa tietoja tiedostoon crash.log PadForge.exe-tiedosto
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Päävahvistus</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Kokonaisvoimakkuus, jota käytetään kunkin äänen oman vahvistuksen jälkeen. Jätä varaa, jotta neljä ääntä eivät leikkaudu soidessaan yhtä aikaa.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Palauta päävahvistus</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Vähimmäisteho</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Kukin sävy alkaa tällä voimakkuudella heti, kun sen moottori saa yhtään tärinää. Nosta arvoa, kunnes heikko tärinä liikuttaa täristintä. Mikään sävy ei toistu asettamiasi vahvistuksia voimakkaampana, joten täysi tärinä pysyy ennallaan. 0 % on pois käytöstä.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Toistaa heikointa tärinää matalan moottorin sävyllä 1.5 sekunnin ajan.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Palauta vähimmäisteho</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Vastekäyrä</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Miten kukin sävy voimistuu heikoimmasta tärinästä voimakkaimpaan. 1 on suora viiva. Pienemmät arvot voimistavat heikkoa ja keskivahvaa tärinää ja jättävät täyden tärinän ennalleen.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Palauta vastekäyrä</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Matala moottori</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Korkea moottori</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Vasen liipaisin</value></data>
@@ -5665,7 +5672,7 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Käsikonsolien tunnistemerkkijonot ja valmistajaraporttien muistiinpanot, joihin piilopainikkeiden opettaja on verrattu. Käytetty vain dokumentaationa, GPL-koodia ei toimiteta.</value>
+    <value>Käsikonsolien tunnistemerkkijonot ja valmistajaraporttien muistiinpanot, joihin piilopainikkeiden opettaja on verrattu. Lisäksi Steam Deckin naksahdus- ja napsautushaptiikan kestot. Käytetty vain dokumentaationa, GPL-koodia ei toimiteta.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook ja WiimoteHook</value>

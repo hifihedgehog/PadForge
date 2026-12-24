@@ -5341,7 +5341,7 @@
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Μακροεντολές και μενού</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Δονητές μπάσων</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Αναπαράγει τη δόνηση του παιχνιδιού ως χαμηλούς τόνους μέσω δονητών μπάσων ή ενός subwoofer.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Συσκευή εξόδου, κανάλια, ενίσχυση, τόνος για κάθε κινητήρα</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Συσκευή εξόδου, κανάλια, ενίσχυση, ελάχιστη έξοδος, καμπύλη απόκρισης, τόνος για κάθε κινητήρα</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Λειτουργεί με εικονικά χειριστήρια Xbox, DualShock 3, DualShock 4 / DualSense και Nintendo Switch Pro, καθώς και με Εκτεταμένα εικονικά χειριστήρια με ανάδραση δύναμης, όπως τιμονιέρες αγώνων. Λειτουργεί επίσης με το Steam Deck Controller (Composite), το SInput Gamepad και το Joypad-OS Steam Input Gamepad. Η ανάδραση του παιχνιδιού και η «Δοκιμή δόνησης» αναπαράγονται μέσω της εξόδου ήχου. Η δόνηση από μακροεντολές παραμένει στο χειριστήριο.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Επαναφορά δόνησης σε ήχο</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Δρομολόγηση δόνησης σε έξοδο ήχου</value></data>
@@ -5362,6 +5362,13 @@
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Κύρια ενίσχυση</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Η συνολική ένταση που εφαρμόζεται μετά την ενίσχυση κάθε φωνής. Αφήστε περιθώριο, ώστε οι τέσσερις φωνές να μην παραμορφώνονται όταν παίζουν μαζί.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Επαναφορά κύριας ενίσχυσης</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Ελάχιστη έξοδος</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Κάθε τόνος ξεκινά από αυτή την ένταση μόλις ο κινητήρας του λάβει οποιαδήποτε δόνηση. Αυξήστε την μέχρι η ασθενής δόνηση να κινεί τον δονητή. Κανένας τόνος δεν αναπαράγεται πιο δυνατά από τις ενισχύσεις που ορίσατε, οπότε η πλήρης δόνηση μένει όπως είναι. Το 0% είναι ανενεργό.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Αναπαράγει την ασθενέστερη δόνηση στον τόνο του κινητήρα χαμηλών για 1.5 δευτερόλεπτο.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Επαναφορά ελάχιστης εξόδου</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Καμπύλη απόκρισης</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Πώς αυξάνεται κάθε τόνος από την ασθενέστερη δόνηση έως την ισχυρότερη. Το 1 είναι ευθεία γραμμή. Οι χαμηλότερες τιμές δυναμώνουν την ασθενή και τη μέτρια δόνηση και αφήνουν την πλήρη δόνηση ως έχει.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Επαναφορά καμπύλης απόκρισης</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Κινητήρας χαμηλών</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Κινητήρας υψηλών</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Αριστερή σκανδάλη</value></data>
@@ -5665,7 +5672,7 @@
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Συμβολοσειρές ταυτότητας υπολογιστών χειρός και σημειώσεις για αναφορές κατασκευαστών, που διασταυρώθηκαν για την εκμάθηση κρυφών κουμπιών. Μελετήθηκε μόνο ως τεκμηρίωση, δεν διανέμεται κώδικας GPL.</value>
+    <value>Συμβολοσειρές ταυτότητας υπολογιστών χειρός και σημειώσεις για αναφορές κατασκευαστών, που διασταυρώθηκαν για την εκμάθηση κρυφών κουμπιών. Επίσης, η διάρκεια των απτικών παλμών «τικ» και «κλικ» ενός Steam Deck. Μελετήθηκε μόνο ως τεκμηρίωση, δεν διανέμεται κώδικας GPL.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook και WiimoteHook</value>

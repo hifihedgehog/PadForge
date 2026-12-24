@@ -5341,7 +5341,7 @@ PadForge nu a putut scrie detaliile în crash.log, lângă PadForge.exe. Ca să 
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Macrocomenzi și meniuri</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Transductoare tactile</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Redă vibrațiile jocului ca tonuri joase prin transductoare tactile sau printr-un subwoofer.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Dispozitiv de ieșire, canale, amplificare, un ton pentru fiecare motor</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Dispozitiv de ieșire, canale, amplificare, ieșire minimă, curbă de răspuns, un ton pentru fiecare motor</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Funcționează cu controlerele virtuale Xbox, DualShock 3, DualShock 4 / DualSense și Nintendo Switch Pro, plus controlerele virtuale Extins cu force feedback, cum ar fi volanele de curse. Funcționează și cu Steam Deck Controller (Composite), SInput Gamepad și Joypad-OS Steam Input Gamepad. Feedbackul jocului și Testare vibrații se redau prin ieșirea audio. Vibrațiile din macrocomenzi rămân pe controler.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Resetare vibrații în audio</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Direcționare vibrații către o ieșire audio</value></data>
@@ -5362,6 +5362,13 @@ PadForge nu a putut scrie detaliile în crash.log, lângă PadForge.exe. Ca să 
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Amplificare principală</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Volumul general aplicat după amplificarea proprie a fiecărei voci. Păstrați o rezervă, astfel încât cele patru voci să nu se distorsioneze când se redau împreună.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Resetare amplificare principală</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Ieșire minimă</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Fiecare ton pornește de la această intensitate imediat ce motorul său primește orice vibrație. Măriți valoarea până când vibrațiile slabe mișcă transductorul. Niciun ton nu se redă mai puternic decât amplificările setate, așa că vibrația maximă rămâne neschimbată. 0% înseamnă dezactivat.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Redă cea mai slabă vibrație pe tonul motorului de joasă frecvență timp de 1.5 secunde.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Resetare ieșire minimă</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Curbă de răspuns</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Cum crește fiecare ton de la cea mai slabă vibrație la cea mai puternică. 1 este o linie dreaptă. Valorile mai mici întăresc vibrațiile slabe și medii și lasă vibrația maximă așa cum este.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Resetare curbă de răspuns</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Motor de joasă frecvență</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Motor de înaltă frecvență</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Trăgaci stâng</value></data>
@@ -5665,7 +5672,7 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Șiruri de identificare ale PC-urilor portabile și note despre rapoartele producătorilor, verificate pentru instrumentul de învățare a butoanelor ascunse. Citit doar ca documentație, nu este inclus niciun cod GPL.</value>
+    <value>Șiruri de identificare ale PC-urilor portabile și note despre rapoartele producătorilor, verificate pentru instrumentul de învățare a butoanelor ascunse, plus duratele impulsului haptic scurt și ale clicului haptic de pe Steam Deck. Citit doar ca documentație, nu este inclus niciun cod GPL.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook și WiimoteHook</value>

@@ -14,6 +14,9 @@ namespace PadForge.Engine.Data
     /// triggers) 1:1 onto four sine voices keyed by SOURCE IDENTITY, never
     /// by list position. Each voice owns its enable, gain, and carrier
     /// frequency; placement is the channel mode plus the shared endpoint.
+    /// The minimum output and the response curve (#631) shape
+    /// every voice alike, because they answer to the shaker and its
+    /// amplifier, which all four voices play through.
     /// A null config on the set means the feature is disabled for the
     /// slot and the renderer stays silent.</para>
     /// </summary>
@@ -34,6 +37,20 @@ namespace PadForge.Engine.Data
         /// gain. Conservative default keeps headroom for the four-voice
         /// sum ahead of the renderer's limiter.</summary>
         [XmlAttribute] public int MasterGainPercent { get; set; } = 50;
+
+        /// <summary>The strength every voice starts from at the weakest
+        /// rumble, percent of full strength, 0..50 (#631). A
+        /// shaker's weight does not move below some strength, so weak
+        /// rumble was lost on it. Zero rumble stays silent, and a voice
+        /// never exceeds its own gain times the master gain. 0 is off.</summary>
+        [XmlAttribute] public int MinimumOutputPercent { get; set; } = 0;
+
+        /// <summary>Exponent of the response curve in hundredths, 20..100
+        /// (0.20 to 1.00): a rumble value of 0..1 is raised to it before
+        /// the minimum and the gains. Below 100 it lifts weak and medium
+        /// rumble and leaves full rumble as it is. 100 is a straight
+        /// line.</summary>
+        [XmlAttribute] public int ResponseCurvePercent { get; set; } = 100;
 
         /// <summary>Speaker placement: "" = mono (every voice to all
         /// channels), "Stereo" = controller stereo (low + left trigger
@@ -71,6 +88,16 @@ namespace PadForge.Engine.Data
         /// <summary>Carrier clamp ceiling (Hz).</summary>
         public const int MaxFrequencyHz = 120;
 
+        /// <summary>Highest minimum output (percent).</summary>
+        public const int MaxMinimumOutputPercent = 50;
+
+        /// <summary>Lowest response curve exponent, in hundredths.</summary>
+        public const int MinResponseCurvePercent = 20;
+
+        /// <summary>Highest response curve exponent, in hundredths: the
+        /// straight line.</summary>
+        public const int MaxResponseCurvePercent = 100;
+
         /// <summary>Finds the authored voice for a source descriptor, or
         /// null when the config never authored one (callers substitute
         /// the defaults).</summary>
@@ -94,6 +121,8 @@ namespace PadForge.Engine.Data
                 Enabled = Enabled,
                 EndpointId = EndpointId ?? "",
                 MasterGainPercent = MasterGainPercent,
+                MinimumOutputPercent = MinimumOutputPercent,
+                ResponseCurvePercent = ResponseCurvePercent,
                 ChannelMode = ChannelMode ?? "",
             };
             if (Voices != null)

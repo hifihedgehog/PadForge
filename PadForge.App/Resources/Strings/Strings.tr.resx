@@ -5341,7 +5341,7 @@ PadForge ayrıntıları PadForge.exe'nin yanındaki crash.log dosyasına yazamad
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Makrolar ve Menüler</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Bass shaker'lar</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Oyun titreşimini bass shaker'lar veya bir subwoofer üzerinden düşük tonlar olarak çalar.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Çıkış cihazı, kanallar, kazanç, her motor için bir ton</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Çıkış cihazı, kanallar, kazanç, minimum çıkış, tepki eğrisi, her motor için bir ton</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Xbox, DualShock 3, DualShock 4 / DualSense ve Nintendo Switch Pro sanal kontrolcüleriyle ve yarış direksiyonları gibi kuvvet geri bildirimli Genişletilmiş sanal kontrolcülerle çalışır. Ayrıca Steam Deck Controller (Composite), SInput Gamepad ve Joypad-OS Steam Input Gamepad ile de çalışır. Oyun geri bildirimi ve Titreşimi test et, ses çıkışından çalınır. Makro titreşimi kontrolcüde kalır.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Titreşimden sese ayarını sıfırla</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Titreşimi bir ses çıkışına yönlendir</value></data>
@@ -5362,6 +5362,13 @@ PadForge ayrıntıları PadForge.exe'nin yanındaki crash.log dosyasına yazamad
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Ana kazanç</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Her sesin kendi kazancından sonra uygulanan genel ses yüksekliği. Dört ses birlikte çalarken kırpılma olmaması için pay bırakın.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Ana kazancı sıfırla</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Minimum çıkış</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Her ton, motoruna herhangi bir titreşim gelir gelmez bu güçte başlar. Zayıf titreşim shaker'ı hareket ettirene kadar bu değeri artırın. Hiçbir ton ayarladığınız kazançlardan daha güçlü çalınmaz, böylece tam titreşim olduğu gibi kalır. %0 kapalı demektir.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>En zayıf titreşimi düşük frekans motorunun tonunda 1.5 saniye çalar.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Minimum çıkışı sıfırla</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Tepki eğrisi</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Her tonun en zayıf titreşimden en güçlüsüne doğru nasıl yükseldiği. 1 düz bir çizgidir. Daha düşük değerler zayıf ve orta titreşimi güçlendirir, tam titreşimi ise olduğu gibi bırakır.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Tepki eğrisini sıfırla</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Düşük frekans motoru</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Yüksek frekans motoru</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Sol tetik</value></data>
@@ -5665,7 +5672,7 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Gizli düğme öğrenicisi için çapraz denetlenen el tipi bilgisayar kimlik dizeleri ve üretici raporu notları. Yalnızca belge olarak okundu, hiçbir GPL kodu dağıtılmıyor.</value>
+    <value>Gizli düğme öğrenicisi için çapraz denetlenen el tipi bilgisayar kimlik dizeleri ve üretici raporu notları. Ayrıca bir Steam Deck'in tık ve tıklama haptiklerinin süreleri. Yalnızca belge olarak okundu, hiçbir GPL kodu dağıtılmıyor.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook ve WiimoteHook</value>

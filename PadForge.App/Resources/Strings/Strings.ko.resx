@@ -5285,7 +5285,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Pad_Section_Macros" xml:space="preserve"><value>매크로 및 메뉴</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>베이스 셰이커</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>게임 진동을 저주파 톤으로 바꿔 베이스 셰이커나 서브우퍼로 재생합니다.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>출력 장치, 채널, 게인, 모터별 톤</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>출력 장치, 채널, 게인, 최소 출력, 응답 곡선, 모터별 톤</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Xbox, DualShock 3, DualShock 4 / DualSense, Nintendo Switch Pro, 레이싱 휠 같은 포스 피드백 지원 Extended 가상 컨트롤러에서 동작합니다. Steam Deck Controller (Composite), SInput Gamepad, Joypad-OS Steam Input Gamepad에서도 동작합니다. 게임 피드백과 테스트 진동이 오디오 출력으로 전달됩니다. 매크로 진동은 컨트롤러에 남습니다.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>진동을 오디오로 재설정</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>진동을 오디오 출력으로 보내기</value></data>
@@ -5306,6 +5306,13 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>마스터 게인</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>각 보이스의 게인 뒤에 적용되는 전체 음량입니다. 네 보이스가 겹쳐도 클리핑되지 않도록 여유를 남겨 두세요.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>마스터 게인 재설정</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>최소 출력</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>각 톤은 해당 모터에 진동이 조금이라도 들어오면 바로 이 세기에서 시작합니다. 약한 진동에도 셰이커가 움직일 때까지 올리세요. 어떤 톤도 설정한 게인과 마스터 게인보다 세게 재생되지 않으므로 최대 진동은 그대로입니다. 0%는 꺼짐입니다.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>가장 약한 진동을 저주파 모터의 톤으로 1.5초 재생합니다.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>최소 출력 재설정</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>응답 곡선</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>가장 약한 진동에서 가장 강한 진동까지 각 톤이 커지는 방식입니다. 1은 직선입니다. 값이 낮을수록 약한 진동과 중간 진동이 더 강해지고 최대 진동은 그대로입니다.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>응답 곡선 재설정</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>저주파 모터</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>고주파 모터</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>왼쪽 트리거</value></data>
@@ -5620,7 +5627,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>숨겨진 버튼 학습을 위해 교차 확인한 휴대용 PC 식별 문자열과 제조사 리포트 메모. 문서로만 참고했으며 GPL 코드는 포함하지 않습니다.</value>
+    <value>숨겨진 버튼 학습을 위해 교차 확인한 휴대용 PC 식별 문자열과 제조사 리포트 메모, 그리고 Steam Deck의 틱 햅틱과 클릭 햅틱의 길이. 문서로만 참고했으며 GPL 코드는 포함하지 않습니다.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook and WiimoteHook</value>

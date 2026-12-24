@@ -3959,7 +3959,7 @@ Yu wantem PadForge i tekemaot olgeta naoia? Hemia i nidim raet blong admin mo i 
   <data name="About_InputPlumber" xml:space="preserve">
     <value>InputPlumber</value>
   </data>
-  <data name="About_InputPlumberDesc" xml:space="preserve"><value>Ol nem blong aedentiti blong handheld PC mo ol not long ripot blong kampani we PadForge i sekem bakegen blong tul we i lanem ol haed baton. PadForge i ridim olsem dokumentesen nomo, i no gat GPL kod i stap insaed.</value></data>
+  <data name="About_InputPlumberDesc" xml:space="preserve"><value>Ol nem blong aedentiti blong handheld PC mo ol not long ripot blong kampani we PadForge i sekem bakegen blong tul we i lanem ol haed baton, mo hamas taem seksek blong tik mo klik blong Steam Deck i tekem. PadForge i ridim olsem dokumentesen nomo, i no gat GPL kod i stap insaed.</value></data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook mo WiimoteHook</value>
   </data>
@@ -4644,6 +4644,7 @@ Yu wantem PadForge i tekemaot olgeta naoia? Hemia i nidim raet blong admin mo i 
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Makro mo menu</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Ol bas shaker</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>I plei seksek blong gem olsem ol saon we i daon tru long ol bas shaker o wan subwufa.</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Divaes blong aotput, ol janel, gen, lowes aotput, kev blong ansa, wan saon blong evri mota</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Putum bak seksek i go long audio</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Sendem seksek i go long wan audio aotput</value></data>
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>I plei seksek blong gem mo force feedback we virtual kontrola ia i kasem olsem ol saon we i daon, long audio aotput we yu jusum. Sapos yu ofem, i kipim evri seting.</value></data>
@@ -6393,4 +6394,11 @@ Wan kopi blong vesen bifo i stap long folda ia: {1}</value></data>
   <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Saen blong divaes we i no mapim</value></data>
   <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Blokem {0}</value></data>
   <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Ol smol menu blong hem oli kam ol menu blong olgeta wan. Wanwan i open taem yu lego stik long slot blong hem.</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Lowes aotput</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Wanwan saon i stat long paoa ia stret taem mota blong hem i kasem eni seksek. Leftemap kasem we seksek we i wik i muvum shaker. I no gat saon we i plei strong moa long ol gen we yu setem, taswe ful seksek i no jenis. 0% i minim of.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>I plei seksek we i wik moa long olgeta long saon blong Low Motor blong 1.5 seken.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Putum bak lowes aotput</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Kev blong ansa</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Olsem wanem wanwan saon i kam strong moa, stat long seksek we i wik moa long olgeta kasem hemia we i strong moa long olgeta. 1 i wan stret laen. Ol namba we i daon moa oli mekem seksek we i wik mo seksek long medel i kam strong moa, mo oli livim ful seksek i stap olsem.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Putum bak kev blong ansa</value></data>
 </root>

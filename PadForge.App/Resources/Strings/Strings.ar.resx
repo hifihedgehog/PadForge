@@ -5228,7 +5228,7 @@
   <data name="Pad_Section_Macros" xml:space="preserve"><value>وحدات الماكرو والقوائم</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>هزازات الجهير</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>يشغّل اهتزاز اللعبة في صورة نغمات منخفضة عبر هزازات الجهير أو مضخم صوت فرعي.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>جهاز الإخراج، القنوات، الكسب، نغمة لكل محرك</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>جهاز الإخراج، القنوات، الكسب، الحد الأدنى للمخرج، منحنى الاستجابة، نغمة لكل محرك</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>يعمل مع وحدات التحكم الظاهرية Xbox وDualShock 3 وDualShock 4 / DualSense وNintendo Switch Pro، ومع وحدات التحكم الظاهرية الموسعة ذات ردود فعل القوة، مثل عجلات السباق. ويعمل أيضا مع Steam Deck Controller (Composite) وSInput Gamepad وJoypad-OS Steam Input Gamepad. ردود فعل اللعبة و«اختبار الاهتزاز» تعمل عبر مخرج الصوت. اهتزاز الماكرو يبقى على وحدة التحكم.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>إعادة ضبط الاهتزاز إلى صوت</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>توجيه الاهتزاز إلى مخرج صوت</value></data>
@@ -5249,6 +5249,13 @@
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>الكسب الرئيسي</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>الجهارة الإجمالية المطبقة بعد كسب كل صوت. اترك هامشا حتى لا تتشوه الأصوات الأربعة عند تشغيلها معا.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>إعادة ضبط الكسب الرئيسي</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>الحد الأدنى للمخرج</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>تبدأ كل نغمة بهذه الشدة فور وصول أي اهتزاز إلى محركها. ارفعه إلى أن يحرك الاهتزاز الضعيف الهزاز. لا تتجاوز شدة أي نغمة قيم الكسب التي ضبطتها، لذا يبقى الاهتزاز الكامل كما هو. 0% تعني الإيقاف.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>يشغّل أضعف اهتزاز على نغمة محرك التردد المنخفض لمدة 1.5 ثانية.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>إعادة ضبط الحد الأدنى للمخرج</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>منحنى الاستجابة</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>كيف تنمو كل نغمة من أضعف اهتزاز إلى أقواه. القيمة 1 خط مستقيم. القيم الأدنى تقوي الاهتزاز الضعيف والمتوسط وتترك الاهتزاز الكامل كما هو.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>إعادة ضبط منحنى الاستجابة</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>محرك التردد المنخفض</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>محرك التردد المرتفع</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>الزناد الأيسر</value></data>
@@ -5549,7 +5556,7 @@
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>سلاسل هوية الكمبيوتر المحمول باليد وملاحظات تقارير الشركات المصنعة التي تمت مطابقتها لأجل متعلم الأزرار المخفية. تمت قراءته كتوثيق فقط، ولا يتضمن البرنامج أي شيفرة GPL.</value>
+    <value>سلاسل هوية الكمبيوتر المحمول باليد وملاحظات تقارير الشركات المصنعة التي تمت مطابقتها لأجل متعلم الأزرار المخفية، إضافة إلى مدة كل من النقرة القصيرة والضغطة في ردود الفعل اللمسية لجهاز Steam Deck. تمت قراءته كتوثيق فقط، ولا يتضمن البرنامج أي شيفرة GPL.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook وWiimoteHook</value>

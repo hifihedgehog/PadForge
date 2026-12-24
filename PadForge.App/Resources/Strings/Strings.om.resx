@@ -2501,7 +2501,7 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Pad_Section_Motion" xml:space="preserve"><value>Sochii fi tuqiinsa</value></data>
   <data name="Pad_Section_Lights" xml:space="preserve"><value>Ibsaa fi sagalee</value></data>
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Maakroo fi baafata</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Meeshaa bahiinsaa, chaanaloota, cimina, sagalee mootora tokkoon tokkoof</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Meeshaa bahiinsaa, chaanaloota, cimina, ba'aa xiqqaa, kurfii deebii, sagalee mootora tokkoon tokkoof</value></data>
   <data name="Pad_RumbleAudio_OutputDevice" xml:space="preserve"><value>Meeshaa bahiinsaa</value></data>
   <data name="Pad_RumbleAudio_OutputDevice_Tooltip" xml:space="preserve"><value>Meeshaa taphachiisaa sagalee rumble fudhatu. Durtii sirnaa meeshaa taphachiisaa durtii Windows hordofa. Yoo meeshaan filatame bade, hanga deebi'utti sagaleen cufamee tura.</value></data>
   <data name="Pad_RumbleAudio_ResetOutputDevice" xml:space="preserve"><value>Meeshaa bahiinsaa deebisi</value></data>
@@ -4694,4 +4694,11 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Galtee kamiyyuu meeshaa iddoo kanaaf ramadame irratti, mallattoo taachpaadii ykn seelii baafataa dabalatee, ykn lama walfaana qabaman. Yeroo banamu tuqiinsi isaa akkamitti akka baafata banu fi cufu murteessa, Steer With immoo sana booda calaqqee qofa sochoosa. Yeroo Opens With duwwaa ta'etti, sararri barruu isa jala jiru waan baafata banu ni hima.</value></data>
   <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Baafata oofuuf aksisii lama kamiyyuu galmeessi, tokkoon tokkoon isaanii Engage Deadzone darbee dhiibamee. Yeroo sararri Opens With jala jiru akkas jedhu, dhiibbaan sun baafaticha ni banas. Joystick, geengoon konkolaataa fi meeshaaleen gamepad hin taane biroon karaa kanaan baafata banu.</value></data>
   <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Sitikiiwwaniif, seeliiwwan ringii calaqqifamuu isaanii dura, akkasumas yeroo dhiibuun sitikii baafata banu baafanni banamuu isaa dura, hammam akka dhiibamuu qabu. Baafatawwan Radial Ring irratti, sitikii fi taachpaadii lamaaniifuu naannoo giddu-galaa ti: yeroo isa keessa jirtutti, seeliin giddu-galaa yoo jiraate ni filatama.</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Ba'aa xiqqaa</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Sagaleen tokkoon tokkoon akkuma mootorri isaa raafama xiqqoo illee argateen cimina kana irraa jalqaba. Hanga raafamni laafaan raasituu sochoosutti ol kaasi. Sagaleen tokkollee cimina ati qindeessite caalaa cimee hin taphatu, kanaaf raafamni guutuun akkuma jirutti hafa. 0% cufaa dha.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Raafama hunda caalaa laafaa ta'e sagalee mootora gad aanaa irratti sekondii 1.5f taphachiisa.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Ba'aa xiqqaa deebisi</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Kurfii deebii</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Sagaleen tokkoon tokkoon raafama hunda caalaa laafaa irraa gara hunda caalaa cimaatti akkamitti akka guddatu. 1 sarara qajeelaa dha. Gatiiwwan gadi aanan raafama laafaa fi giddu galeessa ni cimsu, raafama guutuu immoo akkuma jirutti dhiisu.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Kurfii deebii deebisi</value></data>
 </root>

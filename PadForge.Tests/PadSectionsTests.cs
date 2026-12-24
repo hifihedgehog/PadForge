@@ -1851,6 +1851,60 @@ namespace PadForge.Tests
                 r => r.Elements().First(e => !e.Name.LocalName.Contains('.')).Attribute("Width") != null);
         }
 
+        /// <summary>Minimum Output and Response Curve (#631) stand
+        /// after Master Gain and are built as its row is: a label that
+        /// explains itself, a slider over the whole range, a box with the
+        /// value and the row's reset. Minimum Output has a Test ahead of its
+        /// reset, the tones' quiet one, since every other test plays full
+        /// rumble. Everything but the resets waits for the card to be
+        /// on.</summary>
+        [Fact]
+        public void BassShakers_MinimumOutputAndResponseCurve_FollowMasterGain()
+        {
+            const string cardOn = "{Binding DataContext.RumbleAudioEnabled, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}";
+            string Text(string key) => "{Binding " + key + ", Source={x:Static strings:Strings.Instance}}";
+            var tones = Named(Page(), "RumbleSectionScroll").Descendants()
+                .Single(e => e.Name.LocalName == "ItemsControl" && (string)e.Attribute("ItemsSource") == "{Binding RumbleAudioVoices}");
+            var rows = tones.ElementsBeforeSelf().Where(e => e.Name.LocalName == "SettingRow").TakeLast(3).ToList();
+            var want = new[]
+            {
+                (Key: "MasterGain", Low: 0.0, High: 100.0, Tick: "1", Parts: new[] { "TextBlock", "Slider", "TextBox", "TextBlock", "Button" }),
+                (Key: "MinimumOutput", Low: 0.0, High: (double)RumbleAudioConfig.MaxMinimumOutputPercent, Tick: "1",
+                    Parts: new[] { "TextBlock", "Slider", "TextBox", "TextBlock", "Button", "Button" }),
+                (Key: "ResponseCurve", Low: RumbleAudioConfig.MinResponseCurvePercent / 100.0, High: RumbleAudioConfig.MaxResponseCurvePercent / 100.0, Tick: "0.05",
+                    Parts: new[] { "TextBlock", "Slider", "TextBox", "Button" }),
+            };
+            foreach (var (row, w) in rows.Zip(want))
+            {
+                var parts = row.Elements().ToList();
+                Assert.Equal(w.Parts, parts.Select(e => e.Name.LocalName));
+                Assert.Equal(Text("Pad_RumbleAudio_" + w.Key), (string)parts[0].Attribute("Text"));
+                Assert.Equal(Text("Pad_RumbleAudio_" + w.Key + "_Tooltip"), (string)parts[0].Attribute("ToolTip"));
+                Assert.Equal("{StaticResource DzLabel}", (string)parts[0].Attribute("Style"));
+                Assert.Equal("{Binding RumbleAudio" + w.Key + ", Mode=TwoWay}", (string)parts[1].Attribute("Value"));
+                Assert.Equal((w.Low, w.High), ((double)parts[1].Attribute("Minimum"), (double)parts[1].Attribute("Maximum")));
+                Assert.Equal(w.Tick, (string)parts[1].Attribute("TickFrequency"));
+                Assert.Equal("{StaticResource DzSlider}", (string)parts[1].Attribute("Style"));
+                Assert.StartsWith("{Binding RumbleAudio" + w.Key + ", Mode=TwoWay, ", (string)parts[2].Attribute("Text"));
+                Assert.Equal("{StaticResource DzValueEdit}", (string)parts[2].Attribute("Style"));
+                var reset = parts.Last();
+                Assert.Equal("{Binding ResetRumbleAudio" + w.Key + "Command}", (string)reset.Attribute("Command"));
+                Assert.Equal(Text("Pad_RumbleAudio_Reset" + w.Key), (string)reset.Attribute("ToolTip"));
+                Assert.Equal("{StaticResource ResetButton}", (string)reset.Attribute("Style"));
+                Assert.All(parts.SkipLast(1).Where(e => e.Name.LocalName != "TextBlock"), e => Assert.Equal(cardOn, (string)e.Attribute("IsEnabled")));
+                Assert.Null(reset.Attribute("IsEnabled"));
+            }
+            // The curve is typed and shown in hundredths, and an arrow key moves
+            // it by the step a drag moves it by.
+            Assert.Contains("StringFormat=F2", (string)rows[2].Elements().ElementAt(2).Attribute("Text"));
+            Assert.Equal("0.05", (string)rows[2].Elements().ElementAt(1).Attribute("SmallChange"));
+            var test = rows[1].Elements().ElementAt(4);
+            Assert.Equal("{Binding RumbleAudioTestMinimumCommand}", (string)test.Attribute("Command"));
+            Assert.Equal(Text("Pad_RumbleAudio_Test"), (string)test.Attribute("Content"));
+            Assert.Equal(Text("Pad_RumbleAudio_TestMinimumOutput_Tooltip"), (string)test.Attribute("ToolTip"));
+            Assert.Equal("{StaticResource QuietPlainButton}", (string)test.Attribute("Style"));
+        }
+
         /// <summary>Rumble and Haptics as its board tags and draws it. A card
         /// whose settings the device picked under Driven by keeps as its own
         /// has the tag This device after its title, and Bass Shakers, whose
@@ -2316,6 +2370,7 @@ namespace PadForge.Tests
                 ("Pad_More_GyroSensitivity", "Units, invert axes, Real-World Calibration"),
                 ("Pad_More_SoundOutput", "Mirror Source, Headphone Volume, buffer, Output Path"),
                 ("Pad_RumbleAudio_Subtitle", "Plays game rumble as low tones through bass shakers or a subwoofer."),
+                ("Pad_More_BassShakers", "Output device, channels, gain, minimum output, response curve, a tone for each motor"),
                 ("Macro_EmptyHint", "Pick a macro in the list, or press + beside Macros to make one."),
             })
                 Assert.Equal(english, data[key]);

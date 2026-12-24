@@ -5204,7 +5204,7 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Pad_Section_Macros" xml:space="preserve"><value>ማክሮዎች እና ምናሌዎች</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>ባስ ሼከሮች</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>የጨዋታ ንዝረትን በባስ ሼከሮች ወይም በሰብዉፈር እንደ ዝቅተኛ ድምፀቶች ያጫውታል።</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>የውፅዓት መሣሪያ፣ ቻናሎች፣ ማጉላት፣ ለእያንዳንዱ ሞተር ድምፀት</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>የውፅዓት መሣሪያ፣ ቻናሎች፣ ማጉላት፣ ዝቅተኛ ውፅዓት፣ የምላሽ ኩርባ፣ ለእያንዳንዱ ሞተር ድምፀት</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>ከXbox፣ DualShock 3፣ DualShock 4 / DualSense እና Nintendo Switch Pro ምናባዊ መቆጣጠሪያዎች እና የኃይል ግብረመልስ ካላቸው የተራዘሙ ምናባዊ መቆጣጠሪያዎች (እንደ የእሽቅድምድም መሪዎች) ጋር ይሠራል። ከSteam Deck Controller (Composite)፣ ከSInput Gamepad እና ከJoypad-OS Steam Input Gamepad ጋርም ይሠራል። የጨዋታ ግብረመልስ እና የሙከራ ንዝረት በድምጽ ውፅዓቱ ይጫወታሉ። የማክሮ ንዝረት በመቆጣጠሪያው ላይ ይቆያል።</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>ንዝረትን ወደ ድምጽ ዳግም አስጀምር</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>ንዝረትን ወደ ድምጽ ውፅዓት ላክ</value></data>
@@ -5225,6 +5225,13 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>ዋና ማጉላት</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>ከእያንዳንዱ ድምጽ የራሱ ማጉላት በኋላ የሚተገበር አጠቃላይ የድምጽ ከፍታ። አራቱ ድምጾች አብረው ሲጫወቱ እንዳይቆረጡ ትርፍ ቦታ ይተዉ።</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>ዋና ማጉላትን ዳግም አስጀምር</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>ዝቅተኛ ውፅዓት</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>እያንዳንዱ ድምጽ ሞተሩ ማንኛውንም ንዝረት እንዳገኘ ከዚህ ጥንካሬ ይጀምራል። ደካማ ንዝረት ሼከሩን እስኪያንቀሳቅስ ድረስ ከፍ ያድርጉት። ማንኛውም ድምጽ ካዘጋጇቸው የማጉላት መጠኖች በላይ ጠንክሮ አይጫወትም፣ ስለዚህ ሙሉ ንዝረት እንዳለ ይቆያል። 0% ማለት ጠፍቷል።</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>በዝቅተኛ ሞተር ድምጽ ላይ በጣም ደካማውን ንዝረት ለ1.5 ሰከንድ ያጫውታል።</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>ዝቅተኛ ውፅዓትን ዳግም አስጀምር</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>የምላሽ ኩርባ</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>እያንዳንዱ ድምጽ በጣም ደካማ ከሆነው ንዝረት እስከ በጣም ጠንካራው ድረስ እንዴት እንደሚጨምር። 1 ቀጥተኛ መስመር ነው። ዝቅ ያሉ እሴቶች ደካማና መካከለኛ ንዝረትን ያጠነክራሉ፣ ሙሉ ንዝረትን ግን እንዳለ ይተዉታል።</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>የምላሽ ኩርባን ዳግም አስጀምር</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>ዝቅተኛ ሞተር</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>ከፍተኛ ሞተር</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>ግራ ትሪገር</value></data>
@@ -5524,7 +5531,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>ለተደበቀ-አዝራር ተማሪው የተረጋገጡ የእጅ ኮምፒውተር መለያ ሕብረቁምፊዎች እና የአቅራቢ-ሪፖርት ማስታወሻዎች። እንደ ሰነድ ብቻ ተነቧል፣ ምንም የGPL ኮድ አይካተትም።</value>
+    <value>ለተደበቀ-አዝራር ተማሪው የተረጋገጡ የእጅ ኮምፒውተር መለያ ሕብረቁምፊዎች እና የአቅራቢ-ሪፖርት ማስታወሻዎች፣ እንዲሁም የSteam Deck የምት እና የጠቅታ ሃፕቲክስ የቆይታ ጊዜዎች። እንደ ሰነድ ብቻ ተነቧል፣ ምንም የGPL ኮድ አይካተትም።</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook እና WiimoteHook</value>

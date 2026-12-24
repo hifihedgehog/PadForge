@@ -5285,7 +5285,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Pad_Section_Macros" xml:space="preserve"><value>マクロとメニュー</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>バスシェイカー</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>ゲームの振動を低周波トーンとしてバスシェイカーやサブウーファーで再生します。</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>出力デバイス、チャンネル、ゲイン、モーターごとの音</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>出力デバイス、チャンネル、ゲイン、最小出力、応答カーブ、モーターごとの音</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Xbox、DualShock 3、DualShock 4 / DualSense、Nintendo Switch Pro、レーシングホイールなどフォースフィードバック対応の Extended 仮想コントローラーで動作します。Steam Deck Controller (Composite)、SInput Gamepad、Joypad-OS Steam Input Gamepad でも動作します。ゲームのフィードバックとテストの振動がオーディオ出力に流れます。マクロの振動はコントローラー側に残ります。</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>「振動をオーディオへ」をリセット</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>振動をオーディオ出力へ送る</value></data>
@@ -5306,6 +5306,13 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>マスターゲイン</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>各ボイスのゲインの後に適用される全体音量です。4 つのボイスが重なっても歪まないよう余裕を残してください。</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>マスターゲインをリセット</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>最小出力</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>各トーンは、対応するモーターに少しでも振動が入ると、この強さから始まります。弱い振動でシェイカーが動くようになるまで上げてください。どのトーンも設定したゲインより強く鳴ることはないため、最大の振動はそのまま変わりません。0% でオフです。</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>低周波モーターのトーンで、最も弱い振動を 1.5 秒再生します。</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>最小出力をリセット</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>応答カーブ</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>最も弱い振動から最も強い振動まで、各トーンがどう大きくなるかを決めます。1 は直線です。値を小さくすると、弱い振動と中程度の振動が強くなり、最大の振動は変わりません。</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>応答カーブをリセット</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>低周波モーター</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>高周波モーター</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>左トリガー</value></data>
@@ -5620,7 +5627,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>隠しボタン学習のために照合したハンドヘルド PC の識別文字列とベンダーレポートのメモ。ドキュメントとしてのみ参照、GPL コードは同梱しません。</value>
+    <value>隠しボタン学習のために照合したハンドヘルド PC の識別文字列とベンダーレポートのメモ。Steam Deck のティックとクリックのハプティクスの長さも確認しています。ドキュメントとしてのみ参照、GPL コードは同梱しません。</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook and WiimoteHook</value>

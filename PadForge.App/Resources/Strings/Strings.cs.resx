@@ -5341,7 +5341,7 @@ PadForge nemohl zapsat podrobnosti do souboru crash.log vedle souboru PadForge.e
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Makra a nabídky</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Bass shakery</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Přehrává vibrace ze hry jako hluboké tóny přes bass shakery nebo subwoofer.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Výstupní zařízení, režim kanálů, zesílení, tón pro každý motor</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Výstupní zařízení, režim kanálů, zesílení, minimální výstup, křivka odezvy, tón pro každý motor</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Funguje s virtuálními ovladači Xbox, DualShock 3, DualShock 4 / DualSense a Nintendo Switch Pro, dále s rozšířenými virtuálními ovladači se silovou zpětnou vazbou, jako jsou závodní volanty. Funguje také s ovladači Steam Deck Controller (Composite), SInput Gamepad a Joypad-OS Steam Input Gamepad. Odezva ze hry a Otestovat vibrace se přehrávají zvukovým výstupem. Vibrace z maker zůstávají na ovladači.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Resetovat vibrace do zvuku</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Směrovat vibrace na zvukový výstup</value></data>
@@ -5362,6 +5362,13 @@ PadForge nemohl zapsat podrobnosti do souboru crash.log vedle souboru PadForge.e
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Hlavní zesílení</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Celková hlasitost použitá po vlastním zesílení každého hlasu. Nechte rezervu, aby se čtyři hlasy při společném přehrávání neořezávaly.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Resetovat hlavní zesílení</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Minimální výstup</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Každý tón začíná na této síle, jakmile jeho motor dostane jakékoli vibrace. Zvyšujte ji, dokud slabé vibrace nerozhýbou shaker. Žádný tón nehraje silněji, než určují nastavená zesílení, takže plné vibrace zůstávají beze změny. 0% je vypnuto.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Přehraje nejslabší vibrace na tónu nízkofrekvenčního motoru po dobu 1.5 sekundy.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Resetovat minimální výstup</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Křivka odezvy</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Jak každý tón sílí od nejslabších vibrací po nejsilnější. 1 je přímka. Nižší hodnoty zesilují slabé a střední vibrace a plné vibrace nechávají beze změny.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Resetovat křivku odezvy</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Nízkofrekvenční motor</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Vysokofrekvenční motor</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Levá spoušť</value></data>
@@ -5665,7 +5672,7 @@ Má je PadForge teď odinstalovat? Vyžaduje to zvýšená oprávnění a může
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Identifikační řetězce handheldů a poznámky k reportům výrobců, křížově ověřené pro učení skrytých tlačítek. Čteno jen jako dokumentace, žádný kód pod GPL se nedodává.</value>
+    <value>Identifikační řetězce handheldů a poznámky k reportům výrobců, křížově ověřené pro učení skrytých tlačítek, a také délky haptického ťuknutí a kliknutí Steam Decku. Čteno jen jako dokumentace, žádný kód pod GPL se nedodává.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook a WiimoteHook</value>

@@ -4526,7 +4526,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Ba macro na ba menu</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Ba shaker ya basse</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Ebetaka vibration ya lisano lokola ba son ya nse na nzela ya ba shaker ya basse to subwoofer.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Appareil ya sortie, ba canal, gain, son mpo na moteur moko na moko</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Appareil ya sortie, ba canal, gain, sortie ya moke koleka, courbe ya réponse, son mpo na moteur moko na moko</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Esalaka na ba manette virtuelle Xbox, DualShock 3, DualShock 4 / DualSense mpe Nintendo Switch Pro, mpe ba manette virtuelle Extended oyo ezali na force feedback, lokola ba volant. Esalaka mpe na Steam Deck Controller (Composite), SInput Gamepad mpe Joypad-OS Steam Input Gamepad. Force feedback ya lisano mpe Komeka vibration ebetamaka na sortie audio. Vibration ya macro etikalaka na manette.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Kozongisa vibration na audio</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Kotinda vibration na sortie audio</value></data>
@@ -4547,6 +4547,13 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Gain principal</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Makasi ya son ya mobimba oyo etiamaka nsima ya gain ya mongongo moko na moko. Tika esika mpo ba mongongo minei ekatama te ntango ebetaka elongo.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Kozongisa gain principal</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Sortie ya moke koleka</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Son moko na moko ebandaka na makasi oyo kaka ntango moteur na yango ezwi vibration, ata ya moke. Bakisa yango tii vibration ya moke ekoningisa shaker. Son moko te ebetamaka na makasi koleka ba gain oyo otiaki, yango wana vibration ya makasi nyonso etikalaka ndenge ezali. Na 0% ezimi.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Ebetaka vibration ya moke koleka na son ya moteur ya nse mpo na ba seconde 1.5.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Kozongisa sortie ya moke koleka</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Courbe ya réponse</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Ndenge son moko na moko emataka uta na vibration ya moke koleka tii na oyo eleki makasi. 1 ezali ligne ya semba. Ba valeur ya nse ekomisaka vibration ya moke mpe ya katikati makasi koleka, mpe etikaka vibration ya makasi nyonso ndenge ezali.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Kozongisa courbe ya réponse</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Moteur ya nse</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Moteur ya likolo</value></data>
   <data name="Pad_AddDevice" xml:space="preserve"><value>Kobakisa appareil</value></data>

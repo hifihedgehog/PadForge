@@ -5341,7 +5341,7 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Pad_Section_Macros" xml:space="preserve"><value>แมโครและเมนู</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>เบสเชกเกอร์</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>เล่นการสั่นจากเกมเป็นโทนเสียงต่ำผ่านเบสเชกเกอร์หรือซับวูฟเฟอร์</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>อุปกรณ์เอาต์พุต แชนเนล เกน เสียงโทนของมอเตอร์แต่ละตัว</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>อุปกรณ์เอาต์พุต แชนเนล เกน เอาต์พุตขั้นต่ำ เส้นโค้งการตอบสนอง เสียงโทนของมอเตอร์แต่ละตัว</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>ใช้ได้กับคอนโทรลเลอร์เสมือนแบบ Xbox, DualShock 3, DualShock 4 / DualSense และ Nintendo Switch Pro รวมถึงคอนโทรลเลอร์เสมือนแบบขยายที่มีฟอร์ซฟีดแบ็ก เช่น พวงมาลัยแข่งรถ และใช้ได้กับ Steam Deck Controller (Composite), SInput Gamepad และ Joypad-OS Steam Input Gamepad ด้วย การตอบสนองจากเกมและ “ทดสอบการสั่น” จะเล่นผ่านเอาต์พุตเสียง ส่วนการสั่นจากแมโครยังคงอยู่ที่คอนโทรลเลอร์</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>รีเซ็ตการสั่นเป็นเสียง</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>ส่งการสั่นไปยังเอาต์พุตเสียง</value></data>
@@ -5362,6 +5362,13 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>เกนหลัก</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>ความดังโดยรวมที่ใช้หลังเกนของแต่ละเสียง เผื่อเฮดรูมไว้เพื่อไม่ให้เสียงทั้งสี่คลิปเมื่อเล่นพร้อมกัน</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>รีเซ็ตเกนหลัก</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>เอาต์พุตขั้นต่ำ</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>โทนแต่ละเสียงจะเริ่มที่ความแรงนี้ทันทีที่มอเตอร์ของโทนนั้นได้รับการสั่นไม่ว่าระดับใด เพิ่มค่านี้จนกว่าการสั่นเบาจะทำให้เชกเกอร์ขยับ ไม่มีโทนใดเล่นแรงกว่าค่าเกนที่คุณตั้งไว้ การสั่นเต็มกำลังจึงยังคงเดิม 0% คือปิด</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>เล่นการสั่นที่เบาที่สุดบนโทนของมอเตอร์ความถี่ต่ำ 1.5 วินาที</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>รีเซ็ตเอาต์พุตขั้นต่ำ</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>เส้นโค้งการตอบสนอง</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>ลักษณะที่โทนแต่ละเสียงเพิ่มขึ้นจากการสั่นที่เบาที่สุดไปจนถึงแรงที่สุด 1 คือเส้นตรง ค่าที่ต่ำกว่าจะทำให้การสั่นเบาและปานกลางแรงขึ้น และคงการสั่นเต็มกำลังไว้ตามเดิม</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>รีเซ็ตเส้นโค้งการตอบสนอง</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>มอเตอร์ความถี่ต่ำ</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>มอเตอร์ความถี่สูง</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>ทริกเกอร์ซ้าย</value></data>
@@ -5665,7 +5672,7 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>สตริงระบุตัวตนของพีซีพกพาและบันทึกเกี่ยวกับรายงานของผู้ผลิต ซึ่งใช้ตรวจสอบเทียบสำหรับตัวเรียนรู้ปุ่มที่ซ่อนอยู่ ใช้อ่านเป็นเอกสารอ้างอิงเท่านั้น ไม่มีโค้ด GPL รวมอยู่ในโปรแกรม</value>
+    <value>สตริงระบุตัวตนของพีซีพกพาและบันทึกเกี่ยวกับรายงานของผู้ผลิต ซึ่งใช้ตรวจสอบเทียบสำหรับตัวเรียนรู้ปุ่มที่ซ่อนอยู่ รวมถึงระยะเวลาของแฮปติกติ๊กและคลิกของ Steam Deck ใช้อ่านเป็นเอกสารอ้างอิงเท่านั้น ไม่มีโค้ด GPL รวมอยู่ในโปรแกรม</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook และ WiimoteHook</value>

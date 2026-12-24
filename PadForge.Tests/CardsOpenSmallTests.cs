@@ -109,7 +109,7 @@ namespace PadForge.Tests
                         "ImpulseSwapTriggers", "AtVibrationToImpulse", "ConstantTriggerForceEnabled", "ConstantTriggerForceLeft", "ConstantTriggerForceRight" }),
             ("Pad_More_BassShakers", "Pad.Rumble.BassShakers.More", "Pad_More_BassShakers",
                 new[] { "{Binding RumbleAudioEnabled, Mode=TwoWay}" },
-                new[] { "RumbleAudioEndpointId", "RumbleAudioChannelMode", "RumbleAudioMasterGain" }),
+                new[] { "RumbleAudioEndpointId", "RumbleAudioChannelMode", "RumbleAudioMasterGain", "RumbleAudioMinimumOutput", "RumbleAudioResponseCurve" }),
             // Centering in Vehicle mode opens on the car, where its speed comes
             // from, the steering's weight, the wheel's range where PadForge
             // sets none, and the chart (#588).

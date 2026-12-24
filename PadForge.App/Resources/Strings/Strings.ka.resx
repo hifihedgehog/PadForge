@@ -5225,7 +5225,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Pad_Section_Macros" xml:space="preserve"><value>მაკროები და მენიუები</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>ბასის შეიკერები</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>თამაშის ვიბრაციას დაბალი ტონების სახით უკრავს ბასის შეიკერების ან სუბვუფერის მეშვეობით.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>გამოსავლის მოწყობილობა, არხები, გაძლიერება, ტონი თითოეული ძრავისთვის</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>გამოსავლის მოწყობილობა, არხები, გაძლიერება, მინიმალური გამოსავალი, რეაქციის მრუდი, ტონი თითოეული ძრავისთვის</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>მუშაობს Xbox-ის, DualShock 3-ის, DualShock 4 / DualSense-ისა და Nintendo Switch Pro-ს ვირტუალურ კონტროლერებთან, ასევე ძალისმიერი უკუკავშირის მქონე გაფართოებულ ვირტუალურ კონტროლერებთან, მაგალითად სარბოლო საჭეებთან. ის ასევე მუშაობს Steam Deck Controller (Composite)-თან, SInput Gamepad-თან და Joypad-OS Steam Input Gamepad-თან. თამაშის უკუკავშირი და ვიბრაციის ტესტი აუდიო გამოსავლით ჟღერს. მაკროს ვიბრაცია კონტროლერზე რჩება.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>ვიბრაციის აუდიოში გადაცემის საწყისზე დაბრუნება</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>ვიბრაციის მიმართვა აუდიო გამოსავალზე</value></data>
@@ -5246,6 +5246,13 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>საერთო გაძლიერება</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>საერთო ხმა, რომელიც თითოეული ხმის საკუთარი გაძლიერების შემდეგ გამოიყენება. დატოვეთ მარაგი, რომ ოთხი ხმა ერთად დაკვრისას არ გადაიტვირთოს.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>საერთო გაძლიერების საწყისზე დაბრუნება</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>მინიმალური გამოსავალი</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>თითოეული ტონი ამ სიძლიერიდან იწყება, როგორც კი მისი ძრავა რაიმე ვიბრაციას მიიღებს. გაზარდეთ, სანამ სუსტი ვიბრაცია შეიკერს არ აამოძრავებს. არცერთი ტონი არ უკრავს თქვენ მიერ დაყენებულ გაძლიერებებზე ძლიერად, ამიტომ სრული ვიბრაცია უცვლელი რჩება. 0% გამორთულია.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>უკრავს ყველაზე სუსტ ვიბრაციას დაბალი ძრავის ტონზე 1.5 წამის განმავლობაში.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>მინიმალური გამოსავლის საწყისზე დაბრუნება</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>რეაქციის მრუდი</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>როგორ იზრდება თითოეული ტონი ყველაზე სუსტი ვიბრაციიდან ყველაზე ძლიერამდე. 1 სწორი ხაზია. უფრო დაბალი მნიშვნელობები სუსტ და საშუალო ვიბრაციას აძლიერებს, სრულ ვიბრაციას კი უცვლელად ტოვებს.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>რეაქციის მრუდის საწყისზე დაბრუნება</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>დაბალი ძრავა</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>მაღალი ძრავა</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>მარცხენა ტრიგერი</value></data>
@@ -5546,7 +5553,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>პორტატული კომპიუტერის იდენტიფიკაციის სტრიქონები და მწარმოებლის ანგარიშების შენიშვნები, გადამოწმებული დამალული ღილაკის სწავლებისთვის. წაკითხულია მხოლოდ როგორც დოკუმენტაცია, GPL კოდი არ შედის.</value>
+    <value>პორტატული კომპიუტერის იდენტიფიკაციის სტრიქონები და მწარმოებლის ანგარიშების შენიშვნები, გადამოწმებული დამალული ღილაკის სწავლებისთვის, ასევე Steam Deck-ის ტკაცუნისა და კლიკის ჰაპტიკის ხანგრძლივობები. წაკითხულია მხოლოდ როგორც დოკუმენტაცია, GPL კოდი არ შედის.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook და WiimoteHook</value>

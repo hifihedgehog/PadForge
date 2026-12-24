@@ -5362,7 +5362,7 @@ PadForge.exe retlhDaq crash.log 'a'baqa'Daq De' ghItlhlaHbe'pu' PadForge. Dochva
   <data name="Pad_Section_Macros" xml:space="preserve"><value>mIwmey &amp; HIDjolevmey</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>pun wab jelmoHwI'mey</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>pun wab jelmoHwI'mey pun rI'wI' ghap lo'taHvIS, Quj jelmoHghach pun wabmey rur chu'.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>mejmoHghach jan, wab Hemey, HoS, Hoch nguSDI'vaD wab</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>mejmoHghach jan, wab Hemey, HoS, mejmoHghach rav, jangmeH tlhegh 'ob, Hoch nguSDI'vaD wab</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Xbox, DualShock 3, DualShock 4 / DualSense, Nintendo Switch Pro je SeHjan velqa'mey lo'laH, 'ej cheghbogh Surma' ghajbogh Extended SeHjan velqa'mey (Duj SeHmeH rutlhmey rur) lo'laH je. Steam Deck Controller (Composite), SInput Gamepad, Joypad-OS Steam Input Gamepad je lo'laH je. Quj jelmoHghach jelmoHghach waHmeH mIw je wab mejmoHghachDaq chu'lu'. mIw jelmoHghach SeHjanDaq ratlh.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>wabDaq jelmoHghach yImotlhmoH</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>wab mejmoHghachDaq jelmoHghach yIngeH</value></data>
@@ -5383,6 +5383,13 @@ PadForge.exe retlhDaq crash.log 'a'baqa'Daq De' ghItlhlaHbe'pu' PadForge. Dochva
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Hoch HoS</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Hoch ghogh HoS lo'lu'DI', Hoch wab HoS lo'lu'. nItebHa' loS ghogh chu'lu'DI' ghorbe'meH, HoS 'op yIpol.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Hoch HoS yImotlhmoH</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>mejmoHghach rav</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>jelmoHghach HevDI' nguSDI', SIbI' HoSvamDaq tagh wabDaj. jelmoHwI' vIHmoHpa' jelmoHghach puj, yIpeptaH. HoS Hoch HoS je Dacherpu'bogh juSlaHbe' wab, vaj jelmoHghach naQ choHbe'lu'. 0% = chu'Ha'.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>1.5 lup pun nguSDI' wabDaq jelmoHghach pujqu' chu'.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>mejmoHghach rav yImotlhmoH</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>jangmeH tlhegh 'ob</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>jelmoHghach pujqu'vo' jelmoHghach HoSqu'Daq Hoch wab ghurmeH mIw. 1: wan tlhegh. mI' puS law' 1 puS puSchugh, HoSchoH jelmoHghach puj jelmoHghach botlh je, 'ach choHbe' jelmoHghach naQ.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>jangmeH tlhegh 'ob yImotlhmoH</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>pun nguSDI'</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Ham nguSDI'</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>poS chu'wI'</value></data>
@@ -5686,7 +5693,7 @@ DaH tIjomHa' PadForge 'e' DaneH'a'? chaw' tIn poQ, 'ej loQ mImlaH.</value></data
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>ghopDaq 'uchlu'bogh De'wI' ngu'meH ghItlhmey, chenmoHwI' ja'mey QInmey je. So'bogh leQmey ghojwI'vaD 'ollu'pu'. paq neH laDlu'. GPL ngoq ngeHlu'be'.</value>
+    <value>ghopDaq 'uchlu'bogh De'wI' ngu'meH ghItlhmey, chenmoHwI' ja'mey QInmey je. So'bogh leQmey ghojwI'vaD 'ollu'pu'. Steam Deck walmoHghach rIS ngaj, 'echlet Hab rIS walmoHghach je poHmey 'ollu'pu' je. paq neH laDlu'. GPL ngoq ngeHlu'be'.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook WiimoteHook je</value>

@@ -5223,7 +5223,7 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Makro na Menyu</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Bass Shakers</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Hucheza mtetemo wa mchezo kama toni za chini kupitia bass shakers au subwoofer.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Kifaa cha towe, chaneli, gain, toni kwa kila motor</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Kifaa cha towe, chaneli, gain, towe la chini zaidi, mkunjo wa mwitikio, toni kwa kila motor</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Hufanya kazi na vidhibiti pepe vya Xbox, DualShock 3, DualShock 4 / DualSense, na Nintendo Switch Pro, pamoja na vidhibiti pepe vya Extended vyenye force feedback, kama usukani wa mbio. Pia hufanya kazi na Steam Deck Controller (Composite), SInput Gamepad na Joypad-OS Steam Input Gamepad. Maoni ya mchezo na Jaribu Mtetemo hucheza kupitia towe la sauti. Mtetemo wa makro hubaki kwenye kidhibiti.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Weka Upya Mtetemo hadi Sauti</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Elekeza Mtetemo kwenye Towe la Sauti</value></data>
@@ -5244,6 +5244,13 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Gain Kuu</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Sauti ya jumla inayotumika baada ya gain ya kila sauti yenyewe. Weka nafasi ili sauti nne zisikatike zinapocheza pamoja.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Weka Upya Gain Kuu</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Towe la Chini Zaidi</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Kila toni huanza kwa nguvu hii mara tu motor yake inapopata mtetemo wowote. Iongeze hadi mtetemo hafifu usogeze shaker. Hakuna toni inayocheza kwa nguvu zaidi ya viwango vya gain ulivyoweka, kwa hivyo mtetemo kamili hubaki ulivyo. 0% ni imezimwa.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Hucheza mtetemo hafifu zaidi kwenye toni ya Motor ya Chini kwa sekunde 1.5.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Weka Upya Towe la Chini Zaidi</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Mkunjo wa Mwitikio</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Jinsi kila toni inavyoongezeka kutoka mtetemo hafifu zaidi hadi wenye nguvu zaidi. 1 ni mstari mnyoofu. Thamani za chini huufanya mtetemo hafifu na wa wastani uwe na nguvu zaidi na huuacha mtetemo kamili ulivyo.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Weka Upya Mkunjo wa Mwitikio</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Motor ya Chini</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Motor ya Juu</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Kichochezi cha Kushoto</value></data>
@@ -5543,7 +5550,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Mifuatano ya utambulisho wa PC za mkononi na maelezo ya ripoti za muuzaji yaliyokaguliwa mtambuka kwa kijifunzi cha kitufe kilichofichwa. Imesomwa kama nyaraka pekee, hakuna msimbo wa GPL unaosafirishwa.</value>
+    <value>Mifuatano ya utambulisho wa PC za mkononi na maelezo ya ripoti za muuzaji yaliyokaguliwa mtambuka kwa kijifunzi cha kitufe kilichofichwa, pamoja na muda ambao haptics za tiki na za mbofyo za Steam Deck hudumu. Imesomwa kama nyaraka pekee, hakuna msimbo wa GPL unaosafirishwa.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook na WiimoteHook</value>

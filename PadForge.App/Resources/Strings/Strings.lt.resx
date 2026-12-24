@@ -5215,7 +5215,7 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Makrokomandos ir meniu</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Žemųjų dažnių vibratoriai</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Leidžia žaidimo vibraciją kaip žemus tonus per žemųjų dažnių vibratorius arba žemadažnį garsiakalbį.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Išvesties įrenginys, kanalai, stiprinimas, kiekvieno variklio tonas</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Išvesties įrenginys, kanalai, stiprinimas, mažiausia išvestis, atsako kreivė, kiekvieno variklio tonas</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Veikia su „Xbox“, „DualShock 3“, „DualShock 4“ / „DualSense“ ir „Nintendo Switch Pro“ virtualiais valdikliais, taip pat su išplėstiniais virtualiais valdikliais su jėgos grįžtamuoju ryšiu, pavyzdžiui, lenktynių vairais. Taip pat veikia su „Steam Deck Controller (Composite)“, „SInput Gamepad“ ir „Joypad-OS Steam Input Gamepad“. Žaidimo grįžtamasis ryšys ir „Išbandyti vibraciją“ leidžiami per garso išvestį. Makrokomandų vibracija lieka valdiklyje.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Nustatyti „Vibracija į garsą“ iš naujo</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Nukreipti vibraciją į garso išvestį</value></data>
@@ -5236,6 +5236,13 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Bendrasis stiprinimas</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Bendras garsumas, taikomas po kiekvieno balso stiprinimo. Palikite atsargos, kad keturi balsai skambėdami kartu nebūtų nukirpti.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Nustatyti bendrąjį stiprinimą iš naujo</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Mažiausia išvestis</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Kiekvienas tonas prasideda nuo šio stiprumo, vos tik jo variklis gauna bet kokią vibraciją. Didinkite, kol silpna vibracija pajudins vibratorių. Joks tonas neleidžiamas stipriau, nei nustatyta jūsų stiprinimais, todėl visa vibracija lieka tokia pati. 0% yra išjungta.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>1.5 sekundės leidžia silpniausią vibraciją žemų dažnių variklio tonu.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Nustatyti mažiausią išvestį iš naujo</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Atsako kreivė</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Kaip kiekvienas tonas stiprėja nuo silpniausios iki stipriausios vibracijos. 1 yra tiesė. Mažesnės reikšmės sustiprina silpną ir vidutinę vibraciją, o visą vibraciją palieka tokią, kokia yra.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Nustatyti atsako kreivę iš naujo</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Žemų dažnių variklis</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Aukštų dažnių variklis</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Kairysis gaidukas</value></data>
@@ -5536,7 +5543,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Rankinių kompiuterių tapatybės eilutės ir gamintojų ataskaitų pastabos, patikrintos paslėptų mygtukų mokymosi funkcijai. Skaityta tik kaip dokumentacija, joks GPL kodas neplatinamas.</value>
+    <value>Rankinių kompiuterių tapatybės eilutės ir gamintojų ataskaitų pastabos, patikrintos paslėptų mygtukų mokymosi funkcijai, bei „Steam Deck“ tiksėjimo ir spragtelėjimo haptikos trukmės. Skaityta tik kaip dokumentacija, joks GPL kodas neplatinamas.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook ir WiimoteHook</value>

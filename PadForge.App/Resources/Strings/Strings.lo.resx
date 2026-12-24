@@ -5212,7 +5212,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Pad_Section_Macros" xml:space="preserve"><value>ມາໂຄຣ ແລະ ເມນູ</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>ເບສເຊກເກີ</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>ຫຼິ້ນການສັ່ນຂອງເກມເປັນສຽງໂທນຕ່ຳຜ່ານເບສເຊກເກີ ຫຼື ຊັບວູຟເຟີ.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>ອຸປະກອນເອົາພຸດ, ຊ່ອງສຽງ, ອັດຕາຂະຫຍາຍ, ໂທນສຽງຂອງແຕ່ລະມໍເຕີ</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>ອຸປະກອນເອົາພຸດ, ຊ່ອງສຽງ, ອັດຕາຂະຫຍາຍ, ເອົາພຸດຕ່ຳສຸດ, ເສັ້ນໂຄ້ງການຕອບສະໜອງ, ໂທນສຽງຂອງແຕ່ລະມໍເຕີ</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>ໃຊ້ໄດ້ກັບຕົວຄວບຄຸມສະເໝືອນ Xbox, DualShock 3, DualShock 4 / DualSense ແລະ Nintendo Switch Pro, ພ້ອມທັງຕົວຄວບຄຸມສະເໝືອນ Extended ທີ່ມີແຮງສະທ້ອນກັບ ເຊັ່ນ ພວງມາໄລແຂ່ງລົດ. ມັນຍັງໃຊ້ໄດ້ກັບ Steam Deck Controller (Composite), SInput Gamepad ແລະ Joypad-OS Steam Input Gamepad. ການຕອບສະໜອງຂອງເກມ ແລະ ທົດສອບການສັ່ນ ຈະຫຼິ້ນຜ່ານເອົາພຸດສຽງ. ການສັ່ນຈາກມາໂຄຣຍັງຢູ່ໃນຕົວຄວບຄຸມ.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>ຄືນຄ່າການສັ່ນເປັນສຽງ</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>ສົ່ງການສັ່ນໄປຫາເອົາພຸດສຽງ</value></data>
@@ -5233,6 +5233,13 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>ອັດຕາຂະຫຍາຍຫຼັກ</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>ຄວາມດັງລວມທີ່ໃຊ້ຫຼັງຈາກອັດຕາຂະຫຍາຍຂອງແຕ່ລະສຽງ. ເຫຼືອຊ່ອງວ່າງໄວ້ ເພື່ອບໍ່ໃຫ້ສີ່ສຽງແຕກເມື່ອຫຼິ້ນພ້ອມກັນ.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>ຄືນຄ່າອັດຕາຂະຫຍາຍຫຼັກ</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>ເອົາພຸດຕ່ຳສຸດ</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>ແຕ່ລະສຽງໂທນເລີ່ມຕົ້ນທີ່ຄວາມແຮງນີ້ທັນທີທີ່ມໍເຕີຂອງມັນໄດ້ຮັບການສັ່ນໃດໆ. ເພີ່ມຄ່ານີ້ຂຶ້ນຈົນກວ່າການສັ່ນເບົາຈະເຮັດໃຫ້ເຊກເກີເຄື່ອນ. ບໍ່ມີສຽງໂທນໃດຫຼິ້ນແຮງກວ່າອັດຕາຂະຫຍາຍທີ່ທ່ານຕັ້ງໄວ້, ສະນັ້ນການສັ່ນເຕັມທີ່ຈຶ່ງຍັງຄືເກົ່າ. 0% ແມ່ນປິດ.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>ຫຼິ້ນການສັ່ນທີ່ເບົາທີ່ສຸດດ້ວຍສຽງໂທນຂອງມໍເຕີຕ່ຳ 1.5 ວິນາທີ.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>ຄືນຄ່າເອົາພຸດຕ່ຳສຸດ</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>ເສັ້ນໂຄ້ງການຕອບສະໜອງ</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>ວິທີທີ່ແຕ່ລະສຽງໂທນແຮງຂຶ້ນຈາກການສັ່ນທີ່ເບົາທີ່ສຸດຫາແຮງທີ່ສຸດ. 1 ແມ່ນເສັ້ນຊື່. ຄ່າທີ່ຕ່ຳກວ່າເຮັດໃຫ້ການສັ່ນເບົາ ແລະ ປານກາງແຮງຂຶ້ນ ແລະ ປ່ອຍການສັ່ນເຕັມທີ່ໄວ້ຄືເກົ່າ.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>ຄືນຄ່າເສັ້ນໂຄ້ງການຕອບສະໜອງ</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>ມໍເຕີຕ່ຳ</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>ມໍເຕີສູງ</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>ທຣິກເກີຊ້າຍ</value></data>
@@ -5532,7 +5539,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>ສະຕຣິງລະບຸຕົວຕົນຂອງ PC ພົກພາ ແລະ ບັນທຶກລາຍງານຂອງຜູ້ຜະລິດ ທີ່ກວດທຽບສຳລັບຕົວຮຽນຮູ້ປຸ່ມເຊື່ອງ ອ່ານເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດ GPL ຖືກລວມມາ</value>
+    <value>ສະຕຣິງລະບຸຕົວຕົນຂອງ PC ພົກພາ ແລະ ບັນທຶກລາຍງານຂອງຜູ້ຜະລິດ ທີ່ກວດທຽບສຳລັບຕົວຮຽນຮູ້ປຸ່ມເຊື່ອງ, ແລະ ໄລຍະເວລາຂອງການຕິກ ແລະ ການຄລິກຜ່ານແຮັບຕິກຂອງ Steam Deck. ອ່ານເປັນເອກະສານເທົ່ານັ້ນ, ບໍ່ມີໂຄດ GPL ຖືກລວມມາ.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook ແລະ WiimoteHook</value>

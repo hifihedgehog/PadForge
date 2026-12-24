@@ -5188,7 +5188,7 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Makrot dhe menytë</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Bass Shakers</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Luan dridhjen e lojës si tone të ulëta në bass shaker ose në subwoofer.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Pajisja e daljes, kanalet, përforcimi, një tone për çdo motor</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Pajisja e daljes, kanalet, përforcimi, dalja minimale, kurba e përgjigjes, një tone për çdo motor</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Funksionon me kontrolluesit virtualë Xbox, DualShock 3, DualShock 4 / DualSense dhe Nintendo Switch Pro, si dhe me kontrolluesit virtualë Extended me force feedback, si timonët e garave. Funksionon edhe me Steam Deck Controller (Composite), SInput Gamepad dhe Joypad-OS Steam Input Gamepad. Reagimi i lojës dhe „Testo dridhjen“ luhen përmes daljes audio. Dridhja e makrove mbetet në kontrollues.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Rivendos dridhjen në audio</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Dërgo dridhjen te një dalje audio</value></data>
@@ -5209,6 +5209,13 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Përforcimi kryesor</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Fortësia e përgjithshme e zërit, e zbatuar pas përforcimit të secilit zë. Lini rezervë që katër zërat të mos shtrembërohen kur luajnë bashkë.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Rivendos përforcimin kryesor</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Dalja minimale</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Çdo ton fillon me këtë fortësi sapo motori i tij merr ndonjë dridhje. Rriteni derisa dridhja e dobët ta lëvizë shaker-in. Asnjë ton nuk luhet më fort se përforcimet që keni caktuar, prandaj dridhja e plotë mbetet siç është. 0% është joaktiv.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Luan dridhjen më të dobët në tonin e motorit të ulët për 1.5 sekonda.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Rivendos daljen minimale</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Kurba e përgjigjes</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Si rritet çdo ton nga dridhja më e dobët te më e forta. 1 është vijë e drejtë. Vlerat më të ulëta e bëjnë më të fortë dridhjen e dobët dhe të mesme, dhe dridhjen e plotë e lënë siç është.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Rivendos kurbën e përgjigjes</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Motori i ulët</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Motori i lartë</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Këmbëza e majtë</value></data>
@@ -5509,7 +5516,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Vargjet e identitetit të PC-ve handheld dhe shënimet e raporteve të prodhuesit, kryqkontrolluar për mësuesin e butonit të fshehur. Lexuar vetëm si dokumentim, nuk përfshihet kod GPL.</value>
+    <value>Vargjet e identitetit të PC-ve handheld dhe shënimet e raporteve të prodhuesit, kryqkontrolluar për mësuesin e butonit të fshehur, si dhe kohëzgjatjet e tikut haptik dhe të klikimit haptik të një Steam Deck. Lexuar vetëm si dokumentim, nuk përfshihet kod GPL.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook dhe WiimoteHook</value>

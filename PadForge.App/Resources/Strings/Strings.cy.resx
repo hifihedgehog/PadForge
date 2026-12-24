@@ -5227,7 +5227,7 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Macros a Dewislenni</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Siglwyr bas</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Yn chwarae dirgryniad y gêm fel tonau isel trwy siglwyr bas neu isseinydd.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Dyfais allbwn, sianeli, ennill, tôn i bob modur</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Dyfais allbwn, sianeli, ennill, allbwn lleiaf, cromlin ymateb, tôn i bob modur</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Yn gweithio gyda rheolyddion rhithwir Xbox, DualShock 3, DualShock 4 / DualSense, a Nintendo Switch Pro, ynghyd â rheolyddion rhithwir Estynedig ag adborth grym, fel olwynion llywio rasio. Mae hefyd yn gweithio gyda'r Steam Deck Controller (Composite), y SInput Gamepad a'r Joypad-OS Steam Input Gamepad. Mae adborth y gêm a Phrofi dirgryniad yn chwarae drwy'r allbwn sain. Mae dirgryniad macro yn aros ar y rheolydd.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Ailosod dirgryniad i sain</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Llwybro dirgryniad i allbwn sain</value></data>
@@ -5248,6 +5248,13 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Prif ennill</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Cryfder cyffredinol a gymhwysir ar ôl ennill pob llais ei hun. Gadewch le dros ben fel nad yw'r pedwar llais yn clipio wrth chwarae gyda'i gilydd.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Ailosod prif ennill</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Allbwn lleiaf</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Mae pob tôn yn dechrau ar y cryfder hwn cyn gynted ag y bydd ei modur yn cael unrhyw ddirgryniad. Codwch ef nes bod dirgryniad gwan yn symud y siglwr. Nid oes unrhyw dôn yn chwarae'n gryfach na'r Ennill a'r Prif ennill a osodwyd gennych, felly mae dirgryniad llawn yn aros fel ag y mae. Mae 0% wedi'i ddiffodd.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Yn chwarae'r dirgryniad gwannaf ar dôn y modur isel am 1.5 eiliad.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Ailosod allbwn lleiaf</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Cromlin ymateb</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Sut mae pob tôn yn tyfu o'r dirgryniad gwannaf i'r cryfaf. Llinell syth yw 1. Mae gwerthoedd is yn gwneud dirgryniad gwan a chanolig yn gryfach ac yn gadael dirgryniad llawn fel y mae.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Ailosod cromlin ymateb</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Modur isel</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Modur uchel</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Sbardun chwith</value></data>
@@ -5544,7 +5551,7 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Llinynnau hunaniaeth PC llaw a nodiadau adroddiad gwerthwr wedi'u croeswirio ar gyfer y dysgwr botymau cudd. Wedi'i ddarllen fel dogfennaeth yn unig, ni ddosberthir cod GPL.</value>
+    <value>Llinynnau hunaniaeth PC llaw a nodiadau adroddiad gwerthwr wedi'u croeswirio ar gyfer y dysgwr botymau cudd, ynghyd â hyd haptig tic a chlic y Steam Deck. Wedi'i ddarllen fel dogfennaeth yn unig, ni ddosberthir cod GPL.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook a WiimoteHook</value>

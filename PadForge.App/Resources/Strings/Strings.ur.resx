@@ -5341,7 +5341,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Pad_Section_Macros" xml:space="preserve"><value>میکروز اور مینوز</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>بیس شیکرز</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>گیم کا رمبل بیس شیکرز یا سب ووفر کے ذریعے کم فریکوئنسی ٹونز کی صورت میں چلاتا ہے۔</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>آؤٹ پٹ آلہ، چینلز، گین، ہر موٹر کے لیے ایک ٹون</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>آؤٹ پٹ آلہ، چینلز، گین، کم از کم آؤٹ پٹ، ردعمل کا خم، ہر موٹر کے لیے ایک ٹون</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Xbox، DualShock 3، DualShock 4 / DualSense اور Nintendo Switch Pro ورچوئل کنٹرولرز کے ساتھ کام کرتا ہے، نیز فورس فیڈبیک والے توسیعی ورچوئل کنٹرولرز، جیسے ریسنگ وہیلز۔ یہ Steam Deck Controller (Composite)، SInput Gamepad اور Joypad-OS Steam Input Gamepad کے ساتھ بھی کام کرتا ہے۔ گیم کا فیڈبیک اور "رمبل ٹیسٹ کریں" آڈیو آؤٹ پٹ سے چلتے ہیں۔ میکرو کا رمبل کنٹرولر پر ہی رہتا ہے۔</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>"رمبل سے آڈیو" ری سیٹ کریں</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>رمبل کو آڈیو آؤٹ پٹ پر بھیجیں</value></data>
@@ -5362,6 +5362,13 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>ماسٹر گین</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>ہر آواز کے اپنے گین کے بعد لاگو ہونے والی مجموعی بلندی۔ گنجائش رکھیں تاکہ چاروں آوازیں ایک ساتھ چلیں تو کلپ نہ ہوں۔</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>ماسٹر گین ری سیٹ کریں</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>کم از کم آؤٹ پٹ</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>ہر ٹون اپنی موٹر کو کوئی بھی رمبل ملتے ہی اس طاقت سے شروع ہوتی ہے۔ اسے اتنا بڑھائیں کہ کمزور رمبل بھی شیکر کو حرکت دے۔ کوئی بھی ٹون آپ کے سیٹ کیے گئے گینز سے زیادہ طاقت سے نہیں چلتی، اس لیے پورا رمبل ویسا ہی رہتا ہے۔ 0% بند ہے۔</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>کم فریکوئنسی موٹر کی ٹون پر سب سے کمزور رمبل 1.5 سیکنڈ تک چلاتا ہے۔</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>کم از کم آؤٹ پٹ ری سیٹ کریں</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>ردعمل کا خم</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>ہر ٹون سب سے کمزور رمبل سے سب سے طاقتور رمبل تک کیسے بڑھتی ہے۔ 1 سیدھی لکیر ہے۔ کم قدریں کمزور اور درمیانے رمبل کو طاقتور بناتی ہیں اور پورے رمبل کو جوں کا توں رکھتی ہیں۔</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>ردعمل کا خم ری سیٹ کریں</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>کم فریکوئنسی موٹر</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>زیادہ فریکوئنسی موٹر</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>بایاں ٹرگر</value></data>
@@ -5665,7 +5672,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>ہینڈ ہیلڈ PC کی شناختی اسٹرنگز اور وینڈر رپورٹ کے نوٹس، جن سے پوشیدہ بٹن سیکھنے والے حصے کی جانچ کی گئی۔ صرف بطور دستاویز پڑھا گیا، کوئی GPL کوڈ شامل نہیں۔</value>
+    <value>ہینڈ ہیلڈ PC کی شناختی اسٹرنگز اور وینڈر رپورٹ کے نوٹس، جن سے پوشیدہ بٹن سیکھنے والے حصے کی جانچ کی گئی۔ Steam Deck کے ٹک اور کلک ہیپٹکس کی مدت بھی یہیں سے لی گئی۔ صرف بطور دستاویز پڑھا گیا، کوئی GPL کوڈ شامل نہیں۔</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook اور WiimoteHook</value>

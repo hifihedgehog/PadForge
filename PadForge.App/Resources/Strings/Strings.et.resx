@@ -5224,7 +5224,7 @@ PadForge ei saanud üksikasju faili crash.log kirjutada kausta, kus asub PadForg
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Makrod ja menüüd</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Bassivibraatorid</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Esitab mängu vibratsiooni madalate toonidena bassivibraatorite või subwooferi kaudu.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Väljundseade, kanalid, võimendus, iga mootori toon</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Väljundseade, kanalid, võimendus, minimaalne väljund, reageerimiskõver, iga mootori toon</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Töötab virtuaalsete kontrolleritega Xbox, DualShock 3, DualShock 4 / DualSense ja Nintendo Switch Pro, samuti jõutagasisidega laiendatud virtuaalsete kontrolleritega, nagu võidusõiduroolid. Samuti töötab see kontrolleritega Steam Deck Controller (Composite), SInput Gamepad ja Joypad-OS Steam Input Gamepad. Mängu tagasiside ja testvibratsioon esitatakse heliväljundi kaudu. Makrovibratsioon jääb kontrollerile.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Lähtesta vibratsioon heliks</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Suuna vibratsioon heliväljundisse</value></data>
@@ -5245,6 +5245,13 @@ PadForge ei saanud üksikasju faili crash.log kirjutada kausta, kus asub PadForg
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Üldvõimendus</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Üldine valjus, mida rakendatakse pärast iga hääle enda võimendust. Jätke varu, et neli häält koos mängides ei moonutaks.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Lähtesta üldvõimendus</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Minimaalne väljund</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Iga toon algab selle tugevusega kohe, kui selle mootor saab mis tahes vibratsiooni. Suurendage väärtust, kuni nõrk vibratsioon paneb vibraatori liikuma. Ükski toon ei kõla tugevamalt, kui teie määratud võimendused lubavad, seega jääb täisvibratsioon samaks. 0% on väljas.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Esitab madala mootori tooniga 1.5 sekundit kõige nõrgemat vibratsiooni.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Lähtesta minimaalne väljund</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Reageerimiskõver</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Kuidas iga toon kasvab kõige nõrgemast vibratsioonist kõige tugevamani. 1 on sirgjoon. Väiksemad väärtused teevad nõrga ja keskmise vibratsiooni tugevamaks ning jätavad täisvibratsiooni samaks.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Lähtesta reageerimiskõver</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Madal mootor</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Kõrge mootor</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Vasak päästik</value></data>
@@ -5542,7 +5549,7 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Pihuarvutite identiteedistringid ja tootja aruannete märkmed, mida võrreldi peidetud nuppude õppija jaoks. Kasutatud ainult dokumentatsioonina, GPL-koodi ei levitata.</value>
+    <value>Pihuarvutite identiteedistringid ja tootja aruannete märkmed, mida võrreldi peidetud nuppude õppija jaoks, ning Steam Decki haptilise tiksu ja klõpsu kestused. Kasutatud ainult dokumentatsioonina, GPL-koodi ei levitata.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook ja WiimoteHook</value>

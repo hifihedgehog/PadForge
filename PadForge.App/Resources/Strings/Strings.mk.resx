@@ -5341,7 +5341,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Макроа и менија</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Бас-шејкери</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Ги пушта вибрациите од играта како ниски тонови преку бас-шејкери или субвуфер.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>излезен уред, режим на канали, засилување, тон за секој мотор</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>излезен уред, режим на канали, засилување, минимален излез, крива на одзив, тон за секој мотор</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Работи со виртуелните контролери Xbox, DualShock 3, DualShock 4 / DualSense и Nintendo Switch Pro, како и со проширени виртуелни контролери со повратна сила, како тркачки волани. Работи и со Steam Deck Controller (Composite), SInput Gamepad и Joypad-OS Steam Input Gamepad. Повратната реакција од играта и „Тестирај вибрации“ се пуштаат преку аудиоизлезот. Вибрациите од макроа остануваат на контролерот.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Ресетирај „Вибрации во звук“</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Пренасочи ги вибрациите кон аудиоизлез</value></data>
@@ -5362,6 +5362,13 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Главно засилување</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Вкупна гласност што се применува по засилувањето на секој глас. Оставете резерва за четирите гласа да не се изобличат кога свират заедно.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Ресетирај го главното засилување</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Минимален излез</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Секој тон почнува со оваа јачина веднаш штом неговиот мотор ќе добие какви било вибрации. Зголемувајте ја додека слабите вибрации не го придвижат шејкерот. Ниту еден тон не свири посилно од засилувањата што сте ги поставиле, така што полните вибрации остануваат како што се. 0% е исклучено.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Ги пушта најслабите вибрации на тонот на нискиот мотор 1.5 секунди.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Ресетирај го минималниот излез</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Крива на одзив</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Како секој тон расте од најслабите до најсилните вибрации. 1 е права линија. Пониските вредности ги засилуваат слабите и средните вибрации, а полните ги оставаат какви што се.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Ресетирај ја кривата на одзив</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Низок мотор</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Висок мотор</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Лев тригер</value></data>
@@ -5665,7 +5672,7 @@ PadForge не можеше да ги запише деталите во crash.lo
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Низи за идентитет на рачни компјутери и белешки за извештаите на производителите, вкрстено проверени за учењето скриени копчиња. Прочитано само како документација, не се испорачува GPL-код.</value>
+    <value>Низи за идентитет на рачни компјутери и белешки за извештаите на производителите, вкрстено проверени за учењето скриени копчиња, како и траењата на хаптиката за чукање и клик на Steam Deck. Прочитано само како документација, не се испорачува GPL-код.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook и WiimoteHook</value>

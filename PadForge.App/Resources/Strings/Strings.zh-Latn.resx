@@ -5222,7 +5222,7 @@ PadForge wúfǎ jiāng xiángxì xìnxī xiěrù PadForge.exe pángbiān de cras
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Hóng yǔ càidān</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Dīyīn zhèndòngqì</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Tōngguò dīyīn zhèndòngqì huò dīyīnpào, yǐ dīpín yīn bōfàng yóuxì zhèndòng.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Shūchū shèbèi, shēngdào, zēngyì, měi gè mǎdá de yīndiào</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Shūchū shèbèi, shēngdào, zēngyì, zuìxiǎo shūchū, xiǎngyìng qūxiàn, měi gè mǎdá de yīndiào</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Shìyòng yú Xbox, DualShock 3, DualShock 4 / DualSense hé Nintendo Switch Pro xūnǐ kòngzhìqì, yǐjí zhīchí lìfǎnkuì de kuòzhǎn xūnǐ kòngzhìqì (lìrú sàichē fāngxiàngpán). Tóngyàng shìyòng yú Steam Deck Controller (Composite), SInput Gamepad hé Joypad-OS Steam Input Gamepad. Yóuxì fǎnkuì hé cèshì zhèndòng huì jìnrù yīnpín shūchū. Hóng zhèndòng réng liú zài kòngzhìqì shàng.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Chóngzhì zhèndòng zhuǎn yīnpín</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Jiāng zhèndòng fāsòng dào yīnpín shūchū</value></data>
@@ -5243,6 +5243,13 @@ PadForge wúfǎ jiāng xiángxì xìnxī xiěrù PadForge.exe pángbiān de cras
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Zǒng zēngyì</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Zài gè shēngbù zēngyì zhīhòu yìngyòng de zhěngtǐ yīnliàng. Qǐng liú yǒu yúliàng, bìmiǎn sì gè shēngbù diéjiā shí xuēbō.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Chóngzhì zǒng zēngyì</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Zuìxiǎo shūchū</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Zhǐyào duìyìng mǎdá shōudào rènhé zhèndòng, gè yīndiào jiù cóng cǐ qiángdù kāishǐ. Qǐng tiáo gāo cǐ zhí, zhídào wēiruò zhèndòng yě néng dàidòng zhèndòngqì. Rènhé yīndiào de qiángdù dōu bú huì chāoguò nǐ shèdìng de zēngyì, yīncǐ zuì qiáng zhèndòng bǎochí bú biàn. 0% wéi guānbì.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Yòng dīpín mǎdá de yīndiào bōfàng zuì ruò de zhèndòng 1.5 miǎo.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Chóngzhì zuìxiǎo shūchū</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Xiǎngyìng qūxiàn</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Gè yīndiào cóng zuì ruò zhèndòng dào zuì qiáng zhèndòng de zēngqiáng fāngshì. 1 wéi zhíxiàn. Jiào dī de zhí huì shǐ ruò zhèndòng hé zhōngděng zhèndòng gèng qiáng, zuì qiáng zhèndòng bǎochí bú biàn.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Chóngzhì xiǎngyìng qūxiàn</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Dīpín mǎdá</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Gāopín mǎdá</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Zuǒ bānjī</value></data>
@@ -5523,7 +5530,7 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   </data>
   <data name="About_InputPlumber" xml:space="preserve"><value>InputPlumber</value></data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Wèi yǐncáng ànjiàn xuéxíqì jiāochā héduì de zhǎngjī PC shíbié zìfúchuàn yǔ chǎngshāng bàogào shuōmíng. Jǐn zuòwéi wéndàng yuèdú, bù suí fù rènhé GPL dàimǎ.</value>
+    <value>Wèi yǐncáng ànjiàn xuéxíqì jiāochā héduì de zhǎngjī PC shíbié zìfúchuàn yǔ chǎngshāng bàogào shuōmíng, yǐjí Steam Deck de kāchā yǔ diǎnjī chùgǎn fǎnkuì de shícháng. Jǐn zuòwéi wéndàng yuèdú, bù suí fù rènhé GPL dàimǎ.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve"><value>linuxmotehook hé WiimoteHook</value></data>
   <data name="About_LinuxmotehookDesc" xml:space="preserve">

@@ -5050,7 +5050,7 @@ Hindi maisulat ng PadForge ang mga detalye sa crash.log sa tabi ng PadForge.exe.
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Mga Macro at Menu</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Bass Shakers</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Pinapatugtog ang game rumble bilang mababang tono sa mga bass shaker o sa isang subwoofer.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Output device, mga channel, gain, tono para sa bawat motor</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Output device, mga channel, gain, minimum na output, response curve, tono para sa bawat motor</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Gumagana sa mga virtual controller na Xbox, DualShock 3, DualShock 4 / DualSense, at Nintendo Switch Pro, at sa mga Extended virtual controller na may force feedback, tulad ng racing wheel. Gumagana rin ito sa Steam Deck Controller (Composite), SInput Gamepad at Joypad-OS Steam Input Gamepad. Tumutugtog sa audio output ang game feedback at Subukan ang Rumble. Nananatili sa controller ang macro rumble.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>I-reset ang Rumble to Audio</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>I-route ang Rumble sa Audio Output</value></data>
@@ -5071,6 +5071,13 @@ Hindi maisulat ng PadForge ang mga detalye sa crash.log sa tabi ng PadForge.exe.
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Master Gain</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Kabuuang lakas ng tunog na inilalapat pagkatapos ng sariling gain ng bawat voice. Magtira ng headroom para hindi mag-clip ang apat na voice kapag sabay silang tumugtog.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>I-reset ang Master Gain</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Minimum na Output</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Nagsisimula ang bawat tono sa ganitong lakas kaagad pagkatanggap ng motor nito ng anumang rumble. Taasan ito hanggang mapagalaw ng mahinang rumble ang shaker. Walang tonong tumutugtog nang mas malakas kaysa sa mga gain na itinakda mo, kaya hindi nagbabago ang buong rumble. Naka-off ang 0%.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Pinapatugtog ang pinakamahinang rumble sa tono ng Low Motor sa loob ng 1.5 segundo.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>I-reset ang Minimum na Output</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Response Curve</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Kung paano lumalakas ang bawat tono mula sa pinakamahinang rumble hanggang sa pinakamalakas. Ang 1 ay tuwid na linya. Ang mas mababang value ay nagpapalakas sa mahina at katamtamang rumble at hindi binabago ang buong rumble.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>I-reset ang Response Curve</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Low Motor</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>High Motor</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Kaliwang Trigger</value></data>
@@ -5371,7 +5378,7 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Mga identity string ng handheld PC at tala sa vendor-report na na-cross-check para sa hidden-button learner. Binasa bilang dokumentasyon lamang, walang GPL code na kasama.</value>
+    <value>Mga identity string ng handheld PC at tala sa vendor-report na na-cross-check para sa hidden-button learner, pati ang haba ng tick at click haptics ng Steam Deck. Binasa bilang dokumentasyon lamang, walang GPL code na kasama.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook at WiimoteHook</value>

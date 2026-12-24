@@ -5341,7 +5341,7 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Макросы и меню</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Бас-шейкеры</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Воспроизводит вибрацию от игры в виде низких тонов через бас-шейкеры или сабвуфер.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Устройство вывода, каналы, усиление, тон для каждого мотора</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Устройство вывода, каналы, усиление, минимальный выход, кривая отклика, тон для каждого мотора</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Работает с виртуальными контроллерами Xbox, DualShock 3, DualShock 4 / DualSense и Nintendo Switch Pro, а также с расширенными виртуальными контроллерами с силовой обратной связью, например гоночными рулями. Работает и с Steam Deck Controller (Composite), SInput Gamepad и Joypad-OS Steam Input Gamepad. Отдача от игры и «Проверить вибрацию» воспроизводятся через аудиовыход. Вибрация от макросов остается на контроллере.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Сбросить «Вибрация в звук»</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Направлять вибрацию на аудиовыход</value></data>
@@ -5362,6 +5362,13 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Общее усиление</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Общая громкость, которая применяется после собственного усиления каждого голоса. Оставляйте запас, чтобы четыре голоса не уходили в клиппинг, когда звучат вместе.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Сбросить общее усиление</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Минимальный выход</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Каждый тон начинается с этой силы, как только его мотор получает хоть какую-то вибрацию. Повышайте значение, пока слабая вибрация не начнет приводить шейкер в движение. Ни один тон не звучит громче, чем задано значениями «Усиление» и «Общее усиление», поэтому полная вибрация остается прежней. При 0% функция выключена.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Воспроизводит самую слабую вибрацию тоном низкочастотного мотора в течение 1.5 секунды.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Сбросить минимальный выход</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Кривая отклика</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Как каждый тон нарастает от самой слабой вибрации до самой сильной. 1 дает прямую линию. Значения ниже делают слабую и среднюю вибрацию сильнее, а полную оставляют без изменений.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Сбросить кривую отклика</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Низкочастотный мотор</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Высокочастотный мотор</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Левый триггер</value></data>
@@ -5665,7 +5672,7 @@ PadForge не смог записать подробности в crash.log ря
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Идентификационные строки портативных ПК и заметки об отчетах производителей, сверенные для распознавания скрытых кнопок. Использована только как документация, код под GPL не поставляется.</value>
+    <value>Идентификационные строки портативных ПК и заметки об отчетах производителей, сверенные для распознавания скрытых кнопок, а также длительности тактильной отдачи Steam Deck для короткого щелчка и щелчка при нажатии. Использована только как документация, код под GPL не поставляется.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook и WiimoteHook</value>

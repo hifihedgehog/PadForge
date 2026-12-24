@@ -7797,10 +7797,12 @@ namespace PadForge.ViewModels
         }
 
         /// <summary>Master gain percent, 0..100, applied after per-voice
-        /// gain. Default 50 keeps headroom for the four-voice sum.</summary>
+        /// gain. Default 50 keeps headroom for the four-voice sum. A file
+        /// edited by hand can hold any number, and what is read here is the
+        /// one the sound uses, as it is for the two settings below.</summary>
         public int RumbleAudioMasterGain
         {
-            get => RumbleAudioCfg?.MasterGainPercent ?? 50;
+            get => Math.Clamp(RumbleAudioCfg?.MasterGainPercent ?? 50, 0, 100);
             set
             {
                 var cfg = RumbleAudioCfg;
@@ -7809,6 +7811,42 @@ namespace PadForge.ViewModels
                 if (cfg.MasterGainPercent == v) return;
                 cfg.MasterGainPercent = v;
                 OnPropertyChanged(nameof(RumbleAudioMasterGain));
+                NotifyRumbleAudioConfigChanged();
+            }
+        }
+
+        /// <summary>The strength every tone starts from at the weakest
+        /// rumble, percent, 0..50 (#631). 0 is off.</summary>
+        public int RumbleAudioMinimumOutput
+        {
+            get => Math.Clamp(RumbleAudioCfg?.MinimumOutputPercent ?? 0, 0, RumbleAudioConfig.MaxMinimumOutputPercent);
+            set
+            {
+                var cfg = RumbleAudioCfg;
+                if (cfg == null) return;
+                int v = Math.Clamp(value, 0, RumbleAudioConfig.MaxMinimumOutputPercent);
+                if (cfg.MinimumOutputPercent == v) return;
+                cfg.MinimumOutputPercent = v;
+                OnPropertyChanged(nameof(RumbleAudioMinimumOutput));
+                NotifyRumbleAudioConfigChanged();
+            }
+        }
+
+        /// <summary>The response curve's exponent, 0.20..1.00 (#631), stored
+        /// in hundredths. 1 is a straight line.</summary>
+        public double RumbleAudioResponseCurve
+        {
+            get => Math.Clamp(RumbleAudioCfg?.ResponseCurvePercent ?? RumbleAudioConfig.MaxResponseCurvePercent,
+                RumbleAudioConfig.MinResponseCurvePercent, RumbleAudioConfig.MaxResponseCurvePercent) / 100.0;
+            set
+            {
+                var cfg = RumbleAudioCfg;
+                if (cfg == null || !double.IsFinite(value)) return;
+                int v = (int)Math.Round(Math.Clamp(value * 100.0,
+                    RumbleAudioConfig.MinResponseCurvePercent, RumbleAudioConfig.MaxResponseCurvePercent));
+                if (cfg.ResponseCurvePercent == v) return;
+                cfg.ResponseCurvePercent = v;
+                OnPropertyChanged(nameof(RumbleAudioResponseCurve));
                 NotifyRumbleAudioConfigChanged();
             }
         }
@@ -7887,6 +7925,8 @@ namespace PadForge.ViewModels
             OnPropertyChanged(nameof(RumbleAudioEndpointId));
             OnPropertyChanged(nameof(RumbleAudioChannelMode));
             OnPropertyChanged(nameof(RumbleAudioMasterGain));
+            OnPropertyChanged(nameof(RumbleAudioMinimumOutput));
+            OnPropertyChanged(nameof(RumbleAudioResponseCurve));
             OnPropertyChanged(nameof(RumbleAudioTabVisible));
         }
 
@@ -7954,10 +7994,19 @@ namespace PadForge.ViewModels
         public RelayCommand ResetRumbleAudioMasterGainCommand =>
             _resetRumbleAudioMasterGainCommand ??= new RelayCommand(() => RumbleAudioMasterGain = 50);
 
+        private RelayCommand _resetRumbleAudioMinimumOutputCommand;
+        public RelayCommand ResetRumbleAudioMinimumOutputCommand =>
+            _resetRumbleAudioMinimumOutputCommand ??= new RelayCommand(() => RumbleAudioMinimumOutput = 0);
+
+        private RelayCommand _resetRumbleAudioResponseCurveCommand;
+        public RelayCommand ResetRumbleAudioResponseCurveCommand =>
+            _resetRumbleAudioResponseCurveCommand ??= new RelayCommand(() => RumbleAudioResponseCurve = 1.0);
+
         private RelayCommand _resetRumbleAudioAllCommand;
         /// <summary>Card-level Reset All: endpoint to system default, mono,
-        /// master gain 50, every voice to enabled / 100 / default carrier.
-        /// Keeps Enabled as it is (the enable row's own reset covers it).</summary>
+        /// master gain 50, no minimum output, a straight response curve,
+        /// every voice to enabled / 100 / default carrier. Keeps Enabled as
+        /// it is (the enable row's own reset covers it).</summary>
         public RelayCommand ResetRumbleAudioAllCommand =>
             _resetRumbleAudioAllCommand ??= new RelayCommand(() =>
             {
@@ -7965,9 +8014,19 @@ namespace PadForge.ViewModels
                 RumbleAudioEndpointId = string.Empty;
                 RumbleAudioChannelMode = string.Empty;
                 RumbleAudioMasterGain = 50;
+                RumbleAudioMinimumOutput = 0;
+                RumbleAudioResponseCurve = 1.0;
                 foreach (var voice in RumbleAudioVoices)
                     voice.ResetToDefault();
             });
+
+        private RelayCommand _rumbleAudioTestMinimumCommand;
+        /// <summary>Plays the weakest rumble on the low voice for 1.5
+        /// seconds, so the minimum output is found by feel. Every other test
+        /// that reaches the shakers plays full rumble.</summary>
+        public RelayCommand RumbleAudioTestMinimumCommand =>
+            _rumbleAudioTestMinimumCommand ??= new RelayCommand(() =>
+                RumbleAudioService.PulseTestVoice(PadIndex, 0, 1500, RumbleAudioService.WeakestRumble));
 
         private RelayCommand _rumbleAudioSweepCommand;
         /// <summary>Resonance finder: sweeps 20..120 Hz over eight seconds

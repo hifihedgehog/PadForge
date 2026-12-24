@@ -5341,7 +5341,7 @@ PadForge không ghi được chi tiết vào crash.log cạnh PadForge.exe. Đ�
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Macro và menu</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Bộ rung bass</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Phát rung của trò chơi dưới dạng âm tần số thấp qua bộ rung bass hoặc loa siêu trầm.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Thiết bị đầu ra, chế độ kênh, độ lợi, âm riêng cho từng mô-tơ</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Thiết bị đầu ra, chế độ kênh, độ lợi, đầu ra tối thiểu, đường cong đáp ứng, âm riêng cho từng mô-tơ</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Hoạt động với các tay cầm ảo Xbox, DualShock 3, DualShock 4 / DualSense và Nintendo Switch Pro, cùng các tay cầm ảo Mở rộng có phản hồi lực, chẳng hạn vô lăng đua xe. Nó cũng hoạt động với Steam Deck Controller (Composite), SInput Gamepad và Joypad-OS Steam Input Gamepad. Phản hồi của trò chơi và Thử rung được phát qua đầu ra âm thanh. Rung từ macro vẫn ở trên tay cầm.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Đặt lại Rung thành âm thanh</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Định tuyến rung sang một đầu ra âm thanh</value></data>
@@ -5362,6 +5362,13 @@ PadForge không ghi được chi tiết vào crash.log cạnh PadForge.exe. Đ�
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Độ lợi tổng</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Độ to tổng thể được áp dụng sau độ lợi riêng của từng tiếng. Hãy chừa khoảng dự phòng để bốn tiếng không bị vỡ khi phát cùng nhau.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Đặt lại độ lợi tổng</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Đầu ra tối thiểu</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Mỗi âm bắt đầu ở cường độ này ngay khi mô-tơ của nó nhận được bất kỳ rung nào. Hãy tăng giá trị cho đến khi rung yếu làm bộ rung chuyển động. Không âm nào phát mạnh hơn các mức độ lợi bạn đã đặt, nên rung tối đa vẫn giữ nguyên. 0% là tắt.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Phát mức rung yếu nhất trên âm của Mô-tơ tần thấp trong 1.5 giây.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Đặt lại đầu ra tối thiểu</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Đường cong đáp ứng</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Cách mỗi âm tăng dần từ mức rung yếu nhất đến mạnh nhất. 1 là đường thẳng. Giá trị thấp hơn làm rung yếu và trung bình mạnh hơn và giữ nguyên rung tối đa.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Đặt lại đường cong đáp ứng</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Mô-tơ tần thấp</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Mô-tơ tần cao</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Cò trái</value></data>
@@ -5665,7 +5672,7 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Các chuỗi nhận dạng PC cầm tay và ghi chú về report của hãng được đối chiếu cho bộ học nút ẩn. Chỉ được đọc làm tài liệu, không có mã GPL nào được phát hành kèm.</value>
+    <value>Các chuỗi nhận dạng PC cầm tay và ghi chú về report của hãng được đối chiếu cho bộ học nút ẩn. Độ dài của phản hồi xúc giác dạng nhịp và dạng nhấp trên Steam Deck cũng được đối chiếu. Chỉ được đọc làm tài liệu, không có mã GPL nào được phát hành kèm.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook và WiimoteHook</value>

@@ -5200,7 +5200,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Մաքրօներ եւ ցանկեր</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Պասի թրթռիչներ</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Խաղի թրթռումը կը հնչեցնէ որպէս ցածր հնչիւններ՝ պասի թրթռիչներով կամ ցածրաձայն բարձրախօսով։</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Ելքի սարք, ալիքներ, ուժեղացում, իւրաքանչիւր մոթորի հնչիւն</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Ելքի սարք, ալիքներ, ուժեղացում, նուազագոյն ելք, պատասխանի կոր, իւրաքանչիւր մոթորի հնչիւն</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Կ'աշխատի Xbox, DualShock 3, DualShock 4 / DualSense եւ Nintendo Switch Pro վիրթուալ կառավարիչներու հետ, ինչպէս նաեւ ուժային արձագանգով «Ընդլայնուած» վիրթուալ կառավարիչներու, օրինակ՝ մրցարշաւի ղեկերու հետ։ Կ'աշխատի նաեւ Steam Deck Controller (Composite)-ի, SInput Gamepad-ի եւ Joypad-OS Steam Input Gamepad-ի հետ։ Խաղի արձագանգը եւ «Թրթռումի փորձարկում»-ը կը հնչեն ձայնային ելքով։ Մաքրօի թրթռումը կը մնայ կառավարիչին վրայ։</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Վերակայել «Թրթռում ձայնի»</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Թրթռումը ուղղել ձայնային ելքի</value></data>
@@ -5221,6 +5221,13 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Ընդհանուր ուժեղացում</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Ընդհանուր բարձրութիւնը, որ կը կիրառուի իւրաքանչիւր աղբիւրի սեփական ուժեղացումէն ետք։ Պահուստ թողէք, որպէսզի չորս աղբիւրները միասին հնչելու ատեն չաղաւաղուին։</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Վերակայել ընդհանուր ուժեղացումը</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Նուազագոյն ելք</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Իւրաքանչիւր հնչիւն այս ուժէն կը սկսի, հազիւ որ իր մոթորը որեւէ թրթռում ստանայ։ Բարձրացուցէք զայն, մինչեւ որ տկար թրթռումը շարժէ թրթռիչը։ Ոչ մէկ հնչիւն ձեր սահմանած ուժեղացումներէն աւելի ուժեղ կը հնչէ, ուստի լրիւ թրթռումը կը մնայ ինչպէս որ է։ 0%-ի պարագային անջատուած է։</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Ամէնէն տկար թրթռումը կը հնչեցնէ ցածր մոթորի հնչիւնով՝ 1.5 երկվայրկեան։</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Վերակայել նուազագոյն ելքը</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Պատասխանի կոր</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Թէ ինչպէս իւրաքանչիւր հնչիւն կ'աճի ամէնէն տկար թրթռումէն մինչեւ ամէնէն ուժեղը։ 1-ը ուղիղ գիծ է։ Աւելի ցած արժէքները տկար եւ միջին թրթռումը կ'ուժեղացնեն եւ լրիւ թրթռումը կը թողուն այնպէս, ինչպէս որ է։</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Վերակայել պատասխանի կորը</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Ցածր մոթոր</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Բարձր մոթոր</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Ձախ ձգան</value></data>
@@ -5516,7 +5523,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Ձեռքի համակարգիչներու ինքնութեան տողեր եւ արտադրողի զեկոյցներու նշումներ, խաչաձեւ ստուգուած թաքուն կոճակներու սորվողին համար։ Կարդացուած միայն որպէս փաստաթղթաւորում, GPL կոդ չի ներառուիր։</value>
+    <value>Ձեռքի համակարգիչներու ինքնութեան տողեր եւ արտադրողի զեկոյցներու նշումներ, խաչաձեւ ստուգուած թաքուն կոճակներու սորվողին համար, ինչպէս նաեւ Steam Deck-ի տկտկոցի եւ սեղմումի հպական արձագանգներուն տեւողութիւնները։ Կարդացուած միայն որպէս փաստաթղթաւորում, GPL կոդ չի ներառուիր։</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook եւ WiimoteHook</value>

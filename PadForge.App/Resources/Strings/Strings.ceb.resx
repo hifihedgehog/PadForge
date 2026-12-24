@@ -4339,7 +4339,7 @@ Dili masulat sa PadForge ang mga detalye sa crash.log tupad sa PadForge.exe. Aro
   <data name="Workshop_Tr_MenuSurfaceNotSupported" xml:space="preserve"><value>wala gisuportahan ang host surface sa menu ({0})</value></data>
   <data name="Workshop_Tr_MenuIconUnresolved" xml:space="preserve"><value>wala maila ang icon sa cell sa menu ({0}), busa magpabilin ang text label sa cell</value></data>
   <data name="Pad_Tab_Output" xml:space="preserve"><value>Output</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Device sa output, mga channel, gain, tono alang sa matag motor</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Device sa output, mga channel, gain, minimum nga output, response curve, tono alang sa matag motor</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Molihok sa Xbox, DualShock 3, DualShock 4 / DualSense, ug Nintendo Switch Pro nga mga virtual nga controller, lakip ang mga Extended nga virtual nga controller nga adunay force feedback, sama sa mga racing wheel. Molihok usab kini sa Steam Deck Controller (Composite), sa SInput Gamepad ug sa Joypad-OS Steam Input Gamepad. Ang feedback sa dula ug ang Sulayi ang rumble mopatokar pinaagi sa audio output. Ang rumble sa macro magpabilin sa controller.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>I-reset ang Rumble ngadto sa audio</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Ipadala ang rumble ngadto sa audio output</value></data>
@@ -4360,6 +4360,13 @@ Dili masulat sa PadForge ang mga detalye sa crash.log tupad sa PadForge.exe. Aro
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Master gain</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Kinatibuk-ang kakusog nga gigamit human sa kaugalingong gain sa matag voice. Pagbilin og headroom aron dili mag-clip ang upat ka voice kung magdungan sila og patokar.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>I-reset ang master gain</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Minimum nga output</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Magsugod ang matag tono niini nga kakusog dayon nga makadawat og bisan unsang rumble ang motor niini. Patas-a kini hangtod mapalihok sa huyang nga rumble ang shaker. Walay tono nga motokar nga mas kusog kay sa mga gain nga imong gitakda, busa ang bug-os nga rumble magpabilin nga mao gihapon. Ang 0% kay off.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Patokaron ang labing huyang nga rumble sa tono sa ubos nga motor sulod sa 1.5 segundo.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>I-reset ang minimum nga output</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Response curve</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Kung giunsa pagkusog sa matag tono gikan sa labing huyang nga rumble ngadto sa labing kusog. Ang 1 kay tul-id nga linya. Ang mas ubos nga mga kantidad mopakusog sa huyang ug kasarangan nga rumble ug dili mousab sa bug-os nga rumble.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>I-reset ang response curve</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Ubos nga motor</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Taas nga motor</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Wala nga trigger</value></data>
@@ -4656,7 +4663,7 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Mga identity string sa handheld PC ug mga nota sa vendor report nga gi-cross-check para sa hidden-button learner. Gibasa isip dokumentasyon lang, walay GPL code nga gilakip.</value>
+    <value>Mga identity string sa handheld PC ug mga nota sa vendor report nga gi-cross-check para sa hidden-button learner, ug ang gidugayon sa haptics sa tick ug sa click sa Steam Deck. Gibasa isip dokumentasyon lang, walay GPL code nga gilakip.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook ug WiimoteHook</value>

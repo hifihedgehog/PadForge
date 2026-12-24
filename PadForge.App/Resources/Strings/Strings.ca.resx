@@ -5225,7 +5225,7 @@ PadForge no ha pogut escriure els detalls a crash.log al costat de PadForge.exe.
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Macros i menús</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Bass shakers</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Reprodueix la vibració del joc com a tons greus a través de bass shakers o d'un subwoofer.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Dispositiu de sortida, canals, guany, un to per a cada motor</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Dispositiu de sortida, canals, guany, sortida mínima, corba de resposta, un to per a cada motor</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Funciona amb els comandaments virtuals Xbox, DualShock 3, DualShock 4 / DualSense i Nintendo Switch Pro, a més dels comandaments virtuals ampliats amb retroacció de força, com els volants de curses. També funciona amb el Steam Deck Controller (Composite), el SInput Gamepad i el Joypad-OS Steam Input Gamepad. La resposta del joc i Prova la vibració es reprodueixen per la sortida d'àudio. La vibració de les macros es manté al comandament.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Restableix la vibració a àudio</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Envia la vibració a una sortida d'àudio</value></data>
@@ -5246,6 +5246,13 @@ PadForge no ha pogut escriure els detalls a crash.log al costat de PadForge.exe.
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Guany general</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Volum global que s'aplica després del guany propi de cada veu. Deixa marge perquè les quatre veus no saturin quan sonin alhora.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Restableix el guany general</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Sortida mínima</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Cada to comença amb aquesta força tan bon punt el seu motor rep qualsevol vibració. Apuja-la fins que una vibració feble mogui el shaker. Cap to sona més fort que els guanys que has definit, així que la vibració màxima es queda com està. 0% és desactivat.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Reprodueix la vibració més feble amb el to del motor greu durant 1.5 segons.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Restableix la sortida mínima</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Corba de resposta</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Com creix cada to des de la vibració més feble fins a la més forta. 1 és una línia recta. Els valors més baixos fan més fortes les vibracions febles i mitjanes i deixen la vibració màxima tal com és.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Restableix la corba de resposta</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Motor greu</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Motor agut</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Gallet esquerre</value></data>
@@ -5546,7 +5553,7 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Cadenes d'identitat de PC de mà i notes sobre els informes dels fabricants, contrastades per a l'aprenentatge de botons ocults. Llegit només com a documentació, no s'hi inclou cap codi GPL.</value>
+    <value>Cadenes d'identitat de PC de mà i notes sobre els informes dels fabricants, contrastades per a l'aprenentatge de botons ocults. També la durada dels tics i clics hàptics d'una Steam Deck. Llegit només com a documentació, no s'hi inclou cap codi GPL.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook i WiimoteHook</value>

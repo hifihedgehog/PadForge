@@ -3741,6 +3741,7 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Cov macro thiab menu</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Cov bass shaker</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Ua kev co ntawm game ua suab qis hla bass shaker lossis subwoofer.</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Khoom siv output, channel, gain, output tsawg tshaj plaws, kab nkhaus ntawm kev teb, ib lub suab rau txhua lub motor</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Ua haujlwm nrog cov virtual controller Xbox, DualShock 3, DualShock 4 / DualSense, thiab Nintendo Switch Pro, thiab cov virtual controller Extended uas muaj force feedback, xws li log tsav tsheb. Nws kuj ua haujlwm nrog Steam Deck Controller (Composite), SInput Gamepad thiab Joypad-OS Steam Input Gamepad. Kev teb ntawm game thiab Sim kev co ua hla audio output. Kev co ntawm macro tseem nyob ntawm controller.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Rov teeb tsa kev co rau suab dua</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Xa kev co mus rau ib qho audio output</value></data>
@@ -3760,6 +3761,13 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Pad_RumbleAudio_ResetChannelMode" xml:space="preserve"><value>Rov teeb tsa dua hom channel</value></data>
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Gain tag nrho</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Rov teeb tsa dua gain tag nrho</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Output tsawg tshaj plaws</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Txhua lub suab pib ntawm lub zog no tam sim thaum nws lub motor tau txais kev co me npaum li cas los xij. Nce nws kom txog thaum kev co me ua rau lub shaker txav. Tsis muaj lub suab twg nrov dua cov gain uas koj teeb tsa, yog li kev co puv tseem nyob li qub. 0% yog kaw.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Tso qhov kev co me tshaj plaws ntawm lub suab ntawm motor qis rau 1.5 vib nas this.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Rov teeb tsa dua output tsawg tshaj plaws</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Kab nkhaus ntawm kev teb</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Txhua lub suab nce li cas txij ntawm qhov kev co me tshaj plaws mus txog qhov muaj zog tshaj plaws. 1 yog ib txoj kab ncaj. Cov nqi qis dua ua rau kev co me thiab kev co nruab nrab muaj zog dua thiab cia kev co puv nyob li qub.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Rov teeb tsa dua kab nkhaus ntawm kev teb</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Motor qis</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Motor siab</value></data>
   <data name="Pad_LockFeedback_FoldHint" xml:space="preserve"><value>Lub cim thaum tsav tsheb tig kawg nkaus</value></data>

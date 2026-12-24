@@ -5341,7 +5341,7 @@ A PadForge nem tudta a részleteket a PadForge.exe melletti crash.log fájlba í
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Makrók és menük</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Bass shakerek</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>A játék rezgését mély hangokként játssza le bass shakereken vagy mélysugárzón keresztül.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Kimeneti eszköz, csatornák, erősítés, hang minden motorhoz</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Kimeneti eszköz, csatornák, erősítés, minimális kimenet, válaszgörbe, hang minden motorhoz</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Xbox, DualShock 3, DualShock 4 / DualSense és Nintendo Switch Pro virtuális kontrollerekkel működik, valamint erő-visszacsatolásos Bővített virtuális kontrollerekkel, például versenykormányokkal. Működik a Steam Deck Controller (Composite), az SInput Gamepad és a Joypad-OS Steam Input Gamepad kontrollerrel is. A játék visszajelzése és a Rezgés tesztelése a hangkimeneten szólal meg. A makróból indított rezgés a kontrolleren marad.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>A Rezgés hangként visszaállítása</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Rezgés irányítása hangkimenetre</value></data>
@@ -5362,6 +5362,13 @@ A PadForge nem tudta a részleteket a PadForge.exe melletti crash.log fájlba í
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Fő erősítés</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Az egyes szólamok saját erősítése után alkalmazott teljes hangerő. Hagyjon tartalékot, hogy a négy szólam ne vezéreljen túl, amikor együtt szólnak.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Fő erősítés visszaállítása</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Minimális kimenet</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Minden hang ezen az erősségen indul, amint a motorja bármilyen rezgést kap. Növelje addig, amíg a gyenge rezgés is megmozdítja a bass shakert. Egyetlen hang sem szól erősebben a beállított erősítéseknél, így a teljes rezgés változatlan marad. A 0% kikapcsolt állapot.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>A leggyengébb rezgést játssza le a mély motor hangján 1.5 másodpercig.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Minimális kimenet visszaállítása</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Válaszgörbe</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Hogyan erősödik az egyes hangok ereje a leggyengébb rezgéstől a legerősebbig. Az 1 egyenes vonal. Az alacsonyabb értékek erősebbé teszik a gyenge és a közepes rezgést, a teljes rezgést pedig változatlanul hagyják.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Válaszgörbe visszaállítása</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Mély motor</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Magas motor</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Bal ravasz</value></data>
@@ -5665,7 +5672,7 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Kézi PC-k azonosító karakterláncai és gyártói jelentésekkel kapcsolatos jegyzetek, a rejtett gombok betanítójához ellenőrizve. Kizárólag dokumentációként olvasva, a program nem tartalmaz GPL-kódot.</value>
+    <value>Kézi PC-k azonosító karakterláncai és gyártói jelentésekkel kapcsolatos jegyzetek, a rejtett gombok betanítójához ellenőrizve. Innen származik a Steam Deck haptikus kattanásának és kattintásának hossza is. Kizárólag dokumentációként olvasva, a program nem tartalmaz GPL-kódot.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook és WiimoteHook</value>

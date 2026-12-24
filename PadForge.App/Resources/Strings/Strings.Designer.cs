@@ -5715,6 +5715,13 @@ public class Strings : INotifyPropertyChanged
     public string Pad_RumbleAudio_MasterGain => Get("Pad_RumbleAudio_MasterGain");
     public string Pad_RumbleAudio_MasterGain_Tooltip => Get("Pad_RumbleAudio_MasterGain_Tooltip");
     public string Pad_RumbleAudio_ResetMasterGain => Get("Pad_RumbleAudio_ResetMasterGain");
+    public string Pad_RumbleAudio_MinimumOutput => Get("Pad_RumbleAudio_MinimumOutput");
+    public string Pad_RumbleAudio_MinimumOutput_Tooltip => Get("Pad_RumbleAudio_MinimumOutput_Tooltip");
+    public string Pad_RumbleAudio_TestMinimumOutput_Tooltip => Get("Pad_RumbleAudio_TestMinimumOutput_Tooltip");
+    public string Pad_RumbleAudio_ResetMinimumOutput => Get("Pad_RumbleAudio_ResetMinimumOutput");
+    public string Pad_RumbleAudio_ResponseCurve => Get("Pad_RumbleAudio_ResponseCurve");
+    public string Pad_RumbleAudio_ResponseCurve_Tooltip => Get("Pad_RumbleAudio_ResponseCurve_Tooltip");
+    public string Pad_RumbleAudio_ResetResponseCurve => Get("Pad_RumbleAudio_ResetResponseCurve");
     public string Pad_RumbleAudio_Voice_Low => Get("Pad_RumbleAudio_Voice_Low");
     public string Pad_RumbleAudio_Voice_High => Get("Pad_RumbleAudio_Voice_High");
     public string Pad_RumbleAudio_Voice_TriggerLeft => Get("Pad_RumbleAudio_Voice_TriggerLeft");

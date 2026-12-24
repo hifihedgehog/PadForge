@@ -5341,7 +5341,7 @@ PadForge tidak dapat menulis rinciannya ke crash.log di samping PadForge.exe. Un
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Makro dan menu</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Bass shaker</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Memutar getaran game sebagai nada rendah melalui bass shaker atau subwoofer.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Perangkat output, saluran, gain, nada untuk tiap motor</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Perangkat output, saluran, gain, output minimum, kurva respons, nada untuk tiap motor</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Berfungsi dengan kontroler virtual Xbox, DualShock 3, DualShock 4 / DualSense, dan Nintendo Switch Pro, serta kontroler virtual Diperluas yang memiliki force feedback, seperti setir balap. Juga berfungsi dengan Steam Deck Controller (Composite), SInput Gamepad, dan Joypad-OS Steam Input Gamepad. Umpan balik game dan Uji getaran diputar melalui output audio. Getaran makro tetap di kontroler.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Atur ulang getaran ke audio</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Rutekan getaran ke output audio</value></data>
@@ -5362,6 +5362,13 @@ PadForge tidak dapat menulis rinciannya ke crash.log di samping PadForge.exe. Un
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Gain utama</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Kenyaringan keseluruhan yang diterapkan setelah gain masing-masing suara. Sisakan headroom agar keempat suara tidak mengalami clipping saat diputar bersamaan.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Atur ulang gain utama</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Output minimum</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Setiap nada dimulai pada kekuatan ini begitu motornya menerima getaran sekecil apa pun. Naikkan sampai getaran lemah menggerakkan shaker. Tidak ada nada yang diputar lebih keras daripada gain yang Anda atur, sehingga getaran penuh tetap seperti semula. 0% berarti nonaktif.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Memutar getaran paling lemah pada nada motor rendah selama 1.5 detik.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Atur ulang output minimum</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Kurva respons</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Cara setiap nada menguat dari getaran paling lemah ke yang paling kuat. 1 adalah garis lurus. Nilai yang lebih rendah membuat getaran lemah dan sedang lebih kuat dan membiarkan getaran penuh apa adanya.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Atur ulang kurva respons</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Motor rendah</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Motor tinggi</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Pelatuk kiri</value></data>
@@ -5665,7 +5672,7 @@ Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerluk
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>String identitas PC genggam dan catatan laporan vendor yang diperiksa silang untuk pembelajar tombol tersembunyi. Dibaca hanya sebagai dokumentasi, tidak ada kode GPL yang disertakan.</value>
+    <value>String identitas PC genggam dan catatan laporan vendor yang diperiksa silang untuk pembelajar tombol tersembunyi, serta durasi haptik detak dan klik pada Steam Deck. Dibaca hanya sebagai dokumentasi, tidak ada kode GPL yang disertakan.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook dan WiimoteHook</value>

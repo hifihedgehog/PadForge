@@ -3465,6 +3465,7 @@ Kodi mukufuna kuti PadForge iwachotse tsopano? Izi zimafuna chilolezo cha woyang
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Ma macro ndi ma menyu</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Ma shaker a bass</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Imaimba kunjenjemera kwa masewera ngati mawu otsika kudzera m'ma shaker a bass kapena subwoofer.</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Chipangizo chotulutsa mawu, matchanelo, gain, mphamvu yochepa kwambiri, curve ya kayankhidwe, mawu a mota iliyonse</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Tumizani kunjenjemera ku chotulutsa mawu</value></data>
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>Imaimba kunjenjemera ndi force feedback zomwe kontrola ya pakompyuta iyi imalandira ngati mawu otsika pa chotulutsa mawu chosankhidwa. Kuzimitsa sikusintha chilichonse chokhazikitsidwa.</value></data>
   <data name="Pad_RumbleAudio_OutputDevice" xml:space="preserve"><value>Chipangizo chotulutsa mawu</value></data>
@@ -5453,4 +5454,11 @@ Kopi ya mtundu wakale ili mu foda iyi: {1}</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Cholowetsa chilichonse pa chipangizo choperekedwa ku slot iyi, kuphatikizapo gesture ya touchpad kapena selo la menyu, kapena ziwiri zogwiridwa pamodzi. Opens On imasankha momwe kudina kwake kumatsegulira ndi kutsekera menyu, ndipo pamenepo Steer With imangosuntha chizindikiro cha selo losankhidwa. Ngati “Imatsegulidwa ndi” ilibe kanthu, mzere wa mawu womwe uli pansi pake umanena chomwe chimatsegula menyu.</value></data>
   <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Cholowetsa chomwe chimayendetsa menyu iyi, chowerengedwa kuchokera ku makontrola enieni operekedwa ku slot iyi. Mzere womwe uli pansi pa Imatsegulidwa ndi ukanena choncho, chimatsegulanso menyu: stick ikakankhidwa kupitirira Engage Deadzone, touchpad ikakhudzidwa.</value></data>
   <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Pa ma stick, mtunda womwe muyenera kukankhira maselo a menyu yozungulira asanasonyezedwe ngati osankhidwa, ndiponso menyu isanatsegulidwe ngati kukankhako ndi komwe kumaitsegula. Pa menyu yozungulira ndi malo apakatinso a ma stick ndi ma touchpad: mkati mwake, selo lapakati limasankhidwa ngati lilipo.</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Mphamvu yochepa kwambiri</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Mawu aliwonse amayamba pa mphamvu iyi mota yawo ikangolandira kunjenjemera kulikonse. Ikwezeni mpaka kunjenjemera kofooka kugwedeze shaker. Palibe mawu omwe amaimba mwamphamvu kuposa gain yomwe mwakhazikitsa, choncho kunjenjemera kwamphamvu kwambiri kumakhalabe momwe kulili. 0% ndi yozimitsidwa.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Imaimba kunjenjemera kofooka kwambiri pa mawu a mota yotsika kwa masekondi 1.5.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Bwezeretsani mphamvu yochepa kwambiri</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Curve ya kayankhidwe</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Momwe mawu aliwonse amakulira kuchokera pa kunjenjemera kofooka kwambiri mpaka kwamphamvu kwambiri. 1 ndi mzere wowongoka. Manambala otsika amalimbitsa kunjenjemera kofooka ndi kwapakati, ndipo amasiya kunjenjemera kwamphamvu kwambiri monga kulili.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Bwezeretsani curve ya kayankhidwe</value></data>
 </root>

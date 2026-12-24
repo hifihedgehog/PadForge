@@ -5213,7 +5213,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Pad_Section_Macros" xml:space="preserve"><value>ماکرۆکان و مێنیوەکان</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>لەرزێنەرەکانی باس</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>لەرزینی یاری وەک تۆنی نزم لە ڕێگەی لەرزێنەرەکانی باس یان سەبوۆفەرێکەوە لێدەدات.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>ئامێری دەرچوو، کەناڵەکان، بەهێزکردن، تۆنێک بۆ هەر مۆتۆرێک</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>ئامێری دەرچوو، کەناڵەکان، بەهێزکردن، کەمترین دەرچوو، چەماوەی وەڵامدانەوە، تۆنێک بۆ هەر مۆتۆرێک</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>لەگەڵ کۆنترۆڵەرە مەجازییەکانی Xbox، DualShock 3، DualShock 4 / DualSense و Nintendo Switch Pro کار دەکات، هەروەها کۆنترۆڵەرە مەجازییە Extendedەکان کە فیدباکی هێزیان هەیە، وەک سوکانی پێشبڕکێ. هەروەها لەگەڵ Steam Deck Controller (Composite)، SInput Gamepad و Joypad-OS Steam Input Gamepad کار دەکات. فیدباکی یاری و «تاقیکردنەوەی لەرزین» لە ڕێگەی دەرچووی دەنگەوە لێدەدرێن. لەرزینی ماکرۆ لەسەر کۆنترۆڵەرەکە دەمێنێتەوە.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>گەڕاندنەوەی لەرزین بۆ دەنگ</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>ناردنی لەرزین بۆ دەرچوویەکی دەنگ</value></data>
@@ -5234,6 +5234,13 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>بەهێزکردنی گشتی</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>بەرزی دەنگی گشتی کە دوای بەهێزکردنی خودی هەر دەنگێک جێبەجێ دەکرێت. بۆشایی بهێڵەرەوە بۆ ئەوەی چوار دەنگەکە کاتێک پێکەوە لێدەدرێن نەشێوێن.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>گەڕاندنەوەی بەهێزکردنی گشتی</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>کەمترین دەرچوو</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>هەر تۆنێک لەم هێزەوە دەست پێدەکات هەر کە مۆتۆرەکەی هەر لەرزینێکی پێبگات. بەرزی بکەرەوە تا لەرزینی لاواز لەرزێنەرەکە دەجووڵێنێت. هیچ تۆنێک لەو بەهێزکردنانە بەهێزتر لێنادرێت کە داتناون، بۆیە لەرزینی تەواو وەک خۆی دەمێنێتەوە. 0% داخراوە.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>لاوازترین لەرزین لەسەر تۆنی مۆتۆری نزم بۆ 1.5 چرکە لێدەدات.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>گەڕاندنەوەی کەمترین دەرچوو</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>چەماوەی وەڵامدانەوە</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>هەر تۆنێک چۆن لە لاوازترین لەرزینەوە تا بەهێزترین زیاد دەکات. 1 هێڵێکی ڕاستە. بەهای نزمتر لەرزینی لاواز و مامناوەند بەهێزتر دەکات و لەرزینی تەواو وەک خۆی دەهێڵێتەوە.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>گەڕاندنەوەی چەماوەی وەڵامدانەوە</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>مۆتۆری نزم</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>مۆتۆری بەرز</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>تریگەری چەپ</value></data>
@@ -5533,7 +5540,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>دەقەکانی ناسنامەی کۆمپیوتەری دەستی و تێبینییەکانی ڕاپۆرتی فرۆشیار کە بۆ فێرکەری دوگمە شاراوەکان بەراورد کراون. تەنها وەک بەڵگەنامە خوێندراوەتەوە، هیچ کۆدێکی GPL لەگەڵ بەرنامەکەدا نییە.</value>
+    <value>دەقەکانی ناسنامەی کۆمپیوتەری دەستی و تێبینییەکانی ڕاپۆرتی فرۆشیار کە بۆ فێرکەری دوگمە شاراوەکان بەراورد کراون، هەروەها ماوەی هاپتیکی لەرزەی کورت و هاپتیکی کرتەی Steam Deck. تەنها وەک بەڵگەنامە خوێندراوەتەوە، هیچ کۆدێکی GPL لەگەڵ بەرنامەکەدا نییە.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook و WiimoteHook</value>

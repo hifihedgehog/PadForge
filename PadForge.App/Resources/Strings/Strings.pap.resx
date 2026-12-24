@@ -3938,7 +3938,7 @@ PadForge no por a skirbi e detayenan den crash.log banda di PadForge.exe. Pa rap
   <data name="Workshop_Tr_MenuSurfaceNotSupported" xml:space="preserve"><value>superfisie host di menu no ta soportá ({0})</value></data>
   <data name="Workshop_Tr_MenuIconUnresolved" xml:space="preserve"><value>ikono di selda di menu no rekonosí ({0}), p'esei e selda ta keda ku su etiketa di teksto</value></data>
   <data name="Pad_Tab_Output" xml:space="preserve"><value>Salida</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Aparato di output, kanal, fortalesa, un tono pa kada motor</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Aparato di output, kanal, fortalesa, salida mínimo, kurva di respuesta, un tono pa kada motor</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Ta funshoná ku kontrol virtual di Xbox, DualShock 3, DualShock 4 / DualSense i Nintendo Switch Pro, ademas ku kontrol virtual Extended ku force feedback, manera stür di kareda. E ta funshoná tambe ku e Steam Deck Controller (Composite), e SInput Gamepad i e Joypad-OS Steam Input Gamepad. Feedback di wega i Purba vibrashon ta toka via e salida di audio. Vibrashon di makro ta keda riba e kontrol.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Reset vibrashon na audio</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Manda vibrashon na un salida di audio</value></data>
@@ -4204,7 +4204,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="About_InputPlumber" xml:space="preserve">
     <value>InputPlumber</value>
   </data>
-  <data name="About_InputPlumberDesc" xml:space="preserve"><value>Teksto di identidat di PC handheld i notanan di raport di fabrikante, kontrolá pa e funshon pa siña botònnan skondí. Lesá solamente komo dokumentashon, ningun kódigo GPL no ta inkluí.</value></data>
+  <data name="About_InputPlumberDesc" xml:space="preserve"><value>Teksto di identidat di PC handheld i notanan di raport di fabrikante, kontrolá pa e funshon pa siña botònnan skondí, i e durashon di e háptika di tik i di klik di Steam Deck. Lesá solamente komo dokumentashon, ningun kódigo GPL no ta inkluí.</value></data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook i WiimoteHook</value>
   </data>
@@ -6605,4 +6605,11 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Menu_OpenPress_Double_Desc" xml:space="preserve"><value>Ta habri òf sera e menu ora Ta habri ku ta primí dos biaha den e bentana di primi.</value></data>
   <data name="Menu_OpenPress_Triple_Desc" xml:space="preserve"><value>Ta habri òf sera e menu ora Ta habri ku ta primí tres biaha den e bentana di primi.</value></data>
   <data name="Menu_OpenPress_Single_Desc" xml:space="preserve"><value>Ta habri òf sera e menu ora e bentana di primi ta terminá despues di un primi di Ta habri ku. Un di dos primi den e bentana ta kansela esaki.</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Salida mínimo</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Kada tono ta kuminsá na e forsa aki apenas su motor risibí kualke vibrashon. Subi e balor te ora vibrashon suak move e shaker. Ningun tono no ta toka mas fuerte ku e balornan di Gain i Master Gain ku bo a konfigurá, p'esei vibrashon kompleto ta keda manera e ta. 0% ta pagá.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Ta toka e vibrashon mas suak riba e tono di e motor di frekuensia abou pa 1.5 sekònde.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Reset salida mínimo</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Kurva di respuesta</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Kon kada tono ta krese for di e vibrashon mas suak te na esun mas fuerte. 1 ta un liña rekt. Balor mas abou ta hasi vibrashon suak i mediano mas fuerte i ta laga vibrashon kompleto manera e ta.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Reset kurva di respuesta</value></data>
 </root>

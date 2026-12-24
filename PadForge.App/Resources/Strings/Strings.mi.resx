@@ -3019,6 +3019,13 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Pad_RumbleAudio_ResetChannelMode" xml:space="preserve"><value>Tautuhi anō i te aratau hongere</value></data>
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Whakapiki matua</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Tautuhi anō i te whakapiki matua</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Putanga iti rawa</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Ka tīmata ia oro i tēnei kaha i te wā tonu ka tae he wiri ki tōna mōta. Whakapikia kia neke rā anō te shaker i te wiri ngoikore. Kāore tētahi oro e kaha ake i ngā whakapiki kua tautuhia e koe, nō reira ka noho pērā tonu te wiri kaha katoa. Ko te 0% he weto.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Ka pūrei i te wiri ngoikore rawa i te oro o te mōta auau iti mō 1.5 hēkona.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Tautuhi anō i te putanga iti rawa</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Ānau urupare</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Te āhua o te piki o ia oro mai i te wiri ngoikore rawa ki te wiri kaha rawa. Ko te 1 he rārangi tōtika. Mā ngā uara iti iho ka kaha ake te wiri ngoikore me te wiri waenga, ā, ka waiho te wiri kaha katoa kia pērā tonu.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Tautuhi anō i te ānau urupare</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Mōta auau iti</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Mōta auau nui</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Trigger mauī</value></data>
@@ -3827,7 +3834,7 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Pad_Menus_IconPackages_Remove_Tooltip" xml:space="preserve"><value>Tangohia te mōkī kua tīpakohia i te rārangi. Kāore te kōnae e mukua.</value></data>
   <data name="Pad_Menus_IconPackages_PickImages" xml:space="preserve"><value>Tīpakohia ngā kōnae whakaahua mō te mōkī</value></data>
   <data name="Pad_More_ImpulseTriggers" xml:space="preserve"><value>Te kaha o ia trigger, te whakawhiti mōta, ngā wiri trigger urutau, Constant Trigger Force</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Pūrere huaputa, ngā hongere, te kaha, he oro mō ia mōta</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Pūrere huaputa, ngā hongere, te kaha, te putanga iti rawa, te ānau urupare, he oro mō ia mōta</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>E mahi ana me ngā controller mariko Xbox, DualShock 3, DualShock 4 / DualSense, me Nintendo Switch Pro, me ngā controller mariko Extended he force feedback tō rātou, pērā i ngā wīra reihi. Ka mahi hoki me te Steam Deck Controller (Composite), te SInput Gamepad me te Joypad-OS Steam Input Gamepad. Ka pūrei te urupare kēmu me Whakamātau wiri mā te huaputa oro. Ka noho tonu te wiri macro ki te controller.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Tautuhi anō i te wiri ki te oro</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Tukuna te wiri ki tētahi huaputa oro</value></data>

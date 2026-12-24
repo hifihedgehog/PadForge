@@ -5341,7 +5341,7 @@ PadForge nevarēja ierakstīt detalizēto informāciju failā crash.log blakus P
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Makrosi un izvēlnes</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Basu vibratori</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Atskaņo spēles vibrāciju kā zemus toņus caur basu vibratoriem vai zemfrekvenču skaļruni.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Izvades ierīce, kanāli, pastiprinājums, tonis katram motoram</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Izvades ierīce, kanāli, pastiprinājums, minimālā izvade, reakcijas līkne, tonis katram motoram</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Darbojas ar Xbox, DualShock 3, DualShock 4 / DualSense un Nintendo Switch Pro virtuālajiem kontrolleriem, kā arī ar paplašinātajiem virtuālajiem kontrolleriem ar spēka atgriezenisko saiti, piemēram, sacīkšu stūrēm. Darbojas arī ar Steam Deck Controller (Composite), SInput Gamepad un Joypad-OS Steam Input Gamepad. Spēles atgriezeniskā saite un „Pārbaudīt vibrāciju” tiek atskaņoti caur audio izvadi. Makrosu vibrācija paliek kontrollerī.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Atiestatīt „Vibrācija uz audio”</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Novirzīt vibrāciju uz audio izvadi</value></data>
@@ -5362,6 +5362,13 @@ PadForge nevarēja ierakstīt detalizēto informāciju failā crash.log blakus P
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Galvenais pastiprinājums</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Kopējais skaļums, kas tiek piemērots pēc katras balss pastiprinājuma. Atstājiet rezervi, lai četras balsis, skanot vienlaikus, netiktu nogrieztas.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Atiestatīt galveno pastiprinājumu</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Minimālā izvade</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Katrs tonis sākas ar šādu stiprumu, tiklīdz tā motors saņem jebkādu vibrāciju. Palieliniet vērtību, līdz vāja vibrācija iekustina vibratoru. Neviens tonis netiek atskaņots stiprāk, nekā nosaka jūsu iestatītie pastiprinājumi, tāpēc pilna vibrācija paliek nemainīga. 0% ir izslēgts.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Atskaņo vājāko vibrāciju zemfrekvences motora tonī 1.5 sekundes.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Atiestatīt minimālo izvadi</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Reakcijas līkne</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Kā katrs tonis pieaug no vājākās vibrācijas līdz stiprākajai. 1 ir taisna līnija. Mazākas vērtības padara vāju un vidēju vibrāciju stiprāku un atstāj pilnu vibrāciju nemainīgu.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Atiestatīt reakcijas līkni</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Zemfrekvences motors</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Augstfrekvences motors</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Kreisā mēlīte</value></data>
@@ -5665,7 +5672,7 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Plaukstdatoru identitātes virknes un ražotāja ziņojumu piezīmes, kas pārbaudītas slēpto pogu apguves rīkam. Izmantots tikai kā dokumentācija, GPL kods netiek izplatīts.</value>
+    <value>Plaukstdatoru identitātes virknes un ražotāja ziņojumu piezīmes, kas pārbaudītas slēpto pogu apguves rīkam. Arī Steam Deck haptiskā sitiena un klikšķa ilgums. Izmantots tikai kā dokumentācija, GPL kods netiek izplatīts.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook un WiimoteHook</value>

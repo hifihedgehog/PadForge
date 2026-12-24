@@ -5362,7 +5362,7 @@ PadForge could not write the details to crash.log beside PadForge.exe. To report
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Macros &amp; Menus</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Bass Shakers</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Plays game rumble as low tones through bass shakers or a subwoofer.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Output device, channels, gain, a tone for each motor</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Output device, channels, gain, minimum output, response curve, a tone for each motor</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Works with Xbox, DualShock 3, DualShock 4 / DualSense, and Nintendo Switch Pro virtual controllers, plus Extended virtual controllers with force feedback, such as racing wheels. It also works with the Steam Deck Controller (Composite), the SInput Gamepad and the Joypad-OS Steam Input Gamepad. Game feedback and Test Rumble play through the audio output. Macro rumble stays on the controller.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Reset Rumble to Audio</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Route Rumble to an Audio Output</value></data>
@@ -5383,6 +5383,13 @@ PadForge could not write the details to crash.log beside PadForge.exe. To report
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Master Gain</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Overall loudness applied after each voice’s own gain. Keep headroom so the four voices do not clip when they play together.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Reset Master Gain</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Minimum Output</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Each tone starts at this strength as soon as its motor gets any rumble. Raise it until weak rumble moves the shaker. No tone plays louder than the gains you set, so full rumble stays as it is. 0% is off.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Plays the weakest rumble on the low motor’s tone for 1.5 seconds.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Reset Minimum Output</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Response Curve</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>How each tone grows from the weakest rumble to the strongest. 1 is a straight line. Lower values make weak and medium rumble stronger and leave full rumble as it is.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Reset Response Curve</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Low Motor</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>High Motor</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Left Trigger</value></data>
@@ -5686,7 +5693,7 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Handheld PC identity strings and vendor-report notes cross-checked for the hidden-button learner. Read as documentation only, no GPL code ships.</value>
+    <value>Handheld PC identity strings and vendor-report notes cross-checked for the hidden-button learner, and the lengths of a Steam Deck’s tick and click haptics. Read as documentation only, no GPL code ships.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook and WiimoteHook</value>

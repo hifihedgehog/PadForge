@@ -3767,6 +3767,7 @@ Ungathanda ukuba i-PadForge izisuse ngoku? Oku kufuna imvume yomlawuli kwaye kun
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Iimakhro &amp; Iimenyu</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Ii-shaker ze-bass</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Idlala ukungcangcazela komdlalo njengezandi eziphantsi kwii-shaker ze-bass okanye kwi-subwoofer.</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Isixhobo sokuphuma, iitshaneli, amandla, esona siphumo sincinci, igophe lempendulo, ithowuni yemoto nganye</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Seta kwakhona ukungcangcazela kwisandi</value></data>
   <data name="Pad_LockFeedback_FoldHint" xml:space="preserve"><value>Uphawu xa ukuqhuba kufika esiphelweni</value></data>
   <data name="Pad_AudioRumble_FoldHint" xml:space="preserve"><value>Ukungcangcazela okuvela kwi-bass yesandi senkqubo</value></data>
@@ -5424,4 +5425,11 @@ Ikopi yenguqulelo yangaphambili ikule folda: {1}</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Naliphi na igalelo kwisixhobo esabelwe le slot, kuquka i-gesture ye-touchpad okanye iseli yemenyu, okanye amabini abanjwe kunye. I-Opens On igqiba ukuba ucinezelo lwalo luyivula luyivale njani imenyu, kwaye emva koko Igalelo lokuqhuba lihambisa ukubalaselisa kuphela. Xa Indlela yokuvula ingenanto, umgca obhaliweyo ongezantsi kwayo uchaza into evula imenyu.</value></data>
   <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Igalelo eliqhuba le menyu, elifundwa kwizilawuli zokwenyani ezabelwe i-slot. Xa umgca ongaphantsi kokuthi Indlela yokuvula usitsho, likwavula imenyu: intonga xa ityhalwe yagqitha kokuthi I-deadzone yokuqalisa, i-touchpad xa ichukunyiswa.</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Naliphi na igalelo kwisixhobo esabelwe le slot, kuquka i-gesture ye-touchpad okanye iseli yemenyu, okanye amabini abanjwe kunye. Kwa elo galelo liyayivala ikhibhodi, ngaphandle kokuba olunye ulawulo lwekhibhodi nalo luyalisebenzisa. Okungenanto kuthetha ukuba ikhibhodi ayinalo igalelo layo eliyivulayo.</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Esona siphumo sincinci</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Ithowuni nganye iqala kula mandla kwangoko xa imoto yayo ifumana nakuphi na ukungcangcazela. Wanyuse de ukungcangcazela okubuthathaka kushukumise i-shaker. Akukho thowuni idlala ngamandla angaphezu kwe-Gain ne-Master Gain ozisetileyo, ngoko ke ukungcangcazela okupheleleyo akutshintshi. U-0% uthetha ukuba icinyiwe.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Idlala okona kungcangcazela kubuthathaka kwithowuni ye-Low Motor kangangemizuzwana eyi-1.5.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Seta kwakhona esona siphumo sincinci</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Igophe lempendulo</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Indlela ithowuni nganye ekhula ngayo ukusuka kokona kungcangcazela kubuthathaka ukuya kokona kunamandla. U-1 ngumgca othe ngqo. Amaxabiso asezantsi enza ukungcangcazela okubuthathaka nokuphakathi kube namandla ngakumbi aze akushiye ukungcangcazela okupheleleyo kunjalo.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Seta kwakhona igophe lempendulo</value></data>
 </root>

@@ -5305,7 +5305,7 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Macro's en menu's</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Bass shakers</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Speelt speltrilling af als lage tonen via bass shakers of een subwoofer.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Uitvoerapparaat, kanalen, versterking, een toon per motor</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Uitvoerapparaat, kanalen, versterking, minimale uitvoer, responscurve, een toon per motor</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Werkt met virtuele Xbox-, DualShock 3-, DualShock 4- / DualSense- en Nintendo Switch Pro-controllers, met virtuele Uitgebreid-controllers met force feedback, zoals racesturen. Het werkt ook met de Steam Deck Controller (Composite), de SInput Gamepad en de Joypad-OS Steam Input Gamepad. Spelfeedback en testtrilling gaan naar de audio-uitgang. Macrotrilling blijft op de controller.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Trilling naar audio resetten</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Trilling naar een audio-uitgang sturen</value></data>
@@ -5326,6 +5326,13 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Hoofdversterking</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Totaalvolume toegepast na de versterking van elke stem. Houd marge zodat de vier stemmen samen niet oversturen.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Hoofdversterking resetten</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Minimale uitvoer</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Elke toon begint op deze sterkte zodra zijn motor ook maar enige rumble krijgt. Verhoog de waarde tot zwakke rumble de shaker laat bewegen. Geen enkele toon speelt harder dan de versterkingen die je instelt, dus volledige rumble blijft ongewijzigd. 0% is uit.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Speelt de zwakste rumble 1.5 seconde af op de toon van de laagfrequente motor.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Minimale uitvoer resetten</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Responscurve</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Hoe elke toon toeneemt van de zwakste tot de sterkste rumble. 1 is een rechte lijn. Lagere waarden maken zwakke en middelsterke rumble sterker en laten volledige rumble zoals die is.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Responscurve resetten</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Laagfrequente motor</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Hoogfrequente motor</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Linkertrigger</value></data>
@@ -5625,7 +5632,7 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="About_InputPlumber" xml:space="preserve">
     <value>InputPlumber</value>
   </data>
-  <data name="About_InputPlumberDesc" xml:space="preserve"><value>Identiteitsstrings van handheld-pc's en notities over vendorreports, gecontroleerd voor de leerfunctie voor verborgen knoppen. Alleen als documentatie gelezen, er wordt geen GPL-code meegeleverd.</value></data>
+  <data name="About_InputPlumberDesc" xml:space="preserve"><value>Identiteitsstrings van handheld-pc's en notities over vendorreports, gecontroleerd voor de leerfunctie voor verborgen knoppen, en daarnaast de duur van de haptische tik en klik van een Steam Deck. Alleen als documentatie gelezen, er wordt geen GPL-code meegeleverd.</value></data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook and WiimoteHook</value>
   </data>

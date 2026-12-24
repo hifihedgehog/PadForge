@@ -5341,7 +5341,7 @@ PadForge gat ekki skrifað nánari upplýsingar í crash.log við hlið PadForge
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Fjölvar og valmyndir</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Bassahristarar</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Spilar titring leiksins sem lága tóna í gegnum bassahristara eða bassahátalara.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Úttakstæki, rásir, mögnun, tónn fyrir hvern mótor</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Úttakstæki, rásir, mögnun, lágmarksúttak, svörunarferill, tónn fyrir hvern mótor</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Virkar með Xbox-, DualShock 3-, DualShock 4- / DualSense- og Nintendo Switch Pro-sýndarstýringum, auk útvíkkaðra sýndarstýringa með kraftsvörun, svo sem kappakstursstýra. Það virkar einnig með Steam Deck Controller (Composite), SInput Gamepad og Joypad-OS Steam Input Gamepad. Svörun frá leik og „Prófa titring“ spilast um hljóðúttakið. Titringur frá fjölvum helst á leikjastýringunni.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Endurstilla „Titringur í hljóð“</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Beina titringi á hljóðúttak</value></data>
@@ -5362,6 +5362,13 @@ PadForge gat ekki skrifað nánari upplýsingar í crash.log við hlið PadForge
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Aðalmögnun</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Heildarstyrkur sem beitt er á eftir eigin mögnun hverrar raddar. Hafðu svigrúm svo raddirnar fjórar klippist ekki þegar þær spila saman.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Endurstilla aðalmögnun</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Lágmarksúttak</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Hver tónn byrjar á þessum styrk um leið og mótor hans fær einhvern titring. Hækkaðu gildið þar til veikur titringur hreyfir hristarann. Enginn tónn spilast sterkar en mögnunin sem þú stillir leyfir, þannig að fullur titringur helst eins og hann er. 0% er slökkt.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Spilar veikasta titringinn á tóni lágtíðnimótorsins í 1.5 sekúndur.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Endurstilla lágmarksúttak</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Svörunarferill</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Hvernig hver tónn vex frá veikasta titringnum til þess sterkasta. 1 er bein lína. Lægri gildi gera veikan og miðlungssterkan titring sterkari og láta fullan titring óbreyttan.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Endurstilla svörunarferil</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Lágtíðnimótor</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Hátíðnimótor</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Vinstri gikkur</value></data>
@@ -5665,7 +5672,7 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Auðkennisstrengir handtölva og athugasemdir um skýrslur framleiðenda, bornar saman fyrir lærdóm falinna hnappa. Lesið eingöngu sem skjölun, enginn GPL-kóði fylgir.</value>
+    <value>Auðkennisstrengir handtölva og athugasemdir um skýrslur framleiðenda, borin saman fyrir lærdóm falinna hnappa. Einnig tímalengd tikks og smells í snertisvörun Steam Deck. Lesið eingöngu sem skjölun, enginn GPL-kóði fylgir.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook og WiimoteHook</value>

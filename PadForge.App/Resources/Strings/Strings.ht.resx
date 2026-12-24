@@ -4779,7 +4779,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Makwo ak meni</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Shaker bas</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Jwe vibrasyon jwèt la kòm son ba atravè shaker bas oswa yon subwoofer.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Aparèy sòti, kanal, fòs, yon ton pou chak motè</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Aparèy sòti, kanal, fòs, sòti minimòm, koub repons, yon ton pou chak motè</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Mache ak kontwolè vityèl Xbox, DualShock 3, DualShock 4 / DualSense ak Nintendo Switch Pro, plis kontwolè vityèl Extended ki gen retou fòs, tankou volan kous. Li mache tou ak Steam Deck Controller (Composite), SInput Gamepad ak Joypad-OS Steam Input Gamepad. Retou jwèt la ak Teste vibrasyon jwe nan sòti odyo a. Vibrasyon makwo rete sou kontwolè a.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Reyinisyalize vibrasyon nan odyo</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Voye vibrasyon an nan yon sòti odyo</value></data>
@@ -4800,6 +4800,13 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Gen prensipal</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Fòs son jeneral ki aplike apre gen pwòp chak vwa. Kite yon maj pou kat vwa yo pa satire lè yo jwe ansanm.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Reyinisyalize gen prensipal</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Sòti minimòm</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Chak son kòmanse nan fòs sa a depi motè li resevwa nenpòt vibrasyon. Monte l jiskaske yon vibrasyon fèb fè shaker la bouje. Okenn son pa jwe pi fò pase gen ou regle yo, donk vibrasyon ki nan tout fòs li rete jan l ye a. 0% vle di dezaktive.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Jwe vibrasyon ki pi fèb la sou son motè frekans ba a pandan 1.5 segonn.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Reyinisyalize sòti minimòm</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Koub repons</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Kijan chak son grandi soti nan vibrasyon ki pi fèb la rive nan sa ki pi fò a. 1 se yon liy dwat. Valè ki pi ba rann vibrasyon fèb ak mwayen pi fò epi yo kite vibrasyon ki nan tout fòs li jan li ye a.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Reyinisyalize koub repons</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Motè frekans ba</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Motè frekans wo</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Gachèt goch</value></data>
@@ -5095,7 +5102,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Chèn idantite PC pòtab ak nòt sou rapò fabrikan yo, verifye pou aprantisaj bouton kache yo. Li kòm dokimantasyon sèlman, okenn kòd GPL pa enkli.</value>
+    <value>Chèn idantite PC pòtab ak nòt sou rapò fabrikan yo, verifye pou aprantisaj bouton kache yo, ak konbyen tan ti batman aptik ak klik aptik Steam Deck la dire. Li kòm dokimantasyon sèlman, okenn kòd GPL pa enkli.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook ak WiimoteHook</value>

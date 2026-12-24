@@ -5341,7 +5341,7 @@ PadForge विवरण PadForge.exe के बगल में crash.log म�
   <data name="Pad_Section_Macros" xml:space="preserve"><value>मैक्रो और मेनू</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>बेस शेकर</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>गेम रंबल को बेस शेकर या सबवूफ़र के ज़रिए कम आवृत्ति के टोन के रूप में चलाता है।</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>आउटपुट डिवाइस, चैनल, गेन, हर मोटर के लिए एक स्वर</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>आउटपुट डिवाइस, चैनल, गेन, न्यूनतम आउटपुट, रिस्पॉन्स वक्र, हर मोटर के लिए एक स्वर</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Xbox, DualShock 3, DualShock 4 / DualSense और Nintendo Switch Pro वर्चुअल कंट्रोलर के साथ काम करता है, साथ ही फ़ोर्स फ़ीडबैक वाले विस्तारित वर्चुअल कंट्रोलर, जैसे रेसिंग व्हील। यह Steam Deck Controller (Composite), SInput Gamepad और Joypad-OS Steam Input Gamepad के साथ भी काम करता है। गेम का फ़ीडबैक और “रंबल का परीक्षण करें” ऑडियो आउटपुट से चलते हैं। मैक्रो रंबल कंट्रोलर पर ही रहता है।</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>“रंबल से ऑडियो” रीसेट करें</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>रंबल को ऑडियो आउटपुट पर भेजें</value></data>
@@ -5362,6 +5362,13 @@ PadForge विवरण PadForge.exe के बगल में crash.log म�
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>मास्टर गेन</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>हर वॉइस के अपने गेन के बाद लगने वाली कुल आवाज़ की तीव्रता। गुंजाइश छोड़ें ताकि चारों वॉइस एक साथ चलने पर क्लिप न हों।</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>मास्टर गेन रीसेट करें</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>न्यूनतम आउटपुट</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>हर टोन अपनी मोटर को कोई भी रंबल मिलते ही इस तीव्रता से शुरू होता है। इसे तब तक बढ़ाएँ जब तक कमज़ोर रंबल शेकर को हिलाने न लगे। कोई भी टोन आपके सेट किए गए गेन से ज़्यादा तेज़ नहीं चलता, इसलिए पूरा रंबल जैसा था वैसा ही रहता है। 0% बंद है।</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>लो मोटर के टोन पर सबसे कमज़ोर रंबल 1.5 सेकंड तक चलाता है।</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>न्यूनतम आउटपुट रीसेट करें</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>रिस्पॉन्स वक्र</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>हर टोन सबसे कमज़ोर रंबल से सबसे तेज़ रंबल तक कैसे बढ़ता है। 1 एक सीधी रेखा है। कम मान कमज़ोर और मध्यम रंबल को तेज़ करते हैं और पूरे रंबल को जैसा है वैसा ही रखते हैं।</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>रिस्पॉन्स वक्र रीसेट करें</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>लो मोटर</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>हाई मोटर</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>बायाँ ट्रिगर</value></data>
@@ -5665,7 +5672,7 @@ PadForge विवरण PadForge.exe के बगल में crash.log म�
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>हैंडहेल्ड PC की पहचान स्ट्रिंग और वेंडर-रिपोर्ट के नोट, जिनसे छिपे-बटन सीखने वाले हिस्से की जाँच की गई। केवल दस्तावेज़ के रूप में पढ़ा गया, कोई GPL कोड साथ नहीं आता।</value>
+    <value>हैंडहेल्ड PC की पहचान स्ट्रिंग और वेंडर-रिपोर्ट के नोट, जिनसे छिपे-बटन सीखने वाले हिस्से की जाँच की गई, और Steam Deck के टिक और क्लिक हैप्टिक की अवधि। केवल दस्तावेज़ के रूप में पढ़ा गया, कोई GPL कोड साथ नहीं आता।</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook और WiimoteHook</value>

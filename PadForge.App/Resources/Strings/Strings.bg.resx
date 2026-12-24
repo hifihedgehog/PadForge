@@ -5341,7 +5341,7 @@ PadForge не можа да запише подробностите в crash.log
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Макроси и менюта</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Басови шейкъри</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Възпроизвежда вибрацията от играта като ниски тонове през басови шейкъри или субуфер.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Изходно устройство, режим на каналите, усилване, тон за всеки мотор</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Изходно устройство, режим на каналите, усилване, минимален изход, крива на реакция, тон за всеки мотор</value></data>
   <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Работи с виртуалните контролери Xbox, DualShock 3, DualShock 4 / DualSense и Nintendo Switch Pro, както и с разширени виртуални контролери със силова обратна връзка, като например състезателни волани. Работи и със Steam Deck Controller (Composite), SInput Gamepad и Joypad-OS Steam Input Gamepad. Обратната връзка от играта и „Тест на вибрацията“ се възпроизвеждат през аудиоизхода. Вибрацията от макроси остава на контролера.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Нулиране на „Вибрация към аудио“</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Насочване на вибрацията към аудиоизход</value></data>
@@ -5362,6 +5362,13 @@ PadForge не можа да запише подробностите в crash.log
   <data name="Pad_RumbleAudio_MasterGain" xml:space="preserve"><value>Общо усилване</value></data>
   <data name="Pad_RumbleAudio_MasterGain_Tooltip" xml:space="preserve"><value>Обща сила на звука, прилагана след собственото усилване на всеки глас. Оставете резерв, за да не се изкривяват четирите гласа, когато звучат едновременно.</value></data>
   <data name="Pad_RumbleAudio_ResetMasterGain" xml:space="preserve"><value>Нулиране на общото усилване</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Минимален изход</value></data>
+  <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Всеки тон започва с тази сила веднага щом моторът му получи някаква вибрация. Увеличавайте я, докато слабата вибрация раздвижи шейкъра. Никой тон не звучи по-силно от зададените от вас усилвания, така че пълната вибрация остава същата. 0% е изключено.</value></data>
+  <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Възпроизвежда най-слабата вибрация по тона на нискочестотния мотор за 1.5 секунди.</value></data>
+  <data name="Pad_RumbleAudio_ResetMinimumOutput" xml:space="preserve"><value>Нулиране на минималния изход</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve" xml:space="preserve"><value>Крива на реакция</value></data>
+  <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Как нараства всеки тон от най-слабата до най-силната вибрация. 1 е права линия. По-ниските стойности усилват слабата и средната вибрация и оставят пълната вибрация такава, каквато е.</value></data>
+  <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Нулиране на кривата на реакция</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Нискочестотен мотор</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Високочестотен мотор</value></data>
   <data name="Pad_RumbleAudio_Voice_TriggerLeft" xml:space="preserve"><value>Ляв спусък</value></data>
@@ -5665,7 +5672,7 @@ PadForge не можа да запише подробностите в crash.log
     <value>InputPlumber</value>
   </data>
   <data name="About_InputPlumberDesc" xml:space="preserve">
-    <value>Идентификационни низове на преносими компютри за игри и бележки за отчетите на производителите, проверени за научаването на скрити бутони. Използван само като документация, не е включен GPL код.</value>
+    <value>Идентификационни низове на преносими компютри за игри и бележки за отчетите на производителите, проверени за научаването на скрити бутони. Проверена е и продължителността на хаптичните импулси за цъкване и щракване на Steam Deck. Използван само като документация, не е включен GPL код.</value>
   </data>
   <data name="About_Linuxmotehook" xml:space="preserve">
     <value>linuxmotehook и WiimoteHook</value>

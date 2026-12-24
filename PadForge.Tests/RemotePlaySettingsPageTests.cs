@@ -16,10 +16,10 @@ namespace PadForge.Tests
     /// <summary>
     /// Remote Play's page in the program, without its window: what its status
     /// says, who asks, who watches, and what the user decided for each device.
-    /// The sessions are real and run on a clock the test turns. In the
-    /// statics' collection for the language, which one test changes.
+    /// The sessions are real and run on a clock the test turns. It runs beside
+    /// no other, since two of its tests change the language.
     /// </summary>
-    [Collection("SettingsManagerStatics")]
+    [Collection("CultureSwitching")]
     public class RemotePlaySettingsPageTests
     {
         private const string Phone = "192.168.1.30", Tablet = "192.168.1.31";

@@ -15,7 +15,7 @@ namespace PadForge.Tests
     /// models: the markup's brushes, ids and reset buttons, and the rows'
     /// answers to what the user picks.
     /// </summary>
-    [Collection("SettingsManagerStatics")]
+    [Collection("CultureSwitching")]
     public class AutomationViewsAuditTests
     {
         private static XElement Extras() =>

@@ -75,11 +75,23 @@ namespace PadForge.Tests
             if (name != null) yield return (name, string.Join("\n", code));
         }
 
-        private static bool HasTests(Type type)
+        /// <summary>The top-level classes of every file of this project's
+        /// tests.</summary>
+        internal static IEnumerable<(string Name, string Code)> EveryClass()
+        {
+            foreach (string file in Directory.EnumerateFiles(TestsFolder(), "*.cs", SearchOption.AllDirectories))
+            {
+                string relative = Path.GetRelativePath(TestsFolder(), file).Replace('\\', '/');
+                if (relative.StartsWith("bin/", StringComparison.Ordinal) || relative.StartsWith("obj/", StringComparison.Ordinal)) continue;
+                foreach (var found in TopLevelClasses(File.ReadAllText(file))) yield return found;
+            }
+        }
+
+        internal static bool HasTests(Type type)
             => type.GetMethods(BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic)
                 .Any(m => m.GetCustomAttributes(typeof(FactAttribute), true).Length > 0);
 
-        private static string CollectionOf(Type type)
+        internal static string CollectionOf(Type type)
             => type.GetCustomAttributesData().FirstOrDefault(d => d.AttributeType == typeof(CollectionAttribute))
                 ?.ConstructorArguments[0].Value as string;
 
@@ -97,13 +109,8 @@ namespace PadForge.Tests
         {
             var shared = new Regex(@"\b(?:" + string.Join("|", SharedNames) + @")\b");
             var naming = new SortedSet<string>(StringComparer.Ordinal);
-            foreach (string file in Directory.EnumerateFiles(TestsFolder(), "*.cs", SearchOption.AllDirectories))
-            {
-                string relative = Path.GetRelativePath(TestsFolder(), file).Replace('\\', '/');
-                if (relative.StartsWith("bin/", StringComparison.Ordinal) || relative.StartsWith("obj/", StringComparison.Ordinal)) continue;
-                foreach (var (name, code) in TopLevelClasses(File.ReadAllText(file)))
-                    if (shared.IsMatch(code)) naming.Add(name);
-            }
+            foreach (var (name, code) in EveryClass())
+                if (shared.IsMatch(code)) naming.Add(name);
             // This class names them to look for them.
             naming.Remove(nameof(PeripheralOutputStaticsMembershipTests));
 

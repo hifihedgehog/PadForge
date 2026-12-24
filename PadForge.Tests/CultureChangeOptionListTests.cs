@@ -1,4 +1,6 @@
 using System.Globalization;
+using System.Reflection;
+using System.Text.RegularExpressions;
 using PadForge.Common;
 using PadForge.Engine.Menus;
 using PadForge.Resources.Strings;
@@ -25,6 +27,30 @@ namespace PadForge.Tests
     [Collection("CultureSwitching")]
     public class CultureChangeOptionListTests
     {
+        /// <summary>A test class that changes the language runs beside no
+        /// other, or a test in another collection reads its words in the middle.
+        /// Four classes were in a collection that only keeps its own members
+        /// apart, and one gave a test of the recorder Spanish words on
+        /// 2026-12-24.</summary>
+        [Fact]
+        public void EveryTestClassThatChangesTheLanguage_RunsAlone()
+        {
+            var types = typeof(CultureChangeOptionListTests).Assembly.GetTypes().Where(t => !t.IsNested).ToList();
+            var alone = types.Where(t => t.GetCustomAttribute<CollectionDefinitionAttribute>()?.DisableParallelization == true)
+                .Select(t => (string)t.GetCustomAttributesData().Single(d => d.AttributeType == typeof(CollectionDefinitionAttribute)).ConstructorArguments[0].Value)
+                .ToHashSet();
+            // Text in quotes is not a call.
+            var quoted = new Regex("\"(?:[^\"\\\\\n]|\\\\.)*\"");
+            var changing = PeripheralOutputStaticsMembershipTests.EveryClass()
+                .Where(c => quoted.Replace(c.Code, "\"\"").Contains("Strings.ChangeCulture(", StringComparison.Ordinal)).Select(c => c.Name).ToHashSet();
+            var found = types.Where(t => changing.Contains(t.Name) && PeripheralOutputStaticsMembershipTests.HasTests(t)).ToList();
+            Assert.Contains(typeof(CultureChangeOptionListTests), found);
+            Assert.Contains(typeof(RemotePlaySettingsPageTests), found);
+            Assert.DoesNotContain(typeof(LanguageCatalogTests), found);
+            var beside = found.Where(t => !alone.Contains(PeripheralOutputStaticsMembershipTests.CollectionOf(t) ?? string.Empty)).Select(t => t.Name).ToList();
+            Assert.True(beside.Count == 0, "these test classes change the language while other tests run: " + string.Join(", ", beside));
+        }
+
         /// <summary>Flips to German, asserts the menu editor option lists and
         /// the fire-mode description re-resolve, then restores the culture
         /// in a finally so no other test observes the switch.</summary>

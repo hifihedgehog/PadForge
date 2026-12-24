@@ -15,10 +15,10 @@ namespace PadForge.Tests
     /// What a user reads in the window that shows another PC, without the
     /// window: the words and the next step for everything that can happen, and
     /// where keyboard and mouse work. The watch's calls are made here, and
-    /// <see cref="LinkServerTests"/> has one with a real link. In the statics'
-    /// collection for the language, which one test changes.
+    /// <see cref="LinkServerTests"/> has one with a real link. It runs beside no
+    /// other, since one test changes the language.
     /// </summary>
-    [Collection("SettingsManagerStatics")]
+    [Collection("CultureSwitching")]
     public class WatchSessionTests
     {
         private const string Pc = "Living Room";

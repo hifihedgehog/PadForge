@@ -22,7 +22,7 @@ namespace PadForge.Tests
     /// change, and the Source picker's Preview on the line's own slot with
     /// nothing allocated per step.
     /// </summary>
-    [Collection("SettingsManagerStatics")]
+    [Collection("CultureSwitching")]
     public sealed class MouseSteeringEditorAuditTests : IDisposable
     {
         private const string Target = "LeftThumbAxisX";

@@ -7,8 +7,11 @@ using System.Windows.Automation;
 using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Interop;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using PadForge.Common;
 using PadForge.Engine.RemotePlay.Link;
@@ -319,6 +322,44 @@ namespace PadForge.Tests
             window.Session.Follow(LinkWatchState.Interrupted);
             Is(false, false);
         });
+
+        /// <summary>The next press of Enter gives the keyboard and the mouse to
+        /// the other PC, so a user of the keyboard sees that it is the picture's
+        /// turn. The picture's own window covers all that WPF draws on it, so
+        /// that shows right above it, from one side to the other.</summary>
+        [Fact]
+        public void TheKeyboardsPlace_ShowsAboveThePicture() => Run((window, dispatcher) =>
+        {
+            const int Width = 800, Height = 600;
+            Play(window);
+            var content = (FrameworkElement)window.Content;
+            window.Content = null;
+            var ground = new AdornerDecorator { Child = content };
+            ground.Measure(new Size(Width, Height));
+            ground.Arrange(new Rect(0, 0, Width, Height));
+            PageRenderDump.Settle(dispatcher);
+            int top = (int)window.Stage.TranslatePoint(default, ground).Y;
+            Assert.InRange(top, 40, 200);
+            // The two rows of pixels above the picture.
+            int[] Above()
+            {
+                ground.UpdateLayout();
+                var drawn = new RenderTargetBitmap(Width, Height, 96, 96, PixelFormats.Pbgra32);
+                drawn.Render(ground);
+                var pixels = new int[2 * Width];
+                drawn.CopyPixels(new Int32Rect(0, top - 2, Width, 2), pixels, 4 * Width, 0);
+                return pixels;
+            }
+            int[] before = Above();
+            ShowFocus(window.Picture);
+            Assert.Equal(2 * Width, Above().Zip(before).Count(p => p.First != p.Second));
+        });
+
+        /// <summary>Draws the keyboard's focus around an element, as WPF does for
+        /// a user of the keyboard. Nothing takes the focus.</summary>
+        internal static void ShowFocus(FrameworkElement on)
+            => AdornerLayer.GetAdornerLayer(on).Add((Adorner)Activator.CreateInstance(
+                typeof(KeyboardNavigation).GetNestedType("FocusVisualAdorner", BindingFlags.NonPublic), on, on.FocusVisualStyle));
 
         // ─────────────────────────────────────────────
         //  The controls

@@ -930,11 +930,12 @@ namespace PadForge.Tests
                     window.Open(null, null);
                     return window;
                 }
-                void Draw(string file, WatchWindow window, bool least = true)
+                void Draw(string file, WatchWindow window, bool least = true, bool focus = false)
                 {
                     var root = (FrameworkElement)window.Content;
                     window.Content = null;
-                    var ground = drawing.Ground(root);
+                    var ground = drawing.Ground(new AdornerDecorator { Child = root });
+                    if (focus) WatchWindowTests.ShowFocus(window.Picture);
                     // The title bar's buttons take their color when they load,
                     // which nothing does here.
                     ground.Measure(new Size(1321, 832));
@@ -950,7 +951,7 @@ namespace PadForge.Tests
                     if (says != null) window.Session.Hear(says);
                     Draw(file, window, least);
                 }
-                void Playing(string file, bool input, Action<WatchWindow> then = null, string name = Pc)
+                void Playing(string file, bool input, Action<WatchWindow> then = null, string name = Pc, bool focus = false)
                 {
                     var window = Open(name);
                     window.Session.Hear("{\"type\":\"allowed\",\"input\":" + (input ? "true" : "false") + "," + Displays + "}");
@@ -959,7 +960,7 @@ namespace PadForge.Tests
                     window.Screen.Child = new Image { Source = picture };
                     window.Behind.Source = picture;
                     then?.Invoke(window);
-                    Draw(file, window);
+                    Draw(file, window, focus: focus);
                 }
                 void End(string why, int seconds = 0) => Playing("end-" + why, false,
                     window => window.Session.Follow(LinkWatchState.Ended, why, seconds));
@@ -972,6 +973,7 @@ namespace PadForge.Tests
                 State("starting", LinkWatchState.Starting, least: false);
 
                 Playing("playing", true);
+                Playing("playing-focus", true, focus: true);
                 Playing("playing-not-taken", true, window => window.Session.Clicked(false));
                 Playing("playing-captured", true, window => window.Session.Captured = true);
                 Playing("playing-not-allowed", false);

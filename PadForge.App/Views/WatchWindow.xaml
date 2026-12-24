@@ -47,7 +47,7 @@
             </StackPanel>
         </Border>
 
-        <Grid x:Name="Stage" Grid.Row="1" Background="Black" ClipToBounds="True">
+        <Grid x:Name="Stage" Grid.Row="1" Background="Black">
             <!-- The picture. While the panel shows, it is hidden and not
                  collapsed, so its first frame is drawn at its size before
                  anybody sees it. -->
@@ -67,6 +67,19 @@
                         <Border Background="Transparent"/>
                     </ControlTemplate>
                 </Button.Template>
+                <!-- The keyboard's focus. The picture's own window would cover a
+                     ring around the button, so this is a line above it. -->
+                <Button.FocusVisualStyle>
+                    <Style>
+                        <Setter Property="Control.Template">
+                            <Setter.Value>
+                                <ControlTemplate>
+                                    <Rectangle Height="2" Margin="0,-2,0,0" VerticalAlignment="Top" Fill="{DynamicResource EmberHotBrush}"/>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Button.FocusVisualStyle>
             </Button>
 
             <!-- The panel: what happens, over the last picture or the page's

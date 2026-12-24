@@ -52,9 +52,14 @@ namespace PadForge.Common.Input
         // ── System-default fallback output, per slot ──
         private sealed class SlotOutput
         {
-            public IWavePlayer Player;
+            public OutputPlayer Player;
             public MixingSampleProvider Mixer;
         }
+
+        /// <summary>Test seam: what plays in place of the PC's default output.
+        /// Null opens that.</summary>
+        internal static Func<IWavePlayer> PlayerForTest;
+
         private static readonly SlotOutput[] _outputs = new SlotOutput[MaxPads];
         private static readonly bool[] _controllerRouted = new bool[MaxPads];
         private static readonly int[] _masterVolume = CreateFilled(100);
@@ -149,6 +154,7 @@ namespace PadForge.Common.Input
             CachedSound snd;
             lock (_lock)
             {
+                DropEndedOutput_NoLock(slot);
                 // Loop idempotence: an Until-Release macro restarts its action
                 // list every cycle while held — re-firing a loop this macro
                 // already has running for this file must not stack a second
@@ -447,10 +453,17 @@ namespace PadForge.Common.Input
 
         private static SlotOutput EnsureDefaultOutput_NoLock(int slot)
         {
+            DropEndedOutput_NoLock(slot);
             var o = _outputs[slot] ??= new SlotOutput();
             if (o.Player != null) return o;
+            if (PlayerForTest != null) return Open(o, PlayerForTest);
             // The test host plays nothing through the PC's speakers.
             if (AudioEndpointAccess.Refuses) return o;
+            return Open(o, () => new WasapiOut(NAudio.CoreAudioApi.AudioClientShareMode.Shared, 60));
+        }
+
+        private static SlotOutput Open(SlotOutput o, Func<IWavePlayer> makePlayer)
+        {
             try
             {
                 var mixer = new MixingSampleProvider(
@@ -458,9 +471,8 @@ namespace PadForge.Common.Input
                 {
                     ReadFully = true, // keep the stream open; ended inputs auto-remove
                 };
-                var player = new WasapiOut(NAudio.CoreAudioApi.AudioClientShareMode.Shared, 60);
-                player.Init(mixer);
-                player.Play();
+                var player = new OutputPlayer(makePlayer());
+                player.Play(new SampleToWaveProvider(mixer));
                 o.Mixer = mixer;
                 o.Player = player;
             }
@@ -472,12 +484,22 @@ namespace PadForge.Common.Input
             return o;
         }
 
+        /// <summary>Lets go of an output whose stream has ended by itself, as it
+        /// does when a headset is pulled out. The next sound opens the output
+        /// that is the default by then.</summary>
+        private static void DropEndedOutput_NoLock(int slot)
+        {
+            if (_outputs[slot]?.Player is { IsPlaying: false }) TeardownSlotOutput_NoLock(slot);
+        }
+
         private static void TeardownSlotOutput_NoLock(int slot)
         {
             var o = _outputs[slot];
             if (o == null) return;
-            try { o.Player?.Stop(); } catch { }
-            try { o.Player?.Dispose(); } catch { }
+            // Its sounds end with it. A loop that a held trigger starts again and
+            // again counts as running for as long as it is on this list.
+            _active[slot].RemoveAll(a => a.Placements.Exists(p => p.Mixer == o.Mixer));
+            o.Player?.Dispose();
             o.Player = null;
             o.Mixer = null;
         }

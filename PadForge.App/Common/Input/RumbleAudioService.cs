@@ -52,7 +52,7 @@ namespace PadForge.Common.Input
         private sealed class EndpointPlayer
         {
             public string EndpointId = "";      // resolved MMDevice.ID
-            public WasapiOut Player;
+            public OutputPlayer Player;
             public RumbleAudioSampleProvider Provider;
             public string FriendlyName = "";
         }
@@ -428,7 +428,7 @@ namespace PadForge.Common.Input
                 {
                     var p = _players[i];
                     bool keep = wanted.ContainsKey(p.EndpointId)
-                        && PlayerAlive(p);
+                        && p.Player.IsPlaying;
                     if (!keep)
                     {
                         toDispose.Add(p);
@@ -506,12 +506,6 @@ namespace PadForge.Common.Input
             foreach (var p in toDispose) FadeStopDispose(p);
         }
 
-        private static bool PlayerAlive(EndpointPlayer p)
-        {
-            try { return p.Player != null && p.Player.PlaybackState == PlaybackState.Playing; }
-            catch { return false; }
-        }
-
         private static EndpointPlayer BuildPlayer(string endpointId, string name,
             RumbleAudioSampleProvider.Voice[] voices)
         {
@@ -526,9 +520,8 @@ namespace PadForge.Common.Input
                 // Shared, event-sync, 30 ms: the AudioPassthroughService
                 // recipe. Shared mode auto-converts our float 48k stereo
                 // to the endpoint mix format (AutoConvertPcm).
-                var player = new WasapiOut(dev, AudioClientShareMode.Shared, true, 30);
-                player.Init(provider);
-                player.Play();
+                var player = new OutputPlayer(new WasapiOut(dev, AudioClientShareMode.Shared, true, 30));
+                player.Play(provider);
                 return new EndpointPlayer
                 {
                     EndpointId = endpointId,
@@ -556,8 +549,7 @@ namespace PadForge.Common.Input
                 Thread.Sleep(60);
             }
             catch { }
-            try { p.Player?.Stop(); } catch { }
-            try { p.Player?.Dispose(); } catch { }
+            p.Player.Dispose();
         }
     }
 }

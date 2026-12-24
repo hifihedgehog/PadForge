@@ -62,6 +62,12 @@ namespace PadForge.Services.RemotePlay
         /// held, so it does not wait.</summary>
         internal Action<RemotePlayPointer, bool> PointerSeen;
 
+        /// <summary>Tells the device that no word of it came for a second, and
+        /// that what it held went up here. Until it hears that, its page shows a
+        /// key as held that is not. Called with a lock held, so it does not
+        /// wait.</summary>
+        internal Action Released;
+
         /// <param name="touch">What touches the screen.</param>
         /// <param name="desktop">Test seam: what Windows says of the
         /// desktop.</param>
@@ -376,8 +382,13 @@ namespace PadForge.Services.RemotePlay
             {
                 if (!_ticks) return;
                 var left = Silence - _time.GetElapsedTime(_heard);
-                if (left > TimeSpan.Zero) _clock.Change(left, Timeout.InfiniteTimeSpan);
-                else Stop();
+                if (left > TimeSpan.Zero)
+                {
+                    _clock.Change(left, Timeout.InfiniteTimeSpan);
+                    return;
+                }
+                Stop();
+                Released?.Invoke();
             }
         }
 

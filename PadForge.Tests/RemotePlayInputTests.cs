@@ -138,7 +138,7 @@ namespace PadForge.Tests
             /// <summary>One more device that sees the main display.</summary>
             public RemotePlayInput Another()
             {
-                var input = new RemotePlayInput(Screen.Touches, Desk, Clock) { PointerSeen = Line.Tell };
+                var input = new RemotePlayInput(Screen.Touches, Desk, Clock) { PointerSeen = Line.Tell, Released = Line.TellReleased };
                 input.Show(Main);
                 input.On = true;
                 return input;
@@ -180,13 +180,14 @@ namespace PadForge.Tests
             /// <summary>How many events of a call Windows takes.</summary>
             public int Takes { set => _sent.Takes = value; }
 
-            /// <summary>What the device has heard of the pointer since it was
-            /// asked last.</summary>
+            /// <summary>What the device has heard since it was asked last: of the
+            /// pointer, and that this PC let go of what it held.</summary>
             public string Told()
             {
                 var words = new List<string>();
                 while (Line.News.TryRead(out var news))
-                    words.Add((news.Pointer.Value.Shown ? "shown" : "hidden") + (news.Pointer.Value.At is { } at ? $" {at.X},{at.Y}" : ""));
+                    words.Add(news.Released ? "released"
+                        : (news.Pointer.Value.Shown ? "shown" : "hidden") + (news.Pointer.Value.At is { } at ? $" {at.X},{at.Y}" : ""));
                 return string.Join(" | ", words);
             }
 
@@ -835,6 +836,40 @@ namespace PadForge.Tests
             rig.Input.Hold();
             rig.Key(0x11, false);
             Assert.Equal(0, rig.Clock.Timers);
+        }
+
+        /// <summary>The device hears once that its silence let go of what it
+        /// held, so its page no longer shows Ctrl as held. Nothing says so when
+        /// the page let go itself, when the user took the control back, which the
+        /// page hears in another way, at another display or at the
+        /// end.</summary>
+        [Fact]
+        public void TheDeviceHears_ThatItsSilenceLetGo()
+        {
+            using var rig = new Rig();
+            void Holds()
+            {
+                rig.Input.On = true;
+                rig.Key(0x1D, true);
+                rig.Input.Hold();
+            }
+            Holds();
+            rig.Clock.Turn(0.999);
+            Assert.Equal(("1D+", ""), (rig.Sent(), rig.Told()));
+            rig.Clock.Turn(0.001);
+            Assert.Equal(("1D-", "released"), (rig.Sent(), rig.Told()));
+            rig.Input.Hold();
+            rig.Clock.Turn(10);
+            Assert.Equal("", rig.Told());
+
+            foreach (Action ends in new Action[] { rig.Input.LetGo, () => rig.Input.On = false, () => rig.Input.Show(Left), rig.Input.Dispose })
+            {
+                Holds();
+                Assert.Equal("1D+", rig.Sent());
+                ends();
+                rig.Clock.Turn(10);
+                Assert.Equal(("1D-", ""), (rig.Sent(), rig.Told()));
+            }
         }
 
         /// <summary>A finger rests on the picture at a linked PC, as for a long

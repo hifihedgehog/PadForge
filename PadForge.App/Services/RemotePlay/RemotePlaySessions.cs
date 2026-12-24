@@ -112,7 +112,7 @@ namespace PadForge.Services.RemotePlay
 
     /// <summary>One thing a device is told: it waits, it may watch, how its
     /// connection is made, that the picture stands still, where the pointer is,
-    /// or that it ended and why.</summary>
+    /// that this PC let go of what it held, or that it ended and why.</summary>
     /// <param name="Left">How long a card still waits, how long to wait
     /// before asking again, or how long a pause lasts.</param>
     /// <param name="Resume">The token that brings its session, or its card,
@@ -129,9 +129,11 @@ namespace PadForge.Services.RemotePlay
     /// it.</param>
     /// <param name="Kept">Whether this PC keeps the device in its
     /// list.</param>
+    /// <param name="Released">This PC heard nothing of the device for a second
+    /// and let go of all that it held.</param>
     internal sealed record RemotePlayNews(RemotePlayState? State, RemotePlayEnd? End, TimeSpan Left,
         string Resume = null, string Pad = null, RemotePlayView View = null, RemotePlayAnswer Answer = null, bool? Held = null, bool? Input = null,
-        RemotePlayPointer? Pointer = null, bool Kept = false);
+        RemotePlayPointer? Pointer = null, bool Kept = false, bool Released = false);
 
     /// <summary>One connection of a device. The news comes in the order it
     /// happened, and the last of it says how it ended.</summary>
@@ -181,6 +183,10 @@ namespace PadForge.Services.RemotePlay
         /// <summary>Says that the user lets the device control this PC, or no
         /// longer.</summary>
         internal void TellInput(bool on) => _news.Writer.TryWrite(new RemotePlayNews(null, null, default, Input: on));
+
+        /// <summary>Says that this PC let go of what the device held, because it
+        /// fell silent.</summary>
+        internal void TellReleased() => _news.Writer.TryWrite(new RemotePlayNews(null, null, default, Released: true));
 
         internal void Tell(RemotePlayEnd end, TimeSpan left = default)
         {

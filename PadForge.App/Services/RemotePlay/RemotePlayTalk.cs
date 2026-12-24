@@ -29,7 +29,9 @@ namespace PadForge.Services.RemotePlay
     /// control this PC, and <c>{type:"input", on}</c> that the user changed
     /// that. <c>kept</c> says that this PC's list has the device, which is
     /// where the user can change it. What it does here comes as
-    /// <see cref="PlayPageInput"/> reads it.</para>
+    /// <see cref="PlayPageInput"/> reads it. After a second without a word this
+    /// PC lets go of what the device holds, and says
+    /// <c>{type:"released"}</c>.</para>
     ///
     /// <para><c>{type:"pointer"}</c> asks whether this PC shows its pointer, and
     /// hears <c>{type:"pointer", shown, x, y}</c>. A device that moves the mouse
@@ -94,6 +96,7 @@ namespace PadForge.Services.RemotePlay
         {
             if (news.Answer is { } answer) return new() { ["type"] = "answer", ["turn"] = answer.Turn, ["sdp"] = answer.Sdp };
             if (news.Held is { } held) return new() { ["type"] = "held", ["on"] = held };
+            if (news.Released) return new() { ["type"] = "released" };
             if (news.Pointer is { } pointer)
             {
                 var words = new JsonObject { ["type"] = "pointer", ["shown"] = pointer.Shown };

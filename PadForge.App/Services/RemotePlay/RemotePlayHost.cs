@@ -102,12 +102,14 @@ namespace PadForge.Services.RemotePlay
 
         /// <summary>The stream of a device over one way to it. The sessions
         /// hear when it can show nothing, and the device when Windows keeps the
-        /// desktop to itself or a program hides the pointer.</summary>
+        /// desktop to itself, a program hides the pointer, or its silence let go
+        /// of what it held.</summary>
         internal RemotePlayStream Make(RemotePlayLine line, IRtpPath path, Action hangUp, MediaPlan plan, string profile, int width, int height, int fps)
         {
             var stream = new RemotePlayStream(this, path, hangUp, plan, profile, width, height, fps) { Held = line.Tell };
             stream.Failed = why => _sessions.End(stream, why);
             stream.Input.PointerSeen = line.Tell;
+            stream.Input.Released = line.TellReleased;
             return stream;
         }
 

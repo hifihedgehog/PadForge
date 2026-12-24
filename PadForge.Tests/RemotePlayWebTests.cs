@@ -493,6 +493,29 @@ namespace PadForge.Tests
             Assert.Equal($"0 cancel {at.X},{at.Y}", screen.Next());
         }
 
+        /// <summary>The page falls silent with a finger down, as when a phone's
+        /// network pauses. A second later that finger goes up on the PC, and the
+        /// page hears of it, so it shows nothing as held any more.</summary>
+        [Fact]
+        public async Task ThePage_HearsThatItsSilenceLetGo()
+        {
+            using var screen = new TouchedScreen();
+            using var run = new Run(ServedPages.Play, touches: screen.Touches);
+            using var page = await run.Open("/play/socket", WebSecrets.New());
+            await Say(page, """{"type":"ask"}""");
+            await Hear(page);
+            run.Sessions.Answer(run.Sessions.Entries.Single().Id, allow: true, remember: false, input: true);
+            Assert.Equal("choices", Text((await Hear(page), await Hear(page)).Item2, "type"));
+            using var browser = new RemotePlayRtcTests.Browser(SrtpKeys.AeadAes128Gcm);
+            await Offer(page, 1, browser.Offer);
+            Assert.Equal("answer", Text(await Hear(page), "type"));
+
+            await Say(page, """{"type":"touch","at":[[0,0,0,0]]}""");
+            Assert.Equal("""{"type":"released"}""", (await Hear(page)).GetRawText());
+            Assert.StartsWith("0 down ", screen.Next());
+            Assert.StartsWith("0 cancel ", screen.Next());
+        }
+
         /// <summary>The page asks whether the PC shows its pointer, once it has a
         /// picture. It hears by itself when a game has hidden it, at the next
         /// place its mouse goes to.</summary>

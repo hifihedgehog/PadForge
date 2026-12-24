@@ -83,7 +83,10 @@ namespace PadForge.Services.RemotePlay.Watch
         public bool Decode(ReadOnlySpan<byte> bytes, WatchPicture into)
         {
             const int NeedsMore = unchecked((int)0xC00D6D72), StreamChange = unchecked((int)0xC00D6D61);
-            // It names another size once or twice before the picture.
+            // It names another size once or twice before the picture. And in the
+            // first microseconds after it was opened it says at times that it
+            // needs more, although it has all of the picture. It gives it when
+            // it is asked again.
             const int MostTurns = 100;
             Give(bytes);
             bool came = false;
@@ -94,7 +97,12 @@ namespace PadForge.Services.RemotePlay.Watch
                 uint status;
                 int hr = ((delegate* unmanaged[Stdcall]<nint, uint, uint, MftOutput*, uint*, int>)Slot(_transform, 25))(_transform, 0, 1, &output, &status);
                 Release(ref output.Events);
-                if (hr == NeedsMore) return came;
+                if (hr == NeedsMore)
+                {
+                    if (came) return true;
+                    Thread.Yield();
+                    continue;
+                }
                 if (hr == StreamChange)
                 {
                     TakeType();
@@ -107,7 +115,7 @@ namespace PadForge.Services.RemotePlay.Watch
                 finally { if (output.Sample != _outcome) Release(ref output.Sample); }
                 came = true;
             }
-            throw new InvalidOperationException("the decoder comes to no end");
+            return came;
         }
 
         private void Give(ReadOnlySpan<byte> bytes)

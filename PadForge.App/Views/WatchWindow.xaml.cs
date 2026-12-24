@@ -324,7 +324,11 @@ namespace PadForge.Views
         //  Keyboard and mouse
         // ─────────────────────────────────────────────
 
-        private void Picture_Click(object sender, RoutedEventArgs e) => Session.Captured = _capture.Start(Handle);
+        private void Picture_Click(object sender, RoutedEventArgs e)
+        {
+            Session.Clicked(_capture.Start(Handle));
+            ShowBar();
+        }
 
         protected override void OnDeactivated(EventArgs e)
         {
@@ -333,15 +337,22 @@ namespace PadForge.Views
             BarShows = false;
         }
 
-        /// <summary>A finger or a pen on the picture takes no keyboard and no
-        /// mouse. In full screen it brings the bar, since it cannot rest at the
-        /// top edge.</summary>
         protected override void OnPreviewMouseLeftButtonDown(MouseButtonEventArgs e)
         {
             base.OnPreviewMouseLeftButtonDown(e);
-            if (e.StylusDevice == null || Session.Panel != null || !Stage.IsMouseOver) return;
+            if (Stage.IsMouseOver && PressPicture(e.StylusDevice == null)) e.Handled = true;
+        }
+
+        /// <summary>A press on the picture. A finger and a pen take no keyboard
+        /// and no mouse, and without the right to control the other PC the mouse
+        /// takes none either. In full screen such a press brings the bar with
+        /// its note, since a finger cannot rest at the top edge. False for a
+        /// press that goes on to a click.</summary>
+        internal bool PressPicture(bool byMouse)
+        {
+            if (Session.Panel != null || byMouse && Session.CanControl) return false;
             ShowBar();
-            e.Handled = true;
+            return true;
         }
 
         protected override void OnMouseMove(MouseEventArgs e)

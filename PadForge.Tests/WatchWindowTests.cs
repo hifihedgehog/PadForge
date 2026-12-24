@@ -163,6 +163,31 @@ namespace PadForge.Tests
             Assert.True(window.BarShows);
         });
 
+        /// <summary>While the other PC does not allow the keyboard and the mouse,
+        /// a click into the picture does nothing. In full screen it brings the
+        /// bar, which says why. A finger brings the bar in any case, since it
+        /// cannot rest at the top edge.</summary>
+        [Fact]
+        public void APressThatTakesNothing_BringsTheBar() => Run((window, _) =>
+        {
+            void Is(bool byMouse, bool bar)
+            {
+                window.Rests();
+                Assert.False(window.BarShows);
+                Assert.Equal((bar, bar), (window.PressPicture(byMouse), window.BarShows));
+            }
+            Play(window);
+            window.IsFullScreen = true;
+            Is(byMouse: true, bar: false); // its click takes them
+            Is(byMouse: false, bar: true);
+            window.Session.Hear("""{"type":"input","on":false}""");
+            Is(byMouse: true, bar: true);
+            Is(byMouse: false, bar: true);
+            window.Session.Follow(LinkWatchState.Interrupted);
+            Is(byMouse: true, bar: false); // the panel has a button of its own
+            Is(byMouse: false, bar: false);
+        });
+
         /// <summary>A panel in full screen has a button, so the pointer comes
         /// back with it and stays.</summary>
         [Fact]

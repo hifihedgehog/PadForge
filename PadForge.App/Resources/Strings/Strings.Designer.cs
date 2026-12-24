@@ -7139,6 +7139,7 @@ public class Strings : INotifyPropertyChanged
     public string Watch_Note_Click_Format => Get("Watch_Note_Click_Format");
     public string Watch_Note_Captured_Format => Get("Watch_Note_Captured_Format");
     public string Watch_Note_NotAllowed_Format => Get("Watch_Note_NotAllowed_Format");
+    public string Watch_Note_NotTaken => Get("Watch_Note_NotTaken");
     public string Watch_Display_Primary => Get("Watch_Display_Primary");
     public string Watch_Display_Format => Get("Watch_Display_Format");
     public string Watch_Sound => Get("Watch_Sound");

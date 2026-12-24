@@ -7384,6 +7384,7 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Click the picture to use your keyboard and mouse on {0}.</value></data>
   <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Press Ctrl+Alt+Shift+Z to get your keyboard and mouse back from {0}.</value></data>
   <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>To use your keyboard and mouse here, turn on Control This PC on PadForge’s Remote Play page on {0}.</value></data>
+  <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows kept your keyboard and mouse on this PC. Click the picture again.</value></data>
   <data name="Watch_Display_Primary" xml:space="preserve"><value>Primary Display</value></data>
   <data name="Watch_Display_Format" xml:space="preserve"><value>Display {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>Sound</value></data>

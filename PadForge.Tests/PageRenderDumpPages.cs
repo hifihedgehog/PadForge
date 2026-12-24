@@ -972,6 +972,7 @@ namespace PadForge.Tests
                 State("starting", LinkWatchState.Starting, least: false);
 
                 Playing("playing", true);
+                Playing("playing-not-taken", true, window => window.Session.Clicked(false));
                 Playing("playing-captured", true, window => window.Session.Captured = true);
                 Playing("playing-not-allowed", false);
                 Playing("playing-long-name", false, name: LongName);

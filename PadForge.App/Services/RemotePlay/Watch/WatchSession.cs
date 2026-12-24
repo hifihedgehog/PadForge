@@ -64,7 +64,7 @@ namespace PadForge.Services.RemotePlay.Watch
         /// began.</summary>
         private bool _shown;
         private string _why;
-        private bool _held, _input, _captured, _canControl;
+        private bool _held, _input, _captured, _missed, _canControl;
         private int _volume;
         private (string Id, int Width, int Height, bool Main)[] _displays = [];
         private WatchPanel _panel;
@@ -248,6 +248,16 @@ namespace PadForge.Services.RemotePlay.Watch
             }
         }
 
+        /// <summary>The user clicked into the picture. When that took nothing, the
+        /// window says so until a click works.</summary>
+        /// <param name="captured">The keyboard and the mouse are there
+        /// now.</param>
+        internal void Clicked(bool captured)
+        {
+            (_missed, Captured) = (!captured, captured);
+            Refresh();
+        }
+
         /// <summary>Everything again, in the language in use now.</summary>
         internal void RefreshText()
         {
@@ -268,7 +278,9 @@ namespace PadForge.Services.RemotePlay.Watch
             var s = Strings.Instance;
             Panel = here && !_held ? null : Words(s);
             CanControl = Panel == null && _input;
-            Note = Panel != null ? null : F(!_input ? s.Watch_Note_NotAllowed_Format : _captured ? s.Watch_Note_Captured_Format : s.Watch_Note_Click_Format, Name);
+            _missed &= CanControl;
+            Note = Panel != null ? null : F(!_input ? s.Watch_Note_NotAllowed_Format : _captured ? s.Watch_Note_Captured_Format
+                : _missed ? s.Watch_Note_NotTaken : s.Watch_Note_Click_Format, Name);
         }
 
         private WatchPanel Words(Strings s)

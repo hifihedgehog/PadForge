@@ -304,6 +304,24 @@ namespace PadForge.Tests
             finally { WatchCapture.TakeHooks = null; }
         });
 
+        /// <summary>Windows gives PadForge no hook, so a click into the picture
+        /// takes nothing. In full screen the bar comes and says so.</summary>
+        [Fact]
+        public void AClickThatTakesNothing_IsSaidInFullScreen() => Run(pc =>
+        {
+            var window = pc.Window;
+            pc.See();
+            pc.Allow(new Desktop());
+            window.IsFullScreen = true;
+            window.Rests();
+            Assert.False(window.BarShows);
+            WatchCapture.TakeHooks = () => false;
+            try { pc.Click(); }
+            finally { WatchCapture.TakeHooks = null; }
+            Assert.Equal((false, false, Strings.Instance.Watch_Note_NotTaken, true),
+                (window.Session.Captured, pc.IsPointerHidden, window.Session.Note, window.BarShows));
+        });
+
         /// <summary>The other PC allows this one's keyboard and mouse. After a
         /// click into the picture, a key that is pressed here is pressed there
         /// and does nothing here. They are back when the other PC takes that

@@ -318,6 +318,36 @@ namespace PadForge.Tests
             Notes(S.Watch_Note_NotAllowed_Format, false);
         }
 
+        /// <summary>A click into the picture took nothing. The window says so and
+        /// what to do, until a click works. What it said is over too when nothing
+        /// could be taken meanwhile.</summary>
+        [Fact]
+        public void AClickThatTakesNothing_IsSaid()
+        {
+            var rig = new Rig().Playing(input: true);
+            void Notes(string note) => Assert.Equal(note, rig.Session.Note);
+            string click = F(S.Watch_Note_Click_Format, Pc);
+            Notes(click);
+            rig.Session.Clicked(false);
+            Notes(S.Watch_Note_NotTaken);
+            rig.Session.Clicked(true);
+            Notes(F(S.Watch_Note_Captured_Format, Pc));
+            rig.Session.Captured = false;
+            Notes(click);
+            foreach (var (gone, back) in new[]
+            {
+                ("""{"type":"input","on":false}""", """{"type":"input","on":true}"""),
+                ("""{"type":"held","on":true}""", """{"type":"held","on":false}"""),
+            })
+            {
+                rig.Session.Clicked(false);
+                Notes(S.Watch_Note_NotTaken);
+                rig.Says(gone);
+                rig.Says(back);
+                Notes(click);
+            }
+        }
+
         /// <summary>The window ends the capture when it hears of the change, so
         /// each change is raised.</summary>
         [Fact]

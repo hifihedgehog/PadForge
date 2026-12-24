@@ -41,14 +41,7 @@ namespace PadForge.Common
         /// long as WPF takes to make a device.</param>
         public SceneDevice(Action ready)
         {
-            _window = new HwndSource(new HwndSourceParameters("PadForge scenes")
-            {
-                ParentWindow = HWND_MESSAGE,
-                WindowStyle = WS_CHILD,
-                Width = 2 * Side,
-                Height = Side,
-            });
-            _window.CompositionTarget.RenderMode = RenderMode.SoftwareOnly;
+            _window = HiddenWindow(2 * Side, Side);
             var inBrush = new Border { Width = Side, Height = Side, Background = new VisualBrush(Scene()) { TileMode = TileMode.Tile, Viewport = new Rect(0, 0, 0.5, 0.5) } };
             _window.RootVisual = new StackPanel { Orientation = Orientation.Horizontal, Children = { Scene(), inBrush } };
             _soon = new DispatcherTimer(TimeSpan.FromMilliseconds(100), DispatcherPriority.ApplicationIdle, (_, _) =>
@@ -59,10 +52,30 @@ namespace PadForge.Common
             }, _window.Dispatcher);
         }
 
+        /// <summary>Lets go of the device, and so of its copies of the models'
+        /// textures, tens of megabytes. WPF tells its drawing thread in two
+        /// queues that a window is gone, and sends the second one only when a
+        /// window is made or gets another size (HwndTarget.CreateUCEResources
+        /// and UpdateWindowSettings in its source). While PadForge sits in the
+        /// tray that can take hours, so this makes one more window.</summary>
         public void Dispose()
         {
             _soon.Stop();
             _window.Dispose();
+            HiddenWindow(1, 1).Dispose();
+        }
+
+        private static HwndSource HiddenWindow(int width, int height)
+        {
+            var window = new HwndSource(new HwndSourceParameters("PadForge scenes")
+            {
+                ParentWindow = HWND_MESSAGE,
+                WindowStyle = WS_CHILD,
+                Width = width,
+                Height = height,
+            });
+            window.CompositionTarget.RenderMode = RenderMode.SoftwareOnly;
+            return window;
         }
 
         private static Viewport3D Scene()

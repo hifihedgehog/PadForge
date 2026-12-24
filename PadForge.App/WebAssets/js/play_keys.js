@@ -226,22 +226,33 @@ var PlayKeys = function (field, row, on) {
     // two now. A swipe over the space bar takes the phone's caret into the
     // filler, and the PC's stays where it is. So a word that begins there goes
     // to the PC's caret, and what follows it in the field does not.
-    function read() {
+    function read(e) {
         if (field.value === text) return;
         var was = pieces(text), now = pieces(field.value), same = 0, end = 0;
         text = field.value;
-        while (same < was.length && same < now.length && was[same] === now[same]) same++;
-        while (end < was.length - same && end < now.length - same && was[was.length - 1 - end] === now[now.length - 1 - end]) end++;
-        if (was.length - end < start || same > caret) start = caret = was.length - end;
+        function fromBehind(most) { while (end < most && end < now.length - same && was[was.length - 1 - end] === now[now.length - 1 - end]) end++; }
+        // Among the filler's line breaks any of them could be the one that is gone. It is the one before the PC's caret.
+        fromBehind(was.length - caret);
+        while (same < was.length - end && same < now.length - end && was[same] === now[same]) same++;
+        fromBehind(was.length - same);
+        var till = was.length - end;                 // the change is between same and here
+        if (till < start || (same >= caret && till > caret)) start = caret = till;
+        // The filler never stood on the PC. What Backspace takes of it alone
+        // counts. What a suggestion or a delete by words takes of it along with
+        // a word does not. A suggestion can leave the word as it is, and then
+        // the event's name tells the two apart. Where nothing is typed the name
+        // is no help, because Android can call a Backspace a composition.
+        var erased = till <= start && same + end === now.length && (start === caret || /^delete/.test(e.inputType));
+        var gone = caret - (erased ? same : Math.max(same, start));
         end = Math.min(end, was.length - caret);
-        var gone = caret - same, fresh = now.slice(same, now.length - end);
+        var fresh = now.slice(same, now.length - end);
         start = Math.min(start, same);
         caret = now.length - end;
         var shortcut = Object.keys(down).some(function (code) { return /^(Control|Alt|Meta)/.test(code); });
         while (gone-- > 0) strike("Backspace", "field");
         type(fresh);
         clearTimeout(resting);
-        if (shortcut || fresh.indexOf("\n") >= 0 || (FILLER.indexOf(text) === 0 && text.length < FILLER.length / 2)) fill();
+        if (shortcut || fresh.indexOf("\n") >= 0 || (start === caret && start < FILLER.length / 2)) fill();
         else resting = setTimeout(rest, REST_MS);
     }
 
@@ -257,8 +268,10 @@ var PlayKeys = function (field, row, on) {
                 strike("Enter", "field");
                 return;
             }
-            // Text comes to the PC as it is, so the row's Shift has to make the capital letter here.
-            run += sticky.ShiftLeft ? one.toUpperCase() : one;
+            // Text comes to the PC as it is, so the row's Shift has to make the capital letter here. Two for one, as of a German sharp s,
+            // would be one more than the next Backspace takes.
+            var capital = one.toUpperCase();
+            run += sticky.ShiftLeft && capital.length === one.length ? capital : one;
             // Ctrl for the next character is not for the rest of a swiped word.
             if (run.length >= MOST_TEXT || once().length) send();
         });
@@ -268,12 +281,12 @@ var PlayKeys = function (field, row, on) {
     // After a Backspace the caret can stand behind a character of the filler,
     // and the next word would hang on to it. A long text is no use here either.
     function rest() {
-        if (FILLER.indexOf(text) === 0 || (text.length > 5 * FILLER.length && /\s$/.test(text))) fill();
+        if (start === caret || (text.length > 5 * FILLER.length && /\s$/.test(text))) fill();
     }
 
     field.addEventListener("input", function (e) {
         // Safari takes a composed word out before it puts the final one in.
-        if (!/^delete.*Composition/.test(e.inputType)) read();
+        if (!/^delete.*Composition/.test(e.inputType)) read(e);
     });
     field.addEventListener("compositionend", read);
 

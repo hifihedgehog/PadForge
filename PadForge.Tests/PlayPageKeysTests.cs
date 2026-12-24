@@ -90,6 +90,8 @@ namespace PadForge.Tests
 
         private static string Told(PageScript page, string js) => page.Run(js).Text("told()");
 
+        private static string Back(int times) => string.Join(" ", Enumerable.Repeat("+Backspace -Backspace", times));
+
         private static PageScript Open(string platform = "Linux armv8l", int fingers = 0) => Page(platform, fingers).Run("keys.toggle(); room(400)");
 
         // ─────────────────────────────────────────────
@@ -143,6 +145,44 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>After a few Backspaces the filler can end with a character
+        /// that the phone takes for the beginning of the next word. A
+        /// suggestion or a Backspace that goes by words takes it away with
+        /// what was typed. It never stood on the PC, so the space before the
+        /// word stays there.</summary>
+        [Theory]
+        [InlineData("so the", "'hte'.split('').forEach(add); put(field.value.slice(0, -4) + 'the', 'insertReplacementText')")]
+        [InlineData("so ", "add('hte'); put(field.value.slice(0, -4), 'deleteWordBackward')")]
+        [InlineData("so OK", "put(field.value.slice(0, -1) + 'OK', 'insertReplacementText')")]
+        [InlineData("so hello", "add('hello'); put(field.value.slice(0, -6) + 'hello', 'insertReplacementText')")]
+        public void FillerThatGoesWithAWord_IsNoBackspace(string after, string happens)
+        {
+            var page = Open().Run("box = 'so good'; for (var i = 0; i < 4; i++) erase(1);");
+            Assert.EndsWith("0", page.Text("field.value"));
+            Assert.Equal(after, page.Run(happens).Text("stands()"));
+        }
+
+        /// <summary>The caret was swiped to the beginning of the word that was
+        /// typed last. Backspace takes the space there, which only the PC
+        /// has.</summary>
+        [Fact]
+        public void BackspaceBeforeTheWord_TakesWhatThePcHasThere()
+            => Assert.Equal("today", Open().Run("box = 'to '; add('day'); put(field.value.slice(0, -4) + 'day', 'deleteContentBackward')").Text("stands()"));
+
+        /// <summary>What a phone does to more than the last word. A suggestion
+        /// puts an emoji in place of a word and another one in place of an
+        /// emoji, dictation corrects the sentence it has written, and a held
+        /// Backspace goes by words.</summary>
+        [Fact]
+        public void LongerChanges_ComeOutTheSameOnThePc()
+        {
+            var page = Open().Run("var before = field.value; function all(text) { put(before + text, 'insertReplacementText'); }");
+            Assert.Equal(Back(5) + " '\U0001F355'", Told(page, "all('so pizza'); news(); all('so \U0001F355')"));
+            Assert.Equal(Back(1) + " '\u2764\uFE0F'", Told(page, "all('so \u2764\uFE0F')"));
+            Assert.Equal(Back(3), Told(page, "all('so \u2764\uFE0F\U0001F44D\U0001F3FD '); news(); all('so ')"));
+            Assert.Equal("so I can hear you now", page.Text("box = 'so '; all('so I can here you'); all('so I can hear you now'); stands()"));
+        }
+
         /// <summary>One Backspace on the phone takes a whole emoji, and one on
         /// the PC does too: a flag, a keycap, a skin tone, and everybody in a
         /// family. A second one would go into the word before it. An accent
@@ -162,7 +202,7 @@ namespace PadForge.Tests
         public void AnEmoji_IsOneBackspaceOnThePc(int presses, string typed)
         {
             var page = Open().Run($"add('so'); var before = field.value; add('{typed}'); news()");
-            Assert.Equal(presses == 1 ? "+Backspace -Backspace" : "+Backspace -Backspace +Backspace -Backspace", Told(page, "put(before, 'deleteContentBackward')"));
+            Assert.Equal(Back(presses), Told(page, "put(before, 'deleteContentBackward')"));
         }
 
         /// <summary>Another skin tone for an emoji that stands there already
@@ -191,6 +231,33 @@ namespace PadForge.Tests
             Assert.Equal("'x'", Told(page, "news(); add('x')"));
         }
 
+        /// <summary>The caret was swiped into the filler, to the left or back
+        /// to the right. A letter is typed there and Backspace is held. Each
+        /// one counts, and it never comes to an end there either.</summary>
+        [Theory]
+        [InlineData(52)]
+        [InlineData(151)]
+        [InlineData(152)]
+        [InlineData(154)]
+        public void BackspaceInsideTheFiller_NeverComesToAnEnd(int place)
+        {
+            var page = Open().Run($$"""
+                var at = {{place}};
+                function letter() { put(field.value.slice(0, at) + "x" + field.value.slice(at)); at++; }
+                function back() {
+                    if (!at) return;
+                    var left = field.value.slice(0, at - 1) + field.value.slice(at);
+                    put(left, "deleteContentBackward");
+                    at = field.value === left ? at - 1 : field.selectionStart;
+                }
+                """);
+            Assert.Equal("'x'", Told(page, "letter()"));
+            for (int i = 0; i < 300; i++) Assert.Equal((i, Back(1)), (i, Told(page, "back()")));
+
+            page.Run("keys.letGo(); at = 150; letter(); news()");
+            for (int i = 1; i < 5; i++) Assert.Equal((i, Back(1)), (i, Told(page, $"at = 151 + {i}; back()")));
+        }
+
         /// <summary>The caret can stand inside the filler, where a swipe over
         /// the space bar took it. The PC's caret did not move. So what is typed
         /// there goes behind what the PC has, and nothing that follows it in
@@ -200,7 +267,7 @@ namespace PadForge.Tests
         [InlineData("so ")]
         public void TypedInsideTheFiller_OnlyTheNewIsSent(string before)
         {
-            var page = Open().Run($"add('{before}'); var front = field.value.slice(0, 52), rest = field.value.slice(52); function inside(text) {{ put(front + text + rest); }}");
+            var page = Open().Run($"add('{before}'); var front = field.value.slice(0, 152), rest = field.value.slice(152); function inside(text) {{ put(front + text + rest); }}");
             Assert.Equal("'x'", Told(page, "news(); inside('x')"));
             Assert.Equal("+Backspace -Backspace", Told(page, "inside('')"));
             // A word grows there and is corrected as anywhere, also when a composition ends in between.
@@ -389,6 +456,20 @@ namespace PadForge.Tests
             page.Run("news(); tap('Ctrl'); tap('Ctrl'); fire(field, 'compositionstart'); put(field.value + 'z', 'insertCompositionText')");
             Assert.False(page.Is("/z/.test(field.value)"));
             Assert.Equal("+ControlLeft 'z' 'z'", Told(page, "add('z')"));
+        }
+
+        /// <summary>A letter whose capital is two letters stays as it is. The
+        /// next Backspace of the phone takes one. Jint has no such capital, so
+        /// the test brings the one of a browser.</summary>
+        [Fact]
+        public void ALetterWhoseCapitalIsTwo_StaysOne()
+        {
+            var page = Open().Run("""
+                var upper = String.prototype.toUpperCase;
+                String.prototype.toUpperCase = function () { return upper.call(this).replace("\u00DF", "SS"); };
+                """);
+            Assert.Equal("+ShiftLeft 'GRO\u00DF'", Told(page, "tap('Shift'); tap('Shift'); add('gro\u00DF')"));
+            Assert.Equal(Back(1), Told(page, "erase(1)"));
         }
 
         /// <summary>A tap on Windows opens the Start menu at once, and the

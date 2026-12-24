@@ -28,6 +28,8 @@ namespace PadForge.Tests
             /// <summary>It says yes to a mute and is still on after
             /// it.</summary>
             internal bool Deaf;
+            /// <summary>It says no to a mute and is mute after it.</summary>
+            internal bool Denies;
         }
 
         /// <summary>A PC with two outputs, and the PadForge that runs on
@@ -180,6 +182,7 @@ namespace PadForge.Tests
                     if (on && output.Deaf) return;
                     if (on) output.Mute = true;
                     else _pc.UserMutes(id, false);
+                    if (on && output.Denies) throw new InvalidOperationException("the output refuses");
                 }
 
                 public void Dispose()
@@ -570,6 +573,19 @@ namespace PadForge.Tests
             var pc = new Pc { Speakers = { Deaf = true } };
             pc.Watch(true);
             pc.Speakers.Mute = true;
+            pc.Watch(false);
+            Assert.False(pc.Speakers.Mute);
+            Assert.Empty(pc.Muted.Ids);
+        }
+
+        /// <summary>One says no and is mute all the same. It stays on record, so
+        /// its sound comes back too.</summary>
+        [Fact]
+        public void AnOutputThatRefusesAndIsMute_HasItsSoundBack()
+        {
+            var pc = new Pc { Speakers = { Denies = true } };
+            pc.Watch(true);
+            Assert.True(pc.Speakers.Mute);
             pc.Watch(false);
             Assert.False(pc.Speakers.Mute);
             Assert.Empty(pc.Muted.Ids);

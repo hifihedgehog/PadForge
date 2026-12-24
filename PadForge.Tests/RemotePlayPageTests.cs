@@ -813,14 +813,15 @@ namespace PadForge.Tests
             Assert.Equal(("", ""), (page.Run("advance(8000)").Note, Tap().Note));
         }
 
-        /// <summary>Touch can be turned off for the picture. Then only the pad
-        /// plays, and a tap says nothing.</summary>
+        /// <summary>Touch can be turned off for the picture. A finger there
+        /// does nothing on the PC then, the page says so under Touch, and the
+        /// pad still plays.</summary>
         [Fact]
         public void TouchOff_LeavesThePadAlone()
         {
             var page = Playing(new Page(width: 800, height: 450), "d1", input: true).Pick("touch", "off");
             Assert.Equal("""[{"type":"view","view":{"touch":"off"}}]""", page.Json("sockets[0].sent.splice(0)"));
-            Assert.StartsWith("Only the pad plays.", page.Text("nodes.touchNote.textContent"));
+            Assert.Equal("A finger on the picture does nothing on the PC. Two fingers zoom it.", page.Text("nodes.touchNote.textContent"));
             page.Finger("touchstart", (1, 400, 180)).Finger("touchend", (1, 400, 180));
             Assert.Equal(("[]", ""), (page.Said(), page.Note));
             Assert.Equal(1, page.Touch(A, "touchstart").Number("sockets[1].sent[sockets[1].sent.length - 1].value"));
@@ -1035,6 +1036,26 @@ namespace PadForge.Tests
             Assert.True(Bar(AComputer(input: false).Run("full(true)")));
             Assert.True(Bar(AComputer(width: 1000).Run("full(true)")));
             Assert.True(Bar(Playing(new Page(width: 800, height: 450), input: true).Click("padButton").Run("document.fullscreenElement = document.body; fire(document, 'fullscreenchange')")));
+        }
+
+        /// <summary>The menu's button for full screen, which the web
+        /// controller's pages have too, says what a tap does. The browser can
+        /// leave full screen by itself, and the button says so then.</summary>
+        [Fact]
+        public void TheFullscreenButton_SaysWhatATapDoes()
+        {
+            var page = new PageScript().Run("""
+                function full(on) { document.fullscreenElement = on ? document.body : null; fire(document, "fullscreenchange"); }
+                document.documentElement = document.body;
+                document.fullscreenEnabled = true;
+                document.getElementById = function () { return document.body; };
+                document.body.requestFullscreen = function () { full(true); };
+                document.exitFullscreen = function () { full(false); };
+                """).Run(Web("js", "fullscreen.js"));
+            string Says(string then) => page.Run(then).Text("document.body.children[0].textContent");
+            const string Tap = "fire(document.body.children[0], 'click')";
+            Assert.Equal(("Fullscreen", "Exit Fullscreen", "Fullscreen"), (Says(""), Says(Tap), Says(Tap)));
+            Assert.Equal(("Exit Fullscreen", "Fullscreen"), (Says("full(true)"), Says("full(false)")));
         }
 
         /// <summary>A thumb that misses a control does not click on the PC. A

@@ -460,7 +460,7 @@
         if (given) return !TOUCH ? "They work on " + pc + " while the picture plays. " + CHORD + " opens this menu."
             : view.touch === "screen" ? "A tap clicks, a swipe scrolls and a long press is a right click. Two fingers zoom the picture."
             : view.touch === "touchpad" ? "A slide moves the pointer, a tap clicks, and a slide right after a tap drags. Two fingers scroll, or zoom the picture, and a tap with both is a right click."
-            : "Only the pad plays. Two fingers zoom the picture.";
+            : "A finger on the picture does nothing on the PC. Two fingers zoom it.";
         return (TOUCH ? "To use touch here, " : "To use the mouse and the keyboard here, ")
             + (listed ? "turn on Control This PC on PadForge’s Remote Play page on " + pc + "."
                 : "open this page again and tick Let It Control This PC Too on the card that " + pc + " shows.");

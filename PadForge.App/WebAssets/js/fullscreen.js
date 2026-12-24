@@ -28,7 +28,7 @@
         // The look is css/padforge.css's chip, which every page that mounts
         // this button links.
         btn.className = "pf-chip";
-        function label() { btn.textContent = doc.fullscreenElement ? "Exit fullscreen" : "Fullscreen"; }
+        function label() { btn.textContent = doc.fullscreenElement ? "Exit Fullscreen" : "Fullscreen"; }
         label();
         btn.addEventListener("click", function () {
             var p;

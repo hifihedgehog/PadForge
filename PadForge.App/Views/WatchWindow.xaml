@@ -55,8 +55,10 @@
             <!-- What a click on the picture meets. The picture's own window
                  takes no mouse, so this one gets it. The click hands this PC's
                  keyboard and mouse to the other PC, so only the user makes
-                 it. -->
+                 it. The app's style lays a button at the left, as wide as its
+                 words, and this one has none. -->
             <Button x:Name="Picture" common:Reach.Class="UsersOwn" Click="Picture_Click" IsEnabled="{Binding CanControl}"
+                    HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
                     Visibility="{Binding Panel, Converter={StaticResource NullToCollapsedConverter}, ConverterParameter=Invert}"
                     AutomationProperties.AutomationId="Watch_Picture"
                     AutomationProperties.Name="{Binding Note, TargetNullValue='', FallbackValue=''}">

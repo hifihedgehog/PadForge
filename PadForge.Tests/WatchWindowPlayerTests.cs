@@ -94,6 +94,26 @@ namespace PadForge.Tests
 
             public void Network(bool on) => _wire.Cut = !on;
 
+            /// <summary>The other PC gives the right to control it, or takes it
+            /// away.</summary>
+            /// <param name="desktop">Null takes it away.</param>
+            public void Allow(Desktop desktop)
+            {
+                There.Stream.Input = desktop;
+                Talk.Say("{\"type\":\"input\",\"on\":" + (desktop != null ? "true" : "false") + "}");
+                Until(() => Window.Picture.IsEnabled == (desktop != null), "the window did not hear of it");
+            }
+
+            /// <summary>Clicks into the picture, on the button that WPF finds at
+            /// that part of its width and height, if there is one.</summary>
+            public void Click(double across = 0.5, double down = 0.5)
+            {
+                var stage = Window.Stage;
+                var there = stage.InputHitTest(new Point(stage.ActualWidth * across, stage.ActualHeight * down)) as DependencyObject;
+                while (there is not (null or ButtonBase)) there = VisualTreeHelper.GetParent(there);
+                (there as ButtonBase)?.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+            }
+
             public void Dispose()
             {
                 nint picture = ((WatchHost)Player.Element).Handle;
@@ -185,6 +205,29 @@ namespace PadForge.Tests
             Assert.Equal((2, Visibility.Visible), (pc.There.Asks, window.Screen.Visibility));
         });
 
+        /// <summary>A click anywhere in the picture asks Windows for the keyboard
+        /// and the mouse, up to the picture's corners.</summary>
+        [Fact]
+        public void AClickAnywhereInThePicture_Counts() => Run(pc =>
+        {
+            pc.See();
+            int asked = 0;
+            WatchCapture.TakeHooks = () => { asked++; return false; };
+            try
+            {
+                pc.Click();
+                Assert.Equal(0, asked); // not allowed yet
+                pc.Allow(new Desktop());
+                foreach (var (across, down) in new[] { (0.5, 0.5), (0.01, 0.01), (0.99, 0.01), (0.01, 0.99), (0.99, 0.99) })
+                {
+                    int before = asked;
+                    pc.Click(across, down);
+                    Assert.Equal((across, down, before + 1), (across, down, asked));
+                }
+            }
+            finally { WatchCapture.TakeHooks = null; }
+        });
+
         /// <summary>The other PC allows this one's keyboard and mouse. After a
         /// click into the picture, a key that is pressed here is pressed there
         /// and does nothing here. They are back when the other PC takes that
@@ -195,13 +238,6 @@ namespace PadForge.Tests
         {
             var (window, there) = (pc.Window, new Desktop());
             bool Key(bool isDown) => InputHookManager.HandleKeyboardEvent(0x41, 0x1E, 0, IntPtr.Zero, isDown);
-            void Allow(bool on)
-            {
-                pc.There.Stream.Input = on ? there : null;
-                pc.Talk.Say("{\"type\":\"input\",\"on\":" + (on ? "true" : "false") + "}");
-                Until(() => window.Picture.IsEnabled == on, "the window did not hear of it");
-            }
-            void Click() => window.Picture.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
             void Are(bool over) => Assert.Equal((over, over, over), (window.Session.Captured, pc.IsPointerHidden, InputHookManager.Capture.Runs));
 
             bool paused = InputHookManager.ConsumePaused;
@@ -214,21 +250,21 @@ namespace PadForge.Tests
 
                 pc.See();
                 Assert.False(window.Picture.IsEnabled);
-                Allow(true);
+                pc.Allow(there);
                 Are(false);
-                Click();
+                pc.Click();
                 Are(true);
                 Assert.True(Key(true) && Key(false));
                 Until(() => there.Did.Count == 2, "the key did not arrive");
                 Assert.Equal(["KeyDown 41", "KeyUp 41"], there.Did);
 
-                Allow(false);
+                pc.Allow(null);
                 Until(() => !window.Session.Captured, "the window does not say that they are back");
                 Are(false);
                 Assert.False(Key(true) || Key(false));
 
-                Allow(true);
-                Click();
+                pc.Allow(there);
+                pc.Click();
                 Are(true);
                 Assert.True(Key(true));
                 Until(() => there.Did.Count == 3, "the key did not arrive");

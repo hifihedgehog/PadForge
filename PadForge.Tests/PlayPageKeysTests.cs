@@ -218,7 +218,9 @@ namespace PadForge.Tests
         [Fact]
         public void Backspace_WorksInAnEmptyField()
         {
+            // Android can call it a composition.
             var page = Open();
+            Assert.Equal("+Backspace -Backspace", Told(page, "put(field.value.slice(0, -1), 'insertCompositionText')"));
             for (int i = 0; i < 500; i++) Assert.Equal("+Backspace -Backspace", Told(page, "erase(1)"));
             // A phone goes over to whole words, of which one is five characters here.
             page.Run("advance(1000)");
@@ -274,6 +276,16 @@ namespace PadForge.Tests
             Assert.Equal(before + "hte", page.Text("stands(); box = '" + before + "'; inside('h'); inside('ht'); inside('hte'); fire(field, 'compositionend'); stands()"));
             Assert.Equal(before + "the ", page.Text("inside('the'); inside('the '); stands()"));
             Assert.Equal("+Enter -Enter", Told(page, "inside('the \\n')"));
+        }
+
+        /// <summary>A number is typed there in front of a 0 of the filler, and
+        /// the last 0 of the number is told from that one.</summary>
+        [Fact]
+        public void ANumberInsideTheFiller_IsCorrectedWhole()
+        {
+            var page = Open().Run("var front = field.value.slice(0, 155), rest = field.value.slice(155); function inside(text) { put(front + text + rest); }");
+            Assert.Equal("0", page.Text("rest.charAt(0)"));
+            Assert.Equal("10th", page.Text("inside('1'); inside('10'); inside('10th'); stands()"));
         }
 
         /// <summary>The caret was swiped back into the word, or to its
@@ -405,6 +417,9 @@ namespace PadForge.Tests
             Assert.Equal("+ArrowLeft +ArrowLeft", Told(page, "advance(100)"));
             Assert.Equal("-ArrowLeft", Told(page, "fire(cap('Left'), 'pointerup'); click(cap('Left')); advance(5000)"));
 
+            // A mouse that slides off the key lets go of it. Its button goes up elsewhere.
+            Assert.Equal("+ArrowLeft -ArrowLeft", Told(page, "fire(cap('Left'), 'pointerdown'); advance(400); fire(cap('Left'), 'pointerleave'); advance(5000)"));
+
             Assert.Equal("+Escape hold hold", Told(page, "fire(cap('Esc'), 'pointerdown'); advance(1000)"));
             Assert.Equal("-Escape", Told(page, "fire(cap('Esc'), 'pointerup'); click(cap('Esc'))"));
 
@@ -438,6 +453,23 @@ namespace PadForge.Tests
             Assert.Equal("'c' 'v' +Home -Home hold", Told(page, "add('c'); add('v'); tap('Home'); advance(250)"));
             Assert.Equal("-ControlLeft", Told(page, "tap('Ctrl'); advance(5000)"));
             Assert.Equal("false Ctrl", State("Ctrl"));
+        }
+
+        /// <summary>The row closes while two taps keep Ctrl. The key goes up on
+        /// the PC, and the row that opens again holds none. A key that an
+        /// attached keyboard holds as well stays down.</summary>
+        [Fact]
+        public void TheRowThatCloses_LetsGoOfItsKeys()
+        {
+            var page = Open();
+            Assert.Equal("+ControlLeft -ControlLeft", Told(page, "tap('Ctrl'); tap('Ctrl'); keys.toggle()"));
+            page.Run("keys.toggle(); room(400)");
+            Assert.Equal(("false", "Ctrl"), (page.Text("cap('Ctrl').getAttribute('aria-pressed')"), page.Text("cap('Ctrl').getAttribute('aria-label')")));
+            Assert.Equal("'c' +ControlLeft 'c' -ControlLeft", Told(page, "add('c'); tap('Ctrl'); add('c')"));
+
+            Assert.Equal("+ShiftLeft +ShiftLeft", Told(page, "hit('ShiftLeft', 'Shift'); tap('Shift')"));
+            Assert.Equal("", Told(page, "keys.toggle()"));
+            Assert.Equal("-ShiftLeft", Told(page, "lift('ShiftLeft', 'Shift')"));
         }
 
         /// <summary>A word that is swiped comes whole. Ctrl for the next
@@ -629,6 +661,19 @@ namespace PadForge.Tests
             Assert.Equal((false, 0, ""), (page.Is("z.defaultPrevented"), page.Number("chords"), page.Text("told()")));
         }
 
+        /// <summary>Two of the three make no chord. Ctrl+Shift+Z is Redo in
+        /// many programs.</summary>
+        [Theory]
+        [InlineData("ControlLeft", "ShiftLeft")]
+        [InlineData("ControlLeft", "AltLeft")]
+        [InlineData("AltLeft", "ShiftLeft")]
+        public void ZWithTwoOfTheThree_GoesToThePc(string one, string other)
+        {
+            var page = Page("Win32");
+            Assert.Equal($"+{one} +{other} +KeyZ", Told(page, $"hit('{one}'); hit('{other}'); hit('KeyZ', 'Z', {{ keyCode: 90 }})"));
+            Assert.Equal(0, page.Number("chords"));
+        }
+
         /// <summary>A Polish keyboard makes a letter of AltGr+Shift+Z. The PC
         /// gets it.</summary>
         [Fact]
@@ -641,8 +686,8 @@ namespace PadForge.Tests
         }
 
         /// <summary>The system took a shortcut for itself and with it the
-        /// release of Alt. The next key without Alt says so, also when it is a
-        /// letter for an iPad's field.</summary>
+        /// release of Alt, Shift or Cmd. The next key without that one says so,
+        /// also when it is a letter for an iPad's field.</summary>
         [Fact]
         public void ALostModifier_GoesUpWithTheNextKey()
         {
@@ -650,6 +695,9 @@ namespace PadForge.Tests
             Assert.Equal("+AltLeft", Told(page, "hit('AltLeft', 'Alt'); flags.altKey = false"));
             Assert.Equal("-AltLeft +KeyW -KeyW", Told(page, "strike('KeyW', 'w')"));
             Assert.Equal("+AltRight +KeyQ -KeyQ -AltRight", Told(page, "hit('AltRight', 'AltGraph'); strike('KeyQ', '@'); lift('AltRight', 'AltGraph')"));
+            page = Page("MacIntel");
+            Assert.Equal("+ShiftLeft -ShiftLeft +KeyW -KeyW", Told(page, "hit('ShiftLeft', 'Shift'); flags.shiftKey = false; strike('KeyW', 'w')"));
+            Assert.Equal("+MetaLeft -MetaLeft +KeyW -KeyW", Told(page, "hit('MetaLeft', 'Meta'); flags.metaKey = false; strike('KeyW', 'w')"));
             page = Open("MacIntel", 5);
             Assert.Equal("+ControlLeft -ControlLeft 'c'", Told(page, "hit('ControlLeft', 'Control'); flags.ctrlKey = false; hit('KeyC', 'c'); add('c')"));
         }

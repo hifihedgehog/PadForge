@@ -459,7 +459,7 @@
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Let launchers, scripts and assistants work with PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Add devices that programs provide.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Port, plain HTTP, access code</value></data>
-  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Virtual controller, port</value></data>
+  <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Virtual controller, sound, port</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Auto-Reconnect, port, pairing identity, connect by address</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Port, DSX.exe stand-in</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Ports, Full Speed, Custom Formats</value></data>

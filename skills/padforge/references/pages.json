@@ -6182,6 +6182,17 @@
     "under_more": true
   },
   {
+    "id": "extras/RemotePlay/RemotePlayMore/Extras_RemotePlay_Mute",
+    "page": "Extras",
+    "place": "Remote Play",
+    "card": null,
+    "words": "Mute This PC While Streaming",
+    "kind": "switch",
+    "reach": "free",
+    "why": null,
+    "under_more": true
+  },
+  {
     "id": "extras/RemotePlay/RemotePlayMore/Dashboard_WebControllerPort",
     "page": "Extras",
     "place": "Remote Play",

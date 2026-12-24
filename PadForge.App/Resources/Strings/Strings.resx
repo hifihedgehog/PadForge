@@ -7397,6 +7397,7 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Watch_Quality_LeastDelay" xml:space="preserve"><value>Least Delay</value></data>
   <data name="Watch_Quality_Balanced" xml:space="preserve"><value>Balanced</value></data>
   <data name="Watch_Quality_Best" xml:space="preserve"><value>Best Picture</value></data>
+  <data name="Watch_Quality_Less_Format" xml:space="preserve"><value>This PC could not keep up, so {0} sends it less. Pick a quality to try the full picture again.</value></data>
   <data name="Watch_Display" xml:space="preserve"><value>Display</value></data>
   <data name="Watch_Fit" xml:space="preserve"><value>Picture</value></data>
   <data name="Watch_Fit_Whole" xml:space="preserve"><value>Whole</value></data>

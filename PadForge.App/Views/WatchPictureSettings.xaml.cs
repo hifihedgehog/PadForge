@@ -14,6 +14,11 @@ namespace PadForge.Views
         private void Quality_Checked(object sender, RoutedEventArgs e)
             => ((WatchSession)DataContext).Quality = (RemotePlayQuality)((FrameworkElement)sender).Tag;
 
+        /// <summary>The user picked a quality, or the same one again. Either is
+        /// for the full picture. The flyout checks its choice too when it opens,
+        /// so that says nothing.</summary>
+        private void Quality_Click(object sender, RoutedEventArgs e) => ((WatchSession)DataContext).Most = WatchRoom.All;
+
         private void Fit_Checked(object sender, RoutedEventArgs e)
             => ((WatchSession)DataContext).Fit = (RemotePlayFit)((FrameworkElement)sender).Tag;
     }

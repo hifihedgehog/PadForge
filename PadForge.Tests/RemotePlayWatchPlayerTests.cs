@@ -185,20 +185,21 @@ namespace PadForge.Tests
         /// of that brightness.</summary>
         private sealed class MadeUpDecoder(ThisPc pc, StreamGpu gpu) : IPictureDecoder
         {
-            public const int Width = 64, Height = 32;
             public volatile bool Gone;
 
             public bool Decode(ReadOnlySpan<byte> bytes, WatchPicture into)
             {
                 const uint Staging = 3, ProcessorWrites = 0x10000;
                 pc.MayDecode.Wait();
+                Thread.Sleep(pc.Takes);
+                var (width, height) = pc.Size;
                 int number = (bytes[^2] & 0x7F) << 7 | bytes[^1] & 0x7F;
                 pc.Decoded.Enqueue((number, bytes[..8].Contains((byte)0x67)));
-                nint planes = gpu.Texture(Width, Height, StreamGpu.FormatNv12, 0, usage: Staging, access: ProcessorWrites);
+                nint planes = gpu.Texture(width, height, StreamGpu.FormatNv12, 0, usage: Staging, access: ProcessorWrites);
                 Assert.Equal(0, gpu.Map(planes, StreamGpu.MapWrite, 0, out var mapped));
-                for (int y = 0; y < Height * 3 / 2; y++) mapped.Row(y, Width).Fill((byte)(y < Height ? number : 128));
+                for (int y = 0; y < height * 3 / 2; y++) mapped.Row(y, width).Fill((byte)(y < height ? number : 128));
                 gpu.Unmap(planes);
-                into.Fit(gpu, Width, Height, PictureColors.Bt709 with { Whole = true });
+                into.Fit(gpu, width, height, PictureColors.Bt709 with { Whole = true });
                 gpu.Copy(planes, into.Texture);
                 Marshal.Release(planes);
                 return true;
@@ -215,6 +216,10 @@ namespace PadForge.Tests
             private readonly Wire _wire = new();
             public readonly HwndSource Window = new(new HwndSourceParameters("PadForge test") { WindowStyle = Popup, Width = 320, Height = 180 });
             public readonly ManualResetEventSlim MayDecode = new(true);
+            /// <summary>How many milliseconds the made-up decoder takes for a
+            /// picture, and the size of it.</summary>
+            public int Takes;
+            public (int Width, int Height) Size = (64, 32);
             public readonly ConcurrentQueue<(int Number, bool Key)> Decoded = new();
             public readonly ConcurrentQueue<MadeUpDisplay> Displays = new();
             public readonly ConcurrentQueue<MadeUpDecoder> Decoders = new();
@@ -225,6 +230,9 @@ namespace PadForge.Tests
             public int Shows, Moves;
             /// <summary>Why there will be no picture.</summary>
             public readonly List<string> Fails = new();
+            /// <summary>What this PC takes instead, because it is too
+            /// slow.</summary>
+            public readonly List<WatchRoom> Lags = new();
 
             /// <param name="open">Opens a device for a display.</param>
             /// <param name="card">Names the graphics card of the display that is
@@ -257,6 +265,7 @@ namespace PadForge.Tests
                 Player.Shows += () => { Assert.Equal(thread, Environment.CurrentManagedThreadId); Shows++; };
                 Player.Moves += () => { Assert.Equal(thread, Environment.CurrentManagedThreadId); Moves++; };
                 Player.Fails += why => { Assert.Equal(thread, Environment.CurrentManagedThreadId); Fails.Add(why); };
+                Player.Lags += less => { Assert.Equal(thread, Environment.CurrentManagedThreadId); Lags.Add(less); };
                 Window.RootVisual = Player.Element;
             }
 
@@ -452,7 +461,7 @@ namespace PadForge.Tests
             using var pc = new ThisPc(card.Gpu.Share);
             void Lies(int across, int down, bool fill)
             {
-                var at = WatchCard.Place(MadeUpDecoder.Width, MadeUpDecoder.Height, across, down, fill);
+                var at = WatchCard.Place(pc.Size.Width, pc.Size.Height, across, down, fill);
                 Until(() => pc.Player.Glass?.At == at, $"the picture does not lie at {at}");
             }
             pc.See(10);
@@ -513,6 +522,26 @@ namespace PadForge.Tests
             var decoded = pc.Decoded.Skip(before).ToArray();
             Assert.Equal((2, false), decoded[0]);
             Assert.All(decoded.Skip(1), picture => Assert.Equal((21, true), picture));
+        });
+
+        /// <summary>The other PC sends 50 pictures a second, and this one decodes
+        /// 25. After some seconds the window hears what it takes
+        /// instead.</summary>
+        [Fact]
+        public void APcThatStaysTooSlow_TakesLess() => OnSta(() =>
+        {
+            const long Tenth = MediaClock.Second / 10;
+            using var card = new Card();
+            using var pc = new ThisPc(card.Gpu.Share) { Takes = 40, Size = (1280, 720) };
+            int number = 0;
+            long next = 0;
+            Until(() =>
+            {
+                // A busy PC that comes here late sends no more than 60 in a second.
+                for (long now = MediaClock.Now; next <= now && pc.There.Send(++number); next += MediaClock.Second / 50) next = Math.Max(next, now - Tenth);
+                return pc.Lags.Count > 0;
+            }, "the window was not told");
+            Assert.Equal(WatchRoom.All with { Width = 960, Height = 540 }, pc.Lags[0]);
         });
 
         /// <summary>The window goes to a display of another graphics card. The

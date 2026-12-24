@@ -232,6 +232,22 @@ namespace PadForge.Tests
             Assert.Equal(size, (pc.Wish.Width, pc.Wish.Height));
         });
 
+        /// <summary>This PC is too slow for the whole window. The other PC hears
+        /// what it takes instead, and the window's size again when the user picks
+        /// a quality.</summary>
+        [Fact]
+        public void APcThatIsTooSlow_TellsTheOtherOne() => Run(pc =>
+        {
+            pc.See();
+            var (session, size) = (pc.Window.Session, ((WatchHost)pc.Player.Element).Size);
+            void Hears(int width, int height, double rate) => Until(() => (pc.Wish.Width, pc.Wish.Height, pc.Wish.Rate) == (width, height, rate), "the other PC did not hear of it");
+            double whole = pc.Wish.Rate;
+            session.PictureLags(new WatchRoom(400, 225, 30));
+            Hears(400, 225, 30);
+            session.Quality = RemotePlayQuality.Best;
+            Hears(size.Width, size.Height, whole);
+        });
+
         /// <summary>Somebody ends it on the other PC. The picture stays until the
         /// words are drawn, so the window is never black. It lies behind them
         /// then, and the button that comes with them brings the screen

@@ -225,6 +225,7 @@ namespace PadForge.Views
                 case nameof(WatchSession.Captured): ShowBar(); break;
                 case nameof(WatchSession.Sound) or nameof(WatchSession.Volume) or nameof(WatchSession.Fit): Tune(); break;
                 case nameof(WatchSession.Displays): TakeShape(); break;
+                case nameof(WatchSession.Most): TellRoom(); break;
             }
         }
 
@@ -241,6 +242,7 @@ namespace PadForge.Views
             _player.Shows += Session.PictureShows;
             _player.Fails += Session.PictureFails;
             _player.Moves += TellRoom;
+            _player.Lags += Session.PictureLags;
             Tune();
             Screen.Child = _player.Element;
         }
@@ -279,11 +281,12 @@ namespace PadForge.Views
             });
         }
 
-        /// <summary>The room for the picture, in the display's pixels.</summary>
+        /// <summary>The room for the picture, in the display's pixels, or less
+        /// when this PC does not keep up with that.</summary>
         private (int Width, int Height) Room()
         {
             var dpi = VisualTreeHelper.GetDpi(this);
-            return ((int)Math.Round(Stage.ActualWidth * dpi.DpiScaleX), (int)Math.Round(Stage.ActualHeight * dpi.DpiScaleY));
+            return (Math.Min(Session.Most.Width, (int)Math.Round(Stage.ActualWidth * dpi.DpiScaleX)), Math.Min(Session.Most.Height, (int)Math.Round(Stage.ActualHeight * dpi.DpiScaleY)));
         }
 
         /// <summary>The other PC sends its picture for this room. A minimized
@@ -299,7 +302,7 @@ namespace PadForge.Views
             // The strip above the picture can still be on the display that the
             // window comes from.
             GetWindowRect(Screen.Child is HwndHost { Handle: not 0 } picture ? picture.Handle : Handle, out RECT at);
-            return TouchControllerOverlay.RefreshAt(at.Left, at.Top, at.Right - at.Left, at.Bottom - at.Top);
+            return Math.Min(Session.Most.Rate, TouchControllerOverlay.RefreshAt(at.Left, at.Top, at.Right - at.Left, at.Bottom - at.Top));
         }
 
         protected override void OnDpiChanged(DpiScale oldDpi, DpiScale newDpi)

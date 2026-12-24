@@ -387,6 +387,33 @@ namespace PadForge.Tests
             Named(new WatchPictureSettings { DataContext = window.Session }, 7);
         });
 
+        /// <summary>This PC could not keep up, so it gets less. The flyout says
+        /// so below the quality, and nothing changes when it opens. A click on
+        /// the quality, though it is the same one again, is for the full
+        /// picture.</summary>
+        [Fact]
+        public void TheFlyout_SaysThatThePictureIsLess() => Run((window, dispatcher) =>
+        {
+            var session = window.Session;
+            session.Quality = RemotePlayQuality.Best;
+            WatchPictureSettings Open()
+            {
+                var flyout = new WatchPictureSettings { DataContext = session };
+                PageRenderDump.Settle(dispatcher);
+                return flyout;
+            }
+            var before = Open();
+            Assert.Equal(Visibility.Collapsed, before.QualityNote.Visibility);
+            session.PictureLags(WatchRoom.All with { Rate = 60 });
+            Assert.Equal((Visibility.Visible, session.LessNote), (before.QualityNote.Visibility, before.QualityNote.Text));
+            Assert.NotNull(session.LessNote);
+
+            var after = Open();
+            Assert.Equal((Visibility.Visible, WatchRoom.All with { Rate = 60 }), (after.QualityNote.Visibility, session.Most));
+            Click(after, "Watch_Quality_Best");
+            Assert.Equal((Visibility.Collapsed, WatchRoom.All, RemotePlayQuality.Best), (after.QualityNote.Visibility, session.Most, session.Quality));
+        });
+
         /// <summary>What is picked in the flyout reaches the session, and the
         /// flyout shows what was picked before.</summary>
         [Fact]

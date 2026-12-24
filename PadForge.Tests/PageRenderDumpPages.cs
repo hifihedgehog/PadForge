@@ -999,6 +999,8 @@ namespace PadForge.Tests
                 bar.Width = 980;
                 drawing.PictureControl(bar, "watch-bar.png");
                 drawing.PictureControl(new WatchPictureSettings { DataContext = full.Session }, "watch-settings.png");
+                full.Session.PictureLags(new PadForge.Services.RemotePlay.Watch.WatchRoom(1280, 720, 60));
+                drawing.PictureControl(new WatchPictureSettings { DataContext = full.Session }, "watch-settings-less.png");
                 full.Close();
                 var one = Open();
                 var settings = new WatchPictureSettings { DataContext = one.Session };

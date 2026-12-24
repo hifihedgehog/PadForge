@@ -59,6 +59,7 @@ namespace PadForge.Services.RemotePlay.Watch
         private WatchBeat _beat;
         private WatchCard _card, _former;
         private WatchPace _pace;
+        private WatchLoad _load;
         private bool _minimized, _rests, _awake, _busy, _asked, _current, _told, _failed;
         private long _nextTick, _nextLook, _decoded, _shown;
         private int _changes, _failures;
@@ -112,6 +113,10 @@ namespace PadForge.Services.RemotePlay.Watch
         /// That may have another refresh rate. On the interface's
         /// thread.</summary>
         internal event Action Moves;
+
+        /// <summary>This PC is slower than the stream, and what it takes instead.
+        /// On the interface's thread.</summary>
+        internal event Action<WatchRoom> Lags;
 
         /// <summary>Why <see cref="Fails"/> comes: nothing on this PC decodes the
         /// picture, or its graphics card failed again and again.</summary>
@@ -261,6 +266,7 @@ namespace PadForge.Services.RemotePlay.Watch
                 {
                     _nextLook = now + Slow;
                     Look(now);
+                    if (_card != null && _load.Look(now, _watch.Numbers, _decoded, Volatile.Read(ref _late), _card.Size) is { } less) Tell(() => Lags?.Invoke(less));
                 }
             }
             bool done = _done.WaitOne(0), plays = _card != null && _card.Window == _host.Window;
@@ -279,6 +285,7 @@ namespace PadForge.Services.RemotePlay.Watch
                 if (state == LinkWatchState.Waiting || state == LinkWatchState.Starting && _state != LinkWatchState.Waiting) _rests = false;
                 _state = state;
                 _nextLook = 0;
+                _load = default;
             }
             if (_minimized != _rests && _watch.Say(_minimized ? "{\"type\":\"rest\",\"on\":true}" : "{\"type\":\"rest\",\"on\":false}")) _rests = _minimized;
             if (state is not (LinkWatchState.Watching or LinkWatchState.Interrupted)) _current = false;
@@ -333,6 +340,7 @@ namespace PadForge.Services.RemotePlay.Watch
             if (_former?.Window != window) LetGo(ref _former);
             _card = card;
             _pace = default;
+            _load = default;
             _busy = false;
             _decoder.Use(card.Gpu, now);
         }

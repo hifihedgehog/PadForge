@@ -586,6 +586,36 @@ namespace PadForge.Tests
             Assert.Equal((5, 5.0), (kept, rig.Session.Pointer));
         }
 
+        /// <summary>This PC is slower than the stream, so it takes less than the
+        /// window has room for, and the quality's row says so. That stays for the
+        /// next request. Another quality is for the whole window again. Nothing
+        /// of it is kept.</summary>
+        [Fact]
+        public void LessThanTheWindowsRoom_LastsUntilTheNextPick()
+        {
+            var rig = new Rig().Playing();
+            var session = rig.Session;
+            int kept = 0;
+            session.Picked += () => kept++;
+            void Is(WatchRoom most) => Assert.Equal((most, most == WatchRoom.All ? null : F(S.Watch_Quality_Less_Format, Pc)), (session.Most, session.LessNote));
+            Is(WatchRoom.All);
+            session.PictureLags(WatchRoom.All with { Rate = 60 });
+            Is(WatchRoom.All with { Rate = 60 });
+            session.PictureLags(WatchRoom.All with { Width = 1280, Height = 720 });
+            Is(new WatchRoom(1280, 720, 60));
+
+            rig.Ends("stopped");
+            session.PanelCommand.Execute(null);
+            // The flyout says its choice again when it opens.
+            session.Quality = session.Quality;
+            Assert.Equal((2, 0), (rig.Watches.Count, kept));
+            Is(new WatchRoom(1280, 720, 60));
+
+            session.Quality = RemotePlayQuality.Fastest;
+            Is(WatchRoom.All);
+            Assert.Equal(1, kept);
+        }
+
         /// <summary>The other PC's displays by their numbers, after the primary
         /// one. The choice shows from two displays on. One that is not attached
         /// now stays picked for the time it is back.</summary>
@@ -643,6 +673,9 @@ namespace PadForge.Tests
             rig.Is(LinkWatchState.Waiting);
             rig.Says("""{"type":"waiting","seconds":60}""");
             string cancel = rig.Panel.Button;
+            rig.Session.PictureLags(WatchRoom.All with { Rate = 60 });
+            string less = null;
+            rig.Session.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(WatchSession.LessNote)) less = rig.Session.LessNote; };
             try
             {
                 Strings.ChangeCulture(CultureInfo.GetCultureInfo("es"));
@@ -650,6 +683,7 @@ namespace PadForge.Tests
                 Assert.NotEqual(cancel, rig.Panel.Button);
                 Assert.Equal(S.Common_Cancel, rig.Panel.Button);
                 Assert.Contains("1:00", rig.Panel.Line);
+                Assert.Equal(F(S.Watch_Quality_Less_Format, Pc), less);
             }
             finally { Strings.ChangeCulture(before); }
         }

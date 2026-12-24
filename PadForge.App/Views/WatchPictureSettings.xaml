@@ -23,24 +23,25 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" MinHeight="48"/>
                 <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto" MinHeight="48"/>
                 <RowDefinition Height="Auto" MinHeight="48"/>
             </Grid.RowDefinitions>
 
             <TextBlock Style="{StaticResource Label}" Text="{Binding Watch_Quality, Source={x:Static strings:Strings.Instance}}"/>
-            <Border Grid.Column="1" Style="{StaticResource SegmentTrack}" HorizontalAlignment="Left">
+            <Border x:Name="QualityTrack" Grid.Column="1" Style="{StaticResource SegmentTrack}" HorizontalAlignment="Left">
                 <StackPanel Orientation="Horizontal">
-                    <RadioButton Style="{StaticResource SegmentRadio}" GroupName="Quality" Tag="{x:Static play:RemotePlayQuality.Fastest}" Checked="Quality_Checked"
+                    <RadioButton Style="{StaticResource SegmentRadio}" GroupName="Quality" Tag="{x:Static play:RemotePlayQuality.Fastest}" Checked="Quality_Checked" Click="Quality_Click"
                                  IsChecked="{Binding Quality, Mode=OneWay, Converter={StaticResource EnumEqualityConverter}, ConverterParameter={x:Static play:RemotePlayQuality.Fastest}}"
                                  AutomationProperties.AutomationId="Watch_Quality_LeastDelay">
                         <TextBlock Text="{Binding Watch_Quality_LeastDelay, Source={x:Static strings:Strings.Instance}}"/>
                     </RadioButton>
-                    <RadioButton Style="{StaticResource SegmentRadio}" GroupName="Quality" Tag="{x:Static play:RemotePlayQuality.Balanced}" Checked="Quality_Checked"
+                    <RadioButton Style="{StaticResource SegmentRadio}" GroupName="Quality" Tag="{x:Static play:RemotePlayQuality.Balanced}" Checked="Quality_Checked" Click="Quality_Click"
                                  IsChecked="{Binding Quality, Mode=OneWay, Converter={StaticResource EnumEqualityConverter}, ConverterParameter={x:Static play:RemotePlayQuality.Balanced}}"
                                  AutomationProperties.AutomationId="Watch_Quality_Balanced">
                         <TextBlock Text="{Binding Watch_Quality_Balanced, Source={x:Static strings:Strings.Instance}}"/>
                     </RadioButton>
-                    <RadioButton Style="{StaticResource SegmentRadio}" GroupName="Quality" Tag="{x:Static play:RemotePlayQuality.Best}" Checked="Quality_Checked"
+                    <RadioButton Style="{StaticResource SegmentRadio}" GroupName="Quality" Tag="{x:Static play:RemotePlayQuality.Best}" Checked="Quality_Checked" Click="Quality_Click"
                                  IsChecked="{Binding Quality, Mode=OneWay, Converter={StaticResource EnumEqualityConverter}, ConverterParameter={x:Static play:RemotePlayQuality.Best}}"
                                  AutomationProperties.AutomationId="Watch_Quality_Best">
                         <TextBlock Text="{Binding Watch_Quality_Best, Source={x:Static strings:Strings.Instance}}"/>
@@ -48,16 +49,22 @@
                 </StackPanel>
             </Border>
 
-            <TextBlock Grid.Row="1" Style="{StaticResource Label}" Text="{Binding Watch_Display, Source={x:Static strings:Strings.Instance}}"
+            <!-- As wide as the choice above it, so the flyout keeps its width. -->
+            <TextBlock x:Name="QualityNote" Grid.Row="1" Grid.Column="1" Width="{Binding ActualWidth, ElementName=QualityTrack}" HorizontalAlignment="Left" Margin="0,0,0,8"
+                       Text="{Binding LessNote}" Visibility="{Binding LessNote, Converter={StaticResource StringToVisibility}}" FontSize="13" TextWrapping="Wrap"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                       common:LiveText.Polite="True" AutomationProperties.AutomationId="Watch_Quality_Note"/>
+
+            <TextBlock Grid.Row="2" Style="{StaticResource Label}" Text="{Binding Watch_Display, Source={x:Static strings:Strings.Instance}}"
                        Visibility="{Binding HasDisplays, Converter={StaticResource BoolToVisibilityConverter}}"/>
-            <ComboBox Grid.Row="1" Grid.Column="1" MinHeight="34" Margin="0,7" VerticalAlignment="Center"
+            <ComboBox Grid.Row="2" Grid.Column="1" MinHeight="34" Margin="0,7" VerticalAlignment="Center"
                       ItemsSource="{Binding Displays}" SelectedIndex="{Binding Display}"
                       Visibility="{Binding HasDisplays, Converter={StaticResource BoolToVisibilityConverter}}"
                       AutomationProperties.AutomationId="Watch_Display"
                       AutomationProperties.Name="{Binding Watch_Display, Source={x:Static strings:Strings.Instance}}"/>
 
-            <TextBlock Grid.Row="2" Style="{StaticResource Label}" Text="{Binding Watch_Fit, Source={x:Static strings:Strings.Instance}}"/>
-            <Border Grid.Row="2" Grid.Column="1" Style="{StaticResource SegmentTrack}" HorizontalAlignment="Left">
+            <TextBlock Grid.Row="3" Style="{StaticResource Label}" Text="{Binding Watch_Fit, Source={x:Static strings:Strings.Instance}}"/>
+            <Border Grid.Row="3" Grid.Column="1" Style="{StaticResource SegmentTrack}" HorizontalAlignment="Left">
                 <StackPanel Orientation="Horizontal">
                     <RadioButton Style="{StaticResource SegmentRadio}" GroupName="Fit" Tag="{x:Static play:RemotePlayFit.Whole}" Checked="Fit_Checked"
                                  IsChecked="{Binding Fit, Mode=OneWay, Converter={StaticResource EnumEqualityConverter}, ConverterParameter={x:Static play:RemotePlayFit.Whole}}"
@@ -72,8 +79,8 @@
                 </StackPanel>
             </Border>
 
-            <TextBlock Grid.Row="3" Style="{StaticResource Label}" Text="{Binding Watch_Pointer, Source={x:Static strings:Strings.Instance}}"/>
-            <Grid Grid.Row="3" Grid.Column="1">
+            <TextBlock Grid.Row="4" Style="{StaticResource Label}" Text="{Binding Watch_Pointer, Source={x:Static strings:Strings.Instance}}"/>
+            <Grid Grid.Row="4" Grid.Column="1">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>

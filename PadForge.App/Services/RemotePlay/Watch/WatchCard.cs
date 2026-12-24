@@ -37,6 +37,9 @@ namespace PadForge.Services.RemotePlay.Watch
         /// <summary>A picture is in the window.</summary>
         public bool Shows => _back != 0;
 
+        /// <summary>The size of the picture that is on the screen.</summary>
+        public (int Width, int Height) Size => (_shown.Width, _shown.Height);
+
         /// <summary>What the next <see cref="Present"/> shows.</summary>
         internal nint Back => _back;
 
@@ -85,8 +88,8 @@ namespace PadForge.Services.RemotePlay.Watch
         {
             const int Least = 8; // the least a swap chain takes, for a window that has no size yet
             Fit(Math.Max(width, Least), Math.Max(height, Least));
-            if (_drawn != (_shown.Width, _shown.Height)) _work.Forget(); // the pictures' textures are new ones
-            _drawn = (_shown.Width, _shown.Height);
+            if (_drawn != Size) _work.Forget(); // the pictures' textures are new ones
+            _drawn = Size;
             At = Place(_shown.Width, _shown.Height, _width, _height, fill);
             _work.Watched(_shown.Texture, _shown.Width, _shown.Colors, _back, _width, _height, At);
         }

@@ -65,6 +65,7 @@ namespace PadForge.Services.RemotePlay.Watch
         private (string Id, int Width, int Height, bool Main)[] _displays = [];
         private WatchPanel _panel;
         private string _note;
+        private WatchRoom _most = WatchRoom.All;
 
         /// <summary>On <see cref="Now"/>'s clock: since when the state is what
         /// it is, when the connection dropped, and when the time ends that the
@@ -202,6 +203,14 @@ namespace PadForge.Services.RemotePlay.Watch
             if (_watch != null) Follow(LinkWatchState.Ended, why);
         }
 
+        /// <summary>The player found that this PC is slower than the
+        /// stream.</summary>
+        internal void PictureLags(WatchRoom less)
+        {
+            Most = Most.Within(less);
+            SdlDiagLog.WriteLine("REMOTE PLAY watching another PC: this one is too slow and takes " + Most);
+        }
+
         // ─────────────────────────────────────────────
         //  The words
         // ─────────────────────────────────────────────
@@ -259,6 +268,7 @@ namespace PadForge.Services.RemotePlay.Watch
             Refresh();
             OnPropertyChanged(nameof(Displays));
             OnPropertyChanged(nameof(Display));
+            OnPropertyChanged(nameof(LessNote));
         }
 
         private TimeSpan Now => _time.GetElapsedTime(0);
@@ -360,8 +370,28 @@ namespace PadForge.Services.RemotePlay.Watch
         public RemotePlayQuality Quality
         {
             get => _view.Quality;
-            set => Pick(nameof(Quality), value != _view.Quality, view => view.Quality = value);
+            set
+            {
+                if (value != _view.Quality) Most = WatchRoom.All;
+                Pick(nameof(Quality), value != _view.Quality, view => view.Quality = value);
+            }
         }
+
+        /// <summary>What this PC takes at most, once it could not keep up. It
+        /// lasts until the user picks a quality, also over another request, and
+        /// PadForge.xml does not keep it.</summary>
+        internal WatchRoom Most
+        {
+            get => _most;
+            set
+            {
+                if (SetProperty(ref _most, value)) OnPropertyChanged(nameof(LessNote));
+            }
+        }
+
+        /// <summary>That the other PC sends less than the quality says, or
+        /// null.</summary>
+        public string LessNote => _most == WatchRoom.All ? null : F(Strings.Instance.Watch_Quality_Less_Format, Name);
 
         public RemotePlayFit Fit
         {

@@ -7152,6 +7152,7 @@ public class Strings : INotifyPropertyChanged
     public string Watch_Quality_LeastDelay => Get("Watch_Quality_LeastDelay");
     public string Watch_Quality_Balanced => Get("Watch_Quality_Balanced");
     public string Watch_Quality_Best => Get("Watch_Quality_Best");
+    public string Watch_Quality_Less_Format => Get("Watch_Quality_Less_Format");
     public string Watch_Display => Get("Watch_Display");
     public string Watch_Fit => Get("Watch_Fit");
     public string Watch_Fit_Whole => Get("Watch_Fit_Whole");

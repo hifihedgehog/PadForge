@@ -5,20 +5,22 @@ using PadForge.Services.RemotePlay.Picture;
 namespace PadForge.Services.RemotePlay.Watch
 {
     /// <summary>
-    /// Decodes the pictures of a watch. The graphics card does it. A card
-    /// without a decoder, and one whose decoder fails twice within a minute, is
-    /// left for the processor. After each failure the stream goes on with the
-    /// next key frame, and the last good picture stays until then. Used from the
-    /// picture's thread.
+    /// Decodes the pictures of a watch. The graphics card does it. One that has
+    /// no decoder for pictures of their size, and one whose decoder fails twice
+    /// within a minute, is left for the processor. After each failure the stream
+    /// goes on with the next key frame, and the last good picture stays until
+    /// then. Used from the picture's thread.
     /// </summary>
     internal sealed class WatchDecoder : IDisposable
     {
         internal const int MostTroubles = 2;
         internal const long TroubleLife = 60 * MediaClock.Second;
 
-        /// <summary>A decoder that gives no picture for so many is broken. The
-        /// most H.264 lets it hold back is 16.</summary>
-        internal const int MostSilent = 30;
+        /// <summary>A decoder that gives nothing for more pictures in a row than
+        /// this is broken. The other PC's stream says that none is held back.
+        /// When a graphics card fails Windows' decoder, it gives nothing for
+        /// eight and wrong ones after that.</summary>
+        internal const int MostSilent = 5;
 
         private readonly Action _needKeyFrame;
         private readonly DecoderMaker _open;
@@ -66,6 +68,11 @@ namespace PadForge.Services.RemotePlay.Watch
                 if (++_silent > MostSilent) throw new InvalidOperationException("no picture comes out");
                 return false;
             }
+            catch (NotSupportedException e) when (!OnProcessor && !_gpu.Ended)
+            {
+                LeaveCard(e);
+                return Decode(bytes, isKeyFrame, into, now); // it is a key frame, because no other brings another size
+            }
             catch (Exception e)
             {
                 Trouble(e, now);
@@ -81,11 +88,7 @@ namespace PadForge.Services.RemotePlay.Watch
             {
                 if (!OnProcessor)
                     try { _decoder = _open(_gpu, false); }
-                    catch (Exception e) when (!_gpu.Ended) // which says nothing about the card
-                    {
-                        SdlDiagLog.WriteLine("REMOTE PLAY decoder: " + e.Message + ". The processor decodes.");
-                        OnProcessor = true;
-                    }
+                    catch (Exception e) when (!_gpu.Ended) { LeaveCard(e); } // a device that ended says nothing about the card
                 _decoder ??= _open(_gpu, true);
                 return true;
             }
@@ -94,6 +97,13 @@ namespace PadForge.Services.RemotePlay.Watch
                 Trouble(e, now);
                 return false;
             }
+        }
+
+        private void LeaveCard(Exception why)
+        {
+            SdlDiagLog.WriteLine("REMOTE PLAY decoder: " + why.Message + ". The processor decodes.");
+            Dispose();
+            (OnProcessor, _troubles) = (true, 0);
         }
 
         private void Trouble(Exception what, long now)

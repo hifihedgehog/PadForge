@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using PadForge.Engine;
 using PadForge.Services.RemotePlay.Picture;
 using static PadForge.Common.Input.ScreenColor.ScreenDxgi;
@@ -13,6 +14,8 @@ namespace PadForge.Services.RemotePlay.Watch
         /// <summary>Decodes the stream's next picture into one that stays. The
         /// first has to be a key frame. False when none came out for
         /// it.</summary>
+        /// <exception cref="NotSupportedException">The graphics card has no
+        /// decoder for a picture of this size.</exception>
         bool Decode(ReadOnlySpan<byte> bytes, WatchPicture into);
     }
 
@@ -35,6 +38,10 @@ namespace PadForge.Services.RemotePlay.Watch
     /// </summary>
     internal sealed unsafe class WindowsDecoder : IPictureDecoder
     {
+        private static readonly Guid
+            IID_ID3D11VideoDevice = new("10EC4D5B-975A-4689-B9E4-D0AAC30FE333"),
+            H264Profile = new("1b81be68-a0c7-11d3-b984-00c04f2e73c5"); // D3D11_DECODER_PROFILE_H264_VLD_NOFGT
+
         private readonly StreamGpu _gpu;
         private readonly bool _processor;
         private nint _transform, _manager, _memory, _outcome, _staging;
@@ -42,6 +49,8 @@ namespace PadForge.Services.RemotePlay.Watch
         /// memory: bytes in a row, and rows until the colors begin.</summary>
         private int _width, _height, _stride, _rows;
         private PictureColors _colors;
+        /// <summary>The least room a buffer has that goes in.</summary>
+        private readonly uint _least;
         private long _number;
 
         public WindowsDecoder(StreamGpu gpu, bool processor)
@@ -60,6 +69,7 @@ namespace PadForge.Services.RemotePlay.Watch
                 Release(ref made);
                 Check(hr, "SetInputType");
                 TakeType();
+                _least = LeastInput(_transform);
                 Check(Message(_transform, BeginStreaming), "BEGIN_STREAMING");
                 Check(Message(_transform, StartOfStream), "START_OF_STREAM");
             }
@@ -103,7 +113,7 @@ namespace PadForge.Services.RemotePlay.Watch
         private void Give(ReadOnlySpan<byte> bytes)
         {
             const int AnyFps = 60; // they come out in the order they went in, whatever their times are
-            Check(MFCreateMemoryBuffer((uint)bytes.Length, out nint buffer), "MFCreateMemoryBuffer");
+            Check(MFCreateMemoryBuffer(Math.Max((uint)bytes.Length, _least), out nint buffer), "MFCreateMemoryBuffer");
             nint sample = 0;
             try
             {
@@ -133,8 +143,9 @@ namespace PadForge.Services.RemotePlay.Watch
                     Check(((delegate* unmanaged[Stdcall]<nint, uint, uint, nint*, int>)Slot(_transform, 14))(_transform, 0, n, &type), "GetOutputAvailableType");
                     if (Id(type, SubType) != Nv12) Release(ref type);
                 }
-                Check(((delegate* unmanaged[Stdcall]<nint, uint, nint, uint, int>)Slot(_transform, 16))(_transform, 0, type, 0), "SetOutputType");
                 (_width, _rows) = Pair(type, FrameSize);
+                if (!_processor && !CardDecodes(_width, _rows)) throw new NotSupportedException($"the graphics card has no decoder for {_width}x{_rows}");
+                Check(((delegate* unmanaged[Stdcall]<nint, uint, nint, uint, int>)Slot(_transform, 16))(_transform, 0, type, 0), "SetOutputType");
                 _height = _rows;
                 _stride = Number(type, DefaultStride) is not 0 and var stride ? (int)stride : _width;
                 // H.264 works in squares of 16. This is the part that is the picture (MFVideoArea: a place, then a size).
@@ -150,6 +161,28 @@ namespace PadForge.Services.RemotePlay.Watch
             if ((output.Flags & BringsSamples) != 0) return;
             Check(MFCreateMemoryBuffer(output.Size, out _memory), "MFCreateMemoryBuffer");
             _outcome = Sample(_memory, 0, 1);
+        }
+
+        /// <summary>D3D11_VIDEO_DECODER_DESC.</summary>
+        [StructLayout(LayoutKind.Sequential)]
+        private struct DecoderDesc { public Guid Profile; public int Width, Height; public uint Format; }
+
+        /// <summary>Whether the card decodes pictures of a size. Making a decoder
+        /// shows it (CanCreateDecoder in Firefox's DXVA2Manager.cpp). Windows'
+        /// decoder reports no error when the card refuses. It gives nothing for
+        /// eight pictures, and wrong ones after that until the next key
+        /// frame.</summary>
+        private bool CardDecodes(int width, int height)
+        {
+            nint video = Query(_gpu.Device, IID_ID3D11VideoDevice), decoder = 0;
+            if (video == 0) return false;
+            var desc = new DecoderDesc { Profile = H264Profile, Width = width, Height = height, Format = StreamGpu.FormatNv12 };
+            byte* config = stackalloc byte[100]; // D3D11_VIDEO_DECODER_CONFIG
+            bool made = ((delegate* unmanaged[Stdcall]<nint, DecoderDesc*, uint, byte*, int>)Slot(video, 15))(video, &desc, 0, config) >= 0 // GetVideoDecoderConfig
+                && ((delegate* unmanaged[Stdcall]<nint, DecoderDesc*, byte*, nint*, int>)Slot(video, 3))(video, &desc, config, &decoder) >= 0; // CreateVideoDecoder
+            Release(ref decoder);
+            Release(ref video);
+            return made;
         }
 
         private void Keep(nint sample, WatchPicture into)

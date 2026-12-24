@@ -251,6 +251,38 @@ namespace PadForge.Tests
             Assert.False(decoder.Failed);
         }
 
+        /// <summary>The window became larger than the pictures an older card
+        /// decodes. The processor goes on with the same key frame, because a
+        /// screen that stands still may send nothing after it. What the card did
+        /// wrong before does not count against the processor.</summary>
+        [Fact]
+        public void APictureTooLargeForTheCard_IsDecodedByTheProcessor()
+        {
+            const byte Broken = 0xFF, Large = 100;
+            using var card = new Card();
+            using var picture = new WatchPicture();
+            var opened = new List<(bool Processor, MadeUpDecoder Decoder)>();
+            int asked = 0;
+            using var decoder = new WatchDecoder(() => asked++, (_, processor) =>
+            {
+                Assert.All(opened, o => Assert.True(o.Decoder.Gone));
+                var made = new MadeUpDecoder(b => b == Broken ? throw new InvalidOperationException()
+                    : b == Large && !processor ? throw new NotSupportedException("no decoder for 2560x1440") : true);
+                opened.Add((processor, made));
+                return made;
+            });
+            decoder.Use(card.Gpu, 0);
+            Assert.False(decoder.Decode([Broken], true, picture, 1));
+            Assert.True(decoder.Decode([1], true, picture, 2));
+            asked = 0;
+            Assert.True(decoder.Decode([Large], true, picture, 3));
+            Assert.True(decoder.Decode([Large], false, picture, 4));
+            Assert.Equal((true, 0), (decoder.OnProcessor, asked));
+            Assert.False(decoder.Decode([Broken], false, picture, 5));
+            Assert.True(decoder.Decode([Large], true, picture, 6));
+            Assert.Equal([false, false, true, true], opened.Select(o => o.Processor));
+        }
+
         /// <summary>A card that fails once in a while, such as at a new driver,
         /// keeps its decoder.</summary>
         [Fact]
@@ -316,14 +348,19 @@ namespace PadForge.Tests
         }
 
         /// <summary>A decoder that takes every picture and gives none back
-        /// reports no error, and the user would look at a black window for
-        /// good.</summary>
+        /// reports no error, and the user would look at a black window. Windows'
+        /// own does so for eight pictures when a graphics card fails it, and
+        /// gives wrong ones after that. None of them is shown.</summary>
         [Fact]
         public void ADecoderThatStaysSilent_IsLeft()
         {
             using var card = new Card();
             using var picture = new WatchPicture();
-            using var decoder = new WatchDecoder(() => { }, (_, processor) => new MadeUpDecoder(_ => processor));
+            using var decoder = new WatchDecoder(() => { }, (_, processor) =>
+            {
+                int taken = 0;
+                return new MadeUpDecoder(_ => processor || ++taken > 8);
+            });
             decoder.Use(card.Gpu, 0);
             int given = 0;
             while (!decoder.Decode([1], true, picture, 1)) Assert.InRange(++given, 1, 2 * (WatchDecoder.MostSilent + 1));

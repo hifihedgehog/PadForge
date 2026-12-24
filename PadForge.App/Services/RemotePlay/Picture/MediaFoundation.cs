@@ -207,6 +207,19 @@ namespace PadForge.Services.RemotePlay.Picture
             return hr;
         }
 
+        /// <summary>MFT_INPUT_STREAM_INFO.</summary>
+        [StructLayout(LayoutKind.Sequential)]
+        private struct InputInfo { public long MostLatency; public uint Flags, Size, LookAhead, Alignment; }
+
+        /// <summary>The least room of a buffer that goes into a transform, once
+        /// its types are set. What lies in it may be less.</summary>
+        public static uint LeastInput(nint transform)
+        {
+            InputInfo info;
+            Com.Check(((delegate* unmanaged[Stdcall]<nint, uint, InputInfo*, int>)Slot(transform, 6))(transform, 0, &info), "GetInputStreamInfo");
+            return info.Size;
+        }
+
         /// <summary>MFT_OUTPUT_STREAM_INFO.</summary>
         [StructLayout(LayoutKind.Sequential)]
         public struct OutputInfo { public uint Flags, Size, Alignment; }

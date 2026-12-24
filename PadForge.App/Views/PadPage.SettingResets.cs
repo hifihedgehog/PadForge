@@ -117,15 +117,21 @@ namespace PadForge.Views
         private void ResetAudioColor_Click(object sender, RoutedEventArgs e)
         {
             if (DataContext is not PadViewModel vm || vm.DeviceConfig == null
-                || sender is not FrameworkElement { Tag: string field }) return;
-            switch (field)
-            {
-                case "low": WriteAudioRgb(vm.DeviceConfig, field, 0, 255, 0); break;
-                case "mid": WriteAudioRgb(vm.DeviceConfig, field, 255, 255, 0); break;
-                case "high": WriteAudioRgb(vm.DeviceConfig, field, 255, 0, 0); break;
-                default: return;
-            }
+                || sender is not FrameworkElement { Tag: string band }) return;
+            ResetAudioColor(vm.DeviceConfig, band);
             SyncAudioHexBoxes();
+        }
+
+        /// <summary>Gives a band of the audio bar its first color back. A band
+        /// is named as on the box of its color (WriteAudioRgb).</summary>
+        internal static void ResetAudioColor(DeviceSlotConfig config, string band)
+        {
+            switch (band)
+            {
+                case "Low": WriteAudioRgb(config, band, 0, 255, 0); break;
+                case "Mid": WriteAudioRgb(config, band, 255, 255, 0); break;
+                case "High": WriteAudioRgb(config, band, 255, 0, 0); break;
+            }
         }
     }
 }

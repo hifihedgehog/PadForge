@@ -46,6 +46,40 @@ public class SettingResetTests
         Assert.False(string.IsNullOrWhiteSpace((string)reset.Attribute("ToolTip")));
     }
 
+    /// <summary>The reset beside each color of the audio bar gives that band
+    /// its first color back and leaves the other two. The buttons named their
+    /// bands in small letters, which nothing knew, so they did nothing.</summary>
+    [Fact]
+    public void AnAudioColorsResetGivesTheBandOfTheBoxBesideItItsFirstColor()
+    {
+        var root = new DirectoryInfo(AppContext.BaseDirectory);
+        while (root != null && !Directory.Exists(Path.Combine(root.FullName, "PadForge.App"))) root = root.Parent;
+        Assert.NotNull(root);
+        var document = XDocument.Load(Path.Combine(root.FullName, "PadForge.App", "Views", "PadPage.xaml"));
+        var bands = document.Descendants().Where(n => (string)n.Attribute("Click") == "ResetAudioColor_Click").Select(reset =>
+        {
+            string band = (string)reset.Attribute("Tag");
+            Assert.Equal(band, (string)Assert.Single(reset.Parent.Elements(), n => n.Name.LocalName == "TextBox").Attribute("Tag"));
+            return band;
+        }).ToArray();
+        Assert.Equal(["Low", "Mid", "High"], bands);
+
+        static (byte, byte, byte)[] Colors(DeviceSlotConfig c) =>
+            [(c.AudioLowR, c.AudioLowG, c.AudioLowB), (c.AudioMidR, c.AudioMidG, c.AudioMidB), (c.AudioHighR, c.AudioHighG, c.AudioHighB)];
+        var first = Colors(new DeviceSlotConfig());
+        for (int i = 0; i < bands.Length; i++)
+        {
+            var config = new DeviceSlotConfig
+            {
+                AudioLowR = 1, AudioLowG = 2, AudioLowB = 3, AudioMidR = 4, AudioMidG = 5, AudioMidB = 6, AudioHighR = 7, AudioHighG = 8, AudioHighB = 9,
+            };
+            var expected = Colors(config);
+            expected[i] = first[i];
+            PadForge.Views.PadPage.ResetAudioColor(config, bands[i]);
+            Assert.Equal(expected, Colors(config));
+        }
+    }
+
     [Fact]
     public void AudioRowResetsUseTheSelectedConfigurationAndKeepTheirScope()
     {

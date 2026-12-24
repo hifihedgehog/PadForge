@@ -11515,7 +11515,7 @@
                                                                 </Border.Background>
                                                             </Border>
                                                             <DockPanel KeyboardNavigation.TabNavigation="Local" LastChildFill="True" Visibility="{Binding Visibility, ElementName=AudioLowHexBox}" Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center">
-                                                                <reset:SettingResetButton TabIndex="1" DockPanel.Dock="Right" Click="ResetAudioColor_Click" Tag="low" Visibility="{Binding Visibility, ElementName=AudioLowHexBox}" SettingLabel="{Binding ResetLabel_LowColor, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_PadViewModel_AudioLowHexBox_8930"/>
+                                                                <reset:SettingResetButton TabIndex="1" DockPanel.Dock="Right" Click="ResetAudioColor_Click" Tag="Low" Visibility="{Binding Visibility, ElementName=AudioLowHexBox}" SettingLabel="{Binding ResetLabel_LowColor, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_PadViewModel_AudioLowHexBox_8930"/>
                                                                 <TextBox x:Name="AudioLowHexBox" TabIndex="0" Tag="Low"
                                                                          Typography.NumeralAlignment="Tabular" Padding="6,2"
                                                                          KeyDown="AudioHexBox_KeyDown"
@@ -11574,7 +11574,7 @@
                                                                 </Border.Background>
                                                             </Border>
                                                             <DockPanel KeyboardNavigation.TabNavigation="Local" LastChildFill="True" Visibility="{Binding Visibility, ElementName=AudioMidHexBox}" Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center">
-                                                                <reset:SettingResetButton TabIndex="1" DockPanel.Dock="Right" Click="ResetAudioColor_Click" Tag="mid" Visibility="{Binding Visibility, ElementName=AudioMidHexBox}" SettingLabel="{Binding ResetLabel_MidColor, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_PadViewModel_AudioMidHexBox_8984"/>
+                                                                <reset:SettingResetButton TabIndex="1" DockPanel.Dock="Right" Click="ResetAudioColor_Click" Tag="Mid" Visibility="{Binding Visibility, ElementName=AudioMidHexBox}" SettingLabel="{Binding ResetLabel_MidColor, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_PadViewModel_AudioMidHexBox_8984"/>
                                                                 <TextBox x:Name="AudioMidHexBox" TabIndex="0" Tag="Mid"
                                                                          Typography.NumeralAlignment="Tabular" Padding="6,2"
                                                                          KeyDown="AudioHexBox_KeyDown"
@@ -11633,7 +11633,7 @@
                                                                 </Border.Background>
                                                             </Border>
                                                             <DockPanel KeyboardNavigation.TabNavigation="Local" LastChildFill="True" Visibility="{Binding Visibility, ElementName=AudioHighHexBox}" Grid.Column="1" Margin="6,0,0,0" VerticalAlignment="Center">
-                                                                <reset:SettingResetButton TabIndex="1" DockPanel.Dock="Right" Click="ResetAudioColor_Click" Tag="high" Visibility="{Binding Visibility, ElementName=AudioHighHexBox}" SettingLabel="{Binding ResetLabel_HighColor, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_PadViewModel_AudioHighHexBox_9038"/>
+                                                                <reset:SettingResetButton TabIndex="1" DockPanel.Dock="Right" Click="ResetAudioColor_Click" Tag="High" Visibility="{Binding Visibility, ElementName=AudioHighHexBox}" SettingLabel="{Binding ResetLabel_HighColor, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_PadViewModel_AudioHighHexBox_9038"/>
                                                                 <TextBox x:Name="AudioHighHexBox" TabIndex="0" Tag="High"
                                                                          Typography.NumeralAlignment="Tabular" Padding="6,2"
                                                                          KeyDown="AudioHexBox_KeyDown"

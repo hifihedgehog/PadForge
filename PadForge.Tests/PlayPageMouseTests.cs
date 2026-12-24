@@ -351,7 +351,7 @@ namespace PadForge.Tests
             Assert.Equal("[]", Said(page));
             Assert.False(page.Is("stage.listeners.some(function (l) { return l.name === 'pointerrawupdate'; })"));
             Assert.True(page.Run("move(400, 250)").Is("stage.listeners.some(function (l) { return l.name === 'pointerrawupdate'; })"));
-            page.Run("news(); mouse('pointerrawupdate', 300, 250, { pointerType: 'touch', buttons: 1 }); advance(100)");
+            page.Run("advance(1000); news(); mouse('pointerrawupdate', 300, 250, { pointerType: 'touch', buttons: 1 }); advance(1000)");
             Assert.Equal("[]", Said(page));
         }
 
@@ -661,6 +661,18 @@ namespace PadForge.Tests
             Assert.Equal(1, page.Number("requests.length"));
             page.Run("press(0, 400, 250)");
             Assert.Equal(2, page.Number("requests.length"));
+        }
+
+        /// <summary>A game shows its pointer for its inventory and hides it
+        /// again, and the lock comes back by itself. Esc frees the mouse after
+        /// that too, until the next press.</summary>
+        [Fact]
+        public void EscAfterALockThatCameBack_FreesTheMouse()
+        {
+            var page = Game().Run("play.pointer({ shown: true }); advance(150); play.pointer({ shown: true }); advance(10); move(400, 250); requests = []; hide()");
+            Assert.Equal(1, page.Number("requests.length"));
+            page.Run("grant(); advance(1000); requests = []; free(); for (var i = 0; i < 30; i++) { advance(100); move(400 + i, 250); play.pointer({ shown: false }); }");
+            Assert.Equal(0, page.Number("requests.length"));
         }
 
         /// <summary>Chrome gives the page the repeats of an Esc that stays down.

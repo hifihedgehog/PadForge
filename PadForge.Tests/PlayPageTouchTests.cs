@@ -367,6 +367,28 @@ namespace PadForge.Tests
             Assert.Equal(("""[{"type":"pointer"},{"type":"button","button":2,"on":true}]""", 1), (Said(page), page.Number("shaken")));
         }
 
+        /// <summary>The phone takes a finger away, as for a call or for
+        /// Android's way back. That was no tap, and nothing is clicked.</summary>
+        [Fact]
+        public void OnTheTouchpad_AFingerThePhoneTakesClicksNothing()
+        {
+            var page = Stage().Run("touchpad = true; touch(stage, 'touchstart', [[1, 400, 225]]); " + Pointer + "; news(); touch(stage, 'touchcancel', [[1, 400, 225]]); advance(1000)");
+            Assert.Equal("[]", Said(page));
+        }
+
+        /// <summary>The pointer leaves what is seen of a zoomed picture, and the
+        /// picture moves with it. It stays 64 pixels from the screen's
+        /// edge.</summary>
+        [Fact]
+        public void OnTheTouchpad_AZoomedPictureFollowsThePointer()
+        {
+            var page = Stage().Run("touchpad = true; touch(stage, 'touchstart', [[1, 380, 225]]); touch(stage, 'touchstart', [[2, 420, 225]]); touch(stage, 'touchmove', [[1, 350, 225], [2, 450, 225]])");
+            page.Run("touch(stage, 'touchmove', [[1, 300, 225], [2, 500, 225]]); touch(stage, 'touchend', [[1, 300, 225]]); touch(stage, 'touchend', [[2, 500, 225]])");
+            Assert.Equal("[-400,-225,1600,900]", page.Json("shown()"));
+            page.Run("touch(stage, 'touchstart', [[1, 10, 440]]); " + Pointer + "; for (var i = 1; i <= 40; i++) { advance(100); touch(stage, 'touchmove', [[1, 10 + 10 * i, 440 - 5 * i]]); }");
+            Assert.Equal("[736,64]", page.Json("(function (at, picture) { return [picture[0] + at.x / 65535 * 1600, picture[1] + at.y / 65535 * 900].map(Math.round); })(news().pop(), shown())"));
+        }
+
         /// <summary>A finger that slides moves the pointer wherever it came
         /// down, and is no thumb at rest from then on. Upright, where the
         /// picture is a strip across the screen, two fingers scroll with one of
@@ -383,6 +405,20 @@ namespace PadForge.Tests
             page = Stage(390, 700).Run("touchpad = true; touch(stage, 'touchstart', [[1, 100, 350]]); " + Pointer + "; advance(1000); touch(stage, 'touchstart', [[2, 250, 600]]); news()");
             page.Run("touch(stage, 'touchmove', [[1, 100, 290], [2, 250, 540]])");
             Assert.Equal("wheel", page.Text("news().map(function (m) { return m.type; }).join(' ')"));
+        }
+
+        /// <summary>A mouse on the page is at a place of the picture. Beside it
+        /// the mouse is nowhere, and while a button is down it is at the nearest
+        /// edge.</summary>
+        [Fact]
+        public void AMouseBesideThePicture_IsNowhere()
+        {
+            // The picture is 800 by 450, from 80 on and from 12 down.
+            var page = Stage(900, 450, top: 12, left: 30);
+            string Place(int x, int y, string held = "false") => page.Json($"input.place({x}, {y}, {held})");
+            Assert.Equal(("""{"x":0,"y":0}""", """{"x":65535,"y":65535}"""), (Place(80, 12), Place(879, 461)));
+            foreach (var (x, y) in new[] { (79, 100), (880, 100), (100, 11), (100, 462) }) Assert.Equal("null", Place(x, y));
+            Assert.Equal("""{"x":0,"y":65535}""", Place(79, 462, "true"));
         }
 
         /// <summary>The page puts its bar where the picture leaves

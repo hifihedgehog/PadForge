@@ -1776,11 +1776,13 @@ namespace PadForge.Tests
 
         /// <summary>Runs the dispatcher for a while, so the bindings the
         /// last change set off are done. A fixed time and no wait for the
-        /// dispatcher to fall idle: a page with a live meter never is.</summary>
+        /// dispatcher to fall idle: a page with a live meter never is. The
+        /// time ends behind the layout and what the page queued to follow it,
+        /// also when that takes longer on a busy PC.</summary>
         internal static void Settle(Dispatcher dispatcher)
         {
             var frame = new DispatcherFrame();
-            var timer = new DispatcherTimer(TimeSpan.FromMilliseconds(1200), DispatcherPriority.Normal, (_, _) => frame.Continue = false, dispatcher);
+            var timer = new DispatcherTimer(TimeSpan.FromMilliseconds(1200), DispatcherPriority.Background, (_, _) => frame.Continue = false, dispatcher);
             timer.Start();
             Dispatcher.PushFrame(frame);
             timer.Stop();
@@ -1890,6 +1892,34 @@ namespace PadForge.Tests
             Assert.True(made.Join(TimeSpan.FromSeconds(30)), "the window's thread did not end");
 
             PageRenderDumpPages.WithApp((app, dispatcher) => { }, TimeSpan.FromMinutes(1), "the theme run timed out");
+        }
+    }
+
+    /// <summary>The wait the page tests share.</summary>
+    public class PageRenderDumpSettleTests
+    {
+        /// <summary>The wait covers the work a page has queued, also when one
+        /// piece of it takes longer than the wait. Its timer ran ahead of
+        /// layout, so on a busy PC the first layout of a section outlasted it
+        /// and the focus step behind that layout had not run (2026-12-24,
+        /// KeyboardFocusFindings610Tests, once in a run of 56 classes and
+        /// never alone).</summary>
+        [Fact]
+        public void TheWait_EndsBehindTheLayoutAndWhatFollowsIt()
+        {
+            bool followed = false;
+            var page = new Thread(() =>
+            {
+                var dispatcher = Dispatcher.CurrentDispatcher;
+                dispatcher.BeginInvoke(DispatcherPriority.Render, new Action(() => Thread.Sleep(1400)));
+                dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(() => followed = true));
+                PageRenderDump.Settle(dispatcher);
+                dispatcher.InvokeShutdown();
+            });
+            page.SetApartmentState(ApartmentState.STA);
+            page.Start();
+            Assert.True(page.Join(TimeSpan.FromSeconds(30)), "the wait did not end");
+            Assert.True(followed, "the wait ended ahead of the work behind the layout");
         }
     }
 }

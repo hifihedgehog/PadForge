@@ -182,6 +182,41 @@ namespace PadForge.Tests
             return Enumerable.Range(0, key.Length).Select(i => Convert.ToByte(bits.Substring(i * 8, 8), 2)).ToArray();
         }
 
+        /// <summary>A program that never rests does not hold up the first
+        /// picture, because the decoder starts ahead of it. After that the
+        /// thread has its own priority again, also when the start
+        /// fails.</summary>
+        [Theory]
+        [InlineData(ThreadPriority.Highest, 2, false)]
+        [InlineData(ThreadPriority.Highest, 2, true)]
+        [InlineData(ThreadPriority.Normal, 0, false)]
+        public void TheDecoder_StartsAheadOfOtherPrograms(ThreadPriority own, int forWindows, bool fails)
+        {
+            const int TimeCritical = 15;
+            var seen = new List<int>();
+            Exception came = null;
+            var thread = new Thread(() =>
+            {
+                seen.Add(GetThreadPriority(GetCurrentThread()));
+                came = Record.Exception(() => WindowsDecoder.Ahead(() =>
+                {
+                    seen.Add(GetThreadPriority(GetCurrentThread()));
+                    if (fails) throw new InvalidOperationException();
+                }));
+                seen.Add(GetThreadPriority(GetCurrentThread()));
+            }) { Priority = own };
+            thread.Start();
+            thread.Join();
+            Assert.Equal([forWindows, TimeCritical, forWindows], seen);
+            Assert.Equal(fails, came is InvalidOperationException);
+        }
+
+        [DllImport("kernel32.dll")]
+        private static extern nint GetCurrentThread();
+
+        [DllImport("kernel32.dll")]
+        private static extern int GetThreadPriority(nint thread);
+
         // ─────────────────────────────────────────────
         //  The card, and then the processor
         // ─────────────────────────────────────────────

@@ -70,7 +70,7 @@ namespace PadForge.Services.RemotePlay.Watch
                 Check(hr, "SetInputType");
                 TakeType();
                 _least = LeastInput(_transform);
-                Check(Message(_transform, BeginStreaming), "BEGIN_STREAMING");
+                Ahead(() => Check(Message(_transform, BeginStreaming), "BEGIN_STREAMING"));
                 Check(Message(_transform, StartOfStream), "START_OF_STREAM");
             }
             catch
@@ -78,6 +78,22 @@ namespace PadForge.Services.RemotePlay.Watch
                 Dispose();
                 throw;
             }
+        }
+
+        /// <summary>Starts the decoder ahead of other programs. The first time in
+        /// a process Windows' decoder moves the thread that starts it to every
+        /// processor, one after another. Where a thread of another program has a
+        /// higher priority and never rests, this one waits for that processor.
+        /// Beside a remote desktop server the first picture came up to six
+        /// seconds late.</summary>
+        internal static void Ahead(Action start)
+        {
+            const int TimeCritical = 15; // THREAD_PRIORITY_TIME_CRITICAL
+            nint thread = GetCurrentThread();
+            int own = GetThreadPriority(thread);
+            SetThreadPriority(thread, TimeCritical);
+            try { start(); }
+            finally { SetThreadPriority(thread, own); }
         }
 
         public bool Decode(ReadOnlySpan<byte> bytes, WatchPicture into)
@@ -253,5 +269,14 @@ namespace PadForge.Services.RemotePlay.Watch
             Release(ref _memory);
             Release(ref _staging);
         }
+
+        [DllImport("kernel32.dll")]
+        private static extern nint GetCurrentThread();
+
+        [DllImport("kernel32.dll")]
+        private static extern int GetThreadPriority(nint thread);
+
+        [DllImport("kernel32.dll")]
+        private static extern bool SetThreadPriority(nint thread, int priority);
     }
 }

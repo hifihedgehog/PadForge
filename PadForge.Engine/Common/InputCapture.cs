@@ -310,6 +310,13 @@ namespace PadForge.Engine.Common
                 }
 
                 var key = new PlayInputEvent(isDown ? PlayInputKind.KeyDown : PlayInputKind.KeyUp, e0, (ushort)vk, (ushort)scan);
+                if (HasNoUp(vk, scan))
+                {
+                    if (_sink == null) return CaptureVerdict.NotMine;
+                    if (isDown) Tap(key);
+                    return CaptureVerdict.Swallow;
+                }
+
                 int index = RawInputListener.KeyIndex(vk, (int)scan, e0), place = PlaceOf(scan, e0, isInjected);
                 // The made-up Ctrl comes up before AltGr. It does not come at
                 // all when the layout has changed to one that makes none.
@@ -374,6 +381,15 @@ namespace PadForge.Engine.Common
         // ─────────────────────────────────────────────
         //  Called under the lock
         // ─────────────────────────────────────────────
+
+        /// <summary>Keys whose up never comes, or comes only sometimes and as
+        /// another key, so nobody waits for it. On a Korean keyboard these are
+        /// Hanja and Hangul (QEMU, hw/input/ps2.c 404). On a Japanese one they
+        /// are Eisu, the key of Hiragana and Katakana, and Zenkaku while Alt is
+        /// held (spice-gtk, src/spice-widget.c 1627, and noVNC,
+        /// core/input/keyboard.js 186).</summary>
+        private static bool HasNoUp(int vk, uint scan)
+            => scan is 0xF1 or 0xF2 || vk is >= 0xF0 and <= 0xF2 or 0xF5 or 0xF8 || vk == 0x19 && scan == 0x29;
 
         /// <summary>A key's place on the keyboard, or 0 when it has none: a
         /// program may give one scan code to everything it types. A made-up
@@ -444,6 +460,13 @@ namespace PadForge.Engine.Common
         {
             SayWaiting();
             Say(input);
+        }
+
+        /// <summary>A key goes down and up at once.</summary>
+        private void Tap(in PlayInputEvent down)
+        {
+            SayNow(down);
+            if (_said.Remove(down.Identity)) Say(down with { Kind = PlayInputKind.KeyUp });
         }
 
         /// <summary>Only one of the two waits: a wheel does not wait behind a Z,

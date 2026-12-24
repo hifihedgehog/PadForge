@@ -41,12 +41,17 @@ namespace PadForge.Tests
             PrintScreen = new("PrintScreen", 0x2C, 0x37, true), SysRq = new("SysRq", 0x2C, 0x54),
             // The two keys with a German layout.
             YInGerman = new("Y in German", 0x5A, 0x15), ZInGerman = new("Z in German", 0x59, 0x2C),
+            // Keys that do not say when they come up: two of a Korean keyboard,
+            // and three of a Japanese one, the last with Alt.
+            Hangul = new("Hangul", 0x15, 0xF2, true), Hanja = new("Hanja", 0x19, 0xF1, true),
+            Eisu = new("Eisu", 0xF0, 0x3A), Kana = new("Kana", 0xF2, 0x70), Kanji = new("Kanji", 0x19, 0x29),
             // What Windows makes up: AltGr's Ctrl on a German keyboard, and the
             // Shift around a key of the number pad.
             MadeUpCtrl = new("made-up Ctrl", 0xA2, 0x21D), MadeUpShift = new("made-up Shift", 0xA0, 0x22A);
 
         private static readonly Key[] s_keys =
-            [LeftCtrl, RightCtrl, LeftAlt, RightAlt, LeftShift, RightShift, Z, Y, A, Q, Windows, Tab, Esc, F4, Enter, PadEnter, NumLock, Pad8, PadUp, Up, ScrollLock, PrintScreen];
+            [Hangul, Hanja, Eisu, Kana, Kanji,
+             LeftCtrl, RightCtrl, LeftAlt, RightAlt, LeftShift, RightShift, Z, Y, A, Q, Windows, Tab, Esc, F4, Enter, PadEnter, NumLock, Pad8, PadUp, Up, ScrollLock, PrintScreen];
 
         private static readonly Key[] s_shortcut = [LeftCtrl, LeftAlt, LeftShift, Z];
 
@@ -985,6 +990,32 @@ namespace PadForge.Tests
             var other = _pc.Watch();
             Assert.False(_pc.Press(packet) || _pc.Release(packet));
             Assert.Equal(["text é"], other.Take());
+        }
+
+        /// <summary>Some keys of a Korean and a Japanese keyboard do not say
+        /// when they come up, or say so as another key and only sometimes. So
+        /// Windows calls such a key held for good once it was pressed. Each
+        /// press of it goes over as a short one, and no hook waits for its up
+        /// afterwards.</summary>
+        [Fact]
+        public void AKeyWithoutAnUp_IsAShortPressThere()
+        {
+            foreach (var key in (Key[])[Hangul, Hanja, Eisu, Kana, Kanji])
+            {
+                Assert.True(_pc.Press(key));
+                _pc.LockAndUnlock(key);
+                var other = _pc.Watch();
+                Assert.False(_pc.Press(key));
+                _pc.Clock.Turn(5);
+                Assert.False(_pc.Press(key));
+                // Of these two Windows sometimes says that the other came up.
+                if (key == Eisu || key == Kana) Assert.False(_pc.Release(key with { Vk = key == Eisu ? Kana.Vk : Eisu.Vk }));
+                string[] heard = [key.Name + " down", key.Name + " up"];
+                Assert.Equal([.. heard, .. heard], other.Take());
+                _pc.Capture.End(other, WatchCaptureEnd.Asked);
+                Assert.False(_pc.Capture.NeedsHooks);
+                Assert.True(_pc.Press(key));
+            }
         }
 
         /// <summary>A key that Windows has no name for, such as one that a

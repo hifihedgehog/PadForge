@@ -363,6 +363,23 @@ namespace PadForge.Tests
             Assert.Equal((3840, 2160), (second.X, second.Y));
         }
 
+        /// <summary>A Korean keyboard's Hangul key never says that it comes up,
+        /// so Windows calls it held when the hooks go in. It switches the other
+        /// PC's language all the same, and no hook stays in for it.</summary>
+        [Fact]
+        public void AKeyWithoutAnUp_KeepsNoHookIn()
+        {
+            InputHookManager.NoteHeldKeys(vk => vk == VkHangul);
+            Watch();
+            Assert.True(Key(VkHangul, true));
+            _now += 5_000;
+            Assert.True(Key(VkHangul, true));
+            Assert.Equal(["KeyDown 15", "KeyUp 15", "KeyDown 15", "KeyUp 15"], _other.Take());
+            InputHookManager.Capture.End(_other, WatchCaptureEnd.Asked);
+            Assert.False(InputHookManager.Capture.NeedsHooks);
+            Assert.False(Key(VkHangul, true));
+        }
+
         /// <summary>Num Lock works on both PCs. A mapping of it on this one
         /// does not fire, and one that was pressed comes up.</summary>
         [Fact]

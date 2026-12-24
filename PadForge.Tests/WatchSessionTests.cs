@@ -419,6 +419,23 @@ namespace PadForge.Tests
             rig.Goes(S.Watch_Connecting);
         }
 
+        /// <summary>What the other PC can say to an open window has words of its
+        /// own. Three reasons do not get that far. "left" answers this PC's own
+        /// goodbye, "replaced" goes to a request that has another one of this PC
+        /// in its place, and after "unreachable" the watch looks for a direct
+        /// connection.</summary>
+        [Fact]
+        public void EachReasonOfTheOtherPc_HasWords()
+        {
+            foreach (var end in Enum.GetValues<RemotePlayEnd>().Except([RemotePlayEnd.Left, RemotePlayEnd.Replaced, RemotePlayEnd.Unreachable]))
+            {
+                string name = end.ToString();
+                var rig = new Rig().Playing();
+                rig.Ends(char.ToLowerInvariant(name[0]) + name[1..]);
+                Assert.NotEqual((name, S.Watch_Ended_Title), (name, rig.Panel.Title));
+            }
+        }
+
         /// <summary>After a no the other PC takes no question for a while. The
         /// button counts that down and can be pressed when it is over, so nobody
         /// presses in vain.</summary>

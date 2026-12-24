@@ -164,7 +164,7 @@ namespace PadForge.Common.Input
         // companion zeroed the XInput state after 500 reads of an unchanged
         // SeqNo, and whose driver recycled its handles after every 500 ms
         // without a frame. HIDMaestro dad7b2fc (v1.3.19) ended both, and
-        // 2.4.0 through the bundled 2.4.2 keep that: the companion remaps after
+        // 2.4.0 through the bundled 2.4.3 keep that: the companion remaps after
         // 500 such reads and keeps the last frame's state (companion.c
         // ReadGipDataLocked), and the driver recycles after 8 idle 500 ms
         // waits and keeps the frame it read last (driver.c

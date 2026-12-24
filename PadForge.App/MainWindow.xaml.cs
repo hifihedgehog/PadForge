@@ -9111,6 +9111,11 @@ namespace PadForge
                 // Same for the Bass Shakers group (#236): its config rides the
                 // copied MappingSet.
                 padVm.ReloadRumbleAudio();
+                // And for the shakers' sound, as after a Paste. Without this
+                // they kept the slot's old device, gains and tones for up to
+                // five seconds.
+                if (otherSlot)
+                    PadForge.Common.Input.RumbleAudioService.RequestReconcile();
                 // And the SOCD card (#240), same lifetime.
                 padVm.ReloadSocd();
                 // Keep Awake (#270) rides the same swapped set. The paste path

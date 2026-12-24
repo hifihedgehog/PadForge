@@ -315,6 +315,29 @@ namespace PadForge.Tests
             Assert.True(kick > reload, "the kick follows the card reload, the same tail the others sit in");
         }
 
+        /// <summary>Copy From puts another slot's shaker settings here too, by
+        /// either of its two ways, and used to leave the sound on the old ones
+        /// until the renderer's next 5 s pass.</summary>
+        [Fact]
+        public void CopyFrom_KicksTheShakerRendererAfterInstallingTheConfig()
+        {
+            string src = File.ReadAllText(AuditDelta20260823Tests.FindRepoFile(
+                Path.Combine("PadForge.App", "MainWindow.xaml.cs")));
+            int copy = src.IndexOf("private void OnCopyFrom", StringComparison.Ordinal);
+            Assert.True(copy > 0, "OnCopyFrom not found");
+            int copyEnd = src.IndexOf("internal static void ApplyCopyFromSettings", copy, StringComparison.Ordinal);
+            Assert.True(copyEnd > copy, "the end of OnCopyFrom not found");
+            string body = src.Substring(copy, copyEnd - copy);
+
+            int whole = body.IndexOf("InputService.ReplaceSlotMappingSet(padVm.PadIndex", StringComparison.Ordinal);
+            int translated = body.IndexOf("InputService.TranslateSlotMappingSet(padVm.PadIndex", StringComparison.Ordinal);
+            int reload = body.IndexOf("padVm.ReloadRumbleAudio()", StringComparison.Ordinal);
+            int kick = body.IndexOf("RumbleAudioService.RequestReconcile()", StringComparison.Ordinal);
+            Assert.True(whole > 0 && translated > whole, "the two ways a slot is copied moved");
+            Assert.True(reload > translated, "the card reload must follow the copy");
+            Assert.True(kick > reload, "Copy From must kick the shaker renderer after the copy");
+        }
+
         // ── malformed input is inert ────────────────────────────────────────
 
         [Fact]

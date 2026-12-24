@@ -47,7 +47,8 @@ namespace PadForge.Engine.RemoteLink
         private byte[] _beacon;
         private string _ownFingerprintHex;
 
-        /// <summary>Raised (on a background thread) when the peer list changes.</summary>
+        /// <summary>Raised (on a background thread) when a PC is found, changes or
+        /// falls silent.</summary>
         public event Action PeersChanged;
 
         public LinkDiscovery(Func<long> nowTicksProvider = null)
@@ -94,7 +95,7 @@ namespace PadForge.Engine.RemoteLink
 
             IsRunning = true;
             _ = ReceiveLoopAsync(_cts.Token);
-            _announceTimer = new Timer(_ => { PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.LinkAnnounce); Announce(); }, null, 0, AnnounceIntervalMs);
+            _announceTimer = new Timer(_ => { PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.LinkAnnounce); Announce(); DropSilent(); }, null, 0, AnnounceIntervalMs);
         }
 
         public void Stop()
@@ -108,19 +109,29 @@ namespace PadForge.Engine.RemoteLink
             lock (_lock) _peers.Clear();
         }
 
-        /// <summary>Currently-visible peers (prunes stale ones).</summary>
+        /// <summary>The PCs that can be heard now.</summary>
         public IReadOnlyList<DiscoveredPeer> Peers
         {
             get
             {
                 long now = _nowTicks();
                 lock (_lock)
-                {
-                    var stale = _peers.Where(kv => now - kv.Value.LastSeenTicks > _staleTicks).Select(kv => kv.Key).ToList();
-                    foreach (var k in stale) _peers.Remove(k);
-                    return _peers.Values.OrderBy(p => p.Name, StringComparer.OrdinalIgnoreCase).ToList();
-                }
+                    return _peers.Values.Where(p => !IsSilent(p, now)).OrderBy(p => p.Name, StringComparer.OrdinalIgnoreCase).ToList();
             }
+        }
+
+        private bool IsSilent(DiscoveredPeer peer, long now) => now - peer.LastSeenTicks > _staleTicks;
+
+        /// <summary>Lets go of the PCs that have been silent for too long and
+        /// says so. A PC that is turned off sends nothing that would.</summary>
+        internal void DropSilent()
+        {
+            bool dropped = false;
+            long now = _nowTicks();
+            lock (_lock)
+                foreach (var (fingerprint, peer) in _peers)
+                    if (IsSilent(peer, now)) dropped |= _peers.Remove(fingerprint);
+            if (dropped) PeersChanged?.Invoke();
         }
 
         // Cap the discovered-peer table so a LAN beacon flood (rotating fingerprints) can't
@@ -145,29 +156,34 @@ namespace PadForge.Engine.RemoteLink
                 catch (ObjectDisposedException) { break; }
                 catch { continue; }
 
-                if (!TryParseBeacon(buf.AsSpan(0, r.ReceivedBytes), out int linkPort, out string name, out string fpHex))
-                    continue;
-                if (fpHex == _ownFingerprintHex) continue; // ignore our own announce
-
-                var from = (IPEndPoint)r.RemoteEndPoint;
-                var endpoint = new IPEndPoint(from.Address, linkPort);
-                bool changed = false;
-                lock (_lock)
-                {
-                    if (_peers.TryGetValue(fpHex, out var existing))
-                    {
-                        existing.LastSeenTicks = _nowTicks();
-                        changed = existing.Name != name || !existing.Endpoint.Equals(endpoint);
-                        if (changed) _peers[fpHex] = new DiscoveredPeer { Name = name, Endpoint = endpoint, FingerprintHex = fpHex, LastSeenTicks = _nowTicks() };
-                    }
-                    else if (_peers.Count < MaxPeers)
-                    {
-                        _peers[fpHex] = new DiscoveredPeer { Name = name, Endpoint = endpoint, FingerprintHex = fpHex, LastSeenTicks = _nowTicks() };
-                        changed = true;
-                    }
-                }
-                if (changed) PeersChanged?.Invoke();
+                Hear(buf.AsSpan(0, r.ReceivedBytes), ((IPEndPoint)r.RemoteEndPoint).Address);
             }
+        }
+
+        /// <summary>Takes in what a PC on the network has announced.</summary>
+        internal void Hear(ReadOnlySpan<byte> beacon, IPAddress from)
+        {
+            if (!TryParseBeacon(beacon, out int linkPort, out string name, out string fpHex))
+                return;
+            if (fpHex == _ownFingerprintHex) return; // ignore our own announce
+
+            var endpoint = new IPEndPoint(from, linkPort);
+            bool changed = false;
+            lock (_lock)
+            {
+                if (_peers.TryGetValue(fpHex, out var existing))
+                {
+                    existing.LastSeenTicks = _nowTicks();
+                    changed = existing.Name != name || !existing.Endpoint.Equals(endpoint);
+                    if (changed) _peers[fpHex] = new DiscoveredPeer { Name = name, Endpoint = endpoint, FingerprintHex = fpHex, LastSeenTicks = _nowTicks() };
+                }
+                else if (_peers.Count < MaxPeers)
+                {
+                    _peers[fpHex] = new DiscoveredPeer { Name = name, Endpoint = endpoint, FingerprintHex = fpHex, LastSeenTicks = _nowTicks() };
+                    changed = true;
+                }
+            }
+            if (changed) PeersChanged?.Invoke();
         }
 
         public void Dispose() => Stop();

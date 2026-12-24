@@ -33,6 +33,54 @@ namespace PadForge.Tests
             Assert.False(LinkDiscovery.TryParseBeacon(data, out _, out _, out _));
         }
 
+        /// <summary>A PC that is turned off leaves the list of nearby PCs,
+        /// which is read again only when the discovery says that it has
+        /// changed. It said so for a PC that was found and never for one that
+        /// fell silent.</summary>
+        [Fact]
+        public void APcThatFallsSilent_IsTakenOffTheList_AndThatIsSaidOnce()
+        {
+            long now = 1_000_000;
+            long Seconds(double s) => (long)(s * System.Diagnostics.Stopwatch.Frequency);
+            using var discovery = new LinkDiscovery(() => now);
+            int said = 0;
+            var shown = new List<string>();
+            discovery.PeersChanged += () => { said++; shown = discovery.Peers.Select(p => p.Name).ToList(); };
+            void Hear(string name, byte at) =>
+                discovery.Hear(LinkDiscovery.BuildBeacon(27500, name, name.ToLowerInvariant()), new System.Net.IPAddress([192, 168, 1, at]));
+
+            Hear("Den", 10);
+            Hear("Attic", 11);
+            Assert.Equal((2, 2), (said, shown.Count));
+
+            // Both go on, one every two seconds, as a PadForge announces itself.
+            for (int i = 0; i < 6; i++)
+            {
+                now += Seconds(2);
+                Hear("Den", 10);
+                if (i < 2) Hear("Attic", 11);
+                discovery.DropSilent();
+            }
+            // The other one has been silent for eight seconds.
+            Assert.Equal((2, 2), (said, discovery.Peers.Count));
+
+            now += Seconds(2.5);
+            Hear("Den", 10);
+            // Reading the list tells nobody and takes nobody off it.
+            Assert.Equal("Den", Assert.Single(discovery.Peers).Name);
+            Assert.Equal(2, said);
+            discovery.DropSilent();
+            Assert.Equal(3, said);
+            Assert.Equal(["Den"], shown);
+            discovery.DropSilent();
+            Assert.Equal(3, said);
+
+            // It is back.
+            Hear("Attic", 11);
+            Assert.Equal(4, said);
+            Assert.Equal(["Attic", "Den"], shown);
+        }
+
         [Fact]
         public void Beacon_RejectsTruncatedNameLength()
         {

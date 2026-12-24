@@ -107,7 +107,7 @@ namespace PadForge.Tests
         /// have.</summary>
         private static readonly string[] EveryAddressOnly =
         {
-            "LinkDiscovery", "UdpKrpcTransport", "OutGaugeTelemetrySource", "ForzaUdpTelemetrySource",
+            "UdpKrpcTransport", "OutGaugeTelemetrySource", "ForzaUdpTelemetrySource",
             "CodemastersUdpTelemetrySource", "TelemetryHub", "HttpWebControllerListener",
         };
 
@@ -198,6 +198,12 @@ namespace PadForge.Tests
                 FlagEach(@"\b" + server + @"\s*\??\.\s*Start\s*\(", _ => false,
                     "a WebControllerServer with no injected listener is never started");
 
+            // A LinkDiscovery opens its socket when it is started, on every
+            // address. A test hands it what a PC announces (Hear).
+            foreach (string discovery in Names(code, @"\bLinkDiscovery\s+(\w+)\b")
+                .Concat(Names(code, @"\b(\w+)\s*=\s*new\s+LinkDiscovery\s*\(")).Distinct())
+                FlagEach(@"\b" + discovery + @"\s*\??\.\s*Start\s*\(", _ => false, "a LinkDiscovery is never started");
+
             // A head tracker with UDP on binds every address unless it is
             // told loopback. The row built from the app's settings is told
             // nothing, so it is never opened.
@@ -272,7 +278,8 @@ namespace PadForge.Tests
         [InlineData("var listener = TcpListener.Create(port);")]
         [InlineData("socket.Bind(new IPEndPoint(address, port));")]
         [InlineData("listener.Prefixes.Add($\"http://+:{port}/\");")]
-        [InlineData("using var discovery = new LinkDiscovery();")]
+        [InlineData("using var discovery = new LinkDiscovery();\ndiscovery.Start(27500, name, fingerprint);")]
+        [InlineData("private readonly LinkDiscovery _discovery = new();\nvoid Run() { _discovery.Start(27500, name, fingerprint); }")]
         [InlineData("var source = new OutGaugeTelemetrySource();")]
         [InlineData("using var server = new LinkServer(identity, trust, _ => true);\nserver.Start(port);")]
         [InlineData("private readonly LinkServer _server = new(identity, trust, _ => true);\nvoid Run() { _server.Start(27500); }")]
@@ -297,6 +304,7 @@ namespace PadForge.Tests
         [InlineData("listener.Prefixes.Add($\"http://127.0.0.1:{port}/\");")]
         [InlineData("using var server = new LinkServer(identity, trust, _ => true);\nserver.Start(port, IPAddress.Loopback);")]
         [InlineData("using var server = new WebControllerServer();\nserver.Stop();")]
+        [InlineData("using var discovery = new LinkDiscovery(() => now);\ndiscovery.Hear(beacon, address);")]
         [InlineData("using var tracker = new HeadTrackerDevice(udp, 0, false, 0, null,\n    () => { readers++; return reader; }, _ => { }) { UdpBindAddress = IPAddress.Loopback };\ntracker.Open();")]
         [InlineData("using var tracker = new HeadTrackerDevice(false, 4242, true, 0, null);\ntracker.Open();")]
         [InlineData("using var tracker = new HeadTrackerDevice(4242, false, 0, null);\ntracker.AttachForTest();")]
@@ -309,7 +317,8 @@ namespace PadForge.Tests
         /// <summary>Every place the app opens a socket or a listener, by
         /// file. A new one fails here until it is entered below with the way
         /// a test starts it: on a bind address the test passes, or not at
-        /// all, by a line in <see cref="EveryAddressOnly"/>.</summary>
+        /// all, by a line in <see cref="EveryAddressOnly"/> or a rule beside
+        /// it.</summary>
         [Fact]
         public void EverySocketTheAppOpensIsAccountedFor()
         {
@@ -335,7 +344,8 @@ namespace PadForge.Tests
                 // assistant's client document from a public address, past
                 // OutboundNetworkGate.RefusesHost, which the test host closes.
                 ["PadForge.App/Services/Automation/Web/WebClientDocuments.cs"] = 1,
-                // Every address, and no test builds one.
+                // Every address. No test starts the first or builds one of
+                // the others.
                 ["PadForge.Engine/RemoteLink/LinkDiscovery.cs"] = 2,
                 ["PadForge.Engine/RemoteLink/Dht/UdpKrpcTransport.cs"] = 2,
                 // Remote Play's media, on the address the viewer's page asked

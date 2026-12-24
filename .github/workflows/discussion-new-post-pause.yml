@@ -69,7 +69,7 @@ env:
   ARCHIVE: ${{ github.repository_owner }}/PadForge-discussion-archive
   # Midnight in New York, and the notice below names the same day. Empty for
   # a pause without a date.
-  OPENS: '2027-01-11T05:00:00Z'
+  OPENS: '2027-01-18T05:00:00Z'
 
 jobs:
   pause:
@@ -105,7 +105,7 @@ jobs:
             -f o="$o" -f n="$n" -F num="$NUMBER" --jq .data.repository.discussion.id)
           echo "DISCUSSION_ID=$id" >> "$GITHUB_ENV"
           body=$(cat <<'NOTICE'
-          Thanks for posting. New discussions are paused until January 11, 05:00 UTC, so this one is locked and will be removed in about an hour. Replies to existing discussions are still open. Please post it again from January 11, 05:00 UTC on.
+          Thanks for posting. New discussions are paused until January 18, 05:00 UTC, so this one is locked and will be removed in about an hour. Replies to existing discussions are still open. Please post it again from January 18, 05:00 UTC on.
 
           <!-- padforge-new-discussion-pause -->
           NOTICE

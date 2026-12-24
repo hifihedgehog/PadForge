@@ -103,30 +103,57 @@ namespace PadForge.Views
         //  Open and close
         // ─────────────────────────────────────────────
 
-        /// <summary>Shows the window on the display of the window whose button
-        /// was pressed, and asks the other PC.</summary>
-        internal void Open(Window beside)
+        /// <summary>Shows the window and asks the other PC.</summary>
+        /// <param name="beside">The window whose button was pressed. A window
+        /// without a place opens on its display.</param>
+        /// <param name="kept">Where this PC's window stood the last time, or
+        /// null.</param>
+        internal void Open(Window beside, WatchPlace? kept)
         {
+            Place = kept;
             if (!OffLimitsForTest)
             {
                 new WindowInteropHelper(this).EnsureHandle();
                 Head.Measure(new Size(MinWidth, double.PositiveInfinity));
                 var area = FlyoutPlacement.Of(beside);
-                PutFirst(area, Usual);
+                void Put()
+                {
+                    if (kept is { } place) PutBack(place);
+                    else PutFirst(area, Usual);
+                }
+                Put();
+                if (kept is { Maximized: true }) WindowState = WindowState.Maximized;
                 Show();
                 // On a display of another scale Windows gives the window another
                 // size on its way there.
-                PutFirst(area, Usual);
+                if (WindowState == WindowState.Normal) Put();
             }
             Session.Begin();
         }
 
         private void PutFirst(FlyoutPlacement.WorkArea area, double shape)
         {
-            var place = WatchPlace.First(area, shape, Head.DesiredSize.Height, new Size(MinWidth, MinHeight));
-            SetWindowPos(Handle, IntPtr.Zero, place.Left, place.Top, place.Width, place.Height, SWP_NOZORDER | SWP_NOACTIVATE);
+            Fit(area);
+            Move(WatchPlace.First(area, shape, Head.DesiredSize.Height, new Size(MinWidth, MinHeight)));
             _first = Stands();
         }
+
+        /// <summary>Where the window stood, or on the display nearest to that
+        /// when its own is gone.</summary>
+        internal void PutBack(WatchPlace place)
+        {
+            Move(place);
+            var area = FlyoutPlacement.Of(this);
+            Fit(area);
+            Move(place.Inside(area));
+        }
+
+        /// <summary>A small display can have less room than the window's least
+        /// size.</summary>
+        private void Fit(FlyoutPlacement.WorkArea area)
+            => (MinWidth, MinHeight) = (Math.Min(MinWidth, area.Width / area.Scale), Math.Min(MinHeight, area.Height / area.Scale));
+
+        private void Move(WatchPlace to) => SetWindowPos(Handle, IntPtr.Zero, to.Left, to.Top, to.Width, to.Height, SWP_NOZORDER | SWP_NOACTIVATE);
 
         private WatchPlace Stands()
         {
@@ -142,6 +169,28 @@ namespace PadForge.Views
             if (_first == null || Session.Proportions is not { } shape) return;
             if (!_fullScreen && _first == Stands()) PutFirst(FlyoutPlacement.Of(this), shape);
             _first = null;
+        }
+
+        /// <summary>Where this PC's window stands the next time, or null while
+        /// nobody knows better than <see cref="WatchPlace.First"/>. A window that
+        /// closes sets it.</summary>
+        internal WatchPlace? Place { get; private set; }
+
+        protected override void OnClosing(CancelEventArgs e)
+        {
+            base.OnClosing(e);
+            if (Handle == IntPtr.Zero || (WindowState == WindowState.Normal && _first == Stands())) return;
+            if (WindowState == WindowState.Normal)
+            {
+                Place = Stands();
+                return;
+            }
+            // The place from before it was maximized, minimized or in full
+            // screen. WPF gives it in DIPs.
+            var (before, scale) = (RestoreBounds, VisualTreeHelper.GetDpi(this).DpiScaleX);
+            Place = new WatchPlace((int)Math.Round(before.Left * scale), (int)Math.Round(before.Top * scale),
+                (int)Math.Round(before.Width * scale), (int)Math.Round(before.Height * scale),
+                (_fullScreen ? _before : WindowState) == WindowState.Maximized);
         }
 
         protected override void OnClosed(EventArgs e)
@@ -225,8 +274,8 @@ namespace PadForge.Views
 
         private double Rate()
         {
-            var (left, top, width, height) = Stands();
-            return TouchControllerOverlay.RefreshAt(left, top, width, height);
+            var at = Stands();
+            return TouchControllerOverlay.RefreshAt(at.Left, at.Top, at.Width, at.Height);
         }
 
         protected override void OnDpiChanged(DpiScale oldDpi, DpiScale newDpi)

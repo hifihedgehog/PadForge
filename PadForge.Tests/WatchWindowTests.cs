@@ -8,6 +8,7 @@ using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using System.Windows.Interop;
 using System.Windows.Threading;
 using PadForge.Common;
 using PadForge.Engine.RemotePlay.Link;
@@ -28,7 +29,7 @@ namespace PadForge.Tests
         private static WatchWindow Open()
         {
             var window = new WatchWindow("Living Room", new RemotePlayView(), 100, (width, height, rate) => new LinkWatch(() => null, "aa", width, height, rate));
-            window.Open(null);
+            window.Open(null, null);
             return window;
         }
 
@@ -418,6 +419,59 @@ namespace PadForge.Tests
             Assert.Equal((width, height), (place.Width, place.Height));
             Assert.Equal((left + (right - left - width) / 2, top + (bottom - top - height) / 2), (place.Left, place.Top));
         }
+
+        /// <summary>A window comes back where it stood. When its display is gone
+        /// or has less room now, it comes as near to that as it can, and all of
+        /// it is there.</summary>
+        [Theory]
+        // Unchanged. From a display to the right, and from one to the left. A display with less room.
+        [InlineData(300, 100, 1310, 826, 300, 100, 1310, 826)]
+        [InlineData(2500, 150, 1310, 826, 610, 150, 1310, 826)]
+        [InlineData(-1800, -40, 1310, 826, 0, 0, 1310, 826)]
+        [InlineData(100, 100, 2400, 1300, 0, 0, 1920, 1032)]
+        public void AKeptPlace_IsAllOnTheDisplay(int left, int top, int width, int height, int newLeft, int newTop, int newWidth, int newHeight)
+        {
+            var kept = new WatchPlace(left, top, width, height, Maximized: true);
+            Assert.Equal(new WatchPlace(newLeft, newTop, newWidth, newHeight, Maximized: true), kept.Inside(new FlyoutPlacement.WorkArea(0, 0, 1920, 1032, 1)));
+        }
+
+        /// <summary>A small display can have less room than the window's least
+        /// size. All of the window is on it then, too.</summary>
+        [Fact]
+        public void ASmallDisplay_HasAllOfTheWindow() => Run((window, _) =>
+        {
+            new WindowInteropHelper(window).EnsureHandle();
+            var area = FlyoutPlacement.Of(window);
+            var small = area with { Right = area.Left + (int)(600 * area.Scale), Bottom = area.Top + (int)(300 * area.Scale) };
+            var saved = FlyoutPlacement.MonitorSeam;
+            FlyoutPlacement.MonitorSeam = _ => small;
+            try { window.PutBack(new WatchPlace(area.Left + 40, area.Top + 50, (int)(800 * area.Scale), (int)(500 * area.Scale))); }
+            finally { FlyoutPlacement.MonitorSeam = saved; }
+            window.Close();
+            Assert.Equal(new WatchPlace(small.Left, small.Top, small.Width, small.Height), window.Place);
+        });
+
+        /// <summary>The next window for the same PC opens where this one was
+        /// closed, and maximized when it was. Full screen is not kept, only what
+        /// the window was before it.</summary>
+        [Theory]
+        [InlineData(false, false)]
+        [InlineData(true, false)]
+        [InlineData(false, true)]
+        [InlineData(true, true)]
+        public void AWindowThatCloses_SaysWhereItStood(bool maximized, bool fullScreen) => Run((window, _) =>
+        {
+            Assert.Null(window.Place);
+            // It has a handle now, and nobody sees it, because it is never shown.
+            new WindowInteropHelper(window).EnsureHandle();
+            var area = FlyoutPlacement.Of(window);
+            var place = new WatchPlace(area.Left + 40, area.Top + 50, (int)(800 * area.Scale), (int)(500 * area.Scale));
+            window.PutBack(place);
+            if (maximized) window.WindowState = WindowState.Maximized;
+            window.IsFullScreen = fullScreen;
+            window.Close();
+            Assert.Equal(place with { Maximized = maximized }, window.Place);
+        });
 
         /// <summary>A maximized window hangs over the display by its frame. The
         /// picture is moved in by just as much, so each of its pixels is one of

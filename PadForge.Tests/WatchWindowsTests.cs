@@ -11,6 +11,7 @@ using PadForge.Common;
 using PadForge.Engine.RemoteLink;
 using PadForge.Engine.RemotePlay.Link;
 using PadForge.Services.Catalog;
+using PadForge.Services.RemotePlay;
 using PadForge.Services.RemotePlay.Watch;
 using PadForge.ViewModels;
 using PadForge.Views;
@@ -181,7 +182,7 @@ namespace PadForge.Tests
         [Fact]
         public void EachPc_HasOneWindow() => PageRenderDumpPages.WithApp((_, _) =>
         {
-            var windows = new WatchWindows(() => null);
+            var windows = new WatchWindows(() => null, new WatchStore());
             windows.Show("aa", "Living Room");
             var living = Assert.Single(windows.Open);
             windows.Show("bb", "Office");
@@ -202,11 +203,41 @@ namespace PadForge.Tests
             Assert.All(open, w => Assert.Null(w.Session.Watch));
         }, TimeSpan.FromMinutes(2), "the test of the watching windows timed out");
 
+        /// <summary>What the user picks for one PC, and how loud it is, is there
+        /// again the next time, for that PC alone. PadForge.xml hears of it at
+        /// once, not only when the window closes.</summary>
+        [Fact]
+        public void WhatIsPicked_IsThereTheNextTime() => PageRenderDumpPages.WithApp((_, _) =>
+        {
+            var store = new WatchStore();
+            var place = new WatchPlace(40, 50, 900, 600);
+            store.Keep(new WatchData { Peer = "aa", Place = place });
+            var windows = new WatchWindows(() => null, store);
+            (RemotePlayQuality, int, bool) Open(string fingerprint, string name)
+            {
+                windows.Show(fingerprint, name);
+                var session = windows.Open.Single(w => w.Session.Name == name).Session;
+                return (session.Quality, session.Volume, session.Sound);
+            }
+            Assert.Equal((RemotePlayQuality.Balanced, 100, true), Open("aa", "Living Room"));
+            var living = windows.Open.Single().Session;
+            living.Quality = RemotePlayQuality.Best;
+            living.Sound = false;
+            living.Volume = 40;
+            var kept = store.Find("aa");
+            Assert.Equal((RemotePlayQuality.Best, 40, false, (WatchPlace?)place), (kept.View.Quality, kept.Volume, kept.View.Sound, kept.Place));
+            windows.CloseAll();
+            Assert.Equal((RemotePlayQuality.Balanced, 100, true), Open("bb", "Office"));
+            Assert.Equal((RemotePlayQuality.Best, 40, false), Open("AA", "Living Room"));
+            windows.CloseAll();
+            Assert.Equal(place, store.Find("aa").Place);
+        }, TimeSpan.FromMinutes(2), "the test of what a window remembers timed out");
+
         /// <summary>Another language reaches the windows that are open.</summary>
         [Fact]
         public void TheLanguage_ReachesOpenWindows() => PageRenderDumpPages.WithApp((_, _) =>
         {
-            var windows = new WatchWindows(() => null);
+            var windows = new WatchWindows(() => null, new WatchStore());
             windows.Show("aa", "Living Room");
             var session = windows.Open.Single().Session;
             session.Follow(LinkWatchState.Watching);

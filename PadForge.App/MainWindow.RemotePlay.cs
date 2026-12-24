@@ -33,7 +33,8 @@ namespace PadForge
             page.StartedWatching += names => _inputService?.ShowWatchedOverlay(names);
             PadForge.Services.Catalog.LiveCatalog.AddProvider(page.CatalogItems);
 
-            _watchWindows = new WatchWindows(() => _inputService?.Link);
+            WatchStore.Shared.Changed += () => _settingsService?.MarkDirty();
+            _watchWindows = new WatchWindows(() => _inputService?.Link, WatchStore.Shared);
             _viewModel.Settings.KnowsRemotePlay = fingerprint => _inputService?.Link?.KnowsRemotePlay(fingerprint) == true;
             _viewModel.Settings.PeerWatchRequested += _watchWindows.Show;
             Strings.CultureChanged += _watchWindows.RefreshText;

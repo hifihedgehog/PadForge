@@ -521,6 +521,8 @@ namespace PadForge.Services
                 // edits survive the save round-trip.
                 LoadOrMigrateSlotMappingSets(data.SlotMappingSets);
 
+                RemotePlay.Watch.WatchStore.Shared.Load(data.AppSettings?.RemotePlayPcs);
+
                 // The devices the user answered for in Remote Play, and a
                 // pause, from the file alone: an undo never brings a device
                 // back. They come before the switch, so a device that may not
@@ -5549,6 +5551,7 @@ namespace PadForge.Services
                 AllowedPrograms = Automation.AutomationConsent.Shared.Save(),
                 WebAccess = Automation.Web.WebAccessStore.Shared.Save(),
                 AnswerDevices = WebAnswer.Shared.Save(),
+                RemotePlayPcs = RemotePlay.Watch.WatchStore.Shared.Save(),
                 RemotePlayDevices = RemotePlay.RemotePlaySessions.Shared.Store.Save(),
                 RemotePlayPausedUntil = RemotePlay.RemotePlaySessions.Shared.SavedPause,
                 RemotePlayMutedOutputs = MutedOutputs.Ids,
@@ -6682,6 +6685,7 @@ namespace PadForge.Services
             // off by now, has ended every picture.
             RemotePlay.RemotePlaySessions.Shared.Store.Load(null);
             RemotePlay.RemotePlaySessions.Shared.Resume();
+            RemotePlay.Watch.WatchStore.Shared.Load(null);
 
             // 4. Profiles: back to the single built-in Default entry.
             var settingsVm = _mainVm.Settings;
@@ -8222,6 +8226,14 @@ namespace PadForge.Services
         [XmlElement]
         public DateTime RemotePlayPausedUntil { get; set; }
         public bool ShouldSerializeRemotePlayPausedUntil() => RemotePlayPausedUntil != default;
+
+        /// <summary>The paired PCs that were watched from here, each with what
+        /// the user picked for it and its window's place. Written only when the
+        /// list holds one.</summary>
+        [XmlArray("RemotePlayPcs")]
+        [XmlArrayItem("Pc")]
+        public RemotePlay.Watch.WatchData[] RemotePlayPcs { get; set; }
+        public bool ShouldSerializeRemotePlayPcs() => RemotePlayPcs != null && RemotePlayPcs.Length > 0;
 
         /// <summary>The built-in Test Controller's switch (#600). Off, and
         /// left out of the file, until the user turns it on.</summary>

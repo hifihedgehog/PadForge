@@ -924,7 +924,7 @@ namespace PadForge.Tests
                 {
                     var window = new WatchWindow(name, new PadForge.Services.RemotePlay.RemotePlayView(), 80,
                         (width, height, rate) => new LinkWatch(() => null, "aa", width, height, rate));
-                    window.Open(null);
+                    window.Open(null, null);
                     return window;
                 }
                 void Draw(string file, WatchWindow window, bool least = true)

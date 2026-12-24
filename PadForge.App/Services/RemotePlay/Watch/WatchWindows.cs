@@ -9,7 +9,8 @@ namespace PadForge.Services.RemotePlay.Watch
     /// on the interface's thread.</summary>
     /// <param name="link">Where the paired PCs are connected, or null while
     /// Remote Link is off. Asked on any thread.</param>
-    internal sealed class WatchWindows(Func<LinkServer> link)
+    /// <param name="store">What is remembered of each PC.</param>
+    internal sealed class WatchWindows(Func<LinkServer> link, WatchStore store)
     {
         private readonly Dictionary<string, WatchWindow> _open = new(StringComparer.OrdinalIgnoreCase);
 
@@ -25,10 +26,17 @@ namespace PadForge.Services.RemotePlay.Watch
                 window.Activate();
                 return;
             }
-            window = new WatchWindow(name, new RemotePlayView(), 100, (width, height, rate) => new LinkWatch(link, fingerprint, width, height, rate));
+            var pc = store.Find(fingerprint) ?? new WatchData();
+            window = new WatchWindow(name, pc.View, pc.Volume, (width, height, rate) => new LinkWatch(link, fingerprint, width, height, rate));
+            void Keep() => store.Keep(new WatchData { Peer = fingerprint, View = window.Session.View, Volume = window.Session.Volume, Place = window.Place });
             _open.Add(fingerprint, window);
-            window.Closed += (_, _) => _open.Remove(fingerprint);
-            window.Open(Application.Current?.MainWindow);
+            window.Session.Picked += Keep;
+            window.Closed += (_, _) =>
+            {
+                _open.Remove(fingerprint);
+                Keep();
+            };
+            window.Open(Application.Current?.MainWindow, pc.Place);
         }
 
         /// <summary>PadForge closes, and with it every picture.</summary>

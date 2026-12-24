@@ -3991,6 +3991,7 @@
   "Views/WatchPictureSettings.xaml \u003CRadioButton\u003E id:Watch_Quality_LeastDelay = Free",
   "Views/WatchPictureSettings.xaml \u003CRadioButton\u003E id:Watch_Quality_Balanced = Free",
   "Views/WatchPictureSettings.xaml \u003CRadioButton\u003E id:Watch_Quality_Best = Free",
+  "Views/WatchPictureSettings.xaml \u003CTextBlock\u003E id:Watch_Quality_Note = Free",
   "Views/WatchPictureSettings.xaml \u003CComboBox\u003E id:Watch_Display = Free",
   "Views/WatchPictureSettings.xaml \u003CRadioButton\u003E id:Watch_Fit_Whole = Free",
   "Views/WatchPictureSettings.xaml \u003CRadioButton\u003E id:Watch_Fit_Fill = Free",

@@ -6,6 +6,7 @@ using System.Runtime.ExceptionServices;
 using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using System.Xml.Linq;
 using PadForge.Common;
 using PadForge.Search;
@@ -316,6 +317,29 @@ namespace PadForge.Tests
             Assert.True(thread.Join(20000), "the run timed out");
             if (failure != null) ExceptionDispatchInfo.Capture(failure).Throw();
         }
+
+        /// <summary>A row's template sets the class of its buttons, as Trust in
+        /// a plugin's row. An assistant that reads the page skips that button's
+        /// words as it does for one that stands on the page itself.</summary>
+        [Fact]
+        public void AtRunTime_AClassInATemplateCounts()
+            => Sta(() =>
+            {
+                var button = new FrameworkElementFactory(typeof(Button));
+                button.SetValue(Reach.ClassProperty, ReachClass.UsersOwn);
+                var asks = new FrameworkElementFactory(typeof(StackPanel));
+                asks.SetValue(Reach.ClassProperty, ReachClass.Asks);
+                asks.SetValue(Reach.WhyProperty, ReachReason.Drivers);
+                asks.AppendChild(button);
+                var page = new StackPanel();
+                Reach.SetClass(page, ReachClass.Free);
+                var row = new ContentPresenter { Content = "row", ContentTemplate = new DataTemplate { VisualTree = asks } };
+                page.Children.Add(row);
+                row.ApplyTemplate();
+                var panel = (StackPanel)VisualTreeHelper.GetChild(row, 0);
+                Assert.Equal((ReachClass.Asks, ReachReason.Drivers), Reach.Of(panel));
+                Assert.Equal((ReachClass.UsersOwn, ReachReason.None), Reach.Of(panel.Children[0]));
+            });
 
         /// <summary>At run time the class climbs the tree, takes the nearest,
         /// and climbs from a context menu to its button.</summary>

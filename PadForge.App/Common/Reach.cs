@@ -106,11 +106,8 @@ namespace PadForge.Common
             ReachReason why = ReachReason.None;
             for (var d = element; d != null; d = Up(d))
             {
-                if (d.ReadLocalValue(ClassProperty) is ReachClass c && c > best)
-                {
-                    best = c;
-                    why = d.ReadLocalValue(WhyProperty) is ReachReason w ? w : ReachReason.None;
-                }
+                // A class in a template is no local value.
+                if (GetClass(d) is var c && c > best) (best, why) = (c, GetWhy(d));
             }
             return (best, best == ReachClass.Asks ? why : ReachReason.None);
         }

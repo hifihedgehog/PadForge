@@ -1903,15 +1903,20 @@ namespace PadForge.Views
             if (_keepPickedRowClosed && vm.IsButtonsListView) return;
             var row = vm.RowOfTarget(vm.PickedTarget);
             if (row == null || !MappingDataGrid.Items.Contains(row)) return;
-            // A row in a folded group is on no page. Its group opens, so
-            // the control that was open under the picture shows in the list.
+            OpenGroupOf(vm, row);
+            if (!ReferenceEquals(MappingDataGrid.SelectedItem, row))
+                MappingDataGrid.SelectedItem = row;
+        }
+
+        /// <summary>Opens the list's group of a row that is to be shown. A
+        /// row in a folded group is on no page.</summary>
+        private void OpenGroupOf(PadViewModel vm, MappingItem row)
+        {
             if (vm.ListIsGrouped && !vm.IsListGroupOpen(row.Category))
             {
                 vm.SetListGroupOpen(row.Category, true);
                 SyncLiveListGroups();
             }
-            if (!ReferenceEquals(MappingDataGrid.SelectedItem, row))
-                MappingDataGrid.SelectedItem = row;
         }
 
         // ─────────────────────────────────────────────
@@ -2309,9 +2314,12 @@ namespace PadForge.Views
             _pipelineChipCycle[kind] = (rows, next);
             var row = rows[next];
 
-            // Select the row, lay the list out, and bring the row into view.
-            // The chip row (ListChipsRow) shows with the list view only, so
-            // the list is on screen when a chip is clicked.
+            // Open the row's group, select the row, lay the list out, and
+            // bring the row into view. The group opens here since a row that
+            // is selected already raises no SelectionChanged. The chip row
+            // (ListChipsRow) shows with the list view only, so the list is
+            // on screen when a chip is clicked.
+            OpenGroupOf(vm, row);
             MappingDataGrid.SelectedItem = row;
             MappingDataGrid.UpdateLayout();
             MappingDataGrid.ScrollIntoView(row);

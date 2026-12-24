@@ -607,7 +607,7 @@
   "Views/ExtrasPage.xaml \u003CTextBox\u003E name:PeerNameBox = Asks/Network",
   "Views/ExtrasPage.xaml \u003CTextBlock\u003E Text:StateText = Asks/Network",
   "Views/ExtrasPage.xaml \u003CButton\u003E content:Dashboard_RemoteLinkConnectButton = Asks/Network",
-  "Views/ExtrasPage.xaml \u003CButton\u003E id:{Binding ShortId, StringFormat=\u0027RemoteLink_Watch_{0}\u0027} = Asks/Network",
+  "Views/ExtrasPage.xaml \u003CButton\u003E id:{Binding ShortId, StringFormat=\u0027RemoteLink_Watch_{0}\u0027} = Asks/None",
   "Views/ExtrasPage.xaml \u003CButton\u003E content:RemoteLink_AssignDevices = Asks/Network",
   "Views/ExtrasPage.xaml \u003CButton\u003E content:Common_Rename = Asks/Network",
   "Views/ExtrasPage.xaml \u003CButton\u003E content:RemoteLink_Revoke = Asks/Network",

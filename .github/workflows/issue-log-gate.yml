@@ -1,9 +1,11 @@
 # Bug-report log gate.
 #
-# Runs on every bug report opened, and on an edit the reporter makes to a
-# report filed after the form began asking for a log. An edit by anyone else
-# and a reopening do not run it, so the owner touching an older report never
-# deletes it. A report must carry a log: a file attached in its "Log files"
+# Runs on every bug report opened, and on an edit the reporter makes to one.
+# An edit by anyone else and a reopening do not run it, so the owner touching
+# a report never deletes it. An edit is judged only while the text has the bug
+# form's own "Log files" heading, so a report filed before the form asked for
+# a log is left alone, and so is an issue from another form that was given the
+# `bug` label later. A report must carry a log: a file attached in its "Log files"
 # section (GitHub stores an attached file at github.com/user-attachments/files/...,
 # a problem recording's .zip among them), or lines of a log pasted there: a
 # problem recording's (they start with the seconds since its start, such as
@@ -36,16 +38,11 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       ISSUE_NUMBER: ${{ github.event.issue.number }}
       ISSUE_AUTHOR_ASSOCIATION: ${{ github.event.issue.author_association }}
-      ISSUE_BODY: ${{ github.event.issue.body }}
-      ISSUE_CREATED_AT: ${{ github.event.issue.created_at }}
       ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
       EVENT_ACTION: ${{ github.event.action }}
       EVENT_SENDER: ${{ github.event.sender.login }}
       REPO: ${{ github.repository }}
       ARCHIVE: ${{ github.repository_owner }}/PadForge-discussion-archive
-      # When the form began asking for a log (commit d22200d1, 2026-10-29 11:10 -04:00).
-      # A report filed before it has no "Log files" section to find.
-      FORM_ASKS_FOR_A_LOG_SINCE: '2026-10-29T15:10:08Z'
     steps:
       - name: Skip what the gate does not judge
         id: skip
@@ -55,10 +52,11 @@ jobs:
           case "$ISSUE_AUTHOR_ASSOCIATION" in
             OWNER|COLLABORATOR|MEMBER) skip=true ;;
           esac
-          # An edit counts only when the reporter made it, to a report filed after the form
-          # asked for a log. The timestamps are the same length, so string order is time order.
+          # An edit counts only when the reporter made it, in the text of the bug form.
           if [ "$EVENT_ACTION" = "edited" ]; then
-            if [ "$EVENT_SENDER" != "$ISSUE_AUTHOR" ] || [[ "$ISSUE_CREATED_AT" < "$FORM_ASKS_FOR_A_LOG_SINCE" ]]; then
+            BODY_FILE="$(mktemp)"
+            jq -r '.issue.body // ""' "$GITHUB_EVENT_PATH" > "$BODY_FILE"
+            if [ "$EVENT_SENDER" != "$ISSUE_AUTHOR" ] || ! grep -q '^### Log files' "$BODY_FILE"; then
               skip=true
             fi
           fi
@@ -70,7 +68,7 @@ jobs:
         run: |
           set -euo pipefail
           BODY_FILE="$(mktemp)"
-          printf '%s' "${ISSUE_BODY:-}" > "$BODY_FILE"
+          jq -r '.issue.body // ""' "$GITHUB_EVENT_PATH" > "$BODY_FILE"
           # The "Log files" section, up to the next form heading.
           SECTION="$(mktemp)"
           awk '/^### /{on = ($0 ~ /^### Log files/)} on' "$BODY_FILE" > "$SECTION"
@@ -113,6 +111,10 @@ jobs:
           if [ "$STATE" = "OPEN" ]; then
             gh issue close "$ISSUE_NUMBER" --repo "$REPO" --reason "not planned" --comment "$(cat "$COMMENT_FILE")"
           else
+            # issue-discussion-gate.yml has just closed it and locks it right after, and
+            # GITHUB_TOKEN cannot comment under a lock. So that lock is lifted once it is there.
+            sleep 5
+            gh api --method DELETE "repos/${REPO}/issues/${ISSUE_NUMBER}/lock" || true
             gh issue comment "$ISSUE_NUMBER" --repo "$REPO" --body-file "$COMMENT_FILE"
           fi
           gh api --method PUT "repos/${REPO}/issues/${ISSUE_NUMBER}/lock" -f lock_reason='resolved' || true
@@ -143,9 +145,12 @@ jobs:
                 + "- Labels: \([.labels[].name] | join(", "))\n"
                 + "- Was at: \(.html_url)\n\n"
                 + (.body // "") + "\n"' <<<"$json")
-            if ! gh api -X PUT "repos/$ARCHIVE/contents/$path" \
-                 -f message="Removed issue #$ISSUE_NUMBER" \
-                 -f content="$(printf '%s\n%s\n' "$md" "$comments" | base64 -w0)" --silent; then
+            # Through a file, since the text can be longer than an argument may be.
+            CONTENT_FILE="$(mktemp)"
+            printf '%s\n%s\n' "$md" "$comments" | base64 -w0 > "$CONTENT_FILE"
+            if ! jq -n --arg m "Removed issue #$ISSUE_NUMBER" --rawfile c "$CONTENT_FILE" \
+                   '{message: $m, content: $c}' \
+                 | gh api -X PUT "repos/$ARCHIVE/contents/$path" --input - --silent; then
               echo "Could not save #$ISSUE_NUMBER to $ARCHIVE, so it stays closed and locked." >&2
               exit 1
             fi

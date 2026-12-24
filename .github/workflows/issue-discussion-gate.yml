@@ -3,20 +3,26 @@
 # Runs on every issue open/edit/reopen. Acts only on issues that carry the
 # `bug` label. Never acts on issues whose author is OWNER, COLLABORATOR,
 # or MEMBER. An edit or a reopen counts only when the reporter made it, so a
-# maintainer who edits or reopens an older report does not close it again.
+# maintainer who edits or reopens an older report does not close it again. It
+# also counts only while the text has the bug form's own "Discussion link"
+# heading, so an issue from another form that was given the `bug` label later
+# is left alone.
 #
 # Parses the issue body for a Discussion URL of the shape:
 #   https://github.com/hifihedgehog/PadForge/discussions/<digits>
 # optionally with a #discussioncomment-<digits> suffix.
 #
 # - If no URL is present: close as `not planned`, post a redirect comment,
-#   add the `needs-discussion` label.
+#   add the `needs-discussion` label, and lock.
 # - If a URL is present: GraphQL-fetch the Discussion to confirm it exists.
-#   If it does not exist in this repo, close with a different comment.
-#   If it does, exit cleanly.
+#   If it does not exist in this repo, close with a different comment and
+#   lock. If it does, exit cleanly.
 #
-# GITHUB_TOKEN with `issues: write` covers comment + close. `discussions:
-# read` covers the GraphQL existence check. No PAT required.
+# The lock is made here because a close with GITHUB_TOKEN starts no other
+# workflow, so issue-lock-on-close.yml does not see it.
+#
+# GITHUB_TOKEN with `issues: write` covers comment + close + lock.
+# `discussions: read` covers the GraphQL existence check. No PAT required.
 #
 # Form-schema validations only support `required: Boolean`. URL-shape
 # checking has to happen server-side, which is what this workflow does.
@@ -41,12 +47,11 @@ jobs:
       ISSUE_NUMBER: ${{ github.event.issue.number }}
       ISSUE_AUTHOR_ASSOCIATION: ${{ github.event.issue.author_association }}
       ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
-      ISSUE_BODY: ${{ github.event.issue.body }}
       EVENT_ACTION: ${{ github.event.action }}
       EVENT_SENDER: ${{ github.event.sender.login }}
       REPO: ${{ github.repository }}
     steps:
-      - name: Skip if issue author is a project member
+      - name: Skip what the gate does not judge
         id: skip
         run: |
           set -euo pipefail
@@ -56,8 +61,13 @@ jobs:
               echo "skip=true" >> "$GITHUB_OUTPUT"
               ;;
             *)
+              BODY_FILE="$(mktemp)"
+              jq -r '.issue.body // ""' "$GITHUB_EVENT_PATH" > "$BODY_FILE"
               if [ "$EVENT_ACTION" != "opened" ] && [ "$EVENT_SENDER" != "$ISSUE_AUTHOR" ]; then
                 echo "$EVENT_SENDER, not the reporter, made this $EVENT_ACTION. Skipping gate."
+                echo "skip=true" >> "$GITHUB_OUTPUT"
+              elif [ "$EVENT_ACTION" != "opened" ] && ! grep -q '^### Discussion link' "$BODY_FILE"; then
+                echo "This issue did not come from the bug form. Skipping gate."
                 echo "skip=true" >> "$GITHUB_OUTPUT"
               else
                 echo "skip=false" >> "$GITHUB_OUTPUT"
@@ -81,7 +91,7 @@ jobs:
         run: |
           set -euo pipefail
           BODY_FILE="$(mktemp)"
-          printf '%s' "${ISSUE_BODY:-}" > "$BODY_FILE"
+          jq -r '.issue.body // ""' "$GITHUB_EVENT_PATH" > "$BODY_FILE"
           MATCH=$(grep -Eo 'https://github\.com/hifihedgehog/PadForge/discussions/[0-9]+(#discussioncomment-[0-9]+)?' "$BODY_FILE" | head -n1 || true)
           if [ -z "$MATCH" ]; then
             echo "found=false" >> "$GITHUB_OUTPUT"
@@ -113,6 +123,7 @@ jobs:
           Closing for now.
           EOF
           gh issue close "$ISSUE_NUMBER" --repo "$REPO" --reason "not planned" --comment "$(cat "$COMMENT_FILE")"
+          gh api --method PUT "repos/${REPO}/issues/${ISSUE_NUMBER}/lock" -f lock_reason='resolved'
 
       - name: Verify Discussion exists
         if: ${{ steps.skip.outputs.skip == 'false' && steps.extract.outputs.found == 'true' }}
@@ -174,3 +185,4 @@ jobs:
           Closing for now.
           EOF
           gh issue close "$ISSUE_NUMBER" --repo "$REPO" --reason "not planned" --comment "$(cat "$COMMENT_FILE")"
+          gh api --method PUT "repos/${REPO}/issues/${ISSUE_NUMBER}/lock" -f lock_reason='resolved'

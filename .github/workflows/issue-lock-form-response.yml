@@ -45,11 +45,10 @@ jobs:
             echo "ISSUE_BOT_TOKEN secret is not set. See header comment in this workflow file." >&2
             exit 1
           fi
-          EXISTING=$(gh api "repos/${REPO}/issues/${ISSUE_NUMBER}/comments" \
-            --jq '.[] | select(.body | contains("Comments on locked threads do not surface in triage")) | .id' \
-            | head -n1)
+          EXISTING=$(gh api --paginate "repos/${REPO}/issues/${ISSUE_NUMBER}/comments?per_page=100" \
+            --jq '.[] | select(.body | contains("Comments on locked threads do not surface in triage")) | .id')
           if [ -n "$EXISTING" ]; then
-            echo "Form response already posted (comment $EXISTING). Skipping."
+            echo "Form response already posted (comment ${EXISTING%%$'\n'*}). Skipping."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"

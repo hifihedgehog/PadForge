@@ -13,7 +13,10 @@
 # its notice, so a lock put on it later, as when it is answered and
 # closed, does not mark it for deletion again.
 #
-# Lift the pause: disable this workflow in the Actions tab.
+# The pause ends by itself at OPENS below: a discussion posted from then on
+# is left alone. The sweep goes on, for one that was paused before that and
+# whose run failed, so disable this workflow in the Actions tab a day later.
+# A pause without a date ends when the workflow is disabled.
 #
 # Archive: before a discussion is deleted, the delete step and the sweep
 # both save it with its replies as one Markdown file in the private
@@ -28,7 +31,7 @@
 # admin rights, which GITHUB_TOKEN does not carry.
 #
 # The sweep runs every 15 minutes and deletes any paused discussion whose
-# notice is over an hour old, so a cancelled or failed run cannot leave
+# notice is over an hour old, so a canceled or failed run cannot leave
 # one behind. It deletes a discussion only when all three hold: it is
 # locked, its author is outside the project, and the owner's account
 # posted the notice. Anyone can type the marker into a comment, so the
@@ -64,6 +67,9 @@ env:
   KEPT: '<!-- padforge-new-discussion-kept -->'
   # The private repository removed discussions are saved to
   ARCHIVE: ${{ github.repository_owner }}/PadForge-discussion-archive
+  # Midnight in New York, and the notice below names the same day. Empty for
+  # a pause without a date.
+  OPENS: '2027-01-11T05:00:00Z'
 
 jobs:
   pause:
@@ -78,7 +84,19 @@ jobs:
       NUMBER: ${{ github.event.discussion.number || inputs.discussion_number }}
       DELAY: ${{ github.event_name == 'workflow_dispatch' && inputs.delay_seconds || '3600' }}
     steps:
+      - name: Look whether the pause is over
+        id: date
+        if: github.event_name == 'discussion' && env.OPENS != ''
+        run: |
+          set -euo pipefail
+          opens=$(date -d "$OPENS" +%s)
+          if [ "$(date +%s)" -ge "$opens" ]; then
+            echo "Discussions are open since $OPENS. #$NUMBER stays."
+            echo "open=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Explain and lock
+        if: steps.date.outputs.open != 'true'
         run: |
           set -euo pipefail
           o="${GITHUB_REPOSITORY%/*}"; n="${GITHUB_REPOSITORY#*/}"
@@ -101,16 +119,18 @@ jobs:
           echo "Discussion #$NUMBER locked with the notice."
 
       - name: Wait
+        if: steps.date.outputs.open != 'true'
         run: sleep "$DELAY"
 
       - name: Save and delete unless unlocked
+        if: steps.date.outputs.open != 'true'
         run: |
           set -euo pipefail
           # Saves a discussion and its replies as one Markdown file in the
           # private archive repository, unless an earlier run saved it.
           # Kept the same as the copy in the other job.
           archive() {
-            local json num path md
+            local json num path md content
             json=$(gh api graphql \
               -f query='query($d:ID!){node(id:$d){... on Discussion{number title url createdAt body authorAssociation author{login} category{name} comments(first:50){pageInfo{hasNextPage} nodes{createdAt body author{login} replies(first:50){pageInfo{hasNextPage} nodes{createdAt body author{login}}}}}}}}' \
               -f d="$1") || return 1
@@ -119,7 +139,7 @@ jobs:
             if jq -e '[.data.node.comments.pageInfo.hasNextPage, (.data.node.comments.nodes[]?.replies.pageInfo.hasNextPage)] | any' <<<"$json" > /dev/null; then
               return 1
             fi
-            num=$(jq -r '.data.node.number' <<<"$json")
+            num=$(jq -r '.data.node.number' <<<"$json") || return 1
             path="removed/$(jq -r '.data.node.createdAt[0:10]' <<<"$json")-${num}.md"
             if gh api "repos/$ARCHIVE/contents/$path" --silent 2>/dev/null; then
               return 0
@@ -139,10 +159,13 @@ jobs:
                       | "\n## \(.author.login // "ghost"), \(.createdAt)\n\n\(.body)\n"
                         + ([.replies.nodes[]
                             | "\n### \(.author.login // "ghost"), \(.createdAt)\n\n\(.body)\n"] | join(""))]
-                     | join(""))' <<<"$json")
-            gh api -X PUT "repos/$ARCHIVE/contents/$path" \
-              -f message="Removed discussion #$num" \
-              -f content="$(printf '%s\n' "$md" | base64 -w0)" --silent
+                     | join(""))' <<<"$json") || return 1
+            # Through a file, since the text can be longer than an argument may be.
+            content=$(mktemp) || return 1
+            printf '%s\n' "$md" | base64 -w0 > "$content" || return 1
+            jq -n --arg m "Removed discussion #$num" --rawfile c "$content" \
+                '{message: $m, content: $c}' \
+              | gh api -X PUT "repos/$ARCHIVE/contents/$path" --input - --silent
           }
           # "true", "false", or "null" for a discussion that is gone. The
           # // operator would turn false into its fallback too.
@@ -204,7 +227,7 @@ jobs:
           # private archive repository, unless an earlier run saved it.
           # Kept the same as the copy in the other job.
           archive() {
-            local json num path md
+            local json num path md content
             json=$(gh api graphql \
               -f query='query($d:ID!){node(id:$d){... on Discussion{number title url createdAt body authorAssociation author{login} category{name} comments(first:50){pageInfo{hasNextPage} nodes{createdAt body author{login} replies(first:50){pageInfo{hasNextPage} nodes{createdAt body author{login}}}}}}}}' \
               -f d="$1") || return 1
@@ -213,7 +236,7 @@ jobs:
             if jq -e '[.data.node.comments.pageInfo.hasNextPage, (.data.node.comments.nodes[]?.replies.pageInfo.hasNextPage)] | any' <<<"$json" > /dev/null; then
               return 1
             fi
-            num=$(jq -r '.data.node.number' <<<"$json")
+            num=$(jq -r '.data.node.number' <<<"$json") || return 1
             path="removed/$(jq -r '.data.node.createdAt[0:10]' <<<"$json")-${num}.md"
             if gh api "repos/$ARCHIVE/contents/$path" --silent 2>/dev/null; then
               return 0
@@ -233,10 +256,13 @@ jobs:
                       | "\n## \(.author.login // "ghost"), \(.createdAt)\n\n\(.body)\n"
                         + ([.replies.nodes[]
                             | "\n### \(.author.login // "ghost"), \(.createdAt)\n\n\(.body)\n"] | join(""))]
-                     | join(""))' <<<"$json")
-            gh api -X PUT "repos/$ARCHIVE/contents/$path" \
-              -f message="Removed discussion #$num" \
-              -f content="$(printf '%s\n' "$md" | base64 -w0)" --silent
+                     | join(""))' <<<"$json") || return 1
+            # Through a file, since the text can be longer than an argument may be.
+            content=$(mktemp) || return 1
+            printf '%s\n' "$md" | base64 -w0 > "$content" || return 1
+            jq -n --arg m "Removed discussion #$num" --rawfile c "$content" \
+                '{message: $m, content: $c}' \
+              | gh api -X PUT "repos/$ARCHIVE/contents/$path" --input - --silent
           }
           o="${GITHUB_REPOSITORY%/*}"; n="${GITHUB_REPOSITORY#*/}"
           now=$(date -u +%s)

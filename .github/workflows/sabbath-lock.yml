@@ -51,7 +51,7 @@ on:
   workflow_dispatch:
     inputs:
       wait_for_midnight:
-        description: 'Follow the schedule: wait for Sunday 00:00 ET on a Saturday, act only on a Sunday'
+        description: 'Follow the schedule: wait for Sunday 00:00 ET on a Saturday, act only on a Sunday (start it after 18:30 ET)'
         type: boolean
         default: false
 
@@ -91,6 +91,10 @@ jobs:
             if [ "$day" = "6" ]; then
               wait=$(( $(date -d 'tomorrow 00:00' +%s) - $(date +%s) ))
               echo "$(date '+%a %H:%M:%S %Z'): waiting ${wait}s for Sunday 00:00."
+              if [ "$wait" -gt 19800 ]; then
+                echo "Midnight is further off than this job may run. Start it after 18:30 ET." >&2
+                exit 1
+              fi
               if [ "$wait" -gt 0 ]; then
                 sleep "$wait"
               fi

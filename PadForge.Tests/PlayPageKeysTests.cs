@@ -29,6 +29,16 @@ namespace PadForge.Tests
                 return news().map(function (m) { return m.type === "key" ? (m.on ? "+" : "-") + m.code : m.type === "text" ? "'" + m.text + "'" : m.type; }).join(" ");
             }
 
+            // What stands in a text box on the PC after all that was said since the last news.
+            var box = "";
+            function stands() {
+                news().forEach(function (m) {
+                    if (m.type === "text") box += m.text;
+                    else if (m.code === "Backspace" && m.on) box = box.slice(0, -1);
+                });
+                return box;
+            }
+
             // The phone's keyboard changes the field, and the page hears of it afterward.
             function put(text, kind) { field.value = text; fire(field, "input", { inputType: kind || "insertText" }); }
             function add(text) { put(field.value + text); }
@@ -115,6 +125,24 @@ namespace PadForge.Tests
             Assert.Equal("' '", Told(page, "add(' ')"));
         }
 
+        /// <summary>The user takes back a few letters that the PC had and types
+        /// the next word at once. The phone corrects it, and the PC has the
+        /// whole right word, also where the wrong one ended the same.</summary>
+        [Theory]
+        [InlineData("hte", "the")]
+        [InlineData("im", "I'm")]
+        [InlineData("thier", "their")]
+        [InlineData("recieve", "receive")]
+        public void AWordRightAfterABackspace_IsCorrectedWhole(string typed, string right)
+        {
+            for (int backspaces = 0; backspaces < 6; backspaces++)
+            {
+                var page = Open().Run($"for (var i = 0; i < {backspaces}; i++) erase(1); news(); '{typed}'.split('').forEach(add)");
+                page.Run($"put(field.value.slice(0, -{typed.Length}) + \"{right}\", 'insertReplacementText'); add(' ')");
+                Assert.Equal((backspaces, right + " "), (backspaces, page.Text("stands()")));
+            }
+        }
+
         /// <summary>Backspace works where nothing was typed on the phone,
         /// because there may be a text on the PC. A key that is held never
         /// comes to an end, and nothing of the filler reaches the PC.</summary>
@@ -135,15 +163,32 @@ namespace PadForge.Tests
         }
 
         /// <summary>The caret can stand inside the filler, where a swipe over
-        /// the space bar took it. What is typed there is typed on the PC, and
-        /// what follows it in the field is not.</summary>
+        /// the space bar took it. The PC's caret did not move. So what is typed
+        /// there goes behind what the PC has, and nothing that follows it in
+        /// the field does.</summary>
+        [Theory]
+        [InlineData("")]
+        [InlineData("so ")]
+        public void TypedInsideTheFiller_OnlyTheNewIsSent(string before)
+        {
+            var page = Open().Run($"add('{before}'); var front = field.value.slice(0, 52), rest = field.value.slice(52); function inside(text) {{ put(front + text + rest); }}");
+            Assert.Equal("'x'", Told(page, "news(); inside('x')"));
+            Assert.Equal("+Backspace -Backspace", Told(page, "inside('')"));
+            // A word grows there and is corrected as anywhere, also when a composition ends in between.
+            Assert.Equal(before + "hte", page.Text("stands(); box = '" + before + "'; inside('h'); inside('ht'); inside('hte'); fire(field, 'compositionend'); stands()"));
+            Assert.Equal(before + "the ", page.Text("inside('the'); inside('the '); stands()"));
+            Assert.Equal("+Enter -Enter", Told(page, "inside('the \\n')"));
+        }
+
+        /// <summary>The caret was swiped back into the word, or to its
+        /// beginning. The PC gets the word as the phone has it.</summary>
         [Fact]
-        public void TypedInsideTheFiller_OnlyTheNewIsSent()
+        public void TypedInsideAWord_ThePcGetsTheWholeWord()
         {
             var page = Open();
-            Assert.Equal("'x'", Told(page, "put(field.value.slice(0, 52) + 'x' + field.value.slice(52))"));
-            Assert.Equal("+Backspace -Backspace", Told(page, "put(field.value.slice(0, 52) + field.value.slice(53))"));
-            Assert.Equal("+Enter -Enter", Told(page, "put(field.value.slice(0, 52) + '\\n' + field.value.slice(52))"));
+            Assert.Equal("hello", page.Text("add('helo'); put(field.value.slice(0, -1) + 'lo'); stands()"));
+            Assert.Equal("Ohello", page.Text("put(field.value.slice(0, -5) + 'Ohello'); stands()"));
+            Assert.Equal("Ohello!", page.Text("add('!'); stands()"));
         }
 
         /// <summary>A Japanese or Korean word is composed on the phone and

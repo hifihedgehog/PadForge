@@ -197,6 +197,7 @@ var PlayKeys = function (field, row, on) {
 
     // ── The field ──
     var text = "";               // what it held when it was last looked at
+    var start = 0, caret = 0;    // where what was typed last begins in it, and where the PC's caret stands, right behind that
     var resting = null;
 
     // Whatever was typed stands on the PC. The field starts over when a key
@@ -204,21 +205,28 @@ var PlayKeys = function (field, row, on) {
     // last word would delete something else.
     function fill() {
         field.value = text = FILLER;
+        start = caret = FILLER.length;
         if (open) field.setSelectionRange(FILLER.length, FILLER.length);
     }
 
     // What changed in the field since the last look goes to the PC: Backspace
-    // for what is gone, then what is new.
+    // from the PC's caret back to the change, then all that stands between the
+    // two now. A swipe over the space bar takes the phone's caret into the
+    // filler, and the PC's stays where it is. So a word that begins there goes
+    // to the PC's caret, and what follows it in the field does not.
     function read() {
+        if (field.value === text) return;
         var was = Array.from(text), now = Array.from(field.value), same = 0, end = 0;
         text = field.value;
         while (same < was.length && same < now.length && was[same] === now[same]) same++;
-        // The filler does not stand on the PC, so what follows a change inside it is not typed again.
-        if (same < FILLER.length)
-            while (end < was.length - same && end < now.length - same && was[was.length - 1 - end] === now[now.length - 1 - end]) end++;
+        while (end < was.length - same && end < now.length - same && was[was.length - 1 - end] === now[now.length - 1 - end]) end++;
+        if (was.length - end < start || same > caret) start = caret = was.length - end;
+        end = Math.min(end, was.length - caret);
+        var gone = caret - same, fresh = now.slice(same, now.length - end);
+        start = Math.min(start, same);
+        caret = now.length - end;
         var shortcut = Object.keys(down).some(function (code) { return /^(Control|Alt|Meta)/.test(code); });
-        var fresh = now.slice(same, now.length - end);
-        for (var gone = was.length - same - end; gone > 0; gone--) strike("Backspace", "field");
+        while (gone-- > 0) strike("Backspace", "field");
         type(fresh);
         clearTimeout(resting);
         if (shortcut || fresh.indexOf("\n") >= 0 || (FILLER.indexOf(text) === 0 && text.length < FILLER.length / 2)) fill();

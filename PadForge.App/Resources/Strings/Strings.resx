@@ -558,7 +558,7 @@
   <data name="Extras_RemotePlay_Permission_Never" xml:space="preserve"><value>Never Allow</value></data>
   <data name="Extras_RemotePlay_PortNote" xml:space="preserve"><value>Remote Play uses the web controller’s port: TCP for the page, UDP for the picture.</value></data>
   <data name="Extras_RemotePlay_NewController" xml:space="preserve"><value>Automatic Virtual Controller</value></data>
-  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>A device that starts to watch gets a new Xbox 360 controller, unless one of your virtual controllers uses it already.</value></data>
+  <data name="Extras_RemotePlay_NewControllerNote" xml:space="preserve"><value>When a watching device plays with its on-screen pad or a controller, PadForge adds an Xbox 360 controller for it, unless one of your virtual controllers uses it already.</value></data>
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Mute This PC While Streaming</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>This PC’s default output is silent while a device watches, and the device still hears everything. When nobody watches anymore, the sound is back as it was. On Windows 10 before version 2004, HDMI and many USB outputs keep playing.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Your channel</value></data>
@@ -7377,7 +7377,7 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Watch_NoScreen_Title" xml:space="preserve"><value>No Display</value></data>
   <data name="Watch_NoScreen_Line_Format" xml:space="preserve"><value>{0} has no display attached.</value></data>
   <data name="Watch_Failed_Title" xml:space="preserve"><value>No Picture</value></data>
-  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} could not make the picture.</value></data>
+  <data name="Watch_Failed_Line_Format" xml:space="preserve"><value>{0} could not make the picture. If it has an N edition of Windows, install the Media Feature Pack there.</value></data>
   <data name="Watch_Ended_Title" xml:space="preserve"><value>The Picture Has Ended</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>This PC Cannot Show It</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows’ own decoder for H.264 video does not work here. On an N edition of Windows, install the Media Feature Pack.</value></data>

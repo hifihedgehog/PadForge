@@ -27,8 +27,8 @@ namespace PadForge.Views
     /// </summary>
     public partial class WatchWindow : FluentWindow
     {
-        /// <summary>Set by the test host: no window, no popup and no player. A
-        /// test's window counts as the one in front.</summary>
+        /// <summary>Set by the test host: no window, no popup, and no player but
+        /// a test's own. A test's window counts as the one in front.</summary>
         internal static bool OffLimitsForTest;
 
         /// <summary>The shape of most displays, until the other PC has said its
@@ -53,6 +53,7 @@ namespace PadForge.Views
         [return: MarshalAs(UnmanagedType.Bool)]
         private static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);
 
+        private readonly Func<LinkWatch, WatchPlayer> _play;
         private readonly WatchCapture _capture;
         /// <summary>Runs in full screen until the pointer has rested for so
         /// long.</summary>
@@ -72,11 +73,17 @@ namespace PadForge.Views
         /// <param name="volume">0 to 100.</param>
         /// <param name="watch">Makes a watch for a picture of that width and
         /// height, in pixels, on a display of that refresh rate.</param>
-        internal WatchWindow(string name, RemotePlayView view, int volume, Func<int, int, double, LinkWatch> watch)
+        /// <param name="play">Test seam: makes the player of a watch.</param>
+        /// <param name="take">Test seam: makes what gives the keyboard and the
+        /// mouse to the stream that runs.</param>
+        internal WatchWindow(string name, RemotePlayView view, int volume, Func<int, int, double, LinkWatch> watch,
+            Func<LinkWatch, WatchPlayer> play = null, Func<Func<PlayInputSender>, WatchCapture> take = null)
         {
             InitializeComponent();
             Session = new WatchSession(name, view, volume, () => watch(Room().Width, Room().Height, Rate()), action => Dispatcher.BeginInvoke(action));
-            _capture = new WatchCapture(() => Session.Watch is { State: LinkWatchState.Watching } running ? running.Input : null);
+            PlayInputSender To() => Session.Watch is { State: LinkWatchState.Watching } running ? running.Input : null;
+            _capture = take?.Invoke(To) ?? new WatchCapture(To);
+            _play = play ?? (OffLimitsForTest ? null : made => new WatchPlayer(made));
             Title = Session.Name + " - PadForge";
             HeadName.Text = Session.Name;
             Root.DataContext = Session;
@@ -231,9 +238,9 @@ namespace PadForge.Views
                 _player.Dispose();
                 _player = null;
             }
-            if (Session.Watch is not { } watch || OffLimitsForTest) return;
+            if (Session.Watch is not { } watch || _play == null) return;
             Behind.Source = null;
-            _player = new WatchPlayer(watch);
+            _player = _play(watch);
             _player.Shows += Session.PictureShows;
             _player.Fails += Session.PictureFails;
             Tune();

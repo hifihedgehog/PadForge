@@ -39,7 +39,7 @@ namespace PadForge.Tests
 
         /// <summary>What lies between them. It brings everything in order on one
         /// thread, as a receive loop does.</summary>
-        private sealed class Wire : IDisposable
+        internal sealed class Wire : IDisposable
         {
             private readonly BlockingCollection<Action> _way = new();
             public volatile bool Cut;
@@ -57,7 +57,7 @@ namespace PadForge.Tests
             public void Dispose() => _way.CompleteAdding();
         }
 
-        private sealed class Pc : ILinkHost
+        internal sealed class Pc : ILinkHost
         {
             private sealed record End(LinkCarrier Carrier, LinkPacket Received);
 
@@ -96,9 +96,10 @@ namespace PadForge.Tests
 
         /// <summary>The PC that is watched. It allows every request at once and
         /// sends the pictures the test gives it.</summary>
-        private sealed class OtherPc
+        internal sealed class OtherPc
         {
             private MediaSender _sender;
+            public volatile LinkStream Stream;
             public readonly ConcurrentQueue<string> Heard = new();
             public volatile bool WantsKey;
             public volatile int Asks, Reports;
@@ -122,7 +123,7 @@ namespace PadForge.Tests
             {
                 const int Rate = 100_000_000;
                 Asks++;
-                var stream = talk.OpenStream(slot);
+                var stream = Stream = talk.OpenStream(slot);
                 var sender = new MediaSender(stream, stream.Plan, new RateControl(Rate, Rate)) { KeyFrameWanted = () => WantsKey = true };
                 stream.RtcpArrived = packet =>
                 {
@@ -169,7 +170,7 @@ namespace PadForge.Tests
         // ─────────────────────────────────────────────
 
         /// <summary>A display that takes a picture every 5 ms.</summary>
-        private sealed class MadeUpDisplay(Func<StreamGpu> open, long card) : IWatchDisplay
+        internal sealed class MadeUpDisplay(Func<StreamGpu> open, long card) : IWatchDisplay
         {
             public volatile bool Left, On, Gone;
             public bool Holds(nint window) => !Left;
@@ -292,7 +293,7 @@ namespace PadForge.Tests
             }
         }
 
-        private static uint[] Pixels(BitmapSource picture)
+        internal static uint[] Pixels(BitmapSource picture)
         {
             var pixels = new uint[picture.PixelWidth * picture.PixelHeight];
             picture.CopyPixels(pixels, picture.PixelWidth * 4, 0);
@@ -301,7 +302,7 @@ namespace PadForge.Tests
 
         /// <summary>Lets the interface's thread do its work until something is
         /// true.</summary>
-        private static void Until(Func<bool> done, string what)
+        internal static void Until(Func<bool> done, string what)
         {
             for (var clock = Stopwatch.StartNew(); !done(); Thread.Sleep(1))
             {

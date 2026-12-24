@@ -1,0 +1,249 @@
+using System;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Interop;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using PadForge.Engine.Common;
+using PadForge.Engine.RemotePlay;
+using PadForge.Engine.RemotePlay.Link;
+using PadForge.Engine.RemotePlay.Media;
+using PadForge.Resources.Strings;
+using PadForge.Services.RemotePlay;
+using PadForge.Services.RemotePlay.Watch;
+using PadForge.Views;
+using Xunit;
+using static PadForge.Tests.RemotePlayWatchPlayerTests;
+using Card = PadForge.Tests.RemotePlayPictureTests.Card;
+using Screens = PadForge.Tests.RemotePlayWatchPictureTests;
+using Sounds = PadForge.Tests.RemotePlayWatchSoundTests;
+
+namespace PadForge.Tests
+{
+    /// <summary>
+    /// The window that shows another PC, with the player and the capture that it
+    /// has in PadForge. The other PC's screen comes encoded over a made-up wire.
+    /// The window is never shown, no hook is installed, and no pointer is
+    /// hidden.
+    /// </summary>
+    [Collection("WpfApplicationSingleton")]
+    public class WatchWindowPlayerTests
+    {
+        private const int Width = 640, Height = 360, Pictures = 3;
+
+        /// <summary>The window, and the PC that it shows.</summary>
+        private sealed class Watched : IDisposable
+        {
+            private readonly Card _card = new();
+            private readonly Wire _wire = new();
+            private readonly List<byte[]> _screen;
+            private readonly HwndSource _ground;
+            public readonly OtherPc There;
+            public readonly WatchWindow Window;
+            public volatile LinkTalk Talk;
+            public WatchPlayer Player;
+            public bool IsPointerHidden;
+
+            public Watched()
+            {
+                const int Popup = unchecked((int)0x80000000); // WS_POPUP, without WS_VISIBLE
+                _screen = Screens.Stream(_card, Width, Height, Pictures);
+                Pc here = new(_wire), there = new(_wire);
+                (here.Other, there.Other) = (there, here);
+                There = new OtherPc(there);
+                var opened = there.Opened;
+                there.Opened = talk =>
+                {
+                    Talk = talk;
+                    opened(talk);
+                };
+
+                nint front = 0;
+                Window = new WatchWindow("Living Room", new RemotePlayView(), 50,
+                    (width, height, rate) => new LinkWatch((out LinkTalks talks) => { talks = here.Talks; return true; }, width, height, rate),
+                    watch => Player = new WatchPlayer(watch, _ => new MadeUpDisplay(_card.Gpu.Share, _card.Gpu.Luid),
+                        (gpu, processor) => new WindowsDecoder(gpu, processor), (take, changed) => new Sounds.MadeUpSpeaker(take, changed)),
+                    to => new WatchCapture(to, () => front, hidePointer: hide => IsPointerHidden = hide));
+                front = new WindowInteropHelper(Window).EnsureHandle();
+                // WPF lays out no window that is not shown, so the content lies
+                // in another one, which is not shown either. wpf-ui's title bar
+                // works in a WPF window only, so it stays out.
+                var content = (FrameworkElement)Window.Content;
+                Window.Content = null;
+                ((Panel)Window.HeadBar.Parent).Children.Remove(Window.HeadBar);
+                _ground = new HwndSource(new HwndSourceParameters("PadForge test") { WindowStyle = Popup, Width = 800, Height = 600 }) { RootVisual = content };
+                Window.Open(null, null);
+            }
+
+            /// <summary>Has the other PC send its screen, until that is to be
+            /// seen in the window.</summary>
+            public void See() => Until(() =>
+            {
+                if (There.WantsKey && There.Send(_screen[0]))
+                {
+                    There.WantsKey = false;
+                    foreach (byte[] picture in _screen.Skip(1)) There.Send(picture);
+                }
+                return Window.Session.Panel == null && NumberOf(Player.Still()) == Pictures;
+            }, "the other PC's screen is not to be seen");
+
+            public void Network(bool on) => _wire.Cut = !on;
+
+            public void Dispose()
+            {
+                nint picture = ((WatchHost)Player.Element).Handle;
+                Window.Close();
+                Until(() => !IsWindow(picture), "the picture's window is still there");
+                _ground.Dispose();
+                _wire.Dispose();
+                _card.Dispose();
+            }
+        }
+
+        /// <summary>What the other PC does with the keyboard and the mouse that
+        /// it is given.</summary>
+        private sealed class Desktop : IPlayInputOutput
+        {
+            public readonly ConcurrentQueue<string> Did = new();
+            public void Move(int x, int y) { }
+            public void Point(int x, int y) { }
+            public void Touch(ReadOnlySpan<PlayTouch> touches) { }
+            public void Apply(in PlayInputEvent input) => Did.Enqueue($"{input.Kind} {input.Code:X}");
+        }
+
+        [DllImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool IsWindow(nint window);
+
+        private static int NumberOf(ImageSource picture)
+            => picture is BitmapSource still ? Screens.NumberOf(Pixels(still), still.PixelWidth, still.PixelHeight, Height) : -1;
+
+        private static void Run(Action<Watched> test) => PageRenderDumpPages.WithApp((_, _) =>
+        {
+            using var pc = new Watched();
+            test(pc);
+        }, TimeSpan.FromMinutes(3), "the test of the window with its player timed out");
+
+        /// <summary>The other PC's screen comes into the window, on all of its
+        /// place, and with what the user picked. The network stands still for a
+        /// while. The last picture lies behind the words then, and the screen is
+        /// there again afterward. When the window closes, the other PC hears of
+        /// it.</summary>
+        [Fact]
+        public void TheOtherPcsScreen_IsInTheWindow() => Run(pc =>
+        {
+            var window = pc.Window;
+            Assert.Equal((Strings.Instance.Watch_Connecting, Visibility.Hidden), (window.Session.Panel.Title, window.Screen.Visibility));
+            pc.See();
+            Assert.Equal(Visibility.Visible, window.Screen.Visibility);
+            Assert.Same(pc.Player.Element, window.Screen.Child);
+            var scale = VisualTreeHelper.GetDpi(window.Stage);
+            Assert.True(window.Stage.ActualHeight > 300);
+            Assert.Equal(((int)Math.Round(window.Stage.ActualWidth * scale.DpiScaleX), (int)Math.Round(window.Stage.ActualHeight * scale.DpiScaleY)),
+                ((WatchHost)pc.Player.Element).Size);
+
+            Assert.Equal((true, 0.5, false), (pc.Player.Sound, pc.Player.Volume, pc.Player.Fill));
+            (window.Session.Sound, window.Session.Volume, window.Session.Fit) = (false, 25, RemotePlayFit.Fill);
+            Assert.Equal((false, 0.25, true), (pc.Player.Sound, pc.Player.Volume, pc.Player.Fill));
+
+            pc.Network(false);
+            Until(() => window.Session.Panel?.Title == Strings.Instance.Watch_Reconnecting && window.Screen.Visibility == Visibility.Hidden, "the window does not say that the connection dropped");
+            Assert.Equal(Pictures, NumberOf(window.Behind.Source));
+            pc.Network(true);
+            pc.See();
+            Assert.Equal(Visibility.Visible, window.Screen.Visibility);
+
+            window.Close();
+            Until(() => pc.There.Heard.Any(said => said.Contains("\"leave\"")), "the other PC did not hear of the end");
+        });
+
+        /// <summary>Somebody ends it on the other PC. The last picture lies
+        /// behind the words, and the button that comes with them brings the
+        /// screen again.</summary>
+        [Fact]
+        public void AfterAnEnd_TheButtonBringsTheScreenAgain() => Run(pc =>
+        {
+            var window = pc.Window;
+            pc.See();
+            var first = pc.Player;
+            nint picture = ((WatchHost)first.Element).Handle;
+            pc.Talk.End("{\"type\":\"ended\",\"why\":\"stopped\"}");
+            Until(() => window.Session.Panel is { Again: true, CanPress: true }, "the window did not hear of the end");
+            Assert.Equal(Pictures, NumberOf(window.Behind.Source));
+            Until(() => !IsWindow(picture) && window.Screen.Visibility == Visibility.Hidden, "the picture is still there");
+
+            window.Session.PanelCommand.Execute(null);
+            Assert.Null(window.Behind.Source);
+            Assert.NotSame(first, pc.Player);
+            pc.See();
+            Assert.Same(pc.Player.Element, window.Screen.Child);
+            Assert.Equal((2, Visibility.Visible), (pc.There.Asks, window.Screen.Visibility));
+        });
+
+        /// <summary>The other PC allows this one's keyboard and mouse. After a
+        /// click into the picture, a key that is pressed here is pressed there
+        /// and does nothing here. They are back when the other PC takes that
+        /// away, and when the window closes, and then no key stays down
+        /// there.</summary>
+        [Fact]
+        public void AKey_IsPressedOnTheOtherPc() => Run(pc =>
+        {
+            var (window, there) = (pc.Window, new Desktop());
+            bool Key(bool isDown) => InputHookManager.HandleKeyboardEvent(0x41, 0x1E, 0, IntPtr.Zero, isDown);
+            void Allow(bool on)
+            {
+                pc.There.Stream.Input = on ? there : null;
+                pc.Talk.Say("{\"type\":\"input\",\"on\":" + (on ? "true" : "false") + "}");
+                Until(() => window.Picture.IsEnabled == on, "the window did not hear of it");
+            }
+            void Click() => window.Picture.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+            void Are(bool over) => Assert.Equal((over, over, over), (window.Session.Captured, pc.IsPointerHidden, InputHookManager.Capture.Runs));
+
+            bool paused = InputHookManager.ConsumePaused;
+            try
+            {
+                InputHookManager.ConsumePaused = false; // as while the engine evaluates
+                _ = new InputHookManager();             // no key is held
+                OwnHidOutput.ResetForTests();
+                WatchCapture.TakeHooks = () => true;
+
+                pc.See();
+                Assert.False(window.Picture.IsEnabled);
+                Allow(true);
+                Are(false);
+                Click();
+                Are(true);
+                Assert.True(Key(true) && Key(false));
+                Until(() => there.Did.Count == 2, "the key did not arrive");
+                Assert.Equal(["KeyDown 41", "KeyUp 41"], there.Did);
+
+                Allow(false);
+                Until(() => !window.Session.Captured, "the window does not say that they are back");
+                Are(false);
+                Assert.False(Key(true) || Key(false));
+
+                Allow(true);
+                Click();
+                Are(true);
+                Assert.True(Key(true));
+                Until(() => there.Did.Count == 3, "the key did not arrive");
+                window.Close();
+                Until(() => !pc.IsPointerHidden && there.Did.Count == 4, "the key is still down");
+                Assert.Equal("KeyUp 41", there.Did.Last());
+                Assert.False(InputHookManager.Capture.Runs);
+            }
+            finally
+            {
+                InputHookManager.Capture.Lose(WatchCaptureEnd.Asked);
+                Key(false);
+                WatchCapture.TakeHooks = null;
+                InputHookManager.ConsumePaused = paused;
+            }
+        });
+    }
+}

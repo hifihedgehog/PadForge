@@ -14,7 +14,12 @@ namespace PadForge.Tests
     /// SDL's iCade driver first, and a record the driver claims belongs to the
     /// iCade joystick. The keys are the iCade's own letters: W presses up and
     /// E releases it, A presses left and Q releases it.
+    ///
+    /// <para>The class feeds the one reader that the other classes of its
+    /// collection feed. Beside them a key went up while one of them let go of
+    /// every key, or while its capture ran.</para>
     /// </summary>
+    [Collection("SettingsManagerStatics")]
     public class ICadeHostFeedTests
     {
         private readonly ITestOutputHelper _output;

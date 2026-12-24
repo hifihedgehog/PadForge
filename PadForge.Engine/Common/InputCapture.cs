@@ -76,8 +76,7 @@ namespace PadForge.Engine.Common
     /// none.</para>
     ///
     /// <para>Windows may call a key something else by the time it repeats or
-    /// comes up. Another keyboard layout has another virtual key for it, and so
-    /// has Shift on the number pad. So a key is known by its place, and the
+    /// comes up (<see cref="HeldKeys"/>). So a key is known by its place, and the
     /// other PC hears its repeats and its up as what went down there.</para>
     ///
     /// <para>Everything happens under one lock, and nothing that can wait runs
@@ -141,10 +140,10 @@ namespace PadForge.Engine.Common
         private volatile IInputCaptureSink _sink;
         private Func<bool> _inFront;
 
-        // The keys whose press went to this PC, by their place. Those that were
-        // held before the hooks were in, and those of a program, are known by
+        // The keys whose press went to this PC, by their place. Those that have
+        // none, and those that were held before the hooks were in, are known by
         // their index alone (RawInputListener.KeyIndex).
-        private readonly bool[] _hereAt = new bool[0x201], _hereAs = new bool[0x100];
+        private readonly bool[] _hereAt = new bool[Places], _hereAs = new bool[0x100];
         // The keys and buttons whose press the capture took: what went down, its
         // place, and the time of its last down. They outlive the capture.
         private readonly Dictionary<int, (PlayInputEvent Down, int Place, uint Time)> _taken = new(32);
@@ -262,6 +261,21 @@ namespace PadForge.Engine.Common
             }
         }
 
+        /// <summary>A key went down or up where the hooks did not hear it
+        /// (<see cref="InputHookManager.WentPast"/>). This PC has got it.</summary>
+        internal void WentPast(int vk, uint scan, bool e0, bool isDown, bool isInjected)
+        {
+            if (vk is <= 0 or >= 0xFF or Packet || HasNoUp(vk, scan)) return;
+            int index = RawInputListener.KeyIndex(vk, (int)scan, e0), place = PlaceOf(vk, scan, e0, isInjected);
+            var part = PartOf(index);
+            lock (_gate)
+            {
+                _parts = isDown ? _parts | part : _parts & ~part;
+                Up(IdOf(new PlayInputEvent(PlayInputKind.KeyUp, e0, (ushort)vk, (ushort)scan), place, index));
+                (_hereAt[place], _hereAs[index]) = (isDown && place != 0, isDown && place == 0);
+            }
+        }
+
         // ─────────────────────────────────────────────
         //  What the hooks see
         // ─────────────────────────────────────────────
@@ -291,7 +305,7 @@ namespace PadForge.Engine.Common
                 Look();
                 if (_sink == null) return false;
                 var key = new PlayInputEvent(PlayInputKind.KeyDown, e0, (ushort)vk, (ushort)scan);
-                _taken[key.Identity] = (key, PlaceOf(scan, e0, isInjected), time);
+                _taken[key.Identity] = (key, PlaceOf(vk, scan, e0, isInjected), time);
                 Finish(WatchCaptureEnd.Shortcut);
                 return true;
             }
@@ -322,7 +336,7 @@ namespace PadForge.Engine.Common
                     return CaptureVerdict.Swallow;
                 }
 
-                int index = RawInputListener.KeyIndex(vk, (int)scan, e0), place = PlaceOf(scan, e0, isInjected);
+                int index = RawInputListener.KeyIndex(vk, (int)scan, e0), place = PlaceOf(vk, scan, e0, isInjected);
                 // The made-up Ctrl comes up before AltGr. It does not come at
                 // all when the layout has changed to one that makes none.
                 if (!isDown && index == 0xA5) Up(MadeUpCtrlKey);
@@ -418,14 +432,20 @@ namespace PadForge.Engine.Common
         private static bool HasNoUp(int vk, uint scan)
             => scan is 0xF1 or 0xF2 || vk is >= 0xF0 and <= 0xF2 or 0xF5 or 0xF8 || vk == 0x19 && scan == 0x29;
 
-        /// <summary>A key's place on the keyboard, or 0 when it has none: a
-        /// program may give one scan code to everything it types. A made-up
+        /// <summary>One more than the last place.</summary>
+        internal const int Places = 0x201;
+
+        /// <summary>A key's place on the keyboard by the hook's codes, or 0 when
+        /// it has none. A program may give one scan code to everything it types,
+        /// so of its keys only those of the number pad have a place. A made-up
         /// Shift is the Shift that is held. The made-up Ctrl is a key of its
         /// own, so that it does not let go of a real one. Print Screen has a
-        /// second scan code while Alt is held, and Pause while Ctrl
-        /// is.</summary>
-        private static int PlaceOf(uint scan, bool e0, bool isInjected)
-            => scan == MadeUpCtrl ? 0x200 : scan == 0 || isInjected ? 0
+        /// second scan code while Alt is held, and Pause while Ctrl is. A key
+        /// whose up does not come has no place, and neither have the two that a
+        /// Japanese Zenkaku changes between (0xF3 and 0xF4).</summary>
+        internal static int PlaceOf(int vk, uint scan, bool e0, bool isInjected)
+            => scan == MadeUpCtrl ? 0x200
+                : scan == 0 || vk is 0xF3 or 0xF4 || HasNoUp(vk, scan) || isInjected && NumberPad.DigitOf(vk, (int)scan, e0) == 0 ? 0
                 : ((int)(scan & 0xFF) | (e0 ? 0x100 : 0)) switch { 0x54 => 0x137, 0x146 => 0x45, int place => place };
 
         /// <summary><see cref="Here"/>, or the number of the taken key that this

@@ -46,6 +46,11 @@ namespace PadForge.Tests
             return state;
         }
 
+        /// <summary>One of the two Enter keys at the hook. True when it is
+        /// swallowed.</summary>
+        private static bool Hook(uint flags, bool isDown)
+            => InputHookManager.HandleKeyboardEvent(VkReturn, ScanEnter, flags, IntPtr.Zero, isDown);
+
         [Fact]
         public void AConsumedNumpadEnter_IsSwallowed_AndReadAtItsIndex()
         {
@@ -55,14 +60,14 @@ namespace PadForge.Tests
             InputHookManager.ConsumePaused = false; // as while the engine evaluates
             try
             {
-                Assert.True(InputHookManager.ConsumeKey(VkReturn, ScanEnter, LlkhfExtended, isDown: true));
+                Assert.True(Hook(LlkhfExtended, isDown: true));
                 Assert.True(Hooked()[RawInputListener.NumpadEnterKey]);
                 Assert.False(Hooked()[VkReturn]);
 
                 // The main Enter key still types.
-                Assert.False(InputHookManager.ConsumeKey(VkReturn, ScanEnter, 0, isDown: true));
+                Assert.False(Hook(0, isDown: true));
 
-                Assert.True(InputHookManager.ConsumeKey(VkReturn, ScanEnter, LlkhfExtended, isDown: false));
+                Assert.True(Hook(LlkhfExtended, isDown: false));
                 Assert.False(Hooked()[RawInputListener.NumpadEnterKey]);
             }
             finally
@@ -81,13 +86,13 @@ namespace PadForge.Tests
             InputHookManager.ConsumePaused = false; // as while the engine evaluates
             try
             {
-                Assert.False(InputHookManager.ConsumeKey(VkReturn, ScanEnter, LlkhfExtended, isDown: true));
+                Assert.False(Hook(LlkhfExtended, isDown: true));
                 Assert.False(Hooked()[VkReturn]);
 
-                Assert.True(InputHookManager.ConsumeKey(VkReturn, ScanEnter, 0, isDown: true));
+                Assert.True(Hook(0, isDown: true));
                 Assert.True(Hooked()[VkReturn]);
                 Assert.False(Hooked()[RawInputListener.NumpadEnterKey]);
-                Assert.True(InputHookManager.ConsumeKey(VkReturn, ScanEnter, 0, isDown: false));
+                Assert.True(Hook(0, isDown: false));
             }
             finally
             {
@@ -130,14 +135,14 @@ namespace PadForge.Tests
         }
 
         /// <summary>The hook callback runs only under Windows' hook, so pin
-        /// that it hands the event's scan code and flags to the decision, and
-        /// that the decision consumes through them.</summary>
+        /// that it hands the event's scan code and flags to the
+        /// decision.</summary>
         [Fact]
         public void TheHookCallback_DecidesWithTheScanCodeAndFlags()
         {
             string src = RepoText("PadForge.Engine/Common/InputHookManager.cs");
             Assert.Contains("if (HandleKeyboardEvent((int)kb.vkCode, kb.scanCode, kb.flags, kb.dwExtraInfo, isDown, kb.time))", src);
-            Assert.Contains("return ConsumeKey(vk, scanCode, flags, isDown);", src);
+
             Assert.DoesNotContain("_suppressedVKeys.Contains(vk)", src);
         }
     }

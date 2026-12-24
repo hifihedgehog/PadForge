@@ -96,7 +96,7 @@ namespace PadForge.Engine.Common
         [DllImport("user32.dll")]
         private static extern short GetAsyncKeyState(int vKey);
 
-        private delegate void WinEventProc(IntPtr hook, uint evt, IntPtr hwnd, int idObject, int idChild, uint thread, uint time);
+        internal delegate void WinEventProc(IntPtr hook, uint evt, IntPtr hwnd, int idObject, int idChild, uint thread, uint time);
 
         [DllImport("user32.dll")]
         private static extern IntPtr SetWinEventHook(uint min, uint max, IntPtr module, WinEventProc proc, uint process, uint thread, uint flags);
@@ -265,15 +265,31 @@ namespace PadForge.Engine.Common
         // after its down went through would leave the key held down in
         // Windows, and an up let through after its down was swallowed would
         // reach programs with no down. A swallowed down is _hookedKeyState.
-        // Hook thread only, cleared with the hooked state.
+        // The hook thread's, and Raw Input's for a key that went past the hook
+        // (WentPast). Cleared with the hooked state.
         private static readonly bool[] _passedKeyDown = new bool[256];
         private static readonly bool[] _passedMouseDown = new bool[5];
 
         // The keys of _passedKeyDown that the hooks have not seen go down.
         // Windows called them held when the hooks looked (NoteHeldKeys), and no
-        // event of theirs has reached it since. Hook thread only.
+        // event of theirs has come since.
         private static readonly bool[] _noted = new bool[256];
         private static uint _notedAt;
+
+        // What the keys went down as that the hook has seen, and Raw Input's
+        // that went past it.
+        private static readonly HeldKeys _heldKeys = new();
+
+        /// <summary>The index of the key at a place that the hook holds back now,
+        /// or 0. Raw Input has not heard of it.</summary>
+        internal static int HeldBackAt(int place) => _heldKeys.At(place) is int key && _hookedKeyState[key] ? key : 0;
+
+        // Windows has let go of the Shift that the user holds (NumberPad).
+        private static volatile bool _shiftIsLetGo;
+
+        /// <summary>Whether it has, also when the hook holds Shift back. Raw
+        /// Input hears nothing of it then.</summary>
+        internal static bool IsShiftLetGo => _shiftIsLetGo;
 
         /// <summary>Test seam: the clock that <see cref="NoteHeldKeys"/>
         /// reads, which is the one of the events.</summary>
@@ -282,7 +298,16 @@ namespace PadForge.Engine.Common
         /// <summary>Gives the keyboard and the mouse to another PC while that
         /// one is watched in PadForge's window. One for the process, as the
         /// rest of what the hooks know.</summary>
-        public static InputCapture Capture { get; } = new(OnCapture);
+        public static InputCapture Capture { get; } = NewCapture();
+
+        private static InputCapture NewCapture()
+        {
+            var capture = new InputCapture(OnCapture);
+            // The last key that went to the other PC is up, and the keyboards
+            // may be read again.
+            capture.HooksFree += RawInputListener.Listen;
+            return capture;
+        }
 
         // When each hook saw an event last while a capture runs, in the time of
         // Windows' messages, and whether an event went past them (Reached).
@@ -309,6 +334,8 @@ namespace PadForge.Engine.Common
             Array.Clear(_hookedKeyState, 0, 256);
             Array.Clear(_passedKeyDown, 0, 256);
             Array.Clear(_noted, 0, 256);
+            _heldKeys.Clear();
+            _shiftIsLetGo = false;
             _hasHookedKeys = false;
             Array.Clear(_hookedMouseState, 0, 5);
             Array.Clear(_passedMouseDown, 0, 5);
@@ -329,7 +356,14 @@ namespace PadForge.Engine.Common
         public static HandheldChordEngine ChordEngine
         {
             get => _chordEngine;
-            set => _chordEngine = value;
+            set
+            {
+                // Only the hook may have the keys while a button is learned.
+                if (_chordEngine is { } old) old.CapturingChanged -= RawInputListener.Listen;
+                _chordEngine = value;
+                if (value != null) value.CapturingChanged += RawInputListener.Listen;
+                RawInputListener.Listen();
+            }
         }
 
         /// <summary>Stamp carried in dwExtraInfo by every keystroke and
@@ -774,7 +808,7 @@ namespace PadForge.Engine.Common
             {
                 NoteHeldKeys(IsHeldNow);
                 _desktopProc = (hook, evt, hwnd, idObject, idChild, thread, time) => OnDesktopSwitch(IsHeldNow);
-                desktopHook = SetWinEventHook(EVENT_SYSTEM_DESKTOPSWITCH, EVENT_SYSTEM_DESKTOPSWITCH, IntPtr.Zero, _desktopProc, 0, 0, WINEVENT_OUTOFCONTEXT);
+                desktopHook = WatchDesktop(_desktopProc);
             }
 
             ready.Set();
@@ -786,7 +820,7 @@ namespace PadForge.Engine.Common
             }
 
             // Clean up hooks.
-            if (desktopHook != IntPtr.Zero) UnhookWinEvent(desktopHook);
+            UnwatchDesktop(desktopHook);
             if (_keyboardHook != IntPtr.Zero)
             {
                 UnhookWindowsHookEx(_keyboardHook);
@@ -799,7 +833,18 @@ namespace PadForge.Engine.Common
             }
         }
 
-        private static bool IsHeldNow(int vk) => (GetAsyncKeyState(vk) & 0x8000) != 0;
+        /// <summary>Has the calling thread told when Windows goes to another
+        /// desktop and when it comes back. The thread must take messages, and
+        /// keep the delegate.</summary>
+        internal static IntPtr WatchDesktop(WinEventProc proc)
+            => SetWinEventHook(EVENT_SYSTEM_DESKTOPSWITCH, EVENT_SYSTEM_DESKTOPSWITCH, IntPtr.Zero, proc, 0, 0, WINEVENT_OUTOFCONTEXT);
+
+        internal static void UnwatchDesktop(IntPtr watch)
+        {
+            if (watch != IntPtr.Zero) UnhookWinEvent(watch);
+        }
+
+        internal static bool IsHeldNow(int vk) => (GetAsyncKeyState(vk) & 0x8000) != 0;
 
         /// <summary>The keys and the mouse's buttons that are held while the
         /// hooks see nothing yet. Their presses went to Windows, so their repeats
@@ -817,6 +862,8 @@ namespace PadForge.Engine.Common
             // Windows has one code for the two Enter keys.
             _passedKeyDown[RawInputListener.NumpadEnterKey] = _passedKeyDown[0x0D];
             Array.Copy(_passedKeyDown, _noted, 256);
+            // Where they are is not known.
+            _heldKeys.Clear();
             _notedAt = NotedClock();
             Capture.NoteHeld(key => _passedKeyDown[key]);
 
@@ -836,9 +883,50 @@ namespace PadForge.Engine.Common
             Capture.NotHeld(key);
         }
 
+        /// <summary>An event of a noted key has come, so it was held. Of the two
+        /// Enter keys it was this one then, and not the other.</summary>
+        private static void WasHeld(int key)
+        {
+            if (!_noted[key]) return;
+            _noted[key] = false;
+            NotHeld(OtherEnter(key));
+        }
+
         /// <summary>The other one of the two Enter keys, or -1.</summary>
         private static int OtherEnter(int key)
             => key == 0x0D ? RawInputListener.NumpadEnterKey : key == RawInputListener.NumpadEnterKey ? 0x0D : -1;
+
+        /// <summary>What the chords call a key. They know the two Enter keys as
+        /// one, as Windows does.</summary>
+        private static int ChordCode(int key) => key == RawInputListener.NumpadEnterKey ? 0x0D : key;
+
+        /// <summary>
+        /// Raw Input's thread: a key that the reader has heard. While one of
+        /// PadForge's own windows is in front, the keyboard hook hears no key
+        /// (<see cref="RawInputListener.ListensToKeyboards"/>), so what it knows
+        /// of held keys comes from here then. A key that goes down there is
+        /// Windows' until it is up, wherever that happens. One that the hook held
+        /// back is up when it comes up there. The buttons learned from a
+        /// handheld's keys work there too, and Windows gets those keys as well.
+        /// </summary>
+        /// <param name="key">What it went down as (<see cref="HeldKeys"/>). What
+        /// follows are the hook's codes for the event.</param>
+        internal static void WentPast(int key, int vk, uint scanCode, bool e0, bool isDown, bool isInjected)
+        {
+            if ((uint)key >= 256 || !OwnWindowInFront()) return;
+            if (!isInjected && _chordEngine is { HasChords: true } chords)
+                chords.Watch(ChordCode(key), isDown, ReplayIdentity(scanCode, e0 ? LLKHF_EXTENDED : 0));
+            Capture.WentPast(vk, scanCode, e0, isDown, isInjected);
+            if (key is 0xA0 or 0xA1) _shiftIsLetGo = false;
+            WasHeld(key);
+            _heldKeys.Put(InputCapture.PlaceOf(vk, scanCode, e0, isInjected), isDown ? key : 0);
+            _hookedKeyState[key] = false;
+            _passedKeyDown[key] = isDown;
+        }
+
+        /// <summary>Test seam: whether one of PadForge's own windows is in
+        /// front.</summary>
+        internal static Func<bool> OwnWindowInFront = MouseMotionConsume.AsksWindowInFront;
 
         /// <summary>Windows went to another desktop or came back: the lock
         /// screen, a security prompt. The hooks see nothing of what is pressed
@@ -881,11 +969,22 @@ namespace PadForge.Engine.Common
             bool e0 = (flags & LLKHF_EXTENDED) != 0, isInjected = (flags & LLKHF_INJECTED) != 0;
             int key = RawInputListener.KeyIndex(vk, (int)scanCode, e0);
 
+            // Windows lets go of Shift for a key of the number pad and presses it
+            // again (NumberPad). The user does neither. When Windows presses it
+            // after that key, the event looks like the user's.
+            bool isMadeUp = false;
+            if (key is 0xA0 or 0xA1)
+            {
+                bool hasMark = (scanCode & NumberPad.MadeUp) != 0;
+                isMadeUp = hasMark || isDown && _shiftIsLetGo;
+                _shiftIsLetGo = hasMark && !isDown;
+            }
+
             // PadForge's own output is no physical key (OutputTag): it passes
             // before anything below can count it as one. Nor is a key PadForge's
             // own virtual HID keyboard sends, which arrives with no tag and no
             // injected flag (OwnHidOutput).
-            if (extraInfo == OutputTag || !isInjected && OwnHidOutput.IsOwnKey(key, (int)scanCode, e0, isDown))
+            if (extraInfo == OutputTag || !isInjected && !isMadeUp && OwnHidOutput.IsOwnKey(key, (int)scanCode, e0, isDown))
             {
                 // It was this output that held the key when the hooks looked.
                 if (!isDown)
@@ -896,10 +995,11 @@ namespace PadForge.Engine.Common
                 return false;
             }
 
+            if (!isMadeUp) key = _heldKeys.Take(InputCapture.PlaceOf(vk, scanCode, e0, isInjected), NumberPad.NameOf(vk, (int)scanCode, e0, isDown && _shiftIsLetGo), isDown);
+
             // A down this late is no repeat of a noted key. It is a new press. The
             // Ctrl that Windows makes up for AltGr is no press of the left Ctrl.
-            if (isDown && scanCode != InputCapture.MadeUpCtrl && unchecked((int)(time - _notedAt)) > InputCapture.LongestRepeatMs)
-                NotHeld(key);
+            if (isDown && !isMadeUp && scanCode != InputCapture.MadeUpCtrl && unchecked((int)(time - _notedAt)) > InputCapture.LongestRepeatMs) NotHeld(key);
 
             // Ctrl+Alt+Shift+Z gives the keyboard and the mouse back to this
             // PC. Nothing below may hold one of its keys before that. A
@@ -910,8 +1010,11 @@ namespace PadForge.Engine.Common
             // swallowed chord key never reaches the shell, and a held
             // prefix key is replayed later with the tag above, as the
             // physical key it was, at which point it re-enters here and
-            // takes the normal consumption path below.
-            if (ChordSwallows(vk, isDown, extraInfo, isInjected, ReplayIdentity(scanCode, flags)))
+            // takes the normal consumption path below. The key that started
+            // the learning of a button may repeat still. Windows has it, and it
+            // is not learned.
+            bool startedIt = isDown && (uint)key < 256 && _passedKeyDown[key] && _chordEngine is { IsCapturing: true };
+            if (!isMadeUp && !startedIt && ChordSwallows(ChordCode(key), isDown, extraInfo, isInjected, ReplayIdentity(scanCode, flags)))
             {
                 // The press may be another's all the same: the chords hear nothing
                 // of the shortcut's last key or of a key that was held before the
@@ -922,7 +1025,7 @@ namespace PadForge.Engine.Common
                 if (isDown) return true;
                 Capture.Key(vk, scanCode, e0, isDown, time, isInjected);
                 bool isWindows = _passedKeyDown[key];
-                ConsumeKey(vk, scanCode, flags, isDown);
+                ConsumeKey(key, isDown);
                 return !isWindows;
             }
 
@@ -933,11 +1036,13 @@ namespace PadForge.Engine.Common
             var verdict = Capture.Key(vk, scanCode, e0, isDown, time, isInjected);
             if (verdict != CaptureVerdict.NotMine) return verdict == CaptureVerdict.Swallow;
 
-            return ConsumeKey(vk, scanCode, flags, isDown);
+            // It goes where the user's own press of Shift went.
+            if (isMadeUp) return _hookedKeyState[key];
+            return ConsumeKey(key, isDown);
         }
 
-        /// <summary>Whether the hook swallows a key event: its index in
-        /// RawInputListener's numbering is in the suppression set. The event's
+        /// <summary>Whether the hook swallows a key event: the key's index
+        /// (<see cref="HeldKeys"/>) is in the suppression set. The event's
         /// own code is not that index for every key. Numpad Enter reaches the
         /// hook as VK_RETURN with LLKHF_EXTENDED (KBDLLHOOKSTRUCT), the flag
         /// libuiohook's keycode_to_scancode and AutoHotkey's hook read to tell
@@ -946,9 +1051,8 @@ namespace PadForge.Engine.Common
         /// (#486). The set decides a fresh down only, and only while the
         /// engine evaluates (<see cref="ConsumePaused"/>): a key's repeats and
         /// its up go the way its down went (<see cref="_passedKeyDown"/>).</summary>
-        internal static bool ConsumeKey(int vk, uint scanCode, uint flags, bool isDown)
+        private static bool ConsumeKey(int key, bool isDown)
         {
-            int key = RawInputListener.KeyIndex(vk, (int)scanCode, (flags & LLKHF_EXTENDED) != 0);
             if (key < 0 || key >= 256) return !_consumePaused && _suppressedVKeys.Contains(key);
 
             if (_hookedKeyState[key])
@@ -961,12 +1065,7 @@ namespace PadForge.Engine.Common
             {
                 // The down went to Windows: so do its repeats and its up.
                 if (!isDown) _passedKeyDown[key] = false;
-                if (_noted[key])
-                {
-                    // It was this Enter key that was held, and not the other.
-                    _noted[key] = false;
-                    NotHeld(OtherEnter(key));
-                }
+                WasHeld(key);
                 return false;
             }
             if (_consumePaused || !_suppressedVKeys.Contains(key))

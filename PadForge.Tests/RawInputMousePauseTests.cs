@@ -51,7 +51,7 @@ namespace PadForge.Tests
                 RawInputListener.SetMouseStateForTest(listening: true, registered: true);
                 RawInputListener.ButtonHeldSeam = vk => Held.Contains(vk);
                 RawInputListener.PresentMiceSeam = () => Mice;
-                RawInputListener.MouseRegisterSeam = (page, usage, flags, window) =>
+                RawInputListener.RegisterSeam = (page, usage, flags, window) =>
                 {
                     Calls.Add((page, usage, flags, window));
                     return Answer;
@@ -65,7 +65,7 @@ namespace PadForge.Tests
                 Held.Clear();
                 RawInputListener.SetMouseStateForTest(listening: true, registered: true);
                 PauseAndResume();
-                RawInputListener.MouseRegisterSeam = null;
+                RawInputListener.RegisterSeam = null;
                 RawInputListener.ButtonHeldSeam = null;
                 RawInputListener.PresentMiceSeam = null;
                 RawInputListener.SetMouseStateForTest(listening: true, registered: false);
@@ -103,8 +103,8 @@ namespace PadForge.Tests
             RawInputListener.SetMouseListening(true);
             RawInputListener.ApplyMouseListening(Window);
 
-            // Never the consumer, joystick, game pad, multi-axis or keyboard
-            // usages, which hold the RIDEV_DEVNOTIFY notices.
+            // Never the consumer, joystick, game pad or multi-axis usages, which
+            // hold the RIDEV_DEVNOTIFY notices, and never the keyboards.
             Assert.All(reg.Calls, c => Assert.Equal(((ushort)0x01, (ushort)0x02), (c.Page, c.Usage)));
 
             // A removal notice that arrives while the mice are paused still
@@ -328,7 +328,7 @@ namespace PadForge.Tests
         {
             using var reg = new Registrations();
             // The pump takes each posted ask at once.
-            RawInputListener.MouseListenPostSeam = () => RawInputListener.ApplyMouseListening(Window);
+            RawInputListener.ListenPostSeam = () => RawInputListener.ApplyMouseListening(Window);
             try
             {
                 RawInputListener.SetMouseListening(false);
@@ -347,7 +347,7 @@ namespace PadForge.Tests
             }
             finally
             {
-                RawInputListener.MouseListenPostSeam = null;
+                RawInputListener.ListenPostSeam = null;
             }
         }
 

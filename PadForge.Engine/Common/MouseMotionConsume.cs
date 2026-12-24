@@ -364,8 +364,16 @@ namespace PadForge.Engine.Common
             long now = Environment.TickCount64;
             if (now - s_ownInFrontAt < 16) return s_ownInFront;
             s_ownInFrontAt = now;
+            return s_ownInFront = AsksWindowInFront();
+        }
+
+        /// <summary>Whether one of PadForge's windows is in front now. The test
+        /// host is answered no.</summary>
+        internal static bool AsksWindowInFront()
+        {
+            if (InputHookManager.DesktopInputOffLimits) return false;
             GetWindowThreadProcessId(GetForegroundWindow(), out uint process);
-            return s_ownInFront = process == (uint)Environment.ProcessId;
+            return process == (uint)Environment.ProcessId;
         }
 
         internal delegate bool ReadPoint(out int x, out int y);

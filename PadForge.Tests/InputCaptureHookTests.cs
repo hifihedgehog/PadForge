@@ -85,7 +85,7 @@ namespace PadForge.Tests
             RawInputListener.SetOwnVirtualDeviceForTests(Mouse, false);
             RawInputListener.SetOwnVirtualDeviceForTests(Keyboard, false);
             RawInputListener.SetMouseStateForTest(listening: true, registered: true);
-            RawInputListener.MouseListenPostSeam = () => _asks++;
+            RawInputListener.ListenPostSeam = () => _asks++;
             RawInputListener.ScreenSizeSeam = metric => metric switch { 0 => 1920, 1 => 1080, 78 => 3840, _ => 2160 };
         }
 
@@ -105,7 +105,7 @@ namespace PadForge.Tests
                 RawInputListener.ConsumeMouseScroll(h);
                 RawInputListener.ConsumeMouseScrollH(h);
             }
-            RawInputListener.MouseListenPostSeam = null;
+            RawInputListener.ListenPostSeam = null;
             RawInputListener.ScreenSizeSeam = null;
             RawInputListener.SetMouseStateForTest(listening: true, registered: false);
             RawInputListener.SetOwnVirtualDeviceForTests(Mouse, null);
@@ -599,7 +599,7 @@ namespace PadForge.Tests
         public void TheMice_AreHeardWhileACaptureRuns()
         {
             var flags = new List<uint>();
-            RawInputListener.MouseRegisterSeam = (_, _, f, _) => { flags.Add(f); return 0; };
+            RawInputListener.RegisterSeam = (_, _, f, _) => { flags.Add(f); return 0; };
             RawInputListener.ButtonHeldSeam = _ => false;
             RawInputListener.PresentMiceSeam = () => [];
             try
@@ -623,7 +623,7 @@ namespace PadForge.Tests
             }
             finally
             {
-                RawInputListener.MouseRegisterSeam = null;
+                RawInputListener.RegisterSeam = null;
                 RawInputListener.ButtonHeldSeam = null;
                 RawInputListener.PresentMiceSeam = null;
             }

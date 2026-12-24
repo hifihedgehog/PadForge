@@ -105,7 +105,7 @@ namespace PadForge.Tests
             OwnHidOutput.ResetForTests();
             RawInputListener.SetOwnVirtualDeviceForTests(Mouse, false);
             RawInputListener.SetMouseStateForTest(listening: true, registered: true);
-            RawInputListener.MouseListenPostSeam = () => { };
+            RawInputListener.ListenPostSeam = () => { };
             WatchCapture.TakeHooks = () => true;
             _streams = _pc;
         }
@@ -118,7 +118,7 @@ namespace PadForge.Tests
             WatchCapture.TakeHooks = null;
             RawInputListener.ConsumeMouseDelta(Mouse, out _, out _);
             RawInputListener.ConsumeMouseDelta(RawInputListener.AggregateMouseHandle, out _, out _);
-            RawInputListener.MouseListenPostSeam = null;
+            RawInputListener.ListenPostSeam = null;
             RawInputListener.SetMouseStateForTest(listening: true, registered: false);
             RawInputListener.SetOwnVirtualDeviceForTests(Mouse, null);
             OwnHidOutput.ResetForTests();

@@ -108,7 +108,7 @@ namespace PadForge.Engine.Common
         private readonly bool[] _buttonState = new bool[CustomInputState.MaxButtons];
 
         // Capture mode.
-        private bool _capturing;
+        private volatile bool _capturing;
         private long _captureStartMs;
         private long _captureLastEventMs;
         private readonly List<int> _captureOrder = new();
@@ -125,12 +125,17 @@ namespace PadForge.Engine.Common
         /// injects the mask key and clears it.</summary>
         public bool WinMaskRequested { get; set; }
 
-        /// <summary>Fires on the hook thread when a button changes state.</summary>
+        /// <summary>Fires on the thread that fed the event when a button
+        /// changes state.</summary>
         public event Action<int, bool> ButtonChanged;
 
         /// <summary>Fires on the hook thread when a capture completes with the
         /// codes pressed, in first-down order. Empty on timeout.</summary>
         public event Action<int[]> CaptureCompleted;
+
+        /// <summary>A capture begins or is over (<see cref="IsCapturing"/>).
+        /// Fires on the thread that did it.</summary>
+        public event Action CapturingChanged;
 
         public bool IsCapturing => _capturing;
 
@@ -187,8 +192,10 @@ namespace PadForge.Engine.Common
         public void Reset()
         {
             List<int> gone = null;
+            bool ended;
             lock (_lock)
             {
+                ended = _capturing;
                 _down.Clear();
                 _downOrder.Clear();
                 _held.Clear();
@@ -201,6 +208,7 @@ namespace PadForge.Engine.Common
                 foreach (var kv in _active) (gone ??= new List<int>()).Add(kv.Key);
                 if (gone != null) foreach (var b in gone) Deactivate(b);
             }
+            if (ended) CapturingChanged?.Invoke();
             if (gone != null)
                 foreach (var b in gone) ButtonChanged?.Invoke(b, false);
         }
@@ -241,6 +249,7 @@ namespace PadForge.Engine.Common
                 _captureDown.Clear();
                 _captureSawKey = false;
             }
+            CapturingChanged?.Invoke();
         }
 
         public void CancelCapture()
@@ -251,6 +260,7 @@ namespace PadForge.Engine.Common
                 _captureOrder.Clear();
                 _captureDown.Clear();
             }
+            CapturingChanged?.Invoke();
         }
 
         // ─────────────────────────────────────────────
@@ -280,10 +290,28 @@ namespace PadForge.Engine.Common
                     decision = MatchEvent(code, down, nowMs, ident, ref changes);
                 }
             }
-            if (changes != null)
-                foreach (var (b, s) in changes) ButtonChanged?.Invoke(b, s);
+            Raise(changes);
+            if (captureResult != null) CapturingChanged?.Invoke();
             captureDone?.Invoke(captureResult);
             return decision;
+        }
+
+        /// <summary>One event that Windows has already, since the hook did not
+        /// hear it (<see cref="InputHookManager.WentPast"/>). The buttons follow
+        /// it, and nothing of it is held back. While a button is learned, only
+        /// the hook's events count.</summary>
+        public void Watch(int code, bool down, int ident = 0)
+        {
+            List<(int, bool)> changes = null;
+            lock (_lock)
+                if (!_capturing) MatchEvent(code, down, 0, ident, ref changes, isPast: true);
+            Raise(changes);
+        }
+
+        private void Raise(List<(int, bool)> changes)
+        {
+            if (changes != null)
+                foreach (var (b, s) in changes) ButtonChanged?.Invoke(b, s);
         }
 
         /// <summary>Time-driven housekeeping: replays prefixes whose hold
@@ -311,6 +339,7 @@ namespace PadForge.Engine.Common
                     ReplayHeld();
                 }
             }
+            if (captureResult != null) CapturingChanged?.Invoke();
             captureDone?.Invoke(captureResult);
         }
 
@@ -388,7 +417,9 @@ namespace PadForge.Engine.Common
             return ChordDecision.Swallow;
         }
 
-        private ChordDecision MatchEvent(int code, bool down, long nowMs, int ident, ref List<(int, bool)> changes)
+        /// <param name="isPast">Windows has the event already
+        /// (<see cref="Watch"/>), whatever is decided here.</param>
+        private ChordDecision MatchEvent(int code, bool down, long nowMs, int ident, ref List<(int, bool)> changes, bool isPast = false)
         {
             var chords = _chords;
             if (down)
@@ -423,10 +454,13 @@ namespace PadForge.Engine.Common
                     // Held prefix keys are consumed, never replayed.
                     foreach (var h in _held) _consumed.Add(h.Code);
                     _held.Clear();
-                    _consumed.Add(code);
                     _active[completed.Button] = completed;
                     _buttonState[completed.Button] = true;
                     (changes ??= new List<(int, bool)>()).Add((completed.Button, true));
+                    // Its up goes to Windows too then, and Windows saw it follow
+                    // the Win key.
+                    if (isPast) return ChordDecision.Pass;
+                    _consumed.Add(code);
                     foreach (var k in completed.Keys)
                         if (HandheldChordDefinition.NeedsMask(k)) { WinMaskRequested = true; break; }
                     return ChordDecision.Swallow;
@@ -443,7 +477,7 @@ namespace PadForge.Engine.Common
                     if (_held.Count > 0) ReplayHeld();
                     return ChordDecision.Pass;
                 }
-                if (HandheldChordDefinition.IsModifier(code))
+                if (isPast || HandheldChordDefinition.IsModifier(code))
                     return ChordDecision.Pass; // modifiers are never held back
                 _held.Add((code, nowMs, ident));
                 return ChordDecision.Swallow;

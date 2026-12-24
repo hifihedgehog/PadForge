@@ -25,9 +25,10 @@ namespace PadForge.Engine
         private const int WM_INPUT = 0x00FF;
         private const int WM_INPUT_DEVICE_CHANGE = 0x00FE;
         private const int WM_QUIT = 0x0012;
-        /// <summary>Posted to the window when the mice are to be listened to
-        /// again or no longer (<see cref="SetMouseListening"/>).</summary>
-        private const int WM_APP_MOUSE_LISTEN = 0x8000 + 1;
+        /// <summary>Posted to the window when the mice or the keyboards are to
+        /// be listened to again or no longer (<see cref="Listen"/>).</summary>
+        private const int WM_APP_LISTEN = 0x8000 + 1;
+        private const int WM_TIMER = 0x0113;
         private const long GIDC_ARRIVAL = 1, GIDC_REMOVAL = 2;
 
         private const ushort HID_USAGE_PAGE_GENERIC = 0x01;
@@ -252,6 +253,13 @@ namespace PadForge.Engine
         [return: MarshalAs(UnmanagedType.Bool)]
         private static extern bool PostMessageW(IntPtr hWnd, uint Msg, IntPtr wParam, IntPtr lParam);
 
+        [DllImport("user32.dll")]
+        private static extern IntPtr SetTimer(IntPtr hWnd, IntPtr id, uint ms, IntPtr proc);
+
+        [DllImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool KillTimer(IntPtr hWnd, IntPtr id);
+
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
         private static extern IntPtr GetModuleHandleW(string lpModuleName);
 
@@ -321,15 +329,30 @@ namespace PadForge.Engine
         //  Per-Device State
         // ─────────────────────────────────────────────
 
-        /// <summary>Per-keyboard key state arrays, keyed by hDevice.</summary>
-        private static readonly ConcurrentDictionary<IntPtr, bool[]> _keyboardStates = new();
+        /// <summary>The keys of one keyboard that are down.</summary>
+        private sealed class KeyboardDeviceState
+        {
+            /// <summary>By index (<see cref="KeyIndex"/>).</summary>
+            public readonly bool[] Keys = new bool[256];
+            /// <summary>By place. Pump thread.</summary>
+            public readonly HeldKeys Held = new();
+
+            public void LetGo()
+            {
+                Array.Clear(Keys);
+                Held.Clear();
+            }
+        }
+
+        /// <summary>Per-keyboard key state, keyed by hDevice.</summary>
+        private static readonly ConcurrentDictionary<IntPtr, KeyboardDeviceState> _keyboardStates = new();
         /// <summary>Values snapshot for the per-poll aggregate merge:
         /// ConcurrentDictionary's enumerator is a class, so the foreach in
         /// GetKeyboardState allocated one per poll per aggregate reader
         /// (~200 KB/s in the allocation trace). Rebuilt on device add
         /// (GetOrAdd miss); device removal never shrinks these maps at
         /// runtime, matching the dictionary's own lifetime.</summary>
-        private static volatile bool[][] _keyboardStatesValues = Array.Empty<bool[]>();
+        private static volatile KeyboardDeviceState[] _keyboardStatesValues = Array.Empty<KeyboardDeviceState>();
 
         // ── iCade host feed (hifihedgehog/SDL#33 Part 16) ──
 
@@ -506,10 +529,10 @@ namespace PadForge.Engine
 
         private static volatile string _startFailure;
 
-        // ── Listening to the mice ──
+        // ── Listening to the mice and the keyboards ──
 
-        /// <summary>Set in the test host: the mouse usage is never registered
-        /// or removed with Windows, so only a test's own seam reaches it.</summary>
+        /// <summary>Set in the test host: no usage is registered or removed
+        /// alone with Windows, so only a test's own seam reaches it.</summary>
         internal static bool OffLimitsForTest;
 
         /// <summary>ERROR_ACCESS_DENIED, the answer of the registration in the
@@ -520,26 +543,55 @@ namespace PadForge.Engine
         /// of the one usage a change registers or takes away (RIDEV_REMOVE
         /// with no window), it answers 0 when Windows took it, else the
         /// error. Null asks Windows.</summary>
-        internal static Func<ushort, ushort, uint, IntPtr, int> MouseRegisterSeam;
+        internal static Func<ushort, ushort, uint, IntPtr, int> RegisterSeam;
 
         private static volatile bool _mouseListening = true;
 
-        // Another PC has the mouse and wants its counts (InputCapture).
+        // Another PC has the keyboard and the mouse, and it wants the mouse's
+        // counts (InputCapture).
         private static volatile bool _captureListening;
 
+        /// <summary>When the last one gave them back.</summary>
+        internal static long CaptureOverAt;
+
         private static bool ListensToMice => _mouseListening || _captureListening;
+
+        /// <summary>
+        /// Whether the keyboards are read here. While one of PadForge's own
+        /// windows is in front, Windows passes PadForge's keyboard hook over as
+        /// long as PadForge reads the keyboards through Raw Input. On Windows 11
+        /// the hook then sees none of the keys, whichever way the usage is
+        /// registered, and all of them without it. What a key does there comes
+        /// from here then (<see cref="InputHookManager.WentPast"/>), but only the
+        /// hook can hold one back. So the keyboards are the hook's alone while
+        /// another PC has them, until the keys it had are up
+        /// (<see cref="CaptureTailMs"/>), and while a handheld's button is learned.
+        /// </summary>
+        private static bool ListensToKeyboards => !_captureListening && CaptureTailMs == 0
+            && InputHookManager.ChordEngine is not { IsCapturing: true };
+
+        /// <summary>How long the keyboards stay away after a capture, in
+        /// milliseconds: a key that went to the other PC is still down, and this
+        /// one gets neither its repeats nor its up. One that never comes up,
+        /// because its keyboard is gone, holds them no longer than Windows takes
+        /// to repeat a key.</summary>
+        private static int CaptureTailMs => !InputHookManager.Capture.NeedsHooks ? 0
+            : (int)Math.Clamp(InputCapture.LongestRepeatMs - (Environment.TickCount64 - Volatile.Read(ref CaptureOverAt)), 0, InputCapture.LongestRepeatMs);
 
         /// <summary>Whether the mouse usage stands registered. Written on the
         /// pump thread, and by Stop once the pump is gone. Read by
         /// <see cref="SetMouseListening"/> on any thread.</summary>
         private static volatile bool _mouseRegistered;
 
+        /// <summary>The same for the keyboards.</summary>
+        private static volatile bool _keyboardRegistered;
+
         /// <summary>Whether the listener takes the mice's input. On from the
         /// start and after every Stop. Off, the mouse usage alone is taken
         /// away from Windows (RIDEV_REMOVE), so a moving mouse wakes the pump
-        /// for nothing. The keyboard usage and the HID usages stay registered
-        /// as they were, with their RIDEV_DEVNOTIFY arrival and removal
-        /// notices. The mouse usage carries no RIDEV_DEVNOTIFY, and the mice
+        /// for nothing. The HID usages stay registered as they were, with
+        /// their RIDEV_DEVNOTIFY arrival and removal notices. The mouse usage
+        /// and the keyboard usage carry no RIDEV_DEVNOTIFY, and the mice
         /// are listed from GetRawInputDeviceList, which needs no
         /// registration, so the device lists see the mice come and go as
         /// before. The engine decides when nothing reads a mouse
@@ -550,32 +602,41 @@ namespace PadForge.Engine
         {
             if (_mouseListening == listening && _mouseRegistered == ListensToMice) return;
             _mouseListening = listening;
-            AskForMice();
+            Ask();
         }
 
-        /// <summary>Takes the mice's input while another PC has the mouse, also
-        /// when nothing here reads one. It does not wait for the engine's next
-        /// pass, since the user moves the mouse right away. Any thread.</summary>
+        /// <summary>Another PC has the keyboard and the mouse, or not any more.
+        /// The mice's input is taken for it, also when nothing here reads one,
+        /// and the keyboards' is not. It does not wait for the engine's next
+        /// pass, since the user goes on right away. Any thread.</summary>
         internal static void ListenForCapture(bool on)
         {
             // Where the pointer was before says nothing about a move from now on.
             _isPlaced = false;
+            if (!on) Volatile.Write(ref CaptureOverAt, Environment.TickCount64);
             _captureListening = on;
-            if (_mouseRegistered != ListensToMice) AskForMice();
+            Listen();
         }
 
-        private static void AskForMice()
+        /// <summary>Something changed that decides what is read here. Any
+        /// thread.</summary>
+        internal static void Listen()
         {
-            var post = MouseListenPostSeam;
+            if (_mouseRegistered != ListensToMice || _keyboardRegistered != ListensToKeyboards || CaptureTailMs > 0) Ask();
+        }
+
+        private static void Ask()
+        {
+            var post = ListenPostSeam;
             if (post != null) { post(); return; }
             IntPtr hwnd = _hwnd;
-            if (hwnd != IntPtr.Zero) PostMessageW(hwnd, WM_APP_MOUSE_LISTEN, IntPtr.Zero, IntPtr.Zero);
+            if (hwnd != IntPtr.Zero) PostMessageW(hwnd, WM_APP_LISTEN, IntPtr.Zero, IntPtr.Zero);
         }
 
         /// <summary>Test seam: run in place of the message
-        /// <see cref="SetMouseListening"/> posts to the pump. Null posts
-        /// it.</summary>
-        internal static Action MouseListenPostSeam;
+        /// <see cref="SetMouseListening"/> and <see cref="Listen"/> post to the
+        /// pump. Null posts it.</summary>
+        internal static Action ListenPostSeam;
 
         /// <summary>The state <see cref="SetMouseListening"/> asked for last.</summary>
         public static bool MouseListening => _mouseListening;
@@ -591,6 +652,10 @@ namespace PadForge.Engine
             _mouseRegistered = registered;
         }
 
+        /// <summary>Whether the keyboard usage stands registered. A test sets it
+        /// too.</summary>
+        internal static bool KeyboardRegisteredForTest { get => _keyboardRegistered; set => _keyboardRegistered = value; }
+
         /// <summary>Brings the mouse registration to the state asked for.
         /// Pump thread, and the window is the pump's. Either way every mouse's
         /// buttons are let go: a button released while the mice were not
@@ -601,18 +666,65 @@ namespace PadForge.Engine
         internal static void ApplyMouseListening(IntPtr hwnd)
         {
             bool listen = ListensToMice;
-            if (listen == _mouseRegistered) return;
-            uint flags = listen ? RIDEV_INPUTSINK : RIDEV_REMOVE;
-            int error = (MouseRegisterSeam ?? RegisterUsage)(HID_USAGE_PAGE_GENERIC, HID_USAGE_GENERIC_MOUSE,
-                flags, listen ? hwnd : IntPtr.Zero);
-            if (error != 0)
-            {
-                SdlDiagLog.WriteLine($"Raw Input mouse registration with flags 0x{flags:X} refused: error {error}");
-                return;
-            }
+            if (listen == _mouseRegistered || !Change(HID_USAGE_GENERIC_MOUSE, listen, hwnd)) return;
             _mouseRegistered = listen;
             ReleaseMouseButtons();
             if (listen) SeedHeldButtons();
+        }
+
+        /// <summary>Brings the keyboard registration to the state that is
+        /// needed. Pump thread, and the window is the pump's. Every key is let go
+        /// either way. One that is held now comes up where this does not hear
+        /// it, or went down there.</summary>
+        internal static void ApplyKeyboardListening(IntPtr hwnd)
+        {
+            int tail = _captureListening ? 0 : CaptureTailMs;
+            if (tail > 0) SetTimer(hwnd, CaptureTailTimer, (uint)tail, IntPtr.Zero);
+            bool listen = ListensToKeyboards;
+            if (listen == _keyboardRegistered || !Change(HID_USAGE_GENERIC_KEYBOARD, listen, hwnd)) return;
+            _keyboardRegistered = listen;
+            foreach (var keyboard in _keyboardStatesValues) keyboard.LetGo();
+            _isShiftLetGo = false;
+        }
+
+        private static readonly IntPtr CaptureTailTimer = 1;
+
+        /// <summary>Registers one usage of the generic page or takes it away.
+        /// False when Windows refused, and it stays as it was.</summary>
+        private static bool Change(ushort usage, bool listen, IntPtr hwnd)
+        {
+            uint flags = listen ? RIDEV_INPUTSINK : RIDEV_REMOVE;
+            int error = (RegisterSeam ?? RegisterUsage)(HID_USAGE_PAGE_GENERIC, usage, flags, listen ? hwnd : IntPtr.Zero);
+            if (error != 0) SdlDiagLog.WriteLine($"Raw Input registration of usage {usage} with flags 0x{flags:X} refused: error {error}");
+            return error == 0;
+        }
+
+        /// <summary>
+        /// Windows went to another desktop or came back: the lock screen, a
+        /// security prompt, what Ctrl+Alt+Del brings. Raw Input hears nothing of
+        /// what is let go there, so the L of Win+L would stay pressed for a
+        /// mapping until the user pressed it again. What Windows does not call
+        /// held is up here too. Pump thread.
+        /// </summary>
+        internal static void OnDesktopSwitch(Func<int, bool> isHeld)
+        {
+            foreach (var keyboard in _keyboardStatesValues)
+            {
+                var keys = keyboard.Keys;
+                for (int key = 0; key < keys.Length; key++)
+                    // Windows has one code for the two Enter keys.
+                    if (keys[key] && !isHeld(key == NumpadEnterKey ? 0x0D : key)) keys[key] = false;
+                keyboard.Held.Keep(keys);
+            }
+            _isShiftLetGo = false;
+            for (int i = 0; i < ButtonKeys.Length; i++)
+            {
+                if (isHeld(ButtonKeys[i])) continue;
+                foreach (var mouse in _mouseStatesValues) mouse.Buttons[i] = false;
+                _aggregateMouseState.Buttons[i] = _seededButtons[i] = false;
+            }
+            // These say all they hold with the next change.
+            foreach (var keys in _consumerStatesValues) Array.Clear(keys);
         }
 
         // ── The buttons held when the mice are listened to again ──
@@ -790,13 +902,14 @@ namespace PadForge.Engine
             bool pumpExited = _thread?.Join(TimeSpan.FromSeconds(2)) ?? true;
             _thread = null;
 
-            // The next Start registers the mice and listens to them.
+            // The next Start registers the mice and the keyboards, and listens
+            // to the mice.
             _mouseListening = true;
-            _mouseRegistered = false;
+            _mouseRegistered = _keyboardRegistered = false;
             ForgetSeededButtons();
 
             _keyboardStates.Clear();
-            _keyboardStatesValues = Array.Empty<bool[]>();
+            _keyboardStatesValues = Array.Empty<KeyboardDeviceState>();
             _iCadeKeyboards.Clear();
             _mouseStates.Clear();
             _mouseStatesValues = Array.Empty<MouseDeviceState>();
@@ -1535,7 +1648,7 @@ namespace PadForge.Engine
                 var states = _keyboardStatesValues;
                 for (int k = 0; k < states.Length; k++)
                 {
-                    bool[] state = states[k];
+                    bool[] state = states[k].Keys;
                     for (int i = 0; i < n; i++)
                     {
                         if (state[i])
@@ -1546,8 +1659,8 @@ namespace PadForge.Engine
                 return;
             }
 
-            if (_keyboardStates.TryGetValue(hDevice, out bool[] devState))
-                Array.Copy(devState, dest, n);
+            if (_keyboardStates.TryGetValue(hDevice, out var keyboard))
+                Array.Copy(keyboard.Keys, dest, n);
             // If device hasn't sent any input yet, dest stays all-false (default).
         }
 
@@ -1768,11 +1881,15 @@ namespace PadForge.Engine
                     return;
                 }
 
-                // The mice were registered with the rest. A pause asked for
-                // before the window existed posted nothing, so it is applied
-                // here, and a later one arrives as WM_APP_MOUSE_LISTEN.
-                _mouseRegistered = true;
+                // The mice and the keyboards were registered with the rest. A
+                // pause asked for before the window existed posted nothing, so
+                // it is applied here, and a later one arrives as WM_APP_LISTEN.
+                _mouseRegistered = _keyboardRegistered = true;
                 ApplyMouseListening(_hwnd);
+                ApplyKeyboardListening(_hwnd);
+
+                InputHookManager.WinEventProc desktopProc = (_, _, _, _, _, _, _) => OnDesktopSwitch(InputHookManager.IsHeldNow);
+                IntPtr desktopHook = InputHookManager.WatchDesktop(desktopProc);
 
                 // The game controllers present now, read here on the pump so
                 // the polling thread that opens one never lists a device
@@ -1786,6 +1903,8 @@ namespace PadForge.Engine
                     DispatchMessageW(ref msg);
                 }
 
+                InputHookManager.UnwatchDesktop(desktopHook);
+                GC.KeepAlive(desktopProc);
                 DestroyWindow(_hwnd);
                 _hwnd = IntPtr.Zero;
             }
@@ -1812,9 +1931,11 @@ namespace PadForge.Engine
                 OnDeviceChange((long)wParam, lParam);
                 return IntPtr.Zero;
             }
-            if (msg == WM_APP_MOUSE_LISTEN)
+            if (msg is WM_APP_LISTEN or WM_TIMER)
             {
+                if (msg == WM_TIMER) KillTimer(hWnd, wParam);
                 ApplyMouseListening(hWnd);
+                ApplyKeyboardListening(hWnd);
                 return IntPtr.Zero;
             }
             return DefWindowProcW(hWnd, msg, wParam, lParam);
@@ -2078,6 +2199,23 @@ namespace PadForge.Engine
         internal static void ApplyKeyboardRecord(IntPtr hDevice, ushort makeCode, ushort flags, ushort vKey,
             uint extraInformation = 0)
         {
+            bool isDown = (flags & RI_KEY_BREAK) == 0;
+            bool isE0 = (flags & RI_KEY_E0) != 0;
+            // The make code without its break bit, which the On-Screen
+            // Keyboard sets on its records (RawInputDeviceKeyboard.cpp
+            // 239-244), so its Shift lands on a side.
+            int make = makeCode & 0x7F;
+
+            // Windows lets go of Shift for a key of the number pad (NumberPad),
+            // whoever pressed it. The record has that key's make code. When Windows
+            // presses Shift again, it is that of whatever key is next. A program can
+            // send a Shift with no make code at all.
+            if (vKey == 0x10 && makeCode != KeyboardOverrunMakeCode && make != 0)
+            {
+                bool isMadeUp = make is not (0x2A or 0x36) && (_isShiftLetGo || NumberPad.Has(make, isE0));
+                _isShiftLetGo = isMadeUp && !_isShiftLetGo;
+                if (isMadeUp) return;
+            }
             // A key of PadForge's own virtual HID keyboard is the slot's
             // output, and no keyboard state, merged or not, reads it back.
             if (IsOwnVirtualDevice(hDevice))
@@ -2097,21 +2235,35 @@ namespace PadForge.Engine
                 || makeCode == KeyboardOverrunMakeCode || vKey >= 0xFF)
                 return;
 
-            int vk = vKey;
-            bool isDown = (flags & RI_KEY_BREAK) == 0;
-            bool isE0 = (flags & RI_KEY_E0) != 0;
-            // Num Lock alone gets here while another PC has the keyboard
-            // (InputCapture), and it is not pressed for a mapping either.
-            if (isDown && InputHookManager.Capture.Runs) return;
-            bool[] state = _keyboardStates.GetOrAdd(hDevice, _ => new bool[256]);
+            var keyboard = _keyboardStates.GetOrAdd(hDevice, _ => new KeyboardDeviceState());
             if (_keyboardStatesValues.Length != _keyboardStates.Count)
                 _keyboardStatesValues = System.Linq.Enumerable.ToArray(_keyboardStates.Values);
 
-            // The make code without its break bit, which the On-Screen
-            // Keyboard sets on its records (RawInputDeviceKeyboard.cpp
-            // 239-244), so its Shift lands on a side.
-            state[KeyIndex(vk, makeCode & 0x7F, isE0)] = isDown;
+            // The hook's codes for the key. Here Num Lock and the right Shift come
+            // without their flag, and Pause with the code of Ctrl. What Ctrl makes of
+            // Num Lock is a Pause with the code of Num Lock.
+            (int scan, bool isExtended) = (vKey, make) switch
+            {
+                (0x90 or 0x13, 0x45) or (0x10, 0x36) => (make, true),
+                (0x13, 0x1D) => (0x45, false),
+                _ => (make, isE0),
+            };
+            bool isInjected = hDevice == IntPtr.Zero;
+            int place = InputCapture.PlaceOf(vKey, (uint)scan, isExtended, isInjected);
+            // The hook knows of a key that it holds back, and of a Shift that it
+            // does. Nothing of them comes here.
+            int name = InputHookManager.HeldBackAt(place);
+            if (name == 0) name = NumberPad.NameOf(vKey, scan, isExtended, isDown && (_isShiftLetGo || InputHookManager.IsShiftLetGo));
+            int key = keyboard.Held.Take(place, name, isDown);
+            InputHookManager.WentPast(key, vKey, (uint)scan, isExtended, isDown, isInjected);
+            // One that went down just before the keyboards were the hook's
+            // alone (ListensToKeyboards) is pressed for no mapping while another
+            // PC has them.
+            keyboard.Keys[key] = isDown && !InputHookManager.Capture.Runs;
         }
+
+        // Windows has let go of the Shift that the user holds. Pump thread.
+        private static bool _isShiftLetGo;
 
         /// <summary>The keyboard state index of Numpad Enter. Windows reports
         /// it as VK_RETURN, the main Enter key's code, with the E0 prefix, so
@@ -2155,8 +2307,8 @@ namespace PadForge.Engine
                 _iCadeKeyboards.TryRemove(hDevice, out _);
                 return false;
             }
-            if (_iCadeKeyboards.TryAdd(hDevice, 0) && _keyboardStates.TryGetValue(hDevice, out bool[] held))
-                Array.Clear(held, 0, held.Length);
+            if (_iCadeKeyboards.TryAdd(hDevice, 0) && _keyboardStates.TryGetValue(hDevice, out var held))
+                held.LetGo();
             return true;
         }
 

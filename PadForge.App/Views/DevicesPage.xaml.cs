@@ -207,26 +207,27 @@ namespace PadForge.Views
             // row that moved to another list), and that is no pick of the
             // user's, with Ctrl or Shift held or not: every row it drops has
             // left the list. The pick stays the view model's, and
-            // SyncListSelection puts it back once the list has its rows. A
-            // row is taken out of the pick by Ctrl or Shift on a row the list
-            // still holds, or by picking another.
-            if (e.AddedItems.Count == 0 && (!adding || AllLeft(changed, e.RemovedItems))) return;
+            // SyncListSelection puts it back once the list has its rows.
+            if (e.AddedItems.Count == 0 && AllLeft(changed, e.RemovedItems)) return;
             // With no Ctrl or Shift, the rows just picked are the pick, as a
             // plain click makes them: a program that selects a row (the
             // guided walk, a screen reader's Select) picks that row, not that
-            // row beside what the list held.
+            // row beside what the list held. An arrow onto one of several
+            // picked rows picks nothing new and lets go of the others, so
+            // what the list still holds is the pick then.
+            bool takesAll = adding || e.AddedItems.Count == 0;
             var picked = new List<ViewModels.DeviceRowViewModel>();
             foreach (var list in Lists)
             {
                 if (!adding && !ReferenceEquals(list, changed)) continue;
                 foreach (object item in list.Items)
                     if (item is ViewModels.DeviceRowViewModel row
-                        && (adding ? list.SelectedItems.Contains(row) : e.AddedItems.Contains(row)))
+                        && (takesAll ? list.SelectedItems.Contains(row) : e.AddedItems.Contains(row)))
                         picked.Add(row);
             }
             vm.SetPicked(picked);
             if (!adding) SyncListSelection();
-            if (_stacked == true && e.AddedItems.Count > 0)
+            if (_stacked == true && (!adding || e.AddedItems.Count > 0))
             {
                 if (vm.IsBatch) BatchCard.BringIntoView();
                 else IdentityCard.BringIntoView();

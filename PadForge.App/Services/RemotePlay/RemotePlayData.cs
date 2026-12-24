@@ -51,7 +51,8 @@ namespace PadForge.Services.RemotePlay
         /// <summary>It touches the screen where it is.</summary>
         Screen = 0,
 
-        /// <summary>Nothing. Only the pad plays.</summary>
+        /// <summary>Nothing. A finger only moves and zooms the picture on its
+        /// own screen.</summary>
         Off = 1,
 
         /// <summary>It moves the pointer from where that is, as on a laptop's

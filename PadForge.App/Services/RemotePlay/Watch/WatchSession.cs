@@ -2,7 +2,6 @@ using System.Globalization;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PadForge.Engine;
 using PadForge.Engine.Common;
@@ -28,7 +27,7 @@ namespace PadForge.Services.RemotePlay.Watch
     /// what the user picked for the picture. Everything runs on the interface's
     /// thread. A watch speaks on other threads, so what it says is posted.
     /// </summary>
-    public sealed class WatchSession : ObservableObject
+    public sealed class WatchSession : FiniteObservableObject
     {
         /// <summary>This PC's window has one place at the other PC. A request
         /// after a crash takes the place of the one before.</summary>
@@ -367,7 +366,7 @@ namespace PadForge.Services.RemotePlay.Watch
         public double Pointer
         {
             get => _view.Pointer;
-            set => Pick(nameof(Pointer), value != _view.Pointer, view => view.Pointer = value);
+            set => Pick(nameof(Pointer), !double.IsNaN(value) && value != _view.Pointer, view => view.Pointer = value);
         }
 
         public bool Sound

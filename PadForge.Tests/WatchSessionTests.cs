@@ -516,10 +516,11 @@ namespace PadForge.Tests
             Assert.Equal(("fastest", 5.0, false), ((string)ask["view"]["quality"], (double)ask["view"]["pointer"], (bool)ask["view"]["sound"]));
             Assert.Equal((RemotePlayFit.Fill, 5.0, 100), (rig.Session.View.Fit, rig.Session.Pointer, rig.Session.Volume));
 
-            // The same again is no change.
+            // The same again is no change, and neither is what is no number.
             rig.Session.Quality = RemotePlayQuality.Fastest;
             rig.Session.Volume = 100;
-            Assert.Equal(5, kept);
+            rig.Session.Pointer = double.NaN;
+            Assert.Equal((5, 5.0), (kept, rig.Session.Pointer));
         }
 
         /// <summary>The other PC's displays by their numbers, after the primary

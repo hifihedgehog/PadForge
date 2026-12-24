@@ -416,9 +416,12 @@ namespace PadForge.Engine.Common
         /// <summary>A key's place on the keyboard, or 0 when it has none: a
         /// program may give one scan code to everything it types. A made-up
         /// Shift is the Shift that is held. The made-up Ctrl is a key of its
-        /// own, so that it does not let go of a real one.</summary>
+        /// own, so that it does not let go of a real one. Print Screen has a
+        /// second scan code while Alt is held, and Pause while Ctrl
+        /// is.</summary>
         private static int PlaceOf(uint scan, bool e0, bool isInjected)
-            => scan == MadeUpCtrl ? 0x200 : scan == 0 || isInjected ? 0 : (int)(scan & 0xFF) | (e0 ? 0x100 : 0);
+            => scan == MadeUpCtrl ? 0x200 : scan == 0 || isInjected ? 0
+                : ((int)(scan & 0xFF) | (e0 ? 0x100 : 0)) switch { 0x54 => 0x137, 0x146 => 0x45, int place => place };
 
         /// <summary><see cref="Here"/>, or the number of the taken key that this
         /// one is, or its own. What is at its place comes first. What it is

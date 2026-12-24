@@ -21,10 +21,12 @@ namespace PadForge.Tests
         internal readonly record struct Key(string Name, int Vk, uint Scan, bool E0 = false, bool IsSent = false)
         {
             internal int Index => RawInputListener.KeyIndex(Vk, (int)Scan, E0);
-            /// <summary>Where it is on the keyboard. The Ctrl that Windows makes
-            /// up is at a place of its own. A key that a program sends has
+            /// <summary>Where it is on the keyboard. Alt gives Print Screen a
+            /// second scan code, and Ctrl gives Pause one. The Ctrl that Windows
+            /// makes up is at a place of its own. A key that a program sends has
             /// nothing but its name.</summary>
-            internal int Place => IsSent ? 0x1000 | Index : (int)(Scan == 0x21D ? Scan : Scan & 0xFF) | (E0 ? 0x100 : 0);
+            internal int Place => IsSent ? 0x1000 | Index : Scan == 0x54 ? 0x137 : Scan == 0x46 && E0 ? 0x45
+                : (int)(Scan == 0x21D ? Scan : Scan & 0xFF) | (E0 ? 0x100 : 0);
             internal int Identity => new PlayInputEvent(PlayInputKind.KeyDown, E0, (ushort)Vk, (ushort)Scan).Identity;
         }
 
@@ -39,6 +41,7 @@ namespace PadForge.Tests
             // The same key while Ctrl or Alt is held.
             ScrollLock = new("ScrollLock", 0x91, 0x46), Break = new("Break", 0x03, 0x46),
             PrintScreen = new("PrintScreen", 0x2C, 0x37, true), SysRq = new("SysRq", 0x2C, 0x54),
+            Pause = new("Pause", 0x13, 0x45), CtrlPause = new("CtrlPause", 0x03, 0x46, true),
             // The two keys with a German layout.
             YInGerman = new("Y in German", 0x5A, 0x15), ZInGerman = new("Z in German", 0x59, 0x2C),
             // Keys that do not say when they come up: two of a Korean keyboard,
@@ -51,7 +54,7 @@ namespace PadForge.Tests
 
         private static readonly Key[] s_keys =
             [Hangul, Hanja, Eisu, Kana, Kanji,
-             LeftCtrl, RightCtrl, LeftAlt, RightAlt, LeftShift, RightShift, Z, Y, A, Q, Windows, Tab, Esc, F4, Enter, PadEnter, NumLock, Pad8, PadUp, Up, ScrollLock, PrintScreen];
+             LeftCtrl, RightCtrl, LeftAlt, RightAlt, LeftShift, RightShift, Z, Y, A, Q, Windows, Tab, Esc, F4, Enter, PadEnter, NumLock, Pad8, PadUp, Up, ScrollLock, PrintScreen, SysRq, Pause, CtrlPause];
 
         private static readonly Key[] s_shortcut = [LeftCtrl, LeftAlt, LeftShift, Z];
 
@@ -618,6 +621,47 @@ namespace PadForge.Tests
             {
                 Assert.False(_pc.Press(down) || _pc.Release(up));
                 Assert.Equal([down.Name + " down", down.Name + " up"], other.Take());
+            }
+        }
+
+        /// <summary>Print Screen with Alt and Pause with Ctrl send another scan
+        /// code than alone, and which one their up has depends on whether Alt or
+        /// Ctrl is still held. In either order each is one key on the PC that got
+        /// its press, and stays down nowhere, not on the next PC
+        /// either.</summary>
+        [Fact]
+        public void AKeyWithTwoPlaces_IsOneKey()
+        {
+            foreach (var (held, with, alone) in ((Key, Key, Key)[])[(LeftAlt, SysRq, PrintScreen), (LeftCtrl, CtrlPause, Pause)])
+            {
+                HeldFirst();
+                HeldLast();
+                Assert.Empty(_pc.Held);
+
+                var other = _pc.Watch();
+                HeldFirst();
+                Assert.Equal([held.Name + " down", with.Name + " down", held.Name + " up", with.Name + " up"], other.Take());
+                HeldLast();
+                Assert.Equal([alone.Name + " down", held.Name + " down", alone.Name + " up", held.Name + " up"], other.Take());
+                Assert.Empty(_pc.Held);
+                _pc.Capture.End(other, WatchCaptureEnd.Asked);
+                _pc.IsItsOwnAgain();
+
+                void HeldFirst()
+                {
+                    _pc.Press(held);
+                    _pc.Press(with);
+                    _pc.Release(held);
+                    _pc.Release(alone);
+                }
+
+                void HeldLast()
+                {
+                    _pc.Press(alone);
+                    _pc.Press(held);
+                    _pc.Release(with);
+                    _pc.Release(held);
+                }
             }
         }
 

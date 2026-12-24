@@ -491,6 +491,7 @@ namespace PadForge.Tests
             }
             Assert.Equal(new[] { (PrivateKind.Phone, "Dmitri") }, Of("Xbox 360 Web Controller: Dmitri"));
             Assert.Equal(new[] { (PrivateKind.Phone, "Dmitri") }, Of("Browser Gamepad: Dmitri"));
+            Assert.Equal(new[] { (PrivateKind.Phone, "Dmitri") }, Of("Remote Play: Dmitri"));
             Assert.Equal(new[] { (PrivateKind.Phone, "Noor"), (PrivateKind.DeviceName, "Race Deck") }, Of("Race Deck: Noor"));
             Assert.Equal(new[] { (PrivateKind.DeviceName, "Race Deck") }, Of("Race Deck 2"));
             Assert.Empty(Of("Xbox 360 Web Controller 3"));

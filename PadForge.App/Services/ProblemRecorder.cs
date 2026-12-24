@@ -745,8 +745,8 @@ namespace PadForge.Services
         /// carries: the viewer's name after ": ", which is the phone's, and
         /// the name of a custom layout, which the user gave it. PadForge's
         /// own names for its layouts ("Xbox 360 Web Controller 2", "Browser
-        /// Gamepad", "Web Touchpad", "Web Menus", "Custom Pad") hold
-        /// neither.
+        /// Gamepad", "Web Touchpad", "Web Menus", "Custom Pad") and for the
+        /// controller of a device that watches ("Remote Play") hold neither.
         /// </summary>
         internal static void WebNames(string name, List<(PrivateKind Kind, string Value)> into)
         {
@@ -758,7 +758,8 @@ namespace PadForge.Services
             if (stem.Contains(" Web Controller", StringComparison.Ordinal)
                 || stem.StartsWith("Browser Gamepad", StringComparison.Ordinal)
                 || stem.StartsWith("Web Touchpad", StringComparison.Ordinal)
-                || stem.StartsWith("Web Menus", StringComparison.Ordinal))
+                || stem.StartsWith("Web Menus", StringComparison.Ordinal)
+                || stem == "Remote Play")
                 return;
             // A custom layout without a viewer is "name N".
             if (colon < 0)

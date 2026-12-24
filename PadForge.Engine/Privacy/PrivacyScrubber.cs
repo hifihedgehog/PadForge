@@ -695,14 +695,15 @@ namespace PadForge.Engine.Privacy
         // Lines whose source writes a name or words in a known place: the
         // speech recognizer's lines name the microphone in brackets and put
         // what it heard in quotes, its capture lines name the microphone
-        // before the format, and a web controller's name ends with the name
-        // its viewer typed on the phone.
+        // before the format, and the name of a web controller, or of the
+        // controller of a device that watches, ends with the name its viewer
+        // typed on the phone.
         private static readonly Regex VoiceLine = new(@"^VOICE\b", RegexOptions.CultureInvariant | RegexOptions.Compiled);
         private static readonly Regex VoiceEndpoint = new(@"^VOICE \[(?<audio>[^\]]+)\]", RegexOptions.CultureInvariant | RegexOptions.Compiled, SearchLimit);
         private static readonly Regex VoiceCapture = new(@"^VOICE capture (?:alive|stats): (?<audio>.+?) (?=fmt=|callbacks=)", RegexOptions.CultureInvariant | RegexOptions.Compiled, SearchLimit);
         private static readonly Regex Quoted = new(@"""(?<said>[^""]*)""", RegexOptions.CultureInvariant | RegexOptions.Compiled, SearchLimit);
         private static readonly Regex WebViewer = new(
-            @"(?:Web Controller|Browser Gamepad): (?<phone>.+?)(?=\s+[A-Za-z]+=|["")\],]|$)",
+            @"(?:Web Controller|Browser Gamepad|Remote Play): (?<phone>.+?)(?=\s+[A-Za-z]+=|["")\],]|$)",
             RegexOptions.CultureInvariant | RegexOptions.Compiled, SearchLimit);
 
         // Remote Link's relay lines name a key by its first 16 hex digits:
@@ -712,16 +713,6 @@ namespace PadForge.Engine.Privacy
         private static readonly Regex RelayLine = new(@"^RELAY\b", RegexOptions.CultureInvariant | RegexOptions.Compiled);
         private static readonly Regex RelayKey = new(@"(?<![0-9A-Za-z])[0-9A-Fa-f]{16}(?![0-9A-Za-z])",
             RegexOptions.CultureInvariant | RegexOptions.Compiled, SearchLimit);
-
-        /// <summary>The name a web controller's viewer typed, from the name
-        /// PadForge gives the device ("... Web Controller: name" or "Browser
-        /// Gamepad: name"), or null when it carries none.</summary>
-        public static string WebViewerOf(string deviceName)
-        {
-            if (string.IsNullOrEmpty(deviceName)) return null;
-            var m = WebViewer.Match(deviceName);
-            return m.Success && m.Groups["phone"].Value.Trim().Length > 0 ? m.Groups["phone"].Value.Trim() : null;
-        }
 
         private string ReplaceRulesLocked(string text, Counting counting)
         {

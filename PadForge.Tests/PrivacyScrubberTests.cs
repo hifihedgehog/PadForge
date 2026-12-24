@@ -452,9 +452,8 @@ namespace PadForge.Tests
             Assert.Equal("WEBGP deadline DualShock 4 Web Controller: <phone 1> idle=1200ms neutralized",
                 s.Text("WEBGP deadline DualShock 4 Web Controller: " + Phone + " idle=1200ms neutralized"));
             Assert.Equal("DEV - Browser Gamepad: <phone 1>", s.Text("DEV - Browser Gamepad: " + Phone));
+            Assert.Equal("DEV - Remote Play: <phone 1>", New().Text("DEV - Remote Play: " + Phone));
             Assert.Equal("seen <phone 1> again", s.Text("seen " + Phone + " again"));
-            Assert.Equal(Phone, PrivacyScrubber.WebViewerOf("Xbox 360 Web Controller: " + Phone));
-            Assert.Null(PrivacyScrubber.WebViewerOf("Xbox 360 Web Controller 3"));
         }
 
         [Fact]

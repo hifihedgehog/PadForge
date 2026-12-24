@@ -910,7 +910,13 @@ namespace PadForge.Engine.Common
             // physical key it was, at which point it re-enters here and
             // takes the normal consumption path below.
             if (ChordSwallows(vk, isDown, extraInfo, isInjected, ReplayIdentity(scanCode, flags)))
+            {
+                // The press may be the capture's all the same: the chords hear
+                // nothing of the shortcut's last key, and know the two Enter keys
+                // as one.
+                if (!isDown) Capture.Key(vk, scanCode, e0, isDown, time, isInjected);
                 return true;
+            }
 
             // A key that works on another PC is no mapped key of this one. What
             // another program sends counts as the user's too: a remote control

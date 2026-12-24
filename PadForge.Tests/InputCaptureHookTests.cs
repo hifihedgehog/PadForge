@@ -359,6 +359,46 @@ namespace PadForge.Tests
             Assert.Equal(["KeyDown 5B", "all up"], _other.Take());
         }
 
+        /// <summary>Such a button types B and Z, and B is held while
+        /// Ctrl+Alt+Shift+Z ends the capture. The Z repeats, and the button takes
+        /// it with its up. No hook stays in for that Z, and the next one works
+        /// here.</summary>
+        [Fact]
+        public void AHandheldsButton_KeepsNoHookIn()
+        {
+            var engine = Handheld([VkB, VkZ]);
+            Watch();
+            int[] keys = [VkCtrl, VkAlt, VkB, VkShift, VkZ];
+            foreach (int vk in keys) Assert.True(Key(vk, true));
+            Assert.Equal(WatchCaptureEnd.Shortcut, _other.Why);
+            for (int i = 0; i < 16; i++)
+            {
+                _now += 33;
+                Assert.True(Key(VkZ, true));
+            }
+            Assert.True(engine.IsButtonDown(1));
+            foreach (int vk in keys) Key(vk, false);
+            Assert.False(InputHookManager.Capture.NeedsHooks);
+            _now += 1_000;
+            Assert.False(Tap(VkZ));
+        }
+
+        /// <summary>Such a button types Alt and Enter, and both Enter keys are
+        /// held one over the other. The button takes the up of the one that works
+        /// on the other PC. It comes up there.</summary>
+        [Fact]
+        public void AHandheldsButton_LeavesNoKeyDownThere()
+        {
+            Handheld([VkAlt, VkEnter]);
+            Key(VkEnter, true, flags: 1);
+            Key(VkAlt, true);
+            Watch();
+            Assert.True(Key(VkEnter, true));
+            Key(VkEnter, false, flags: 1);
+            Assert.True(Key(VkEnter, true) && Key(VkEnter, false));
+            Assert.Equal(["KeyDown D", "KeyUp D"], _other.Take());
+        }
+
         /// <summary>The mouse moves, turns and presses nothing for this PC's
         /// mappings, though Raw Input goes on hearing it. A button that was held
         /// before comes up. The other PC gets the mouse's own counts.</summary>

@@ -176,8 +176,16 @@ namespace PadForge.Views
                     string.Format(Strings.Instance.ManageProfiles_DeleteConfirm_Format, row.Name),
                     Strings.Instance.ManageProfiles_Delete))
                 return;
+            Delete(row);
+        }
 
+        /// <summary>Removes a preset, from the store and from what this visit
+        /// has imported, so the controller that opened the window is not given
+        /// what is gone.</summary>
+        internal void Delete(ImportedProfileRow row)
+        {
             _settingsService.RemoveUserProfile(row.Id);
+            if (string.Equals(ImportedProfileId, row.Id, StringComparison.OrdinalIgnoreCase)) ImportedProfileId = null;
             RefreshImportedList();
             StatusText.Text = string.Format(
                 Strings.Instance.ManageProfiles_StatusDeleted_Format, row.Name);

@@ -56,7 +56,10 @@ namespace PadForge.Tests
             var s = Strings.Instance;
             string text = DevicesPage.HidingWarning(isHidHide: false, isMouse: mouse, isMerged: false);
             Assert.Contains(s.Devices_ConsumeAction, text);
-            Assert.Contains(mouse ? s.Devices_WarnConsumeMouse : s.Devices_WarnConsumeKeyboard, text);
+            Assert.Contains(mouse ? string.Format(s.Devices_WarnConsumeMouse, s.Devices_DriverBind_OnlyInPadForge) : s.Devices_WarnConsumeKeyboard, text);
+            // A game with raw mouse input gets the mouse past the hook, so the
+            // warning names the switch that takes it away.
+            Assert.Equal(mouse, text.Contains(s.Devices_DriverBind_OnlyInPadForge));
         }
     }
 }

@@ -491,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Device Kinds</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Duration and Output</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Duration</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>How long the profile, controller and device overlays stay. A disconnect stays twice as long, and the Shift Layer Flyout stays as long as its layer sets.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>How long the profile, controller and device overlays stay. A disconnect, and the note that a device watches this PC, stay twice as long. The Shift Layer Flyout stays as long as its layer sets.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Output</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>PadForge’s Window</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -1914,7 +1914,7 @@ A copy of the previous version is in this folder: {1}</value></data>
   <data name="Devices_HideTooltip" xml:space="preserve"><value>Completely hides this device from other applications via the HidHide driver. When PadForge hides a USB controller that was already connected, it reconnects it in Windows, so anything that had it open loses it. A Bluetooth controller, or one that shares a receiver with another controller, stays with anything that opened it before it was hidden until it next connects.</value></data>
   <data name="Devices_HideTooltipInstall" xml:space="preserve"><value>Install the HidHide driver to enable this option</value></data>
   <data name="Devices_ConsumeMapped" xml:space="preserve"><value>Consume Mapped Inputs (Hooks)</value></data>
-  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Suppresses only the specific keys/buttons that are mapped, letting unmapped inputs pass through</value></data>
+  <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Keeps only the inputs you mapped away from other programs. Everything else passes through.</value></data>
   <data name="Devices_RawInputState" xml:space="preserve"><value>Test Inputs</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Select a device to see its settings and test its inputs.</value></data>
   <data name="Devices_Axes" xml:space="preserve"><value>Axes</value></data>
@@ -1943,7 +1943,7 @@ A copy of the previous version is in this folder: {1}</value></data>
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>block mapped inputs from this device</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value> (applies to every connected {0})</value></data>
   <data name="Devices_WarnHide_Format" xml:space="preserve"><value>If this is your only {0}, you will lose the ability to interact with your system. Only proceed if you have another input device available.</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>If you map inputs that are critical for system interaction (for example, left/right click, X/Y movement), you may lose the ability to control your system. Only proceed if you have another input device available.</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>If you map inputs that are critical for system interaction (for example, left/right click, X/Y movement), you may lose the ability to control your system. Only proceed if you have another input device available. A game that reads the mouse directly still gets it. A USB mouse can be taken away from Windows with {0}.</value></data>
   <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>If you map inputs that are critical for system interaction (for example, common keys), you may lose the ability to control your system. Only proceed if you have another input device available.</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>This will {0}{1}.
 
@@ -5572,7 +5572,7 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Couldn’t reach the peer directly. Try Connect by Address over a VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>This PC’s Code</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Swap codes with the other person: paste theirs into Connect by Address, under More, while they paste yours, then you both click Pair / Connect. That opens a direct path across the internet, no VPN needed. The code refreshes while Remote Link runs.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>This network can’t make direct connections (it looks like a mobile hotspot or carrier-grade NAT). Use a VPN like Tailscale, or connect from home broadband.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>This network can’t make direct connections (it looks like a mobile hotspot or carrier-grade NAT). The link then runs through a relay, which adds delay. A VPN like ZeroTier, or home broadband, can avoid that.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Couldn’t find this PC’s public address (the network may block the needed traffic). Direct connections won’t work here. Use a VPN, or Connect by Address on the same network.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Controller Battery Low</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Controller</value></data>

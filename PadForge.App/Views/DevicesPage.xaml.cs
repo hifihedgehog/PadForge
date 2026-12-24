@@ -730,7 +730,8 @@ namespace PadForge.Views
         /// So the message says what does happen and names Use Only in PadForge,
         /// which does take a USB keyboard or mouse from Windows. The Consume
         /// message stays a warning, since the hooks really swallow mapped
-        /// keys.</summary>
+        /// keys. For a mouse it names that switch too: a game that reads Raw
+        /// Input gets the mouse past the hook.</summary>
         internal static string HidingWarning(bool isHidHide, bool isMouse, bool isMerged)
         {
             var s = Strings.Instance;
@@ -739,7 +740,7 @@ namespace PadForge.Views
             string action = isHidHide ? s.Devices_HideHidAction : s.Devices_ConsumeAction;
             string consequence = isHidHide
                 ? string.Format(isMouse ? s.Devices_WarnHideHid_Mouse : s.Devices_WarnHideHid_Keyboard, s.Devices_DriverBind_OnlyInPadForge)
-                : isMouse ? s.Devices_WarnConsumeMouse : s.Devices_WarnConsumeKeyboard;
+                : isMouse ? string.Format(s.Devices_WarnConsumeMouse, s.Devices_DriverBind_OnlyInPadForge) : s.Devices_WarnConsumeKeyboard;
             return string.Format(s.Devices_WarnAction_Format, action, scope, consequence);
         }
 

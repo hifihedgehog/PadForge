@@ -20,8 +20,9 @@ namespace PadForge.Services.RemotePlay.Watch
         /// <summary>Another output is ready to be heard by then.</summary>
         private const long Settling = 200 * MediaClock.Millisecond;
 
-        /// <summary>Between two tries on a PC that has no output, or whose
-        /// output one program keeps to itself.</summary>
+        /// <summary>The speaker is opened once in that time at most. A PC may
+        /// have no output, one program may keep it to itself, and one that is
+        /// broken stops as soon as it is open.</summary>
         private const long Retry = MediaClock.Second;
 
         private readonly SpeakerMaker _open;
@@ -39,9 +40,8 @@ namespace PadForge.Services.RemotePlay.Watch
         private string _said;
         /// <summary>The speaker is not opened before that moment.</summary>
         private long _openAt;
-        /// <summary>When the open one was found to be out of date, or
-        /// 0.</summary>
-        private long _changedAt;
+        /// <summary>When the open one makes room for another, or 0.</summary>
+        private long _leavesAt;
 
         /// <param name="open">Test seam: what opens the speaker.</param>
         public WatchSound(SpeakerMaker open = null)
@@ -96,10 +96,10 @@ namespace PadForge.Services.RemotePlay.Watch
                 catch (Exception e)
                 {
                     if (e.Message != _said) SdlDiagLog.WriteLine("REMOTE PLAY speaker: " + (_said = e.Message));
-                    Close(MediaClock.Now + Retry);
+                    Close();
                 }
             }
-            Close(0);
+            Close();
             _wait.Dispose();
         }
 
@@ -107,8 +107,8 @@ namespace PadForge.Services.RemotePlay.Watch
         {
             long now = MediaClock.Now, end = Volatile.Read(ref _came) + Quiet;
             bool wanted = _on && now < end;
-            if (_speaker is { Changed: true } && _changedAt == 0) _changedAt = now; // the present one goes on meanwhile
-            if (_speaker != null && (!wanted || _changedAt != 0 && now - _changedAt >= Settling)) Close(now);
+            if (_speaker is { Changed: true } && _leavesAt == 0) _leavesAt = Math.Max(now + Settling, _openAt); // it goes on meanwhile
+            if (_speaker != null && (!wanted || _leavesAt != 0 && now >= _leavesAt)) Close();
             if (!wanted)
             {
                 _waitsForSound = true;
@@ -117,17 +117,18 @@ namespace PadForge.Services.RemotePlay.Watch
             }
             if (_speaker == null && now >= _openAt)
             {
+                _openAt = now + Retry;
                 var queue = new SoundQueue();
                 _speaker = _open(output => Play(queue, output), _wait.Wake);
                 (_queue, _said) = (queue, null);
             }
-            _wait.Until(_speaker == null ? _openAt : _changedAt != 0 ? _changedAt + Settling : end);
+            _wait.Until(_speaker == null ? _openAt : _leavesAt != 0 ? _leavesAt : end);
         }
 
-        private void Close(long openAt)
+        private void Close()
         {
             var speaker = _speaker;
-            (_speaker, _queue, _openAt, _changedAt) = (null, null, openAt, 0);
+            (_speaker, _queue, _leavesAt) = (null, null, 0);
             speaker?.Dispose();
         }
 

@@ -72,6 +72,7 @@ namespace PadForge.Tests
             public readonly List<MadeUpSpeaker> Speakers = [];
             public readonly WatchSound Sound;
             public volatile int NoOutput;
+            public volatile bool Stops;
 
             public Rig()
             {
@@ -80,6 +81,7 @@ namespace PadForge.Tests
                     if (NoOutput > 0) throw new InvalidOperationException("no output " + NoOutput--);
                     var speaker = new MadeUpSpeaker(take, changed);
                     lock (Speakers) Speakers.Add(speaker);
+                    if (Stops) speaker.Leave();
                     return speaker;
                 });
                 _tone = new Tone((packet, _) => Sound.Put(new LinkSound(_number, (uint)_number++ * RtpOpus.FrameSamples, packet.ToArray())));
@@ -163,6 +165,21 @@ namespace PadForge.Tests
             rig.Hears(Tone.Loud);
             Assert.Equal(0, rig.NoOutput);
             Assert.True(clock.Elapsed > TimeSpan.FromSeconds(1.9)); // not again and again at once
+        }
+
+        /// <summary>An output that opens and stops at once, such as one with a
+        /// broken driver, is not opened again and again.</summary>
+        [Fact]
+        public void AnOutputThatStops_IsOpenedOnceASecond()
+        {
+            using var rig = new Rig { Stops = true };
+            var clock = Stopwatch.StartNew();
+            Until(() =>
+            {
+                rig.Next();
+                return rig.Opened == 3;
+            }, "the output is not tried again");
+            Assert.True(clock.Elapsed > TimeSpan.FromSeconds(1.9));
         }
 
         /// <summary>Nothing comes from the other PC any more: it rests, or the

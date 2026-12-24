@@ -84,12 +84,9 @@ namespace PadForge.Services.RemotePlay.Watch
 
         public void Dispose()
         {
-            try
-            {
-                _output?.Dispose();
-                _devices.UnregisterEndpointNotificationCallback(this);
-            }
+            try { _output?.Dispose(); }
             catch (Exception e) { SdlDiagLog.WriteLine("REMOTE PLAY speaker: " + e.Message); }
+            _devices.UnregisterEndpointNotificationCallback(this);
             _devices.Dispose();
         }
 

@@ -1003,11 +1003,7 @@ namespace PadForge.Tests
                 drawing.PictureControl(new WatchPictureSettings { DataContext = full.Session }, "watch-settings-less.png");
                 full.Close();
                 var one = Open();
-                var settings = new WatchPictureSettings { DataContext = one.Session };
-                // The row for the display goes when the data is there.
-                settings.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-                PageRenderDump.Settle(drawing.App.Dispatcher);
-                drawing.PictureControl(settings, "watch-settings-one-display.png");
+                drawing.PictureControl(new WatchPictureSettings { DataContext = one.Session }, "watch-settings-one-display.png");
                 one.Close();
             });
         }
@@ -2783,7 +2779,12 @@ namespace PadForge.Tests
             internal void PictureControl(FrameworkElement control, string file, double around = 24)
             {
                 var ground = Ground(new Border { Padding = new Thickness(around), Child = control });
-                ground.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                // Rows come and go with the data, which is there only after a first layout.
+                var any = new Size(double.PositiveInfinity, double.PositiveInfinity);
+                ground.Measure(any);
+                ground.Arrange(new Rect(ground.DesiredSize));
+                PageRenderDump.Settle(_dispatcher);
+                ground.Measure(any);
                 Picture(ground, file, Math.Ceiling(ground.DesiredSize.Width), Math.Ceiling(ground.DesiredSize.Height));
             }
 

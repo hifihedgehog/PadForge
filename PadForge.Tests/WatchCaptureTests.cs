@@ -218,7 +218,8 @@ namespace PadForge.Tests
         }
 
         /// <summary>Ctrl+Alt+Shift+Z: everything is up on the other PC, and the
-        /// user hears why it ended.</summary>
+        /// user hears why it ended. The tap of Ctrl before Alt goes up keeps a
+        /// program there from opening its menu.</summary>
         [Fact]
         public void TheShortcut_LetsGoOfEverythingOverThere()
         {
@@ -226,7 +227,8 @@ namespace PadForge.Tests
             capture.Start(Window);
             foreach (int vk in (int[])[VkCtrl, VkAlt, VkShift, VkZ]) Assert.True(Key(vk, true));
             Assert.False(capture.Runs);
-            _pc.Does("KeyDown A2 at 0,0", "KeyDown A4 at 0,0", "KeyDown A0 at 0,0", "KeyUp A2 at 0,0", "KeyUp A4 at 0,0", "KeyUp A0 at 0,0");
+            _pc.Does("KeyDown A2 at 0,0", "KeyDown A4 at 0,0", "KeyDown A0 at 0,0", "KeyDown 11 at 0,0", "KeyUp 11 at 0,0",
+                "KeyUp A2 at 0,0", "KeyUp A4 at 0,0", "KeyUp A0 at 0,0");
             RunPosted();
             Assert.Equal([WatchCaptureEnd.Shortcut], _ends);
         }

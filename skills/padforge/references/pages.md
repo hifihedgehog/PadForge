@@ -597,6 +597,7 @@ Live places have IDs of their own: `page/Home` and the other pages, `controller/
 - Watching Now: card, free. `extras.card/RemotePlay/RemotePlayWatchingCard/Extras_RemotePlay_Card_Watching`
 - Connect a Phone, Tablet or PC: card, free. `extras.card/RemotePlay/RemotePlayConnectCard/Extras_RemotePlay_ConnectTitle`
 - Copy Address (Connect a Phone, Tablet or PC): action, free. `extras.action/RemotePlay/RemotePlayConnectCard/Extras_CopyAddress`
+- Watch Another PC: card, free. `extras.card/RemotePlay/RemotePlayWatchCard/Watch_Card_Title`
 - Devices: card, yours-alone. `extras.card/RemotePlay/RemotePlayDevicesCard/Extras_RemotePlay_Card_Devices`
 - Automatic Virtual Controller: switch, free, under More. `extras/RemotePlay/RemotePlayMore/Extras_RemotePlay_NewController`
 - Mute This PC While Streaming: switch, free, under More. `extras/RemotePlay/RemotePlayMore/Extras_RemotePlay_Mute`

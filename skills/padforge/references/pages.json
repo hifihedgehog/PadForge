@@ -6160,6 +6160,17 @@
     "under_more": false
   },
   {
+    "id": "extras.card/RemotePlay/RemotePlayWatchCard/Watch_Card_Title",
+    "page": "Extras",
+    "place": "Remote Play",
+    "card": null,
+    "words": "Watch Another PC",
+    "kind": "card",
+    "reach": "free",
+    "why": null,
+    "under_more": false
+  },
+  {
     "id": "extras.card/RemotePlay/RemotePlayDevicesCard/Extras_RemotePlay_Card_Devices",
     "page": "Extras",
     "place": "Remote Play",

@@ -21,7 +21,8 @@ namespace PadForge.Tests
     {
         private const int WmMouseMove = 0x0200, WmMouseWheel = 0x020A, WmMouseHWheel = 0x020E;
         private const uint KeyInjected = 0x10, MouseInjected = 0x01;
-        private const int VkA = 0x41, VkB = 0x42, VkZ = 0x5A, VkCtrl = 0xA2, VkAlt = 0xA4, VkShift = 0xA0, VkNumLock = 0x90;
+        private const int VkA = 0x41, VkB = 0x42, VkD = 0x44, VkZ = 0x5A, VkCtrl = 0xA2, VkAlt = 0xA4, VkAltGr = 0xA5, VkShift = 0xA0;
+        private const int VkNumLock = 0x90, VkEnter = 0x0D, VkPad7 = 0x67, VkHome = 0x24, VkWindows = 0x5B, VkHangul = 0x15;
         private const ushort LeftDown = 0x0001, LeftUp = 0x0002, Wheel = 0x0400;
         private const ushort Absolute = 1, OnEveryScreen = 2;
         private static readonly IntPtr Mouse = 0x5A210, Keyboard = 0x5A220, Window = 0x5A5A;
@@ -30,7 +31,10 @@ namespace PadForge.Tests
 
         private static readonly Dictionary<int, uint> s_scans = new()
         {
-            [VkA] = 0x1E, [VkB] = 0x30, [VkZ] = 0x2C, [VkCtrl] = 0x1D, [VkAlt] = 0x38, [VkShift] = 0x2A, [VkNumLock] = 0x45,
+            [VkA] = 0x1E, [VkB] = 0x30, [VkD] = 0x20, [VkZ] = 0x2C, [VkCtrl] = 0x1D, [VkAlt] = 0x38, [VkShift] = 0x2A, [VkNumLock] = 0x45,
+            [VkEnter] = 0x1C, [VkPad7] = 0x47, [VkHome] = 0x47,
+            // These always have the E0 flag.
+            [VkAltGr] = 0x138, [VkWindows] = 0x15B, [VkHangul] = 0x1F2,
         };
 
         private sealed class OtherPc : IInputCaptureSink
@@ -57,6 +61,7 @@ namespace PadForge.Tests
         }
 
         private readonly bool _paused = InputHookManager.ConsumePaused;
+        private readonly Func<uint> _clock = InputHookManager.NotedClock;
         private readonly InputHookManager _hooks = new();
         private readonly OtherPc _other = new();
         private long _now = 100_000;
@@ -68,6 +73,7 @@ namespace PadForge.Tests
             OwnHidOutput.ResetForTests();
             MouseMotionConsume.ResetForTests();
             OwnHidOutput.Clock = MouseMotionConsume.Clock = () => _now;
+            InputHookManager.NotedClock = () => (uint)_now;
             MouseMotionConsume.CursorPos = (out int x, out int y) => { (x, y) = (_x, _y); return true; };
             RawInputListener.SetOwnVirtualDeviceForTests(Mouse, false);
             RawInputListener.SetOwnVirtualDeviceForTests(Keyboard, false);
@@ -78,10 +84,9 @@ namespace PadForge.Tests
 
         public void Dispose()
         {
-            InputHookManager.Capture.Lose(WatchCaptureEnd.Asked);
-            // Every key and button these tests used is up again.
-            foreach (int vk in s_scans.Keys) Key(vk, false);
-            for (int i = 0; i < 5; i++) InputHookManager.HandleMouseButton(i, false, IntPtr.Zero, 0);
+            // No capture runs, and every key and button is up again.
+            InputHookManager.OnDesktopSwitch(_ => false);
+            InputHookManager.NotedClock = _clock;
             _hooks.SetSuppressedKeys(null);
             _hooks.SetSuppressedMouseButtons(null);
             Record(buttons: 0x02AA);
@@ -105,10 +110,14 @@ namespace PadForge.Tests
 
         /// <summary>One key event at the hook. True when the hook swallows
         /// it.</summary>
-        private static bool Key(int vk, bool isDown, IntPtr extra = default, uint flags = 0)
-            => InputHookManager.HandleKeyboardEvent(vk, s_scans[vk], flags, extra, isDown);
+        private bool Key(int vk, bool isDown, IntPtr extra = default, uint flags = 0)
+            => InputHookManager.HandleKeyboardEvent(vk, s_scans[vk] & 0xFF, flags | s_scans[vk] >> 8, extra, isDown, (uint)_now);
 
-        private static bool Tap(int vk, IntPtr extra = default, uint flags = 0)
+        /// <summary>The Ctrl that Windows makes up for AltGr.</summary>
+        private bool MadeUpCtrl(bool isDown)
+            => InputHookManager.HandleKeyboardEvent(VkCtrl, 0x21D, 0, IntPtr.Zero, isDown, (uint)_now);
+
+        private bool Tap(int vk, IntPtr extra = default, uint flags = 0)
         {
             bool down = Key(vk, true, extra, flags);
             Assert.Equal(down, Key(vk, false, extra, flags));
@@ -450,6 +459,98 @@ namespace PadForge.Tests
             Assert.Equal(WatchCaptureEnd.Shortcut, _other.Why);
             Assert.False(Key(VkShift, false));
             Assert.Equal(["KeyDown A2", "KeyDown A4", "all up"], _other.Take());
+        }
+
+        /// <summary>A controller on this PC holds a mapped key through
+        /// PadForge's output while a security prompt comes and goes, and lets it
+        /// go. The user did not hold it, so the user's next press of it is a new
+        /// one. The mapping gets it and no program does, or the other PC
+        /// does.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void AKeyThatOnlyPadForgesOutputHeld_IsNewWhenTheUserPressesIt(bool isHid)
+        {
+            _hooks.SetSuppressedKeys(new HashSet<int> { VkA });
+            foreach (bool watches in (bool[])[false, true])
+            {
+                Assert.False(Own(true));
+                InputHookManager.OnDesktopSwitch(vk => vk == VkA);
+                Assert.False(Own(false));
+                if (watches) Watch();
+                Assert.True(Tap(VkA));
+            }
+            Assert.Equal(["KeyDown 41", "KeyUp 41"], _other.Take());
+
+            bool Own(bool isDown)
+            {
+                if (!isHid) return Key(VkA, isDown, InputHookManager.OutputTag, KeyInjected);
+                int scan = OwnHidOutput.ScanKey((int)s_scans[VkA], false);
+                if (isDown) OwnHidOutput.NoteKeyDown(VkA, scan); else OwnHidOutput.NoteKeyUp(VkA, scan);
+                return Key(VkA, isDown);
+            }
+        }
+
+        /// <summary>Windows has one name for the two Enter keys, so it seems
+        /// that both are held when one is. The other one's next press is a new
+        /// one all the same.</summary>
+        [Theory]
+        [InlineData(0u, 1u)]
+        [InlineData(1u, 0u)]
+        public void OneEnterKeyHeldBeforeTheHooks_SaysNothingOfTheOther(uint held, uint other)
+        {
+            _hooks.SetSuppressedKeys(new HashSet<int> { VkEnter, RawInputListener.NumpadEnterKey });
+            foreach (bool watches in (bool[])[false, true])
+            {
+                InputHookManager.NoteHeldKeys(vk => vk == VkEnter);
+                if (watches) Watch();
+                Assert.False(Key(VkEnter, true, flags: held) || Key(VkEnter, false, flags: held));
+                Assert.True(Tap(VkEnter, flags: other));
+            }
+            Assert.Equal(["KeyDown D", "KeyUp D"], _other.Take());
+        }
+
+        /// <summary>The number pad's 7 went down as a 7 and came up as Home,
+        /// because Shift or Num Lock was pressed meanwhile, and Windows calls the
+        /// 7 held from then on. Its next press is a new one. An up as 7 that
+        /// belongs to a Home which the other PC has says nothing about
+        /// that.</summary>
+        [Fact]
+        public void AKeyThatWindowsCallsHeldForGood_IsNewWhenItIsPressed()
+        {
+            _hooks.SetSuppressedKeys(new HashSet<int> { VkPad7 });
+            InputHookManager.NoteHeldKeys(vk => vk == VkPad7);
+            _now += 5_000;
+            Assert.True(Tap(VkPad7));
+
+            InputHookManager.NoteHeldKeys(vk => vk == VkPad7);
+            Watch();
+            Assert.True(Key(VkHome, true) && Key(VkPad7, false));
+            _now += 5_000;
+            Assert.True(Tap(VkPad7));
+            Assert.Equal(["KeyDown 24", "KeyUp 24", "KeyDown 67", "KeyUp 67"], _other.Take());
+        }
+
+        /// <summary>A mapped key that the user does hold when the hooks go in
+        /// comes up on this PC, however long that takes and whether it repeats
+        /// or not. A Ctrl does so also when AltGr was pressed meanwhile, whose
+        /// made-up Ctrl is no press of it.</summary>
+        [Fact]
+        public void AMappedKeyHeldBeforeTheHooks_ComesUpHereHoweverLate()
+        {
+            _hooks.SetSuppressedKeys(new HashSet<int> { VkA, VkB, VkCtrl });
+            InputHookManager.NoteHeldKeys(vk => vk is VkA or VkB or VkCtrl);
+            for (int i = 0; i < 20; i++)
+            {
+                _now += 500;
+                Assert.False(Key(VkA, true));
+            }
+            Assert.False(Key(VkA, false) || Key(VkB, false) || Key(VkCtrl, false));
+            Assert.True(Tap(VkA) && Tap(VkB) && Tap(VkCtrl));
+
+            InputHookManager.NoteHeldKeys(vk => vk == VkCtrl);
+            _now += 60_000;
+            Assert.False(MadeUpCtrl(true) || Key(VkAltGr, true) || MadeUpCtrl(false) || Key(VkAltGr, false));
         }
 
         /// <summary>Windows took a hook away, and a key or a click reached

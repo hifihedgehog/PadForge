@@ -111,7 +111,7 @@ namespace PadForge.Engine.Common
         /// <summary>The scan code of the left Ctrl that Windows makes up for
         /// AltGr (AutoHotkey, keyboard_mouse.h, SC_FAKE_LCTRL). The other PC's
         /// Windows makes its own, so this one is not said.</summary>
-        private const uint MadeUpCtrl = 0x21D;
+        internal const uint MadeUpCtrl = 0x21D;
 
         /// <summary>Its number in <see cref="_taken"/>, which no real key
         /// has.</summary>
@@ -250,6 +250,17 @@ namespace PadForge.Engine.Common
                 _parts = Part.None;
                 for (int key = 0; key < _hereAs.Length; key++)
                     if (_hereAs[key] = isHeld(key)) _parts |= PartOf(key);
+            }
+        }
+
+        /// <summary>One of those keys is not held by the user after all, or not
+        /// any more.</summary>
+        internal void NotHeld(int key)
+        {
+            lock (_gate)
+            {
+                _hereAs[key] = false;
+                _parts &= ~PartOf(key);
             }
         }
 

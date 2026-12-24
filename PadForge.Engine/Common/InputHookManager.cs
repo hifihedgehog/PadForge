@@ -269,6 +269,16 @@ namespace PadForge.Engine.Common
         private static readonly bool[] _passedKeyDown = new bool[256];
         private static readonly bool[] _passedMouseDown = new bool[5];
 
+        // The keys of _passedKeyDown that the hooks have not seen go down.
+        // Windows called them held when the hooks looked (NoteHeldKeys), and no
+        // event of theirs has reached it since. Hook thread only.
+        private static readonly bool[] _noted = new bool[256];
+        private static uint _notedAt;
+
+        /// <summary>Test seam: the clock that <see cref="NoteHeldKeys"/>
+        /// reads, which is the one of the events.</summary>
+        internal static Func<uint> NotedClock = GetTickCount;
+
         /// <summary>Gives the keyboard and the mouse to another PC while that
         /// one is watched in PadForge's window. One for the process, as the
         /// rest of what the hooks know.</summary>
@@ -298,6 +308,7 @@ namespace PadForge.Engine.Common
         {
             Array.Clear(_hookedKeyState, 0, 256);
             Array.Clear(_passedKeyDown, 0, 256);
+            Array.Clear(_noted, 0, 256);
             _hasHookedKeys = false;
             Array.Clear(_hookedMouseState, 0, 5);
             Array.Clear(_passedMouseDown, 0, 5);
@@ -789,8 +800,11 @@ namespace PadForge.Engine.Common
         private static bool IsHeldNow(int vk) => (GetAsyncKeyState(vk) & 0x8000) != 0;
 
         /// <summary>The keys that are held while the hooks see nothing yet.
-        /// Their presses went to Windows, so their repeats and ups do
-        /// too.</summary>
+        /// Their presses went to Windows, so their repeats and ups do too.
+        /// Windows also calls keys held that the user does not hold: one that
+        /// PadForge's own output holds, the other one of the two Enter keys, and
+        /// one of the number pad that went down as a digit and came up as an
+        /// arrow. <see cref="NotHeld"/> takes such a note back.</summary>
         internal static void NoteHeldKeys(Func<int, bool> isHeld)
         {
             // From Backspace on. Shift, Ctrl and Alt have a code for each side,
@@ -799,8 +813,23 @@ namespace PadForge.Engine.Common
                 _passedKeyDown[vk] = vk is < 0x10 or > 0x12 && isHeld(vk);
             // Windows has one code for the two Enter keys.
             _passedKeyDown[RawInputListener.NumpadEnterKey] = _passedKeyDown[0x0D];
+            Array.Copy(_passedKeyDown, _noted, 256);
+            _notedAt = NotedClock();
             Capture.NoteHeld(key => _passedKeyDown[key]);
         }
+
+        /// <summary>A key that was noted is not held by the user, or not any
+        /// more. Its next press is a new one.</summary>
+        private static void NotHeld(int key)
+        {
+            if ((uint)key >= 256 || !_noted[key]) return;
+            _noted[key] = _passedKeyDown[key] = false;
+            Capture.NotHeld(key);
+        }
+
+        /// <summary>The other one of the two Enter keys, or -1.</summary>
+        private static int OtherEnter(int key)
+            => key == 0x0D ? RawInputListener.NumpadEnterKey : key == RawInputListener.NumpadEnterKey ? 0x0D : -1;
 
         /// <summary>Windows went to another desktop or came back: the lock
         /// screen, a security prompt. The hooks see nothing of what is pressed
@@ -838,15 +867,28 @@ namespace PadForge.Engine.Common
         /// without a hook.</summary>
         internal static bool HandleKeyboardEvent(int vk, uint scanCode, uint flags, IntPtr extraInfo, bool isDown, uint time = 0)
         {
-            // PadForge's own output is no physical key (OutputTag): it passes
-            // before anything below can count it as one.
-            if (extraInfo == OutputTag) return false;
-
-            // Nor is a key PadForge's own virtual HID keyboard sends, which
-            // arrives with no tag and no injected flag (OwnHidOutput).
             bool e0 = (flags & LLKHF_EXTENDED) != 0, isInjected = (flags & LLKHF_INJECTED) != 0;
-            if (!isInjected && OwnHidOutput.IsOwnKey(RawInputListener.KeyIndex(vk, (int)scanCode, e0), (int)scanCode, e0, isDown))
+            int key = RawInputListener.KeyIndex(vk, (int)scanCode, e0);
+
+            // PadForge's own output is no physical key (OutputTag): it passes
+            // before anything below can count it as one. Nor is a key PadForge's
+            // own virtual HID keyboard sends, which arrives with no tag and no
+            // injected flag (OwnHidOutput).
+            if (extraInfo == OutputTag || !isInjected && OwnHidOutput.IsOwnKey(key, (int)scanCode, e0, isDown))
+            {
+                // It was this output that held the key when the hooks looked.
+                if (!isDown)
+                {
+                    NotHeld(key);
+                    NotHeld(OtherEnter(key));
+                }
                 return false;
+            }
+
+            // A down this late is no repeat of a noted key. It is a new press. The
+            // Ctrl that Windows makes up for AltGr is no press of the left Ctrl.
+            if (isDown && scanCode != InputCapture.MadeUpCtrl && unchecked((int)(time - _notedAt)) > InputCapture.LongestRepeatMs)
+                NotHeld(key);
 
             // Ctrl+Alt+Shift+Z gives the keyboard and the mouse back to this
             // PC. Nothing below may hold one of its keys before that. A
@@ -896,6 +938,12 @@ namespace PadForge.Engine.Common
             {
                 // The down went to Windows: so do its repeats and its up.
                 if (!isDown) _passedKeyDown[key] = false;
+                if (_noted[key])
+                {
+                    // It was this Enter key that was held, and not the other.
+                    _noted[key] = false;
+                    NotHeld(OtherEnter(key));
+                }
                 return false;
             }
             if (_consumePaused || !_suppressedVKeys.Contains(key))

@@ -536,7 +536,8 @@ namespace PadForge.Tests
                 }
             }
             // The WinEvent hooks' callback asks for the pass.
-            Assert.Contains("_foregroundHookProc = (hook, evt, hwnd, idObject, idChild, thread, time) => RequestUiPass();", park);
+            int callback = park.IndexOf("_foregroundHookProc = (hook, evt, hwnd, idObject, idChild, thread, time) =>", StringComparison.Ordinal);
+            Assert.Contains("RequestUiPass();", park[callback..park.IndexOf("};", callback, StringComparison.Ordinal)]);
         }
 
         /// <summary>A tick that calls a section, which calls a helper, for the

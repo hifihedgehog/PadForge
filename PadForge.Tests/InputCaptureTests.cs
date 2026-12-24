@@ -869,6 +869,20 @@ namespace PadForge.Tests
             Assert.Empty(first.Take());
         }
 
+        /// <summary>The mice are ready before the first move counts. Otherwise
+        /// a pointer that reports places would jump over there, from where the
+        /// last capture left it.</summary>
+        [Fact]
+        public void TheMice_AreReadyBeforeTheFirstMoveCounts()
+        {
+            InputCapture capture = null;
+            bool? ran = null;
+            capture = new InputCapture(_ => ran ??= capture.Runs);
+            capture.Start(new OtherPc(), () => true);
+            Assert.False(ran);
+            Assert.True(capture.Runs);
+        }
+
         /// <summary>A capture ends on the hook's thread while its window asks
         /// whether it runs. The window hears no when all of the end has been
         /// said, so nothing of its next capture gets in front of that.</summary>

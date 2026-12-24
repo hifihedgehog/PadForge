@@ -241,6 +241,24 @@ namespace PadForge.Tests
             Assert.Equal(["KeyDown A2", "KeyDown 41", "KeyUp 41", "KeyUp A2"], _other.Take());
         }
 
+        /// <summary>Such a program ends the capture while the user holds a real
+        /// Ctrl, and its one scan code is that of the Ctrl. Both keys are still
+        /// known apart, and with both up nothing needs the hooks.</summary>
+        [Fact]
+        public void AnotherProgramsShortcut_IsNotTakenForARealKey()
+        {
+            Watch();
+            foreach (int vk in (int[])[VkA, VkB, VkZ, VkCtrl]) Assert.True(Key(vk, true));
+            foreach (int vk in (int[])[VkA, VkB, VkZ]) Assert.True(Key(vk, false));
+            int[] sent = [VkAlt, VkShift, VkZ];
+            foreach (int vk in sent) Assert.True(InputHookManager.HandleKeyboardEvent(vk, s_scans[VkCtrl], KeyInjected, IntPtr.Zero, true));
+            Assert.Equal(WatchCaptureEnd.Shortcut, _other.Why);
+
+            Assert.True(Key(VkCtrl, false));
+            foreach (int vk in sent) Assert.True(InputHookManager.HandleKeyboardEvent(vk, s_scans[VkCtrl], KeyInjected, IntPtr.Zero, false));
+            Assert.False(InputHookManager.Capture.NeedsHooks);
+        }
+
         /// <summary>A finger on this PC's screen works on this PC, also while
         /// the keyboard and the mouse do not. Windows sends each touch a second
         /// time as a mouse.</summary>

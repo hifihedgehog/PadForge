@@ -94,7 +94,6 @@ namespace PadForge.Services.RemotePlay.Watch
             if (to == null || _front() != window || TakeHooks?.Invoke() != true) return false;
             lock (_gate)
             {
-                if (_queue.Count >= Most - 1) return false;            // the last capture is not said yet
                 _sender = to;
                 _queue.Enqueue(new Word(to, default, _x, _y));
             }

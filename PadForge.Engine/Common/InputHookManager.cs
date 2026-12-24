@@ -844,30 +844,28 @@ namespace PadForge.Engine.Common
 
             // Nor is a key PadForge's own virtual HID keyboard sends, which
             // arrives with no tag and no injected flag (OwnHidOutput).
-            bool e0 = (flags & LLKHF_EXTENDED) != 0;
-            if ((flags & LLKHF_INJECTED) == 0
-                && OwnHidOutput.IsOwnKey(RawInputListener.KeyIndex(vk, (int)scanCode, e0), (int)scanCode, e0, isDown))
+            bool e0 = (flags & LLKHF_EXTENDED) != 0, isInjected = (flags & LLKHF_INJECTED) != 0;
+            if (!isInjected && OwnHidOutput.IsOwnKey(RawInputListener.KeyIndex(vk, (int)scanCode, e0), (int)scanCode, e0, isDown))
                 return false;
 
             // Ctrl+Alt+Shift+Z gives the keyboard and the mouse back to this
             // PC. Nothing below may hold one of its keys before that. A
             // replayed key was asked about when the user pressed it.
-            if (extraInfo != ReplayTag && Capture.Shortcut(vk, scanCode, e0, isDown, time)) return true;
+            if (extraInfo != ReplayTag && Capture.Shortcut(vk, scanCode, e0, isDown, time, isInjected)) return true;
 
             // Handheld chords (#343) decide before consumption: a
             // swallowed chord key never reaches the shell, and a held
             // prefix key is replayed later with the tag above, as the
             // physical key it was, at which point it re-enters here and
             // takes the normal consumption path below.
-            if (ChordSwallows(vk, isDown, extraInfo, (flags & LLKHF_INJECTED) != 0,
-                    ReplayIdentity(scanCode, flags)))
+            if (ChordSwallows(vk, isDown, extraInfo, isInjected, ReplayIdentity(scanCode, flags)))
                 return true;
 
             // A key that works on another PC is no mapped key of this one. What
             // another program sends counts as the user's too: a remote control
             // program, an on-screen keyboard. Passed, it would type into the
             // window that watches.
-            var verdict = Capture.Key(vk, scanCode, e0, isDown, time, (flags & LLKHF_INJECTED) != 0);
+            var verdict = Capture.Key(vk, scanCode, e0, isDown, time, isInjected);
             if (verdict != CaptureVerdict.NotMine) return verdict == CaptureVerdict.Swallow;
 
             return ConsumeKey(vk, scanCode, flags, isDown);
@@ -909,8 +907,8 @@ namespace PadForge.Engine.Common
             // A swallowed key never reaches RawInputListener, since
             // WH_KEYBOARD_LL runs in the RIT before WM_INPUT is posted, so its
             // state is kept here for the polling loop to read. An up whose
-            // down the hook never saw (a key held since before the hook) is
-            // swallowed as the set says and leaves the state up.
+            // down the hook never saw (a program sent it alone) is swallowed
+            // as the set says and leaves the state up.
             _hookedKeyState[key] = isDown;
             _hasHookedKeys = true;
             return true;

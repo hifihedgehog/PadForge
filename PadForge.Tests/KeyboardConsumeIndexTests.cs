@@ -136,7 +136,7 @@ namespace PadForge.Tests
         public void TheHookCallback_DecidesWithTheScanCodeAndFlags()
         {
             string src = RepoText("PadForge.Engine/Common/InputHookManager.cs");
-            Assert.Contains("if (HandleKeyboardEvent((int)kb.vkCode, kb.scanCode, kb.flags, kb.dwExtraInfo, isDown))", src);
+            Assert.Contains("if (HandleKeyboardEvent((int)kb.vkCode, kb.scanCode, kb.flags, kb.dwExtraInfo, isDown, kb.time))", src);
             Assert.Contains("return ConsumeKey(vk, scanCode, flags, isDown);", src);
             Assert.DoesNotContain("_suppressedVKeys.Contains(vk)", src);
         }

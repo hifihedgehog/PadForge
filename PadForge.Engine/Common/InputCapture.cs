@@ -205,8 +205,9 @@ namespace PadForge.Engine.Common
                 _lateCount = _turned = _turnedSideways = 0;
                 _turnsWait = false;
                 _inFront = inFront;
-                _sink = sink;
+                // Before a first move can count.
                 _listen(true);
+                _sink = sink;
             }
         }
 
@@ -260,7 +261,9 @@ namespace PadForge.Engine.Common
         /// else can hold it. True when it was the last one of Ctrl+Alt+Shift+Z,
         /// in whatever order they came. The capture is over then, and this last
         /// key goes to neither PC.</summary>
-        public bool Shortcut(int vk, uint scan, bool e0, bool isDown, uint time)
+        /// <param name="time">The event's own time in milliseconds.</param>
+        /// <param name="isInjected">Whether a program sent it.</param>
+        public bool Shortcut(int vk, uint scan, bool e0, bool isDown, uint time, bool isInjected = false)
         {
             var part = scan == MadeUpCtrl ? Part.None : PartOf(RawInputListener.KeyIndex(vk, (int)scan, e0));
             if (part == Part.None) return false;
@@ -272,7 +275,7 @@ namespace PadForge.Engine.Common
                 Look();
                 if (_sink == null) return false;
                 var key = new PlayInputEvent(PlayInputKind.KeyDown, e0, (ushort)vk, (ushort)scan);
-                _taken[key.Identity] = (key, PlaceOf(scan, e0), time);
+                _taken[key.Identity] = (key, PlaceOf(scan, e0, isInjected), time);
                 Finish(WatchCaptureEnd.Shortcut);
                 return true;
             }
@@ -280,7 +283,7 @@ namespace PadForge.Engine.Common
 
         /// <summary>One event of the keyboard hook.</summary>
         /// <param name="time">The event's own time in milliseconds.</param>
-        /// <param name="isInjected">Whether another program sent it.</param>
+        /// <param name="isInjected">Whether a program sent it.</param>
         public CaptureVerdict Key(int vk, uint scan, bool e0, bool isDown, uint time, bool isInjected = false)
         {
             // Windows calls a key that it does not know 0xFF.
@@ -296,10 +299,7 @@ namespace PadForge.Engine.Common
                 }
 
                 var key = new PlayInputEvent(isDown ? PlayInputKind.KeyDown : PlayInputKind.KeyUp, e0, (ushort)vk, (ushort)scan);
-                int index = RawInputListener.KeyIndex(vk, (int)scan, e0);
-                // A program may give one scan code to everything it types, so
-                // its keys have no place.
-                int place = isInjected && scan != MadeUpCtrl ? 0 : PlaceOf(scan, e0);
+                int index = RawInputListener.KeyIndex(vk, (int)scan, e0), place = PlaceOf(scan, e0, isInjected);
                 // The made-up Ctrl comes up before AltGr. It does not come at
                 // all when the layout has changed to one that makes none.
                 if (!isDown && index == 0xA5) Up(MadeUpCtrlKey);
@@ -364,11 +364,12 @@ namespace PadForge.Engine.Common
         //  Called under the lock
         // ─────────────────────────────────────────────
 
-        /// <summary>A key's place on the keyboard, or 0 without a scan code. A
-        /// made-up Shift is the Shift that is held. The made-up Ctrl is a key of
-        /// its own, so that it does not let go of a real one.</summary>
-        private static int PlaceOf(uint scan, bool e0)
-            => scan == MadeUpCtrl ? 0x200 : scan == 0 ? 0 : (int)(scan & 0xFF) | (e0 ? 0x100 : 0);
+        /// <summary>A key's place on the keyboard, or 0 when it has none: a
+        /// program may give one scan code to everything it types. A made-up
+        /// Shift is the Shift that is held. The made-up Ctrl is a key of its
+        /// own, so that it does not let go of a real one.</summary>
+        private static int PlaceOf(uint scan, bool e0, bool isInjected)
+            => scan == MadeUpCtrl ? 0x200 : scan == 0 || isInjected ? 0 : (int)(scan & 0xFF) | (e0 ? 0x100 : 0);
 
         /// <summary><see cref="Here"/>, or the number of the taken key that this
         /// one is, or its own. What is at its place comes first. What it is

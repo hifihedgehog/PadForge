@@ -638,6 +638,12 @@ namespace PadForge.Engine
         /// now. Null asks Windows (GetAsyncKeyState).</summary>
         internal static Func<int, bool> ButtonHeldSeam;
 
+        /// <summary>Whether the user swapped the left and the right button.
+        /// Windows swaps them on their way to the hooks and the programs. Raw
+        /// Input and GetAsyncKeyState name the button that was pressed. A test
+        /// sets its own.</summary>
+        internal static Func<bool> ButtonsSwapped = () => GetSystemMetrics(SM_SWAPBUTTON) != 0;
+
         /// <summary>Test seam: the mice Raw Input lists now. Null asks
         /// Windows.</summary>
         internal static Func<IntPtr[]> PresentMiceSeam;
@@ -662,26 +668,30 @@ namespace PadForge.Engine
         [DllImport("user32.dll")]
         private static extern short GetAsyncKeyState(int vKey);
 
+        /// <summary>Whether the user holds a button, by its index in a mouse
+        /// state's order. Windows also reads held a button PadForge's own output
+        /// holds, which is no input, so the buttons its SendInput output holds
+        /// (<see cref="NoteOwnButton"/>) and the ones its virtual HID mice hold
+        /// (<see cref="PadForge.Engine.Common.OwnHidOutput.HoldsButton"/>) are
+        /// left out.</summary>
+        /// <param name="isHeld">What Windows says of a virtual key.</param>
+        internal static bool IsButtonHeld(int index, Func<int, bool> isHeld)
+            => (Volatile.Read(ref _ownHeldButtons) & (1 << index)) == 0
+                && !PadForge.Engine.Common.OwnHidOutput.HoldsButton(index) && isHeld(ButtonKeys[index]);
+
         /// <summary>Reads the buttons held now, once, and sets them on the
         /// merged mouse, and on the mouse itself when Raw Input lists one
         /// mouse. Windows answers for every mouse together, physical buttons
         /// as Raw Input reports them (GetAsyncKeyState), so with two or more
         /// mice no one mouse is given the buttons: a button held on one reads
-        /// up on that mouse until it is pressed again. Windows also reads
-        /// held a button PadForge's own output holds, which is no input, so
-        /// the buttons its SendInput output holds (<see cref="NoteOwnButton"/>)
-        /// and the ones its virtual HID mice hold
-        /// (<see cref="PadForge.Engine.Common.OwnHidOutput.HoldsButton"/>) are
-        /// left out.
+        /// up on that mouse until it is pressed again.
         /// Pump thread, before any record that follows the resume.</summary>
         private static void SeedHeldButtons()
         {
             var held = ButtonHeldSeam ?? (vk => (GetAsyncKeyState(vk) & 0x8000) != 0);
-            int own = Volatile.Read(ref _ownHeldButtons);
             bool any = false;
             for (int i = 0; i < ButtonKeys.Length; i++)
-                any |= _seededButtons[i] = (own & (1 << i)) == 0
-                    && !PadForge.Engine.Common.OwnHidOutput.HoldsButton(i) && held(ButtonKeys[i]);
+                any |= _seededButtons[i] = IsButtonHeld(i, held);
             if (!any) return;
             var mice = PresentMice();
             _seededMouse = mice.Length == 1 ? mice[0] : IntPtr.Zero;
@@ -2058,7 +2068,7 @@ namespace PadForge.Engine
         private static extern int GetSystemMetrics(int index);
 
         private const ushort MOUSE_MOVE_ABSOLUTE = 1, MOUSE_VIRTUAL_DESKTOP = 2;
-        private const int SM_CXSCREEN = 0, SM_CYSCREEN = 1, SM_CXVIRTUALSCREEN = 78, SM_CYVIRTUALSCREEN = 79;
+        private const int SM_CXSCREEN = 0, SM_CYSCREEN = 1, SM_SWAPBUTTON = 23, SM_CXVIRTUALSCREEN = 78, SM_CYVIRTUALSCREEN = 79;
 
         /// <summary>The make code of a keyboard overrun record (RAWKEYBOARD).</summary>
         private const ushort KeyboardOverrunMakeCode = 0xFF;

@@ -799,8 +799,9 @@ namespace PadForge.Engine.Common
 
         private static bool IsHeldNow(int vk) => (GetAsyncKeyState(vk) & 0x8000) != 0;
 
-        /// <summary>The keys that are held while the hooks see nothing yet.
-        /// Their presses went to Windows, so their repeats and ups do too.
+        /// <summary>The keys and the mouse's buttons that are held while the
+        /// hooks see nothing yet. Their presses went to Windows, so their repeats
+        /// and ups do too.
         /// Windows also calls keys held that the user does not hold: one that
         /// PadForge's own output holds, the other one of the two Enter keys, and
         /// one of the number pad that went down as a digit and came up as an
@@ -816,6 +817,12 @@ namespace PadForge.Engine.Common
             Array.Copy(_passedKeyDown, _noted, 256);
             _notedAt = NotedClock();
             Capture.NoteHeld(key => _passedKeyDown[key]);
+
+            // The hook's left and right button are the ones the user made them,
+            // and Windows tells of those the mouse has.
+            bool swapped = RawInputListener.ButtonsSwapped();
+            for (int i = 0; i < 5; i++)
+                _passedMouseDown[i] = RawInputListener.IsButtonHeld(swapped && i is 0 or 2 ? 2 - i : i, isHeld);
         }
 
         /// <summary>A key that was noted is not held by the user, or not any

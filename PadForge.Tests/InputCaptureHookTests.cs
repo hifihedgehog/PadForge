@@ -62,6 +62,7 @@ namespace PadForge.Tests
 
         private readonly bool _paused = InputHookManager.ConsumePaused;
         private readonly Func<uint> _clock = InputHookManager.NotedClock;
+        private readonly Func<bool> _swapped = RawInputListener.ButtonsSwapped;
         private readonly InputHookManager _hooks = new();
         private readonly OtherPc _other = new();
         private long _now = 100_000;
@@ -74,6 +75,7 @@ namespace PadForge.Tests
             MouseMotionConsume.ResetForTests();
             OwnHidOutput.Clock = MouseMotionConsume.Clock = () => _now;
             InputHookManager.NotedClock = () => (uint)_now;
+            RawInputListener.ButtonsSwapped = () => false;
             MouseMotionConsume.CursorPos = (out int x, out int y) => { (x, y) = (_x, _y); return true; };
             RawInputListener.SetOwnVirtualDeviceForTests(Mouse, false);
             RawInputListener.SetOwnVirtualDeviceForTests(Keyboard, false);
@@ -87,6 +89,7 @@ namespace PadForge.Tests
             // No capture runs, and every key and button is up again.
             InputHookManager.OnDesktopSwitch(_ => false);
             InputHookManager.NotedClock = _clock;
+            RawInputListener.ButtonsSwapped = _swapped;
             _hooks.SetSuppressedKeys(null);
             _hooks.SetSuppressedMouseButtons(null);
             Record(buttons: 0x02AA);
@@ -551,6 +554,53 @@ namespace PadForge.Tests
             InputHookManager.NoteHeldKeys(vk => vk == VkCtrl);
             _now += 60_000;
             Assert.False(MadeUpCtrl(true) || Key(VkAltGr, true) || MadeUpCtrl(false) || Key(VkAltGr, false));
+        }
+
+        /// <summary>A click brings a game to the front, and with it a profile
+        /// that maps this button, so the hooks go in while it is held. It went
+        /// down in Windows and comes up there. The next click is the mapping's.
+        /// Windows says what is held by the buttons as the mouse has them, also
+        /// when the user swapped the left and the right one.</summary>
+        [Fact]
+        public void AButtonHeldBeforeTheHooks_ComesUpHere()
+        {
+            _hooks.SetSuppressedMouseButtons(new HashSet<int> { 0, 1, 2, 3, 4 });
+            foreach (var (button, held) in ((int, int)[])[(0, 0x01), (1, 0x04), (2, 0x02), (3, 0x05), (4, 0x06)])
+            {
+                InputHookManager.NoteHeldKeys(vk => vk == held);
+                Assert.False(Button(button, false));
+                Assert.True(Button(button, true) && Button(button, false));
+            }
+
+            RawInputListener.ButtonsSwapped = () => true;
+            InputHookManager.NoteHeldKeys(vk => vk == 0x02);
+            Assert.True(Button(2, true) && Button(2, false));
+            Assert.False(Button(0, false));
+        }
+
+        /// <summary>The same for a button that no mapping took when it went
+        /// down, and that is held through a security prompt.</summary>
+        [Fact]
+        public void AButtonHeldThroughAnotherDesktop_ComesUpHere()
+        {
+            Assert.False(Button(2, true));
+            InputHookManager.OnDesktopSwitch(_ => false);
+            InputHookManager.OnDesktopSwitch(vk => vk == 0x02);
+            _hooks.SetSuppressedMouseButtons(new HashSet<int> { 2 });
+            Assert.False(Button(2, false));
+            Assert.True(Button(2, true));
+        }
+
+        /// <summary>A button that PadForge's own output holds is none of the
+        /// user's, so the user's next click with it is a new one.</summary>
+        [Fact]
+        public void AButtonThatOnlyPadForgesOutputHolds_IsNewWhenTheUserPressesIt()
+        {
+            _hooks.SetSuppressedMouseButtons(new HashSet<int> { 0 });
+            RawInputListener.NoteOwnButton(0, true);
+            InputHookManager.NoteHeldKeys(vk => vk == 0x01);
+            RawInputListener.NoteOwnButton(0, false);
+            Assert.True(Button(0, true));
         }
 
         /// <summary>Windows took a hook away, and a key or a click reached

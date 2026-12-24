@@ -13,6 +13,7 @@ using System.Windows.Threading;
 using PadForge.Engine;
 using PadForge.Engine.RemotePlay.Link;
 using PadForge.Services;
+using PadForge.Services.RemotePlay.Watch;
 using PadForge.ViewModels;
 using PadForge.Views;
 using Wpf.Ui.Appearance;
@@ -984,7 +985,8 @@ namespace PadForge.Tests
                 foreach (string why in new[] { "refused", "noAnswer", "blocked", "full", "busy", "stopped", "lost", "off", "noScreen", "failed" }) End(why);
                 End("tooSoon", 60);
                 End("paused", 3600);
-                Playing("end-no-decoder", false, window => window.Session.PictureFails());
+                Playing("end-no-decoder", false, window => window.Session.PictureFails(WatchPlayer.NoDecoder));
+                Playing("end-no-graphics", false, window => window.Session.PictureFails(WatchPlayer.NoGraphics));
 
                 // The bar and the flyout, which are windows of their own.
                 var full = Open();

@@ -108,9 +108,13 @@ namespace PadForge.Services.RemotePlay.Watch
         /// thread.</summary>
         internal event Action Shows;
 
-        /// <summary>This PC cannot decode the picture. It comes once, on the
+        /// <summary>Why <see cref="Fails"/> comes: nothing on this PC decodes the
+        /// picture, or its graphics card failed again and again.</summary>
+        internal const string NoDecoder = "noDecoder", NoGraphics = "noGraphics";
+
+        /// <summary>There will be no picture, and why. It comes once, on the
         /// interface's thread.</summary>
-        internal event Action Fails;
+        internal event Action<string> Fails;
 
         /// <summary>Whether the other PC is heard. Off closes the
         /// speaker.</summary>
@@ -199,7 +203,7 @@ namespace PadForge.Services.RemotePlay.Watch
                     SdlDiagLog.WriteLine("REMOTE PLAY watch: " + e);
                     LetGoOfAll();
                     _nextLook = MediaClock.Now + MediaClock.Second;
-                    if (++_failures >= MostFailures) Fail();
+                    if (++_failures >= MostFailures) Fail(NoGraphics);
                     Thread.Sleep(50);
                 }
             }
@@ -283,11 +287,11 @@ namespace PadForge.Services.RemotePlay.Watch
 
         private void Tell(Action what) => _host.Dispatcher.BeginInvoke(() => { if (!_over) what(); });
 
-        private void Fail()
+        private void Fail(string why)
         {
             if (_failed) return;
             _failed = true;
-            Tell(() => Fails?.Invoke());
+            Tell(() => Fails?.Invoke(why));
         }
 
         /// <summary>Follows the window: to the taskbar, to another display and
@@ -359,7 +363,7 @@ namespace PadForge.Services.RemotePlay.Watch
                         _busy = true;
                         _decoded++;
                     }
-                    else if (_decoder.Failed) Fail();
+                    else if (_decoder.Failed) Fail(NoDecoder);
                 }
             if (_pace.WantsRefresh && !_asked)
             {

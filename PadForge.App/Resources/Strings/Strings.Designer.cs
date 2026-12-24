@@ -7136,6 +7136,8 @@ public class Strings : INotifyPropertyChanged
     public string Watch_Ended_Title => Get("Watch_Ended_Title");
     public string Watch_NoDecoder_Title => Get("Watch_NoDecoder_Title");
     public string Watch_NoDecoder_Line => Get("Watch_NoDecoder_Line");
+    public string Watch_NoGraphics_Title => Get("Watch_NoGraphics_Title");
+    public string Watch_NoGraphics_Line => Get("Watch_NoGraphics_Line");
     public string Watch_Note_Click_Format => Get("Watch_Note_Click_Format");
     public string Watch_Note_Captured_Format => Get("Watch_Note_Captured_Format");
     public string Watch_Note_NotAllowed_Format => Get("Watch_Note_NotAllowed_Format");

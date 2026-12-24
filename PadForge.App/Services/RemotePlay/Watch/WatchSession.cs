@@ -33,10 +33,6 @@ namespace PadForge.Services.RemotePlay.Watch
         /// after a crash takes the place of the one before.</summary>
         private const string Viewer = "window";
 
-        /// <summary>This PC cannot decode the picture. Beside the reasons of
-        /// <see cref="LinkWatch.Why"/>.</summary>
-        private const string NoDecoder = "noDecoder";
-
         /// <summary>The window says so when the connection or the answer takes
         /// longer. A watch says that there is no connection until it has looked
         /// for one, a moment after it began.</summary>
@@ -200,11 +196,10 @@ namespace PadForge.Services.RemotePlay.Watch
             Refresh();
         }
 
-        /// <summary>The player found nothing on this PC that decodes the
-        /// picture.</summary>
-        internal void PictureFails()
+        /// <summary>The player cannot show the picture.</summary>
+        internal void PictureFails(string why)
         {
-            if (_watch != null) Follow(LinkWatchState.Ended, NoDecoder);
+            if (_watch != null) Follow(LinkWatchState.Ended, why);
         }
 
         // ─────────────────────────────────────────────
@@ -313,7 +308,7 @@ namespace PadForge.Services.RemotePlay.Watch
 
         private WatchPanel Ends(Strings s)
         {
-            if (_why == NoDecoder) return new(s.Watch_NoDecoder_Title, s.Watch_NoDecoder_Line, s.Common_Close);
+            if (_why == WatchPlayer.NoDecoder) return new(s.Watch_NoDecoder_Title, s.Watch_NoDecoder_Line, s.Common_Close);
             (string title, string line, string button) = _why switch
             {
                 "refused" => (s.Watch_Refused_Title, s.Watch_Refused_Line_Format, s.Watch_AskAgain),
@@ -328,6 +323,7 @@ namespace PadForge.Services.RemotePlay.Watch
                 "off" => (s.Watch_Off_Title, s.Watch_Off_Line_Format, s.Watch_TryAgain),
                 "noScreen" => (s.Watch_NoScreen_Title, s.Watch_NoScreen_Line_Format, s.Watch_TryAgain),
                 "failed" => (s.Watch_Failed_Title, s.Watch_Failed_Line_Format, s.Watch_TryAgain),
+                WatchPlayer.NoGraphics => (s.Watch_NoGraphics_Title, s.Watch_NoGraphics_Line, s.Watch_TryAgain),
                 _ => (s.Watch_Ended_Title, "", s.Watch_TryAgain),
             };
             // A pause may be over before its time, so it can be asked at any time.

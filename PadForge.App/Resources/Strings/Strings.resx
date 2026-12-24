@@ -7381,6 +7381,8 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Watch_Ended_Title" xml:space="preserve"><value>The Picture Has Ended</value></data>
   <data name="Watch_NoDecoder_Title" xml:space="preserve"><value>This PC Cannot Show It</value></data>
   <data name="Watch_NoDecoder_Line" xml:space="preserve"><value>Windows’ own decoder for H.264 video does not work here. On an N edition of Windows, install the Media Feature Pack.</value></data>
+  <data name="Watch_NoGraphics_Title" xml:space="preserve"><value>This PC Cannot Show It</value></data>
+  <data name="Watch_NoGraphics_Line" xml:space="preserve"><value>The graphics card here failed again and again. Updating its driver can help.</value></data>
   <data name="Watch_Note_Click_Format" xml:space="preserve"><value>Click the picture to use your keyboard and mouse on {0}.</value></data>
   <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>Press Ctrl+Alt+Shift+Z to get your keyboard and mouse back from {0}.</value></data>
   <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>To use your keyboard and mouse here, turn on Control This PC on PadForge’s Remote Play page on {0}.</value></data>

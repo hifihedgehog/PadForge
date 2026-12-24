@@ -403,6 +403,7 @@ namespace PadForge.Tests
         [InlineData("off", nameof(S.Watch_Off_Title), nameof(S.Watch_Off_Line_Format), nameof(S.Watch_TryAgain))]
         [InlineData("noScreen", nameof(S.Watch_NoScreen_Title), nameof(S.Watch_NoScreen_Line_Format), nameof(S.Watch_TryAgain))]
         [InlineData("failed", nameof(S.Watch_Failed_Title), nameof(S.Watch_Failed_Line_Format), nameof(S.Watch_TryAgain))]
+        [InlineData(WatchPlayer.NoGraphics, nameof(S.Watch_NoGraphics_Title), nameof(S.Watch_NoGraphics_Line), nameof(S.Watch_TryAgain))]
         [InlineData("replaced", nameof(S.Watch_Ended_Title), null, nameof(S.Watch_TryAgain))]
         [InlineData("a word of tomorrow", nameof(S.Watch_Ended_Title), null, nameof(S.Watch_TryAgain))]
         public void EachEnd_HasItsReason_AndOneNextStep(string why, string title, string line, string button)
@@ -479,15 +480,30 @@ namespace PadForge.Tests
         {
             var rig = new Rig();
             rig.Is(LinkWatchState.Starting);
-            rig.Session.PictureFails();
+            rig.Session.PictureFails(WatchPlayer.NoDecoder);
             Assert.Equal(new WatchPanel(S.Watch_NoDecoder_Title, S.Watch_NoDecoder_Line, S.Common_Close), rig.Panel);
             Assert.Null(rig.Session.Watch);
             // The player says it once more, or the watch still had something to say.
-            rig.Session.PictureFails();
+            rig.Session.PictureFails(WatchPlayer.NoDecoder);
             rig.Is(LinkWatchState.Watching);
             Assert.Equal(S.Watch_NoDecoder_Title, rig.Panel.Title);
             rig.Session.PanelCommand.Execute(null);
             Assert.Equal((1, 1), (rig.Left, rig.Watches.Count));
+        }
+
+        /// <summary>The graphics card here failed again and again. Its driver can
+        /// be back by now, so the button tries once more.</summary>
+        [Fact]
+        public void AGraphicsCardThatFailed_CanBeTriedAgain()
+        {
+            var rig = new Rig();
+            rig.Is(LinkWatchState.Starting);
+            rig.Session.PictureFails(WatchPlayer.NoGraphics);
+            Assert.Equal(new WatchPanel(S.Watch_NoGraphics_Title, S.Watch_NoGraphics_Line, S.Watch_TryAgain, Again: true), rig.Panel);
+            Assert.Null(rig.Session.Watch);
+            rig.Session.PanelCommand.Execute(null);
+            rig.Goes(S.Watch_Connecting);
+            Assert.Equal((0, 2), (rig.Left, rig.Watches.Count));
         }
 
         /// <summary>What an ended request still says does not reach the one after

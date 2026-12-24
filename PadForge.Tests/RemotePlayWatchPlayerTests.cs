@@ -222,7 +222,9 @@ namespace PadForge.Tests
             public readonly OtherPc There;
             public readonly LinkWatch Watch;
             public readonly WatchPlayer Player;
-            public int Shows, Fails;
+            public int Shows;
+            /// <summary>Why there will be no picture.</summary>
+            public readonly List<string> Fails = new();
 
             /// <param name="open">Opens a device for a display.</param>
             /// <param name="card">Names the graphics card of the display that is
@@ -253,7 +255,7 @@ namespace PadForge.Tests
                 }), speak, mostWait);
                 int thread = Environment.CurrentManagedThreadId;
                 Player.Shows += () => { Assert.Equal(thread, Environment.CurrentManagedThreadId); Shows++; };
-                Player.Fails += () => { Assert.Equal(thread, Environment.CurrentManagedThreadId); Fails++; };
+                Player.Fails += why => { Assert.Equal(thread, Environment.CurrentManagedThreadId); Fails.Add(why); };
                 Window.RootVisual = Player.Element;
             }
 
@@ -412,7 +414,7 @@ namespace PadForge.Tests
             Assert.Equal((480, 270), (still.PixelWidth, still.PixelHeight));
             Assert.InRange(Screens.Worst(Pixels(still), 480, (0, 0, 480, 270), Height), 0, 6);
             Until(() => pc.Shows == 1 + pc.States.Count(s => s == LinkWatchState.Interrupted), "the window was not told, or too often");
-            Assert.Equal(0, pc.Fails);
+            Assert.Empty(pc.Fails);
             Until(() => pc.Display.On, "the display may go off");
         });
 
@@ -538,7 +540,7 @@ namespace PadForge.Tests
             Until(() => pc.Number() == 11, "the last picture is gone");
             pc.See(12);
             Assert.Equal((12, true), pc.Decoded.Last());
-            Assert.Equal(0, pc.Fails);
+            Assert.Empty(pc.Fails);
         });
 
         /// <summary>The graphics card is away for a moment, as when its driver is
@@ -563,12 +565,12 @@ namespace PadForge.Tests
             pc.See(11);
             Assert.Equal((11, true), pc.Decoded.Last());
             Assert.True(pc.KeyFrames > keys);
-            Assert.Equal((2, true, 0), (pc.Decoders.Count, pc.Decoders.First().Gone, pc.Fails));
+            Assert.Equal((2, true, 0), (pc.Decoders.Count, pc.Decoders.First().Gone, pc.Fails.Count));
         });
 
         /// <summary>This PC cannot decode the picture in either way. The window
-        /// hears of it once, and the connection goes on, because the sound
-        /// does.</summary>
+        /// hears of it once, although more pictures come until it ends the
+        /// watch.</summary>
         [Fact]
         public void APictureThatCannotBeDecoded_IsSaidOnce() => OnSta(() =>
         {
@@ -578,12 +580,35 @@ namespace PadForge.Tests
             Until(() =>
             {
                 pc.There.Send(++number);
-                return pc.Fails > 0;
+                return pc.Fails.Count > 0;
             }, "the window was not told");
             int reports = pc.There.Reports;
-            Until(() => pc.There.Reports > reports + 3, "the connection does not go on");
-            Assert.Equal((0, 1), (pc.Shows, pc.Fails));
+            Until(() =>
+            {
+                pc.There.Send(++number);
+                return pc.There.Reports > reports + 3;
+            }, "the connection does not go on");
+            Assert.Equal([WatchPlayer.NoDecoder], pc.Fails);
+            Assert.Equal(0, pc.Shows);
             Until(() => !pc.Display.On, "the display is kept on for nothing");
+        });
+
+        /// <summary>The graphics card gives no device for as long as ten tries
+        /// take, as after an update of its driver that went wrong. The window
+        /// hears once that it is the card. No decoder was tried, so nothing is
+        /// said about Windows' own.</summary>
+        [Fact]
+        public void AGraphicsCardThatIsGone_IsSaidAsThat() => OnSta(() =>
+        {
+            int opened = 0, decoders = 0;
+            using var pc = new ThisPc(() =>
+            {
+                Interlocked.Increment(ref opened);
+                throw new InvalidOperationException("0x887A0004");
+            }, decoder: (_, _) => throw new InvalidOperationException($"decoder {++decoders}"));
+            Until(() => pc.Fails.Count > 0, "the window was not told");
+            Assert.Equal([WatchPlayer.NoGraphics], pc.Fails);
+            Assert.Equal((10, 0), (Volatile.Read(ref opened), decoders));
         });
 
         /// <summary>Nobody sees a minimized window, so the other PC is asked to

@@ -442,7 +442,7 @@ namespace PadForge.Tests
                 ("Stop", window => { Play(window); PageRenderDump.Settle(dispatcher); Click(window.Strip, "Watch_Stop"); }),
                 ("Cancel", window => { PageRenderDump.Settle(dispatcher); Click(window.Cover, "Watch_Close"); }),
                 ("full screen", window => { Play(window); window.IsFullScreen = true; window.Close(); }),
-                ("no decoder", window => { window.Session.PictureFails(); PageRenderDump.Settle(dispatcher); Click(window.Cover, "Watch_Close"); }),
+                ("no decoder", window => { window.Session.PictureFails(WatchPlayer.NoDecoder); PageRenderDump.Settle(dispatcher); Click(window.Cover, "Watch_Close"); }),
             };
             foreach (var state in Enum.GetValues<LinkWatchState>())
                 ways.Add((state.ToString(), window => { window.Session.Follow(state); window.Close(); }));

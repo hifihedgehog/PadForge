@@ -476,26 +476,27 @@ namespace PadForge.Services.RemotePlay
         {
             RemotePlayLine line;
             bool started = false, changed = true;
-            string startedDevice = null;
+            string startedDevice = null, name = null;
+            RemotePlayDevice device;
             if (string.IsNullOrEmpty(ask.Peer) || !IsMadeName(ask.Viewer)) ask = ask with { Viewer = null };
             lock (_sync)
             {
                 var now = Now;
                 string who = WhoIs(ask);
-                var device = _store.Find(ask.Key, ask.Peer);
+                device = _store.Find(ask.Key, ask.Peer);
                 if (!_on) { line = Refuse(RemotePlayEnd.Off); changed = false; }
                 // It was away when the user pressed Stop, and comes back by itself. It has forgotten the token when its user asks again.
                 else if (_stopped.Any(token => Same(ask.Resume, token))) { line = Refuse(RemotePlayEnd.Stopped); changed = false; }
                 else if (Going(ask, who) is { } going)
                 {
-                    line = Take(going, ask);
+                    line = Take(going, ask, device);
                     line.Tell();
                 }
                 else if (PauseLeft(_time.GetUtcNow()) is { } left) { line = Refuse(RemotePlayEnd.Paused, left); changed = false; }
                 else if (device?.Permission == RemotePlayPermission.Never) { line = Refuse(RemotePlayEnd.Blocked); changed = false; }
                 else if (_sessions.Find(s => s.State == RemotePlayState.Waiting && (s.Who == who || Brings(ask, s))) is { } waiting)
                 {
-                    line = Take(waiting, ask);
+                    line = Take(waiting, ask, device);
                     line.Tell(waiting.QuestionEnds - now);
                 }
                 else if (Watching >= MostWatching) { line = Refuse(RemotePlayEnd.Full); changed = false; }
@@ -516,7 +517,9 @@ namespace PadForge.Services.RemotePlay
                     SetClock(session, session.QuestionEnds);
                     line.Tell(QuestionLife);
                 }
+                if (device?.KeyHash != null) name = line.Session?.Name;
             }
+            if (name != null) _store.SetName(device.Id, name);
             if (started && startedDevice != null) _store.Watched(startedDevice);
             if (changed) Changed?.Invoke(this, EventArgs.Empty);
             return line;
@@ -1029,9 +1032,22 @@ namespace PadForge.Services.RemotePlay
             => !string.IsNullOrEmpty(offered)
                && CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(offered), Encoding.UTF8.GetBytes(expected));
 
+        /// <summary>What a device that asks is called. A browser's page says it
+        /// each time, since the user can type a name there. Safari forgets that
+        /// name after seven days, so the kind of device alone does not take the
+        /// place of a name with the kind behind it. A linked PC keeps its first,
+        /// for each of its places may have one of its own.</summary>
+        private static string NameOf(RemotePlayDevice device, string said)
+        {
+            string name = WebAnswer.CleanName(said);
+            if (device == null) return name;
+            bool less = name == Resources.Strings.Strings.Instance.Answer_Device_Unnamed || device.Name.EndsWith(" (" + name + ")", StringComparison.Ordinal);
+            return device.KeyHash == null || less ? device.Name : name;
+        }
+
         /// <summary>A session's new connection. The one it had is told that
         /// another page took over.</summary>
-        private RemotePlayLine Take(RemotePlaySession session, RemotePlayAsk ask)
+        private RemotePlayLine Take(RemotePlaySession session, RemotePlayAsk ask, RemotePlayDevice device)
         {
             session.Line?.Tell(RemotePlayEnd.Replaced);
             session.Line = new RemotePlayLine { Session = session };
@@ -1043,11 +1059,9 @@ namespace PadForge.Services.RemotePlay
                 session.View = ask.View.Clone().Normalize();
                 session.Stream?.See(session.View);
             }
-            if (session.State == RemotePlayState.Waiting)
-            {
-                session.Name = WebAnswer.CleanName(ask.Name);
-                SetClock(session, session.QuestionEnds);
-            }
+            if (session.Key != null) session.Name = NameOf(device, ask.Name);
+            else if (session.State == RemotePlayState.Waiting) session.Name = WebAnswer.CleanName(ask.Name);
+            if (session.State == RemotePlayState.Waiting) SetClock(session, session.QuestionEnds);
             else
             {
                 session.State = RemotePlayState.Allowed;
@@ -1077,7 +1091,7 @@ namespace PadForge.Services.RemotePlay
                 // The user's last word on a kept device. For a new one the card proposes it where the page came over HTTPS.
                 Input = device?.Input ?? !string.IsNullOrEmpty(ask.Key),
                 Viewer = ask.Viewer,
-                Name = device?.Name ?? WebAnswer.CleanName(ask.Name),
+                Name = NameOf(device, ask.Name),
                 Address = ask.Address,
                 DeviceId = device?.Id,
                 Pad = (ask.Viewer == null ? device?.Id : null) ?? (IsMadeName(ask.Pad) ? ask.Pad : ask.Viewer ?? WebSecrets.New(9)),

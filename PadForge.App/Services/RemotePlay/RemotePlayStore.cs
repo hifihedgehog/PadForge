@@ -138,6 +138,9 @@ namespace PadForge.Services.RemotePlay
         internal bool SetInput(string id, bool on)
             => Set(id, d => d.Input == on ? d : d with { Input = on });
 
+        internal bool SetName(string id, string name)
+            => Set(id, d => d.Name == name ? d : d with { Name = name });
+
         internal bool SetView(string id, RemotePlayView view)
             => Set(id, d => d with { View = view.Clone().Normalize() });
 

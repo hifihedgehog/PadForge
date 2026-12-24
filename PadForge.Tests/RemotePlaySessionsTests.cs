@@ -116,10 +116,9 @@ namespace PadForge.Tests
             string pad = rig.Store.Devices.Single().Id;
             Assert.Equal(RemotePlayPermission.Ask, rig.Store.Devices.Single().Permission);
 
-            var again = rig.Ask(rig.Key, name: "Renamed");
+            var again = rig.Ask(rig.Key);
             var waiting = News(again);
             Assert.Equal((RemotePlayState.Waiting, pad), (waiting.State.Value, waiting.Pad));
-            Assert.Equal("Pixel 8", rig.Entry.Name);
             rig.Sessions.Answer(rig.Entry.Id, allow: true, remember: true);
             rig.Sessions.Leave(again);
 
@@ -129,8 +128,51 @@ namespace PadForge.Tests
             Assert.Equal(rig.Clock.Now, rig.Store.Devices.Single().LastWatched);
         }
 
+        /// <summary>A known phone goes by what its page calls it now: the user
+        /// typed a name there, or the page tells the kind of phone better than
+        /// it did. Safari forgets a typed name, so the kind alone does not take
+        /// its place. The list and the pad have the same name, and coming back
+        /// under it writes no more than when the phone watched.</summary>
+        [Fact]
+        public void AKnownPhone_GoesByWhatItsPageCallsItNow()
+        {
+            var rig = new Rig();
+            rig.Sessions.Leave(rig.Allowed(remember: true));
+            string id = rig.Store.Devices.Single().Id;
+            void Is(string name)
+            {
+                Assert.Equal((id, name), (rig.Entry.DeviceId, rig.Entry.Name));
+                Assert.Equal((id, name), (rig.Store.Devices.Single().Id, rig.Store.Devices.Single().Name));
+                Assert.Equal(name, rig.Sessions.OpenPad(id, rig.Key).Name);
+            }
+            foreach (var (says, name) in new[]
+                     {
+                         ("iPad", "iPad"), ("iPhone", "iPhone"), ("Sam (iPhone)", "Sam (iPhone)"), ("iPhone", "Sam (iPhone)"), ("", "Sam (iPhone)"),
+                         (null, "Sam (iPhone)"), ("Ann (iPhone)", "Ann (iPhone)"), ("Ann", "Ann"), ("iPad", "iPad"),
+                     })
+            {
+                var line = rig.Ask(rig.Key, name: says);
+                Assert.Equal(RemotePlayState.Allowed, News(line).State);
+                Is(name);
+                rig.Sessions.Leave(line);
+            }
+            Assert.Equal(RemotePlayPermission.Always, rig.Store.Devices.Single().Permission);
+
+            // The page is loaded again while it watches.
+            rig.Ask(rig.Key, name: "iPad");
+            var loaded = rig.Ask(rig.Key, name: "iPhone");
+            Is("iPhone");
+            rig.Sessions.Leave(loaded);
+
+            int written = 0;
+            rig.Store.Changed += (_, _) => written++;
+            rig.Ask(rig.Key, name: "iPhone");
+            Assert.Equal(1, written);
+        }
+
         /// <summary>Don't Allow with the box: the phone is refused from then
-        /// on with no card, also after a restart.</summary>
+        /// on with no card, also after a restart. It keeps the name it was
+        /// refused by.</summary>
         [Fact]
         public void NeverShowsNoCard()
         {
@@ -140,9 +182,10 @@ namespace PadForge.Tests
             Ended(line, RemotePlayEnd.Refused, 30);
             rig.Clock.Turn(TimeSpan.FromDays(3));
             int changes = rig.Changes;
-            Ended(rig.Ask(rig.Key), RemotePlayEnd.Blocked);
+            Ended(rig.Ask(rig.Key, name: "Sam's iPhone"), RemotePlayEnd.Blocked);
             Assert.Empty(rig.Sessions.Entries);
             Assert.Equal(changes, rig.Changes);
+            Assert.Equal("Pixel 8", rig.Store.Devices.Single().Name);
         }
 
         /// <summary>Over plain HTTP a page has no key. The box is not offered,

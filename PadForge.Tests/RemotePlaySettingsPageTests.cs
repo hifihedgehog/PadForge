@@ -69,6 +69,27 @@ namespace PadForge.Tests
                 => string.Format(S.Answer_When_Day_Format, when.ToLocalTime().ToString("d", CultureInfo.CurrentCulture), Time(when));
         }
 
+        /// <summary>A phone that comes back under another name keeps its two
+        /// rows, and they say the new one. So does the status line.</summary>
+        [Fact]
+        public void TheRows_FollowTheNameOfTheirDevice()
+        {
+            var rig = new Rig();
+            rig.Watch(rig.Key, "iPad", always: true);
+            RemotePlayWatcherItem watching = rig.Page.Watching.Single();
+            RemotePlayDeviceItem device = rig.Page.Devices.Single();
+            var raised = new List<string>();
+            watching.PropertyChanged += (_, e) => raised.Add("watching " + e.PropertyName);
+            device.PropertyChanged += (_, e) => raised.Add("device " + e.PropertyName);
+            rig.Ask(rig.Key, "iPhone");
+            Assert.Same(watching, rig.Page.Watching.Single());
+            Assert.Same(device, rig.Page.Devices.Single());
+            Assert.Equal(("iPhone", "iPhone"), (watching.Name, device.Name));
+            Assert.Contains("watching Name", raised);
+            Assert.Contains("device Name", raised);
+            Assert.Equal(string.Format(S.Extras_RemotePlay_Status_Watching_Format, "iPhone"), rig.Page.StatusLine);
+        }
+
         // ─────────────────────────────────────────────
         //  The status
         // ─────────────────────────────────────────────

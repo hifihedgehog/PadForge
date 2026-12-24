@@ -20,28 +20,38 @@ namespace PadForge.ViewModels
     /// it: where it is, since when, and its two buttons.</summary>
     public sealed class RemotePlayWatcherItem : ObservableObject
     {
-        private string _line;
+        private string _name, _line;
 
         internal RemotePlayWatcherItem(RemotePlayEntry entry, string line, RemotePlaySessions sessions)
         {
             Id = entry.Id;
-            Name = ShownText.Clean(entry.Name ?? string.Empty);
+            Show(entry, line);
             CanBlock = entry.CanRemember;
-            _line = line;
             StopCommand = new RelayCommand(() => sessions.Stop(Id));
             BlockCommand = new RelayCommand(() => sessions.Stop(Id, block: true));
         }
 
+        /// <summary>Shows the device as its session has it now.</summary>
+        internal void Show(RemotePlayEntry entry, string line)
+        {
+            Name = ShownText.Clean(entry.Name ?? string.Empty);
+            Line = line;
+        }
+
         internal int Id { get; }
 
-        public string Name { get; }
+        public string Name
+        {
+            get => _name;
+            private set => SetProperty(ref _name, value);
+        }
 
         /// <summary>Where it watches from and since when, that its connection
         /// dropped, and that it may control this PC.</summary>
         public string Line
         {
             get => _line;
-            internal set => SetProperty(ref _line, value);
+            private set => SetProperty(ref _line, value);
         }
 
         /// <summary>Whether it can be shut out for good: only a device PadForge
@@ -69,14 +79,13 @@ namespace PadForge.ViewModels
         private readonly RemotePlaySessions _sessions;
         private RemotePlayPermission _permission;
         private bool _control;
-        private string _line;
+        private string _name, _line;
         private ReachWords.Language _language;
 
         internal RemotePlayDeviceItem(RemotePlayDevice device, string line, RemotePlaySessions sessions)
         {
             _sessions = sessions;
             Id = device.Id;
-            Name = ShownText.Clean(device.Name ?? string.Empty);
             Show(device, line);
             RemoveCommand = new RelayCommand(() => sessions.Forget(Id));
         }
@@ -84,6 +93,7 @@ namespace PadForge.ViewModels
         /// <summary>Shows the device as the store holds it now.</summary>
         internal void Show(RemotePlayDevice device, string line)
         {
+            Name = ShownText.Clean(device.Name ?? string.Empty);
             Line = line;
             SetProperty(ref _control, device.Input, nameof(Control));
             bool newWords = _language.Follow();
@@ -95,7 +105,11 @@ namespace PadForge.ViewModels
 
         internal string Id { get; }
 
-        public string Name { get; }
+        public string Name
+        {
+            get => _name;
+            private set => SetProperty(ref _name, value);
+        }
 
         /// <summary>Whether it watches now, or when it last did.</summary>
         public string Line
@@ -238,7 +252,7 @@ namespace PadForge.ViewModels
             var watching = entries.Where(e => e.State != RemotePlayState.Waiting).ToArray();
             var before = Watching.Select(w => w.Id).ToHashSet();
             RowSync.Sync(Watching, watching, row => row.StopId, e => "RemotePlay_Stop_" + e.Id.ToString(CultureInfo.InvariantCulture),
-                (e, _) => new RemotePlayWatcherItem(e, WatchLine(e), _sessions), (row, e, _) => row.Line = WatchLine(e));
+                (e, _) => new RemotePlayWatcherItem(e, WatchLine(e), _sessions), (row, e, _) => row.Show(e, WatchLine(e)));
 
             RowSync.Sync(Devices, _sessions.Store.Devices, row => row.Id, d => d.Id,
                 (d, _) => new RemotePlayDeviceItem(d, DeviceLine(d, watching), _sessions), (row, d, _) => row.Show(d, DeviceLine(d, watching)));

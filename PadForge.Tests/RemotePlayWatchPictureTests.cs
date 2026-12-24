@@ -300,14 +300,14 @@ namespace PadForge.Tests
             Assert.False(decoder.OnProcessor);
         }
 
-        /// <summary>The driver is updated, or it crashed. The other PC's next key
-        /// frames can be here before the graphics card is back. That counts as
-        /// one failure, and the card decodes again afterward.</summary>
+        /// <summary>The driver is updated, or a game makes it crash again and
+        /// again. The other PC's next key frames can be here before the graphics
+        /// card is back. No decoder was at fault, so the card decodes again
+        /// afterward.</summary>
         [Fact]
         public void ADriverThatStartsAgain_KeepsTheCard()
         {
             using var card = new Card();
-            using var before = new LostCard(card.Gpu);
             using var picture = new WatchPicture();
             using var decoder = new WatchDecoder(() => { }, (gpu, _) =>
             {
@@ -315,12 +315,17 @@ namespace PadForge.Tests
                 Work();
                 return new MadeUpDecoder(_ => { Work(); return true; });
             });
-            decoder.Use(before.Gpu, 0);
-            Assert.True(decoder.Decode([1], true, picture, 1));
-            before.Lost = true;
-            for (int now = 2; now < 8; now++) Assert.False(decoder.Decode([1], true, picture, now));
-            decoder.Use(card.Gpu, 8);
-            Assert.True(decoder.Decode([1], true, picture, 9));
+            int now = 0;
+            for (int time = 0; time < 3; time++)
+            {
+                using var before = new LostCard(card.Gpu);
+                decoder.Use(before.Gpu, ++now);
+                Assert.True(decoder.Decode([1], true, picture, ++now));
+                before.Lost = true;
+                for (int i = 0; i < 6; i++) Assert.False(decoder.Decode([1], true, picture, ++now));
+            }
+            decoder.Use(card.Gpu, ++now);
+            Assert.True(decoder.Decode([1], true, picture, ++now));
             Assert.Equal((false, false), (decoder.OnProcessor, decoder.Failed));
         }
 

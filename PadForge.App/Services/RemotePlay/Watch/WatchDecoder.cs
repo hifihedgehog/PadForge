@@ -68,7 +68,12 @@ namespace PadForge.Services.RemotePlay.Watch
                 if (++_silent > MostSilent) throw new InvalidOperationException("no picture comes out");
                 return false;
             }
-            catch (NotSupportedException e) when (!OnProcessor && !_gpu.Ended)
+            catch (Exception) when (_gpu.Ended)
+            {
+                StartAnew(); // the player comes with another device, and no decoder was at fault
+                return false;
+            }
+            catch (NotSupportedException e) when (!OnProcessor)
             {
                 LeaveCard(e);
                 return Decode(bytes, isKeyFrame, into, now); // it is a key frame, because no other brings another size

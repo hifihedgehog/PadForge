@@ -913,11 +913,17 @@ namespace PadForge.Engine.Common
             // takes the normal consumption path below.
             if (ChordSwallows(vk, isDown, extraInfo, isInjected, ReplayIdentity(scanCode, flags)))
             {
-                // The press may be the capture's all the same: the chords hear
-                // nothing of the shortcut's last key, and know the two Enter keys
-                // as one.
-                if (!isDown) Capture.Key(vk, scanCode, e0, isDown, time, isInjected);
-                return true;
+                // The press may be another's all the same: the chords hear nothing
+                // of the shortcut's last key or of a key that was held before the
+                // hooks, and know the two Enter keys as one. Whoever has the press,
+                // the capture, a mapping or Windows, gets the up too.
+                if ((uint)key >= 256) return true;
+                _noted[key] = false;
+                if (isDown) return true;
+                Capture.Key(vk, scanCode, e0, isDown, time, isInjected);
+                bool isWindows = _passedKeyDown[key];
+                ConsumeKey(vk, scanCode, flags, isDown);
+                return !isWindows;
             }
 
             // A key that works on another PC is no mapped key of this one. What

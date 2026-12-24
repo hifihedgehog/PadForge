@@ -403,6 +403,55 @@ namespace PadForge.Tests
             Assert.Equal(["KeyDown D", "KeyUp D"], _other.Take());
         }
 
+        /// <summary>The same keys without a capture, and the Enter of the number
+        /// pad is mapped. Windows has the press of the other one, so it gets the
+        /// up too.</summary>
+        [Fact]
+        public void AHandheldsButton_LeavesNoKeyDownHere()
+        {
+            Handheld([VkAlt, VkEnter]);
+            _hooks.SetSuppressedKeys(new HashSet<int> { RawInputListener.NumpadEnterKey });
+            Assert.True(Key(VkEnter, true, flags: 1));
+            Key(VkAlt, true);
+            Assert.False(Key(VkEnter, true));
+            Assert.True(Key(VkEnter, false, flags: 1));
+            Assert.True(Key(VkEnter, true));
+            Assert.False(Key(VkEnter, false));
+        }
+
+        /// <summary>The other way round: the Enter that the button takes the up of
+        /// is mapped. It comes up for its mapping.</summary>
+        [Fact]
+        public void AHandheldsButton_LeavesNoMappedKeyDown()
+        {
+            Handheld([VkAlt, VkEnter]);
+            _hooks.SetSuppressedKeys(new HashSet<int> { VkEnter });
+            Assert.False(Key(VkEnter, true, flags: 1));
+            Key(VkAlt, true);
+            Assert.True(Key(VkEnter, true));
+            Assert.True(IsPressedForAMapping(VkEnter));
+            Assert.False(Key(VkEnter, false, flags: 1));
+            Assert.True(Key(VkEnter, true) && Key(VkEnter, false));
+            Assert.False(IsPressedForAMapping(VkEnter));
+        }
+
+        /// <summary>Such a button types one key and is held while the hooks go
+        /// in. Windows has that press, so it gets the up too, however long the
+        /// key repeats. The next press is the button's.</summary>
+        [Fact]
+        public void AHandheldsButtonHeldBeforeTheHooks_LeavesNoKeyDownHere()
+        {
+            Handheld([VkA]);
+            InputHookManager.NoteHeldKeys(vk => vk == VkA);
+            for (int i = 0; i < 100; i++)
+            {
+                _now += 40;
+                Assert.True(Key(VkA, true));
+            }
+            Assert.False(Key(VkA, false));
+            Assert.True(Tap(VkA));
+        }
+
         /// <summary>Such buttons type keys that are in the user's words and in
         /// Ctrl+Alt+Shift+Z as well. Keys go down, repeat and come up in no order
         /// at all, and captures begin and end. Whenever all keys are up, nothing

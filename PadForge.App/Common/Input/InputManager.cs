@@ -1998,7 +1998,8 @@ namespace PadForge.Common.Input
             // type and point through HIDMaestro's keyboards and mice
             // (HIDMaestro 1.12.0), so the listener asks the same HIDMaestro
             // test HidHide uses and leaves those devices out.
-            RawInputListener.IsOwnVirtualDevicePath ??= HidHideController.IsHidMaestroDevicePath;
+            RawInputListener.IsOwnVirtualDevicePath ??= path =>
+                HidHideController.IsHidMaestroDeviceInstance(HidHideController.DevicePathToInstanceId(path));
 
             RawInputListener.Start();
 

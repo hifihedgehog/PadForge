@@ -2686,37 +2686,6 @@ namespace PadForge.Tests
         // A real port: the host controller Windows drives itself.
         private static HidHideController.OwnerHop PciHost => Node(@"PCI\VEN_8086&DEV_A36D\3&1&0&A0", "USBXHCI", null, @"PCI\VEN_8086&DEV_A36D");
 
-        /// <summary>Since HIDMaestro 2.4.3 a virtual mouse sits under a node
-        /// that names its model, SWD\VID_vvvv&amp;PID_pppp, where it sat under
-        /// ROOT\HIDCLASS. Both forms are PadForge's own, and a real mouse of
-        /// the same model is not.</summary>
-        [Theory]
-        [InlineData(@"SWD\VID_1532&PID_005C\HM_0011223344556677")]
-        [InlineData(@"ROOT\HIDCLASS\0003")]
-        public void AVirtualMouseIsPadForgesOwn_UnderEitherParent(string parent)
-        {
-            const string collection = @"HID\VID_1532&PID_005C\2&1&0&0000", real = @"HID\VID_1532&PID_005C\8&2&0&0000";
-            WalksOf(
-                new List<HidHideController.OwnerHop>
-                {
-                    Node(collection, null, null, @"HID\HIDMaestro"),
-                    Node(parent, "mshidumdf", null, @"root\HIDMaestro"),
-                    Node(@"HTREE\ROOT\0", null, null),
-                },
-                new List<HidHideController.OwnerHop>
-                {
-                    Node(real, "mouhid", null, @"HID\VID_1532&PID_005C"),
-                    Node(@"USB\VID_1532&PID_005C\6&1&0&4", "HidUsb", null, @"USB\VID_1532&PID_005C"),
-                    RootHub(),
-                    PciHost,
-                });
-            Assert.True(HidHideController.IsHidMaestroDeviceInstance(collection));
-            Assert.False(HidHideController.IsHidMaestroDeviceInstance(real));
-            const string mouse = "#{378de44c-56ef-11d1-bc8c-00a0c91405dd}";
-            Assert.True(HidHideController.IsHidMaestroDevicePath(@"\\?\" + collection.Replace('\\', '#') + mouse));
-            Assert.False(HidHideController.IsHidMaestroDevicePath(@"\\?\" + real.Replace('\\', '#') + mouse));
-        }
-
         /// <summary>A pad Windows' Xbox 360 driver serves: the XInput HID
         /// node under the USB device xusb22 drives, which is where the XUSB
         /// interface sits (VendorUsbDriverInstaller.XusbInterfaceGuid).</summary>

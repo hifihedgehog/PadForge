@@ -1305,10 +1305,6 @@ namespace PadForge.Common
         /// <summary>Public alias so callers scrubbing stale cached entries can filter.</summary>
         public static bool IsHidMaestroDeviceInstance(string instanceId) => IsHidMaestroDevice(instanceId);
 
-        /// <summary><see cref="IsHidMaestroDeviceInstance"/> for the path of
-        /// a device interface.</summary>
-        internal static bool IsHidMaestroDevicePath(string devicePath) => IsHidMaestroDevice(DevicePathToInstanceId(devicePath));
-
         /// <summary>One devnode on the walk from a node up through its
         /// parents, as the HIDMaestro test reads it.</summary>
         internal readonly record struct OwnerHop(string InstanceId, IReadOnlyList<string> HardwareIds, string Service, string Manufacturer);

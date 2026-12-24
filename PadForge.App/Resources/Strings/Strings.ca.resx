@@ -4331,6 +4331,7 @@ PadForge no ha pogut escriure els detalls a crash.log al costat de PadForge.exe.
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Tria els fitxers de so per al paquet</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Macro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>La macro que activa aquesta cel·la. Mentre la cel·la està activada, s'aplica el mode d'activació de la mateixa macro.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>El menú que obre aquesta cel·la. Aquest menú es tanca i el menú triat s'obre com si s'hagués premut el seu S'obre amb. El menú triat es tanca segons la seva pròpia configuració. Mentre la seva capa no està activa, la cel·la no fa res.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Tria la icona d'aquesta cel·la: un emoji, un element d'un paquet d'icones o un fitxer d'imatge.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Sense icona</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Tria una icona</value></data>
@@ -4768,8 +4769,10 @@ PadForge no ha pogut escriure els detalls a crash.log al costat de PadForge.exe.
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Tria el mode del punter que aplica aquesta acció.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Mode del punter</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Capa</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menú</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Brillantor del LED Guia</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Canvia de capa</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Obre un menú</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Defineix el color de Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Pinta d'un color els dispositius Razer assignats a aquest comandament virtual, i tots els altres dispositius Razer del mateix tipus, mentre s'executa l'acció.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Durant el temps indicat a dalt, pinta d'aquest color els dispositius Razer assignats a aquest comandament virtual i tots els altres dispositius Razer del mateix tipus, o bé tots els dispositius Razer quan la fila Razer Chroma està assignada. Té prioritat sobre la il·luminació que qualsevol comandament virtual defineixi a Llums i so i després retorna la il·luminació. Per mantenir el color mentre es manté premut l'activador, fes servir Mentre es manté premut amb Fins que es deixa anar. Quan dues macros pinten alhora, guanya la que és més avall a la llista, així que posa una macro de pulsació completa sota la seva macro bessona de pulsació suau. Quan macros de dos comandaments virtuals pinten el mateix tipus de dispositiu Razer, guanya el número de jugador més baix. Cal que Razer Synapse s'estigui executant.</value></data>
@@ -4785,6 +4788,8 @@ PadForge no ha pogut escriure els detalls a crash.log al costat de PadForge.exe.
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} durant {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Canvia a la capa {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Fa saltar aquesta ranura a la capa triada. La capa es manté activa fins a un altre canvi, un activador de Fixació o de Cicle, o un canvi de perfil. Base torna a la capa base. Limita aquesta macro a una capa a dalt perquè el mateix botó salti de manera diferent segons la capa.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Obre un menú: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Obre un dels menús d'aquesta ranura com si s'hagués premut el seu S'obre amb. El menú que estava obert en aquesta ranura es tanca, i el nou es tanca segons la seva pròpia configuració. Mentre la seva capa no està activa, no passa res.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED del botó Guia</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>La llum del botó Guia o d'inici</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Brillantor del botó lluminós Guia o Home. Els comandaments Xbox One i posteriors l'accepten per USB. El Steam Controller del 2015 l'accepta amb qualsevol connexió, i tots els Steam Controller comparteixen una mateixa brillantor. Els Switch Pro Controller i els Joy-Con drets (sols, aparellats o al suport de càrrega) l'accepten amb qualsevol connexió.</value></data>
@@ -5173,7 +5178,7 @@ PadForge no ha pogut escriure els detalls a crash.log al costat de PadForge.exe.
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>S'activa un cop quan deixes anar: aixeca el dit del panell o deixa que la palanca torni al centre mentre hi ha una cel·la ressaltada.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>La vinculació es manté tota l'estona que la cel·la està ressaltada. No cal fer clic.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Afegeix una cel·la central, que se selecciona mentre la palanca o el dit són dins de la zona morta d'activació.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Per a les palanques, quant s'han d'empènyer perquè es ressaltin les cel·les de l'anell i, mentre S'obre amb és buit, perquè s'obri el menú. En els menús radials també és la regió central, tant per a les palanques com per als panells tàctils: a dins, se selecciona la cel·la central si n'hi ha.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Per a les palanques, quant s'han d'empènyer perquè es ressaltin les cel·les de l'anell i perquè s'obri el menú quan és l'empenta que l'obre. En els menús radials també és la regió central, tant per a les palanques com per als panells tàctils: a dins, se selecciona la cel·la central si n'hi ha.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Dibuixa l'etiqueta de cada cel·la a la superposició en pantalla.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Mostra al comandament web</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Mostra aquest menú com una pàgina de la disposició Menús web del comandament web, on un toc en una fitxa activa la seva cel·la.</value></data>
@@ -5181,12 +5186,12 @@ PadForge no ha pogut escriure els detalls a crash.log al costat de PadForge.exe.
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Mida de la superposició, en percentatge de la seva mida normal.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Opacitat de la superposició. 100% és completament opaca.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Text que es mostra en aquesta cel·la a la superposició.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Què fa aquesta cel·la quan s'activa: «Tecla del teclat» prem una tecla del teclat i «Botó del comandament» prem un botó del comandament virtual d'aquesta ranura. Una cel·la amb «Cap» continua activant-se com a font d'element de menú per a les assignacions i els activadors de macros.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Què fa aquesta cel·la quan s'activa: «Tecla del teclat» prem una tecla del teclat, «Botó del comandament» prem un botó del comandament virtual d'aquesta ranura, «Macro» activa una de les macros d'aquesta ranura i «Obre un menú» tanca aquest menú i n'obre un altre. Una cel·la amb «Cap» continua activant-se com a font d'element de menú per a les assignacions i els activadors de macros.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Es llegeix dels comandaments físics assignats a aquesta ranura, no de la disposició del comandament virtual. Les cel·les de sota indiquen què genera el menú.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Eixos personalitzats</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Direcció X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Direcció Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Enregistra dos eixos qualssevol per dirigir el menú, cadascun empès més enllà de la zona morta d'activació. Mentre S'obre amb és buit, aquest moviment també obre el menú. Així és com els joysticks, els volants i altres dispositius que no són comandaments poden tenir menús.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Enregistra dos eixos qualssevol per dirigir el menú, cadascun empès més enllà de la zona morta d'activació. Quan la línia de sota S'obre amb ho diu, aquest moviment també obre el menú. Així és com els joysticks, els volants i altres dispositius que no són comandaments poden tenir menús.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Entrada de clic</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>El botó que fan servir els modes d'activació En fer clic i En deixar anar el clic, que es pot enregistrar des de qualsevol dispositiu assignat. Si es deixa buit, es manté el valor per defecte de l'entrada: el clic de la palanca o el clic del panell tàctil. Els Eixos personalitzats no tenen cap valor per defecte, així que enregistra'n un per fer servir aquests modes.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(per defecte de l'entrada)</value></data>
@@ -5494,6 +5499,7 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Prem per parlar per a les macros de veu: mentre es manté premuda aquesta macro, el reconeixedor escolta. Defineix Escolta com a Prem per parlar a Gestiona les macros de veu.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Micròfon</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (no existeix aquesta macro)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (no existeix aquest menú)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5607,7 +5613,7 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Dirigeix amb</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>L'entrada física que mou la cel·la ressaltada mentre la capa manté aquest menú obert.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Es llegeix dels comandaments físics assignats a aquesta ranura. La capa obre el menú i aquesta entrada el dirigeix. Les seves cel·les indiquen què genera.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>L'entrada que dirigeix aquest menú, llegida dels comandaments físics assignats a la ranura. Mentre S'obre amb és buit, també obre el menú: una palanca quan s'empeny més enllà de la zona morta d'activació, un panell tàctil en tocar-lo.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>L'entrada que dirigeix aquest menú, llegida dels comandaments físics assignats a la ranura. Quan la línia de sota S'obre amb ho diu, també obre el menú: una palanca quan s'empeny més enllà de la zona morta d'activació, un panell tàctil en tocar-lo.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Mida de la icona</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Mida de la icona respecte a la mida normal de les icones del menú, del 25% al 200%. Si s'esborra la icona, es restableix al 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Manté la vinculació de la cel·la ressaltada mentre es manté premuda l'Entrada de clic. Un centre radial ressaltat es pot activar mentre la palanca és en repòs.</value></data>
@@ -6375,7 +6381,7 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Aquesta opció no s'ha transferit: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD impedia que aquestes entrades arribessin a Windows. Activa Consumeix les entrades assignades per a {0} a la pàgina Dispositius, que impedeix les que assigna aquest perfil.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>A reWASD, {0} encara arriba a Windows perquè el fitxer l'assigna sense desassignar-lo. Amb Consumeix les entrades assignades activat, PadForge el reté.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Els seus submenús s'han convertit en més ranures en un sol anell.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Els seus submenús s'han convertit en menús propis. Cadascun s'obre quan deixes anar la palanca a la seva ranura.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Es confirma quan la palanca es torna a centrar o la capa acaba. El botó Aplica de reWASD no s'utilitza.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Aquest fitxer manté dos comandaments separats. A PadForge, qualsevol comandament de la ranura activa aquestes assignacions.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>La velocitat de moviment o el flick no s'han transferit.</value></data>
@@ -6635,7 +6641,7 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>La roda de margarida: tria un de vuit grups i després un dels seus quatre caràcters.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Restableix la disposició</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>S'obre amb</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Qualsevol entrada d'un dispositiu assignat a aquesta ranura, inclosos un gest del panell tàctil o una cel·la de menú, o dues mantingudes alhora. La mateixa entrada tanca el teclat, tret que un control del teclat també la faci servir. Buit vol dir que cap entrada l'obre.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Qualsevol entrada d'un dispositiu assignat a aquesta ranura, inclosos un gest del panell tàctil o una cel·la de menú, o dues mantingudes alhora. La mateixa entrada tanca el teclat, tret que un control del teclat també la faci servir. Buit vol dir que cap entrada pròpia l'obre.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Restableix S'obre amb</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Obre per als quadres de text</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>A les aplicacions i als navegadors de Windows, sense cap botó. Els jocs dibuixen els seus propis quadres de text, així que en un joc s'obre amb l'entrada de dalt o amb la seva capa quan La capa manté el menú obert està activat.</value></data>
@@ -6723,7 +6729,7 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Obre o tanca el teclat quan es deixa anar S'obre amb abans del temps de manteniment. Una pulsació més llarga no fa res.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Obre o tanca el teclat quan S'obre amb es prem tres vegades dins de la finestra de pulsació.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Obre o tanca el teclat quan la finestra de pulsació acaba després d'una sola pulsació de S'obre amb. Una segona pulsació dins de la finestra la cancel·la.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Qualsevol entrada d'un dispositiu assignat a aquesta ranura, inclosos un gest del panell tàctil o una cel·la de menú, o dues mantingudes alhora. S'obre en decideix com la seva pulsació obre i tanca el menú, i Dirigeix amb només mou el ressaltat. Buit vol dir que Dirigeix amb obre el menú.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Qualsevol entrada d'un dispositiu assignat a aquesta ranura, inclosos un gest del panell tàctil o una cel·la de menú, o dues mantingudes alhora. S'obre en decideix com la seva pulsació obre i tanca el menú, i Dirigeix amb només mou el ressaltat. Quan S'obre amb és buit, la línia de sota diu què obre el menú.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>La superposició llista els dispositius assignats que no estan connectats, amb els noms que mostra la pàgina Dispositius, i diu Tots connectats quan no en falta cap.</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Superposició de pantalla {0}</value></data>
   <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Afegeix una superposició</value></data>
@@ -7298,6 +7304,7 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Obre el menú en empènyer: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Obre el menú en prémer: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Obre el menú en tocar: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Obre el menú en activar una cel·la del menú: {0}</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>La pulsació de S'obre amb que obre o tanca el menú.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Obre o tanca el menú tan bon punt es prem S'obre amb.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Obre o tanca el menú quan es deixa anar S'obre amb.</value></data>

@@ -3555,6 +3555,7 @@ I-PadForge ayikwazanga ukubhala imininingwane ku-crash.log eceleni kwe-PadForge.
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Khetha amafayela omsindo ephakheji</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>I-macro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>I-macro eqaliswa yileli seli. Imodi yokuqalisa ye-macro ngokwayo iyasebenza ngesikhathi iseli liqaliswa.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Imenyu evulwa yileli seli. Le menyu iyavaleka, bese imenyu ekhethiwe ivuleka sengathi okuthi Okuvula kwayo kucindezelwe. Imenyu ekhethiwe ivaleka ngokwezilungiselelo zayo. Ngesikhathi ungqimba lwayo lungasebenzi, iseli alenzi lutho.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Khetha isithonjana saleli seli: i-emoji, okuthile okuvela ephakhejini lezithonjana, noma ifayela lesithombe.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Asikho isithonjana</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Khetha isithonjana</value></data>
@@ -3904,8 +3905,10 @@ I-PadForge ayikwazanga ukubhala imininingwane ku-crash.log eceleni kwe-PadForge.
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Khetha imodi yesikhombi esetshenziswa yilesi senzo.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Imodi yesikhombi</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Ungqimba lwe-Shift</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Imenyu</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Ukukhanya kwe-LED ye-Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Shintsha ungqimba</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Vula imenyu</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Setha umbala we-Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Ipenda amadivayisi e-Razer anikezwe lesi silawuli esibonakalayo, nawo wonke amanye amadivayisi e-Razer ezinhlobo zawo, ngombala owodwa ngesikhathi isenzo sisebenza.</value></data>
   <data name="MacroAction_Type_ShowDreamcastScreen" xml:space="preserve"><value>Bonisa isikrini se-Dreamcast</value></data>
@@ -3918,6 +3921,8 @@ I-PadForge ayikwazanga ukubhala imininingwane ku-crash.log eceleni kwe-PadForge.
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>I-Chroma {0} isikhathi esingu-{1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Shintshela kungqimba {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Yeqisa lesi sikhala siye kungqimba lwe-Shift olukhethiwe. Ungqimba luhlala lusebenza kuze kube nokunye ukushintsha, isiqalisi se-Latch noma se-Cycle, noma ukushintsha kwephrofayela. Isisekelo sibuyela kungqimba lwesisekelo. Khawulela le macro kungqimba olungenhla ukuze inkinobho efanayo yeqe ngokuhlukile kungqimba ngalunye.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Vula imenyu: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Ivula enye yamamenyu alesi sikhala sengathi okuthi Okuvula kwayo kucindezelwe. Imenyu ebivuliwe kulesi sikhala iyavaleka, bese entsha ivaleka ngokwezilungiselelo zayo. Ngesikhathi ungqimba lwayo lungasebenzi, akwenzeki lutho.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>I-LED yenkinobho ye-Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Ukukhanya kwenkinobho ye-Guide noma ye-Home</value></data>
   <data name="Pad_Lighting_GuideLed_DeviceDefault" xml:space="preserve"><value>Okuzenzakalelayo kwedivayisi</value></data>
@@ -4169,13 +4174,15 @@ I-PadForge ayikwazanga ukubhala imininingwane ku-crash.log eceleni kwe-PadForge.
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Iqala kanye lapho udedela: phakamisa umunwe wakho ephedini, noma uyeke induku ibuyele maphakathi ngesikhathi iseli ligqanyisiwe.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Ukubophezela kubanjwa sonke isikhathi iseli ligqanyisiwe. Akudingeki ukuchofoza.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Yengeza iseli elimaphakathi, elikhethwa ngesikhathi induku noma umunwe uphumule ngaphakathi kokuthi Indawo efile yokuqalisa.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Ezindukwini, lokhu kuwukuthi kufanele uphushe kangakanani ngaphambi kokuba amaseli endandatho agqanyiswe, nangaphambi kokuba imenyu ivuleke uma ukuphusha kuyivula. Kumamenyu ayindilinga kubuye kube yindawo emaphakathi yezinduku neyamaphedi okuthinta: ngaphakathi kwayo, kukhethwa iseli elimaphakathi uma likhona.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Dweba ilebula yeseli ngalinye ku-overlay esesikrinini.</value></data>
   <data name="Menu_Position_Tip" xml:space="preserve"><value>Lapho maphakathi ne-overlay ehlala khona esikrinini, ngamaphesenti. U-50 no-50 kusemaphakathi.</value></data>
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Usayizi we-overlay, ngamaphesenti kasayizi wayo ojwayelekile.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Ukufiphala kwe-overlay. U-100% uqinile ngokuphelele.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Umbhalo oboniswa kuleli seli ku-overlay.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Lokho okwenziwa yileli seli lapho liqaliswa: “Ukhiye wekhibhodi” kucindezela ukhiye wekhibhodi, “Inkinobho yesilawuli” kucindezela inkinobho esilawulini esibonakalayo salesi sikhala, “I-macro” kuqalisa enye yama-macro alesi sikhala, futhi “Vula imenyu” kuvala le menyu bese kuvula enye. Iseli elisethwe kokuthi “Akukho” lisasebenza njengomthombo wento yemenyu wokumepha nowokuqalisa ama-macro.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Ama-eksisi ngokwezifiso</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Qopha noma yimaphi ama-eksisi amabili ukuze ulawule imenyu, ngalinye liphushwe ledlule okuthi Indawo efile yokuqalisa. Ngesikhathi okuthi Okuvula kungenalutho, lokho kuphusha kuyayivula nemenyu. Yile ndlela izinduku zokudlala, amasondo nezinye izidivayisi ezingezona ama-gamepad ezisingatha ngayo amamenyu.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Qopha noma yimaphi ama-eksisi amabili ukuze ulawule imenyu, ngalinye liphushwe ledlule okuthi Indawo efile yokuqalisa. Uma umugqa ongaphansi kokuthi Okuvula usho njalo, lokho kuphusha kuyayivula nemenyu. Yile ndlela izinduku zokudlala, amasondo nezinye izidivayisi ezingezona ama-gamepad ezisingatha ngayo amamenyu.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Okokufaka kokuchofoza</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(okuzenzakalelayo komsingathi)</value></data>
   <data name="Menu_NotRecorded" xml:space="preserve"><value>(akusethiwe)</value></data>
@@ -4379,6 +4386,7 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Cindezela ukuze ukhulume kuma-macro ezwi: ngenkathi le macro ibanjiwe, uhlelo lokubona izwi luyalalela. Setha Ukulalela kube ngu-Cindezela ukuze ukhulume, ku-Phatha ama-macro ezwi.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Imakrofoni</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (ayikho i-macro enjalo)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (ayikho imenyu enjalo)</value></data>
   <data name="About_Interhaptics" xml:space="preserve"><value>Interhaptics (Wyvrn)</value></data>
   <data name="About_InterhapticsDesc" xml:space="preserve"><value>Injini ye-haptic nomhlinzeki we-Razer osemuva kokudlidliza komugqa we-Razer Sensa. I-HAR.dll ne-Interhaptics.RazerProvider.dll zihamba ngaphakathi kwe-PadForge, zingashintshiwe kusuka ku-Core SDK yomphakathi. Kwenziwe ngu-Wyvrn.</value></data>
   <data name="About_ValveCad" xml:space="preserve"><value>I-CAD ye-Valve Steam Controller</value></data>
@@ -4446,7 +4454,7 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Gcina le menyu ivuliwe ngenkathi ungqimba lwayo olunegama lusebenza. Okokufaka okubambekayo okukhethiwe kushayela ukugqama. Noma yiluphi ungqimba no-Base kuvula imenyu ngendlela imigqa yayo ye-Opens esetha ngayo.</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Okokufaka okubambekayo okushayela iseli eligqanyisiwe ngenkathi ungqimba lugcina le menyu ivuliwe.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Kufundwa ezilawulini ezibambekayo ezabelwe lesi sikhala. Ungqimba luvula imenyu, futhi lokhu kokufaka kuyayishayela. Amaseli ayo asho ukuthi ikhipha ini.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Okokufaka okushayela le menyu, okufundwa ezilawulini ezibambekayo ezabelwe lesi sikhala. Uma okuthi Okuvula kungenalutho, kuvula nemenyu: induku uma isunduzwe yedlula okuthi Indawo efile yokuqalisa, iphedi yokuthinta uma ithintwa.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Okokufaka okushayela le menyu, okufundwa ezilawulini ezibambekayo ezabelwe lesi sikhala. Uma umugqa ongaphansi kokuthi Okuvula usho njalo, kuvula nemenyu: induku uma isunduzwe yedlula okuthi Indawo efile yokuqalisa, iphedi yokuthinta uma ithintwa.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Usayizi wesithonjana</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Usayizi wesithonjana uma uqhathaniswa nosayizi ojwayelekile wesithonjana semenyu, kusuka ku-25% kuya ku-200%. Ukusula isithonjana kuwusetha kabusha ube ngu-100%.</value></data>
   <data name="Settings_FlydigiEnhanced" xml:space="preserve"><value>Iphrothokholi ethuthukisiwe ye-Flydigi</value></data>
@@ -6361,7 +6369,7 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Lesi silungiselelo asidluliselwanga: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>I-reWASD ivimbele lokhu okufakwayo ukuthi kufinyelele ku-Windows. Vula okuthi Vimba okokufaka okumaphiwe kwedivayisi {0} ekhasini elithi Amadivayisi. Lokhu kuvimba okufakwayo le phrofayela ekumephayo.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Ku-reWASD, okufakwayo {0} kusafinyelela ku-Windows ngoba ifayela likumepha ngaphandle kokukususa ekumepheni. Uma okuthi Vimba okokufaka okumaphiwe kuvuliwe, i-PadForge iyakuvimba.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Amamenyu ayo angaphansi aba yizikhala ezengeziwe endandatheni eyodwa.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Amamenyu ayo angaphansi aba amamenyu azimele. Ngayinye ivuleka lapho udedela induku esikhaleni sayo.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Kuqinisekiswa lapho induku ibuyela maphakathi noma ungqimba luphela. Inkinobho ye-Apply ye-reWASD ayisetshenziswa.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Leli fayela lihlukanisa izilawuli ezimbili. Ku-PadForge, noma yisiphi isilawuli esikulesi sikhala siqalisa lokhu kumepha.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Ijubane lokuhamba noma i-flick akudluliselwanga.</value></data>
@@ -6467,7 +6475,7 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Ingxenye ngayinye yekhibhodi ithola okokufaka kwayo kokushayela nokokufaka kwayo kokuthayipha.</value></data>
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Isondo le-daisy: khetha elilodwa kwamaqembu ayisishiyagalombili, bese ukhetha olulodwa lwezinhlamvu zalo ezine.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Setha kabusha isakhiwo</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Noma yikuphi okokufaka kudivayisi eyabelwe lesi sikhala, kuhlanganise nokunyakaza kwephedi yokuthinta noma iseli lemenyu, noma okubili okubanjwe ndawonye. Okokufaka okufanayo kuvala ikhibhodi, ngaphandle uma ulawulo lwekhibhodi nalo lukusebenzisa. Okungenalutho kusho ukuthi akukho okokufaka okuyivulayo.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Noma yikuphi okokufaka kudivayisi eyabelwe lesi sikhala, kuhlanganise nokunyakaza kwephedi yokuthinta noma iseli lemenyu, noma okubili okubanjwe ndawonye. Okokufaka okufanayo kuvala ikhibhodi, ngaphandle uma ulawulo lwekhibhodi nalo lukusebenzisa. Okungenalutho kusho ukuthi ikhibhodi ayinakho okokufaka kwayo okuyivulayo.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Setha kabusha i-Opens With</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Vula emabhokisini ombhalo</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Ezinhlelweni ze-Windows naseziphequluli, ngaphandle kwenkinobho. Imidlalo idweba amabhokisi ayo ombhalo, ngakho emdlalweni ivuleka ngokokufaka okungenhla, noma ngongqimba lwayo uma okuthi Ungqimba lugcina imenyu ivuliwe kuvuliwe.</value></data>
@@ -6544,10 +6552,11 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Kuvula noma kuvala ikhibhodi lapho okuthi Okuvula kuyekwa ngaphambi kokuphela kwesikhathi sokubamba. Ukucindezela okude kunalokho akwenzi lutho.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Kuvula noma kuvala ikhibhodi lapho okuthi Okuvula kucindezelwa kathathu ngaphakathi kwesikhathi sokucindezela.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Kuvula noma kuvala ikhibhodi lapho isikhathi sokucindezela siphela ngemva kokucindezela okukodwa kokuthi Okuvula. Ukucindezela kwesibili ngaphakathi kwaleso sikhathi kuyakukhansela.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Noma yikuphi okokufaka kudivayisi eyabelwe lesi sikhala, kuhlanganise nokunyakaza kwephedi yokuthinta noma iseli lemenyu, noma okubili okubanjwe ndawonye. Okuthi Indlela yokuvula kunquma ukuthi ukucindezela kwakho kuvula futhi kuvale kanjani imenyu, bese i-Steer With inyakazisa ukugqamisa kuphela. Okungenalutho kusho ukuthi i-Steer With ivula imenyu.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Noma yikuphi okokufaka kudivayisi eyabelwe lesi sikhala, kuhlanganise nokunyakaza kwephedi yokuthinta noma iseli lemenyu, noma okubili okubanjwe ndawonye. Okuthi Indlela yokuvula kunquma ukuthi ukucindezela kwakho kuvula futhi kuvale kanjani imenyu, bese i-Steer With inyakazisa ukugqamisa kuphela. Uma okuthi Okuvula kungenalutho, umugqa ongaphansi kwakho usho ukuthi yini evula imenyu.</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Ukusunduza {0} kuvula imenyu</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Ukucindezela {0} kuvula imenyu</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Ukuthinta {0} kuvula imenyu</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Iseli lemenyu {0} livula imenyu</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Ukucindezela kokuthi Okuvula okuvula noma okuvala imenyu.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Kuvula noma kuvala imenyu lapho nje okuthi Okuvula kucindezelwa.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Kuvula noma kuvala imenyu lapho okuthi Okuvula kuyekwa.</value></data>

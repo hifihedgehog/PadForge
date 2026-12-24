@@ -3438,6 +3438,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>パッケージに入れるサウンドファイルを選択</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>マクロ</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>このセルが起動するマクロです。セルが作動している間、マクロ自身のトリガーモードが適用されます。</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>このセルが開くメニューです。このメニューは閉じ、選んだメニューは、その「開く操作」が押されたかのように開きます。選んだメニューは、そのメニュー自身の設定に従って閉じます。そのレイヤーが有効でない間、このセルは何もしません。</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>このセルのアイコンを選択します。絵文字、アイコンパックの項目、または画像ファイルを指定できます。</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>アイコンなし</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>アイコンを選択</value></data>
@@ -4624,8 +4625,10 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>このアクションが適用するポインターモードを選択します。</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>ポインター モード</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>シフト レイヤー</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>メニュー</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Guide LED の明るさ</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>レイヤー切替</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>メニューを開く</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Chroma の色を設定</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>アクションの実行中、この仮想コントローラーに割り当てられた Razer デバイスと、それと同じ種類のほかのすべての Razer デバイスを 1 色で点灯させます。</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>上で設定した時間のあいだ、この仮想コントローラーに割り当てられた Razer デバイスと、それと同じ種類のほかのすべての Razer デバイスをこの色で点灯させます。Razer Chroma の行が割り当てられているときは、すべての Razer デバイスが対象です。どの仮想コントローラーが「ライティングとオーディオ」で設定したライティングよりも優先され、その後ライティングを戻します。トリガーを押している間ずっと色を保つには、「押している間」と「離すまで」を組み合わせてください。2 つのマクロが同時に色を付けた場合はリストで下にあるほうが優先されるため、深押し用のマクロを浅押し用のマクロの下に置いてください。2 つの仮想コントローラーのマクロが同じ種類の Razer デバイスに色を付けた場合は、プレイヤー番号の小さいほうが優先されます。Razer Synapse の実行が必要です。</value></data>
@@ -4641,6 +4644,8 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0}（{1} ms）</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>レイヤー{0}に切替</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>このスロットを選択したシフトレイヤーに切り替えます。レイヤーは次の切替、Latch/Cycleアクティベーター、またはプロファイル切替まで維持されます。Baseで基本レイヤーに戻ります。上のレイヤー限定と組み合わせると、同じボタンでレイヤーごとに異なるジャンプができます。</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>メニューを開く: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>このスロットのメニューの1つを、その「開く操作」が押されたかのように開きます。このスロットで開いていたメニューは閉じ、新しいメニューはそのメニュー自身の設定に従って閉じます。そのレイヤーが有効でない間は、何も起こりません。</value></data>
   <data name="Pad_ResetSensorBarPos" xml:space="preserve"><value>センサーバーの位置をリセット</value></data>
   <data name="Pad_ResetSensorBarComp" xml:space="preserve"><value>垂直オフセットをリセット</value></data>
   <data name="Pad_ResetIrSmoothing" xml:space="preserve"><value>スムージングをリセット</value></data>
@@ -5233,7 +5238,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>手を離した瞬間に1回発動します。セルがハイライトされた状態で、指をパッドから離すか、スティックを中央に戻します。</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>セルがハイライトされている間ずっと割り当てが押されたままになります。クリックは不要です。</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>中央セルを追加します。スティックまたは指が作動デッドゾーン内にある間、中央セルが選択されます。</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>スティックでは、リングのセルがハイライトされるまでと、開く操作が空の間はメニューが開くまでに、どれだけ倒すかを決めます。放射メニューでは、スティックとタッチパッドの両方で中央領域にもなります。その内側では、中央セルがあればそれが選択されます。</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>スティックでは、リングのセルがハイライトされるまでと、倒すことでメニューが開く場合はメニューが開くまでに、どれだけ倒すかを決めます。放射メニューでは、スティックとタッチパッドの両方で中央領域にもなります。その内側では、中央セルがあればそれが選択されます。</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>画面オーバーレイに各セルのラベルを描画します。</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Web コントローラーに表示</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>このメニューを Web コントローラーの「Web Menus」レイアウトのページとして表示します。タイルをタップするとそのセルが実行されます。</value></data>
@@ -5241,12 +5246,12 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>オーバーレイの大きさ(通常サイズに対するパーセント)。</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>オーバーレイの不透明度。100%で完全に不透明です。</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>オーバーレイ上でこのセルに表示されるテキストです。</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>セルが発動したときの動作です。「キーボードのキー」はキーボードのキーを押し、「コントローラーボタン」はこのスロットの仮想コントローラーのボタンを押します。「なし」のセルも、マッピングやマクロトリガー用のメニュー項目ソースとして発動します。</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>セルが発動したときの動作です。「キーボードのキー」はキーボードのキーを押し、「コントローラーボタン」はこのスロットの仮想コントローラーのボタンを押し、「マクロ」はこのスロットのマクロの1つを起動し、「メニューを開く」はこのメニューを閉じて別のメニューを開きます。「なし」のセルも、マッピングやマクロトリガー用のメニュー項目ソースとして発動します。</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>このスロットに割り当てられた物理コントローラーから読み取られます。仮想コントローラーのレイアウトではありません。メニューの出力内容は下のセルで決まります。</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>カスタム軸</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>操作軸X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>操作軸Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>任意の2軸を記録してメニューを操作します。それぞれ起動デッドゾーンを超えて倒します。開く操作が空の間は、その入力でメニューも開きます。ジョイスティックやホイールなど、ゲームパッド以外のデバイスはこの方法でメニューを操作します。</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>任意の2軸を記録してメニューを操作します。それぞれ起動デッドゾーンを超えて倒します。開く操作の下の行にそう表示されている場合は、その入力でメニューも開きます。ジョイスティックやホイールなど、ゲームパッド以外のデバイスはこの方法でメニューを操作します。</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>クリック入力</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>「クリック時」と「クリックを離したとき」の発動モードが使うボタンで、割り当てられた任意のデバイスから記録できます。空欄なら開く操作の既定(スティッククリックまたはトラックパッドクリック)を使います。カスタム軸には既定がないため、これらのモードを使うにはボタンを記録してください。</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(既定)</value></data>
@@ -5568,6 +5573,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>音声マクロのプッシュトゥトーク：このマクロを押している間、認識エンジンが聞き取ります。「音声マクロを管理」で待ち受けを「プッシュトゥトーク」に設定してください。</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>マイク</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0}（該当するマクロなし）</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0}（該当するメニューなし）</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5681,7 +5687,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>操作入力</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>レイヤーがメニューを開いている間、ハイライトされたセルを操作する物理入力です。</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>このスロットに割り当てられた物理コントローラーから読み取ります。レイヤーがメニューを開き、この入力で操作します。出力内容はメニューのセルで決まります。</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>このメニューを操作する入力で、スロットに割り当てられた物理コントローラーから読み取られます。開く操作が空の場合は、メニューを開く入力にもなります。スティックは起動デッドゾーンを超えて倒すと開き、タッチパッドは触れると開きます。</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>このメニューを操作する入力で、スロットに割り当てられた物理コントローラーから読み取られます。開く操作の下の行にそう表示されている場合は、メニューを開く入力にもなります。スティックは起動デッドゾーンを超えて倒すと開き、タッチパッドは触れると開きます。</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>アイコンサイズ</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>メニューの標準アイコンサイズに対する比率で、25%から200%まで。アイコンを消すと100%に戻ります。</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>クリック入力を押している間、ハイライトされたセルの割り当てを保持します。スティックが中央にあるとき、ハイライトされたラジアル中央も発動できます。</value></data>
@@ -6516,7 +6522,6 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>このプロファイルは、Profilesフォルダーと同じ場所にあるActions.xmlに存在しない特殊アクションを指定しています: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>この設定は引き継がれませんでした: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASDはこれらの入力がWindowsに届かないようにしていました。デバイスページで{0}のマッピング済み入力を消費するをオンにすると、このプロファイルがマッピングしている入力が届かなくなります。</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>サブメニューは、1つのリング上の追加スロットになりました。</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>スティックが中央に戻るか、レイヤーが終了した時点で確定します。reWASDの適用ボタンは使いません。</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>このファイルは2つのコントローラーを区別して扱います。PadForgeでは、そのスロット上のどのコントローラーでもこれらのマッピングが働きます。</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>移動速度とフリックは引き継がれませんでした。</value></data>
@@ -6702,7 +6707,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>デイジーホイール: 8つのグループから1つ選び、その4文字から1つ選びます。</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>レイアウトをリセット</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>開く操作</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>このスロットに割り当てたデバイスの任意の入力(タッチパッドのジェスチャーやメニューセルを含む)、または2つの同時押しです。同じ入力でキーボードを閉じます。ただし、その入力をキーボードの操作にも使っている場合は閉じません。空の場合、キーボードを開く入力はありません。</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>このスロットに割り当てたデバイスの任意の入力(タッチパッドのジェスチャーやメニューセルを含む)、または2つの同時押しです。同じ入力でキーボードを閉じます。ただし、その入力をキーボードの操作にも使っている場合は閉じません。空の場合、キーボードを開く専用の入力はありません。</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>開く操作をリセット</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>テキストボックスで開く</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows アプリとブラウザーで、ボタンなしで開きます。ゲームは独自のテキストボックスを描画するため、ゲームでは上の入力で開くか、レイヤーがメニューを開いたままにするがオンの場合はそのレイヤーで開きます。</value></data>
@@ -6787,10 +6792,11 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>開く操作を保持時間より前に離すと、キーボードを開閉します。それより長い押し方では何も起きません。</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>開く操作を連続プレス時間内に3回押すと、キーボードを開閉します。</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>開く操作を1回押して連続プレス時間が終わると、キーボードを開閉します。時間内に2回目を押すと取り消されます。</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>このスロットに割り当てたデバイスの任意の入力(タッチパッドのジェスチャーやメニューセルを含む)、または2つの同時押しです。開く押し方で、その入力でメニューを開閉する押し方を決め、操作入力はハイライトを動かすだけになります。空の場合は、操作入力でメニューを開きます。</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>このスロットに割り当てたデバイスの任意の入力(タッチパッドのジェスチャーやメニューセルを含む)、または2つの同時押しです。開く押し方で、その入力でメニューを開閉する押し方を決め、操作入力はハイライトを動かすだけになります。開く操作が空の場合は、その下の行に、何でメニューが開くかが表示されます。</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0}を倒すとメニューが開きます</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0}を押すとメニューが開きます</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0}に触れるとメニューが開きます</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>{0}のセルからメニューが開きます</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>メニューを開閉する、開く操作の押し方です。</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>開く操作を押した時点で、メニューを開閉します。</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>開く操作を離した時点で、メニューを開閉します。</value></data>
@@ -7327,6 +7333,7 @@ PadForge は詳細を PadForge.exe と同じ場所の crash.log に書き込め�
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>各方向は押している間オンのまま保持 (Steam のアナログエミュレーションは方向をパルス状にオンオフし、倒すほどパルスが長くなります)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>アナログ値のない入力に設定された浅押しアクティベーター (Steam では発動しません)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASDでは、ファイルがマッピングのみでマップ解除を指定していないため、{0}は引き続きWindowsに届きます。マッピング済み入力を消費するをオンにすると、PadForgeは届かないようにします。</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>サブメニューは、それぞれ独立したメニューになりました。そのスロットにスティックを倒してから離すと開きます。</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windowsは、放射状スティックの{0}を倒した角度に応じて調整します。PadForgeのスティックカードでは、まっすぐ倒した場合と斜めに倒した場合で動作が異なります。</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windowsは、ジャイロのデッドゾーンを動きの角度に応じて各軸で調整します。PadForgeは各軸からデッドゾーン全体を取り除くため、まっすぐな動きは同じように動作し、ゆっくりした斜めの動きは動き始めが遅くなります。</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>レイヤーごとに{0}の調整が異なるため、それぞれの調整はそのまま保持し、カーブは最も近いべき乗カーブとして引き継がれました。</value></data>

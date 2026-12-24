@@ -2147,6 +2147,7 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Mokgwa wa pointer</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Phatsimo ya LED ya Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Fetola layer</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Bula menu</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Baya mmala wa Chroma</value></data>
   <data name="MacroAction_Type_ShowDreamcastScreen" xml:space="preserve"><value>Bontsha sekirini sa Dreamcast</value></data>
   <data name="MacroAction_ShowDreamcastScreen_Format" xml:space="preserve"><value>Bontsha ditshwantsho tsa Dreamcast: {0} × {1} ms, palo ya go boeletsa {2}</value></data>
@@ -2300,6 +2301,7 @@ PadForge ga e a kgona go kwala dintlha mo crash.log fa thoko ga PadForge.exe. Go
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Bontsha mo Web Controller</value></data>
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Bogolo jwa overlay, ka phesente ya bogolo jwa yone jo bo tlwaelegileng.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Mafoko a a bontshiwang mo seleng e mo overlay.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Se sele e e se dirang fa e diragadiwa: “Konopo ya keyboard” e tobetsa konopo ya keyboard, “Konopo ya controller” e tobetsa konopo mo controller ya virtual ya slot e, “Macro” e simolola nngwe ya dimacro tsa slot e, mme “Bula menu” e tswala menu e e bo e bula e nngwe. Sele e e beilweng go “Sepe” e sa ntse e dira jaaka motswedi wa menu wa dimapping le wa di trigger tsa macro.</value></data>
   <data name="Menu_NotRecorded" xml:space="preserve"><value>(ga e a tlhomiwa)</value></data>
   <data name="Menu_Binding_Unsupported_Format" xml:space="preserve"><value>{0} (ga e mo mofuteng o wa slot)</value></data>
   <data name="Menu_Binding_RowBound" xml:space="preserve"><value>E dirisiwa ke mapping kgotsa macro</value></data>
@@ -2426,6 +2428,7 @@ A o batla gore PadForge e di tlose jaanong? Se se tlhoka tetla ya admin mme se k
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Tobetsa go bua bakeng sa dimacro tsa lentswe: fa macro e e tshwerwe, selemogi se a reetsa. Baya Go reetsa go Tobetsa go bua mo Laola dimacro tsa lentswe.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Maekerofouno</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (ga go na macro e jalo)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (ga go na menu e jalo)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -2492,6 +2495,7 @@ A o batla gore PadForge e di tlose jaanong? Se se tlhoka tetla ya admin mme se k
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Tsamaisa ka</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Input ya sebele e e tsamaisang sele e e tshwailweng fa lera le tshwara menu e e buletswe.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>E badiwa go tswa mo dicontroller tsa sebele tse di abetsweng slot e. Lera le bula menu, mme input e e a e tsamaisa. Disele tsa yone di bolela se e se ntshang.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Input e e tsamaisang menu e, e badiwa go tswa mo dicontroller tsa sebele tse di abetsweng slot e. Fa mola o o fa tlase ga “E bulwa ka” o bolela jalo, e bula menu gape: stick fa e kgorometswa go feta Engage Deadzone, touchpad fa e amiwa.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Bogolo jwa aekhone</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Bogolo jwa aekhone go ya ka bogolo jo bo tlwaelegileng jwa aekhone ya menu, go tloga 25% go ya 200%. Go phepafatsa aekhone go e busetsa go 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>E tshwara binding ya sele e e tshwailweng fa Click Input e tshwerwe. Bogare jwa radial jo bo tshwailweng bo ka dira fa stick e ikhuditse.</value></data>
@@ -4702,4 +4706,14 @@ Khopi ya phetolelo e e fetileng e mo foldareng e: {1}</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Boloka mmala wa motshameko</value></data>
   <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Lobaka lo sedirisiwa se se bolokang lesedi le motshameko o le beileng ka lone, lo balwa go tloga ka output ya bofelo ya motshameko ya mofuta mongwe le mongwe, go akaretsa le rumble. Morago ga moo mmala wa motshameki o a boa. “Go fitlha motshameko o tswalwa” e boloka lesedi leo go fitlha lenaneo la motshameko le tswalwa. Fa PadForge e sa kgone go itse gore lenaneo leo ke lefe, e boloka lesedi leo metsotswana e le 15.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Go fitlha motshameko o tswalwa</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menu e e bulwang ke sele e. Menu e e nang le sele e e a tswalega, mme menu e e tlhophilweng e a bulega fela jaaka okare “E bulwa ka” ya yone e tobeditswe. Menu e e tlhophilweng e tswalega ka dithulaganyo tsa yone. Fa lera la yone le sa dire, sele ga e dire sepe.</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Bula menu: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>E bula nngwe ya di menu tsa slot e fela jaaka okare “E bulwa ka” ya yone e tobeditswe. Menu e e neng e buletswe mo slot e e a tswalega, mme e ntšhwa e tswalega ka dithulaganyo tsa yone. Fa lera la yone le sa dire, ga go diragale sepe.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Di sub-menu tsa yone di nnile di menu tse di ikemetseng ka botsone. Nngwe le nngwe e a bulega fa o lesa stick mo slot ya yone.</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Sele ya {0} e bula menu</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Input nngwe le nngwe mo sedirisiweng se se abetsweng slot e, go akaretsa motsamao wa touchpad kgotsa sele ya menu, kgotsa tse pedi tse di tshwerweng mmogo. “Opens On” e laola ka moo go e tobetsa go bulang le go tswala menu ka teng, mme “Tsamaisa ka” e bo e tsamaisa highlight fela. Fa “E bulwa ka” e se na sepe, mola o o fa tlase ga yone o bolela gore menu e bulwa ke eng.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Rekota di-axis dipe fela tse pedi go tsamaisa menu, nngwe le nngwe e kgorometswa go feta Engage Deadzone. Fa mola o o fa tlase ga “E bulwa ka” o bolela jalo, go kgorometsa moo go bula menu gape. Ke ka moo di-joystick, mabili le didirisiwa tse dingwe tse e seng gamepad di dirisang di menu ka teng.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Mo di-stick, se ke bokgakala jo o tshwanetseng go kgarametsa stick ka jone pele ga disele tsa ring di tshwaiwa, le pele ga menu e bulwa fa e bulwa ke go kgarametsa stick. Mo di menu tsa radial gape ke karolo ya bogare ya di-stick le di touchpad: mo teng ga yone, sele ya bogare e a tlhophiwa fa e le teng.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Input nngwe le nngwe mo sedirisiweng se se abetsweng slot e, go akaretsa motsamao wa touchpad kgotsa sele ya menu, kgotsa tse pedi tse di tshwerweng mmogo. Input e e tshwanang e tswala keyboard, ntle le fa taolo ya keyboard le yone e e dirisa. Fa go se na sepe fano, keyboard ga e na input ya yone e e e bulang.</value></data>
 </root>

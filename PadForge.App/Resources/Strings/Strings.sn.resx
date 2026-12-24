@@ -2106,8 +2106,10 @@ PadForge haina kukwanisa kunyora ruzivo rwakazara mu-crash.log padivi pe-PadForg
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Sarudza mode yepointer inoshandiswa nechiito ichi.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Mode yepointer</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Layer yeShift</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menyu</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Kupenya kweLED yeGuide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Chinja layer</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Vhura menyu</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Seta ruvara rweChroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Inopenda midziyo yeRazer yakapiwa kontiroura yenhema iyi, nemumwe mudziyo wese weRazer wemhando dzayo, ruvara rumwe chiito chichiri kushanda.</value></data>
   <data name="MacroAction_Type_ShowDreamcastScreen" xml:space="preserve"><value>Ratidza sikirini yeDreamcast</value></data>
@@ -2256,7 +2258,7 @@ PadForge haina kukwanisa kunyora ruzivo rwakazara mu-crash.log padivi pe-PadForg
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Rinoita basa kamwe chete paunosiya: simudza munwe wako papad, kana kurega stick ichidzokera pakati seru richiri rakasarudzwa.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Basa rinoramba rakabatwa nguva yose seru richisarudzwa. Hapana kudzvanya kunodiwa.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Inowedzera seru repakati, rinosarudzwa stick kana munwe zvichizorora mukati meDeadzone yekubatidza.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Pastick, kure kwaunofanira kusunda maseru emhete asati asarudzwa, uye menyu isati yavhurika Opens With isina chinhu. Pamenyu dzeradial ndiyo zvakare nzvimbo yepakati yestick netouchpad: mukati mayo, seru repakati rinosarudzwa kana riripo.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Pastick, kure kwaunofanira kusunda maseru emhete asati asarudzwa, uye menyu isati yavhurika kana kuri kusunda ikoko kunoivhura. Pamenyu dzeradial ndiyo zvakare nzvimbo yepakati yestick netouchpad: mukati mayo, seru repakati rinosarudzwa kana riripo.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Nyora zita reseru rimwe nerimwe paoverlay iri pasikirini.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Ratidza paWeb Controller</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Inoratidza menyu iyi sepeji yeWeb Menus paweb controller, apo kubaya tile kunopfura seru rayo.</value></data>
@@ -2264,11 +2266,11 @@ PadForge haina kukwanisa kunyora ruzivo rwakazara mu-crash.log padivi pe-PadForg
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Saizi yeoverlay, nepesenti yesaizi yayo yakajairwa.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Kuoneka kweoverlay. 100% inoreva kuti haioneki nepakati.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Mavara anoratidzwa paseru iri muoverlay.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Zvinoitwa neseru iri kana richipfura: “Kiyi yekibhodhi” inodzvanya kiyi yekibhodhi, “Bhatani rekontiroura” rinodzvanya bhatani pakontiroura yenhema yeslot iyi. Seru rakaiswa pa“Hapana” rinopfura zvakare sechinhu chemenyu chemamapping nematrigger emacro.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Zvinoitwa neseru iri kana richipfura: “Kiyi yekibhodhi” inodzvanya kiyi yekibhodhi, “Bhatani rekontiroura” rinodzvanya bhatani pakontiroura yenhema yeslot iyi, “Macro” inotanga imwe yemamacro eslot iyi, uye “Vhura menyu” inovhara menyu iyi yovhura imwe. Seru rakaiswa pa“Hapana” rinopfura zvakare sechinhu chemenyu chemamapping nematrigger emacro.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Inoverengwa kubva kumakontiroura chaiwo akapihwa slot iyi, kwete kubva pakurongwa kwekontiroura yenhema. Maseru ari pazasi anotaura zvinobuda mumenyu.</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Fambisa X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Fambisa Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Rekodha axis mbiri dzipi zvadzo kuti dzifambise menyu, imwe neimwe ichisundwa kupfuura Deadzone yekubatidza. Opens With isina chinhu, kusunda ikoko kunovhurawo menyu. Ndiyo nzira iyo majoystick, mavhiri nemimwe midziyo isiri magamepad anotakura nayo menyu.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Rekodha axis mbiri dzipi zvadzo kuti dzifambise menyu, imwe neimwe ichisundwa kupfuura Deadzone yekubatidza. Kana mutsara uri pasi peOpens With uchidaro, kusunda ikoko kunovhurawo menyu. Ndiyo nzira iyo majoystick, mavhiri nemimwe midziyo isiri magamepad anotakura nayo menyu.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Input yekudzvanya</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Bhatani rinoshandiswa nemamodhi ekupfura Pakudzvanya uye Pakusunungura kudzvanya, rinogona kurekodhwa kubva pamudziyo upi zvawo wakapihwa. Kana pasina chinhu, zvakajairwa zvehost zvinoshandiswa: stick click kana trackpad click. Custom Axes hadzina zvakajairwa, saka rekodha bhatani kuti ushandise mamodhi ekupfura aya.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(zvakajairwa zvehost)</value></data>
@@ -2459,6 +2461,7 @@ Unoda here kuti PadForge iabvise izvozvi? Izvi zvinoda mvumo yeadmin uye zvinogo
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Dzvanya kuti utaure kwemamacro ezwi: macro iyi ichibatwa, chinoziva chinoteerera. Isa Kuteerera kuDzvanya kuti utaure muGadzirisa mamacro ezwi.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Maikorofoni</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (hapana macro yakadaro)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (hapana menyu yakadaro)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -2518,6 +2521,7 @@ Unoda here kuti PadForge iabvise izvozvi? Izvi zvinoda mvumo yeadmin uye zvinogo
   <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Ramba wakavhura menyu iyi layer yayo ine zita ichishanda. Input chaiyo yakasarudzwa inofambisa kusarudza. Any Layer neBase zvinovhura menyu sezvakaiswa nemitsara yayo yeOpens.</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Input chaiyo inofambisa seru rakasarudzwa layer ichiramba yakavhura menyu iyi.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Inoverengwa kubva kumakontiroura chaiwo akapihwa slot iyi. Layer inovhura menyu, uye input iyi inoifambisa. Maseru ayo anotaura zvainobudisa.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Input inofambisa menyu iyi, inoverengwa kubva kumakontiroura chaiwo akapihwa slot iyi. Kana mutsara uri pasi peOpens With uchidaro, inovhurawo menyu: stick painosundwa kupfuura Deadzone yekubatidza, touchpad painobatwa.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Saizi yeicon</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Saizi yeicon zvichienzaniswa nesaizi yakajairwa yeicon yemenyu, kubva pa25% kusvika pa200%. Kubvisa icon kunoidzorera ku100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Inobata basa reseru rakasarudzwa Input yekudzvanya ichibatwa. Pakati peradial pakasarudzwa panogona kupfura stick ichizorora.</value></data>
@@ -4529,4 +4533,11 @@ Kopi yeshanduro yekare iri muforuda iyi: {1}</value></data>
   <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Inodzivirira mainput awakamepa chete kuti asasvike kune zvimwe zvirongwa. Zvimwe zvese zvinopfuura.</value></data>
   <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Kana ukamepa mainput akakosha pakushandisa sisitimu (somuenzaniso, kudzvanya kuruboshwe kana kurudyi, kufamba kwe-X/Y), unogona kutadza kudzora sisitimu yako. Enderera mberi chete kana uine mumwe mudziyo weinput waungashandisa. Mutambo unoverenga mbeva zvakananga unoramba uchiiwana. Mbeva ye-USB inogona kubviswa kuWindows ne“{0}”.</value></data>
   <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Vharira {0}</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menyu inovhurwa neseru iri. Menyu iyi inovharika, uye menyu yakasarudzwa inovhurika sekunge Opens With yayo yadzvanywa. Menyu yakasarudzwa inovharika nemarongero ayo. Kana layer yayo isiri kushanda, seru harina zvarinoita.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Vhura menyu: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Inovhura imwe yemenyu dzeslot iyi sekunge Opens With yayo yadzvanywa. Menyu yanga yakavhurika paslot iyi inovharika, uye menyu itsva inovharika nemarongero ayo. Kana layer yayo isiri kushanda, hapana chinoitika.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Menyu dzayo dzemukati dzava menyu dzakazvimirira. Imwe neimwe inovhurika paunoregedza stick iri paslot yayo.</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Seru riri pa{0} rinovhura menyu</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Input ipi zvayo pamudziyo wakapihwa slot iyi, kusanganisira gesture yetouchpad kana seru remenyu, kana mbiri dzakabatwa pamwe chete. Opens On inosarudza kuti kudzvanywa kwayo kunovhura nekuvhara menyu sei, uye Steer With inobva yangofambisa kusarudza. Kana Opens With isina chinhu, mutsara uri pasi payo unotaura chinovhura menyu.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Input ipi zvayo pamudziyo wakapihwa slot iyi, kusanganisira gesture yetouchpad kana seru remenyu, kana mbiri dzakabatwa pamwe chete. Input imwe cheteyo inovhara kibhodhi, kunze kwekunge kontiro yekibhodhi ichiishandisawo. Kana pasina chinhu, kibhodhi haina input yayo pachayo inoivhura.</value></data>
 </root>

@@ -1879,6 +1879,7 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="Mapping_MouseGestureClick" xml:space="preserve"><value>Kgotla</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Bohlakahlaka bja LED ya Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Fetoša layer</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Bula lelokelelo</value></data>
   <data name="Macro_Dreamcast_Pictures" xml:space="preserve"><value>Diswantšho</value></data>
   <data name="Macro_Dreamcast_AddPicture" xml:space="preserve"><value>Oketša seswantšho…</value></data>
   <data name="Macro_Dreamcast_RemoveTooltip" xml:space="preserve"><value>Tloša seswantšho</value></data>
@@ -2043,6 +2044,7 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="Voice_RegisteredHeader" xml:space="preserve"><value>Dipolelwana</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Maekrofounu</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (ga go na macro ye bjalo)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (ga go na lelokelelo le bjalo)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -2100,6 +2102,7 @@ PadForge ga se ya kgona go ngwala dintlha go crash.log kgauswi le PadForge.exe. 
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Laola ka</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Tsenyo ya hardware yeo e šuthišago sele ye e bonagatšwago ge layer e swere lelokelelo le le butšwe.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>E balwa go tšwa dikhontroulareng tša hardware tšeo di abetšwego slot ye. Layer e bula lelokelelo, gomme tsenyo ye e le laola. Disele tša lona di bolela seo e se ntšhago.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Tsenyo yeo e laolago lelokelelo le, e balwa go tšwa dikhontroulareng tša hardware tšeo di abetšwego slot ye. Ge mothaladi wa ka fase ga “E bulwa ka” o bolela bjalo, e bula lelokelelo gape: stick ge e kgorometšwa go feta Engage Deadzone, touchpad ge e kgwathwa.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Bogolo bja aekhone</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Bogolo bja aekhone go ya ka bogolo bja tlwaelo bja diaekhone tša lelokelelo, go tloga go 25% go fihla go 200%. Go phumola aekhone go e bušetša go 100%.</value></data>
   <data name="Settings_FlydigiEnhanced" xml:space="preserve"><value>Protocol ya Flydigi ye e kaonafaditšwego</value></data>
@@ -4144,4 +4147,15 @@ Na o nyaka gore PadForge e di tloše bjale? Se se hloka ditokelo tša molaodi go
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Boloka mmala wa papadi</value></data>
   <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Nako yeo sedirišwa se se bolokago seetša seo papadi e se beilego, e balwa go tloga go tšweletšo ya mafelelo ya papadi ya mohuta ofe goba ofe, go akaretšwa rumble. Ka morago mmala wa moraloki o a boa. “Go fihlela papadi e tswalelwa” e se boloka go fihlela lenaneo la papadi le fela. Ge PadForge e sa kgone go tseba gore ke lenaneo lefe, e boloka seetša seo metsotswana ye 15.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Go fihlela papadi e tswalelwa</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Lelokelelo leo sele ye e le bulago. Lelokelelo le le a tswalelwa, gomme lelokelelo leo le kgethilwego le a bulega bjalo ka ge eka “E bulwa ka” ya lona e tobeditšwe. Lelokelelo leo le kgethilwego le tswalelwa ka dipeakanyo tša lona. Ge layer ya lona e sa šome, sele ga e dire selo.</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Lelokelelo</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Bula lelokelelo: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>E bula le lengwe la malokelelo a slot ye bjalo ka ge eka “E bulwa ka” ya lona e tobeditšwe. Lelokelelo leo le bego le butšwe go slot ye le a tswalelwa, gomme le leswa le tswalelwa ka dipeakanyo tša lona. Ge layer ya lona e sa šome, ga go selo seo se diregago.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Malokelelo a lona a ka gare a fetogile malokelelo ao a ikemego. Le lengwe le le lengwe le bulega ge o lokolla stick go slot ya lona.</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Sele ya {0} e bula lelokelelo</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Seo sele ye e se dirago ge e šoma: “Khii ya khiipoto” e tobetša khii ya khiipoto, “Konope ya khontroulara” e tobetša konope go khontroulara ya virtual ya slot ye, “Macro” e thomiša ye nngwe ya dimakro tša slot ye, gomme “Bula lelokelelo” e tswalela lelokelelo le ke moka e bula le lengwe. Sele yeo e beilwego go “Ga go na” e sa šoma bjalo ka mothopo wa lelokelelo bakeng sa dimapo le go thomiša dimakro.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Tsenyo efe goba efe ya sedirišwa se se abetšwego slot ye, go akaretšwa gesture ya touchpad goba sele ya lelokelelo, goba tše pedi tše di swerwego mmogo. Opens On e laola ka fao go tobetša ga yona go bulago le go tswalela lelokelelo, gomme “Laola ka” e šuthiša fela kgetho ye e bonagatšwago. Ge “E bulwa ka” e se na selo, mothaladi wo o lego ka fase ga yona o bolela seo se bulago lelokelelo.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Rekhota di-axis dife goba dife tše pedi go laola lelokelelo, ye nngwe le ye nngwe e kgorometšwa go feta Engage Deadzone. Ge mothaladi wa ka fase ga “E bulwa ka” o bolela bjalo, kgorometšo yeo e bula lelokelelo gape. Ke ka tsela ye di-joystick, di-wheel le didirišwa tše dingwe tšeo e sego di-gamepad di laolago malokelelo.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Go di-stick, ke bokgole bjo o swanetšego go kgorometša ka bjona pele disele tša ring di bonagatšwa, le pele lelokelelo le bulega ge e le gore ke go kgorometša mo go le bulago. Go malokelelo a radial gape ke karolo ya bogareng ya di-stick le di-touchpad ka bobedi: ka gare ga yona, sele ya bogare e a kgethwa ge e le gona.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Tsenyo efe goba efe ya sedirišwa se se abetšwego slot ye, go akaretšwa gesture ya touchpad goba sele ya lelokelelo, goba tše pedi tše di swerwego mmogo. Tsenyo yeo e swanago e tswalela khiipoto, ntle le ge taolo ya khiipoto le yona e e šomiša. Ge e se na selo, ga go na tsenyo ya yona ka noši yeo e e bulago.</value></data>
 </root>

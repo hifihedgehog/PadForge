@@ -3193,6 +3193,7 @@ PadForge no por a skirbi e detayenan den crash.log banda di PadForge.exe. Pa rap
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Skohe archivonan di zonido pa e pakete</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>E makro ku e sel aki ta aktivá. E modo di trigger propio di e makro ta apliká miéntras e sel ta aktivo.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>E menu ku e selda aki ta habri. E menu aki ta sera, i e menu skohí ta habri komo si fuera bo a primi su Ta habri ku. E menu skohí ta sera segun su mes konfigurashon. Miéntras su kapa no ta aktivo, e selda no ta hasi nada.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Skohe e ikono di e sel aki: un emoji, un ikono for di un pakete di ikono, òf un archivo di imágen.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Sin ikono</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Skohe un ikono</value></data>
@@ -3556,8 +3557,10 @@ PadForge no por a skirbi e detayenan den crash.log banda di PadForge.exe. Pa rap
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Skohe e modo di pointer ku e akshon aki ta apliká.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Modo di pointer</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Kapa di shift</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Klaridat di LED Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Kambia kapa</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Habri menu</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Pone koló di Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Ta pinta e aparatonan Razer asigná na e kontrol virtual aki, i tur otro aparato Razer di nan tipo, un koló miéntras e akshon ta kore.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Durante e duranshon ariba, ta pinta e koló aki riba e aparatonan Razer asigná na e kontrol virtual aki i riba tur otro aparato Razer di nan tipo, òf riba tur aparato Razer ora e fila Razer Chroma ta asigná. E ta pasa por riba e iluminashon ku kualke kontrol virtual ta pone bou di Lus i zonido, despues e ta duna e iluminashon bèk. Pa tene e koló tantu tempu ku e trigger ta primí, usa Miéntras bo tene primí ku Te ora bo larga. Ora dos makro ta pinta na mes momento, esun mas abou den e lista ta gana, p'esei pone un makro di primi kompleto bou di su ruman di soft press. Ora makronan riba dos kontrol virtual ta pinta e mesun tipo di aparato Razer, e number di hungadó mas chikí ta gana. Razer Synapse mester ta kore.</value></data>
@@ -3573,6 +3576,8 @@ PadForge no por a skirbi e detayenan den crash.log banda di PadForge.exe. Pa rap
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} pa {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Kambia pa kapa {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Ta hiba e slot aki na e kapa di shift skohí. E kapa ta keda aktivo te otro kambio, un aktivadó Latch òf Cycle, òf un kambio di perfil. Base ta bolbe na e kapa base. Limitá e makro aki na un kapa ariba pa e mesun botòn salta diferente pa kada kapa.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Habri menu: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Ta habri un di e menunan di e slot aki komo si fuera bo a primi su Ta habri ku. E menu ku tabata habrí riba e slot aki ta sera, i esun nobo ta sera segun su mes konfigurashon. Miéntras su kapa no ta aktivo, nada no ta pasa.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED di botòn Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>E lus di e botòn Guide òf Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Klaridat di e botòn Guide òf Home ku ta bria. Kontrolnan di Xbox One i mas nobo ta aseptá esaki via USB. E Steam Controller di 2015 ta aseptá esaki riba kualke konekshon, i tur Steam Controller ta kompartí un klaridat. Switch Pro Controller i Joy-Con drechi (so, pareá òf den e grip di karga) ta aseptá esaki riba kualke konekshon.</value></data>
@@ -3896,7 +3901,7 @@ PadForge no por a skirbi e detayenan den crash.log banda di PadForge.exe. Pa rap
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Ta dispará un biaha ora bo larga: lanta bo dede for di e pad, òf laga e stick bolbe na sentro miéntras un selda ta señalá.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>E asignashon ta keda primí henter e tempu ku e selda ta señalá. No tin mester di klek.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Ta agregá un selda sentral, skohí miéntras e stick òf dede ta keda den e Zona morto di aktivashon.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Pa stick, kuantu bo mester primi promé ku seldanan di e ring ta señalá, i promé ku e menu ta habri miéntras Ta habri ku ta bashí. Riba menu radial e ta tambe e region sentral pa tantu stick komo touchpad: aden di dje, e selda sentral ta skohí ora e eksistí.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Pa stick, kuantu bo mester primi promé ku seldanan di e ring ta señalá, i promé ku e menu ta habri ora ta e empuhe di e stick ta habri e menu. Riba menu radial e ta tambe e region sentral pa tantu stick komo touchpad: aden di dje, e selda sentral ta skohí ora e eksistí.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Pinta e etiketa di kada selda riba e overlay riba pantaya.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Mustra riba kontrol web</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Ta mustra e menu aki komo un página di e layout Menu web di e kontrol web, kaminda un toke riba un tegel ta dispará su selda.</value></data>
@@ -3904,12 +3909,12 @@ PadForge no por a skirbi e detayenan den crash.log banda di PadForge.exe. Pa rap
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Tamaño di overlay, den porsentahe di su tamaño normal.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Opasidat di overlay. 100% ta kompletamente sólido.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Teksto ku ta mustra riba e selda aki den e overlay.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Kiko e selda aki ta hasi ora e dispará: “Tekla di teklado” ta primi un tekla di teklado, “Botòn di kontrol” ta primi un botòn riba e kontrol virtual di e slot aki. Un selda konfigurá na “Ningun” ta dispará tóg komo fuente di item di menu pa asignashon i trigger di makro.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Kiko e selda aki ta hasi ora e dispará: “Tekla di teklado” ta primi un tekla di teklado, “Botòn di kontrol” ta primi un botòn riba e kontrol virtual di e slot aki, “Makro” ta aktivá un di e makronan di e slot aki, i “Habri menu” ta sera e menu aki i ta habri un otro. Un selda konfigurá na “Ningun” ta dispará tóg komo fuente di item di menu pa asignashon i trigger di makro.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Lesá for di e kontrolnan físiko asigná na e slot aki, no for di e layout di e kontrol virtual. E seldanan aki bou ta bisa kiko e menu ta manda.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Ejenan personalisá</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Dirigí X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Dirigí Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Graba kualke dos eje pa dirigí e menu, kada un primí pasa e Zona morto di aktivashon. Miéntras Ta habri ku ta bashí, e primi ei ta habri e menu tambe. Asina joystick, rueda i otro aparato ku no ta gamepad ta hospedá menu.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Graba kualke dos eje pa dirigí e menu, kada un primí pasa e Zona morto di aktivashon. Ora e liña bou di Ta habri ku ta bisa esei, e primi ei ta habri e menu tambe. Asina joystick, rueda i otro aparato ku no ta gamepad ta hospedá menu.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Entrada di klek</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>E botòn ku e modonan di dispara Na klek i Na larga klek ta usa, grababel for di kualke aparato asigná. Bashí ta tene e standard di e host: e klek di stick òf e klek di trackpad. Ejenan personalisá no tin standard, p'esei graba un pa usa e modonan di dispara ei.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(standard di host)</value></data>
@@ -4165,6 +4170,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Primi pa papia pa makro di stem: miéntras bo ta tene e makro aki primí, e rekonosedó ta skucha. Pone Skucha na Primi pa papia den Manehá makro di stem.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Mikrófono</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (e makro no ta eksistí)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (e menu no ta eksistí)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -4258,7 +4264,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Dirigí ku</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>E input físiko ku ta dirigí e sèl resaltá miéntras e kapa ta tene e menu aki habrí.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Lesá for di e kontrolnan físiko asigná na e slot aki. E kapa ta habri e menu, i e input aki ta dirig'é. Su sèlnan ta bisa kiko e ta manda.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>E input ku ta dirigí e menu aki, lesá for di e kontrolnan físiko asigná na e slot. Miéntras Ta habri ku ta bashí, e ta habri e menu tambe: un stick ora bo empuh'é mas leu ku Zona morto di aktivashon, un touchpad ora bo mishi ku n'e.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>E input ku ta dirigí e menu aki, lesá for di e kontrolnan físiko asigná na e slot. Ora e liña bou di Ta habri ku ta bisa esei, e ta habri e menu tambe: un stick ora bo empuh'é mas leu ku Zona morto di aktivashon, un touchpad ora bo mishi ku n'e.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Tamaño di ikono</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Tamaño di ikono relativo na e tamaño normal di ikono di e menu, for di 25% te 200%. Si bo kita e ikono, e tamaño ta bolbe na 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Ta tene e asignashon di e sèl resaltá miéntras bo ta tene Entrada di klek primí. Un sentro radial resaltá por dispará miéntras e stick ta sosegá.</value></data>
@@ -5719,7 +5725,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>E daisy wheel: skohe un di e ocho grupo, despues un di su kuater karakter.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Reset distribushon</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Ta habri ku</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Kualke input riba un aparato asigná na e slot aki, inkluyendo un gesto di touchpad òf un selda di menu, òf dos tené huntu. E mesun input ta sera e teklado, ku eksepshon si un kontrol di teklado ta us'é tambe. Bashí ta nifiká ku ningun input ta habri e teklado.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Kualke input riba un aparato asigná na e slot aki, inkluyendo un gesto di touchpad òf un selda di menu, òf dos tené huntu. E mesun input ta sera e teklado, ku eksepshon si un kontrol di teklado ta us'é tambe. Bashí ta nifiká ku e teklado no tin un input propio ku ta habri e.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Reset Ta habri ku</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Habri pa kaha di teksto</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Den aplikashonnan di Windows i den webbrowser, sin botòn. Wega ta pinta nan mes kaha di teksto, pesei den un wega e ta habri ku e input ariba, òf ku su kapa ora Kapa ta tene e menu habrí ta aktivá.</value></data>
@@ -5792,7 +5798,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Ta habri òf sera e teklado ora Ta habri ku ta soltá promé ku e tempu di tene. Un primi mas largu no ta hasi nada.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Ta habri òf sera e teklado ora Ta habri ku ta primí tres biaha den e bentana di primi.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Ta habri òf sera e teklado ora e bentana di primi ta terminá despues di un primi di Ta habri ku. Un di dos primi den e bentana ta kansela esaki.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Kualke input riba un aparato asigná na e slot aki, inkluyendo un gesto di touchpad òf un selda di menu, òf dos tené huntu. Ta habri ora ta disidí kon su primi ta habri i sera e menu, i Dirigí ku e ora ei ta move e marka so. Bashí ta nifiká ku Dirigí ku ta habri e menu.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Kualke input riba un aparato asigná na e slot aki, inkluyendo un gesto di touchpad òf un selda di menu, òf dos tené huntu. Ta habri ora ta disidí kon su primi ta habri i sera e menu, i Dirigí ku e ora ei ta move e marka so. Ora Ta habri ku ta bashí, e liña bou di dje ta bisa kiko ta habri e menu.</value></data>
   <data name="Plugins_Device_AddedBy_Format" xml:space="preserve"><value>Agregá pa {0}.</value></data>
   <data name="Plugins_Device_Settings_Format" xml:space="preserve"><value>Konfigurashon di {0}</value></data>
   <data name="Plugins_Input_Pick" xml:space="preserve"><value>Skohe</value></data>
@@ -6530,7 +6536,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>E konfigurashon aki no a wòrdu importá: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD a impedí e inputnan aki di yega na Windows. Sende Consume Mapped Inputs pa {0} riba e página Aparatonan, loke ta para esnan ku e perfil aki ta asigná.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Den reWASD, {0} ta yega na Windows ainda pasobra e archivo ta asign'é sin un unmap. Ku Consume Mapped Inputs sendé, PadForge ta tene e atras.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Su submenunan a bira mas slot riba un ring.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Su submenunan a bira menu riba nan mes. Kada un ta habri ora bo empuha e stick na su slot i lag'é bolbe na sentro.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Ta konfirmá ora e stick bolbe na sentro òf e kapa kaba. E boton Apply di reWASD no ta wòrdu usá.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>E archivo aki ta tene dos kontrol separá. Den PadForge, kualke kontrol riba e slot ta aktivá e asignashonnan aki.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>E velosidat di movementu òf e flick no a wòrdu importá.</value></data>
@@ -6589,6 +6595,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Ora bo empuha {0}, e menu ta habri</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Ora bo primi {0}, e menu ta habri</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Ora bo mishi {0}, e menu ta habri</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Un selda di {0} ta habri e menu</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Kon bo primi Ta habri ku pa habri òf sera e menu.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Ta habri òf sera e menu mesora ku Ta habri ku ta primí.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Ta habri òf sera e menu ora Ta habri ku ta soltá.</value></data>

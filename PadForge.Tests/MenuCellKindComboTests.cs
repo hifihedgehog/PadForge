@@ -28,15 +28,17 @@ namespace PadForge.Tests
         {
             RunSta(() =>
             {
-                var editor = new MenuEditorItem(new MenuDefinitionEntry { MenuId = 1, CellCount = 4 })
+                var menus = new[] { new MenuDefinitionEntry { MenuId = 1, CellCount = 4 }, new MenuDefinitionEntry { MenuId = 2 } };
+                var editor = new MenuEditorItem(menus[0])
                 {
                     MacroNamesProvider = () => new[] { "Jump" },
+                    MenusProvider = () => menus,
                 };
                 var cell = editor.Cells.First(c => c.Index == 1);
                 var (combo, window) = BindTypeBox(cell);
                 try
                 {
-                    foreach (int kind in new[] { 2, 1, MenuCellItem.MacroKind, 0, 2 })
+                    foreach (int kind in new[] { 2, 1, MenuCellItem.MacroKind, MenuCellItem.OpenMenuKind, 0, 2 })
                         PickAndCheck(combo, window, cell, kind);
                 }
                 finally { window.Close(); }

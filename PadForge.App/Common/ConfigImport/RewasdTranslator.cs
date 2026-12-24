@@ -84,6 +84,11 @@ namespace PadForge.Common.ConfigImport
         private readonly Dictionary<(int Shift, string Control), MappingSource> _stickSources = new();
         private readonly Dictionary<int, List<int>> _masksOfSector = new();
         private readonly Dictionary<int, List<(int Order, JsonElement Mapping)>> _mappingsOfMask = new();
+        private readonly Dictionary<int, JsonElement> _sectors = new();
+
+        /// <summary>The top circles that become radial menus, each with the
+        /// shift it opens on.</summary>
+        private readonly List<(RadialRing Ring, int Shift)> _rings = new();
         private bool _hasPhysicalPad;
         private bool _twoPads;
         private int _keyboardUnmaps;
@@ -129,6 +134,7 @@ namespace PadForge.Common.ConfigImport
             t.ReadShiftActivators();
             t.ReadVirtualSticks();
             t.BuildPassThrough();
+            t.FindRadialMenus();
             t.ReadHardwareMappings();
             t.ReadMaskMappings();
             t.ReadRadialMenus();
@@ -1455,7 +1461,8 @@ namespace PadForge.Common.ConfigImport
 
         /// <summary>Reads a mapping's steps, reporting the ones that cannot
         /// come across. Radial menu navigation returns nothing: PadForge's
-        /// menus read their host directly.</summary>
+        /// menus read their host directly. Only Back returns a step, when it
+        /// has a sub-menu to leave.</summary>
         private List<Step> ParseSteps(JsonElement mapping, int shift, string path, IReadOnlyList<ImportInput> inputs, out bool notes)
         {
             notes = false;
@@ -1553,7 +1560,14 @@ namespace PadForge.Common.ConfigImport
                     var action = CommandAction(Int(cmd, "id"), shift, path, inputs);
                     notes |= _noted;
                     if (action != null)
-                        steps.Add(new Step { Kind = StepKind.Raw, Raw = action, Label = CommandName(Int(cmd, "id")) });
+                    {
+                        // A Back button is named by what it does, since the
+                        // file has only reWASD's own code word for it.
+                        string name = action.Type == MacroActionType.OpenMenu
+                            ? string.Format(CultureInfo.CurrentCulture, Strings.Instance.MacroAction_OpenMenu_Format, _b.LayerName(LayerOf(shift)))
+                            : CommandName(Int(cmd, "id"));
+                        steps.Add(new Step { Kind = StepKind.Raw, Raw = action, Label = name });
+                    }
                 }
                 else
                 {
@@ -1674,9 +1688,15 @@ namespace PadForge.Common.ConfigImport
                         Type = MacroActionType.ToggleCrosshair,
                         CrosshairNumber = type == 120 ? 0 : type - 100,
                     };
+                case 133 when RingWithSubMenus(shift) is { } ring:
+                    // Back leaves a sub-menu for the ring that holds it, which
+                    // is the shift's top one: reWASD nests no deeper.
+                    return new ActionData { Type = MacroActionType.OpenMenu, OpenMenuId = ring.MenuId };
                 case >= 130 and <= 137:
                     // Radial navigation. PadForge's menu reads its host itself,
-                    // and the first direction names which host that is.
+                    // and the first direction names which host that is. Back in
+                    // a ring with no sub-menu closes it without a pick, and
+                    // that has no counterpart.
                     if (inputs.Count > 0 && _shiftType.TryGetValue(shift, out var st) && st == "radialMenu")
                     {
                         if (type is 134 or 135 or 136 or 137) NoteRadialHost(shift, inputs[0]);
@@ -1889,6 +1909,23 @@ namespace PadForge.Common.ConfigImport
                 PadId = padId,
                 Actions = actions,
             };
+
+            // Back acts once a press, however long the button stays down, and
+            // on every slot, since each has the file's menus. What else the
+            // mapping does goes on without it.
+            int back = steps.FindIndex(s => s.Raw?.Type == MacroActionType.OpenMenu);
+            if (back >= 0)
+            {
+                static bool Waits(Step s) => s.Raw?.Type == MacroActionType.Delay;
+                var act = Macro(trigger, MacroRepeatMode.Once,
+                    steps.Take(back).Where(Waits).Append(steps[back]).Select(s => s.Raw).ToArray());
+                act.OnEverySlot = true;
+                _b.AddMacro(act);
+                _b.Clean(path, label, "OpenMenu");
+                steps.RemoveAll(s => s.Raw?.Type == MacroActionType.OpenMenu);
+                if (steps.All(Waits)) return;
+                plain = steps.All(s => s.Kind == StepKind.Output && s.Action == null && !s.Pulse);
+            }
 
             // Held outputs on an ordinary press are rows, when the mask is a
             // shape a row can read: gates read the same device as the source.
@@ -2192,95 +2229,135 @@ namespace PadForge.Common.ConfigImport
 
         // ── Radial menus ────────────────────────────────────────────────
 
-        /// <summary>Each top circle becomes one radial menu on the layer its
-        /// sectors' mappings sit on, opened by whatever jumps to that layer.
-        /// A sector with a sub-menu has no ring of its own in PadForge, so the
-        /// sub-menu's sectors join the ring as more slots and every action
-        /// stays reachable.</summary>
-        private void ReadRadialMenus()
+        /// <summary>One circle of a radial menu: its sectors in file order,
+        /// each with the circle its sub-menu is, or null.</summary>
+        private sealed class RadialRing
+        {
+            /// <summary>The number of the menu the circle becomes.</summary>
+            public int MenuId;
+
+            public readonly List<(int Sector, RadialRing Sub)> Slots = new();
+
+            /// <summary>This circle's sectors and those of every circle under it.</summary>
+            public IEnumerable<int> AllSectors()
+                => Slots.SelectMany(s => s.Sub == null
+                    ? new[] { s.Sector }
+                    : s.Sub.AllSectors().Prepend(s.Sector));
+        }
+
+        /// <summary>The first top circle of a shift that has a sub-menu, or
+        /// null.</summary>
+        private RadialRing RingWithSubMenus(int shift)
+            => _rings.FirstOrDefault(r => r.Shift == shift && r.Ring.Slots.Any(s => s.Sub != null)).Ring;
+
+        /// <summary>Finds the circles that become menus and numbers them, each
+        /// before the sub-menus under it. A Back button names one by its
+        /// number (#630), so this runs before the mappings are read, and
+        /// <see cref="ReadRadialMenus"/> after them, since their directions
+        /// say which stick steers.</summary>
+        private void FindRadialMenus()
         {
             var circles = Arr(_root, "radialMenuCircles").ToList();
             if (circles.Count == 0) return;
             var circleById = new Dictionary<int, JsonElement>();
             foreach (var c in circles) circleById.TryAdd(Int(c, "id"), c);
             IndexRadialMappings();
-            var sectors = new Dictionary<int, JsonElement>();
-            foreach (var s in Arr(_root, "radialMenuSectors")) sectors[Int(s, "id")] = s;
+            foreach (var s in Arr(_root, "radialMenuSectors")) _sectors[Int(s, "id")] = s;
 
-            int menuId = 1;
+            int nextId = 1;
+            void Number(RadialRing ring)
+            {
+                ring.MenuId = nextId++;
+                foreach (var (_, sub) in ring.Slots)
+                    if (sub != null) Number(sub);
+            }
             foreach (var circle in circles.Where(c => !Has(c, "parentSectorId", out _)))
             {
-                int circleId = Int(circle, "id");
-                bool flattened = false;
-                var leaves = new List<int>();
                 // A file can point a sector at its own circle, and a recursion
                 // nothing bounds would take the process with it.
-                var visited = new HashSet<int> { circleId };
-                void Walk(JsonElement c, int depth)
+                var visited = new HashSet<int> { Int(circle, "id") };
+                RadialRing RingOf(JsonElement c, int depth)
                 {
+                    var ring = new RadialRing();
                     foreach (var s in Arr(c, "sectors"))
                     {
                         if (!TryNumber(s, out int sectorId)) continue;
-                        if (sectors.TryGetValue(sectorId, out var sector) && Has(sector, "childCircleId", out _))
+                        RadialRing sub = null;
+                        if (_sectors.TryGetValue(sectorId, out var sector) && Has(sector, "childCircleId", out _))
                         {
                             int child = Int(sector, "childCircleId");
                             if (circleById.TryGetValue(child, out var childCircle))
                             {
-                                if (depth < 8 && visited.Add(child))
-                                {
-                                    flattened = true;
-                                    Walk(childCircle, depth + 1);
-                                }
-                                continue;
+                                if (depth >= 8 || !visited.Add(child)) continue;
+                                sub = RingOf(childCircle, depth + 1);
+                                if (sub.Slots.Count == 0) continue;
                             }
                         }
-                        leaves.Add(sectorId);
+                        ring.Slots.Add((sectorId, sub));
                     }
+                    return ring;
                 }
-                Walk(circle, 0);
-                if (leaves.Count == 0) continue;
+                var top = RingOf(circle, 0);
+                if (top.Slots.Count == 0) continue;
 
-                int shift = RadialShiftOf(leaves);
+                int shift = RadialShiftOf(top.AllSectors());
                 if (shift < 0) continue;
-                string layer = LayerOf(shift);
-                var menu = new MenuDefinitionEntry
-                {
-                    DeviceGuid = "",
-                    MenuId = menuId,
-                    Name = _b.LayerName(layer),
-                    Kind = MenuKind.Radial,
-                    HostDescriptor = _radialHost.TryGetValue(layer, out var host) ? host : "Gamepad RightStick",
-                    LayerMask = layer,
-                    // Touch Release commits when the stick re-centers and when
-                    // the hosting layer ends, reWASD's "leave the Shift".
-                    FireType = MenuFireType.TouchRelease,
-                    CellCount = leaves.Count,
-                    HasCenter = false,
-                    ShowLabels = true,
-                    LayerHoldsOpen = false,
-                };
+                Number(top);
+                _rings.Add((top, shift));
+            }
+        }
 
-                for (int i = 0; i < leaves.Count; i++)
+        /// <summary>Each top circle becomes one radial menu on the layer its
+        /// sectors' mappings sit on, opened by whatever jumps to that layer.
+        /// A sub-menu becomes a radial menu of its own on that layer, and the
+        /// slot of its sector opens it (#630).</summary>
+        private void ReadRadialMenus()
+        {
+            foreach (var (top, shift) in _rings)
+            {
+                string layer = LayerOf(shift);
+
+                void AddRing(RadialRing ring, string name)
                 {
-                    sectors.TryGetValue(leaves[i], out var sector);
-                    string name = sector.ValueKind == JsonValueKind.Object ? Str(sector, "description") : null;
-                    menu.Items.Add(new MenuItemDefinition
+                    var menu = new MenuDefinitionEntry
                     {
-                        Index = i + 1,
-                        Label = string.IsNullOrWhiteSpace(name)
+                        DeviceGuid = "",
+                        MenuId = ring.MenuId,
+                        Name = name,
+                        Kind = MenuKind.Radial,
+                        HostDescriptor = _radialHost.TryGetValue(layer, out var host) ? host : "Gamepad RightStick",
+                        LayerMask = layer,
+                        // Touch Release commits when the stick re-centers and when
+                        // the hosting layer ends, reWASD's "leave the Shift".
+                        FireType = MenuFireType.TouchRelease,
+                        CellCount = ring.Slots.Count,
+                        HasCenter = false,
+                        ShowLabels = true,
+                        LayerHoldsOpen = false,
+                    };
+                    _b.AddMenu(menu);
+
+                    for (int i = 0; i < ring.Slots.Count; i++)
+                    {
+                        var (sectorId, sub) = ring.Slots[i];
+                        _sectors.TryGetValue(sectorId, out var sector);
+                        string label = sector.ValueKind == JsonValueKind.Object ? Str(sector, "description") : null;
+                        label = string.IsNullOrWhiteSpace(label)
                             ? string.Format(CultureInfo.CurrentCulture, Strings.Instance.Import_MenuItem_Format, i + 1)
-                            : name.Trim(),
-                    });
-                    LowerSector(circleId, leaves[i], menuId, i + 1, shift);
+                            : label.Trim();
+                        menu.Items.Add(new MenuItemDefinition { Index = i + 1, Label = label, OpenMenuId = sub?.MenuId ?? 0 });
+                        LowerSector(sectorId, ring.MenuId, i + 1, shift);
+                        if (sub != null) AddRing(sub, label);
+                    }
+
+                    if (ring.Slots.Any(s => s.Sub != null))
+                        _b.Partial(ImportReasons.RadialSubMenus, _b.LayerName(layer), name, "Menu " + ring.MenuId);
+                    else if (FileNamesRadialApply())
+                        _b.Partial(ImportReasons.RadialMenu, _b.LayerName(layer), name, "Menu " + ring.MenuId);
+                    else
+                        _b.Clean(_b.LayerName(layer), name, "Menu " + ring.MenuId);
                 }
-                _b.AddMenu(menu);
-                if (flattened)
-                    _b.Partial(ImportReasons.RadialFlattened, _b.LayerName(layer), menu.Name, "Menu " + menuId);
-                else if (FileNamesRadialApply())
-                    _b.Partial(ImportReasons.RadialMenu, _b.LayerName(layer), menu.Name, "Menu " + menuId);
-                else
-                    _b.Clean(_b.LayerName(layer), menu.Name, "Menu " + menuId);
-                menuId++;
+                AddRing(top, _b.LayerName(layer));
             }
         }
 
@@ -2318,7 +2395,7 @@ namespace PadForge.Common.ConfigImport
                && Arr(_root, "mappings").Any(m => Arr(m, "macros").Any(s => Has(s, "command", out var cmd)
                    && _commands.TryGetValue(Int(cmd, "id"), out var c) && Int(c, "type") == 132));
 
-        private int RadialShiftOf(List<int> sectorIds)
+        private int RadialShiftOf(IEnumerable<int> sectorIds)
         {
             int firstOrder = int.MaxValue;
             int shift = 0;
@@ -2346,7 +2423,7 @@ namespace PadForge.Common.ConfigImport
         /// <summary>A sector's mappings read the menu item's fire. They live
         /// on Base: the fire lands as the layer ends, and an item only fires
         /// while its menu is up anyway.</summary>
-        private void LowerSector(int circleId, int sectorId, int menuId, int slot, int shift)
+        private void LowerSector(int sectorId, int menuId, int slot, int shift)
         {
             if (!_masksOfSector.TryGetValue(sectorId, out var masks)) return;
             foreach (int mask in masks)

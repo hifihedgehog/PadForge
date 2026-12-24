@@ -213,6 +213,9 @@ namespace PadForge.Services.Automation
 
     internal sealed class AssistantMenu
     {
+        [Description("The menu's number. A macro's data names a menu by it.")]
+        public int Number { get; set; }
+
         public OutsideText Name { get; set; }
 
         [Description("How many items it holds.")]

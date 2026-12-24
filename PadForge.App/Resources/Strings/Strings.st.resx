@@ -2639,8 +2639,10 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Kgetha mokgwa wa pointer oo ketso ena e o sebedisang.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Mokgwa wa pointer</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Shift layer</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menyu</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Kganya ya LED ya Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Fetola layer</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Bula menyu</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Beha mmala wa Chroma</value></data>
   <data name="MacroAction_Type_ShowDreamcastScreen" xml:space="preserve"><value>Bontsha skrine sa Dreamcast</value></data>
   <data name="Macro_Dreamcast_Pictures" xml:space="preserve"><value>Ditshwantsho</value></data>
@@ -2773,6 +2775,7 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Menu_Position_Tip" xml:space="preserve"><value>Moo bohareng ba overlay bo leng teng skrineng, ka phesente. 50 le 50 ke bohareng.</value></data>
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Boholo ba overlay, ka phesente ya boholo ba yona bo tlwaelehileng.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Mongolo o bontshwang seleng ena ho overlay.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Seo sele ena e se etsang ha e sebetsa: “Konopo ya keyboard” e tobetsa konopo ya keyboard, “Konopo ya controller” e tobetsa konopo ho virtual controller ya slot ena, “Macro” e qala e nngwe ya di-macro tsa slot ena, mme “Bula menyu” e kwala menyu ena ebe e bula e nngwe. Sele e behilweng ho “Ha ho letho” e ntse e sebetsa e le mohlodi wa ntho ya menyu bakeng sa di-mapping le di-trigger tsa macro.</value></data>
   <data name="Menu_Binding_Unsupported_Format" xml:space="preserve"><value>{0} (ha e yo mofuteng ona wa slot)</value></data>
   <data name="Menu_Binding_RowBound" xml:space="preserve"><value>E sebediswa ke mapping kapa macro</value></data>
   <data name="Mapping_MenuItem_Format" xml:space="preserve"><value>Menyu {0} Sele {1}</value></data>
@@ -2896,6 +2899,7 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Tobetsa ho bua bakeng sa di-macro tsa lentswe: ha macro ena e ntse e tshwerwe, recognizer e a mamela. Beha Ho mamela ho Tobetsa ho bua ho Laola di-macro tsa lentswe.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Maekrofounu</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (ha ho macro e jwalo)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (ha ho menyu e jwalo)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -2972,7 +2976,7 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>E kganngwa ka</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Kenyo ya sebele e tsamaisang sele e kgantshitsweng ha lera le ntse le bolokile menyu ena e butswe.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>E balwa ho tswa ho di-controller tsa sebele tse abetsweng slot ena. Lera le bula menyu, mme kenyo ena e e tsamaisa. Disele tsa yona di bolela seo e se ntshang.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Kenyo e kgannang menyu ena, e balwang ho tswa ho di-controller tsa sebele tse abetsweng slot. Ha E bulwa ka e se na letho, le yona e bula menyu: stick ha e sutumetswa ho feta Engage Deadzone, touchpad ha e angwa.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Kenyo e kgannang menyu ena, e balwang ho tswa ho di-controller tsa sebele tse abetsweng slot. Ha mola o ka tlasa E bulwa ka o re ho jwalo, le yona e bula menyu: stick ha e sutumetswa ho feta Engage Deadzone, touchpad ha e angwa.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Boholo ba icon</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Boholo ba icon ho ya ka boholo bo tlwaelehileng ba icon ya menyu, ho tloha ho 25% ho isa ho 200%. Ho hlakola icon ho e kgutlisetsa ho 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>E tshwara binding ya sele e kgantshitsweng ha Click Input e ntse e tshwerwe. Bohareng bo kgantshitsweng ba radial bo ka thunya ha stick e phomotse.</value></data>
@@ -4666,7 +4670,6 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Profaele ena e bolela ketso e ikgethang e siyo ho Actions.xml pela foldara ya yona ya Profiles: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Setting sena ha se a tla: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD e ne e thibela dikenyo tsena ho fihla ho Windows. Bulela Thibela di-input tse hokahantsweng bakeng sa {0} leqepheng la Disebediswa, e thibelang tseo profaele ena e di mmapang.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Di-sub-menu tsa yona di fetohile di-slot tse ding lesaleng le le leng.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Faele ena e arola di-controller tse pedi. Ho PadForge, controller efe kapa efe ho slot e sebedisa dimmapping tsena.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Lebelo la motsamao kapa flick ha di a tla.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Tsena ha di a tla. Di behe tlasa Motsamao le ho Ama.</value></data>
@@ -4767,7 +4770,7 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Daisy wheel: kgetha se seng sa dihlopha tse robedi, ebe e nngwe ya ditlhaku tse nne tsa sona.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Reset moralo</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>E bulwa ka</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Kenyo efe kapa efe sesebedisweng se abetsweng slot ena, ho akarelletsa gesture ya touchpad kapa sele ya menyu, kapa tse pedi tse tshwerweng mmoho. Kenyo yona eo e kwala keyboard, ntle le ha taolo ya keyboard le yona e e sebedisa. Ha e se na letho, ha ho kenyo e e bulang.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Kenyo efe kapa efe sesebedisweng se abetsweng slot ena, ho akarelletsa gesture ya touchpad kapa sele ya menyu, kapa tse pedi tse tshwerweng mmoho. Kenyo yona eo e kwala keyboard, ntle le ha taolo ya keyboard le yona e e sebedisa. Ha e se na letho, keyboard ha e na kenyo ya yona e e bulang.</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Bula bakeng sa mabokose a mongolo</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Dikonopo tse ka pele</value></data>
@@ -4821,9 +4824,11 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>E bula kapa e kwala keyboard ha E bulwa ka e lokollwa pele nako ya ho tshwara e fela. Ho tobetsa ho telele ho feta moo ha ho etse letho.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>E bula kapa e kwala keyboard ha E bulwa ka e tobetswa hararo ka hara nako ya ho tobetsa.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>E bula kapa e kwala keyboard ha nako ya ho tobetsa e fela ka mora ho tobetsa E bulwa ka hanngwe. Ho tobetsa ha bobedi ka hara nako eo ho a ho hlakola.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Kenyo efe kapa efe sesebedisweng se abetsweng slot ena, ho akarelletsa gesture ya touchpad kapa sele ya menyu, kapa tse pedi tse tshwerweng mmoho. E bulwa ha e laola kamoo ho tobetsa ha yona ho bulang le ho kwala menyu kateng, mme E kganngwa ka e tsamaisa ho kgantsha feela. Ha E bulwa ka e se na letho, mola wa mongolo o ka tlase ho yona o bolela se bulang menyu.</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Ho sutumetsa {0} ho bula menyu</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Ho tobetsa {0} ho bula menyu</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Ho ama {0} ho bula menyu</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Sele ya {0} e bula menyu</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Ho tobetsa ha E bulwa ka ho bulang kapa ho kwalang menyu.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>E bula kapa e kwala menyu hang ha E bulwa ka e tobetswa.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>E bula kapa e kwala menyu ha E bulwa ka e lokollwa.</value></data>
@@ -5411,4 +5416,10 @@ Na o batla hore PadForge e di tlose hona jwale? Sena se hloka tumello ya motsama
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Boloka mmala wa papadi</value></data>
   <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Nako eo sesebediswa sena se bolokang mabone ao papadi e a behileng, e balwang ho tloha ho output ya ho qetela ya papadi ya mofuta ofe kapa ofe, ho kenyeletswa ho thothomela. Kamora moo mmala wa sebapadi o a kgutla. “Ho fihlela papadi e kwalwa” e a boloka ho fihlela lenaneo la papadi le fela. Haeba PadForge e sa tsebe hore lenaneo leo ke lefe, e boloka mabone ao ka metsotswana e 15.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Ho fihlela papadi e kwalwa</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menyu eo sele ena e e bulang. Menyu ena e a kwalwa, mme menyu e kgethilweng e bulwa jwalokaha eka E bulwa ka ya yona e tobeditswe. Menyu e kgethilweng e kwalwa ho ya ka ditlhophiso tsa yona. Ha layer ya yona e sa sebetse, sele ha e etse letho.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Bula menyu: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>E bula e nngwe ya dimenyu tsa slot ena jwalokaha eka E bulwa ka ya yona e tobeditswe. Menyu e neng e butswe ho slot ena e a kwalwa, mme e ntjha e kwalwa ho ya ka ditlhophiso tsa yona. Ha layer ya yona e sa sebetse, ha ho letho le etsahalang.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Di-sub-menu tsa yona di fetohile dimenyu tse ikemetseng. E nngwe le e nngwe e bulwa ha o lokolla stick ho slot ya yona.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Rekota di-axis dife kapa dife tse pedi ho kganna menyu, e nngwe le e nngwe e sutumeditswe ho feta Engage Deadzone. Ha mola o ka tlasa E bulwa ka o re ho jwalo, ho sutumetsa hoo le hona ho bula menyu. Ke kamoo di-joystick, mabidi a ho kganna le disebediswa tse ding tseo e seng di-gamepad di tshwarang dimenyu kateng.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Bakeng sa di-stick, hore na stick e tlameha ho sutumetswa hakae pele disele tsa lesale di kgantshwa, le pele menyu e bulwa ha e le hore e bulwa ke ho sutumetsa hoo. Dimenyung tsa radial hape ke sebaka sa bohareng bakeng sa di-stick le di-touchpad: ka hare ho sona, sele ya bohareng e a kgethwa ha e le teng.</value></data>
 </root>

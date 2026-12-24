@@ -2478,6 +2478,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Pad_Audio_Packages_Header" xml:space="preserve"><value>Àwọn àpò ohùn</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Macro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Macro tí sẹ́ẹ̀lì yìí ń bẹ̀rẹ̀. Ipò ìbẹ̀rẹ̀ macro náà fúnra rẹ̀ ló ń ṣiṣẹ́ nígbà tí sẹ́ẹ̀lì náà bá ń ṣiṣẹ́.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Àkójọ àṣàyàn tí sẹ́ẹ̀lì yìí ń ṣí. Àkójọ àṣàyàn yìí máa pa dé, èyí tí a yàn yóò sì ṣí bí ẹni pé a ti tẹ Ṣí pẹ̀lú rẹ̀. Àkójọ àṣàyàn tí a yàn máa ń pa dé gẹ́gẹ́ bí ètò tirẹ̀. Nígbà tí ìpele rẹ̀ kò bá ṣiṣẹ́, sẹ́ẹ̀lì náà kò ní ṣe ohunkóhun.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Yan àmì sẹ́ẹ̀lì yìí: emoji kan, ohun kan láti inú àpò àmì, tàbí fáìlì àwòrán kan.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Kò sí àmì</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Yan àmì kan</value></data>
@@ -2765,8 +2766,10 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Yan ipò atọ́ka tí ìgbésẹ̀ yìí ń lò.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Ipò atọ́ka</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Yí ìpele padà</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Àkójọ àṣàyàn</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Ìtànná LED Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Yí ìpele padà</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Ṣí àkójọ àṣàyàn</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Ṣètò àwọ̀ Chroma</value></data>
   <data name="MacroAction_Type_ShowDreamcastScreen" xml:space="preserve"><value>Fi ìbòjú Dreamcast hàn</value></data>
   <data name="Macro_Dreamcast_Pictures" xml:space="preserve"><value>Àwọn àwòrán</value></data>
@@ -2963,19 +2966,19 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Ó ń ṣiṣẹ́ lẹ́ẹ̀kan nígbà tí o bá fi sílẹ̀: gbé ìka rẹ kúrò lórí pátákó náà, tàbí jẹ́ kí ọ̀pá padà sí àárín nígbà tí a ṣàmì sí àpótí kan.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Ìsopọ̀ náà wà ní dídìmú ní gbogbo ìgbà tí a ṣàmì sí àpótí náà. Kò nílò títẹ̀.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Ó ń fi àpótí àárín kún un, tí a ń yàn nígbà tí ọ̀pá tàbí ìka bá sinmi nínú Deadzone ìmúṣiṣẹ́.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Fún àwọn ọ̀pá, bí o ṣe gbọ́dọ̀ tì í jìnnà tó kí a tó ṣàmì sí àwọn àpótí òrùka, àti kí mẹ́nù tó ṣí nígbà tí Ṣí pẹ̀lú bá ṣófo. Lórí àwọn mẹ́nù radial, ó tún jẹ́ agbègbè àárín fún àwọn ọ̀pá àti pátákó ìfọwọ́kàn: nínú rẹ̀, a ó yan àpótí àárín bí ó bá wà.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Fún àwọn ọ̀pá, bí o ṣe gbọ́dọ̀ tì í jìnnà tó kí a tó ṣàmì sí àwọn àpótí òrùka, àti kí mẹ́nù tó ṣí nígbà tí ó bá jẹ́ títì náà ni ó ń ṣí i. Lórí àwọn mẹ́nù radial, ó tún jẹ́ agbègbè àárín fún àwọn ọ̀pá àti pátákó ìfọwọ́kàn: nínú rẹ̀, a ó yan àpótí àárín bí ó bá wà.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Kọ àkọlé àpótí kọ̀ọ̀kan sórí overlay lórí ojú ìbòjú.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Fi hàn lórí ẹ̀rọ ìdarí wẹ́ẹ̀bù</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Ó ń fi mẹ́nù yìí hàn gẹ́gẹ́ bí ojú ewé kan nínú ètò Àwọn àkójọ àṣàyàn wẹ́ẹ̀bù ti ẹ̀rọ ìdarí wẹ́ẹ̀bù, níbi tí títẹ àpótí kan ń mú un ṣiṣẹ́.</value></data>
   <data name="Menu_Position_Tip" xml:space="preserve"><value>Ibi tí àárín overlay wà lórí ojú ìbòjú, ní ìpín ọgọ́rùn. 50 àti 50 ni àárín gangan.</value></data>
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Ìwọ̀n overlay, ní ìpín ọgọ́rùn ìwọ̀n rẹ̀ déédé.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Ọ̀rọ̀ tí a fi hàn lórí àpótí yìí nínú overlay.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Ohun tí àpótí yìí ń ṣe nígbà tí ó bá ṣiṣẹ́: “Kọ́kọ́rọ́ pátákó ìtẹ̀wé” ń tẹ kọ́kọ́rọ́ kan lórí pátákó ìtẹ̀wé, “Bọ́tìnnì ẹ̀rọ ìdarí” ń tẹ bọ́tìnnì kan lórí ẹ̀rọ ìdarí àfarawé àyè yìí. Àpótí tí a ṣètò sí “None” ṣì ń ṣiṣẹ́ gẹ́gẹ́ bí orísun ohun mẹ́nù fún àwọn ìsopọ̀ àti àwọn ohun tí ń mú macro ṣiṣẹ́.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Ohun tí àpótí yìí ń ṣe nígbà tí ó bá ṣiṣẹ́: “Kọ́kọ́rọ́ pátákó ìtẹ̀wé” ń tẹ kọ́kọ́rọ́ kan lórí pátákó ìtẹ̀wé, “Bọ́tìnnì ẹ̀rọ ìdarí” ń tẹ bọ́tìnnì kan lórí ẹ̀rọ ìdarí àfarawé àyè yìí, “Macro” ń bẹ̀rẹ̀ ọ̀kan nínú àwọn macro àyè yìí, “Ṣí àkójọ àṣàyàn” sì ń pa mẹ́nù yìí dé, ó sì ń ṣí òmíràn. Àpótí tí a ṣètò sí “Kò sí” ṣì ń ṣiṣẹ́ gẹ́gẹ́ bí orísun ohun mẹ́nù fún àwọn ìsopọ̀ àti àwọn ohun tí ń mú macro ṣiṣẹ́.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>A kà á láti ara àwọn ẹ̀rọ ìdarí gidi tí a yàn sí àyè yìí, kì í ṣe láti ètò ẹ̀rọ ìdarí àfarawé. Àwọn àpótí nísàlẹ̀ ń sọ ohun tí mẹ́nù náà ń gbé jáde.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Àwọn ákísì àdáni</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Darí X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Darí Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Gba ákísì méjì èyíkéyìí sílẹ̀ láti darí mẹ́nù náà, ọ̀kọ̀ọ̀kan tí a tì kọjá Deadzone ìmúṣiṣẹ́. Nígbà tí Ṣí pẹ̀lú bá ṣófo, títì yẹn náà ń ṣí mẹ́nù náà. Báyìí ni joystick, kẹ̀kẹ́ ìdarí àti àwọn ẹ̀rọ mìíràn tí kì í ṣe gamepad ṣe ń gbé mẹ́nù.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Gba ákísì méjì èyíkéyìí sílẹ̀ láti darí mẹ́nù náà, ọ̀kọ̀ọ̀kan tí a tì kọjá Deadzone ìmúṣiṣẹ́. Nígbà tí ìlà tí ó wà lábẹ́ Ṣí pẹ̀lú bá sọ bẹ́ẹ̀, títì yẹn náà ń ṣí mẹ́nù náà. Báyìí ni joystick, kẹ̀kẹ́ ìdarí àti àwọn ẹ̀rọ mìíràn tí kì í ṣe gamepad ṣe ń gbé mẹ́nù.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Ìtẹ̀wọlé títẹ̀</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Bọ́tìnnì tí àwọn ipò On Click àti On Click Release ń lò, tí a lè gbà sílẹ̀ láti ẹ̀rọ èyíkéyìí tí a yàn. Òfo túmọ̀ sí àìyípadà ti ẹ̀rọ agbàlejò: títẹ ọ̀pá tàbí títẹ pátákó ìfọwọ́kàn. Àwọn ákísì àdáni kò ní àìyípadà gẹ́gẹ́ bí olùṣí, nítorí náà gba ọ̀kan sílẹ̀ láti lo àwọn ipò wọ̀nyẹn.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(àìyípadà agbàlejò)</value></data>
@@ -3204,6 +3207,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Tẹ̀ láti sọ̀rọ̀ fún àwọn macro ohùn: nígbà tí a bá di macro yìí mú, olùdánimọ̀ ń gbọ́. Ṣètò Gbígbọ́ sí Tẹ̀ láti sọ̀rọ̀ nínú Ṣàkóso àwọn macro ohùn.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Gbohùngbohùn</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (kò sí macro bẹ́ẹ̀)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (kò sí àkójọ àṣàyàn bẹ́ẹ̀)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -3284,6 +3288,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Darí pẹ̀lú</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Ìtẹ̀wọlé gidi tí ń darí àpótí tí a ṣàmì sí nígbà tí ìpele ń jẹ́ kí mẹ́nù yìí wà ní ṣíṣí.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>A kà á láti ara àwọn ẹ̀rọ ìdarí gidi tí a yàn sí àyè yìí. Ìpele ń ṣí mẹ́nù, ìtẹ̀wọlé yìí sì ń darí rẹ̀. Àwọn àpótí rẹ̀ ń sọ ohun tí ó ń gbé jáde.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Ìgbéwọlé tí ó ń darí àkójọ àṣàyàn yìí, tí a ń kà láti ara àwọn ẹ̀rọ ìdarí gidi tí a yàn sí àyè yìí. Nígbà tí ìlà tí ó wà lábẹ́ Ṣí pẹ̀lú bá sọ bẹ́ẹ̀, ó tún ń ṣí àkójọ àṣàyàn náà: ọ̀pá nígbà tí a bá tì í kọjá Deadzone ìmúṣiṣẹ́, touchpad nígbà tí a bá fọwọ́ kàn án.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Ìwọ̀n àmì</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Ìwọ̀n àmì ní ìbámu pẹ̀lú ìwọ̀n àmì déédé mẹ́nù, láti 25% dé 200%. Pípa àmì rẹ́ ń dá a padà sí 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Ó ń di ìsopọ̀ àpótí tí a ṣàmì sí mú nígbà tí a bá di Ìtẹ̀wọlé títẹ̀ mú. Àárín radial tí a ṣàmì sí lè ṣiṣẹ́ nígbà tí ọ̀pá ń sinmi.</value></data>
@@ -5520,6 +5525,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Títì {0} ń ṣí àkójọ àṣàyàn</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Títẹ̀ {0} ń ṣí àkójọ àṣàyàn</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Fífọwọ́kan {0} ń ṣí àkójọ àṣàyàn</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Sẹ́ẹ̀lì kan nínú {0} ń ṣí àkójọ àṣàyàn</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Títẹ̀ Ṣí pẹ̀lú tí ó ń ṣí àkójọ àṣàyàn tàbí tí ó ń pa á dé.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Ó ń ṣí àkójọ àṣàyàn tàbí pa á dé ní kété tí a bá tẹ Ṣí pẹ̀lú.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Ó ń ṣí àkójọ àṣàyàn tàbí pa á dé nígbà tí a bá fi Ṣí pẹ̀lú sílẹ̀.</value></data>
@@ -5531,4 +5537,9 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay ẹ̀rọ tí ó sopọ̀</value></data>
   <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Ó ń jẹ́ kí àwọn ìgbéwọlé tí o ti so pọ̀ nìkan má ṣe dé ọ̀dọ̀ àwọn ìṣàfilọ́lẹ̀ míràn. Gbogbo ìyókù ń kọjá lọ.</value></data>
   <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Dí {0}</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Ṣí àkójọ àṣàyàn: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Ó ń ṣí ọ̀kan nínú àwọn àkójọ àṣàyàn àyè yìí bí ẹni pé a ti tẹ Ṣí pẹ̀lú rẹ̀. Àkójọ àṣàyàn tí ó wà ní ṣíṣí lórí àyè yìí máa pa dé, tuntun náà yóò sì pa dé gẹ́gẹ́ bí ètò tirẹ̀. Nígbà tí ìpele rẹ̀ kò bá ṣiṣẹ́, ohunkóhun kò ní ṣẹlẹ̀.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Àwọn àkójọ àṣàyàn abẹ́ rẹ̀ ti di àkójọ àṣàyàn tí ó dá dúró. Ọ̀kọ̀ọ̀kan máa ń ṣí nígbà tí o bá fi ọ̀pá sílẹ̀ lórí àyè rẹ̀.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Ìgbéwọlé èyíkéyìí lórí ẹ̀rọ tí a yàn sí àyè yìí, títí kan ìfarajúwe touchpad tàbí sẹ́ẹ̀lì àkójọ àṣàyàn, tàbí méjì tí a dì mú papọ̀. Opens On ló ń pinnu bí títẹ̀ rẹ̀ ṣe ń ṣí àkójọ àṣàyàn tí ó sì ń pa á dé, nígbà náà Darí pẹ̀lú kàn ń gbé àmì ìfihàn kiri ni. Nígbà tí Ṣí pẹ̀lú bá ṣófo, ìlà ọ̀rọ̀ tí ó wà nísàlẹ̀ rẹ̀ ń sọ ohun tí ó ń ṣí àkójọ àṣàyàn.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Ìgbéwọlé èyíkéyìí lórí ẹ̀rọ tí a yàn sí àyè yìí, títí kan ìfarajúwe touchpad tàbí sẹ́ẹ̀lì àkójọ àṣàyàn, tàbí méjì tí a dì mú papọ̀. Ìgbéwọlé kan náà ló ń pa pátákó ìtẹ̀wé dé, àyàfi tí ìdarí pátákó ìtẹ̀wé kan bá ń lò ó pẹ̀lú. Tí ó bá ṣófo, pátákó ìtẹ̀wé kò ní ìgbéwọlé tirẹ̀ tí ó ń ṣí i.</value></data>
 </root>

@@ -2335,6 +2335,7 @@ PadForge sinathe kulemba zambiri mu crash.log pafupi ndi PadForge.exe. Kuti mune
   <data name="Pad_Audio_Packages_Empty" xml:space="preserve"><value>Palibe mapaketi a mawu amene awonjezedwa.</value></data>
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Sankhani mafayilo a mawu a paketi</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Macro yomwe cell iyi imayambitsa. Njira ya trigger ya macroyo imagwira ntchito pamene cell yayambitsidwa.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menyu yomwe selo ili limatsegula. Menyu iyi imatsekedwa, ndipo menyu yosankhidwa imatseguka ngati kuti Imatsegulidwa ndi yake yadinidwa. Menyu yosankhidwa imatsekedwa malinga ndi zokonda zake. Pamene layer yake siikugwira ntchito, selo silichita kanthu.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Sankhani chizindikiro cha cell iyi: emoji, chinthu kuchokera mu paketi ya zizindikiro, kapena fayilo ya chithunzi.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Palibe chizindikiro</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Sankhani chizindikiro</value></data>
@@ -2609,6 +2610,7 @@ PadForge sinathe kulemba zambiri mu crash.log pafupi ndi PadForge.exe. Kuti mune
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Njira ya cholozera</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Kuwala kwa LED ya Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Sinthani layer</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Tsegulani menyu</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Khazikitsani mtundu wa Chroma</value></data>
   <data name="MacroAction_Type_ShowDreamcastScreen" xml:space="preserve"><value>Onetsani sikirini ya Dreamcast</value></data>
   <data name="MacroAction_ShowDreamcastScreen_Format" xml:space="preserve"><value>Onetsani zithunzi za Dreamcast: {0} × {1} ms, kubwereza {2}</value></data>
@@ -2775,9 +2777,11 @@ PadForge sinathe kulemba zambiri mu crash.log pafupi ndi PadForge.exe. Kuti mune
   <data name="Menu_Position_Tip" xml:space="preserve"><value>Kumene pakati pa chophimba pali pa sikirini, mu peresenti. 50 ndi 50 ndi pakati.</value></data>
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Kukula kwa chophimba, mu peresenti ya kukula kwake kwanthawi zonse.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Mawu oonetsedwa pa selo ili mu chophimba.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Zomwe selo ili limachita likayambitsidwa: “Kiyi ya kiibodi” imadina kiyi ya kiibodi, “Batani la kontrola” imadina batani pa kontrola ya pakompyuta ya slot iyi, “Macro” imayambitsa imodzi mwa ma macro a slot iyi, ndipo “Tsegulani menyu” imatseka menyu iyi ndi kutsegula ina. Selo lokhazikitsidwa pa “Palibe” limayambitsidwabe ngati gwero la chinthu cha menyu la ma mapping ndi zoyambitsa ma macro.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Ma axis amwamakonda</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Kuyendetsa X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Kuyendetsa Y</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Jambulani ma axis awiri aliwonse kuti muyendetse menyu, iliyonse ikankhidwe kupitirira Engage Deadzone. Mzere womwe uli pansi pa Imatsegulidwa ndi ukanena choncho, kukankha kumeneko kumatsegulanso menyu. Umu ndi momwe ma joystick, ma wheel ndi zipangizo zina zomwe si gamepad zimagwiritsira ntchito menyu.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Cholowetsa chodina</value></data>
   <data name="Menu_NotRecorded" xml:space="preserve"><value>(sizinakhazikitsidwe)</value></data>
   <data name="Mapping_MenuItem_Format" xml:space="preserve"><value>Menyu {0} Selo {1}</value></data>
@@ -2891,6 +2895,7 @@ Kodi mukufuna kuti PadForge iwachotse tsopano? Izi zimafuna chilolezo cha woyang
   <data name="Voice_RegisteredHeader" xml:space="preserve"><value>Mawu</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Maikolofoni</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (palibe macro yotere)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (palibe menyu yotere)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -4706,7 +4711,6 @@ Kopi ya mtundu wakale ili mu foda iyi: {1}</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Kutsanzira chiwongolero sikunasamutsidwe. Pangani mapu a wheel pansi pa Ma mapping.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Mbiri iyi ikutchula chochita chapadera chomwe sichili mu Actions.xml pambali pa foda yake ya Profiles: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Zokonda izi sizinasamutsidwe: {0}</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Ma sub-menu ake anakhala ma slot ena pa mphete imodzi.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Fayilo iyi imasunga kontrola ziwiri mosiyana. Mu PadForge, kontrola iliyonse pa slot imayambitsa ma mapping awa.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Liwiro la kusuntha kapena flick sizinasamutsidwe.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Izi sizinasamutsidwe. Zikhazikitseni pansi pa Motion &amp; Touch.</value></data>
@@ -4788,6 +4792,7 @@ Kopi ya mtundu wakale ili mu foda iyi: {1}</value></data>
   <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Mawonekedwe</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Bwezeretsani mawonekedwe</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Imatseguka ndi</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Cholowetsa chilichonse pa chipangizo choperekedwa ku slot iyi, kuphatikizapo gesture ya touchpad kapena selo la menyu, kapena ziwiri zogwiridwa pamodzi. Cholowetsa chomwecho chimatseka kiibodi, pokhapokha ngati chowongolera cha kiibodi chimachigwiritsanso ntchito. Ngati palibe kanthu, kiibodi ilibe cholowetsa chakechake choitsegula.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Bwezeretsani Opens With</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Tsegulani pa mabokosi a malemba</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Zowongolera za kiyibodi</value></data>
@@ -4842,6 +4847,7 @@ Kopi ya mtundu wakale ili mu foda iyi: {1}</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Kukankha {0} kumatsegula menyu</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Kudina {0} kumatsegula menyu</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Kukhudza {0} kumatsegula menyu</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Selo la {0} limatsegula menyu</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Kudina kwa Imatsegulidwa ndi komwe kumatsegula kapena kutseka menyu.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Imatsegula kapena kutseka menyu mukangodina Imatsegulidwa ndi.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Imatsegula kapena kutseka menyu mukasiya Imatsegulidwa ndi.</value></data>
@@ -5440,4 +5446,11 @@ Kopi ya mtundu wakale ili mu foda iyi: {1}</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Sungani mtundu wa masewera</value></data>
   <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Nthawi yomwe chipangizochi chimasunga magetsi omwe masewera anakhazikitsa, yowerengedwa kuyambira pa chotuluka chomaliza cha masewera cha mtundu uliwonse, kuphatikizapo kunjenjemera. Kenako mtundu wa wosewera umabwerera. “Mpaka masewera atatsekedwa” imasunga magetsiwo mpaka pulogalamu ya masewera itatha. Ngati PadForge yalephera kudziwa kuti pulogalamuyo ndi iti, magetsiwo amasungidwa kwa masekondi 15.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Mpaka masewera atatsekedwa</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menyu</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Tsegulani menyu: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Imatsegula imodzi mwa menyu za slot iyi ngati kuti Imatsegulidwa ndi yake yadinidwa. Menyu yomwe inali yotsegula pa slot iyi imatsekedwa, ndipo yatsopanoyo imatsekedwa malinga ndi zokonda zake. Pamene layer yake siikugwira ntchito, palibe chomwe chimachitika.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Ma sub-menu ake anakhala menyu zodziyimira pazokha. Iliyonse imatseguka mukasiya stick pa slot yake.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Cholowetsa chilichonse pa chipangizo choperekedwa ku slot iyi, kuphatikizapo gesture ya touchpad kapena selo la menyu, kapena ziwiri zogwiridwa pamodzi. Opens On imasankha momwe kudina kwake kumatsegulira ndi kutsekera menyu, ndipo pamenepo Steer With imangosuntha chizindikiro cha selo losankhidwa. Ngati “Imatsegulidwa ndi” ilibe kanthu, mzere wa mawu womwe uli pansi pake umanena chomwe chimatsegula menyu.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Cholowetsa chomwe chimayendetsa menyu iyi, chowerengedwa kuchokera ku makontrola enieni operekedwa ku slot iyi. Mzere womwe uli pansi pa Imatsegulidwa ndi ukanena choncho, chimatsegulanso menyu: stick ikakankhidwa kupitirira Engage Deadzone, touchpad ikakhudzidwa.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Pa ma stick, mtunda womwe muyenera kukankhira maselo a menyu yozungulira asanasonyezedwe ngati osankhidwa, ndiponso menyu isanatsegulidwe ngati kukankhako ndi komwe kumaitsegula. Pa menyu yozungulira ndi malo apakatinso a ma stick ndi ma touchpad: mkati mwake, selo lapakati limasankhidwa ngati lilipo.</value></data>
 </root>

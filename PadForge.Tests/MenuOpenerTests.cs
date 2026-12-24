@@ -167,6 +167,59 @@ namespace PadForge.Tests
             Assert.True(r.Step(true));
         }
 
+        /// <summary>An Open Menu opens the menu with its input at rest (#630).
+        /// The next act closes it, and While Held closes as that press
+        /// ends.</summary>
+        [Fact]
+        public void SetOpen_StaysOpen_UntilTheNextAct()
+        {
+            var r = Seen(KeyboardOpenPress.Press);
+            r.S.Set(true);
+            Assert.True(r.Step(false));
+            Assert.True(r.Step(false, 10_000));
+            Assert.False(r.Step(true));
+
+            r = Seen(KeyboardOpenPress.WhileHeld);
+            r.S.Set(true);
+            Assert.True(r.Step(false));
+            Assert.True(r.Step(true));
+            Assert.False(r.Step(false));
+
+            r = Seen(KeyboardOpenPress.Press);
+            r.S.Set(true);
+            r.LayerOk = false;
+            Assert.False(r.Step(false));
+        }
+
+        /// <summary>A press held as an Open Menu opens or closes the menu has
+        /// had its act. Its release still closes a While Held menu.</summary>
+        [Fact]
+        public void Set_WithTheInputHeld_TakesThatPressAsDone()
+        {
+            foreach (var press in new[] { KeyboardOpenPress.Press, KeyboardOpenPress.Release, KeyboardOpenPress.Hold })
+            {
+                foreach (bool open in new[] { false, true })
+                {
+                    var r = Seen(press, 500);
+                    r.Step(true);
+                    r.S.Set(open);
+                    Assert.Equal(open, r.Step(true));
+                    Assert.Equal(open, r.Step(true, 1_000));
+                    Assert.Equal(open, r.Step(false));
+                }
+            }
+
+            var held = Seen(KeyboardOpenPress.WhileHeld);
+            Assert.True(held.Step(true));
+            held.S.Set(false);
+            Assert.False(held.Step(true));
+            Assert.False(held.Step(false));
+            Assert.True(held.Step(true));
+            held.S.Set(true);
+            Assert.True(held.Step(true));
+            Assert.False(held.Step(false));
+        }
+
         [Fact]
         public void Reset_StartsOver_AsAtTheFirstRead()
         {

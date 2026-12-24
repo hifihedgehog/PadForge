@@ -2329,6 +2329,7 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Haala poointarii</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Ifa LED qabduu Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Sadarkaa jijjiiri</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Baafata bani</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Halluu Chroma qindeessi</value></data>
   <data name="MacroAction_Type_ShowDreamcastScreen" xml:space="preserve"><value>Iskiriinii Dreamcast agarsiisi</value></data>
   <data name="MacroAction_ShowDreamcastScreen_Format" xml:space="preserve"><value>Fakkiiwwan Dreamcast agarsiisi: {0} × {1} ms, lakkoofsa irra deebii {2}</value></data>
@@ -2634,6 +2635,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Dhiibii dubbadhu Maakroolee sagaleef: yeroo maakroon kun qabamu, beekaan ni dhaggeeffata. Maakroolee sagalee bulchi keessatti Dhaggeeffachuu gara Dhiibii dubbadhu jijjiiri.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Maaykiroofoonii</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (maakroon akkasii hin jiru)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (baafanni akkasii hin jiru)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -2693,7 +2695,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Yeroo sadarkaan maqaa isaa hojii irra jiru baafata kana banaa tursiisi. Galteen qaamaa filatame calaqqee ni oofa. Sadarkaa kamiyyuu fi Base baafata akka sararoota Opens isaa qindeessanitti banu.</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Galtee qaamaa yeroo sadarkaan baafata kana banaa tursiisu seelii calaqqifame oofu.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Kontirolaawwan qaamaa iddoo kanaaf ramadaman irraa dubbifama. Sadarkaan baafaticha bana, galteen kun immoo ni oofa. Seeliiwwan isaa waan inni baasu ni himu.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Galtee baafata kana oofu, kontirolaawwan qaamaa iddoo kanaaf ramadaman irraa dubbifama. Yeroo Opens With duwwaa ta'etti, baafaticha ni banas: sitikiin yeroo Engage Deadzone darbee dhiibamu, taachpaadiin yeroo tuqamu.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Galtee baafata kana oofu, kontirolaawwan qaamaa iddoo kanaaf ramadaman irraa dubbifama. Yeroo sararri Opens With jala jiru akkas jedhu, baafaticha ni banas: sitikiin yeroo Engage Deadzone darbee dhiibamu, taachpaadiin yeroo tuqamu.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Hamma aayikonii</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Hamma aayikonii, hamma aayikonii baafataa idilee waliin wal bira qabamee, 25% hanga 200%. Aayikonii haquun gara 100% deebisa.</value></data>
   <data name="Settings_FlydigiEnhanced" xml:space="preserve"><value>Pirotokoolii Flydigi fooyya'aa</value></data>
@@ -4503,7 +4505,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Kiiboordiin furtuuwwan isaa akkamitti akka qindeessuu fi kontirolaan akkamitti akka isaan filatu.</value></data>
   <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Walakkaan kiiboordii tokkoon tokkoon galtee oofuu mataa isaa fi galtee barreessuu mataa isaa qaba.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Qindoomina deebisi</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Galtee kamiyyuu meeshaa iddoo kanaaf ramadame irratti, mallattoo taachpaadii ykn seelii baafataa dabalatee, ykn lama walfaana qabaman. Galteen sun kiiboordii ni cufa, yoo to'annoon kiiboordii tokko isa fayyadamaa jiraate malee. Duwwaan jechuun galteen tokkollee hin banu jechuu dha.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Galtee kamiyyuu meeshaa iddoo kanaaf ramadame irratti, mallattoo taachpaadii ykn seelii baafataa dabalatee, ykn lama walfaana qabaman. Galteen sun kiiboordii ni cufa, yoo to'annoon kiiboordii tokko isa fayyadamaa jiraate malee. Duwwaan jechuun kiiboordiin galtee mataa isaa kan isa banu hin qabu jechuu dha.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Opens With deebisi</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Saanduqoota barruuf bani</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Appiliikeeshinii Windows fi biraawuzaroota keessatti, qabduu malee. Taphoonni saanduqa barruu mataa isaanii kaasu, kanaaf tapha keessatti galtee armaan oliitiin, ykn yeroo Sadarkaan baafata banaa tursiisa banaa ta'e sadarkaa isaatiin banama.</value></data>
@@ -4567,6 +4569,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} dhiibuun baafata bana</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} tuquun baafata bana</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} harkaan tuquun baafata bana</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Seeliin {0} keessa jiru baafata bana</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Tuqiinsa Opens With kan baafata banu ykn cufu.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Akkuma Opens With tuqameen baafata bana ykn cufa.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Yeroo Opens With gadhiifamu baafata bana ykn cufa.</value></data>
@@ -4682,4 +4685,13 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Galteewwan ati walqabsiifte qofa sagantaalee biroo irraa dhowwa. Wanti biraa hundi ni darba.</value></data>
   <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Yoo galteewwan sirna to'achuuf murteessoo ta'an (fakkeenyaaf, cuqaasa bitaa/mirgaa, sochii X/Y) walqabsiifte, dandeettii sirna kee to'achuu dhabuu dandeessa. Yoo meeshaa galtee biraa qabaatte qofa itti fufi. Taphni maawusii kallattiin dubbisu ammas galtee isaa argata. Maawusiin USB {0} fayyadamuun Windows irraa fudhatamuu danda'a.</value></data>
   <data name="Import_BlockMacro_Format" xml:space="preserve"><value>{0} dhowwi</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Baafata seeliin kun banu. Baafanni kun ni cufama, baafanni filatame immoo akka waan Opens With isaa tuqameetti banama. Baafanni filatame akkaataa qindaa'ina isaatti cufama. Yeroo sadarkaan isaa hojii irra hin jirretti, seelichi homaa hin hojjetu.</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Baafata</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Baafata bani: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Baafata iddoo kanaa keessaa tokko akka waan Opens With isaa tuqameetti bana. Baafanni iddoo kana irratti banamee ture ni cufama, inni haaraan immoo akkaataa qindaa'ina isaatti cufama. Yeroo sadarkaan isaa hojii irra hin jirretti, wanti ta'u hin jiru.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Baafatawwan isa keessa turan baafatawwan ofiin dhaabbatan ta'aniiru. Tokkoon tokkoon isaanii yeroo ati sitikii iddoo isaa irratti gadhiiftu banama.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Waan seeliin kun yeroo kaafamu hojjetu: “Furtuu kiiboordii” furtuu kiiboordii tuqa, “Qabduu kontirolaa” qabduu kontirolaa fakkeessaa iddoo kanaa irra jiru tuqa, “Maakroo” maakroowwan iddoo kanaa keessaa tokko kaasa, “Baafata bani” immoo baafata kana cufee kan biraa bana. Seeliin “Homaa” irratti qindaa'e ammas akka madda baafataatti walqabsiisaa fi maakroo kaasuuf ni tajaajila.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Galtee kamiyyuu meeshaa iddoo kanaaf ramadame irratti, mallattoo taachpaadii ykn seelii baafataa dabalatee, ykn lama walfaana qabaman. Yeroo banamu tuqiinsi isaa akkamitti akka baafata banu fi cufu murteessa, Steer With immoo sana booda calaqqee qofa sochoosa. Yeroo Opens With duwwaa ta'etti, sararri barruu isa jala jiru waan baafata banu ni hima.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Baafata oofuuf aksisii lama kamiyyuu galmeessi, tokkoon tokkoon isaanii Engage Deadzone darbee dhiibamee. Yeroo sararri Opens With jala jiru akkas jedhu, dhiibbaan sun baafaticha ni banas. Joystick, geengoon konkolaataa fi meeshaaleen gamepad hin taane biroon karaa kanaan baafata banu.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Sitikiiwwaniif, seeliiwwan ringii calaqqifamuu isaanii dura, akkasumas yeroo dhiibuun sitikii baafata banu baafanni banamuu isaa dura, hammam akka dhiibamuu qabu. Baafatawwan Radial Ring irratti, sitikii fi taachpaadii lamaaniifuu naannoo giddu-galaa ti: yeroo isa keessa jirtutti, seeliin giddu-galaa yoo jiraate ni filatama.</value></data>
 </root>

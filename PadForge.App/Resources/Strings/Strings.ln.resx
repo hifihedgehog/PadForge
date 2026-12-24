@@ -2942,6 +2942,7 @@ PadForge ekokaki kokoma ba détail na crash.log pembeni ya PadForge.exe te. Mpo 
   <data name="Pad_Audio_Packages_Header" xml:space="preserve"><value>Ba package ya son</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Macro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Macro oyo cellule oyo ebandisaka. Mode ya déclencheur ya macro yango moko esalaka tango cellule ebandisami.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menu oyo case oyo efungolaka. Menu ya case oyo ekangamaka, mpe menu oyo oponi efungwamaka lokola nde “Efungwamaka na” na yango efinamaki. Menu oyo oponi ekangamaka na kolanda ba paramètre na yango moko. Ntango couche na yango ezali active te, case esalaka eloko te.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Pona icône ya cellule oyo: emoji, eloko moko ya package ya ba icône, to fichier ya elili.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Icône moko te</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Pona icône</value></data>
@@ -3240,8 +3241,10 @@ PadForge ekokaki kokoma ba détail na crash.log pembeni ya PadForge.exe te. Mpo 
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Pona mode ya pointeur oyo action oyo esalelaka.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Mode ya pointeur</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Couche ya shift</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Luminosité ya LED Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Bongola couche</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Fungola menu</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Tia langi ya Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Epakolaka ba appareil Razer oyo epesami na manette virtuel oyo, mpe ba appareil Razer nyonso mosusu ya ndenge na bango, langi moko tango action ezali kosala.</value></data>
   <data name="MacroAction_Type_ShowDreamcastScreen" xml:space="preserve"><value>Monisa écran ya Dreamcast</value></data>
@@ -3539,7 +3542,7 @@ PadForge ekokaki kokoma ba détail na crash.log pembeni ya PadForge.exe te. Mpo 
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Ebandaka mbala moko ntango otiki: longola mosapi na pavé, to tika stick ezonga na katikati ntango case moko eponami.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Assignation esimbami ntango nyonso case eponami. Clic esengeli te.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Ebakisaka case ya katikati, oyo eponamaka ntango stick to mosapi ezali na kati ya Zone morte ya kobanda.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Mpo na ba stick, mosika boni ya kopusa liboso ete ba case ya anneau epona, mpe liboso ete menu efungwama ntango Efungwamaka na ezali mpamba. Na ba menu radial, ezali mpe esika ya katikati mpo na ba stick mpe ba pavé tactile: na kati na yango, case ya katikati eponamaka soki ezali.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Mpo na ba stick, mosika boni ya kopusa liboso ete ba case ya anneau epona, mpe liboso ete menu efungwama ntango kopusa yango nde efungolaka menu. Na ba menu radial, ezali mpe esika ya katikati mpo na ba stick mpe ba pavé tactile: na kati na yango, case ya katikati eponamaka soki ezali.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Lakisa nkombo ya case moko na moko na overlay oyo ezali na écran.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Kolakisa na web controller</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Elakisaka menu oyo lokola page ya disposition Ba menu web ya web controller, esika kofina tuile moko ebandisaka case na yango.</value></data>
@@ -3547,12 +3550,12 @@ PadForge ekokaki kokoma ba détail na crash.log pembeni ya PadForge.exe te. Mpo 
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Bonene ya overlay, na pourcentage ya bonene na yango ya momesano.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Opacité ya overlay. 100% ezali mobimba.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Texte oyo emonanaka na case oyo na overlay.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Oyo case oyo esalaka ntango ebandi: “Touche ya clavier” efinaka touche ya clavier, “Bouton ya manette” efinaka bouton na manette virtuelle ya esika oyo. Case oyo etiami na “Eloko te” ebandaka kaka lokola source ya menu mpo na ba assignation mpe ba déclencheur ya macro.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Oyo case oyo esalaka ntango ebandi: “Touche ya clavier” efinaka touche ya clavier, “Bouton ya manette” efinaka bouton na manette virtuelle ya esika oyo, “Macro” ebandisaka macro moko ya esika oyo, mpe “Fungola menu” ekangaka menu oyo mpe efungolaka mosusu. Case oyo etiami na “Eloko te” ebandaka kaka lokola source ya menu mpo na ba assignation mpe ba déclencheur ya macro.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Etangami uta na ba manette ya solo oyo etiami na esika oyo, kasi na disposition ya manette virtuelle te. Ba case oyo ezali na nse elakisaka oyo menu ebimisaka.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Ba axe personnalisé</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Kokamba X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Kokamba Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Kanga ba axe mibale nyonso mpo na kokamba menu, moko na moko epusami koleka Zone morte ya kobanda. Ntango Efungwamaka na ezali mpamba, kopusa yango efungolaka mpe menu. Boye nde ba joystick, ba volant mpe ba appareil mosusu oyo ezali gamepad te ezwaka ba menu.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Kanga ba axe mibale nyonso mpo na kokamba menu, moko na moko epusami koleka Zone morte ya kobanda. Ntango ligne oyo ezali na nse ya “Efungwamaka na” elobi bongo, kopusa yango efungolaka mpe menu. Boye nde ba joystick, ba volant mpe ba appareil mosusu oyo ezali gamepad te ezwaka ba menu.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Entrée ya clic</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Bouton oyo ba mode ya kobandisa Na clic mpe Na kotika clic basalelaka, ekoki kokangama uta na appareil nyonso oyo etiami. Mpamba etikaka oyo ya ebandeli ya hôte: clic ya stick to clic ya trackpad. Ba opener ya Ba axe personnalisé ezali na ebandeli te, yango wana kanga moko mpo na kosalela ba mode wana.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(ya ebandeli ya hôte)</value></data>
@@ -3771,6 +3774,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Fina mpo na koloba mpo na ba macro ya mongongo: ntango macro oyo esimbami, recognizer eyokaka. Tia Koyoka na Fina mpo na koloba na Kobongisa ba macro ya mongongo.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Micro</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (macro yango ezali te)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (menu yango ezali te)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -3853,6 +3857,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Kokamba na</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Entrée physique oyo ekambaka case oyo eponami ntango couche ebatelaka menu oyo efungwami.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Etangami uta na ba manette ya solo oyo etiami na esika oyo. Couche efungolaka menu, mpe entrée oyo ekambaka yango. Ba case na yango elakisaka oyo ebimisaka.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Entrée oyo ekambaka menu oyo, etangami uta na ba manette ya solo oyo etiami na esika oyo. Ntango ligne oyo ezali na nse ya “Efungwamaka na” elobi bongo, efungolaka mpe menu: stick ntango epusami koleka Zone morte ya kobanda, pavé tactile ntango esimbami.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Bonene ya icône</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Bonene ya icône na kotalela bonene ya momesano ya icône ya menu, uta 25% kino 200%. Kolongola icône ezongisaka yango na 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Esimbaka assignation ya case oyo eponami ntango Entrée ya clic esimbami. Katikati ya radial oyo eponami ekoki kobanda ntango stick ezali kopema.</value></data>
@@ -5683,7 +5688,7 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Paramètre oyo ekotisamaki te: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD ezalaki kopekisa ba entrée oyo ekoma na Windows. Pelisa Kopekisa ba input oyo eassignami mpo na {0} na lokasa Ba appareil, oyo epekisaka oyo profil oyo etiaka na assignation.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Na reWASD, {0} ekomaka kaka na Windows mpo fichier etiaka yango na assignation kozanga unmap. Soki Kopekisa ba input oyo eassignami epeli, PadForge esimbaka yango.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Ba sous-menu na yango ekomaki ba esika mosusu na anneau moko.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Ba sous-menu na yango ekomaki ba menu oyo ekabwani. Moko na moko efungwamaka ntango otiki stick na esika na yango.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Pona esilaka ntango stick ezongi na katikati to couche esili. Bouton Apply ya reWASD esalelamaka te.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Fichier oyo ekabolaka ba manette mibale. Na PadForge, manette nyonso na esika yango ebandisaka ba assignation oyo.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Vitesse ya mouvement to flick ekotisamaki te.</value></data>
@@ -6428,4 +6433,9 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay ya appareil oyo ekatani</value></data>
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay ya appareil oyo ekangani</value></data>
   <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Kopekisa {0}</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Fungola menu: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Efungolaka menu moko ya esika oyo lokola nde “Efungwamaka na” na yango efinamaki. Menu oyo ezalaki ya kofungwama na esika oyo ekangamaka, mpe oyo ya sika ekangamaka na kolanda ba paramètre na yango moko. Ntango couche na yango ezali active te, eloko moko te esalemaka.</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Case moko ya {0} efungolaka menu</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Entrée nyonso ya appareil oyo etiami na esika oyo, ata geste ya pavé tactile to case ya menu, to mibale oyo esimbami elongo. “Opens On” ekataka ndenge kofina na yango efungolaka mpe ekangaka menu, mpe na ntango wana “Kokamba na” etambwisaka kaka boponi ya case. Ntango “Efungwamaka na” ezali mpamba, ligne ya makomi oyo ezali na nse na yango elobaka nini efungolaka menu.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Entrée nyonso ya appareil oyo etiami na esika oyo, ata geste ya pavé tactile to case ya menu, to mibale oyo esimbami elongo. Entrée wana moko ekangaka mpe clavier, longola kaka soki commande moko ya clavier esalelaka yango mpe. Soki ezali mpamba, clavier ezali na entrée na yango moko te oyo efungolaka yango.</value></data>
 </root>

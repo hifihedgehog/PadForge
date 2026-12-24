@@ -4331,6 +4331,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>აირჩიეთ ხმის ფაილები პაკეტისთვის</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>მაკრო</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>მაკრო, რომელსაც ეს უჯრა ააქტიურებს. უჯრის გააქტიურებისას მაკროს საკუთარი გამშვები რეჟიმი მოქმედებს.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>მენიუ, რომელსაც ეს უჯრა ხსნის. ეს მენიუ იხურება, არჩეული მენიუ კი ისე იხსნება, თითქოს მისი „იხსნება“ შეყვანა დააჭირეს. არჩეული მენიუ საკუთარი პარამეტრების მიხედვით იხურება. სანამ მისი შრე აქტიური არ არის, უჯრა არაფერს აკეთებს.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>აირჩიეთ ამ უჯრის ხატულა: ემოჯი, ხატულების პაკეტის ელემენტი ან გამოსახულების ფაილი.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>ხატულის გარეშე</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>აირჩიეთ ხატულა</value></data>
@@ -4768,8 +4769,10 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>აირჩიეთ მაჩვენებლის რეჟიმი, რომელსაც ეს მოქმედება იყენებს.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>მაჩვენებლის რეჟიმი</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Shift-შრე</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>მენიუ</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Guide LED-ის სიკაშკაშე</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>შრის გადართვა</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>მენიუს გახსნა</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Chroma ფერის დაყენება</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>აფერადებს ამ ვირტუალურ კონტროლერზე მიბმულ Razer მოწყობილობებს და იმავე სახეობის ყველა სხვა Razer მოწყობილობას ერთი ფერით, სანამ მოქმედება გრძელდება.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>ზემოთ მითითებული ხანგრძლივობით აფერადებს ამ ფერით ამ ვირტუალურ კონტროლერზე მიბმულ Razer მოწყობილობებს და იმავე სახეობის ყველა სხვა Razer მოწყობილობას, ან ყველა Razer მოწყობილობას, როცა მიბმულია Razer Chroma-ს რიგი. ის გადაფარავს განათებას, რომელსაც ნებისმიერი ვირტუალური კონტროლერი აყენებს განყოფილებაში „განათება და ხმა“, შემდეგ კი განათებას უბრუნებს. ფერის შესანარჩუნებლად, სანამ გამშვები დაჭერილია, გამოიყენეთ „სანამ დაჭერილია“ და „აშვებამდე“. როცა ორი მაკრო ერთდროულად აფერადებს, იმარჯვებს ის, რომელიც სიაში უფრო დაბლაა, ამიტომ სრული დაჭერის მაკრო მოათავსეთ მისი მსუბუქი დაჭერის ტყუპის ქვემოთ. როცა ორი ვირტუალური კონტროლერის მაკროები ერთი სახეობის Razer მოწყობილობას აფერადებს, იმარჯვებს მოთამაშის უფრო მცირე ნომერი. საჭიროა გაშვებული Razer Synapse.</value></data>
@@ -4785,6 +4788,8 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0}, {1} მწ</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>გადართვა შრეზე {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>ამ სლოტს გადაჰყავს არჩეულ Shift-შრეზე. შრე აქტიური რჩება სანამ არ მოხდება სხვა გადართვა, „ჩამკეტი“ ან „ციკლური“ გამშვები ან პროფილის გადართვა. „საბაზო“ საბაზო შრეს უბრუნდება. ამ მაკროს შრე მიუთითეთ ზემოთ, რომ იმავე ღილაკმა თითოეულ შრეზე სხვაგვარად გადაგიყვანოთ.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>მენიუს გახსნა: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>ხსნის ამ სლოტის ერთ-ერთ მენიუს ისე, თითქოს მისი „იხსნება“ შეყვანა დააჭირეს. ამ სლოტზე გახსნილი მენიუ იხურება, ახალი კი საკუთარი პარამეტრების მიხედვით იხურება. სანამ მისი შრე აქტიური არ არის, არაფერი ხდება.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide ღილაკის LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Guide ან Home ღილაკის ნათება</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>მანათობელი Guide ან Home ღილაკის სიკაშკაშე. Xbox One და უფრო ახალი კონტროლერები მას USB-ით იღებენ. 2015 წლის Steam Controller-ი მას ნებისმიერი კავშირით იღებს და ყველა Steam Controller-ს ერთი საერთო სიკაშკაშე აქვს. Switch Pro Controller-ები და მარჯვენა Joy-Con-ები (ცალკე, წყვილში ან დამტენ სახელურში) მას ნებისმიერი კავშირით იღებენ.</value></data>
@@ -5173,7 +5178,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>ერთხელ ირთვება, როცა გაუშვებთ: თითი აიღეთ პედიდან ან დააბრუნეთ სტიკი ცენტრში, სანამ უჯრა გამოკვეთილია.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>მიბმა დაჭერილი რჩება მთელი იმ დროის განმავლობაში, სანამ უჯრა გამოკვეთილია. დაწკაპუნება საჭირო არ არის.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>ამატებს ცენტრალურ უჯრას, რომელიც ირჩევა, სანამ სტიკი ან თითი „ჩართვის მკვდარ ზონაშია“.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>სტიკებისთვის: რამდენად შორს უნდა გადაწიოთ, რომ რგოლის უჯრები გამოიკვეთოს და, სანამ „იხსნება“ ცარიელია, მენიუც გაიხსნას. რადიალურ მენიუებზე ის ასევე ცენტრალური არეა სტიკებისა და ტაჩპედებისთვის: მის შიგნით არჩეულია ცენტრალური უჯრა, თუ არსებობს.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>სტიკებისთვის: რამდენად შორს უნდა გადაწიოთ, რომ რგოლის უჯრები გამოიკვეთოს და, როცა მენიუს გადაწევა ხსნის, მენიუც გაიხსნას. რადიალურ მენიუებზე ის ასევე ცენტრალური არეა სტიკებისა და ტაჩპედებისთვის: მის შიგნით არჩეულია ცენტრალური უჯრა, თუ არსებობს.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>ეკრანულ გადაფარვაზე გამოსახავს თითოეული უჯრის წარწერას.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>ვებ-კონტროლერზე ჩვენება</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>ამ მენიუს აჩვენებს ვებ-კონტროლერის „ვებ მენიუების“ განლაგების გვერდად, სადაც ფილაზე შეხება მის უჯრას ააქტიურებს.</value></data>
@@ -5181,12 +5186,12 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>გადაფარვის ზომა მისი ნორმალური ზომის პროცენტებში.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>გადაფარვის გაუმჭვირვალობა. 100% სრულიად მკვრივია.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>ტექსტი, რომელიც გადაფარვაზე ამ უჯრაზე ჩანს.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>რას აკეთებს ეს უჯრა გაშვებისას: „კლავიატურის კლავიში“ აჭერს კლავიატურის კლავიშს, „კონტროლერის ღილაკი“ აჭერს ამ სლოტის ვირტუალური კონტროლერის ღილაკს. უჯრა, რომელზეც „არცერთი“ არის დაყენებული, მაინც ირთვება როგორც მენიუს ელემენტის წყარო მიბმებისა და მაკროს გამშვებებისთვის.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>რას აკეთებს ეს უჯრა გაშვებისას: „კლავიატურის კლავიში“ აჭერს კლავიატურის კლავიშს, „კონტროლერის ღილაკი“ აჭერს ამ სლოტის ვირტუალური კონტროლერის ღილაკს, „მაკრო“ ააქტიურებს ამ სლოტის ერთ-ერთ მაკროს, „მენიუს გახსნა“ კი ხურავს ამ მენიუს და ხსნის სხვას. უჯრა, რომელზეც „არცერთი“ არის დაყენებული, მაინც ირთვება როგორც მენიუს ელემენტის წყარო მიბმებისა და მაკროს გამშვებებისთვის.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>იკითხება ამ სლოტზე მიბმული ფიზიკური კონტროლერებიდან და არა ვირტუალური კონტროლერის განლაგებიდან. ქვემოთ მოცემული უჯრები განსაზღვრავს, რას გასცემს მენიუ.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>მორგებული ღერძები</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>მართვა X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>მართვა Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>ჩაწერეთ ნებისმიერი ორი ღერძი მენიუს სამართავად, თითოეული „ჩართვის მკვდარ ზონაზე“ მეტად გადაწეული. სანამ „იხსნება“ ცარიელია, ეს გადაწევა მენიუსაც ხსნის. ასე მართავენ მენიუებს ჯოისტიკები, საჭეები და სხვა არაგეიმპადი მოწყობილობები.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>ჩაწერეთ ნებისმიერი ორი ღერძი მენიუს სამართავად, თითოეული „ჩართვის მკვდარ ზონაზე“ მეტად გადაწეული. როცა „იხსნება“ პარამეტრის ქვეშ მდებარე ხაზი ასე ამბობს, ეს გადაწევა მენიუსაც ხსნის. ასე მართავენ მენიუებს ჯოისტიკები, საჭეები და სხვა არაგეიმპადი მოწყობილობები.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>დაწკაპუნების შეყვანა</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>ღილაკი, რომელსაც „დაწკაპუნებისას“ და „დაწკაპუნების აშვებისას“ გაშვების რეჟიმები იყენებს, ჩაიწერება ნებისმიერი მიბმული მოწყობილობიდან. ცარიელი ტოვებს წყაროს ნაგულისხმევს: სტიკის დაწკაპუნებას ან ტრექპედის დაწკაპუნებას. „მორგებული ღერძების“ გამხსნელებს ნაგულისხმევი არ აქვთ, ამიტომ ამ რეჟიმებისთვის ჩაწერეთ ერთი.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(წყაროს ნაგულისხმევი)</value></data>
@@ -5494,6 +5499,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>დაჭერით საუბარი ხმოვანი მაკროებისთვის: სანამ ეს მაკრო დაჭერილია, ამომცნობი უსმენს. ხმოვანი მაკროების მართვაში დააყენეთ მოსმენა „დაჭერით საუბარზე“.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>მიკროფონი</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (ასეთი მაკრო არ არის)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (ასეთი მენიუ არ არის)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5607,7 +5613,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>მართვა ამით</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>ფიზიკური შეყვანა, რომელიც მართავს გამოკვეთილ უჯრედს, სანამ შრე მენიუს ღიად ინარჩუნებს.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>იკითხება ამ სლოტზე მიბმული ფიზიკური კონტროლერებიდან. შრე ხსნის მენიუს, ეს შეყვანა კი მართავს მას. მისი უჯრები განსაზღვრავს, რას გასცემს.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>შეყვანა, რომელიც ამ მენიუს მართავს, იკითხება სლოტზე მიბმული ფიზიკური კონტროლერებიდან. სანამ „იხსნება“ ცარიელია, ის მენიუს ხსნის კიდეც: სტიკი, როცა „ჩართვის მკვდარ ზონას“ გადააჭარბებს, ტაჩპედი კი შეხებისას.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>შეყვანა, რომელიც ამ მენიუს მართავს, იკითხება სლოტზე მიბმული ფიზიკური კონტროლერებიდან. როცა „იხსნება“ პარამეტრის ქვეშ მდებარე ხაზი ასე ამბობს, ის მენიუს ხსნის კიდეც: სტიკი, როცა „ჩართვის მკვდარ ზონას“ გადააჭარბებს, ტაჩპედი კი შეხებისას.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>ხატულის ზომა</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>ხატულის ზომა მენიუს ჩვეულებრივ ხატულასთან შედარებით, 25%-დან 200%-მდე. ხატულის გასუფთავება აბრუნებს 100%-ზე.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>ინახავს გამოკვეთილი უჯრედის მიბმას, სანამ დაწკაპუნების შეყვანა დაჭერილია. გამოკვეთილ რადიალურ ცენტრს შეუძლია ჩაირთოს, სანამ სტიკი უძრავია.</value></data>
@@ -6351,7 +6357,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>ეს პარამეტრი არ გადმოვიდა: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD ამ შეყვანებს Windows-ამდე არ უშვებდა. ჩართეთ „მიბმული შეყვანების მოხმარება“ მოწყობილობისთვის {0} მოწყობილობების გვერდზე, რომელიც ამ პროფილით მიბმულებს აჩერებს.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD-ში {0} მაინც აღწევს Windows-ს, რადგან ფაილი მას მოხსნის გარეშე ამაგრებს. „მიბმული შეყვანების მოხმარების“ ჩართვისას PadForge მას აჩერებს.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>მისი ქვემენიუები ერთ რგოლზე დამატებით სლოტებად იქცა.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>მისი ქვემენიუები ცალკე მენიუებად იქცა. თითოეული იხსნება, როცა სტიკს მის სლოტზე გაუშვებთ.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>დასტურდება, როცა სტიკი ცენტრში ბრუნდება ან შრე მთავრდება. reWASD-ის Apply ღილაკი არ გამოიყენება.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>ეს ფაილი ორ კონტროლერს ერთმანეთისგან ცალკე ინახავს. PadForge-ში სლოტზე ნებისმიერი კონტროლერი ამ მიბმებს ააქტიურებს.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>მოძრაობის სიჩქარე ან ფლიკი არ გადმოვიდა.</value></data>
@@ -6607,7 +6613,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>ბორბლისებური განლაგება: აირჩიეთ რვა ჯგუფიდან ერთი, შემდეგ მისი ოთხი სიმბოლოდან ერთი.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>განლაგების საწყისზე დაბრუნება</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>იხსნება</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>ნებისმიერი შეყვანა ამ სლოტზე მიბმულ მოწყობილობაზე, ტაჩპედის ჟესტისა და მენიუს უჯრის ჩათვლით, ან ორი ერთად დაჭერილი. იგივე შეყვანა კლავიატურას ხურავს, თუ მას კლავიატურის რომელიმე მართვის ელემენტიც არ იყენებს. ცარიელი ნიშნავს, რომ მას არცერთი შეყვანა არ ხსნის.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>ნებისმიერი შეყვანა ამ სლოტზე მიბმულ მოწყობილობაზე, ტაჩპედის ჟესტისა და მენიუს უჯრის ჩათვლით, ან ორი ერთად დაჭერილი. იგივე შეყვანა კლავიატურას ხურავს, თუ მას კლავიატურის რომელიმე მართვის ელემენტიც არ იყენებს. ცარიელი ნიშნავს, რომ მას არცერთი საკუთარი შეყვანა არ ხსნის.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>გახსნის მეთოდის საწყისზე დაბრუნება</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>გახსნა ტექსტური ველებისთვის</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows-ის აპებსა და ბრაუზერებში, ღილაკის გარეშე. თამაშები საკუთარ ტექსტურ ველებს თავად ხატავენ, ამიტომ თამაშში ის იხსნება ზემოთ მითითებული შეყვანით ან თავისი შრით, როცა „შრე ტოვებს მენიუს ღიად“ ჩართულია.</value></data>
@@ -6692,7 +6698,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>ხსნის ან ხურავს კლავიატურას, როცა „იხსნება“ შეყვანა დაჭერის დრომდე გაიშვება. უფრო გრძელი დაჭერა არაფერს აკეთებს.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>ხსნის ან ხურავს კლავიატურას, როცა „იხსნება“ შეყვანა დაჭერის ფანჯარაში სამჯერ იჭერება.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>ხსნის ან ხურავს კლავიატურას, როცა დაჭერის ფანჯარა „იხსნება“ შეყვანის ერთი დაჭერის შემდეგ მთავრდება. ფანჯარაში მეორე დაჭერა მას აუქმებს.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>ნებისმიერი შეყვანა ამ სლოტზე მიბმულ მოწყობილობაზე, ტაჩპედის ჟესტისა და მენიუს უჯრის ჩათვლით, ან ორი ერთად დაჭერილი. „გახსნის დაჭერა“ განსაზღვრავს, როგორ ხსნის და ხურავს მენიუს ეს დაჭერა, „მართვა ამით“ კი მხოლოდ გამოკვეთას ამოძრავებს. ცარიელი ნიშნავს, რომ მენიუს „მართვა ამით“ ხსნის.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>ნებისმიერი შეყვანა ამ სლოტზე მიბმულ მოწყობილობაზე, ტაჩპედის ჟესტისა და მენიუს უჯრის ჩათვლით, ან ორი ერთად დაჭერილი. „გახსნის დაჭერა“ განსაზღვრავს, როგორ ხსნის და ხურავს მენიუს ეს დაჭერა, „მართვა ამით“ კი მხოლოდ გამოკვეთას ამოძრავებს. როცა „იხსნება“ ცარიელია, მის ქვემოთ მოცემული სტრიქონი გიჩვენებთ, რა ხსნის მენიუს.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>გადაფარვა ჩამოთვლის მიბმულ მოწყობილობებს, რომლებიც დაკავშირებული არ არის, იმ სახელებით, რომლებსაც გვერდი „მოწყობილობები“ აჩვენებს, და წერს „ყველა დაკავშირებულია“, როცა არცერთი არ აკლია.</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>ეკრანის გადაფარვა {0}</value></data>
   <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>გადაფარვის დამატება</value></data>
@@ -7267,6 +7273,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>მენიუს ხსნის გადაწევა: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>მენიუს ხსნის დაჭერა: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>მენიუს ხსნის შეხება: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>მენიუს ხსნის უჯრა მენიუში: {0}</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>„იხსნება“ შეყვანის დაჭერა, რომელიც მენიუს ხსნის ან ხურავს.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>ხსნის ან ხურავს მენიუს, როგორც კი „იხსნება“ შეყვანა იჭერება.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>ხსნის ან ხურავს მენიუს, როცა „იხსნება“ შეყვანა გაიშვება.</value></data>

@@ -101,6 +101,15 @@ namespace PadForge.Engine.Menus
         /// append-only: absent in older files = empty.</summary>
         [XmlAttribute] public string MacroName { get; set; } = "";
 
+        /// <summary>Open Menu (#630): the <see cref="MenuDefinitionEntry.MenuId"/>
+        /// of the menu on the same slot this cell opens when it fires, in
+        /// place of the menu that holds the cell. 0 = none. A number and not
+        /// a name, so a rename needs no retag. A number the slot no longer
+        /// declares is an inert no-op, as a stale macro name is. Schema
+        /// append-only: absent in older files = 0.</summary>
+        [XmlAttribute] public int OpenMenuId { get; set; }
+        public bool ShouldSerializeOpenMenuId() => OpenMenuId > 0;
+
         /// <summary>Cell icon reference. Three forms, resolved by the
         /// app-side MenuIconResolver in this order: a
         /// "pficon://Package/entry" icon-pack reference (#390), a loose
@@ -454,6 +463,7 @@ namespace PadForge.Engine.Menus
                         XboxButtons = it.XboxButtons,
                         ExtendedButton = it.ExtendedButton,
                         MacroName = it.MacroName,
+                        OpenMenuId = it.OpenMenuId,
                         Icon = it.Icon,
                         IconScalePercent = it.IconScalePercent,
                     });

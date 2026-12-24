@@ -77,15 +77,20 @@ namespace PadForge.ViewModels
             ? Strings.Instance.Menu_Keyboard_OpenPress_Tip
             : Strings.Instance.Menu_OpenPress_Tip;
 
-        /// <summary>The line under an empty Opens With. A keyboard opens by no
-        /// input then. A Radial Ring or a Touch Grid opens by its host, as it
-        /// did before Opens With (#603), and the line says how: a stick or
-        /// Custom Axes pushed, the D-pad or the face buttons pressed, a
-        /// touchpad touched. A hotbar's Show or Hide reads its host's down
-        /// direction.</summary>
+        /// <summary>The line under an empty Opens With. A menu its layer holds
+        /// open opens with the layer. Any other keyboard opens by no input. A
+        /// Radial Ring or a Touch Grid opens by its host, as it did before
+        /// Opens With (#603), and the line says how: a stick or Custom Axes
+        /// pushed, the D-pad or the face buttons pressed, a touchpad touched.
+        /// A hotbar's Show or Hide reads its host's down direction. Where no
+        /// input opens the menu, a cell of another one can (#630), and the
+        /// line names that menu.</summary>
         internal string EmptyOpenerText()
         {
             var s = Strings.Instance;
+            if (EffectiveLayerHoldsOpen) return s.Menu_LayerHoldsOpen;
+            string from = CellOpenerName();
+            if (from != null) return string.Format(s.Menu_OpensWith_Empty_Cell_Format, from);
             if (IsKeyboard) return s.Menu_NotRecorded;
             if (IsHotbar) return HotbarShowEmptyText;
             var host = SelectedHost;
@@ -94,6 +99,47 @@ namespace PadForge.ViewModels
             if (d is "Gamepad DPad" or "Gamepad Diamond") return string.Format(s.Menu_OpensWith_Empty_Press_Format, host.Label);
             return string.Format(s.Menu_OpensWith_Empty_Push_Format, host.Label);
         }
+
+        /// <summary>The menu whose cell opens this one when no input of its own
+        /// does (#630), by name, or null: a keyboard, a hotbar whose host has
+        /// no down direction, or a menu whose push belongs to another menu
+        /// (<see cref="MenuLinks.WaitsFor"/>). The menus that lead here count
+        /// when they run wherever this one does: on any layer, on the base
+        /// layer or on the same one. A menu on another named layer can open
+        /// only a menu without one, and is named when no other can.</summary>
+        private string CellOpenerName()
+        {
+            var menus = MenusProvider?.Invoke();
+            if (menus == null) return null;
+            string mine = NamedLayer(Entry);
+            bool RunsHere(MenuDefinitionEntry menu) => NamedLayer(menu) is var layer && (layer.Length == 0 || layer == mine);
+            bool opensByItself = !IsKeyboard
+                && (!IsHotbar || MenuHotbar.DefaultControl(Entry, HotbarControl.Show).Length > 0);
+            if (opensByItself)
+            {
+                bool waits = false;
+                foreach (var other in menus)
+                {
+                    if (other?.Enabled != true || ReferenceEquals(other, Entry) || !RunsHere(other)) continue;
+                    waits = MenuLinks.SteerAlike(other, Entry) && MenuLinks.WaitsFor(menus, Entry, other, RunsHere);
+                    if (waits) break;
+                }
+                if (!waits) return null;
+            }
+            MenuDefinitionEntry opener = null;
+            foreach (var menu in menus)
+            {
+                if (menu?.Enabled != true || ReferenceEquals(menu, Entry) || !MenuLinks.Opens(menu, Entry.MenuId)) continue;
+                if (RunsHere(menu)) { opener = menu; break; }
+                if (mine.Length == 0) opener ??= menu;
+            }
+            return opener == null ? null : OpenMenuTargets.NameOf(menus, opener.MenuId);
+        }
+
+        /// <summary>The named layer a menu is on, or empty: Any Layer and Base
+        /// are one to the runtime.</summary>
+        private static string NamedLayer(MenuDefinitionEntry menu)
+            => menu.LayerMask is null or "Base" ? "" : menu.LayerMask;
 
         /// <summary>Re-reads Opens With and what follows it after the style or
         /// the language changed: the row itself, whose input a hotbar reads

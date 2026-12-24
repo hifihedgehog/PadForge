@@ -4451,6 +4451,7 @@ PadForge tidak dapat menulis rinciannya ke crash.log di samping PadForge.exe. Un
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Pilih file suara untuk paket</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Makro yang dipicu sel ini. Mode pemicu milik makro itu sendiri berlaku selama sel ini dipicu.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menu yang dibuka sel ini. Menu ini tertutup, dan menu yang dipilih terbuka seolah-olah Dibuka dengan miliknya telah ditekan. Menu yang dipilih tertutup sesuai pengaturannya sendiri. Selama lapisannya tidak aktif, sel ini tidak melakukan apa pun.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Pilih ikon sel ini: emoji, entri dari paket ikon, atau file gambar.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Tanpa ikon</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Pilih ikon</value></data>
@@ -4891,8 +4892,10 @@ PadForge tidak dapat menulis rinciannya ke crash.log di samping PadForge.exe. Un
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Pilih mode penunjuk yang diterapkan tindakan ini.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Mode penunjuk</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Lapisan shift</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Kecerahan LED Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Ganti lapisan</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Buka menu</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Atur warna Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Mewarnai perangkat Razer yang ditetapkan ke kontroler virtual ini, dan setiap perangkat Razer lain yang sejenis, dengan satu warna selama tindakan berjalan.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Selama durasi di atas, mewarnai perangkat Razer yang ditetapkan ke kontroler virtual ini dan setiap perangkat Razer lain yang sejenis dengan warna ini, atau setiap perangkat Razer jika baris Razer Chroma ditetapkan. Tindakan ini menimpa pencahayaan yang diatur kontroler virtual mana pun di bagian Pencahayaan dan audio, lalu mengembalikan pencahayaan. Untuk menahan warna selama pemicu ditahan, gunakan Selama ditahan dengan Sampai dilepas. Jika dua makro mewarnai bersamaan, yang lebih bawah dalam daftar yang berlaku, jadi letakkan makro tekan penuh di bawah kembarannya yang tekan ringan. Jika makro pada dua kontroler virtual mewarnai jenis perangkat Razer yang sama, nomor pemain yang lebih kecil yang berlaku. Memerlukan Razer Synapse yang sedang berjalan.</value></data>
@@ -4908,6 +4911,8 @@ PadForge tidak dapat menulis rinciannya ke crash.log di samping PadForge.exe. Un
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} selama {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Ganti ke lapisan {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Memindahkan slot ini ke lapisan shift yang dipilih. Lapisan tetap aktif sampai ada pergantian lain, aktivator Kunci atau Gilir, atau pergantian profil. Dasar mengembalikan ke lapisan dasar. Batasi makro ini pada suatu lapisan di atas agar tombol yang sama berpindah secara berbeda di tiap lapisan.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Buka menu: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Membuka salah satu menu slot ini seolah-olah Dibuka dengan miliknya telah ditekan. Menu yang sedang terbuka di slot ini tertutup, dan menu yang baru tertutup sesuai pengaturannya sendiri. Selama lapisannya tidak aktif, tidak terjadi apa pun.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED tombol Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Nyala tombol Guide atau Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Kecerahan tombol Guide atau Home yang menyala. Kontroler Xbox One dan yang lebih baru menerimanya lewat USB. Steam Controller 2015 menerimanya pada sambungan apa pun, dan semua Steam Controller berbagi satu kecerahan. Switch Pro Controller dan Joy-Con kanan (sendiri, berpasangan, atau di charging grip) menerimanya pada sambungan apa pun.</value></data>
@@ -5289,7 +5294,7 @@ PadForge tidak dapat menulis rinciannya ke crash.log di samping PadForge.exe. Un
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Terpicu sekali saat Anda melepas: angkat jari dari panel, atau biarkan stik kembali ke tengah selagi sebuah sel disorot.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Ikatan ditahan selama sel disorot. Tidak perlu klik.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Menambahkan sel tengah, yang dipilih selama stik atau jari berada di dalam Zona mati aktivasi.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Untuk stik, seberapa jauh harus didorong sebelum sel cincin disorot, dan sebelum menu terbuka selama Dibuka dengan kosong. Pada menu radial, ini juga menjadi wilayah tengah untuk stik maupun panel sentuh: di dalamnya, sel tengah dipilih jika ada.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Untuk stik, seberapa jauh harus didorong sebelum sel cincin disorot, dan sebelum menu terbuka jika dorongan itu yang membukanya. Pada menu radial, ini juga menjadi wilayah tengah untuk stik maupun panel sentuh: di dalamnya, sel tengah dipilih jika ada.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Gambar label setiap sel pada overlay di layar.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Tampilkan di kontroler web</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Menampilkan menu ini sebagai satu halaman dalam tata letak Menu web milik kontroler web, tempat ketukan pada ubin memicu selnya.</value></data>
@@ -5297,12 +5302,12 @@ PadForge tidak dapat menulis rinciannya ke crash.log di samping PadForge.exe. Un
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Ukuran overlay, dalam persen dari ukuran normalnya.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Opasitas overlay. 100% berarti sepenuhnya padat.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Teks yang ditampilkan pada sel ini di overlay.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Apa yang dilakukan sel ini saat terpicu: "Tombol keyboard" menekan tombol keyboard, "Tombol kontroler" menekan tombol pada kontroler virtual slot ini. Sel yang diatur ke "Tidak ada" tetap terpicu sebagai sumber item menu untuk pemetaan dan pemicu makro.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Apa yang dilakukan sel ini saat terpicu: "Tombol keyboard" menekan tombol keyboard, "Tombol kontroler" menekan tombol pada kontroler virtual slot ini, "Makro" memicu salah satu makro slot ini, dan "Buka menu" menutup menu ini lalu membuka menu lain. Sel yang diatur ke "Tidak ada" tetap terpicu sebagai sumber item menu untuk pemetaan dan pemicu makro.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Dibaca dari kontroler fisik yang ditetapkan ke slot ini, bukan dari tata letak kontroler virtual. Sel di bawah menentukan output menu.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Sumbu kustom</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Kendali X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Kendali Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Rekam dua sumbu apa pun untuk mengendalikan menu, masing-masing didorong melewati Zona mati aktivasi. Selama Dibuka dengan kosong, dorongan itu juga membuka menu. Beginilah joystick, setir, dan perangkat non-gamepad lainnya membuka menu.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Rekam dua sumbu apa pun untuk mengendalikan menu, masing-masing didorong melewati Zona mati aktivasi. Jika baris di bawah Dibuka dengan menyatakan demikian, dorongan itu juga membuka menu. Beginilah joystick, setir, dan perangkat non-gamepad lainnya membuka menu.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Input klik</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Tombol yang dipakai mode pemicuan Saat diklik dan Saat klik dilepas, dapat direkam dari perangkat mana pun yang ditetapkan. Jika kosong, default pembuka dipakai: klik stik atau klik trackpad. Pembuka Sumbu kustom tidak memiliki default, jadi rekam satu tombol untuk memakai mode pemicuan tersebut.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(default pembuka)</value></data>
@@ -5613,6 +5618,7 @@ Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerluk
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Tekan untuk bicara bagi Makro ucapan: selama makro ini ditahan, pengenal mendengarkan. Atur Mendengarkan ke Tekan untuk bicara di Kelola makro ucapan.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Mikrofon</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (makro tidak ada)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (menu tidak ada)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5726,7 +5732,7 @@ Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerluk
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Kendalikan dengan</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Input fisik yang mengendalikan sel tersorot selama lapisan menjaga menu ini tetap terbuka.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Dibaca dari kontroler fisik yang ditetapkan ke slot ini. Lapisan membuka menu, dan input ini mengendalikannya. Sel menu menentukan outputnya.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Input yang mengendalikan menu ini, dibaca dari kontroler fisik yang ditetapkan ke slot. Selama Dibuka dengan kosong, input ini juga membuka menu: stik saat didorong melewati Zona mati aktivasi, panel sentuh saat disentuh.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Input yang mengendalikan menu ini, dibaca dari kontroler fisik yang ditetapkan ke slot. Jika baris di bawah Dibuka dengan menyatakan demikian, input ini juga membuka menu: stik saat didorong melewati Zona mati aktivasi, panel sentuh saat disentuh.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Ukuran ikon</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Ukuran ikon relatif terhadap ukuran ikon normal menu, dari 25% hingga 200%. Menghapus ikon mengatur ulang ukurannya ke 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Menahan ikatan sel tersorot selama Input klik ditahan. Tengah radial yang tersorot dapat terpicu selagi stik diam.</value></data>
@@ -6561,7 +6567,6 @@ Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerluk
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Profil ini menyebut aksi khusus yang tidak ada di Actions.xml di samping folder Profiles-nya: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Pengaturan ini tidak terbawa: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD mencegah input ini mencapai Windows. Aktifkan Serap input yang dipetakan untuk {0} di halaman Perangkat, yang mencegah input yang dipetakan profil ini.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Submenunya menjadi slot tambahan pada satu cincin.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Dikonfirmasi saat stik kembali ke tengah atau lapisan berakhir. Tombol Terapkan milik reWASD tidak digunakan.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>File ini memisahkan dua kontroler. Di PadForge, kontroler mana pun pada slot memicu pemetaan ini.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Kecepatan gerak atau flick tidak terbawa.</value></data>
@@ -6747,7 +6752,7 @@ Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerluk
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Daisy wheel: pilih satu dari delapan grup, lalu satu dari empat karakternya.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Atur ulang tata letak</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Dibuka dengan</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Input apa pun pada perangkat yang ditetapkan ke slot ini, termasuk gestur panel sentuh atau sel menu, atau dua input yang ditahan bersamaan. Input yang sama menutup keyboard, kecuali kontrol keyboard juga memakainya. Kosong berarti tidak ada input yang membukanya.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Input apa pun pada perangkat yang ditetapkan ke slot ini, termasuk gestur panel sentuh atau sel menu, atau dua input yang ditahan bersamaan. Input yang sama menutup keyboard, kecuali kontrol keyboard juga memakainya. Kosong berarti tidak ada input tersendiri yang membukanya.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Atur ulang Dibuka dengan</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Buka untuk kotak teks</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Di aplikasi Windows dan browser, tanpa tombol. Game menggambar kotak teksnya sendiri, jadi di dalam game keyboard terbuka dengan input di atas, atau dengan lapisannya saat Lapisan menahan menu tetap terbuka aktif.</value></data>
@@ -6832,10 +6837,11 @@ Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerluk
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Membuka atau menutup keyboard saat Dibuka dengan dilepas sebelum waktu tahan. Penekanan yang lebih lama tidak melakukan apa pun.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Membuka atau menutup keyboard saat Dibuka dengan ditekan tiga kali dalam jendela penekanan.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Membuka atau menutup keyboard saat jendela penekanan berakhir setelah Dibuka dengan ditekan sekali. Penekanan kedua di dalam jendela membatalkannya.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Input apa pun pada perangkat yang ditetapkan ke slot ini, termasuk gestur panel sentuh atau sel menu, atau dua input yang ditahan bersamaan. Dibuka saat menentukan bagaimana penekanannya membuka dan menutup menu, dan Kendalikan dengan hanya menggerakkan sel tersorot. Kosong berarti Kendalikan dengan membuka menu.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Input apa pun pada perangkat yang ditetapkan ke slot ini, termasuk gestur panel sentuh atau sel menu, atau dua input yang ditahan bersamaan. Dibuka saat menentukan bagaimana penekanannya membuka dan menutup menu, dan Kendalikan dengan hanya menggerakkan sel tersorot. Jika Dibuka dengan kosong, baris di bawahnya menyebutkan apa yang membuka menu.</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Mendorong {0} membuka menu</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Menekan {0} membuka menu</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Menyentuh {0} membuka menu</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Sebuah sel pada {0} membuka menu</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Penekanan Dibuka dengan yang membuka atau menutup menu.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Membuka atau menutup menu segera setelah Dibuka dengan ditekan.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Membuka atau menutup menu saat Dibuka dengan dilepas.</value></data>
@@ -7372,6 +7378,7 @@ Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerluk
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>setiap arah ditahan selama didorong (emulasi analog Steam menyalakan dan mematikannya berulang, dengan denyut yang makin panjang semakin jauh didorong)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>aktivator tekan ringan pada input tanpa pembacaan analog (Steam tidak pernah memicunya)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Di reWASD, {0} tetap mencapai Windows karena file memetakannya tanpa unmap. Dengan Serap input yang dipetakan aktif, PadForge menahannya.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Submenunya menjadi menu tersendiri. Masing-masing terbuka saat Anda melepaskan stik pada slotnya.</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows membentuk {0} stik radial menurut sudut dorongan. Kartu stik PadForge memperlakukan dorongan lurus dengan cara yang sama dan dorongan diagonal dengan cara berbeda.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows menyesuaikan zona mati giroskop pada tiap sumbu menurut sudut gerakan. PadForge mengurangi seluruh zona mati pada tiap sumbu, jadi gerakan lurus berperilaku sama dan gerakan diagonal yang lambat mulai bergerak lebih lambat.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Lapisan menyetel {0} secara berbeda, sehingga masing-masing mempertahankan penyetelannya sendiri, dan kurvanya diterapkan sebagai kurva pangkat terdekat.</value></data>

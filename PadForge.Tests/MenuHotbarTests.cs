@@ -301,6 +301,20 @@ namespace PadForge.Tests
             Assert.Equal("Button 7", MenuHotbar.ControlDescriptor(def, HotbarControl.Fire));
         }
 
+        /// <summary>A push of the stick is on from where a direction it holds
+        /// would let go (#630), and never with the stick at rest.</summary>
+        [Theory]
+        [InlineData(61, 0.5975)]
+        [InlineData(95, 0.9375)]
+        [InlineData(100, 0.9375)]
+        [InlineData(1, 0.01)]
+        public void HostReach_IsWhereAHeldDirectionLetsGo(int deadzone, double reach)
+        {
+            var def = Bar(3, 0);
+            def.EngageDeadzonePercent = deadzone;
+            Assert.Equal(reach, MenuHotbar.HostReach(def), 6);
+        }
+
         private static string Xml(MappingSet set)
         {
             var w = new StringWriter();

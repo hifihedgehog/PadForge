@@ -3132,6 +3132,7 @@ PadForge i no save raetem ol detel long crash.log klosap long PadForge.exe. Blon
   <data name="Pad_Audio_Packages_Header" xml:space="preserve"><value>Ol pakej blong saon</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Makro we sel ia i statem. Mod blong triga blong makro i wok taem sel i wok.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menu we sel ia i openem. Menu ia i klos, mo menu we yu jusum i open olsem we yu bin presem Openem wetem blong hem. Menu we yu jusum i klos folem ol seting blong hem wan. Taem layer blong hem i no stap wok, sel ia i no mekem wan samting.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Jusum aekon blong sel ia: wan emoji, wan samting long wan pakej blong aekon, o wan fael blong piksa.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>No gat aekon</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Jusum wan aekon</value></data>
@@ -3481,8 +3482,10 @@ PadForge i no save raetem ol detel long crash.log klosap long PadForge.exe. Blon
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Jusum mod blong poenta we aksen ia i yusum.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Mod blong poenta</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Shift layer</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Laet blong Guide LED</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Jenisim layer</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Openem menu</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Setem kala blong Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>I penem ol Razer divaes we oli joen long kontrola ia we PadForge i mekem, mo evri narafala Razer divaes blong sem kaen, long wan kala taem aksen i ron.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Blong taem we i stap antap, i penem kala ia long ol Razer divaes we oli joen long kontrola ia we PadForge i mekem, mo long evri narafala Razer divaes blong sem kaen, o long evri Razer divaes taem laen Razer Chroma i joen. Hem i winim laet we eni kontrola blong PadForge i setem long Laet mo saon, afta i givim laet i go bak. Blong holem kala longtaem we yu holem triga, yusum Taem yu holem wetem Kasem taem yu lego. Taem tu makro i pen long semtaem, hemia we i stap daon moa long lis i win, ale putum wan makro blong ful presem andanit long tu blong hem we i blong smol presem. Taem ol makro long tu kontrola blong PadForge i pen sem kaen Razer divaes, hemia we i gat smol namba blong plea i win. Razer Synapse i mas ron.</value></data>
@@ -3498,6 +3501,8 @@ PadForge i no save raetem ol detel long crash.log klosap long PadForge.exe. Blon
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} blong {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Jenis i go long layer {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>I jamp slot ia i go long shift layer we yu jusum. Layer i stap kasem nekis jenis, wan aktiveta Lok o Goraon, o wan jenis blong profael. Base i go bak long Base layer. Putum makro ia long wan layer antap blong mekem sem baton i jamp difren long evri layer.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Openem menu: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>I openem wan menu blong slot ia olsem we yu bin presem Openem wetem blong hem. Menu we i bin open long slot ia i klos, mo niu menu i klos folem ol seting blong hem wan. Taem layer blong hem i no stap wok, i no gat samting i hapen.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED blong baton Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Laet blong baton Guide o Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Laet blong Guide o Home baton. Ol Xbox One kontrola mo ol niu wan oli akseptem long USB. Steam Controller blong 2015 i akseptem long eni konekisen, mo evri Steam Controller i serem wan laet. Ol Switch Pro Controller mo ol raet Joy-Con (wan nomo, wetem narawan, o long charging grip) oli akseptem long eni konekisen.</value></data>
@@ -3740,19 +3745,19 @@ PadForge i no save raetem ol detel long crash.log klosap long PadForge.exe. Blon
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>I wok wan taem taem yu lego: liftimap fingga blong yu long ped, o letem stik i jam bak long senta taem wan sel i laet.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Binding i stap holem oltaem we sel i laet. I no nidim klik.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>I putum wan sel long senta, we i jusum taem stik o fingga i stap insaed long Engage Deadzone.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Blong ol stik, hamas yu mas pusum bifo ol sel blong ring oli laet, mo bifo menu i open taem Openem wetem i emti. Long ol raon menu, hem i eria long senta tu blong ol stik mo ol tajpad: insaed long hem, sel long senta i jusum sapos i gat wan.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Blong ol stik, hamas yu mas pusum bifo ol sel blong ring oli laet, mo bifo menu i open taem pus ia i openem. Long ol raon menu, hem i eria long senta tu blong ol stik mo ol tajpad: insaed long hem, sel long senta i jusum sapos i gat wan.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Droem nem blong evri sel long skrin.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Soem long Web kontrola</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>I soem menu ia olsem wan pej blong layout Ol Web menu blong web kontrola, we taem yu tajem wan tael, i faerem sel blong hem.</value></data>
   <data name="Menu_Position_Tip" xml:space="preserve"><value>Wea senta blong menu i stap long skrin, long pesen. 50 mo 50 hem i medel.</value></data>
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Saes blong menu, long pesen blong saes we i nomol.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Tekst we i soem long sel ia long skrin.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Wanem sel ia i mekem taem i wok: “Ki blong kiboad” i presem wan ki blong kiboad, “Baton blong kontrola” i presem wan baton long virtual kontrola blong slot ia. Wan sel we i stap long “Nating” i wok yet olsem wan sos blong menu aetem blong ol mapping mo ol triga blong makro.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Wanem sel ia i mekem taem i wok: “Ki blong kiboad” i presem wan ki blong kiboad, “Baton blong kontrola” i presem wan baton long virtual kontrola blong slot ia, “Makro” i statem wan makro blong slot ia, mo “Openem menu” i klosem menu ia mo i openem wan narafala menu. Wan sel we i stap long “Nating” i wok yet olsem wan sos blong menu aetem blong ol mapping mo ol triga blong makro.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>PadForge i ridim long ol fisikol kontrola blong slot ia, i no long layout blong virtual kontrola. Ol sel daon long ples ia oli talem wanem menu i sendem.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Kastom aksis</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Stia X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Stia Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Rekodem eni tu aksis blong kontrolem menu, we yu pusum evriwan i pas long Engage Deadzone. Taem Openem wetem i emti, pus ia i openem menu tu. Hemia fasin we ol joistik, ol wil, mo ol narafala divaes we oli no gempad oli save holem menu.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Rekodem eni tu aksis blong kontrolem menu, we yu pusum evriwan i pas long Engage Deadzone. Taem laen andanit long Openem wetem i talem olsem, pus ia i openem menu tu. Hemia fasin we ol joistik, ol wil, mo ol narafala divaes we oli no gempad oli save holem menu.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Input blong klik</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Baton we Taem yu klik mo Taem yu lego klik i yusum, we yu save rekodem long eni divaes. Sapos i emti, i yusum klik blong stik o klik blong tajpad. Ol opena blong Kastom aksis oli no gat orijinol, olsem rekodem wan blong yusum ol mod ia.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(orijinol)</value></data>
@@ -3927,6 +3932,7 @@ Yu wantem PadForge i tekemaot olgeta naoia? Hemia i nidim raet blong admin mo i 
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Presem blong toktok blong ol voes makro: taem yu holem makro ia, masin blong save toktok i lisin. Putum Lisin i go long Presem blong toktok long Lukaotem ol voes makro.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Maekrofon</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (i no gat makro ia)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (i no gat menu ia)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -4008,7 +4014,7 @@ Yu wantem PadForge i tekemaot olgeta naoia? Hemia i nidim raet blong admin mo i 
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Kontrolem wetem</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Fisikol input we i kontrolem sel we i laet taem layer i kipim menu ia i open.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>PadForge i ridim long ol fisikol kontrola blong slot ia. Layer i openem menu, mo input ia i kontrolem. Ol sel blong hem oli talem wanem we i sendem.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Input we i kontrolem menu ia, we PadForge i ridim long ol fisikol kontrola blong slot ia. Taem Openem wetem i emti, hem i openem menu tu: wan stik taem yu pusum i pas long Engage Deadzone, wan tajpad taem yu tajem.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Input we i kontrolem menu ia, we PadForge i ridim long ol fisikol kontrola blong slot ia. Taem laen andanit long Openem wetem i talem olsem, hem i openem menu tu: wan stik taem yu pusum i pas long Engage Deadzone, wan tajpad taem yu tajem.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Saes blong aekon</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Saes blong aekon folem saes blong aekon blong menu we i nomol, long 25% kasem 200%. Taem yu klinim aekon, i putum bak long 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>I holem joen blong sel we i laet taem yu holem Input blong klik. Wan medel blong radial we i laet i save wok taem stik i res.</value></data>
@@ -5689,7 +5695,6 @@ Wan kopi blong vesen bifo i stap long folda ia: {1}</value></data>
   <data name="Import_Tr_MacroCannotPress" xml:space="preserve"><value>Wan makro i no save presem {0}. Wan lae aninit long Mappings i save.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge i ridim tu stik, mo samting ia i talem nem blong namba tri stik.</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Seting ia i no kam tru: {0}</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Ol smol menu blong hem oli kam moa slot long wan ring.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Fael ia i kipim tu kontrola i stap seperet. Long PadForge, eni kontrola long slot i mekem ol map ia i wok.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Ol samting ia oli no kam tru. Setem olgeta aninit long Muv mo taj.</value></data>
   <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>DS4Windows i putum poenta long ples we stik i poen long hem. Long PadForge, stik i muvum poenta.</value></data>
@@ -5765,7 +5770,7 @@ Wan kopi blong vesen bifo i stap long folda ia: {1}</value></data>
   <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Evri haf blong kiboad i gat input blong stia blong hem mo input blong taepem blong hem.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Putum bak leaot</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Openem wetem</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Eni input long wan divaes blong slot ia, wetem wan jesja blong tajpad o wan sel blong menu, o tu we yu holem tugeta. Sem input i klosem kiboad, sapos wan kontrol blong kiboad i no yusum hem tu. Sapos i emti, i no gat input i openem.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Eni input long wan divaes blong slot ia, wetem wan jesja blong tajpad o wan sel blong menu, o tu we yu holem tugeta. Sem input i klosem kiboad, sapos wan kontrol blong kiboad i no yusum hem tu. Sapos i emti, i no gat input blong hem wan we i openem.</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Openem blong ol boks blong raet</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Long ol aplikesen blong Windows mo ol braosa, i no nidim baton. Ol gem oli droem ol boks blong raet blong olgeta, ale long wan gem i open wetem input antap, o wetem layer blong hem taem Layer i kipim menu i open i on.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-pad</value></data>
@@ -5831,10 +5836,11 @@ Wan kopi blong vesen bifo i stap long folda ia: {1}</value></data>
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>I openem o klosem kiboad taem yu lego Openem wetem bifo taem blong holem i finis. Wan pres we i longfala moa i no mekem wan samting.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>I openem o klosem kiboad taem yu presem Openem wetem tri taem insaed long taem blong presem.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>I openem o klosem kiboad taem we taem blong presem i finis afta wan pres blong Openem wetem. Wan seken pres insaed long taem ia i kanselem.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Eni input long wan divaes blong slot ia, wetem wan jesja blong tajpad o wan sel blong menu, o tu we yu holem tugeta. Openem long i jusum hao pres blong hem i openem mo klosem menu, mo Kontrolem wetem i muvum haelaet nomo. Sapos i emti, Kontrolem wetem i openem menu.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Eni input long wan divaes blong slot ia, wetem wan jesja blong tajpad o wan sel blong menu, o tu we yu holem tugeta. Openem long i jusum hao pres blong hem i openem mo klosem menu, mo Kontrolem wetem i muvum haelaet nomo. Taem Openem wetem i emti, laen we i stap aninit long hem i talem wanem i openem menu.</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Taem yu pusum {0}, menu i open</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Taem yu presem {0}, menu i open</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Taem yu tajem {0}, menu i open</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Wan sel blong {0} i openem menu</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Pres blong Openem wetem we i openem o klosem menu.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>I openem o klosem menu stret taem yu presem Openem wetem.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>I openem o klosem menu taem yu lego Openem wetem.</value></data>
@@ -6386,4 +6392,5 @@ Wan kopi blong vesen bifo i stap long folda ia: {1}</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Pad i soem antap long ol gem long windo mo borderless. Wan gem long exclusive fulskrin i haedem, ale ranem long windo o borderless.</value></data>
   <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Saen blong divaes we i no mapim</value></data>
   <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Blokem {0}</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Ol smol menu blong hem oli kam ol menu blong olgeta wan. Wanwan i open taem yu lego stik long slot blong hem.</value></data>
 </root>

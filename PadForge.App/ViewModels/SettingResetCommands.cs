@@ -1729,6 +1729,7 @@ namespace PadForge.ViewModels
             nameof(SourceDeviceAxisIndex) or
             nameof(SourceDeviceGuid) or
             nameof(SwitchLayerMask) or
+            nameof(OpenMenuId) or
             nameof(TextContent) or
             nameof(TextPerCharDelayMs) or
             nameof(DreamcastFrames) or
@@ -2055,6 +2056,11 @@ namespace PadForge.ViewModels
                 case nameof(SwitchLayerMask):
                 {
                     SwitchLayerMask = "Base";
+                    break;
+                }
+                case nameof(OpenMenuId):
+                {
+                    OpenMenuId = 0;
                     break;
                 }
                 case nameof(TextContent):

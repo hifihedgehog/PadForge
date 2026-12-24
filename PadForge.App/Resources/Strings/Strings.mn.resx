@@ -4335,6 +4335,7 @@ PadForge дэлгэрэнгүйг PadForge.exe-ийн хажууд байгаа 
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Багцад орох дууны файлуудыг сонгох</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Макро</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Энэ нүдний ажиллуулах макро. Нүд идэвхжсэн үед макроны өөрийн идэвхжих горим үйлчилнэ.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Энэ нүдний нээх цэс. Энэ цэс хаагдаж, сонгосон цэс «Нээх оролт»-ыг нь дарсан мэт нээгдэнэ. Сонгосон цэс өөрийн тохиргооны дагуу хаагдана. Түүний давхарга идэвхгүй байх үед нүд юу ч хийхгүй.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Энэ нүдний дүрс тэмдгийг сонгох: эможи, дүрс тэмдгийн багцын зүйл эсвэл зургийн файл.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Дүрс тэмдэггүй</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Дүрс тэмдэг сонгох</value></data>
@@ -4772,8 +4773,10 @@ PadForge дэлгэрэнгүйг PadForge.exe-ийн хажууд байгаа 
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Энэ үйлдлийн хэрэглэх заагчийн горимыг сонгоно уу.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Заагчийн горим</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Шилжих давхарга</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Цэс</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Guide LED-ийн тод байдал</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Давхарга солих</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Цэс нээх</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Chroma өнгө тохируулах</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Үйлдэл ажиллаж байх хугацаанд энэ виртуал контроллерт оноосон Razer төхөөрөмжүүд болон тэдгээртэй ижил төрлийн бусад бүх Razer төхөөрөмжийг нэг өнгөөр будна.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Дээрх хугацааны турш энэ виртуал контроллерт оноосон Razer төхөөрөмжүүд болон тэдгээртэй ижил төрлийн бусад бүх Razer төхөөрөмжийг, эсвэл Razer Chroma мөрийг оноосон бол бүх Razer төхөөрөмжийг энэ өнгөөр будна. Энэ нь аль ч виртуал контроллерын «Гэрэл ба дуу» хэсэгт тохируулсан гэрэлтүүлгийг дарж, дараа нь гэрэлтүүлгийг буцааж өгнө. Идэвхжүүлэгчийг дарж байх хугацаанд өнгийг хадгалахын тулд «Дарж байх үед»-ийг «Суллах хүртэл»-тэй хамт ашиглана уу. Хоёр макро зэрэг будах үед жагсаалтад доор байгаа нь давамгайлах тул бүрэн дарах макрог түүний зөөлөн дарах ихрээс доор байрлуулна уу. Хоёр виртуал контроллер дээрх макро ижил төрлийн Razer төхөөрөмжийг будах үед тоглогчийн дугаар бага нь давамгайлна. Razer Synapse ажиллаж байх шаардлагатай.</value></data>
@@ -4789,6 +4792,8 @@ PadForge дэлгэрэнгүйг PadForge.exe-ийн хажууд байгаа 
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0}, {1} мс</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Давхарга руу шилжих: {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Энэ слотыг сонгосон шилжих давхарга руу шилжүүлнэ. Давхарга нь өөр шилжилт, түгжих эсвэл ээлжлэх идэвхжүүлэгч, эсвэл профайл солигдох хүртэл идэвхтэй хэвээр байна. Суурь сонголт нь суурь давхарга руу буцаана. Нэг товчийг давхарга бүрт өөрөөр шилжүүлэхийн тулд энэ макрог дээрх давхаргад хамааруулна уу.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Цэс нээх: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Энэ слотын цэсүүдийн нэгийг «Нээх оролт»-ыг нь дарсан мэт нээнэ. Энэ слот дээр нээлттэй байсан цэс хаагдах ба шинэ цэс өөрийн тохиргооны дагуу хаагдана. Түүний давхарга идэвхгүй байх үед юу ч болохгүй.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide товчны LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Guide эсвэл Home товчны гэрэл</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Гэрэлтдэг Guide эсвэл Home товчны тод байдал. Xbox One болон түүнээс хойшхи контроллерууд үүнийг USB-ээр хүлээн авна. 2015 оны Steam Controller аль ч холболтоор хүлээн авах ба бүх Steam Controller нэг тод байдлыг хуваалцана. Switch Pro Controller болон баруун Joy-Con (дангаараа, хосоороо эсвэл цэнэглэх бариулд) аль ч холболтоор хүлээн авна.</value></data>
@@ -5177,7 +5182,7 @@ PadForge дэлгэрэнгүйг PadForge.exe-ийн хажууд байгаа 
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Таныг суллахад нэг удаа ажиллана: нүд тодорсон үед хуруугаа самбараас өргөх эсвэл стикийг төв рүү буцаана.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Нүд тодорсон бүх хугацаанд холбоос дарагдсан байна. Товших шаардлагагүй.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Стик эсвэл хуруу «Идэвхжих үхсэн бүс» дотор байх үед сонгогдох төв нүд нэмнэ.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Стикийн хувьд цагирагийн нүд тодрохоос өмнө, мөн «Нээх оролт» хоосон үед цэс нээгдэхээс өмнө хэр хол түлхэхийг заана. Радиал цэсэнд энэ нь стик болон мэдрэгч самбарын аль алиных нь төв бүс юм: түүний дотор төв нүд байвал сонгогдоно.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Стикийн хувьд цагирагийн нүд тодрохоос өмнө, мөн стикийг түлхэхэд цэс нээгддэг бол цэс нээгдэхээс өмнө хэр хол түлхэхийг заана. Радиал цэсэнд энэ нь стик болон мэдрэгч самбарын аль алиных нь төв бүс юм: түүний дотор төв нүд байвал сонгогдоно.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Нүд бүрийн шошгыг дэлгэц дээрх оверлейд зурна.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Веб контроллерт харуулах</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Энэ цэсийг веб контроллерын «Веб цэс» байрлалын хуудас болгон харуулна. Тэнд хавтан дээр товшиход түүний нүд ажиллана.</value></data>
@@ -5185,12 +5190,12 @@ PadForge дэлгэрэнгүйг PadForge.exe-ийн хажууд байгаа 
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Оверлейн хэмжээ, ердийн хэмжээний хувиар.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Оверлейн тунгалаггүй байдал. 100% бол бүрэн тунгалаггүй.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Оверлей дотор энэ нүдэн дээр харагдах текст.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Энэ нүд ажиллахдаа юу хийх: «Гарын товчлуур» нь гарын товчлуур дарна, «Контроллерын товч» нь энэ слотын виртуал контроллерын товчийг дарна. «Байхгүй» гэж тохируулсан нүд нь оноолт болон макроны өдөөгчийн хувьд цэсний зүйлийн эх үүсвэр болж ажилласаар байна.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Энэ нүд ажиллахдаа юу хийх: «Гарын товчлуур» нь гарын товчлуур дарна, «Контроллерын товч» нь энэ слотын виртуал контроллерын товчийг дарна, «Макро» нь энэ слотын макронуудын нэгийг ажиллуулна, «Цэс нээх» нь энэ цэсийг хааж, өөр цэс нээнэ. «Байхгүй» гэж тохируулсан нүд нь оноолт болон макроны өдөөгчийн хувьд цэсний зүйлийн эх үүсвэр болж ажилласаар байна.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Виртуал контроллерын байрлалаас биш, энэ слотод оноосон физик контроллеруудаас уншина. Цэс юу гаргахыг доорх нүднүүд заана.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Тусгай тэнхлэгүүд</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Удирдах X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Удирдах Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Цэсийг удирдах дурын хоёр тэнхлэгийг бичиж авна: тэнхлэг бүрийг «Идэвхжих үхсэн бүс»-ээс цааш түлхэнэ. «Нээх оролт» хоосон үед энэ түлхэлт цэсийг бас нээнэ. Жойстик, жолоо болон бусад геймпад бус төхөөрөмжүүд ингэж цэс ашиглана.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Цэсийг удирдах дурын хоёр тэнхлэгийг бичиж авна: тэнхлэг бүрийг «Идэвхжих үхсэн бүс»-ээс цааш түлхэнэ. «Нээх оролт»-ын доорх мөрөнд ингэж заасан үед энэ түлхэлт цэсийг бас нээнэ. Жойстик, жолоо болон бусад геймпад бус төхөөрөмжүүд ингэж цэс ашиглана.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Товшилтын оролт</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>«Товшиход» ба «Товшилт суллахад» горимуудын ашиглах товч бөгөөд оноосон дурын төхөөрөмжөөс бичиж авч болно. Хоосон бол эх оролтын үндсэн товчийг ашиглана: стик товшилт эсвэл мэдрэгч самбарын товшилт. «Тусгай тэнхлэгүүд»-ээр нээгддэг цэсэнд үндсэн товч байхгүй тул эдгээр горимыг ашиглахын тулд нэгийг бичиж авна уу.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(эх оролтын үндсэн)</value></data>
@@ -5495,6 +5500,7 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Дуут макронд зориулсан дарж ярих: энэ макро дарагдаж байх үед таних систем сонсоно. Дуут макро удирдах хэсэгт Сонсох-ыг Дарж ярих болгож тохируулна уу.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Микрофон</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (ийм макро алга)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (ийм цэс алга)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5608,7 +5614,7 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Удирдах оролт</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Давхарга энэ цэсийг нээлттэй барьж байх үед тодруулсан нүдийг удирдах физик оролт.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Энэ слотод хуваарилсан физик контроллеруудаас уншина. Давхарга цэсийг нээж, энэ оролт түүнийг удирдана. Цэс юу гаргахыг түүний нүднүүд заана.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Энэ цэсийг удирдах оролт. Слотод оноосон физик контроллеруудаас уншина. «Нээх оролт» хоосон байх үед энэ оролт цэсийг бас нээнэ: стикийг «Идэвхжих үхсэн бүс»-ээс цааш түлхэхэд, мэдрэгч самбарт хүрэхэд.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Энэ цэсийг удирдах оролт. Слотод оноосон физик контроллеруудаас уншина. «Нээх оролт»-ын доорх мөрөнд ингэж заасан үед энэ оролт цэсийг бас нээнэ: стикийг «Идэвхжих үхсэн бүс»-ээс цааш түлхэхэд, мэдрэгч самбарт хүрэхэд.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Дүрсний хэмжээ</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Цэсийн энгийн дүрсний хэмжээтэй харьцуулсан хэмжээ, 25%-аас 200% хүртэл. Дүрсийг арилгахад 100% болж дахин тохируулагдана.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Тодруулсан нүдний холболтыг Дарах оролт дарагдаж байх хугацаанд барина. Тодруулсан радиаль төв нь стик тайван байхад ч ажиллаж болно.</value></data>
@@ -6359,7 +6365,7 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Энэ тохиргоо шилжээгүй: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD эдгээр оролтыг Windows-д хүрэхээс сэргийлсэн. Төхөөрөмжүүд хуудсан дээр {0} төхөөрөмжид Consume Mapped Inputs-ийг асаавал энэ профайлын оноосон оролтуудыг зогсооно.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD-д {0} Windows-д хүрсээр байдаг, учир нь файл үүнийг оноолтыг цуцлахгүйгээр оноодог. Consume Mapped Inputs асаалттай үед PadForge үүнийг саатуулна.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Түүний дэд цэсүүд нэг цагираг дээрх нэмэлт слотууд болсон.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Түүний дэд цэсүүд тусдаа цэсүүд болсон. Стикийг слот дээр нь суллахад тухайн цэс нээгдэнэ.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Стик төвдөө буцах эсвэл давхарга дуусахад баталгаажна. reWASD-ийн Apply товчийг ашиглахгүй.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Энэ файл хоёр контроллерыг тусад нь хадгалдаг. PadForge-д слот дээрх дурын контроллер эдгээр оноолтыг идэвхжүүлнэ.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Хөдөлгөөний хурд эсвэл flick шилжээгүй.</value></data>
@@ -6612,7 +6618,7 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Дугуй гар: найман бүлгээс нэгийг, дараа нь түүний дөрвөн тэмдэгтээс нэгийг сонгоно.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Байрлалыг дахин тохируулах</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Нээх оролт</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Энэ слотод оноосон төхөөрөмж дээрх дурын оролт (мэдрэгч самбарын дохио зангаа, цэсний нүдийг оруулаад), эсвэл зэрэг барьсан хоёр оролт. Гарын аль нэг удирдлага мөн үүнийг ашигладаггүй л бол ижил оролт гарыг хаана. Хоосон бол ямар ч оролт гарыг нээхгүй.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Энэ слотод оноосон төхөөрөмж дээрх дурын оролт (мэдрэгч самбарын дохио зангаа, цэсний нүдийг оруулаад), эсвэл зэрэг барьсан хоёр оролт. Гарын аль нэг удирдлага мөн үүнийг ашигладаггүй л бол ижил оролт гарыг хаана. Хоосон бол гарыг нээх өөрийнх нь оролт байхгүй.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Нээх оролтыг дахин тохируулах</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Текст талбарт нээх</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows програмууд болон хөтчүүдэд товч дарахгүйгээр нээгдэнэ. Тоглоомууд текст талбараа өөрсдөө зурдаг тул тоглоомд дээрх оролтоор, эсвэл «Давхарга цэсийг нээлттэй барина» асаалттай үед давхаргаараа нээгдэнэ.</value></data>
@@ -6694,7 +6700,7 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>«Нээх оролт»-ыг барих хугацаанаас өмнө суллахад гарыг нээж эсвэл хаана. Илүү урт даралт юу ч хийхгүй.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>«Нээх оролт»-ыг даралтын хугацаа дотор гурван удаа дарахад гарыг нээж эсвэл хаана.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>«Нээх оролт»-ыг нэг удаа дарсны дараа даралтын хугацаа дуусахад гарыг нээж эсвэл хаана. Хугацаа дотор хоёр дахь удаа дарвал цуцлагдана.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Энэ слотод оноосон төхөөрөмж дээрх дурын оролт (мэдрэгч самбарын дохио зангаа, цэсний нүдийг оруулаад), эсвэл зэрэг барьсан хоёр оролт. «Нээх даралт» нь түүний даралт цэсийг хэрхэн нээж хаахыг шийдэх ба «Удирдах оролт» дараа нь зөвхөн тодруулгыг хөдөлгөнө. Хоосон бол «Удирдах оролт» цэсийг нээнэ.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Энэ слотод оноосон төхөөрөмж дээрх дурын оролт (мэдрэгч самбарын дохио зангаа, цэсний нүдийг оруулаад), эсвэл зэрэг барьсан хоёр оролт. «Нээх даралт» нь түүний даралт цэсийг хэрхэн нээж хаахыг шийдэх ба «Удирдах оролт» дараа нь зөвхөн тодруулгыг хөдөлгөнө. «Нээх оролт» хоосон үед цэсийг юу нээхийг түүний доорх мөрөнд бичсэн байна.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Оверлей холбогдоогүй оноосон төхөөрөмжүүдийг Төхөөрөмжүүд хуудсанд харагдах нэрээр нь жагсааж, дутуу төхөөрөмж байхгүй бол Бүгд холбогдсон гэж харуулна.</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Дэлгэцийн оверлей {0}</value></data>
   <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Оверлей нэмэх</value></data>
@@ -7269,6 +7275,7 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} түлхэхэд цэс нээгдэнэ</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} дарахад цэс нээгдэнэ</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0}-д хүрэхэд цэс нээгдэнэ</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>{0} доторх нүдээр цэс нээгдэнэ</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Цэсийг нээх эсвэл хаах «Нээх оролт»-ын даралт.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>«Нээх оролт»-ыг дармагц цэсийг нээж эсвэл хаана.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>«Нээх оролт»-ыг суллахад цэсийг нээж эсвэл хаана.</value></data>

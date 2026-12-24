@@ -4310,6 +4310,7 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>ለጥቅሉ የድምጽ ፋይሎችን ይምረጡ</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>ማክሮ</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>ይህ ሕዋስ የሚያስነሳው ማክሮ። ሕዋሱ በሚሠራበት ጊዜ የማክሮው የራሱ የማስነሻ ሁነታ ይተገበራል።</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>ይህ ሕዋስ የሚከፍተው ምናሌ። ይህ ምናሌ ይዘጋል፣ የተመረጠው ምናሌም የራሱ «የሚከፈተው በ» እንደተጫነ ሆኖ ይከፈታል። የተመረጠው ምናሌ በራሱ ቅንብሮች መሠረት ይዘጋል። ንብርብሩ ንቁ ካልሆነ ሕዋሱ ምንም አያደርግም።</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>የዚህን ሕዋስ አዶ ይምረጡ፦ ኢሞጂ፣ ከአዶ ጥቅል የሆነ ንጥል ወይም የምስል ፋይል።</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>አዶ የለም</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>አዶ ይምረጡ</value></data>
@@ -4747,8 +4748,10 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>ይህ ተግባር የሚተገብረውን የጠቋሚ ሁነታ ይምረጡ።</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>የጠቋሚ ሁነታ</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>የሺፍት ንብርብር</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>ምናሌ</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>የGuide LED ብሩህነት</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>ንብርብር ቀይር</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>ምናሌ ክፈት</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>የChroma ቀለም አዘጋጅ</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>ተግባሩ በሚሠራበት ጊዜ ለዚህ ምናባዊ መቆጣጠሪያ የተመደቡትን የRazer መሣሪያዎችና ተመሳሳይ ዓይነት ያላቸውን ሌሎች የRazer መሣሪያዎች ሁሉ በአንድ ቀለም ይቀባል።</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>ከላይ ለተቀመጠው የቆይታ ጊዜ ይህን ቀለም ለዚህ ምናባዊ መቆጣጠሪያ በተመደቡት የRazer መሣሪያዎችና ተመሳሳይ ዓይነት ባላቸው ሌሎች የRazer መሣሪያዎች ሁሉ ላይ ይቀባል፣ የRazer Chroma ረድፍ ሲመደብ ደግሞ በሁሉም የRazer መሣሪያዎች ላይ። ማንኛውም ምናባዊ መቆጣጠሪያ በ«መብራት እና ድምጽ» ስር የሚያዘጋጀውን መብራት ይሽራል፣ ከዚያም መብራቱን መልሶ ያስረክባል። ማስጀመሪያው ተጭኖ እስከተያዘ ድረስ ቀለሙን ለማቆየት የ«ተይዞ ሳለ» ሁነታን ከ«እስኪለቀቅ ድረስ» ድግግሞሽ ጋር ይጠቀሙ። ሁለት ማክሮዎች በአንድ ጊዜ ሲቀቡ በዝርዝሩ ውስጥ ዝቅ ብሎ ያለው ያሸንፋል፣ ስለዚህ የሙሉ ጫና ማክሮን ከቀላል ጫና መንታው በታች ያስቀምጡ። በሁለት ምናባዊ መቆጣጠሪያዎች ላይ ያሉ ማክሮዎች ተመሳሳይ ዓይነት የRazer መሣሪያ ሲቀቡ አነስተኛ የተጫዋች ቁጥር ያለው ያሸንፋል። Razer Synapse እየሠራ መሆን አለበት።</value></data>
@@ -4764,6 +4767,8 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} ለ{1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>ወደ ንብርብር {0} ቀይር</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>ይህን ቦታ ወደተመረጠው የሺፍት ንብርብር ያሸጋግራል። ንብርብሩ ሌላ መቀየር፣ የመቆለፊያ ወይም የዙር አንቂ፣ ወይም የመገለጫ መቀየር እስኪመጣ ድረስ ንቁ ሆኖ ይቆያል። «መሠረት» ወደ መሠረታዊው ንብርብር ይመልሳል። ተመሳሳዩ አዝራር በየንብርብሩ በተለያየ መንገድ እንዲቀይር ይህን ማክሮ ከላይ ላለ ንብርብር ይገድቡት።</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>ምናሌ ክፈት፦ {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>ከዚህ ቦታ ምናሌዎች አንዱን የራሱ «የሚከፈተው በ» እንደተጫነ አድርጎ ይከፍታል። በዚህ ቦታ ላይ ተከፍቶ የነበረው ምናሌ ይዘጋል፣ አዲሱም በራሱ ቅንብሮች መሠረት ይዘጋል። ንብርብሩ ንቁ ካልሆነ ምንም አይከሰትም።</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>የGuide አዝራር LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>የGuide ወይም Home አዝራር ብርሃን</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>የሚያበራው የGuide ወይም Home አዝራር ብሩህነት። Xbox One እና ከዚያ በኋላ ያሉ መቆጣጠሪያዎች በUSB ይቀበሉታል። የ2015 Steam Controller በማንኛውም ግንኙነት ይቀበለዋል፣ ሁሉም Steam Controllers አንድ ብሩህነት ይጋራሉ። Switch Pro Controllers እና የቀኝ Joy-Cons (ለብቻቸው፣ ተጣምረው ወይም በኃይል መሙያ መያዣው ውስጥ) በማንኛውም ግንኙነት ይቀበሉታል።</value></data>
@@ -5152,7 +5157,7 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>ሲለቁ አንድ ጊዜ ይፈጸማል፦ ጣትዎን ከሰሌዳው ያንሱ፣ ወይም ሕዋስ ደምቆ እያለ ስቲኩ ወደ መሃል እንዲመለስ ይተዉት።</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>ሕዋሱ ደምቆ እስካለ ድረስ ማሰሪያው ተይዞ ይቆያል። ጠቅታ አያስፈልግም።</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>ስቲኩ ወይም ጣቱ በመክፈቻ የሞተ ቀጠናው ውስጥ ሲያርፍ የሚመረጥ የመሃል ሕዋስ ያክላል።</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>ለስቲኮች፣ የቀለበት ሕዋሶች ከመድመቃቸው በፊት፣ እንዲሁም «የሚከፈተው በ» ባዶ ሆኖ ሳለ ምናሌው ከመከፈቱ በፊት ምን ያህል መግፋት እንዳለበት። በክብ ምናሌዎች ላይ ለስቲኮችም ለመዳሰሻ ሰሌዳዎችም የመሃል አካባቢ ነው፦ በውስጡ የመሃል ሕዋስ ካለ ይመረጣል።</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>ለስቲኮች፣ የቀለበት ሕዋሶች ከመድመቃቸው በፊት፣ እንዲሁም ምናሌውን የሚከፍተው መግፋቱ ሲሆን ምናሌው ከመከፈቱ በፊት ምን ያህል መግፋት እንዳለበት። በክብ ምናሌዎች ላይ ለስቲኮችም ለመዳሰሻ ሰሌዳዎችም የመሃል አካባቢ ነው፦ በውስጡ የመሃል ሕዋስ ካለ ይመረጣል።</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>በማያ ላይ ባለው ተደራቢ ላይ የእያንዳንዱን ሕዋስ መለያ ያሳያል።</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>በድር መቆጣጠሪያ ላይ አሳይ</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>ይህን ምናሌ በየድር መቆጣጠሪያው «የድር ምናሌዎች» አቀማመጥ ውስጥ እንደ ገጽ ያሳያል፣ በዚያም ሰድርን መታ ማድረግ ሕዋሱን ይፈጽማል።</value></data>
@@ -5160,12 +5165,12 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>የተደራቢ መጠን፣ ከመደበኛ መጠኑ በመቶኛ።</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>የተደራቢ ድፍንነት። 100% ሙሉ በሙሉ ድፍን ነው።</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>በተደራቢው ውስጥ በዚህ ሕዋስ ላይ የሚታይ ጽሑፍ።</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>ይህ ሕዋስ ሲፈጸም የሚያደርገው፦ «የቁልፍ ሰሌዳ ቁልፍ» የቁልፍ ሰሌዳ ቁልፍን ይጫናል፣ «የመቆጣጠሪያ አዝራር» በዚህ ቦታ ምናባዊ መቆጣጠሪያ ላይ አዝራርን ይጫናል። ወደ «ምንም» የተዘጋጀ ሕዋስ አሁንም ለማዛመጃዎችና ለማክሮ ማስጀመሪያዎች እንደ የምናሌ ንጥል ምንጭ ይፈጸማል።</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>ይህ ሕዋስ ሲፈጸም የሚያደርገው፦ «የቁልፍ ሰሌዳ ቁልፍ» የቁልፍ ሰሌዳ ቁልፍን ይጫናል፣ «የመቆጣጠሪያ አዝራር» በዚህ ቦታ ምናባዊ መቆጣጠሪያ ላይ አዝራርን ይጫናል፣ «ማክሮ» ከዚህ ቦታ ማክሮዎች አንዱን ያስነሳል፣ «ምናሌ ክፈት» ደግሞ ይህን ምናሌ ዘግቶ ሌላ ይከፍታል። ወደ «ምንም» የተዘጋጀ ሕዋስ አሁንም ለማዛመጃዎችና ለማክሮ ማስጀመሪያዎች እንደ የምናሌ ንጥል ምንጭ ይፈጸማል።</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>ከምናባዊ መቆጣጠሪያው አቀማመጥ ሳይሆን ለዚህ ቦታ ከተመደቡ አካላዊ መቆጣጠሪያዎች ይነበባል። ከታች ያሉት ሕዋሶች ምናሌው ምን እንደሚያወጣ ይገልጻሉ።</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>ብጁ ዘንጎች</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>መምሪያ X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>መምሪያ Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>ምናሌውን ለመምራት ማንኛቸውንም ሁለት ዘንጎች ይቅዱ፣ እያንዳንዳቸው ከመክፈቻ የሞተ ቀጠናው በላይ ይገፋሉ። «የሚከፈተው በ» ባዶ ሆኖ ሳለ ያ መግፋት ምናሌውንም ይከፍታል። ጆይስቲኮች፣ መሪዎች እና ሌሎች ጌምፓድ ያልሆኑ መሣሪያዎች ምናሌዎችን የሚያስተናግዱት በዚህ መንገድ ነው።</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>ምናሌውን ለመምራት ማንኛቸውንም ሁለት ዘንጎች ይቅዱ፣ እያንዳንዳቸው ከመክፈቻ የሞተ ቀጠናው በላይ ይገፋሉ። በ«የሚከፈተው በ» ስር ያለው መስመር ይህን ሲገልጽ ያ መግፋት ምናሌውንም ይከፍታል። ጆይስቲኮች፣ መሪዎች እና ሌሎች ጌምፓድ ያልሆኑ መሣሪያዎች ምናሌዎችን የሚያስተናግዱት በዚህ መንገድ ነው።</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>የጠቅታ ግብዓት</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>«በጠቅታ» እና «ጠቅታ ሲለቀቅ» የመፈጸሚያ ሁነታዎች የሚጠቀሙበት አዝራር፣ ከማንኛውም የተመደበ መሣሪያ ሊቀዳ ይችላል። ባዶ ከሆነ የአስተናጋጁን ነባሪ ይጠቀማል፦ የስቲክ ጠቅታ ወይም የመዳሰሻ ሰሌዳ ጠቅታ። በብጁ ዘንጎች የሚከፈቱ ምናሌዎች ነባሪ የላቸውም፣ ስለዚህ እነዚያን የመፈጸሚያ ሁነታዎች ለመጠቀም አንድ ይቅዱ።</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(የአስተናጋጅ ነባሪ)</value></data>
@@ -5472,6 +5477,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>ለድምጽ ማክሮዎች ለመናገር መጫን: ይህ ማክሮ ተጭኖ ሲያዝ አወቂው ያዳምጣል። በ«የድምጽ ማክሮዎችን አስተዳድር» ውስጥ «ማዳመጥ»ን ወደ «ለመናገር ይጫኑ» ያዘጋጁ።</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>ማይክሮፎን</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (እንዲህ ያለ ማክሮ የለም)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (እንዲህ ያለ ምናሌ የለም)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5585,7 +5591,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>መምሪያ ግብዓት</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>ንብርብሩ ይህን ምናሌ ክፍት በሚያቆይበት ጊዜ የደመቀውን ሕዋስ የሚመራው አካላዊ ግብዓት።</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>ለዚህ ቦታ ከተመደቡት አካላዊ መቆጣጠሪያዎች ይነበባል። ንብርብሩ ምናሌውን ይከፍታል፣ ይህ ግብዓት ደግሞ ይመራዋል። የምናሌው ሕዋሶች ምን እንደሚያወጣ ይገልጻሉ።</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ይህን ምናሌ የሚመራ ግብዓት፣ ለቦታው ከተመደቡ አካላዊ መቆጣጠሪያዎች የሚነበብ። «የሚከፈተው በ» ባዶ ሳለ ምናሌውንም ይከፍታል፦ ስቲክ ከመክፈቻ የሞተ ቀጠናው በላይ ሲገፋ፣ የመዳሰሻ ሰሌዳ ሲነካ።</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ይህን ምናሌ የሚመራ ግብዓት፣ ለቦታው ከተመደቡ አካላዊ መቆጣጠሪያዎች የሚነበብ። በ«የሚከፈተው በ» ስር ያለው መስመር ይህን ሲገልጽ ምናሌውንም ይከፍታል፦ ስቲክ ከመክፈቻ የሞተ ቀጠናው በላይ ሲገፋ፣ የመዳሰሻ ሰሌዳ ሲነካ።</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>የአዶ መጠን</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>ከምናሌው መደበኛ የአዶ መጠን አንጻር የአዶ መጠን፣ ከ25% እስከ 200%። አዶውን ማጽዳት ወደ 100% ይመልሰዋል።</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>«የጠቅታ ግብዓት» ተጭኖ እስካለ ድረስ የደመቀውን ሕዋስ ማያያዣ ተጭኖ ይይዛል። የደመቀ የክብ ምናሌ መሃል ስቲኩ ባረፈ ጊዜ ሊነሳ ይችላል።</value></data>
@@ -6350,7 +6356,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>ይህ ቅንብር አልገባም፦ {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD እነዚህ ግብዓቶች Windows ላይ እንዳይደርሱ አግዷል። በመሣሪያዎች ገጽ ላይ ለ{0} «የተዛመዱ ግብዓቶችን ዋጥ»ን ያብሩ፣ ይህም ይህ መገለጫ የሚያዛምዳቸውን ያግዳል።</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>በreWASD ውስጥ ፋይሉ {0}ን ያለ ማስወገጃ ስለሚያዛምደው አሁንም Windows ላይ ይደርሳል። «የተዛመዱ ግብዓቶችን ዋጥ» ሲበራ PadForge ይይዘዋል።</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>ንዑስ ምናሌዎቹ በአንድ ቀለበት ላይ ተጨማሪ ቦታዎች ሆነዋል።</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>ንዑስ ምናሌዎቹ ራሳቸውን የቻሉ ምናሌዎች ሆነዋል። እያንዳንዱ የሚከፈተው ስቲኩን በቦታው ላይ ሲለቁት ነው።</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>ስቲኩ ወደ መሃል ሲመለስ ወይም ንብርብሩ ሲያበቃ ይፈጸማል። የreWASD Apply አዝራር ጥቅም ላይ አይውልም።</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>ይህ ፋይል ሁለት መቆጣጠሪያዎችን ለያይቶ ያስቀምጣል። በPadForge ውስጥ በቦታው ላይ ያለ ማንኛውም መቆጣጠሪያ እነዚህን ማዛመጃዎች ያስነሳል።</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>የእንቅስቃሴ ፍጥነቱ ወይም ፍሊኩ አልገባም።</value></data>
@@ -6582,7 +6588,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>የዴይዚ ጎማ፦ ከስምንት ቡድኖች አንዱን ይምረጡ፣ ከዚያ ከአራቱ ቁምፊዎቹ አንዱን።</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>አቀማመጥን ዳግም አስጀምር</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>የሚከፈተው በ</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>ለዚህ ቦታ በተመደበ መሣሪያ ላይ ያለ ማንኛውም ግብዓት፣ የመዳሰሻ ሰሌዳ ምልክት ወይም የምናሌ ሕዋስ ጨምሮ፣ ወይም አንድ ላይ የተያዙ ሁለት ግብዓቶች። የቁልፍ ሰሌዳ መቆጣጠሪያ ካልተጠቀመበት በስተቀር ያው ግብዓት የቁልፍ ሰሌዳውን ይዘጋል። ባዶ ከሆነ ምንም ግብዓት አይከፍተውም።</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>ለዚህ ቦታ በተመደበ መሣሪያ ላይ ያለ ማንኛውም ግብዓት፣ የመዳሰሻ ሰሌዳ ምልክት ወይም የምናሌ ሕዋስ ጨምሮ፣ ወይም አንድ ላይ የተያዙ ሁለት ግብዓቶች። የቁልፍ ሰሌዳ መቆጣጠሪያ ካልተጠቀመበት በስተቀር ያው ግብዓት የቁልፍ ሰሌዳውን ይዘጋል። ባዶ ከሆነ የቁልፍ ሰሌዳው የሚከፍተው የራሱ ግብዓት የለውም።</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>የመክፈቻ ግብዓትን ዳግም አስጀምር</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>ለጽሑፍ ሳጥኖች ክፈት</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>በWindows መተግበሪያዎችና በአሳሾች ውስጥ፣ ያለ አዝራር። ጨዋታዎች የራሳቸውን የጽሑፍ ሳጥኖች ይስላሉ፣ ስለዚህ በጨዋታ ውስጥ ከላይ ባለው ግብዓት ይከፈታል፣ ወይም «ንብርብሩ ምናሌውን ክፍት ያቆያል» ሲበራ በንብርብሩ ይከፈታል።</value></data>
@@ -6665,7 +6671,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>«የሚከፈተው በ» ከመያዣ ጊዜው በፊት ሲለቀቅ የቁልፍ ሰሌዳውን ይከፍታል ወይም ይዘጋል። ረዘም ያለ መጫን ምንም አያደርግም።</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>«የሚከፈተው በ» በመጫኛ ጊዜ ገደቡ ውስጥ ሦስት ጊዜ ሲጫን የቁልፍ ሰሌዳውን ይከፍታል ወይም ይዘጋል።</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>ከአንድ የ«የሚከፈተው በ» መጫን በኋላ የመጫኛ ጊዜ ገደቡ ሲያበቃ የቁልፍ ሰሌዳውን ይከፍታል ወይም ይዘጋል። በጊዜ ገደቡ ውስጥ ሁለተኛ መጫን ይሰርዘዋል።</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>ለዚህ ቦታ በተመደበ መሣሪያ ላይ ያለ ማንኛውም ግብዓት፣ የመዳሰሻ ሰሌዳ ምልክት ወይም የምናሌ ሕዋስ ጨምሮ፣ ወይም አንድ ላይ የተያዙ ሁለት ግብዓቶች። «የሚከፈትበት መጫን» መጫኑ ምናሌውን እንዴት እንደሚከፍትና እንደሚዘጋ ይወስናል፣ «መምሪያ ግብዓት» ደግሞ ከዚያ ማድመቂያውን ብቻ ያንቀሳቅሳል። ባዶ ከሆነ «መምሪያ ግብዓት» ምናሌውን ይከፍታል።</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>ለዚህ ቦታ በተመደበ መሣሪያ ላይ ያለ ማንኛውም ግብዓት፣ የመዳሰሻ ሰሌዳ ምልክት ወይም የምናሌ ሕዋስ ጨምሮ፣ ወይም አንድ ላይ የተያዙ ሁለት ግብዓቶች። «የሚከፈትበት መጫን» መጫኑ ምናሌውን እንዴት እንደሚከፍትና እንደሚዘጋ ይወስናል፣ «መምሪያ ግብዓት» ደግሞ ከዚያ ማድመቂያውን ብቻ ያንቀሳቅሳል። «የሚከፈተው በ» ባዶ ሲሆን ከሥሩ ያለው የጽሑፍ መስመር ምናሌውን የሚከፍተው ምን እንደሆነ ይገልጻል።</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>ተደራቢው ያልተገናኙትን የተዛመዱ መሣሪያዎች «መሣሪያዎች» ገጹ በሚያሳያቸው ስሞች ይዘረዝራል፣ ምንም የጎደለ ከሌለ ደግሞ «ሁሉም ተገናኝተዋል» ይላል።</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>የማያ ተደራቢ {0}</value></data>
   <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>ተደራቢ አክል</value></data>
@@ -7230,6 +7236,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} ሲገፋ ምናሌው ይከፈታል</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} ሲጫን ምናሌው ይከፈታል</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} ሲነካ ምናሌው ይከፈታል</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>የ{0} ሕዋስ ምናሌውን ይከፍታል</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>ምናሌውን የሚከፍተው ወይም የሚዘጋው የ«የሚከፈተው በ» መጫን።</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>«የሚከፈተው በ» እንደተጫነ ወዲያውኑ ምናሌውን ይከፍታል ወይም ይዘጋል።</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>«የሚከፈተው በ» ሲለቀቅ ምናሌውን ይከፍታል ወይም ይዘጋል።</value></data>

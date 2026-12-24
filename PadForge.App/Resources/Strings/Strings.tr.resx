@@ -4451,6 +4451,7 @@ PadForge ayrıntıları PadForge.exe'nin yanındaki crash.log dosyasına yazamad
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Paket için ses dosyalarını seçin</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Bu hücrenin tetiklediği makro. Hücre tetiklendiği sürece makronun kendi tetikleme modu uygulanır.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Bu hücrenin açtığı menü. Bu menü kapanır ve seçilen menü, Açan giriş basılmış gibi açılır. Seçilen menü kendi ayarlarına göre kapanır. Katmanı etkin değilken hücre hiçbir şey yapmaz.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Bu hücrenin simgesini seçin: bir emoji, bir simge paketinden bir öğe veya bir resim dosyası.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Simge yok</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Simge seçin</value></data>
@@ -4891,8 +4892,10 @@ PadForge ayrıntıları PadForge.exe'nin yanındaki crash.log dosyasına yazamad
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Bu eylemin uygulayacağı işaretçi modunu seçin.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>İşaretçi modu</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Shift katmanı</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menü</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Guide LED parlaklığı</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Katman değiştir</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Menü aç</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Chroma rengini ayarla</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Eylem çalıştığı sürece bu sanal kontrolcüye atanmış Razer cihazlarını ve aynı türdeki diğer tüm Razer cihazlarını tek bir renge boyar.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Yukarıdaki süre boyunca bu rengi, bu sanal kontrolcüye atanmış Razer cihazlarına ve aynı türdeki diğer tüm Razer cihazlarına, Razer Chroma satırı atanmışsa tüm Razer cihazlarına boyar. Herhangi bir sanal kontrolcünün Aydınlatma ve Ses bölümünde ayarladığı aydınlatmayı geçersiz kılar, ardından aydınlatmayı geri verir. Rengi tetikleyici basılı tutulduğu sürece tutmak için Basılı tutulurken seçeneğini Bırakılana kadar ile birlikte kullanın. İki makro aynı anda boyadığında listede daha aşağıda olan önceliklidir, bu yüzden tam basış makrosunu hafif basış eşinin altına koyun. İki sanal kontrolcüdeki makrolar aynı türde bir Razer cihazını boyadığında daha küçük oyuncu numarası önceliklidir. Razer Synapse'in çalışıyor olması gerekir.</value></data>
@@ -4908,6 +4911,8 @@ PadForge ayrıntıları PadForge.exe'nin yanındaki crash.log dosyasına yazamad
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0}, {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Şu katmana geç: {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Bu yuvayı seçilen shift katmanına geçirir. Katman, başka bir geçişe, bir Kilit veya Döngü etkinleştiricisine ya da profil değişikliğine kadar devrede kalır. Temel, temel katmana döndürür. Aynı düğmenin katmana göre farklı yere geçmesi için bu makroyu yukarıdaki bir katmanla sınırlayın.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Menü aç: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Bu yuvanın menülerinden birini, Açan giriş basılmış gibi açar. Bu yuvada açık olan menü kapanır ve yenisi kendi ayarlarına göre kapanır. Katmanı etkin değilken hiçbir şey olmaz.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide düğmesi LED'i</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Guide veya Home düğmesinin ışığı</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Işıklı Guide veya Home düğmesinin parlaklığı. Xbox One ve sonraki kontrolcüler bunu USB üzerinden kabul eder. 2015 Steam Controller her bağlantıda kabul eder ve tüm Steam Controller'lar tek bir parlaklığı paylaşır. Switch Pro Controller'lar ve sağ Joy-Con'lar (tek başına, eşli veya şarj tutamağında) her bağlantıda kabul eder.</value></data>
@@ -5289,7 +5294,7 @@ PadForge ayrıntıları PadForge.exe'nin yanındaki crash.log dosyasına yazamad
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Bıraktığınızda bir kez tetiklenir: bir hücre vurgulanmışken parmağınızı yüzeyden kaldırın veya çubuğun merkeze dönmesine izin verin.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Atama, hücre vurgulandığı sürece basılı tutulur. Tıklama gerekmez.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Çubuk veya parmak Devreye girme ölü bölgesinin içinde dururken seçilen bir merkez hücre ekler.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Çubuklarda, halka hücreleri vurgulanmadan ve Açan giriş boşken menü açılmadan önce ne kadar itilmesi gerektiği. Dairesel menülerde ayrıca hem çubuklar hem dokunmatik yüzeyler için merkez bölgesidir: içindeyken, varsa merkez hücre seçilir.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Çubuklarda, halka hücreleri vurgulanmadan ve menüyü itme hareketi açtığında menü açılmadan önce ne kadar itilmesi gerektiği. Dairesel menülerde ayrıca hem çubuklar hem dokunmatik yüzeyler için merkez bölgesidir: içindeyken, varsa merkez hücre seçilir.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Her hücrenin etiketini ekran kaplamasında gösterir.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Web kontrolcüsünde göster</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Bu menüyü web kontrolcüsünün Web menüleri düzeninde bir sayfa olarak gösterir. Bir döşemeye dokunmak o hücreyi tetikler.</value></data>
@@ -5297,12 +5302,12 @@ PadForge ayrıntıları PadForge.exe'nin yanındaki crash.log dosyasına yazamad
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Kaplama boyutu (normal boyutunun yüzdesi olarak).</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Kaplama opaklığı. %100 tamamen opaktır.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Kaplamada bu hücrede gösterilen metin.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Bu hücrenin tetiklendiğinde ne yapacağı: "Klavye tuşu" bir klavye tuşuna, "Kontrolcü düğmesi" bu yuvanın sanal kontrolcüsündeki bir düğmeye basar. "Yok" olarak ayarlanan bir hücre yine de eşlemeler ve makro tetikleyicileri için menü öğesi kaynağı olarak tetiklenir.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Bu hücrenin tetiklendiğinde ne yapacağı: "Klavye tuşu" bir klavye tuşuna, "Kontrolcü düğmesi" bu yuvanın sanal kontrolcüsündeki bir düğmeye basar, "Makro" bu yuvanın makrolarından birini tetikler, "Menü aç" ise bu menüyü kapatıp başka bir menü açar. "Yok" olarak ayarlanan bir hücre yine de eşlemeler ve makro tetikleyicileri için menü öğesi kaynağı olarak tetiklenir.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Sanal kontrolcünün düzeninden değil, bu yuvaya atanmış fiziksel kontrolcülerden okunur. Menünün çıkışını aşağıdaki hücreler belirler.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Özel eksenler</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Yönlendirme X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Yönlendirme Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Menüyü yönlendirmek için herhangi iki ekseni kaydedin, her biri Devreye girme ölü bölgesinin ötesine itilir. Açan giriş boşken bu itme menüyü de açar. Joystickler, direksiyonlar ve oyun kumandası olmayan diğer cihazlar menüleri bu şekilde barındırır.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Menüyü yönlendirmek için herhangi iki ekseni kaydedin, her biri Devreye girme ölü bölgesinin ötesine itilir. Açan giriş altındaki satırda belirtildiğinde bu itme menüyü de açar. Joystickler, direksiyonlar ve oyun kumandası olmayan diğer cihazlar menüleri bu şekilde barındırır.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Tıklama girişi</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Tıklayınca ve Tıklama bırakılınca tetikleme modlarının kullandığı düğme. Atanmış herhangi bir cihazdan kaydedilebilir. Boş bırakılırsa barındıranın varsayılanı kullanılır: çubuk tıklaması veya dokunmatik yüzey tıklaması. Özel eksenler açıcılarının varsayılanı yoktur, bu yüzden o tetikleme modlarını kullanmak için bir düğme kaydedin.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(barındıran varsayılanı)</value></data>
@@ -5613,6 +5618,7 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Sesli makrolar için bas konuş: bu makro basılı tutulurken tanıyıcı dinler. Sesli makroları yönet bölümünde Dinleme ayarını Bas konuş yapın.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Mikrofon</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (böyle bir makro yok)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (böyle bir menü yok)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5726,7 +5732,7 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Yönlendiren giriş</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Katman bu menüyü açık tutarken vurgulanan hücreyi yönlendiren fiziksel giriş.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Bu yuvaya atanmış fiziksel kontrolcülerden okunur. Menüyü katman açar, bu giriş de onu yönlendirir. Çıkışını menünün hücreleri belirler.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Bu menüyü yönlendiren giriş. Yuvaya atanmış fiziksel kontrolcülerden okunur. Açan giriş boşken menüyü de açar: çubuk, Devreye girme ölü bölgesinin ötesine itildiğinde, dokunmatik yüzey ise dokunulduğunda.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Bu menüyü yönlendiren giriş. Yuvaya atanmış fiziksel kontrolcülerden okunur. Açan giriş altındaki satırda belirtildiğinde menüyü de açar: çubuk, Devreye girme ölü bölgesinin ötesine itildiğinde, dokunmatik yüzey ise dokunulduğunda.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Simge boyutu</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Menünün normal simge boyutuna göre simge boyutu, %25 ile %200 arası. Simgeyi temizlemek boyutu %100'e sıfırlar.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Tıklama girişi basılı tutulurken vurgulanan hücrenin atamasını basılı tutar. Vurgulanan bir dairesel merkez, çubuk dinlenirken de tetiklenebilir.</value></data>
@@ -6561,7 +6567,6 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Bu profil, Profiles klasörünün yanındaki Actions.xml dosyasında bulunmayan bir özel eylemi adlandırıyor: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Bu ayar aktarılmadı: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD bu girişlerin Windows'a ulaşmasını engelledi. Cihazlar sayfasında {0} için Eşlenmiş girişleri tüket ayarını açın, bu ayar bu profilin eşlediği girişleri engeller.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Alt menüleri, tek bir halkada daha fazla yuva oldu.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Çubuk merkeze döndüğünde veya katman bittiğinde onaylanır. reWASD'in Uygula düğmesi kullanılmaz.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Bu dosya iki denetleyiciyi birbirinden ayrı tutuyor. PadForge'da yuvadaki herhangi bir denetleyici bu eşlemeleri tetikler.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Hareket hızı veya hızlı çevirme aktarılmadı.</value></data>
@@ -6747,7 +6752,7 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Papatya çarkı: sekiz gruptan birini, sonra grubun dört karakterinden birini seçersiniz.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Düzeni sıfırla</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Açan giriş</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Bu yuvaya atanmış bir cihazdaki herhangi bir giriş (dokunmatik yüzey hareketi veya menü hücresi dahil) ya da birlikte basılı tutulan iki giriş. Aynı giriş klavyeyi kapatır, ancak bir klavye denetimi de onu kullanıyorsa kapatmaz. Boş olması, hiçbir girişin klavyeyi açmadığı anlamına gelir.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Bu yuvaya atanmış bir cihazdaki herhangi bir giriş (dokunmatik yüzey hareketi veya menü hücresi dahil) ya da birlikte basılı tutulan iki giriş. Aynı giriş klavyeyi kapatır, ancak bir klavye denetimi de onu kullanıyorsa kapatmaz. Boş olması, klavyeyi açan kendine ait bir giriş olmadığı anlamına gelir.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Açan girişi sıfırla</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Metin kutularında aç</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows uygulamalarında ve tarayıcılarda, düğmeye basmadan açılır. Oyunlar metin kutularını kendileri çizdiği için oyunda klavye yukarıdaki girişle açılır, Katman menüyü açık tutar açıksa katmanıyla açılır.</value></data>
@@ -6832,10 +6837,11 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Açan giriş basılı tutma süresi dolmadan bırakılınca klavyeyi açar veya kapatır. Daha uzun bir basış hiçbir şey yapmaz.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Açan giriş basma penceresi içinde üç kez basılınca klavyeyi açar veya kapatır.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Açan giriş bir kez basıldıktan sonra basma penceresi bitince klavyeyi açar veya kapatır. Pencere içindeki ikinci basış bunu iptal eder.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Bu yuvaya atanmış bir cihazdaki herhangi bir giriş (dokunmatik yüzey hareketi veya menü hücresi dahil) ya da birlikte basılı tutulan iki giriş. Açılma şekli, bu girişin basışının menüyü nasıl açıp kapatacağını belirler, Yönlendiren giriş ise yalnızca vurguyu hareket ettirir. Boş olması, menüyü Yönlendiren girişin açtığı anlamına gelir.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Bu yuvaya atanmış bir cihazdaki herhangi bir giriş (dokunmatik yüzey hareketi veya menü hücresi dahil) ya da birlikte basılı tutulan iki giriş. Açılma şekli, bu girişin basışının menüyü nasıl açıp kapatacağını belirler, Yönlendiren giriş ise yalnızca vurguyu hareket ettirir. Açan giriş boş olduğunda, altındaki satır menüyü neyin açtığını söyler.</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} itilince menü açılır</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} basılınca menü açılır</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} dokunuşu menüyü açar</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>{0} içindeki bir hücre menüyü açar</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Menüyü açan veya kapatan Açan giriş basışı.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Açan giriş basılır basılmaz menüyü açar veya kapatır.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Açan giriş bırakılınca menüyü açar veya kapatır.</value></data>
@@ -7372,6 +7378,7 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>her yön, basılı olduğu sürece basılı tutulur (Steam'in analog öykünmesi yönü darbeler halinde açıp kapatır, ne kadar uzağa itilirse darbeler o kadar uzar)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>analog okuması olmayan bir girişte hafif basış etkinleştiricisi (Steam bunu hiçbir zaman tetiklemez)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD'de {0}, dosya onu eşlemeyi kaldırmadan eşlediği için yine de Windows'a ulaşır. Eşlenmiş girişleri tüket açıkken PadForge onu engeller.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Alt menüleri ayrı menüler oldu. Her biri, çubuğu kendi yuvasının üzerinde bıraktığınızda açılır.</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows radyal bir çubuğun {0} ayarını itmenin açısına göre şekillendirir. PadForge'un çubuk ayarları düz bir itmeyi aynı, çapraz bir itmeyi farklı oynatır.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows jiroskop ölü bölgesini her eksende hareketin açısına göre ölçekler. PadForge ölü bölgenin tamamını her eksenden düşer, bu yüzden düz bir hareket aynı oynar, yavaş çapraz bir hareket ise daha geç başlar.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Katmanlar {0} ayarını farklı yapıyor, bu yüzden her biri kendi ayarını korur ve eğri en yakın üstel eğri olarak aktarılır.</value></data>

@@ -328,6 +328,7 @@ namespace PadForge.Tests
             Items =
             {
                 new MenuItemDefinition { Index = 0, Label = "Center", VirtualKey = 0x51 },
+                new MenuItemDefinition { Index = 1, Label = "More", OpenMenuId = 9 },
                 new MenuItemDefinition
                 {
                     Index = 2, Label = "Fire", XboxButtons = Gamepad.A,
@@ -372,6 +373,7 @@ namespace PadForge.Tests
                 Assert.Equal(a.Items[i].Icon, b.Items[i].Icon);
                 Assert.Equal(a.Items[i].IconScalePercent, b.Items[i].IconScalePercent);
                 Assert.Equal(a.Items[i].MacroName, b.Items[i].MacroName);
+                Assert.Equal(a.Items[i].OpenMenuId, b.Items[i].OpenMenuId);
             }
         }
 
@@ -407,6 +409,27 @@ namespace PadForge.Tests
             var loaded = (MappingSet)serializer.Deserialize(r);
             Assert.NotNull(loaded.Menus);
             Assert.Empty(loaded.Menus);
+        }
+
+        /// <summary>The menu an Open Menu cell names (#630) is written only
+        /// when there is one, so every saved menu keeps its shape.</summary>
+        [Fact]
+        public void MenuItem_OpenMenuId_IsWrittenOnlyWhenSet()
+        {
+            static string Xml(int target)
+            {
+                var set = new MappingSet();
+                set.Menus.Add(new MenuDefinitionEntry
+                {
+                    MenuId = 1, Items = { new MenuItemDefinition { Index = 1, Label = "Cell", OpenMenuId = target } },
+                });
+                using var w = new System.IO.StringWriter();
+                new System.Xml.Serialization.XmlSerializer(typeof(MappingSet)).Serialize(w, set);
+                return w.ToString();
+            }
+
+            Assert.DoesNotContain("OpenMenuId", Xml(0));
+            Assert.Contains("OpenMenuId=\"12\"", Xml(12));
         }
 
         [Fact]

@@ -421,6 +421,11 @@ namespace PadForge.Common.ConfigImport
         /// movement.</summary>
         public bool ConsumesTrigger;
 
+        /// <summary>True for a macro that opens a menu: every slot of the
+        /// file has the menus and opens its own, so every slot has the
+        /// macro.</summary>
+        public bool OnEverySlot;
+
         /// <summary>True for a macro the file keeps but triggers from nothing
         /// a profile holds, such as a DSX preset its shortcuts switch to. It
         /// ships with no trigger, for the user to bind.</summary>
@@ -1325,12 +1330,17 @@ namespace PadForge.Common.ConfigImport
 
             var macros = new List<MacroData>();
             int firstPadSlot = slotOfPad.Count > 0 ? slotOfPad.Values.First() : Math.Max(kbmSlot, 0);
-            int SlotOfMacro(ImportMacro m) => slotOfPad.TryGetValue(m.PadId, out int s) ? s : firstPadSlot;
+            IEnumerable<int> SlotsOfMacro(ImportMacro m)
+                => m.OnEverySlot ? Enumerable.Range(0, maxPads).Where(i => created[i])
+                    : new[] { slotOfPad.TryGetValue(m.PadId, out int s) ? s : firstPadSlot };
 
             foreach (var m in _macros)
             {
-                var data = ToMacroData(m, m.Layer, m.PairKey, SlotOfMacro(m));
-                if (data != null) macros.Add(data);
+                foreach (int slot in SlotsOfMacro(m))
+                {
+                    var data = ToMacroData(m, m.Layer, m.PairKey, slot);
+                    if (data != null) macros.Add(data);
+                }
             }
             foreach (var layer in _layers.Where(l => l.Expand))
             {
@@ -1343,8 +1353,11 @@ namespace PadForge.Common.ConfigImport
                     int pair = 0;
                     if (m.PairKey != 0 && !pairMap.TryGetValue(m.PairKey, out pair))
                         pairMap[m.PairKey] = pair = NextPairKey();
-                    var data = ToMacroData(m, layer.Mask, pair, SlotOfMacro(m));
-                    if (data != null) macros.Add(data);
+                    foreach (int slot in SlotsOfMacro(m))
+                    {
+                        var data = ToMacroData(m, layer.Mask, pair, slot);
+                        if (data != null) macros.Add(data);
+                    }
                 }
             }
 

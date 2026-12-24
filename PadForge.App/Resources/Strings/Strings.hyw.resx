@@ -4306,6 +4306,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Ընտրել ձայնային ֆայլեր փաթեթին համար</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Մաքրօ</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Մաքրօն, որ այս բջիջը կը գործարկէ։ Մաքրօյի սեփական գործարկման կերպը կը կիրարկուի, մինչ բջիջը գործարկուած է։</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Ցանկը, որ այս բջիջը կը բանայ։ Այս ցանկը կը փակուի, եւ ընտրուած ցանկը կը բացուի այնպէս, կարծես անոր «Կը բացուի» մուտքը սեղմուած ըլլար։ Ընտրուած ցանկը կը փակուի իր սեփական կարգաւորումներով։ Մինչ անոր շերտը գործօն չէ, բջիջը ոչինչ կ'ընէ։</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Ընտրել այս բջիջի պատկերակը. էմոճի, պատկերակներու փաթեթի տարր կամ պատկերի ֆայլ։</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Առանց պատկերակի</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Ընտրել պատկերակ</value></data>
@@ -4743,8 +4744,10 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Ընտրեցէք ցուցիչի այն կերպը, որ այս գործողութիւնը կը կիրառէ։</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Ցուցիչի կերպ</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Փոխանցման շերտ</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Ցանկ</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Guide LED-ի պայծառութիւն</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Փոխել շերտը</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Բանալ ցանկը</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Սահմանել Chroma գոյնը</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Այս վիրթուալ կառավարիչին յատկացուած Razer սարքերը եւ անոնց տեսակի միւս բոլոր Razer սարքերը կը ներկէ մէկ գոյնով, մինչ գործողութիւնը կ'ընթանայ։</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Վերի տեւողութեան ընթացքին այս գոյնը կը ներկէ այս վիրթուալ կառավարիչին յատկացուած Razer սարքերուն եւ անոնց տեսակի միւս բոլոր Razer սարքերուն վրայ, կամ բոլոր Razer սարքերուն վրայ, երբ Razer Chroma տողը յատկացուած է։ Ան կը գերազանցէ այն լուսաւորումը, որ որեւէ վիրթուալ կառավարիչ կը սահմանէ «Լոյսեր եւ ձայն» բաժինին մէջ, ապա լուսաւորումը ետ կը յանձնէ։ Գոյնը գործարկիչը պահելու ամբողջ ընթացքին պահելու համար գործածեցէք «Պահած ատեն» կերպը «Մինչեւ ազատում» կրկնութեամբ։ Երբ երկու մաքրօ միաժամանակ կը ներկեն, ցանկին մէջ աւելի վարինը կը յաղթէ, ուստի ամբողջական սեղմումի մաքրօն դրէք իր թեթեւ սեղմումի զոյգին տակ։ Երբ երկու վիրթուալ կառավարիչներու մաքրօները Razer սարքի նոյն տեսակը կը ներկեն, աւելի փոքր խաղացողի համարը կը յաղթէ։ Կը պահանջէ, որ Razer Synapse աշխատի։</value></data>
@@ -4760,6 +4763,8 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0}, {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Անցնիլ {0} շերտին</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Այս խցիկը կը փոխադրէ ընտրուած փոխանցման շերտին։ Շերտը գործօն կը մնայ մինչեւ յաջորդ փոխումը, «Ամրացում» կամ «Շրջան» գործարկիչ մը, կամ փրոֆիլի փոխում։ «Հիմք» ընտրանքը կը վերադարձնէ հիմնական շերտին։ Վերը այս մաքրօն կապեցէք շերտի մը, որպէսզի նոյն կոճակը իւրաքանչիւր շերտի մէջ տարբեր տեղ փոխադրէ։</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Բանալ ցանկը՝ {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Կը բանայ այս խցիկի ցանկերէն մէկը այնպէս, կարծես անոր «Կը բացուի» մուտքը սեղմուած ըլլար։ Այս խցիկին վրայ բաց եղող ցանկը կը փակուի, իսկ նորը կը փակուի իր սեփական կարգաւորումներով։ Մինչ անոր շերտը գործօն չէ, ոչինչ կը պատահի։</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide կոճակի LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Guide կամ Home կոճակին լոյսը</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Լուսաւորուող Guide կամ Home կոճակի պայծառութիւնը։ Xbox One եւ աւելի ուշ կառավարիչները զայն կ'ընդունին USB-ով։ 2015-ի Steam Controller-ը զայն կ'ընդունի որեւէ կապով, եւ բոլոր Steam Controller-ները նոյն պայծառութիւնը կը բաժնեն։ Switch Pro Controller-ները եւ աջ Joy-Con-ները (առանձին, զոյգով կամ լիցքաւորման բռնակին մէջ) զայն կ'ընդունին որեւէ կապով։</value></data>
@@ -5148,7 +5153,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Մէկ անգամ կը գործարկուի, երբ ազատէք՝ ձեր մատը վերցուցէք վահանակէն, կամ թողէք, որ լծակը ետ դառնայ կեդրոն, մինչ բջիջ մը ընտրուած է։</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Կապը պահուած կը մնայ բջիջին ընտրուած ըլլալու ամբողջ ընթացքին։ Կտտոց պէտք չէ։</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Կ'աւելցնէ կեդրոնական բջիջ մը, որ կ'ընտրուի, երբ լծակը կամ մատը կը հանգչի «Միացման մեռեալ գօտի»-ին ներսը։</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Լծակներու համար՝ որքան պէտք է հրել, որպէսզի օղակի բջիջները ընտրուին, եւ ցանկը բացուի, երբ «Կը բացուի»-ն պարապ է։ Շրջանաձեւ ցանկերու մէջ ան նաեւ կեդրոնական շրջանն է լծակներու եւ հպման վահանակներու համար՝ անոր ներսը կեդրոնական բջիջը կ'ընտրուի, եթէ գոյութիւն ունի։</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Լծակներու համար՝ որքան պէտք է հրել, որպէսզի օղակի բջիջները ընտրուին, եւ ցանկը բացուի, երբ հրելը զայն կը բանայ։ Շրջանաձեւ ցանկերու մէջ ան նաեւ կեդրոնական շրջանն է լծակներու եւ հպման վահանակներու համար՝ անոր ներսը կեդրոնական բջիջը կ'ընտրուի, եթէ գոյութիւն ունի։</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Իւրաքանչիւր բջիջի պիտակը ցուցադրել պաստառի վերադիրին վրայ։</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Ցուցադրել ցանցային կառավարիչին վրայ</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Այս ցանկը կը ցուցադրէ ցանցային կառավարիչի «Ցանցային ցանկեր» դասաւորութեան մէկ էջին մէջ, ուր սալիկի մը վրայ հպումը կը գործարկէ անոր բջիջը։</value></data>
@@ -5156,12 +5161,12 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Վերադիրի չափը՝ իր սովորական չափի տոկոսով։</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Վերադիրի անթափանցութիւնը։ 100%-ը ամբողջովին անթափանց է։</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Այս բջիջին վրայ վերադիրին մէջ ցուցադրուող գրութիւնը։</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Ինչ կ՚ընէ այս բջիջը, երբ գործարկուի: «Ստեղնաշարի ստեղն»-ը կը սեղմէ ստեղնաշարի ստեղն մը, «Կառավարիչի կոճակ»-ը կը սեղմէ կոճակ մը այս խցիկի վիրթուալ կառավարիչին վրայ։ «Ոչ մէկ»-ի կարգաւորուած բջիջը տակաւին կը գործարկուի իբրեւ ցանկի տարրի աղբիւր՝ համապատասխանեցումներու եւ մաքրօի գործարկիչներու համար։</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Ինչ կ՚ընէ այս բջիջը, երբ գործարկուի: «Ստեղնաշարի ստեղն»-ը կը սեղմէ ստեղնաշարի ստեղն մը, «Կառավարիչի կոճակ»-ը կը սեղմէ կոճակ մը այս խցիկի վիրթուալ կառավարիչին վրայ, «Մաքրօ»-ն կը գործարկէ այս խցիկի մաքրօներէն մէկը, իսկ «Բանալ ցանկը» կը փակէ այս ցանկը եւ կը բանայ ուրիշ մը։ «Ոչ մէկ»-ի կարգաւորուած բջիջը տակաւին կը գործարկուի իբրեւ ցանկի տարրի աղբիւր՝ համապատասխանեցումներու եւ մաքրօի գործարկիչներու համար։</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Կը կարդացուի այս խցիկին յատկացուած ֆիզիքական կառավարիչներէն, ոչ թէ վիրթուալ կառավարիչի դասաւորութենէն։ Ստորեւի բջիջները կ'որոշեն, թէ ցանկը ինչ կը ղրկէ։</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Յատուկ առանցքներ</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Ուղղորդում X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Ուղղորդում Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Արձանագրեցէք որեւէ երկու առանցք՝ ցանկը ուղղորդելու համար, իւրաքանչիւրը հրելով «Միացման մեռեալ գօտի»-էն անդին։ Երբ «Կը բացուի»-ն պարապ է, այդ հրումը նաեւ կը բանայ ցանկը։ Այսպէս ջոյսթիքները, ղեկերը եւ խաղակառավարիչ չեղող այլ սարքերը կրնան ցանկեր բանալ։</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Արձանագրեցէք որեւէ երկու առանցք՝ ցանկը ուղղորդելու համար, իւրաքանչիւրը հրելով «Միացման մեռեալ գօտի»-էն անդին։ Երբ «Կը բացուի»-ի տակի տողը այդպէս ըսէ, այդ հրումը նաեւ կը բանայ ցանկը։ Այսպէս ջոյսթիքները, ղեկերը եւ խաղակառավարիչ չեղող այլ սարքերը կրնան ցանկեր բանալ։</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Կտտոցի մուտք</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Այն կոճակը, որ «Կտտոցով» եւ «Կտտոցի ազատումով» գործարկման կերպերը կը գործածեն, արձանագրելի որեւէ յատկացուած սարքէ։ Դատարկ ըլլալու պարագային կը պահուի բացողին լռելեայնը՝ լծակի կտտոցը կամ հպման վահանակի կտտոցը։ «Յատուկ առանցքներ» բացողները լռելեայն չունին, ուստի այդ գործարկման կերպերը գործածելու համար մէկը արձանագրեցէք։</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(բացողին լռելեայնը)</value></data>
@@ -5464,6 +5469,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Սեղմէ ու խօսէ ձայնային մաքրօներու համար՝ մինչ այս մաքրօն սեղմած կը պահուի, ճանաչիչը կ'ունկնդրէ։ Ձայնային մաքրօներու կառավարման մէջ «Ունկնդրում» կարգաւորումը դրէք «Սեղմէ ու խօսէ» արժէքին։</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Խօսափող</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (այդպիսի մաքրօ չկայ)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (այդպիսի ցանկ չկայ)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5577,7 +5583,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Ուղղորդիչ մուտք</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Ֆիզիքական մուտքը, որ կ'ուղղորդէ ընդգծուած բջիջը, մինչ շերտը այս ցանկը բաց կը պահէ։</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Կը կարդացուի այս խցիկին նշանակուած ֆիզիքական կառավարիչներէն։ Շերտը կը բանայ ցանկը, եւ այս մուտքը կ'ուղղորդէ զայն։ Ցանկին բջիջները կ'որոշեն անոր ելքը։</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Այն մուտքը, որ կ'ուղղորդէ այս ցանկը, կարդացուած խցիկին յատկացուած ֆիզիքական կառավարիչներէն։ Երբ «Կը բացուի»-ն պարապ է, ան նաեւ կը բանայ ցանկը, լծակը՝ «Միացման մեռեալ գօտի»-էն անդին հրուելով, իսկ հպման վահանակը՝ հպումով։</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Այն մուտքը, որ կ'ուղղորդէ այս ցանկը, կարդացուած խցիկին յատկացուած ֆիզիքական կառավարիչներէն։ Երբ «Կը բացուի»-ի տակի տողը այդպէս ըսէ, ան նաեւ կը բանայ ցանկը, լծակը՝ «Միացման մեռեալ գօտի»-էն անդին հրուելով, իսկ հպման վահանակը՝ հպումով։</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Պատկերակի չափ</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Պատկերակի չափը՝ ցանկին սովորական պատկերակի չափին նկատմամբ, 25%-էն մինչեւ 200%։ Պատկերակը մաքրելը զայն կը վերակայէ 100%-ի։</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Ընդգծուած բջիջին կապը սեղմած կը պահէ, մինչ «Սեղմման մուտքը» սեղմած կը պահուի։ Ընդգծուած շրջանաձեւ կեդրոն մը կրնայ գործել, մինչ լծակը հանգիստ է։</value></data>
@@ -6323,7 +6329,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Այս կարգաւորումը չփոխանցուեցաւ՝ {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD-ը կ'արգիլէր, որ այս մուտքերը հասնին Windows-ին։ Միացուցէք «Կլանել համապատասխանեցուած մուտքերը» {0}-ի համար «Սարքեր» էջին վրայ, որ կ'արգիլէ այս փրոֆիլին համապատասխանեցուցածները։</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD-ի մէջ {0}-ը տակաւին կը հասնի Windows-ին, որովհետեւ նիշքը զայն կը համապատասխանեցնէ առանց արգիլելու։ Երբ «Կլանել համապատասխանեցուած մուտքերը» միացած է, PadForge-ը զայն ետ կը պահէ։</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Անոր ենթացանկերը դարձան աւելի շատ խցիկներ մէկ օղակի վրայ։</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Անոր ենթացանկերը դարձան առանձին ցանկեր։ Իւրաքանչիւրը կը բացուի, երբ լծակը ազատ ձգէք անոր խցիկին վրայ։</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Կը հաստատուի, երբ լծակը կեդրոն վերադառնայ կամ շերտը աւարտի։ reWASD-ի Apply կոճակը չի գործածուիր։</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Այս նիշքը երկու կառավարիչ իրարմէ զատ կը պահէ։ PadForge-ի մէջ խցիկին վրայի որեւէ կառավարիչ կը գործարկէ այս համապատասխանեցումները։</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Շարժման արագութիւնը կամ ֆլիքը չփոխանցուեցաւ։</value></data>
@@ -6575,7 +6581,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Ծաղկաձեւ անիւը՝ ընտրեցէք ութ խումբերէն մէկը, ապա անոր չորս նշաններէն մէկը։</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Վերակայել դասաւորութիւնը</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Կը բացուի</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Այս խցիկին յատկացուած սարքի մը որեւէ մուտք, ներառեալ հպման վահանակի շարժում մը կամ ցանկի բջիջ մը, կամ միասին սեղմած պահուած երկու մուտք։ Նոյն մուտքը կը փակէ ստեղնաշարը, եթէ ստեղնաշարի կառավարում մըն ալ զայն չի գործածեր։ Պարապ ըլլալը կը նշանակէ, որ ոչ մէկ մուտք կը բանայ զայն։</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Այս խցիկին յատկացուած սարքի մը որեւէ մուտք, ներառեալ հպման վահանակի շարժում մը կամ ցանկի բջիջ մը, կամ միասին սեղմած պահուած երկու մուտք։ Նոյն մուտքը կը փակէ ստեղնաշարը, եթէ ստեղնաշարի կառավարում մըն ալ զայն չի գործածեր։ Պարապ ըլլալը կը նշանակէ, որ ստեղնաշարը չունի զինք բացող սեփական մուտք մը։</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Վերակայել բացող մուտքը</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Բանալ գրութեան դաշտերու համար</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows-ի յաւելուածներուն եւ զննարկիչներուն մէջ՝ առանց կոճակի։ Խաղերը իրենց գրութեան դաշտերը իրենք կը գծեն, ուստի խաղի մը մէջ ան կը բացուի վերի մուտքով, կամ իր շերտով, երբ «Շերտը ցանկը բաց կը պահէ»-ն միացած է։</value></data>
@@ -6658,7 +6664,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Կը բանայ կամ կը փակէ ստեղնաշարը, երբ «Կը բացուի» մուտքը ազատուի պահման տեւողութենէն առաջ։ Աւելի երկար սեղմում մը ոչինչ կ'ընէ։</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Կը բանայ կամ կը փակէ ստեղնաշարը, երբ «Կը բացուի» մուտքը երեք անգամ սեղմուի սեղմման պատուհանին ընթացքին։</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Կը բանայ կամ կը փակէ ստեղնաշարը, երբ սեղմման պատուհանը աւարտի «Կը բացուի» մուտքին մէկ սեղմումէն ետք։ Պատուհանին ներսը երկրորդ սեղմում մը կը չեղարկէ զայն։</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Այս խցիկին յատկացուած սարքի մը որեւէ մուտք, ներառեալ հպման վահանակի շարժում մը կամ ցանկի բջիջ մը, կամ միասին սեղմած պահուած երկու մուտք։ «Բացման կերպ»-ը կ'որոշէ, թէ անոր սեղմումը ինչպէս կը բանայ ու կը փակէ ցանկը, եւ «Ուղղորդիչ մուտք»-ը այդ ատեն միայն կը շարժէ ընդգծումը։ Պարապ ըլլալը կը նշանակէ, որ «Ուղղորդիչ մուտք»-ը կը բանայ ցանկը։</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Այս խցիկին յատկացուած սարքի մը որեւէ մուտք, ներառեալ հպման վահանակի շարժում մը կամ ցանկի բջիջ մը, կամ միասին սեղմած պահուած երկու մուտք։ «Բացման կերպ»-ը կ'որոշէ, թէ անոր սեղմումը ինչպէս կը բանայ ու կը փակէ ցանկը, եւ «Ուղղորդիչ մուտք»-ը այդ ատեն միայն կը շարժէ ընդգծումը։ Երբ «Կը բացուի»-ն պարապ է, անոր տակի տողը կ'ըսէ, թէ ինչ բան կը բանայ ցանկը։</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Վերադիրը կը ցուցակագրէ միացած չեղող համապատասխանեցուած սարքերը՝ «Սարքեր» էջին ցուցադրած անուններով, եւ կ՚ըսէ «Բոլորը միացած են», երբ ոչ մէկը կը պակսի։</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Պաստառի ծածկոյթ {0}</value></data>
   <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Աւելցնել ծածկոյթ</value></data>
@@ -7229,6 +7235,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Ցանկը կը բացուի {0} հրելով</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Ցանկը կը բացուի {0} սեղմելով</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Ցանկը կը բացուի {0} հպումով</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Ցանկը կը բացուի ուրիշ ցանկի մը բջիջէն՝ {0}</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>«Կը բացուի» մուտքին այն սեղմումը, որ կը բանայ կամ կը փակէ ցանկը։</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Կը բանայ կամ կը փակէ ցանկը անմիջապէս, երբ «Կը բացուի» մուտքը սեղմուի։</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Կը բանայ կամ կը փակէ ցանկը, երբ «Կը բացուի» մուտքը ազատուի։</value></data>

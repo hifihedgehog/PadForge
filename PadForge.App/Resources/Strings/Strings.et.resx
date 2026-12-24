@@ -4330,6 +4330,7 @@ PadForge ei saanud üksikasju faili crash.log kirjutada kausta, kus asub PadForg
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Valige paketi helifailid</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Makro, mille see lahter käivitab. Lahtri käivitamisel kehtib makro enda käivitusrežiim.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menüü, mille see lahter avab. See menüü sulgub ja valitud menüü avaneb, nagu oleks vajutatud selle Avamise sisendit. Valitud menüü sulgub oma sätete järgi. Kuni selle kiht pole aktiivne, ei tee lahter midagi.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Valige selle lahtri ikoon: emotikon, ikoonipaketi kirje või pildifail.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Ikoon puudub</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Vali ikoon</value></data>
@@ -4767,8 +4768,10 @@ PadForge ei saanud üksikasju faili crash.log kirjutada kausta, kus asub PadForg
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Valige osuti režiim, mida see toiming rakendab.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Osuti režiim</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Shift-kiht</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menüü</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Guide-nupu LED-i heledus</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Vaheta kihti</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Ava menüü</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Määra Chroma värv</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Värvib toimingu ajal sellele virtuaalsele kontrollerile määratud Razeri seadmed ja kõik teised sama tüüpi Razeri seadmed ühte värvi.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Värvib ülal määratud kestuse jooksul selle värviga sellele virtuaalsele kontrollerile määratud Razeri seadmed ja kõik teised sama tüüpi Razeri seadmed või, kui määratud on rida Razer Chroma, kõik Razeri seadmed. See alistab mis tahes virtuaalse kontrolleri jaotises Valgustus ja heli määratud valgustuse ning annab seejärel valgustuse tagasi. Värvi hoidmiseks seni, kuni käivitajat hoitakse all, kasutage valikut Hoidmise ajal koos valikuga Kuni vabastamiseni. Kui kaks makrot värvivad korraga, võidab loendis allpool olev, seega pange täisvajutuse makro selle pehme vajutuse kaksiku alla. Kui kahe virtuaalse kontrolleri makrod värvivad sama tüüpi Razeri seadet, võidab väiksem mängija number. Vajab töötavat Razer Synapse'i.</value></data>
@@ -4784,6 +4787,8 @@ PadForge ei saanud üksikasju faili crash.log kirjutada kausta, kus asub PadForg
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} ({1} ms)</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Lülitu kihile {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Viib selle pesa valitud Shift-kihile. Kiht jääb aktiivseks kuni järgmise vahetuse, lukustus- või tsükliaktivaatori või profiili vahetamiseni. Valik Põhikiht viib tagasi põhikihti. Määrake see makro ülal mõnele kihile, et sama nupp viiks igas kihis erinevasse kohta.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Ava menüü: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Avab ühe selle pesa menüü, nagu oleks vajutatud selle Avamise sisendit. Selles pesas avatud olnud menüü sulgub ja uus sulgub oma sätete järgi. Kuni selle kiht pole aktiivne, ei juhtu midagi.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide-nupu LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Guide- või Home-nupu hõõgus</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Helendava Guide- või Home-nupu heledus. Xbox One ja uuemad kontrollerid aktsepteerivad seda USB kaudu. 2015. aasta Steam Controller aktsepteerib seda iga ühenduse kaudu ja kõigil Steam Controlleritel on ühine heledus. Switch Pro kontrollerid ja parempoolsed Joy-Con-kontrollerid (eraldi, paaris või laadimishoidikus) aktsepteerivad seda iga ühenduse kaudu.</value></data>
@@ -5172,7 +5177,7 @@ PadForge ei saanud üksikasju faili crash.log kirjutada kausta, kus asub PadForg
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Käivitub üks kord lahti laskmisel: tõstke sõrm plaadilt või laske kangil keskele tagasi hüpata, kui lahter on esile tõstetud.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Sidumist hoitakse kogu aja, kui lahter on esile tõstetud. Klõpsu pole vaja.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Lisab keskmise lahtri, mis on valitud, kui kang või sõrm on rakendumise surnud tsooni sees.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Kangide puhul see, kui kaugele tuleb lükata, enne kui ringi lahtrid esile tõstetakse ja kuni Avamise sisend on tühi, ka enne kui menüü avaneb. Radiaalmenüüdes on see ka nii kangide kui ka puuteplaatide keskala: selle sees valitakse keskmine lahter, kui see on olemas.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Kangide puhul see, kui kaugele tuleb lükata, enne kui ringi lahtrid esile tõstetakse, ja kui menüü avab lükkamine, ka enne kui menüü avaneb. Radiaalmenüüdes on see ka nii kangide kui ka puuteplaatide keskala: selle sees valitakse keskmine lahter, kui see on olemas.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Kuva iga lahtri silt ekraani ülekattel.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Kuva veebikontrolleris</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Kuvab selle menüü veebikontrolleri paigutuse Veebimenüüd lehena, kus paani puudutus käivitab selle lahtri.</value></data>
@@ -5180,12 +5185,12 @@ PadForge ei saanud üksikasju faili crash.log kirjutada kausta, kus asub PadForg
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Ülekatte suurus protsentides tavasuurusest.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Ülekatte läbipaistmatus. 100% on täiesti läbipaistmatu.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Tekst, mida selles lahtris ülekattel kuvatakse.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Mida see lahter käivitumisel teeb: „Klaviatuuri klahv“ vajutab klaviatuuri klahvi, „Kontrolleri nupp“ vajutab selle pesa virtuaalse kontrolleri nuppu. Lahter, mille väärtus on „Puudub“, käivitub siiski menüüelemendi allikana vastendustele ja makrode käivitajatele.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Mida see lahter käivitumisel teeb: „Klaviatuuri klahv“ vajutab klaviatuuri klahvi, „Kontrolleri nupp“ vajutab selle pesa virtuaalse kontrolleri nuppu, „Makro“ käivitab ühe selle pesa makrodest ja „Ava menüü“ sulgeb selle menüü ning avab teise. Lahter, mille väärtus on „Puudub“, käivitub siiski menüüelemendi allikana vastendustele ja makrode käivitajatele.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Loetakse sellele pesale määratud füüsilistest kontrolleritest, mitte virtuaalse kontrolleri paigutusest. Allolevad lahtrid määravad, mida menüü väljastab.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Kohandatud teljed</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Juhtimine X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Juhtimine Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Lindistage menüü juhtimiseks mis tahes kaks telge, mõlemat rakendumise surnud tsoonist kaugemale lükates. Kuni Avamise sisend on tühi, avab see lükkamine menüü samuti. Nii saavad juhtkangid, roolid ja muud mängupuldist erinevad seadmed menüüsid kasutada.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Lindistage menüü juhtimiseks mis tahes kaks telge, mõlemat rakendumise surnud tsoonist kaugemale lükates. Kui Avamise sisendi all olev rida seda ütleb, avab see lükkamine menüü samuti. Nii saavad juhtkangid, roolid ja muud mängupuldist erinevad seadmed menüüsid kasutada.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Klõpsusisend</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Nupp, mida kasutavad käivitusrežiimid Klõpsamisel ja Klõpsu vabastamisel, lindistatav mis tahes määratud seadmest. Tühjana jääb kehtima avaja vaikeväärtus: kangi klõps või puuteplaadi klõps. Kohandatud telgedega avajatel vaikeväärtust pole, seega nende käivitusrežiimide kasutamiseks lindistage nupp.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(avaja vaikeväärtus)</value></data>
@@ -5490,6 +5495,7 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Vajuta ja räägi häälmakrode jaoks: kuni seda makrot hoitakse all, tuvastaja kuulab. Määrake jaotises Halda häälmakrosid valiku Kuulamine väärtuseks Vajuta ja räägi.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Mikrofon</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (sellist makrot pole)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (sellist menüüd pole)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5603,7 +5609,7 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Juhtimise sisend</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Füüsiline sisend, mis juhib esiletõstetud lahtrit, kuni kiht hoiab seda menüüd avatuna.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Loetakse sellele pesale määratud füüsilistest kontrolleritest. Kiht avab menüü ja see sisend juhib seda. Menüü lahtrid määravad selle väljundi.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Sisend, mis seda menüüd juhib, loetakse pesale määratud füüsilistest kontrolleritest. Kui Avamise sisend on tühi, avab see ka menüü: kang siis, kui see lükatakse rakendumise surnud tsoonist kaugemale, puuteplaat puudutamisel.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Sisend, mis seda menüüd juhib, loetakse pesale määratud füüsilistest kontrolleritest. Kui Avamise sisendi all olev rida seda ütleb, avab see ka menüü: kang siis, kui see lükatakse rakendumise surnud tsoonist kaugemale, puuteplaat puudutamisel.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Ikooni suurus</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Ikooni suurus menüü tavalise ikoonisuuruse suhtes, 25% kuni 200%. Ikooni eemaldamine lähtestab selle väärtusele 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Hoiab esiletõstetud lahtri sidumist, kuni klõpsusisendit hoitakse all. Esiletõstetud radiaalne keskosa võib käivituda ka siis, kui kang on puhkeasendis.</value></data>
@@ -6355,7 +6361,7 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>See säte ei tulnud kaasa: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD takistas nende sisendite jõudmist Windowsi. Lülitage lehel Seadmed seadme {0} jaoks sisse Neela vastendatud sisendid, mis peatab need, mida see profiil vastendab.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD puhul jõuab {0} endiselt Windowsi, sest fail vastendab selle ilma tühistamiseta. Kui Neela vastendatud sisendid on sees, hoiab PadForge selle tagasi.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Selle alammenüüd muutusid ühe ringi lisapesadeks.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Selle alammenüüd muutusid eraldi menüüdeks. Igaüks avaneb, kui lasete kangi selle pesa peal lahti.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Kinnitab, kui kang naaseb keskele või kiht lõpeb. reWASD nuppu Apply ei kasutata.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>See fail hoiab kaht kontrollerit lahus. PadForge'is käivitab neid vastendusi mis tahes kontroller pesas.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Liikumiskiirus või Flick ei tulnud kaasa.</value></data>
@@ -6626,7 +6632,7 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Klaviatuuri kumbki pool saab oma juhtimissisendi ja oma trükkimissisendi.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Lähtesta paigutus</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Avamise sisend</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Mis tahes sisend sellele pesale määratud seadmel, kaasa arvatud puuteplaadi žest või menüülahter, või kaks koos hoitud sisendit. Sama sisend sulgeb klaviatuuri, kui seda ei kasuta ka mõni klaviatuuri juhtelement. Tühi tähendab, et ükski sisend seda ei ava.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Mis tahes sisend sellele pesale määratud seadmel, kaasa arvatud puuteplaadi žest või menüülahter, või kaks koos hoitud sisendit. Sama sisend sulgeb klaviatuuri, kui seda ei kasuta ka mõni klaviatuuri juhtelement. Tühi tähendab, et ükski klaviatuuri enda sisend seda ei ava.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Lähtesta avamise sisend</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Ava tekstikastide jaoks</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windowsi rakendustes ja brauserites, ilma nuputa. Mängud joonistavad oma tekstikaste, seega avaneb see mängus ülaltoodud sisendiga või oma kihiga, kui Kiht hoiab menüü avatuna on sees.</value></data>
@@ -6713,7 +6719,7 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Avab või sulgeb klaviatuuri, kui Avamise sisend lastakse lahti enne hoidmisaega. Pikem vajutus ei tee midagi.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Avab või sulgeb klaviatuuri, kui Avamise sisendit vajutatakse kolm korda vajutusakna jooksul.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Avab või sulgeb klaviatuuri, kui vajutusaken lõpeb pärast Avamise sisendi ühte vajutust. Teine vajutus aknas tühistab selle.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Mis tahes sisend sellele pesale määratud seadmel, kaasa arvatud puuteplaadi žest või menüülahter, või kaks koos hoitud sisendit. Avamise hetk määrab, kuidas selle vajutus menüü avab ja sulgeb, ning Juhtimise sisend liigutab siis ainult esiletõstu. Tühi tähendab, et menüü avab Juhtimise sisend.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Mis tahes sisend sellele pesale määratud seadmel, kaasa arvatud puuteplaadi žest või menüülahter, või kaks koos hoitud sisendit. Avamise hetk määrab, kuidas selle vajutus menüü avab ja sulgeb, ning Juhtimise sisend liigutab siis ainult esiletõstu. Kui Avamise sisend on tühi, ütleb selle all olev rida, mis menüü avab.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Ülekate loetleb vastendatud seadmed, mis pole ühendatud, nimedega, mida näitab leht Seadmed, ning ütleb Kõik ühendatud, kui ükski ei puudu.</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Ekraanikate {0}</value></data>
   <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Lisa kate</value></data>
@@ -7288,6 +7294,7 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Menüü avamiseks lükka: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Menüü avamiseks vajuta: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Menüü avamiseks puuduta: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Menüü avamiseks vali lahter menüüst: {0}</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>See Avamise sisendi vajutus, mis menüü avab või sulgeb.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Avab või sulgeb menüü kohe, kui Avamise sisendit vajutatakse.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Avab või sulgeb menüü, kui Avamise sisend lahti lastakse.</value></data>

@@ -2211,6 +2211,7 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Pad_Audio_Packages_Header" xml:space="preserve"><value>Sonido paquetekuna</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Macro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Kay celda llamk'achiq macro. Macropa kikin disparador modon celda llamk'achkaptin kamachin.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Kay celda kichasqan menú. Kay menú wisq'akun, akllasqa menútaq kichakun, Kaywan kichakun nisqan ñit'isqa kanman hina. Akllasqa menúqa kikin allinchayninkunaman hina wisq'akun. Capan mana activo kaqtin, celdaqa mana imatapas ruwanchu.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Kay celdapa íconota akllay: emoji, ícono paquetemanta huk, utaq rikch'ay archivo.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Mana íconoyuq</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Huk íconota akllay</value></data>
@@ -2533,8 +2534,10 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Kay ruway churanan puntero modota akllay.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Puntero modo</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Shift capa</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menú</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Guide LED-pa k'anchaynin</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Capata tikray</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Menúta kichay</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Chroma colorta churay</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Kay virtual controlman asignasqa Razer dispositivokunata, chay rikch'aq llapan huk Razer dispositivokunatawan, huk colorwan llimp'in ruway llamk'ashaqtin.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Hanaq unaypaq, kay colorta llimp'in kay virtual controlman asignasqa Razer dispositivokunapi, chay rikch'aq llapan huk Razer dispositivokunapipas, utaq Razer Chroma fila asignasqa kaqtin llapan Razer dispositivokunapi. Mayqin virtual controlpas K'anchaykuna &amp; Audio nisqapi churasqan k'anchayta atipan, hinaspa k'anchayta kutichipun. Qallarichiq hap'isqa kashaqtin colorta hap'inaykipaq, Hap'ishaqtin nisqata Kacharinankama nisqawan llamk'achiy. Iskay macrokuna kuska llimp'iqtinku, listapi aswan uraypi kaqmi atipan, chayrayku hunt'a ñit'iy macrota llamp'u ñit'iy masinpa uranpi churay. Iskay virtual controlkunapi macrokuna kikin rikch'aq Razer dispositivota llimp'iqtinku, aswan huch'uy jugador yupaymi atipan. Razer Synapse llamk'ashananmi tiyan.</value></data>
@@ -2550,6 +2553,8 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0}, {1} ms unaypaq</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>{0} capaman tikray</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Kay slotta akllasqa shift capaman pawachin. Capaqa hap'ichisqa qhipakun huk tikraykama, Latch utaq Cycle activadorkama, utaq perfil tikraykama. Base nisqa base capaman kutichin. Kay macrota hanaq capaman tupachiy, kikin botón sapa capapi hukniray pawananpaq.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Menúta kichay: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Kay slotpa huk menúnta kichan, Kaywan kichakun nisqan ñit'isqa kanman hina. Kay slotpi kichasqa kaq menú wisq'akun, musuq kaqtaq kikin allinchayninkunaman hina wisq'akun. Capan mana activo kaqtin, mana imapas ruwakunchu.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide botónpa LED-nin</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Guide utaq Home botónpa k'anchaynin</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Guide utaq Home k'anchaq botónpa k'anchaynin. Xbox One, qhipa controlkunapas USB-wan chaskinku. 2015 Steam Controller mayqin tinkiypipas chaskin, llapan Steam Controllerkunataq huk k'anchaylla rak'inakunku. Switch Pro Controllerkuna, paña Joy-Conkunapas (sapallan, iskaychasqa, utaq cargana hap'inapi) mayqin tinkiypipas chaskinku.</value></data>
@@ -2749,17 +2754,17 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Kachariqtiyki huk kutilla ruwakun: dedoykita padmanta huqariy, utaq celda k'anchachisqa kashaqtin palanca chawpiman kutipuchun.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Celda k'anchachisqa kashaqtin asignacionqa tukuy pacha hap'isqa. Mana clickta munanchu.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Chawpi celdata yapan, palanca utaq dedo Qallariy zona muerta ukhupi samashaqtin akllasqa.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Palancakunapaq, anillo celdakuna k'anchakunankupaq hayk'a karuta tanqanayki, Kaywan kichakun ch'usaq kashaqtintaq menú kichakunanpaq. Radial menúkunapi palancakunapaq touchpadkunapaqpas chawpi suyutaq: ukhunpi, chawpi celda kaqtinqa akllakun.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Palancakunapaq, anillo celdakuna k'anchakunankupaq hayk'a karuta tanqanayki, chay tanqay menúta kichaqtintaq menú kichakunanpaq. Radial menúkunapi palancakunapaq touchpadkunapaqpas chawpi suyutaq: ukhunpi, chawpi celda kaqtinqa akllakun.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Sapa celdaq etiquetanta pantalla overlaypi rikuchiy.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Web controlpi rikuchiy</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Kay menúta web controlpa Web menúkuna layoutninpa p'anqan hina rikuchin, chaypi huk tileta llamiyqa celdanta ruwachin.</value></data>
   <data name="Menu_Position_Tip" xml:space="preserve"><value>Overlaypa chawpin pantallapi maypi kashan, porcentajepi. 50, 50 chawpi.</value></data>
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Overlaypa tamañon, kikin tamañonpa porcentajenpi.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Overlaypi kay celdapi rikukuq qillqa.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Ruwakuqtin kay celda ima ruwan: “Teclado tecla” teclado teclata ñit'in, “Control botón” kay slotpa virtual controlninpi botónta ñit'in. “Mana imapas” nisqaman churasqa celdaqa asignacionkunapaq macro qallarichiqkunapaqpas menú pukyu hina ruwakullanpuni.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Ruwakuqtin kay celda ima ruwan: “Teclado tecla” teclado teclata ñit'in, “Control botón” kay slotpa virtual controlninpi botónta ñit'in, “Macro” kay slotpa huk macronta qallarichin, “Menúta kichay” kay menúta wisq'an, huk menútataq kichan. “Mana imapas” nisqaman churasqa celdaqa asignacionkunapaq macro qallarichiqkunapaqpas menú pukyu hina ruwakullanpuni.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Kay slotman asignasqa físico controlkunamanta ñawinchasqa, mana virtual controlpa layoutninmantachu. Uraypi kaq celdakuna menú ima lluqsichisqanta ninku.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Kikinchasqa ejekuna</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Menúta pusanapaq mayqin iskay ejekunatapas grabay, sapakama Qallariy zona muertamanta tanqasqa. Kaywan kichakun ch'usaq kashaqtin, chay tanqayqa menútapas kichan. Kaymi joystickkuna, ruedakuna, huk mana gamepad dispositivokunapas menúkunata apanku.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Menúta pusanapaq mayqin iskay ejekunatapas grabay, sapakama Qallariy zona muertamanta tanqasqa. Kaywan kichakun nisqap uranpi kaq qillqa chayta niqtin, chay tanqayqa menútapas kichan. Kaymi joystickkuna, ruedakuna, huk mana gamepad dispositivokunapas menúkunata apanku.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Click entrada</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Click ruwaqtin, Click kachariptin ruwakuy modokuna llamk'achinku botón, mayqin asignasqa dispositivomantapas grabakuq. Ch'usaq kaqtinqa hostpa kikin churasqanta waqaychan: palanca click utaq trackpad click. Kikinchasqa ejekuna kichaqkunaqa mana kikin churasqayuqchu, chayrayku chay ruwakuy modokunata llamk'achinaykipaq hukta grabay.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(hostpa kikin churasqan)</value></data>
@@ -2926,6 +2931,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="MacroAction_Type_VoiceListenWhileHeld" xml:space="preserve"><value>Kunka uyariy (ñit'isqa kashaptin)</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Micrófono</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (chay macro mana kanchu)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (chay menú mana kanchu)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -4621,7 +4627,6 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Palancapa jitter, chhapchiyninpas mana pasamurqanchu.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge iskay palancata ñawirin, kaytaq kimsa kaqta sutichan.</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Kay configuraciónqa mana pasamurqanchu: {0}</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Sub-menúnkuna huk anillopi aswan slotkunaman tukurqan.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Kuyuy velocidad utaq flick mana pasamurqanchu.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Kaykunaqa mana pasamurqanchu. Kuyuy &amp; Llamiy ukhupi churay.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX kayta {0} hina waqaychan, manataq numeronkuna ima niyta munasqanta willanchu.</value></data>
@@ -5256,4 +5261,9 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Control virtual, sonido, puerto</value></data>
   <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Asignasqayki inputkunallata huk programakunamanta hark'an. Tukuy wakin inputkunaqa pasanku.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Kay redqa mana chiqan tinkiykunata ruwayta atinchu (celularpa hotspotnin utaq operadorpa NAT nisqan hina rikch'akun). Chayrayku tinkiyqa chawpi servidorninta purin, chaytaq suyayta yapan. ZeroTier hina VPN, utaq wasipi banda ancha internet, chayta hark'ayta atin.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Sub-menúnkuna sapaq menúkunaman tukurqan. Sapa huk kichakun slotninpi palancata kachariqtiyki.</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>{0} nisqapa huk celdan menúta kichan</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Kay slotman asignasqa dispositivopa mayqin entradanpas, touchpad gestopas menú celdapas, utaq iskay entrada kuska hap'isqa. Opens On nisqaqa ñit'iynin menúta imayna kichasqanta wisq'asqantapas akllan, chaypachataq Steer With nisqa k'anchachiyllata kuyuchin. Kaywan kichakun ch'usaq kaqtin, uranpi kaq línea nin imachus menúta kichasqanta.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Kay menúta pusaq entrada, slotman asignasqa físico controlkunamanta ñawinchasqa. Kaywan kichakun nisqap uranpi kaq qillqa chayta niqtin, menútapas kichan: palancaqa Qallariy zona muertamanta aswan karuman tanqasqa kaqtin, touchpadtaq llamisqa kaqtin.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Kay slotman asignasqa dispositivopa mayqin entradanpas, touchpad gestopas menú celdapas, utaq iskay entrada kuska hap'isqa. Kikin entradallataq tecladota wisq'an, mana teclado controlpas chayta llamk'achiqtinqa. Ch'usaq kaqtin, tecladopa kikinpa kichaq entradan mana kanchu.</value></data>
 </root>

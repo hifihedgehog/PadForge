@@ -4252,8 +4252,10 @@ public class Strings : INotifyPropertyChanged
     public string Macro_PointerSetMode_Hint => Get("Macro_PointerSetMode_Hint");
     public string Macro_PointerSetModeName => Get("Macro_PointerSetModeName");
     public string Macro_SwitchLayerName => Get("Macro_SwitchLayerName");
+    public string Macro_OpenMenuName => Get("Macro_OpenMenuName");
     public string Macro_GuideLedBrightnessName => Get("Macro_GuideLedBrightnessName");
     public string MacroAction_Type_SwitchLayer => Get("MacroAction_Type_SwitchLayer");
+    public string MacroAction_Type_OpenMenu => Get("MacroAction_Type_OpenMenu");
     public string MacroAction_Type_SetChromaColor => Get("MacroAction_Type_SetChromaColor");
     public string MacroAction_SetChromaColor_Tooltip => Get("MacroAction_SetChromaColor_Tooltip");
     public string MacroAction_SetChromaColor_Hint => Get("MacroAction_SetChromaColor_Hint");
@@ -4269,6 +4271,8 @@ public class Strings : INotifyPropertyChanged
     public string MacroAction_SetChromaColor_Format => Get("MacroAction_SetChromaColor_Format");
     public string MacroAction_SwitchLayer_Format => Get("MacroAction_SwitchLayer_Format");
     public string Macro_SwitchLayer_Hint => Get("Macro_SwitchLayer_Hint");
+    public string MacroAction_OpenMenu_Format => Get("MacroAction_OpenMenu_Format");
+    public string Macro_OpenMenu_Hint => Get("Macro_OpenMenu_Hint");
     public string Pad_Lighting_GuideLed => Get("Pad_Lighting_GuideLed");
     public string Pad_GuideLed_FoldHint => Get("Pad_GuideLed_FoldHint");
     public string Pad_Lighting_GuideLed_Subtitle => Get("Pad_Lighting_GuideLed_Subtitle");
@@ -4312,6 +4316,7 @@ public class Strings : INotifyPropertyChanged
     public string Pad_Audio_Packages_PickSounds => Get("Pad_Audio_Packages_PickSounds");
     public string Menu_Binding_Macro => Get("Menu_Binding_Macro");
     public string Menu_MacroPicker_Tip => Get("Menu_MacroPicker_Tip");
+    public string Menu_OpenMenuPicker_Tip => Get("Menu_OpenMenuPicker_Tip");
     public string Menu_ChooseIcon_Tip => Get("Menu_ChooseIcon_Tip");
     public string Menu_Icon_None => Get("Menu_Icon_None");
     public string Menu_Icon_PickTitle => Get("Menu_Icon_PickTitle");
@@ -5642,6 +5647,7 @@ public class Strings : INotifyPropertyChanged
     public string Menu_NotRecorded => Get("Menu_NotRecorded");
     public string Menu_Binding_Unsupported_Format => Get("Menu_Binding_Unsupported_Format");
     public string Menu_Macro_Missing_Format => Get("Menu_Macro_Missing_Format");
+    public string Menu_OpenMenu_Missing_Format => Get("Menu_OpenMenu_Missing_Format");
     public string Menu_Binding_RowBound => Get("Menu_Binding_RowBound");
     public string Menu_Layer => Get("Menu_Layer");
     public string Menu_Layer_Tip => Get("Menu_Layer_Tip");
@@ -6419,7 +6425,7 @@ public class Strings : INotifyPropertyChanged
     public string Import_Tr_ControllerSetting => Get("Import_Tr_ControllerSetting");
     public string Import_Tr_ConsumeKeys => Get("Import_Tr_ConsumeKeys");
     public string Import_Tr_MappedKeyHeldBack => Get("Import_Tr_MappedKeyHeldBack");
-    public string Import_Tr_RadialFlattened => Get("Import_Tr_RadialFlattened");
+    public string Import_Tr_RadialSubMenus => Get("Import_Tr_RadialSubMenus");
     public string Import_Tr_RadialMenu => Get("Import_Tr_RadialMenu");
     public string Import_Tr_SharedControllers => Get("Import_Tr_SharedControllers");
     public string Import_Tr_MoveSpeed => Get("Import_Tr_MoveSpeed");
@@ -6667,6 +6673,7 @@ public class Strings : INotifyPropertyChanged
     public string Menu_OpensWith_Empty_Push_Format => Get("Menu_OpensWith_Empty_Push_Format");
     public string Menu_OpensWith_Empty_Press_Format => Get("Menu_OpensWith_Empty_Press_Format");
     public string Menu_OpensWith_Empty_Touch_Format => Get("Menu_OpensWith_Empty_Touch_Format");
+    public string Menu_OpensWith_Empty_Cell_Format => Get("Menu_OpensWith_Empty_Cell_Format");
     public string Menu_OpenPress_Tip => Get("Menu_OpenPress_Tip");
     public string Menu_OpenPress_Press_Desc => Get("Menu_OpenPress_Press_Desc");
     public string Menu_OpenPress_Release_Desc => Get("Menu_OpenPress_Release_Desc");

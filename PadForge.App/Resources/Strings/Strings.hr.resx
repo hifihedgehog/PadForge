@@ -4335,6 +4335,7 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Odaberite zvučne datoteke za paket</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Makro koji ova ćelija pokreće. Dok je ćelija aktivirana, primjenjuje se način aktiviranja samog makroa.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Izbornik koji ova ćelija otvara. Ovaj se izbornik zatvara, a odabrani se otvara kao da je pritisnut njegov ulaz Otvara se s. Odabrani izbornik zatvara se prema vlastitim postavkama. Dok njegov sloj nije aktivan, ćelija ne radi ništa.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Odaberite ikonu ove ćelije: emoji, unos iz paketa ikona ili slikovnu datoteku.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Bez ikone</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Odaberite ikonu</value></data>
@@ -4772,8 +4773,10 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Odaberite način pokazivača koji ova radnja primjenjuje.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Način pokazivača</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Sloj</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Izbornik</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Svjetlina LED-a gumba Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Promijeni sloj</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Otvori izbornik</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Postavi Chroma boju</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Dok se radnja izvodi, boji jednom bojom Razer uređaje dodijeljene ovom virtualnom kontroleru i sve druge Razer uređaje iste vrste.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Tijekom gore navedenog trajanja boji ovom bojom Razer uređaje dodijeljene ovom virtualnom kontroleru i sve druge Razer uređaje iste vrste ili sve Razer uređaje kada je dodijeljen redak Razer Chroma. Nadjačava osvjetljenje koje bilo koji virtualni kontroler postavlja u odjeljku Osvjetljenje i zvuk, a zatim vraća osvjetljenje. Da biste boju zadržali dok se pokretač drži, upotrijebite Dok se drži uz Do otpuštanja. Kada dva makroa boje istodobno, prednost ima onaj niže na popisu pa makro za puni pritisak stavite ispod njegova para za lagani pritisak. Kada makroi na dva virtualna kontrolera boje istu vrstu Razer uređaja, prednost ima manji broj igrača. Potreban je pokrenut Razer Synapse.</value></data>
@@ -4789,6 +4792,8 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} na {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Prebaci na sloj {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Prebacuje ovaj utor na odabrani sloj. Sloj ostaje uključen do sljedeće promjene, aktivatora Zaključavanje ili Kruženje ili promjene profila. Osnovni vraća na osnovni sloj. Ograničite ovaj makro na sloj iznad kako bi isti gumb u svakom sloju prebacivao drugačije.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Otvori izbornik: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Otvara jedan od izbornika ovog utora kao da je pritisnut njegov ulaz Otvara se s. Izbornik koji je bio otvoren na ovom utoru zatvara se, a novi se zatvara prema vlastitim postavkama. Dok njegov sloj nije aktivan, ne događa se ništa.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED gumba Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Sjaj gumba Guide ili Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Svjetlina svjetlećeg gumba Guide ili Home. Kontroleri Xbox One i noviji prihvaćaju je putem USB-a. Steam Controller iz 2015. prihvaća je preko bilo koje veze, a svi kontroleri Steam Controller dijele istu svjetlinu. Kontroleri Switch Pro i desni Joy-Con kontroleri (sami, upareni ili u držaču za punjenje) prihvaćaju je preko bilo koje veze.</value></data>
@@ -5177,7 +5182,7 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Aktivira se jednom kada otpustite: podignite prst s pločice ili pustite da se palica vrati u središte dok je ćelija istaknuta.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Povezivanje se drži cijelo vrijeme dok je ćelija istaknuta. Klik nije potreban.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Dodaje središnju ćeliju, odabranu dok palica ili prst miruju unutar mrtve zone za aktivaciju.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Za palice, koliko ih treba pomaknuti prije nego što se ćelije prstena istaknu i prije nego što se izbornik otvori dok je Otvara se s prazno. Kod radijalnih izbornika to je i središnje područje za palice i dodirne pločice: unutar njega odabrana je središnja ćelija ako postoji.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Za palice, koliko ih treba pomaknuti prije nego što se ćelije prstena istaknu i prije nego što se izbornik otvori kada ga otvara taj pomak. Kod radijalnih izbornika to je i središnje područje za palice i dodirne pločice: unutar njega odabrana je središnja ćelija ako postoji.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Iscrtaj oznaku svake ćelije na prekrivnom prikazu na zaslonu.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Prikaži na web-kontroleru</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Prikazuje ovaj izbornik kao stranicu rasporeda Web-izbornici na web-kontroleru, gdje dodir polja aktivira njegovu ćeliju.</value></data>
@@ -5185,12 +5190,12 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Veličina prekrivnog prikaza, u postocima njegove normalne veličine.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Neprozirnost prekrivnog prikaza. 100% je potpuno neprozirno.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Tekst koji se prikazuje na ovoj ćeliji u prekrivnom prikazu.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Što ova ćelija radi kada se aktivira: „Tipka tipkovnice“ pritišće tipku tipkovnice, „Gumb kontrolera“ pritišće gumb na virtualnom kontroleru ovog utora. Ćelija postavljena na „Ništa“ i dalje se aktivira kao izvor stavke izbornika za mapiranja i pokretače makroa.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Što ova ćelija radi kada se aktivira: „Tipka tipkovnice“ pritišće tipku tipkovnice, „Gumb kontrolera“ pritišće gumb na virtualnom kontroleru ovog utora, „Makro“ pokreće jedan od makroa ovog utora, a „Otvori izbornik“ zatvara ovaj izbornik i otvara drugi. Ćelija postavljena na „Ništa“ i dalje se aktivira kao izvor stavke izbornika za mapiranja i pokretače makroa.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Čita se s fizičkih kontrolera dodijeljenih ovom utoru, a ne iz rasporeda virtualnog kontrolera. Ćelije u nastavku određuju što izbornik daje na izlazu.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Prilagođene osi</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Upravljanje X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Upravljanje Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Snimite bilo koje dvije osi za upravljanje izbornikom, svaku pomaknutu preko mrtve zone za aktivaciju. Dok je Otvara se s prazan, taj pomak ujedno otvara izbornik. Tako džojstici, volani i drugi uređaji koji nisu gamepadi mogu imati izbornike.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Snimite bilo koje dvije osi za upravljanje izbornikom, svaku pomaknutu preko mrtve zone za aktivaciju. Kada redak ispod Otvara se s to kaže, taj pomak ujedno otvara izbornik. Tako džojstici, volani i drugi uređaji koji nisu gamepadi mogu imati izbornike.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Ulaz za klik</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Gumb koji koriste načini aktiviranja Pri kliku i Pri otpuštanju klika, a može se snimiti s bilo kojeg dodijeljenog uređaja. Prazno zadržava zadano za izvor: klik palice ili klik dodirne pločice. Prilagođene osi nemaju zadani gumb pa ga snimite da biste koristili te načine aktiviranja.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(zadano za izvor)</value></data>
@@ -5498,6 +5503,7 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Pritisni za govor za glasovne makroe: dok se ovaj makro drži, prepoznavač sluša. U odjeljku Upravljaj glasovnim makroima postavite Slušanje na Pritisni za govor.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Mikrofon</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (makro ne postoji)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (izbornik ne postoji)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5611,7 +5617,7 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Upravljaj pomoću</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Fizički ulaz koji upravlja istaknutom ćelijom dok sloj drži ovaj izbornik otvorenim.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Čita se s fizičkih kontrolera dodijeljenih ovom utoru. Sloj otvara izbornik, a ovaj ulaz njime upravlja. Ćelije izbornika određuju njegov izlaz.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Ulaz koji upravlja ovim izbornikom, a čita se s fizičkih kontrolera dodijeljenih utoru. Dok je Otvara se s prazno, on ga i otvara: palica kada se pomakne preko mrtve zone za aktivaciju, dodirna pločica dodirom.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Ulaz koji upravlja ovim izbornikom, a čita se s fizičkih kontrolera dodijeljenih utoru. Kada redak ispod Otvara se s to kaže, on ga i otvara: palica kada se pomakne preko mrtve zone za aktivaciju, dodirna pločica dodirom.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Veličina ikone</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Veličina ikone u odnosu na normalnu veličinu ikona izbornika, od 25% do 200%. Brisanje ikone vraća je na 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Drži povezivanje istaknute ćelije dok se drži Ulaz za klik. Istaknuto radijalno središte može se aktivirati dok palica miruje.</value></data>
@@ -6363,7 +6369,7 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Ova postavka nije prenesena: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD je sprječavao da ovi ulazi stignu do sustava Windows. Uključite Troši mapirane ulaze za {0} na stranici Uređaji, čime se zaustavljaju oni koje ovaj profil mapira.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>U programu reWASD {0} i dalje stiže do sustava Windows jer ga datoteka mapira bez poništavanja. Uz uključeno Troši mapirane ulaze PadForge ga zadržava.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Njegovi podizbornici postali su dodatni utori na jednom prstenu.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Njegovi podizbornici postali su zasebni izbornici. Svaki se otvara kada palicu pustite na njegovu utoru.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Potvrđuje se kad se palica vrati u sredinu ili sloj završi. Gumb Apply programa reWASD ne koristi se.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Ova datoteka razdvaja dva kontrolera. U programu PadForge ova mapiranja aktivira svaki kontroler na utoru.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Brzina kretanja ili flick nije prenesena.</value></data>
@@ -6618,7 +6624,7 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Kotač s laticama: odaberite jednu od osam skupina, a zatim jedan od njezina četiri znaka.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Vrati raspored na zadano</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Otvara se s</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Bilo koji ulaz na uređaju dodijeljenom ovom utoru, uključujući gestu dodirne pločice ili ćeliju izbornika, ili dva ulaza držana zajedno. Isti ulaz zatvara tipkovnicu, osim ako ga koristi i neka kontrola tipkovnice. Prazno znači da je ne otvara nijedan ulaz.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Bilo koji ulaz na uređaju dodijeljenom ovom utoru, uključujući gestu dodirne pločice ili ćeliju izbornika, ili dva ulaza držana zajedno. Isti ulaz zatvara tipkovnicu, osim ako ga koristi i neka kontrola tipkovnice. Prazno znači da je ne otvara nijedan vlastiti ulaz.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Vrati na zadano: Otvara se s</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Otvori za tekstna polja</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>U aplikacijama za Windows i preglednicima, bez gumba. Igre crtaju vlastita tekstna polja pa se u igri otvara ulazom iznad ili svojim slojem kada je uključeno Sloj drži izbornik otvorenim.</value></data>
@@ -6703,7 +6709,7 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Otvara ili zatvara tipkovnicu kada se Otvara se s otpusti prije isteka vremena držanja. Dulji pritisak ne radi ništa.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Otvara ili zatvara tipkovnicu kada se Otvara se s pritisne triput unutar vremenskog okvira pritiska.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Otvara ili zatvara tipkovnicu kada vremenski okvir pritiska istekne nakon jednog pritiska ulaza Otvara se s. Drugi pritisak unutar okvira to poništava.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Bilo koji ulaz na uređaju dodijeljenom ovom utoru, uključujući gestu dodirne pločice ili ćeliju izbornika, ili dva ulaza držana zajedno. Otvara se pri određuje kako njegov pritisak otvara i zatvara izbornik, a Upravljaj pomoću tada samo pomiče isticanje. Prazno znači da izbornik otvara Upravljaj pomoću.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Bilo koji ulaz na uređaju dodijeljenom ovom utoru, uključujući gestu dodirne pločice ili ćeliju izbornika, ili dva ulaza držana zajedno. Otvara se pri određuje kako njegov pritisak otvara i zatvara izbornik, a Upravljaj pomoću tada samo pomiče isticanje. Kada je Otvara se s prazno, redak ispod te postavke govori što otvara izbornik.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Prekrivni prikaz navodi mapirane uređaje koji nisu povezani, pod nazivima koje prikazuje stranica Uređaji, a kad nijedan ne nedostaje, piše Svi povezani.</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Preklop zaslona {0}</value></data>
   <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Dodaj preklop</value></data>
@@ -7276,6 +7282,7 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Otvara se pomicanjem: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Otvara se pritiskom: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Otvara se dodirom: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Otvara se iz ćelije izbornika: {0}</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Pritisak ulaza Otvara se s koji otvara ili zatvara izbornik.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Otvara ili zatvara izbornik čim se Otvara se s pritisne.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Otvara ili zatvara izbornik kada se Otvara se s otpusti.</value></data>

@@ -2891,6 +2891,7 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Safidio ny rakitra feo ho an'ny fonosana</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Macro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Ny macro alefan'ity sela ity. Mihatra ny fomba trigger an'ilay macro raha mbola alefa ny sela.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Ny menu sokafan'ity sela ity. Mikatona ity menu ity, ary misokatra ny menu voafidy toy ny hoe notsindriana ny “Sokafana amin'ny” azy. Mikatona araka ny fikirakirana azy manokana ny menu voafidy. Raha mbola tsy mavitrika ny layer misy azy, dia tsy manao na inona na inona ny sela.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Safidio ny kisarin'ity sela ity: emoji, singa avy amin'ny fonosana kisary, na rakitra sary.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Tsy misy kisary</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Misafidiana kisary</value></data>
@@ -3217,6 +3218,7 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Mode pointer</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Hazavan'ny LED Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Ovay ny layer</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Sokafy ny menu</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Apetraho ny loko Chroma</value></data>
   <data name="MacroAction_Type_ShowDreamcastScreen" xml:space="preserve"><value>Asehoy ny efijery Dreamcast</value></data>
   <data name="MacroAction_ShowDreamcastScreen_Format" xml:space="preserve"><value>Asehoy ny sary Dreamcast: {0} × {1} ms, isan'ny famerenana {2}</value></data>
@@ -3415,6 +3417,7 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Haben'ny overlay, amin'ny isan-jato amin'ny habeny mahazatra.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Opacité an'ny overlay. 100% dia tsy mangarahara mihitsy.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Soratra aseho amin'ity sela ity ao amin'ny overlay.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Ny ataon'ity sela ity rehefa alefa izy: ny “Bokotra fitendry” dia manindry bokotra amin'ny fitendry, ny “Bokotra contrôleur” dia manindry bokotra amin'ny contrôleur virtoaly an'ity slot ity, ny “Macro” dia mandefa ny iray amin'ireo macro an'ity slot ity, ary ny “Sokafy ny menu” dia manidy ity menu ity sady manokatra menu hafa. Ny sela napetraka ho “Tsy misy” dia mbola alefa ihany ho loharano menu ho an'ny mapping sy ny trigger an'ny macro.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Axe manokana</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Fidirana click</value></data>
   <data name="Menu_NotRecorded" xml:space="preserve"><value>(tsy voafaritra)</value></data>
@@ -3616,6 +3619,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Tsindrio hiteny ho an'ny macro amin'ny feo: raha tazomina ity macro ity, mihaino ny mpamantatra. Apetraho ho Tsindrio hiteny ny Fihainoana ao amin'ny Tantano ny macro amin'ny feo.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Mikrô</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (tsy misy io macro io)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (tsy misy io menu io)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -3693,7 +3697,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Tazony ho misokatra ity menu ity raha mavitrika ny layer misy anarana azy. Ny fampidirana ara-batana voafidy no mitarika ny fanasongadinana. Manokatra ny menu araka ny voafaritry ny andalana Opens azy ny Layer rehetra sy ny Base.</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Ny fampidirana ara-batana mitarika ny sela voasongadina raha mitazona ity menu ity ho misokatra ny layer.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Vakiana avy amin'ireo contrôleur ara-batana nomena an'ity slot ity. Ny layer no manokatra ny menu, ary ity fampidirana ity no mitarika azy. Ny selany no milaza izay avoakany.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Ny fampidirana mitarika ity menu ity, vakiana avy amin'ireo contrôleur ara-batana nomena an'ilay slot. Raha mbola foana ny “Sokafana amin'ny”, izy koa no manokatra ny menu: stick rehefa atosika mihoatra ny Engage Deadzone, touchpad rehefa kasihina.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Ny fampidirana mitarika ity menu ity, vakiana avy amin'ireo contrôleur ara-batana nomena an'ilay slot. Rehefa izany no lazain'ny andalana eo ambanin'ny “Sokafana amin'ny”, izy koa no manokatra ny menu: stick rehefa atosika mihoatra ny Engage Deadzone, touchpad rehefa kasihina.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Haben'ny kisary</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Haben'ny kisary raha oharina amin'ny haben'ny kisary mahazatra amin'ny menu, manomboka amin'ny 25% ka hatramin'ny 200%. Ny famafana ny kisary dia mamerina azy ho 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Tazoniny ny fanendrena amin'ny sela voasongadina raha mbola tazomina ny Fidirana click. Afaka mandeha ny afovoan'ny radial voasongadina na dia mijanona aza ny stick.</value></data>
@@ -5482,7 +5486,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Tsy tafita ity fikirakirana ity: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>Nosakanan'ny reWASD tsy hahatratra ny Windows ireo fidirana ireo. Alefaso ny Sakano ny fampidirana voa-mapping ho an'ny {0} ao amin'ny pejy Fitaovana, izay manakana ireo tendren'ity profil ity.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Ao amin'ny reWASD, mbola mahatratra ny Windows ny {0} satria tendren'ny rakitra izy nefa tsy misy unmap. Raha alefa ny Sakano ny fampidirana voa-mapping, tazonin'ny PadForge izy.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Lasa slot fanampiny amin'ny peratra iray ireo zana-menu-ny.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Lasa menu mitokana ireo zana-menu-ny. Misokatra ny tsirairay rehefa avelanao eo amin'ny slot misy azy ny stick.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Manasaraka controller roa ity rakitra ity. Ao amin'ny PadForge, ny controller rehetra eo amin'ny slot dia mampandeha ireo fitendrena ireo.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Tsy tafita ny hafainganam-pihetsika na ny flick.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Tsy tafita ireo. Apetraho ao amin'ny Fihetsika sy fikasihana izy ireo.</value></data>
@@ -5567,7 +5571,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Samy manana ny fampidirana fitarihana sy ny fampidirana fanoratana azy manokana ny antsasaky ny fitendry tsirairay.</value></data>
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Ny daisy wheel: mifidiana vondrona iray amin'ireo valo, avy eo litera iray amin'ireo efatra ao aminy.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Averina ny layout</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Fampidirana rehetra amin'ny fitaovana nomena an'ity slot ity, anisan'izany ny geste amin'ny touchpad na sela menu, na roa tazomina miaraka. Io fampidirana io ihany no manidy ny fitendry, raha tsy misy bokotra amin'ny fitendry mampiasa azy koa. Raha foana dia tsy misy fampidirana manokatra azy.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Fampidirana rehetra amin'ny fitaovana nomena an'ity slot ity, anisan'izany ny geste amin'ny touchpad na sela menu, na roa tazomina miaraka. Io fampidirana io ihany no manidy ny fitendry, raha tsy misy bokotra amin'ny fitendry mampiasa azy koa. Raha foana dia tsy manana fampidirana azy manokana manokatra azy ny fitendry.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Averina ny Opens With</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Sokafy ho an'ny boaty soratra</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Ao amin'ny rindrambaiko Windows sy ny navigateur, tsy mila bokotra. Ny lalao dia mamorona ny boaty soratra azy manokana, koa ao anaty lalao dia misokatra amin'ny fampidirana etsy ambony izy, na amin'ny layer-ny rehefa miasa ny Mitazona ny menu ho misokatra ny layer.</value></data>
@@ -5645,10 +5649,11 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Manokatra na manidy ny fitendry rehefa avela alohan'ny faharetan'ny fitazonana ny “Sokafana amin'ny”. Tsy manao na inona na inona ny tsindry lava kokoa.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Manokatra na manidy ny fitendry rehefa tsindriana intelo ao anatin'ny elanelam-potoana fanindriana ny “Sokafana amin'ny”.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Manokatra na manidy ny fitendry rehefa tapitra ny elanelam-potoana fanindriana aorian'ny tsindry iray amin'ny “Sokafana amin'ny”. Manafoana izany ny tsindry faharoa ao anatin'io elanelam-potoana io.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Fampidirana rehetra amin'ny fitaovana nomena an'ity slot ity, anisan'izany ny geste amin'ny touchpad na sela menu, na roa tazomina miaraka. Ny Fomba fanokafana no manapaka ny fomba hanokafan'ny fanindriany sy hanidiany ny menu, ary ny Steer With avy eo dia mampihetsika ny fanasongadinana ihany. Raha foana dia ny Steer With no manokatra ny menu.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Fampidirana rehetra amin'ny fitaovana nomena an'ity slot ity, anisan'izany ny geste amin'ny touchpad na sela menu, na roa tazomina miaraka. Ny Fomba fanokafana no manapaka ny fomba hanokafan'ny fanindriany sy hanidiany ny menu, ary ny Steer With avy eo dia mampihetsika ny fanasongadinana ihany. Raha foana ny “Sokafana amin'ny”, ny andalana eo ambaniny no milaza izay manokatra ny menu.</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Ny fanosehana ny {0} no manokatra ny menu</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Ny fanindriana ny {0} no manokatra ny menu</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Ny fikasihana ny {0} no manokatra ny menu</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Sela iray ao amin'ny {0} no manokatra ny menu</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Ny fanindriana ny “Sokafana amin'ny” izay manokatra na manidy ny menu.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Manokatra na manidy ny menu raha vao tsindriana ny “Sokafana amin'ny”.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Manokatra na manidy ny menu rehefa avela ny “Sokafana amin'ny”.</value></data>
@@ -6246,4 +6251,9 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Loharano momba ny Flydigi Vader</value></data>
   <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>Ny hetsika an'ny Vader 3 sy Vader 3 Pro ao amin'ny fork an'ny SDL, avy amin'ny vader-3-pro-gyro an'i fishchev (tsy misy fahazoan-dalana navoaka) sy ny naoty an'ny openflydigi (MIT). Antontan-taratasy ihany, tsy misy kaody tafiditra.</value></data>
   <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Sakano {0}</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Sokafy ny menu: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Manokatra ny iray amin'ireo menu an'ity slot ity toy ny hoe notsindriana ny “Sokafana amin'ny” azy. Mikatona ny menu nisokatra teo amin'ity slot ity, ary mikatona araka ny fikirakirana azy manokana ilay vaovao. Raha mbola tsy mavitrika ny layer misy azy, dia tsy misy na inona na inona mitranga.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Raketo ny axe roa na iza na iza hitarihana ny menu, samy atosika mihoatra ny Engage Deadzone. Rehefa izany no lazain'ny andalana eo ambanin'ny “Sokafana amin'ny”, io fanosehana io koa no manokatra ny menu. Izany no ahafahan'ny joystick, ny familiana ary ny fitaovana hafa tsy gamepad mampiasa menu.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Ho an'ny stick, ny halaviran'ny fanosehana azy vao misongadina ny selan'ny peratra, ary vao misokatra ny menu rehefa ny fanosehana no manokatra azy. Amin'ny menu radial, izy io koa no faritra afovoany ho an'ny stick sy ny touchpad: ao anatiny, ny sela afovoany no voafidy raha misy.</value></data>
 </root>

@@ -4329,6 +4329,7 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Chagua Faili za Sauti za Kifurushi</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Makro ambayo kisanduku hiki huanzisha. Hali ya kichochezi ya makro yenyewe hutumika kisanduku kinapotekelezwa.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menyu ambayo seli hii hufungua. Menyu hii hufungwa, na menyu iliyochaguliwa hufunguka kana kwamba Hufunguliwa Kwa yake imebonyezwa. Menyu iliyochaguliwa hufungwa kwa mipangilio yake yenyewe. Tabaka lake likiwa halitumiki, seli haifanyi chochote.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Chagua aikoni ya kisanduku hiki: emoji, kipengee kutoka kifurushi cha aikoni, au faili ya picha.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Bila Aikoni</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Chagua Aikoni</value></data>
@@ -4766,8 +4767,10 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Chagua hali ya kielekezi ambayo kitendo hiki kinatumia.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Hali ya Kielekezi</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Tabaka la Shift</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menyu</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Mwangaza wa LED ya Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Hamia Tabaka</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Fungua Menyu</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Weka Rangi ya Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Hupaka vifaa vya Razer vilivyokabidhiwa kidhibiti pepe hiki, na kila kifaa kingine cha Razer cha aina hizo, rangi moja wakati kitendo kinaendelea.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Kwa muda ulio hapo juu, hupaka rangi hii kwenye vifaa vya Razer vilivyokabidhiwa kidhibiti pepe hiki na kwenye kila kifaa kingine cha Razer cha aina hizo, au kwenye kila kifaa cha Razer wakati safu ya Razer Chroma imekabidhiwa. Hubatilisha taa ambazo kidhibiti pepe chochote huweka chini ya Taa na Sauti, kisha hurudisha taa. Ili kushikilia rangi kwa muda wote kichochezi kinashikiliwa, tumia Wakati wa Kushikilia pamoja na Hadi Kuachilia. Makro mbili zikipaka kwa wakati mmoja, ile iliyo chini zaidi kwenye orodha hushinda, kwa hivyo weka makro ya mbonyezo kamili chini ya pacha wake wa mbonyezo laini. Makro za vidhibiti pepe viwili zikipaka aina ile ile ya kifaa cha Razer, nambari ndogo ya mchezaji hushinda. Inahitaji Razer Synapse iwe inafanya kazi.</value></data>
@@ -4783,6 +4786,8 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} kwa {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Hamia kwenye tabaka {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Huhamisha nafasi hii hadi tabaka la shift lililochaguliwa. Tabaka hubaki likiwa limewashwa hadi kuhamia lingine, kianzishi cha Latch au Cycle, au kubadilisha wasifu. Base hurudi kwenye tabaka la msingi. Elekeza makro hii kwenye tabaka lililo hapo juu ili kitufe kile kile kihamie tofauti kwa kila tabaka.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Fungua Menyu: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Hufungua mojawapo ya menyu za nafasi hii kana kwamba Hufunguliwa Kwa yake imebonyezwa. Menyu iliyokuwa wazi kwenye nafasi hii hufungwa, na menyu mpya hufungwa kwa mipangilio yake yenyewe. Tabaka lake likiwa halitumiki, hakuna kinachotokea.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED ya Kitufe cha Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Mwanga wa kitufe cha Guide au Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Mwangaza wa kitufe cha Guide au Home kinachong'aa. Vidhibiti vya Xbox One na vya baadaye huukubali kupitia USB. Steam Controller ya 2015 huukubali kwenye muunganisho wowote, na Steam Controller zote hushiriki mwangaza mmoja. Switch Pro Controller na Joy-Con za kulia (peke yake, zilizooanishwa, au kwenye grip ya kuchaji) huukubali kwenye muunganisho wowote.</value></data>
@@ -5171,7 +5176,7 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Hutekelezwa mara moja ukiachilia: inua kidole chako kutoka kwenye touchpad, au acha kijiti kirudi katikati wakati seli imeangaziwa.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Ramani hushikiliwa muda wote seli imeangaziwa. Hakuna mbofyo unaohitajika.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Huongeza seli ya kati, inayochaguliwa kijiti au kidole kikiwa ndani ya Deadzone ya Kuanza.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Kwa vijiti, umbali wa kusukuma kabla seli za pete kuangaziwa, na kabla menyu haijafunguka wakati Hufunguliwa Kwa ni tupu. Kwenye menyu za mviringo pia ni eneo la kati kwa vijiti na touchpad: ndani yake, seli ya kati huchaguliwa ikiwepo.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Kwa vijiti, umbali wa kusukuma kabla seli za pete kuangaziwa, na kabla menyu haijafunguka pale ambapo msukumo huo ndio unaoifungua. Kwenye menyu za mviringo pia ni eneo la kati kwa vijiti na touchpad: ndani yake, seli ya kati huchaguliwa ikiwepo.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Chora lebo ya kila seli kwenye overlay ya skrini.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Onyesha kwenye Kidhibiti cha Wavuti</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Huonyesha menyu hii kama ukurasa wa mpangilio wa Menyu za Wavuti wa kidhibiti cha wavuti, ambapo mguso kwenye kigae hutekeleza seli yake.</value></data>
@@ -5179,12 +5184,12 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Ukubwa wa overlay, kwa asilimia ya ukubwa wake wa kawaida.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Uwazi wa overlay. 100% ni imara kabisa.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Maandishi yanayoonyeshwa kwenye seli hii kwenye overlay.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Kile seli hii hufanya inapotekelezwa: "Kitufe cha Kibodi" hubonyeza kitufe cha kibodi, "Kitufe cha Kidhibiti" hubonyeza kitufe kwenye kidhibiti pepe cha nafasi hii. Seli iliyowekwa "Hakuna" bado hutekelezwa kama chanzo cha kipengee cha menyu kwa ramani na vichochezi vya makro.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Kile seli hii hufanya inapotekelezwa: "Kitufe cha Kibodi" hubonyeza kitufe cha kibodi, "Kitufe cha Kidhibiti" hubonyeza kitufe kwenye kidhibiti pepe cha nafasi hii, "Makro" huanzisha mojawapo ya makro za nafasi hii, na "Fungua Menyu" hufunga menyu hii na kufungua nyingine. Seli iliyowekwa "Hakuna" bado hutekelezwa kama chanzo cha kipengee cha menyu kwa ramani na vichochezi vya makro.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Husomwa kutoka vidhibiti halisi vilivyokabidhiwa nafasi hii, si kutoka muundo wa kidhibiti pepe. Seli zilizo hapa chini huonyesha kile ambacho menyu hutoa.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Mihimili Maalum</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Elekeza X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Elekeza Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Rekodi mihimili miwili yoyote ya kuongoza menyu, kila mmoja ukisukumwa kupita Deadzone ya Kuanza. Wakati Hufunguliwa Kwa ni tupu, msukumo huo hufungua menyu pia. Hivi ndivyo joystick, usukani, na vifaa vingine visivyo vidhibiti huendesha menyu.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Rekodi mihimili miwili yoyote ya kuongoza menyu, kila mmoja ukisukumwa kupita Deadzone ya Kuanza. Mstari ulio chini ya Hufunguliwa Kwa ukisema hivyo, msukumo huo hufungua menyu pia. Hivi ndivyo joystick, usukani, na vifaa vingine visivyo vidhibiti huendesha menyu.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Ingizo la Mbofyo</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Kitufe ambacho hali za Kwa Mbofyo na Kwa Kuachilia Mbofyo hutumia, kinachoweza kurekodiwa kutoka kifaa chochote kilichokabidhiwa. Tupu hudumisha chaguomsingi la mwenyeji: mbofyo wa kijiti au wa touchpad. Vifungua vya Mihimili Maalum havina chaguomsingi, kwa hivyo rekodi kimoja ili kutumia hali hizo.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(chaguomsingi la mwenyeji)</value></data>
@@ -5491,6 +5496,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Bonyeza Uzungumze kwa Makro za Sauti: makro hii inaposhikiliwa, kitambuzi husikiliza. Weka Usikilizaji kuwa Bonyeza Uzungumze kwenye Dhibiti Makro za Sauti.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Maikrofoni</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (hakuna makro kama hiyo)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (hakuna menyu kama hiyo)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5604,7 +5610,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Elekeza Kwa</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Ingizo halisi linaloelekeza kisanduku kilichoangaziwa tabaka linaposhikilia menyu hii wazi.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Husomwa kutoka vidhibiti halisi vilivyokabidhiwa nafasi hii. Tabaka hufungua menyu, na ingizo hili huielekeza. Seli zake huonyesha kile inachotoa.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Ingizo linaloelekeza menyu hii, linalosomwa kutoka vidhibiti halisi vilivyokabidhiwa nafasi. Hufunguliwa Kwa ikiwa tupu, linafungua menyu pia: kijiti kikisukumwa kupita Deadzone ya Kuanza, touchpad ikiguswa.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Ingizo linaloelekeza menyu hii, linalosomwa kutoka vidhibiti halisi vilivyokabidhiwa nafasi. Mstari ulio chini ya Hufunguliwa Kwa ukisema hivyo, linafungua menyu pia: kijiti kikisukumwa kupita Deadzone ya Kuanza, touchpad ikiguswa.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Ukubwa wa Ikoni</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Ukubwa wa ikoni ukilinganishwa na ukubwa wa kawaida wa ikoni ya menyu, kutoka 25% hadi 200%. Kufuta ikoni huirejesha kuwa 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Hushikilia kiambatisho cha kisanduku kilichoangaziwa Ingizo la Mbofyo linaposhikiliwa. Kituo cha radial kilichoangaziwa kinaweza kuwaka kijiti kikiwa kimetulia.</value></data>
@@ -6351,7 +6357,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Mpangilio huu haukuhamishwa: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD ilizuia ingizo hizi kufika Windows. Washa Tumia Ingizo Zilizoramanishwa kwa {0} kwenye ukurasa wa Vifaa, ambao huzuia zile ambazo wasifu huu huramanisha.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Katika reWASD, {0} bado inafika Windows kwa sababu faili inairamanisha bila kuondoa ramani. Tumia Ingizo Zilizoramanishwa ikiwa imewashwa, PadForge huizuia.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Menyu zake ndogo zikawa nafasi zaidi kwenye pete moja.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Menyu zake ndogo zikawa menyu zinazojitegemea. Kila moja hufunguka unapoachia kijiti kwenye nafasi yake.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Huthibitisha kijiti kinaporudi katikati au tabaka linapoisha. Kitufe cha Apply cha reWASD hakitumiki.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Faili hii hutenganisha vidhibiti viwili. Katika PadForge, kidhibiti chochote kwenye nafasi hufyatua ramani hizi.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Kasi ya mwendo au flick haikuhamishwa.</value></data>
@@ -6602,7 +6608,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Gurudumu la daisy: chagua kundi moja kati ya manane, kisha herufi moja kati ya nne zake.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Weka Upya Mpangilio</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Hufunguliwa Kwa</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Ingizo lolote kwenye kifaa kilichokabidhiwa nafasi hii, ikiwemo ishara ya touchpad au seli ya menyu, au mawili yanayoshikiliwa pamoja. Ingizo hilo hilo hufunga kibodi, isipokuwa kidhibiti cha kibodi kitumie pia. Tupu humaanisha hakuna ingizo linalofungua.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Ingizo lolote kwenye kifaa kilichokabidhiwa nafasi hii, ikiwemo ishara ya touchpad au seli ya menyu, au mawili yanayoshikiliwa pamoja. Ingizo hilo hilo hufunga kibodi, isipokuwa kidhibiti cha kibodi kitumie pia. Tupu humaanisha hakuna ingizo lake lenyewe linaloifungua.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Weka Upya Hufunguliwa Kwa</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Fungua kwa Visanduku vya Maandishi</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Kwenye programu na vivinjari vya Windows, bila kitufe. Michezo huchora visanduku vyake vya maandishi, kwa hivyo kwenye mchezo hufunguka kwa ingizo lililo juu, au kwa tabaka lake Tabaka Hushikilia Menyu Wazi ikiwa imewashwa.</value></data>
@@ -6686,7 +6692,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Hufungua au kufunga kibodi Hufunguliwa Kwa inapoachiliwa kabla ya muda wa kushikilia. Mbonyezo mrefu zaidi haufanyi chochote.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Hufungua au kufunga kibodi Hufunguliwa Kwa inapobonyezwa mara tatu ndani ya dirisha la mbonyezo.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Hufungua au kufunga kibodi dirisha la mbonyezo linapoisha baada ya mbonyezo mmoja wa Hufunguliwa Kwa. Mbonyezo wa pili ndani ya dirisha huughairi.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Ingizo lolote kwenye kifaa kilichokabidhiwa nafasi hii, ikiwemo ishara ya touchpad au seli ya menyu, au mawili yanayoshikiliwa pamoja. Hufunguliwa Wakati huamua jinsi mbonyezo wake unavyofungua na kufunga menyu, na Elekeza Kwa kisha husogeza mwangaza tu. Tupu humaanisha Elekeza Kwa hufungua menyu.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Ingizo lolote kwenye kifaa kilichokabidhiwa nafasi hii, ikiwemo ishara ya touchpad au seli ya menyu, au mawili yanayoshikiliwa pamoja. Hufunguliwa Wakati huamua jinsi mbonyezo wake unavyofungua na kufunga menyu, na Elekeza Kwa kisha husogeza mwangaza tu. Wakati Hufunguliwa Kwa ni tupu, mstari ulio chini yake husema kinachofungua menyu.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Kifuniko huorodhesha vifaa vilivyoramaniwa ambavyo havijaunganishwa, kwa majina ambayo ukurasa wa Vifaa huonyesha, na husema Vyote vimeunganishwa pale hakuna kinachokosekana.</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Kifuniko cha Skrini {0}</value></data>
   <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Ongeza Kifuniko</value></data>
@@ -7259,6 +7265,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Kusukuma {0} hufungua menyu</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Kubonyeza {0} hufungua menyu</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Kugusa {0} hufungua menyu</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Seli ya {0} hufungua menyu</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Mbonyezo wa Hufunguliwa Kwa unaofungua au kufunga menyu.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Hufungua au kufunga menyu mara tu Hufunguliwa Kwa inapobonyezwa.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Hufungua au kufunga menyu Hufunguliwa Kwa inapoachiliwa.</value></data>

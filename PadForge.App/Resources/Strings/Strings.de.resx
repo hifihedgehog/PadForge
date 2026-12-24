@@ -3438,6 +3438,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Sounddateien für das Paket auswählen</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Das Makro, das diese Zelle auslöst. Der Auslösemodus des Makros gilt, solange die Zelle aktiv ist.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Das Menü, das diese Zelle öffnet. Dieses Menü schließt sich, und das gewählte Menü öffnet sich, als wäre sein „Öffnet mit“ gedrückt worden. Das gewählte Menü schließt sich nach seinen eigenen Einstellungen. Solange seine Ebene nicht aktiv ist, bewirkt die Zelle nichts.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Symbol dieser Zelle wählen: ein Emoji, ein Eintrag aus einem Symbolpaket oder eine Bilddatei.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Kein Symbol</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Symbol auswählen</value></data>
@@ -4624,8 +4625,10 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Wähle den Zeigermodus, den diese Aktion anwendet.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Zeigermodus</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Umschaltebene</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menü</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Guide-LED-Helligkeit</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Ebene wechseln</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Menü öffnen</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Chroma-Farbe festlegen</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Färbt die Razer-Geräte, die diesem virtuellen Controller zugewiesen sind, und jedes andere Razer-Gerät ihrer Art in einer Farbe, solange die Aktion läuft.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Färbt für die oben angegebene Dauer die Razer-Geräte, die diesem virtuellen Controller zugewiesen sind, und jedes andere Razer-Gerät ihrer Art in dieser Farbe, oder jedes Razer-Gerät, wenn die Razer-Chroma-Zeile zugewiesen ist. Die Farbe hat Vorrang vor der Beleuchtung, die virtuelle Controller unter Licht &amp; Ton festlegen, danach wird die Beleuchtung zurückgegeben. Damit die Farbe bleibt, solange der Auslöser gehalten wird, „Während gehalten“ mit „Bis zum Loslassen“ verwenden. Wenn zwei Makros gleichzeitig färben, gewinnt das weiter unten in der Liste. Ein Makro für den vollen Druck gehört also unter sein Gegenstück für den leichten Druck. Färben Makros an zwei virtuellen Controllern dieselbe Art von Razer-Gerät, gewinnt die kleinere Spielernummer. Erfordert ein laufendes Razer Synapse.</value></data>
@@ -4641,6 +4644,8 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} für {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Zu Ebene {0} wechseln</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Springt für diesen Slot zur gewählten Shift-Ebene. Die Ebene bleibt aktiv bis zum nächsten Wechsel, einem Latch- oder Cycle-Aktivator oder einem Profilwechsel. Basis kehrt zur Basisebene zurück. Mit einer Ebenen-Eingrenzung oben springt dieselbe Taste je Ebene unterschiedlich.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Menü öffnen: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Öffnet eines der Menüs dieses Slots, als wäre sein „Öffnet mit“ gedrückt worden. Das Menü, das für diesen Slot offen war, schließt sich, und das neue schließt sich nach seinen eigenen Einstellungen. Solange seine Ebene nicht aktiv ist, geschieht nichts.</value></data>
   <data name="Pad_ResetSensorBarPos" xml:space="preserve"><value>Position der Sensorleiste zurücksetzen</value></data>
   <data name="Pad_ResetSensorBarComp" xml:space="preserve"><value>Vertikalen Versatz zurücksetzen</value></data>
   <data name="Pad_ResetIrSmoothing" xml:space="preserve"><value>Glättung zurücksetzen</value></data>
@@ -5233,7 +5238,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Löst einmal beim Loslassen aus: den Finger vom Pad heben oder den Stick in die Mitte zurückschnappen lassen, während eine Zelle hervorgehoben ist.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Die Belegung bleibt gehalten, solange die Zelle hervorgehoben ist. Kein Klick nötig.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Fügt eine mittlere Zelle hinzu, die ausgewählt ist, solange Stick oder Finger innerhalb der Aktivierungs-Deadzone ruht.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Bei Sticks: wie weit ausgelenkt werden muss, bevor Ringzellen hervorgehoben werden und, solange „Öffnet mit“ leer ist, bevor das Menü öffnet. Bei Radialmenüs ist sie zugleich der Mittelbereich für Sticks und Touchpads: innerhalb davon ist die mittlere Zelle ausgewählt, sofern vorhanden.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Bei Sticks: wie weit ausgelenkt werden muss, bevor Ringzellen hervorgehoben werden und bevor das Menü öffnet, wenn das Auslenken es öffnet. Bei Radialmenüs ist sie zugleich der Mittelbereich für Sticks und Touchpads: innerhalb davon ist die mittlere Zelle ausgewählt, sofern vorhanden.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Zeichnet die Beschriftung jeder Zelle auf dem Bildschirm-Overlay.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Im Web-Controller anzeigen</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Zeigt dieses Menü als Seite des Layouts „Web Menus“ im Web-Controller an. Ein Tippen auf eine Kachel löst deren Zelle aus.</value></data>
@@ -5241,12 +5246,12 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Overlay-Größe in Prozent der Normalgröße.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Overlay-Deckkraft. 100 % ist vollständig deckend.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Text, der auf dieser Zelle im Overlay angezeigt wird.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Was diese Zelle beim Auslösen tut: "Tastaturtaste" drückt eine Tastaturtaste, "Controller-Taste" drückt eine Taste am virtuellen Controller dieses Slots. Eine Zelle mit "Keine" löst weiterhin als Menüelement-Quelle für Zuordnungen und Makro-Trigger aus.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Was diese Zelle beim Auslösen tut: "Tastaturtaste" drückt eine Tastaturtaste, "Controller-Taste" drückt eine Taste am virtuellen Controller dieses Slots, "Makro" löst eines der Makros dieses Slots aus, und "Menü öffnen" schließt dieses Menü und öffnet ein anderes. Eine Zelle mit "Keine" löst weiterhin als Menüelement-Quelle für Zuordnungen und Makro-Trigger aus.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Wird von den diesem Slot zugewiesenen physischen Controllern gelesen, nicht vom Layout des virtuellen Controllers. Die Felder unten legen fest, was das Menü ausgibt.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Eigene Achsen</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Steuerung X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Steuerung Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Nehmen Sie zwei beliebige Achsen auf, um das Menü zu steuern, jeweils über die Aktivierungs-Deadzone hinaus ausgelenkt. Solange „Öffnet mit“ leer ist, öffnet diese Auslenkung auch das Menü. So hosten Joysticks, Lenkräder und andere Nicht-Gamepad-Geräte Menüs.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Nehmen Sie zwei beliebige Achsen auf, um das Menü zu steuern, jeweils über die Aktivierungs-Deadzone hinaus ausgelenkt. Wenn die Zeile unter „Öffnet mit“ es so angibt, öffnet diese Auslenkung auch das Menü. So hosten Joysticks, Lenkräder und andere Nicht-Gamepad-Geräte Menüs.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Klick-Eingabe</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Die Taste, die die Auslösearten Beim Klick und Beim Loslassen des Klicks verwenden, aufnehmbar von jedem zugewiesenen Gerät. Leer behält den Standard des Openers bei: Stick-Klick oder Trackpad-Klick. Eigene-Achsen-Opener haben keinen Standard, nehmen Sie also eine Taste auf, um diese Auslösearten zu nutzen.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(Standard des Openers)</value></data>
@@ -5568,6 +5573,7 @@ Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann e
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Push-to-Talk für Sprachmakros: Solange dieses Makro gehalten wird, hört der Erkenner zu. Stellen Sie das Zuhören unter "Sprachmakros verwalten" auf Push-to-Talk.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Mikrofon</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (kein solches Makro)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (kein solches Menü)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5681,7 +5687,7 @@ Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann e
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Steuern mit</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Die physische Eingabe, die die hervorgehobene Zelle steuert, während die Ebene das Menü offen hält.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Wird von den diesem Slot zugewiesenen physischen Controllern gelesen. Die Ebene öffnet das Menü, und diese Eingabe steuert es. Seine Felder legen fest, was es ausgibt.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Die Eingabe, die dieses Menü steuert, gelesen von den dem Slot zugewiesenen physischen Controllern. Solange „Öffnet mit“ leer ist, öffnet sie das Menü ebenfalls: ein Stick beim Auslenken über die Aktivierungs-Deadzone hinaus, ein Touchpad bei Berührung.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Die Eingabe, die dieses Menü steuert, gelesen von den dem Slot zugewiesenen physischen Controllern. Wenn die Zeile unter „Öffnet mit“ es so angibt, öffnet sie das Menü ebenfalls: ein Stick beim Auslenken über die Aktivierungs-Deadzone hinaus, ein Touchpad bei Berührung.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Symbolgröße</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Symbolgröße relativ zur normalen Symbolgröße des Menüs, von 25 % bis 200 %. Das Entfernen des Symbols setzt sie auf 100 % zurück.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Hält die Belegung der hervorgehobenen Zelle, solange die Klick-Eingabe gehalten wird. Eine hervorgehobene Radialmitte kann auslösen, während der Stick ruht.</value></data>
@@ -6516,7 +6522,6 @@ Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann e
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Dieses Profil nennt eine Spezialaktion, die in Actions.xml neben seinem Profiles-Ordner fehlt: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Diese Einstellung wurde nicht übernommen: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD hat verhindert, dass diese Eingaben Windows erreichen. Aktiviere auf der Geräte-Seite für {0} die Option Zugeordnete Eingaben verbrauchen, die die in diesem Profil zugeordneten Eingaben abfängt.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Seine Untermenüs wurden zu weiteren Slots auf einem Ring.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Bestätigt, wenn der Stick wieder in die Mitte geht oder die Ebene endet. Die Schaltfläche Apply von reWASD wird nicht verwendet.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Diese Datei hält zwei Controller getrennt. In PadForge löst jeder Controller auf dem Slot diese Zuordnungen aus.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Die Bewegungsgeschwindigkeit oder der Flick wurde nicht übernommen.</value></data>
@@ -6702,7 +6707,7 @@ Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann e
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Das Daisy-Wheel: eine von acht Gruppen wählen, dann eines ihrer vier Zeichen.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Layout zurücksetzen</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Öffnet mit</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Jede Eingabe eines Geräts, das diesem Slot zugewiesen ist, auch eine Touchpad-Geste oder eine Menüzelle, oder zwei gleichzeitig gehaltene. Dieselbe Eingabe schließt die Tastatur, es sei denn, ein Tastatursteuerelement verwendet sie ebenfalls. Leer bedeutet, dass keine Eingabe sie öffnet.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Jede Eingabe eines Geräts, das diesem Slot zugewiesen ist, auch eine Touchpad-Geste oder eine Menüzelle, oder zwei gleichzeitig gehaltene. Dieselbe Eingabe schließt die Tastatur, es sei denn, ein Tastatursteuerelement verwendet sie ebenfalls. Leer bedeutet, dass keine eigene Eingabe sie öffnet.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Öffnet mit zurücksetzen</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Für Textfelder öffnen</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>In Windows-Apps und Browsern, ohne Taste. Spiele zeichnen ihre eigenen Textfelder, daher öffnet sie sich im Spiel mit der Eingabe oben oder mit ihrer Ebene, wenn „Ebene hält das Menü offen“ eingeschaltet ist.</value></data>
@@ -6787,10 +6792,11 @@ Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann e
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Öffnet oder schließt die Tastatur, wenn „Öffnet mit“ vor Ablauf der Haltezeit losgelassen wird. Ein längerer Druck bewirkt nichts.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Öffnet oder schließt die Tastatur, wenn „Öffnet mit“ innerhalb des Zeitfensters dreimal gedrückt wird.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Öffnet oder schließt die Tastatur, wenn das Zeitfenster nach einem Druck auf „Öffnet mit“ endet. Ein zweiter Druck innerhalb des Zeitfensters bricht es ab.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Jede Eingabe eines Geräts, das diesem Slot zugewiesen ist, auch eine Touchpad-Geste oder eine Menüzelle, oder zwei gleichzeitig gehaltene. „Öffnet bei“ legt fest, wie ihr Druck das Menü öffnet und schließt, und „Steuern mit“ bewegt dann nur die Hervorhebung. Leer bedeutet, dass „Steuern mit“ das Menü öffnet.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Jede Eingabe eines Geräts, das diesem Slot zugewiesen ist, auch eine Touchpad-Geste oder eine Menüzelle, oder zwei gleichzeitig gehaltene. „Öffnet bei“ legt fest, wie ihr Druck das Menü öffnet und schließt, und „Steuern mit“ bewegt dann nur die Hervorhebung. Ist „Öffnet mit“ leer, sagt die Zeile darunter, was das Menü öffnet.</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} auslenken öffnet das Menü</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} drücken öffnet das Menü</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} berühren öffnet das Menü</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Ein Feld von {0} öffnet das Menü</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Der Druck auf „Öffnet mit“, der das Menü öffnet oder schließt.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Öffnet oder schließt das Menü, sobald „Öffnet mit“ gedrückt wird.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Öffnet oder schließt das Menü, wenn „Öffnet mit“ losgelassen wird.</value></data>
@@ -7327,6 +7333,7 @@ Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann e
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>jede Richtung gehalten, solange gedrückt (die Analogemulation von Steam pulst sie, je weiter gedrückt, desto länger)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>Leichtdruck-Aktivator auf einer Eingabe ohne Analogwert (Steam löst ihn dort nie aus)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>In reWASD erreicht {0} weiterhin Windows, weil die Datei es ohne Aufheben der Zuordnung zuordnet. Mit aktivierter Option Zugeordnete Eingaben verbrauchen fängt PadForge es ab.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Seine Untermenüs wurden zu eigenen Menüs. Jedes öffnet sich, wenn Sie den Stick auf seinem Slot loslassen.</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows formt {0} eines radialen Sticks nach dem Winkel des Ausschlags. Die Stick-Karte von PadForge spielt einen geraden Ausschlag gleich ab und einen diagonalen anders.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows skaliert die Totzone des Gyros auf jeder Achse nach dem Winkel der Bewegung. PadForge zieht auf jeder Achse die ganze Totzone ab, daher wird eine gerade Bewegung gleich abgespielt und eine langsame diagonale beginnt später.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Die Ebenen stimmen {0} unterschiedlich ab, daher behält jede ihre eigene Abstimmung, und die Kurve wird als nächstliegende Potenzkurve übernommen.</value></data>

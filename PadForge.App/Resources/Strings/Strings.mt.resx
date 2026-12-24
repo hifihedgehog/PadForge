@@ -4305,6 +4305,7 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Agħżel fajls tal-ħoss għall-pakkett</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Il-makro li din iċ-ċellola tattiva. Il-modalità ta' attivazzjoni tal-makro nnifsu tapplika waqt li ċ-ċellola tkun attivata.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Il-menu li tiftaħ din iċ-ċellola. Dan il-menu jingħalaq, u l-menu magħżul jinfetaħ bħallikieku Jinfetaħ b' tiegħu ġie magħfus. Il-menu magħżul jingħalaq skont is-settings tiegħu stess. Waqt li s-saff tiegħu ma jkunx attiv, iċ-ċellola ma tagħmel xejn.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Agħżel l-ikona ta' din iċ-ċellola: emoji, element minn pakkett tal-ikoni, jew fajl tal-immaġni.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Ebda ikona</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Agħżel ikona</value></data>
@@ -4742,8 +4743,10 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Agħżel il-modalità tal-pointer li tapplika din l-azzjoni.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Modalità tal-pointer</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Saff tax-shift</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Luminożità tal-LED tal-Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Aqleb is-saff</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Iftaħ menu</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Issettja l-kulur Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Iżebgħa l-apparati Razer assenjati lil dan il-kontrollur virtwali, u kull apparat Razer ieħor tal-istess tip, b'kulur wieħed waqt li l-azzjoni tkun għaddejja.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Għat-tul ta' żmien ta' hawn fuq, iżebgħa dan il-kulur fuq l-apparati Razer assenjati lil dan il-kontrollur virtwali u fuq kull apparat Razer ieħor tal-istess tip, jew fuq kull apparat Razer meta r-ringiela Razer Chroma tkun assenjata. Jieħu preċedenza fuq id-dawl li jissettja kwalunkwe kontrollur virtwali fit-taqsima Dawl u Awdjo, imbagħad jagħti d-dawl lura. Biex iżżomm il-kulur sakemm l-attivatur jinżamm, uża “Waqt li jinżamm” ma' “Sa ma tħalli”. Meta żewġ makros iżebgħu fl-istess ħin, jirbaħ dak l-iktar 'l isfel fil-lista, għalhekk poġġi makro ta' għafsa sħiħa taħt it-tewmi tagħha ta' għafsa ħafifa. Meta makros fuq żewġ kontrolluri virtwali jżebgħu l-istess tip ta' apparat Razer, jirbaħ l-iżgħar numru tal-plejer. Jeħtieġ li Razer Synapse ikun għaddej.</value></data>
@@ -4759,6 +4762,8 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} għal {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Aqleb għas-saff {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Jaqbeż dan is-slot għas-saff tax-shift magħżul. Is-saff jibqa' attiv sal-qlib li jmiss, attivatur Latch jew Cycle, jew bidla tal-profil. Base jerġa' lura għas-saff bażi. Illimita din il-makro għal saff ta' hawn fuq biex l-istess buttuna taqbeż b'mod differenti f'kull saff.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Iftaħ menu: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Jiftaħ wieħed mill-menus ta' dan is-slot bħallikieku Jinfetaħ b' tiegħu ġie magħfus. Il-menu li kien miftuħ fuq dan is-slot jingħalaq, u l-ġdid jingħalaq skont is-settings tiegħu stess. Waqt li s-saff tiegħu ma jkunx attiv, ma jiġri xejn.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED tal-buttuna Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Id-dija tal-buttuna Guide jew Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Il-luminożità tal-buttuna Guide jew Home li tixgħel. Il-kontrolluri Xbox One u aktar ġodda jaċċettawha permezz ta' USB. Is-Steam Controller tal-2015 jaċċettaha fuq kwalunkwe konnessjoni, u l-Steam Controllers kollha jaqsmu luminożità waħda. Is-Switch Pro Controllers u l-Joy-Cons tal-lemin (waħedhom, f'par, jew fil-charging grip) jaċċettawha fuq kwalunkwe konnessjoni.</value></data>
@@ -5147,7 +5152,7 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Jattiva darba meta tħalli: erfa' subgħajk mill-pad, jew ħalli l-istick jerġa' lura għaċ-ċentru waqt li ċellola tkun enfasizzata.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Ir-rabta tinżamm il-ħin kollu li ċ-ċellola tkun enfasizzata. M'hemmx bżonn ta' klikk.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Iżżid ċellola ċentrali, magħżula waqt li l-istick jew is-saba' jkun ġewwa ż-Żona mejta tal-attivazzjoni.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Għall-isticks, kemm trid timbotta qabel ma jiġu enfasizzati ċ-ċelloli taċ-ċirku, u qabel ma jinfetaħ il-menu waqt li Jinfetaħ b' ikun vojt. Fil-menus radjali hija wkoll ir-reġjun ċentrali kemm għall-isticks kif ukoll għat-touchpads: ġewwa fiha, tintgħażel iċ-ċellola ċentrali meta teżisti.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Għall-isticks, kemm trid timbotta qabel ma jiġu enfasizzati ċ-ċelloli taċ-ċirku, u qabel ma jinfetaħ il-menu meta jkun l-imbuttar li jiftħu. Fil-menus radjali hija wkoll ir-reġjun ċentrali kemm għall-isticks kif ukoll għat-touchpads: ġewwa fiha, tintgħażel iċ-ċellola ċentrali meta teżisti.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Uri t-tikketta ta' kull ċellola fuq l-overlay fuq l-iskrin.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Uri fuq il-web controller</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Juri dan il-menu bħala paġna tal-layout Menus tal-web tal-web controller, fejn tap fuq kaxxa jattiva ċ-ċellola tagħha.</value></data>
@@ -5155,12 +5160,12 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Id-daqs tal-overlay, f'perċentwal tad-daqs normali tiegħu.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>L-opaċità tal-overlay. 100% huwa solidu għalkollox.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>It-test muri fuq din iċ-ċellola fl-overlay.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>X'tagħmel din iċ-ċellola meta tattiva: “Tast tat-tastiera” jagħfas tast tat-tastiera, “Buttuna tal-kontrollur” tagħfas buttuna fuq il-kontrollur virtwali ta' dan is-slot. Ċellola issettjata għal “Xejn” xorta tattiva bħala sors ta' oġġett tal-menu għall-mappjar u għall-attivaturi tal-makros.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>X'tagħmel din iċ-ċellola meta tattiva: “Tast tat-tastiera” jagħfas tast tat-tastiera, “Buttuna tal-kontrollur” tagħfas buttuna fuq il-kontrollur virtwali ta' dan is-slot, “Makro” tattiva waħda mill-makros ta' dan is-slot, u “Iftaħ menu” tagħlaq dan il-menu u tiftaħ ieħor. Ċellola issettjata għal “Xejn” xorta tattiva bħala sors ta' oġġett tal-menu għall-mappjar u għall-attivaturi tal-makros.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Jinqara mill-kontrolluri fiżiċi assenjati lil dan is-slot, mhux mil-layout tal-kontrollur virtwali. Iċ-ċelloli hawn taħt jgħidu x'joħroġ il-menu.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Assi personalizzati</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Mexxi X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Mexxi Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Irreġistra kwalunkwe żewġ assi biex tmexxi l-menu, kull waħda mbuttata lil hinn miż-Żona mejta tal-attivazzjoni. Waqt li Jinfetaħ b' ikun vojt, dik l-imbotta tiftaħ il-menu wkoll. Hekk il-joysticks, ir-roti tas-sewqan u apparati oħra li mhumiex gamepads jospitaw menus.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Irreġistra kwalunkwe żewġ assi biex tmexxi l-menu, kull waħda mbuttata lil hinn miż-Żona mejta tal-attivazzjoni. Meta l-linja taħt Jinfetaħ b' tgħid hekk, dik l-imbotta tiftaħ il-menu wkoll. Hekk il-joysticks, ir-roti tas-sewqan u apparati oħra li mhumiex gamepads jospitaw menus.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Input tal-klikk</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Il-buttuna li jużaw il-modalitajiet Fuq klikk u Fuq il-ħelsien tal-klikk, li tista' tiġi rreġistrata minn kwalunkwe apparat assenjat. Vojt iżomm id-default tal-ospitant: il-klikk tal-istick jew il-klikk tat-trackpad. Il-menus li jinfetħu b'Assi personalizzati m'għandhomx default, għalhekk irreġistra waħda biex tuża dawk il-modalitajiet.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(default tal-ospitant)</value></data>
@@ -5466,6 +5471,7 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Agħfas biex titkellem għall-makros bil-vuċi: waqt li dan il-makro jkun miżmum, ir-rikonoxxitur jisma'. Issettja Smigħ għal Agħfas biex titkellem f'Immaniġġja l-makros bil-vuċi.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Mikrofonu</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (m'hemmx makro b'dan l-isem)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (m'hemmx menu b'dan l-isem)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5579,7 +5585,7 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Mexxi bi</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>L-input fiżiku li jmexxi ċ-ċellula enfasizzata waqt li s-saff iżomm dan il-menu miftuħ.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Jinqara mill-kontrolluri fiżiċi assenjati lil dan is-slot. Is-saff jiftaħ il-menu, u dan l-input imexxih. Iċ-ċelloli tiegħu jgħidu x'joħroġ.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>L-input li jmexxi dan il-menu, moqri mill-kontrolluri fiżiċi assenjati lis-slot. Waqt li Jinfetaħ b' jkun vojt, jiftaħ il-menu wkoll: stick meta jiġi mbuttat lil hinn miż-Żona mejta tal-attivazzjoni, touchpad meta tmissu.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>L-input li jmexxi dan il-menu, moqri mill-kontrolluri fiżiċi assenjati lis-slot. Meta l-linja taħt Jinfetaħ b' tgħid hekk, jiftaħ il-menu wkoll: stick meta jiġi mbuttat lil hinn miż-Żona mejta tal-attivazzjoni, touchpad meta tmissu.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Daqs tal-ikona</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Id-daqs tal-ikona meta mqabbel mad-daqs normali tal-ikoni tal-menu, minn 25% sa 200%. Jekk tneħħi l-ikona, dan jerġa' lura għal 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Iżomm ir-rabta taċ-ċellula enfasizzata waqt li l-input tal-klikk ikun miżmum. Ċentru radjali enfasizzat jista' jattiva waqt li l-istick ikun mistrieħ.</value></data>
@@ -6326,7 +6332,7 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Dan l-issettjar ma ġiex importat: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD waqqaf dawn l-inputs milli jilħqu Windows. Attiva Ikkonsma l-inputs mappjati għal {0} fuq il-paġna Apparati, li twaqqaf dawk li dan il-profil jimmappja.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>F'reWASD, {0} xorta jilħaq Windows għax il-fajl jimmappjah mingħajr unmap. Bi Ikkonsma l-inputs mappjati mixgħul, PadForge iżommu lura.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Is-submenus tiegħu saru slots żejda fuq ċirku wieħed.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Is-submenus tiegħu saru menus separati. Kull wieħed jinfetaħ meta titlaq l-istick fuq is-slot tiegħu.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Jikkonferma meta l-istick jerġa' jiċċentra jew is-saff jispiċċa. Il-buttuna Apply ta' reWASD ma tintużax.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Dan il-fajl iżomm żewġ kontrolluri separati. F'PadForge, kwalunkwe kontrollur fuq is-slot jattiva dawn il-mappjar.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Il-veloċità tal-moviment jew il-flick ma ġewx importati.</value></data>
@@ -6572,7 +6578,7 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Ir-rota tad-daisy: agħżel waħda minn tmien gruppi, imbagħad waħda mill-erba' karattri tagħha.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Irrisettja l-layout</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Jinfetaħ b'</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Kwalunkwe input fuq apparat assenjat lil dan is-slot, inkluż ġest tat-touchpad jew ċellola tal-menu, jew tnejn miżmuma flimkien. L-istess input jagħlaq it-tastiera, sakemm kontroll tat-tastiera ma jużahx ukoll. Vojt ifisser li ebda input ma jiftaħha.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Kwalunkwe input fuq apparat assenjat lil dan is-slot, inkluż ġest tat-touchpad jew ċellola tal-menu, jew tnejn miżmuma flimkien. L-istess input jagħlaq it-tastiera, sakemm kontroll tat-tastiera ma jużahx ukoll. Vojt ifisser li ebda input tagħha stess ma jiftaħha.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Irrisettja l-input tal-ftuħ</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Iftaħ għal kaxxi tat-test</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Fl-applikazzjonijiet u fil-brawżers ta' Windows, mingħajr buttuna. Il-logħob jifasslu l-kaxxi tat-test tagħhom stess, għalhekk f'logħba tinfetaħ bl-input ta' hawn fuq, jew bis-saff tagħha meta Is-saff iżomm il-menu miftuħ ikun mixgħul.</value></data>
@@ -6656,7 +6662,7 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Jiftaħ jew jagħlaq it-tastiera meta Jinfetaħ b' jinħeles qabel il-ħin taż-żamma. Għafsa itwal ma tagħmel xejn.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Jiftaħ jew jagħlaq it-tastiera meta Jinfetaħ b' jiġi mgħafas tliet darbiet fi ħdan it-tieqa tal-għafsa.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Jiftaħ jew jagħlaq it-tastiera meta t-tieqa tal-għafsa tintemm wara għafsa waħda ta' Jinfetaħ b'. It-tieni għafsa ġewwa t-tieqa tikkanċellaha.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Kwalunkwe input fuq apparat assenjat lil dan is-slot, inkluż ġest tat-touchpad jew ċellola tal-menu, jew tnejn miżmuma flimkien. Jinfetaħ fuq jiddeċiedi kif l-għafsa tiegħu tiftaħ u tagħlaq il-menu, u Mexxi bi mbagħad iċaqlaq l-enfasi biss. Vojt ifisser li Mexxi bi jiftaħ il-menu.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Kwalunkwe input fuq apparat assenjat lil dan is-slot, inkluż ġest tat-touchpad jew ċellola tal-menu, jew tnejn miżmuma flimkien. Jinfetaħ fuq jiddeċiedi kif l-għafsa tiegħu tiftaħ u tagħlaq il-menu, u Mexxi bi mbagħad iċaqlaq l-enfasi biss. Meta Jinfetaħ b' ikun vojt, il-linja taħtu tgħid x'jiftaħ il-menu.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>L-overlay jelenka l-apparati mmappjati li mhumiex imqabbdin, bl-ismijiet li juri l-paġna Apparati, u jgħid Kollha mqabbdin meta ma jonqos ebda wieħed.</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Overlay tal-iskrin {0}</value></data>
   <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Żid overlay</value></data>
@@ -7226,6 +7232,7 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Meta timbotta {0}, jinfetaħ il-menu</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Meta tagħfas {0}, jinfetaħ il-menu</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Meta tmiss {0}, jinfetaħ il-menu</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Minn ċellola ta' {0}, jinfetaħ il-menu</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>L-għafsa ta' Jinfetaħ b' li tiftaħ jew tagħlaq il-menu.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Jiftaħ jew jagħlaq il-menu malli Jinfetaħ b' jiġi mgħafas.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Jiftaħ jew jagħlaq il-menu meta Jinfetaħ b' jinħeles.</value></data>

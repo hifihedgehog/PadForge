@@ -111,7 +111,10 @@ namespace PadForge.Common.Input
             /// D-pad, 4-way on the diamond).</summary>
             public bool IsButtonPair;
             /// <summary>A hotbar: SrcDown shows or hides the bar, SrcLeft and
-            /// SrcRight step it, SrcUp fires (Steam's directions).</summary>
+            /// SrcRight step it, SrcUp fires (Steam's directions). IsStick and
+            /// IsButtonPair name its host as they do a ring's, and SrcX and
+            /// SrcY read its stick, or SrcClick its touchpad's click, to follow
+            /// the push there (#630).</summary>
             public bool IsHotbar;
             public MenuKind HostSigKind;
             public string HostSigHotbar;
@@ -131,6 +134,42 @@ namespace PadForge.Common.Input
             /// context nobody ticks (deleted menu, unmapped device) as
             /// expired so stale asserts can never wedge a row on.</summary>
             public long LastTickMs;
+
+            // ── Open Menu (#630, InputManager.OpenMenu.cs) ──
+
+            /// <summary>The menu was open on this controller at the end of
+            /// its last tick, by its host, Opens With, its layer or an Open
+            /// Menu.</summary>
+            public bool Open;
+            /// <summary>An Open Menu holds the menu open: a ring or a grid
+            /// that otherwise only its host opens. The next push steers it,
+            /// and the end of that push closes it.</summary>
+            public bool Opened;
+            /// <summary>An Open Menu closed this menu while its layer held it
+            /// open. It stays closed until the layer ends or an Open Menu
+            /// names it.</summary>
+            public bool LayerClosed;
+            /// <summary>The push, touch or direction on the menu's Steer
+            /// With, followed until it is let go, open menu or not.</summary>
+            public MenuPush Push;
+            /// <summary>Where the stick pointed when the push was last past
+            /// the deadzone. In a menu an Open Menu holds open it points there
+            /// until it is let go.</summary>
+            public double PushX, PushY;
+            /// <summary>The push that is on, the click held now and the hotbar
+            /// controls held now (MenuHotbar's bits) are not this menu's: an
+            /// Open Menu found them held, or the push is another menu's. Each
+            /// reads as let go until it is.</summary>
+            public bool PushWaits, ClickWaits;
+            public int BarWaits;
+            /// <summary>No input has come since an Open Menu opened this
+            /// menu, so a cell that rests pressed, a center under Always,
+            /// opens no other menu yet.</summary>
+            public bool CellWaits;
+            /// <summary>An Open Menu showed this hotbar on every controller
+            /// that runs it, not knowing which one is in use. The first one
+            /// used keeps it.</summary>
+            public bool BarShared;
         }
 
         /// <summary>One input of Opens With (#603), read as the Keyboard menu
@@ -673,6 +712,7 @@ namespace PadForge.Common.Input
                     if (ctx == null)
                     {
                         ctx = new MenuTickContext { Definition = def };
+                        JoinOpenMenu(slot, ctx, nowMs);
                         MenuContexts[key] = ctx;
                         // New membership, so the cached array is stale. Only on
                         // the create path: the re-stamp below runs every tick
@@ -733,12 +773,18 @@ namespace PadForge.Common.Input
                         }
                         layerOk = string.Equals(engagedLayer, mask, StringComparison.Ordinal);
                     }
-
                     // Stay-open (#413): a real layer keeps the menu open and
-                    // the surface only steers. Empty and Base cannot hold a
-                    // menu open, there being no exit, so they take the
-                    // surface path even with the flag set.
-                    bool layerHolds = def.LayerHoldsOpen && mask.Length > 0 && mask != "Base";
+                    // the surface only steers.
+                    bool layerHolds = MenuEvaluator.LayerHolds(def);
+
+                    // Closed by an Open Menu (#630), a layer-held menu runs as
+                    // outside its layer until the layer ends, or no longer
+                    // holds it.
+                    if (ctx.LayerClosed)
+                    {
+                        if (layerOk && layerHolds) layerOk = false;
+                        else ctx.LayerClosed = false;
+                    }
 
                     // Opens With (#603). On a Radial Ring or a Touch Grid it
                     // opens and closes the menu by its press, and the menu
@@ -760,6 +806,11 @@ namespace PadForge.Common.Input
                             openerOpen = StepSharedOpener(slot, def, ud.InstanceGuid, legA, legB, ctx.OpenB != null,
                                 ctx.OpenA.Device == Guid.Empty, ctx.OpenB?.Device == Guid.Empty, layerOk, nowMs);
                     }
+                    // An Open Menu holds a menu without Opens With open as a
+                    // press of it would (#630), on a controller that can steer
+                    // it, until Opens With is set or a layer holds it.
+                    if (ctx.Opened) ctx.Opened = !layerHolds && !openerSet && CanSteer(ctx, ud, newState);
+                    if (ctx.Opened) opensByOpener = openerOpen = true;
                     bool stayOpen = layerHolds || opensByOpener;
 
                     double dz = Math.Clamp(def.EngageDeadzonePercent, 1, 95) / 100.0;
@@ -770,6 +821,7 @@ namespace PadForge.Common.Input
                     // NoteMenuCommitLayer, which records a commit the layer
                     // ending made so its rows and macros can read it.
                     int pulseSeqBefore = ctx.State.PulseSeq;
+                    int assertedBefore = ctx.State.AssertedIndex;
                     if (ctx.IsHotbar)
                     {
                         // A hotbar (Steam's hotbar mode): four inputs show,
@@ -783,9 +835,37 @@ namespace PadForge.Common.Input
                                && SourceCoercion.EvaluateForButtonTarget(newState, src, 50, slot, ud.InstanceGuidString);
                         // Show or Hide set in Opens With (#603) reads there,
                         // one input or two held together.
+                        int held = ((openerSet ? openerHeld : HotbarHeld(ctx.SrcDown)) ? MenuHotbar.ShowBit : 0)
+                            | (HotbarHeld(ctx.SrcLeft) ? MenuHotbar.PreviousBit : 0)
+                            | (HotbarHeld(ctx.SrcRight) ? MenuHotbar.NextBit : 0)
+                            | (HotbarHeld(ctx.SrcUp) ? MenuHotbar.FireBit : 0);
+                        int host = held != 0 ? MenuHotbar.HostBits(def) : 0;
+                        // The push on the bar's own Steer With (#630): the
+                        // stick, a click of the touchpad, or the buttons.
+                        bool past;
+                        double travel, reach = 1;
+                        if (ctx.IsStick)
+                        {
+                            dx = xReads ? SourceCoercion.EvaluateForBipolarAxisTarget(
+                                newState, ctx.SrcX, slot, false, ud.InstanceGuidString) : 0;
+                            dy = yReads ? SourceCoercion.EvaluateForBipolarAxisTarget(
+                                newState, ctx.SrcY, slot, false, ud.InstanceGuidString) : 0;
+                            travel = Math.Sqrt(dx * dx + dy * dy);
+                            reach = MenuHotbar.HostReach(def);
+                            past = travel >= reach;
+                        }
+                        else
+                        {
+                            past = ctx.SrcClick != null ? HotbarHeld(ctx.SrcClick) : (held & host) != 0;
+                            travel = past ? 1 : 0;
+                        }
+                        PushWaits(ctx, slot, set, ud.InstanceGuid, past, travel, reach, false, nowMs);
+                        int bar = HotbarInputs(ctx, slot, set, ud.InstanceGuid, layerOk, held, host, nowMs);
                         MenuHotbar.Step(ctx.State, def, layerOk,
-                            openerSet ? openerHeld : HotbarHeld(ctx.SrcDown), HotbarHeld(ctx.SrcLeft),
-                            HotbarHeld(ctx.SrcRight), HotbarHeld(ctx.SrcUp), nowMs);
+                            (bar & MenuHotbar.ShowBit) != 0, (bar & MenuHotbar.PreviousBit) != 0,
+                            (bar & MenuHotbar.NextBit) != 0, (bar & MenuHotbar.FireBit) != 0, nowMs);
+                        if (OpensAnotherMenu(ctx, slot, set, ud.InstanceGuid, ctx.State.HotbarShown, (bar & host) != 0,
+                            bar != 0, pulseSeqBefore, assertedBefore, nowMs)) continue;
                         PublishMenuOverlay(slot, ud.InstanceGuid, def, ctx.State, ctx.State.HotbarShown, nowMs, engagedLayer);
                         continue;
                     }
@@ -806,6 +886,10 @@ namespace PadForge.Common.Input
                             newState, ctx.SrcLeft, 50, slot, ud.InstanceGuidString);
                         bool right = SourceCoercion.EvaluateForButtonTarget(
                             newState, ctx.SrcRight, 50, slot, ud.InstanceGuidString);
+                        bool pressed = up || down || left || right;
+                        if (PushWaits(ctx, slot, set, ud.InstanceGuid, pressed, pressed ? 1 : 0, 1,
+                            !stayOpen && layerOk, nowMs))
+                            up = down = left = right = false;
                         // Button-pair GRID (a Touch Grid on a D-pad or the
                         // face buttons, v26): direction presses STEP a
                         // persistent selection, since a four-bool vector
@@ -817,6 +901,8 @@ namespace PadForge.Common.Input
                             // With Opens With (#603) the grid steps only while
                             // it is open.
                             bool gridLive = opensByOpener ? layerOk && (layerHolds || openerOpen) : layerOk;
+                            bool pairPhysical = up || down || left || right;
+                            if (PushEnds(ctx, slot, ctx.State.Engaged, pairPhysical, nowMs)) openerOpen = false;
                             MenuEvaluator.StepButtonPairGrid(ctx.State, def, gridLive,
                                 up, down, left, right, nowMs);
                             NoteMenuCommitLayer(slot, def, ctx.State, mask, layerOk, pulseSeqBefore, nowMs);
@@ -824,9 +910,10 @@ namespace PadForge.Common.Input
                             // every mode. Only the overlay's lifetime follows
                             // the stay-open flag (#413) and Opens With, so a
                             // held-open grid stays on screen between presses.
-                            bool pairPhysical = up || down || left || right;
                             bool pairActive = MenuEvaluator.ComputeSurfaceActive(def, pairPhysical, layerOk,
                                 opensByOpener, openerOpen);
+                            if (OpensAnotherMenu(ctx, slot, set, ud.InstanceGuid, pairActive, pairPhysical,
+                                pairPhysical, pulseSeqBefore, assertedBefore, nowMs)) continue;
                             if (stayOpen && pairActive)
                                 pairActive = ResolveStayOpenDriver(slot, def.MenuId, ud.InstanceGuid, pairPhysical, nowMs);
                             PublishMenuOverlay(slot, ud.InstanceGuid, def, ctx.State, pairActive, nowMs, engagedLayer);
@@ -852,6 +939,9 @@ namespace PadForge.Common.Input
                             newState, ctx.SrcX, slot, false, ud.InstanceGuidString) : 0;
                         dy = ctx.SrcY != null && yReads ? SourceCoercion.EvaluateForBipolarAxisTarget(
                             newState, ctx.SrcY, slot, false, ud.InstanceGuidString) : 0;
+                        // How far the stick itself is pushed, and how far it
+                        // has to be (#630).
+                        double travel = Math.Sqrt(dx * dx + dy * dy), reach = dz;
                         // In-Menu Sensitivity (v26): scales the hover
                         // vector, so engage / ring reach costs less (or
                         // more) physical deflection. Identity at 100.
@@ -860,6 +950,7 @@ namespace PadForge.Common.Input
                             double sens = def.SensitivityPercent / 100.0;
                             dx = Math.Clamp(dx * sens, -1.0, 1.0);
                             dy = Math.Clamp(dy * sens, -1.0, 1.0);
+                            reach = dz / sens;
                         }
                         // Engage/release hysteresis (sc-controller's proven
                         // stick-menu shape: engage at 1/3 deflection, cancel
@@ -876,14 +967,35 @@ namespace PadForge.Common.Input
                         // Not in stay-open mode (#413, and Opens With, #603):
                         // State.Engaged stays true at rest there, so the
                         // lowered threshold would apply before any new
-                        // deflection and misread it.
-                        bool centerNeedsHold = !stayOpen
-                            && def.Kind == MenuKind.Radial
+                        // deflection and misread it. A menu an Open Menu
+                        // holds open (#630) lives as long as one push, so it
+                        // takes the lowered threshold inside that push.
+                        bool centerHolds = def.Kind == MenuKind.Radial
                             && def.HasCenter
                             && def.FireType != MenuFireType.TouchRelease;
+                        bool centerNeedsHold = centerHolds
+                            && (ctx.Opened ? ctx.State.PhysicalEngaged : !stayOpen && ctx.State.Engaged);
                         double mag = Math.Sqrt(dx * dx + dy * dy);
-                        double engageAt = centerNeedsHold && ctx.State.Engaged ? dz * 0.4 : dz;
-                        physical = mag >= engageAt;
+                        bool past = mag >= dz;
+                        if (PushWaits(ctx, slot, set, ud.InstanceGuid, past, travel, reach,
+                            !stayOpen && layerOk, nowMs))
+                        {
+                            physical = false;
+                        }
+                        else if (ctx.Opened && !centerHolds)
+                        {
+                            // The end of the push closes a menu an Open Menu
+                            // holds open (#630), so noise at the deadzone must
+                            // not end it. The cell pushed at last stays under
+                            // the stick until it is let go.
+                            physical = ctx.Push.On;
+                            if (past) (ctx.PushX, ctx.PushY) = (dx, dy);
+                            else if (physical) (dx, dy) = (ctx.PushX, ctx.PushY);
+                        }
+                        else
+                        {
+                            physical = centerNeedsHold ? mag >= dz * 0.4 : past;
+                        }
                         clicked = clickReads && SourceCoercion.EvaluateForButtonTarget(
                             newState, ctx.SrcClick, 50, slot, ud.InstanceGuidString);
                     }
@@ -891,6 +1003,9 @@ namespace PadForge.Common.Input
                     {
                         physical = SourceCoercion.EvaluateForButtonTarget(
                             newState, ctx.SrcEngage, 50, slot, ud.InstanceGuidString);
+                        if (PushWaits(ctx, slot, set, ud.InstanceGuid, physical, physical ? 1 : 0, 1,
+                            !stayOpen && layerOk, nowMs))
+                            physical = false;
                         if (physical)
                         {
                             dx = SourceCoercion.EvaluateForBipolarAxisTarget(
@@ -908,16 +1023,30 @@ namespace PadForge.Common.Input
                             clicked = clickReads && SourceCoercion.EvaluateForButtonTarget(
                                 newState, ctx.SrcClick, 50, slot, ud.InstanceGuidString);
                         }
-                        else if (stayOpen && clickReads)
+                        else if ((stayOpen || ctx.ClickWaits) && clickReads)
                         {
                             // Stay-open (#413, #603): the menu is open with the
                             // finger up, so a separately assigned click that
                             // is still held must read as held. Leaving it
                             // false here manufactured a click-release edge on
-                            // every lift.
+                            // every lift. A click that waits for its release
+                            // (#630) waits with the finger up too.
                             clicked = SourceCoercion.EvaluateForButtonTarget(
                                 newState, ctx.SrcClick, 50, slot, ud.InstanceGuidString);
                         }
+                    }
+
+                    if (ctx.ClickWaits)
+                    {
+                        if (clicked) clicked = false;
+                        else ctx.ClickWaits = false;
+                    }
+                    if (PushEnds(ctx, slot, ctx.State.PhysicalEngaged, physical, nowMs))
+                    {
+                        // A lifted finger takes its click along, as on a menu
+                        // the finger opened.
+                        openerOpen = false;
+                        if (!ctx.IsStick && !ctx.IsButtonPair) clicked = false;
                     }
 
                     bool surfaceActive = MenuEvaluator.ComputeSurfaceActive(def, physical, layerOk,
@@ -946,6 +1075,8 @@ namespace PadForge.Common.Input
                             dx, dy, (dx + 1.0) / 2.0, (dy + 1.0) / 2.0, nowMs);
                     }
                     NoteMenuCommitLayer(slot, def, ctx.State, mask, layerOk, pulseSeqBefore, nowMs);
+                    if (OpensAnotherMenu(ctx, slot, set, ud.InstanceGuid, surfaceActive, physical,
+                        physical || clicked, pulseSeqBefore, assertedBefore, nowMs)) continue;
 
                     PublishMenuOverlay(slot, ud.InstanceGuid, def, ctx.State, publishActive, nowMs, engagedLayer);
                 }
@@ -1053,25 +1184,28 @@ namespace PadForge.Common.Input
                 ctx.HostSigClick = def.ClickDescriptor;
                 ctx.HostSigHalf = def.HostHalf;
                 ctx.IsHotbar = true;
-                ctx.IsStick = false;
-                ctx.IsButtonPair = false;
+                string barHost = (def.HostDescriptor ?? "").Trim();
+                ctx.IsStick = barHost is "Gamepad LeftStick" or "Gamepad RightStick";
+                ctx.IsButtonPair = barHost is "Gamepad DPad" or "Gamepad Diamond";
                 ctx.SrcDown = HotbarSource(def, HotbarControl.Show);
                 ctx.SrcLeft = HotbarSource(def, HotbarControl.Previous);
                 ctx.SrcRight = HotbarSource(def, HotbarControl.Next);
                 ctx.SrcUp = HotbarSource(def, HotbarControl.Fire);
-                ctx.SrcX = null;
-                ctx.SrcY = null;
+                ctx.SrcX = ctx.IsStick ? new MappingSource { Descriptor = barHost + "X" } : null;
+                ctx.SrcY = ctx.IsStick ? new MappingSource { Descriptor = barHost + "Y" } : null;
                 ctx.SrcEngage = null;
-                ctx.SrcClick = null;
+                ctx.SrcClick = barHost.StartsWith("Touchpad ", StringComparison.Ordinal)
+                    ? new MappingSource { Descriptor = $"{barHost} Click{HalfSuffix(def)}" } : null;
                 return;
             }
             // A host / axis / click reassignment on a stay-open menu (#413),
-            // or one Opens With holds open (#603), must not complete the
-            // previous physical interaction through the new sources.
+            // or one Opens With or an Open Menu holds open (#603, #630), must
+            // not complete the previous physical interaction through the new
+            // sources.
             // Surface-mode menus never hold state across a host edit worth
             // preserving either, but only the stay-open case can misfire
             // from it, so the reset is scoped to it.
-            if (def.LayerHoldsOpen || !string.IsNullOrWhiteSpace(def.OpenDescriptor)) ctx.State.Reset();
+            if (def.LayerHoldsOpen || ctx.Opened || !string.IsNullOrWhiteSpace(def.OpenDescriptor)) ctx.State.Reset();
             ctx.HostSigHost = def.HostDescriptor;
             ctx.HostSigCustomX = def.CustomXDescriptor;
             ctx.HostSigCustomY = def.CustomYDescriptor;
@@ -1133,7 +1267,7 @@ namespace PadForge.Common.Input
             }
 
             ctx.IsStick = false;
-            string sfx = def.HostHalf switch { 1 => " Left", 2 => " Right", _ => "" };
+            string sfx = HalfSuffix(def);
             ctx.SrcX = new MappingSource { Descriptor = $"{host} Finger 0 X{sfx}" };
             ctx.SrcY = new MappingSource { Descriptor = $"{host} Finger 0 Y{sfx}" };
             ctx.SrcEngage = new MappingSource { Descriptor = $"{host} Finger 0 Down{sfx}" };
@@ -1142,6 +1276,11 @@ namespace PadForge.Common.Input
                 Descriptor = clickOverride.Length > 0 ? clickOverride : $"{host} Click",
             };
         }
+
+        /// <summary>The half of a touchpad a menu is steered with, as its
+        /// inputs name it.</summary>
+        private static string HalfSuffix(MenuDefinitionEntry def)
+            => def.HostHalf switch { 1 => " Left", 2 => " Right", _ => "" };
 
         /// <summary>The four inputs a hotbar reads, resolved: a control the
         /// menu names, else its host's. A change to any of them, the host,
@@ -1453,19 +1592,7 @@ namespace PadForge.Common.Input
             return string.Equals(GetEngagedLayerMask(slot, set), mask, StringComparison.Ordinal);
         }
 
-        private static MenuDefinitionEntry FindMenu(MappingSet set, int menuId)
-        {
-            var menus = set?.Menus;
-            if (menus == null) return null;
-            // Defensive index walk: the UI thread edits this list.
-            for (int i = 0; i < menus.Count; i++)
-            {
-                MenuDefinitionEntry def;
-                try { def = menus[i]; } catch { break; }
-                if (def != null && def.MenuId == menuId) return def;
-            }
-            return null;
-        }
+        private static MenuDefinitionEntry FindMenu(MappingSet set, int menuId) => MenuLinks.Find(set?.Menus, menuId);
 
         /// <summary>Marks this phone's held tiles for the tick (#471). Runs on
         /// the poll thread from Step 2, beside UpdateMenuContexts. A tile
@@ -1522,7 +1649,9 @@ namespace PadForge.Common.Input
                 }
                 if (seq > press.LastSeq) press.LastSeq = seq;
                 press.LastTickMs = nowMs;
+                ulong pressed = bits & ~press.Held;
                 press.Held = bits;
+                if (pressed != 0) OpenMenusFromPhone(key.Slot, sets[key.Slot], key.MenuId, pressed, ud.InstanceGuidString, nowMs);
             }
 
             // This phone's other entries hold nothing now.

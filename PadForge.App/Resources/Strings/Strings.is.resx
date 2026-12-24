@@ -4451,6 +4451,7 @@ PadForge gat ekki skrifað nánari upplýsingar í crash.log við hlið PadForge
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Veldu hljóðskrár fyrir pakkann</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Fjölvi</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Fjölvinn sem þessi reitur ræsir. Eigin ræsihamur fjölvans gildir á meðan reiturinn er virkur.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Valmyndin sem þessi reitur opnar. Þessi valmynd lokast og valda valmyndin opnast eins og ýtt hefði verið á „Opnast með“ hennar. Valda valmyndin lokast eftir eigin stillingum. Reiturinn gerir ekkert á meðan lag hennar er ekki virkt.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Veldu tákn þessa reits: tjákn, færslu úr táknapakka eða myndskrá.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Ekkert tákn</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Veldu tákn</value></data>
@@ -4891,8 +4892,10 @@ PadForge gat ekki skrifað nánari upplýsingar í crash.log við hlið PadForge
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Veldu ham bendils sem þessi aðgerð notar.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Hamur bendils</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Lag</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Valmynd</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Birtustig Guide-LED</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Skipta um lag</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Opna valmynd</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Stilla Chroma-lit</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Litar Razer-tækin sem úthlutað er á þessa sýndarstýringu, og öll önnur Razer-tæki sömu gerða, einum lit á meðan aðgerðin keyrir.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Í tímalengdinni hér fyrir ofan litar þetta Razer-tækin sem úthlutað er á þessa sýndarstýringu og öll önnur Razer-tæki sömu gerða þessum lit, eða öll Razer-tæki þegar línunni Razer Chroma er úthlutað. Þetta gengur framar lýsingunni sem hvaða sýndarstýring sem er stillir undir „Lýsing og hljóð“ og skilar svo lýsingunni aftur. Til að halda litnum svo lengi sem ræsinum er haldið skaltu nota „Á meðan haldið er“ með „Þar til sleppt er“. Þegar tveir fjölvar lita samtímis gildir sá sem er neðar á listanum, svo settu fjölva fyrir fulla ýtingu fyrir neðan tvíbura hans fyrir létta ýtingu. Þegar fjölvar á tveimur sýndarstýringum lita sömu gerð Razer-tækis gildir lægra spilaranúmerið. Krefst þess að Razer Synapse sé í gangi.</value></data>
@@ -4908,6 +4911,8 @@ PadForge gat ekki skrifað nánari upplýsingar í crash.log við hlið PadForge
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} í {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Skipta yfir í lagið {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Lætur þessa rauf stökkva á valið lag. Lagið helst virkt þar til önnur skipti verða, virkir af gerðinni „Læsa“ eða „Hringrás“ eða sniðaskipti. „Grunnur“ fer aftur í grunnlagið. Bittu þennan fjölva við lag hér fyrir ofan til að sami hnappur stökkvi á mismunandi staði eftir lögum.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Opna valmynd: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Opnar eina af valmyndum þessarar raufar eins og ýtt hefði verið á „Opnast með“ hennar. Valmyndin sem var opin á þessari rauf lokast og sú nýja lokast eftir eigin stillingum. Ekkert gerist á meðan lag hennar er ekki virkt.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED-ljós Guide-hnapps</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Ljómi Guide- eða Home-hnappsins</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Birtustig upplýsta Guide- eða Home-hnappsins. Xbox One-leikjastýringar og nýrri taka við því um USB. Steam Controller frá 2015 tekur við því um hvaða tengingu sem er, og allar Steam Controller deila einu birtustigi. Switch Pro Controller og hægri Joy-Con (stakir, paraðir eða í hleðslugripinu) taka við því um hvaða tengingu sem er.</value></data>
@@ -5289,7 +5294,7 @@ PadForge gat ekki skrifað nánari upplýsingar í crash.log við hlið PadForge
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Virkjast einu sinni þegar þú sleppir: lyftu fingrinum af fletinum eða láttu pinnann smella aftur á miðju á meðan reitur er auðkenndur.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Bindingunni er haldið allan tímann sem reiturinn er auðkenndur. Enginn smellur nauðsynlegur.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Bætir við miðjureit sem er valinn á meðan pinninn eða fingurinn er innan „Dautt svæði virkjunar“.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Fyrir pinna: hversu langt þarf að ýta áður en reitir hringsins auðkennast og áður en valmyndin opnast á meðan „Opnast með“ er tómt. Í hringvalmyndum er þetta líka miðjusvæðið bæði fyrir pinna og snertifleti: innan þess er miðjureiturinn valinn ef hann er til.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Fyrir pinna: hversu langt þarf að ýta áður en reitir hringsins auðkennast og áður en valmyndin opnast þegar það er ýtingin sem opnar hana. Í hringvalmyndum er þetta líka miðjusvæðið bæði fyrir pinna og snertifleti: innan þess er miðjureiturinn valinn ef hann er til.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Teikna merkingu hvers reits á yfirlagið á skjánum.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Sýna á vefstýringu</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Sýnir þessa valmynd sem síðu í uppsetningunni „Vefvalmyndir“ á vefstýringunni, þar sem snerting á flís virkjar reit hennar.</value></data>
@@ -5297,12 +5302,12 @@ PadForge gat ekki skrifað nánari upplýsingar í crash.log við hlið PadForge
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Stærð yfirlags, í prósentum af venjulegri stærð þess.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Ógegnsæi yfirlags. 100% er alveg ógegnsætt.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Texti sem birtist á þessum reit í yfirlaginu.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Hvað þessi reitur gerir þegar hann virkjast: „Lykill á lyklaborði“ ýtir á lykil á lyklaborði, „Hnappur á leikjastýringu“ ýtir á hnapp á sýndarstýringu þessarar raufar. Reitur stilltur á „Ekkert“ virkjast samt sem valmyndaratriði fyrir varpanir og ræsa fjölva.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Hvað þessi reitur gerir þegar hann virkjast: „Lykill á lyklaborði“ ýtir á lykil á lyklaborði, „Hnappur á leikjastýringu“ ýtir á hnapp á sýndarstýringu þessarar raufar, „Fjölvi“ ræsir einn af fjölvum þessarar raufar og „Opna valmynd“ lokar þessari valmynd og opnar aðra. Reitur stilltur á „Ekkert“ virkjast samt sem valmyndaratriði fyrir varpanir og ræsa fjölva.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Lesið úr raunverulegu leikjastýringunum sem úthlutað er á þessa rauf, ekki úr uppsetningu sýndarstýringarinnar. Reitirnir hér fyrir neðan segja til um hvað valmyndin sendir frá sér.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Sérsniðnir ásar</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Stýring X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Stýring Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Taktu upp hvaða tvo ása sem er til að stýra valmyndinni, hvorn um sig ýtt út fyrir „Dautt svæði virkjunar“. Á meðan „Opnast með“ er tómt opnar sú ýting valmyndina líka. Þannig geta stýripinnar, stýri og önnur tæki sem eru ekki leikjastýringar hýst valmyndir.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Taktu upp hvaða tvo ása sem er til að stýra valmyndinni, hvorn um sig ýtt út fyrir „Dautt svæði virkjunar“. Þegar línan undir „Opnast með“ segir svo opnar sú ýting valmyndina líka. Þannig geta stýripinnar, stýri og önnur tæki sem eru ekki leikjastýringar hýst valmyndir.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Smellinntak</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Hnappurinn sem ræsihamirnir „Við smell“ og „Þegar smelli er sleppt“ nota, og hægt er að taka upp af hvaða úthlutuðu tæki sem er. Autt heldur sjálfgefnu gildi hýsilsins: pinnasmelli eða smelli á snertiflöt. „Sérsniðnir ásar“ hafa ekkert sjálfgefið gildi, svo taktu einn upp til að nota þá ræsihami.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(sjálfgefið hýsils)</value></data>
@@ -5613,6 +5618,7 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Ýta til að tala fyrir raddfjölva: á meðan þessum fjölva er haldið inni hlustar greinirinn. Stilltu „Hlustun“ á „Ýta til að tala“ í „Sýsla með raddfjölva“.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Hljóðnemi</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (enginn slíkur fjölvi)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (engin slík valmynd)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5726,7 +5732,7 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Stýra með</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Raunverulega inntakið sem stýrir auðkennda reitnum á meðan lagið heldur þessari valmynd opinni.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Lesið úr raunverulegu leikjastýringunum sem úthlutað er á þessa rauf. Lagið opnar valmyndina og þetta inntak stýrir henni. Reitir hennar segja til um hvað hún sendir frá sér.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Inntakið sem stýrir þessari valmynd, lesið úr raunverulegum leikjastýringum sem úthlutað er á raufina. Á meðan „Opnast með“ er tómt opnar það valmyndina líka: pinni þegar honum er ýtt út fyrir „Dautt svæði virkjunar“, snertiflötur við snertingu.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Inntakið sem stýrir þessari valmynd, lesið úr raunverulegum leikjastýringum sem úthlutað er á raufina. Þegar línan undir „Opnast með“ segir svo opnar það valmyndina líka: pinni þegar honum er ýtt út fyrir „Dautt svæði virkjunar“, snertiflötur við snertingu.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Stærð tákns</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Stærð tákns miðað við venjulega táknastærð valmyndarinnar, frá 25% upp í 200%. Ef táknið er hreinsað fer stærðin aftur í 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Heldur bindingu auðkennda reitsins á meðan smellinntakinu er haldið inni. Auðkennd miðja hringvalmyndar getur virkjast á meðan pinninn er í hvíld.</value></data>
@@ -6561,7 +6567,6 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Þetta snið nefnir sérstaka aðgerð sem vantar í Actions.xml við hlið Profiles-möppunnar: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Þessi stilling fluttist ekki með: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD kom í veg fyrir að þessi inntök næðu til Windows. Kveiktu á Gleypa varpað inntak fyrir {0} á Tækjasíðunni, sem stöðvar þau inntök sem þetta snið varpar.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Undirvalmyndir þess urðu að fleiri raufum á einum hring.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Staðfestir þegar stýripinninn miðjast aftur eða lagið endar. Apply-hnappur reWASD er ekki notaður.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Þessi skrá heldur tveimur stýripinnum aðskildum. Í PadForge kveikir hvaða stýripinni sem er á raufinni á þessum varpunum.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Hreyfihraðinn eða rykkurinn fluttist ekki með.</value></data>
@@ -6747,7 +6752,7 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Stafahjólið: veldu einn af átta hópum og síðan einn af fjórum stöfum hans.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Endurstilla uppsetningu</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Opnast með</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Hvaða inntak sem er á tæki sem er úthlutað á þessa rauf, þar með talin snertiflatarhreyfing eða valmyndarreitur, eða tvö inntök haldin saman. Sama inntak lokar lyklaborðinu, nema stýring lyklaborðsins noti það líka. Tómt þýðir að ekkert inntak opnar það.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Hvaða inntak sem er á tæki sem er úthlutað á þessa rauf, þar með talin snertiflatarhreyfing eða valmyndarreitur, eða tvö inntök haldin saman. Sama inntak lokar lyklaborðinu, nema stýring lyklaborðsins noti það líka. Tómt þýðir að ekkert eigið inntak opnar það.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Endurstilla „Opnast með“</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Opna fyrir textareiti</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Í Windows-forritum og vöfrum, án hnapps. Leikir teikna sína eigin textareiti, svo í leik opnast það með inntakinu hér að ofan, eða með laginu sínu þegar kveikt er á „Lagið heldur valmyndinni opinni“.</value></data>
@@ -6832,10 +6837,11 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Opnar eða lokar lyklaborðinu þegar „Opnast með“ er sleppt áður en haldtíminn líður. Lengri ýting gerir ekkert.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Opnar eða lokar lyklaborðinu þegar ýtt er þrisvar á „Opnast með“ innan tímaglugga ýtinga.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Opnar eða lokar lyklaborðinu þegar tímaglugga ýtinga lýkur eftir eina ýtingu á „Opnast með“. Önnur ýting innan gluggans hættir við það.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Hvaða inntak sem er á tæki sem er úthlutað á þessa rauf, þar með talin snertiflatarhreyfing eða valmyndarreitur, eða tvö inntök haldin saman. „Opnast við“ ræður hvernig ýting á það opnar og lokar valmyndinni og „Stýra með“ færir þá aðeins auðkenninguna. Tómt þýðir að „Stýra með“ opnar valmyndina.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Hvaða inntak sem er á tæki sem er úthlutað á þessa rauf, þar með talin snertiflatarhreyfing eða valmyndarreitur, eða tvö inntök haldin saman. „Opnast við“ ræður hvernig ýting á það opnar og lokar valmyndinni og „Stýra með“ færir þá aðeins auðkenninguna. Þegar „Opnast með“ er tómt kemur fram í línunni fyrir neðan hvað opnar valmyndina.</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Valmyndin opnast við ýtingu: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Valmyndin opnast við ýtingu: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Valmyndin opnast við snertingu: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Valmyndin opnast úr reit í þessari valmynd: {0}</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Ýtingin á „Opnast með“ sem opnar eða lokar valmyndinni.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Opnar eða lokar valmyndinni um leið og ýtt er á „Opnast með“.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Opnar eða lokar valmyndinni þegar „Opnast með“ er sleppt.</value></data>
@@ -7372,6 +7378,7 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>hver stefna haldin á meðan ýtt er (hliðræn hermun hjá Steam púlsar henni, lengur eftir því sem lengra er ýtt)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>virkir með léttri ýtingu á inntaki án hliðræns gildis (Steam virkjar hann aldrei)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Í reWASD nær {0} enn til Windows því skráin varpar honum án afvörpunar. Með Gleypa varpað inntak kveikt heldur PadForge honum til baka.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Undirvalmyndir þess urðu að sjálfstæðum valmyndum. Hver þeirra opnast þegar þú ýtir pinnanum á rauf hennar og sleppir honum.</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows mótar {0} hringlaga stýripinna eftir horni hreyfingarinnar. Stillingaspjald stýripinna í PadForge spilar beina hreyfingu eins en skáhreyfingu á annan hátt.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows mótar dautt svæði snúningsskynjarans á hverjum ási eftir horni hreyfingarinnar. PadForge tekur allt dauða svæðið af hverjum ási, svo bein hreyfing spilar eins en hæg skáhreyfing byrjar síðar.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Lögin stilla {0} á mismunandi hátt, svo hvert þeirra heldur sínum stillingum og ferillinn fluttist yfir sem næsti veldisferill.</value></data>

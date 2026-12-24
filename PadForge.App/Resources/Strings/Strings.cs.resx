@@ -4451,6 +4451,7 @@ PadForge nemohl zapsat podrobnosti do souboru crash.log vedle souboru PadForge.e
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Vyberte zvukové soubory pro balíček</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Makro, které tato buňka spouští. Dokud je buňka spuštěná, platí vlastní režim spouštěče makra.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Nabídka, kterou tato buňka otevírá. Tato nabídka se zavře a zvolená se otevře, jako by byl stisknut její vstup „Otevírá se pomocí“. Zvolená nabídka se zavírá podle vlastního nastavení. Dokud její vrstva není aktivní, buňka nedělá nic.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Vyberte ikonu této buňky: emoji, položku z balíčku ikon nebo soubor obrázku.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Bez ikony</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Vyberte ikonu</value></data>
@@ -4891,8 +4892,10 @@ PadForge nemohl zapsat podrobnosti do souboru crash.log vedle souboru PadForge.e
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Vyberte režim ukazatele, který tato akce použije.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Režim ukazatele</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Vrstva Shift</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Nabídka</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Jas diody LED Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Přepnout vrstvu</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Otevřít nabídku</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Nastavit barvu Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Dokud akce běží, obarví jednou barvou zařízení Razer přiřazená k tomuto virtuálnímu ovladači a všechna další zařízení Razer stejných druhů.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Po dobu uvedenou výše obarví touto barvou zařízení Razer přiřazená k tomuto virtuálnímu ovladači a všechna další zařízení Razer stejných druhů, případně všechna zařízení Razer, pokud je přiřazen řádek Razer Chroma. Přepíše osvětlení, které kterýkoli virtuální ovladač nastavuje v části Světla a zvuk, a pak osvětlení vrátí. Chcete-li barvu držet po celou dobu držení spouštěče, použijte Při držení s volbou Do uvolnění. Když barví dvě makra současně, vyhrává to, které je v seznamu níž, takže makro pro plný stisk dejte pod jeho dvojče pro lehký stisk. Když makra na dvou virtuálních ovladačích barví stejný druh zařízení Razer, vyhrává nižší číslo hráče. Vyžaduje spuštěný Razer Synapse.</value></data>
@@ -4908,6 +4911,8 @@ PadForge nemohl zapsat podrobnosti do souboru crash.log vedle souboru PadForge.e
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} na {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Přepnout na vrstvu {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Přepne tento slot na zvolenou vrstvu Shift. Vrstva zůstane aktivní do dalšího přepnutí, do aktivátoru typu Západka nebo Cyklus nebo do přepnutí profilu. Základ vrátí na základní vrstvu. Omezíte-li toto makro výše na určitou vrstvu, může stejné tlačítko v každé vrstvě přepínat jinam.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Otevřít nabídku: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Otevře jednu z nabídek tohoto slotu, jako by byl stisknut její vstup „Otevírá se pomocí“. Nabídka, která byla na tomto slotu otevřená, se zavře a nová se zavírá podle vlastního nastavení. Dokud její vrstva není aktivní, nic se nestane.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Dioda LED tlačítka Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Záře tlačítka Guide nebo Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Jas svítícího tlačítka Guide nebo Home. Ovladače Xbox One a novější ho přijímají přes USB. Steam Controller z roku 2015 ho přijímá při jakémkoli připojení a všechny ovladače Steam Controller sdílejí jeden jas. Ovladače Switch Pro Controller a pravé ovladače Joy-Con (samostatně, spárované nebo v nabíjecím gripu) ho přijímají při jakémkoli připojení.</value></data>
@@ -5289,7 +5294,7 @@ PadForge nemohl zapsat podrobnosti do souboru crash.log vedle souboru PadForge.e
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Spustí se jednou při puštění: zvedněte prst z touchpadu, nebo nechte páčku vrátit se na střed, zatímco je buňka zvýrazněná.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Vazba je držená po celou dobu, kdy je buňka zvýrazněná. Kliknutí není potřeba.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Přidá středovou buňku, která je vybraná, dokud páčka nebo prst spočívá uvnitř Aktivační mrtvé zóny.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>U páček určuje, jak daleko je potřeba páčku vychýlit, než se zvýrazní buňky prstence, a než se nabídka otevře, dokud je „Otevírá se pomocí“ prázdné. U radiálních nabídek je to také středová oblast pro páčky i touchpady: uvnitř ní je vybraná středová buňka, pokud existuje.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>U páček určuje, jak daleko je potřeba páčku vychýlit, než se zvýrazní buňky prstence, a než se nabídka otevře, pokud ji otevírá právě toto vychýlení. U radiálních nabídek je to také středová oblast pro páčky i touchpady: uvnitř ní je vybraná středová buňka, pokud existuje.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Vykreslí popisek každé buňky v překrytí na obrazovce.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Zobrazit ve webovém ovladači</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Zobrazí tuto nabídku jako stránku rozložení Webové nabídky webového ovladače, kde klepnutí na dlaždici spustí její buňku.</value></data>
@@ -5297,12 +5302,12 @@ PadForge nemohl zapsat podrobnosti do souboru crash.log vedle souboru PadForge.e
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Velikost překrytí v procentech běžné velikosti.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Neprůhlednost překrytí. 100 % je zcela neprůhledné.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Text zobrazený na této buňce v překrytí.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Co tato buňka udělá při spuštění: „Klávesa klávesnice“ stiskne klávesu klávesnice, „Tlačítko ovladače“ stiskne tlačítko virtuálního ovladače tohoto slotu. Buňka nastavená na „Žádná“ se dál spouští jako zdroj typu položka nabídky pro mapování a spouštěče maker.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Co tato buňka udělá při spuštění: „Klávesa klávesnice“ stiskne klávesu klávesnice, „Tlačítko ovladače“ stiskne tlačítko virtuálního ovladače tohoto slotu, „Makro“ spustí jedno z maker tohoto slotu a „Otevřít nabídku“ zavře tuto nabídku a otevře jinou. Buňka nastavená na „Žádná“ se dál spouští jako zdroj typu položka nabídky pro mapování a spouštěče maker.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Čte se z fyzických ovladačů přiřazených k tomuto slotu, ne z rozložení virtuálního ovladače. Výstup nabídky určují buňky níže.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Vlastní osy</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Řízení X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Řízení Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Zaznamenejte libovolné dvě osy, kterými se nabídka řídí, každou vychýlenou za Aktivační mrtvou zónu. Dokud je „Otevírá se pomocí“ prázdné, toto vychýlení nabídku také otevře. Takto mohou nabídky hostovat joysticky, volanty a další zařízení, která nejsou gamepady.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Zaznamenejte libovolné dvě osy, kterými se nabídka řídí, každou vychýlenou za Aktivační mrtvou zónu. Když to uvádí řádek pod „Otevírá se pomocí“, toto vychýlení nabídku také otevře. Takto mohou nabídky hostovat joysticky, volanty a další zařízení, která nejsou gamepady.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Vstup kliknutí</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Tlačítko, které používají režimy spuštění Při kliknutí a Při uvolnění kliknutí; lze ho zaznamenat z libovolného přiřazeného zařízení. Prázdné ponechá výchozí volbu hostitele: kliknutí páčkou nebo kliknutí touchpadem. Otevírání volbou Vlastní osy žádné výchozí nemá, takže pro tyto režimy spuštění nějaké zaznamenejte.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(výchozí podle hostitele)</value></data>
@@ -5613,6 +5618,7 @@ Má je PadForge teď odinstalovat? Vyžaduje to zvýšená oprávnění a může
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Push to talk pro hlasová makra: dokud je toto makro držené, rozpoznávač poslouchá. V okně Spravovat hlasová makra nastavte Poslech na Push to talk.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Mikrofon</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (takové makro neexistuje)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (taková nabídka neexistuje)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5726,7 +5732,7 @@ Má je PadForge teď odinstalovat? Vyžaduje to zvýšená oprávnění a může
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Řídit pomocí</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Fyzický vstup, který řídí zvýrazněnou buňku, dokud vrstva drží tuto nabídku otevřenou.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Čte se z fyzických ovladačů přiřazených k tomuto slotu. Nabídku otevírá vrstva a tento vstup ji řídí. Výstup nabídky určují její buňky.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Vstup, který tuto nabídku řídí, čtený z fyzických ovladačů přiřazených ke slotu. Dokud je „Otevírá se pomocí“ prázdné, nabídku také otevírá: páčka po vychýlení za Aktivační mrtvou zónu, touchpad při dotyku.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Vstup, který tuto nabídku řídí, čtený z fyzických ovladačů přiřazených ke slotu. Když to uvádí řádek pod „Otevírá se pomocí“, nabídku také otevírá: páčka po vychýlení za Aktivační mrtvou zónu, touchpad při dotyku.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Velikost ikon</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Velikost ikony vůči běžné velikosti ikon nabídky, od 25 % do 200 %. Vymazáním ikony se resetuje na 100 %.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Drží vazbu zvýrazněné buňky, dokud je držený Vstup kliknutí. Zvýrazněný střed radiální nabídky se může spustit, i když je páčka v klidu.</value></data>
@@ -6561,7 +6567,6 @@ Má je PadForge teď odinstalovat? Vyžaduje to zvýšená oprávnění a může
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Tento profil uvádí zvláštní akci, která chybí v souboru Actions.xml vedle složky Profiles: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Toto nastavení se nepřeneslo: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD bránil těmto vstupům v dosažení Windows. Zapněte pro {0} na stránce Zařízení volbu Pohlcovat namapované vstupy, která zastaví ty vstupy, jež tento profil mapuje.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Jeho podnabídky se staly dalšími sloty na jednom kruhu.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Potvrdí se, když se páčka vrátí do středu nebo když vrstva skončí. Tlačítko Použít z reWASD se nepoužívá.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Tento soubor drží dva ovladače odděleně. V programu PadForge tato mapování spouští libovolný ovladač na daném slotu.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Rychlost pohybu ani švih se nepřenesly.</value></data>
@@ -6747,7 +6752,7 @@ Má je PadForge teď odinstalovat? Vyžaduje to zvýšená oprávnění a může
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Kolo Daisy: vyberete jednu z osmi skupin a pak jeden z jejích čtyř znaků.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Resetovat rozložení</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Otevírá se pomocí</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Libovolný vstup na zařízení přiřazeném k tomuto slotu, včetně gesta touchpadu nebo buňky nabídky, nebo dva držené současně. Stejný vstup klávesnici zavře, pokud ho nepoužívá i některé ovládání klávesnice. Prázdné pole znamená, že ji žádný vstup neotevře.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Libovolný vstup na zařízení přiřazeném k tomuto slotu, včetně gesta touchpadu nebo buňky nabídky, nebo dva držené současně. Stejný vstup klávesnici zavře, pokud ho nepoužívá i některé ovládání klávesnice. Prázdné pole znamená, že ji neotevírá žádný vlastní vstup.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Resetovat „Otevírá se pomocí“</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Otevřít u textových polí</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>V aplikacích Windows a v prohlížečích, bez tlačítka. Hry vykreslují vlastní textová pole, takže se ve hře otevře vstupem výše, nebo jeho vrstvou, když je zapnuto „Vrstva drží nabídku otevřenou“.</value></data>
@@ -6832,10 +6837,11 @@ Má je PadForge teď odinstalovat? Vyžaduje to zvýšená oprávnění a může
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Otevře nebo zavře klávesnici, když je „Otevírá se pomocí“ uvolněno před uplynutím doby podržení. Delší stisk nic neudělá.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Otevře nebo zavře klávesnici, když je „Otevírá se pomocí“ stisknuto třikrát v časovém okně stisku.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Otevře nebo zavře klávesnici, když skončí časové okno stisku po jednom stisku „Otevírá se pomocí“. Druhý stisk uvnitř okna to zruší.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Libovolný vstup na zařízení přiřazeném k tomuto slotu, včetně gesta touchpadu nebo buňky nabídky, nebo dva držené současně. „Otevírá se při“ určuje, jak jeho stisk nabídku otevírá a zavírá, a „Řídit pomocí“ pak jen posouvá zvýraznění. Prázdné pole znamená, že nabídku otevírá „Řídit pomocí“.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Libovolný vstup na zařízení přiřazeném k tomuto slotu, včetně gesta touchpadu nebo buňky nabídky, nebo dva držené současně. „Otevírá se při“ určuje, jak jeho stisk nabídku otevírá a zavírá, a „Řídit pomocí“ pak jen posouvá zvýraznění. Když je pole „Otevírá se pomocí“ prázdné, řádek pod ním uvádí, co nabídku otevírá.</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Vychýlením otevřete nabídku: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Stiskem otevřete nabídku: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Dotykem otevřete nabídku: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Buňkou v nabídce „{0}“ otevřete tuto nabídku</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Stisk vstupu „Otevírá se pomocí“, který nabídku otevře nebo zavře.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Otevře nebo zavře nabídku, jakmile je „Otevírá se pomocí“ stisknuto.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Otevře nebo zavře nabídku, když je „Otevírá se pomocí“ uvolněno.</value></data>
@@ -7372,6 +7378,7 @@ Má je PadForge teď odinstalovat? Vyžaduje to zvýšená oprávnění a může
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>každý směr se drží, dokud je stisknutý (při analogové emulaci Steam směr pulzuje, tím déle, čím dál je stisknutý)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>aktivátor lehkým stiskem na vstupu bez analogového údaje (Steam ho nikdy nespustí)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>V reWASD se {0} stále dostává do Windows, protože soubor ji mapuje bez zrušení původní funkce. Při zapnuté volbě Pohlcovat namapované vstupy ji PadForge zadrží.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Jeho podnabídky se staly samostatnými nabídkami. Každá se otevře, když na jejím slotu pustíte páčku.</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows tvaruje {0} radiální páčky podle úhlu vychýlení. Karta páčky v PadForge přímé vychýlení přehraje stejně a úhlopříčné jinak.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows upravuje mrtvou zónu gyroskopu na každé ose podle úhlu pohybu. PadForge odečítá celou mrtvou zónu na každé ose, takže přímý pohyb se přehraje stejně a pomalý úhlopříčný začne později.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Vrstvy ladí {0} různě, proto si každá ponechává vlastní ladění a křivka se přenese jako nejbližší mocninná křivka.</value></data>

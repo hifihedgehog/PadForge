@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using PadForge.Common.Input;
+using PadForge.Engine.Menus;
 using PadForge.Services;
 using PadForge.Services.Automation;
 using PadForge.Services.Catalog;
@@ -16,10 +17,10 @@ namespace PadForge.Tests
 {
     /// <summary>
     /// What the window gives an assistant's tools: the system read's rows as
-    /// the Drivers card reads them, a profile export with no file in the
-    /// user's temp folder, a recording's summary read within the recording
-    /// reader's limits, and the tray's passing items only while its menu
-    /// shows them.
+    /// the Drivers card reads them, a controller's menus by their numbers, a
+    /// profile export with no file in the user's temp folder, a recording's
+    /// summary read within the recording reader's limits, and the tray's
+    /// passing items only while its menu shows them.
     /// </summary>
     [Collection("SettingsManagerStatics")]
     public class WindowAssistantReadTests
@@ -68,6 +69,22 @@ namespace PadForge.Tests
             Assert.Null(Row(s, "BthPS3").Version);
             s.IsBthPS3Installed = true;
             Assert.True(Row(s, "BthPS3").Installed);
+        }
+
+        /// <summary>A menu's row carries its number, which a macro's trigger
+        /// and an Open Menu step name it by, and which is no place in the
+        /// list.</summary>
+        [Fact]
+        public void AMenusRow_CarriesTheNumberThatMacrosNameItBy()
+        {
+            var wheel = new MenuDefinitionEntry { MenuId = 7, Name = "Wheel" };
+            wheel.Items.Add(new MenuItemDefinition { Index = 1 });
+            var rows = MainWindow.MenuRows(new[]
+            {
+                new MenuEditorItem(wheel),
+                new MenuEditorItem(new MenuDefinitionEntry { MenuId = 2, Name = "Spells" }),
+            });
+            Assert.Equal(new[] { (7, "Wheel", 1), (2, "Spells", 0) }, rows.Select(r => (r.Number, r.Name.Text, r.Items)));
         }
 
         /// <summary>An export writes nothing into the user's temp folder, and

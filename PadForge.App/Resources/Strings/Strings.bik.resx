@@ -2037,6 +2037,7 @@
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Magpili nin mga file nin tunog para sa package</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Macro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>An macro na pinapaandar kan cell na ini. An sadiring trigger mode kan macro an nag-aaplikar mantang pinapaandar an cell.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>An menu na binubukasan kan cell na ini. Nagsasara an menu na ini, asin nagbubukas an piniling menu na garo pinindot an Binubukas paagi sa kaini. Nagsasara an piniling menu segun sa sadiri kaining mga setting. Mantang bako aktibo an layer kaini, mayong ginigibo an cell.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Pilion an icon kan cell na ini: sarong emoji, sarong entry hale sa package nin icon, o sarong file nin ladawan.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Mayong icon</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Magpili nin icon</value></data>
@@ -2389,8 +2390,10 @@
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Pilion an mode kan pointer na iaaplikar kan action na ini.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Mode kan pointer</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Shift layer</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Liwanag kan Guide LED</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Magbalyo nin layer</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Magbukas nin menu</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>I-set an kolor kan Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Pinipintaran nin sarong kolor an mga Razer device na naka-assign sa virtual controller na ini, asin an gabos na ibang Razer device na kaparehong klase, mantang nagdadalagan an action.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Sa durasyon sa ibabaw, pinipintaran kan kolor na ini an mga Razer device na naka-assign sa virtual controller na ini asin an gabos na ibang Razer device na kaparehong klase, o an gabos na Razer device kun naka-assign an Razer Chroma na row. Sinasalidan kaini an ilaw na sine-set kan arin man na virtual controller sa Ilaw asin tunog, dangan ibinabalik an ilaw. Para padanayon an kolor mantang kinakapot an trigger, gamiton an Mantang pinipindot kaiba an Until Release. Kun duwang macro an dungan na nagpipinta, an mas hababa sa listahan an nasusunod, kaya ibugtak an full-press na macro sa ibaba kan soft-press na kapares kaini. Kun an mga macro sa duwang virtual controller nagpipinta kan parehong klase nin Razer device, an mas sadit na numero kan player an nasusunod. Kaipuhan na nagdadalagan an Razer Synapse.</value></data>
@@ -2406,6 +2409,8 @@
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} sa laog nin {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Magbalyo sa layer {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Ibinabalyo an slot na ini sa pinili na shift layer. Nagdadanay an layer sagkod na igwang ibang switch, sarong Latch o Cycle activator, o pagbalyo nin profile. An Base nagbabalik sa base layer. I-scope an macro na ini sa sarong layer sa ibabaw para lain an pagbalyo kan parehong button kada layer.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Magbukas nin menu: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Binubukasan an saro sa mga menu kan slot na ini na garo pinindot an Binubukas paagi sa kaini. Nagsasara an menu na dating bukas sa slot na ini, asin nagsasara an bagong menu segun sa sadiri kaining mga setting. Mantang bako aktibo an layer kaini, mayong nangyayari.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED kan Guide button</value></data>
   <data name="Pad_Lighting_GuideLed_DeviceDefault" xml:space="preserve"><value>Default kan device</value></data>
   <data name="Pad_Lighting_GuideLed_Fixed" xml:space="preserve"><value>Fikso na liwanag</value></data>
@@ -2700,7 +2705,7 @@
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Saro sanang beses na gumagana kun nagbuhi ka: hal-on an guramoy mo sa pad, o pabayaan an stick na magbalik sa tunga mantang naka-highlight an sarong cell.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Kinakaputan an binding sa bilog na oras na naka-highlight an cell. Dai kaipuhan an click.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Nagdudugang nin cell sa tunga, na napipili mantang an stick o guramoy nasa laog kan Deadzone nin pag-engage.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Para sa mga stick, kun gurano kaharayo an tulod bago mag-highlight an mga cell kan ring, asin bago magbukas an menu mantang blangko an Binubukas paagi sa. Sa mga radial na menu, ini man an rehiyon sa tunga para sa mga stick asin touchpad: sa laog kaini, napipili an cell sa tunga kun igwa.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Para sa mga stick, kun gurano kaharayo an tulod bago mag-highlight an mga cell kan ring, asin bago magbukas an menu kun an tulod an nagbubukas kaini. Sa mga radial na menu, ini man an rehiyon sa tunga para sa mga stick asin touchpad: sa laog kaini, napipili an cell sa tunga kun igwa.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Idrowing an label kan kada cell sa overlay sa screen.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Ipahiling sa web controller</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Ipinapahiling an menu na ini bilang pahina kan layout na Mga web menu kan web controller, kun sain an pagpindot sa tile nagpapagana kan cell kaini.</value></data>
@@ -2708,12 +2713,12 @@
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Sukol kan overlay, sa porsyento kan normal na sukol kaini.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Opacity kan overlay. An 100% bilog na solido.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Teksto na ipinapahiling sa cell na ini sa overlay.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Kun ano an ginigibo kan cell na ini kun gumagana: an “Key kan keyboard” nagpipindot nin key kan keyboard, an “Button kan controller” nagpipindot nin button sa virtual na controller kan slot na ini. An cell na naka-set sa “Mayo” gumagana pa man bilang source nin menu item para sa mga mapping asin trigger nin macro.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Kun ano an ginigibo kan cell na ini kun gumagana: an “Key kan keyboard” nagpipindot nin key kan keyboard, an “Button kan controller” nagpipindot nin button sa virtual na controller kan slot na ini, an “Macro” nagpapaandar kan saro sa mga macro kan slot na ini, asin an “Magbukas nin menu” nagsasara kan menu na ini asin nagbubukas nin iba. An cell na naka-set sa “Mayo” gumagana pa man bilang source nin menu item para sa mga mapping asin trigger nin macro.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Binabasa hale sa mga pisikal na controller na naka-assign sa slot na ini, bako sa layout kan virtual na controller. Sinasabi kan mga cell sa ibaba kun ano an output kan menu.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Mga custom na axis</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Maneho X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Maneho Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Mag-record nin ano man na duwang axis tanganing imaneho an menu, kada saro itinulod lampas sa Deadzone nin pag-engage. Mantang blangko an Binubukas paagi sa, an tulod na iyan nagbubukas man kan menu. Ini an paagi kun paano nagho-host nin mga menu an mga joystick, wheel, asin ibang device na bako gamepad.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Mag-record nin ano man na duwang axis tanganing imaneho an menu, kada saro itinulod lampas sa Deadzone nin pag-engage. Kun iyan an sinasabi kan linya sa irarom kan Binubukas paagi sa, an tulod na iyan nagbubukas man kan menu. Ini an paagi kun paano nagho-host nin mga menu an mga joystick, wheel, asin ibang device na bako gamepad.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Input nin click</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>An button na ginagamit kan mga mode nin pagpagana na Kun ni-click asin Kun binuhian an click, puedeng i-record hale sa ano man na naka-assign na device. Kun blangko, an default kan host an nagagamit: an click kan stick o an click kan trackpad. Mayong default an mga opener na Mga custom na axis, kaya mag-record nin saro tanganing magamit an mga mode nin pagpagana na iyan.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(default kan host)</value></data>
@@ -2940,6 +2945,7 @@ Gusto mo daw na i-uninstall na ini kan PadForge ngunyan? Kaipuhan ini nin elevat
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Pindoton tanganing magtaram para sa mga voice macro: mantang kinakaputan an macro na ini, nagdadangog an recognizer. I-set an Pagdangog sa Pindoton tanganing magtaram sa I-manage an mga voice macro.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Mikropono</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (mayong arog kaining macro)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (mayong arog kaining menu)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -3027,6 +3033,7 @@ Gusto mo daw na i-uninstall na ini kan PadForge ngunyan? Kaipuhan ini nin elevat
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Imaneho paagi sa</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>An pisikal na input na nagmamaneho kan naka-highlight na cell mantang pinapanatiling bukas kan layer an menu na ini.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Binabasa hale sa mga pisikal na controller na naka-assign sa slot na ini. An layer an nagbubukas kan menu, asin an input na ini an nagmamaneho kaini. Sinasabi kan mga cell kaini kun ano an output kaini.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>An input na nagmamaneho kan menu na ini, binabasa hale sa mga pisikal na controller na naka-assign sa slot. Kun iyan an sinasabi kan linya sa irarom kan Binubukas paagi sa, ini man an nagbubukas kan menu: an stick kun itinulod lampas sa Deadzone nin pag-engage, an touchpad kun dinutdot.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Sukol kan icon</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Sukol kan icon kumpara sa normal na sukol nin icon kan menu, hale 25% sagkod 200%. An pagpara kan icon nagbabalik kaini sa 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Kinakaputan an binding kan naka-highlight na cell mantang kinakaputan an Input nin click. An naka-highlight na tunga kan radial puedeng gumana mantang nagpapahingalo an stick.</value></data>
@@ -5310,7 +5317,7 @@ Nasa folder na ini an sarong kopya kan nakaaging bersyon: {1}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Dai nadara ining setting: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>Pinugolan kan reWASD na makaabot sa Windows an mga input na ini. Bukasan an Pugulon an mga na-map na input para sa {0} sa pahina na Mga device, na pinupugolan an mga nima-map kaining profile.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Sa reWASD, nakakaabot pa sa Windows an {0} huli ta nima-map ini kan file na mayong unmap. Kun bukas an Pugulon an mga na-map na input, pinupugolan ini kan PadForge.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>An mga sub-menu kaini nagin dugang na mga slot sa sarong ring.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>An mga sub-menu kaini nagin sadiring mga menu. Nagbubukas an kada saro kun buhian mo an stick sa slot kaini.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Nagko-commit kun magbalik sa tunga an stick o matapos an layer. Dai ginagamit an Apply button kan reWASD.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Pinapasuway kan file na ini an duwang controller. Sa PadForge, ano man na controller sa slot an nagpapagana kan mga mapping na ini.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Dai nadara an speed kan paghiro o an flick.</value></data>
@@ -5971,4 +5978,7 @@ Nasa folder na ini an sarong kopya kan nakaaging bersyon: {1}</value></data>
   <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>Kusog kan kada click. Sa 100%, an click kan Steam Controller 2026 kasingkusog kan sadiri niyang click. Sa DualSense o DualShock 4, kahiras kan click an rumble kan laro sa mga motor, asin an mas makusog sa duwa an mararamdaman.</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Bukasan para sa mga kahon nin teksto</value></data>
   <data name="Import_BlockMacro_Format" xml:space="preserve"><value>I-block an {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Sarong cell kan {0} an nagbubukas kan menu</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Ano man na input sa device na naka-assign sa slot na ini, kaiba an gesture sa touchpad o cell nin menu, o duwang input na sabay na kinakaputan. An Opens On an nagtatakda kun paano binubukasan asin isinasara kan pagpindot kaini an menu, asin an Imaneho paagi sa nagpapahiro na sana kan highlight. Kun blangko an Binubukas paagi sa, sinasabi kan linya sa irarom kaini kun ano an nagbubukas kan menu.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Ano man na input sa device na naka-assign sa slot na ini, kaiba an gesture sa touchpad o cell nin menu, o duwang input na sabay na kinakaputan. An parehong input an nagsasara kan keyboard, apwera kun ginagamit man ini kan sarong kontrol kan keyboard. Kun blangko, mayo ining sadiring input na nagbubukas kaini.</value></data>
 </root>

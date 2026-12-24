@@ -4320,6 +4320,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>فایلەکانی دەنگ بۆ پاکێجەکە هەڵبژێرە</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>ماکرۆ</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>ئەو ماکرۆیەی ئەم خانەیە کاری پێدەکات. دۆخی دەستپێکردنی خودی ماکرۆکە جێبەجێ دەبێت تا خانەکە کارایە.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>ئەو مێنیوەی ئەم خانەیە دەیکاتەوە. ئەم مێنیوە دادەخرێت، و مێنیوە هەڵبژێردراوەکە دەکرێتەوە وەک ئەوەی «دەکرێتەوە بە»ی خۆی داگیرابێت. مێنیوە هەڵبژێردراوەکە بەپێی ڕێکخستنەکانی خۆی دادەخرێت. تا چینەکەی چالاک نەبێت، خانەکە هیچ ناکات.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>ئایکۆنی ئەم خانەیە هەڵبژێرە: ئیمۆجییەک، بڕگەیەک لە پاکێجێکی ئایکۆن، یان فایلێکی وێنە.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>بێ ئایکۆن</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>ئایکۆنێک هەڵبژێرە</value></data>
@@ -4756,8 +4757,10 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>ئەو دۆخی نیشاندەرە هەڵبژێرە کە ئەم کردارە جێبەجێی دەکات.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>دۆخی نیشاندەر</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>چینی شیفت</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>مێنیو</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>ئاستی ڕووناکی LED-ی Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>گواستنەوە بۆ چین</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>کردنەوەی مێنیو</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>دانانی ڕەنگی Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>ئامێرەکانی Razer کە بەم کۆنترۆڵەری مەجازییە دراون، و هەموو ئامێرێکی تری Razer لە هەمان جۆریان، لە کاتی جێبەجێبوونی کردارەکەدا بە یەک ڕەنگ ڕەنگ دەکات.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>بۆ ماوەی سەرەوە، ئەم ڕەنگە لەسەر ئامێرەکانی Razer کە بەم کۆنترۆڵەری مەجازییە دراون و لەسەر هەموو ئامێرێکی تری Razer لە هەمان جۆریان دەدات، یان لەسەر هەموو ئامێرێکی Razer کاتێک ڕیزی Razer Chroma دراوە. بەسەر ئەو ڕووناککردنەوەیەدا زاڵ دەبێت کە هەر کۆنترۆڵەرێکی مەجازی لە بەشی «ڕووناکی و دەنگ» دایدەنێت، پاشان ڕووناککردنەوەکە دەگەڕێنێتەوە. بۆ ئەوەی ڕەنگەکە تا ئەو کاتەی تریگەرەکە ڕاگیراوە بمێنێتەوە، «لە کاتی ڕاگرتندا» لەگەڵ «تا بەردان» بەکاربهێنە. کاتێک دوو ماکرۆ لە یەک کاتدا ڕەنگ دەدەن، ئەوەی لە لیستەکەدا خوارترە زاڵ دەبێت، بۆیە ماکرۆی داگرتنی تەواو لە خوار جووتە داگرتنی نەرمەکەیەوە دابنێ. کاتێک ماکرۆکانی دوو کۆنترۆڵەری مەجازی هەمان جۆری ئامێری Razer ڕەنگ دەدەن، ژمارەی یاریزانی بچووکتر زاڵ دەبێت. پێویستی بە کارکردنی Razer Synapse هەیە.</value></data>
@@ -4773,6 +4776,8 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} بۆ {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>گواستنەوە بۆ چینی {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>ئەم شوێنە دەگوازێتەوە بۆ چینی شیفتی هەڵبژێردراو. چینەکە چالاک دەمێنێتەوە تا گواستنەوەیەکی تر، چالاککەرێکی «چەسپاندن» یان «خول»، یان گۆڕینی پرۆفایل. «بنچینە» دەگەڕێتەوە بۆ چینی بنچینە. ئەم ماکرۆیە بە چینێکی سەرەوە سنووردار بکە بۆ ئەوەی هەمان دوگمە لە هەر چینێکدا بۆ شوێنێکی جیاواز بگوازێتەوە.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>کردنەوەی مێنیو: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>یەکێک لە مێنیوەکانی ئەم شوێنە دەکاتەوە وەک ئەوەی «دەکرێتەوە بە»ی خۆی داگیرابێت. ئەو مێنیوەی لەسەر ئەم شوێنە کراوە بوو دادەخرێت، و مێنیوە نوێیەکە بەپێی ڕێکخستنەکانی خۆی دادەخرێت. تا چینەکەی چالاک نەبێت، هیچ ڕوو نادات.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED-ی دوگمەی Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>درەوشانەوەی دوگمەی Guide یان Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>ئاستی ڕووناکی دوگمەی درەوشاوەی Guide یان Home. کۆنترۆڵەرەکانی Xbox One و دواتر لە ڕێگەی USB وەریدەگرن. Steam Controllerی 2015 لەسەر هەر پەیوەندییەک وەریدەگرێت، و هەموو Steam Controllerەکان یەک ئاستی ڕووناکی هاوبەشیان هەیە. Switch Pro Controllerەکان و Joy-Conی ڕاست (بە تەنها، جووتکراو، یان لە گیرەی بارگاویکردندا) لەسەر هەر پەیوەندییەک وەریدەگرن.</value></data>
@@ -5161,7 +5166,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>یەک جار جێبەجێ دەبێت کاتێک بەری دەدەیت: پەنجەت لە پادەکە هەڵبگرە، یان بهێڵە ستیکەکە بگەڕێتەوە ناوەند لە کاتێکدا خانەیەک ڕووناککراوەتەوە.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>گرێدانەکە تەواوی ئەو ماوەیە ڕادەگیرێت کە خانەکە ڕووناککراوەتەوە. پێویست بە کلیک ناکات.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>خانەیەکی ناوەند زیاد دەکات، کە هەڵدەبژێردرێت لە کاتێکدا ستیک یان پەنجە لە ناو ناوچەی مردووی چالاکبووندا دەوەستێت.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>بۆ ستیکەکان، چەند پاڵ بنرێت پێش ئەوەی خانەکانی ئەڵقە ڕووناک ببنەوە، و پێش ئەوەی مێنیوەکە بکرێتەوە لەکاتێکدا «دەکرێتەوە بە» بەتاڵە. لە مێنیوە بازنەییەکاندا هەروەها ناوچەی ناوەندە بۆ ستیک و تاچپادەکان: لە ناویدا، ئەگەر خانەی ناوەند هەبێت هەڵدەبژێردرێت.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>بۆ ستیکەکان، چەند پاڵ بنرێت پێش ئەوەی خانەکانی ئەڵقە ڕووناک ببنەوە، و پێش ئەوەی مێنیوەکە بکرێتەوە کاتێک پاڵنانەکە دەیکاتەوە. لە مێنیوە بازنەییەکاندا هەروەها ناوچەی ناوەندە بۆ ستیک و تاچپادەکان: لە ناویدا، ئەگەر خانەی ناوەند هەبێت هەڵدەبژێردرێت.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>ناوی هەر خانەیەک لەسەر ئۆڤەرلەی سەر شاشە پیشان بدە.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>نیشاندان لەسەر کۆنترۆڵەری وێب</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>ئەم مێنیوە وەک پەڕەیەک لە ڕووکاری «مێنیوەکانی وێب»ی کۆنترۆڵەری وێب پیشان دەدات، کە لێدان لەسەر پارچەیەک خانەکەی جێبەجێ دەکات.</value></data>
@@ -5169,12 +5174,12 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>قەبارەی ئۆڤەرلەی، بە ڕێژەی سەدی قەبارە ئاساییەکەی.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>ناڕوونی ئۆڤەرلەی. 100% بە تەواوی ناڕوونە.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>ئەو دەقەی لەسەر ئەم خانەیە لە ئۆڤەرلەیەکەدا پیشان دەدرێت.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>ئەم خانەیەی مێنیو چی دەکات کاتێک کار دەکات: «کلیلی تەختەکلیل» کلیلێکی تەختەکلیل دادەگرێت، «دوگمەی کۆنترۆڵەر» دوگمەیەک لەسەر کۆنترۆڵەری مەجازیی ئەم شوێنە دادەگرێت. خانەیەک کە لەسەر «هیچ» دانراوە هێشتا وەک سەرچاوەی بڕگەی مێنیو بۆ بەستنەوەکان و هەڵسێنەرەکانی ماکرۆ کار دەکات.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>ئەم خانەیەی مێنیو چی دەکات کاتێک کار دەکات: «کلیلی تەختەکلیل» کلیلێکی تەختەکلیل دادەگرێت، «دوگمەی کۆنترۆڵەر» دوگمەیەک لەسەر کۆنترۆڵەری مەجازیی ئەم شوێنە دادەگرێت، «ماکرۆ» کار بە یەکێک لە ماکرۆکانی ئەم شوێنە دەکات، و «کردنەوەی مێنیو» ئەم مێنیوە دادەخات و یەکێکی تر دەکاتەوە. خانەیەک کە لەسەر «هیچ» دانراوە هێشتا وەک سەرچاوەی بڕگەی مێنیو بۆ بەستنەوەکان و هەڵسێنەرەکانی ماکرۆ کار دەکات.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>لە کۆنترۆڵەرە فیزیکییە دراوەکانی ئەم شوێنە دەخوێنرێتەوە، نەک لە ڕووکاری کۆنترۆڵەری مەجازی. خانەکانی خوارەوە دیاری دەکەن کە مێنیوەکە چی دەری دەکات.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>تەوەرە تایبەتەکان</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>ئاڕاستەکردنی X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>ئاڕاستەکردنی Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>هەر دوو تەوەرێک تۆمار بکە بۆ ئاڕاستەکردنی مێنیوەکە، کە هەریەکەیان لە ناوچەی مردووی چالاکبوون تێدەپەڕێنرێت. لەکاتێکدا «دەکرێتەوە بە» بەتاڵە، ئەو پاڵنانە مێنیوەکەش دەکاتەوە. بەم شێوەیە جۆیستیک، سوکان و ئامێرەکانی تری نا-گەیمپاد مێنیو دەکەنەوە.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>هەر دوو تەوەرێک تۆمار بکە بۆ ئاڕاستەکردنی مێنیوەکە، کە هەریەکەیان لە ناوچەی مردووی چالاکبوون تێدەپەڕێنرێت. کاتێک هێڵەکەی ژێر «دەکرێتەوە بە» وا دەڵێت، ئەو پاڵنانە مێنیوەکەش دەکاتەوە. بەم شێوەیە جۆیستیک، سوکان و ئامێرەکانی تری نا-گەیمپاد مێنیو دەکەنەوە.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>تێخراوی کلیک</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>ئەو دوگمەیەی دۆخەکانی «لە کاتی کلیکدا» و «لە کاتی بەردانی کلیکدا» بەکاری دەهێنن، کە دەتوانرێت لە هەر ئامێرێکی دراو تۆمار بکرێت. بەتاڵ بنەڕەتی خانەخوێ دەهێڵێتەوە: کلیکی ستیک یان کلیکی تاچپاد. کەرەوەکانی «تەوەرە تایبەتەکان» هیچ بنەڕەتێکیان نییە، بۆیە یەکێک تۆمار بکە بۆ بەکارهێنانی ئەو دۆخانە.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(بنەڕەتی خانەخوێ)</value></data>
@@ -5481,6 +5486,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>داگرە بۆ قسەکردن بۆ ماکرۆ دەنگییەکان: لەکاتێکدا ئەم ماکرۆیە ڕاگیراوە، ناسێنەرەکە گوێ دەگرێت. لە بەڕێوەبردنی ماکرۆ دەنگییەکان، گوێگرتن بکە بە داگرە بۆ قسەکردن.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>مایکرۆفۆن</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (ماکرۆیەکی وا نییە)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (مێنیویەکی وا نییە)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5594,7 +5600,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>جووڵاندن بە</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>ئەو تێخراوە فیزیکییەی خانە دیارکراوەکە دەجووڵێنێت لەکاتێکدا چینەکە ئەم مێنیوە کراوە ڕادەگرێت.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>لە کۆنترۆڵەرە فیزیکییەکانی دیاریکراو بۆ ئەم شوێنە دەخوێندرێتەوە. چینەکە مێنیوەکە دەکاتەوە، و ئەم تێخراوە دەیجووڵێنێت. خانەکانی دیاری دەکەن کە چی دەری دەکات.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ئەو تێخراوەی ئەم مێنیوە ئاڕاستە دەکات، کە لە کۆنترۆڵەرە فیزیکییە دراوەکانی ئەم شوێنەوە دەخوێنرێتەوە. کاتێک «دەکرێتەوە بە» بەتاڵە، مێنیوەکەش دەکاتەوە: ستیک کاتێک لە ناوچەی مردووی چالاکبوون تێپەڕێنرا، تاچپاد بە دەستلێدان.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ئەو تێخراوەی ئەم مێنیوە ئاڕاستە دەکات، کە لە کۆنترۆڵەرە فیزیکییە دراوەکانی ئەم شوێنەوە دەخوێنرێتەوە. کاتێک هێڵەکەی ژێر «دەکرێتەوە بە» وا دەڵێت، مێنیوەکەش دەکاتەوە: ستیک کاتێک لە ناوچەی مردووی چالاکبوون تێپەڕێنرا، تاچپاد بە دەستلێدان.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>قەبارەی ئایکۆن</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>قەبارەی ئایکۆن بە بەراورد بە قەبارەی ئاسایی ئایکۆنی مێنیوەکە، لە 25% تا 200%. سڕینەوەی ئایکۆنەکە دەیگەڕێنێتەوە بۆ 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>بەستنەوەی خانە دیارکراوەکە ڕادەگرێت لەکاتێکدا تێخراوی کلیک ڕاگیراوە. ناوەندێکی بازنەیی دیارکراو دەتوانێت کار بکات لەکاتێکدا ستیکەکە لە شوێنی خۆیدایە.</value></data>
@@ -6358,7 +6364,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>ئەم ڕێکخستنە نەگوازرایەوە: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD ڕێگەی لەم تێخراوانە دەگرت بگەنە Windows. «ڕێگرتن لە تێخستنە بەستراوەکان» بۆ {0} لە پەڕەی ئامێرەکان هەڵبکە، کە ڕێگە لەوانە دەگرێت کە ئەم پرۆفایلە دەیانبەستێتەوە.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>لە reWASD دا، {0} هێشتا دەگاتە Windows چونکە فایلەکە بەبێ لابردنی بەستنەوەی ڕەسەن دەیبەستێتەوە. کاتێک «ڕێگرتن لە تێخستنە بەستراوەکان» هەڵکراوە، PadForge ڕایدەگرێت.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>ژێرمێنیوەکانی بوونە شوێنی زیاتر لەسەر یەک ئەڵقە.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>ژێرمێنیوەکانی بوونە مێنیوی سەربەخۆ. هەریەکەیان دەکرێتەوە کاتێک ستیکەکە لەسەر شوێنەکەی بەردەدەیت.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>کاتێک ستیکەکە دەگەڕێتەوە ناوەند یان چینەکە کۆتایی دێت جێبەجێ دەکات. دوگمەی Apply ی reWASD بەکارناهێنرێت.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>ئەم فایلە دوو کۆنترۆڵەر لێک جیا دەکاتەوە. لە PadForge دا، هەر کۆنترۆڵەرێک لەسەر شوێنەکە ئەم بەستنەوانە جێبەجێ دەکات.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>خێرایی جووڵە یان فلیک نەگوازرایەوە.</value></data>
@@ -6596,7 +6602,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>هەر نیوەیەکی تەختەکلیلەکە تێخراوی ئاڕاستەکردن و تێخراوی نووسینی تایبەت بە خۆی هەیە.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>گەڕاندنەوەی ڕیزبەندی</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>دەکرێتەوە بە</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>هەر تێخراوێک لەسەر ئامێرێکی دراو بەم شوێنە، لەوانەش جووڵەیەکی تاچپاد یان خانەیەکی مێنیو، یان دوو تێخراو کە پێکەوە ڕاگیرابن. هەمان تێخراو تەختەکلیلەکە دادەخات، مەگەر کۆنترۆڵێکی تەختەکلیل ئەویش بەکار بهێنێت. بەتاڵ واتە هیچ تێخراوێک نایکاتەوە.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>هەر تێخراوێک لەسەر ئامێرێکی دراو بەم شوێنە، لەوانەش جووڵەیەکی تاچپاد یان خانەیەکی مێنیو، یان دوو تێخراو کە پێکەوە ڕاگیرابن. هەمان تێخراو تەختەکلیلەکە دادەخات، مەگەر کۆنترۆڵێکی تەختەکلیل ئەویش بەکار بهێنێت. بەتاڵ واتە هیچ تێخراوێکی تایبەت بە خۆی نایکاتەوە.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>گەڕاندنەوەی «دەکرێتەوە بە»</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>کردنەوە بۆ سندوقی دەق</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>لە بەرنامەکانی Windows و وێبگەڕەکاندا، بێ دوگمە. یارییەکان سندوقی دەقی خۆیان دەکێشن، بۆیە لە یارییەکدا بە تێخراوەکەی سەرەوە دەکرێتەوە، یان بە چینەکەی کاتێک «چین مێنیوەکە کراوە ڕادەگرێت» چالاکە.</value></data>
@@ -6682,7 +6688,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>تەختەکلیلەکە دەکاتەوە یان دادەخات کاتێک «دەکرێتەوە بە» پێش تەواوبوونی ماوەی ڕاگرتن بەردەدرێت. داگرتنێکی درێژتر هیچ ناکات.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>تەختەکلیلەکە دەکاتەوە یان دادەخات کاتێک «دەکرێتەوە بە» سێ جار لە ناو ماوەی داگرتندا دادەگیرێت.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>تەختەکلیلەکە دەکاتەوە یان دادەخات کاتێک ماوەی داگرتن دوای یەک داگرتنی «دەکرێتەوە بە» کۆتایی دێت. داگرتنی دووەم لە ناو ماوەکەدا هەڵیدەوەشێنێتەوە.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>هەر تێخراوێک لەسەر ئامێرێکی دراو بەم شوێنە، لەوانەش جووڵەیەکی تاچپاد یان خانەیەکی مێنیو، یان دوو تێخراو کە پێکەوە ڕاگیرابن. «کاتی کردنەوە» دیاری دەکات داگرتنەکەی چۆن مێنیوەکە دەکاتەوە و دادەخات، و ئینجا «جووڵاندن بە» تەنها دیارکەرەکە دەجووڵێنێت. بەتاڵ واتە «جووڵاندن بە» مێنیوەکە دەکاتەوە.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>هەر تێخراوێک لەسەر ئامێرێکی دراو بەم شوێنە، لەوانەش جووڵەیەکی تاچپاد یان خانەیەکی مێنیو، یان دوو تێخراو کە پێکەوە ڕاگیرابن. «کاتی کردنەوە» دیاری دەکات داگرتنەکەی چۆن مێنیوەکە دەکاتەوە و دادەخات، و ئینجا «جووڵاندن بە» تەنها دیارکەرەکە دەجووڵێنێت. کاتێک «دەکرێتەوە بە» بەتاڵە، ئەو دێڕەی لە ژێریدایە دەڵێت چی مێنیوەکە دەکاتەوە.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>ئۆڤەرلەیەکە ئەو ئامێرە بەستراوانە ڕیز دەکات کە پەیوەست نین، بەو ناوانەی پەڕەی ئامێرەکان پیشانیان دەدات، و کاتێک هیچیان ون نەبێت دەڵێت «هەموو پەیوەستن».</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>ڕووپۆشی شاشەی {0}</value></data>
   <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>زیادکردنی ڕووپۆش</value></data>
@@ -7253,6 +7259,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>پاڵنانی {0} مێنیوەکە دەکاتەوە</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>داگرتنی {0} مێنیوەکە دەکاتەوە</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>دەستلێدان لە {0} مێنیوەکە دەکاتەوە</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>خانەیەکی {0} مێنیوەکە دەکاتەوە</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>ئەو داگرتنەی «دەکرێتەوە بە» کە مێنیوەکە دەکاتەوە یان دادەخات.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>مێنیوەکە دەکاتەوە یان دادەخات هەر کە «دەکرێتەوە بە» دادەگیرێت.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>مێنیوەکە دەکاتەوە یان دادەخات کاتێک «دەکرێتەوە بە» بەردەدرێت.</value></data>

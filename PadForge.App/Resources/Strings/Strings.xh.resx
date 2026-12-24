@@ -2897,6 +2897,7 @@ I-PadForge ayikwazanga ukubhala iinkcukacha kwi-crash.log ecaleni kwe-PadForge.e
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Imowudi yesalathisi</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Ukuqaqamba kwe-LED ye-Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Tshintsha umaleko</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Vula imenyu</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Seta umbala we-Chroma</value></data>
   <data name="MacroAction_Type_ShowDreamcastScreen" xml:space="preserve"><value>Bonisa isikrini se-Dreamcast</value></data>
   <data name="Macro_Dreamcast_Pictures" xml:space="preserve"><value>Imifanekiso</value></data>
@@ -3086,16 +3087,18 @@ I-PadForge ayikwazanga ukubhala iinkcukacha kwi-crash.log ecaleni kwe-PadForge.e
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Isebenza kanye xa ukhulula: phakamisa umnwe wakho kwi-pad, okanye uyeke intonga ibuyele embindini ngelixa iseli ibalaselisiwe.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Isenzo sihlala sibanjiwe lonke ixesha iseli ibalaselisiwe. Akufuneki kucofwa.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Yongeza iseli esembindini, ekhethwa xa intonga okanye umnwe uhleli ngaphakathi kokuthi I-deadzone yokuqalisa.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Kwiintonga, ngumgama ekufuneka intonga ityhalwe ngawo ngaphambi kokuba iiseli zesangqa zibalaseliswe, nangaphambi kokuba imenyu ivuleke xa ivulwa kukutyhala intonga. Kwiimenyu zesangqa ikwangummandla osembindini kwiintonga nakwii-touchpad: ngaphakathi kwawo, kukhethwa iseli esembindini ukuba ikho.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Bonisa ilebheli yeseli nganye kwi-overlay esesikrinini.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Bonisa kwisilawuli sewebhu</value></data>
   <data name="Menu_Position_Tip" xml:space="preserve"><value>Apho umbindi we-overlay uhleli khona esikrinini, ngepesenti. U-50 no-50 ngumbindi.</value></data>
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Ubungakanani be-overlay, ngepesenti yobungakanani bayo besiqhelo.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Umbhalo oboniswa kule seli kwi-overlay.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Into eyenziwa yile seli xa isebenza: “Iqhosha lekhibhodi” licinezela iqhosha lekhibhodi, “Iqhosha lesilawuli” licinezela iqhosha kwisilawuli esibonakalayo sale slot. Iseli esetelwe ku-“Akukho” isasebenza njengomthombo wento yemenyu kwiimephu nakwizinto eziqalisa iimakhro.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Into eyenziwa yile seli xa isebenza: “Iqhosha lekhibhodi” licinezela iqhosha lekhibhodi, “Iqhosha lesilawuli” licinezela iqhosha kwisilawuli esibonakalayo sale slot, “Imakhro” iqalisa enye yeemakhro zale slot, kwaye “Vula imenyu” ivala le menyu ize ivule enye. Iseli esetelwe ku-“Akukho” isasebenza njengomthombo wento yemenyu kwiimephu nakwizinto eziqalisa iimakhro.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Ifundwa kwizilawuli zokwenyani ezabelwe le slot, hayi kuyilo lwesilawuli esibonakalayo. Iiseli ezingezantsi zichaza into ekhutshwa yimenyu.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Ii-axis ezikhethiweyo</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Ukuqhuba X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Ukuqhuba Y</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Rekhoda naziphi na ii-axis ezimbini ukuze uqhube imenyu, nganye ityhalwe yagqitha kokuthi I-deadzone yokuqalisa. Xa umgca ongaphantsi kokuthi Indlela yokuvula usitsho, oko kutyhala kukwavula imenyu. Le yindlela ii-joystick, amavili nezinye izixhobo ezingezizo ii-gamepad ezisebenzisa ngayo iimenyu.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Igalelo lokucofa</value></data>
   <data name="Menu_NotRecorded" xml:space="preserve"><value>(akusetwanga)</value></data>
   <data name="Menu_Binding_Unsupported_Format" xml:space="preserve"><value>{0} (ayikho kolu hlobo lwe-slot)</value></data>
@@ -3236,6 +3239,7 @@ Ungathanda ukuba i-PadForge izisuse ngoku? Oku kufuna imvume yomlawuli kwaye kun
   <data name="MacroAction_Type_VoiceListenWhileHeld" xml:space="preserve"><value>Ukumamela ngelizwi (Xa kubanjiwe)</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Imayikrofoni</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (akukho makhro injalo)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (akukho menyu injalo)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -4744,7 +4748,6 @@ Ikopi yenguqulelo yangaphambili ikule folda: {1}</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Ukulinganisa ivili lokuqhuba akungeniswanga. Yabela ivili phantsi kweeMephu.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Le profayile ibiza inyathelo elikhethekileyo elingekhoyo kwi-Actions.xml ecaleni kwefolda yayo yeProfiles: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Le setingi ayingeniswanga: {0}</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Iimenyu zayo ezingaphantsi zibe zii-slot ezininzi kwisangqa esinye.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Le fayile yahlula izilawuli ezimbini. Kwi-PadForge, nasiphi na isilawuli kwi-slot siqalisa ezi mephu.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Isantya sokuhamba okanye i-flick ayingeniswanga.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Ezi azingeniswanga. Zisete phantsi kwe-Intshukumo &amp; Ukuchukumisa.</value></data>
@@ -5412,4 +5415,13 @@ Ikopi yenguqulelo yangaphambili ikule folda: {1}</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Vula kwiibhokisi zokubhala</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Le nethiwekhi ayikwazi ukwenza uqhagamshelo oluthe ngqo (ikhangeleka ngathi yi-hotspot yefowuni okanye i-carrier-grade NAT). Unxibelelwano ke luhamba nge-relay, nto leyo eyongeza ulibaziso. I-VPN efana ne-ZeroTier, okanye i-broadband yasekhaya, inokukuphepha oko.</value></data>
   <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Vimba {0}</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Imenyu evulwa yile seli. Le menyu iyavalwa, ize imenyu ekhethiweyo ivuleke ngokungathi Indlela yokuvula yayo icinezelwe. Imenyu ekhethiweyo ivalwa ngokweesetingi zayo. Ngelixa umaleko wayo ungasebenzi, iseli ayenzi nto.</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Imenyu</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Vula imenyu: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Ivula enye yeemenyu zale slot ngokungathi Indlela yokuvula yayo icinezelwe. Imenyu ebivulekile kule slot iyavalwa, kwaye entsha ivalwa ngokweesetingi zayo. Ngelixa umaleko wayo ungasebenzi, akwenzeki nto.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Iimenyu zayo ezingaphantsi zibe ziimenyu ezizimeleyo. Nganye ivuleka xa ukhulula intonga kwi-slot yayo.</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Iseli yemenyu ethi {0} ivula le menyu</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Naliphi na igalelo kwisixhobo esabelwe le slot, kuquka i-gesture ye-touchpad okanye iseli yemenyu, okanye amabini abanjwe kunye. I-Opens On igqiba ukuba ucinezelo lwalo luyivula luyivale njani imenyu, kwaye emva koko Igalelo lokuqhuba lihambisa ukubalaselisa kuphela. Xa Indlela yokuvula ingenanto, umgca obhaliweyo ongezantsi kwayo uchaza into evula imenyu.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Igalelo eliqhuba le menyu, elifundwa kwizilawuli zokwenyani ezabelwe i-slot. Xa umgca ongaphantsi kokuthi Indlela yokuvula usitsho, likwavula imenyu: intonga xa ityhalwe yagqitha kokuthi I-deadzone yokuqalisa, i-touchpad xa ichukunyiswa.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Naliphi na igalelo kwisixhobo esabelwe le slot, kuquka i-gesture ye-touchpad okanye iseli yemenyu, okanye amabini abanjwe kunye. Kwa elo galelo liyayivala ikhibhodi, ngaphandle kokuba olunye ulawulo lwekhibhodi nalo luyalisebenzisa. Okungenanto kuthetha ukuba ikhibhodi ayinalo igalelo layo eliyivulayo.</value></data>
 </root>

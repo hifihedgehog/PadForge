@@ -2918,8 +2918,10 @@
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Uu pointer mode chuno jon ii action lagaawe hai.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Pointer mode</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Shift layer</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Guide LED brightness</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Layer badlo</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Menu kholo</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Chroma rang set karo</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Jab tak action chale hai, ii virtual controller pe assign kara Razer device, aur unke kisam ke har duusra Razer device, ek rang me rang de hai.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Upar ke duration tak, ii rang ii virtual controller pe assign kara Razer device pe aur unke kisam ke har duusra Razer device pe lagaawe hai, ya jab Razer Chroma row assign hai tab har Razer device pe. Uu Light aur Awaaz me koi bhi virtual controller ke lighting ke upar chale hai, fir lighting waapas de de hai. Jab tak trigger pakda hai tab tak rang rakhe ke liye, Pakda rahe tab ke saath Chhode tak use karo. Jab do macro ek saath rang lagaawe, list me niche waala jeete hai, isliye full press macro ke uske soft press jodi ke niche rakho. Jab do virtual controller ke macro ek hi kisam ke Razer device pe rang lagaawe, chhota player number jeete hai. Razer Synapse chale ke chahi.</value></data>
@@ -2935,6 +2937,8 @@
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0}, {1} ms ke liye</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Layer {0} pe jao</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Ii slot ke chuna shift layer pe le jaawe hai. Layer tab tak lagaa rahe hai jab tak duusra switch, Latch ya Cycle activator, ya profile switch nahi hoe. Base waapas base layer pe le jaawe hai. Ek hi button ke har layer me alag jump karaae ke liye ii macro ke upar ke ek layer tak scope karo.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Menu kholo: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Ii slot ke ek menu ke waise khole hai jaise uske Kis se khule dabaawa gais. Ii slot pe jon menu khula rahaa, uu band hoe jaawe hai, aur nawaa menu apan setting se band hoe hai. Jab tak uske layer active nahi hai, kuch nahi hoe hai.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide button LED</value></data>
   <data name="Pad_Lighting_GuideLed_Brightness" xml:space="preserve"><value>Brightness</value></data>
   <data name="Pad_Lighting_GuideLed_Brightness_Tooltip" xml:space="preserve"><value>Guide button LED ke brightness 0% (band) se 100% (pura) tak. Jab mode Fix brightness hai tab lage hai.</value></data>
@@ -3212,7 +3216,7 @@
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Tum chhodo tab ek dafe chale hai: pad se ungli uthao, ya cell highlight rahe pe stick ke waapas beech me aawe do.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Jab tak cell highlight hai binding pakda rahe hai. Click ke jarurat nahi.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Ek beech ke cell jode hai, jon chuna jaae hai jab stick ya ungli Engage deadzone ke andar hai.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Stick ke liye, ring cell highlight hoe se pahile, aur Kis se khule khaali rahe pe menu khule se pahile, kitna dhakele ke padi. Radial menu pe ii stick aur touchpad dono ke liye beech ke jagah bhi hai: iske andar, beech ke cell chuna jaae hai agar uu hai.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Stick ke liye, ring cell highlight hoe se pahile, aur jab dhakele se menu khule hai tab menu khule se pahile, kitna dhakele ke padi. Radial menu pe ii stick aur touchpad dono ke liye beech ke jagah bhi hai: iske andar, beech ke cell chuna jaae hai agar uu hai.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Screen ke overlay pe har cell ke label dikhao.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Web controller pe dikhao</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Ii menu ke web controller ke Web menu layout ke ek page jaisan dikhaawe hai, jahan tile pe tap se uske cell chale hai.</value></data>
@@ -3220,12 +3224,12 @@
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Overlay ke size, uske normal size ke percent me.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Overlay ke opacity. 100% pura solid hai.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Overlay me ii cell pe dikhe waala text.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Chale pe ii cell ka kare hai: “Keyboard key” ek keyboard key dabaawe hai, “Controller button” ii slot ke virtual controller pe ek button dabaawe hai. “Kuch nahi” pe set kara cell ab bhi mapping aur macro trigger ke liye menu item source jaisan chale hai.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Chale pe ii cell ka kare hai: “Keyboard key” ek keyboard key dabaawe hai, “Controller button” ii slot ke virtual controller pe ek button dabaawe hai, “Macro” ii slot ke ek macro chalaawe hai, aur “Menu kholo” ii menu ke band kare hai aur duusra menu khole hai. “Kuch nahi” pe set kara cell ab bhi mapping aur macro trigger ke liye menu item source jaisan chale hai.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Ii slot pe assign kara physical controller se padha jaae hai, virtual controller ke layout se nahi. Niche ke cell batawe hai ki menu ka output kare hai.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Custom axis</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>X chalao</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Y chalao</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Menu chalaae ke liye koi bhi do axis record karo, har ek Engage deadzone ke paar dhakela. Jab tak Kis se khule khaali hai, uu dhakka menu ke bhi khole hai. Aise joystick, wheel, aur duusra non gamepad device menu chalaawe hai.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Menu chalaae ke liye koi bhi do axis record karo, har ek Engage deadzone ke paar dhakela. Jab Kis se khule ke niche waala line aisan bole hai, uu dhakka menu ke bhi khole hai. Aise joystick, wheel, aur duusra non gamepad device menu chalaawe hai.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Click input</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Uu button jon Click pe aur Click chhode pe fire mode use kare hai, koi bhi assign kara device se record kare sakta. Khaali rahe pe host ke default rahe hai: stick click ya trackpad click. Custom axis opener ke koi default nahi hai, isliye uu fire mode use kare ke liye ek record karo.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(host ke default)</value></data>
@@ -3467,6 +3471,7 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Voice macro ke khatir push to talk: jab tak ii macro dabaa ke rakha hai, recognizer sune hai. Voice macro manage karo me Sunna ke Push to talk pe set karo.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Microphone</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (aisa koi macro nai hai)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (aisa koi menu nai hai)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -3540,7 +3545,7 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Jab iske naam wala layer chalu hai, ii menu ke khula rakho. Chuna physical input highlight ke chalaawe hai. Koi bhi layer aur Base menu ke waise khole hai jaise iske Opens row set kare hai.</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Uu physical input jon highlight kara cell ke chalaawe hai jab layer ii menu ke khula rakhe hai.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Ii slot pe assign kara physical controller se padha jaae hai. Layer menu ke khole hai, aur ii input ise chalaawe hai. Iske cell batawe hai ki ii ka output kare hai.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Uu input jon ii menu ke chalaawe hai, slot pe assign karaa physical controller se padha jaae hai. Jab tak Kis se khule khaali hai, ii menu ke bhi khole hai: stick jab Engage Deadzone ke paar dhakelaa jaae, touchpad chhue pe.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Uu input jon ii menu ke chalaawe hai, slot pe assign karaa physical controller se padha jaae hai. Jab Kis se khule ke niche waala line aisan bole hai, ii menu ke bhi khole hai: stick jab Engage deadzone ke paar dhakelaa jaae, touchpad chhue pe.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Icon ke size</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Menu ke normal icon size ke hisaab se icon size, 25% se 200% tak. Icon saaf kare se ii 100% pe reset hoe jaae hai.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Jab tak Click Input dabaa ke rakha hai, highlight kara cell ke binding dabaa ke rakhe hai. Highlight kara radial center tab bhi chale sake hai jab stick aaram kare hai.</value></data>
@@ -4392,6 +4397,7 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   <data name="Pad_Audio_Packages_Empty" xml:space="preserve"><value>Koi awaaz package add nai karaa gais.</value></data>
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Package ke liye awaaz file chuno</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Uu macro jon ii cell chalaawe hai. Jab cell fire hoe hai, macro ke apne trigger mode lage hai.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Uu menu jon ii cell khole hai. Ii menu band hoe jaawe hai, aur chuna menu waise khule hai jaise uske Kis se khule dabaawa gais. Chuna menu apan setting se band hoe hai. Jab tak uske layer active nahi hai, cell kuch nahi kare hai.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Ii cell ke icon chuno: ek emoji, ek icon package se ek entry, nahi to ek image file.</value></data>
   <data name="Pad_IconPackages_FoldHint" xml:space="preserve"><value>Menu cell khatir image ke zip file</value></data>
   <data name="Pad_Menus_IconPackages_Desc" xml:space="preserve"><value>Icon package .pficons extension wala image ke ek zip file hai. Ego hiyaan add karo, phir koi bhi menu cell pe uske icon chuno. PadForge seedha file se padhe hai aur ise kabhi unpack nai kare hai. Portable rahe ke liye package ke PadForge.exe ke paas rakho.</value></data>
@@ -5749,7 +5755,6 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge do stick padhe hai, aur ii ek teesra stick ke naam le hai.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Steering wheel emulation import nai hoe sakis. Mappings me wheel map karo.</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Ii setting import nai hoe sakis: {0}</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Iske sub menu ek ring pe jaada slot ban gais.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Movement speed ya flick import nai hoe sakis.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Ii sab import nai hoe sakis. Inke Motion aur Touch me set karo.</value></data>
   <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Ii file me kuch bhi ii layer nai khole hai. Mappings me layer pe right click karo aur Configure Activator chuno.</value></data>
@@ -5875,7 +5880,7 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Keyboard ke har aadha hissa ke apan steering input aur apan type input mile hai.</value></data>
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Daisy wheel: aath group me se ek chuno, phir uske chaar character me se ek.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Layout reset karo</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Ii slot pe assign karaa koi device pe koi bhi input, touchpad gesture ya menu cell bhi, ya do input ek saath dabaa ke. Wahi input keyboard ke band kare hai, jab tak koi keyboard control bhi usko use nai kare. Khaali ke matlab koi input isse nai khole hai.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Ii slot pe assign karaa koi device pe koi bhi input, touchpad gesture ya menu cell bhi, ya do input ek saath dabaa ke. Wahi input keyboard ke band kare hai, jab tak koi keyboard control bhi usko use nai kare. Khaali ke matlab iske apan koi input nai hai jon ise khole.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Opens With reset karo</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Text box ke liye kholo</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows ke app aur browser me, bina button ke. Game apan text box khud banaawe hai, to game me ii upar wala input se khule hai, ya apan layer se jab Layer menu ke khula rakhe hai on hai.</value></data>
@@ -5959,10 +5964,11 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Keyboard ke khole ya band kare hai jab Kis se khule hold time se pahile chhoda jaae hai. Isse lamba dabaana kuch nai kare hai.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Keyboard ke khole ya band kare hai jab Kis se khule press window ke bhitar teen dafe dabaawa jaae hai.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Keyboard ke khole ya band kare hai jab Kis se khule ke ek dabaana ke baad press window khatam hoe hai. Window ke bhitar dusra dabaana isse cancel kare hai.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Ii slot pe assign karaa koi device pe koi bhi input, touchpad gesture ya menu cell bhi, ya do input ek saath dabaa ke. Kab khule decide kare hai ki iske dabaana menu ke kaise khole aur band kare hai, aur Steer With phir khali highlight hilaawe hai. Khaali ke matlab Steer With menu ke khole hai.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Ii slot pe assign karaa koi device pe koi bhi input, touchpad gesture ya menu cell bhi, ya do input ek saath dabaa ke. Kab khule decide kare hai ki iske dabaana menu ke kaise khole aur band kare hai, aur Steer With phir khali highlight hilaawe hai. Jab Kis se khule khaali hai, iske niche waala line batawe hai ki menu ke kon cheez khole hai.</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} ke dhakele se menu khule hai</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} ke dabaae se menu khule hai</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} ke chhue se menu khule hai</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>{0} ke ek cell se menu khule hai</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Kis se khule ke uu dabaana jon menu ke khole ya band kare hai.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Kis se khule dabaate hi menu ke khole ya band kare hai.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Menu ke khole ya band kare hai jab Kis se khule chhoda jaae hai.</value></data>
@@ -6507,4 +6513,5 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="Watch_Card_Title" xml:space="preserve"><value>Dusra PC dekho</value></data>
   <data name="Watch_Card_Line" xml:space="preserve"><value>Pair karaa PC ke yahan dekho aur suno, aur uspe apan controller se khelo.</value></data>
   <data name="Watch_Card_None" xml:space="preserve"><value>PadForge 7 ya uske baad wala version ke pair karaa PC yahan dikhe hai jab tak uu connect hai. [Remote Link] page pe ek PC pair karo.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Iske sub menu apan alag menu ban gais. Har ek tab khule hai jab tum uske slot pe stick ke chhodo.</value></data>
 </root>

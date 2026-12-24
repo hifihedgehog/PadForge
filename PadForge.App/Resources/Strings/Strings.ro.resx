@@ -4451,6 +4451,7 @@ PadForge nu a putut scrie detaliile în crash.log, lângă PadForge.exe. Ca să 
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Alegere fișiere de sunet pentru pachet</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Macrocomandă</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Macrocomanda pe care o declanșează această celulă. Modul de declanșare propriu al macrocomenzii se aplică cât timp celula este activată.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Meniul pe care îl deschide această celulă. Acest meniu se închide, iar meniul ales se deschide ca și cum „Se deschide cu” al său ar fi fost apăsat. Meniul ales se închide conform propriilor setări. Cât timp stratul său nu este activ, celula nu face nimic.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Alegeți pictograma acestei celule: un emoji, o intrare dintr-un pachet de pictograme sau un fișier imagine.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Fără pictogramă</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Alegeți o pictogramă</value></data>
@@ -4891,8 +4892,10 @@ PadForge nu a putut scrie detaliile în crash.log, lângă PadForge.exe. Ca să 
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Alegeți modul indicatorului pe care îl aplică această acțiune.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Mod indicator</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Strat de comutare</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Meniu</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Luminozitate LED Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Comutare strat</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Deschidere meniu</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Setare culoare Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Colorează cu o singură culoare dispozitivele Razer atribuite acestui controler virtual, precum și toate celelalte dispozitive Razer de aceleași tipuri, cât timp rulează acțiunea.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Pe durata de mai sus, aplică această culoare dispozitivelor Razer atribuite acestui controler virtual și tuturor celorlalte dispozitive Razer de aceleași tipuri, sau tuturor dispozitivelor Razer când este atribuit rândul Razer Chroma. Are prioritate față de iluminarea pe care o setează orice controler virtual în secțiunea Iluminare și audio, apoi îi redă controlul iluminării. Pentru a menține culoarea cât timp declanșatorul este ținut apăsat, folosiți Cât timp e ținut cu Până la eliberare. Când două macrocomenzi colorează simultan, câștigă cea aflată mai jos în listă, așa că puneți o macrocomandă pentru apăsare completă sub perechea ei pentru apăsare ușoară. Când macrocomenzile de pe două controlere virtuale colorează același tip de dispozitiv Razer, câștigă numărul de jucător mai mic. Necesită Razer Synapse în execuție.</value></data>
@@ -4908,6 +4911,8 @@ PadForge nu a putut scrie detaliile în crash.log, lângă PadForge.exe. Ca să 
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} timp de {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Comutare la stratul {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Mută acest slot pe stratul de comutare ales. Stratul rămâne activ până la o altă comutare, un activator Reținere sau Ciclu ori o schimbare de profil. Bază revine la stratul de bază. Restrângeți această macrocomandă la un strat de mai sus pentru ca același buton să comute diferit pe fiecare strat.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Deschidere meniu: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Deschide unul dintre meniurile acestui slot ca și cum „Se deschide cu” al său ar fi fost apăsat. Meniul care era deschis pe acest slot se închide, iar cel nou se închide conform propriilor setări. Cât timp stratul său nu este activ, nu se întâmplă nimic.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED buton Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Strălucirea butonului Guide sau Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Luminozitatea butonului Guide sau Home iluminat. Controlerele Xbox One și ulterioare o acceptă prin USB. Steam Controller din 2015 o acceptă pe orice conexiune, iar toate controlerele Steam Controller au aceeași luminozitate. Controlerele Switch Pro Controller și Joy-Con-urile drepte (singure, asociate sau în suportul de încărcare) o acceptă pe orice conexiune.</value></data>
@@ -5289,7 +5294,7 @@ PadForge nu a putut scrie detaliile în crash.log, lângă PadForge.exe. Ca să 
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Se declanșează o dată când eliberați: ridicați degetul de pe pad sau lăsați stickul să revină în centru cât timp o celulă este evidențiată.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Legătura este menținută tot timpul cât celula este evidențiată. Nu este nevoie de clic.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Adaugă o celulă centrală, selectată cât timp stickul sau degetul se află în Zona moartă de activare.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Pentru stickuri, cât de mult trebuie împins înainte ca celulele inelului să fie evidențiate și înainte ca meniul să se deschidă, cât timp „Se deschide cu” este gol. La meniurile radiale, este și regiunea centrală pentru stickuri și touchpaduri: în interiorul ei, celula centrală este selectată, dacă există.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Pentru stickuri, cât de mult trebuie împins înainte ca celulele inelului să fie evidențiate și înainte ca meniul să se deschidă, atunci când împingerea îl deschide. La meniurile radiale, este și regiunea centrală pentru stickuri și touchpaduri: în interiorul ei, celula centrală este selectată, dacă există.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Desenează eticheta fiecărei celule pe suprapunerea de pe ecran.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Afișare în controlerul web</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Afișează acest meniu ca pagină în aranjamentul Meniuri web al controlerului web, unde o atingere pe o dală declanșează celula corespunzătoare.</value></data>
@@ -5297,12 +5302,12 @@ PadForge nu a putut scrie detaliile în crash.log, lângă PadForge.exe. Ca să 
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Dimensiunea suprapunerii, în procente din dimensiunea normală.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Opacitatea suprapunerii. 100% înseamnă complet opac.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Textul afișat pe această celulă în suprapunere.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Ce face această celulă când se declanșează: „Tastă de tastatură” apasă o tastă, „Buton de controler” apasă un buton al controlerului virtual al acestui slot. O celulă setată pe „Fără” se declanșează totuși ca sursă de element de meniu pentru mapări și pentru declanșatoarele macrocomenzilor.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Ce face această celulă când se declanșează: „Tastă de tastatură” apasă o tastă, „Buton de controler” apasă un buton al controlerului virtual al acestui slot, „Macrocomandă” declanșează una dintre macrocomenzile acestui slot, iar „Deschidere meniu” închide acest meniu și deschide altul. O celulă setată pe „Fără” se declanșează totuși ca sursă de element de meniu pentru mapări și pentru declanșatoarele macrocomenzilor.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Citit de pe controlerele fizice atribuite acestui slot, nu din aranjamentul controlerului virtual. Celulele de mai jos stabilesc ce emite meniul.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Axe personalizate</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Control X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Control Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Înregistrați oricare două axe pentru a controla meniul, fiecare împinsă dincolo de Zona moartă de activare. Cât timp „Se deschide cu” este gol, această împingere deschide și ea meniul. Astfel pot găzdui meniuri joystickurile, volanele și alte dispozitive care nu sunt gamepaduri.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Înregistrați oricare două axe pentru a controla meniul, fiecare împinsă dincolo de Zona moartă de activare. Când rândul de sub „Se deschide cu” indică acest lucru, această împingere deschide și ea meniul. Astfel pot găzdui meniuri joystickurile, volanele și alte dispozitive care nu sunt gamepaduri.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Intrare de clic</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Butonul folosit de modurile de declanșare La clic și La eliberarea clicului, care poate fi înregistrat de pe orice dispozitiv atribuit. Gol păstrează valoarea implicită a gazdei: clicul pe stick sau clicul pe trackpad. Deschiderile prin Axe personalizate nu au o valoare implicită, așa că înregistrați un buton pentru a folosi aceste moduri de declanșare.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(implicit gazdă)</value></data>
@@ -5613,6 +5618,7 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Apăsare pentru a vorbi pentru macrocomenzile vocale: cât timp această macrocomandă este ținută, motorul de recunoaștere ascultă. Setați Ascultare la Apăsare pentru a vorbi în Gestionare macrocomenzi vocale.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Microfon</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (macrocomandă inexistentă)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (meniu inexistent)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5726,7 +5732,7 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Controlat cu</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Intrarea fizică ce controlează celula evidențiată cât timp stratul menține acest meniu deschis.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Citit de pe controlerele fizice atribuite acestui slot. Stratul deschide meniul, iar această intrare îl controlează. Celulele sale stabilesc ce emite.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Intrarea care controlează acest meniu, citită de pe controlerele fizice atribuite slotului. Cât timp „Se deschide cu” este gol, ea deschide și meniul: un stick când este împins dincolo de Zona moartă de activare, un touchpad la atingere.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Intrarea care controlează acest meniu, citită de pe controlerele fizice atribuite slotului. Când rândul de sub „Se deschide cu” indică acest lucru, ea deschide și meniul: un stick când este împins dincolo de Zona moartă de activare, un touchpad la atingere.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Dimensiunea pictogramei</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Dimensiunea pictogramei raportată la dimensiunea normală a pictogramelor meniului, de la 25% la 200%. Golirea pictogramei o resetează la 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Menține legătura celulei evidențiate cât timp Intrarea de clic este ținută apăsată. Un centru radial evidențiat se poate declanșa cât timp stickul este în repaus.</value></data>
@@ -6561,7 +6567,6 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Acest profil numește o acțiune specială care lipsește din Actions.xml de lângă dosarul său Profiles: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Această setare nu a fost preluată: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD a împiedicat aceste intrări să ajungă în Windows. Activați Blocare intrări mapate pentru {0} în pagina Dispozitive, care le blochează pe cele mapate de acest profil.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Submeniurile sale au devenit sloturi suplimentare pe un singur inel.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Se confirmă când maneta revine în centru sau când stratul se încheie. Butonul Apply din reWASD nu este folosit.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Acest fișier ține separate două controllere. În PadForge, orice controller de pe slot activează aceste mapări.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Viteza de mișcare sau flick-ul nu au fost preluate.</value></data>
@@ -6747,7 +6752,7 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Roata daisy: alegeți unul din opt grupuri, apoi unul din cele patru caractere ale sale.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Resetare aspect</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Se deschide cu</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Orice intrare de pe un dispozitiv atribuit acestui slot, inclusiv un gest de touchpad sau o celulă de meniu, sau două apăsate împreună. Aceeași intrare închide tastatura, dacă o comandă a tastaturii nu o folosește și ea. Gol înseamnă că nicio intrare nu o deschide.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Orice intrare de pe un dispozitiv atribuit acestui slot, inclusiv un gest de touchpad sau o celulă de meniu, sau două apăsate împreună. Aceeași intrare închide tastatura, dacă o comandă a tastaturii nu o folosește și ea. Gol înseamnă că nicio intrare proprie nu o deschide.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Resetare „Se deschide cu”</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Se deschide pentru casete de text</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>În aplicațiile Windows și în browsere, fără niciun buton. Jocurile își desenează propriile casete de text, deci într-un joc se deschide cu intrarea de mai sus sau cu stratul ei, când „Stratul menține meniul deschis” este activat.</value></data>
@@ -6832,10 +6837,11 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Deschide sau închide tastatura când „Se deschide cu” este eliberat înainte de timpul de menținere. O apăsare mai lungă nu face nimic.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Deschide sau închide tastatura când „Se deschide cu” este apăsat de trei ori în fereastra de apăsare.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Deschide sau închide tastatura când fereastra de apăsare se încheie după o singură apăsare a lui „Se deschide cu”. O a doua apăsare în fereastră o anulează.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Orice intrare de pe un dispozitiv atribuit acestui slot, inclusiv un gest de touchpad sau o celulă de meniu, sau două apăsate împreună. „Se deschide la” stabilește cum deschide și închide meniul apăsarea sa, iar „Controlat cu” doar mută celula evidențiată. Gol înseamnă că „Controlat cu” deschide meniul.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Orice intrare de pe un dispozitiv atribuit acestui slot, inclusiv un gest de touchpad sau o celulă de meniu, sau două apăsate împreună. „Se deschide la” stabilește cum deschide și închide meniul apăsarea sa, iar „Controlat cu” doar mută celula evidențiată. Când „Se deschide cu” este gol, rândul de sub această setare arată ce deschide meniul.</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Deschidere meniu prin împingere: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Deschidere meniu prin apăsare: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Deschidere meniu prin atingere: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Deschidere meniu printr-o celulă din: {0}</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Apăsarea lui „Se deschide cu” care deschide sau închide meniul.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Deschide sau închide meniul imediat ce „Se deschide cu” este apăsat.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Deschide sau închide meniul când „Se deschide cu” este eliberat.</value></data>
@@ -7372,6 +7378,7 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>fiecare direcție este ținută activă cât timp este apăsată (emularea analogică din Steam o pornește și o oprește în pulsuri, tot mai lungi cu cât este apăsată mai departe)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>activator cu apăsare ușoară pe o intrare fără citire analogică (Steam nu îl declanșează niciodată)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>În reWASD, {0} ajunge totuși în Windows, deoarece fișierul îl mapează fără o demapare. Cu Blocare intrări mapate activată, PadForge îl blochează.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Submeniurile sale au devenit meniuri separate. Fiecare se deschide când eliberați stickul pe slotul său.</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows modelează {0} ale unei manete radiale după unghiul împingerii. Cardul manetei din PadForge tratează la fel o împingere dreaptă și diferit una diagonală.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows modelează zona moartă a giroscopului pe fiecare axă după unghiul mișcării. PadForge scoate întreaga zonă moartă de pe fiecare axă, deci o mișcare dreaptă se comportă la fel, iar una diagonală lentă începe mai târziu.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Straturile reglează {0} diferit, așa că fiecare păstrează propriile setări, iar curba este preluată ca cea mai apropiată curbă de putere.</value></data>

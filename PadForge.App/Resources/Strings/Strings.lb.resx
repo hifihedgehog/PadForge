@@ -4317,6 +4317,7 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Toundateie fir d'Paket wielen</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>De Makro, deen dës Zell ausléist. De Modus vum Makro gëllt, soulaang d'Zell aktiv ass.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>De Menü, deen dës Zell opmécht. Dëse Menü geet zou, an de gewielte Menü geet op, wéi wa säi „Geet op mat“ gedréckt gi wier. De gewielte Menü geet no sengen eegenen Astellungen zou. Soulaang seng Schicht net aktiv ass, mécht d'Zell näischt.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Symbol vun dëser Zell wielen: en Emoji, en Element aus engem Symbolpaket oder eng Bilddatei.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Kee Symbol</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Symbol wielen</value></data>
@@ -4754,8 +4755,10 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Wielt den Zeigermodus, deen dës Aktioun applizéiert.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Zeigermodus</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Ëmschaltschicht</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menü</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Guide-LED-Hellegkeet</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Schicht wiesselen</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Menü opmaachen</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Chroma-Faarf setzen</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Fierft d'Razer-Apparater, déi dësem virtuelle Controller zougewise sinn, an all aneren Razer-Apparat vun hirer Aart an enger Faarf, soulaang d'Aktioun leeft.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Fierft fir d'Dauer uewen dës Faarf op d'Razer-Apparater, déi dësem virtuelle Controller zougewise sinn, an op all aneren Razer-Apparat vun hirer Aart, oder op all Razer-Apparat, wann d'Razer-Chroma-Zeil zougewise ass. D'Faarf huet Virrang virun der Beliichtung, déi all virtuelle Controller ënner „Beliichtung an Audio“ setzt, duerno gëtt d'Beliichtung zréckginn. Fir d'Faarf ze halen, soulaang den Ausléiser gehale gëtt, benotzt „Wärend gehalen“ mat „Bis zum Lassloossen“. Wann zwee Makroe gläichzäiteg fierwen, gewënnt deen, deen méi déif an der Lëscht steet, setzt also e Makro fir de vollen Drock ënner säi Pendant fir de liichten Drock. Wa Makroen op zwee virtuelle Controller déiselwecht Aart vu Razer-Apparat fierwen, gewënnt déi méi kleng Spillernummer. Razer Synapse muss lafen.</value></data>
@@ -4771,6 +4774,8 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} fir {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Op d'Schicht {0} wiesselen</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Setzt dëse Slot op déi gewielt Ëmschaltschicht. D'Schicht bleift aktiv bis zum nächste Wiessel, engem Latch- oder Cycle-Aktivator oder engem Profilwiessel. Basis bréngt zréck op d'Basisschicht. Begrenzt dëse Makro uewen op eng Schicht, fir datt dee selwechte Knäppchen pro Schicht anescht wiesselt.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Menü opmaachen: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Mécht ee vun de Menüe vun dësem Slot op, wéi wa säi „Geet op mat“ gedréckt gi wier. De Menü, deen op dësem Slot op war, geet zou, an deen neie geet no sengen eegenen Astellungen zou. Soulaang seng Schicht net aktiv ass, geschitt näischt.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide-Knäppchen-LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>D'Liicht vum Guide- oder Home-Knäppchen</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Hellegkeet vum liichtende Guide- oder Home-Knäppchen. Xbox-One-Controller an neier akzeptéieren se iwwer USB. De Steam Controller vun 2015 akzeptéiert se iwwer all Verbindung, an all Steam Controller deelen eng Hellegkeet. Switch-Pro-Controller an déi riets Joy-Cons (eleng, zu zwee oder an der Luedhalterung) akzeptéieren se iwwer all Verbindung.</value></data>
@@ -5155,7 +5160,7 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Léist eemol aus, wann Dir lassloosst: huelt de Fanger vum Pad, oder loosst de Stick an d'Mëtt zréckspréngen, wärend eng Zell markéiert ass.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>D'Belegung gëtt déi ganz Zäit gehalen, wou d'Zell markéiert ass. Kee Klick néideg.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Setzt eng Zell an der Mëtt derbäi, déi gewielt ass, soulaang de Stick oder de Fanger bannent der Aktivéierungs-Doudzon bleift.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Bei Sticks: wéi wäit ee muss drécken, ier d'Zelle vum Rank markéiert ginn, an ier de Menü opgeet, soulaang „Geet op mat“ eidel ass. Bei Radialmenüen ass et och de Mëttelberäich fir Sticks an Touchpads: dobannen ass d'Zell an der Mëtt gewielt, wann et eng gëtt.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Bei Sticks: wéi wäit ee muss drécken, ier d'Zelle vum Rank markéiert ginn, an ier de Menü opgeet, wann d'Drécke vum Stick en opmécht. Bei Radialmenüen ass et och de Mëttelberäich fir Sticks an Touchpads: dobannen ass d'Zell an der Mëtt gewielt, wann et eng gëtt.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Weist d'Beschrëftung vun all Zell um Overlay um Bildschierm.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Am Web-Controller weisen</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Weist dëst Menü als Säit vum Layout „Web-Menüen“ vum Web-Controller, wou en Tippen op eng Kachel hir Zell ausléist.</value></data>
@@ -5163,12 +5168,12 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Gréisst vum Overlay, a Prozent vu senger normaler Gréisst.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Opazitéit vum Overlay. 100% ass komplett deckend.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Text, deen op dëser Zell am Overlay gewise gëtt.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Wat dës Zell mécht, wann se ausléist: „Tastaturtast“ dréckt eng Tast op der Tastatur, „Controller-Knäppchen“ dréckt e Knäppchen um virtuelle Controller vun dësem Slot. Eng Zell op „Keng“ léist ëmmer nach als Menü-Element-Quell fir Zouuerdnungen a Makro-Ausléiser aus.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Wat dës Zell mécht, wann se ausléist: „Tastaturtast“ dréckt eng Tast op der Tastatur, „Controller-Knäppchen“ dréckt e Knäppchen um virtuelle Controller vun dësem Slot, „Makro“ léist ee vun de Makroe vun dësem Slot aus, an „Menü opmaachen“ mécht dëse Menü zou an en aneren op. Eng Zell op „Keng“ léist ëmmer nach als Menü-Element-Quell fir Zouuerdnungen a Makro-Ausléiser aus.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Gëtt vun de physesche Controller gelies, déi dësem Slot zougewise sinn, net vum Layout vum virtuelle Controller. D'Zellen ënnendrënner soen, wat de Menü ausgëtt.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Eegen Achsen</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Steierung X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Steierung Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Huelt zwou beléiweg Achsen op, fir de Menü ze steieren, all eng iwwer d'Aktivéierungs-Doudzon eraus gedréckt. Soulaang „Geet op mat“ eidel ass, mécht deen Drock de Menü och op. Sou kënnen Joysticks, Steierrieder an aner Apparater, déi kee Gamepad sinn, Menüe benotzen.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Huelt zwou beléiweg Achsen op, fir de Menü ze steieren, all eng iwwer d'Aktivéierungs-Doudzon eraus gedréckt. Wann d'Zeil ënner „Geet op mat“ et seet, mécht deen Drock de Menü och op. Sou kënnen Joysticks, Steierrieder an aner Apparater, déi kee Gamepad sinn, Menüe benotzen.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Klick-Agab</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>De Knäppchen, deen d'Ausléismodi „Beim Klick“ a „Beim Lassloosse vum Klick“ benotzen, ophuelbar vun all zougewisenen Apparat. Eidel behält de Standard vum Host: de Stick-Klick oder den Trackpad-Klick. Menüe mat „Eegen Achsen“ hu kee Standard, huelt also een op, fir dës Ausléismodi ze benotzen.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(Standard vum Host)</value></data>
@@ -5476,6 +5481,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Push-to-Talk fir Sproochmakroen: soulaang dëse Makro gehale gëtt, lauschtert d'Erkennung. Stellt „Lauschteren“ ënner „Sproochmakroe verwalten“ op Push-to-Talk.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Mikrofon</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (dëse Makro gëtt et net)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (dëse Menü gëtt et net)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5589,7 +5595,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Steiere mat</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Déi physesch Agab, déi déi markéiert Zell steiert, wärend d'Schicht dëse Menü ophält.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Gëtt vun de physesche Controller gelies, déi dësem Slot zougewise sinn. D'Schicht mécht de Menü op, an dës Agab steiert en. Seng Zelle soen, wat en ausgëtt.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>D'Agab, déi dëse Menü steiert, gelies vun de physesche Controller, déi dem Slot zougewise sinn. Soulaang „Geet op mat“ eidel ass, mécht se de Menü och op: e Stick, wann en iwwer d'Aktivéierungs-Doudzon eraus gedréckt gëtt, en Touchpad bei Beréierung.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>D'Agab, déi dëse Menü steiert, gelies vun de physesche Controller, déi dem Slot zougewise sinn. Wann d'Zeil ënner „Geet op mat“ et seet, mécht d'Agab de Menü och op: e Stick, wann en iwwer d'Aktivéierungs-Doudzon eraus gedréckt gëtt, en Touchpad bei Beréierung.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Ikonegréisst</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Ikonegréisst relativ zur normaler Ikonegréisst vum Menü, vu 25 % bis 200 %. Wann d'Ikon geläscht gëtt, gëtt se op 100 % zréckgesat.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Hält d'Beleeung vun der markéierter Zell, soulaang d'Klick-Agab gehale gëtt. Eng markéiert radial Mëtt kann ausléisen, wärend de Stick roueg ass.</value></data>
@@ -6334,7 +6340,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Dës Astellung gouf net iwwerholl: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD huet verhënnert, datt dës Agaben Windows erreechen. Schalt „Consume Mapped Inputs“ fir {0} op der Säit Apparater un. Dat stoppt déi, déi dëse Profil zouuerdnet.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Am reWASD erreecht {0} nach ëmmer Windows, well de Fichier et ouni Unmap zouuerdnet. Mat „Consume Mapped Inputs“ un hält PadForge et zréck.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Seng Ënnermenüe goufen zu méi Slots op engem Rank.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Seng Ënnermenüe goufen zu eegene Menüen. All eenzele geet op, wann Dir de Stick op sengem Slot lassloosst.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Bestätegt, wann de Stick zréck an d'Mëtt geet oder d'Schicht ophält. Den Apply-Knäppchen vu reWASD gëtt net benotzt.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Dëse Fichier hält zwee Controller auserneen. Am PadForge léist all Controller um Slot dës Zouuerdnungen aus.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>D'Beweegungsgeschwindegkeet oder de Flick goufen net iwwerholl.</value></data>
@@ -6594,7 +6600,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>D'Daisy-Wheel: wielt eng vun aacht Gruppen, dann eent vun hire véier Zeechen.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Layout zrécksetzen</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Geet op mat</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>All Agab op engem Apparat, deen dësem Slot zougewise ass, och eng Touchpad-Geste oder eng Menüzell, oder zwou, déi zesumme gehale ginn. Déiselwecht Agab mécht d'Tastatur zou, ausser e Steierelement vun der Tastatur benotzt se och. Eidel heescht, datt keng Agab se opmécht.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>All Agab op engem Apparat, deen dësem Slot zougewise ass, och eng Touchpad-Geste oder eng Menüzell, oder zwou, déi zesumme gehale ginn. Déiselwecht Agab mécht d'Tastatur zou, ausser e Steierelement vun der Tastatur benotzt se och. Eidel heescht, datt keng eegen Agab se opmécht.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>„Geet op mat“ zrécksetzen</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Fir Textfelder opmaachen</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>A Windows-Apps a Browseren, ouni Knäppchen. Spiller molen hir eegen Textfelder, dofir geet se an engem Spill mat der Agab uewendriwwer op, oder mat hirer Schicht, wann „Schicht hält de Menü op“ un ass.</value></data>
@@ -6676,7 +6682,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Mécht d'Tastatur op oder zou, wann „Geet op mat“ virun der Haltzäit lassgelooss gëtt. E méi laangen Drock mécht näischt.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Mécht d'Tastatur op oder zou, wann „Geet op mat“ bannent der Drockfënster dräimol gedréckt gëtt.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Mécht d'Tastatur op oder zou, wann d'Drockfënster no engem Drock vu „Geet op mat“ ofleeft. En zweeten Drock bannent der Fënster annuléiert dat.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>All Agab op engem Apparat, deen dësem Slot zougewise ass, och eng Touchpad-Geste oder eng Menüzell, oder zwou, déi zesumme gehale ginn. „Geet op bei“ entscheet, wéi hiren Drock de Menü op- an zoumécht, an „Steiere mat“ beweegt dann nëmmen d'Markéierung. Eidel heescht, datt „Steiere mat“ de Menü opmécht.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>All Agab op engem Apparat, deen dësem Slot zougewise ass, och eng Touchpad-Geste oder eng Menüzell, oder zwou, déi zesumme gehale ginn. „Geet op bei“ entscheet, wéi hiren Drock de Menü op- an zoumécht, an „Steiere mat“ beweegt dann nëmmen d'Markéierung. Wann „Geet op mat“ eidel ass, steet an der Zeil drënner, wat de Menü opmécht.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>D'Overlay weist déi zougeuerdent Apparater, déi net verbonne sinn, mat den Nimm, déi d'Säit Apparater weist, a seet „All verbonnen“, wann keen feelt.</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Bildschierm-Overlay {0}</value></data>
   <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Overlay derbäisetzen</value></data>
@@ -7250,6 +7256,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} drécken mécht de Menü op</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} drécken mécht de Menü op</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} beréieren mécht de Menü op</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Eng Zell vun {0} mécht de Menü op</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Den Drock vu „Geet op mat“, deen de Menü op- oder zoumécht.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Mécht de Menü op oder zou, soubal „Geet op mat“ gedréckt gëtt.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Mécht de Menü op oder zou, wann „Geet op mat“ lassgelooss gëtt.</value></data>

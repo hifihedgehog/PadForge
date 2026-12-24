@@ -107,20 +107,21 @@ namespace PadForge.Engine.Menus
         /// edge at any reasonable polling rate").</summary>
         public const int CommitPulseMs = 100;
 
+        /// <summary>Whether the menu's layer holds it open (#413): Stay Open
+        /// on a real layer. Empty and "Base" have no exit, so they cannot
+        /// hold a menu open. A hotbar shows by its own input alone.</summary>
+        public static bool LayerHolds(MenuDefinitionEntry def)
+            => def != null && def.LayerHoldsOpen && def.Kind != MenuKind.Hotbar
+               && !string.IsNullOrEmpty(def.LayerMask) && def.LayerMask != "Base";
+
         /// <summary>Whether a menu is open this frame (#413). Surface mode:
         /// physically engaged AND the layer gate passes, the shape every menu
         /// had before stay-open existed. Stay-open mode (LayerHoldsOpen with a
         /// real layer): the layer gate alone, so entering the layer opens the
         /// menu and leaving it closes the menu while the surface only steers.
-        /// Empty and "Base" masks cannot hold a menu open, there being no exit,
-        /// so they take the surface path even with the flag set.</summary>
+        /// </summary>
         public static bool ComputeSurfaceActive(MenuDefinitionEntry def, bool physical, bool layerOk)
-        {
-            if (def == null) return false;
-            string mask = def.LayerMask ?? "";
-            bool layerHolds = def.LayerHoldsOpen && mask.Length > 0 && mask != "Base";
-            return layerOk && (layerHolds || physical);
-        }
+            => def != null && layerOk && (LayerHolds(def) || physical);
 
         /// <summary>Whether a menu is open this frame, with Opens With
         /// (#603). Set, it holds the menu open in the surface's place, so the
@@ -130,10 +131,7 @@ namespace PadForge.Engine.Menus
             bool openerSet, bool openerOpen)
         {
             if (!openerSet) return ComputeSurfaceActive(def, physical, layerOk);
-            if (def == null) return false;
-            string mask = def.LayerMask ?? "";
-            bool layerHolds = def.LayerHoldsOpen && mask.Length > 0 && mask != "Base";
-            return layerOk && (layerHolds || openerOpen);
+            return def != null && layerOk && (LayerHolds(def) || openerOpen);
         }
 
         /// <summary>Advances one SURFACE-mode menu's state for this poll frame.
@@ -365,6 +363,26 @@ namespace PadForge.Engine.Menus
             st.Engaged = layerActive && mask != 0;
             st.Clicked = false;
             st.AssertedIndex = -1;
+        }
+
+        /// <summary>Closes a menu from outside its own input: an Open Menu
+        /// opens another one in its place (#630). Nothing commits, and a
+        /// pulse that runs keeps running. <paramref name="fired"/> is the
+        /// cell that closed it, or -1. A cell its click held goes with the
+        /// menu, so it stays readable as one commit, and a row or a macro on
+        /// the same cell still sees it. A hotbar's pressed cell needs none:
+        /// it lets go by itself.</summary>
+        public static void Close(MenuRuntimeState st, int fired, long nowMs)
+        {
+            if (st == null) return;
+            if (fired >= 0 && fired == st.AssertedIndex && st.HotbarHeld < 0) Pulse(st, fired, nowMs);
+            st.Engaged = false;
+            st.PhysicalEngaged = false;
+            st.Clicked = false;
+            st.HoveredIndex = -1;
+            st.AssertedIndex = st.HotbarHeld;
+            st.HotbarShown = false;
+            st.HotbarArmed = false;
         }
 
         /// <summary>True while item <paramref name="index"/> is fired:

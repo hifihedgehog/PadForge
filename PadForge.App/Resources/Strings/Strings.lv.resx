@@ -4451,6 +4451,7 @@ PadForge nevarēja ierakstīt detalizēto informāciju failā crash.log blakus P
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Izvēlieties pakotnes skaņas failus</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makross</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Makross, ko aktivizē šī šūna. Kamēr šūna ir aktivizēta, tiek piemērots paša makrosa trigera režīms.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Izvēlne, ko atver šī šūna. Šī izvēlne aizveras, un izvēlētā izvēlne atveras tā, it kā būtu nospiesta tās „Atver ar” ievade. Izvēlētā izvēlne aizveras pēc saviem iestatījumiem. Kamēr tās slānis nav aktīvs, šūna neko nedara.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Izvēlieties šīs šūnas ikonu: emocijzīmi, ikonu pakotnes vienumu vai attēla failu.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Bez ikonas</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Izvēlieties ikonu</value></data>
@@ -4891,8 +4892,10 @@ PadForge nevarēja ierakstīt detalizēto informāciju failā crash.log blakus P
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Izvēlieties rādītāja režīmu, ko piemēro šī darbība.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Rādītāja režīms</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Slānis</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Izvēlne</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Guide LED spilgtums</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Pārslēgt slāni</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Atvērt izvēlni</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Iestatīt Chroma krāsu</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Kamēr darbība tiek izpildīta, iekrāso vienā krāsā šim virtuālajam kontrollerim piešķirtās Razer ierīces un visas citas tāda paša veida Razer ierīces.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Iepriekš norādītajā ilgumā iekrāso šo krāsu šim virtuālajam kontrollerim piešķirtajās Razer ierīcēs un visās citās tāda paša veida Razer ierīcēs vai visās Razer ierīcēs, ja ir piešķirta rinda Razer Chroma. Tā aizstāj apgaismojumu, ko jebkurš virtuālais kontrolleris iestata sadaļā „Apgaismojums un audio”, un pēc tam atdod apgaismojuma vadību atpakaļ. Lai noturētu krāsu tik ilgi, kamēr tiek turēts trigeris, izmantojiet „Turot” kopā ar „Līdz atlaišanai”. Ja divi makrosi iekrāso vienlaikus, priekšroka ir tam, kas sarakstā atrodas zemāk, tāpēc novietojiet pilnas nospiešanas makrosu zem tā vieglās nospiešanas dvīņa. Ja makrosi divos virtuālajos kontrolleros iekrāso viena veida Razer ierīci, priekšroka ir mazākajam spēlētāja numuram. Nepieciešams, lai darbotos Razer Synapse.</value></data>
@@ -4908,6 +4911,8 @@ PadForge nevarēja ierakstīt detalizēto informāciju failā crash.log blakus P
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} uz {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Pārslēgt uz slāni {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Pārslēdz šo slotu uz izvēlēto slāni. Slānis paliek aktīvs līdz nākamajai pārslēgšanai, fiksācijas vai cikla aktivatoram vai profila maiņai. „Pamata” atgriež pamata slānī. Laukā „Slānis” iepriekš norādiet šī makrosa slāni, lai viena un tā pati poga katrā slānī pārslēgtu citādi.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Atvērt izvēlni: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Atver vienu no šī slota izvēlnēm tā, it kā būtu nospiesta tās „Atver ar” ievade. Šajā slotā atvērtā izvēlne aizveras, un jaunā aizveras pēc saviem iestatījumiem. Kamēr tās slānis nav aktīvs, nekas nenotiek.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide pogas LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Guide vai Home pogas mirdzums</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Spīdošās Guide vai Home pogas spilgtums. Xbox One un jaunāki kontrolleri to pieņem ar USB. 2015. gada Steam Controller to pieņem ar jebkuru savienojumu, un visiem Steam Controller ir viens kopīgs spilgtums. Switch Pro Controller un labie Joy-Con (atsevišķi, pārī vai uzlādes rokturī) to pieņem ar jebkuru savienojumu.</value></data>
@@ -5289,7 +5294,7 @@ PadForge nevarēja ierakstīt detalizēto informāciju failā crash.log blakus P
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Izpildās vienreiz, kad atlaižat: paceliet pirkstu no paliktņa vai ļaujiet svirai atgriezties centrā, kamēr šūna ir iezīmēta.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Piesaiste tiek turēta visu laiku, kamēr šūna ir iezīmēta. Klikšķis nav vajadzīgs.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Pievieno centrālo šūnu, kas tiek atlasīta, kamēr svira vai pirksts atrodas aktivizēšanas nejutības zonā.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Svirām: cik tālu jānovirza, lai apļa šūnas tiktu iezīmētas, kā arī lai izvēlne atvērtos, kamēr „Atver ar” ir tukša. Radiālajās izvēlnēs tas ir arī centra apgabals gan svirām, gan skārienpaliktņiem: tajā tiek atlasīta centrālā šūna, ja tāda ir.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Svirām: cik tālu jānovirza, lai apļa šūnas tiktu iezīmētas, kā arī lai izvēlne atvērtos, ja to atver šī novirzīšana. Radiālajās izvēlnēs tas ir arī centra apgabals gan svirām, gan skārienpaliktņiem: tajā tiek atlasīta centrālā šūna, ja tāda ir.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Rādīt katras šūnas nosaukumu ekrāna pārklājumā.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Rādīt tīmekļa kontrollerī</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Rāda šo izvēlni kā tīmekļa kontrollera izkārtojuma „Tīmekļa izvēlnes” lapu, kur pieskāriens flīzei izpilda tās šūnu.</value></data>
@@ -5297,12 +5302,12 @@ PadForge nevarēja ierakstīt detalizēto informāciju failā crash.log blakus P
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Pārklājuma izmērs procentos no parastā izmēra.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Pārklājuma necaurredzamība. 100% ir pilnīgi necaurredzams.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Teksts, kas pārklājumā tiek rādīts šajā šūnā.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Ko šī šūna dara, kad izpildās: „Tastatūras taustiņš” nospiež tastatūras taustiņu, „Kontrollera poga” nospiež pogu šī slota virtuālajā kontrollerī. Šūna ar iestatījumu „Nav” joprojām izpildās kā izvēlnes vienuma avots piesaistēm un makrosu trigeriem.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Ko šī šūna dara, kad izpildās: „Tastatūras taustiņš” nospiež tastatūras taustiņu, „Kontrollera poga” nospiež pogu šī slota virtuālajā kontrollerī, „Makross” aktivizē vienu no šī slota makrosiem, un „Atvērt izvēlni” aizver šo izvēlni un atver citu. Šūna ar iestatījumu „Nav” joprojām izpildās kā izvēlnes vienuma avots piesaistēm un makrosu trigeriem.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Tiek nolasīts no šim slotam piešķirtajiem fiziskajiem kontrolleriem, nevis no virtuālā kontrollera izkārtojuma. Tālāk esošās šūnas nosaka, ko izvēlne izvada.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Pielāgotas asis</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Vadība X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Vadība Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Ierakstiet jebkuras divas asis izvēlnes vadīšanai, katru novirzot pāri aktivizēšanas nejutības zonai. Kamēr „Atver ar” ir tukša, šī novirzīšana izvēlni arī atver. Tā izvēlnes var izmantot kursorsviras, stūres un citas ierīces, kas nav spēļu pultis.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Ierakstiet jebkuras divas asis izvēlnes vadīšanai, katru novirzot pāri aktivizēšanas nejutības zonai. Kad tā norādīts rindā zem „Atver ar”, šī novirzīšana izvēlni arī atver. Tā izvēlnes var izmantot kursorsviras, stūres un citas ierīces, kas nav spēļu pultis.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Klikšķa ievade</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Poga, ko izmanto izpildes režīmi „Noklikšķinot” un „Atlaižot klikšķi”. To var ierakstīt no jebkuras piešķirtās ierīces. Ja lauks ir tukšs, tiek izmantots atvēršanas ievades noklusējums: sviras klikšķis vai skārienpaliktņa klikšķis. Atvēršanai ar „Pielāgotas asis” noklusējuma nav, tāpēc ierakstiet pogu, lai izmantotu šos izpildes režīmus.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(noklusējums)</value></data>
@@ -5613,6 +5618,7 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Nospied, lai runātu balss makrosiem: kamēr šis makross tiek turēts, atpazinējs klausās. Sadaļā „Pārvaldīt balss makrosus” iestatiet „Klausīšanās” uz „Nospied, lai runātu”.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Mikrofons</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (šāda makrosa nav)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (šādas izvēlnes nav)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5726,7 +5732,7 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Vadīt ar</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Fiziskā ievade, kas vada iezīmēto šūnu, kamēr slānis tur šo izvēlni atvērtu.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Tiek nolasīts no šim slotam piešķirtajiem fiziskajiem kontrolleriem. Slānis atver izvēlni, un šī ievade to vada. Tās šūnas nosaka, ko tā izvada.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Ievade, kas vada šo izvēlni, nolasīta no slotam piešķirtajiem fiziskajiem kontrolleriem. Kamēr „Atver ar” ir tukša, tā izvēlni arī atver: svira, kad tiek novirzīta pāri aktivizēšanas nejutības zonai, skārienpaliktnis pieskaroties.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Ievade, kas vada šo izvēlni, nolasīta no slotam piešķirtajiem fiziskajiem kontrolleriem. Kad tā norādīts rindā zem „Atver ar”, tā izvēlni arī atver: svira, kad tiek novirzīta pāri aktivizēšanas nejutības zonai, skārienpaliktnis pieskaroties.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Ikonas izmērs</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Ikonas izmērs attiecībā pret izvēlnes parasto ikonas izmēru, no 25% līdz 200%. Notīrot ikonu, tas tiek atiestatīts uz 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Notur iezīmētās šūnas piesaisti, kamēr tiek turēta klikšķa ievade. Iezīmēts radiālās izvēlnes centrs var izpildīties, kamēr svira ir miera stāvoklī.</value></data>
@@ -6561,7 +6567,6 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Šis profils min īpašu darbību, kuras nav failā Actions.xml blakus tā mapei Profiles: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Šis iestatījums netika pārnests: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD neļāva šiem ievades signāliem nonākt līdz Windows. Ieslēdziet Pārtvert piesaistīto ievadi ierīcei {0} lapā Ierīces, un tas apturēs tos, ko piesaista šis profils.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Tās apakšizvēlnes kļuva par papildu slotiem vienā lokā.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Apstiprina, kad kursorsvira atgriežas centrā vai slānis beidzas. reWASD poga Apply netiek izmantota.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Šajā failā abi kontrolieri ir nošķirti. PadForge šīs piesaistes aktivizē jebkurš slotā esošs kontrolieris.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Kustības ātrums vai grūdiens netika pārnests.</value></data>
@@ -6747,7 +6752,7 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Margrietiņas ritenis: izvēlieties vienu no astoņām grupām, tad vienu no tās četrām rakstzīmēm.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Atiestatīt izkārtojumu</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Atver ar</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Jebkura ievade ierīcē, kas piešķirta šim slotam, ieskaitot skārienpaliktņa žestu vai izvēlnes šūnu, vai divas kopā turētas ievades. Tā pati ievade tastatūru arī aizver, ja vien to neizmanto kāda tastatūras vadīkla. Ja lauks ir tukšs, tastatūru neatver neviena ievade.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Jebkura ievade ierīcē, kas piešķirta šim slotam, ieskaitot skārienpaliktņa žestu vai izvēlnes šūnu, vai divas kopā turētas ievades. Tā pati ievade tastatūru arī aizver, ja vien to neizmanto kāda tastatūras vadīkla. Ja lauks ir tukšs, tastatūrai nav savas ievades, kas to atvērtu.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Atiestatīt „Atver ar”</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Atvērt teksta lodziņiem</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows lietotnēs un pārlūkos, bez pogas. Spēles zīmē savus teksta lodziņus, tāpēc spēlē tastatūra atveras ar iepriekš norādīto ievadi vai ar savu slāni, ja ir ieslēgts „Slānis notur izvēlni atvērtu”.</value></data>
@@ -6832,10 +6837,11 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Atver vai aizver tastatūru, kad „Atver ar” tiek atlaista pirms turēšanas laika beigām. Ilgāka nospiešana neko nedara.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Atver vai aizver tastatūru, kad „Atver ar” tiek nospiesta trīsreiz nospiešanas loga laikā.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Atver vai aizver tastatūru, kad nospiešanas logs beidzas pēc vienas „Atver ar” nospiešanas. Otra nospiešana loga laikā to atceļ.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Jebkura ievade ierīcē, kas piešķirta šim slotam, ieskaitot skārienpaliktņa žestu vai izvēlnes šūnu, vai divas kopā turētas ievades. „Atver pie” nosaka, kā tās nospiešana izvēlni atver un aizver, un „Vadīt ar” tad tikai pārvieto iezīmējumu. Ja lauks ir tukšs, izvēlni atver „Vadīt ar”.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Jebkura ievade ierīcē, kas piešķirta šim slotam, ieskaitot skārienpaliktņa žestu vai izvēlnes šūnu, vai divas kopā turētas ievades. „Atver pie” nosaka, kā tās nospiešana izvēlni atver un aizver, un „Vadīt ar” tad tikai pārvieto iezīmējumu. Ja lauks „Atver ar” ir tukšs, rinda zem tā norāda, kas atver izvēlni.</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Izvēlni atver, pagrūžot: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Izvēlni atver, nospiežot: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Izvēlni atver, pieskaroties: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Izvēlni atver šūna, kas atrodas šeit: {0}</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Nospiešanas veids „Atver ar” ievadei, kas atver vai aizver izvēlni.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Atver vai aizver izvēlni, tiklīdz „Atver ar” tiek nospiesta.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Atver vai aizver izvēlni, kad „Atver ar” tiek atlaista.</value></data>
@@ -7372,6 +7378,7 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>katrs virziens tiek turēts, kamēr to spiež (Steam analogā emulācija to ieslēdz un izslēdz impulsos, kas kļūst garāki, jo tālāk to spiež)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>mīkstā nospiediena aktivators ievadei bez analogā nolasījuma (Steam to nekad neaktivizē)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Programmā reWASD {0} joprojām nonāk līdz Windows, jo fails to piesaista bez atcelšanas. Ja ir ieslēgts Pārtvert piesaistīto ievadi, PadForge to aptur.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Tās apakšizvēlnes kļuva par atsevišķām izvēlnēm. Katra atveras, kad atlaižat sviru uz tās slota.</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows veido radiālās kursorsviras {0} pēc grūdiena leņķa. PadForge kursorsviras iestatījumi taisnu grūdienu atskaņo vienādi, bet diagonālu citādi.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows žiroskopa nejutības zonu katrai asij pielāgo pēc kustības leņķa. PadForge no katras ass atņem visu nejutības zonu, tāpēc taisna kustība darbojas vienādi, bet lēna diagonāla sākas vēlāk.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Slāņi {0} noregulē atšķirīgi, tāpēc katrs saglabā savus iestatījumus, un līkne tiek pārnesta kā tuvākā pakāpes līkne.</value></data>

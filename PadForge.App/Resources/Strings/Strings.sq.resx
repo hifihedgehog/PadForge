@@ -4294,6 +4294,7 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Zgjidh skedarët e tingujve për paketën</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Makroja që aktivizon kjo qelizë. Mënyra e nxitësit të vetë makros zbatohet kur qeliza aktivizohet.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menyja që hap kjo qelizë. Kjo meny mbyllet dhe menyja e zgjedhur hapet sikur të ishte shtypur „Hapet me“ e saj. Menyja e zgjedhur mbyllet sipas cilësimeve të veta. Ndërsa shtresa e saj nuk është aktive, qeliza nuk bën asgjë.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Zgjidh ikonën e kësaj qelize: një emoji, një hyrje nga një paketë ikonash ose një skedar imazhi.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Pa ikonë</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Zgjidh një ikonë</value></data>
@@ -4731,8 +4732,10 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Zgjidh mënyrën e treguesit që zbaton ky veprim.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Mënyra e treguesit</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Shtresë ndërrimi</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menyja</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Shkëlqimi i LED Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Kalo shtresën</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Hap menynë</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Cakto ngjyrën Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Ngjyros pajisjet Razer të caktuara për këtë kontrollues virtual, dhe çdo pajisje tjetër Razer të llojeve të tyre, me një ngjyrë sa kohë ekzekutohet veprimi.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Për kohëzgjatjen më sipër, ngjyros me këtë ngjyrë pajisjet Razer të caktuara për këtë kontrollues virtual dhe çdo pajisje tjetër Razer të të njëjtave lloje, ose çdo pajisje Razer kur është caktuar rreshti Razer Chroma. Kjo anashkalon ndriçimin që cakton çdo kontrollues virtual në seksionin Dritat dhe zëri, pastaj ua kthen ndriçimin. Për ta mbajtur ngjyrën për aq kohë sa mbahet nxitësi, përdorni „Gjatë mbajtjes“ me „Deri në lëshim“. Kur dy makro ngjyrosin njëkohësisht, fiton ajo që është më poshtë në listë, ndaj vendoseni makron me shtypje të plotë poshtë binjakes së saj me shtypje të lehtë. Kur makrot në dy kontrollues virtualë ngjyrosin të njëjtin lloj pajisjeje Razer, fiton numri më i vogël i lojtarit. Kërkon që Razer Synapse të jetë në punë.</value></data>
@@ -4748,6 +4751,8 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} për {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Kalo te shtresa {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>E çon këtë slot te shtresa e zgjedhur e ndërrimit. Shtresa mbetet e angazhuar deri te një ndërrim tjetër, një aktivizues Latch ose Cycle, ose një ndërrim profili. Base kthen te shtresa bazë.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Hap menynë: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Hap një nga menytë e këtij sloti sikur të ishte shtypur „Hapet me“ e saj. Menyja që ishte e hapur në këtë slot mbyllet, dhe e reja mbyllet sipas cilësimeve të veta. Ndërsa shtresa e saj nuk është aktive, nuk ndodh asgjë.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED i butonit Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Ndriçimi i butonit Guide ose Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Shkëlqimi i butonit Guide ose Home që ndriçon. Kontrolluesit Xbox One e më vonë e pranojnë përmes USB.</value></data>
@@ -5136,7 +5141,7 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Niset një herë kur lëshoni: ngrini gishtin nga pad-i ose lëreni levën të kthehet në qendër ndërsa një qelizë është e theksuar.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Caktimi mbahet gjatë gjithë kohës që qeliza është e theksuar. Nuk nevojitet klikim.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Shton një qelizë qendrore, të zgjedhur ndërsa leva ose gishti qëndron brenda „Zonë e vdekur e aktivizimit“.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Për levat, sa duhet shtyrë para se të theksohen qelizat e unazës dhe para se të hapet menyja kur „Hapet me“ është bosh. Në menytë radiale është edhe zona qendrore për levat dhe touchpad-et: brenda saj zgjidhet qeliza qendrore kur ekziston.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Për levat, sa duhet shtyrë para se të theksohen qelizat e unazës dhe para se të hapet menyja kur e hap shtytja. Në menytë radiale është edhe zona qendrore për levat dhe touchpad-et: brenda saj zgjidhet qeliza qendrore kur ekziston.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Vizato etiketën e secilës qelizë në mbivendosjen në ekran.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Shfaq në kontrolluesin në web</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Shfaq këtë meny si një faqe të paraqitjes „Menytë web“ të kontrolluesit në web, ku një prekje mbi një pllakë nis qelizën e saj.</value></data>
@@ -5144,12 +5149,12 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Madhësia e mbivendosjes, në përqindje të madhësisë normale.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Opaciteti i mbivendosjes. 100% është plotësisht e patejdukshme.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Teksti i shfaqur në këtë qelizë në mbivendosje.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Çfarë bën kjo qelizë kur niset: „Tast tastiere“ shtyp një tast të tastierës, „Buton kontrolluesi“ shtyp një buton në kontrolluesin virtual të këtij sloti. Një qelizë e caktuar në „Asnjë“ niset prapë si burim artikulli menyje për hartëzimet dhe nxitësit e makrove.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Çfarë bën kjo qelizë kur niset: „Tast tastiere“ shtyp një tast të tastierës, „Buton kontrolluesi“ shtyp një buton në kontrolluesin virtual të këtij sloti, „Makro“ aktivizon një nga makrot e këtij sloti, dhe „Hap menynë“ e mbyll këtë meny dhe hap një tjetër. Një qelizë e caktuar në „Asnjë“ niset prapë si burim artikulli menyje për hartëzimet dhe nxitësit e makrove.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Lexohet nga kontrolluesit fizikë të caktuar për këtë slot, jo nga paraqitja e kontrolluesit virtual. Qelizat më poshtë tregojnë çfarë jep menyja.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Boshte të personalizuara</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Drejto X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Drejto Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Regjistroni cilëtdo dy boshte për të drejtuar menynë, secilin të shtyrë përtej „Zonë e vdekur e aktivizimit“. Kur „Hapet me“ është bosh, ajo shtytje e hap edhe menynë. Kështu xhojstikët, timonët dhe pajisjet e tjera që nuk janë gamepad mbajnë meny.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Regjistroni cilëtdo dy boshte për të drejtuar menynë, secilin të shtyrë përtej „Zonë e vdekur e aktivizimit“. Kur rreshti nën „Hapet me“ e thotë këtë, ajo shtytje e hap edhe menynë. Kështu xhojstikët, timonët dhe pajisjet e tjera që nuk janë gamepad mbajnë meny.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Hyrja e klikut</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Butoni që përdorin mënyrat e nisjes „Në klik“ dhe „Në lëshim të klikimit“, i regjistrueshëm nga çdo pajisje e caktuar. Nëse lihet bosh, mbahet parazgjedhja e hostit: klikimi i levës ose klikimi i trackpad-it. Hapësit me „Boshte të personalizuara“ nuk kanë parazgjedhje, ndaj regjistroni një për të përdorur këto mënyra nisjeje.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(parazgjedhja e hostit)</value></data>
@@ -5457,6 +5462,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Push to talk për makrot zanore: ndërsa mbahet kjo makro, njohësi dëgjon. Caktoni Dëgjimi në Push to Talk te Menaxho makrot zanore.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Mikrofon</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (nuk ka makro të tillë)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (nuk ka meny të tillë)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5570,7 +5576,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Drejto me</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Hyrja fizike që drejton qelizën e theksuar ndërsa shtresa e mban këtë meny të hapur.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Lexohet nga kontrolluesit fizikë të caktuar në këtë slot. Shtresa e hap menynë dhe kjo hyrje e drejton atë. Qelizat e saj tregojnë çfarë jep ajo.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Hyrja që drejton këtë meny, e lexuar nga kontrolluesit fizikë të caktuar për slotin. Kur „Hapet me“ është bosh, ajo e hap menynë gjithashtu: një levë kur shtyhet përtej „Zonë e vdekur e aktivizimit“, një touchpad me prekje.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Hyrja që drejton këtë meny, e lexuar nga kontrolluesit fizikë të caktuar për slotin. Kur rreshti nën „Hapet me“ e thotë këtë, ajo e hap menynë gjithashtu: një levë kur shtyhet përtej „Zonë e vdekur e aktivizimit“, një touchpad me prekje.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Madhësia e ikonës</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Madhësia e ikonës në raport me madhësinë normale të ikonës së menysë, nga 25% në 200%. Pastrimi i ikonës e rikthen në 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Mban lidhjen e qelizës së theksuar ndërsa mbahet Hyrja e klikimit. Qendra e theksuar e një menyje radiale mund të aktivizohet ndërsa leva është në prehje.</value></data>
@@ -6321,7 +6327,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Ky cilësim nuk u transferua: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD i ndaloi këto hyrje të arrinin Windows. Aktivizoni Konsumo hyrjet e hartëzuara për {0} te faqja Pajisjet, që ndalon ato që hartëzon ky profil.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Në reWASD, {0} arrin ende Windows sepse skedari e hartëzon pa çhartëzim. Me Konsumo hyrjet e hartëzuara aktiv, PadForge e ndalon.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Nënmenytë e saj u bënë slote të tjera në një unazë.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Nënmenytë e saj u bënë meny më vete. Secila hapet kur e lëshoni levën te sloti i saj.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Konfirmon kur leva rikthehet në qendër ose shtresa mbaron. Butoni Apply i reWASD nuk përdoret.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Ky skedar i mban dy kontrollues të ndarë. Në PadForge, çdo kontrollues në slot i aktivizon këto hartëzime.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Shpejtësia e lëvizjes ose flick nuk u transferua.</value></data>
@@ -6593,7 +6599,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Rrota daisy: zgjidh një nga tetë grupet, pastaj një nga katër karakteret e tij.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Rivendos paraqitjen</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Hapet me</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Çdo hyrje në një pajisje të caktuar për këtë slot, përfshirë një gjest të touchpad-it ose një qelizë menyje, ose dy të mbajtura së bashku. E njëjta hyrje e mbyll tastierën, përveç nëse një kontroll i tastierës e përdor edhe atë. Bosh do të thotë se asnjë hyrje nuk e hap.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Çdo hyrje në një pajisje të caktuar për këtë slot, përfshirë një gjest të touchpad-it ose një qelizë menyje, ose dy të mbajtura së bashku. E njëjta hyrje e mbyll tastierën, përveç nëse një kontroll i tastierës e përdor edhe atë. Bosh do të thotë se asnjë hyrje e vet nuk e hap.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Rivendos hapjen me</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Hape për kutitë e tekstit</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Në aplikacionet dhe shfletuesit e Windows, pa buton. Lojërat vizatojnë kutitë e tyre të tekstit, ndaj në lojë hapet me hyrjen e mësipërme, ose me shtresën e saj kur „Shtresa e mban menynë të hapur“ është aktive.</value></data>
@@ -6681,7 +6687,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>E hap ose e mbyll tastierën kur „Hapet me“ lëshohet para kohës së mbajtjes. Një shtypje më e gjatë nuk bën asgjë.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>E hap ose e mbyll tastierën kur „Hapet me“ shtypet tri herë brenda dritares së shtypjes.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>E hap ose e mbyll tastierën kur dritarja e shtypjes mbaron pas një shtypjeje të „Hapet me“. Një shtypje e dytë brenda dritares e anulon.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Çdo hyrje në një pajisje të caktuar për këtë slot, përfshirë një gjest të touchpad-it ose një qelizë menyje, ose dy të mbajtura së bashku. „Hapet në“ vendos si e hap dhe e mbyll menynë shtypja e saj, dhe „Drejto me“ pastaj vetëm e lëviz theksimin. Bosh do të thotë se „Drejto me“ e hap menynë.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Çdo hyrje në një pajisje të caktuar për këtë slot, përfshirë një gjest të touchpad-it ose një qelizë menyje, ose dy të mbajtura së bashku. „Hapet në“ vendos si e hap dhe e mbyll menynë shtypja e saj, dhe „Drejto me“ pastaj vetëm e lëviz theksimin. Kur „Hapet me“ është bosh, rreshti poshtë tij tregon se çfarë e hap menynë.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Mbivendosja liston pajisjet e hartëzuara që nuk janë të lidhura, me emrat që shfaq faqja Pajisjet, dhe thotë Të gjitha të lidhura kur nuk mungon asnjë.</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Mbivendosja e ekranit {0}</value></data>
   <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Shto mbivendosje</value></data>
@@ -7256,6 +7262,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Menyja hapet kur shtyhet: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Menyja hapet kur shtypet: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Menyja hapet kur preket: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Menyja hapet nga një qelizë e: {0}</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Shtypja e „Hapet me“ që e hap ose e mbyll menynë.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>E hap ose e mbyll menynë sapo shtypet „Hapet me“.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>E hap ose e mbyll menynë kur lëshohet „Hapet me“.</value></data>

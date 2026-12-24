@@ -2731,6 +2731,7 @@ Wala masulat sang PadForge ang mga detalye sa crash.log sa tupad sang PadForge.e
   <data name="Pad_Audio_Packages_Empty" xml:space="preserve"><value>Wala pa sang sound package nga gindugang.</value></data>
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Pilia ang mga sound file para sa package</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Ang macro nga ginapagana sini nga cell. Ang kaugalingon nga trigger mode sang macro ang ginasunod samtang ginafire ang cell.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Ang menu nga ginabuksan sini nga cell. Magasira ini nga menu, kag magabukas ang napili nga menu nga daw ginpindot ang iya Ginabuksan paagi sa. Ang napili nga menu nagasira suno sa iya kaugalingon nga mga setting. Samtang indi aktibo ang iya layer, wala sing ginahimo ang cell.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Pilia ang icon sini nga cell: emoji, entry gikan sa icon package, ukon image file.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Wala sang icon</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Magpili sang icon</value></data>
@@ -3072,8 +3073,10 @@ Wala masulat sang PadForge ang mga detalye sa crash.log sa tupad sang PadForge.e
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Pilia ang pointer mode nga ginaaplay sang sini nga aksyon.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Mode sang pointer</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Layer sang shift</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Kasanag sang Guide LED</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Ilisan ang layer</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Buksan ang menu</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>I-set ang kolor sang Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Ginapintalan sang isa ka kolor ang mga Razer device nga gin-assign sa sini nga virtual controller, kag ang tanan nga iban pa nga Razer device sang amo nga klase, samtang nagadalagan ang aksyon.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Sa sulod sang duration sa ibabaw, ginapintal ini nga kolor sa mga Razer device nga gin-assign sa sini nga virtual controller kag sa tanan nga iban pa nga Razer device sang amo nga klase, ukon sa tanan nga Razer device kon gin-assign ang Razer Chroma nga row. Ginalapawan sini ang suga nga ginaset sang bisan ano nga virtual controller sa Suga kag tunog, dayon ginabalik ang suga. Para mapabilin ang kolor samtang ginauyatan ang trigger, gamita ang Samtang ginauyatan upod ang Tubtob mabuy-i. Kon duha ka macro ang dungan nga nagapintal, ang mas nubo sa listahan ang masunod, gani ibutang ang full-press nga macro sa idalom sang iya soft-press nga kapareha. Kon ang mga macro sa duha ka virtual controller nagapintal sang amo man nga klase sang Razer device, ang mas gamay nga player number ang masunod. Kinahanglan nga nagadalagan ang Razer Synapse.</value></data>
@@ -3089,6 +3092,8 @@ Wala masulat sang PadForge ang mga detalye sa crash.log sa tupad sang PadForge.e
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} sa sulod sang {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Magbalhin sa layer {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Ginapalukso ini nga slot sa napili nga shift layer. Ang layer nagapabilin nga aktibo tubtob sa iban nga switch, Latch ukon Cycle nga activator, ukon pagbaylo sang profile. Ang Base nagabalik sa base layer. I-scope ini nga macro sa layer sa ibabaw para ang amo man nga button magpalukso sing lain kada layer.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Buksan ang menu: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Nagabukas sang isa sa mga menu sini nga slot nga daw ginpindot ang iya Ginabuksan paagi sa. Magasira ang menu nga bukas sa sini nga slot, kag ang bag-o nagasira suno sa iya kaugalingon nga mga setting. Samtang indi aktibo ang iya layer, wala sing matabo.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED sang Guide button</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Ang siga sang Guide ukon Home button</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Kasanag sang nagasiga nga Guide ukon Home button. Ginabaton ini sang Xbox One kag mas bag-o nga mga controller paagi sa USB. Ginabaton ini sang 2015 Steam Controller sa bisan ano nga koneksyon, kag ang tanan nga Steam Controller nagaambit sang isa ka kasanag. Ginabaton ini sang Switch Pro Controller kag sang tuo nga Joy-Con (isahanon, pares, ukon sa charging grip) sa bisan ano nga koneksyon.</value></data>
@@ -3420,17 +3425,17 @@ Wala masulat sang PadForge ang mga detalye sa crash.log sa tupad sang PadForge.e
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Nagapalupok sing isa ka beses kon magbuy-i ka: bayawa ang imo tudlo halin sa pad, ukon pabalika ang stick sa tunga samtang may cell nga na-highlight.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Ang binding ginauyatan sa bug-os nga tion nga na-highlight ang cell. Wala kinahanglan nga click.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Nagadugang sang cell sa tunga, nga ginapili samtang ang stick ukon tudlo nagapahuway sa sulod sang Deadzone sang pag-engage.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Para sa mga stick, kon daw ano kalayo magtulod antes ma-highlight ang mga cell sang ring, kag antes mabuksan ang menu samtang wala sulod ang Ginabuksan paagi sa. Sa radial nga mga menu, ini man ang tunga nga rehiyon para sa mga stick kag touchpad: sa sulod sini, ginapili ang cell sa tunga kon may ara.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Para sa mga stick, kon daw ano kalayo magtulod antes ma-highlight ang mga cell sang ring, kag antes mabuksan ang menu kon ang pagtulod ang nagabukas sini. Sa radial nga mga menu, ini man ang tunga nga rehiyon para sa mga stick kag touchpad: sa sulod sini, ginapili ang cell sa tunga kon may ara.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Ipakita ang label sang kada cell sa on-screen nga overlay.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Ipakita sa web controller</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Ginapakita ini nga menu subong isa ka pahina sang Mga web menu nga layout sang web controller, diin ang tap sa tile nagapalupok sang iya cell.</value></data>
   <data name="Menu_Position_Tip" xml:space="preserve"><value>Kon diin nakabutang sa screen ang tunga sang overlay, sa porsyento. Ang 50 kag 50 amo ang tunga.</value></data>
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Kadakuon sang overlay, sa porsyento sang normal nga kadakuon sini.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Teksto nga ginapakita sa sini nga cell sa overlay.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Ano ang ginahimo sang sini nga cell kon magpalupok: ang “Key sang keyboard” nagapindot sang key sang keyboard, ang “Button sang controller” nagapindot sang button sa virtual controller sang sini nga slot. Ang cell nga naka-set sa “Wala” nagapalupok pa gihapon subong ginhalinan sang menu item para sa mga mapping kag macro trigger.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Ano ang ginahimo sang sini nga cell kon magpalupok: ang “Key sang keyboard” nagapindot sang key sang keyboard, ang “Button sang controller” nagapindot sang button sa virtual controller sang sini nga slot, ang “Macro” nagapagana sang isa sa mga macro sini nga slot, kag ang “Buksan ang menu” nagasira sini nga menu kag nagabukas sang iban nga menu. Ang cell nga naka-set sa “Wala” nagapalupok pa gihapon subong ginhalinan sang menu item para sa mga mapping kag macro trigger.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Ginabasa halin sa mga physical nga controller nga gin-assign sa sini nga slot, indi halin sa layout sang virtual controller. Ang mga cell sa idalom nagasiling kon ano ang output sang menu.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Custom nga mga axis</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Irekord ang bisan ano nga duha ka axis para imaneho ang menu, ang kada isa ginatulod lapas sa Deadzone sang pag-engage. Samtang wala sulod ang Ginabuksan paagi sa, ina nga tulod nagabukas man sang menu. Amo ini kon paano ang mga joystick, wheel, kag iban pa nga indi gamepad nga device nagahost sang mga menu.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Irekord ang bisan ano nga duha ka axis para imaneho ang menu, ang kada isa ginatulod lapas sa Deadzone sang pag-engage. Kon amo ina ang ginasiling sang linya sa idalom sang Ginabuksan paagi sa, ina nga tulod nagabukas man sang menu. Amo ini kon paano ang mga joystick, wheel, kag iban pa nga indi gamepad nga device nagahost sang mga menu.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Input sang click</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Ang button nga ginagamit sang Sa click kag Sa pagbuy-i sang click nga mga mode sang palupok, mairekord halin sa bisan ano nga gin-assign nga device. Kon wala sulod, ginapabilin ang default sang host: ang stick click ukon ang trackpad click. Ang mga opener nga Custom nga mga axis wala sing default, gani irekord ang isa para magamit ina nga mga mode sang palupok.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(default sang host)</value></data>
@@ -3674,6 +3679,7 @@ Gusto mo bala nga i-uninstall sang PadForge ini subong? Kinahanglan sini ang per
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Pindota agod maghambal para sa mga voice macro: samtang ginakuptan ini nga macro, nagapamati ang recognizer. Ibutang ang Pagpamati sa Pindota agod maghambal sa Dumalaha ang mga voice macro.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Mikropono</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (wala sini nga macro)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (wala sini nga menu)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -3759,6 +3765,7 @@ Gusto mo bala nga i-uninstall sang PadForge ini subong? Kinahanglan sini ang per
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Pahulagon gamit ang</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Ang physical input nga nagapahulag sang na-highlight nga cell samtang ginapabilin sang layer nga bukas ini nga menu.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Ginabasa halin sa mga physical controller nga gin-assign sa sini nga slot. Ang layer nagabukas sang menu, kag ini nga input nagapahulag sini. Ang mga cell sini nagasiling kon ano ang ginaoutput sini.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Ang input nga nagapahulag sini nga menu, nga ginabasa halin sa mga pisikal nga controller nga naka-assign sa slot. Kon amo ina ang ginasiling sang linya sa idalom sang Ginabuksan paagi sa, nagabukas man ini sang menu: ang stick kon itulod lapas sa Deadzone sang pag-engage, ang touchpad kon matandog.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Kadakuon sang icon</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Kadakuon sang icon kumparar sa normal nga kadakuon sang icon sang menu, halin 25% tubtob 200%. Kon hawanon ang icon, mabalik ini sa 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Ginakuptan ang binding sang na-highlight nga cell samtang ginakuptan ang Input sang click. Ang na-highlight nga tunga sang radial mahimo magana samtang nagapahuway ang stick.</value></data>
@@ -4902,7 +4909,7 @@ Gusto mo bala nga i-uninstall sang PadForge ini subong? Kinahanglan sini ang per
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Wala nadala ini nga setting: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>Ginpugngan sang reWASD ini nga mga input nga makaabot sa Windows. I-on ang Consume Mapped Inputs para sa {0} sa pahina nga Mga device, nga nagapugong sang mga gin-map sang sini nga profile.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Sa reWASD, nagaabot pa ang {0} sa Windows kay gin-map ini sang file nga wala sing unmap. Kon naka-on ang Consume Mapped Inputs, ginapugngan ini sang PadForge.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Ang mga sub-menu sini nangin dugang nga mga slot sa isa ka ring.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Ang mga sub-menu sini nangin kaugalingon nga mga menu. Ang kada isa nagabukas kon buy-an mo ang stick sa iya slot.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Nagacommit kon magbalik sa tunga ang stick ukon matapos ang layer. Wala ginagamit ang Apply button sang reWASD.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Ginapahamulag sang sini nga file ang duha ka controller. Sa PadForge, bisan ano nga controller sa slot nagapalupok sang sini nga mga mapping.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Wala nadala ang tulin sang hulag ukon flick.</value></data>
@@ -6542,4 +6549,7 @@ Ara sa sini nga folder ang kopya sang nagligad nga bersyon: {1}</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Ang pad nagapakita sa ibabaw sang mga game nga windowed kag borderless. Ang game sa exclusive full screen nagatago sini, gani padalagana ini nga windowed ukon borderless.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Awtomasyon</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Buksi para sa mga kahon sang teksto</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Ang isa ka cell sang {0} nagabukas sang menu</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Bisan ano nga input sa device nga naka-assign sa sini nga slot, lakip ang gesture sa touchpad ukon cell sang menu, ukon duha nga dungan nga ginapindot. Ang Opens On ang nagadesisyon kon paano ang pagpindot sini nagabukas kag nagasira sang menu, kag ang Pahulagon gamit ang nagapahulag na lang sang highlight. Kon wala sulod ang Ginabuksan paagi sa, ang linya sa idalom sini ang nagasiling kon ano ang nagabukas sang menu.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Bisan ano nga input sa device nga naka-assign sa sini nga slot, lakip ang gesture sa touchpad ukon cell sang menu, ukon duha nga dungan nga ginapindot. Ang amo man nga input ang nagasira sang keyboard, luwas kon ginagamit man ini sang isa ka kontrol sang keyboard. Kon wala sulod, wala sing kaugalingon nga input ang keyboard nga nagabukas sini.</value></data>
 </root>

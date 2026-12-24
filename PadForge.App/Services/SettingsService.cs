@@ -4513,6 +4513,7 @@ namespace PadForge.Services
                 PointerCycleModesCsv = ad.PointerCycleModesCsv,
                 PointerSetMode = ad.PointerSetMode ?? "Mouse",
                 SwitchLayerMask = ad.SwitchLayerMask ?? "Base",
+                OpenMenuId = ad.OpenMenuId,
                 GuideLedPercent = ad.GuideLedPercent,
                 SoundFilePath = ad.SoundFilePath ?? string.Empty,
                 // A saved 0 means muted and must survive. ActionData's own
@@ -6120,6 +6121,7 @@ namespace PadForge.Services
                 PointerCycleModesCsv = a.PointerCycleModesCsv,
                 PointerSetMode = a.PointerSetMode,
                 SwitchLayerMask = a.SwitchLayerMask,
+                OpenMenuId = a.Type == MacroActionType.OpenMenu ? a.OpenMenuId : 0,
                 GuideLedPercent = a.GuideLedPercent,
                 SoundFilePath = string.IsNullOrEmpty(a.SoundFilePath) ? null : a.SoundFilePath,
                 SoundVolume = a.SoundVolume,
@@ -9223,6 +9225,10 @@ namespace PadForge.Services
         [XmlElement] public string PointerSetMode { get; set; } = "Mouse";
         /// <summary>Target layer mask for SwitchLayer (#377).</summary>
         [XmlElement] public string SwitchLayerMask { get; set; } = "Base";
+        /// <summary>The menu Open Menu opens (#630), by its number. Written
+        /// only for a step that names one.</summary>
+        [XmlElement] public int OpenMenuId { get; set; }
+        public bool ShouldSerializeOpenMenuId() => Type == MacroActionType.OpenMenu && OpenMenuId > 0;
         /// <summary>Brightness percent for GuideLedBrightness (#209).</summary>
         [XmlElement] public int GuideLedPercent { get; set; } = 100;
 

@@ -77,6 +77,7 @@ namespace PadForge.Tests
             ["PointerModeCycle"] = Sends,
             ["PointerModeSet"] = Sends,
             ["SwitchLayer"] = Sends,
+            ["OpenMenu"] = Sends,
             ["GuideLedBrightness"] = None,
             ["AnyRumbleSet"] = None,
             ["AnyRumbleStop"] = None,

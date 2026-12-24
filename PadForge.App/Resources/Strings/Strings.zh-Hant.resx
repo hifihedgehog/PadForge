@@ -4451,6 +4451,7 @@ PadForge 無法將詳細資料寫入 PadForge.exe 旁的 crash.log。若要回�
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>選擇要放入套件的聲音檔案</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>巨集</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>此格子觸發的巨集。格子觸發期間，會套用巨集本身的觸發模式。</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>此格子開啟的選單。此選單會關閉，所選的選單則會開啟，就像按下了它的「開啟方式」一樣。所選的選單依它自己的設定關閉。當它所在的層未啟用時，此格子不會有任何動作。</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>選擇此格子的圖示：表情符號、圖示套件中的項目，或圖片檔案。</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>無圖示</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>選擇圖示</value></data>
@@ -4891,8 +4892,10 @@ PadForge 無法將詳細資料寫入 PadForge.exe 旁的 crash.log。若要回�
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>選擇此動作要套用的游標模式。</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>游標模式</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Shift 層</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>選單</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Guide LED 亮度</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>切換層</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>開啟選單</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>設定 Chroma 顏色</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>動作執行期間，將指派給此虛擬控制器的 Razer 裝置，以及其他所有同類的 Razer 裝置，都上成同一種顏色。</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>在上方設定的持續時間內，將此顏色上到指派給此虛擬控制器的 Razer 裝置，以及其他所有同類的 Razer 裝置上，或在指派了 Razer Chroma 列時，上到所有 Razer 裝置上。它會覆寫任何虛擬控制器在「燈光與音訊」中設定的燈光，之後再交還燈光。若要在按住觸發輸入期間一直保持該顏色，請搭配使用「按住期間」和「直到放開」。兩個巨集同時上色時，清單中位置較低的優先，因此請將完全按下的巨集放在對應的輕按巨集下方。兩個虛擬控制器上的巨集為同一類 Razer 裝置上色時，玩家編號較小的優先。需要執行 Razer Synapse。</value></data>
@@ -4908,6 +4911,8 @@ PadForge 無法將詳細資料寫入 PadForge.exe 旁的 crash.log。若要回�
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0}，持續 {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>切換到「{0}」層</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>讓此插槽跳到所選的 Shift 層。該層會保持啟用，直到再次切換、使用「鎖定」或「循環」啟動鍵，或切換設定檔為止。「基礎」會回到基礎層。在上方將此巨集限定於某一層，就能讓同一個按鈕在不同的層跳到不同的地方。</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>開啟選單：{0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>開啟此插槽的其中一個選單，就像按下了它的「開啟方式」一樣。此插槽上原本開啟的選單會關閉，新的選單則依它自己的設定關閉。當它所在的層未啟用時，不會發生任何事。</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide 按鈕 LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Guide 或 Home 按鈕的光亮</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>會發光的 Guide 或 Home 按鈕的亮度。Xbox One 及之後的控制器透過 USB 時接受此設定。2015 年款 Steam Controller 在任何連線方式下都接受，而且所有 Steam Controller 共用同一個亮度。Switch Pro 控制器和右 Joy-Con（單獨、成對，或裝在充電握把上）在任何連線方式下都接受。</value></data>
@@ -5289,7 +5294,7 @@ PadForge 無法將詳細資料寫入 PadForge.exe 旁的 crash.log。若要回�
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>放手時觸發一次：在格子反白時，將手指從觸控板抬起，或讓搖桿彈回中心。</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>格子反白的整段期間，繫結都會保持按住。不需要按壓。</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>加入中央格子；搖桿或手指停留在「啟用死區」內時就會選取它。</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>對搖桿而言，是要推多遠環上的格子才會反白，以及在「開啟方式」留空時選單才會開啟。在環形選單上，它也是搖桿和觸控板共用的中央區域：在區域內時，如果有中央格子就會選取它。</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>對搖桿而言，是要推多遠環上的格子才會反白，以及在由推動搖桿開啟選單時，選單才會開啟。在環形選單上，它也是搖桿和觸控板共用的中央區域：在區域內時，如果有中央格子就會選取它。</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>在螢幕上的重疊介面繪製每個格子的標籤。</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>在網頁控制器上顯示</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>將此選單顯示為網頁控制器「網頁選單」版面中的一頁，在那裡輕觸方塊就會觸發對應的格子。</value></data>
@@ -5297,12 +5302,12 @@ PadForge 無法將詳細資料寫入 PadForge.exe 旁的 crash.log。若要回�
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>重疊介面的大小，以正常大小的百分比表示。</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>重疊介面的不透明度。100% 為完全不透明。</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>在重疊介面中顯示於此格子上的文字。</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>此格子觸發時的動作：「鍵盤按鍵」會按下鍵盤按鍵，「控制器按鈕」會按下此插槽虛擬控制器上的按鈕。設為「無」的格子仍會作為選單項目來源觸發，可供對應和巨集觸發條件使用。</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>此格子觸發時的動作：「鍵盤按鍵」會按下鍵盤按鍵，「控制器按鈕」會按下此插槽虛擬控制器上的按鈕，「巨集」會觸發此插槽的其中一個巨集，「開啟選單」會關閉此選單並開啟另一個選單。設為「無」的格子仍會作為選單項目來源觸發，可供對應和巨集觸發條件使用。</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>讀取自指派給此插槽的實體控制器，而不是虛擬控制器的配置。下方的格子決定選單的輸出。</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>自訂軸</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>操控 X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>操控 Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>錄製任意兩個軸來操控選單，每個軸都要推過「啟用死區」。「開啟方式」留空時，這個推動也會開啟選單。搖桿、方向盤和其他非手把裝置就是用這種方式來操作選單。</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>錄製任意兩個軸來操控選單，每個軸都要推過「啟用死區」。當「開啟方式」下方的那一行如此說明時，這個推動也會開啟選單。搖桿、方向盤和其他非手把裝置就是用這種方式來操作選單。</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>按壓輸入</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>「按壓時」和「按壓放開時」觸發模式所使用的按鈕，可從任何已指派的裝置錄製。留空會沿用開啟來源的預設值：搖桿按壓或觸控板按壓。以「自訂軸」開啟時沒有預設值，因此要使用這些觸發模式，請錄製一個按鈕。</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>（開啟來源的預設值）</value></data>
@@ -5613,6 +5618,7 @@ PadForge 無法將詳細資料寫入 PadForge.exe 旁的 crash.log。若要回�
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>語音巨集的按鍵發話：按住此巨集期間，辨識器會聆聽。請在「管理語音巨集」中將「聆聽」設為「按鍵發話」。</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>麥克風</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0}（沒有這個巨集）</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0}（沒有這個選單）</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5726,7 +5732,7 @@ PadForge 無法將詳細資料寫入 PadForge.exe 旁的 crash.log。若要回�
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>操控輸入</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>層保持此選單開啟期間，用來移動反白格子的實體輸入。</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>讀取自指派給此插槽的實體控制器。由層開啟選單，再由此輸入操控選單。選單的格子決定其輸出。</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>用來操控此選單的輸入，讀取自指派給插槽的實體控制器。「開啟方式」留空時，它也會開啟選單：搖桿推過「啟用死區」時開啟，觸控板則在觸碰時開啟。</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>用來操控此選單的輸入，讀取自指派給插槽的實體控制器。當「開啟方式」下方的那一行如此說明時，它也會開啟選單：搖桿推過「啟用死區」時開啟，觸控板則在觸碰時開啟。</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>圖示大小</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>相對於選單正常圖示大小的圖示大小，從 25% 到 200%。清除圖示會將它重設為 100%。</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>按住「按壓輸入」期間，保持反白格子的繫結。搖桿靜止時，反白的環形中央也可以觸發。</value></data>
@@ -6561,7 +6567,6 @@ PadForge 無法將詳細資料寫入 PadForge.exe 旁的 crash.log。若要回�
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>此設定檔指定的特殊動作，在其 Profiles 資料夾旁的 Actions.xml 中找不到：{0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>此設定未能帶入：{0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD 會阻止這些輸入傳到 Windows。請在裝置頁面為 {0} 開啟攔截已對應的輸入，這會攔截此設定檔所對應的輸入。</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>它的子選單已成為同一圈上的更多插槽。</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>搖桿回到中心或圖層結束時確認。不使用 reWASD 的套用按鈕。</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>此檔案將兩個控制器分開處理。在 PadForge 中，插槽上的任何控制器都會觸發這些對應。</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>移動速度或快速甩動未能帶入。</value></data>
@@ -6747,7 +6752,7 @@ PadForge 無法將詳細資料寫入 PadForge.exe 旁的 crash.log。若要回�
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>輪盤式鍵盤：先選八個群組之一，再選該群組的四個字元之一。</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>重設配置</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>開啟方式</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>指派給此插槽的任一裝置上的任何輸入（包括觸控板手勢或選單格子），或同時按住的兩個輸入。同一個輸入也會關閉鍵盤，除非鍵盤控制項也使用它。留空表示沒有任何輸入能開啟。</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>指派給此插槽的任一裝置上的任何輸入（包括觸控板手勢或選單格子），或同時按住的兩個輸入。同一個輸入也會關閉鍵盤，除非鍵盤控制項也使用它。留空表示沒有專屬於它的輸入能開啟它。</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>重設開啟方式</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>為文字方塊開啟</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>在 Windows 應用程式和瀏覽器中，不需按任何按鈕。遊戲會自行繪製文字方塊，因此在遊戲中，鍵盤由上方的輸入開啟，或在開啟「由層保持選單開啟」時由其層開啟。</value></data>
@@ -6832,10 +6837,11 @@ PadForge 無法將詳細資料寫入 PadForge.exe 旁的 crash.log。若要回�
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>在按住時間內放開「開啟方式」時，開啟或關閉鍵盤。較長的按壓不會有任何作用。</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>在按壓時間範圍內按三次「開啟方式」時，開啟或關閉鍵盤。</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>按一次「開啟方式」後，按壓時間範圍結束時，開啟或關閉鍵盤。在該範圍內再按第二次會取消。</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>指派給此插槽的任一裝置上的任何輸入（包括觸控板手勢或選單格子），或同時按住的兩個輸入。「開啟時機」決定其按法如何開啟與關閉選單，「操控輸入」則只負責移動反白格子。留空表示由「操控輸入」開啟選單。</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>指派給此插槽的任一裝置上的任何輸入（包括觸控板手勢或選單格子），或同時按住的兩個輸入。「開啟時機」決定其按法如何開啟與關閉選單，「操控輸入」則只負責移動反白格子。當「開啟方式」留空時，其下方的那行文字會說明如何開啟選單。</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>推動{0}即可開啟選單</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>按下{0}即可開啟選單</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>觸碰{0}即可開啟選單</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>透過{0}的格子即可開啟選單</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>開啟或關閉選單的「開啟方式」按法。</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>按下「開啟方式」的瞬間，開啟或關閉選單。</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>放開「開啟方式」時，開啟或關閉選單。</value></data>
@@ -7372,6 +7378,7 @@ PadForge 無法將詳細資料寫入 PadForge.exe 旁的 crash.log。若要回�
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>每個方向在推動期間持續按住（Steam 的類比模擬會以脈衝方式觸發，推得越遠脈衝越長）</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>輕壓啟動鍵設在沒有類比讀數的輸入上（Steam 從不會觸發它）</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>在 reWASD 中，{0} 仍會傳到 Windows，因為該檔案對應了它卻沒有取消對應。開啟攔截已對應的輸入後，PadForge 會攔截它。</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>它的子選單已成為各自獨立的選單。將搖桿在子選單所在的插槽上放開，即會開啟該選單。</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows 依推動的角度調整放射狀搖桿的 {0}。PadForge 的搖桿卡片對直推和斜推一視同仁。</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows 依移動的角度按比例調整陀螺儀每個軸上的死區。PadForge 則從每個軸扣除整個死區，因此直向移動的表現相同，緩慢的斜向移動則開始得較晚。</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>各圖層對 {0} 的調校不同，因此每個圖層保留各自的調校，曲線則帶入為最接近的冪次曲線。</value></data>

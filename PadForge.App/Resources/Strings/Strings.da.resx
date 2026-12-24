@@ -4451,6 +4451,7 @@ PadForge kunne ikke skrive detaljerne til crash.log ved siden af PadForge.exe. S
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Vælg lydfiler til pakken</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Den makro, denne celle udløser. Makroens egen udløsertilstand gælder, mens cellen er udløst.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Den menu, denne celle åbner. Denne menu lukkes, og den valgte menu åbnes, som om der var trykket på dens Åbnes med. Den valgte menu lukkes efter sine egne indstillinger. Mens dens lag ikke er aktivt, gør cellen ingenting.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Vælg cellens ikon: en emoji, et element fra en ikonpakke eller en billedfil.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Intet ikon</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Vælg et ikon</value></data>
@@ -4891,8 +4892,10 @@ PadForge kunne ikke skrive detaljerne til crash.log ved siden af PadForge.exe. S
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Vælg den markørtilstand, som denne handling anvender.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Markørtilstand</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Skiftelag</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Lysstyrke for Guide-LED</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Skift lag</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Åbn menu</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Angiv Chroma-farve</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Farver de Razer-enheder, der er tildelt denne virtuelle controller, og alle andre Razer-enheder af samme slags i én farve, mens handlingen kører.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>I den varighed, der er angivet ovenfor, farver handlingen de Razer-enheder, der er tildelt denne virtuelle controller, og alle andre Razer-enheder af samme slags med denne farve, eller alle Razer-enheder, når rækken Razer Chroma er tildelt. Den tilsidesætter den belysning, enhver virtuel controller indstiller under Lys og lyd, og giver derefter belysningen tilbage. For at holde farven, så længe udløseren holdes nede, skal du bruge Mens den holdes med Indtil slip. Når to makroer farver samtidig, har den nederste på listen forrang, så placer en makro for fuldt tryk under dens tvilling for let tryk. Når makroer på to virtuelle controllere farver den samme slags Razer-enhed, har det laveste spillernummer forrang. Kræver, at Razer Synapse kører.</value></data>
@@ -4908,6 +4911,8 @@ PadForge kunne ikke skrive detaljerne til crash.log ved siden af PadForge.exe. S
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} i {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Skift til lag {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Flytter denne plads til det valgte skiftelag. Laget forbliver aktivt indtil et andet skift, en Lås- eller Cyklus-aktivator eller et profilskift. Basis vender tilbage til basislaget. Knyt denne makro til et lag ovenfor for at få den samme knap til at skifte forskelligt pr. lag.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Åbn menu: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Åbner en af denne plads’ menuer, som om der var trykket på dens Åbnes med. Den menu, der var åben på denne plads, lukkes, og den nye lukkes efter sine egne indstillinger. Mens dens lag ikke er aktivt, sker der ingenting.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED i Guide-knappen</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Gløden i Guide- eller Home-knappen</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Lysstyrken for den lysende Guide- eller Home-knap. Xbox One-controllere og nyere accepterer den via USB. Steam Controller fra 2015 accepterer den på enhver forbindelse, og alle Steam Controllers deler én lysstyrke. Switch Pro Controllers og højre Joy-Cons (alene, parret eller i opladningsholderen) accepterer den på enhver forbindelse.</value></data>
@@ -5289,7 +5294,7 @@ PadForge kunne ikke skrive detaljerne til crash.log ved siden af PadForge.exe. S
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Udløses én gang, når du slipper: løft fingeren fra padden, eller lad sticken springe tilbage til midten, mens en celle er markeret.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Bindingen holdes, hele tiden cellen er markeret. Intet klik nødvendigt.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Tilføjer en midtercelle, som er valgt, mens sticken eller fingeren hviler inden for Aktiveringsdødzone.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>For sticks: hvor langt der skal skubbes, før ringens celler markeres, og før menuen åbnes, mens Åbnes med er tom. I radiale menuer er det også midterområdet for både sticks og touchpads: inden for det vælges midtercellen, hvis der er en.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>For sticks: hvor langt der skal skubbes, før ringens celler markeres, og før menuen åbnes, når det er skubbet, der åbner den. I radiale menuer er det også midterområdet for både sticks og touchpads: inden for det vælges midtercellen, hvis der er en.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Vis hver celles etiket i overlayet på skærmen.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Vis på webcontroller</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Viser denne menu som en side i webcontrollerens layout Webmenuer, hvor et tryk på en flise udløser dens celle.</value></data>
@@ -5297,12 +5302,12 @@ PadForge kunne ikke skrive detaljerne til crash.log ved siden af PadForge.exe. S
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Overlayets størrelse i procent af dets normale størrelse.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Overlayets uigennemsigtighed. 100% er helt dækkende.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Tekst, der vises på denne celle i overlayet.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Hvad denne celle gør, når den udløses: ”Tastaturtast” trykker på en tast på tastaturet, ”Controllerknap” trykker på en knap på den virtuelle controller på denne plads. En celle, der er sat til ”Ingen”, udløses stadig som en menupunktkilde for tildelinger og makroudløsere.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Hvad denne celle gør, når den udløses: ”Tastaturtast” trykker på en tast på tastaturet, ”Controllerknap” trykker på en knap på den virtuelle controller på denne plads, ”Makro” udløser en af denne plads’ makroer, og ”Åbn menu” lukker denne menu og åbner en anden. En celle, der er sat til ”Ingen”, udløses stadig som en menupunktkilde for tildelinger og makroudløsere.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Læses fra de fysiske controllere, der er tildelt denne plads, ikke fra den virtuelle controllers layout. Cellerne nedenfor angiver, hvad menuen sender ud.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Brugerdefinerede akser</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Styr X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Styr Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Optag to vilkårlige akser til at styre menuen, hver skubbet forbi Aktiveringsdødzone. Mens Åbnes med er tom, åbner det skub også menuen. Sådan kan joysticks, rat og andre enheder, der ikke er gamepads, have menuer.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Optag to vilkårlige akser til at styre menuen, hver skubbet forbi Aktiveringsdødzone. Når linjen under Åbnes med siger det, åbner det skub også menuen. Sådan kan joysticks, rat og andre enheder, der ikke er gamepads, have menuer.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Klikinput</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Den knap, som affyringstilstandene Ved klik og Ved slip af klik bruger, og som kan optages fra enhver tildelt enhed. Tom beholder værtens standard: stickklikket eller touchpadklikket. Åbnere med Brugerdefinerede akser har ingen standard, så optag en for at bruge de affyringstilstande.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(værtens standard)</value></data>
@@ -5613,6 +5618,7 @@ Vil du have, at PadForge afinstallerer dem nu? Det kræver administratorrettighe
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Tryk for at tale til stemmemakroer: mens denne makro holdes, lytter genkendelsen. Sæt Lytning til Tryk for at tale under Administrer stemmemakroer.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Mikrofon</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (makroen findes ikke)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (menuen findes ikke)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5726,7 +5732,7 @@ Vil du have, at PadForge afinstallerer dem nu? Det kræver administratorrettighe
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Styr med</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Det fysiske input, der styrer den markerede celle, mens laget holder denne menu åben.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Læses fra de fysiske controllere, der er tildelt denne plads. Laget åbner menuen, og dette input styrer den. Dens celler angiver, hvad den sender ud.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Det input, der styrer denne menu, læst fra pladsens tildelte fysiske controllere. Mens Åbnes med er tom, åbner det også menuen: en stick, når den skubbes forbi Aktiveringsdødzone, en touchpad ved berøring.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Det input, der styrer denne menu, læst fra pladsens tildelte fysiske controllere. Når linjen under Åbnes med siger det, åbner det også menuen: en stick, når den skubbes forbi Aktiveringsdødzone, en touchpad ved berøring.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Ikonstørrelse</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Ikonstørrelse i forhold til menuens normale ikonstørrelse, fra 25% til 200%. Hvis ikonet ryddes, nulstilles den til 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Holder den markerede celles binding, mens Klikinput holdes nede. En markeret radial midte kan udløses, mens sticken hviler.</value></data>
@@ -6561,7 +6567,6 @@ Vil du have, at PadForge afinstallerer dem nu? Det kræver administratorrettighe
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Denne profil nævner en specialhandling, der mangler i Actions.xml ved siden af dens Profiles-mappe: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Denne indstilling blev ikke overført: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD forhindrede disse input i at nå Windows. Slå Bloker tildelte input til for {0} på siden Enheder, som blokerer dem, som denne profil tildeler.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Dens undermenuer blev til flere slots på én ring.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Bekræfter, når stikken vender tilbage til midten, eller laget slutter. reWASDs knap Anvend bruges ikke.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Denne fil holder to controllere adskilt. I PadForge udløser enhver controller på sloten disse tildelinger.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Bevægelseshastigheden eller flicket blev ikke overført.</value></data>
@@ -6747,7 +6752,7 @@ Vil du have, at PadForge afinstallerer dem nu? Det kræver administratorrettighe
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Daisy wheel: vælg en af otte grupper og derefter et af dens fire tegn.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Nulstil layout</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Åbnes med</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Ethvert input på en enhed, der er tildelt denne slot, en touchpad-bevægelse eller en menucelle medregnet, eller to input holdt nede sammen. Det samme input lukker tastaturet, medmindre en tastaturkontrol også bruger det. Tom betyder, at intet input åbner det.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Ethvert input på en enhed, der er tildelt denne slot, en touchpad-bevægelse eller en menucelle medregnet, eller to input holdt nede sammen. Det samme input lukker tastaturet, medmindre en tastaturkontrol også bruger det. Tom betyder, at intet input af tastaturets eget åbner det.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Nulstil Åbnes med</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Åbn ved tekstfelter</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>I Windows-apps og browsere, uden knap. Spil tegner deres egne tekstfelter, så i et spil åbnes det med inputtet ovenfor eller med dets lag, når Laget holder menuen åben er slået til.</value></data>
@@ -6832,10 +6837,11 @@ Vil du have, at PadForge afinstallerer dem nu? Det kræver administratorrettighe
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Åbner eller lukker tastaturet, når Åbnes med slippes inden holdetiden. Et længere tryk gør ingenting.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Åbner eller lukker tastaturet, når Åbnes med trykkes tre gange inden for tryktidsvinduet.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Åbner eller lukker tastaturet, når tryktidsvinduet slutter efter ét tryk på Åbnes med. Et andet tryk inden for vinduet annullerer det.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Ethvert input på en enhed, der er tildelt denne slot, en touchpad-bevægelse eller en menucelle medregnet, eller to input holdt nede sammen. Åbnes ved afgør, hvordan trykket åbner og lukker menuen, og Styr med flytter så kun markeringen. Tom betyder, at Styr med åbner menuen.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Ethvert input på en enhed, der er tildelt denne slot, en touchpad-bevægelse eller en menucelle medregnet, eller to input holdt nede sammen. Åbnes ved afgør, hvordan trykket åbner og lukker menuen, og Styr med flytter så kun markeringen. Når Åbnes med er tom, viser linjen under indstillingen, hvad der åbner menuen.</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Skub på {0} for at åbne menuen</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Tryk på {0} for at åbne menuen</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Berør {0} for at åbne menuen</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>En celle i {0} åbner menuen</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Det tryk på Åbnes med, der åbner eller lukker menuen.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Åbner eller lukker menuen, så snart Åbnes med trykkes.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Åbner eller lukker menuen, når Åbnes med slippes.</value></data>
@@ -7372,6 +7378,7 @@ Vil du have, at PadForge afinstallerer dem nu? Det kræver administratorrettighe
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>hver retning holdes, mens der trykkes (den analoge emulering i Steam pulserer den, længere jo længere der trykkes)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>aktivator ved let tryk på et input uden analog aflæsning (Steam udløser den aldrig)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>I reWASD når {0} stadig frem til Windows, fordi filen tildeler den uden en fjernelse af tildelingen. Med Bloker tildelte input slået til blokerer PadForge den.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Dens undermenuer blev til selvstændige menuer. Hver åbnes, når du slipper sticken på dens slot.</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows former en radial stiks {0} efter skubbets vinkel. Kortet Sticks i PadForge afspiller et lige skub ens og et diagonalt skub forskelligt.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows skalerer gyroens dødzone på hver akse efter bevægelsens vinkel. PadForge trækker hele dødzonen fra hver akse, så en lige bevægelse afspilles ens, og en langsom diagonal begynder senere.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Lagene tuner {0} forskelligt, så hvert lag beholder sin egen tuning, og kurven overføres som den nærmeste potenskurve.</value></data>

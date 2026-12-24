@@ -4451,6 +4451,7 @@ A PadForge nem tudta a részleteket a PadForge.exe melletti crash.log fájlba í
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Hangfájlok kiválasztása a csomaghoz</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makró</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>A cella által kiváltott makró. Amíg a cella aktív, a makró saját kiváltási módja érvényes.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>A menü, amelyet ez a cella megnyit. Ez a menü bezárul, a kiválasztott menü pedig úgy nyílik meg, mintha a Megnyitás ezzel bemenetét lenyomták volna. A kiválasztott menü a saját beállításai szerint záródik be. Amíg a rétege nem aktív, a cella nem csinál semmit.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Válassza ki a cella ikonját: emojit, egy ikoncsomag elemét vagy képfájlt.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Nincs ikon</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Ikon kiválasztása</value></data>
@@ -4891,8 +4892,10 @@ A PadForge nem tudta a részleteket a PadForge.exe melletti crash.log fájlba í
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Válassza ki a művelet által alkalmazott mutató módot.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Mutató mód</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Váltóréteg</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menü</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Guide LED fényereje</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Rétegváltás</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Menü megnyitása</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Chroma-szín beállítása</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>A művelet futása alatt egy színre festi a virtuális kontrollerhez rendelt Razer eszközöket és minden más, azonos fajtájú Razer eszközt.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>A fenti időtartamra ezzel a színnel festi be a virtuális kontrollerhez rendelt Razer eszközöket és minden más, azonos fajtájú Razer eszközt, illetve minden Razer eszközt, ha a Razer Chroma sor hozzá van rendelve. Felülbírálja azt a világítást, amelyet bármely virtuális kontroller a Fény és hang szakaszban beállít, majd visszaadja a világítás vezérlését. Ha a színt addig szeretné tartani, amíg a kiváltó le van nyomva, használja a Nyomva tartás közben beállítást a Felengedésig móddal. Ha két makró egyszerre fest, a listában lejjebb lévő nyer, ezért a teljes lenyomásra induló makrót tegye az enyhe lenyomásra induló párja alá. Ha két virtuális kontroller makrói ugyanolyan fajta Razer eszközt festenek, a kisebb játékosszám nyer. Ehhez futnia kell a Razer Synapse alkalmazásnak.</value></data>
@@ -4908,6 +4911,8 @@ A PadForge nem tudta a részleteket a PadForge.exe melletti crash.log fájlba í
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0}, {1} ms-ig</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Váltás erre a rétegre: {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>A foglalatot a kiválasztott váltórétegre ugratja. A réteg aktív marad egy újabb váltásig, egy Retesz vagy Léptetés aktivátorig, illetve profilváltásig. Az Alap az alaprétegre tér vissza. Ha fent egy rétegre szűkíti a makró hatókörét, ugyanaz a gomb rétegenként máshová ugorhat.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Menü megnyitása: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Megnyitja a foglalat egyik menüjét, mintha a Megnyitás ezzel bemenetét lenyomták volna. A foglalaton addig nyitva lévő menü bezárul, az új pedig a saját beállításai szerint záródik be. Amíg a rétege nem aktív, nem történik semmi.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide gomb LED-je</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>A Guide vagy Home gomb fénye</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>A világító Guide vagy Home gomb fényereje. Az Xbox One és az újabb kontrollerek USB-n fogadják. A 2015-ös Steam Controller bármilyen kapcsolaton fogadja, és minden Steam Controller egy közös fényerőt használ. A Switch Pro kontrollerek és a jobb Joy-Conok (önállóan, párban vagy a töltőmarkolatban) bármilyen kapcsolaton fogadják.</value></data>
@@ -5289,7 +5294,7 @@ A PadForge nem tudta a részleteket a PadForge.exe melletti crash.log fájlba í
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Egyszer aktiválódik, amikor elenged: emelje fel az ujját az érintőpadról, vagy hagyja, hogy a kar visszaugorjon középre, miközben egy cella ki van jelölve.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>A hozzárendelés végig nyomva marad, amíg a cella ki van jelölve. Nincs szükség kattintásra.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Középső cellát ad hozzá, amely akkor van kijelölve, amikor a kar vagy az ujj az Aktiválási holtzónán belül nyugszik.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Karoknál azt adja meg, mennyire kell kitolni a kart, mielőtt a gyűrű cellái kijelölődnek, illetve mielőtt a menü megnyílik, amíg a Megnyitás ezzel üres. Radiális menüknél egyben a karok és az érintőpadok középső területe is: ezen belül a középső cella van kijelölve, ha létezik.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Karoknál azt adja meg, mennyire kell kitolni a kart, mielőtt a gyűrű cellái kijelölődnek, illetve mielőtt a menü megnyílik, ha a kar kitolása nyitja meg. Radiális menüknél egyben a karok és az érintőpadok középső területe is: ezen belül a középső cella van kijelölve, ha létezik.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Minden cella feliratának megjelenítése a képernyőn megjelenő átfedésen.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Megjelenítés a webes kontrolleren</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>A menüt a webes kontroller Webes menük elrendezésének egyik oldalaként jeleníti meg, ahol egy csempére koppintva aktiválódik a hozzá tartozó cella.</value></data>
@@ -5297,12 +5302,12 @@ A PadForge nem tudta a részleteket a PadForge.exe melletti crash.log fájlba í
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Az átfedés mérete a normál méretének százalékában.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Az átfedés átlátszatlansága. 100% esetén teljesen fedő.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Az átfedésen ezen a cellán megjelenő szöveg.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Mit tesz a cella, amikor aktiválódik: a „Billentyűzet billentyűje” lenyom egy billentyűt, a „Kontroller gombja” lenyom egy gombot a foglalat virtuális kontrollerén. A „Nincs” értékre állított cella menüelem-forrásként továbbra is aktiválódik a hozzárendelések és a makrókiváltók számára.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Mit tesz a cella, amikor aktiválódik: a „Billentyűzet billentyűje” lenyom egy billentyűt, a „Kontroller gombja” lenyom egy gombot a foglalat virtuális kontrollerén, a „Makró” kiváltja a foglalat egyik makróját, a „Menü megnyitása” pedig bezárja ezt a menüt, és megnyit egy másikat. A „Nincs” értékre állított cella menüelem-forrásként továbbra is aktiválódik a hozzárendelések és a makrókiváltók számára.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>A foglalathoz rendelt fizikai kontrollerekről olvasva, nem a virtuális kontroller kiosztásából. A menü kimenetét az alábbi cellák adják meg.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Egyéni tengelyek</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Irányítás X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Irányítás Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Rögzítsen bármely két tengelyt a menü irányításához, mindkettőt az Aktiválási holtzónán túl tolva. Amíg a Megnyitás ezzel üres, ez a kitolás megnyitja a menüt is. Így tudnak a joystickok, a kormányok és más, nem gamepad típusú eszközök menüt kezelni.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Rögzítsen bármely két tengelyt a menü irányításához, mindkettőt az Aktiválási holtzónán túl tolva. Ha a Megnyitás ezzel alatti sor ezt írja, ez a kitolás megnyitja a menüt is. Így tudnak a joystickok, a kormányok és más, nem gamepad típusú eszközök menüt kezelni.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Kattintási bemenet</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Az a gomb, amelyet a Kattintáskor és a Kattintás felengedésekor kiváltási mód használ. Bármely hozzárendelt eszközről rögzíthető. Üresen a megnyitó eszköz alapértelmezése marad érvényben: a karkattintás vagy az érintőpad-kattintás. Az Egyéni tengelyek megnyitónak nincs alapértelmezése, ezért ezekhez a kiváltási módokhoz rögzítsen egyet.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(megnyitó alapértelmezése)</value></data>
@@ -5613,6 +5618,7 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Beszéd gombnyomásra a hangvezérelt makrókhoz: amíg ez a makró le van nyomva, a felismerő figyel. A Hangvezérelt makrók kezelése ablakban állítsa a Figyelés beállítást Beszéd gombnyomásra értékre.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Mikrofon</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (nincs ilyen makró)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (nincs ilyen menü)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5726,7 +5732,7 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Irányítás ezzel</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Az a fizikai bemenet, amely a kijelölt cellát irányítja, amíg a réteg nyitva tartja a menüt.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>A foglalathoz rendelt fizikai kontrollerekről olvasva. A réteg megnyitja a menüt, és ez a bemenet irányítja. A kimenetét a cellái határozzák meg.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Az a bemenet, amely irányítja ezt a menüt, a foglalathoz rendelt fizikai kontrollerekről olvasva. Amíg a Megnyitás ezzel üres, a menüt is megnyitja: a kar, ha az Aktiválási holtzónán túl tolják, az érintőpad pedig érintésre.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Az a bemenet, amely irányítja ezt a menüt, a foglalathoz rendelt fizikai kontrollerekről olvasva. Ha a Megnyitás ezzel alatti sor ezt írja, a menüt is megnyitja: a kar, ha az Aktiválási holtzónán túl tolják, az érintőpad pedig érintésre.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Ikonméret</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Az ikon mérete a menü normál ikonméretéhez képest, 25% és 200% között. Az ikon törlésekor visszaáll 100%-ra.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Nyomva tartja a kijelölt cella hozzárendelését, amíg a Kattintási bemenet le van nyomva. A kijelölt radiális közép akkor is aktiválódhat, amikor a kar nyugalomban van.</value></data>
@@ -6561,7 +6567,6 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Ez a profil olyan különleges műveletet nevez meg, amely hiányzik a Profiles mappa melletti Actions.xml fájlból: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Ez a beállítás nem került át: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>A reWASD megakadályozta, hogy ezek a bemenetek eljussanak a Windowsig. Kapcsolja be a Hozzárendelt bemenetek elnyelése beállítást a(z) {0} eszközhöz az Eszközök oldalon, amely elnyeli a profil által hozzárendelteket.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Az almenüi további szlotok lettek egyetlen gyűrűn.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Akkor érvényesít, amikor a kar visszaáll középre, vagy a réteg véget ér. A reWASD Alkalmaz gombját nem használja.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Ez a fájl két vezérlőt tart külön. A PadForge-ban a szlot bármely vezérlője kiváltja ezeket a hozzárendeléseket.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>A mozgás sebessége vagy a gyors elhúzás nem került át.</value></data>
@@ -6747,7 +6752,7 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>A margaréta-kerék: kiválaszt egyet a nyolc csoportból, majd annak négy karaktere közül egyet.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Elrendezés visszaállítása</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Megnyitás ezzel</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Bármely, a tárolóhoz rendelt eszköz bármely bemenete, beleértve az érintőpad-gesztust és a menücellát, vagy kettő egyszerre lenyomva. Ugyanez a bemenet zárja be a billentyűzetet, kivéve ha az egyik billentyűzetvezérlő is ezt használja. Ha üres, semmilyen bemenet nem nyitja meg.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Bármely, a tárolóhoz rendelt eszköz bármely bemenete, beleértve az érintőpad-gesztust és a menücellát, vagy kettő egyszerre lenyomva. Ugyanez a bemenet zárja be a billentyűzetet, kivéve ha az egyik billentyűzetvezérlő is ezt használja. Ha üres, semmilyen saját bemenete nem nyitja meg.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>A „Megnyitás ezzel” visszaállítása</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Megnyitás szövegmezőknél</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows-alkalmazásokban és böngészőkben, gomb nélkül. A játékok saját szövegmezőket rajzolnak, ezért játékban a fenti bemenettel nyílik meg, vagy a rétegével, ha a „A réteg nyitva tartja a menüt” be van kapcsolva.</value></data>
@@ -6832,10 +6837,11 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Megnyitja vagy bezárja a billentyűzetet, ha a Megnyitás ezzel bemenetet a Tartási idő letelte előtt engedik fel. A hosszabb lenyomás nem csinál semmit.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Megnyitja vagy bezárja a billentyűzetet, ha a Megnyitás ezzel bemenetet háromszor nyomják meg a Lenyomási időablakon belül.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Megnyitja vagy bezárja a billentyűzetet, amikor a Lenyomási időablak véget ér a Megnyitás ezzel bemenet egyszeri lenyomása után. Ha az időablakon belül másodszor is megnyomják, megszakad.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Bármely, a foglalathoz rendelt eszköz bármely bemenete, beleértve az érintőpad-gesztust és a menücellát, vagy kettő egyszerre lenyomva. A Megnyitás módja dönti el, hogyan nyitja meg és zárja be a menüt a lenyomása, az Irányítás ezzel pedig ilyenkor csak a kijelölést mozgatja. Ha üres, az Irányítás ezzel nyitja meg a menüt.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Bármely, a foglalathoz rendelt eszköz bármely bemenete, beleértve az érintőpad-gesztust és a menücellát, vagy kettő egyszerre lenyomva. A Megnyitás módja dönti el, hogyan nyitja meg és zárja be a menüt a lenyomása, az Irányítás ezzel pedig ilyenkor csak a kijelölést mozgatja. Ha a Megnyitás ezzel üres, az alatta lévő sor írja le, mi nyitja meg a menüt.</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} eltolása megnyitja a menüt</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} megnyomása megnyitja a menüt</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} megérintése megnyitja a menüt</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>{0} egyik cellája megnyitja a menüt</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>A Megnyitás ezzel bemenet lenyomása, amely megnyitja vagy bezárja a menüt.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Megnyitja vagy bezárja a menüt, amint a Megnyitás ezzel bemenetet megnyomják.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Megnyitja vagy bezárja a menüt, amikor a Megnyitás ezzel bemenetet felengedik.</value></data>
@@ -7372,6 +7378,7 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>minden irány nyomva tartva, amíg el van tolva (a Steam analóg emulációja impulzusokban kapcsolgatja, annál hosszabbakban, minél messzebb van eltolva)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>könnyű lenyomásos aktivátor analóg leolvasás nélküli bemeneten (a Steam sosem váltja ki)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>A reWASD-ban a(z) {0} még így is eljut a Windows-ig, mert a fájl hozzárendeli, de nem szünteti meg az eredeti funkcióját. Ha a Hozzárendelt bemenetek elnyelése be van kapcsolva, a PadForge visszatartja.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Az almenüi külön menük lettek. Mindegyik akkor nyílik meg, amikor a kart elengedi a hozzá tartozó szloton.</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>A DS4Windows a radiális kar {0} beállítását a kitérítés szöge szerint alakítja. A PadForge kar kártyája az egyenes kitérítést ugyanúgy, az átlósat másképp játssza le.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>A DS4Windows a giroszkóp holtzónáját tengelyenként a mozgás szöge szerint méretezi. A PadForge a teljes holtzónát levonja minden tengelyről, ezért az egyenes mozgást ugyanúgy játssza le, a lassú átlós mozgás viszont később indul.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>A rétegek eltérően hangolják ezt: {0}, ezért mindegyik megtartja a saját hangolását, a görbe pedig a legközelebbi hatványgörbeként került át.</value></data>

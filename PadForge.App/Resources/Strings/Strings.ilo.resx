@@ -2616,6 +2616,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Pilien dagiti file ti uni para iti package</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Macro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Ti macro nga irugi daytoy a cell. Agandar ti bukod a mode ti trigger ti macro bayat a naandar ti cell.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Ti menu a lukatan daytoy a cell. Agrikep daytoy a menu, ket maluktan ti napili a menu a kasla napindut ti “Malukatan babaen ti” dayta a menu. Agrikep ti napili a menu babaen dagiti bukodna a setting. Bayat a saan nga aktibo ti layer-na, awan ti aramiden ti cell.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Pilien ti icon daytoy a cell: maysa nga emoji, maysa a banag manipud iti package ti icon, wenno maysa a file ti ladawan.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Awan ti icon</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Agpili iti icon</value></data>
@@ -2932,8 +2933,10 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Pilien ti mode ti pointer nga ipakat daytoy nga aksion.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Mode ti pointer</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Shift layer</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Lawag ti Guide LED</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Baliwan ti layer</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Lukatan ti menu</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Ikeddeng ti kolor ti Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Pintaranna iti maysa a kolor dagiti Razer device a naituding iti daytoy a virtual a controller, ken ti tunggal sabali a Razer device iti isu met laeng a kita, bayat nga agan-andar ti aksion.</value></data>
   <data name="MacroAction_Type_ShowDreamcastScreen" xml:space="preserve"><value>Ipakita ti screen ti Dreamcast</value></data>
@@ -3157,7 +3160,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Menu_Position_Tip" xml:space="preserve"><value>No sadino ti ayan ti tengnga ti overlay iti screen, iti porsiento. Ti 50 ken 50 ket ti tengnga.</value></data>
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Kadakkel ti overlay, iti porsiento ti kadawyan a kadakkelna.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Teksto a naipakita iti daytoy a cell iti overlay.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>No ania ti aramiden daytoy a cell no agandar: ti “Key ti keyboard” ket mangpindut iti key ti keyboard, ti “Butones ti controller” ket mangpindut iti butones iti virtual a controller daytoy a slot. Ti cell a naikabil iti “Awan” ket agandar latta a kas gubuayan ti menu item para kadagiti mapping ken trigger ti macro.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>No ania ti aramiden daytoy a cell no agandar: ti “Key ti keyboard” ket mangpindut iti key ti keyboard, ti “Butones ti controller” ket mangpindut iti butones iti virtual a controller daytoy a slot, ti “Macro” ket mangirugi iti maysa kadagiti macro daytoy a slot, ken ti “Lukatan ti menu” ket mangrikep iti daytoy a menu ken manglukat iti sabali. Ti cell a naikabil iti “Awan” ket agandar latta a kas gubuayan ti menu item para kadagiti mapping ken trigger ti macro.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Mabasa manipud kadagiti pisikal a controller a naituding iti daytoy a slot, saan a manipud iti layout ti virtual a controller. Ibaga dagiti cell iti baba no ania ti iruar ti menu.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Input ti click</value></data>
   <data name="Menu_NotRecorded" xml:space="preserve"><value>(saan a naikabil)</value></data>
@@ -3304,6 +3307,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Pindutem tapno agsao para kadagiti macro ti boses: bayat a naiggaman daytoy a macro, dumngeg ti recognizer. Ikabilmo ti Panagdengngeg iti Pindutem tapno agsao iti Iurnos dagiti macro ti boses.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Mikropono</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (awan ti kasta a macro)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (awan ti kasta a menu)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -3360,6 +3364,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Iturong babaen ti</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Ti pisikal nga input a mangiturong iti naitampok a cell bayat nga itaginayon ti layer a nakalukat daytoy a menu.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Mabasa manipud kadagiti pisikal a controller a naituding iti daytoy a slot. Lukatan ti layer ti menu, ken iturong daytoy nga input. Ibaga dagiti cell-na no ania ti iruarna.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Ti input a mangiturong iti daytoy a menu, a mabasa manipud kadagiti pisikal a controller a naituding iti daytoy a slot. No kasta ti ibaga ti linia iti baba ti “Malukatan babaen ti”, lukatanna met ti menu: ti stick no maiduron a lumabes iti Engage Deadzone, ti touchpad no masagid.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Kadakkel ti icon</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Kadakkel ti icon no idilig iti kadawyan a kadakkel ti icon ti menu, manipud 25% agingga iti 200%. No dalusam ti icon, agsubli daytoy iti 100%.</value></data>
   <data name="Settings_FlydigiEnhancedTooltip" xml:space="preserve"><value>Pagandaren dagiti nayon a butones ken motion sensor kadagiti masuportaran a controller ti Flydigi.</value></data>
@@ -5120,7 +5125,7 @@ Adda kopia ti napalabas a bersion iti daytoy a folder: {1}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Saan a nairaman daytoy a setting: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>Linapdan ti reWASD dagitoy nga input a dumanon iti Windows. Isindim ti Lapdan dagiti na-map nga input para iti {0} iti panid a Dagiti device, a mangpasardeng kadagiti i-map daytoy a profile.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Iti reWASD, dumanon pay laeng ti {0} iti Windows gapu ta i-map daytoy ti file nga awan ti unmap. No nakasindi ti Lapdan dagiti na-map nga input, lapdan daytoy ti PadForge.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Nagbalin dagiti sub-menu-na nga ad-adu a slot iti maysa a singsing.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Nagbalin dagiti sub-menu-na a bukod a menu. Maluktan ti tunggal maysa no bay-am ti stick iti slot-na.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Pagsinaen daytoy a file ti dua a controller. Iti PadForge, aniaman a controller iti slot ti mangpaandar kadagitoy a mapping.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Saan a nairaman ti kapardas ti garaw wenno ti flick.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Saan a nairaman dagitoy. Ikeddengmo ida iti Garaw ken sagid.</value></data>
@@ -5828,4 +5833,11 @@ Kayatmo kadi nga i-uninstall ti PadForge dagitoy ita? Kasapulan daytoy ti pammal
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Taginayonen ti kolor ti ay-ayam</value></data>
   <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>No kasano kabayag a taginayonen daytoy a device ti silaw nga inkabil ti ay-ayam, a mabilang manipud iti maudi nga output ti ay-ayam iti aniaman a kita, agraman ti rumble. Kalpasanna, agsubli ti kolor ti agay-ayam. Ti “Agingga nga agrikep ti ay-ayam” ket taginayonenna ti silaw agingga nga agsardeng ti programa ti ay-ayam. No saan a maammuan ti PadForge no ania dayta a programa, taginayonenna ti silaw iti 15 a segundo.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Agingga nga agrikep ti ay-ayam</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Lukatan ti menu: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Lukatanna ti maysa kadagiti menu daytoy a slot a kasla napindut ti “Malukatan babaen ti” dayta a menu. Agrikep ti menu a nakalukat iti daytoy a slot, ken agrikep ti baro babaen dagiti bukodna a setting. Bayat a saan nga aktibo ti layer-na, awan ti mapasamak.</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Maysa a cell ti {0} ti manglukat iti menu</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Aniaman nga input iti device a naituding iti daytoy a slot, agraman ti gesture ti touchpad wenno cell ti menu, wenno dua a sabay a maiggaman. Ti Opens On ti mangikeddeng no kasano a ti pindutna ket manglukat ken mangrikep iti menu, ket ti “Iturong babaen ti” ket iyakarna laengen ti naitampok a cell. No awan ti naikabil iti “Malukatan babaen ti”, ibaga ti linia iti babana no ania ti manglukat iti menu.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Mangi-record iti aniaman a dua nga axis tapno maiturong ti menu, a tunggal maysa ket maiduron a lumabes iti Engage Deadzone. No kasta ti ibaga ti linia iti baba ti “Malukatan babaen ti”, dayta a panangiduron ket lukatanna met ti menu. Kastoy ti panangpaandar iti menu dagiti joystick, manibela, ken dadduma pay a device a saan a gamepad.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Para kadagiti stick, no kasano kaadayo ti panangiduron sakbay a maitampok dagiti cell ti ring, ken sakbay a malukatan ti menu no ti panangiduron ti manglukat iti daytoy. Kadagiti radial a menu, isu met ti paset iti tengnga para kadagiti stick ken touchpad: iti uneg daytoy, mapili ti cell iti tengnga no adda.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Aniaman nga input iti device a naituding iti daytoy a slot, agraman ti gesture ti touchpad wenno cell ti menu, wenno dua a sabay a maiggaman. Ti isu met laeng nga input ti mangrikep iti keyboard, malaksid no us-usaren met dayta ti maysa a kontrol ti keyboard. No awan ti naikabil, awan ti bukod nga input ti keyboard a manglukat iti daytoy.</value></data>
 </root>

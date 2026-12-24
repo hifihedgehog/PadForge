@@ -4298,6 +4298,7 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Ընտրեք ձայնային ֆայլեր փաթեթի համար</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Մակրո</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Մակրոն, որը գործարկում է այս վանդակը։ Վանդակի գործարկման ժամանակ գործում է մակրոյի սեփական գործարկման ռեժիմը։</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Ընտրացանկը, որը բացում է այս բջիջը։ Այս ընտրացանկը փակվում է, իսկ ընտրված ընտրացանկը բացվում է այնպես, կարծես սեղմվել է դրա «Բացվում է»-ն։ Ընտրված ընտրացանկը փակվում է իր սեփական կարգավորումներով։ Քանի դեռ դրա շերտն ակտիվ չէ, բջիջը ոչինչ չի անում։</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Ընտրեք այս վանդակի պատկերակը՝ էմոջի, պատկերակների փաթեթի մուտք կամ պատկերի ֆայլ։</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Առանց պատկերակի</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Ընտրեք պատկերակ</value></data>
@@ -4735,8 +4736,10 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Ընտրեք ցուցիչի ռեժիմը, որը կիրառում է այս գործողությունը։</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Ցուցիչի ռեժիմ</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Շիֆթ շերտ</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Ընտրացանկ</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Guide LED-ի պայծառություն</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Անցնել շերտին</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Բացել ընտրացանկ</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Սահմանել Chroma գույնը</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Գունավորում է այս վիրտուալ կառավարիչին վերագրված Razer սարքերը և իրենց տեսակի մյուս բոլոր Razer սարքերը մեկ գույնով, քանի դեռ գործողությունն աշխատում է։</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Վերևի տևողության ընթացքում այս գույնը կիրառում է այս վիրտուալ կառավարիչին վերագրված Razer սարքերի և իրենց տեսակի մյուս բոլոր Razer սարքերի վրա, կամ բոլոր Razer սարքերի վրա, երբ վերագրված է Razer Chroma տողը։ Այն վերացնում է «Լույս և ձայն» բաժնում ցանկացած վիրտուալ կառավարչի սահմանած լուսավորությունը, ապա լուսավորությունը վերադարձնում է։ Գույնը գործարկիչը պահելու ողջ ընթացքում պահելու համար օգտագործեք «Պահելիս»՝ «Մինչև բաց թողնելը» կրկնության հետ։ Երբ երկու մակրո միաժամանակ գունավորում են, հաղթում է ցանկում ավելի ցածրը, ուստի լրիվ սեղմման մակրոն դրեք իր թեթև սեղմման զույգի տակ։ Երբ երկու վիրտուալ կառավարիչների մակրոները գունավորում են նույն տեսակի Razer սարքը, հաղթում է խաղացողի ավելի փոքր համարը։ Պահանջվում է աշխատող Razer Synapse։</value></data>
@@ -4752,6 +4755,8 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0}՝ {1} մվ</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Անցնել {0} շերտին</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Այս սլոթը տեղափոխում է ընտրված շիֆթ շերտին։ Շերտը մնում է միացած մինչև մեկ այլ անցում, «Ամրակցել» կամ «Շրջանառել» ակտիվացնողը կամ պրոֆիլի փոփոխությունը։ «Հիմնական»-ը վերադարձնում է հիմնական շերտին։ Այս մակրոն սահմանափակեք վերևի շերտով, որպեսզի նույն կոճակը յուրաքանչյուր շերտում տարբեր անցում կատարի։</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Բացել ընտրացանկ՝ {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Բացում է այս սլոթի ընտրացանկերից մեկն այնպես, կարծես սեղմվել է դրա «Բացվում է»-ն։ Այս սլոթում բաց եղած ընտրացանկը փակվում է, իսկ նորը փակվում է իր սեփական կարգավորումներով։ Քանի դեռ դրա շերտն ակտիվ չէ, ոչինչ տեղի չի ունենում։</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide կոճակի LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Guide կամ Home կոճակի շողքը</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Շողացող Guide կամ Home կոճակի պայծառությունը։ Xbox One և ավելի նոր կառավարիչները ընդունում են այն USB-ով։ 2015 թվականի Steam Controller-ը ընդունում է այն ցանկացած միացմամբ, և բոլոր Steam Controller-ները կիսում են մեկ պայծառություն։ Switch Pro Controller-ները և աջ Joy-Con-երը (առանձին, զույգված կամ լիցքավորման բռնակում) ընդունում են այն ցանկացած միացմամբ։</value></data>
@@ -5140,7 +5145,7 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Գործարկվում է մեկ անգամ, երբ բաց եք թողնում։ Բարձրացրեք մատը հարթակից կամ թողեք, որ ձողը վերադառնա կենտրոն, մինչ բջիջն ընդգծված է։</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Կապակցումը պահվում է այնքան ժամանակ, քանի դեռ բջիջը ընդգծված է։ Սեղմում պետք չէ։</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Ավելացնում է կենտրոնական բջիջ, որն ընտրվում է, երբ ձողը կամ մատը գտնվում է «Ներգրավման մեռյալ գոտու» ներսում։</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Ձողերի համար՝ որքան հեռու պետք է հրել, որ օղակի բջիջները ընդգծվեն, և որ ընտրացանկը բացվի, քանի դեռ «Բացվում է»-ը դատարկ է։ Շառավղային ընտրացանկերում սա նաև կենտրոնական տարածքն է ձողերի և հպահարթակների համար. դրա ներսում կենտրոնական բջիջն է ընտրվում, եթե այն կա։</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Ձողերի համար՝ որքան հեռու պետք է հրել, որ օղակի բջիջները ընդգծվեն, և որ ընտրացանկը բացվի, երբ այն բացվում է հրելով։ Շառավղային ընտրացանկերում սա նաև կենտրոնական տարածքն է ձողերի և հպահարթակների համար. դրա ներսում կենտրոնական բջիջն է ընտրվում, եթե այն կա։</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Էկրանային վերադիրի վրա գծել յուրաքանչյուր բջջի պիտակը։</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Ցուցադրել վեբ կառավարիչում</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Այս ընտրացանկը ցուցադրում է որպես վեբ կառավարիչի «Վեբ ընտրացանկեր» դասավորության էջ, որտեղ սալիկի վրա հպումը գործարկում է իր բջիջը։</value></data>
@@ -5148,12 +5153,12 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Վերադիրի չափը՝ իր նորմալ չափի տոկոսով։</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Վերադիրի անթափանցիկությունը։ 100%-ը լրիվ անթափանց է։</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Վերադիրում այս բջջի վրա ցուցադրվող տեքստը։</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Ինչ է անում այս բջիջը գործարկվելիս. «Ստեղնաշարի ստեղն»-ը սեղմում է ստեղնաշարի ստեղն, «Կառավարիչի կոճակ»-ը սեղմում է այս սլոթի վիրտուալ կառավարիչի կոճակը։ «Ոչինչ» դրված բջիջը դարձյալ գործարկվում է որպես ընտրացանկի տարր՝ կապակցումների և մակրոյի գործարկիչների համար։</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Ինչ է անում այս բջիջը գործարկվելիս. «Ստեղնաշարի ստեղն»-ը սեղմում է ստեղնաշարի ստեղն, «Կառավարիչի կոճակ»-ը սեղմում է այս սլոթի վիրտուալ կառավարիչի կոճակը, «Մակրո»-ն գործարկում է այս սլոթի մակրոներից մեկը, իսկ «Բացել ընտրացանկ»-ը փակում է այս ընտրացանկը և բացում մեկ ուրիշը։ «Ոչինչ» դրված բջիջը դարձյալ գործարկվում է որպես ընտրացանկի տարր՝ կապակցումների և մակրոյի գործարկիչների համար։</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Կարդացվում է այս սլոթին վերագրված ֆիզիկական կառավարիչներից, ոչ թե վիրտուալ կառավարիչի դասավորությունից։ Ստորև բերված բջիջները որոշում են ընտրացանկի ելքը։</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Հատուկ առանցքներ</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Ղեկավարման X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Ղեկավարման Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Գրանցեք ցանկացած երկու առանցք ընտրացանկը ղեկավարելու համար, որոնցից յուրաքանչյուրը հրվում է «Ներգրավման մեռյալ գոտի»-ից այն կողմ։ Քանի դեռ «Բացվում է»-ը դատարկ է, այդ հրումը բացում է նաև ընտրացանկը։ Այսպես ջոյստիկները, ղեկերը և խաղային կառավարիչներից տարբեր այլ սարքերը հյուրընկալում են ընտրացանկեր։</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Գրանցեք ցանկացած երկու առանցք ընտրացանկը ղեկավարելու համար, որոնցից յուրաքանչյուրը հրվում է «Ներգրավման մեռյալ գոտի»-ից այն կողմ։ Երբ «Բացվում է»-ի տակի տողն այդպես է ասում, այդ հրումը բացում է նաև ընտրացանկը։ Այսպես ջոյստիկները, ղեկերը և խաղային կառավարիչներից տարբեր այլ սարքերը հյուրընկալում են ընտրացանկեր։</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Սեղմման մուտք</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Կոճակը, որը օգտագործում են «Սեղմելիս» և «Սեղմումը բաց թողնելիս» գործարկման ռեժիմները, գրանցվող ցանկացած վերագրված սարքից։ Դատարկը պահում է հյուրընկալողի լռելյայնը՝ ձողի սեղմումը կամ հպահարթակի սեղմումը։ «Հատուկ առանցքներ» բացողները լռելյայն չունեն, ուստի այդ ռեժիմների համար գրանցեք մեկը։</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(հյուրընկալողի լռելյայն)</value></data>
@@ -5461,6 +5466,7 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Ձայնային մակրոների «սեղմել և խոսել»՝ քանի դեռ այս մակրոն պահվում է, ճանաչիչը լսում է։ «Կառավարել ձայնային մակրոները» պատուհանում Լսում դաշտը դրեք «Սեղմել և խոսել»։</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Խոսափող</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (այդպիսի մակրո չկա)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (այդպիսի ընտրացանկ չկա)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5574,7 +5580,7 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Ղեկավարել սրանով</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Ֆիզիկական մուտքը, որը ղեկավարում է ընդգծված վանդակը, մինչ շերտը պահում է այս ընտրացանկը բաց։</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Կարդացվում է այս սլոթին նշանակված ֆիզիկական կառավարիչներից։ Շերտը բացում է ընտրացանկը, և այս մուտքը ղեկավարում է այն։ Ընտրացանկի ելքը որոշում են նրա բջիջները։</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Մուտքը, որը ղեկավարում է այս ընտրացանկը, կարդացվում է սլոթին վերագրված ֆիզիկական կառավարիչներից։ Երբ «Բացվում է»-ը դատարկ է, այն նաև բացում է ընտրացանկը․ ձողը՝ երբ հրվում է «Ներգրավման մեռյալ գոտի»-ից այն կողմ, հպահարթակը՝ հպելիս։</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Մուտքը, որը ղեկավարում է այս ընտրացանկը, կարդացվում է սլոթին վերագրված ֆիզիկական կառավարիչներից։ Երբ «Բացվում է»-ի տակի տողն այդպես է ասում, այն նաև բացում է ընտրացանկը․ ձողը՝ երբ հրվում է «Ներգրավման մեռյալ գոտի»-ից այն կողմ, հպահարթակը՝ հպելիս։</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Պատկերակի չափ</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Պատկերակի չափը ընտրացանկի սովորական պատկերակի չափի նկատմամբ՝ 25%-ից 200%։ Պատկերակը մաքրելը վերականգնում է այն 100%-ի։</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Պահում է ընդգծված վանդակի կապակցումը, քանի դեռ պահվում է Սեղմման մուտքը։ Ընդգծված շառավղային կենտրոնը կարող է գործարկվել, մինչ ձողը հանգստի վիճակում է։</value></data>
@@ -6324,7 +6330,7 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Այս կարգավորումը չփոխանցվեց՝ {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD-ը այս մուտքերը չէր թողնում հասնել Windows-ին։ Միացրեք «Սպառել կապակցված մուտքերը»-ը {0}-ի համար «Սարքեր» էջում, որը կասեցնի այս պրոֆիլի կապակցած մուտքերը։</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD-ում {0}-ը դեռ հասնում է Windows-ին, քանի որ ֆայլը այն կապակցում է առանց ապակապակցման։ «Սպառել կապակցված մուտքերը»-ը միացված լինելու դեպքում PadForge-ը այն զսպում է։</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Դրա ենթաընտրացանկերը դարձան լրացուցիչ սլոթեր մեկ օղակի վրա։</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Դրա ենթաընտրացանկերը դարձան առանձին ընտրացանկեր։ Յուրաքանչյուրը բացվում է, երբ ձողը բաց եք թողնում դրա սլոթի վրա։</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Հաստատում է, երբ ձողը վերակենտրոնանում է կամ շերտն ավարտվում է։ reWASD-ի Apply կոճակը չի օգտագործվում։</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Այս ֆայլը երկու կառավարիչ առանձին է պահում։ PadForge-ում սլոթի ցանկացած կառավարիչ գործարկում է այս կապակցումները։</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Շարժման արագությունը կամ flick-ը չփոխանցվեցին։</value></data>
@@ -6574,7 +6580,7 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Daisy wheel դասավորությունը՝ ընտրեք ութ խմբից մեկը, ապա նրա չորս նիշերից մեկը։</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Վերականգնել դասավորությունը</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Բացվում է</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Այս սլոթին վերագրված սարքի ցանկացած մուտք, ներառյալ հպահարթակի ժեստը կամ ընտրացանկի բջիջը, կամ երկու միասին պահվող մուտք։ Նույն մուտքը փակում է ստեղնաշարը, եթե ստեղնաշարի կառավարը նույնպես այն չի օգտագործում։ Դատարկը նշանակում է, որ ոչ մի մուտք այն չի բացում։</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Այս սլոթին վերագրված սարքի ցանկացած մուտք, ներառյալ հպահարթակի ժեստը կամ ընտրացանկի բջիջը, կամ երկու միասին պահվող մուտք։ Նույն մուտքը փակում է ստեղնաշարը, եթե ստեղնաշարի կառավարը նույնպես այն չի օգտագործում։ Դատարկը նշանակում է, որ ոչ մի սեփական մուտք այն չի բացում։</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Վերականգնել բացող մուտքը</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Բացել տեքստի դաշտերի համար</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows-ի ծրագրերում և դիտարկիչներում՝ առանց կոճակի։ Խաղերը գծում են իրենց սեփական տեքստի դաշտերը, ուստի խաղում այն բացվում է վերևի մուտքով, կամ իր շերտով, երբ «Շերտը պահում է ընտրացանկը բաց»-ը միացված է։</value></data>
@@ -6658,7 +6664,7 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Բացում կամ փակում է ստեղնաշարը, երբ «Բացվում է»-ը բաց է թողնվում պահման ժամանակից շուտ։ Ավելի երկար սեղմումը ոչինչ չի անում։</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Բացում կամ փակում է ստեղնաշարը, երբ «Բացվում է»-ը երեք անգամ սեղմվում է սեղմման պատուհանի ընթացքում։</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Բացում կամ փակում է ստեղնաշարը, երբ սեղմման պատուհանն ավարտվում է «Բացվում է»-ի մեկ սեղմումից հետո։ Պատուհանի ներսում երկրորդ սեղմումը չեղարկում է այն։</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Այս սլոթին վերագրված սարքի ցանկացած մուտք, ներառյալ հպահարթակի ժեստը կամ ընտրացանկի բջիջը, կամ երկու միասին պահվող մուտք։ «Բացվում է սեղմելիս»-ը որոշում է, թե նրա սեղմումն ինչպես է բացում և փակում ընտրացանկը, իսկ «Ղեկավարել սրանով»-ը միայն շարժում է ընդգծումը։ Դատարկը նշանակում է, որ ընտրացանկը բացում է «Ղեկավարել սրանով»-ը։</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Այս սլոթին վերագրված սարքի ցանկացած մուտք, ներառյալ հպահարթակի ժեստը կամ ընտրացանկի բջիջը, կամ երկու միասին պահվող մուտք։ «Բացվում է սեղմելիս»-ը որոշում է, թե նրա սեղմումն ինչպես է բացում և փակում ընտրացանկը, իսկ «Ղեկավարել սրանով»-ը միայն շարժում է ընդգծումը։ Երբ «Բացվում է»-ն դատարկ է, դրա տակի տողն ասում է, թե ինչն է բացում ընտրացանկը։</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Վերադիրը թվարկում է կապակցված այն սարքերը, որոնք միացված չեն, «Սարքեր» էջում ցուցադրվող անուններով, և ասում է «Բոլորը միացված են», երբ ոչ մեկը չի պակասում։</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Էկրանի ծածկույթ {0}</value></data>
   <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Ավելացնել ծածկույթ</value></data>
@@ -7231,6 +7237,7 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} հրելիս ընտրացանկը բացվում է</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} սեղմելիս ընտրացանկը բացվում է</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} հպելիս ընտրացանկը բացվում է</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>{0} անունով ընտրացանկի բջիջը բացում է ընտրացանկը</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>«Բացվում է»-ի այն սեղմումը, որը բացում կամ փակում է ընտրացանկը։</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Բացում կամ փակում է ընտրացանկը հենց «Բացվում է»-ը սեղմելիս։</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Բացում կամ փակում է ընտրացանկը, երբ «Բացվում է»-ը բաց է թողնվում։</value></data>

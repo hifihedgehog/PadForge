@@ -4451,6 +4451,7 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Выберите звуковые файлы для пакета</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Макрос</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Макрос, который запускает эта ячейка. Пока ячейка активна, действует собственный режим срабатывания макроса.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Меню, которое открывает эта ячейка. Это меню закрывается, а выбранное открывается так, будто нажали его «Чем открывать». Выбранное меню закрывается по своим настройкам. Пока его слой неактивен, ячейка ничего не делает.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Выберите значок этой ячейки: эмодзи, элемент из пакета значков или файл изображения.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Без значка</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Выбор значка</value></data>
@@ -4891,8 +4892,10 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Выберите режим указателя, который задает это действие.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Режим указателя</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Слой</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Меню</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Яркость LED-индикатора Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Переключить слой</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Открыть меню</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Задать цвет Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Окрашивает одним цветом устройства Razer, назначенные этому виртуальному контроллеру, и все остальные устройства Razer тех же типов, пока выполняется действие.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>На указанное выше время окрашивает этим цветом устройства Razer, назначенные этому виртуальному контроллеру, и все остальные устройства Razer тех же типов, либо все устройства Razer, если назначена строка Razer Chroma. Действие переопределяет подсветку, которую любой виртуальный контроллер задает в разделе «Подсветка и звук», а затем возвращает управление подсветкой. Чтобы цвет держался, пока удерживается кнопка запуска, используйте «Пока удерживается» вместе с «До отпускания». Когда два макроса окрашивают одновременно, приоритет у того, что ниже в списке, поэтому макрос полного нажатия ставьте ниже парного ему макроса мягкого нажатия. Когда макросы двух виртуальных контроллеров окрашивают устройства Razer одного типа, приоритет у меньшего номера игрока. Нужна запущенная программа Razer Synapse.</value></data>
@@ -4908,6 +4911,8 @@ PadForge не смог записать подробности в crash.log ря
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} на {1} мс</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Переключить на слой {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Переводит этот слот на выбранный слой. Слой остается активным до следующего переключения, срабатывания активатора «Защелка» или «Цикл» либо смены профиля. «Базовый» возвращает к базовому слою. Привяжите этот макрос к слою выше, чтобы одна и та же кнопка переходила по-разному в разных слоях.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Открыть меню: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Открывает одно из меню этого слота так, будто нажали его «Чем открывать». Меню, открытое на этом слоте, закрывается, а новое закрывается по своим настройкам. Пока его слой неактивен, ничего не происходит.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED-индикатор кнопки Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Свечение кнопки Guide или Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Яркость светящейся кнопки Guide или Home. Контроллеры Xbox One и более новые принимают ее по USB. Steam Controller 2015 года принимает ее при любом подключении, и у всех Steam Controller яркость общая. Контроллеры Switch Pro и правые Joy-Con (по отдельности, в паре или в зарядном держателе) принимают ее при любом подключении.</value></data>
@@ -5289,7 +5294,7 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Срабатывает один раз, когда вы отпускаете: уберите палец с тачпада или дайте стику вернуться в центр, пока ячейка выделена.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Привязка удерживается все время, пока ячейка выделена. Нажатие не требуется.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Добавляет центральную ячейку, которая выбрана, пока стик или палец находится внутри мертвой зоны срабатывания.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Для стиков: насколько нужно отклонить стик, чтобы ячейки кольца начали выделяться, а также чтобы меню открылось, пока «Чем открывать» пусто. В радиальных меню это еще и центральная область и для стиков, и для тачпадов: внутри нее выбрана центральная ячейка, если она есть.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Для стиков: насколько нужно отклонить стик, чтобы ячейки кольца начали выделяться, а также чтобы меню открылось, когда его открывает это отклонение. В радиальных меню это еще и центральная область и для стиков, и для тачпадов: внутри нее выбрана центральная ячейка, если она есть.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Показывать подпись каждой ячейки на экранном оверлее.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Показывать на веб-контроллере</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Показывает это меню как страницу раскладки «Веб-меню» веб-контроллера, где касание плитки запускает ее ячейку.</value></data>
@@ -5297,12 +5302,12 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Размер оверлея в процентах от обычного.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Непрозрачность оверлея. 100% означает полную непрозрачность.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Текст, который показывается на этой ячейке в оверлее.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Что делает эта ячейка при срабатывании: «Клавиша клавиатуры» нажимает клавишу клавиатуры, «Кнопка контроллера» нажимает кнопку виртуального контроллера этого слота. Ячейка со значением «Нет» все равно срабатывает как источник «пункт меню» для назначений и запуска макросов.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Что делает эта ячейка при срабатывании: «Клавиша клавиатуры» нажимает клавишу клавиатуры, «Кнопка контроллера» нажимает кнопку виртуального контроллера этого слота, «Макрос» запускает один из макросов этого слота, а «Открыть меню» закрывает это меню и открывает другое. Ячейка со значением «Нет» все равно срабатывает как источник «пункт меню» для назначений и запуска макросов.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Читается с физических контроллеров, назначенных этому слоту, а не из раскладки виртуального контроллера. Что выдает меню, определяют ячейки ниже.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Пользовательские оси</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Управление X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Управление Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Запишите любые две оси для управления меню, каждую отклоняйте дальше мертвой зоны срабатывания. Пока «Чем открывать» пусто, такое отклонение тоже открывает меню. Так меню открываются с джойстиков, рулей и других устройств, не являющихся геймпадами.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Запишите любые две оси для управления меню, каждую отклоняйте дальше мертвой зоны срабатывания. Когда об этом сообщает строка под «Чем открывать», такое отклонение тоже открывает меню. Так меню открываются с джойстиков, рулей и других устройств, не являющихся геймпадами.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Ввод нажатия</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Кнопка, которую используют режимы срабатывания «При нажатии» и «При отпускании нажатия». Ее можно записать с любого назначенного устройства. Если поле пустое, остается вариант по умолчанию: нажатие стика или нажатие тачпада. У варианта «Пользовательские оси» значения по умолчанию нет, поэтому запишите кнопку, чтобы пользоваться этими режимами.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(по умолчанию для источника)</value></data>
@@ -5613,6 +5618,7 @@ PadForge не смог записать подробности в crash.log ря
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Режим «Нажми и говори» для голосовых макросов: пока этот макрос удерживается, распознаватель слушает. В окне «Управление голосовыми макросами» выберите для параметра «Прослушивание» значение «Нажми и говори».</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Микрофон</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (такого макроса нет)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (такого меню нет)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5726,7 +5732,7 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Чем управлять</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Физический ввод, который управляет выделением ячейки, пока слой держит это меню открытым.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Читается с физических контроллеров, назначенных этому слоту. Слой открывает меню, а этот ввод им управляет. Что выдает меню, определяют его ячейки.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Ввод, который управляет этим меню. Он читается с физических контроллеров, назначенных слоту. Пока поле «Чем открывать» пустое, этот ввод тоже открывает меню: стик при отклонении дальше мертвой зоны срабатывания, тачпад при прикосновении.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Ввод, который управляет этим меню. Он читается с физических контроллеров, назначенных слоту. Когда об этом сообщает строка под «Чем открывать», этот ввод тоже открывает меню: стик при отклонении дальше мертвой зоны срабатывания, тачпад при прикосновении.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Размер значка</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Размер значка относительно обычного размера значков меню, от 25% до 200%. При очистке значка он сбрасывается до 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Удерживает привязку выделенной ячейки, пока удерживается «Ввод нажатия». Выделенный центр радиального меню может срабатывать, пока стик в покое.</value></data>
@@ -6561,7 +6567,6 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Этот профиль называет особое действие, которого нет в Actions.xml рядом с папкой Profiles: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Эта настройка не была перенесена: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD не пропускал эти входы в Windows. Включите «Поглощать назначенный ввод» для {0} на странице «Устройства»: это остановит те входы, которые назначает этот профиль.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Его подменю стали дополнительными слотами на одном кольце.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Подтверждает выбор, когда стик возвращается в центр или слой заканчивается. Кнопка Apply из reWASD не используется.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Этот файл разделяет два контроллера. В PadForge эти назначения срабатывают от любого контроллера в слоте.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Скорость движения или рывок не были перенесены.</value></data>
@@ -6747,7 +6752,7 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Колесо с группами: выберите одну из восьми групп, затем один из четырех её символов.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Сбросить раскладку</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Чем открывать</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Любой ввод на устройстве, назначенном этому слоту, включая жест тачпада или ячейку меню, или два ввода одновременно. Тот же ввод закрывает клавиатуру, если его не использует и элемент управления клавиатурой. Если поле пустое, клавиатуру не открывает ни один ввод.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Любой ввод на устройстве, назначенном этому слоту, включая жест тачпада или ячейку меню, или два ввода одновременно. Тот же ввод закрывает клавиатуру, если его не использует и элемент управления клавиатурой. Если поле пустое, клавиатуру не открывает никакой собственный ввод.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Сбросить «Чем открывать»</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Открывать для текстовых полей</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>В приложениях Windows и браузерах, без нажатия кнопки. Игры рисуют текстовые поля сами, поэтому в игре клавиатура открывается заданным выше вводом или своим слоем, если включено «Слой держит меню открытым».</value></data>
@@ -6832,10 +6837,11 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Открывает или закрывает клавиатуру, когда «Чем открывать» отпускается раньше, чем истекает время удержания. Более долгое нажатие ничего не делает.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Открывает или закрывает клавиатуру, когда «Чем открывать» нажимается трижды в пределах окна нажатия.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Открывает или закрывает клавиатуру, когда окно нажатия заканчивается после одного нажатия «Чем открывать». Второе нажатие внутри окна отменяет это.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Любой ввод на устройстве, назначенном этому слоту, включая жест тачпада или ячейку меню, или два ввода одновременно. «Когда открывать» определяет, как его нажатие открывает и закрывает меню, а «Чем управлять» тогда только перемещает выделение. Если поле пустое, меню открывает «Чем управлять».</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Любой ввод на устройстве, назначенном этому слоту, включая жест тачпада или ячейку меню, или два ввода одновременно. «Когда открывать» определяет, как его нажатие открывает и закрывает меню, а «Чем управлять» тогда только перемещает выделение. Если поле «Чем открывать» пустое, строка под ним сообщает, что открывает меню.</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Меню открывает отклонение: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Меню открывает нажатие: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Меню открывает касание: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Меню открывает ячейка другого меню: {0}</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Нажатие «Чем открывать», которое открывает или закрывает меню.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Открывает или закрывает меню, как только нажимается «Чем открывать».</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Открывает или закрывает меню, когда «Чем открывать» отпускается.</value></data>
@@ -7372,6 +7378,7 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>каждое направление удерживается, пока оно нажато (аналоговая эмуляция Steam включает и выключает его импульсами, тем более долгими, чем дальше отклонение)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>активатор мягкого нажатия на вводе без аналогового значения (Steam его там не запускает)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>В reWASD {0} по-прежнему доходит до Windows, потому что файл назначает его без снятия назначения. Когда включено «Поглощать назначенный ввод», PadForge его перехватывает.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Его подменю стали отдельными меню. Каждое открывается, когда вы отпускаете стик на его слоте.</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows формирует параметры радиального стика {0} по углу отклонения. Карточка стика в PadForge одинаково обрабатывает отклонение по прямой и по-разному диагональное.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows масштабирует мертвую зону гироскопа по каждой оси в зависимости от угла движения. PadForge вычитает мертвую зону по каждой оси целиком, поэтому движение по прямой обрабатывается одинаково, а медленное диагональное начинается позже.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Слои настраивают {0} по-разному, поэтому у каждого остаются свои настройки, а кривая переносится как ближайшая степенная.</value></data>

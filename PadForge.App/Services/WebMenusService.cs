@@ -160,17 +160,16 @@ namespace PadForge.Services
                     try { def = menus[i]; } catch { break; }
                     // The engine's own rule, so the page never offers a tile
                     // the engine refuses.
-                    if (!InputManager.IsWebMenuFireable(def, deviceGuid)
-                        || !InputManager.IsMenuLayerOpen(slot, set, def)) continue;
-                    feed.Pages.Add(BuildPage(slot, def, im, tokens));
+                    if (!InputManager.IsWebMenuShown(slot, set, def, deviceGuid)) continue;
+                    feed.Pages.Add(BuildPage(slot, set, def, deviceGuid, im, tokens));
                 }
             }
             feed.State = feed.Pages.Count == 0 ? "empty" : "ok";
             return JsonSerializer.Serialize(feed, JsonOptions);
         }
 
-        private static FeedPage BuildPage(int slot, MenuDefinitionEntry def, InputManager im,
-            Dictionary<string, string> tokens)
+        private static FeedPage BuildPage(int slot, MappingSet set, MenuDefinitionEntry def, string deviceGuid,
+            InputManager im, Dictionary<string, string> tokens)
         {
             int count = Math.Clamp(def.CellCount, 0, MaxCells);
             var page = new FeedPage
@@ -208,6 +207,12 @@ namespace PadForge.Services
                     cell.Img = "/api/menuicon?t=" + token;
                 }
                 cell.On = ToggleState(im, slot, item.MacroName);
+                // Open Menu (#630): the phone turns to a menu it shows itself.
+                // The engine opens any other on the PC.
+                int target = item.OpenMenuId;
+                if (target > 0 && target != def.MenuId
+                    && InputManager.IsWebMenuShown(slot, set, MenuLinks.Find(set.Menus, target), deviceGuid))
+                    cell.Open = target;
                 page.Cells.Add(cell);
             }
             return page;
@@ -341,6 +346,9 @@ namespace PadForge.Services
             public string Glyph { get; set; }
             public string Img { get; set; }
             public bool? On { get; set; }
+            /// <summary>The menu an Open Menu tile turns to, one of the
+            /// phone's own pages on the same slot.</summary>
+            public int? Open { get; set; }
         }
     }
 }

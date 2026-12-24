@@ -2872,6 +2872,7 @@ PadForge i no inap raitim ol liklik toktok long crash.log klostu long PadForge.e
   <data name="Pad_Audio_Packages_Header" xml:space="preserve"><value>Ol pekis bilong nois</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Makro dispela sel i kirapim. Pasin bilong triga bilong makro yet i wok taim sel i wok.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menu dispela sel i opim. Dispela menu i pas, na menu yu makim i op olsem yu presim Opim wantaim bilong en. Menu yu makim i pas long ol seting bilong en yet. Taim lea bilong en i no wok, sel i no mekim wanpela samting.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Makim aikon bilong dispela sel: wanpela emoji, wanpela aikon long pekis bilong aikon, o wanpela fail bilong piksa.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Nogat aikon</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Makim wanpela aikon</value></data>
@@ -3203,8 +3204,10 @@ PadForge i no inap raitim ol liklik toktok long crash.log klostu long PadForge.e
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Makim pasin bilong pointa dispela wok i putim.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Pasin bilong pointa</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Shift lea</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Lait i strong bilong Guide LED</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Senisim lea</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Opim menu</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Setim kala bilong Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>I penim ol Razer masin yu givim long dispela virtual kontrola, na olgeta narapela Razer masin bilong wankain kain, long wanpela kala taim wok i ran.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Long taim antap, em i penim dispela kala long ol Razer masin yu givim long dispela virtual kontrola na long olgeta narapela Razer masin bilong wankain kain, o long olgeta Razer masin taim yu givim lain Razer Chroma. Em i winim lait wanem virtual kontrola i setim long Ol lait na nois, na bihain em i givim bek lait. Long holim kala long olgeta taim yu holim triga, yusim Taim yu holim wantaim Inap yu lusim. Taim tupela makro i pen long wankain taim, makro i stap daunbilo long lis i win, olsem na putim makro bilong presim olgeta aninit long makro bilong presim isi. Taim ol makro long tupela virtual kontrola i pen long wankain kain Razer masin, liklik namba bilong pilaia i win. Em i nidim Razer Synapse i ran.</value></data>
@@ -3220,6 +3223,8 @@ PadForge i no inap raitim ol liklik toktok long crash.log klostu long PadForge.e
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} long {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Senis i go long lea {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>I salim dispela slot i go long shift lea yu makim. Lea i stap on inap narapela senis, wanpela Latch o Cycle activator, o senis bilong profail. Bes i go bek long Bes lea. Putim dispela makro long wanpela lea antap long mekim wankain baten i go long narapela narapela hap long wanwan lea.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Opim menu: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>I opim wanpela menu bilong dispela slot olsem yu presim Opim wantaim bilong en. Menu i op pastaim long dispela slot i pas, na nupela menu i pas long ol seting bilong en yet. Taim lea bilong en i no wok, nogat samting i kamap.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED bilong Guide baten</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Lait bilong Guide o Home baten</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Lait i strong bilong Guide o Home baten i lait. Ol Xbox One na ol kontrola i kam bihain i kisim long USB. Steam Controller bilong 2015 i kisim long wanem konek, na olgeta Steam Controller i gat wanpela lait i strong tasol. Ol Switch Pro Controller na raithan Joy-Con (wanpela tasol, i pair, o long grip bilong sasim) i kisim long wanem konek.</value></data>
@@ -3499,19 +3504,19 @@ PadForge i no inap raitim ol liklik toktok long crash.log klostu long PadForge.e
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Em i kirap wanpela taim taim yu lusim: litimapim pinga bilong yu long pad, o larim stik i kalap i go bek long namel taim sel i lait.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Mapin i stap daun olgeta taim sel i lait. Yu no nid long klik.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Em i skruim sel long namel. Em i makim taim stik o pinga i stap insait long “Deadzone bilong statim”.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Long ol stik, hamas yu mas pusim paslain long ol sel bilong ring i lait, na paslain long menu i op taim “Opim wantaim” i nogat samting. Long ol menu i raun, em i eria long namel tu bilong stik na touchpad: insait long en, sel long namel i makim sapos i gat.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Long ol stik, hamas yu mas pusim paslain long ol sel bilong ring i lait, na paslain long menu i op sapos pasin bilong pusim stik i opim menu. Long ol menu i raun, em i eria long namel tu bilong stik na touchpad: insait long en, sel long namel i makim sapos i gat.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Droim nem bilong olgeta sel long overlay long skrin.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Soim long Web Controller</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Em i soim dispela menu olsem wanpela pes long Ol web menu bilong web controller, we tap long wanpela tail i kirapim sel bilong en.</value></data>
   <data name="Menu_Position_Tip" xml:space="preserve"><value>We namel bilong overlay i stap long skrin, long pesen. 50 na 50 em i namel tru.</value></data>
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Saiz bilong overlay, long pesen bilong saiz em i save gat.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Tok i stap long dispela sel long overlay.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Samting dispela sel i mekim taim em i kirap: “Ki bilong kibod” i presim ki long kibod, “Baten bilong kontrola” i presim baten long virtual kontrola bilong dispela slot. Sel i gat “Nogat” i kirap yet olsem sos bilong menu aitem long ol mapin na ol triga bilong macro.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Samting dispela sel i mekim taim em i kirap: “Ki bilong kibod” i presim ki long kibod, “Baten bilong kontrola” i presim baten long virtual kontrola bilong dispela slot, “Makro” i kirapim wanpela makro bilong dispela slot, na “Opim menu” i pasim dispela menu na i opim narapela. Sel i gat “Nogat” i kirap yet olsem sos bilong menu aitem long ol mapin na ol triga bilong macro.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Em i kam long ol kontrola tru i stap long dispela slot, i no long lukluk bilong virtual kontrola. Ol sel daunbilo i tokaut long samting menu i salim.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Ol eksis yu makim</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Stiaim X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Stiaim Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Rekodim tupela eksis bilong stiaim menu, na yu mas pusim wanwan i go winim “Deadzone bilong statim”. Taim “Opim wantaim” i nogat samting, dispela pus i opim menu tu. Olsem na ol joystick, ol wil, na ol narapela masin i no gamepad i ken holim menu.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Rekodim tupela eksis bilong stiaim menu, na yu mas pusim wanwan i go winim “Deadzone bilong statim”. Taim lain aninit long “Opim wantaim” i tok olsem, dispela pus i opim menu tu. Olsem na ol joystick, ol wil, na ol narapela masin i no gamepad i ken holim menu.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Input bilong klik</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Baten ol pasin “Taim yu klikim” na “Taim yu lusim klik” i yusim, na yu ken rekodim long wanem masin yu putim. Sapos i nogat samting, em i yusim default: klik bilong stik o klik bilong trackpad. Ol opener bilong “Ol eksis yu makim” i nogat default, olsem na rekodim wanpela bilong yusim ol dispela pasin.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(default bilong em yet)</value></data>
@@ -3678,6 +3683,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Pusim na toktok bilong Ol macro bilong vois: taim yu holim dispela macro, em i harim. Putim Harim long “Pusim na toktok” long “Lukautim ol macro bilong vois”.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Maikrofon</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (nogat dispela makro)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (nogat dispela menu)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -3759,7 +3765,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Stiaim wantaim</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Input tru i stiaim sel i lait taim lea i holim dispela menu i op.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Em i kam long ol kontrola tru i stap long dispela slot. Lea i opim menu, na dispela input i stiaim. Ol sel bilong en i tokaut long samting em i salim.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Dispela input i stiaim dispela menu, na em i kam long ol kontrola tru i stap long dispela slot. Taim Opim wantaim i nogat samting, em i opim menu tu: stik taim yu pusim i go winim Deadzone bilong statim, touchpad taim yu tasim.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Dispela input i stiaim dispela menu, na em i kam long ol kontrola tru i stap long dispela slot. Taim lain aninit long Opim wantaim i tok olsem, em i opim menu tu: stik taim yu pusim i go winim Deadzone bilong statim, touchpad taim yu tasim.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Saiz bilong aikon</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Saiz bilong aikon long saiz bilong aikon bilong menu, long 25% i go 200%. Taim yu klinim aikon, em i go bek long 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Em i holim mapin bilong sel i lait taim yu holim “Input bilong klik”. Namel bilong ring i lait i ken kirap taim stik i stap isi.</value></data>
@@ -5950,7 +5956,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Olsem wanem kibod i putim ol ki bilong en na olsem wanem kontrola i makim ol.</value></data>
   <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>Wanpela mak, yu muvim long stik o long foapela input, olsem Windows, Xbox na Steam i save mekim.</value></data>
   <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Wan wan hap bilong kibod i gat input bilong stiaim na input bilong taip bilong em yet.</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Wanpela input long wanpela masin i stap long dispela slot, touchpad gesture o menu sel tu, o tupela yu holim wantaim. Wankain input i pasim kibod, sapos kontrol bilong kibod i no yusim em tu. Sapos i nogat samting, nogat input i opim em.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Wanpela input long wanpela masin i stap long dispela slot, touchpad gesture o menu sel tu, o tupela yu holim wantaim. Wankain input i pasim kibod, sapos kontrol bilong kibod i no yusim em tu. Sapos i nogat samting, kibod i nogat input bilong em yet bilong opim em.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Putim bek Opens With</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Opim long ol boks bilong rait</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Long ol ap bilong Windows na ol brausa, i no nidim baten. Ol gem i wokim ol boks bilong rait bilong ol yet, olsem na long gem em i op long input i stap antap, o long lea bilong en taim Lea i holim menu i op i on.</value></data>
@@ -6006,10 +6012,11 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Em i opim o pasim kibod taim yu lusim Opim wantaim bipo long taim bilong holim. Longpela pres i no mekim wanpela samting.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Em i opim o pasim kibod taim yu presim Opim wantaim tripela taim insait long taim bilong pres.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Em i opim o pasim kibod bihain long wanpela pres bilong Opim wantaim, long en bilong taim bilong pres. Namba tu pres insait long dispela taim i katim em.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Wanpela input long wanpela masin i stap long dispela slot, touchpad gesture o menu sel tu, o tupela yu holim wantaim. Opens On i makim olsem wanem pres bilong en i opim na pasim menu, na Stiaim wantaim i muvim mak tasol. Sapos i nogat samting, Stiaim wantaim i opim menu.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Wanpela input long wanpela masin i stap long dispela slot, touchpad gesture o menu sel tu, o tupela yu holim wantaim. Opens On i makim olsem wanem pres bilong en i opim na pasim menu, na Stiaim wantaim i muvim mak tasol. Taim Opim wantaim i nogat samting, lin i stap aninit long en i tokim yu wanem samting i opim menu.</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Pusim {0} i opim menu</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Presim {0} i opim menu</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Tasim {0} i opim menu</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Wanpela sel bilong {0} i opim menu</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Pres bilong Opim wantaim we i opim o pasim menu.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Em i opim o pasim menu kwiktaim yu presim Opim wantaim.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Em i opim o pasim menu taim yu lusim Opim wantaim.</value></data>
@@ -6032,4 +6039,5 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>Strong bilong wanwan guria liklik. Long 100% wanpela Steam Controller 2026 i guria liklik strong olsem em yet i save mekim. Long DualSense o DualShock 4, guria liklik i serim ol mota wantaim guria bilong gem, na wanpela i strong moa long tupela i pilai.</value></data>
   <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Tambuim {0}</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Ol menu insait long en i kamap ol menu bilong ol yet. Wanwan i op taim yu lusim stik long slot bilong en.</value></data>
 </root>

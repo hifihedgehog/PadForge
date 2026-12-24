@@ -4451,6 +4451,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>انتخاب فایل‌های صدا برای بسته</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>ماکرو</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>ماکرویی که این خانه راه‌اندازی می‌کند. تا وقتی خانه فعال است، حالت راه‌انداز خود ماکرو اعمال می‌شود.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>منویی که این خانه باز می‌کند. این منو بسته می‌شود و منوی انتخاب‌شده طوری باز می‌شود که گویی «باز شدن با» آن فشار داده شده است. منوی انتخاب‌شده طبق تنظیمات خودش بسته می‌شود. تا وقتی لایه آن فعال نباشد، خانه کاری انجام نمی‌دهد.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>نماد این خانه را انتخاب کنید: یک ایموجی، یکی از موارد یک بسته نماد یا یک فایل تصویر.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>بدون نماد</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>انتخاب نماد</value></data>
@@ -4891,8 +4892,10 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>حالت نشانگری را که این کنش اعمال می‌کند انتخاب کنید.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>حالت نشانگر</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>لایه شیفت</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>منو</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>روشنایی LED دکمه Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>تعویض لایه</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>باز کردن منو</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>تنظیم رنگ Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>تا وقتی این کنش اجرا می‌شود، دستگاه‌های Razer اختصاص‌یافته به این کنترلر مجازی و هر دستگاه Razer دیگر از همان نوع‌ها را یک‌رنگ می‌کند.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>در مدت تعیین‌شده در بالا، این رنگ را روی دستگاه‌های Razer اختصاص‌یافته به این کنترلر مجازی و هر دستگاه Razer دیگر از همان نوع‌ها می‌زند، یا اگر ردیف Razer Chroma اختصاص یافته باشد روی همه دستگاه‌های Razer. نورپردازی‌ای را که هر کنترلر مجازی در بخش «نورپردازی و صدا» تنظیم می‌کند کنار می‌زند و سپس نورپردازی را پس می‌دهد. برای نگه داشتن رنگ تا وقتی راه‌انداز نگه داشته شده، «هنگام نگه داشتن» را با «تا رها کردن» به کار ببرید. وقتی دو ماکرو هم‌زمان رنگ می‌زنند، ماکروی پایین‌تر در فهرست اولویت دارد، پس ماکروی فشار کامل را زیر جفت فشار نرم آن بگذارید. وقتی ماکروهای دو کنترلر مجازی یک نوع دستگاه Razer را رنگ می‌زنند، شماره بازیکن کوچک‌تر اولویت دارد. به اجرای Razer Synapse نیاز دارد.</value></data>
@@ -4908,6 +4911,8 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} به مدت {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>تعویض به لایه {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>این اسلات را به لایه شیفت انتخاب‌شده می‌برد. لایه تا تعویض بعدی، یک فعال‌ساز «قفل» یا «چرخه»، یا تعویض پروفایل فعال می‌ماند. «پایه» به لایه پایه برمی‌گرداند. این ماکرو را در بالا به یک لایه محدود کنید تا همان دکمه در هر لایه به جای متفاوتی بپرد.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>باز کردن منو: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>یکی از منوهای این اسلات را طوری باز می‌کند که گویی «باز شدن با» آن فشار داده شده است. منویی که روی این اسلات باز بود بسته می‌شود و منوی تازه طبق تنظیمات خودش بسته می‌شود. تا وقتی لایه آن فعال نباشد، هیچ اتفاقی نمی‌افتد.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED دکمه Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>درخشش دکمه Guide یا Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>روشنایی دکمه نورانی Guide یا Home. کنترلرهای Xbox One و جدیدتر آن را از طریق USB می‌پذیرند. Steam Controller مدل 2015 آن را در هر نوع اتصال می‌پذیرد و همه Steam Controllerها یک روشنایی مشترک دارند. Switch Pro Controller و Joy-Con راست (تنها، جفت‌شده یا در دسته شارژ) آن را در هر نوع اتصال می‌پذیرند.</value></data>
@@ -5289,7 +5294,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>وقتی رها کنید یک بار اجرا می‌شود: انگشت خود را از پد بردارید، یا تا وقتی خانه‌ای برجسته است بگذارید استیک به مرکز برگردد.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>در تمام مدتی که خانه برجسته است، نگاشت نگه داشته می‌شود. به کلیک نیازی نیست.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>یک خانه مرکزی اضافه می‌کند که تا وقتی استیک یا انگشت درون «ناحیه مرده فعال‌سازی» است انتخاب می‌شود.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>برای استیک‌ها، میزان فشاری که پیش از برجسته شدن خانه‌های حلقه لازم است، و پیش از باز شدن منو تا وقتی «باز شدن با» خالی است. در منوهای شعاعی، این مقدار ناحیه مرکزی را هم برای استیک‌ها و هم برای تاچ‌پدها تعیین می‌کند: درون آن، اگر خانه مرکزی وجود داشته باشد انتخاب می‌شود.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>برای استیک‌ها، میزان فشاری که پیش از برجسته شدن خانه‌های حلقه لازم است، و پیش از باز شدن منو وقتی همین فشار آن را باز می‌کند. در منوهای شعاعی، این مقدار ناحیه مرکزی را هم برای استیک‌ها و هم برای تاچ‌پدها تعیین می‌کند: درون آن، اگر خانه مرکزی وجود داشته باشد انتخاب می‌شود.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>برچسب هر خانه را روی اورلی صفحه نمایش می‌دهد.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>نمایش در کنترلر وب</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>این منو را به‌صورت صفحه‌ای از چیدمان «منوهای وب» در کنترلر وب نمایش می‌دهد که در آن ضربه روی هر کاشی، خانه مربوط را اجرا می‌کند.</value></data>
@@ -5297,12 +5302,12 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>اندازه اورلی، بر حسب درصدی از اندازه عادی آن.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>ماتی اورلی. 100% کاملاً مات است.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>متنی که در اورلی روی این خانه نمایش داده می‌شود.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>این خانه هنگام اجرا چه می‌کند: «کلید صفحه‌کلید» یک کلید صفحه‌کلید را فشار می‌دهد، «دکمه کنترلر» دکمه‌ای را روی کنترلر مجازی این اسلات فشار می‌دهد. خانه‌ای که روی «هیچ‌کدام» تنظیم شده باشد همچنان به‌عنوان منبع مورد منو برای نگاشت‌ها و راه‌اندازهای ماکرو اجرا می‌شود.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>این خانه هنگام اجرا چه می‌کند: «کلید صفحه‌کلید» یک کلید صفحه‌کلید را فشار می‌دهد، «دکمه کنترلر» دکمه‌ای را روی کنترلر مجازی این اسلات فشار می‌دهد، «ماکرو» یکی از ماکروهای این اسلات را راه‌اندازی می‌کند و «باز کردن منو» این منو را می‌بندد و منوی دیگری باز می‌کند. خانه‌ای که روی «هیچ‌کدام» تنظیم شده باشد همچنان به‌عنوان منبع مورد منو برای نگاشت‌ها و راه‌اندازهای ماکرو اجرا می‌شود.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>از کنترلرهای فیزیکی اختصاص‌یافته به این اسلات خوانده می‌شود، نه از چیدمان کنترلر مجازی. خانه‌های زیر خروجی منو را تعیین می‌کنند.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>محورهای سفارشی</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>هدایت X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>هدایت Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>هر دو محوری را برای هدایت منو ضبط کنید، هر کدام فراتر از «ناحیه مرده فعال‌سازی». تا وقتی «باز شدن با» خالی است، همان فشار منو را هم باز می‌کند. جوی‌استیک‌ها، فرمان‌ها و دیگر دستگاه‌های غیر گیم‌پد این‌گونه منو را میزبانی می‌کنند.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>هر دو محوری را برای هدایت منو ضبط کنید، هر کدام فراتر از «ناحیه مرده فعال‌سازی». وقتی خط زیر «باز شدن با» چنین بگوید، همان فشار منو را هم باز می‌کند. جوی‌استیک‌ها، فرمان‌ها و دیگر دستگاه‌های غیر گیم‌پد این‌گونه منو را میزبانی می‌کنند.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>ورودی کلیک</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>دکمه‌ای که حالت‌های «هنگام کلیک» و «هنگام رها کردن کلیک» به کار می‌برند و از هر دستگاه اختصاص‌یافته‌ای قابل ضبط است. خالی گذاشتن، پیش‌فرض میزبان را نگه می‌دارد: کلیک استیک یا کلیک ترک‌پد. بازکننده‌های «محورهای سفارشی» پیش‌فرض ندارند، پس برای استفاده از آن حالت‌ها یکی را ضبط کنید.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(پیش‌فرض میزبان)</value></data>
@@ -5613,6 +5618,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>فشار برای صحبت در ماکروهای صوتی: تا وقتی این ماکرو نگه داشته شده، تشخیص‌دهنده گوش می‌دهد. در «مدیریت ماکروهای صوتی»، «شنیدن» را روی «فشار برای صحبت» بگذارید.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>میکروفون</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (چنین ماکرویی وجود ندارد)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (چنین منویی وجود ندارد)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5726,7 +5732,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>هدایت با</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>ورودی فیزیکی‌ای که تا وقتی لایه این منو را باز نگه داشته، خانه برجسته را هدایت می‌کند.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>از کنترلرهای فیزیکی اختصاص‌یافته به این اسلات خوانده می‌شود. لایه منو را باز می‌کند و این ورودی آن را هدایت می‌کند. خانه‌های منو خروجی آن را تعیین می‌کنند.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ورودی‌ای که این منو را هدایت می‌کند و از کنترلرهای فیزیکی اختصاص‌یافته به اسلات خوانده می‌شود. تا وقتی «باز شدن با» خالی باشد، منو را هم باز می‌کند: استیک وقتی از «ناحیه مرده فعال‌سازی» فراتر برود، تاچ‌پد با لمس.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ورودی‌ای که این منو را هدایت می‌کند و از کنترلرهای فیزیکی اختصاص‌یافته به اسلات خوانده می‌شود. وقتی خط زیر «باز شدن با» چنین بگوید، منو را هم باز می‌کند: استیک وقتی از «ناحیه مرده فعال‌سازی» فراتر برود، تاچ‌پد با لمس.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>اندازه نماد</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>اندازه نماد نسبت به اندازه عادی نماد منو، از 25% تا 200%. پاک کردن نماد آن را به 100% بازنشانی می‌کند.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>تا وقتی «ورودی کلیک» نگه داشته شده، نگاشت خانه برجسته را نگه می‌دارد. مرکز شعاعی برجسته می‌تواند در حالی که استیک در حال سکون است اجرا شود.</value></data>
@@ -6561,7 +6567,6 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>این پروفایل یک کنش ویژه را نام می‌برد که در Actions.xml کنار پوشه Profiles آن وجود ندارد: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>این تنظیم منتقل نشد: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD جلوی رسیدن این ورودی‌ها به ویندوز را می‌گرفت. مصرف ورودی‌های نگاشت‌شده را برای {0} در صفحه دستگاه‌ها روشن کنید تا ورودی‌هایی که این پروفایل نگاشت می‌کند مسدود شوند.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>زیرمنوهای آن به اسلات‌های بیشتری روی یک حلقه تبدیل شدند.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>وقتی استیک به مرکز برمی‌گردد یا لایه تمام می‌شود، انتخاب را ثبت می‌کند. دکمه اعمال در reWASD استفاده نمی‌شود.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>این فایل دو کنترلر را از هم جدا نگه می‌دارد. در PadForge، هر کنترلری روی اسلات، این نگاشت‌ها را اجرا می‌کند.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>سرعت حرکت یا فلیک منتقل نشد.</value></data>
@@ -6747,7 +6752,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>چرخ دیزی: یکی از هشت گروه را انتخاب کنید، سپس یکی از چهار نویسه آن را.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>بازنشانی چیدمان</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>باز شدن با</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>هر ورودی روی دستگاهی که به این اسلات اختصاص دارد، از جمله ژست تاچ‌پد یا خانه منو، یا دو ورودی که با هم نگه داشته شوند. همان ورودی صفحه‌کلید را می‌بندد، مگر اینکه یکی از کنترل‌های صفحه‌کلید هم از آن استفاده کند. خالی یعنی هیچ ورودی آن را باز نمی‌کند.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>هر ورودی روی دستگاهی که به این اسلات اختصاص دارد، از جمله ژست تاچ‌پد یا خانه منو، یا دو ورودی که با هم نگه داشته شوند. همان ورودی صفحه‌کلید را می‌بندد، مگر اینکه یکی از کنترل‌های صفحه‌کلید هم از آن استفاده کند. خالی یعنی هیچ ورودی مخصوص به خودش آن را باز نمی‌کند.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>بازنشانی «باز شدن با»</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>باز شدن برای کادرهای متن</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>در برنامه‌ها و مرورگرهای Windows، بدون نیاز به دکمه. بازی‌ها کادر متن خودشان را می‌کشند، پس در بازی صفحه‌کلید با ورودی بالا باز می‌شود، یا با لایه‌اش وقتی «لایه منو را باز نگه می‌دارد» روشن باشد.</value></data>
@@ -6832,10 +6837,11 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>وقتی «باز شدن با» پیش از زمان نگه داشتن رها شود، صفحه‌کلید را باز یا بسته می‌کند. فشار طولانی‌تر کاری نمی‌کند.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>وقتی «باز شدن با» سه بار در پنجره زمانی فشار فشرده شود، صفحه‌کلید را باز یا بسته می‌کند.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>وقتی پنجره زمانی فشار پس از یک بار فشردن «باز شدن با» تمام شود، صفحه‌کلید را باز یا بسته می‌کند. فشار دوم درون پنجره آن را لغو می‌کند.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>هر ورودی روی دستگاهی که به این اسلات اختصاص دارد، از جمله ژست تاچ‌پد یا خانه منو، یا دو ورودی که با هم نگه داشته شوند. «باز شدن در» تعیین می‌کند فشار آن چگونه منو را باز و بسته کند و «هدایت با» دیگر فقط خانه برجسته را جابه‌جا می‌کند. خالی یعنی «هدایت با» منو را باز می‌کند.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>هر ورودی روی دستگاهی که به این اسلات اختصاص دارد، از جمله ژست تاچ‌پد یا خانه منو، یا دو ورودی که با هم نگه داشته شوند. «باز شدن در» تعیین می‌کند فشار آن چگونه منو را باز و بسته کند و «هدایت با» دیگر فقط خانه برجسته را جابه‌جا می‌کند. وقتی «باز شدن با» خالی است، خط زیر آن می‌گوید چه چیزی منو را باز می‌کند.</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>هل دادن {0} منو را باز می‌کند</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>فشار دادن {0} منو را باز می‌کند</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>لمس {0} منو را باز می‌کند</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>خانه‌ای از {0} منو را باز می‌کند</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>نوع فشار «باز شدن با» که منو را باز یا بسته می‌کند.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>به‌محض فشار دادن «باز شدن با»، منو را باز یا بسته می‌کند.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>وقتی «باز شدن با» رها شود، منو را باز یا بسته می‌کند.</value></data>
@@ -7372,6 +7378,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>هر جهت تا زمانی که فشار داده می‌شود روشن نگه داشته می‌شود (شبیه‌سازی آنالوگ Steam آن را به‌صورت پالس روشن و خاموش می‌کند و هرچه بیشتر فشار داده شود پالس‌ها طولانی‌تر می‌شوند)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>فعال‌ساز فشار نرم روی ورودی بدون خوانش آنالوگ (Steam هرگز آن را اجرا نمی‌کند)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>در reWASD، {0} همچنان به Windows می‌رسد، چون فایل آن را بدون لغو نگاشت نگاشت کرده است. وقتی مصرف ورودی‌های نگاشت‌شده روشن باشد، PadForge جلوی آن را می‌گیرد.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>زیرمنوهای آن به منوهای مستقلی تبدیل شدند. هر کدام وقتی استیک را روی اسلات آن رها کنید باز می‌شود.</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows {0} استیک شعاعی را بر اساس زاویه فشار شکل می‌دهد. کارت استیک در PadForge فشار مستقیم را یکسان و فشار مورب را متفاوت اجرا می‌کند.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows ناحیه مرده ژیروسکوپ را در هر محور بر اساس زاویه حرکت کم می‌کند. PadForge کل ناحیه مرده را از هر محور کم می‌کند، بنابراین حرکت مستقیم یکسان اجرا می‌شود و حرکت مورب آهسته دیرتر شروع می‌شود.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>لایه‌ها {0} را متفاوت تنظیم می‌کنند، بنابراین هر لایه تنظیم خودش را نگه می‌دارد و منحنی به نزدیک‌ترین منحنی توانی منتقل می‌شود.</value></data>

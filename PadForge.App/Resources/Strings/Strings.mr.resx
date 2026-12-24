@@ -4332,6 +4332,7 @@ PadForge ला तपशील PadForge.exe च्या शेजारील 
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>पॅकेजसाठी ध्वनी फाइल निवडा</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>मॅक्रो</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>हा सेल कोणता मॅक्रो चालवतो. सेल कार्यान्वित असताना मॅक्रोचा स्वतःचा ट्रिगर मोड लागू होतो.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>हा सेल जो मेनू उघडतो तो. हा मेनू बंद होतो, आणि निवडलेला मेनू त्याचे यासह उघडतो दाबल्याप्रमाणे उघडतो. निवडलेला मेनू त्याच्या स्वतःच्या सेटिंग्जनुसार बंद होतो. त्याचा लेयर सक्रिय नसताना हा सेल काहीही करत नाही.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>या सेलचा आयकॉन निवडा: इमोजी, आयकॉन पॅकेजमधील एखादी नोंद, किंवा प्रतिमा फाइल.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>आयकॉन नाही</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>आयकॉन निवडा</value></data>
@@ -4769,8 +4770,10 @@ PadForge ला तपशील PadForge.exe च्या शेजारील 
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>ही क्रिया लागू करणारा पॉइंटर मोड निवडा.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>पॉइंटर मोड</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>शिफ्ट लेयर</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>मेनू</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>गाइड LED चमक</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>लेयर बदला</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>मेनू उघडा</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>क्रोमा रंग सेट करा</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>क्रिया चालू असेपर्यंत या व्हर्च्युअल कंट्रोलरला नेमलेली Razer डिव्हाइसेस आणि त्यांच्या प्रकारातील इतर प्रत्येक Razer डिव्हाइस एका रंगात रंगवते.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>वरील कालावधीसाठी, हा रंग या व्हर्च्युअल कंट्रोलरला नेमलेल्या Razer डिव्हाइसेसवर आणि त्यांच्या प्रकारातील इतर प्रत्येक Razer डिव्हाइसवर लावतो, किंवा Razer Chroma ओळ नेमलेली असल्यास प्रत्येक Razer डिव्हाइसवर. तो कोणत्याही व्हर्च्युअल कंट्रोलरने “लायटिंग आणि ऑडिओ” मध्ये सेट केलेल्या लायटिंगला ओव्हरराइड करतो, मग लायटिंग परत देतो. ट्रिगर दाबून ठेवेपर्यंत रंग टिकवण्यासाठी “सोडेपर्यंत” सह “दाबून ठेवताना” वापरा. दोन मॅक्रो एकाच वेळी रंग लावतात तेव्हा यादीत खालचा मॅक्रो चालतो, म्हणून पूर्ण-दाब मॅक्रो त्याच्या सॉफ्ट-दाब जोडीच्या खाली ठेवा. दोन व्हर्च्युअल कंट्रोलरवरील मॅक्रो एकाच प्रकारच्या Razer डिव्हाइसला रंग लावतात तेव्हा लहान प्लेयर क्रमांक चालतो. Razer Synapse चालू असणे आवश्यक आहे.</value></data>
@@ -4786,6 +4789,8 @@ PadForge ला तपशील PadForge.exe च्या शेजारील 
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>क्रोमा {0}, {1} ms साठी</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>लेयर {0} वर जा</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>हा स्लॉट निवडलेल्या शिफ्ट लेयरवर नेतो. दुसरा स्विच, Latch किंवा Cycle ॲक्टिव्हेटर, किंवा प्रोफाइल बदल होईपर्यंत लेयर सक्रिय राहतो. Base बेस लेयरवर परत नेते. प्रत्येक लेयरवर एकच बटण वेगळे चालवण्यासाठी हा मॅक्रो वरील लेयरपुरता मर्यादित करा.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>मेनू उघडा: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>या स्लॉटच्या मेनूपैकी एक मेनू त्याचे यासह उघडतो दाबल्याप्रमाणे उघडते. या स्लॉटवर उघडा असलेला मेनू बंद होतो, आणि नवीन मेनू त्याच्या स्वतःच्या सेटिंग्जनुसार बंद होतो. त्याचा लेयर सक्रिय नसताना काहीही होत नाही.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>गाइड बटण LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Guide किंवा Home बटणाची चमक</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>चमकणाऱ्या Guide किंवा Home बटणाची चमक. Xbox One आणि नंतरचे कंट्रोलर ती USB वर स्वीकारतात. 2015 चा Steam Controller ती कोणत्याही कनेक्शनवर स्वीकारतो, आणि सर्व Steam Controller एकच चमक सामायिक करतात. Switch Pro कंट्रोलर आणि उजवे Joy-Con (एकटे, जोडलेले किंवा चार्जिंग ग्रिपमध्ये) ती कोणत्याही कनेक्शनवर स्वीकारतात.</value></data>
@@ -5174,7 +5179,7 @@ PadForge ला तपशील PadForge.exe च्या शेजारील 
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>तुम्ही सोडल्यावर एकदा चालते: सेल हायलाइट केलेला असताना पॅडवरून बोट उचला, किंवा स्टिकला मध्यावर परत येऊ द्या.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>सेल हायलाइट असेपर्यंत बाइंडिंग धरलेले राहते. क्लिकची गरज नाही.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>मध्य सेल जोडते, स्टिक किंवा बोट सक्रिय होण्याच्या डेडझोनमध्ये असताना निवडला जातो.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>स्टिकसाठी, रिंग सेल हायलाइट होण्यापूर्वी आणि यासह उघडतो रिकामे असताना मेनू उघडण्यापूर्वी किती ढकलायचे. रेडियल मेनूवर तो स्टिक आणि टचपॅड दोन्हींसाठी मध्य क्षेत्रही आहे: त्यात असताना, मध्य सेल असल्यास तो निवडला जातो.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>स्टिकसाठी, रिंग सेल हायलाइट होण्यापूर्वी, आणि ढकलल्याने मेनू उघडत असल्यास तो उघडण्यापूर्वी किती ढकलायचे. रेडियल मेनूवर तो स्टिक आणि टचपॅड दोन्हींसाठी मध्य क्षेत्रही आहे: त्यात असताना, मध्य सेल असल्यास तो निवडला जातो.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>ऑन-स्क्रीन ओव्हरलेवर प्रत्येक सेलचे लेबल काढा.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>वेब कंट्रोलरवर दाखवा</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>हा मेनू वेब कंट्रोलरच्या वेब मेनू लेआउटचे एक पान म्हणून दाखवतो, जिथे टाइलवरील टॅप त्याचा सेल चालवतो.</value></data>
@@ -5182,12 +5187,12 @@ PadForge ला तपशील PadForge.exe च्या शेजारील 
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>ओव्हरलेचा आकार, त्याच्या सामान्य आकाराच्या टक्केवारीत.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>ओव्हरलेची अपारदर्शकता. 100% म्हणजे पूर्ण ठोस.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>ओव्हरलेमध्ये या सेलवर दिसणारा मजकूर.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>हा सेल चालल्यावर काय करतो: “कीबोर्ड की” कीबोर्ड की दाबते, “कंट्रोलर बटण” या स्लॉटच्या व्हर्च्युअल कंट्रोलरवर बटण दाबते. “काहीही नाही” वर सेट केलेला सेल मॅपिंग आणि मॅक्रो ट्रिगरसाठी मेनू-आयटम स्रोत म्हणून तरीही चालतो.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>हा सेल चालल्यावर काय करतो: “कीबोर्ड की” कीबोर्ड की दाबते, “कंट्रोलर बटण” या स्लॉटच्या व्हर्च्युअल कंट्रोलरवर बटण दाबते, “मॅक्रो” या स्लॉटच्या मॅक्रोपैकी एक चालवते, आणि “मेनू उघडा” हा मेनू बंद करून दुसरा उघडते. “काहीही नाही” वर सेट केलेला सेल मॅपिंग आणि मॅक्रो ट्रिगरसाठी मेनू-आयटम स्रोत म्हणून तरीही चालतो.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>या स्लॉटला नेमलेल्या भौतिक कंट्रोलरवरून वाचले जाते, व्हर्च्युअल कंट्रोलरच्या लेआउटवरून नाही. मेनू काय आउटपुट देतो ते खालील सेल सांगतात.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>कस्टम अक्ष</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>X स्टीअर करा</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Y स्टीअर करा</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>मेनू चालवण्यासाठी कोणतेही दोन अक्ष नोंदवा, प्रत्येक सक्रिय होण्याच्या डेडझोनच्या पुढे ढकला. यासह उघडतो रिकामे असताना, तो धक्का मेनूही उघडतो. जॉयस्टिक, व्हील आणि इतर गेमपॅड-नसलेली डिव्हाइसेस अशा प्रकारे मेनू होस्ट करतात.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>मेनू चालवण्यासाठी कोणतेही दोन अक्ष नोंदवा, प्रत्येक सक्रिय होण्याच्या डेडझोनच्या पुढे ढकला. यासह उघडतो खालील ओळीत तसे म्हटले असल्यास, तो धक्का मेनूही उघडतो. जॉयस्टिक, व्हील आणि इतर गेमपॅड-नसलेली डिव्हाइसेस अशा प्रकारे मेनू होस्ट करतात.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>क्लिक इनपुट</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>क्लिकवर आणि क्लिक सोडल्यावर फायर मोड वापरतात ते बटण, कोणत्याही नेमलेल्या डिव्हाइसवरून नोंदवता येते. रिकामे ठेवल्यास होस्टचा डिफॉल्ट: स्टिक क्लिक किंवा ट्रॅकपॅड क्लिक. कस्टम अक्ष ओपनरना डिफॉल्ट नसतो, म्हणून ते फायर मोड वापरण्यासाठी एक नोंदवा.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(होस्ट डिफॉल्ट)</value></data>
@@ -5495,6 +5500,7 @@ PadForge ने ते आता अनइन्स्टॉल करावे�
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>व्हॉइस मॅक्रोसाठी बोलण्यासाठी दाबा: हा मॅक्रो दाबून ठेवला असताना रेकग्नायझर ऐकतो. व्हॉइस मॅक्रो व्यवस्थापित करा मध्ये ऐकणे बोलण्यासाठी दाबा वर सेट करा.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>मायक्रोफोन</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (असा मॅक्रो नाही)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (असा मेनू नाही)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5608,7 +5614,7 @@ PadForge ने ते आता अनइन्स्टॉल करावे�
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>यावरून चालवा</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>लेयर हा मेनू उघडा ठेवत असताना हायलाइट केलेला सेल चालवणारे भौतिक इनपुट.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>या स्लॉटला नेमलेल्या भौतिक कंट्रोलरवरून वाचले जाते. लेयर मेनू उघडतो आणि हे इनपुट तो चालवते. तो काय आउटपुट देतो ते त्याचे सेल सांगतात.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>हा मेनू चालवणारे इनपुट, स्लॉटला नेमलेल्या भौतिक कंट्रोलरवरून वाचलेले. यासह उघडतो रिकामे असताना ते मेनूही उघडते: सक्रिय होण्याच्या डेडझोनच्या पुढे ढकलल्यावर स्टिक, स्पर्श केल्यावर टचपॅड.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>हा मेनू चालवणारे इनपुट, स्लॉटला नेमलेल्या भौतिक कंट्रोलरवरून वाचलेले. यासह उघडतो खालील ओळीत तसे म्हटले असल्यास ते मेनूही उघडते: सक्रिय होण्याच्या डेडझोनच्या पुढे ढकलल्यावर स्टिक, स्पर्श केल्यावर टचपॅड.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>आयकॉन आकार</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>मेनूच्या सामान्य आयकॉन आकाराच्या तुलनेत आयकॉन आकार, 25% ते 200%. आयकॉन साफ केल्यास तो 100% वर रीसेट होतो.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>क्लिक इनपुट दाबून ठेवेपर्यंत हायलाइट केलेल्या सेलचे बाइंडिंग दाबून ठेवते. स्टिक स्थिर असतानाही हायलाइट केलेला रेडियल केंद्र चालू शकतो.</value></data>
@@ -6358,7 +6364,7 @@ PadForge ने ते आता अनइन्स्टॉल करावे�
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>ही सेटिंग आली नाही: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD ने हे इनपुट Windows पर्यंत पोहोचण्यापासून थांबवले. डिव्हाइस पृष्ठावर {0} साठी मॅप केलेले इनपुट अडवा चालू करा, जे या प्रोफाइलने मॅप केलेले इनपुट थांबवते.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD मध्ये {0} अजूनही Windows पर्यंत पोहोचते, कारण फाइल ते अनमॅपशिवाय मॅप करते. मॅप केलेले इनपुट अडवा चालू असताना PadForge ते रोखून ठेवते.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>त्याचे उप-मेनू एका रिंगवर अधिक स्लॉट झाले.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>त्याचे उप-मेनू स्वतंत्र मेनू झाले. प्रत्येक मेनू त्याच्या स्लॉटवर स्टिक सोडल्यावर उघडतो.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>स्टिक पुन्हा मध्यभागी आल्यावर किंवा लेयर संपल्यावर निश्चित होते. reWASD चे ॲप्लाय बटण वापरले जात नाही.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>ही फाइल दोन कंट्रोलर वेगळे ठेवते. PadForge मध्ये, स्लॉटवरील कोणताही कंट्रोलर हे मॅपिंग चालवतो.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>हालचालीचा वेग किंवा फ्लिक आला नाही.</value></data>
@@ -6621,7 +6627,7 @@ PadForge ने ते आता अनइन्स्टॉल करावे�
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>डेझी व्हील: आठ गटांपैकी एक निवडा, मग त्याच्या चार अक्षरांपैकी एक.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>लेआउट रीसेट करा</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>यासह उघडतो</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>या स्लॉटला नेमलेल्या डिव्हाइसवरील कोणतेही इनपुट, टचपॅड जेश्चर किंवा मेनू सेलसह, किंवा दोन एकत्र दाबून ठेवलेली. तेच इनपुट कीबोर्ड बंद करते, कीबोर्डचे एखादे नियंत्रकही ते वापरत नसेल तर. रिकामे असल्यास कोणतेही इनपुट तो उघडत नाही.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>या स्लॉटला नेमलेल्या डिव्हाइसवरील कोणतेही इनपुट, टचपॅड जेश्चर किंवा मेनू सेलसह, किंवा दोन एकत्र दाबून ठेवलेली. तेच इनपुट कीबोर्ड बंद करते, कीबोर्डचे एखादे नियंत्रकही ते वापरत नसेल तर. रिकामे असल्यास तो उघडणारे त्याचे स्वतःचे कोणतेही इनपुट नसते.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>'यासह उघडतो' रीसेट करा</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>मजकूर बॉक्ससाठी उघडा</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows अॅप्स आणि ब्राउझरमध्ये, बटणाशिवाय. गेम स्वतःचे मजकूर बॉक्स काढतात, म्हणून गेममध्ये तो वरील इनपुटने उघडतो, किंवा लेयर मेनू उघडा ठेवतो चालू असल्यास त्याच्या लेयरने.</value></data>
@@ -6707,7 +6713,7 @@ PadForge ने ते आता अनइन्स्टॉल करावे�
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>ठरलेल्या वेळेआधी यासह उघडतो सोडल्यास कीबोर्ड उघडतो किंवा बंद होतो. त्यापेक्षा मोठा दाब काहीही करत नाही.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>दाब कालावधीत यासह उघडतो तीनदा दाबल्यावर कीबोर्ड उघडतो किंवा बंद होतो.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>यासह उघडतो एकदा दाबल्यानंतर दाब कालावधी संपल्यावर कीबोर्ड उघडतो किंवा बंद होतो. कालावधीत दुसरा दाब त्याला रद्द करतो.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>या स्लॉटला नेमलेल्या डिव्हाइसवरील कोणतेही इनपुट, टचपॅड जेश्चर किंवा मेनू सेलसह, किंवा दोन एकत्र दाबून ठेवलेली. त्याचा दाब मेनू कसा उघडतो आणि बंद करतो ते यावर उघडतो ठरवते, आणि यावरून चालवा फक्त हायलाइट हलवते. रिकामे असल्यास यावरून चालवा मेनू उघडते.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>या स्लॉटला नेमलेल्या डिव्हाइसवरील कोणतेही इनपुट, टचपॅड जेश्चर किंवा मेनू सेलसह, किंवा दोन एकत्र दाबून ठेवलेली. त्याचा दाब मेनू कसा उघडतो आणि बंद करतो ते यावर उघडतो ठरवते, आणि यावरून चालवा फक्त हायलाइट हलवते. यासह उघडतो रिकामे असताना, त्याखालील ओळ मेनू कशाने उघडतो ते सांगते.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>ओव्हरले मॅप केलेली जी डिव्हाइसेस कनेक्ट नाहीत ती डिव्हाइस पानावर दिसणाऱ्या नावांनी सूचीबद्ध करते आणि एकही गहाळ नसल्यास सर्व कनेक्ट असे म्हणते.</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>स्क्रीन ओव्हरले {0}</value></data>
   <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>ओव्हरले जोडा</value></data>
@@ -7282,6 +7288,7 @@ PadForge ने ते आता अनइन्स्टॉल करावे�
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} ढकलल्यावर मेनू उघडतो</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} दाबल्यावर मेनू उघडतो</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} ला स्पर्श केल्यावर मेनू उघडतो</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>{0} मधील सेलमुळे मेनू उघडतो</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>मेनू उघडणारा किंवा बंद करणारा यासह उघडतो चा दाब.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>यासह उघडतो दाबताच मेनू उघडतो किंवा बंद होतो.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>यासह उघडतो सोडल्यावर मेनू उघडतो किंवा बंद होतो.</value></data>

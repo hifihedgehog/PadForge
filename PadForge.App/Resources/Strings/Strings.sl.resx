@@ -4451,6 +4451,7 @@ PadForge ni mogel zapisati podrobnosti v crash.log ob PadForge.exe. Če želite 
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Izberite zvočne datoteke za paket</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Makro, ki ga sproži ta celica. Ko je celica sprožena, velja makrov lastni način proženja.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Meni, ki ga odpre ta celica. Ta meni se zapre, izbrani meni pa se odpre, kot da bi bil pritisnjen njegov „Odpre se z“. Izbrani meni se zapre po svojih nastavitvah. Dokler njegova plast ni dejavna, celica ne naredi ničesar.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Izberite ikono te celice: emodži, vnos iz paketa ikon ali slikovno datoteko.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Brez ikone</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Izberite ikono</value></data>
@@ -4891,8 +4892,10 @@ PadForge ni mogel zapisati podrobnosti v crash.log ob PadForge.exe. Če želite 
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Izberite način kazalca, ki ga uporabi to dejanje.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Način kazalca</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Preklopna plast</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Meni</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Svetlost lučke LED Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Zamenjaj plast</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Odpri meni</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Nastavi barvo Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Med izvajanjem dejanja naprave Razer, dodeljene temu navideznemu krmilniku, in vse druge naprave Razer iste vrste obarva z eno barvo.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Za zgoraj nastavljeno trajanje to barvo nanese na naprave Razer, dodeljene temu navideznemu krmilniku, in na vse druge naprave Razer iste vrste, ali na vse naprave Razer, ko je dodeljena vrstica Razer Chroma. Preglasi osvetlitev, ki jo kateri koli navidezni krmilnik nastavi v razdelku Osvetlitev in zvok, in nato osvetlitev vrne. Če želite barvo ohraniti, dokler je sprožilec pridržan, uporabite „Med držanjem“ z „Do spusta“. Ko dva makra barvata hkrati, ima prednost tisti, ki je nižje na seznamu, zato makro za poln pritisk postavite pod njegovega dvojčka za rahel pritisk. Ko makri na dveh navideznih krmilnikih barvajo isto vrsto naprave Razer, ima prednost manjša številka igralca. Zahteva, da se izvaja Razer Synapse.</value></data>
@@ -4908,6 +4911,8 @@ PadForge ni mogel zapisati podrobnosti v crash.log ob PadForge.exe. Če želite 
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} za {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Preklopi na plast {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>To režo preklopi na izbrano preklopno plast. Plast ostane vklopljena do naslednjega preklopa, aktivatorja Zaskok ali Kroženje ali zamenjave profila. Osnova vrne na osnovno plast. Če ta makro zgoraj omejite na plast, lahko isti gumb v vsaki plasti preklopi drugam.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Odpri meni: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Odpre enega od menijev te reže, kot da bi bil pritisnjen njegov „Odpre se z“. Meni, ki je bil odprt na tej reži, se zapre, novi pa se zapre po svojih nastavitvah. Dokler njegova plast ni dejavna, se ne zgodi nič.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Lučka LED gumba Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Žarenje gumba Guide ali Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Svetlost svetlečega gumba Guide ali Home. Krmilniki Xbox One in novejši jo sprejmejo prek USB. Steam Controller iz leta 2015 jo sprejme pri vsaki povezavi, vsi krmilniki Steam Controller pa si delijo isto svetlost. Krmilniki Switch Pro Controller in desni Joy-Con (sami, v paru ali v ročaju za polnjenje) jo sprejmejo pri vsaki povezavi.</value></data>
@@ -5289,7 +5294,7 @@ PadForge ni mogel zapisati podrobnosti v crash.log ob PadForge.exe. Če želite 
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Sproži se enkrat, ko spustite: dvignite prst s ploščice ali pustite, da se palica vrne v središče, medtem ko je celica označena.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Povezava je pridržana ves čas, ko je celica označena. Klik ni potreben.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Doda sredinsko celico, ki je izbrana, ko palica ali prst miruje znotraj mrtvega območja za aktivacijo.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Pri palicah določa, kako daleč jo morate potisniti, preden se celice obroča označijo in preden se meni odpre, dokler je „Odpre se z“ prazno. Pri radialnih menijih je to tudi sredinsko območje za palice in sledilne ploščice: znotraj njega je izbrana sredinska celica, če obstaja.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Pri palicah določa, kako daleč jo morate potisniti, preden se celice obroča označijo in preden se meni odpre, kadar ga odpre ta potisk. Pri radialnih menijih je to tudi sredinsko območje za palice in sledilne ploščice: znotraj njega je izbrana sredinska celica, če obstaja.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Oznako vsake celice izriši na zaslonskem prekrivnem prikazu.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Pokaži na spletnem krmilniku</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Ta meni prikaže kot stran v postavitvi Spletni meniji spletnega krmilnika, kjer dotik ploščice sproži njeno celico.</value></data>
@@ -5297,12 +5302,12 @@ PadForge ni mogel zapisati podrobnosti v crash.log ob PadForge.exe. Če želite 
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Velikost prekrivnega prikaza v odstotkih običajne velikosti.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Neprosojnost prekrivnega prikaza. 100% je popolnoma neprosojno.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Besedilo, prikazano v tej celici v prekrivnem prikazu.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Kaj ta celica naredi, ko se sproži: „Tipka tipkovnice“ pritisne tipko na tipkovnici, „Gumb krmilnika“ pritisne gumb na navideznem krmilniku te reže. Celica, nastavljena na „Brez“, se še vedno sproži kot vir elementa menija za preslikave in sprožilce makrov.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Kaj ta celica naredi, ko se sproži: „Tipka tipkovnice“ pritisne tipko na tipkovnici, „Gumb krmilnika“ pritisne gumb na navideznem krmilniku te reže, „Makro“ sproži enega od makrov te reže, „Odpri meni“ pa zapre ta meni in odpre drugega. Celica, nastavljena na „Brez“, se še vedno sproži kot vir elementa menija za preslikave in sprožilce makrov.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Prebrano iz fizičnih krmilnikov, dodeljenih tej reži, ne iz razporeditve navideznega krmilnika. Spodnje celice določajo, kaj meni odda.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Osi po meri</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Upravljanje X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Upravljanje Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Posnemite kateri koli dve osi za upravljanje menija, vsako potisnjeno čez mrtvo območje za aktivacijo. Dokler je „Odpre se z“ prazno, ta potisk meni tudi odpre. Tako igralne palice, volani in druge naprave, ki niso igralni krmilniki, gostijo menije.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Posnemite kateri koli dve osi za upravljanje menija, vsako potisnjeno čez mrtvo območje za aktivacijo. Ko tako piše v vrstici pod „Odpre se z“, ta potisk meni tudi odpre. Tako igralne palice, volani in druge naprave, ki niso igralni krmilniki, gostijo menije.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Vnos za klik</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Gumb, ki ga uporabljata načina proženja „Ob kliku“ in „Ob sprostitvi klika“. Posnamete ga lahko s katere koli dodeljene naprave. Prazno ohrani privzeto vrednost gostitelja: klik palice ali klik sledilne ploščice. Odpiralniki „Osi po meri“ nimajo privzete vrednosti, zato za ta načina proženja posnemite gumb.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(privzeto za gostitelja)</value></data>
@@ -5613,6 +5618,7 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Pritisni za govor za glasovne makre: dokler je ta makro pridržan, prepoznavalnik posluša. V „Upravljaj glasovne makre“ nastavite Poslušanje na „Pritisni za govor“.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Mikrofon</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (makro ne obstaja)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (meni ne obstaja)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5726,7 +5732,7 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Upravljaj z</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Fizični vnos, ki upravlja označeno celico, dokler plast drži ta meni odprt.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Prebrano iz fizičnih krmilnikov, dodeljenih tej reži. Plast odpre meni, ta vnos pa ga upravlja. Njegove celice določajo, kaj odda.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Vnos, ki upravlja ta meni, prebran iz fizičnih krmilnikov, dodeljenih reži. Dokler je „Odpre se z“ prazno, meni odpre tudi on: palica, ko je potisnjena čez mrtvo območje za aktivacijo, sledilna ploščica ob dotiku.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Vnos, ki upravlja ta meni, prebran iz fizičnih krmilnikov, dodeljenih reži. Ko tako piše v vrstici pod „Odpre se z“, meni odpre tudi on: palica, ko je potisnjena čez mrtvo območje za aktivacijo, sledilna ploščica ob dotiku.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Velikost ikon</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Velikost ikone glede na običajno velikost ikon menija, od 25% do 200%. Če ikono počistite, se ponastavi na 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Povezavo označene celice drži, dokler je vnos za klik pridržan. Označena radialna sredina se lahko sproži, ko palica miruje.</value></data>
@@ -6561,7 +6567,6 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Ta profil omenja posebno dejanje, ki manjka v datoteki Actions.xml poleg mape Profiles: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Ta nastavitev se ni prenesla: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD je tem vnosom preprečil dostop do sistema Windows. Na strani Naprave vklopite Zadrži preslikane vnose za {0}, kar zadrži vnose, ki jih preslika ta profil.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Njegovi podmeniji so postali dodatne reže na enem obroču.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Potrdi se, ko se palčka vrne v sredino ali ko se plast konča. Gumb Uveljavi iz reWASD se ne uporablja.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Ta datoteka ločuje dva krmilnika. V PadForge te preslikave sproži kateri koli krmilnik na reži.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Hitrost premikanja ali sunek se nista prenesla.</value></data>
@@ -6747,7 +6752,7 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Kolo marjetica: izberite eno od osmih skupin, nato enega od njenih štirih znakov.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Ponastavi postavitev</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Odpre se z</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Kateri koli vnos na napravi, dodeljeni tej reži, vključno s kretnjo na sledilni ploščici ali celico menija, ali dva hkrati držana. Isti vnos tipkovnico tudi zapre, razen če ga uporablja tudi kakšen kontrolnik tipkovnice. Prazno pomeni, da je ne odpre noben vnos.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Kateri koli vnos na napravi, dodeljeni tej reži, vključno s kretnjo na sledilni ploščici ali celico menija, ali dva hkrati držana. Isti vnos tipkovnico tudi zapre, razen če ga uporablja tudi kakšen kontrolnik tipkovnice. Prazno pomeni, da je ne odpre noben njen lasten vnos.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Ponastavi „Odpre se z“</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Odpri za besedilna polja</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>V aplikacijah Windows in brskalnikih, brez gumba. Igre rišejo lastna besedilna polja, zato se v igri odpre z zgornjim vnosom ali z njegovo plastjo, ko je vklopljeno „Plast drži meni odprt“.</value></data>
@@ -6832,10 +6837,11 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Tipkovnico odpre ali zapre, ko je „Odpre se z“ spuščeno pred časom držanja. Daljši pritisk ne naredi nič.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Tipkovnico odpre ali zapre, ko je „Odpre se z“ pritisnjeno trikrat znotraj okna pritiska.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Tipkovnico odpre ali zapre, ko se okno pritiska izteče po enem pritisku „Odpre se z“. Drugi pritisk znotraj okna to prekliče.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Kateri koli vnos na napravi, dodeljeni tej reži, vključno s kretnjo na sledilni ploščici ali celico menija, ali dva hkrati držana. „Odpre se ob“ določa, kako njegov pritisk meni odpre in zapre, „Upravljaj z“ pa nato samo premika označeno celico. Prazno pomeni, da meni odpre „Upravljaj z“.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Kateri koli vnos na napravi, dodeljeni tej reži, vključno s kretnjo na sledilni ploščici ali celico menija, ali dva hkrati držana. „Odpre se ob“ določa, kako njegov pritisk meni odpre in zapre, „Upravljaj z“ pa nato samo premika označeno celico. Ko je „Odpre se z“ prazno, vrstica pod to nastavitvijo pove, kaj odpre meni.</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Meni se odpre s potiskom: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Meni se odpre s pritiskom: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Meni se odpre z dotikom: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Meni se odpre s celico v meniju: {0}</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Pritisk „Odpre se z“, ki meni odpre ali zapre.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Meni se odpre ali zapre takoj, ko je „Odpre se z“ pritisnjeno.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Meni se odpre ali zapre, ko je „Odpre se z“ spuščeno.</value></data>
@@ -7372,6 +7378,7 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>vsaka smer je držana, dokler je pritisnjena (analogna emulacija pri Steam jo vklaplja in izklaplja v pulzih, daljših, čim dlje je pritisnjena)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>aktivator z rahlim pritiskom na vnosu brez analognega odčitka (Steam ga nikoli ne sproži)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>V reWASD {0} še vedno doseže Windows, ker ga datoteka preslika brez preklica preslikave. Če je vklopljeno Zadrži preslikane vnose, ga PadForge zadrži.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Njegovi podmeniji so postali samostojni meniji. Vsak se odpre, ko palico spustite na njegovi reži.</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows oblikuje {0} radialne palčke glede na kot potiska. Kartica nastavitev palčke v PadForge raven potisk odigra enako, diagonalnega pa drugače.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows mrtvo območje žiroskopa na vsaki osi prilagodi glede na kot gibanja. PadForge na vsaki osi odvzame celotno mrtvo območje, zato raven premik odigra enako, počasen diagonalen pa se začne pozneje.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Plasti {0} nastavijo različno, zato vsaka obdrži svoje nastavitve, krivulja pa se prenese kot najbližja potenčna krivulja.</value></data>

@@ -4324,6 +4324,7 @@ PadForge-ന് വിശദാംശങ്ങൾ PadForge.exe-ന് അടു�
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>പാക്കേജിനായി ശബ്ദ ഫയലുകൾ തിരഞ്ഞെടുക്കുക</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>മാക്രോ</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>ഈ സെൽ പ്രവർത്തിപ്പിക്കുന്ന മാക്രോ. സെൽ പ്രവർത്തിക്കുമ്പോൾ മാക്രോയുടെ സ്വന്തം ട്രിഗർ മോഡ് ബാധകമാകും.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>ഈ സെൽ തുറക്കുന്ന മെനു. ഈ മെനു അടയുകയും, തിരഞ്ഞെടുത്ത മെനു അതിന്റെ തുറക്കുന്നത് എന്നത് അമർത്തിയതുപോലെ തുറക്കുകയും ചെയ്യുന്നു. തിരഞ്ഞെടുത്ത മെനു അതിന്റെ സ്വന്തം ക്രമീകരണങ്ങൾ അനുസരിച്ച് അടയുന്നു. അതിന്റെ ലെയർ സജീവമല്ലാത്തപ്പോൾ സെൽ ഒന്നും ചെയ്യില്ല.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>ഈ സെല്ലിന്റെ ഐക്കൺ തിരഞ്ഞെടുക്കുക: ഒരു ഇമോജി, ഐക്കൺ പാക്കേജിലെ ഒരു എൻട്രി, അല്ലെങ്കിൽ ഒരു ചിത്ര ഫയൽ.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>ഐക്കൺ ഇല്ല</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>ഒരു ഐക്കൺ തിരഞ്ഞെടുക്കുക</value></data>
@@ -4761,8 +4762,10 @@ PadForge-ന് വിശദാംശങ്ങൾ PadForge.exe-ന് അടു�
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>ഈ പ്രവർത്തനം പ്രയോഗിക്കുന്ന പോയിന്റർ മോഡ് തിരഞ്ഞെടുക്കുക.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>പോയിന്റർ മോഡ്</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>ഷിഫ്റ്റ് ലെയർ</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>മെനു</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>ഗൈഡ് LED തെളിച്ചം</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>ലെയർ മാറ്റുക</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>മെനു തുറക്കുക</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>ക്രോമ നിറം സജ്ജമാക്കുക</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>ഈ വെർച്വൽ കൺട്രോളറിന് നൽകിയിട്ടുള്ള Razer ഉപകരണങ്ങളും അവയുടെ തരത്തിലുള്ള മറ്റെല്ലാ Razer ഉപകരണങ്ങളും പ്രവർത്തനം നടക്കുമ്പോൾ ഒരേ നിറത്തിൽ പ്രകാശിപ്പിക്കുന്നു.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>മുകളിലെ ദൈർഘ്യത്തിൽ, ഈ വെർച്വൽ കൺട്രോളറിന് നൽകിയിട്ടുള്ള Razer ഉപകരണങ്ങളിലും അവയുടെ തരത്തിലുള്ള മറ്റെല്ലാ Razer ഉപകരണങ്ങളിലും ഈ നിറം പ്രയോഗിക്കുന്നു, Razer Chroma വരി നൽകിയിട്ടുണ്ടെങ്കിൽ എല്ലാ Razer ഉപകരണങ്ങളിലും. ഏതൊരു വെർച്വൽ കൺട്രോളറും ലൈറ്റിംഗ് &amp; ഓഡിയോ വിഭാഗത്തിൽ സജ്ജമാക്കുന്ന ലൈറ്റിംഗിനെ ഇത് മറികടക്കുകയും പിന്നീട് ലൈറ്റിംഗ് തിരികെ നൽകുകയും ചെയ്യുന്നു. ട്രിഗർ അമർത്തിപ്പിടിക്കുന്നിടത്തോളം നിറം നിലനിർത്താൻ, വിടുന്നതുവരെ എന്നതിനൊപ്പം അമർത്തിപ്പിടിക്കുമ്പോൾ ഉപയോഗിക്കുക. രണ്ട് മാക്രോകൾ ഒരേസമയം നിറം നൽകുമ്പോൾ പട്ടികയിൽ താഴെയുള്ളത് വിജയിക്കും, അതിനാൽ ഒരു ഫുൾ-പ്രസ് മാക്രോ അതിന്റെ സോഫ്റ്റ്-പ്രസ് ജോഡിക്ക് താഴെ വയ്ക്കുക. രണ്ട് വെർച്വൽ കൺട്രോളറുകളിലെ മാക്രോകൾ ഒരേ തരം Razer ഉപകരണത്തിൽ നിറം നൽകുമ്പോൾ ചെറിയ പ്ലെയർ നമ്പർ വിജയിക്കും. Razer Synapse പ്രവർത്തിക്കുന്നുണ്ടായിരിക്കണം.</value></data>
@@ -4778,6 +4781,8 @@ PadForge-ന് വിശദാംശങ്ങൾ PadForge.exe-ന് അടു�
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>{1} ms നേരത്തേക്ക് Chroma {0}</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>ലെയർ {0}-ലേക്ക് മാറുക</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>ഈ സ്ലോട്ടിനെ തിരഞ്ഞെടുത്ത ഷിഫ്റ്റ് ലെയറിലേക്ക് മാറ്റുന്നു. മറ്റൊരു സ്വിച്ച്, ഒരു ലാച്ച് അല്ലെങ്കിൽ സൈക്കിൾ ആക്ടിവേറ്റർ, അല്ലെങ്കിൽ പ്രൊഫൈൽ മാറ്റം വരെ ലെയർ ഇടപഴകിയ നിലയിൽ തുടരും. ബേസ് അടിസ്ഥാന ലെയറിലേക്ക് മടങ്ങുന്നു. ഒരേ ബട്ടൺ ഓരോ ലെയറിലും വ്യത്യസ്തമായി മാറ്റാൻ ഈ മാക്രോ മുകളിലെ ഒരു ലെയറിലേക്ക് പരിമിതപ്പെടുത്തുക.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>മെനു തുറക്കുക: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>ഈ സ്ലോട്ടിന്റെ മെനുകളിൽ ഒന്നിനെ അതിന്റെ തുറക്കുന്നത് എന്നത് അമർത്തിയതുപോലെ തുറക്കുന്നു. ഈ സ്ലോട്ടിൽ തുറന്നിരുന്ന മെനു അടയുന്നു, പുതിയത് അതിന്റെ സ്വന്തം ക്രമീകരണങ്ങൾ അനുസരിച്ച് അടയുന്നു. അതിന്റെ ലെയർ സജീവമല്ലാത്തപ്പോൾ ഒന്നും സംഭവിക്കില്ല.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>ഗൈഡ് ബട്ടൺ LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>ഗൈഡ് അല്ലെങ്കിൽ ഹോം ബട്ടണിന്റെ തിളക്കം</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>തിളങ്ങുന്ന ഗൈഡ് അല്ലെങ്കിൽ ഹോം ബട്ടണിന്റെ തെളിച്ചം. Xbox One-ഉം അതിനു ശേഷമുള്ള കൺട്രോളറുകളും ഇത് USB വഴി സ്വീകരിക്കുന്നു. 2015 Steam Controller ഏത് കണക്ഷനിലും ഇത് സ്വീകരിക്കുന്നു, എല്ലാ Steam Controller-കളും ഒരു തെളിച്ചം പങ്കിടുന്നു. Switch Pro Controller-കളും വലത് Joy-Con-കളും (ഒറ്റയ്ക്ക്, ജോടിയാക്കിയത്, അല്ലെങ്കിൽ ചാർജിംഗ് ഗ്രിപ്പിൽ) ഏത് കണക്ഷനിലും ഇത് സ്വീകരിക്കുന്നു.</value></data>
@@ -5166,7 +5171,7 @@ PadForge-ന് വിശദാംശങ്ങൾ PadForge.exe-ന് അടു�
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>നിങ്ങൾ വിടുമ്പോൾ ഒരു തവണ പ്രവർത്തിക്കുന്നു: പാഡിൽ നിന്ന് വിരൽ ഉയർത്തുക, അല്ലെങ്കിൽ ഒരു സെൽ ഹൈലൈറ്റ് ചെയ്തിരിക്കെ സ്റ്റിക്ക് മധ്യത്തിലേക്ക് തിരികെ പോകാൻ അനുവദിക്കുക.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>സെൽ ഹൈലൈറ്റ് ചെയ്തിരിക്കുന്ന മുഴുവൻ സമയവും ബൈൻഡിംഗ് പിടിച്ചിരിക്കും. ക്ലിക്ക് ആവശ്യമില്ല.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>സ്റ്റിക്കോ വിരലോ ഇടപഴകൽ ഡെഡ് സോണിനുള്ളിൽ വിശ്രമിക്കുമ്പോൾ തിരഞ്ഞെടുക്കപ്പെടുന്ന ഒരു മധ്യ സെൽ ചേർക്കുന്നു.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>സ്റ്റിക്കുകൾക്ക്, റിംഗ് സെല്ലുകൾ ഹൈലൈറ്റ് ചെയ്യാനും, തുറക്കുന്നത് ശൂന്യമായിരിക്കുമ്പോൾ മെനു തുറക്കാനും എത്ര ദൂരം തള്ളണം. റേഡിയൽ മെനുകളിൽ ഇത് സ്റ്റിക്കുകൾക്കും ടച്ച്പാഡുകൾക്കും മധ്യഭാഗം കൂടിയാണ്: അതിനുള്ളിൽ, ഒരു മധ്യ സെൽ ഉണ്ടെങ്കിൽ അത് തിരഞ്ഞെടുക്കപ്പെടും.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>സ്റ്റിക്കുകൾക്ക്, റിംഗ് സെല്ലുകൾ ഹൈലൈറ്റ് ചെയ്യാനും, തള്ളുന്നതിലൂടെ മെനു തുറക്കുന്ന സാഹചര്യത്തിൽ അത് തുറക്കാനും എത്ര ദൂരം തള്ളണം. റേഡിയൽ മെനുകളിൽ ഇത് സ്റ്റിക്കുകൾക്കും ടച്ച്പാഡുകൾക്കും മധ്യഭാഗം കൂടിയാണ്: അതിനുള്ളിൽ, ഒരു മധ്യ സെൽ ഉണ്ടെങ്കിൽ അത് തിരഞ്ഞെടുക്കപ്പെടും.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>ഓൺ-സ്ക്രീൻ ഓവർലേയിൽ ഓരോ സെല്ലിന്റെയും ലേബൽ കാണിക്കുക.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>വെബ് കൺട്രോളറിൽ കാണിക്കുക</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>ഈ മെനുവിനെ വെബ് കൺട്രോളറിന്റെ വെബ് മെനുകൾ ലേഔട്ടിലെ ഒരു പേജായി കാണിക്കുന്നു, അവിടെ ഒരു ടൈലിൽ ടാപ്പ് ചെയ്താൽ അതിന്റെ സെൽ പ്രവർത്തിക്കും.</value></data>
@@ -5174,12 +5179,12 @@ PadForge-ന് വിശദാംശങ്ങൾ PadForge.exe-ന് അടു�
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>ഓവർലേ വലുപ്പം, സാധാരണ വലുപ്പത്തിന്റെ ശതമാനത്തിൽ.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>ഓവർലേ അതാര്യത. 100% പൂർണ്ണമായും ഉറച്ചതാണ്.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>ഓവർലേയിൽ ഈ സെല്ലിൽ കാണിക്കുന്ന വാചകം.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>ഈ സെൽ പ്രവർത്തിക്കുമ്പോൾ എന്തു ചെയ്യുന്നു: "കീബോർഡ് കീ" ഒരു കീബോർഡ് കീ അമർത്തുന്നു, "കൺട്രോളർ ബട്ടൺ" ഈ സ്ലോട്ടിന്റെ വെർച്വൽ കൺട്രോളറിലെ ഒരു ബട്ടൺ അമർത്തുന്നു. "ഒന്നുമില്ല" എന്ന് സജ്ജമാക്കിയ സെൽ ഇപ്പോഴും മാപ്പിംഗുകൾക്കും മാക്രോ ട്രിഗറുകൾക്കും ഒരു മെനു-ഇനം ഉറവിടമായി പ്രവർത്തിക്കുന്നു.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>ഈ സെൽ പ്രവർത്തിക്കുമ്പോൾ എന്തു ചെയ്യുന്നു: "കീബോർഡ് കീ" ഒരു കീബോർഡ് കീ അമർത്തുന്നു, "കൺട്രോളർ ബട്ടൺ" ഈ സ്ലോട്ടിന്റെ വെർച്വൽ കൺട്രോളറിലെ ഒരു ബട്ടൺ അമർത്തുന്നു, "മാക്രോ" ഈ സ്ലോട്ടിന്റെ മാക്രോകളിൽ ഒന്ന് പ്രവർത്തിപ്പിക്കുന്നു, "മെനു തുറക്കുക" ഈ മെനു അടച്ച് മറ്റൊന്ന് തുറക്കുന്നു. "ഒന്നുമില്ല" എന്ന് സജ്ജമാക്കിയ സെൽ ഇപ്പോഴും മാപ്പിംഗുകൾക്കും മാക്രോ ട്രിഗറുകൾക്കും ഒരു മെനു-ഇനം ഉറവിടമായി പ്രവർത്തിക്കുന്നു.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>വെർച്വൽ കൺട്രോളറിന്റെ ലേഔട്ടിൽ നിന്നല്ല, ഈ സ്ലോട്ടിന് നൽകിയ ഫിസിക്കൽ കൺട്രോളറുകളിൽ നിന്ന് വായിക്കുന്നു. മെനു എന്ത് ഔട്ട്പുട്ട് ചെയ്യുന്നുവെന്ന് താഴെയുള്ള സെല്ലുകൾ പറയുന്നു.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>ഇഷ്ടാനുസൃത ആക്സിസുകൾ</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>സ്റ്റിയർ X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>സ്റ്റിയർ Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>മെനു നയിക്കാൻ ഏതെങ്കിലും രണ്ട് ആക്സിസുകൾ റെക്കോർഡ് ചെയ്യുക, ഓരോന്നും ഇടപഴകൽ ഡെഡ് സോൺ കടത്തി തള്ളണം. തുറക്കുന്നത് ശൂന്യമായിരിക്കുമ്പോൾ ആ തള്ളൽ മെനുവും തുറക്കുന്നു. ജോയ്സ്റ്റിക്കുകൾ, വീലുകൾ, മറ്റ് ഗെയിംപാഡ് അല്ലാത്ത ഉപകരണങ്ങൾ മെനുകൾ ഹോസ്റ്റ് ചെയ്യുന്നത് ഇങ്ങനെയാണ്.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>മെനു നയിക്കാൻ ഏതെങ്കിലും രണ്ട് ആക്സിസുകൾ റെക്കോർഡ് ചെയ്യുക, ഓരോന്നും ഇടപഴകൽ ഡെഡ് സോൺ കടത്തി തള്ളണം. തുറക്കുന്നത് എന്നതിന് താഴെയുള്ള വരി അങ്ങനെ പറയുമ്പോൾ ആ തള്ളൽ മെനുവും തുറക്കുന്നു. ജോയ്സ്റ്റിക്കുകൾ, വീലുകൾ, മറ്റ് ഗെയിംപാഡ് അല്ലാത്ത ഉപകരണങ്ങൾ മെനുകൾ ഹോസ്റ്റ് ചെയ്യുന്നത് ഇങ്ങനെയാണ്.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>ക്ലിക്ക് ഇൻപുട്ട്</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>ക്ലിക്ക് ചെയ്യുമ്പോൾ, ക്ലിക്ക് വിടുമ്പോൾ എന്നീ ഫയർ മോഡുകൾ ഉപയോഗിക്കുന്ന ബട്ടൺ, ഏതെങ്കിലും നൽകിയ ഉപകരണത്തിൽ നിന്ന് റെക്കോർഡ് ചെയ്യാം. ശൂന്യമെങ്കിൽ ഹോസ്റ്റിന്റെ സ്ഥിരസ്ഥിതി നിലനിർത്തും: സ്റ്റിക്ക് ക്ലിക്ക് അല്ലെങ്കിൽ ട്രാക്ക്പാഡ് ക്ലിക്ക്. ഇഷ്ടാനുസൃത ആക്സിസ് ഓപ്പണറുകൾക്ക് സ്ഥിരസ്ഥിതി ഇല്ല, അതിനാൽ ആ ഫയർ മോഡുകൾ ഉപയോഗിക്കാൻ ഒന്ന് റെക്കോർഡ് ചെയ്യുക.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(ഹോസ്റ്റ് സ്ഥിരസ്ഥിതി)</value></data>
@@ -5487,6 +5492,7 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>വോയ്സ് മാക്രോകൾക്കുള്ള പുഷ് ടു ടോക്ക്: ഈ മാക്രോ അമർത്തിപ്പിടിച്ചിരിക്കുമ്പോൾ തിരിച്ചറിയൽ സംവിധാനം കേൾക്കുന്നു. വോയ്സ് മാക്രോകൾ നിയന്ത്രിക്കുക എന്നതിൽ ശ്രവണം പുഷ് ടു ടോക്ക് ആക്കി സജ്ജമാക്കുക.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>മൈക്രോഫോൺ</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (അങ്ങനെ ഒരു മാക്രോ ഇല്ല)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (അങ്ങനെ ഒരു മെനു ഇല്ല)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5600,7 +5606,7 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>ഇതുകൊണ്ട് നയിക്കുക</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>ലെയർ ഈ മെനു തുറന്നുവയ്ക്കുമ്പോൾ ഹൈലൈറ്റ് ചെയ്ത സെല്ലിനെ നയിക്കുന്ന ഫിസിക്കൽ ഇൻപുട്ട്.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>ഈ സ്ലോട്ടിലേക്ക് അസൈൻ ചെയ്ത ഫിസിക്കൽ കൺട്രോളറുകളിൽ നിന്ന് വായിക്കുന്നു. ലെയർ മെനു തുറക്കുന്നു, ഈ ഇൻപുട്ട് അതിനെ നയിക്കുന്നു. അത് എന്ത് ഔട്ട്പുട്ട് ചെയ്യുന്നുവെന്ന് അതിന്റെ സെല്ലുകൾ പറയുന്നു.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ഈ മെനുവിനെ നയിക്കുന്ന ഇൻപുട്ട്, സ്ലോട്ടിന് നൽകിയ ഫിസിക്കൽ കൺട്രോളറുകളിൽ നിന്ന് വായിക്കുന്നു. തുറക്കുന്നത് ശൂന്യമായിരിക്കുമ്പോൾ ഇത് മെനു തുറക്കുകയും ചെയ്യുന്നു: സ്റ്റിക്ക് ഇടപഴകൽ ഡെഡ് സോൺ കടന്ന് തള്ളുമ്പോൾ, ടച്ച്പാഡ് സ്പർശിക്കുമ്പോൾ.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ഈ മെനുവിനെ നയിക്കുന്ന ഇൻപുട്ട്, സ്ലോട്ടിന് നൽകിയ ഫിസിക്കൽ കൺട്രോളറുകളിൽ നിന്ന് വായിക്കുന്നു. തുറക്കുന്നത് എന്നതിന് താഴെയുള്ള വരി അങ്ങനെ പറയുമ്പോൾ ഇത് മെനു തുറക്കുകയും ചെയ്യുന്നു: സ്റ്റിക്ക് ഇടപഴകൽ ഡെഡ് സോൺ കടന്ന് തള്ളുമ്പോൾ, ടച്ച്പാഡ് സ്പർശിക്കുമ്പോൾ.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>ഐക്കൺ വലുപ്പം</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>മെനുവിന്റെ സാധാരണ ഐക്കൺ വലുപ്പത്തിനെ അപേക്ഷിച്ചുള്ള ഐക്കൺ വലുപ്പം, 25% മുതൽ 200% വരെ. ഐക്കൺ മായ്ച്ചാൽ ഇത് 100% ആയി പുനഃസജ്ജമാകും.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>ക്ലിക്ക് ഇൻപുട്ട് അമർത്തിപ്പിടിച്ചിരിക്കുന്നിടത്തോളം ഹൈലൈറ്റ് ചെയ്ത സെല്ലിന്റെ ബൈൻഡിംഗ് അമർത്തിപ്പിടിക്കുന്നു. സ്റ്റിക്ക് വിശ്രമത്തിലായിരിക്കുമ്പോഴും ഹൈലൈറ്റ് ചെയ്ത റേഡിയൽ കേന്ദ്രം പ്രവർത്തിക്കാം.</value></data>
@@ -6352,7 +6358,7 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>ഈ ക്രമീകരണം കൊണ്ടുവന്നില്ല: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD ഈ ഇൻപുട്ടുകൾ Windows-ൽ എത്തുന്നത് തടഞ്ഞു. ഉപകരണങ്ങൾ പേജിൽ {0}-ന് മാപ്പ് ചെയ്ത ഇൻപുട്ടുകൾ തടയുക ഓണാക്കുക, ഇത് ഈ പ്രൊഫൈൽ മാപ്പ് ചെയ്യുന്നവയെ തടയുന്നു.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD-ൽ, ഫയൽ അൺമാപ്പ് ഇല്ലാതെ {0} മാപ്പ് ചെയ്യുന്നതിനാൽ അത് ഇപ്പോഴും Windows-ൽ എത്തുന്നു. മാപ്പ് ചെയ്ത ഇൻപുട്ടുകൾ തടയുക ഓണായിരിക്കുമ്പോൾ PadForge അതിനെ തടഞ്ഞുവയ്ക്കുന്നു.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>അതിന്റെ ഉപമെനുകൾ ഒരു റിംഗിലെ കൂടുതൽ സ്ലോട്ടുകളായി മാറി.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>അതിന്റെ ഉപമെനുകൾ സ്വന്തം മെനുകളായി മാറി. ഓരോന്നും അതിന്റെ സ്ലോട്ടിൽ നിങ്ങൾ സ്റ്റിക്ക് വിടുമ്പോൾ തുറക്കുന്നു.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>സ്റ്റിക്ക് വീണ്ടും മധ്യത്തിലാകുമ്പോൾ അല്ലെങ്കിൽ ലെയർ അവസാനിക്കുമ്പോൾ സ്ഥിരീകരിക്കുന്നു. reWASD-ന്റെ Apply ബട്ടൺ ഉപയോഗിക്കുന്നില്ല.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>ഈ ഫയൽ രണ്ട് കൺട്രോളറുകളെ വേർതിരിച്ച് നിർത്തുന്നു. PadForge-ൽ സ്ലോട്ടിലെ ഏത് കൺട്രോളറും ഈ മാപ്പിംഗുകൾ പ്രവർത്തിപ്പിക്കുന്നു.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>ചലന വേഗതയോ ഫ്ലിക്കോ കൊണ്ടുവന്നില്ല.</value></data>
@@ -6616,7 +6622,7 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>ഡെയ്സി വീൽ: എട്ട് ഗ്രൂപ്പുകളിൽ ഒന്ന് തിരഞ്ഞെടുക്കുക, തുടർന്ന് അതിലെ നാല് അക്ഷരങ്ങളിൽ ഒന്ന്.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>ലേഔട്ട് പുനഃസജ്ജമാക്കുക</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>തുറക്കുന്നത്</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>ഈ സ്ലോട്ടിന് നൽകിയ ഉപകരണത്തിലെ ഏതെങ്കിലും ഇൻപുട്ട്, ടച്ച്പാഡ് ജെസ്ചറോ മെനു സെല്ലോ ഉൾപ്പെടെ, അല്ലെങ്കിൽ ഒരുമിച്ച് പിടിച്ച രണ്ടെണ്ണം. ഒരു കീബോർഡ് നിയന്ത്രണവും അത് ഉപയോഗിക്കുന്നില്ലെങ്കിൽ അതേ ഇൻപുട്ട് കീബോർഡ് അടയ്ക്കുന്നു. ശൂന്യമെങ്കിൽ ഒരു ഇൻപുട്ടും അത് തുറക്കില്ല.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>ഈ സ്ലോട്ടിന് നൽകിയ ഉപകരണത്തിലെ ഏതെങ്കിലും ഇൻപുട്ട്, ടച്ച്പാഡ് ജെസ്ചറോ മെനു സെല്ലോ ഉൾപ്പെടെ, അല്ലെങ്കിൽ ഒരുമിച്ച് പിടിച്ച രണ്ടെണ്ണം. ഒരു കീബോർഡ് നിയന്ത്രണവും അത് ഉപയോഗിക്കുന്നില്ലെങ്കിൽ അതേ ഇൻപുട്ട് കീബോർഡ് അടയ്ക്കുന്നു. ശൂന്യമെങ്കിൽ അതിന്റേതായ ഒരു ഇൻപുട്ടും അത് തുറക്കില്ല.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>തുറക്കുന്നത് പുനഃസജ്ജമാക്കുക</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>ടെക്സ്റ്റ് ബോക്സുകൾക്ക് തുറക്കുക</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows ആപ്പുകളിലും ബ്രൗസറുകളിലും, ബട്ടൺ ഇല്ലാതെ. ഗെയിമുകൾ സ്വന്തം ടെക്സ്റ്റ് ബോക്സുകൾ വരയ്ക്കുന്നതിനാൽ ഗെയിമിൽ ഇത് മുകളിലെ ഇൻപുട്ട് കൊണ്ട് തുറക്കുന്നു, അല്ലെങ്കിൽ ലെയർ മെനു തുറന്നുവയ്ക്കുന്നു ഓണാണെങ്കിൽ അതിന്റെ ലെയർ കൊണ്ട്.</value></data>
@@ -6704,7 +6710,7 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>ഹോൾഡ് സമയത്തിന് മുമ്പ് തുറക്കുന്നത് വിടുമ്പോൾ കീബോർഡ് തുറക്കുകയോ അടയ്ക്കുകയോ ചെയ്യുന്നു. അതിലും നീണ്ട അമർത്തൽ ഒന്നും ചെയ്യില്ല.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>അമർത്തൽ വിൻഡോയ്ക്കുള്ളിൽ തുറക്കുന്നത് മൂന്നുതവണ അമർത്തുമ്പോൾ കീബോർഡ് തുറക്കുകയോ അടയ്ക്കുകയോ ചെയ്യുന്നു.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>തുറക്കുന്നത് ഒരു തവണ അമർത്തിയ ശേഷം അമർത്തൽ വിൻഡോ അവസാനിക്കുമ്പോൾ കീബോർഡ് തുറക്കുകയോ അടയ്ക്കുകയോ ചെയ്യുന്നു. വിൻഡോയ്ക്കുള്ളിലെ രണ്ടാമത്തെ അമർത്തൽ അതിനെ റദ്ദാക്കുന്നു.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>ഈ സ്ലോട്ടിന് നൽകിയ ഉപകരണത്തിലെ ഏതെങ്കിലും ഇൻപുട്ട്, ടച്ച്പാഡ് ജെസ്ചറോ മെനു സെല്ലോ ഉൾപ്പെടെ, അല്ലെങ്കിൽ ഒരുമിച്ച് പിടിച്ച രണ്ടെണ്ണം. അതിന്റെ അമർത്തൽ മെനു എങ്ങനെ തുറക്കുകയും അടയ്ക്കുകയും ചെയ്യുമെന്ന് തുറക്കുന്ന സന്ദർഭം തീരുമാനിക്കുന്നു, ഇതുകൊണ്ട് നയിക്കുക ഹൈലൈറ്റ് മാത്രം നീക്കുന്നു. ശൂന്യമെങ്കിൽ ഇതുകൊണ്ട് നയിക്കുക മെനു തുറക്കുന്നു.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>ഈ സ്ലോട്ടിന് നൽകിയ ഉപകരണത്തിലെ ഏതെങ്കിലും ഇൻപുട്ട്, ടച്ച്പാഡ് ജെസ്ചറോ മെനു സെല്ലോ ഉൾപ്പെടെ, അല്ലെങ്കിൽ ഒരുമിച്ച് പിടിച്ച രണ്ടെണ്ണം. അതിന്റെ അമർത്തൽ മെനു എങ്ങനെ തുറക്കുകയും അടയ്ക്കുകയും ചെയ്യുമെന്ന് തുറക്കുന്ന സന്ദർഭം തീരുമാനിക്കുന്നു, ഇതുകൊണ്ട് നയിക്കുക ഹൈലൈറ്റ് മാത്രം നീക്കുന്നു. തുറക്കുന്നത് ശൂന്യമായിരിക്കുമ്പോൾ, എന്താണ് മെനുവിനെ തുറക്കുന്നതെന്ന് അതിനു താഴെയുള്ള വരി പറയുന്നു.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>കണക്റ്റ് ചെയ്യാത്ത മാപ്പ് ചെയ്ത ഉപകരണങ്ങളെ, ഉപകരണങ്ങൾ പേജ് കാണിക്കുന്ന പേരുകളിൽ ഓവർലേ പട്ടികപ്പെടുത്തുന്നു, ഒന്നും ഇല്ലാതെ വരുമ്പോൾ എല്ലാം കണക്റ്റഡ് എന്ന് പറയുന്നു.</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>സ്ക്രീൻ ഓവർലേ {0}</value></data>
   <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>ഓവർലേ ചേർക്കുക</value></data>
@@ -7279,6 +7285,7 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} തള്ളുമ്പോൾ മെനു തുറക്കുന്നു</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} അമർത്തുമ്പോൾ മെനു തുറക്കുന്നു</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} സ്പർശിക്കുമ്പോൾ മെനു തുറക്കുന്നു</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>{0} എന്നതിലെ ഒരു സെൽ മെനു തുറക്കുന്നു</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>മെനു തുറക്കുകയോ അടയ്ക്കുകയോ ചെയ്യുന്ന തുറക്കുന്നത് എന്നതിന്റെ അമർത്തൽ.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>തുറക്കുന്നത് അമർത്തിയാലുടൻ മെനു തുറക്കുകയോ അടയ്ക്കുകയോ ചെയ്യുന്നു.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>തുറക്കുന്നത് വിടുമ്പോൾ മെനു തുറക്കുകയോ അടയ്ക്കുകയോ ചെയ്യുന്നു.</value></data>

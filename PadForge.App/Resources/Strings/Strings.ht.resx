@@ -3940,6 +3940,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Chwazi fichye son pou pake a</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makwo</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Makwo selil sa a deklanche. Mòd deklanchman makwo a aplike pandan selil la aktive.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Meni kaz sa a louvri. Meni sa a fèmen, epi meni ou chwazi a louvri kòm si ou te peze « Louvri ak » pa li a. Meni ou chwazi a fèmen selon pwòp reglaj li. Pandan kouch li pa aktif, kaz la pa fè anyen.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Chwazi ikòn selil sa a: yon emoji, yon eleman nan yon pake ikòn, oswa yon fichye imaj.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Pa gen ikòn</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Chwazi yon ikòn</value></data>
@@ -4350,8 +4351,10 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Chwazi mòd pwentè aksyon sa a aplike.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Mòd pwentè</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Chanje kouch</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Meni</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Klète LED Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Chanje kouch</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Louvri meni</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Chwazi koulè Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Mete yon sèl koulè sou aparèy Razer ki asiyen bay kontwolè vityèl sa a, ak sou tout lòt aparèy Razer ki menm kalite ak yo, pandan aksyon an ap mache.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Pandan dire ki anwo a, li mete koulè sa a sou aparèy Razer ki asiyen bay kontwolè vityèl sa a ak sou tout lòt aparèy Razer ki menm kalite ak yo, oswa sou tout aparèy Razer lè liy Razer Chroma a asiyen. Li ranplase limyè nenpòt kontwolè vityèl mete nan Limyè ak son, epi apre sa li remèt limyè a. Pou kenbe koulè a toutotan ou kenbe deklanchè a, sèvi ak Pandan ou kenbe ansanm ak Jiskaske ou lage. Lè de makwo mete koulè an menm tan, sa ki pi ba nan lis la genyen, kidonk mete yon makwo peze fon anba makwo peze dous ki se jimo li a. Lè makwo sou de kontwolè vityèl mete koulè sou menm kalite aparèy Razer, nimewo jwè ki pi piti a genyen. Razer Synapse dwe ap mache.</value></data>
@@ -4367,6 +4370,8 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} pandan {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Pase nan kouch {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Fè plas sa a sote sou kouch ou chwazi a. Kouch la rete aktif jiskaske gen yon lòt chanjman, yon aktivatè Latch oswa Cycle, oswa yon chanjman pwofil. Base retounen sou kouch debaz la. Limite makwo sa a sou yon kouch ki anwo a pou menm bouton an sote yon lòt jan selon kouch la.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Louvri meni: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Louvri youn nan meni plas sa a kòm si ou te peze « Louvri ak » pa li a. Meni ki te louvri sou plas sa a fèmen, epi nouvo a fèmen selon pwòp reglaj li. Pandan kouch li pa aktif, anyen pa rive.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED bouton Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Limyè bouton Guide oswa Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Klète bouton Guide oswa Home ki klere a. Kontwolè Xbox One ak sa ki vin apre yo aksepte l sou USB. Steam Controller 2015 la aksepte l sou nenpòt koneksyon, epi tout Steam Controller pataje yon sèl klète. Switch Pro Controller ak Joy-Con dwat (pou kont yo, an pè, oswa nan sipò chaj la) aksepte l sou nenpòt koneksyon.</value></data>
@@ -4727,7 +4732,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Deklanche yon fwa lè ou lage: leve dwèt ou sou pad la, oswa kite joystick la tounen nan sant pandan yon kaz make.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Asiyasyon an rete kenbe pandan tout tan kaz la make. Pa bezwen klike.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Ajoute yon kaz santral, ki chwazi pandan joystick la oswa dwèt la rete andedan Zòn mò aktivasyon.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Pou joystick, konbyen pou pouse anvan kaz bag yo make, ak anvan meni an louvri lè Louvri ak vid. Sou meni radyal, se tou zòn sant lan pou joystick ak touchpad: andedan l, kaz santral la chwazi si genyen youn.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Pou joystick, konbyen pou pouse anvan kaz bag yo make, ak anvan meni an louvri lè se pouse joystick la ki louvri l. Sou meni radyal, se tou zòn sant lan pou joystick ak touchpad: andedan l, kaz santral la chwazi si genyen youn.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Montre etikèt chak kaz sou sipèpozisyon an.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Montre sou kontwolè web</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Montre meni sa a kòm yon paj nan dispozisyon Meni web kontwolè web la, kote yon tape sou yon kare deklanche kaz li.</value></data>
@@ -4735,12 +4740,12 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Gwosè sipèpozisyon an, an pousantaj gwosè nòmal li.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Opasite sipèpozisyon an. 100% se konplètman opak.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Tèks ki parèt sou kaz sa a nan sipèpozisyon an.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Sa kaz sa a fè lè li deklanche: “Touch klavye” peze yon touch klavye, “Bouton kontwolè” peze yon bouton sou kontwolè vityèl plas sa a. Yon kaz ki sou “Okenn” toujou deklanche kòm sous eleman meni pou asiyasyon ak deklanchè makwo.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Sa kaz sa a fè lè li deklanche: “Touch klavye” peze yon touch klavye, “Bouton kontwolè” peze yon bouton sou kontwolè vityèl plas sa a, “Makwo” deklanche youn nan makwo plas sa a, epi “Louvri meni” fèmen meni sa a epi louvri yon lòt. Yon kaz ki sou “Okenn” toujou deklanche kòm sous eleman meni pou asiyasyon ak deklanchè makwo.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Li nan kontwolè fizik ki asiyen bay plas sa a, pa nan dispozisyon kontwolè vityèl la. Kaz ki anba yo di sa meni an voye.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Aks pèsonalize</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Dirije X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Dirije Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Anrejistre nenpòt de aks pou dirije meni an, chak pouse pi lwen pase Zòn mò aktivasyon. Lè Louvri ak vid, pouse sa a louvri meni an tou. Se konsa joystick, volan ak lòt aparèy ki pa manèt ka sèvi ak meni.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Anrejistre nenpòt de aks pou dirije meni an, chak pouse pi lwen pase Zòn mò aktivasyon. Lè liy ki anba « Louvri ak » di sa, pouse sa a louvri meni an tou. Se konsa joystick, volan ak lòt aparèy ki pa manèt ka sèvi ak meni.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Antre klik</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Bouton mòd deklanchman Lè ou klike ak Lè ou lage klik la sèvi, ou ka anrejistre l sou nenpòt aparèy ki asiyen. Si li vid, li kenbe valè pa defo sous la: klik joystick la oswa klik trackpad la. Ouvè Aks pèsonalize pa gen valè pa defo, kidonk anrejistre youn pou sèvi ak mòd deklanchman sa yo.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(pa defo sous la)</value></data>
@@ -5043,6 +5048,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Peze pou pale pou Makwo vokal: pandan w kenbe makwo sa a, rekonesè a koute. Mete Koute sou Peze pou pale nan Jere makwo vokal.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Mikwofòn</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (makwo sa a pa egziste)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (meni sa a pa egziste)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5156,7 +5162,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Dirije ak</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Antre fizik ki dirije selil ki an evidans lan pandan kouch la kenbe meni sa a louvri.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Li soti nan kontwolè fizik ki atribiye ak plas sa a. Kouch la louvri meni an, epi antre sa a dirije l. Se selil li yo ki di sa li voye.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Antre ki dirije meni sa a, li soti nan kontwolè fizik ki atribiye ak plas sa a. Pandan « Louvri ak » vid, li louvri meni an tou: yon stick lè ou pouse l pi lwen pase Zòn mò aktivasyon an, yon touchpad lè ou manyen l.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Antre ki dirije meni sa a, li soti nan kontwolè fizik ki atribiye ak plas sa a. Lè liy ki anba « Louvri ak » di sa, li louvri meni an tou: yon stick lè ou pouse l pi lwen pase Zòn mò aktivasyon an, yon touchpad lè ou manyen l.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Gwosè ikòn</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Gwosè ikòn lan konpare ak gwosè ikòn nòmal meni an, soti 25% rive 200%. Lè w efase ikòn lan, li tounen 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Kenbe asiyasyon selil ki an evidans lan pandan w ap kenbe Antre klik la. Yon sant radyal ki an evidans ka deklanche pandan stick la an repo.</value></data>
@@ -6134,7 +6140,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Paramèt sa a pa t pase: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD te anpeche antre sa yo rive nan Windows. Aktive Absòbe antre asiyen yo pou {0} sou paj Aparèy yo, sa ki anpeche sa pwofil sa a asiyen yo rive.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Nan reWASD, {0} toujou rive nan Windows paske fichye a asiyen l san yon dezasiyasyon. Ak Absòbe antre asiyen yo aktive, PadForge kenbe l.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Sou-meni li yo vin plis plas sou yon sèl bag.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Sou-meni li yo vin meni apa. Chak louvri lè ou lage stick la sou plas li.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Valide lè joystick la retounen nan sant oswa kouch la fini. Bouton Apply reWASD la pa itilize.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Fichye sa a kenbe de kontwolè separe. Nan PadForge, nenpòt kontwolè sou plas la deklanche asiyasyon sa yo.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Vitès mouvman an oswa flick la pa t pase.</value></data>
@@ -6535,7 +6541,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Wou daisy a: chwazi youn nan uit gwoup, epi youn nan kat karaktè li yo.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Reyinisyalize dispozisyon</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Louvri ak</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Nenpòt antre sou yon aparèy ki atribiye ak plas sa a, ansanm ak yon jès touchpad oswa yon kaz meni, oswa de antre ou kenbe ansanm. Menm antre a fèmen klavye a, sof si yon kontwòl klavye itilize l tou. Vid vle di okenn antre pa louvri l.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Nenpòt antre sou yon aparèy ki atribiye ak plas sa a, ansanm ak yon jès touchpad oswa yon kaz meni, oswa de antre ou kenbe ansanm. Menm antre a fèmen klavye a, sof si yon kontwòl klavye itilize l tou. Vid vle di klavye a pa gen pwòp antre pa l ki louvri l.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Reyinisyalize Louvri ak</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Louvri pou bwat tèks</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Nan aplikasyon Windows ak navigatè yo, san bouton. Jwèt yo desine pwòp bwat tèks pa yo, kidonk nan yon jwèt li louvri ak antre ki anwo a, oswa ak kouch li lè « Kouch la kenbe meni an louvri » aktive.</value></data>
@@ -6620,7 +6626,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Louvri oswa fèmen klavye a lè ou lage « Louvri ak » anvan tan kenbe a fini. Yon peze pi long pa fè anyen.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Louvri oswa fèmen klavye a lè ou peze « Louvri ak » twa fwa nan delè peze a.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Louvri oswa fèmen klavye a lè delè peze a fini apre yon sèl peze « Louvri ak ». Yon dezyèm peze nan delè a anile l.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Nenpòt antre sou yon aparèy ki atribiye ak plas sa a, ansanm ak yon jès touchpad oswa yon kaz meni, oswa de antre ou kenbe ansanm. « Louvri lè » deside kijan peze li louvri epi fèmen meni an, epi « Dirije ak » sèlman deplase seleksyon an. Vid vle di « Dirije ak » louvri meni an.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Nenpòt antre sou yon aparèy ki atribiye ak plas sa a, ansanm ak yon jès touchpad oswa yon kaz meni, oswa de antre ou kenbe ansanm. « Louvri lè » deside kijan peze li louvri epi fèmen meni an, epi « Dirije ak » sèlman deplase seleksyon an. Lè « Louvri ak » vid, liy ki anba l la di kisa ki louvri meni an.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Sipèpozisyon an bay lis aparèy asiyen ki pa konekte yo, ak non paj Aparèy la montre yo, epi li di Tout konekte lè okenn pa manke.</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Sipèpozisyon ekran {0}</value></data>
   <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Ajoute sipèpozisyon</value></data>
@@ -7230,6 +7236,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Si ou pouse {0}, meni an louvri</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Si ou peze {0}, meni an louvri</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Si ou manyen {0}, meni an louvri</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Yon kaz nan {0} louvri meni an</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Fason ou peze « Louvri ak » ki louvri oswa fèmen meni an.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Louvri oswa fèmen meni an depi ou peze « Louvri ak ».</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Louvri oswa fèmen meni an lè ou lage « Louvri ak ».</value></data>

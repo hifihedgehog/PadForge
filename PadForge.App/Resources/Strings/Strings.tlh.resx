@@ -4465,6 +4465,7 @@ PadForge.exe retlhDaq crash.log 'a'baqa'Daq De' ghItlhlaHbe'pu' PadForge. Dochva
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>veyvaD wab 'a'baqa'mey yIwIv</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>mIw</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>HanDI'vam taghmoHbogh mIw. HanDI' chu'lu'taHvIS, mIw taghmoHwI' lo' Qap.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>HIDjolev'e' poSmoHbogh HanDI'vam. SoQ HIDjolevvam, 'ej poS HIDjolev wIvlu'bogh. poSmoHmeH leQDaj 'uylu'chugh, rap wanI'. DuHmeyDaj lo'taHvIS SoQ HIDjolev wIvlu'bogh. patlhDaj chu'lu'be'taHvIS, pagh ta' HanDI'.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>HanDI'vam mIllogh yIwIv: mIlloghHom, mIllogh vey Doch, pagh vo'nIng 'a'baqa'.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>mIllogh pagh</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>mIllogh yIwIv</value></data>
@@ -4905,8 +4906,10 @@ PadForge.exe retlhDaq crash.log 'a'baqa'Daq De' ghItlhlaHbe'pu' PadForge. Dochva
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>vangvam ghaSwI' lo' lo'bogh yIwIv.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>ghaSwI' lo'</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>choHmeH patlh</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>HIDjolev</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Guide LED wovtaHghach</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>patlh yIchoH</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>HIDjolev yIpoSmoH</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Chroma rItlh yIcher</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>vang QaptaHvIS, SeHjan velqa'vam vaD Razer janmey noblu'pu'bogh, Seghchaj latlh Razer jan Hoch je, wa' rItlh DIj.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Dung poH nI'taHvIS, SeHjan velqa'vam vaD Razer janmey noblu'pu'bogh, Seghchaj latlh Razer jan Hoch je, rItlhvam DIj. Razer Chroma tlhegh noblu'chugh, Razer jan Hoch DIj. tamghay wab je bIngDaq SeHjan velqa' tamghay cherbogh ngep, ghIq tamghay nobHa'. chu'wI' 'uylu'taHvIS rItlh DapolmeH, “'uytaHvIS” “'uyHa'pa'” je tIlo'. cha' mIw DIjDI' rap poHDaq, tetlhDaq bIng mIw Qap, vaj 'uy naQ mIw 'uy puj mIw SenDeqDaj bIngDaq yIlan. cha' SeHjan velqa' mIwmey Razer jan Segh rap DIjDI', QujwI' mI' mach Qap. Razer Synapse QaptaHnIS.</value></data>
@@ -4922,6 +4925,8 @@ PadForge.exe retlhDaq crash.log 'a'baqa'Daq De' ghItlhlaHbe'pu' PadForge. Dochva
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0}, {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>patlh {0} yIwIv</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Daqvam patlh choHmoH: choHmeH patlh wIvlu'bogh lo'. latlh choH, Latch pagh Cycle rajwI', pagh tu'qom choH ghoSpa', patlh lo'taH. “patlh motlh” patlh motlh cheghmoH. Dung patlhDaq mIwvam yIlan, vaj patlh Hoch leQ rap vang pIm.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>HIDjolev yIpoSmoH: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Daqvam wa' HIDjolev poSmoH. poSmoHmeH leQDaj 'uylu'chugh, rap wanI'. SoQ DaqvamDaq poStaHbogh HIDjolev, 'ej DuHmeyDaj lo'taHvIS SoQ HIDjolev chu'. patlhDaj chu'lu'be'taHvIS, qaS pagh.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide leQ LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Guide pagh Home leQ wewtaHghach</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Guide pagh Home leQ wewbogh wovtaHghach. USB lo'taHvIS laj Xbox One SeHjanmey, SeHjanmey chu' law' je. rarmeH mIw Hoch lo'taHvIS laj 2015 Steam Controller, 'ej wa' wovtaHghach lIn Steam SeHjan Hoch. rarmeH mIw Hoch lo'taHvIS laj Switch Pro SeHjanmey, Joy-Con nIH je (nIteb, nellu'pu'bogh, pagh 'ul nobmeH 'uchwI'Daq).</value></data>
@@ -5310,7 +5315,7 @@ PadForge.exe retlhDaq crash.log 'a'baqa'Daq De' ghItlhlaHbe'pu' PadForge. Dochva
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>bI'uyHa'DI' wa'logh baH: HanDI' wovmoHlu'taHvIS, 'echlet Hab Hot 'e' yImev, botlhDaq naQ yIcheghmoH ghap.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>HanDI' wovmoHlu'taHvIS 'uytaH neltaHghach. rIS poQlu'be'.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>botlh HanDI' chel. chu'meH neHmaH qoDDaq naQ nItlh ghap leStaHvIS, wIvlu'.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>naQmeyvaD: Qeb HanDI'mey wovmoHlu'pa', 'ej poSmoHwI' chImtaHvIS HIDjolev poSmoHlu'pa' je, yuvmeH chuq. Qeb HIDjolevmeyDaq naQmeyvaD 'echlet HabvaD je botlh Sep 'oH je: qoDDaq, botlh HanDI' tu'lu'chugh, wIvlu'.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>naQmeyvaD: Qeb HanDI'mey wovmoHlu'pa', 'ej HIDjolev poSmoHchugh yuvtaHghach, HIDjolev poSmoHlu'pa' je, yuvmeH chuq. Qeb HIDjolevmeyDaq naQmeyvaD 'echlet HabvaD je botlh Sep 'oH je: qoDDaq, botlh HanDI' tu'lu'chugh, wIvlu'.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>jIH Dung HaStaDaq Hoch HanDI' per yIghItlh.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>SIr'o' SeHjanDaq yI'ang</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>SIr'o' SeHjan SIr'o' HIDjolevmey Qur tenwal rur HIDjolevvam 'ang. pa' 'echletHom DaHotDI', HanDI'Daj baH.</value></data>
@@ -5318,12 +5323,12 @@ PadForge.exe retlhDaq crash.log 'a'baqa'Daq De' ghItlhlaHbe'pu' PadForge. Dochva
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Dung HaSta tIn patlh, tIn patlh motlh vatlhvI'mey.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Dung HaSta Dem patlh. 100%: Dembe'chu'.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Dung HaStaDaq HanDI'vamDaq ghItlh 'anglu'bogh.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>baHlu'DI' Dochvam, nuq ta'? “nItlh leQ” nItlh 'echlet nItlh leQ 'uy. “SeHjan leQ” Daqvam SeHjan velqa' leQ 'uy. “pagh” DuH ghajbogh Doch baHlu'laH, neltaHghachmey mIw rajwI'mey je HIDjolev Doch Hal ghaHmo'.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>baHlu'DI' Dochvam, nuq ta'? “nItlh leQ” nItlh 'echlet nItlh leQ 'uy. “SeHjan leQ” Daqvam SeHjan velqa' leQ 'uy. “mIw” Daqvam wa' mIw taghmoH. “HIDjolev yIpoSmoH” HIDjolevvam SoQmoH 'ej latlh HIDjolev poSmoH. “pagh” DuH ghajbogh Doch baHlu'laH, neltaHghachmey mIw rajwI'mey je HIDjolev Doch Hal ghaHmo'.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Daqvam SeHjanmey teH noblu'pu'bogh laDlu', SeHjan velqa' Qur laDlu'be'. HIDjolev mejmoHghach ja' bIng HanDI'mey.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>lo'wI' robermey</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>lo'wI' X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>lo'wI' Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>HIDjolev DaSeHmeH cha' rober yIqon, chu'meH neHmaH juSDI' Hoch rober. poSmoHwI' chImtaHvIS, HIDjolev poSmoH je juStaHghachvetlh. vaj HIDjolevmey lo'laH naQ SeHjanmey, rutlhmey, Quj SeHjan 'oHbe'bogh janmey latlh je.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>HIDjolev DaSeHmeH cha' rober yIqon, chu'meH neHmaH juSDI' Hoch rober. poSmoHmeH leQ bIngDaq ghu'vam Delchugh mu'tlhegh, HIDjolev poSmoH je juStaHghachvetlh. vaj HIDjolevmey lo'laH naQ SeHjanmey, rutlhmey, Quj SeHjan 'oHbe'bogh janmey latlh je.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>rIS 'elmoHghach</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>rISlu'DI' rIS mevDI' je baHmeH lo'mey lo'bogh leQ. jan noblu'pu'bogh Hoch leQ DaqonlaH. chImchugh, motlh pol: naQ rIS 'echlet Hab rIS ghap. lo'wI' robermey motlh ghajbe', vaj baHmeH lo'meyvam Dalo'meH wa' yIqon.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(motlh)</value></data>
@@ -5634,6 +5639,7 @@ DaH tIjomHa' PadForge 'e' DaneH'a'? chaw' tIn poQ, 'ej loQ mImlaH.</value></data
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>ghogh mIwmeyvaD jatlhmeH yI'uy: mIwvam 'uylu'taHvIS, 'Ij ghovwI'. ghogh mIwmey SeHmeH Qorwagh yIpoSmoH, 'ej 'IjtaHghach DuH, jatlhmeH yI'uy, yIwIv.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Daytlhay</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (mIwvetlh tu'lu'be')</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (HIDjolevvetlh tu'lu'be')</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5773,7 +5779,7 @@ DaH tIjomHa' PadForge 'e' DaneH'a'? chaw' tIn poQ, 'ej loQ mImlaH.</value></data
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>SeHmeH 'elmoHghach</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>patlh HIDjolevvam poSmoHtaHvIS, wovmoHlu'bogh pa' SeHbogh teH 'elmoHghach.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Daqvam noblu'pu'bogh teH SeHjanmeyvo' laDlu'. HIDjolev poSmoH patlh, 'ej SeH 'elmoHghachvam. pa'meyDaj mejmoHghach 'ang.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>HIDjolevvam SeHbogh 'elmoHghach. Daqvam SeHjanmey teH noblu'pu'bogh laDlu'. poSmoHwI' chImtaHvIS, HIDjolev poSmoH je. chu'meH neHmaH juSmoHlu'DI' naQ, HIDjolev poSmoH naQ. 'echlet Hab Hotlu'DI', poSmoH 'echlet Hab.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>HIDjolevvam SeHbogh 'elmoHghach. Daqvam SeHjanmey teH noblu'pu'bogh laDlu'. poSmoHmeH leQ bIngDaq ghu'vam Delchugh mu'tlhegh, HIDjolev poSmoH je. chu'meH neHmaH juSmoHlu'DI' naQ, HIDjolev poSmoH naQ. 'echlet Hab Hotlu'DI', poSmoH 'echlet Hab.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>mIlloghHom 'ab</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>HIDjolev mIlloghHom motlh 'abvaD, mIlloghHom 'ab: 25%vo' 200%Daq. mIlloghHom teqlu'DI', 100%Daq motlhmoHlu'.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>'uy 'elmoHghach 'uylu'taHvIS, wovmoHlu'bogh pa' neltaHghach 'uytaH. wovmoHlu'bogh gho botlh, naQ leSDI' QaplaH.</value></data>
@@ -6582,7 +6588,7 @@ DaH tIjomHa' PadForge 'e' DaneH'a'? chaw' tIn poQ, 'ej loQ mImlaH.</value></data
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>DuHvam qemlu'be': {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>Windows paw 'elmoHghachmeyvam 'e' bot reWASD. janmey tenwalDaq {0}vaD nellu'bogh 'elmoHghachmey yISop yIchu'. tu'qomvam nelbogh 'elmoHghachmey botmoH.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD nIqHomDaq, Windows paw {0} 'e' botbe' 'a'baqa', 'oH nelmo' 'ach nelHa'be'mo'. nellu'bogh 'elmoHghachmey yISop chu'lu'pu'DI', 'oH bot PadForge.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>gho wa'Daq latlh Daqmey moj HIDjolevHommeyDaj.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>chevlu'pu'bogh HIDjolevmey moj HIDjolevHommeyDaj. DaqDajDaq naQ Da'uyHa'DI', poS Hoch.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>botlhDaq naQ cheghDI' pagh patlh rInDI' QapmoH. reWASD lo'meH leQ lo'lu'be'.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>cha' SeHjan chev 'a'baqa'vam. PadForge nIqHomDaq, Daqvam SeHjanmey Hoch neltaHghachmeyvam laQlaH.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>vIHtaHghach Do pagh naQ moD qemlu'be'.</value></data>
@@ -6820,7 +6826,7 @@ DaH tIjomHa' PadForge 'e' DaneH'a'? chaw' tIn poQ, 'ej loQ mImlaH.</value></data
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>rutlh: chorgh ghommey wa' yIwIv, ghIq loS ngutlhmeyDaj wa' yIwIv.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>nab yImotlhmoH</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>poSmoHwI'</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Daqvam nobbogh janDaq Hoch 'elmoHghach, 'echlet Hab Sawlay HIDjolev HanDI' joq je, pagh cha' 'elmoHghach 'uylu'taHbogh nItebHa'. 'elmoHghach rap nItlh 'echlet SoQmoH, nItlh 'echlet SeH 'oH lo' je 'e' Qo'lu'chugh. chIm 'oHDI', pagh 'elmoHghach 'oH poSmoH.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Daqvam nobbogh janDaq Hoch 'elmoHghach, 'echlet Hab Sawlay HIDjolev HanDI' joq je, pagh cha' 'elmoHghach 'uylu'taHbogh nItebHa'. 'elmoHghach rap nItlh 'echlet SoQmoH, nItlh 'echlet SeH 'oH lo' je 'e' Qo'lu'chugh. chImDI' poSmoHmeH leQ, nItlh 'echlet poSmoHbogh 'elmoHghachDaj tu'lu'be'.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>poSmoHwI' yImotlhmoH</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>ghItlhmeH DaqvaD yIpoSmoH</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows nIqHommeyDaj SIr'o' legh nIqHommeyDaj je, leQ poQbe'. ghItlhmeH Daqmey Daj luchenmoH Qujmey, vaj QujDaq Dung 'elmoHghach poSmoH, pagh patlh poSmoH patlh HIDjolev poSmoH ratlh chu'lu'pu'DI'.</value></data>
@@ -6908,10 +6914,11 @@ DaH tIjomHa' PadForge 'e' DaneH'a'? chaw' tIn poQ, 'ej loQ mImlaH.</value></data
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>'uytaHmeH poH rInpa' poSmoHwI' 'uyHa'lu'DI', nItlh 'echlet poSmoH SoQmoH joq. nI' law' 'uytaHghach, pagh ta'.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>'uymeH poH qaStaHvIS poSmoHwI' wejlogh 'uylu'DI', nItlh 'echlet poSmoH SoQmoH joq.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>poSmoHwI' wa'logh 'uylu'pu'DI' 'uymeH poH rInDI', nItlh 'echlet poSmoH SoQmoH joq. 'uymeH poH qaStaHvIS cha'DIch 'uytaHghach, 'oH qIl.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Daqvam nobbogh janDaq Hoch 'elmoHghach, 'echlet Hab Sawlay HIDjolev HanDI' joq je, pagh cha' 'elmoHghach 'uylu'taHbogh nItebHa'. HIDjolev poSmoHbogh SoQmoHbogh joq 'uytaHghach wuq poSmoHmeH 'uytaHghach, 'ej vaj wovmoHlu'bogh pa' vIHmoH neH SeHmeH 'elmoHghach. chIm 'oHDI', HIDjolev poSmoH SeHmeH 'elmoHghach.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Daqvam nobbogh janDaq Hoch 'elmoHghach, 'echlet Hab Sawlay HIDjolev HanDI' joq je, pagh cha' 'elmoHghach 'uylu'taHbogh nItebHa'. HIDjolev poSmoHbogh SoQmoHbogh joq 'uytaHghach wuq poSmoHmeH 'uytaHghach, 'ej vaj wovmoHlu'bogh pa' vIHmoH neH SeHmeH 'elmoHghach. chImtaHvIS poSmoHmeH leQ, leQvam bIngDaq HIDjolev poSmoHbogh Doch'e' Del mu'tlhegh.</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} yuvlu'DI', HIDjolev poSmoH</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} 'uylu'DI', HIDjolev poSmoH</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} Hotlu'DI', HIDjolev poSmoH</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>HIDjolev poSmoH {0} HanDI'</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>HIDjolev poSmoHbogh SoQmoHbogh joq poSmoHwI' 'uytaHghach.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>poSmoHwI' 'uylu'DI', SIbI' HIDjolev poSmoH SoQmoH joq.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>poSmoHwI' 'uyHa'lu'DI', HIDjolev poSmoH SoQmoH joq.</value></data>

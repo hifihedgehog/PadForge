@@ -4451,6 +4451,7 @@ PadForge ei voinut kirjoittaa tietoja tiedostoon crash.log PadForge.exe-tiedosto
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Valitse paketin äänitiedostot</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Makro, jonka tämä solu laukaisee. Makron oma laukaisutila on voimassa, kun solu on laukaistu.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Valikko, jonka tämä solu avaa. Tämä valikko sulkeutuu, ja valittu valikko avautuu aivan kuin sen Avaava syöte -asetuksen syötettä olisi painettu. Valittu valikko sulkeutuu omien asetustensa mukaan. Kun sen kerros ei ole aktiivinen, solu ei tee mitään.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Valitse tämän solun kuvake: emoji, kuvakepaketin kohde tai kuvatiedosto.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Ei kuvaketta</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Valitse kuvake</value></data>
@@ -4891,8 +4892,10 @@ PadForge ei voinut kirjoittaa tietoja tiedostoon crash.log PadForge.exe-tiedosto
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Valitse osoitintila, jonka tämä toiminto asettaa.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Osoitintila</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Vaihtokerros</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Valikko</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Guide-LED-valon kirkkaus</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Vaihda kerros</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Avaa valikko</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Aseta Chroma-väri</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Värittää tähän virtuaaliohjaimeen liitetyt Razer-laitteet ja kaikki muut samantyyppiset Razer-laitteet yhdellä värillä toiminnon ajan.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Yllä olevan keston ajan tämä väri maalataan tähän virtuaaliohjaimeen liitettyihin Razer-laitteisiin ja kaikkiin muihin samantyyppisiin Razer-laitteisiin tai kaikkiin Razer-laitteisiin, kun Razer Chroma -rivi on liitetty. Se ohittaa valaistuksen, jonka mikä tahansa virtuaaliohjain asettaa Valot ja ääni -osiossa, ja palauttaa sitten valaistuksen. Jos haluat pitää värin niin kauan kuin laukaisinta pidetään painettuna, käytä asetuksia Pidettäessä ja Vapautukseen asti. Kun kaksi makroa värittää yhtä aikaa, luettelossa alempana oleva on etusijalla, joten sijoita täyden painalluksen makro kevyen painalluksen vastineensa alle. Kun kahden virtuaaliohjaimen makrot värittävät samantyyppistä Razer-laitetta, pienempi pelaajanumero on etusijalla. Vaatii, että Razer Synapse on käynnissä.</value></data>
@@ -4908,6 +4911,8 @@ PadForge ei voinut kirjoittaa tietoja tiedostoon crash.log PadForge.exe-tiedosto
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} ({1} ms)</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Vaihda kerrokseen {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Siirtää tämän paikan valittuun vaihtokerrokseen. Kerros pysyy aktiivisena seuraavaan vaihtoon, Lukitus- tai Kierto-aktivoijaan tai profiilin vaihtoon asti. Perus palaa peruskerrokseen. Rajaa tämä makro yllä kerrokseen, jos haluat saman painikkeen siirtyvän eri kerroksissa eri tavalla.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Avaa valikko: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Avaa yhden tämän paikan valikoista aivan kuin sen Avaava syöte -asetuksen syötettä olisi painettu. Tässä paikassa avoinna ollut valikko sulkeutuu, ja uusi valikko sulkeutuu omien asetustensa mukaan. Kun sen kerros ei ole aktiivinen, mitään ei tapahdu.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide-painikkeen LED-valo</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Guide- tai Home-painikkeen hehku</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Hehkuvan Guide- tai Home-painikkeen kirkkaus. Xbox One- ja uudemmat ohjaimet hyväksyvät sen USB-yhteydellä. Vuoden 2015 Steam Controller hyväksyy sen millä tahansa yhteydellä, ja kaikilla Steam Controller -ohjaimilla on yhteinen kirkkaus. Switch Pro Controller -ohjaimet ja oikeat Joy-Con-ohjaimet (yksin, parina tai latauskahvassa) hyväksyvät sen millä tahansa yhteydellä.</value></data>
@@ -5289,7 +5294,7 @@ PadForge ei voinut kirjoittaa tietoja tiedostoon crash.log PadForge.exe-tiedosto
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Laukeaa kerran, kun päästät irti: nosta sormi levyltä tai anna sauvan palata keskelle, kun solu on korostettuna.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Sidonta pysyy päällä koko sen ajan, kun solu on korostettuna. Napsautusta ei tarvita.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Lisää keskisolun, joka on valittuna, kun sauva tai sormi lepää aktivoinnin kuolleen alueen sisällä.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Sauvoilla se, kuinka pitkälle on työnnettävä, ennen kuin renkaan solut korostuvat ja ennen kuin valikko avautuu, kun Avaava syöte on tyhjä. Säteittäisissä valikoissa se on myös keskialue sekä sauvoille että kosketuslevyille: sen sisällä keskisolu on valittuna, jos sellainen on.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Sauvoilla se, kuinka pitkälle on työnnettävä, ennen kuin renkaan solut korostuvat ja ennen kuin valikko avautuu, kun työntäminen avaa sen. Säteittäisissä valikoissa se on myös keskialue sekä sauvoille että kosketuslevyille: sen sisällä keskisolu on valittuna, jos sellainen on.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Piirrä kunkin solun nimi näytön peittokuvaan.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Näytä web-ohjaimessa</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Näyttää tämän valikon sivuna web-ohjaimen Web-valikot-asettelussa, jossa ruudun napautus laukaisee sen solun.</value></data>
@@ -5297,12 +5302,12 @@ PadForge ei voinut kirjoittaa tietoja tiedostoon crash.log PadForge.exe-tiedosto
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Peittokuvan koko prosentteina sen normaalikoosta.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Peittokuvan peittävyys. 100 % on täysin peittävä.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Tässä solussa peittokuvassa näytettävä teksti.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Mitä tämä solu tekee laukeaessaan: ”Näppäimistön näppäin” painaa näppäimistön näppäintä, ”Ohjaimen painike” painaa tämän paikan virtuaaliohjaimen painiketta. ”Ei mitään” -asetuksella oleva solu laukeaa silti valikkokohteen lähteenä määrityksille ja makrojen laukaisimille.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Mitä tämä solu tekee laukeaessaan: ”Näppäimistön näppäin” painaa näppäimistön näppäintä, ”Ohjaimen painike” painaa tämän paikan virtuaaliohjaimen painiketta, ”Makro” laukaisee yhden tämän paikan makroista ja ”Avaa valikko” sulkee tämän valikon ja avaa toisen. ”Ei mitään” -asetuksella oleva solu laukeaa silti valikkokohteen lähteenä määrityksille ja makrojen laukaisimille.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Luetaan tähän paikkaan liitetyistä fyysisistä ohjaimista, ei virtuaaliohjaimen asettelusta. Alla olevat solut määräävät, mitä valikko lähettää.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Mukautetut akselit</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Ohjaus X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Ohjaus Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Nauhoita mitkä tahansa kaksi akselia valikon ohjaamiseen, kumpikin aktivoinnin kuolleen alueen yli työnnettynä. Kun Avaava syöte on tyhjä, tämä työntö avaa myös valikon. Näin ohjaussauvat, ratit ja muut kuin peliohjaimet voivat käyttää valikoita.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Nauhoita mitkä tahansa kaksi akselia valikon ohjaamiseen, kumpikin aktivoinnin kuolleen alueen yli työnnettynä. Kun Avaava syöte -asetuksen alla oleva rivi ilmoittaa niin, tämä työntö avaa myös valikon. Näin ohjaussauvat, ratit ja muut kuin peliohjaimet voivat käyttää valikoita.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Napsautussyöte</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Painike, jota laukaisutilat Napsautettaessa ja Napsautuksen vapautuessa käyttävät, nauhoitettavissa mistä tahansa liitetystä laitteesta. Tyhjä käyttää isännän oletusta: sauvan painallusta tai kosketuslevyn napsautusta. Mukautetuilla akseleilla avattavilla valikoilla ei ole oletusta, joten nauhoita painike, jos haluat käyttää näitä laukaisutiloja.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(isännän oletus)</value></data>
@@ -5613,6 +5618,7 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Puhu painamalla -toiminto puhemakroille: kun tätä makroa pidetään, tunnistin kuuntelee. Aseta Hallitse puhemakroja -kohdassa Kuuntelu-asetukseksi Puhu painamalla.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Mikrofoni</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (makroa ei ole)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (valikkoa ei ole)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5726,7 +5732,7 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Ohjaava syöte</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Fyysinen syöte, joka ohjaa korostettua solua, kun kerros pitää tämän valikon auki.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Luetaan tähän paikkaan liitetyistä fyysisistä ohjaimista. Kerros avaa valikon ja tämä syöte ohjaa sitä. Valikon solut määräävät, mitä se lähettää.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Syöte, joka ohjaa tätä valikkoa, luettuna paikkaan liitetyistä fyysisistä ohjaimista. Kun Avaava syöte on tyhjä, se avaa myös valikon: sauva, kun sitä työnnetään aktivoinnin kuolleen alueen yli, kosketuslevy kosketuksesta.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Syöte, joka ohjaa tätä valikkoa, luettuna paikkaan liitetyistä fyysisistä ohjaimista. Kun Avaava syöte -asetuksen alla oleva rivi ilmoittaa niin, se avaa myös valikon: sauva, kun sitä työnnetään aktivoinnin kuolleen alueen yli, kosketuslevy kosketuksesta.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Kuvakkeen koko</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Kuvakkeen koko suhteessa valikon normaaliin kuvakekokoon, 25–200 %. Kuvakkeen tyhjentäminen palauttaa arvoksi 100 %.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Pitää korostetun solun sidonnan päällä, kun napsautussyötettä pidetään painettuna. Korostettu säteittäinen keskusta voi laueta sauvan ollessa levossa.</value></data>
@@ -6561,7 +6567,6 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Tämä profiili viittaa erikoistoimintoon, jota ei löydy Actions.xml-tiedostosta Profiles-kansion vierestä: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Tätä asetusta ei saatu mukaan: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD esti nämä syötteet pääsemästä Windowsiin. Ota Estä määritetyt syötteet käyttöön laitteelle {0} Laitteet-sivulla, jolloin tämän profiilin määrittämät syötteet estetään.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Sen alivalikoista tuli lisää paikkoja samalle renkaalle.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Vahvistuu, kun sauva palaa keskelle tai taso päättyy. reWASDin Apply-painiketta ei käytetä.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Tämä tiedosto pitää kaksi ohjainta erillään. PadForge-ssa mikä tahansa paikan ohjain laukaisee nämä määritykset.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Liikenopeutta tai pyyhkäisyä ei saatu mukaan.</value></data>
@@ -6747,7 +6752,7 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Daisy-kehä: valitse yksi kahdeksasta ryhmästä ja sitten yksi sen neljästä merkistä.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Palauta asettelu</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Avaava syöte</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Mikä tahansa syöte tähän paikkaan määritetyllä laitteella, kosketuslevyn ele tai valikon solu mukaan lukien, tai kaksi yhdessä pidettyä. Sama syöte sulkee näppäimistön, ellei jokin näppäimistön ohjaus käytä sitä myös. Tyhjä tarkoittaa, ettei mikään syöte avaa sitä.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Mikä tahansa syöte tähän paikkaan määritetyllä laitteella, kosketuslevyn ele tai valikon solu mukaan lukien, tai kaksi yhdessä pidettyä. Sama syöte sulkee näppäimistön, ellei jokin näppäimistön ohjaus käytä sitä myös. Tyhjä tarkoittaa, ettei mikään sen oma syöte avaa sitä.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Palauta avaava syöte</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Avaa tekstikentille</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows-sovelluksissa ja selaimissa ilman painiketta. Pelit piirtävät omat tekstikenttänsä, joten pelissä näppäimistö avautuu yllä olevalla syötteellä tai sen kerroksella, kun Kerros pitää valikon auki on käytössä.</value></data>
@@ -6832,10 +6837,11 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Avaa tai sulkee näppäimistön, kun Avaava syöte vapautetaan ennen pitoaikaa. Pidempi painallus ei tee mitään.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Avaa tai sulkee näppäimistön, kun Avaava syöte painetaan kolmesti painallusikkunan sisällä.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Avaa tai sulkee näppäimistön, kun painallusikkuna päättyy yhden Avaava syöte -painalluksen jälkeen. Toinen painallus ikkunan sisällä peruuttaa sen.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Mikä tahansa syöte tähän paikkaan määritetyllä laitteella, kosketuslevyn ele tai valikon solu mukaan lukien, tai kaksi yhdessä pidettyä. Avaava painallus määrää, miten sen painallus avaa ja sulkee valikon, ja Ohjaava syöte vain siirtää korostusta. Tyhjä tarkoittaa, että Ohjaava syöte avaa valikon.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Mikä tahansa syöte tähän paikkaan määritetyllä laitteella, kosketuslevyn ele tai valikon solu mukaan lukien, tai kaksi yhdessä pidettyä. Avaava painallus määrää, miten sen painallus avaa ja sulkee valikon, ja Ohjaava syöte vain siirtää korostusta. Kun Avaava syöte on tyhjä, sen alla oleva rivi kertoo, mikä avaa valikon.</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Valikko avautuu työntämällä: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Valikko avautuu painamalla: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Valikko avautuu koskettamalla: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Valikko avautuu solusta, joka on valikossa: {0}</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Avaava syöte -asetuksen painallus, joka avaa tai sulkee valikon.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Avaa tai sulkee valikon heti, kun Avaava syöte painetaan.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Avaa tai sulkee valikon, kun Avaava syöte vapautetaan.</value></data>
@@ -7372,6 +7378,7 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>kukin suunta pidetään päällä, kun sitä painetaan (Steam-asetus analoginen emulointi kytkee suuntaa päälle ja pois pulsseina, jotka pitenevät mitä kauemmas painetaan)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>kevyen painalluksen aktivoija syötteellä, jolla ei ole analogista lukemaa (Steam ei laukaise sitä koskaan)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD-issa {0} pääsee silti Windows-iin, koska tiedosto määrittää sen ilman määrityksen poistoa. Kun Estä määritetyt syötteet on käytössä, PadForge estää sen.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Sen alivalikoista tuli omia valikoitaan. Kukin avautuu, kun päästät sauvan irti sen paikan kohdalla.</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows muotoilee säteittäisen sauvan asetuksia {0} työnnön kulman mukaan. PadForge-n sauvakortti toistaa suoran työnnön samoin ja vinon eri tavalla.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows skaalaa gyron kuolleen alueen kullakin akselilla liikkeen kulman mukaan. PadForge poistaa koko kuolleen alueen jokaiselta akselilta, joten suora liike toistuu samoin ja hidas vino liike alkaa myöhemmin.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Tasot säätävät kohdetta {0} eri tavoin, joten kullakin on omat säätönsä, ja käyrä tulee mukaan lähimpänä potenssikäyränä.</value></data>

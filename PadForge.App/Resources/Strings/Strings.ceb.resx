@@ -3505,6 +3505,7 @@ Dili masulat sa PadForge ang mga detalye sa crash.log tupad sa PadForge.exe. Aro
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Pagpili og mga file sa tingog para sa package</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Macro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Ang macro nga gipalihok niini nga cell. Ang kaugalingong trigger mode sa macro magamit samtang gipalihok ang cell.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Ang menu nga ablihan niini nga cell. Mosira kini nga menu, ug moabli ang napili nga menu nga daw gipislit ang “Moabli gamit ang” niini. Mosira ang napili nga menu sumala sa kaugalingong mga setting niini. Samtang dili aktibo ang layer niini, walay buhaton ang cell.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Pilia ang icon niini nga cell: usa ka emoji, usa ka entry gikan sa package sa icon, o usa ka file sa hulagway.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Walay icon</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Pagpili og icon</value></data>
@@ -3929,8 +3930,10 @@ Dili masulat sa PadForge ang mga detalye sa crash.log tupad sa PadForge.exe. Aro
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Pilia ang pointer mode nga i-apply niini nga aksyon.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Pointer mode</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Layer sa shift</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Kahayag sa Guide LED</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Ilisan ang layer</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Ablihi ang menu</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Itakda ang kolor sa Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Pintalan ang mga Razer device nga gi-assign niini nga virtual nga controller, ug ang matag laing Razer device nga parehas og klase, og usa ka kolor samtang nagdagan ang aksyon.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Sulod sa gidugayon sa ibabaw, ipintal kini nga kolor sa mga Razer device nga gi-assign niini nga virtual controller ug sa matag ubang Razer device sa ilang matang, o sa matag Razer device kon gi-assign ang Razer Chroma row. Molabaw kini sa suga nga gi-set sa bisan unsang virtual controller ubos sa Suga ug tingog, dayon iuli ang suga. Aron kuptan ang kolor samtang gikuptan ang trigger, gamita ang Samtang gikuptan uban sa Hangtod buhian. Kon duha ka macro ang dungan nga mopintal, ang mas ubos sa lista ang modaog, busa ibutang ang full-press nga macro sa ubos sa iyang soft-press nga kaparis. Kon ang mga macro sa duha ka virtual controller mopintal sa samang matang sa Razer device, ang mas gamay nga numero sa player ang modaog. Kinahanglan nga nagdagan ang Razer Synapse.</value></data>
@@ -3946,6 +3949,8 @@ Dili masulat sa PadForge ang mga detalye sa crash.log tupad sa PadForge.exe. Aro
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} sulod sa {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Ibalhin sa layer {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Ibalhin kini nga slot ngadto sa napili nga shift layer. Magpabilin nga aktibo ang layer hangtod sa laing switch, usa ka Latch o Cycle activator, o pagbalhin og profile. Ang Base mobalik sa base layer. I-scope kini nga macro sa usa ka layer sa ibabaw aron ang samang button molukso sa lain matag layer.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Ablihi ang menu: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Moabli sa usa sa mga menu niini nga slot nga daw gipislit ang “Moabli gamit ang” niini. Mosira ang menu nga bukas niini nga slot, ug ang bag-o mosira sumala sa kaugalingong mga setting niini. Samtang dili aktibo ang layer niini, walay mahitabo.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED sa Guide button</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Ang suga sa Guide o Home button</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Kahayag sa nagsiga nga Guide o Home button. Ang Xbox One ug mas bag-ong mga controller modawat niini sa USB. Ang 2015 Steam Controller modawat niini sa bisan unsang koneksyon, ug ang tanang Steam Controller managsama og usa ka kahayag. Ang mga Switch Pro Controller ug tuo nga Joy-Con (nag-inusara, gipares, o sa charging grip) modawat niini sa bisan unsang koneksyon.</value></data>
@@ -4297,7 +4302,7 @@ Dili masulat sa PadForge ang mga detalye sa crash.log tupad sa PadForge.exe. Aro
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Mo-fire kausa kung mobuhi ka: ibayaw ang imong tudlo gikan sa pad, o pabalika ang stick sa tunga samtang gi-highlight ang usa ka cell.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Ang binding gikuptan sa tibuok panahon nga gi-highlight ang cell. Dili kinahanglan og click.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Modugang og cell sa tunga, nga mapili samtang ang stick o tudlo anaa sa sulod sa Deadzone sa pagsugod.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Para sa mga stick, unsa kalayo ang pagtulod sa dili pa mo-highlight ang mga cell sa ring, ug sa dili pa moabli ang menu samtang walay gitakda sa Moabli gamit ang. Sa mga radial menu, kini usab ang tunga nga rehiyon para sa mga stick ug touchpad: sa sulod niini, mapili ang cell sa tunga kung aduna.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Para sa mga stick, unsa kalayo ang pagtulod sa dili pa mo-highlight ang mga cell sa ring, ug sa dili pa moabli ang menu kon ang pagtulod maoy moabli niini. Sa mga radial menu, kini usab ang tunga nga rehiyon para sa mga stick ug touchpad: sa sulod niini, mapili ang cell sa tunga kung aduna.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Idrowing ang label sa matag cell sa overlay sa screen.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Ipakita sa web controller</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Ipakita kini nga menu isip panid sa layout nga Mga web menu sa web controller, diin ang pag-tap sa tile mo-fire sa cell niini.</value></data>
@@ -4305,12 +4310,12 @@ Dili masulat sa PadForge ang mga detalye sa crash.log tupad sa PadForge.exe. Aro
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Gidak-on sa overlay, sa porsyento sa normal niini nga gidak-on.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Opacity sa overlay. Ang 100% hingpit nga solido.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Teksto nga gipakita niini nga cell sa overlay.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Unsa ang buhaton niini nga cell kung mo-fire: ang “Key sa keyboard” mopislit og key sa keyboard, ang “Button sa controller” mopislit og button sa virtual nga controller niini nga slot. Ang cell nga gitakda sa “Wala” mo-fire gihapon isip menu item source para sa mga mapping ug macro trigger.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Unsa ang buhaton niini nga cell kung mo-fire: ang “Key sa keyboard” mopislit og key sa keyboard, ang “Button sa controller” mopislit og button sa virtual nga controller niini nga slot, ang “Macro” mopalihok sa usa sa mga macro niini nga slot, ug ang “Ablihi ang menu” mosira niini nga menu ug moabli og lain. Ang cell nga gitakda sa “Wala” mo-fire gihapon isip menu item source para sa mga mapping ug macro trigger.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Gibasa gikan sa mga pisikal nga controller nga gi-assign niini nga slot, dili gikan sa layout sa virtual nga controller. Ang mga cell sa ubos mosulti kung unsa ang output sa menu.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Kustom nga mga axis</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Pagiya sa X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Pagiya sa Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>I-record ang bisan unsang duha ka axis aron igiya ang menu, matag usa gitulod lapas sa Deadzone sa pagsugod. Samtang walay gitakda sa Moabli gamit ang, kana nga tulod moabli usab sa menu. Ingon niini nga ang mga joystick, wheel, ug ubang dili gamepad nga device makadala og menu.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>I-record ang bisan unsang duha ka axis aron igiya ang menu, matag usa gitulod lapas sa Deadzone sa pagsugod. Kon mao kana ang giingon sa linya ubos sa “Moabli gamit ang”, kana nga tulod moabli usab sa menu. Ingon niini nga ang mga joystick, wheel, ug ubang dili gamepad nga device makadala og menu.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Input sa click</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Ang button nga gamiton sa mga fire mode nga Sa pag-click ug Sa pagbuhi sa click, ma-record gikan sa bisan unsang gi-assign nga device. Kung walay sulod, magpabilin ang default sa host: ang stick click o ang trackpad click. Ang mga opener nga Kustom nga mga axis walay default, busa pag-record og usa aron magamit kadtong mga fire mode.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(default sa host)</value></data>
@@ -4606,6 +4611,7 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Pislita aron mosulti para sa mga voice macro: samtang gikuptan kini nga macro, maminaw ang recognizer. Itakda ang Pagpaminaw ngadto sa Pislita aron mosulti sa Dumalaha ang mga voice macro.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Mikropono</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (walay ingon nga macro)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (walay ingon nga menu)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -4715,7 +4721,7 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Igiya gamit ang</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Ang pisikal nga input nga mogiya sa gi-highlight nga cell samtang ang layer nagpabiling abli niini nga menu.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Gibasa gikan sa pisikal nga mga controller nga na-assign niini nga slot. Ang layer moabli sa menu, ug kini nga input mogiya niini. Ang mga cell niini maoy motino sa iyang output.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Ang input nga mogiya niini nga menu, gibasa gikan sa pisikal nga mga controller nga na-assign sa slot. Samtang walay sulod ang “Moabli gamit ang”, moabli usab kini sa menu: ang stick kon iduso lapas sa “Deadzone sa pagsugod”, ang touchpad kon hikapon.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Ang input nga mogiya niini nga menu, gibasa gikan sa pisikal nga mga controller nga na-assign sa slot. Kon mao kana ang giingon sa linya ubos sa “Moabli gamit ang”, moabli usab kini sa menu: ang stick kon iduso lapas sa “Deadzone sa pagsugod”, ang touchpad kon hikapon.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Gidak-on sa icon</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Gidak-on sa icon kumpara sa normal nga gidak-on sa icon sa menu, gikan 25% hangtod 200%. Ang paghawan sa icon mo-reset niini sa 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Kuptan ang binding sa gi-highlight nga cell samtang gikuptan ang Input sa click. Ang gi-highlight nga tunga sa radial mahimong mo-fire samtang nagpahulay ang stick.</value></data>
@@ -6032,7 +6038,7 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Wala nadala kini nga setting: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>Gipugngan sa reWASD kini nga mga input nga makaabot sa Windows. I-on ang “Babagi ang na-map nga mga input” para sa {0} sa page sa Devices, nga mopugong sa mga gi-map niini nga profile.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Sa reWASD, ang {0} makaabot gihapon sa Windows tungod kay gi-map kini sa file nga walay unmap. Kung naka-on ang “Babagi ang na-map nga mga input”, pugngan kini sa PadForge.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Ang mga sub-menu niini nahimong dugang mga slot sa usa ka ring.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Ang mga sub-menu niini nahimong kaugalingong mga menu. Moabli ang matag usa kung buhian nimo ang stick sa slot niini.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Mo-commit kung mobalik sa tunga ang stick o matapos ang layer. Wala gigamit ang Apply button sa reWASD.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Kini nga file nagbulag sa duha ka controller. Sa PadForge, bisan unsang controller sa slot mopaandar niini nga mga mapping.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Wala nadala ang kapaspas sa paglihok o ang flick.</value></data>
@@ -6155,7 +6161,7 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Ang daisy wheel: pagpili og usa sa walo ka grupo, unya usa sa upat ka karakter niini.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>I-reset ang layout</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Moabli gamit ang</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Bisan unsang input sa device nga na-assign niini nga slot, apil ang gesture sa touchpad o cell sa menu, o duha nga dungan gikuptan. Ang samang input mosira sa keyboard, gawas kon gigamit usab kini sa usa ka control sa keyboard. Kon walay sulod, walay input nga moabli niini.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Bisan unsang input sa device nga na-assign niini nga slot, apil ang gesture sa touchpad o cell sa menu, o duha nga dungan gikuptan. Ang samang input mosira sa keyboard, gawas kon gigamit usab kini sa usa ka control sa keyboard. Kon walay sulod, ang keyboard walay kaugalingong input nga moabli niini.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>I-reset ang Moabli gamit ang</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Ablihi para sa mga text box</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Sa mga app sa Windows ug sa mga browser, walay button. Ang mga dula nagdrowing sa ilang kaugalingong text box, busa sa dula moabli kini gamit ang input sa ibabaw, o gamit ang layer niini kon naka-on ang “Ang layer magpabiling abli sa menu”.</value></data>
@@ -6238,7 +6244,7 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Moabli o mosira sa keyboard kon buhian ang “Moabli gamit ang” sa dili pa matapos ang gidugayon sa pagkupot. Ang mas taas nga pislit walay mahimo.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Moabli o mosira sa keyboard kon pislitan ang “Moabli gamit ang” katulo sulod sa panahon sa pagpislit.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Moabli o mosira sa keyboard kon matapos ang panahon sa pagpislit human sa usa ka pislit sa “Moabli gamit ang”. Ang ikaduhang pislit sulod sa maong panahon mokansela niini.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Bisan unsang input sa device nga na-assign niini nga slot, apil ang gesture sa touchpad o cell sa menu, o duha nga dungan gikuptan. Ang “Moabli sa” maoy motino kon giunsa pag-abli ug pagsira sa menu sa pislit niini, ug ang “Igiya gamit ang” molihok na lang sa highlight. Kon walay sulod, ang “Igiya gamit ang” ang moabli sa menu.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Bisan unsang input sa device nga na-assign niini nga slot, apil ang gesture sa touchpad o cell sa menu, o duha nga dungan gikuptan. Ang “Moabli sa” maoy motino kon giunsa pag-abli ug pagsira sa menu sa pislit niini, ug ang “Igiya gamit ang” molihok na lang sa highlight. Kon walay sulod ang “Moabli gamit ang”, ang linya sa ubos niini nagsulti kon unsa ang moabli sa menu.</value></data>
   <data name="Voice_MoreHint" xml:space="preserve"><value>Pagpaminaw on o off, mode, kasiguroan</value></data>
   <data name="RemoteLink_PasswordSetTitle" xml:space="preserve"><value>Pagbutang og password</value></data>
   <data name="RemoteLink_PasswordUnlockTitle" xml:space="preserve"><value>Ablihi ang Remote Link</value></data>
@@ -6988,6 +6994,7 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Ang pagduso sa {0} moabli sa menu</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Ang pagpislit sa {0} moabli sa menu</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Ang paghikap sa {0} moabli sa menu</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Ang usa ka cell sa {0} moabli sa menu</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Ang pislit sa “Moabli gamit ang” nga moabli o mosira sa menu.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Moabli o mosira sa menu dayon kon pislitan ang “Moabli gamit ang”.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Moabli o mosira sa menu kon buhian ang “Moabli gamit ang”.</value></data>

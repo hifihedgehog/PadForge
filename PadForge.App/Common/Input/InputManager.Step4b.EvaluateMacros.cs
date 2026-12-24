@@ -3954,6 +3954,14 @@ namespace PadForge.Common.Input
                     break;
                 }
 
+                case MacroActionType.OpenMenu:
+                    // Open Menu (#630) on the macro's own slot. A Switch Layer
+                    // step before it has already switched, so the menu can be
+                    // one of the new layer.
+                    OpenMenuFromMacro(macro.PadIndex, action.OpenMenuId);
+                    AdvanceAction(macro);
+                    break;
+
                 case MacroActionType.HeadphoneVolumeUp:
                 case MacroActionType.HeadphoneVolumeDown:
                 {
@@ -6908,6 +6916,12 @@ namespace PadForge.Common.Input
                     AdvanceAction(macro);
                     break;
                 }
+
+                case MacroActionType.OpenMenu:
+                    // The twin of the slot-macro dispatch above (#630).
+                    OpenMenuFromMacro(macro.PadIndex, action.OpenMenuId);
+                    AdvanceAction(macro);
+                    break;
             }
         }
 

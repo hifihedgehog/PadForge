@@ -1747,6 +1747,7 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Modo puntero</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Guide LED brillo</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Emoambue capa</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Embojuruja menú</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Emoĩ sa'y Chroma</value></data>
   <data name="MacroAction_Type_ShowDreamcastScreen" xml:space="preserve"><value>Ehechauka pantalla Dreamcast</value></data>
   <data name="Macro_Dreamcast_Pictures" xml:space="preserve"><value>Ta'angakuéra</value></data>
@@ -3610,4 +3611,17 @@ PadForge ndaikatúi ohai detalle crash.log-pe PadForge.exe ykére. Remombe'u hag
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Eñongatu ñembosarái sa'y</value></data>
   <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Mboy tiempopa ko mba'e'oka oñongatu tesape peteĩ ñembosarái omoĩva'ekue. Ojepapa ñembosarái ñesẽ paha guive, taha'e ha'éva, vibración avei. Upéi jugador sa'y ou jey. “Ñembosarái oñemboty peve” oñongatu tesape ñembosarái programa opa peve. PadForge ndoikuaáiramo mba'e programa-pa upéva, oñongatu tesape 15 segundo aja.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Ñembosarái oñemboty peve</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menú ko celda ombojurujáva. Ko menú oñemboty, ha menú ojeporavóva ojejuruja Opens With ojejopyramoguáicha. Menú ojeporavóva oñemboty iñemboheko tee he'iháicha. Icapa ndahendýi aja, celda ndojapói mba'eve.</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menú</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Embojuruja menú: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Ombojuruja peteĩ menú ko tenda mba'éva Opens With ojejopyramoguáicha. Menú ijurujáva ko tendápe oñemboty, ha ipyahúva oñemboty iñemboheko tee he'iháicha. Icapa ndahendýi aja, mba'eve ndoikói.</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (ndaipóri upéicha menú)</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Umi isubmenú ko'ág̃a ha'e menú ha'eñóva. Peteĩteĩ ojejuruja repoi vove palancagui itendápe.</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Peteĩ celda {0} mba'éva ombojuruja menú</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Mba'épa ojapo ko celda oñemyendývo: “Teclado tecla” ojopy peteĩ teclado tecla, “Mando votõ” ojopy peteĩ votõ ko tenda mando virtualpe, “Macro” omoñepyrũ peteĩ macro ko tenda mba'éva, ha “Embojuruja menú” omboty ko menú ha ombojuruja ambue. Peteĩ celda oñemoĩva “Mba'eve”-pe oñemyendy gueteri menú ítem ramo, ojeporu hag̃ua mapeo ha macro moñepyrũrã.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Oimeraẽ jeike peteĩ mba'e'oka oñemoĩva ko tendápe guive, peteĩ touchpad gesto térã menú celda avei, térã mokõi ojejopýva oñondive. Opens On he'i mba'éichapa ijejopy ombojuruja ha omboty menú, ha upévo Steer With omongu'e añoite jeporavo. Opens With nandi jave, línea oĩva iguýpe he'i mba'épa ombojuruja menú.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Jeike oisãmbyhýva ko menú, ojeleéva umi mando físico oñemoĩva tendápe guive. Línea oĩva Opens With guýpe he'i ramo, ombojuruja avei menú: peteĩ palanca ojemyaña vove Engage Deadzone ári, peteĩ touchpad ojepoko vove hese.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Egraba oimeraẽ mokõi eje reisãmbyhy hag̃ua menú, peteĩteĩ ojemyañáva Engage Deadzone ári. Línea oĩva Opens With guýpe he'i ramo, upe ñemyaña ombojuruja avei menú. Péicha joystick, volante ha ambue mba'e'oka ndaha'éiva gamepad oguereko menú.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Palancakuérape g̃uarã, mboy peve ojemyañava'erã celdakuéra círculo pegua ojehechauka mboyve, ha menú ojejuruja mboyve ñemyaña ombojurujárõ chupe. Menú radialkuérape ha'e avei región mbytegua palanca ha touchpad-pe g̃uarã: hyepýpe, ojeporavo celda mbytegua oĩ jave.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Oimeraẽ jeike peteĩ mba'e'oka oñemoĩva ko tendápe guive, peteĩ touchpad gesto térã menú celda avei, térã mokõi ojejopýva oñondive. Upe jeikénte avei omboty teclado, ndaha'éiramo peteĩ teclado control oipurúva avei upéva. Nandi ramo, ndaipóri ijeike tee ombojurujáva chupe.</value></data>
 </root>

@@ -4325,6 +4325,7 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>ಪ್ಯಾಕೇಜ್‌ಗಾಗಿ ಧ್ವನಿ ಫೈಲ್‌ಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>ಮ್ಯಾಕ್ರೋ</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>ಈ ಸೆಲ್ ಪ್ರಚೋದಿಸುವ ಮ್ಯಾಕ್ರೋ. ಸೆಲ್ ಕಾರ್ಯಗತವಾದಾಗ ಮ್ಯಾಕ್ರೋದ ಸ್ವಂತ ಟ್ರಿಗರ್ ಮೋಡ್ ಅನ್ವಯವಾಗುತ್ತದೆ.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>ಈ ಕೋಶ ತೆರೆಯುವ ಮೆನು. ಈ ಮೆನು ಮುಚ್ಚುತ್ತದೆ, ಮತ್ತು ಆರಿಸಿದ ಮೆನು ಅದರ "ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ" ಒತ್ತಿದಂತೆ ತೆರೆಯುತ್ತದೆ. ಆರಿಸಿದ ಮೆನು ತನ್ನದೇ ಸೆಟ್ಟಿಂಗ್‌ಗಳ ಪ್ರಕಾರ ಮುಚ್ಚುತ್ತದೆ. ಅದರ ಲೇಯರ್ ಸಕ್ರಿಯವಾಗಿಲ್ಲದಿರುವಾಗ, ಕೋಶವು ಏನೂ ಮಾಡುವುದಿಲ್ಲ.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>ಈ ಸೆಲ್‌ನ ಐಕಾನ್ ಆಯ್ಕೆಮಾಡಿ: ಎಮೋಜಿ, ಐಕಾನ್ ಪ್ಯಾಕೇಜ್‌ನ ಒಂದು ನಮೂದು, ಅಥವಾ ಚಿತ್ರ ಫೈಲ್.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>ಐಕಾನ್ ಇಲ್ಲ</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>ಐಕಾನ್ ಆಯ್ಕೆಮಾಡಿ</value></data>
@@ -4762,8 +4763,10 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>ಈ ಕ್ರಿಯೆ ಅನ್ವಯಿಸುವ ಪಾಯಿಂಟರ್ ಮೋಡ್ ಆರಿಸಿ.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>ಪಾಯಿಂಟರ್ ಮೋಡ್</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>ಶಿಫ್ಟ್ ಲೇಯರ್</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>ಮೆನು</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>ಗೈಡ್ LED ಪ್ರಕಾಶಮಾನತೆ</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>ಲೇಯರ್ ಬದಲಿಸಿ</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>ಮೆನು ತೆರೆಯಿರಿ</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>ಕ್ರೋಮಾ ಬಣ್ಣ ಹೊಂದಿಸಿ</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>ಕ್ರಿಯೆ ನಡೆಯುವಾಗ, ಈ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ಗೆ ನಿಯೋಜಿಸಿದ Razer ಸಾಧನಗಳಿಗೆ ಮತ್ತು ಅವುಗಳ ಬಗೆಯ ಇತರ ಪ್ರತಿ Razer ಸಾಧನಕ್ಕೆ ಒಂದು ಬಣ್ಣ ಹಚ್ಚುತ್ತದೆ.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>ಮೇಲಿನ ಅವಧಿಗೆ, ಈ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ಗೆ ನಿಯೋಜಿಸಿದ Razer ಸಾಧನಗಳ ಮೇಲೆ ಮತ್ತು ಅವುಗಳ ಬಗೆಯ ಇತರ ಪ್ರತಿ Razer ಸಾಧನದ ಮೇಲೆ ಈ ಬಣ್ಣವನ್ನು ಹಚ್ಚುತ್ತದೆ, ಅಥವಾ Razer Chroma ಸಾಲು ನಿಯೋಜಿತವಾಗಿದ್ದರೆ ಪ್ರತಿ Razer ಸಾಧನದ ಮೇಲೆ. ಇದು ಯಾವುದೇ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್ ತನ್ನ ಬೆಳಕು ಮತ್ತು ಧ್ವನಿ ವಿಭಾಗದಲ್ಲಿ ಹೊಂದಿಸುವ ಬೆಳಕನ್ನು ಮೀರಿಸಿ, ನಂತರ ಬೆಳಕನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ. ಟ್ರಿಗರ್ ಒತ್ತಿ ಹಿಡಿದಿರುವವರೆಗೆ ಬಣ್ಣ ಉಳಿಸಿಕೊಳ್ಳಲು, "ಬಿಡುಗಡೆಯವರೆಗೆ" ಜೊತೆಗೆ "ಒತ್ತಿ ಹಿಡಿದಿರುವಾಗ" ಬಳಸಿ. ಎರಡು ಮ್ಯಾಕ್ರೋಗಳು ಒಂದೇ ಸಮಯದಲ್ಲಿ ಬಣ್ಣ ಹಚ್ಚಿದರೆ, ಪಟ್ಟಿಯಲ್ಲಿ ಕೆಳಗಿರುವುದು ಗೆಲ್ಲುತ್ತದೆ, ಆದ್ದರಿಂದ ಪೂರ್ಣ ಒತ್ತುವಿಕೆಯ ಮ್ಯಾಕ್ರೋವನ್ನು ಅದರ ಸಾಫ್ಟ್-ಪ್ರೆಸ್ ಜೋಡಿಯ ಕೆಳಗೆ ಇರಿಸಿ. ಎರಡು ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ಗಳ ಮ್ಯಾಕ್ರೋಗಳು ಒಂದೇ ಬಗೆಯ Razer ಸಾಧನಕ್ಕೆ ಬಣ್ಣ ಹಚ್ಚಿದರೆ, ಚಿಕ್ಕ ಆಟಗಾರ ಸಂಖ್ಯೆ ಗೆಲ್ಲುತ್ತದೆ. Razer Synapse ಚಾಲನೆಯಲ್ಲಿರಬೇಕು.</value></data>
@@ -4779,6 +4782,8 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>{1} ms ಗೆ ಕ್ರೋಮಾ {0}</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>ಲೇಯರ್ {0} ಗೆ ಬದಲಿಸಿ</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>ಈ ಸ್ಲಾಟ್ ಅನ್ನು ಆರಿಸಿದ ಶಿಫ್ಟ್ ಲೇಯರ್‌ಗೆ ಜಿಗಿಸುತ್ತದೆ. ಇನ್ನೊಂದು ಬದಲಾವಣೆ, ಲ್ಯಾಚ್ ಅಥವಾ ಸೈಕಲ್ ಸಕ್ರಿಯಕಾರಕ, ಅಥವಾ ಪ್ರೊಫೈಲ್ ಬದಲಾವಣೆಯವರೆಗೆ ಲೇಯರ್ ಸಕ್ರಿಯವಾಗಿರುತ್ತದೆ. ಬೇಸ್ ಮೂಲ ಲೇಯರ್‌ಗೆ ಹಿಂತಿರುಗಿಸುತ್ತದೆ. ಒಂದೇ ಬಟನ್ ಪ್ರತಿ ಲೇಯರ್‌ನಲ್ಲಿ ಬೇರೆ ಬೇರೆ ಜಿಗಿಯುವಂತೆ ಮಾಡಲು ಈ ಮ್ಯಾಕ್ರೋವನ್ನು ಮೇಲಿನ ಲೇಯರ್‌ಗೆ ಸೀಮಿತಗೊಳಿಸಿ.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>ಮೆನು ತೆರೆಯಿರಿ: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>ಈ ಸ್ಲಾಟ್‌ನ ಮೆನುಗಳಲ್ಲಿ ಒಂದನ್ನು ಅದರ "ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ" ಒತ್ತಿದಂತೆ ತೆರೆಯುತ್ತದೆ. ಈ ಸ್ಲಾಟ್‌ನಲ್ಲಿ ತೆರೆದಿದ್ದ ಮೆನು ಮುಚ್ಚುತ್ತದೆ, ಮತ್ತು ಹೊಸದು ತನ್ನದೇ ಸೆಟ್ಟಿಂಗ್‌ಗಳ ಪ್ರಕಾರ ಮುಚ್ಚುತ್ತದೆ. ಅದರ ಲೇಯರ್ ಸಕ್ರಿಯವಾಗಿಲ್ಲದಿರುವಾಗ, ಏನೂ ಆಗುವುದಿಲ್ಲ.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>ಗೈಡ್ ಬಟನ್ LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>ಗೈಡ್ ಅಥವಾ ಹೋಮ್ ಬಟನ್‌ನ ಹೊಳಪು</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>ಬೆಳಗುವ ಗೈಡ್ ಅಥವಾ ಹೋಮ್ ಬಟನ್‌ನ ಪ್ರಕಾಶಮಾನತೆ. Xbox One ಮತ್ತು ನಂತರದ ಕಂಟ್ರೋಲರ್‌ಗಳು ಇದನ್ನು USB ಮೂಲಕ ಸ್ವೀಕರಿಸುತ್ತವೆ. 2015 Steam Controller ಇದನ್ನು ಯಾವುದೇ ಸಂಪರ್ಕದಲ್ಲಿ ಸ್ವೀಕರಿಸುತ್ತದೆ, ಮತ್ತು ಎಲ್ಲಾ Steam Controller ಗಳು ಒಂದೇ ಪ್ರಕಾಶಮಾನತೆ ಹಂಚಿಕೊಳ್ಳುತ್ತವೆ. Switch Pro Controller ಗಳು ಮತ್ತು ಬಲ Joy-Con ಗಳು (ಒಂಟಿಯಾಗಿ, ಜೋಡಿಯಾಗಿ, ಅಥವಾ ಚಾರ್ಜಿಂಗ್ ಗ್ರಿಪ್‌ನಲ್ಲಿ) ಇದನ್ನು ಯಾವುದೇ ಸಂಪರ್ಕದಲ್ಲಿ ಸ್ವೀಕರಿಸುತ್ತವೆ.</value></data>
@@ -5167,7 +5172,7 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>ನೀವು ಬಿಟ್ಟಾಗ ಒಮ್ಮೆ ನಡೆಯುತ್ತದೆ: ಕೋಶ ಹೈಲೈಟ್ ಆಗಿರುವಾಗ ಬೆರಳನ್ನು ಪ್ಯಾಡ್‌ನಿಂದ ಎತ್ತಿ, ಅಥವಾ ಸ್ಟಿಕ್ ಅನ್ನು ಕೇಂದ್ರಕ್ಕೆ ಮರಳಲು ಬಿಡಿ.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>ಕೋಶ ಹೈಲೈಟ್ ಆಗಿರುವ ಎಲ್ಲಾ ಸಮಯ ಬೈಂಡಿಂಗ್ ಹಿಡಿದಿರುತ್ತದೆ. ಕ್ಲಿಕ್ ಅಗತ್ಯವಿಲ್ಲ.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>ಕೇಂದ್ರ ಕೋಶವನ್ನು ಸೇರಿಸುತ್ತದೆ, ಸ್ಟಿಕ್ ಅಥವಾ ಬೆರಳು ತೊಡಗುವ ಡೆಡ್ ಜೋನ್ ಒಳಗೆ ಇರುವಾಗ ಆಯ್ಕೆಯಾಗುತ್ತದೆ.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>ಸ್ಟಿಕ್‌ಗಳಿಗೆ, ರಿಂಗ್ ಕೋಶಗಳು ಹೈಲೈಟ್ ಆಗುವ ಮೊದಲು ಮತ್ತು ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಖಾಲಿಯಾಗಿರುವಾಗ ಮೆನು ತೆರೆಯುವ ಮೊದಲು ಎಷ್ಟು ತಳ್ಳಬೇಕು. ರೇಡಿಯಲ್ ಮೆನುಗಳಲ್ಲಿ ಇದು ಸ್ಟಿಕ್‌ಗಳು ಮತ್ತು ಟಚ್‌ಪ್ಯಾಡ್‌ಗಳೆರಡಕ್ಕೂ ಕೇಂದ್ರ ಪ್ರದೇಶವೂ ಆಗಿದೆ: ಅದರೊಳಗೆ, ಕೇಂದ್ರ ಕೋಶ ಇದ್ದರೆ ಅದು ಆಯ್ಕೆಯಾಗುತ್ತದೆ.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>ಸ್ಟಿಕ್‌ಗಳಿಗೆ, ರಿಂಗ್ ಕೋಶಗಳು ಹೈಲೈಟ್ ಆಗುವ ಮೊದಲು ಮತ್ತು ತಳ್ಳುವಿಕೆಯೇ ಮೆನುವನ್ನು ತೆರೆಯುವಾಗ ಮೆನು ತೆರೆಯುವ ಮೊದಲು ಎಷ್ಟು ತಳ್ಳಬೇಕು. ರೇಡಿಯಲ್ ಮೆನುಗಳಲ್ಲಿ ಇದು ಸ್ಟಿಕ್‌ಗಳು ಮತ್ತು ಟಚ್‌ಪ್ಯಾಡ್‌ಗಳೆರಡಕ್ಕೂ ಕೇಂದ್ರ ಪ್ರದೇಶವೂ ಆಗಿದೆ: ಅದರೊಳಗೆ, ಕೇಂದ್ರ ಕೋಶ ಇದ್ದರೆ ಅದು ಆಯ್ಕೆಯಾಗುತ್ತದೆ.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>ಪರದೆಯ ಮೇಲಿನ ಓವರ್‌ಲೇಯಲ್ಲಿ ಪ್ರತಿ ಕೋಶದ ಲೇಬಲ್ ಬರೆಯಿರಿ.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>ವೆಬ್ ಕಂಟ್ರೋಲರ್‌ನಲ್ಲಿ ತೋರಿಸಿ</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>ಈ ಮೆನುವನ್ನು ವೆಬ್ ಕಂಟ್ರೋಲರ್‌ನ ವೆಬ್ ಮೆನುಗಳ ಲೇಔಟ್‌ನ ಒಂದು ಪುಟವಾಗಿ ತೋರಿಸುತ್ತದೆ, ಅಲ್ಲಿ ಟೈಲ್ ಮೇಲಿನ ಟ್ಯಾಪ್ ಅದರ ಕೋಶವನ್ನು ನಡೆಸುತ್ತದೆ.</value></data>
@@ -5175,12 +5180,12 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>ಓವರ್‌ಲೇ ಗಾತ್ರ, ಅದರ ಸಾಮಾನ್ಯ ಗಾತ್ರದ ಶೇಕಡಾವಾರಿನಲ್ಲಿ.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>ಓವರ್‌ಲೇ ಅಪಾರದರ್ಶಕತೆ. 100% ಎಂದರೆ ಸಂಪೂರ್ಣ ಘನ.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>ಓವರ್‌ಲೇಯಲ್ಲಿ ಈ ಕೋಶದ ಮೇಲೆ ತೋರಿಸುವ ಪಠ್ಯ.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>ಈ ಕೋಶ ನಡೆದಾಗ ಏನು ಮಾಡುತ್ತದೆ: "ಕೀಬೋರ್ಡ್ ಕೀ" ಕೀಬೋರ್ಡ್ ಕೀಯನ್ನು ಒತ್ತುತ್ತದೆ, "ಕಂಟ್ರೋಲರ್ ಬಟನ್" ಈ ಸ್ಲಾಟ್‌ನ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ನ ಬಟನ್ ಅನ್ನು ಒತ್ತುತ್ತದೆ. "ಯಾವುದೂ ಇಲ್ಲ" ಎಂದು ಹೊಂದಿಸಿದ ಕೋಶವೂ ಮ್ಯಾಪಿಂಗ್‌ಗಳು ಮತ್ತು ಮ್ಯಾಕ್ರೋ ಟ್ರಿಗರ್‌ಗಳಿಗೆ ಮೆನು-ಐಟಂ ಮೂಲವಾಗಿ ನಡೆಯುತ್ತದೆ.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>ಈ ಕೋಶ ನಡೆದಾಗ ಏನು ಮಾಡುತ್ತದೆ: "ಕೀಬೋರ್ಡ್ ಕೀ" ಕೀಬೋರ್ಡ್ ಕೀಯನ್ನು ಒತ್ತುತ್ತದೆ, "ಕಂಟ್ರೋಲರ್ ಬಟನ್" ಈ ಸ್ಲಾಟ್‌ನ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ನ ಬಟನ್ ಅನ್ನು ಒತ್ತುತ್ತದೆ, "ಮ್ಯಾಕ್ರೋ" ಈ ಸ್ಲಾಟ್‌ನ ಮ್ಯಾಕ್ರೋಗಳಲ್ಲಿ ಒಂದನ್ನು ಪ್ರಚೋದಿಸುತ್ತದೆ, ಮತ್ತು "ಮೆನು ತೆರೆಯಿರಿ" ಈ ಮೆನುವನ್ನು ಮುಚ್ಚಿ ಇನ್ನೊಂದನ್ನು ತೆರೆಯುತ್ತದೆ. "ಯಾವುದೂ ಇಲ್ಲ" ಎಂದು ಹೊಂದಿಸಿದ ಕೋಶವೂ ಮ್ಯಾಪಿಂಗ್‌ಗಳು ಮತ್ತು ಮ್ಯಾಕ್ರೋ ಟ್ರಿಗರ್‌ಗಳಿಗೆ ಮೆನು-ಐಟಂ ಮೂಲವಾಗಿ ನಡೆಯುತ್ತದೆ.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ನ ಲೇಔಟ್‌ನಿಂದ ಅಲ್ಲ, ಈ ಸ್ಲಾಟ್‌ಗೆ ನಿಯೋಜಿಸಿದ ಭೌತಿಕ ಕಂಟ್ರೋಲರ್‌ಗಳಿಂದ ಓದಲಾಗುತ್ತದೆ. ಮೆನು ಏನನ್ನು ಔಟ್‌ಪುಟ್ ಮಾಡುತ್ತದೆ ಎಂಬುದನ್ನು ಕೆಳಗಿನ ಕೋಶಗಳು ಹೇಳುತ್ತವೆ.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>ಕಸ್ಟಮ್ ಅಕ್ಷಗಳು</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>ಸ್ಟೀರ್ X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>ಸ್ಟೀರ್ Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>ಮೆನು ಸ್ಟೀರ್ ಮಾಡಲು ಯಾವುದೇ ಎರಡು ಅಕ್ಷಗಳನ್ನು ದಾಖಲಿಸಿ, ಪ್ರತಿಯೊಂದನ್ನೂ ತೊಡಗುವ ಡೆಡ್ ಜೋನ್ ದಾಟಿ ತಳ್ಳಿ. ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಖಾಲಿಯಾಗಿರುವಾಗ ಆ ತಳ್ಳುವಿಕೆ ಮೆನುವನ್ನೂ ತೆರೆಯುತ್ತದೆ. ಜಾಯ್‌ಸ್ಟಿಕ್‌ಗಳು, ಸ್ಟೀರಿಂಗ್ ವೀಲ್‌ಗಳು ಮತ್ತು ಇತರ ಗೇಮ್‌ಪ್ಯಾಡ್ ಅಲ್ಲದ ಸಾಧನಗಳು ಮೆನುಗಳನ್ನು ಹೀಗೆ ಹೋಸ್ಟ್ ಮಾಡುತ್ತವೆ.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>ಮೆನು ಸ್ಟೀರ್ ಮಾಡಲು ಯಾವುದೇ ಎರಡು ಅಕ್ಷಗಳನ್ನು ದಾಖಲಿಸಿ, ಪ್ರತಿಯೊಂದನ್ನೂ ತೊಡಗುವ ಡೆಡ್ ಜೋನ್ ದಾಟಿ ತಳ್ಳಿ. ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಅಡಿಯಲ್ಲಿರುವ ಸಾಲು ಹಾಗೆ ಹೇಳಿದಾಗ ಆ ತಳ್ಳುವಿಕೆ ಮೆನುವನ್ನೂ ತೆರೆಯುತ್ತದೆ. ಜಾಯ್‌ಸ್ಟಿಕ್‌ಗಳು, ಸ್ಟೀರಿಂಗ್ ವೀಲ್‌ಗಳು ಮತ್ತು ಇತರ ಗೇಮ್‌ಪ್ಯಾಡ್ ಅಲ್ಲದ ಸಾಧನಗಳು ಮೆನುಗಳನ್ನು ಹೀಗೆ ಹೋಸ್ಟ್ ಮಾಡುತ್ತವೆ.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>ಕ್ಲಿಕ್ ಇನ್ಪುಟ್</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>ಕ್ಲಿಕ್ ಮಾಡಿದಾಗ ಮತ್ತು ಕ್ಲಿಕ್ ಬಿಟ್ಟಾಗ ನಡೆಸುವ ಮೋಡ್‌ಗಳು ಬಳಸುವ ಬಟನ್, ನಿಯೋಜಿಸಿದ ಯಾವುದೇ ಸಾಧನದಿಂದ ದಾಖಲಿಸಬಹುದು. ಖಾಲಿ ಬಿಟ್ಟರೆ ಹೋಸ್ಟ್‌ನ ಡೀಫಾಲ್ಟ್: ಸ್ಟಿಕ್ ಕ್ಲಿಕ್ ಅಥವಾ ಟ್ರ್ಯಾಕ್‌ಪ್ಯಾಡ್ ಕ್ಲಿಕ್. ಕಸ್ಟಮ್ ಅಕ್ಷಗಳ ತೆರೆಯುವಿಕೆಗಳಿಗೆ ಡೀಫಾಲ್ಟ್ ಇಲ್ಲ, ಆ ಮೋಡ್‌ಗಳನ್ನು ಬಳಸಲು ಒಂದನ್ನು ದಾಖಲಿಸಿ.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(ಹೋಸ್ಟ್ ಡೀಫಾಲ್ಟ್)</value></data>
@@ -5488,6 +5493,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>ಧ್ವನಿ ಮ್ಯಾಕ್ರೋಗಳಿಗೆ ಮಾತನಾಡಲು ಒತ್ತಿ: ಈ ಮ್ಯಾಕ್ರೋ ಹಿಡಿದಿರುವಾಗ ಗುರುತಿಸುವಿಕೆ ಆಲಿಸುತ್ತದೆ. ಧ್ವನಿ ಮ್ಯಾಕ್ರೋಗಳನ್ನು ನಿರ್ವಹಿಸಿ ಒಳಗೆ ಆಲಿಸುವಿಕೆಯನ್ನು ಮಾತನಾಡಲು ಒತ್ತಿ ಎಂದು ಹೊಂದಿಸಿ.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>ಮೈಕ್ರೊಫೋನ್</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (ಅಂತಹ ಮ್ಯಾಕ್ರೋ ಇಲ್ಲ)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (ಅಂತಹ ಮೆನು ಇಲ್ಲ)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5601,7 +5607,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>ಇದರಿಂದ ನಿರ್ದೇಶಿಸಿ</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>ಲೇಯರ್ ಈ ಮೆನುವನ್ನು ತೆರೆದಿಟ್ಟಿರುವಾಗ ಹೈಲೈಟ್ ಆದ ಕೋಶವನ್ನು ನಿರ್ದೇಶಿಸುವ ಭೌತಿಕ ಇನ್‌ಪುಟ್.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>ಈ ಸ್ಲಾಟ್‌ಗೆ ನಿಯೋಜಿಸಿದ ಭೌತಿಕ ಕಂಟ್ರೋಲರ್‌ಗಳಿಂದ ಓದಲಾಗುತ್ತದೆ. ಲೇಯರ್ ಮೆನುವನ್ನು ತೆರೆಯುತ್ತದೆ ಮತ್ತು ಈ ಇನ್‌ಪುಟ್ ಅದನ್ನು ನಿರ್ದೇಶಿಸುತ್ತದೆ. ಅದು ಏನನ್ನು ಔಟ್‌ಪುಟ್ ಮಾಡುತ್ತದೆ ಎಂಬುದನ್ನು ಅದರ ಕೋಶಗಳು ಹೇಳುತ್ತವೆ.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ಈ ಮೆನುವನ್ನು ನಿರ್ದೇಶಿಸುವ ಇನ್ಪುಟ್, ಸ್ಲಾಟ್‌ಗೆ ನಿಯೋಜಿಸಿದ ಭೌತಿಕ ಕಂಟ್ರೋಲರ್‌ಗಳಿಂದ ಓದಲಾಗುತ್ತದೆ. ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಖಾಲಿ ಇದ್ದಾಗ ಅದು ಮೆನುವನ್ನೂ ತೆರೆಯುತ್ತದೆ: ತೊಡಗುವ ಡೆಡ್ ಜೋನ್ ದಾಟಿ ತಳ್ಳಿದಾಗ ಸ್ಟಿಕ್, ಸ್ಪರ್ಶಿಸಿದಾಗ ಟಚ್‌ಪ್ಯಾಡ್.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ಈ ಮೆನುವನ್ನು ನಿರ್ದೇಶಿಸುವ ಇನ್ಪುಟ್, ಸ್ಲಾಟ್‌ಗೆ ನಿಯೋಜಿಸಿದ ಭೌತಿಕ ಕಂಟ್ರೋಲರ್‌ಗಳಿಂದ ಓದಲಾಗುತ್ತದೆ. ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಅಡಿಯಲ್ಲಿರುವ ಸಾಲು ಹಾಗೆ ಹೇಳಿದಾಗ ಅದು ಮೆನುವನ್ನೂ ತೆರೆಯುತ್ತದೆ: ತೊಡಗುವ ಡೆಡ್ ಜೋನ್ ದಾಟಿ ತಳ್ಳಿದಾಗ ಸ್ಟಿಕ್, ಸ್ಪರ್ಶಿಸಿದಾಗ ಟಚ್‌ಪ್ಯಾಡ್.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>ಐಕಾನ್ ಗಾತ್ರ</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>ಮೆನುವಿನ ಸಾಮಾನ್ಯ ಐಕಾನ್ ಗಾತ್ರಕ್ಕೆ ಹೋಲಿಸಿದ ಐಕಾನ್ ಗಾತ್ರ, 25% ರಿಂದ 200%. ಐಕಾನ್ ತೆರವುಗೊಳಿಸಿದರೆ ಅದು 100% ಗೆ ಮರುಹೊಂದುತ್ತದೆ.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>ಕ್ಲಿಕ್ ಇನ್‌ಪುಟ್ ಹಿಡಿದಿರುವವರೆಗೆ ಹೈಲೈಟ್ ಆದ ಕೋಶದ ಬೈಂಡಿಂಗ್ ಅನ್ನು ಹಿಡಿದಿಡುತ್ತದೆ. ಸ್ಟಿಕ್ ವಿಶ್ರಾಂತಿಯಲ್ಲಿರುವಾಗಲೂ ಹೈಲೈಟ್ ಆದ ರೇಡಿಯಲ್ ಕೇಂದ್ರ ಕಾರ್ಯನಿರ್ವಹಿಸಬಹುದು.</value></data>
@@ -6363,7 +6369,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>ಈ ಸೆಟ್ಟಿಂಗ್ ಬರಲಿಲ್ಲ: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD ಈ ಇನ್‌ಪುಟ್‌ಗಳು Windows ಗೆ ತಲುಪುವುದನ್ನು ನಿಲ್ಲಿಸಿತು. ಸಾಧನಗಳ ಪುಟದಲ್ಲಿ {0} ಗೆ ಮ್ಯಾಪ್ ಮಾಡಿದ ಇನ್‌ಪುಟ್‌ಗಳನ್ನು ಬಳಸಿಬಿಡಿ ಆನ್ ಮಾಡಿ, ಅದು ಈ ಪ್ರೊಫೈಲ್ ಮ್ಯಾಪ್ ಮಾಡುವವನ್ನು ನಿಲ್ಲಿಸುತ್ತದೆ.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD ನಲ್ಲಿ, ಫೈಲ್ {0} ಅನ್ನು ಅನ್‌ಮ್ಯಾಪ್ ಇಲ್ಲದೆ ಮ್ಯಾಪ್ ಮಾಡುವ ಕಾರಣ ಅದು ಇನ್ನೂ Windows ಗೆ ತಲುಪುತ್ತದೆ. ಮ್ಯಾಪ್ ಮಾಡಿದ ಇನ್‌ಪುಟ್‌ಗಳನ್ನು ಬಳಸಿಬಿಡಿ ಆನ್ ಇರುವಾಗ PadForge ಅದನ್ನು ತಡೆಹಿಡಿಯುತ್ತದೆ.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>ಅದರ ಉಪ ಮೆನುಗಳು ಒಂದು ರಿಂಗ್‌ನಲ್ಲಿ ಹೆಚ್ಚುವರಿ ಸ್ಲಾಟ್‌ಗಳಾದವು.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>ಅದರ ಉಪ ಮೆನುಗಳು ಪ್ರತ್ಯೇಕ ಮೆನುಗಳಾದವು. ಪ್ರತಿಯೊಂದರ ಸ್ಲಾಟ್‌ನಲ್ಲಿ ನೀವು ಸ್ಟಿಕ್ ಅನ್ನು ಬಿಟ್ಟಾಗ ಅದು ತೆರೆಯುತ್ತದೆ.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>ಸ್ಟಿಕ್ ಮತ್ತೆ ಕೇಂದ್ರಕ್ಕೆ ಬಂದಾಗ ಅಥವಾ ಲೇಯರ್ ಕೊನೆಗೊಂಡಾಗ ದೃಢೀಕರಿಸುತ್ತದೆ. reWASD ಯ ಅನ್ವಯಿಸು ಬಟನ್ ಬಳಸುವುದಿಲ್ಲ.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>ಈ ಫೈಲ್ ಎರಡು ಕಂಟ್ರೋಲರ್‌ಗಳನ್ನು ಬೇರೆಬೇರೆಯಾಗಿ ಇಡುತ್ತದೆ. PadForge ನಲ್ಲಿ, ಸ್ಲಾಟ್‌ನ ಯಾವುದೇ ಕಂಟ್ರೋಲರ್ ಈ ಮ್ಯಾಪಿಂಗ್‌ಗಳನ್ನು ಪ್ರಚೋದಿಸುತ್ತದೆ.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>ಚಲನೆಯ ವೇಗ ಅಥವಾ ಫ್ಲಿಕ್ ಬರಲಿಲ್ಲ.</value></data>
@@ -6610,7 +6616,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>ಡೈಸಿ ವೀಲ್: ಎಂಟು ಗುಂಪುಗಳಲ್ಲಿ ಒಂದನ್ನು ಆರಿಸಿ, ನಂತರ ಅದರ ನಾಲ್ಕು ಅಕ್ಷರಗಳಲ್ಲಿ ಒಂದನ್ನು.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>ಲೇಔಟ್ ಮರುಹೊಂದಿಸಿ</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>ಈ ಸ್ಲಾಟ್‌ಗೆ ನಿಯೋಜಿಸಿದ ಸಾಧನದ ಯಾವುದೇ ಇನ್‌ಪುಟ್, ಟಚ್‌ಪ್ಯಾಡ್ ಗೆಸ್ಚರ್ ಅಥವಾ ಮೆನು ಕೋಶವೂ ಸೇರಿ, ಅಥವಾ ಒಟ್ಟಿಗೆ ಹಿಡಿದ ಎರಡು. ಕೀಬೋರ್ಡ್‌ನ ಯಾವುದೇ ನಿಯಂತ್ರಣ ಅದನ್ನೂ ಬಳಸದಿದ್ದರೆ, ಅದೇ ಇನ್‌ಪುಟ್ ಕೀಬೋರ್ಡ್ ಅನ್ನು ಮುಚ್ಚುತ್ತದೆ. ಖಾಲಿ ಎಂದರೆ ಯಾವ ಇನ್‌ಪುಟ್ ಕೂಡ ಅದನ್ನು ತೆರೆಯುವುದಿಲ್ಲ.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>ಈ ಸ್ಲಾಟ್‌ಗೆ ನಿಯೋಜಿಸಿದ ಸಾಧನದ ಯಾವುದೇ ಇನ್‌ಪುಟ್, ಟಚ್‌ಪ್ಯಾಡ್ ಗೆಸ್ಚರ್ ಅಥವಾ ಮೆನು ಕೋಶವೂ ಸೇರಿ, ಅಥವಾ ಒಟ್ಟಿಗೆ ಹಿಡಿದ ಎರಡು. ಕೀಬೋರ್ಡ್‌ನ ಯಾವುದೇ ನಿಯಂತ್ರಣ ಅದನ್ನೂ ಬಳಸದಿದ್ದರೆ, ಅದೇ ಇನ್‌ಪುಟ್ ಕೀಬೋರ್ಡ್ ಅನ್ನು ಮುಚ್ಚುತ್ತದೆ. ಖಾಲಿ ಎಂದರೆ ಅದರದೇ ಆದ ಯಾವ ಇನ್‌ಪುಟ್ ಕೂಡ ಅದನ್ನು ತೆರೆಯುವುದಿಲ್ಲ.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>ತೆರೆಯುವ ವಿಧಾನವನ್ನು ಮರುಹೊಂದಿಸಿ</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>ಪಠ್ಯ ಪೆಟ್ಟಿಗೆಗಳಿಗೆ ತೆರೆಯಿರಿ</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ಮತ್ತು ಬ್ರೌಸರ್‌ಗಳಲ್ಲಿ, ಬಟನ್ ಇಲ್ಲದೆ. ಆಟಗಳು ತಮ್ಮದೇ ಪಠ್ಯ ಪೆಟ್ಟಿಗೆಗಳನ್ನು ಬರೆಯುತ್ತವೆ, ಹಾಗಾಗಿ ಆಟದಲ್ಲಿ ಅದು ಮೇಲಿನ ಇನ್‌ಪುಟ್‌ನಿಂದ ತೆರೆಯುತ್ತದೆ, ಅಥವಾ ಲೇಯರ್ ಮೆನುವನ್ನು ತೆರೆದಿಡುತ್ತದೆ ಆನ್ ಇದ್ದರೆ ಅದರ ಲೇಯರ್‌ನಿಂದ.</value></data>
@@ -6698,7 +6704,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>ಹಿಡಿತದ ಸಮಯಕ್ಕೆ ಮೊದಲೇ ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಬಿಟ್ಟಾಗ ಕೀಬೋರ್ಡ್ ಅನ್ನು ತೆರೆಯುತ್ತದೆ ಅಥವಾ ಮುಚ್ಚುತ್ತದೆ. ಅದಕ್ಕಿಂತ ಉದ್ದದ ಒತ್ತುವಿಕೆ ಏನೂ ಮಾಡುವುದಿಲ್ಲ.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಒತ್ತುವಿಕೆ ಕಿಟಕಿಯೊಳಗೆ ಮೂರು ಬಾರಿ ಒತ್ತಿದಾಗ ಕೀಬೋರ್ಡ್ ಅನ್ನು ತೆರೆಯುತ್ತದೆ ಅಥವಾ ಮುಚ್ಚುತ್ತದೆ.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಒಂದು ಬಾರಿ ಒತ್ತಿದ ನಂತರ ಒತ್ತುವಿಕೆ ಕಿಟಕಿ ಮುಗಿದಾಗ ಕೀಬೋರ್ಡ್ ಅನ್ನು ತೆರೆಯುತ್ತದೆ ಅಥವಾ ಮುಚ್ಚುತ್ತದೆ. ಕಿಟಕಿಯೊಳಗೆ ಎರಡನೇ ಒತ್ತುವಿಕೆ ಅದನ್ನು ರದ್ದುಗೊಳಿಸುತ್ತದೆ.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>ಈ ಸ್ಲಾಟ್‌ಗೆ ನಿಯೋಜಿಸಿದ ಸಾಧನದ ಯಾವುದೇ ಇನ್‌ಪುಟ್, ಟಚ್‌ಪ್ಯಾಡ್ ಗೆಸ್ಚರ್ ಅಥವಾ ಮೆನು ಕೋಶವೂ ಸೇರಿ, ಅಥವಾ ಒಟ್ಟಿಗೆ ಹಿಡಿದ ಎರಡು. ಯಾವಾಗ ತೆರೆಯುತ್ತದೆ ಅದರ ಒತ್ತುವಿಕೆ ಮೆನುವನ್ನು ಹೇಗೆ ತೆರೆಯುತ್ತದೆ ಮತ್ತು ಮುಚ್ಚುತ್ತದೆ ಎಂದು ನಿರ್ಧರಿಸುತ್ತದೆ, ಆಗ ಇದರಿಂದ ನಿರ್ದೇಶಿಸಿ ಹೈಲೈಟ್ ಅನ್ನು ಮಾತ್ರ ಚಲಿಸುತ್ತದೆ. ಖಾಲಿ ಎಂದರೆ ಇದರಿಂದ ನಿರ್ದೇಶಿಸಿ ಮೆನುವನ್ನು ತೆರೆಯುತ್ತದೆ.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>ಈ ಸ್ಲಾಟ್‌ಗೆ ನಿಯೋಜಿಸಿದ ಸಾಧನದ ಯಾವುದೇ ಇನ್‌ಪುಟ್, ಟಚ್‌ಪ್ಯಾಡ್ ಗೆಸ್ಚರ್ ಅಥವಾ ಮೆನು ಕೋಶವೂ ಸೇರಿ, ಅಥವಾ ಒಟ್ಟಿಗೆ ಹಿಡಿದ ಎರಡು. ಯಾವಾಗ ತೆರೆಯುತ್ತದೆ ಅದರ ಒತ್ತುವಿಕೆ ಮೆನುವನ್ನು ಹೇಗೆ ತೆರೆಯುತ್ತದೆ ಮತ್ತು ಮುಚ್ಚುತ್ತದೆ ಎಂದು ನಿರ್ಧರಿಸುತ್ತದೆ, ಆಗ ಇದರಿಂದ ನಿರ್ದೇಶಿಸಿ ಹೈಲೈಟ್ ಅನ್ನು ಮಾತ್ರ ಚಲಿಸುತ್ತದೆ. ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಖಾಲಿಯಾಗಿರುವಾಗ, ಅದರ ಕೆಳಗಿನ ಸಾಲು ಮೆನುವನ್ನು ಯಾವುದು ತೆರೆಯುತ್ತದೆ ಎಂದು ಹೇಳುತ್ತದೆ.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>ಓವರ್‌ಲೇ ಸಂಪರ್ಕದಲ್ಲಿಲ್ಲದ ಮ್ಯಾಪ್ ಮಾಡಿದ ಸಾಧನಗಳನ್ನು ಸಾಧನಗಳು ಪುಟ ತೋರಿಸುವ ಹೆಸರುಗಳಲ್ಲಿ ಪಟ್ಟಿ ಮಾಡುತ್ತದೆ, ಯಾವುದೂ ಕಾಣೆಯಾಗದಿದ್ದಾಗ ಎಲ್ಲವೂ ಸಂಪರ್ಕಿತ ಎಂದು ಹೇಳುತ್ತದೆ.</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>ಪರದೆ ಓವರ್‌ಲೇ {0}</value></data>
   <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>ಓವರ್‌ಲೇ ಸೇರಿಸಿ</value></data>
@@ -7272,6 +7278,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} ತಳ್ಳಿದರೆ ಮೆನು ತೆರೆಯುತ್ತದೆ</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} ಒತ್ತಿದರೆ ಮೆನು ತೆರೆಯುತ್ತದೆ</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} ಸ್ಪರ್ಶಿಸಿದರೆ ಮೆನು ತೆರೆಯುತ್ತದೆ</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>{0} ನ ಕೋಶವೊಂದು ಮೆನು ತೆರೆಯುತ್ತದೆ</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>ಮೆನುವನ್ನು ತೆರೆಯುವ ಅಥವಾ ಮುಚ್ಚುವ ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಒತ್ತುವಿಕೆ.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಒತ್ತಿದ ತಕ್ಷಣ ಮೆನುವನ್ನು ತೆರೆಯುತ್ತದೆ ಅಥವಾ ಮುಚ್ಚುತ್ತದೆ.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ ಬಿಟ್ಟಾಗ ಮೆನುವನ್ನು ತೆರೆಯುತ್ತದೆ ಅಥವಾ ಮುಚ್ಚುತ್ತದೆ.</value></data>

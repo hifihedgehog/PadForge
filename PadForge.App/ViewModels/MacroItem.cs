@@ -2949,6 +2949,8 @@ namespace PadForge.ViewModels
             OnPropertyChanged(nameof(ScreenOverlayNumber));
             OnPropertyChanged(nameof(CrosshairChoices));
             OnPropertyChanged(nameof(CrosshairNumber));
+            OnPropertyChanged(nameof(OpenMenuChoices));
+            OnPropertyChanged(nameof(OpenMenuId));
             // The trigger effect rows outlive a language change (they are
             // rebuilt only with the effect), so each row's caption is raised.
             foreach (var row in _triggerEffectRows) row.RaiseLabelChanged();
@@ -3013,6 +3015,9 @@ namespace PadForge.ViewModels
                     OnPropertyChanged(nameof(IsPointerModeCycleType));
                     OnPropertyChanged(nameof(IsPointerModeSetType));
                     OnPropertyChanged(nameof(IsSwitchLayerType));
+                    OnPropertyChanged(nameof(IsOpenMenuType));
+                    OnPropertyChanged(nameof(OpenMenuChoices));
+                    OnPropertyChanged(nameof(OpenMenuId));
                     OnPropertyChanged(nameof(IsSetChromaColorType));
                     OnPropertyChanged(nameof(IsShowDreamcastScreenType));
                     OnPropertyChanged(nameof(IsShowKeyboardScreenType));
@@ -3485,6 +3490,10 @@ namespace PadForge.ViewModels
         /// <summary>True when Type is SwitchLayer (#377).</summary>
         [System.Xml.Serialization.XmlIgnore]
         public bool IsSwitchLayerType => _type == MacroActionType.SwitchLayer;
+
+        /// <summary>True when Type is OpenMenu (#630).</summary>
+        [System.Xml.Serialization.XmlIgnore]
+        public bool IsOpenMenuType => _type == MacroActionType.OpenMenu;
 
         /// <summary>True when Type is SetChromaColor (#468). Surfaces the
         /// color card. The hold rides the generic duration row.</summary>
@@ -5004,6 +5013,58 @@ namespace PadForge.ViewModels
                 ? Strings.Instance.MacroAction_Type_ShowTouchControllerPad
                 : string.Format(Strings.Instance.MacroAction_ShowTouchControllerPad_Format, _touchControllerPadName),
         };
+
+        // ── Open Menu (for MacroActionType.OpenMenu, #630) ──
+
+        private int _openMenuId;
+
+        /// <summary>The menu the step opens, by its number on the macro's
+        /// slot, as a "Menu 3 Item 2" trigger names a cell, so a menu's new
+        /// name changes nothing here. 0 names no menu, and the step does
+        /// nothing.</summary>
+        public int OpenMenuId
+        {
+            get => _openMenuId;
+            set
+            {
+                if (SetProperty(ref _openMenuId, Math.Max(0, value)))
+                    OnPropertyChanged(nameof(DisplayText));
+            }
+        }
+
+        /// <summary>The slot's menus, live, wired by the owning
+        /// PadViewModel. Null for a step no slot holds.</summary>
+        internal Func<IReadOnlyList<PadForge.Engine.Menus.MenuDefinitionEntry>> MenusProvider;
+
+        /// <summary>The Menu box's list: none, then the slot's menus in their
+        /// order, then a number no menu has, marked, so the box never lies
+        /// about a menu that was removed.</summary>
+        [System.Xml.Serialization.XmlIgnore]
+        public IReadOnlyList<MenuIntOption> OpenMenuChoices
+        {
+            get
+            {
+                var list = new List<MenuIntOption> { new MenuIntOption { Value = 0, Label = Strings.Instance.Common_None } };
+                list.AddRange(OpenMenuTargets.Options(MenusProvider?.Invoke(), 0, _openMenuId));
+                return list;
+            }
+        }
+
+        /// <summary>A step that names no menu opens nothing, so it reads as the
+        /// step alone, as a Profile Shortcut naming no profile does.</summary>
+        private string OpenMenuSummary => _openMenuId == 0
+            ? Strings.Instance.MacroAction_Type_OpenMenu
+            : string.Format(Strings.Instance.MacroAction_OpenMenu_Format, OpenMenuTargets.NameOf(MenusProvider?.Invoke(), _openMenuId));
+
+        /// <summary>Shows the slot's menus again after one came, went or took
+        /// another name. A new list clears the box's selection, so the number
+        /// goes back to it after, by value.</summary>
+        internal void RefreshOpenMenu()
+        {
+            OnPropertyChanged(nameof(OpenMenuChoices));
+            OnPropertyChanged(nameof(OpenMenuId));
+            OnPropertyChanged(nameof(DisplayText));
+        }
 
         // ── Problem Recording (for MacroActionType.ProblemRecording, #600) ──
 
@@ -6679,6 +6740,7 @@ namespace PadForge.ViewModels
                     MacroActionType.SwitchLayer => string.Format(
                         Strings.Instance.MacroAction_SwitchLayer_Format,
                         _switchLayerMask),
+                    MacroActionType.OpenMenu => OpenMenuSummary,
                     MacroActionType.SetChromaColor => string.Format(
                         Strings.Instance.MacroAction_SetChromaColor_Format,
                         $"#{_lightbarR:X2}{_lightbarG:X2}{_lightbarB:X2}", _durationMs),
@@ -7833,7 +7895,14 @@ namespace PadForge.ViewModels
         /// is held (#599): a beat each frame while held, lapsing a moment
         /// after the last, as <see cref="MagnifierWhileHeld"/> does.
         /// Continuous. Ordinal pinned.</summary>
-        TouchControllerWhileHeld = 75
+        TouchControllerWhileHeld = 75,
+
+        /// <summary>Opens a menu of the macro's slot (#630), the one of
+        /// <see cref="MacroAction.OpenMenuId"/>, as a press of its own Opens
+        /// With would. The menu that was open on the slot closes, and the new
+        /// one closes by its own rules. A menu that is gone, off or outside
+        /// its layer does not open. One-shot. Ordinal pinned.</summary>
+        OpenMenu = 76
     }
 
     /// <summary>What a <see cref="MacroActionType.ProblemRecording"/> step

@@ -77,7 +77,9 @@ namespace PadForge.Tests
             return new() { new AssistantMappingRow { Target = "ButtonA", Label = "A", Source = "Button 0" } };
         }
         public List<AssistantMacro> ReadMacros(int number) => new();
-        public List<AssistantMenu> ReadMenus(int number) => new();
+        /// <summary>The menus of every controller, which a test adds.</summary>
+        public readonly List<AssistantMenu> Menus = new();
+        public List<AssistantMenu> ReadMenus(int number) => Menus.ToList();
         public long Revision => RevisionValue;
         public AssistantWindowPlace WindowPlace() => WindowIs;
         public AssistantWindowPlace WindowIs = AssistantWindowPlace.Behind;

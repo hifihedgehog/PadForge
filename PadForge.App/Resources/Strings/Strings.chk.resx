@@ -792,6 +792,7 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Mapping_MouseGestureClick" xml:space="preserve"><value>Kiliki</value></data>
   <data name="Mapping_MouseGesture_Format" xml:space="preserve"><value>Gesture ren mouse: {0} + {1}</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Siwili layer</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Suuki menu</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Akkota ewe color an Chroma</value></data>
   <data name="MacroAction_Type_ShowDreamcastScreen" xml:space="preserve"><value>Pwári ewe Dreamcast screen</value></data>
   <data name="Macro_Dreamcast_Pictures" xml:space="preserve"><value>Sasing</value></data>
@@ -901,6 +902,7 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Voice_ModeAlways" xml:space="preserve"><value>Fansoun meinisin</value></data>
   <data name="Voice_NameLabel" xml:space="preserve"><value>Iit</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (esor ena macro)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (esor ena menu)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -1998,4 +2000,16 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Amwéchú ewe color an ewe urumwot</value></data>
   <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Ifa langattamen an ei device amwéchú ewe saram ewe urumwot a akkota, a poputá seni ewe output mi le sópwólóón an ewe urumwot, sókkun output meinisin, fiti chechchech. Mwirin, ewe color an ewe chón urumwot a liwinsefál. “Tori an ewe urumwot kkúnnú” a amwéchú tori an ewe program an ewe urumwot muchuló. Ika PadForge ese tongeni silei ifa ewe program, a amwéchú ewe saram lón 15 sekon.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Tori an ewe urumwot kkúnnú</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Ewe menu ei cell a suuki. Ei menu a kkúnnú, me ewe menu ka filata a suuk usun lupwen ka tiki an Opens With. Ewe menu ka filata a kkúnnú ren pwisin an kewe setting. Lupwen an layer ese angang, esor met ei cell a féri.</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Suuki menu: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>A suuki eú me lein an ei slot kewe menu usun lupwen ka tiki an Opens With. Ewe menu mi suuk me mwan won ei slot a kkúnnú, me ewe menu minefé a kkúnnú ren pwisin an kewe setting. Lupwen an layer ese angang, esor met a fis.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>An kewe sub-menu ra wiliti pwisin menu. Eú me eú a suuk lupwen ka mwúttiiló ewe stick won an slot.</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Eú cell lón {0} a suuki ewe menu</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Met ei cell a féri lupwen a angang: “Keyboard Key” a tiki eú keyboard key, “Controller Button” a tiki eú button won ewe virtual controller an ei slot, “Macro” a poputááni eú me lein an ei slot kewe macro, me “Suuki menu” a kúnú ei menu me suuki pwal eú. Eú cell mi akkota ngeni “Esor” a chúen angang usun eú menu item source ren ekkewe mapping me macro trigger.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Sókkun input meinisin won eú device mi assign ngeni ei slot, fiti eú gesture won touchpad are eú menu cell, are ruu input mi kamwéch fengen. Opens On a filatá ifa usun an tiki a suuki me kúnú ewe menu, me Steer With a chök mwékútúkú ewe highlight. Lupwen esor met lón Opens With, ewe line fán a apasa met a suuki ewe menu.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Ewe input mi emmweni ei menu, a álleani seni ekkewe physical controller mi assign ngeni ei slot. Lupwen ewe line fán Opens With a apasa, a pwal suuki ewe menu: eú stick lupwen a pwúkú seni ewe Engage Deadzone, eú touchpad lupwen ka attapa.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Rekoti ekkewe ruu axis ka mochen pwe repwe emmweni ewe menu, eú me eú epwe pwúkú seni ewe Engage Deadzone. Lupwen ewe line fán Opens With a apasa, ena mwékút a pwal suuki ewe menu. Iei usun joystick, wheel me ekkoch device sap gamepad ra awora menu.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Ren ekkewe stick, ifa towawan kopwe mwékútúkú me mwen ewe highlight a pwá won ekkewe cell lón ring, me me mwen ewe menu a suuk lupwen ena mwékút a suuki. Won ekkewe radial menu, iei pwal ewe leeni lukanap ren ekkewe stick me touchpad: lón ena leeni, ewe cell lukanap a fil ika a wor eú.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Sókkun input meinisin won eú device mi assign ngeni ei slot, fiti eú gesture won touchpad are eú menu cell, are ruu input mi kamwéch fengen. Ewe chök input a kúnú ewe keyboard, nge esap féri ika pwal eú control an ewe keyboard a áeá. Ika esor met lón, esor pwisin an input epwe suuki.</value></data>
 </root>

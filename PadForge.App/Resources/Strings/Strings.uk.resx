@@ -4329,6 +4329,7 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Виберіть звукові файли для пакета</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Макрос</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Макрос, який запускає ця комірка. Поки комірка спрацьовує, діє власний режим запуску макросу.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Меню, яке відкриває ця комірка. Це меню закривається, а вибране відкривається так, ніби натиснули його «Відкривається через». Вибране меню закривається за власними налаштуваннями. Поки його шар неактивний, комірка нічого не робить.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Виберіть піктограму цієї комірки: емодзі, елемент із пакета піктограм або файл зображення.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Без піктограми</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Виберіть піктограму</value></data>
@@ -4766,8 +4767,10 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Виберіть режим вказівника, який застосовує ця дія.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Режим вказівника</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Шар</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Меню</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Яскравість LED-індикатора Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Перемкнути шар</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Відкрити меню</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Задати колір Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Фарбує пристрої Razer, призначені цьому віртуальному контролеру, і всі інші пристрої Razer таких самих типів в один колір, поки дія виконується.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Протягом зазначеної вище тривалості фарбує цим кольором пристрої Razer, призначені цьому віртуальному контролеру, і всі інші пристрої Razer таких самих типів, або всі пристрої Razer, якщо призначено рядок Razer Chroma. Дія перекриває підсвічування, яке задає будь-який віртуальний контролер у розділі «Підсвічування і звук», а потім повертає керування підсвічуванням. Щоб тримати колір, поки утримується запуск, використовуйте «Поки утримується» з «До відпускання». Коли два макроси фарбують одночасно, пріоритет має той, що нижче у списку, тому ставте макрос повного натискання під його двійником для легкого натискання. Коли макроси на двох віртуальних контролерах фарбують пристрої Razer одного типу, пріоритет має менший номер гравця. Потрібна запущена програма Razer Synapse.</value></data>
@@ -4783,6 +4786,8 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} на {1} мс</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Перемкнути на шар {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Перемикає цей слот на вибраний шар. Шар залишається задіяним до наступного перемикання, спрацьовування активатора «Закріплення» чи «Цикл» або перемикання профілю. «Базовий» повертає до базового шару. Обмежте цей макрос шаром у полі вище, щоб та сама кнопка перемикала по-різному на різних шарах.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Відкрити меню: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Відкриває одне з меню цього слота так, ніби натиснули його «Відкривається через». Меню, відкрите на цьому слоті, закривається, а нове закривається за власними налаштуваннями. Поки його шар неактивний, нічого не відбувається.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED-індикатор кнопки Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Світіння кнопки Guide або Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Яскравість підсвіченої кнопки Guide або Home. Контролери Xbox One і новіші приймають її через USB. Steam Controller 2015 року приймає її за будь-якого підключення, і всі Steam Controller мають спільну яскравість. Контролери Switch Pro і праві Joy-Con (окремо, у парі або в зарядному тримачі) приймають її за будь-якого підключення.</value></data>
@@ -5171,7 +5176,7 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Спрацьовує один раз, коли ви відпускаєте: приберіть палець із панелі або дайте стіку повернутися в центр, поки комірку виділено.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Прив'язка утримується весь час, поки комірку виділено. Клацати не потрібно.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Додає центральну комірку, яка вибирається, поки стік або палець перебуває в межах мертвої зони активації.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Для стіків: наскільки треба відхилити стік, щоб почали виділятися комірки кільця, а також щоб меню відкрилося, поки «Відкривається через» порожнє. У радіальних меню це також центральна область і для стіків, і для сенсорних панелей: у її межах вибирається центральна комірка, якщо вона є.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Для стіків: наскільки треба відхилити стік, щоб почали виділятися комірки кільця, а також щоб меню відкрилося, коли його відкриває саме це відхилення. У радіальних меню це також центральна область і для стіків, і для сенсорних панелей: у її межах вибирається центральна комірка, якщо вона є.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Показувати підпис кожної комірки на екранному оверлеї.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Показувати на вебконтролері</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Показує це меню як сторінку розкладки «Вебменю» вебконтролера, де дотик до плитки запускає її комірку.</value></data>
@@ -5179,12 +5184,12 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Розмір оверлею у відсотках від звичайного розміру.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Непрозорість оверлею. 100% означає повну непрозорість.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Текст, що показується на цій комірці в оверлеї.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Що робить ця комірка, коли спрацьовує: «Клавіша клавіатури» натискає клавішу клавіатури, «Кнопка контролера» натискає кнопку віртуального контролера цього слота. Комірка зі значенням «Немає» все одно спрацьовує як джерело пункту меню для прив'язок і запусків макросів.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Що робить ця комірка, коли спрацьовує: «Клавіша клавіатури» натискає клавішу клавіатури, «Кнопка контролера» натискає кнопку віртуального контролера цього слота, «Макрос» запускає один із макросів цього слота, а «Відкрити меню» закриває це меню й відкриває інше. Комірка зі значенням «Немає» все одно спрацьовує як джерело пункту меню для прив'язок і запусків макросів.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Зчитується з фізичних контролерів, призначених цьому слоту, а не з розкладки віртуального контролера. Комірки нижче визначають, що меню видає.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Власні осі</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Керування X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Керування Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Запишіть будь-які дві осі для керування меню, кожну з яких відхиляють за мертву зону активації. Поки «Відкривається через» порожнє, таке відхилення також відкриває меню. Так меню працюють на джойстиках, кермах та інших пристроях, що не є геймпадами.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Запишіть будь-які дві осі для керування меню, кожну з яких відхиляють за мертву зону активації. Коли про це сказано в рядку під «Відкривається через», таке відхилення також відкриває меню. Так меню працюють на джойстиках, кермах та інших пристроях, що не є геймпадами.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Вхід клацання</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Кнопка, яку використовують режими спрацьовування «Після клацання» та «Після відпускання клацання»; її можна записати з будь-якого призначеного пристрою. Якщо порожньо, діє типова для входу: клацання стіком або трекпадом. «Власні осі» не мають типової кнопки, тому запишіть її, щоб користуватися цими режимами.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(типово для входу)</value></data>
@@ -5491,6 +5496,7 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Режим «Натисни й говори» для голосових макросів: поки цей макрос утримується, розпізнавач слухає. У вікні «Керувати голосовими макросами» виберіть для параметра «Прослуховування» значення «Натисни й говори».</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Мікрофон</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (такого макросу немає)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (такого меню немає)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5604,7 +5610,7 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Керувати через</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Фізичний вхід, що керує виділеною коміркою, поки шар тримає це меню відкритим.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Зчитується з фізичних контролерів, призначених цьому слоту. Шар відкриває меню, а цей вхід керує ним. Що меню видає, визначають його комірки.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Вхід, який керує цим меню, зчитується з фізичних контролерів, призначених слоту. Поки «Відкривається через» порожній, він також відкриває меню: стік, коли його відхилено за мертву зону активації, сенсорна панель дотиком.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Вхід, який керує цим меню, зчитується з фізичних контролерів, призначених слоту. Коли про це сказано в рядку під «Відкривається через», він також відкриває меню: стік, коли його відхилено за мертву зону активації, сенсорна панель дотиком.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Розмір піктограми</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Розмір піктограми відносно звичайного розміру піктограм меню, від 25% до 200%. Очищення піктограми скидає його до 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Утримує прив'язку виділеної комірки, поки утримується «Вхід клацання». Виділений центр радіального меню може спрацьовувати, поки стік нерухомий.</value></data>
@@ -6354,7 +6360,7 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Це налаштування не перенесено: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD не пускав ці входи до Windows. Увімкніть «Поглинати прив'язані входи» для {0} на сторінці пристроїв, що зупиняє входи, які прив'язує цей профіль.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>У reWASD {0} усе ще доходить до Windows, бо файл прив'язує його без скасування. Коли «Поглинати прив'язані входи» ввімкнено, PadForge його утримує.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Його підменю стали додатковими слотами на одному кільці.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Його підменю стали окремими меню. Кожне відкривається, коли ви відпускаєте стік на його слоті.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Підтверджується, коли стік повертається в центр або шар завершується. Кнопка Apply у reWASD не використовується.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Цей файл розділяє два контролери. У PadForge ці прив'язки спрацьовує будь-який контролер у слоті.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Швидкість руху або фліку не перенесено.</value></data>
@@ -6610,7 +6616,7 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Колесо з вісьмома групами: виберіть одну групу, а потім один із її чотирьох символів.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Скинути розкладку</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Відкривається через</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Будь-який вхід на пристрої, призначеному цьому слоту, зокрема жест сенсорної панелі чи комірка меню, або два входи разом. Той самий вхід закриває клавіатуру, якщо його не використовує елемент керування клавіатури. Порожньо означає, що клавіатуру не відкриває жоден вхід.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Будь-який вхід на пристрої, призначеному цьому слоту, зокрема жест сенсорної панелі чи комірка меню, або два входи разом. Той самий вхід закриває клавіатуру, якщо його не використовує елемент керування клавіатури. Порожньо означає, що клавіатуру не відкриває жоден власний вхід.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Скинути «Відкривається через»</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Відкривати для текстових полів</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>У програмах Windows і браузерах, без кнопки. Ігри малюють власні текстові поля, тож у грі клавіатура відкривається входом вище або шаром, якщо ввімкнено «Шар тримає меню відкритим».</value></data>
@@ -6696,7 +6702,7 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Відкриває або закриває клавіатуру, коли «Відкривається через» відпущено до закінчення часу утримання. Довше натискання нічого не робить.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Відкриває або закриває клавіатуру, коли «Відкривається через» натиснуто тричі впродовж вікна натискання.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Відкриває або закриває клавіатуру, коли вікно натискання закінчується після одного натискання «Відкривається через». Друге натискання у вікні скасовує це.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Будь-який вхід на пристрої, призначеному цьому слоту, зокрема жест сенсорної панелі чи комірка меню, або два входи разом. «Відкривається при» визначає, як його натискання відкриває й закриває меню, а «Керувати через» лише рухає виділення. Порожньо означає, що меню відкриває «Керувати через».</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Будь-який вхід на пристрої, призначеному цьому слоту, зокрема жест сенсорної панелі чи комірка меню, або два входи разом. «Відкривається при» визначає, як його натискання відкриває й закриває меню, а «Керувати через» лише рухає виділення. Коли «Відкривається через» порожнє, рядок під ним показує, що відкриває меню.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Оверлей перелічує зіставлені пристрої, які не підключені, за назвами зі сторінки «Пристрої» і пише «Усі підключено», коли жодного не бракує.</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Накладення на екран {0}</value></data>
   <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Додати накладення</value></data>
@@ -7271,6 +7277,7 @@ PadForge не зміг записати подробиці в crash.log пору
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Меню відкривається відхиленням: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Меню відкривається натисканням: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Меню відкривається дотиком: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Меню відкривається коміркою меню: {0}</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Натискання «Відкривається через», яке відкриває або закриває меню.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Відкриває або закриває меню, щойно натиснуто «Відкривається через».</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Відкриває або закриває меню, коли «Відкривається через» відпущено.</value></data>

@@ -405,9 +405,22 @@
             if (moved) moved.focus();
         });
 
+        // Puts another menu's page on screen from a tile that opens it
+        // (#630). The tile goes with its page, so its focus moves to the new
+        // page's tab.
+        function turnTo(key) {
+            var fromTile = gridEl.contains(document.activeElement);
+            pageKey = key;
+            render();
+            var tab = fromTile && tabsEl.querySelector('[aria-selected="true"]');
+            if (tab) tab.focus();
+        }
+
         // The grid is rebuilt only when what it draws changes. A Toggle
-        // turning on or off only restyles its tile, so a tile held under a
-        // finger keeps its element and its release.
+        // turning on or off only restyles its tile, and the page a tile opens
+        // (#630) is only noted on it, since that page comes and goes with its
+        // layer. So a tile held under a finger keeps its element and its
+        // release.
         function renderGrid(page) {
             var sig = JSON.stringify([page.slot, page.menu, page.count, page.labels,
                 (page.cells || []).map(function (c) { return [c.i, c.label, c.glyph, c.img, c.on != null]; })]);
@@ -422,6 +435,7 @@
                 var on = c.on === true;
                 tile.classList.toggle('on', on);
                 if (c.on != null) tile.setAttribute('aria-pressed', on ? 'true' : 'false');
+                tile.setAttribute('data-open', c.open || '');
             });
         }
 
@@ -480,6 +494,8 @@
                 tile.classList.add('down');
                 held[key] = { release: release, msg: downMsg };
                 send(downMsg);
+                var opens = tile.getAttribute('data-open');
+                if (opens) turnTo(page.slot + ':' + opens);
             }
             function release(tell) {
                 if (!down) return;

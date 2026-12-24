@@ -253,7 +253,7 @@ namespace PadForge.Tests
                 "AboutPage.xaml OpensPlace x1", "CommunityConfigsPanel.xaml OpensPlace x1", "ConfirmDialog.xaml - x1",
                 "DevicesPage.xaml Drivers x4", "DevicesPage.xaml OpensPlace x2", "DevicesPage.xaml UseOnly x2", "ExtrasPage.xaml - x3",
                 "ExtrasPage.xaml Network x9", "ExtrasPage.xaml OpensPlace x1", "GetProfilesDialog.xaml ImportsProfile x1", "ImportConfigDialog.xaml ImportsProfile x1",
-                "KeepDriverDialog.xaml Drivers x1", "PadPage.xaml - x30", "PadPage.xaml ImportsProfile x2", "PadPage.xaml RunsProgram x1", "PadPage.xaml SendsInput x31",
+                "KeepDriverDialog.xaml Drivers x1", "PadPage.xaml - x30", "PadPage.xaml ImportsProfile x2", "PadPage.xaml RunsProgram x1", "PadPage.xaml SendsInput x32",
                 "ProfileDialog.xaml Network x1", "ProfilesPage.xaml ImportsProfile x1", "ProfilesPage.xaml Network x1",
                 "SettingsPage.xaml - x1", "SettingsPage.xaml Drivers x3", "SettingsPage.xaml OpensPlace x4", "SettingsPage.xaml RunsProgram x8",
                 "UninstallBthPS3Dialog.xaml Drivers x1", "UninstallHIDMaestroDialog.xaml Drivers x1", "WatchWindow.xaml - x1",

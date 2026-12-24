@@ -4334,6 +4334,7 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Пакетке арналған дыбыс файлдарын таңдаңыз</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Макрос</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Бұл торкөз іске қосатын макрос. Торкөз іске қосылып тұрғанда макростың өз іске қосу режимі қолданылады.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Бұл торкөз ашатын мәзір. Осы мәзір жабылады, ал таңдалған мәзір оның «Ашатын кіріс» басылғандай ашылады. Таңдалған мәзір өз параметрлері бойынша жабылады. Оның қабаты белсенді болмаса, торкөз ештеңе істемейді.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Бұл торкөздің белгішесін таңдаңыз: эмодзи, белгішелер пакетіндегі жазба немесе сурет файлы.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Белгішесіз</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Белгіше таңдау</value></data>
@@ -4771,8 +4772,10 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Осы әрекет қолданатын меңзер режимін таңдаңыз.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Меңзер режимі</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Ауыстыру қабаты</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Мәзір</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Guide LED жарықтығы</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Қабатты ауыстыру</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Мәзірді ашу</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Chroma түсін орнату</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Әрекет орындалып тұрғанда осы виртуалды контроллерге тағайындалған Razer құрылғыларын және олармен бір түрдегі барлық басқа Razer құрылғыларын бір түске бояйды.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Жоғарыда көрсетілген уақыт бойы осы түсті осы виртуалды контроллерге тағайындалған Razer құрылғыларына және олармен бір түрдегі барлық басқа Razer құрылғыларына, ал Razer Chroma жолы тағайындалған болса, барлық Razer құрылғыларына бояйды. Ол кез келген виртуалды контроллер «Жарық және дыбыс» бөлімінде орнатқан жарықтандырудан басым болады, содан кейін жарықтандыруды қайтарады. Түсті іске қосқыш ұсталып тұрғанша ұстау үшін «Ұстап тұрғанда» режимін «Жібергенше» параметрімен бірге пайдаланыңыз. Екі макрос бір мезгілде бояса, тізімде төменірек тұрғаны басым болады, сондықтан толық басу макросын оның жұмсақ басу егізінің астына қойыңыз. Екі виртуалды контроллердегі макростар Razer құрылғысының бір түрін бояса, ойыншы нөмірі кішісі басым болады. Razer Synapse іске қосулы болуы керек.</value></data>
@@ -4788,6 +4791,8 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0}, {1} мс</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>{0} қабатына ауысу</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Бұл ұяшықты таңдалған ауыстыру қабатына ауыстырады. Қабат басқа ауысуға, «Бекіту» не «Цикл» белсендіргішіне немесе профиль ауысқанға дейін белсенді қалады. «Негізгі» негізгі қабатқа қайтарады. Бір түйменің әр қабатта әр түрлі ауыстыруы үшін бұл макросты жоғарыдағы қабатпен шектеңіз.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Мәзірді ашу: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Осы ұяшық мәзірлерінің бірін оның «Ашатын кіріс» басылғандай ашады. Бұл ұяшықта ашық тұрған мәзір жабылады, ал жаңасы өз параметрлері бойынша жабылады. Оның қабаты белсенді болмаса, ештеңе болмайды.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide түймесінің LED шамы</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Guide немесе Home түймесінің жарқырауы</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Жарқырайтын Guide немесе Home түймесінің жарықтығы. Xbox One және одан кейінгі контроллерлер оны USB арқылы қабылдайды. 2015 жылғы Steam Controller оны кез келген қосылыммен қабылдайды, және барлық Steam Controller контроллерлерінің жарықтығы ортақ. Switch Pro Controller және оң Joy-Con контроллерлері (жеке, жұптастырылған немесе зарядтау тұтқасында) оны кез келген қосылыммен қабылдайды.</value></data>
@@ -5176,7 +5181,7 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Жібергенде бір рет іске қосылады: саусағыңызды тақтадан көтеріңіз немесе торкөз ерекшеленіп тұрғанда стикті ортаға қайтарыңыз.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Торкөз ерекшеленіп тұрған бүкіл уақытта байланыстыру ұсталады. Басу қажет емес.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Стик немесе саусақ «Іске қосылу өлі аймағы» ішінде тұрғанда таңдалатын орталық торкөзді қосады.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Стиктер үшін сақина торкөздері ерекшеленуі үшін, сондай-ақ «Ашатын кіріс» бос болғанда мәзір ашылуы үшін қаншалықты итеру керек. Радиалды мәзірлерде бұл стиктер мен сенсорлық тақталар үшін орталық аймақ та болып табылады: оның ішінде, бар болса, орталық торкөз таңдалады.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Стиктер үшін сақина торкөздері ерекшеленуі үшін, сондай-ақ мәзірді итеру ашатын жағдайда ол ашылуы үшін қаншалықты итеру керек. Радиалды мәзірлерде бұл стиктер мен сенсорлық тақталар үшін орталық аймақ та болып табылады: оның ішінде, бар болса, орталық торкөз таңдалады.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Әр торкөздің белгісін экрандағы оверлейде көрсету.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Веб-контроллерде көрсету</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Бұл мәзірді веб-контроллердің «Веб-мәзірлер» схемасының беті ретінде көрсетеді, онда тақтайшаны түрту оның торкөзін іске қосады.</value></data>
@@ -5184,12 +5189,12 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Оверлей өлшемі, қалыпты өлшемінің пайызымен.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Оверлейдің мөлдір еместігі. 100% толығымен тұтас.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Оверлейде осы торкөзде көрсетілетін мәтін.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Іске қосылғанда бұл торкөз не істейтіні: «Пернетақта пернесі» пернетақта пернесін басады, «Контроллер түймесі» осы ұяшықтың виртуалды контроллеріндегі түймені басады. «Жоқ» деп орнатылған торкөз тағайындаулар мен макрос іске қосқыштары үшін мәзір элементі көзі ретінде бәрібір іске қосылады.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Іске қосылғанда бұл торкөз не істейтіні: «Пернетақта пернесі» пернетақта пернесін басады, «Контроллер түймесі» осы ұяшықтың виртуалды контроллеріндегі түймені басады, «Макрос» осы ұяшық макростарының бірін іске қосады, ал «Мәзірді ашу» бұл мәзірді жауып, басқасын ашады. «Жоқ» деп орнатылған торкөз тағайындаулар мен макрос іске қосқыштары үшін мәзір элементі көзі ретінде бәрібір іске қосылады.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Виртуалды контроллер схемасынан емес, осы ұяшыққа тағайындалған физикалық контроллерлерден оқылады. Мәзірдің не шығаратынын төмендегі торкөздер көрсетеді.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Теңшелетін осьтер</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Басқару X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Басқару Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Мәзірді басқару үшін кез келген екі осьті жазыңыз, әрқайсысын «Іске қосылу өлі аймағынан» асыра итеріңіз. «Ашатын кіріс» бос болғанда, бұл итеру мәзірді де ашады. Джойстиктер, рөлдер және басқа геймпад емес құрылғылар мәзірлерді осылай басқарады.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Мәзірді басқару үшін кез келген екі осьті жазыңыз, әрқайсысын «Іске қосылу өлі аймағынан» асыра итеріңіз. «Ашатын кіріс» астындағы жолда солай делінсе, бұл итеру мәзірді де ашады. Джойстиктер, рөлдер және басқа геймпад емес құрылғылар мәзірлерді осылай басқарады.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Басу кірісі</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>«Басқанда» және «Басуды жібергенде» іске қосу режимдері пайдаланатын, кез келген тағайындалған құрылғыдан жазуға болатын түйме. Бос қалса, ашатын кірістің әдепкісі сақталады: стикті басу немесе трекпадты басу. «Теңшелетін осьтер» арқылы ашылатын мәзірлерде әдепкі жоқ, сондықтан ол іске қосу режимдерін пайдалану үшін біреуін жазыңыз.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(әдепкі)</value></data>
@@ -5495,6 +5500,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Дауыс макростары үшін сөйлеу үшін басу: осы макрос ұсталып тұрғанда тану құралы тыңдайды. Дауыс макростарын басқаруда Тыңдауды Сөйлеу үшін басу етіп орнатыңыз.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Микрофон</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (мұндай макрос жоқ)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (мұндай мәзір жоқ)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5608,7 +5614,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Басқару құралы</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Қабат осы мәзірді ашық ұстап тұрғанда бөлектелген элементті басқаратын физикалық кіріс.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Осы ұяшыққа тағайындалған физикалық контроллерлерден оқылады. Қабат мәзірді ашады, ал бұл кіріс оны басқарады. Мәзірдің не шығаратынын оның торкөздері көрсетеді.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Бұл мәзірді басқаратын, ұяшыққа тағайындалған физикалық контроллерлерден оқылатын кіріс. «Ашатын кіріс» бос болса, ол мәзірді де ашады: стик «Іске қосылу өлі аймағынан» асыра итерілгенде, сенсорлық тақта жанасқанда.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Бұл мәзірді басқаратын, ұяшыққа тағайындалған физикалық контроллерлерден оқылатын кіріс. «Ашатын кіріс» астындағы жолда солай делінсе, ол мәзірді де ашады: стик «Іске қосылу өлі аймағынан» асыра итерілгенде, сенсорлық тақта жанасқанда.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Белгіше өлшемі</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Белгішенің мәзірдің әдеттегі белгіше өлшеміне қатысты өлшемі, 25%-дан 200%-ға дейін. Белгішені тазалау оны 100%-ға қайтарады.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Басу кірісі басылып тұрғанда бөлектелген элементтің тағайындауын ұстап тұрады. Бөлектелген радиалды орталық стик тыныш тұрғанда да іске қосыла алады.</value></data>
@@ -6360,7 +6366,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Бұл параметр тасымалданбады: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD бұл кірістердің Windows жүйесіне жетуін тоқтатты. Құрылғылар бетінде {0} үшін «Тағайындалған кірістерді тұтыну» қосыңыз, ол осы профиль тағайындайтындарды тоқтатады.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD бағдарламасында {0} әлі Windows жүйесіне жетеді, себебі файл оны бұғаттау белгісінсіз тағайындайды. «Тағайындалған кірістерді тұтыну» қосулы болса, PadForge оны ұстап қалады.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Оның ішкі мәзірлері бір сақинадағы қосымша ұяшықтарға айналды.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Оның ішкі мәзірлері өз алдына бөлек мәзірлерге айналды. Әрқайсысы стикті оның ұяшығында босатқанда ашылады.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Стик қайта ортаға оралғанда немесе қабат аяқталғанда растайды. reWASD Apply түймесі қолданылмайды.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Бұл файл екі контроллерді бөлек ұстайды. PadForge-та ұяшықтағы кез келген контроллер бұл тағайындауларды іске қосады.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Қозғалыс жылдамдығы немесе флик тасымалданбады.</value></data>
@@ -6615,7 +6621,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Дейзи дөңгелегі: сегіз топтың бірін, содан кейін оның төрт таңбасының бірін таңдаңыз.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Схеманы қалпына келтіру</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Ашатын кіріс</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Осы ұяшыққа тағайындалған құрылғыдағы кез келген кіріс, соның ішінде сенсорлық тақта қимылы немесе мәзір торкөзі, не бірге ұсталған екі кіріс. Пернетақта басқару элементі де пайдаланбаса, сол кіріс пернетақтаны жабады. Бос болса, оны ешбір кіріс ашпайды.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Осы ұяшыққа тағайындалған құрылғыдағы кез келген кіріс, соның ішінде сенсорлық тақта қимылы немесе мәзір торкөзі, не бірге ұсталған екі кіріс. Пернетақта басқару элементі де пайдаланбаса, сол кіріс пернетақтаны жабады. Бос болса, оны ашатын өз кірісі болмайды.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>«Ашатын кіріс» параметрін қалпына келтіру</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Мәтін өрістері үшін ашу</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows қолданбалары мен браузерлерде, түймесіз. Ойындар өз мәтін өрістерін өзі салады, сондықтан ойында ол жоғарыдағы кіріспен немесе «Қабат мәзірді ашық ұстайды» қосулы болса, өз қабатымен ашылады.</value></data>
@@ -6699,7 +6705,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>«Ашатын кіріс» ұстау уақытына жетпей жіберілсе, пернетақтаны ашады немесе жабады. Ұзағырақ басу ештеңе істемейді.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>«Ашатын кіріс» басу терезесінде үш рет басылғанда пернетақтаны ашады немесе жабады.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>«Ашатын кіріс» бір рет басылғаннан кейін басу терезесі аяқталғанда пернетақтаны ашады немесе жабады. Терезе ішінде екінші рет басу оны болдырмайды.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Осы ұяшыққа тағайындалған құрылғыдағы кез келген кіріс, соның ішінде сенсорлық тақта қимылы немесе мәзір торкөзі, не бірге ұсталған екі кіріс. «Ашу сәті» оның басылуы мәзірді қалай ашатынын және жабатынын шешеді, ал «Басқару құралы» тек бөлектеуді жылжытады. Бос болса, мәзірді «Басқару құралы» ашады.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Осы ұяшыққа тағайындалған құрылғыдағы кез келген кіріс, соның ішінде сенсорлық тақта қимылы немесе мәзір торкөзі, не бірге ұсталған екі кіріс. «Ашу сәті» оның басылуы мәзірді қалай ашатынын және жабатынын шешеді, ал «Басқару құралы» тек бөлектеуді жылжытады. «Ашатын кіріс» бос болса, мәзірді не ашатыны оның астындағы жолда жазылады.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Оверлей тағайындалған, бірақ қосылмаған құрылғыларды Құрылғылар беті көрсететін аттармен тізімдейді, ал ешқайсысы жетіспесе, Бәрі қосылған деп жазады.</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Экран оверлейі {0}</value></data>
   <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Оверлей қосу</value></data>
@@ -7273,6 +7279,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} итерілсе, мәзір ашылады</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} басылса, мәзір ашылады</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} түртілсе, мәзір ашылады</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>«{0}» ішіндегі торкөз мәзірді ашады</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Мәзірді ашатын немесе жабатын «Ашатын кіріс» басылуы.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>«Ашатын кіріс» басылысымен мәзірді ашады немесе жабады.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>«Ашатын кіріс» жіберілгенде мәзірді ашады немесе жабады.</value></data>

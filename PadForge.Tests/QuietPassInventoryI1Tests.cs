@@ -134,7 +134,7 @@ namespace PadForge.Tests
         /// inventory, by the name after "InputManager.".</summary>
         internal static readonly string[] WholeFiles =
         {
-            "Step2.UpdateInputStates", "MenuRuntime", "MenuPublication", "GyroTilt", "GyroSimulation",
+            "Step2.UpdateInputStates", "MenuRuntime", "OpenMenu", "MenuPublication", "GyroTilt", "GyroSimulation",
             "MouseTravel", "Touchpads", "TouchSenseMice", "PressureRows", "PeripheralRows", "Tablets",
             "Crosshairs", "MotionRows", "BlissBox", "Falcon", "WinUsbKeyboards", "GameTelemetry",
             "TwitchChat", "SteeringAngleRumble", "Step3.SteeringLockFeedback", "Step6.PublishSteeringAngles",
@@ -182,6 +182,7 @@ namespace PadForge.Tests
             new("MenuRuntime", "UpdateMenuDirectPresses", "long nowMs = MenuClock.NowMs;", 1, "MR-9"),
             new("MenuRuntime", "CollectMenuDirectOutputs", "long nowMs = MenuClock.NowMs;", 1, "MR-11"),
             new("MenuRuntime", "PurgeMenuContextsForDevice", "long nowMs = MenuClock.NowMs;", 1, "MR-13"),
+            new("OpenMenu", "OpenMenuFromMacro", "OpenMenu(slot, sets[slot], menuId, Guid.Empty, MenuClock.NowMs);", 1, "MR-14"),
             new("GyroTilt", "PruneGyroTiltGravity", "long now = Environment.TickCount64;", 1, "GT-1"),
             new("GyroSimulation", "PruneGyroSimulation", "long now = Environment.TickCount64;", 1, "GS-1"),
             new("MouseTravel", "BeginTravelReadPass", "BeginTravelReadPass(System.Diagnostics.Stopwatch.GetTimestamp())", 1, "MT-1"),

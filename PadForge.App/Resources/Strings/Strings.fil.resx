@@ -4156,6 +4156,7 @@ Hindi maisulat ng PadForge ang mga detalye sa crash.log sa tabi ng PadForge.exe.
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Pumili ng mga Sound File para sa Package</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Macro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Ang macro na tinitrigger ng cell na ito. Nalalapat ang sariling trigger mode ng macro habang pinapagana ang cell.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Ang menu na binubuksan ng cell na ito. Nagsasara ang menu na ito, at nagbubukas ang napiling menu na parang pinindot ang Binubuksan Gamit ang nito. Nagsasara ang napiling menu ayon sa sarili nitong mga setting. Habang hindi aktibo ang layer nito, walang ginagawa ang cell.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Piliin ang icon ng cell na ito: isang emoji, isang entry mula sa icon package, o isang image file.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Walang Icon</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Pumili ng Icon</value></data>
@@ -4593,8 +4594,10 @@ Hindi maisulat ng PadForge ang mga detalye sa crash.log sa tabi ng PadForge.exe.
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Piliin ang pointer mode na ilalapat ng aksyong ito.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Pointer Mode</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Shift Layer</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Liwanag ng Guide LED</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Lumipat ng Layer</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Buksan ang Menu</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Itakda ang Chroma Color</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Kinukulayan ang mga Razer device na nakatalaga sa virtual controller na ito, at ang bawat iba pang Razer device ng kanilang mga uri, ng isang kulay habang tumatakbo ang aksyon.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Sa tagal sa itaas, kinukulayan ng kulay na ito ang mga Razer device na nakatalaga sa virtual controller na ito at ang bawat iba pang Razer device ng kanilang mga uri, o ang bawat Razer device kapag nakatalaga ang Razer Chroma row. Nilalampasan nito ang ilaw na itinatakda ng anumang virtual controller sa ilalim ng Ilaw at Audio, saka ibinabalik ang ilaw. Para hawakan ang kulay hangga't hawak ang trigger, gamitin ang Habang Hawak na may Hanggang Bitawan. Kapag dalawang macro ang sabay na nagkukulay, nananaig ang mas mababa sa listahan, kaya ilagay ang full-press macro sa ilalim ng soft-press na kambal nito. Kapag ang mga macro sa dalawang virtual controller ay nagkukulay ng parehong uri ng Razer device, nananaig ang mas maliit na numero ng player. Kailangang tumatakbo ang Razer Synapse.</value></data>
@@ -4610,6 +4613,8 @@ Hindi maisulat ng PadForge ang mga detalye sa crash.log sa tabi ng PadForge.exe.
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} sa loob ng {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Lumipat sa layer {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Inililipat ang slot na ito sa napiling shift layer. Mananatiling aktibo ang layer hanggang sa susunod na switch, isang Latch o Cycle activator, o paglipat ng profile. Ibinabalik ng Base ang base layer. I-scope ang macro na ito sa isang layer sa itaas para iba ang lipat ng parehong button sa bawat layer.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Buksan ang Menu: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Binubuksan ang isa sa mga menu ng slot na ito na parang pinindot ang Binubuksan Gamit ang nito. Nagsasara ang menu na bukas sa slot na ito, at nagsasara ang bago ayon sa sarili nitong mga setting. Habang hindi aktibo ang layer nito, walang mangyayari.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide Button LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Ang ningning ng Guide o Home button</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Liwanag ng kumikinang na Guide o Home button. Tinatanggap ito ng mga Xbox One at mas bagong controller sa USB. Tinatanggap ito ng 2015 Steam Controller sa anumang koneksyon, at iisang liwanag ang ginagamit ng lahat ng Steam Controller. Tinatanggap ito ng mga Switch Pro Controller at kanang Joy-Con (mag-isa, naka-pair, o nasa charging grip) sa anumang koneksyon.</value></data>
@@ -4998,7 +5003,7 @@ Hindi maisulat ng PadForge ang mga detalye sa crash.log sa tabi ng PadForge.exe.
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Gumagana nang isang beses kapag binitawan mo: iangat ang daliri mo sa pad, o hayaang bumalik sa gitna ang stick habang naka-highlight ang isang cell.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Hawak ang binding sa buong oras na naka-highlight ang cell. Hindi kailangan ng click.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Nagdaragdag ng center cell, na napipili habang nasa loob ng Engage Deadzone ang stick o daliri.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Para sa mga stick, gaano kalayo itutulak bago mag-highlight ang mga ring cell, at bago magbukas ang menu habang walang laman ang Binubuksan Gamit ang. Sa mga radial menu, ito rin ang center region para sa mga stick at touchpad: sa loob nito, napipili ang center cell kung mayroon.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Para sa mga stick, gaano kalayo itutulak bago mag-highlight ang mga ring cell, at bago magbukas ang menu kapag ang pagtulak ang nagbubukas dito. Sa mga radial menu, ito rin ang center region para sa mga stick at touchpad: sa loob nito, napipili ang center cell kung mayroon.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Iguhit ang label ng bawat cell sa on-screen overlay.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Ipakita sa Web Controller</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Ipinapakita ang menu na ito bilang page ng layout na Mga Web Menu ng web controller, kung saan ang tap sa tile ay nagpapagana sa cell nito.</value></data>
@@ -5006,12 +5011,12 @@ Hindi maisulat ng PadForge ang mga detalye sa crash.log sa tabi ng PadForge.exe.
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Laki ng overlay, sa porsyento ng normal nitong laki.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Opacity ng overlay. Ang 100% ay ganap na solid.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Tekstong ipinapakita sa cell na ito sa overlay.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Ang ginagawa ng cell na ito kapag pinagana: ang "Keyboard Key" ay pumipindot ng keyboard key, ang "Controller Button" ay pumipindot ng button sa virtual controller ng slot na ito. Ang cell na nakatakda sa "Wala" ay gumagana pa rin bilang menu-item source para sa mga mapping at macro trigger.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Ang ginagawa ng cell na ito kapag pinagana: ang "Keyboard Key" ay pumipindot ng keyboard key, ang "Controller Button" ay pumipindot ng button sa virtual controller ng slot na ito, ang "Macro" ay nagti-trigger ng isa sa mga macro ng slot na ito, at ang "Buksan ang Menu" ay nagsasara sa menu na ito at nagbubukas ng iba. Ang cell na nakatakda sa "Wala" ay gumagana pa rin bilang menu-item source para sa mga mapping at macro trigger.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Binabasa mula sa mga pisikal na controller na nakatalaga sa slot na ito, hindi mula sa layout ng virtual controller. Sinasabi ng mga cell sa ibaba kung ano ang inilalabas ng menu.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Custom Axes</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Steer X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Steer Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Magtala ng anumang dalawang axis para imaneho ang menu, bawat isa ay itinutulak nang lampas sa Engage Deadzone. Habang walang laman ang Binubuksan Gamit ang, binubuksan din ng pagtulak na iyon ang menu. Ganito nagho-host ng menu ang mga joystick, wheel, at iba pang non-gamepad na device.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Magtala ng anumang dalawang axis para imaneho ang menu, bawat isa ay itinutulak nang lampas sa Engage Deadzone. Kapag sinasabi ito ng linya sa ilalim ng Binubuksan Gamit ang, binubuksan din ng pagtulak na iyon ang menu. Ganito nagho-host ng menu ang mga joystick, wheel, at iba pang non-gamepad na device.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Click Input</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Ang button na ginagamit ng mga fire mode na Sa Click at Sa Pagbitaw ng Click, maitatala mula sa anumang nakatalagang device. Kapag walang laman, ginagamit ang default ng host: ang stick click o trackpad click. Walang default ang mga Custom Axes na opener, kaya magtala ng isa para magamit ang mga fire mode na iyon.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(default ng host)</value></data>
@@ -5319,6 +5324,7 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Push to talk para sa Mga Voice Macro: habang hawak ang macro na ito, nakikinig ang recognizer. Itakda ang Pakikinig sa Push to Talk sa Pamahalaan ang Mga Voice Macro.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Mikropono</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (walang ganitong macro)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (walang ganitong menu)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5432,7 +5438,7 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Ituro Gamit ang</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Ang pisikal na input na nagtuturo sa naka-highlight na cell habang pinananatiling bukas ng layer ang menu na ito.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Binabasa mula sa mga pisikal na controller na naka-assign sa slot na ito. Binubuksan ng layer ang menu, at ang input na ito ang nagtuturo rito. Sinasabi ng mga cell nito kung ano ang inilalabas ng menu.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Ang input na nagtuturo sa menu na ito, binabasa mula sa mga nakatalagang pisikal na controller ng slot. Kapag walang laman ang Binubuksan Gamit ang, binubuksan din nito ang menu: ang stick kapag itinulak nang lampas sa Engage Deadzone, ang touchpad sa pagdampi.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Ang input na nagtuturo sa menu na ito, binabasa mula sa mga nakatalagang pisikal na controller ng slot. Kapag sinasabi ito ng linya sa ilalim ng Binubuksan Gamit ang, binubuksan din nito ang menu: ang stick kapag itinulak nang lampas sa Engage Deadzone, ang touchpad sa pagdampi.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Laki ng Icon</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Laki ng icon kaugnay ng karaniwang laki ng icon ng menu, mula 25% hanggang 200%. Ang pag-clear ng icon ay nagre-reset nito sa 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Hinahawakan ang binding ng naka-highlight na cell habang hawak ang Click Input. Ang naka-highlight na radial center ay maaaring mag-fire habang nakapahinga ang stick.</value></data>
@@ -6189,7 +6195,7 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Hindi dumating ang setting na ito: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>Pinigilan ng reWASD ang mga input na ito na umabot sa Windows. I-on ang Consume Mapped Inputs para sa {0} sa pahina ng Mga Device, na humaharang sa mga namamapa ng profile na ito.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Sa reWASD, umaabot pa rin sa Windows ang {0} dahil minamapa ito ng file nang walang unmap. Kapag naka-on ang Consume Mapped Inputs, pinipigilan ito ng PadForge.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Naging mas maraming slot sa iisang ring ang mga sub-menu nito.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Naging sariling mga menu ang mga sub-menu nito. Nagbubukas ang bawat isa kapag binitawan mo ang stick sa slot nito.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Nagko-commit kapag nagre-center ang stick o natapos ang layer. Hindi ginagamit ang Apply button ng reWASD.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Pinaghihiwalay ng file na ito ang dalawang controller. Sa PadForge, ang anumang controller sa slot ay nagpapagana ng mga mapping na ito.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Hindi dumating ang bilis ng paggalaw o flick.</value></data>
@@ -6444,7 +6450,7 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Ang daisy wheel: pumili ng isa sa walong grupo, saka isa sa apat na karakter nito.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>I-reset ang Layout</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Binubuksan Gamit ang</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Anumang input sa device na nakatalaga sa slot na ito, kasama ang touchpad gesture o menu cell, o dalawang sabay na hawak. Ang parehong input ang nagsasara sa keyboard, maliban kung ginagamit din ito ng isang kontrol ng keyboard. Kapag walang laman, walang input na magbubukas dito.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Anumang input sa device na nakatalaga sa slot na ito, kasama ang touchpad gesture o menu cell, o dalawang sabay na hawak. Ang parehong input ang nagsasara sa keyboard, maliban kung ginagamit din ito ng isang kontrol ng keyboard. Kapag walang laman, wala itong sariling input na magbubukas dito.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>I-reset ang Binubuksan Gamit ang</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Buksan para sa Text Box</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Sa mga Windows app at browser, nang walang button. Gumuguhit ng sariling text box ang mga laro, kaya sa laro ay nagbubukas ito gamit ang input sa itaas, o gamit ang layer nito kapag naka-on ang Pinananatiling Bukas ng Layer ang Menu.</value></data>
@@ -6527,7 +6533,7 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Binubuksan o isinasara ang keyboard kapag binitawan ang Binubuksan Gamit ang bago ang tagal ng paghawak. Walang gagawin ang mas mahabang pindot.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Binubuksan o isinasara ang keyboard kapag tatlong beses pinindot ang Binubuksan Gamit ang sa loob ng press window.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Binubuksan o isinasara ang keyboard kapag natapos ang press window pagkatapos ng isang pindot ng Binubuksan Gamit ang. Kinakansela ito ng pangalawang pindot sa loob ng window.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Anumang input sa device na nakatalaga sa slot na ito, kasama ang touchpad gesture o menu cell, o dalawang sabay na hawak. Ang Binubuksan Kapag ang nagpapasya kung paano nagbubukas at nagsasara ang menu sa pindot nito, at ang Ituro Gamit ang ay gumagalaw na lang ng highlight. Kapag walang laman, ang Ituro Gamit ang ang magbubukas sa menu.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Anumang input sa device na nakatalaga sa slot na ito, kasama ang touchpad gesture o menu cell, o dalawang sabay na hawak. Ang Binubuksan Kapag ang nagpapasya kung paano nagbubukas at nagsasara ang menu sa pindot nito, at ang Ituro Gamit ang ay gumagalaw na lang ng highlight. Kapag walang laman ang Binubuksan Gamit ang, sinasabi ng linya sa ilalim nito kung ano ang nagbubukas sa menu.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Inililista ng overlay ang mga naka-map na device na hindi nakakonekta, ayon sa mga pangalang ipinapakita ng page ng Mga Device, at sinasabi nitong Nakakonekta lahat kapag walang kulang.</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Screen Overlay {0}</value></data>
   <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Magdagdag ng Overlay</value></data>
@@ -7102,6 +7108,7 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Ang pagtulak sa {0} ay nagbubukas ng menu</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Ang pagpindot sa {0} ay nagbubukas ng menu</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Ang pagdampi sa {0} ay nagbubukas ng menu</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Ang isang cell ng {0} ay nagbubukas ng menu</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Ang pindot ng Binubuksan Gamit ang na nagbubukas o nagsasara sa menu.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Binubuksan o isinasara ang menu sa sandaling pinindot ang Binubuksan Gamit ang.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Binubuksan o isinasara ang menu kapag binitawan ang Binubuksan Gamit ang.</value></data>

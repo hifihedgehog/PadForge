@@ -1772,18 +1772,113 @@ namespace PadForge.Tests
             Assert.DoesNotContain(r.Report.Entries, e => e.ReasonKey == ImportReasons.UnknownCommand);
         }
 
+        /// <summary>A sub-menu is a menu of its own on the same layer and
+        /// stick, and the slot that had it opens it (#630). A mapping on that
+        /// slot stays, and so does a sub-menu inside a sub-menu.</summary>
         [Fact]
-        public void RadialSubMenu_JoinsTheRing_AndSaysSo()
+        public void RadialSubMenu_IsAMenuOfItsOwn_ThatItsSlotOpens()
         {
             var json = File(
                 shifts: """[{"id":2,"type":"radialMenu"}]""",
-                masks: "[" + Mask(9, 1, 6) + "," + """{"id":3,"radialMenuSet":[{"circleId":2,"sectorId":3}]}]""",
-                mappings: "[" + Jump(9, 2) + "," + Map(3, "[" + Key(57) + "]", shift: 2) + "]",
-                extra: ""","radialMenuCircles":[{"id":1,"sectors":[1,2]},{"id":2,"parentSectorId":1,"sectors":[3]}],"radialMenuSectors":[{"parentCircleId":1,"id":1,"childCircleId":2},{"parentCircleId":1,"id":2},{"parentCircleId":2,"id":3}]""");
+                masks: "[" + Mask(9, 1, 6) + ","
+                    + """{"id":3,"radialMenuSet":[{"circleId":2,"sectorId":3}]},{"id":4,"radialMenuSet":[{"circleId":1,"sectorId":1}]},{"id":5,"radialMenuSet":[{"circleId":3,"sectorId":5}]}]""",
+                mappings: "[" + Jump(9, 2) + "," + Map(3, "[" + Key(57) + "]", shift: 2) + ","
+                    + Map(4, "[" + Key(28) + "]", shift: 2) + "," + Map(5, "[" + Key(30) + "]", shift: 2) + "]",
+                extra: ""","radialMenuCircles":[{"id":1,"sectors":[1,2]},{"id":2,"parentSectorId":1,"sectors":[3,4]},{"id":3,"parentSectorId":4,"sectors":[5]}],"radialMenuSectors":[{"parentCircleId":1,"id":1,"childCircleId":2,"description":"Weapons"},{"parentCircleId":1,"id":2},{"parentCircleId":2,"id":3},{"parentCircleId":2,"id":4,"childCircleId":3,"description":"Grenades"},{"parentCircleId":3,"id":5}]""");
             var r = Import(json);
-            var menu = Assert.Single(r.Profile.SlotMappingSets.First(s => s.Menus.Count > 0).Menus);
-            Assert.Equal(2, menu.CellCount);
-            Assert.Contains(r.Report.Entries, e => e.ReasonKey == ImportReasons.RadialFlattened);
+            // The controller's slot and the keyboard's each have the menus.
+            Assert.Equal(2, r.Profile.SlotMappingSets.Count(s => s.Menus.Count > 0));
+            foreach (var menus in r.Profile.SlotMappingSets.Select(s => s.Menus).Where(m => m.Count > 0))
+            {
+                Assert.Equal(new[] { (1, 2), (2, 2), (3, 1) }, menus.Select(m => (m.MenuId, m.CellCount)));
+                Assert.Equal(new[] { "Weapons", "Grenades" }, menus.Skip(1).Select(m => m.Name));
+                Assert.Equal(new[] { (1, 1, 2), (1, 2, 0), (2, 1, 0), (2, 2, 3), (3, 1, 0) },
+                    menus.SelectMany(m => m.Items.Select(i => (m.MenuId, i.Index, i.OpenMenuId))));
+                Assert.All(menus, m => Assert.Equal(
+                    (MenuKind.Radial, "Shift2", menus[0].HostDescriptor, MenuFireType.TouchRelease, false, false),
+                    (m.Kind, m.LayerMask, m.HostDescriptor, m.FireType, m.LayerHoldsOpen, m.HasCenter)));
+            }
+
+            Assert.Equal("Menu 2 Item 1", Row(r.Profile, "KbmKey20").Sources[0].Descriptor);
+            Assert.Equal("Menu 1 Item 1", Row(r.Profile, "KbmKey0D").Sources[0].Descriptor);
+            Assert.Equal("Menu 3 Item 1", Row(r.Profile, "KbmKey41").Sources[0].Descriptor);
+            Assert.Equal(new[] { "Menu 1", "Menu 2" }, r.Report.Entries.Where(e => e.ReasonKey == ImportReasons.RadialSubMenus)
+                .Select(e => e.Emitted).Order());
+        }
+
+        private const string Back = """{"command":{"id":1}}""";
+
+        // A radial menu on a layer the left bumper holds, with mappings on
+        // that layer that press reWASD's Back: mask 5 is the right bumper and
+        // mask 6 Escape. The second slot presses a key, so the file makes a
+        // slot for the keyboard too.
+        private static string RadialWithBack(bool subMenu, params string[] mappings) => File(
+            shifts: """[{"id":2,"type":"radialMenu"}]""",
+            masks: "[" + Mask(9, 1, 5) + "," + Mask(5, 1, 6) + "," + Mask(6, 11, 1)
+                + """,{"id":3,"radialMenuSet":[{"circleId":1,"sectorId":2}]}]""",
+            commands: """[{"id":1,"type":133,"name":"OVERLAY_MENU_CANCEL"}]""",
+            mappings: "[" + Jump(9, 2) + "," + Map(3, "[" + Key(57) + "]", shift: 2) + "," + string.Join(",", mappings) + "]",
+            extra: subMenu
+                ? ""","radialMenuCircles":[{"id":1,"sectors":[1,2]},{"id":2,"parentSectorId":1,"sectors":[3]}],"radialMenuSectors":[{"parentCircleId":1,"id":1,"childCircleId":2,"description":"Weapons"},{"parentCircleId":1,"id":2},{"parentCircleId":2,"id":3}]"""
+                : ""","radialMenuCircles":[{"id":1,"sectors":[1,2]}],"radialMenuSectors":[{"parentCircleId":1,"id":1,"description":"Weapons"},{"parentCircleId":1,"id":2}]""");
+
+        private static bool OpensAMenu(MacroData m) => m.Actions.Any(a => a.Type == MacroActionType.OpenMenu);
+
+        /// <summary>reWASD's Back leaves a sub-menu for the ring that holds it
+        /// (#630). Each slot of the file has the menus, so each has the macro,
+        /// and a held button goes back once.</summary>
+        [Fact]
+        public void RadialBack_OpensTheRingThatHoldsTheSubMenu_OnEverySlot()
+        {
+            var r = Import(RadialWithBack(true, Map(5, "[" + Back + "]", shift: 2), Map(6, "[" + Back + "]", shift: 2)));
+            var slots = Enumerable.Range(0, r.Profile.SlotMappingSets.Length)
+                .Where(i => r.Profile.SlotMappingSets[i].Menus.Count > 0).ToArray();
+            Assert.Equal(2, slots.Length);
+            var top = r.Profile.SlotMappingSets[slots[0]].Menus[0];
+            Assert.Equal((1, 2), (top.MenuId, top.Items[0].OpenMenuId));
+
+            Assert.Equal(4, r.Profile.Macros.Length);
+            foreach (var spec in new[] { "RightShoulder", ":btn:27" })
+                Assert.Equal(slots, r.Profile.Macros.Where(m => m.TriggerInputs.Contains(spec)).Select(m => m.PadIndex).Order());
+            foreach (var m in r.Profile.Macros)
+            {
+                Assert.Equal((MacroActionType.OpenMenu, top.MenuId), (Only(m).Type, Only(m).OpenMenuId));
+                Assert.Equal(("Shift2", MacroTriggerMode.OnPress, MacroRepeatMode.Once), (m.LayerMask, m.TriggerMode, m.RepeatMode));
+                Assert.Equal(string.Format(PadForge.Resources.Strings.Strings.Instance.MacroAction_OpenMenu_Format, top.Name), m.Name);
+            }
+            Assert.Equal(2, r.Report.Entries.Count(e => e.Emitted == "OpenMenu" && e.Status == TranslationStatus.Clean));
+        }
+
+        /// <summary>With one ring there is nothing to go back to, and Back
+        /// stays the menu's own business, as the other directions are.</summary>
+        [Fact]
+        public void RadialBack_InAMenuWithoutASubMenu_MakesNothing()
+        {
+            var r = Import(RadialWithBack(false, Map(5, "[" + Back + "]", shift: 2), Map(6, "[" + Back + "]", shift: 2)));
+            Assert.Empty(r.Profile.Macros);
+            Assert.DoesNotContain(r.Report.Entries, e => e.Emitted == "OpenMenu" || e.ReasonKey == ImportReasons.UnknownCommand);
+        }
+
+        /// <summary>Back beside other steps keeps the waits before it and goes
+        /// out by itself. The rest of the mapping is what it was.</summary>
+        [Fact]
+        public void RadialBack_InASequence_IsAMacroOfItsOwn_AfterTheWaitsBeforeIt()
+        {
+            string rest = Key(30) + """,{"pause":{"value":40}}""";
+            var macros = Import(RadialWithBack(true, Map(5, "[" + rest + "," + Back + "]", shift: 2))).Profile.Macros;
+            var back = macros.Where(OpensAMenu).ToList();
+            Assert.Equal(2, back.Select(m => m.PadIndex).Distinct().Count());
+            Assert.All(back, m =>
+            {
+                Assert.Equal(new[] { MacroActionType.Delay, MacroActionType.OpenMenu }, m.Actions.Select(a => a.Type));
+                Assert.Equal((40, MacroRepeatMode.Once), (m.Actions[0].DurationMs, m.RepeatMode));
+            });
+
+            var alone = Import(RadialWithBack(true, Map(5, "[" + rest + "]", shift: 2))).Profile.Macros;
+            Assert.NotEmpty(alone);
+            Assert.Equal(
+                alone.Select(m => (m.PadIndex, m.TriggerMode, m.RepeatMode, string.Join(",", m.Actions.Select(a => a.Type)))),
+                macros.Where(m => !OpensAMenu(m)).Select(m => (m.PadIndex, m.TriggerMode, m.RepeatMode, string.Join(",", m.Actions.Select(a => a.Type)))));
         }
 
         // ── Lightbar ────────────────────────────────────────────────────
@@ -2109,9 +2204,9 @@ namespace PadForge.Tests
             string rich = File(
                 shifts: """[{"id":1,"type":"default","description":"L","set":[{"deviceId":1,"buttonId":5}],"unheritableMasks":[1]},{"id":2,"type":"radialMenu"}]""",
                 hardware: """[{"id":1,"name":"gamepad","convertToVirtual":true,"default":{"sticks":[{"name":"left","rotation":10,"sensitivity":{"x":100,"y":200},"zones":[{"name":"low","x":3000}],"curves":{"points":{"horizontal":[{"travel":10,"value":5},{"travel":50,"value":30}]}}},{"name":"third","x":1}],"triggers":[{"name":"left","zones":[{"name":"high","x":30000}]}],"touchpads":[{"id":2,"mode":"analog","springMode":true}],"vibration":[{"motor":{"name":"left"}}],"analogButtons":[{"name":"a"}]},"shifts":[{"shiftId":1,"sticks":[{"name":"right"}]}]},{"id":11,"name":"keyboard"},{"id":23,"name":"mouse","default":{"scrolls":[1]}}]""",
-                commands: """[{"id":1,"type":1000,"name":"L","params":{"path":"x"}},{"id":2,"type":6},{"id":3,"type":134,"description":"r"}]""",
+                commands: """[{"id":1,"type":1000,"name":"L","params":{"path":"x"}},{"id":2,"type":6},{"id":3,"type":134,"description":"r"},{"id":4,"type":133}]""",
                 masks: "[" + Mask(1, 1, 1) + "," + Mask(2, 11, 30) + "," + Mask(3, 23, 1) + """,{"id":4,"radialMenuSet":[{"circleId":1,"sectorId":1}]},{"id":5,"crosshairSet":[1]},{"id":6,"set":[{"deviceId":1,"buttonId":40},{"deviceId":1,"buttonId":1}]}""" + "]",
-                mappings: "[" + Map(1, "[" + Key(57) + """,{"pause":{"value":40}},{"mouse":{"direction":"left","value":3}},{"mouse":{"wheel":"up"}},{"gamepad":{"id":1,"buttonId":40,"value":100,"absolute":false}},{"rumble":{"duration":5,"amplitude":{"motor":{"left":1,"right":2},"trigger":{"left":1,"right":2}}}},{"break":{}},{"command":{"id":1}},{"command":{"id":2}},{"command":{"id":3}}]""", mode: "toggle", activatorParams: """{"longwaittime":100,"macro":true}""") + ","
+                mappings: "[" + Map(1, "[" + Key(57) + """,{"pause":{"value":40}},{"mouse":{"direction":"left","value":3}},{"mouse":{"wheel":"up"}},{"gamepad":{"id":1,"buttonId":40,"value":100,"absolute":false}},{"rumble":{"duration":5,"amplitude":{"motor":{"left":1,"right":2},"trigger":{"left":1,"right":2}}}},{"break":{}},{"command":{"id":1}},{"command":{"id":2}},{"command":{"id":3}},{"command":{"id":4}}]""", mode: "toggle", activatorParams: """{"longwaittime":100,"macro":true}""") + ","
                     + Map(2, "[" + Key(30, "down") + "]", type: "long", mode: "repeat") + ","
                     + Map(3, "", mode: "toggle", more: ""","jumpToLayer":{"layer":1,"delay":5,"postpone":true},"mouseRegion":{"x1":0,"y1":0,"x2":100,"y2":100}""") + ","
                     + Map(4, "[" + Key(57) + "]") + "," + Map(6, "[" + Key(57) + "]", type: "zoneLow") + ","

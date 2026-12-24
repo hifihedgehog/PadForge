@@ -418,9 +418,6 @@ namespace PadForge.Common.Input
             public long OpenLastPressMs = long.MinValue;
             public int OpenStreak;
             public bool OpenFired, OpenShared;
-            /// <summary>While Held: this hold opened the keyboard, so its
-            /// release closes it.</summary>
-            public bool OpenHeldOwner;
             public OskSources Sources;
         }
 
@@ -716,15 +713,22 @@ namespace PadForge.Common.Input
         private static bool HasPointerInput(OskMenuRecord r, OskLeg leg, int i)
         {
             if (!LegReads(r, leg, i)) return false;
-            string d = leg.Src.Descriptor ?? "";
-            if (d.StartsWith("Touchpad ", StringComparison.Ordinal))
-            {
-                int end = d.IndexOf(' ', 9);
-                if (end < 0 || !int.TryParse(d.AsSpan(9, end - 9), out int pad)) return false;
-                var pads = r.Raws[i].Touchpads;
-                return pads != null && pad >= 0 && pad < pads.Length && pads[pad] != null;
-            }
-            return true;
+            int pad = TouchpadOf(leg.Src.Descriptor);
+            if (pad < 0) return true;
+            var pads = r.Raws[i].Touchpads;
+            return pads != null && pad < pads.Length && pads[pad] != null;
+        }
+
+        /// <summary>The number of the touchpad a descriptor reads, or -1 for
+        /// an input that is no touchpad's. One without a number is past every
+        /// pad.</summary>
+        private static int TouchpadOf(string descriptor)
+        {
+            string d = BoundedReads.InnerOf(descriptor) ?? "";
+            if (!d.StartsWith("Touchpad ", StringComparison.Ordinal)) return -1;
+            int end = d.IndexOf(' ', 9);
+            return end > 9 && uint.TryParse(d.AsSpan(9, end - 9), out uint pad) && pad < int.MaxValue
+                ? (int)pad : int.MaxValue;
         }
 
         /// <summary>A pointer, or null when no driver has its position: a
@@ -852,7 +856,7 @@ namespace PadForge.Common.Input
             ReconcileMenuKeyboards(now);
             bool open = _osk?.IsOpen == true;
             bool busy = open || _oskMenus.Count > 0 || !_oskCommands.IsEmpty || _oskMasks.Count > 0
-                || _oskOut.Count > 0 || TextFocusChanged;
+                || _oskOut.Count > 0 || _oskRequests.Count > 0 || TextFocusChanged;
             if (!busy)
             {
                 _oskPoll++;
@@ -1096,18 +1100,13 @@ namespace PadForge.Common.Input
                             break;
                         case KeyboardOpenPress.WhileHeld:
                             // Open on the press, closed on the release of
-                            // the press that opened it.
+                            // the press that opened it. A keyboard an Open
+                            // Menu opened (#630) closes on the release of the
+                            // next press.
                             if (rose && !isOwner && layerOk)
-                            {
-                                r.OpenHeldOwner = true;
                                 _oskRequests.Add(new OskRequest(r.Slot, r.MenuId, OskRequestKind.Open, OskOpenReason.Input));
-                            }
-                            else if (fell)
-                            {
-                                if (isOwner && r.OpenHeldOwner)
-                                    _oskRequests.Add(new OskRequest(r.Slot, r.MenuId, OskRequestKind.Close, OskOpenReason.Input));
-                                r.OpenHeldOwner = false;
-                            }
+                            else if (fell && isOwner && _oskReason == OskOpenReason.Input && !r.OpenShared)
+                                _oskRequests.Add(new OskRequest(r.Slot, r.MenuId, OskRequestKind.Close, OskOpenReason.Input));
                             break;
                         default:
                             act = rose;
@@ -1147,6 +1146,32 @@ namespace PadForge.Common.Input
                 r.LayerWas = layerOk;
                 r.LayerSeen = true;
             }
+        }
+
+        /// <summary>Open Menu on a keyboard menu (#630): the tick opens it as
+        /// a press of its Opens With would. An Opens With held now has had its
+        /// act, and its next release closes a While Held keyboard. The last
+        /// Open Menu of a poll counts, so what one before it asked goes.</summary>
+        private void RequestKeyboardOpen(int slot, int menuId)
+        {
+            _oskRequests.RemoveAll(q => q.Slot == slot);
+            if (OnScreenKeyboardOwner == (slot, menuId)) return;
+            if (_oskMenus.TryGetValue((slot, menuId), out var r))
+            {
+                r.OpenSeen = false;
+                r.OpenLastPressMs = long.MinValue;
+                r.OpenStreak = 0;
+            }
+            _oskRequests.Add(new OskRequest(slot, menuId, OskRequestKind.Open, OskOpenReason.Input));
+        }
+
+        /// <summary>Another menu opens in the keyboard's place on its slot
+        /// (#630).</summary>
+        private void RequestKeyboardClose(int slot)
+        {
+            _oskRequests.RemoveAll(q => q.Slot == slot);
+            var (owner, menuId) = OnScreenKeyboardOwner;
+            if (owner == slot) _oskRequests.Add(new OskRequest(slot, menuId, OskRequestKind.Close, OskOpenReason.Input));
         }
 
         private void HandleKeyboardRequest(in OskRequest q, long now)

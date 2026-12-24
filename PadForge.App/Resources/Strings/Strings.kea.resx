@@ -3614,6 +3614,7 @@ PadForge ka konsigi skrebe detalhis na crash.log djuntu di PadForge.exe. Pa repo
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Modu di ponteru</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Brilhu di LED Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Muda kamada</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Abri menu</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Difini kor di Chroma</value></data>
   <data name="MacroAction_Type_ShowDreamcastScreen" xml:space="preserve"><value>Mostra ekran di Dreamcast</value></data>
   <data name="Macro_Dreamcast_Pictures" xml:space="preserve"><value>Imajen</value></data>
@@ -3871,12 +3872,14 @@ PadForge ka konsigi skrebe detalhis na crash.log djuntu di PadForge.exe. Pa repo
   <data name="Menu_Binding_Button" xml:space="preserve"><value>Botãu di komandu</value></data>
   <data name="Menu_HostHalf_Tip" xml:space="preserve"><value>Limita es menu pa un metadi di trackpad, pa dos menu podi partilha pad.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Ta djunta un selula di sentru, skodjedu timenti stick o dedu sta dentu di Zona morta di ativason.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Pa sticks, kantu bu debe empura antis di sélulas di anel fika distakadu, i antis di menu abri ora ki é empuru ki ta abri-l. Na menus radial, e é tanbe rejion di sentru pa sticks i pa touchpads: dentu di el, sélula di sentru ta skodjidu ora ki e ta izisti.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Dizenha etiketa di kada selula na ekran.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Mostra na Komandu web</value></data>
   <data name="Menu_Position_Tip" xml:space="preserve"><value>Undi sentru di overlay ta fika na ekran, na porsentu. 50 i 50 e meiu.</value></data>
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Tamanhu di overlay, na porsentu di se tamanhu normal.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Opasidadi di overlay. 100% e totalmenti sólidu.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Testu mostradu nes sélula na overlay.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Kuzé ki es sélula ta fazi ora ki e dispara: “Tékla di tekladu” ta karga un tékla di tekladu, “Botãu di komandu” ta karga un botãu na komandu virtual di es slot, “Makru” ta dispara un di makrus di es slot, i “Abri menu” ta fitxa es menu i ta abri otu. Un sélula difinidu pa “Nenhun” inda ta dispara suma fonti di item di menu pa mapiamentus i pa disparu di makrus.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Eixu personalizadu</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Entrada di klik</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(padrãu di host)</value></data>
@@ -4131,6 +4134,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Karga pa fala pa Makru di vos: timenti es makru sta sigurádu, rekonhesedor ta skuta. Poi Skuta na Karga pa fala na Jera makru di vos.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Mikrofoni</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (makru ki ka izisti)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (menu ki ka izisti)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -4226,7 +4230,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Dirijí ku</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Entrada fíziku ki ta dirijí sélula distakadu timenti kamada ta manti es menu abertu.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Lidu di komandus fíziku atribuídu a es slot. Kamada ta abri menu, i es entrada ta dirijí-l. Se sélulas ta fla kuze ki e ta manda.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Entrada ki ta dirijí es menu, lidu di komandu fíziku atribuídu a slot. Timenti Ta abri ku sta bazio, e ta abri menu tanbe: un stick ora ki e empuradu alén di Zona morta di ativason, un touchpad ku un toki.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Entrada ki ta dirijí es menu, lidu di komandu fíziku atribuídu a slot. Ora ki linha dibaxu di Ta abri ku ta fla asin, e ta abri menu tanbe: un stick ora ki e empuradu alén di Zona morta di ativason, un touchpad ku un toki.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Tamanhu di ikoni</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Tamanhu di ikoni relativu a tamanhu normal di ikoni di menu, di 25% a 200%. Limpa ikoni ta volta-l pa 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Ta sigura ligason di sélula distakadu timenti Entrada di klik sta sigurádu. Un sentru radial distakadu pode dispara timenti stick sta na ripouzu.</value></data>
@@ -5685,7 +5689,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Kada metádi di tekladu ten se propi entrada di diresan i se propi entrada di skrita.</value></data>
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Roda di margarida: skodje un di oitu grupu, dipôs un di se kuatu karakter.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Ripoi disposison</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Kualker entrada na un aparelhu atribuídu a es slot, inkluindu un jestu di touchpad o un sélula di menu, o dós siguradu djuntu. Mesmu entrada ta fitxa tekladu, a menus ki un kontrolu di tekladu ta uza-l tanbe. Bazio ta signifika ki nenhun entrada ta abri-l.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Kualker entrada na un aparelhu atribuídu a es slot, inkluindu un jestu di touchpad o un sélula di menu, o dós siguradu djuntu. Mesmu entrada ta fitxa tekladu, a menus ki un kontrolu di tekladu ta uza-l tanbe. Bazio ta signifika ki tekladu ka ten nenhun entrada própi ki ta abri-l.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Ripoi Opens With</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Abri pa kaxas di testu</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Na aplikason di Windows i navegador, sen botãu. Jogu ta dezenha ses propi kaxa di testu, entãu na un jogu e ta abri ku entrada di riba, o ku se kamada ora ki Kamada ta manti menu abertu sta ligadu.</value></data>
@@ -5767,10 +5771,11 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Ta abri o fitxa tekladu ora ki Ta abri ku e largadu antis di tempu di sigura. Un karga más kumpridu ka ta fazi nada.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Ta abri o fitxa tekladu ora ki Ta abri ku e karegadu tres bes dentu di janela di karga.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Ta abri o fitxa tekladu ora ki janela di karga ta kaba dipôs di un karga di Ta abri ku. Un sugundu karga dentu di janela ta kansela-l.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Kualker entrada na un aparelhu atribuídu a es slot, inkluindu un jestu di touchpad o un sélula di menu, o dós siguradu djuntu. Abri na ta disidi modi se karga ta abri i fitxa menu, i Dirijí ku dipôs ta mexe só destaki. Bazio ta signifika ki Dirijí ku ta abri menu.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Kualker entrada na un aparelhu atribuídu a es slot, inkluindu un jestu di touchpad o un sélula di menu, o dós siguradu djuntu. Abri na ta disidi modi se karga ta abri i fitxa menu, i Dirijí ku dipôs ta mexe só destaki. Timenti Ta abri ku sta bazio, linha dibaxu di el ta fla kuzé ki ta abri menu.</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Ora ki bu empura {0}, menu ta abri</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Ora ki bu karga {0}, menu ta abri</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Ora ki bu toka {0}, menu ta abri</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Un sélula di {0} ta abri menu</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Karga di Ta abri ku ki ta abri o fitxa menu.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Ta abri o fitxa menu lógu ki Ta abri ku e karegadu.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Ta abri o fitxa menu ora ki Ta abri ku e largadu.</value></data>
@@ -6558,7 +6563,6 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Emulason di volanti ka pasa. Mapia volanti baxu di Mapiamentus.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Es perfil ta nomia un ason spesial ki ta falta na Actions.xml djuntu di se pasta Profiles: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Es konfigurason ka pasa: {0}</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Se submenus bira más slots na un anel só.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Es fixeru ta separa dos komandu. Na PadForge, kualker komandu na slot ta dispara es mapiamentus.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Velosidadi di muvimentu o flick ka pasa.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Es li ka pasa. Konfigura-s baxu di Muvimentu i Toki.</value></data>
@@ -6613,4 +6617,10 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="MacroAction_ProfileShortcut_Format" xml:space="preserve"><value>Atalhu di perfil: {0}</value></data>
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Gravason di problema</value></data>
   <data name="MacroAction_ProblemRecording_Tooltip" xml:space="preserve"><value>Ta kumesa o ta para un gravason di problema, ta marka kel ki sta ta kore, o ta guarda últimu 60 sigundu, sen sai di jogu.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menu ki es sélula ta abri. Es menu ta fitxa, i menu skodjidu ta abri suma si se Ta abri ku karegadu. Menu skodjidu ta fitxa konformi se propi konfigurason. Timenti se kamada ka sta ativu, sélula ka ta fazi nada.</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Abri menu: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Ta abri un di menus di es slot suma si se Ta abri ku karegadu. Menu ki staba abertu na es slot ta fitxa, i kel novu ta fitxa konformi se propi konfigurason. Timenti se kamada ka sta ativu, nada ka ta kontise.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Se submenus bira menus separadu. Kada un ta abri ora ki bu larga stick na se slot.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Grava kualker dôs eixu pa dirijí menu, kada un empuradu alén di Zona morta di ativason. Ora ki linha dibaxu di Ta abri ku ta fla asin, empura-l ta abri menu tanbe. É asin ki joysticks, volantis i otus dispozitivu ki ka é gamepad ta uza menus.</value></data>
 </root>

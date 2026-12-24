@@ -4330,6 +4330,7 @@ PadForge သည် အသေးစိတ်များကို PadForge.exe �
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>ပက်ကေ့ချ်အတွက် အသံဖိုင်များ ရွေးပါ</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>မက်ခရို</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>ဤအကွက်က စတင်စေသော မက်ခရို။ အကွက်ကို လုပ်ဆောင်နေစဉ် မက်ခရို၏ ကိုယ်ပိုင် စတင်စေမှု မုဒ် သက်ရောက်သည်။</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>ဤအကွက်က ဖွင့်သော မီနူး။ ဤမီနူး ပိတ်သွားပြီး ရွေးထားသော မီနူးသည် ၎င်း၏ “ဖွင့်သည့်အရာ” ကို နှိပ်လိုက်သကဲ့သို့ ပွင့်လာသည်။ ရွေးထားသော မီနူးသည် ၎င်း၏ ကိုယ်ပိုင် ဆက်တင်များအတိုင်း ပိတ်သည်။ ၎င်း၏ အလွှာ အသက်မဝင်နေစဉ် ဤအကွက်သည် ဘာမျှ မလုပ်ပါ။</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>ဤအကွက်၏ အိုင်ကွန်ကို ရွေးပါ: အီမိုဂျီ၊ အိုင်ကွန် ပက်ကေ့ချ်မှ တစ်ခု သို့မဟုတ် ပုံဖိုင်တစ်ခု။</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>အိုင်ကွန် မရှိ</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>အိုင်ကွန် ရွေးပါ</value></data>
@@ -4766,8 +4767,10 @@ PadForge သည် အသေးစိတ်များကို PadForge.exe �
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>ဤလုပ်ဆောင်ချက်က အသုံးပြုမည့် ညွှန်ပြမုဒ်ကို ရွေးပါ။</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>ညွှန်ပြမုဒ်</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>ရှစ်ဖ် အလွှာ</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>မီနူး</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Guide LED အလင်းအား</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>အလွှာ ပြောင်းရန်</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>မီနူး ဖွင့်ရန်</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Chroma အရောင် သတ်မှတ်ရန်</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>ဤဗာချွယ်ကွန်ထရိုလာသို့ သတ်မှတ်ထားသော Razer စက်ပစ္စည်းများနှင့် ၎င်းတို့နှင့် အမျိုးအစားတူ အခြား Razer စက်ပစ္စည်းတိုင်းကို လုပ်ဆောင်ချက် အလုပ်လုပ်နေစဉ် အရောင်တစ်ရောင်တည်း ဆိုးသည်။</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>အထက်ပါ ကြာချိန်အတွင်း ဤအရောင်ကို ဤဗာချွယ်ကွန်ထရိုလာသို့ သတ်မှတ်ထားသော Razer စက်ပစ္စည်းများနှင့် ၎င်းတို့နှင့် အမျိုးအစားတူ အခြား Razer စက်ပစ္စည်းတိုင်းပေါ်တွင်၊ သို့မဟုတ် Razer Chroma အတန်းကို သတ်မှတ်ထားလျှင် Razer စက်ပစ္စည်းတိုင်းပေါ်တွင် ဆိုးသည်။ ၎င်းသည် မည်သည့် ဗာချွယ်ကွန်ထရိုလာက “မီးအလင်းနှင့် အသံ” အပိုင်းတွင် သတ်မှတ်သော မီးအလင်းကိုမဆို ကျော်လွန်ပြီး ပြီးနောက် မီးအလင်းကို ပြန်ပေးသည်။ အစပျိုးခလုတ်ကို ဖိထားသရွေ့ အရောင်ကို ထိန်းထားလိုလျှင် “ဖိထားစဉ်” နှင့် “လွှတ်သည်အထိ” ကို အသုံးပြုပါ။ မက်ခရိုနှစ်ခု တပြိုင်နက် ဆိုးသည့်အခါ စာရင်းတွင် အောက်ဘက်ရှိသည့်တစ်ခုက အနိုင်ရသောကြောင့် အပြည့်နှိပ် မက်ခရိုကို ၎င်း၏ ဖွဖွနှိပ် အမွှာ၏ အောက်တွင် ထားပါ။ ဗာချွယ်ကွန်ထရိုလာ နှစ်ခုပေါ်ရှိ မက်ခရိုများက တူညီသော Razer စက်ပစ္စည်းအမျိုးအစားကို ဆိုးသည့်အခါ ကစားသမား နံပါတ် ငယ်သည့်ဘက်က အနိုင်ရသည်။ Razer Synapse အလုပ်လုပ်နေရန် လိုအပ်သည်။</value></data>
@@ -4783,6 +4786,8 @@ PadForge သည် အသေးစိတ်များကို PadForge.exe �
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0}၊ {1} ms ကြာ</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>အလွှာ {0} သို့ ပြောင်းရန်</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>ဤဆလော့ကို ရွေးထားသော ရှစ်ဖ် အလွှာသို့ ခုန်ကူးစေသည်။ နောက်ထပ် ပြောင်းခြင်း၊ “ချိတ်ထား” သို့မဟုတ် “လှည့်ပတ်” အသက်သွင်းခလုတ် သို့မဟုတ် ပရိုဖိုင် ပြောင်းခြင်း မဖြစ်မချင်း အလွှာသည် ဆက်လက် အသက်ဝင်နေသည်။ “အခြေခံ” သည် အခြေခံ အလွှာသို့ ပြန်သွားသည်။ ခလုတ်တစ်ခုတည်းကို အလွှာအလိုက် မတူညီစွာ ခုန်ကူးစေလိုလျှင် ဤမက်ခရိုကို အထက်ရှိ အလွှာတစ်ခုသို့ ကန့်သတ်ပါ။</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>မီနူး ဖွင့်ရန်: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>ဤဆလော့၏ မီနူးများထဲမှ တစ်ခုကို ၎င်း၏ “ဖွင့်သည့်အရာ” ကို နှိပ်လိုက်သကဲ့သို့ ဖွင့်သည်။ ဤဆလော့ပေါ်တွင် ဖွင့်ထားခဲ့သော မီနူး ပိတ်သွားပြီး မီနူးအသစ်သည် ၎င်း၏ ကိုယ်ပိုင် ဆက်တင်များအတိုင်း ပိတ်သည်။ မီနူးအသစ်၏ အလွှာ အသက်မဝင်နေစဉ် ဘာမျှ မဖြစ်ပါ။</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide ခလုတ် LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Guide သို့မဟုတ် Home ခလုတ်၏ အလင်း</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>တောက်ပနေသော Guide သို့မဟုတ် Home ခလုတ်၏ အလင်းအား။ Xbox One နှင့် နောက်ပိုင်း ကွန်ထရိုလာများသည် USB မှတစ်ဆင့် လက်ခံသည်။ 2015 Steam Controller သည် မည်သည့် ချိတ်ဆက်မှုတွင်မဆို လက်ခံပြီး Steam Controller အားလုံးသည် အလင်းအား တစ်ခုတည်းကို မျှဝေသုံးသည်။ Switch Pro Controller များနှင့် ညာဘက် Joy-Con များ (တစ်ခုတည်း၊ တွဲထားသည် သို့မဟုတ် အားသွင်းလက်ကိုင်တွင်) သည် မည်သည့် ချိတ်ဆက်မှုတွင်မဆို လက်ခံသည်။</value></data>
@@ -5171,7 +5176,7 @@ PadForge သည် အသေးစိတ်များကို PadForge.exe �
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>သင် လွှတ်လိုက်သည့်အခါ တစ်ကြိမ် အလုပ်လုပ်သည်- လက်ချောင်းကို ပက်ပေါ်မှ ကြွပါ သို့မဟုတ် အကွက်တစ်ခု မီးမောင်းထိုးထားစဉ် စတစ်ကို ဗဟိုသို့ ပြန်ခုန်ပါစေ။</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>အကွက် မီးမောင်းထိုးထားသရွေ့ ဘိုင်းဒင်းကို ဖိထားသည်။ ကလစ် မလိုပါ။</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>စတစ် သို့မဟုတ် လက်ချောင်းသည် “အသက်ဝင် ဒက်ဇုန်” အတွင်း ရှိနေစဉ် ရွေးချယ်ခံရသော ဗဟို အကွက်ကို ထည့်ပေးသည်။</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>စတစ်များအတွက် ကွင်းအကွက်များ မီးမောင်းထိုးရန်နှင့် “ဖွင့်သည့်အရာ” ဗလာဖြစ်နေစဉ် မီနူး ဖွင့်ရန် တွန်းရမည့် ပမာဏ။ စက်ဝိုင်း မီနူးများတွင် စတစ်နှင့် တာ့ချ်ပက် နှစ်မျိုးလုံးအတွက် ဗဟိုဧရိယာလည်း ဖြစ်သည်- ၎င်းအတွင်းတွင် ဗဟိုအကွက် ရှိလျှင် ၎င်းကို ရွေးသည်။</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>စတစ်များအတွက် ကွင်းအကွက်များ မီးမောင်းထိုးရန်နှင့် စတစ်ကို တွန်းခြင်းက မီနူးကို ဖွင့်သည့်အခါ မီနူး ပွင့်ရန် တွန်းရမည့် ပမာဏ။ စက်ဝိုင်း မီနူးများတွင် စတစ်နှင့် တာ့ချ်ပက် နှစ်မျိုးလုံးအတွက် ဗဟိုဧရိယာလည်း ဖြစ်သည်- ၎င်းအတွင်းတွင် ဗဟိုအကွက် ရှိလျှင် ၎င်းကို ရွေးသည်။</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>အကွက်တစ်ခုစီ၏ တံဆိပ်ကို ဖန်သားပြင်ပေါ်ရှိ အုပ်ထပ်ပြကွက်တွင် ရေးဆွဲပါ။</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>ဝဘ်ကွန်ထရိုလာတွင် ပြရန်</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>ဤမီနူးကို ဝဘ်ကွန်ထရိုလာ၏ “ဝဘ် မီနူးများ” အပြင်အဆင်၏ စာမျက်နှာတစ်ခုအဖြစ် ပြသည်။ ထိုနေရာတွင် အကွက်ပြားကို တို့လျှင် ၎င်း၏ အကွက်ကို အလုပ်လုပ်စေသည်။</value></data>
@@ -5179,12 +5184,12 @@ PadForge သည် အသေးစိတ်များကို PadForge.exe �
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>အုပ်ထပ်ပြကွက် အရွယ်အစား၊ ပုံမှန်အရွယ်အစား၏ ရာခိုင်နှုန်းဖြင့်။</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>အုပ်ထပ်ပြကွက်၏ အလင်းမဖောက်မှု။ 100% သည် လုံးဝ အလင်းမဖောက်ပါ။</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>အုပ်ထပ်ပြကွက်တွင် ဤအကွက်ပေါ်၌ ပြသော စာသား။</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>အကွက် အလုပ်လုပ်သည့်အခါ လုပ်ဆောင်သည့်အရာ: “ကီးဘုတ် ကီး” သည် ကီးဘုတ်ကီးကို နှိပ်ပြီး “ကွန်ထရိုလာ ခလုတ်” သည် ဤဆလော့၏ ဗာချွယ်ကွန်ထရိုလာပေါ်ရှိ ခလုတ်ကို နှိပ်သည်။ “မရှိ” ဟု သတ်မှတ်ထားသော အကွက်သည် မက်ပင်းများနှင့် မက်ခရို အစပျိုးခလုတ်များအတွက် မီနူးအကွက် ရင်းမြစ်အဖြစ် အလုပ်လုပ်ဆဲ ဖြစ်သည်။</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>အကွက် အလုပ်လုပ်သည့်အခါ လုပ်ဆောင်သည့်အရာ: “ကီးဘုတ် ကီး” သည် ကီးဘုတ်ကီးကို နှိပ်ပြီး “ကွန်ထရိုလာ ခလုတ်” သည် ဤဆလော့၏ ဗာချွယ်ကွန်ထရိုလာပေါ်ရှိ ခလုတ်ကို နှိပ်သည်။ “မက်ခရို” သည် ဤဆလော့၏ မက်ခရိုများထဲမှ တစ်ခုကို စတင်စေပြီး “မီနူး ဖွင့်ရန်” သည် ဤမီနူးကို ပိတ်ကာ အခြား မီနူးတစ်ခုကို ဖွင့်သည်။ “မရှိ” ဟု သတ်မှတ်ထားသော အကွက်သည် မက်ပင်းများနှင့် မက်ခရို အစပျိုးခလုတ်များအတွက် မီနူးအကွက် ရင်းမြစ်အဖြစ် အလုပ်လုပ်ဆဲ ဖြစ်သည်။</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>ဗာချွယ်ကွန်ထရိုလာ၏ အပြင်အဆင်မှ မဟုတ်ဘဲ ဤဆလော့သို့ သတ်မှတ်ထားသော ရုပ်ပိုင်းဆိုင်ရာ ကွန်ထရိုလာများမှ ဖတ်သည်။ အောက်ပါ အကွက်များက မီနူး၏ အထွက်ကို ဖော်ပြသည်။</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>စိတ်ကြိုက် ဝင်ရိုးများ</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>ထိန်း X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>ထိန်း Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>မီနူးကို ထိန်းရန် ဝင်ရိုး နှစ်ခုကို မှတ်တမ်းတင်ပါ၊ တစ်ခုစီကို “အသက်ဝင် ဒက်ဇုန်” ကို ကျော်၍ တွန်းပါ။ “ဖွင့်သည့်အရာ” ဗလာဖြစ်နေစဉ် ထိုတွန်းခြင်းက မီနူးကိုလည်း ဖွင့်သည်။ ဂျွိုင်စတစ်များ၊ စတီယာရင်ဘီးများနှင့် ဂိမ်းပက် မဟုတ်သော အခြား စက်ပစ္စည်းများက မီနူးများကို ဤနည်းဖြင့် ဖွင့်သည်။</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>မီနူးကို ထိန်းရန် ဝင်ရိုး နှစ်ခုကို မှတ်တမ်းတင်ပါ၊ တစ်ခုစီကို “အသက်ဝင် ဒက်ဇုန်” ကို ကျော်၍ တွန်းပါ။ “ဖွင့်သည့်အရာ” အောက်ရှိ စာကြောင်းက ထိုသို့ ဖော်ပြထားလျှင် ထိုတွန်းခြင်းက မီနူးကိုလည်း ဖွင့်သည်။ ဂျွိုင်စတစ်များ၊ စတီယာရင်ဘီးများနှင့် ဂိမ်းပက် မဟုတ်သော အခြား စက်ပစ္စည်းများက မီနူးများကို ဤနည်းဖြင့် ဖွင့်သည်။</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>ကလစ် အဝင်</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>“ကလစ်နှိပ်သည့်အခါ” နှင့် “ကလစ် လွှတ်သည့်အခါ” မုဒ်များ အသုံးပြုသော ခလုတ်၊ သတ်မှတ်ထားသော မည်သည့် စက်ပစ္စည်းမှမဆို မှတ်တမ်းတင်နိုင်သည်။ ဗလာ ဆိုလျှင် ဖွင့်သည့်အရာ၏ မူလကို သုံးသည်- စတစ်ကလစ် သို့မဟုတ် ထရက်ပက်ကလစ်။ “စိတ်ကြိုက် ဝင်ရိုးများ” ဖြင့် ဖွင့်သော မီနူးများတွင် မူလ မရှိသောကြောင့် ထိုမုဒ်များ အသုံးပြုရန် တစ်ခု မှတ်တမ်းတင်ပါ။</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(ဖွင့်သည့်အရာ၏ မူလ)</value></data>
@@ -5488,6 +5493,7 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>အသံမက်ခရိုများအတွက် နှိပ်၍ပြောရန်: ဤမက်ခရိုကို ဖိထားစဉ် အသံမှတ်သားကိရိယာက နားထောင်သည်။ “အသံမက်ခရိုများ စီမံရန်” တွင် “နားထောင်ခြင်း” ကို “နှိပ်၍ပြောရန်” သို့ သတ်မှတ်ပါ။</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>မိုက်ခရိုဖုန်း</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (ထိုမက်ခရို မရှိပါ)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (ထိုမီနူး မရှိပါ)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5601,7 +5607,7 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>ရွှေ့ရန် အဝင်</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>အလွှာက ဤမီနူးကို ဖွင့်ထားစဉ် မီးမောင်းထိုးထားသော ကွက်ကို ရွှေ့သည့် ရုပ်ပိုင်းဆိုင်ရာ အဝင်။</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>ဤဆလော့သို့ သတ်မှတ်ထားသော ရုပ်ပိုင်းဆိုင်ရာ ကွန်ထရိုလာများမှ ဖတ်သည်။ အလွှာက မီနူးကို ဖွင့်ပြီး ဤအဝင်က ၎င်းကို ရွှေ့သည်။ ၎င်း၏ အကွက်များက မီနူး၏ အထွက်ကို ဖော်ပြသည်။</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ဤမီနူးကို ရွှေ့သည့် အဝင်၊ ဆလော့သို့ သတ်မှတ်ထားသော ရုပ်ပိုင်းဆိုင်ရာ ကွန်ထရိုလာများမှ ဖတ်သည်။ “ဖွင့်သည့်အရာ” ဗလာဖြစ်နေစဉ် ၎င်းက မီနူးကိုလည်း ဖွင့်သည်: စတစ်သည် “အသက်ဝင် ဒက်ဇုန်” ကို ကျော်၍ တွန်းလျှင်၊ တာ့ချ်ပက်သည် ထိလျှင် ဖွင့်သည်။</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ဤမီနူးကို ရွှေ့သည့် အဝင်၊ ဆလော့သို့ သတ်မှတ်ထားသော ရုပ်ပိုင်းဆိုင်ရာ ကွန်ထရိုလာများမှ ဖတ်သည်။ “ဖွင့်သည့်အရာ” အောက်ရှိ စာကြောင်းက ထိုသို့ ဖော်ပြထားလျှင် ၎င်းက မီနူးကိုလည်း ဖွင့်သည်: စတစ်သည် “အသက်ဝင် ဒက်ဇုန်” ကို ကျော်၍ တွန်းလျှင်၊ တာ့ချ်ပက်သည် ထိလျှင် ဖွင့်သည်။</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>အိုင်ကွန် အရွယ်အစား</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>မီနူး၏ ပုံမှန်အိုင်ကွန်အရွယ်အစားနှင့် နှိုင်းယှဉ်ထားသော အိုင်ကွန်အရွယ်အစား၊ 25% မှ 200% အထိ။ အိုင်ကွန်ကို ရှင်းလင်းလျှင် 100% သို့ ပြန်သတ်မှတ်သည်။</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>“ကလစ်အဝင်” ကို ဖိထားစဉ် မီးမောင်းထိုးထားသော ကွက်၏ ချိတ်ဆက်ချက်ကို ဖိထားသည်။ မီးမောင်းထိုးထားသော အဝိုင်းမီနူး ဗဟိုသည် စတစ် ငြိမ်နေစဉ် အလုပ်လုပ်နိုင်သည်။</value></data>
@@ -6351,7 +6357,7 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>ဤဆက်တင် ပါမလာခဲ့ပါ: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD သည် ဤအဝင်များ Windows သို့ မရောက်အောင် တားခဲ့သည်။ “စက်ပစ္စည်းများ” စာမျက်နှာတွင် {0} အတွက် “Consume Mapped Inputs” ကို ဖွင့်ပါ၊ ၎င်းက ဤပရိုဖိုင် မက်ပင်းလုပ်ထားသော အဝင်များကို တားသည်။</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD တွင် ဖိုင်က {0} ကို unmap မပါဘဲ မက်ပင်းလုပ်ထားသောကြောင့် ၎င်းသည် Windows သို့ ရောက်နေဆဲ ဖြစ်သည်။ “Consume Mapped Inputs” ဖွင့်ထားလျှင် PadForge က ၎င်းကို တားထားသည်။</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>၎င်း၏ မီနူးခွဲများသည် ကွင်းတစ်ခုတည်းပေါ်ရှိ နောက်ထပ် အကွက်များ ဖြစ်လာသည်။</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>၎င်း၏ မီနူးခွဲများသည် သီးခြား မီနူးများ ဖြစ်လာသည်။ မီနူးတစ်ခုစီသည် ၎င်း၏ အကွက်ပေါ်တွင် စတစ်ကို လွှတ်လိုက်သည့်အခါ ပွင့်သည်။</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>စတစ် ဗဟိုသို့ ပြန်ရောက်သည့်အခါ သို့မဟုတ် အလွှာ ပြီးဆုံးသည့်အခါ အတည်ပြုသည်။ reWASD ၏ Apply ခလုတ်ကို အသုံးမပြုပါ။</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>ဤဖိုင်သည် ကွန်ထရိုလာ နှစ်ခုကို ခွဲထားသည်။ PadForge တွင် ဆလော့ပေါ်ရှိ မည်သည့် ကွန်ထရိုလာမဆို ဤမက်ပင်းများကို အလုပ်လုပ်စေသည်။</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>ရွေ့လျားမှု အမြန်နှုန်း သို့မဟုတ် ဖလစ် ပါမလာခဲ့ပါ။</value></data>
@@ -6598,7 +6604,7 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>ဒေစီဘီး: အုပ်စု ရှစ်ခုမှ တစ်ခုကို ရွေးပြီး ၎င်း၏ စာလုံး လေးလုံးမှ တစ်လုံးကို ရွေးပါ။</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>အပြင်အဆင်ကို ပြန်လည်သတ်မှတ်</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>ဖွင့်သည့်အရာ</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>ဤဆလော့သို့ သတ်မှတ်ထားသော စက်ပစ္စည်းပေါ်ရှိ မည်သည့်အဝင်မဆို၊ တာ့ချ်ပက် လက်ဟန် သို့မဟုတ် မီနူးအကွက် အပါအဝင်၊ သို့မဟုတ် အတူ ဖိထားသော နှစ်ခု။ ကီးဘုတ် ထိန်းချုပ်မှုတစ်ခုကလည်း ၎င်းကို မသုံးလျှင် တူညီသော အဝင်က ကီးဘုတ်ကို ပိတ်သည်။ ဗလာ ဆိုလျှင် မည်သည့်အဝင်ကမျှ ၎င်းကို မဖွင့်ပါ။</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>ဤဆလော့သို့ သတ်မှတ်ထားသော စက်ပစ္စည်းပေါ်ရှိ မည်သည့်အဝင်မဆို၊ တာ့ချ်ပက် လက်ဟန် သို့မဟုတ် မီနူးအကွက် အပါအဝင်၊ သို့မဟုတ် အတူ ဖိထားသော နှစ်ခု။ ကီးဘုတ် ထိန်းချုပ်မှုတစ်ခုကလည်း ၎င်းကို မသုံးလျှင် တူညီသော အဝင်က ကီးဘုတ်ကို ပိတ်သည်။ ဗလာ ဆိုလျှင် ကီးဘုတ်ကို ဖွင့်ရန် ၎င်း၏ ကိုယ်ပိုင် အဝင် မရှိပါ။</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>ဖွင့်ပေးသည့် ထည့်သွင်းမှုကို ပြန်လည်သတ်မှတ်</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>စာသားအကွက်များအတွက် ဖွင့်ရန်</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows အက်ပ်များနှင့် ဘရောက်ဇာများတွင် ခလုတ် မလိုပါ။ ဂိမ်းများသည် ၎င်းတို့၏ ကိုယ်ပိုင် စာသားအကွက်များကို ဆွဲသောကြောင့် ဂိမ်းတွင် အထက်ပါ အဝင်ဖြင့် ပွင့်သည်၊ သို့မဟုတ် “အလွှာက မီနူးကို ဖွင့်ထားသည်” ဖွင့်ထားလျှင် ၎င်း၏ အလွှာဖြင့် ပွင့်သည်။</value></data>
@@ -6681,7 +6687,7 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>“ဖွင့်သည့်အရာ” ကို ဖိထားချိန် မပြည့်မီ လွှတ်လိုက်လျှင် ကီးဘုတ်ကို ဖွင့်သည် သို့မဟုတ် ပိတ်သည်။ ထိုထက် ကြာသော နှိပ်ခြင်းက ဘာမှ မလုပ်ပါ။</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>“ဖွင့်သည့်အရာ” ကို နှိပ်ချိန်အတွင်း သုံးကြိမ် နှိပ်လျှင် ကီးဘုတ်ကို ဖွင့်သည် သို့မဟုတ် ပိတ်သည်။</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>“ဖွင့်သည့်အရာ” ကို တစ်ကြိမ် နှိပ်ပြီးနောက် နှိပ်ချိန် ကုန်ဆုံးသည့်အခါ ကီးဘုတ်ကို ဖွင့်သည် သို့မဟုတ် ပိတ်သည်။ နှိပ်ချိန်အတွင်း ဒုတိယအကြိမ် နှိပ်လျှင် ၎င်းကို ပယ်ဖျက်သည်။</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>ဤဆလော့သို့ သတ်မှတ်ထားသော စက်ပစ္စည်းပေါ်ရှိ မည်သည့်အဝင်မဆို၊ တာ့ချ်ပက် လက်ဟန် သို့မဟုတ် မီနူးအကွက် အပါအဝင်၊ သို့မဟုတ် အတူ ဖိထားသော နှစ်ခု။ “ဖွင့်သည့် နှိပ်ပုံ” က ၎င်း၏ နှိပ်ခြင်းဖြင့် မီနူးကို ဖွင့်ပုံနှင့် ပိတ်ပုံကို ဆုံးဖြတ်ပြီး ထို့နောက် “ရွှေ့ရန် အဝင်” က မီးမောင်းထိုးကိုသာ ရွှေ့သည်။ ဗလာ ဆိုလျှင် “ရွှေ့ရန် အဝင်” က မီနူးကို ဖွင့်သည်။</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>ဤဆလော့သို့ သတ်မှတ်ထားသော စက်ပစ္စည်းပေါ်ရှိ မည်သည့်အဝင်မဆို၊ တာ့ချ်ပက် လက်ဟန် သို့မဟုတ် မီနူးအကွက် အပါအဝင်၊ သို့မဟုတ် အတူ ဖိထားသော နှစ်ခု။ “ဖွင့်သည့် နှိပ်ပုံ” က ၎င်း၏ နှိပ်ခြင်းဖြင့် မီနူးကို ဖွင့်ပုံနှင့် ပိတ်ပုံကို ဆုံးဖြတ်ပြီး ထို့နောက် “ရွှေ့ရန် အဝင်” က မီးမောင်းထိုးကိုသာ ရွှေ့သည်။ “ဖွင့်သည့်အရာ” ဗလာ ဖြစ်နေလျှင် မီနူးကို မည်သည့်အရာက ဖွင့်ကြောင်း ၎င်းအောက်ရှိ စာကြောင်းက ဖော်ပြသည်။</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>အုပ်ထပ်ပြကွက်သည် ချိတ်ဆက်မထားသော မက်ပင်းလုပ်ထားသည့် စက်ပစ္စည်းများကို “စက်ပစ္စည်းများ” စာမျက်နှာက ပြသော အမည်များဖြင့် စာရင်းပြုစုပြီး မည်သည့်စက်ပစ္စည်းမျှ မပျောက်သည့်အခါ “အားလုံး ချိတ်ဆက်ထားသည်” ဟု ပြသည်။</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>မျက်နှာပြင် အိုဗာလေး {0}</value></data>
   <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>အိုဗာလေး ထည့်ရန်</value></data>
@@ -7251,6 +7257,7 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} ကို တွန်းလျှင် မီနူးကို ဖွင့်သည်</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} ကို နှိပ်လျှင် မီနူးကို ဖွင့်သည်</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} ကို ထိလျှင် မီနူးကို ဖွင့်သည်</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>{0} ၏ အကွက်တစ်ခုက မီနူးကို ဖွင့်သည်</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>မီနူးကို ဖွင့်သည့် သို့မဟုတ် ပိတ်သည့် “ဖွင့်သည့်အရာ” ၏ နှိပ်ပုံ။</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>“ဖွင့်သည့်အရာ” ကို နှိပ်သည်နှင့် မီနူးကို ဖွင့်သည် သို့မဟုတ် ပိတ်သည်။</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>“ဖွင့်သည့်အရာ” ကို လွှတ်လိုက်သည့်အခါ မီနူးကို ဖွင့်သည် သို့မဟုတ် ပိတ်သည်။</value></data>

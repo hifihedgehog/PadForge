@@ -3458,6 +3458,7 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Kies de geluidsbestanden voor het pakket</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Macro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>De macro die deze cel activeert. De triggermodus van de macro zelf geldt zolang de cel actief is.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Het menu dat deze cel opent. Dit menu sluit en het gekozen menu opent alsof op zijn Opent met is gedrukt. Het gekozen menu sluit volgens zijn eigen instellingen. Zolang de laag ervan niet actief is, doet de cel niets.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Kies het pictogram van deze cel: een emoji, een item uit een pictogrampakket of een afbeeldingsbestand.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Geen pictogram</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Pictogram kiezen</value></data>
@@ -4644,8 +4645,10 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Kies de aanwijzermodus die deze actie toepast.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Aanwijzermodus</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Shiftlaag</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Helderheid van Guide-led</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Van laag wisselen</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Menu openen</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Chroma-kleur instellen</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Kleurt de Razer-apparaten die aan deze virtuele controller zijn toegewezen, en elk ander Razer-apparaat van hun soort, in één kleur zolang de actie loopt.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Kleurt gedurende de tijd hierboven de Razer-apparaten die aan deze virtuele controller zijn toegewezen, en elk ander Razer-apparaat van hun soort, in deze kleur, of elk Razer-apparaat wanneer de Razer Chroma-rij is toegewezen. Die kleur gaat voor de verlichting die elke virtuele controller onder Licht en geluid instelt, waarna de verlichting wordt teruggegeven. Gebruik ‘Tijdens ingedrukt houden’ met ‘Tot loslaten’ om de kleur vast te houden zolang de trigger ingedrukt blijft. Als twee macro’s tegelijk kleuren, wint de onderste in de lijst, dus zet een macro voor volledig indrukken onder zijn tegenhanger voor licht indrukken. Als macro’s op twee virtuele controllers hetzelfde soort Razer-apparaat kleuren, wint het laagste spelernummer. Vereist dat Razer Synapse draait.</value></data>
@@ -4661,6 +4664,8 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} gedurende {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Naar laag {0} wisselen</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Springt dit slot naar de gekozen shift-laag. De laag blijft actief tot een volgende wissel, een Latch- of Cycle-activator, of een profielwissel. Base keert terug naar de basislaag. Beperk deze macro hierboven tot een laag zodat dezelfde knop per laag anders springt.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Menu openen: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Opent een van de menu's van dit slot alsof op zijn Opent met is gedrukt. Het menu dat op dit slot open was, sluit, en het nieuwe menu sluit volgens zijn eigen instellingen. Zolang de laag ervan niet actief is, gebeurt er niets.</value></data>
   <data name="Pad_ResetSensorBarPos" xml:space="preserve"><value>Positie sensorbalk resetten</value></data>
   <data name="Pad_ResetSensorBarComp" xml:space="preserve"><value>Verticale verschuiving resetten</value></data>
   <data name="Pad_ResetIrSmoothing" xml:space="preserve"><value>Vloeiend maken resetten</value></data>
@@ -5253,7 +5258,7 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Activeert één keer wanneer je loslaat: til je vinger van het pad, of laat de stick terugveren naar het midden terwijl een cel gemarkeerd is.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>De toewijzing blijft vastgehouden zolang de cel gemarkeerd is. Geen klik nodig.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Voegt een middencel toe, geselecteerd zolang de stick of vinger binnen de activeringsdeadzone rust.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Voor sticks: hoe ver je moet duwen voordat ringcellen oplichten, en voordat het menu opent zolang Opent met leeg is. Bij radiale menu's is het ook het middengebied voor sticks en touchpads: daarbinnen is de middencel geselecteerd, als die bestaat.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Voor sticks: hoe ver je moet duwen voordat ringcellen oplichten, en voordat het menu opent als duwen het menu opent. Bij radiale menu's is het ook het middengebied voor sticks en touchpads: daarbinnen is de middencel geselecteerd, als die bestaat.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Tekent het label van elke cel op de schermoverlay.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Tonen op de webcontroller</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Toont dit menu als pagina van de indeling “Web Menus” op de webcontroller. Een tik op een tegel activeert de cel.</value></data>
@@ -5261,12 +5266,12 @@ PadForge kon de details niet naar crash.log naast PadForge.exe schrijven. Start 
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Overlaygrootte, in procenten van de normale grootte.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Overlaydekking. 100% is volledig dekkend.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Tekst die op deze cel in de overlay wordt getoond.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Wat deze cel doet bij activeren: "Toetsenbordtoets" drukt een toetsenbordtoets in, "Controllerknop" drukt een knop op de virtuele controller van dit slot in. Een cel op "Geen" activeert nog steeds als menu-itembron voor toewijzingen en macrotriggers.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Wat deze cel doet bij activeren: "Toetsenbordtoets" drukt een toetsenbordtoets in, "Controllerknop" drukt een knop op de virtuele controller van dit slot in, "Macro" activeert een van de macro's van dit slot en "Menu openen" sluit dit menu en opent een ander. Een cel op "Geen" activeert nog steeds als menu-itembron voor toewijzingen en macrotriggers.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Gelezen van de fysieke controllers die aan dit slot zijn toegewezen, niet van de indeling van de virtuele controller. De cellen hieronder bepalen wat het menu uitvoert.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Aangepaste assen</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Besturing X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Besturing Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Neem twee willekeurige assen op om het menu te besturen, elk voorbij de activeringsdeadzone geduwd. Zolang Opent met leeg is, opent die duw ook het menu. Zo hosten joysticks, sturen en andere niet-gamepadapparaten menu's.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Neem twee willekeurige assen op om het menu te besturen, elk voorbij de activeringsdeadzone geduwd. Als de regel onder Opent met dat aangeeft, opent die duw ook het menu. Zo hosten joysticks, sturen en andere niet-gamepadapparaten menu's.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Klikinvoer</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>De knop die de modi Bij klik en Bij loslaten van klik gebruiken, op te nemen van elk toegewezen apparaat. Leeg behoudt de standaard van de opener: de stick-klik of trackpad-klik. Aangepaste assen hebben geen standaard, dus neem er een op om die modi te gebruiken.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(standaard van opener)</value></data>
@@ -5580,6 +5585,7 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Push-to-talk voor spraakmacro's: zolang deze macro wordt vastgehouden, luistert de herkenner. Zet Luisteren op Push-to-talk in Spraakmacro's beheren.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Microfoon</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (geen macro met die naam)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (geen menu met die naam)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5685,7 +5691,7 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Sturen met</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>De fysieke invoer die de gemarkeerde cel stuurt zolang de laag het menu openhoudt.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Gelezen van de fysieke controllers die aan dit slot zijn toegewezen. De laag opent het menu en deze invoer stuurt het. De cellen van het menu bepalen wat het uitvoert.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>De invoer die dit menu stuurt, gelezen van de fysieke controllers die aan het slot zijn toegewezen. Zolang Opent met leeg is, opent die invoer ook het menu: een stick wanneer je hem voorbij de activeringsdeadzone duwt, een touchpad bij aanraking.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>De invoer die dit menu stuurt, gelezen van de fysieke controllers die aan het slot zijn toegewezen. Als de regel onder Opent met dat aangeeft, opent die invoer ook het menu: een stick wanneer je hem voorbij de activeringsdeadzone duwt, een touchpad bij aanraking.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Pictogramgrootte</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Pictogramgrootte ten opzichte van de normale grootte in het menu, van 25% tot 200%. Het pictogram wissen zet dit terug op 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Houdt de toewijzing van de gemarkeerde cel vast zolang de klikinvoer wordt ingedrukt. Een gemarkeerd radiaal midden kan vuren terwijl de stick in rust is.</value></data>
@@ -6520,7 +6526,6 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Dit profiel noemt een speciale actie die ontbreekt in Actions.xml naast de map Profiles: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Deze instelling is niet overgenomen: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD hield deze invoer tegen voordat die Windows bereikte. Zet Toegewezen invoer verbruiken aan voor {0} op de pagina Apparaten, zodat de invoer die dit profiel toewijst wordt tegengehouden.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>De submenu's zijn extra slots op één ring geworden.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Bevestigt zodra de stick weer in het midden komt of de laag eindigt. De knop Apply van reWASD wordt niet gebruikt.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Dit bestand houdt twee controllers gescheiden. In PadForge activeert elke controller op het slot deze toewijzingen.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>De bewegingssnelheid of flick is niet overgenomen.</value></data>
@@ -6706,7 +6711,7 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Het margrietwiel: kies een van acht groepen en daarna een van de vier tekens.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Indeling herstellen</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Opent met</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Elke invoer op een apparaat dat aan deze slot is toegewezen, inclusief een touchpadgebaar of een menucel, of twee tegelijk ingehouden. Dezelfde invoer sluit het toetsenbord, tenzij een toetsenbordbesturing hem ook gebruikt. Leeg betekent dat geen invoer het opent.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Elke invoer op een apparaat dat aan deze slot is toegewezen, inclusief een touchpadgebaar of een menucel, of twee tegelijk ingehouden. Dezelfde invoer sluit het toetsenbord, tenzij een toetsenbordbesturing hem ook gebruikt. Leeg betekent dat geen eigen invoer het opent.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Opent met herstellen</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Openen voor tekstvakken</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>In Windows-apps en browsers, zonder knop. Games tekenen hun eigen tekstvakken, dus in een game opent het met de invoer hierboven, of met de bijbehorende laag als Laag houdt het menu open aanstaat.</value></data>
@@ -6791,10 +6796,11 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Opent of sluit het toetsenbord als Opent met wordt losgelaten vóór de vasthoudtijd. Een langere druk doet niets.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Opent of sluit het toetsenbord als Opent met drie keer binnen het tijdvenster wordt ingedrukt.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Opent of sluit het toetsenbord als het tijdvenster eindigt na één druk op Opent met. Een tweede druk binnen het venster annuleert dit.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Elke invoer op een apparaat dat aan dit slot is toegewezen, inclusief een touchpadgebaar of een menucel, of twee tegelijk ingehouden. Opent bij bepaalt hoe die druk het menu opent en sluit, en Sturen met beweegt dan alleen de markering. Leeg betekent dat Sturen met het menu opent.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Elke invoer op een apparaat dat aan dit slot is toegewezen, inclusief een touchpadgebaar of een menucel, of twee tegelijk ingehouden. Opent bij bepaalt hoe die druk het menu opent en sluit, en Sturen met beweegt dan alleen de markering. Als Opent met leeg is, staat op de regel eronder wat het menu opent.</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Het menu opent als je {0} duwt</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Het menu opent als je {0} indrukt</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Het menu opent als je {0} aanraakt</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Het menu opent via een cel van {0}</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>De druk op Opent met die het menu opent of sluit.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Opent of sluit het menu zodra Opent met wordt ingedrukt.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Opent of sluit het menu als Opent met wordt losgelaten.</value></data>
@@ -7331,6 +7337,7 @@ Wil je dat PadForge ze nu verwijdert? Hiervoor zijn verhoogde rechten nodig en h
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>elke richting vastgehouden zolang er geduwd wordt (de analoge emulatie van Steam pulseert hem, langer naarmate er verder geduwd wordt)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>zachte-druk-activator op een invoer zonder analoge waarde (Steam laat hem nooit afgaan)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>In reWASD bereikt {0} nog steeds Windows, omdat het bestand die toewijst zonder de toewijzing op te heffen. Met Toegewezen invoer verbruiken aan houdt PadForge die tegen.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>De submenu's zijn eigen menu's geworden. Elk opent wanneer je de stick op het bijbehorende slot loslaat.</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows vormt de {0} van een radiale stick naar de hoek van de duw. De stickkaart van PadForge behandelt een rechte duw gelijk en een diagonale duw anders.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows past de dode zone van de gyro per as aan naar de hoek van de beweging. PadForge haalt de hele dode zone van elke as af, dus een rechte beweging werkt gelijk en een trage diagonale begint later.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>De lagen stemmen {0} verschillend af, dus elke laag houdt zijn eigen afstelling, en de curve is overgenomen als de dichtstbijzijnde machtscurve.</value></data>

@@ -32,11 +32,16 @@ namespace PadForge.Engine.Menus
 
         /// <summary>The client's direction bits (0x1388b175b): north 1,
         /// south 2, east 4, west 8.</summary>
-        private const int FireBit = 1, ShowBit = 2, NextBit = 4, PreviousBit = 8;
+        public const int FireBit = 1, ShowBit = 2, NextBit = 4, PreviousBit = 8;
 
         /// <summary>Steam's hotbar dead zone, 20000 of 32767 (the client's
         /// hotbar sets it at 0x1388c266a), as a percent of full travel.</summary>
         public const int SteamDeadzonePercent = 61;
+
+        /// <summary>How far past the dead zone a stick's direction engages,
+        /// and how far short of it a held one lets go, in percent of full
+        /// travel (0x1388b3390).</summary>
+        private const double DirectionMargin = 1.25;
 
         /// <summary>Whether cell <paramref name="index"/> holds something to
         /// fire. The client skips a cell with no binding when it steps
@@ -231,8 +236,8 @@ namespace PadForge.Engine.Menus
             else return "";
 
             double dz = Math.Clamp(def.EngageDeadzonePercent, 1, 95);
-            double press = Math.Min(dz + 1.25, 100.0);
-            double release = Math.Max(dz - 1.25, 0.0);
+            double press = Math.Min(dz + DirectionMargin, 100.0);
+            double release = Math.Max(dz - DirectionMargin, 0.0);
             // East 0, north 90, west 180, south 270 degrees.
             double center = control switch
             {
@@ -243,6 +248,22 @@ namespace PadForge.Engine.Menus
             };
             return BoundedReads.Wedge(center, 45.0, 90.0 / 50.0, press, release, gate, pair);
         }
+
+        /// <summary>The controls that read the host's own directions, as bits:
+        /// each one the menu names no input for. Show or Hide reads Opens With
+        /// first (<see cref="ShowInput"/>). Custom Axes have no directions of
+        /// their own (<see cref="DefaultControl"/>).</summary>
+        public static int HostBits(MenuDefinitionEntry def)
+            => def == null || (def.HostDescriptor ?? "").Trim() == "Custom" ? 0
+                : (ShowInput(def).IsEmpty ? ShowBit : 0)
+                  | (string.IsNullOrWhiteSpace(def.HotbarPreviousDescriptor) ? PreviousBit : 0)
+                  | (string.IsNullOrWhiteSpace(def.HotbarNextDescriptor) ? NextBit : 0)
+                  | (string.IsNullOrWhiteSpace(def.HotbarFireDescriptor) ? FireBit : 0);
+
+        /// <summary>How far a stick is pushed, 0 to 1, when a direction of the
+        /// host can be held: from here on, a push is on (#630).</summary>
+        public static double HostReach(MenuDefinitionEntry def)
+            => Math.Max(Math.Clamp(def.EngageDeadzonePercent, 1, 95) - DirectionMargin, 1.0) / 100.0;
 
         /// <summary>Show or Hide as an input (#603): Opens With when it is set,
         /// one input or two held together, else the Show or Hide saved before

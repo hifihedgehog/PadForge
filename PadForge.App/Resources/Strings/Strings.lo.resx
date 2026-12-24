@@ -4320,6 +4320,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>ເລືອກໄຟລ໌ສຽງສຳລັບແພັກເກດ</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>ມາໂຄຣ</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>ມາໂຄຣທີ່ເຊວນີ້ເອີ້ນໃຊ້. ໂໝດຕົວກະຕຸ້ນຂອງມາໂຄຣເອງມີຜົນ ຂະນະທີ່ເຊວຖືກເປີດໃຊ້.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>ເມນູທີ່ເຊວນີ້ເປີດ. ເມນູນີ້ຈະປິດ, ແລະ ເມນູທີ່ເລືອກຈະເປີດຄືກັບວ່າ “ເປີດດ້ວຍ” ຂອງມັນຖືກກົດ. ເມນູທີ່ເລືອກຈະປິດຕາມການຕັ້ງຄ່າຂອງມັນເອງ. ໃນຂະນະທີ່ຊັ້ນຂອງເມນູທີ່ເລືອກບໍ່ໄດ້ເປີດໃຊ້ຢູ່, ເຊວນີ້ຈະບໍ່ເຮັດຫຍັງ.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>ເລືອກໄອຄອນຂອງເຊວນີ້: ອີໂມຈິ, ລາຍການຈາກແພັກເກດໄອຄອນ ຫຼື ໄຟລ໌ຮູບພາບ.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>ບໍ່ມີໄອຄອນ</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>ເລືອກໄອຄອນ</value></data>
@@ -4755,8 +4756,10 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>ເລືອກໂໝດຕົວຊີ້ທີ່ການກະທຳນີ້ນຳໃຊ້.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>ໂໝດຕົວຊີ້</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>ປ່ຽນຊັ້ນ</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>ເມນູ</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>ຄວາມສະຫວ່າງ LED ປຸ່ມ Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>ຍ້າຍໄປຊັ້ນ</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>ເປີດເມນູ</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>ຕັ້ງສີ Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>ທາສີອຸປະກອນ Razer ທີ່ກຳນົດໃຫ້ຕົວຄວບຄຸມສະເໝືອນນີ້ ແລະ ອຸປະກອນ Razer ອື່ນທຸກອັນທີ່ເປັນປະເພດດຽວກັນ ເປັນສີດຽວ ໃນຂະນະທີ່ການກະທຳເຮັດວຽກ.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>ຕະຫຼອດໄລຍະເວລາຂ້າງເທິງ, ທາສີນີ້ໃສ່ອຸປະກອນ Razer ທີ່ກຳນົດໃຫ້ຕົວຄວບຄຸມສະເໝືອນນີ້ ແລະ ອຸປະກອນ Razer ອື່ນທຸກອັນທີ່ເປັນປະເພດດຽວກັນ, ຫຼື ໃສ່ທຸກອຸປະກອນ Razer ເມື່ອແຖວ Razer Chroma ຖືກກຳນົດ. ມັນຈະແທນທີ່ແສງໄຟທີ່ຕົວຄວບຄຸມສະເໝືອນໃດໆຕັ້ງໄວ້ໃນ “ແສງໄຟ ແລະ ສຽງ”, ແລ້ວຄືນແສງໄຟໃຫ້. ເພື່ອຄົງສີໄວ້ຕາບໃດທີ່ຕົວກະຕຸ້ນຍັງຖືກກົດຄ້າງ, ໃຫ້ໃຊ້ ຂະນະກົດຄ້າງ ກັບ ຈົນກວ່າຈະປ່ອຍ. ເມື່ອມາໂຄຣສອງອັນທາສີພ້ອມກັນ, ອັນທີ່ຢູ່ຕ່ຳກວ່າໃນລາຍການຈະມີຜົນ, ສະນັ້ນວາງມາໂຄຣກົດເຕັມໄວ້ລຸ່ມມາໂຄຣກົດເບົາທີ່ເປັນຄູ່ຂອງມັນ. ເມື່ອມາໂຄຣໃນຕົວຄວບຄຸມສະເໝືອນສອງຕົວທາສີອຸປະກອນ Razer ປະເພດດຽວກັນ, ໝາຍເລກຜູ້ຫຼິ້ນທີ່ນ້ອຍກວ່າຈະມີຜົນ. ຕ້ອງເປີດ Razer Synapse ໄວ້.</value></data>
@@ -4772,6 +4775,8 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} ເປັນເວລາ {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>ຍ້າຍໄປຊັ້ນ {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>ຍ້າຍຊ່ອງນີ້ໄປຊັ້ນທີ່ເລືອກ. ຊັ້ນຈະຄົງເປີດຢູ່ຈົນກວ່າມີການຍ້າຍອື່ນ, ຕົວເປີດໃຊ້ແບບລັອກ ຫຼື ແບບວົນ, ຫຼື ການປ່ຽນໂປຣໄຟລ໌. ຕົວເລືອກ ພື້ນຖານ ຈະກັບໄປຊັ້ນພື້ນຖານ. ຈຳກັດມາໂຄຣນີ້ໃຫ້ຢູ່ໃນຊັ້ນຂ້າງເທິງ ເພື່ອໃຫ້ປຸ່ມດຽວກັນຍ້າຍໄປຕ່າງກັນໃນແຕ່ລະຊັ້ນ.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>ເປີດເມນູ: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>ເປີດເມນູໜຶ່ງຂອງຊ່ອງນີ້ ຄືກັບວ່າ “ເປີດດ້ວຍ” ຂອງມັນຖືກກົດ. ເມນູທີ່ເປີດຢູ່ໃນຊ່ອງນີ້ຈະປິດ, ແລະ ເມນູໃໝ່ຈະປິດຕາມການຕັ້ງຄ່າຂອງມັນເອງ. ໃນຂະນະທີ່ຊັ້ນຂອງເມນູໃໝ່ບໍ່ໄດ້ເປີດໃຊ້ຢູ່, ຈະບໍ່ມີຫຍັງເກີດຂຶ້ນ.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED ປຸ່ມ Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>ແສງຂອງປຸ່ມ Guide ຫຼື Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>ຄວາມສະຫວ່າງຂອງປຸ່ມ Guide ຫຼື Home ທີ່ມີແສງ. ຕົວຄວບຄຸມ Xbox One ແລະ ລຸ້ນໃໝ່ກວ່າຮັບຄ່ານີ້ຜ່ານ USB. Steam Controller ປີ 2015 ຮັບໄດ້ທຸກການເຊື່ອມຕໍ່, ແລະ Steam Controller ທຸກອັນໃຊ້ຄວາມສະຫວ່າງດຽວກັນ. Switch Pro Controller ແລະ Joy-Con ຂວາ (ອັນດຽວ, ຈັບຄູ່ ຫຼື ຢູ່ໃນດ້າມສາກ) ຮັບໄດ້ທຸກການເຊື່ອມຕໍ່.</value></data>
@@ -5160,7 +5165,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>ທຳງານໜຶ່ງເທື່ອເມື່ອທ່ານປ່ອຍ: ຍົກນິ້ວອອກຈາກແພດ, ຫຼື ປ່ອຍໃຫ້ສະຕິກດີດກັບຈຸດກາງໃນຂະນະທີ່ເຊວຖືກເນັ້ນຢູ່.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>ການຜູກຈະຖືກກົດຄ້າງຕະຫຼອດເວລາທີ່ເຊວຖືກເນັ້ນ. ບໍ່ຕ້ອງຄລິກ.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>ເພີ່ມເຊວກາງ, ເຊິ່ງຖືກເລືອກເມື່ອສະຕິກ ຫຼື ນິ້ວຢູ່ພາຍໃນ ເດດໂຊນເປີດ.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>ສຳລັບສະຕິກ, ຕ້ອງດັນໄກເທົ່າໃດກ່ອນເຊວໃນວົງຈະຖືກເນັ້ນ ແລະ ກ່ອນເມນູຈະເປີດ ໃນຂະນະທີ່ ເປີດດ້ວຍ ຫວ່າງຢູ່. ໃນເມນູວົງມົນ ມັນຍັງເປັນພື້ນທີ່ກາງສຳລັບທັງສະຕິກ ແລະ ທັດແພດ: ພາຍໃນພື້ນທີ່ນັ້ນ, ເຊວກາງຈະຖືກເລືອກຖ້າມີ.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>ສຳລັບສະຕິກ, ຕ້ອງດັນໄກເທົ່າໃດກ່ອນເຊວໃນວົງຈະຖືກເນັ້ນ ແລະ ກ່ອນເມນູຈະເປີດ ໃນກໍລະນີທີ່ການດັນສະຕິກເປັນສິ່ງທີ່ເປີດເມນູ. ໃນເມນູວົງມົນ ມັນຍັງເປັນພື້ນທີ່ກາງສຳລັບທັງສະຕິກ ແລະ ທັດແພດ: ພາຍໃນພື້ນທີ່ນັ້ນ, ເຊວກາງຈະຖືກເລືອກຖ້າມີ.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>ສະແດງປ້າຍຂອງແຕ່ລະເຊວໃນໂອເວີເລເທິງໜ້າຈໍ.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>ສະແດງໃນຕົວຄວບຄຸມເວັບ</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>ສະແດງເມນູນີ້ເປັນໜ້າໜຶ່ງໃນໂຄງຮ່າງ ເມນູເວັບ ຂອງຕົວຄວບຄຸມເວັບ, ເຊິ່ງການແຕະທີ່ແຜ່ນໃດໜຶ່ງຈະທຳງານເຊວຂອງມັນ.</value></data>
@@ -5168,12 +5173,12 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>ຂະໜາດໂອເວີເລ, ເປັນເປີເຊັນຂອງຂະໜາດປົກກະຕິ.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>ຄວາມທຶບຂອງໂອເວີເລ. 100% ແມ່ນທຶບເຕັມທີ່.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>ຂໍ້ຄວາມທີ່ສະແດງໃນເຊວນີ້ໃນໂອເວີເລ.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>ສິ່ງທີ່ເຊວນີ້ເຮັດເມື່ອທຳງານ: “ປຸ່ມແປ້ນພິມ” ກົດປຸ່ມແປ້ນພິມ, “ປຸ່ມຕົວຄວບຄຸມ” ກົດປຸ່ມໃນຕົວຄວບຄຸມສະເໝືອນຂອງຊ່ອງນີ້. ເຊວທີ່ຕັ້ງເປັນ “ບໍ່ມີ” ຍັງທຳງານເປັນແຫຼ່ງລາຍການເມນູສຳລັບການແມັບ ແລະ ຕົວກະຕຸ້ນມາໂຄຣ.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>ສິ່ງທີ່ເຊວນີ້ເຮັດເມື່ອທຳງານ: “ປຸ່ມແປ້ນພິມ” ກົດປຸ່ມແປ້ນພິມ, “ປຸ່ມຕົວຄວບຄຸມ” ກົດປຸ່ມໃນຕົວຄວບຄຸມສະເໝືອນຂອງຊ່ອງນີ້, “ມາໂຄຣ” ເອີ້ນໃຊ້ມາໂຄຣໜຶ່ງຂອງຊ່ອງນີ້, ແລະ “ເປີດເມນູ” ປິດເມນູນີ້ແລ້ວເປີດເມນູອື່ນ. ເຊວທີ່ຕັ້ງເປັນ “ບໍ່ມີ” ຍັງທຳງານເປັນແຫຼ່ງລາຍການເມນູສຳລັບການແມັບ ແລະ ຕົວກະຕຸ້ນມາໂຄຣ.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>ອ່ານຈາກຕົວຄວບຄຸມທາງກາຍະພາບທີ່ກຳນົດໃຫ້ຊ່ອງນີ້, ບໍ່ແມ່ນຈາກໂຄງຮ່າງຂອງຕົວຄວບຄຸມສະເໝືອນ. ເຊວຂ້າງລຸ່ມບອກວ່າເມນູສົ່ງອອກຫຍັງ.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>ແກນກຳນົດເອງ</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>ບັງຄັບ X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>ບັງຄັບ Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>ບັນທຶກແກນສອງອັນໃດກໍໄດ້ເພື່ອບັງຄັບເມນູ, ແຕ່ລະອັນດັນເກີນ ເດດໂຊນເປີດ. ໃນຂະນະທີ່ ເປີດດ້ວຍ ຫວ່າງຢູ່, ການດັນນັ້ນກໍເປີດເມນູນຳ. ນີ້ແມ່ນວິທີທີ່ຈອຍສະຕິກ, ພວງມາໄລ ແລະ ອຸປະກອນອື່ນທີ່ບໍ່ແມ່ນເກມແພດໃຊ້ເປີດເມນູ.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>ບັນທຶກແກນສອງອັນໃດກໍໄດ້ເພື່ອບັງຄັບເມນູ, ແຕ່ລະອັນດັນເກີນ ເດດໂຊນເປີດ. ເມື່ອຂໍ້ຄວາມຢູ່ລຸ່ມ “ເປີດດ້ວຍ” ບອກໄວ້ແນວນັ້ນ, ການດັນນັ້ນກໍເປີດເມນູນຳ. ນີ້ແມ່ນວິທີທີ່ຈອຍສະຕິກ, ພວງມາໄລ ແລະ ອຸປະກອນອື່ນທີ່ບໍ່ແມ່ນເກມແພດໃຊ້ເປີດເມນູ.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>ອິນພຸດຄລິກ</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>ປຸ່ມທີ່ໂໝດ ເມື່ອຄລິກ ແລະ ເມື່ອປ່ອຍຄລິກ ໃຊ້, ບັນທຶກໄດ້ຈາກອຸປະກອນໃດກໍໄດ້ທີ່ກຳນົດໄວ້. ຖ້າວ່າງ ຈະໃຊ້ຄ່າເລີ່ມຕົ້ນຂອງຕົວເປີດ: ຄລິກສະຕິກ ຫຼື ຄລິກແທຣັກແພດ. ຕົວເປີດແບບ ແກນກຳນົດເອງ ບໍ່ມີຄ່າເລີ່ມຕົ້ນ, ສະນັ້ນໃຫ້ບັນທຶກປຸ່ມໜຶ່ງເພື່ອໃຊ້ໂໝດເຫຼົ່ານັ້ນ.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(ຄ່າເລີ່ມຕົ້ນຂອງຕົວເປີດ)</value></data>
@@ -5480,6 +5485,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>ກົດເພື່ອເວົ້າສຳລັບມາໂຄຣສຽງ: ຂະນະກົດຄ້າງມາໂຄຣນີ້ ຕົວຮັບຮູ້ສຽງຈະຟັງ ຕັ້ງ “ການຟັງ” ເປັນ “ກົດເພື່ອເວົ້າ” ໃນ “ຈັດການມາໂຄຣສຽງ”</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>ໄມໂຄຣໂຟນ</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (ບໍ່ມີມາໂຄຣນີ້)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (ບໍ່ມີເມນູນີ້)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5593,7 +5599,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>ບັງຄັບດ້ວຍ</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>ອິນພຸດທາງກາຍະພາບທີ່ບັງຄັບເຊວທີ່ຖືກເນັ້ນ ໃນຂະນະທີ່ຊັ້ນເປີດເມນູນີ້ຄ້າງໄວ້</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>ອ່ານຈາກຕົວຄວບຄຸມທາງກາຍະພາບທີ່ກຳນົດໃຫ້ຊ່ອງນີ້. ຊັ້ນເປັນຕົວເປີດເມນູ ແລະ ອິນພຸດນີ້ເປັນຕົວບັງຄັບມັນ. ເຊວຂອງມັນບອກວ່າມັນສົ່ງອອກຫຍັງ.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ອິນພຸດທີ່ບັງຄັບເມນູນີ້, ອ່ານຈາກຕົວຄວບຄຸມທາງກາຍະພາບທີ່ກຳນົດໃຫ້ຊ່ອງນີ້. ຂະນະທີ່ ເປີດດ້ວຍ ຫວ່າງຢູ່, ມັນຍັງເປີດເມນູນຳ: ສະຕິກເມື່ອດັນເກີນ ເດດໂຊນເປີດ, ທັດແພດເມື່ອສຳຜັດ.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ອິນພຸດທີ່ບັງຄັບເມນູນີ້, ອ່ານຈາກຕົວຄວບຄຸມທາງກາຍະພາບທີ່ກຳນົດໃຫ້ຊ່ອງນີ້. ເມື່ອຂໍ້ຄວາມຢູ່ລຸ່ມ “ເປີດດ້ວຍ” ບອກໄວ້ແນວນັ້ນ, ມັນຍັງເປີດເມນູນຳ: ສະຕິກເມື່ອດັນເກີນ ເດດໂຊນເປີດ, ທັດແພດເມື່ອສຳຜັດ.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>ຂະໜາດໄອຄອນ</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>ຂະໜາດໄອຄອນທຽບກັບຂະໜາດປົກກະຕິຂອງເມນູ ຈາກ 25% ຫາ 200% ການລຶບໄອຄອນຈະຄືນຄ່າເປັນ 100%</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>ກົດຄ້າງການຜູກຂອງເຊວທີ່ຖືກເນັ້ນ ໃນຂະນະທີ່ກົດຄ້າງ “ອິນພຸດຄລິກ” ຈຸດກາງຂອງເມນູວົງມົນທີ່ຖືກເນັ້ນສາມາດເຮັດວຽກໄດ້ໃນຂະນະທີ່ສະຕິກຢູ່ກັບທີ່</value></data>
@@ -6340,7 +6346,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>ການຕັ້ງຄ່ານີ້ບໍ່ໄດ້ຖືກນຳເຂົ້າມາ: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD ຢຸດບໍ່ໃຫ້ອິນພຸດເຫຼົ່ານີ້ໄປເຖິງ Windows. ເປີດ “ສະກັດການປ້ອນຂໍ້ມູນທີ່ແມັບໄວ້” ສຳລັບ {0} ໃນໜ້າອຸປະກອນ ເຊິ່ງຈະຢຸດອິນພຸດທີ່ໂປຣໄຟລ໌ນີ້ແມັບ.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>ໃນ reWASD, {0} ຍັງໄປເຖິງ Windows ເພາະໄຟລ໌ແມັບມັນໂດຍບໍ່ມີ unmap. ເມື່ອເປີດ “ສະກັດການປ້ອນຂໍ້ມູນທີ່ແມັບໄວ້” ໄວ້ PadForge ຈະກັນມັນໄວ້.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>ເມນູຍ່ອຍຂອງມັນກາຍເປັນຊ່ອງເພີ່ມເຕີມໃນວົງດຽວ.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>ເມນູຍ່ອຍຂອງມັນກາຍເປັນເມນູແຍກຕ່າງຫາກ. ແຕ່ລະເມນູຈະເປີດເມື່ອທ່ານປ່ອຍສະຕິກຢູ່ຊ່ອງຂອງມັນ.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>ຢືນຢັນເມື່ອສະຕິກກັບຄືນຈຸດກາງ ຫຼື ຊັ້ນສິ້ນສຸດ. ບໍ່ໄດ້ໃຊ້ປຸ່ມ Apply ຂອງ reWASD.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>ໄຟລ໌ນີ້ແຍກຕົວຄວບຄຸມສອງອັນອອກຈາກກັນ. ໃນ PadForge ຕົວຄວບຄຸມໃດໆໃນຊ່ອງຈະເຮັດໃຫ້ການແມັບເຫຼົ່ານີ້ທຳງານ.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>ຄວາມໄວການເຄື່ອນທີ່ ຫຼື flick ບໍ່ໄດ້ຖືກນຳເຂົ້າມາ.</value></data>
@@ -6580,7 +6586,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>ວົງລໍ້ແບບດອກເດຊີ: ເລືອກໜຶ່ງໃນແປດກຸ່ມ, ແລ້ວເລືອກໜຶ່ງໃນສີ່ຕົວອັກສອນຂອງກຸ່ມນັ້ນ.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>ຄືນຄ່າໂຄງຮ່າງ</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>ເປີດດ້ວຍ</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>ອິນພຸດໃດກໍໄດ້ໃນອຸປະກອນທີ່ກຳນົດໃຫ້ຊ່ອງນີ້ ລວມທັງທ່າທາງທັດແພດ ຫຼື ເຊວເມນູ, ຫຼື ສອງອັນທີ່ກົດຄ້າງພ້ອມກັນ. ອິນພຸດດຽວກັນຈະປິດແປ້ນພິມ ເວັ້ນແຕ່ມີປຸ່ມຄວບຄຸມແປ້ນພິມໃຊ້ມັນຢູ່ນຳ. ຖ້າວ່າງ ໝາຍຄວາມວ່າບໍ່ມີອິນພຸດໃດເປີດມັນ.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>ອິນພຸດໃດກໍໄດ້ໃນອຸປະກອນທີ່ກຳນົດໃຫ້ຊ່ອງນີ້ ລວມທັງທ່າທາງທັດແພດ ຫຼື ເຊວເມນູ, ຫຼື ສອງອັນທີ່ກົດຄ້າງພ້ອມກັນ. ອິນພຸດດຽວກັນຈະປິດແປ້ນພິມ ເວັ້ນແຕ່ມີປຸ່ມຄວບຄຸມແປ້ນພິມໃຊ້ມັນຢູ່ນຳ. ຖ້າວ່າງ ໝາຍຄວາມວ່າແປ້ນພິມບໍ່ມີອິນພຸດຂອງຕົນເອງທີ່ເປີດມັນ.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>ຄືນຄ່າ “ເປີດດ້ວຍ”</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>ເປີດສຳລັບກ່ອງຂໍ້ຄວາມ</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>ໃນແອັບ Windows ແລະ ບຣາວເຊີ ໂດຍບໍ່ຕ້ອງກົດປຸ່ມ. ເກມແຕ້ມກ່ອງຂໍ້ຄວາມຂອງຕົວເອງ, ສະນັ້ນໃນເກມ ມັນຈະເປີດດ້ວຍອິນພຸດຂ້າງເທິງ ຫຼື ດ້ວຍຊັ້ນຂອງມັນເມື່ອເປີດ “ຊັ້ນເປີດເມນູຄ້າງໄວ້”.</value></data>
@@ -6664,7 +6670,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>ເປີດ ຫຼື ປິດແປ້ນພິມເມື່ອປ່ອຍ “ເປີດດ້ວຍ” ກ່ອນຄົບເວລາກົດຄ້າງ. ການກົດທີ່ດົນກວ່ານັ້ນບໍ່ເຮັດຫຍັງ.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>ເປີດ ຫຼື ປິດແປ້ນພິມ ເມື່ອກົດ “ເປີດດ້ວຍ” ສາມເທື່ອພາຍໃນຊ່ວງເວລາກົດ.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>ເປີດ ຫຼື ປິດແປ້ນພິມເມື່ອຊ່ວງເວລາກົດສິ້ນສຸດລົງ ຫຼັງຈາກກົດ “ເປີດດ້ວຍ” ໜຶ່ງເທື່ອ. ການກົດເທື່ອທີສອງພາຍໃນຊ່ວງເວລານັ້ນຈະຍົກເລີກມັນ.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>ອິນພຸດໃດກໍໄດ້ໃນອຸປະກອນທີ່ກຳນົດໃຫ້ຊ່ອງນີ້ ລວມທັງທ່າທາງທັດແພດ ຫຼື ເຊວເມນູ, ຫຼື ສອງອັນທີ່ກົດຄ້າງພ້ອມກັນ. “ເປີດເມື່ອ” ກຳນົດວ່າການກົດຂອງມັນເປີດ ແລະ ປິດເມນູແນວໃດ, ແລ້ວ “ບັງຄັບດ້ວຍ” ຈະພຽງແຕ່ເລື່ອນຈຸດເນັ້ນ. ຖ້າວ່າງ ໝາຍຄວາມວ່າ “ບັງຄັບດ້ວຍ” ຈະເປີດເມນູ.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>ອິນພຸດໃດກໍໄດ້ໃນອຸປະກອນທີ່ກຳນົດໃຫ້ຊ່ອງນີ້ ລວມທັງທ່າທາງທັດແພດ ຫຼື ເຊວເມນູ, ຫຼື ສອງອັນທີ່ກົດຄ້າງພ້ອມກັນ. “ເປີດເມື່ອ” ກຳນົດວ່າການກົດຂອງມັນເປີດ ແລະ ປິດເມນູແນວໃດ, ແລ້ວ “ບັງຄັບດ້ວຍ” ຈະພຽງແຕ່ເລື່ອນຈຸດເນັ້ນ. ເມື່ອ “ເປີດດ້ວຍ” ຫວ່າງຢູ່, ແຖວຂໍ້ຄວາມທີ່ຢູ່ລຸ່ມມັນຈະບອກວ່າແມ່ນຫຍັງທີ່ເປີດເມນູ.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>ໂອເວີເລສະແດງລາຍການອຸປະກອນທີ່ແມັບໄວ້ທີ່ບໍ່ໄດ້ເຊື່ອມຕໍ່, ຕາມຊື່ທີ່ໜ້າ ອຸປະກອນ ສະແດງ, ແລະ ບອກວ່າ ເຊື່ອມຕໍ່ທັງໝົດ ເມື່ອບໍ່ມີອັນໃດຂາດ.</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>ໂອເວີເລໜ້າຈໍ {0}</value></data>
   <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>ເພີ່ມໂອເວີເລ</value></data>
@@ -7235,6 +7241,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>ການດັນ {0} ຈະເປີດເມນູ</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>ການກົດ {0} ຈະເປີດເມນູ</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>ການສຳຜັດ {0} ຈະເປີດເມນູ</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>ເຊວຂອງ {0} ຈະເປີດເມນູ</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>ແບບການກົດ “ເປີດດ້ວຍ” ທີ່ເປີດ ຫຼື ປິດເມນູ.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>ເປີດ ຫຼື ປິດເມນູທັນທີທີ່ກົດ “ເປີດດ້ວຍ”.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>ເປີດ ຫຼື ປິດເມນູເມື່ອປ່ອຍ “ເປີດດ້ວຍ”.</value></data>

@@ -1023,7 +1023,7 @@ namespace PadForge.Tests
             // deadzone, and the point an input with a depth fires at. And
             // the rows of a step's fields, which stand in the steps' list.
             var ofSteps = rows.Where(r => r.Ancestors().Any(a => Name(a) == "ActionsList")).ToList();
-            Assert.Equal(109, ofSteps.Count);
+            Assert.Equal(110, ofSteps.Count);
             Assert.Equal(17, rows.Count - ofSteps.Count);
             // A step's type is the first of its rows, and a check box of the
             // fields became a switch under its own label.
@@ -1204,7 +1204,7 @@ namespace PadForge.Tests
             // fields of its own type and no others: built whole, the fields
             // took about 200 ms each time a step was picked.
             var groups = fieldsRoot.Elements().Where(e => e.Name.LocalName == "ShownPart").ToList();
-            Assert.Equal(56, groups.Count);
+            Assert.Equal(57, groups.Count);
             var groupTemplates = templates.Take(templates.Count - 1).ToList();
             var keys = groupTemplates.Select(t => (string)t.Attribute(X + "Key")).ToList();
             Assert.Equal(keys.Count, keys.Distinct().Count());
@@ -1608,13 +1608,15 @@ namespace PadForge.Tests
                 {
                     "{Binding BindingKind, Mode=TwoWay}", "{Binding SelectedKeyVk, Mode=TwoWay}",
                     "{Binding SelectedButtonFlag, Mode=TwoWay}", "{Binding SelectedMacroName, Mode=TwoWay}",
+                    "{Binding SelectedMenuId, Mode=TwoWay}",
                 },
                 pickers.Select(e => (string)e.Attribute("SelectedValue")));
-            Assert.Equal(new[] { "", "ShowKeyPicker", "ShowButtonPicker", "ShowMacroPicker" },
+            Assert.Equal(new[] { "", "ShowKeyPicker", "ShowButtonPicker", "ShowMacroPicker", "ShowMenuPicker" },
                 pickers.Select(e => ((string)e.Attribute("Visibility") ?? "{Binding ").Substring("{Binding ".Length).Split(',')[0]));
             // Each picker of a target has a name of its own: the row's label
             // names the kind's.
-            Assert.All(pickers.Skip(1), e => Assert.StartsWith("{Binding Menu_Binding_", (string)e.Attribute("AutomationProperties.Name")));
+            Assert.Equal(new[] { "Menu_Binding_Key", "Menu_Binding_Button", "Menu_Binding_Macro", "Macro_OpenMenuName" },
+                pickers.Skip(1).Select(e => ((string)e.Attribute("AutomationProperties.Name")).Substring("{Binding ".Length).Split(',')[0]));
             Assert.Contains(rows[2].Elements(), e => (string)e.Attribute("Click") == "MenuCellChooseIcon_Click");
             Assert.Contains(rows[2].Elements(), e => (string)e.Attribute("Text") == "{Binding Menu_Icon_None" + S
                 && (string)e.Attribute("Visibility") == "{Binding HasIcon, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Invert}");

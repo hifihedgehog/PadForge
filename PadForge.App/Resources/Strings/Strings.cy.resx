@@ -4333,6 +4333,7 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Dewiswch ffeiliau sain ar gyfer y pecyn</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Macro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Y macro y mae'r gell hon yn ei sbarduno. Mae modd sbardun y macro ei hun yn berthnasol pan fydd y gell yn cael ei thanio.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Y ddewislen y mae'r gell hon yn ei hagor. Mae'r ddewislen hon yn cau, ac mae'r ddewislen a ddewiswyd yn agor fel petai ei mewnbwn Yn agor gyda wedi'i wasgu. Mae'r ddewislen a ddewiswyd yn cau yn ôl ei gosodiadau ei hun. Tra nad yw ei haen yn weithredol, nid yw'r gell yn gwneud dim.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Dewiswch eicon y gell hon: emoji, cofnod o becyn eiconau, neu ffeil delwedd.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Dim eicon</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Dewiswch eicon</value></data>
@@ -4770,8 +4771,10 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Dewiswch y modd pwyntydd y mae'r weithred hon yn ei gymhwyso.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Modd pwyntydd</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Symud haen</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Dewislen</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Disgleirdeb LED Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Newid haen</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Agor dewislen</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Gosod lliw Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Yn paentio'r dyfeisiau Razer a neilltuwyd i'r rheolydd rhithwir hwn, a phob dyfais Razer arall o'u math, ag un lliw tra bo'r weithred yn rhedeg.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Am y cyfnod uchod, yn paentio'r lliw hwn ar y dyfeisiau Razer a neilltuwyd i'r rheolydd rhithwir hwn ac ar bob dyfais Razer arall o'u math, neu ar bob dyfais Razer pan fydd y rhes Razer Chroma wedi'i neilltuo. Mae'n diystyru'r goleuo y mae unrhyw reolydd rhithwir yn ei osod yn yr adran Goleuo a Sain, yna'n rhoi'r goleuo yn ôl. I ddal y lliw cyhyd ag y caiff y sbardun ei ddal, defnyddiwch Tra'n cael ei ddal gyda Hyd nes rhyddhau. Pan fydd dau facro'n paentio ar unwaith, yr un is yn y rhestr sy'n ennill, felly rhowch facro gwasgiad llawn islaw ei efaill gwasgiad ysgafn. Pan fydd macros ar ddau reolydd rhithwir yn paentio'r un math o ddyfais Razer, y rhif chwaraewr lleiaf sy'n ennill. Mae angen i Razer Synapse fod yn rhedeg.</value></data>
@@ -4787,6 +4790,8 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} am {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Newid i haen {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Yn symud y slot hwn i'r haen symud a ddewiswyd. Mae'r haen yn aros ymlaen hyd nes y bydd newid arall, ysgogydd Clicied neu Gylchu, neu newid proffil. Mae Sail yn dychwelyd i'r haen sail. Cyfyngwch y macro hwn i haen uchod i wneud i'r un botwm neidio'n wahanol ar bob haen.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Agor dewislen: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Yn agor un o ddewislenni'r slot hwn fel petai ei mewnbwn Yn agor gyda wedi'i wasgu. Mae'r ddewislen a oedd ar agor ar y slot hwn yn cau, ac mae'r un newydd yn cau yn ôl ei gosodiadau ei hun. Tra nad yw ei haen yn weithredol, does dim yn digwydd.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED y botwm Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Llewyrch y botwm Guide neu Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Disgleirdeb y botwm Guide neu Home sy'n tywynnu. Mae rheolyddion Xbox One a rhai diweddarach yn ei dderbyn dros USB. Mae Rheolydd Steam 2015 yn ei dderbyn ar unrhyw gysylltiad, ac mae pob Rheolydd Steam yn rhannu un disgleirdeb. Mae Rheolyddion Switch Pro a Joy-Con dde (ar eu pen eu hunain, wedi'u paru, neu yn y gafael gwefru) yn ei dderbyn ar unrhyw gysylltiad.</value></data>
@@ -5175,7 +5180,7 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Yn tanio unwaith pan fyddwch yn gollwng gafael: codwch eich bys oddi ar y pad, neu gadewch i'r ffon neidio'n ôl i'r canol tra bo cell wedi'i hamlygu.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Mae'r rhwymiad yn cael ei ddal drwy'r amser y mae'r gell wedi'i hamlygu. Nid oes angen clic.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Yn ychwanegu cell ganol, a ddewisir tra bo'r ffon neu'r bys yn gorffwys y tu mewn i'r Parth marw ymgysylltu.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Ar gyfer ffyn, pa mor bell i wthio cyn i gelloedd y fodrwy amlygu, a chyn i'r ddewislen agor tra bydd Yn agor gyda yn wag. Ar ddewislenni radial dyma hefyd y rhanbarth canol ar gyfer ffyn a phadiau cyffwrdd: y tu mewn iddo, dewisir y gell ganol pan fydd un yn bodoli.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Ar gyfer ffyn, pa mor bell i wthio cyn i gelloedd y fodrwy amlygu, a chyn i'r ddewislen agor pan fydd y gwthio yn ei hagor. Ar ddewislenni radial dyma hefyd y rhanbarth canol ar gyfer ffyn a phadiau cyffwrdd: y tu mewn iddo, dewisir y gell ganol pan fydd un yn bodoli.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Tynnu label pob cell ar y troshaen ar y sgrin.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Dangos ar y rheolydd gwe</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Yn dangos y ddewislen hon fel tudalen o gynllun Dewislenni Gwe y rheolydd gwe, lle mae tap ar deilsen yn tanio ei chell.</value></data>
@@ -5183,12 +5188,12 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Maint y troshaen, fel canran o'i faint arferol.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Didreiddedd y troshaen. Mae 100% yn solet llwyr.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Testun a ddangosir ar y gell hon yn y troshaen.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Beth mae'r gell hon yn ei wneud pan fydd yn tanio: mae "Bysell bysellfwrdd" yn pwyso bysell bysellfwrdd, mae "Botwm rheolydd" yn pwyso botwm ar reolydd rhithwir y slot hwn. Mae cell a osodwyd i "Dim" yn dal i danio fel ffynhonnell eitem dewislen ar gyfer mapiau a sbardunau macro.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Beth mae'r gell hon yn ei wneud pan fydd yn tanio: mae "Bysell bysellfwrdd" yn pwyso bysell bysellfwrdd, mae "Botwm rheolydd" yn pwyso botwm ar reolydd rhithwir y slot hwn, mae "Macro" yn sbarduno un o facros y slot hwn, ac mae "Agor dewislen" yn cau'r ddewislen hon ac yn agor un arall. Mae cell a osodwyd i "Dim" yn dal i danio fel ffynhonnell eitem dewislen ar gyfer mapiau a sbardunau macro.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Wedi'i ddarllen o'r rheolyddion ffisegol a neilltuwyd i'r slot hwn, nid o gynllun y rheolydd rhithwir. Mae'r celloedd isod yn dweud beth y mae'r ddewislen yn ei allbynnu.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Echelinau personol</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Llywio X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Llywio Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Recordiwch unrhyw ddwy echelin i lywio'r ddewislen, pob un wedi'i gwthio heibio'r Parth marw ymgysylltu. Tra bydd Yn agor gyda yn wag, mae'r gwthiad hwnnw'n agor y ddewislen hefyd. Dyma sut mae joysticks, olwynion llywio a dyfeisiau eraill nad ydynt yn gamepads yn cynnal dewislenni.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Recordiwch unrhyw ddwy echelin i lywio'r ddewislen, pob un wedi'i gwthio heibio'r Parth marw ymgysylltu. Pan fydd y llinell o dan Yn agor gyda yn dweud hynny, mae'r gwthiad hwnnw'n agor y ddewislen hefyd. Dyma sut mae joysticks, olwynion llywio a dyfeisiau eraill nad ydynt yn gamepads yn cynnal dewislenni.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Mewnbwn clic</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Y botwm y mae'r dulliau tanio Ar glic ac Wrth ryddhau clic yn ei ddefnyddio, y gellir ei recordio o unrhyw ddyfais a neilltuwyd. Mae gadael yn wag yn cadw rhagosodiad y gwesteiwr: clic y ffon neu glic y pad cyffwrdd. Nid oes gan agorwyr Echelinau personol ragosodiad, felly recordiwch un i ddefnyddio'r dulliau tanio hynny.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(rhagosodiad y gwesteiwr)</value></data>
@@ -5496,6 +5501,7 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Gwthio i siarad ar gyfer Macros Llais: tra bydd y macro hwn yn cael ei ddal, mae'r adnabyddwr yn gwrando. Gosodwch Gwrando i Gwthio i Siarad yn Rheoli Macros Llais.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Meicroffon</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (dim macro o'r fath)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (dim dewislen o'r fath)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5605,7 +5611,7 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Llywio Gyda</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Y mewnbwn ffisegol sy'n llywio'r gell amlygedig tra bydd yr haen yn cadw'r ddewislen hon ar agor.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Wedi'i ddarllen o'r rheolyddion ffisegol a neilltuwyd i'r slot hwn. Mae'r haen yn agor y ddewislen, ac mae'r mewnbwn hwn yn ei llywio. Mae ei chelloedd yn dweud beth y mae'n ei allbynnu.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Y mewnbwn sy'n llywio'r ddewislen hon, wedi'i ddarllen o reolyddion ffisegol a neilltuwyd i'r slot. Tra bydd Yn agor gyda yn wag, mae hefyd yn agor y ddewislen: ffon pan gaiff ei gwthio heibio'r Parth marw ymgysylltu, pad cyffwrdd wrth gyffwrdd.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Y mewnbwn sy'n llywio'r ddewislen hon, wedi'i ddarllen o reolyddion ffisegol a neilltuwyd i'r slot. Pan fydd y llinell o dan Yn agor gyda yn dweud hynny, mae hefyd yn agor y ddewislen: ffon pan gaiff ei gwthio heibio'r Parth marw ymgysylltu, pad cyffwrdd wrth gyffwrdd.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Maint Eicon</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Maint yr eicon o'i gymharu â maint eicon arferol y ddewislen, o 25% i 200%. Mae clirio'r eicon yn ei ailosod i 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Yn dal rhwymiad y gell amlygedig tra bydd y Mewnbwn Clic yn cael ei ddal. Gall canol rheiddiol amlygedig danio tra bydd y ffon yn gorffwys.</value></data>
@@ -6371,7 +6377,7 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Ni ddaeth y gosodiad hwn drosodd: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>Rhwystrodd reWASD y mewnbynnau hyn rhag cyrraedd Windows. Trowch Defnyddio mewnbynnau wedi'u mapio ymlaen ar gyfer {0} ar y dudalen Dyfeisiau, sy'n atal y rhai y mae'r proffil hwn yn eu mapio.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Yn reWASD, mae {0} yn dal i gyrraedd Windows oherwydd bod y ffeil yn ei fapio heb ddadfapio. Gyda Defnyddio mewnbynnau wedi'u mapio ymlaen, mae PadForge yn ei ddal yn ôl.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Daeth ei dewislenni mewnol yn fwy o slotiau ar un fodrwy.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Daeth ei dewislenni mewnol yn ddewislenni ar wahân. Mae pob un yn agor pan ollyngwch y ffon ar ei slot.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Yn ymrwymo pan fydd y ffon yn ailganoli neu pan fydd yr haen yn diweddu. Ni ddefnyddir botwm Apply reWASD.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Mae'r ffeil hon yn cadw dau reolydd ar wahân. Yn PadForge, mae unrhyw reolydd ar y slot yn tanio'r mapiadau hyn.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Ni ddaeth cyflymder y symud neu'r fflic drosodd.</value></data>
@@ -6625,7 +6631,7 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Yr olwyn llygad y dydd: dewiswch un o wyth grŵp, yna un o'i bedwar nod.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Ailosod Cynllun</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Yn agor gyda</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Unrhyw fewnbwn ar ddyfais a neilltuwyd i'r slot hwn, gan gynnwys ystum pad cyffwrdd neu gell dewislen, neu ddau wedi'u dal gyda'i gilydd. Mae'r un mewnbwn yn cau'r bysellfwrdd, oni bai bod rheolydd bysellfwrdd yn ei ddefnyddio hefyd. Mae gwag yn golygu nad oes unrhyw fewnbwn yn ei agor.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Unrhyw fewnbwn ar ddyfais a neilltuwyd i'r slot hwn, gan gynnwys ystum pad cyffwrdd neu gell dewislen, neu ddau wedi'u dal gyda'i gilydd. Mae'r un mewnbwn yn cau'r bysellfwrdd, oni bai bod rheolydd bysellfwrdd yn ei ddefnyddio hefyd. Mae gwag yn golygu nad oes ganddo fewnbwn ei hun sy'n ei agor.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Ailosod Yn agor gyda</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Agor ar gyfer Blychau Testun</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Mewn apiau Windows a phorwyr, heb fotwm. Mae gemau yn tynnu eu blychau testun eu hunain, felly mewn gêm mae'n agor gyda'r mewnbwn uchod, neu gyda'i haen pan fydd Mae'r Haen yn Cadw'r Ddewislen ar Agor wedi'i droi ymlaen.</value></data>
@@ -6709,7 +6715,7 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Yn agor neu'n cau'r bysellfwrdd pan fydd Yn agor gyda yn cael ei ollwng cyn yr amser dal. Nid yw gwasgiad hirach yn gwneud dim.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Yn agor neu'n cau'r bysellfwrdd pan fydd Yn agor gyda yn cael ei wasgu deirgwaith o fewn y ffenestr wasgu.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Yn agor neu'n cau'r bysellfwrdd pan fydd y ffenestr wasgu yn dod i ben ar ôl un wasgiad o Yn agor gyda. Mae ail wasgiad y tu mewn i'r ffenestr yn ei ganslo.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Unrhyw fewnbwn ar ddyfais a neilltuwyd i'r slot hwn, gan gynnwys ystum pad cyffwrdd neu gell dewislen, neu ddau wedi'u dal gyda'i gilydd. Mae Yn agor ar yn penderfynu sut mae ei wasgiad yn agor ac yn cau'r ddewislen, ac yna dim ond symud yr amlygiad y mae Llywio Gyda yn ei wneud. Mae gwag yn golygu bod Llywio Gyda yn agor y ddewislen.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Unrhyw fewnbwn ar ddyfais a neilltuwyd i'r slot hwn, gan gynnwys ystum pad cyffwrdd neu gell dewislen, neu ddau wedi'u dal gyda'i gilydd. Mae Yn agor ar yn penderfynu sut mae ei wasgiad yn agor ac yn cau'r ddewislen, ac yna dim ond symud yr amlygiad y mae Llywio Gyda yn ei wneud. Pan fydd Yn agor gyda yn wag, mae'r llinell oddi tano yn dweud beth sy'n agor y ddewislen.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Mae'r troshaen yn rhestru'r dyfeisiau wedi'u mapio nad ydynt wedi cysylltu, yn ôl yr enwau y mae'r dudalen Dyfeisiau yn eu dangos, ac yn dweud Pob un wedi cysylltu pan nad oes yr un ar goll.</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Troshaen sgrin {0}</value></data>
   <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Ychwanegu troshaen</value></data>
@@ -7284,6 +7290,7 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Mae gwthio {0} yn agor y ddewislen</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Mae pwyso {0} yn agor y ddewislen</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Mae cyffwrdd {0} yn agor y ddewislen</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Mae un o gelloedd {0} yn agor y ddewislen</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Y wasgiad o Yn agor gyda sy'n agor neu'n cau'r ddewislen.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Yn agor neu'n cau'r ddewislen cyn gynted ag y caiff Yn agor gyda ei wasgu.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Yn agor neu'n cau'r ddewislen pan fydd Yn agor gyda yn cael ei ollwng.</value></data>

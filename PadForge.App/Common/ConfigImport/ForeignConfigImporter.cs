@@ -40,7 +40,7 @@ namespace PadForge.Common.ConfigImport
         public const string HideController = "Import_Tr_HideController";
         public const string MotionOutput = "Import_Tr_MotionOutput";
         public const string UnloadTrigger = "Import_Tr_UnloadTrigger";
-        public const string RadialFlattened = "Import_Tr_RadialFlattened";
+        public const string RadialSubMenus = "Import_Tr_RadialSubMenus";
         public const string RadialMenu = "Import_Tr_RadialMenu";
         public const string SharedControllers = "Import_Tr_SharedControllers";
         public const string MoveSpeed = "Import_Tr_MoveSpeed";

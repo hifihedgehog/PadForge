@@ -1243,6 +1243,7 @@
   <data name="Voice_NamePlaceholder" xml:space="preserve"><value>Button din</value></data>
   <data name="Voice_RegisteredHeader" xml:space="preserve"><value>Nsɛm</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (macro a ɛte saa nni hɔ)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (menu a ɛte saa nni hɔ)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -2689,4 +2690,17 @@ Wopɛ sɛ PadForge yi wɔn fi hɔ seesei? Eyi hia admin tumi na ebetumi agye ber
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Ma agodie no ahosuo ntena hɔ</value></data>
   <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Bere tenten a device yi kora kanea a agodie bi ahyehyɛ, a wɔkan fi output biara a agodie no mane a ɛtwa toɔ so, rumble nso ka ho. Ɛno akyi no, agodifoɔ ahosuo no san ba. “Kosi sɛ wɔbɛto agodie no mu” kora kanea no kosi sɛ agodie no program bɛba awieɛ. Sɛ PadForge ntumi nhu program ko a ɛyɛ a, ɛkora kanea no sɛkɛn 15.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Kosi sɛ wɔbɛto agodie no mu</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menu a cell yi bue. Menu yi to mu, na menu a woapaw no bue te sɛ nea wɔamia ne Opens With. Menu a woapaw no to mu sɛnea n'ankasa nhyehyɛe kyerɛ. Bere a ne layer no nyɛ adwuma no, cell no nyɛ hwee.</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Bue menu</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Bue menu: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Ɛbue slot yi menus no mu baako te sɛ nea wɔamia ne Opens With. Menu a na abue wɔ slot yi so no to mu, na foforɔ no to mu sɛnea n'ankasa nhyehyɛe kyerɛ. Bere a ne layer no nyɛ adwuma no, hwee nsi.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Ne sub-menus no abɛyɛ menus a ɛgyina wɔn ho so. Biara bue bere a wogyae stick no wɔ ne slot so.</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>{0} cell bi bue menu no</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Nea cell yi yɛ bere a ɛyɛ adwuma: “Keyboard Key” mia keyboard key bi, “Controller Button” mia button bi wɔ slot yi virtual controller no so, “Macro” ma slot yi macros no mu baako yɛ adwuma, na “Bue menu” to menu yi mu na ɛbue foforɔ. Cell a wɔahyɛ no “Hwee” no da so yɛ adwuma sɛ menu item fibea ma mappings ne macro triggers.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Input biara a ɛwɔ device a wɔde ama slot yi so, touchpad gesture anaa menu cell nso ka ho, anaa mmienu a wɔkura mu bɔ mu. Opens On na ɛkyerɛ sɛnea ne mia bue menu no na ɛto mu, na ɛno akyi no Steer With kanyan highlight no nko ara. Sɛ hwee nni Opens With mu a, line a ɛwɔ ase no ka nea ɛbue menu no.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Input a ɛkyerɛ menu yi kwan, a wɔkenkan fi controllers ankasa a wɔde ama slot no so. Sɛ line a ɛwɔ Opens With ase no ka saa a, ɛbue menu no nso: stick bere a wɔapia no atra Engage Deadzone no, touchpad bere a wɔde nsa ka.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Kyerɛw axes mmienu biara a wode bɛkyerɛ menu no kwan, a wɔpia emu biara tra Engage Deadzone no. Sɛ line a ɛwɔ Opens With ase no ka saa a, saa pia no bue menu no nso. Saa ɔkwan yi so na joysticks, wheels ne devices foforɔ a ɛnyɛ gamepad de menus di dwuma.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Wɔ sticks ho no, baabi a ɛsɛ sɛ wopia kɔduru ansa na ring cells anya highlight, ne ansa na menu no abue bere a pia no na ɛbue no. Wɔ radial menus so no, ɛno nso ne mfinimfini beaeɛ ma sticks ne touchpads nyinaa: sɛ wowɔ mu a, wɔpaw mfinimfini cell no bere a ebi wɔ hɔ.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Input biara a ɛwɔ device a wɔde ama slot yi so, touchpad gesture anaa menu cell nso ka ho, anaa mmienu a wɔkura mu bɔ mu. Input koro no ara na ɛto keyboard no mu, gye sɛ keyboard control bi nso de di dwuma. Sɛ hwee nni mu a, keyboard no nni n'ankasa input a ɛbue no.</value></data>
 </root>

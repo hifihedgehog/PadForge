@@ -4451,6 +4451,7 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Изаберите звучне датотеке за пакет</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Макро</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Макро који ова ћелија покреће. Док је ћелија активирана, примењује се сопствени режим покретања макроа.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Мени који ова ћелија отвара. Овај мени се затвара, а изабрани мени се отвара као да је притиснуто његово „Отвара се помоћу“. Изабрани мени се затвара према сопственим подешавањима. Док његов слој није активан, ћелија не ради ништа.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Изаберите икону ове ћелије: емоџи, унос из пакета икона или датотеку слике.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Без иконе</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Изаберите икону</value></data>
@@ -4891,8 +4892,10 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Изаберите режим показивача који ова радња примењује.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Режим показивача</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Слој</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Мени</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Осветљеност LED-а дугмета Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Промени слој</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Отвори мени</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Постави Chroma боју</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Док радња траје, боји једном бојом Razer уређаје додељене овом виртуелном контролеру и сваки други Razer уређај исте врсте.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Током трајања наведеног изнад, ова боја се наноси на Razer уређаје додељене овом виртуелном контролеру и на сваки други Razer уређај исте врсте, или на сваки Razer уређај када је додељен ред Razer Chroma. Има предност над осветљењем које било који виртуелни контролер подешава у одељку „Осветљење и звук“, а затим враћа осветљење. Да бисте задржали боју док се покретач држи, користите „Док се држи“ са „До отпуштања“. Када два макроа истовремено боје, предност има онај који је ниже на листи, па макро за пун притисак ставите испод његовог парњака за благ притисак. Када макрои на два виртуелна контролера боје исту врсту Razer уређаја, предност има мањи број играча. Потребно је да Razer Synapse буде покренут.</value></data>
@@ -4908,6 +4911,8 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} на {1} мс</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Пређи на слој {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Пребацује овај слот на изабрани слој. Слој остаје активан до следеће промене, активатора „Закључавање“ или „Кружење“ или промене профила. „Основни“ враћа на основни слој. Ограничите овај макро на слој изнад да би исто дугме различито пребацивало у сваком слоју.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Отвори мени: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Отвара један од менија овог слота као да је притиснуто његово „Отвара се помоћу“. Мени који је био отворен на овом слоту се затвара, а нови се затвара према сопственим подешавањима. Док његов слој није активан, ништа се не дешава.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED дугмета Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Сјај дугмета Guide или Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Осветљеност светлећег дугмета Guide или Home. Xbox One и новији контролери прихватају је преко USB везе. Steam Controller из 2015. прихвата је на било којој вези, а сви Steam контролери деле једну осветљеност. Switch Pro контролери и десни Joy-Con контролери (сами, упарени или у држачу за пуњење) прихватају је на било којој вези.</value></data>
@@ -5289,7 +5294,7 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Активира се једном када отпустите: подигните прст са тачпеда или пустите да се палица врати у центар док је ћелија истакнута.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Повезивање се држи све време док је ћелија истакнута. Клик није потребан.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Додаје средишњу ћелију, која је изабрана док палица или прст мирује унутар мртве зоне активирања.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>За палице, колико треба померити пре него што се истакну ћелије прстена и пре него што се мени отвори док је „Отвара се помоћу“ празно. Код радијалних менија ово је и средишња област и за палице и за тачпедове: унутар ње је изабрана средишња ћелија, ако постоји.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>За палице, колико треба померити пре него што се истакну ћелије прстена и пре него што се мени отвори када га то померање отвара. Код радијалних менија ово је и средишња област и за палице и за тачпедове: унутар ње је изабрана средишња ћелија, ако постоји.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Приказује ознаку сваке ћелије на оверлеју на екрану.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Прикажи на веб контролеру</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Приказује овај мени као страницу распореда „Веб менији“ у веб контролеру, где додир на плочицу покреће њену ћелију.</value></data>
@@ -5297,12 +5302,12 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Величина оверлеја, у процентима његове нормалне величине.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Непрозирност оверлеја. 100% је потпуно непрозирно.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Текст приказан на овој ћелији у оверлеју.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Шта ова ћелија ради када се активира: „Тастер тастатуре“ притиска тастер на тастатури, „Дугме контролера“ притиска дугме на виртуелном контролеру овог слота. Ћелија подешена на „Ништа“ и даље се активира као извор ставке менија за мапирања и покретаче макроа.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Шта ова ћелија ради када се активира: „Тастер тастатуре“ притиска тастер на тастатури, „Дугме контролера“ притиска дугме на виртуелном контролеру овог слота, „Макро“ покреће један од макроа овог слота, а „Отвори мени“ затвара овај мени и отвара други. Ћелија подешена на „Ништа“ и даље се активира као извор ставке менија за мапирања и покретаче макроа.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Очитава се са физичких контролера додељених овом слоту, а не из распореда виртуелног контролера. Ћелије испод одређују шта мени даје на излазу.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Прилагођене осе</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Управљање X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Управљање Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Снимите било које две осе за управљање менијем, свака померена изван мртве зоне активирања. Док је „Отвара се помоћу“ празно, то померање отвара и мени. Овако џојстици, волани и други уређаји који нису гејмпеди могу да отварају меније.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Снимите било које две осе за управљање менијем, свака померена изван мртве зоне активирања. Када тако пише у реду испод „Отвара се помоћу“, то померање отвара и мени. Овако џојстици, волани и други уређаји који нису гејмпеди могу да отварају меније.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Улаз за клик</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Дугме које користе режими активирања „При клику“ и „При отпуштању клика“, које се може снимити са било ког додељеног уређаја. Празно задржава подразумевано за улаз за отварање: клик палице или клик тачпеда. „Прилагођене осе“ немају подразумевано дугме, па га снимите да бисте користили те режиме.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(подразумевано)</value></data>
@@ -5613,6 +5618,7 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Притисни за говор за гласовне макрое: док се овај макро држи, препознавање слуша. Подесите „Слушање“ на „Притисни за говор“ у „Управљај гласовним макроима“.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Микрофон</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (тај макро не постоји)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (тај мени не постоји)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5726,7 +5732,7 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Управљај помоћу</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Физички улаз који помера истакнуту ћелију док слој држи овај мени отвореним.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Очитава се са физичких контролера додељених овом слоту. Слој отвара мени, а овај улаз њиме управља. Његове ћелије одређују шта даје на излазу.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Улаз који управља овим менијем, очитан са физичких контролера додељених слоту. Док је „Отвара се помоћу“ празно, он отвара и мени: палица када се помери изван мртве зоне активирања, тачпед додиром.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Улаз који управља овим менијем, очитан са физичких контролера додељених слоту. Када тако пише у реду испод „Отвара се помоћу“, он отвара и мени: палица када се помери изван мртве зоне активирања, тачпед додиром.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Величина иконе</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Величина иконе у односу на нормалну величину иконе менија, од 25% до 200%. Брисање иконе ресетује ово на 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Држи повезивање истакнуте ћелије док се држи „Улаз за клик“. Истакнути радијални центар може да се активира док палица мирује.</value></data>
@@ -6561,7 +6567,6 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Овај профил помиње посебну радњу која недостаје у датотеци Actions.xml поред његове фасцикле Profiles: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Ово подешавање није пренето: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD је спречавао да ови улази стигну до система Windows. Укључите Блокирај мапиране улазе за {0} на страници Уређаји, што блокира оне које овај профил мапира.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Његови подмени постали су додатни слотови на једном прстену.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Потврђује се када се штапић врати у центар или када слој заврши. reWASD-ово дугме Примени се не користи.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Ова датотека раздваја два контролера. У PadForge-у ова мапирања активира било који контролер на слоту.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Брзина кретања или брзи покрет нису пренети.</value></data>
@@ -6747,7 +6752,7 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Дејзи точак: изаберите једну од осам група, па један од њена четири знака.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Ресетуј распоред</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Отвара се помоћу</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Било који улаз на уређају додељеном овом слоту, укључујући покрет на тачпеду или ћелију менија, или два држана заједно. Исти улаз затвара тастатуру, осим ако га користи и нека контрола тастатуре. Празно значи да је не отвара ниједан улаз.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Било који улаз на уређају додељеном овом слоту, укључујући покрет на тачпеду или ћелију менија, или два држана заједно. Исти улаз затвара тастатуру, осим ако га користи и нека контрола тастатуре. Празно значи да нема сопствени улаз који је отвара.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Ресетуј „Отвара се помоћу“</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Отвори за поља за текст</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>У Windows апликацијама и прегледачима, без дугмета. Игре цртају сопствена поља за текст, па се у игри отвара помоћу улаза изнад, или помоћу свог слоја када је укључено „Слој држи мени отвореним“.</value></data>
@@ -6832,10 +6837,11 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Отвара или затвара тастатуру када се „Отвара се помоћу“ отпусти пре времена држања. Дужи притисак не ради ништа.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Отвара или затвара тастатуру када се „Отвара се помоћу“ притисне три пута у оквиру прозора притиска.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Отвара или затвара тастатуру када прозор притиска истекне после једног притиска „Отвара се помоћу“. Други притисак унутар прозора то поништава.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Било који улаз на уређају додељеном овом слоту, укључујући покрет на тачпеду или ћелију менија, или два држана заједно. „Отвара се при“ одређује како његов притисак отвара и затвара мени, а „Управљај помоћу“ тада само помера истакнуту ћелију. Празно значи да мени отвара „Управљај помоћу“.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Било који улаз на уређају додељеном овом слоту, укључујући покрет на тачпеду или ћелију менија, или два држана заједно. „Отвара се при“ одређује како његов притисак отвара и затвара мени, а „Управљај помоћу“ тада само помера истакнуту ћелију. Када је „Отвара се помоћу“ празно, ред испод тог подешавања наводи шта отвара мени.</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Гурање ({0}) отвара мени</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Притисак ({0}) отвара мени</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Додир ({0}) отвара мени</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Ћелија менија ({0}) отвара мени</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Притисак „Отвара се помоћу“ који отвара или затвара мени.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Отвара или затвара мени чим се притисне „Отвара се помоћу“.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Отвара или затвара мени када се „Отвара се помоћу“ отпусти.</value></data>
@@ -7372,6 +7378,7 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>сваки смер се држи док је притиснут (аналогна емулација у програму Steam га укључује и искључује у импулсима, све дуже што се даље притисне)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>активатор лаганог притиска на улазу без аналогног очитавања (Steam га никад не покреће)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>У програму reWASD, {0} и даље стиже до система Windows јер га датотека мапира без поништавања мапирања. Када је укључено Блокирај мапиране улазе, PadForge га задржава.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Његови подмени постали су засебни менији. Сваки се отвара када пустите палицу на његовом слоту.</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows обликује {0} радијалног штапића према углу гурања. Картица штапића у програму PadForge једнако изводи право гурање, а дијагонално другачије.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows умањује мртву зону жироскопа на свакој оси сразмерно углу покрета. PadForge одузима целу мртву зону на свакој оси, па се прав покрет понаша једнако, а спор дијагонални почиње касније.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Слојеви различито подешавају {0}, па сваки задржава своје подешавање, а крива се преноси као најближа степена крива.</value></data>

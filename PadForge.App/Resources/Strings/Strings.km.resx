@@ -4332,6 +4332,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>ជ្រើសរើសឯកសារសំឡេងសម្រាប់កញ្ចប់</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>ម៉ាក្រូ</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>ម៉ាក្រូដែលក្រឡានេះដំណើរការ។ របៀបដំណើរការផ្ទាល់របស់ម៉ាក្រូអនុវត្ត ពេលក្រឡាត្រូវបានដំណើរការ។</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>ម៉ឺនុយដែលក្រឡានេះបើក។ ម៉ឺនុយនេះបិទ ហើយម៉ឺនុយដែលបានជ្រើសបើក ដូចជា «បើកដោយ» របស់វាត្រូវបានចុច។ ម៉ឺនុយដែលបានជ្រើសបិទតាមការកំណត់ផ្ទាល់របស់វា។ ខណៈដែលស្រទាប់របស់វាមិនសកម្ម ក្រឡានេះមិនធ្វើអ្វីទេ។</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>ជ្រើសរើសរូបតំណាងរបស់ក្រឡានេះ៖ អេម៉ូជិ ធាតុពីកញ្ចប់រូបតំណាង ឬឯកសាររូបភាព។</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>គ្មានរូបតំណាង</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>ជ្រើសរើសរូបតំណាង</value></data>
@@ -4768,8 +4769,10 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>ជ្រើសរបៀបទ្រនិចដែលសកម្មភាពនេះអនុវត្ត។</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>របៀបទ្រនិច</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>ស្រទាប់ប្ដូរ</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>ម៉ឺនុយ</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>កម្រិតពន្លឺ LED ប៊ូតុង Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>ប្ដូរស្រទាប់</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>បើកម៉ឺនុយ</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>កំណត់ពណ៌ Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>លាបពណ៌មួយលើឧបករណ៍ Razer ដែលបានកំណត់ឱ្យឧបករណ៍បញ្ជានិម្មិតនេះ និងលើឧបករណ៍ Razer ផ្សេងទៀតគ្រប់ប្រភេទដូចគ្នា ខណៈសកម្មភាពកំពុងដំណើរការ។</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>ក្នុងរយៈពេលខាងលើ លាបពណ៌នេះលើឧបករណ៍ Razer ដែលបានកំណត់ឱ្យឧបករណ៍បញ្ជានិម្មិតនេះ និងលើឧបករណ៍ Razer ផ្សេងទៀតគ្រប់ប្រភេទដូចគ្នា ឬលើឧបករណ៍ Razer ទាំងអស់ នៅពេលជួរ Razer Chroma ត្រូវបានកំណត់។ វាជំនួសពន្លឺដែលឧបករណ៍បញ្ជានិម្មិតណាមួយកំណត់ក្នុងផ្នែក «ពន្លឺ និងសំឡេង» រួចប្រគល់ពន្លឺវិញ។ ដើម្បីរក្សាពណ៌ដរាបណាការបញ្ចូលបង្កនៅតែសង្កត់ សូមប្រើ «ពេលសង្កត់» ជាមួយ «រហូតដល់លែង»។ នៅពេលម៉ាក្រូពីរលាបពណ៌ក្នុងពេលតែមួយ ម៉ាក្រូដែលនៅខាងក្រោមក្នុងបញ្ជីមានអាទិភាព ដូច្នេះដាក់ម៉ាក្រូចុចពេញនៅខាងក្រោមម៉ាក្រូចុចស្រាលដែលជាគូរបស់វា។ នៅពេលម៉ាក្រូនៅលើឧបករណ៍បញ្ជានិម្មិតពីរលាបពណ៌ឧបករណ៍ Razer ប្រភេទដូចគ្នា លេខអ្នកលេងតូចជាងមានអាទិភាព។ ត្រូវការ Razer Synapse កំពុងដំណើរការ។</value></data>
@@ -4785,6 +4788,8 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} រយៈពេល {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>ប្ដូរទៅស្រទាប់ {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>នាំរន្ធនេះទៅស្រទាប់ប្ដូរដែលបានជ្រើស។ ស្រទាប់នៅតែសកម្មរហូតដល់មានការប្ដូរផ្សេង ការបញ្ចូលបើក «ចាក់សោ» ឬ «វិលជុំ» ឬការប្ដូរប្រូហ្វាល់។ «គោល» ត្រឡប់ទៅស្រទាប់គោលវិញ។ កំណត់ម៉ាក្រូនេះទៅស្រទាប់ខាងលើ ដើម្បីឱ្យប៊ូតុងដដែលលោតខុសគ្នាតាមស្រទាប់នីមួយៗ។</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>បើកម៉ឺនុយ៖ {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>បើកម៉ឺនុយមួយរបស់រន្ធនេះ ដូចជា «បើកដោយ» របស់វាត្រូវបានចុច។ ម៉ឺនុយដែលកំពុងបើកនៅលើរន្ធនេះបិទ ហើយម៉ឺនុយថ្មីបិទតាមការកំណត់ផ្ទាល់របស់វា។ ខណៈដែលស្រទាប់របស់វាមិនសកម្ម គ្មានអ្វីកើតឡើងទេ។</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED ប៊ូតុង Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>ពន្លឺនៃប៊ូតុង Guide ឬ Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>កម្រិតពន្លឺនៃប៊ូតុង Guide ឬ Home ដែលភ្លឺ។ ឧបករណ៍បញ្ជា Xbox One និងក្រោយមកទទួលវាតាម USB។ Steam Controller ឆ្នាំ 2015 ទទួលវាតាមការតភ្ជាប់ណាមួយ ហើយ Steam Controller ទាំងអស់ចែករំលែកកម្រិតពន្លឺតែមួយ។ Switch Pro Controller និង Joy-Con ខាងស្ដាំ (តែឯង ផ្គូផ្គងជាគូ ឬនៅក្នុងឧបករណ៍កាន់សាកថ្ម) ទទួលវាតាមការតភ្ជាប់ណាមួយ។</value></data>
@@ -5173,7 +5178,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>ដំណើរការម្ដងនៅពេលអ្នកលែង៖ លើកម្រាមដៃចេញពីផេដ ឬទុកឱ្យដងបញ្ជាត្រឡប់ទៅកណ្ដាលវិញ ខណៈក្រឡាមួយត្រូវបានបន្លិច។</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>ការភ្ជាប់ត្រូវបានសង្កត់គ្រប់ពេលដែលក្រឡាត្រូវបានបន្លិច។ មិនចាំបាច់ចុចទេ។</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>បន្ថែមក្រឡាកណ្ដាល ដែលត្រូវបានជ្រើសខណៈដងបញ្ជា ឬម្រាមដៃនៅក្នុង «តំបន់ងាប់សម្រាប់បើក»។</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>សម្រាប់ដងបញ្ជា ចម្ងាយដែលត្រូវរុញមុនពេលក្រឡារង្វង់បន្លិច និងមុនពេលម៉ឺនុយបើក ខណៈ «បើកដោយ» ទទេ។ នៅលើម៉ឺនុយរង្វង់ វាក៏ជាតំបន់កណ្ដាលសម្រាប់ទាំងដងបញ្ជា និងផ្ទាំងប៉ះផងដែរ៖ នៅខាងក្នុងវា ក្រឡាកណ្ដាលត្រូវបានជ្រើសនៅពេលមាន។</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>សម្រាប់ដងបញ្ជា ចម្ងាយដែលត្រូវរុញមុនពេលក្រឡារង្វង់បន្លិច និងមុនពេលម៉ឺនុយបើក ក្នុងករណីដែលការរុញនោះបើកម៉ឺនុយ។ នៅលើម៉ឺនុយរង្វង់ វាក៏ជាតំបន់កណ្ដាលសម្រាប់ទាំងដងបញ្ជា និងផ្ទាំងប៉ះផងដែរ៖ នៅខាងក្នុងវា ក្រឡាកណ្ដាលត្រូវបានជ្រើសនៅពេលមាន។</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>គូរស្លាករបស់ក្រឡានីមួយៗនៅលើផ្ទាំងត្រួតលើអេក្រង់។</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>បង្ហាញនៅលើឧបករណ៍បញ្ជាតាមវេប</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>បង្ហាញម៉ឺនុយនេះជាទំព័រមួយនៃប្លង់ «ម៉ឺនុយវេប» របស់ឧបករណ៍បញ្ជាតាមវេប ដែលការប៉ះលើប្រអប់មួយដំណើរការក្រឡារបស់វា។</value></data>
@@ -5181,12 +5186,12 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>ទំហំផ្ទាំងត្រួត គិតជាភាគរយនៃទំហំធម្មតារបស់វា។</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>ភាពស្រអាប់ផ្ទាំងត្រួត។ 100% គឺស្រអាប់ទាំងស្រុង។</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>អត្ថបទដែលបង្ហាញលើក្រឡានេះនៅក្នុងផ្ទាំងត្រួត។</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>អ្វីដែលក្រឡានេះធ្វើនៅពេលវាដំណើរការ៖ «គ្រាប់ចុចក្ដារចុច» ចុចគ្រាប់ចុចក្ដារចុច «ប៊ូតុងឧបករណ៍បញ្ជា» ចុចប៊ូតុងមួយនៅលើឧបករណ៍បញ្ជានិម្មិតរបស់រន្ធនេះ។ ក្រឡាដែលកំណត់ជា «គ្មាន» នៅតែដំណើរការជាប្រភពធាតុម៉ឺនុយសម្រាប់ការម៉ាប និងការបញ្ចូលបង្កម៉ាក្រូ។</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>អ្វីដែលក្រឡានេះធ្វើនៅពេលវាដំណើរការ៖ «គ្រាប់ចុចក្ដារចុច» ចុចគ្រាប់ចុចក្ដារចុច «ប៊ូតុងឧបករណ៍បញ្ជា» ចុចប៊ូតុងមួយនៅលើឧបករណ៍បញ្ជានិម្មិតរបស់រន្ធនេះ «ម៉ាក្រូ» ដំណើរការម៉ាក្រូមួយរបស់រន្ធនេះ ហើយ «បើកម៉ឺនុយ» បិទម៉ឺនុយនេះ និងបើកម៉ឺនុយមួយផ្សេងទៀត។ ក្រឡាដែលកំណត់ជា «គ្មាន» នៅតែដំណើរការជាប្រភពធាតុម៉ឺនុយសម្រាប់ការម៉ាប និងការបញ្ចូលបង្កម៉ាក្រូ។</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>អានពីឧបករណ៍បញ្ជារូបវន្តដែលបានកំណត់ឱ្យរន្ធនេះ មិនមែនពីប្លង់របស់ឧបករណ៍បញ្ជានិម្មិតទេ។ ក្រឡាខាងក្រោមប្រាប់ថាម៉ឺនុយបញ្ចេញអ្វី។</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>អ័ក្សផ្ទាល់ខ្លួន</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>បញ្ជាទិស X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>បញ្ជាទិស Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>ថតអ័ក្សពីរណាមួយដើម្បីបញ្ជាម៉ឺនុយ ដោយរុញអ័ក្សនីមួយៗលើស «តំបន់ងាប់សម្រាប់បើក»។ ខណៈ «បើកដោយ» ទទេ ការរុញនោះក៏បើកម៉ឺនុយផងដែរ។ នេះជារបៀបដែលយ៉យស្ទីក ចង្កូត និងឧបករណ៍ផ្សេងទៀតដែលមិនមែនហ្គេមផេដ ប្រើម៉ឺនុយ។</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>ថតអ័ក្សពីរណាមួយដើម្បីបញ្ជាម៉ឺនុយ ដោយរុញអ័ក្សនីមួយៗលើស «តំបន់ងាប់សម្រាប់បើក»។ នៅពេលបន្ទាត់ក្រោម «បើកដោយ» បញ្ជាក់ដូច្នេះ ការរុញនោះក៏បើកម៉ឺនុយផងដែរ។ នេះជារបៀបដែលយ៉យស្ទីក ចង្កូត និងឧបករណ៍ផ្សេងទៀតដែលមិនមែនហ្គេមផេដ ប្រើម៉ឺនុយ។</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>ការបញ្ចូលចុច</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>ប៊ូតុងដែលរបៀប «ពេលចុចចូល» និង «ពេលលែងការចុចចូល» ប្រើ ដែលអាចថតពីឧបករណ៍ដែលបានកំណត់ណាមួយ។ ទុកទទេដើម្បីរក្សាលំនាំដើមនៃការបញ្ចូលដែលបើកម៉ឺនុយ៖ ការចុចដងបញ្ជា ឬការចុចផ្ទាំងប៉ះ។ ការបើកដោយ «អ័ក្សផ្ទាល់ខ្លួន» គ្មានលំនាំដើមទេ ដូច្នេះត្រូវថតមួយដើម្បីប្រើរបៀបទាំងនោះ។</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(លំនាំដើម)</value></data>
@@ -5493,6 +5498,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>ចុចដើម្បីនិយាយសម្រាប់ម៉ាក្រូសំឡេង៖ ខណៈម៉ាក្រូនេះត្រូវបានសង្កត់ជាប់ កម្មវិធីសម្គាល់នឹងស្ដាប់។ កំណត់ «ការស្ដាប់» ទៅ «ចុចដើម្បីនិយាយ» ក្នុង «គ្រប់គ្រងម៉ាក្រូសំឡេង»។</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>មីក្រូហ្វូន</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (គ្មានម៉ាក្រូនេះទេ)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (គ្មានម៉ឺនុយនេះទេ)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5606,7 +5612,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>ដឹកនាំដោយ</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>ការបញ្ចូលរូបវន្តដែលដឹកនាំក្រឡាដែលបានរំលេច ខណៈស្រទាប់រក្សាម៉ឺនុយនេះឱ្យបើក។</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>អានពីឧបករណ៍បញ្ជារូបវន្តដែលបានចាត់តាំងទៅរន្ធនេះ។ ស្រទាប់បើកម៉ឺនុយ ហើយការបញ្ចូលនេះដឹកនាំវា។ ក្រឡារបស់ម៉ឺនុយប្រាប់ថាវាបញ្ចេញអ្វី។</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ការបញ្ចូលដែលដឹកនាំម៉ឺនុយនេះ ដែលអានពីឧបករណ៍បញ្ជារូបវន្តដែលបានកំណត់ឱ្យរន្ធ។ ខណៈ «បើកដោយ» នៅទទេ វាក៏បើកម៉ឺនុយដែរ៖ ដងបញ្ជាបើកវានៅពេលរុញលើស «តំបន់ងាប់សម្រាប់បើក» ផ្ទាំងប៉ះបើកវាពេលប៉ះ។</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ការបញ្ចូលដែលដឹកនាំម៉ឺនុយនេះ ដែលអានពីឧបករណ៍បញ្ជារូបវន្តដែលបានកំណត់ឱ្យរន្ធ។ នៅពេលបន្ទាត់ក្រោម «បើកដោយ» បញ្ជាក់ដូច្នេះ វាក៏បើកម៉ឺនុយដែរ៖ ដងបញ្ជាបើកវានៅពេលរុញលើស «តំបន់ងាប់សម្រាប់បើក» ផ្ទាំងប៉ះបើកវាពេលប៉ះ។</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>ទំហំរូបតំណាង</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>ទំហំរូបតំណាងធៀបនឹងទំហំរូបតំណាងធម្មតារបស់ម៉ឺនុយ ពី 25% ដល់ 200%។ ការសម្អាតរូបតំណាងកំណត់វាឡើងវិញទៅ 100%។</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>សង្កត់ការភ្ជាប់របស់ក្រឡាដែលបានរំលេចជាប់ ខណៈ «ការបញ្ចូលចុច» ត្រូវបានសង្កត់ជាប់។ កណ្ដាលរង្វង់ដែលបានរំលេចអាចដំណើរការបាន ខណៈដងបញ្ជានៅស្ងៀម។</value></data>
@@ -6357,7 +6363,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>ការកំណត់នេះមិនត្រូវបាននាំចូលទេ៖ {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD បានរារាំងការបញ្ចូលទាំងនេះមិនឱ្យទៅដល់ Windows។ បើក «ស្រូបយកការបញ្ចូលដែលបានម៉ាប» សម្រាប់ {0} នៅលើទំព័រ «ឧបករណ៍» ដែលរារាំងការបញ្ចូលដែលប្រូហ្វាល់នេះម៉ាប។</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>នៅក្នុង reWASD {0} នៅតែទៅដល់ Windows ដោយសារឯកសារម៉ាបវាដោយគ្មានការដកម៉ាប។ ពេល «ស្រូបយកការបញ្ចូលដែលបានម៉ាប» បើក PadForge រារាំងវាទុក។</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>ម៉ឺនុយរងរបស់វាបានក្លាយជារន្ធបន្ថែមនៅលើរង្វង់តែមួយ។</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>ម៉ឺនុយរងរបស់វាបានក្លាយជាម៉ឺនុយដាច់ដោយឡែក។ ម៉ឺនុយនីមួយៗបើក នៅពេលអ្នកលែងដងបញ្ជានៅលើរន្ធរបស់វា។</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>អនុវត្តនៅពេលដងបញ្ជាត្រឡប់មកកណ្ដាលវិញ ឬស្រទាប់បញ្ចប់។ ប៊ូតុង Apply របស់ reWASD មិនត្រូវបានប្រើទេ។</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>ឯកសារនេះបំបែកឧបករណ៍បញ្ជាពីរដាច់ពីគ្នា។ នៅក្នុង PadForge ឧបករណ៍បញ្ជាណាមួយនៅលើរន្ធនេះបង្កការម៉ាបទាំងនេះ។</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>ល្បឿនចលនា ឬ flick មិនត្រូវបាននាំចូលទេ។</value></data>
@@ -6612,7 +6618,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>ពាក់កណ្ដាលនីមួយៗនៃក្ដារចុច មានការបញ្ចូលដឹកនាំផ្ទាល់ខ្លួន និងការបញ្ចូលវាយផ្ទាល់ខ្លួន។</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>កំណត់ប្លង់ឡើងវិញ</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>បើកដោយ</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>ការបញ្ចូលណាមួយនៅលើឧបករណ៍ដែលបានកំណត់ឱ្យរន្ធនេះ រួមទាំងកាយវិការផ្ទាំងប៉ះ ឬក្រឡាម៉ឺនុយ ឬការបញ្ចូលពីរដែលសង្កត់ជាមួយគ្នា។ ការបញ្ចូលដដែលបិទក្ដារចុច លើកលែងតែការបញ្ជាក្ដារចុចណាមួយក៏ប្រើវាដែរ។ ទុកទទេមានន័យថាគ្មានការបញ្ចូលណាបើកវាទេ។</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>ការបញ្ចូលណាមួយនៅលើឧបករណ៍ដែលបានកំណត់ឱ្យរន្ធនេះ រួមទាំងកាយវិការផ្ទាំងប៉ះ ឬក្រឡាម៉ឺនុយ ឬការបញ្ចូលពីរដែលសង្កត់ជាមួយគ្នា។ ការបញ្ចូលដដែលបិទក្ដារចុច លើកលែងតែការបញ្ជាក្ដារចុចណាមួយក៏ប្រើវាដែរ។ ទុកទទេមានន័យថាក្ដារចុចគ្មានការបញ្ចូលផ្ទាល់ខ្លួនសម្រាប់បើកវាទេ។</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>កំណត់ «បើកដោយ» ឡើងវិញ</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>បើកសម្រាប់ប្រអប់អត្ថបទ</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>នៅក្នុងកម្មវិធី Windows និងកម្មវិធីរុករក ដោយមិនចាំបាច់ចុចប៊ូតុង។ ហ្គេមគូរប្រអប់អត្ថបទផ្ទាល់ខ្លួន ដូច្នេះក្នុងហ្គេម វាបើកដោយការបញ្ចូលខាងលើ ឬដោយស្រទាប់របស់វា ពេល «ស្រទាប់រក្សាម៉ឺនុយឱ្យបើក» បើក។</value></data>
@@ -6697,7 +6703,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>បើក ឬបិទក្ដារចុច នៅពេល «បើកដោយ» ត្រូវបានលែងមុនរយៈពេលសង្កត់។ ការចុចយូរជាងនេះមិនធ្វើអ្វីទេ។</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>បើក ឬបិទក្ដារចុច នៅពេល «បើកដោយ» ត្រូវបានចុចបីដងក្នុងរយៈពេលចុច។</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>បើក ឬបិទក្ដារចុច នៅពេលរយៈពេលចុចបញ្ចប់ បន្ទាប់ពីចុច «បើកដោយ» ម្ដង។ ការចុចលើកទីពីរក្នុងរយៈពេលនោះ លុបចោលវា។</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>ការបញ្ចូលណាមួយនៅលើឧបករណ៍ដែលបានកំណត់ឱ្យរន្ធនេះ រួមទាំងកាយវិការផ្ទាំងប៉ះ ឬក្រឡាម៉ឺនុយ ឬការបញ្ចូលពីរដែលសង្កត់ជាមួយគ្នា។ «បើកពេល» សម្រេចថាការចុចរបស់វាបើក និងបិទម៉ឺនុយយ៉ាងដូចម្ដេច ហើយបន្ទាប់មក «ដឹកនាំដោយ» គ្រាន់តែផ្លាស់ទីការរំលេចប៉ុណ្ណោះ។ ទុកទទេមានន័យថា «ដឹកនាំដោយ» បើកម៉ឺនុយ។</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>ការបញ្ចូលណាមួយនៅលើឧបករណ៍ដែលបានកំណត់ឱ្យរន្ធនេះ រួមទាំងកាយវិការផ្ទាំងប៉ះ ឬក្រឡាម៉ឺនុយ ឬការបញ្ចូលពីរដែលសង្កត់ជាមួយគ្នា។ «បើកពេល» សម្រេចថាការចុចរបស់វាបើក និងបិទម៉ឺនុយយ៉ាងដូចម្ដេច ហើយបន្ទាប់មក «ដឹកនាំដោយ» គ្រាន់តែផ្លាស់ទីការរំលេចប៉ុណ្ណោះ។ ពេល «បើកដោយ» ទទេ បន្ទាត់អក្សរនៅខាងក្រោមវាប្រាប់ថាអ្វីបើកម៉ឺនុយ។</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>ផ្ទាំងត្រួតរាយបញ្ជីឧបករណ៍ដែលបានម៉ាប ដែលមិនបានភ្ជាប់ តាមឈ្មោះដែលទំព័រ «ឧបករណ៍» បង្ហាញ ហើយបង្ហាញ «ភ្ជាប់ទាំងអស់» នៅពេលគ្មានឧបករណ៍ណាខ្វះ។</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>ស្រទាប់ត្រួតលើអេក្រង់ {0}</value></data>
   <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>បន្ថែមស្រទាប់ត្រួត</value></data>
@@ -7271,6 +7277,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>ការរុញ {0} បើកម៉ឺនុយ</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>ការចុច {0} បើកម៉ឺនុយ</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>ការប៉ះ {0} បើកម៉ឺនុយ</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>ក្រឡាមួយរបស់ {0} បើកម៉ឺនុយ</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>ការចុចនៃ «បើកដោយ» ដែលបើក ឬបិទម៉ឺនុយ។</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>បើក ឬបិទម៉ឺនុយភ្លាមៗ នៅពេល «បើកដោយ» ត្រូវបានចុច។</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>បើក ឬបិទម៉ឺនុយ នៅពេល «បើកដោយ» ត្រូវបានលែង។</value></data>

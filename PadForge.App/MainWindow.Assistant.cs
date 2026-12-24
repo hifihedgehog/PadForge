@@ -119,6 +119,16 @@ namespace PadForge
             };
         }
 
+        /// <summary>A controller's menus, for get_mappings, each with the
+        /// number a macro's data names it by (#630).</summary>
+        internal static List<AssistantMenu> MenuRows(IEnumerable<MenuEditorItem> menus)
+            => menus.Select(m => new AssistantMenu
+            {
+                Number = m.Entry?.MenuId ?? 0,
+                Name = OutsideText.Of(m.Entry?.Name),
+                Items = m.Entry?.Items?.Count ?? 0,
+            }).ToList();
+
         /// <summary>A profile's .pfprofile bytes, for export_profile, made in
         /// memory: a file in the user's temp folder could be swapped by a
         /// program without rights between its write and its read.</summary>
@@ -452,8 +462,7 @@ namespace PadForge
                 return list;
             }
 
-            public List<AssistantMenu> ReadMenus(int number)
-                => PadOf(number).Menus.Select(m => new AssistantMenu { Name = OutsideText.Of(m.Entry?.Name), Items = m.Entry?.Items?.Count ?? 0 }).ToList();
+            public List<AssistantMenu> ReadMenus(int number) => MenuRows(PadOf(number).Menus);
 
             public long Revision => _w._settingsService?.AssignmentRevision ?? 0;
 

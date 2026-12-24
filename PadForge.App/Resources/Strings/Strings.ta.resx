@@ -4451,6 +4451,7 @@ PadForge-ஆல் PadForge.exe அருகில் உள்ள crash.log இ
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>தொகுப்புக்கான ஒலிக் கோப்புகளைத் தேர்ந்தெடு</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>மேக்ரோ</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>இந்தக் கலம் தூண்டும் மேக்ரோ. கலம் தூண்டப்பட்டிருக்கும்போது மேக்ரோவின் சொந்தத் தூண்டல் பயன்முறை பொருந்தும்.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>இந்தக் கலம் திறக்கும் மெனு. இந்த மெனு மூடும், தேர்ந்தெடுத்த மெனு அதன் திறக்கும் உள்ளீடு அழுத்தப்பட்டது போலத் திறக்கும். தேர்ந்தெடுத்த மெனு அதன் சொந்த அமைப்புகளின்படி மூடும். அதன் அடுக்கு செயலில் இல்லாதபோது, கலம் எதுவும் செய்யாது.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>இந்தக் கலத்தின் ஐகானைத் தேர்ந்தெடுக்கவும்: ஓர் ஈமோஜி, ஐகான் தொகுப்பிலிருந்து ஓர் உருப்படி, அல்லது ஒரு படக் கோப்பு.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>ஐகான் இல்லை</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>ஓர் ஐகானைத் தேர்ந்தெடு</value></data>
@@ -4891,8 +4892,10 @@ PadForge-ஆல் PadForge.exe அருகில் உள்ள crash.log இ
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>இந்தச் செயல் பயன்படுத்தும் சுட்டிக்குறிப் பயன்முறையைத் தேர்ந்தெடுக்கவும்.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>சுட்டிக்குறிப் பயன்முறை</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>ஷிஃப்ட் அடுக்கு</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>மெனு</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Guide LED ஒளிர்வு</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>அடுக்கை மாற்று</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>மெனுவைத் திற</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Chroma நிறத்தை அமை</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>செயல் இயங்கும்போது, இந்த மெய்நிகர் கட்டுப்படுத்திக்கு ஒதுக்கப்பட்ட Razer சாதனங்களுக்கும், அதே வகையான மற்ற எல்லா Razer சாதனங்களுக்கும் ஒரே நிறத்தைத் தீட்டும்.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>மேலே உள்ள கால அளவுக்கு, இந்த மெய்நிகர் கட்டுப்படுத்திக்கு ஒதுக்கப்பட்ட Razer சாதனங்களிலும் அதே வகையான மற்ற எல்லா Razer சாதனங்களிலும், அல்லது Razer Chroma வரிசை ஒதுக்கப்பட்டிருந்தால் எல்லா Razer சாதனங்களிலும், இந்த நிறத்தைத் தீட்டும். எந்த மெய்நிகர் கட்டுப்படுத்தியும் ஒளி &amp; ஒலி பிரிவில் அமைக்கும் ஒளியமைப்பை இது மேலெழுதி, பிறகு ஒளியமைப்பைத் திருப்பி ஒப்படைக்கும். தூண்டி பிடிக்கப்பட்டிருக்கும் வரை நிறத்தை வைத்திருக்க, பிடித்திருக்கும்போது என்பதை விடும் வரை என்பதுடன் பயன்படுத்தவும். இரண்டு மேக்ரோக்கள் ஒரே நேரத்தில் தீட்டும்போது, பட்டியலில் கீழே உள்ளதே முன்னுரிமை பெறும், எனவே முழு அழுத்த மேக்ரோவை அதன் மென் அழுத்த இணைக்குக் கீழே வைக்கவும். இரண்டு மெய்நிகர் கட்டுப்படுத்திகளில் உள்ள மேக்ரோக்கள் ஒரே வகையான Razer சாதனத்தைத் தீட்டும்போது, சிறிய பிளேயர் எண்ணே முன்னுரிமை பெறும். Razer Synapse இயங்கிக்கொண்டிருக்க வேண்டும்.</value></data>
@@ -4908,6 +4911,8 @@ PadForge-ஆல் PadForge.exe அருகில் உள்ள crash.log இ
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0}, {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>{0} அடுக்குக்கு மாறு</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>இந்த ஸ்லாட்டைத் தேர்ந்தெடுத்த ஷிஃப்ட் அடுக்குக்கு மாற்றும். மற்றொரு மாற்றம், தாழ்ப்பாள் அல்லது சுழற்சிச் செயல்படுத்தி, அல்லது சுயவிவர மாற்றம் நிகழும் வரை அடுக்கு செயலில் இருக்கும். அடிப்படை என்பது அடிப்படை அடுக்குக்குத் திரும்பும். அதே பொத்தான் ஒவ்வொரு அடுக்கிலும் வெவ்வேறு விதமாக மாற வேண்டுமென்றால், மேலே இந்த மேக்ரோவை ஓர் அடுக்குக்கு மட்டும் என வரையறுக்கவும்.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>மெனுவைத் திற: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>இந்த ஸ்லாட்டின் மெனுக்களில் ஒன்றை, அதன் திறக்கும் உள்ளீடு அழுத்தப்பட்டது போலத் திறக்கும். இந்த ஸ்லாட்டில் திறந்திருந்த மெனு மூடும், புதிய மெனு அதன் சொந்த அமைப்புகளின்படி மூடும். அதன் அடுக்கு செயலில் இல்லாதபோது, எதுவும் நடக்காது.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide பொத்தான் LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Guide அல்லது Home பொத்தானின் ஒளிர்வு</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>ஒளிரும் Guide அல்லது Home பொத்தானின் ஒளிர்வு. Xbox One மற்றும் அதற்குப் பிந்தைய கட்டுப்படுத்திகள் இதை USB வழியாக ஏற்கும். 2015 Steam Controller இதை எந்த இணைப்பிலும் ஏற்கும், எல்லா Steam Controller-களும் ஒரே ஒளிர்வைப் பகிரும். Switch Pro Controller-களும் வலது Joy-Con-களும் (தனியாக, இணைசேர்ந்து, அல்லது சார்ஜிங் கிரிப்பில்) இதை எந்த இணைப்பிலும் ஏற்கும்.</value></data>
@@ -5289,7 +5294,7 @@ PadForge-ஆல் PadForge.exe அருகில் உள்ள crash.log இ
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>நீங்கள் விடும்போது ஒருமுறை தூண்டப்படும்: பேடிலிருந்து விரலை எடுக்கவும், அல்லது ஒரு கலம் தனிப்படுத்தப்பட்டிருக்கும்போது ஸ்டிக்கை மையத்துக்குத் திரும்ப விடவும்.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>கலம் தனிப்படுத்தப்பட்டிருக்கும் முழு நேரமும் பிணைப்பு பிடித்து வைக்கப்படும். கிளிக் தேவையில்லை.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>ஒரு மையக் கலத்தைச் சேர்க்கும், ஸ்டிக் அல்லது விரல் செயல்பாட்டு டெட்ஜோனுக்குள் ஓய்வில் இருக்கும்போது அது தேர்ந்தெடுக்கப்படும்.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>ஸ்டிக்குகளுக்கு, வளையக் கலங்கள் தனிப்படுத்தப்படுவதற்கு முன்பும், திறக்கும் உள்ளீடு காலியாக இருக்கும்போது மெனு திறப்பதற்கு முன்பும் எவ்வளவு தூரம் தள்ள வேண்டும் என்பது. ஆரவழி மெனுக்களில் இது ஸ்டிக்குகள், டச்பேடுகள் இரண்டுக்குமான மையப் பகுதியும் ஆகும்: அதற்குள், மையக் கலம் இருந்தால் அது தேர்ந்தெடுக்கப்படும்.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>ஸ்டிக்குகளுக்கு, வளையக் கலங்கள் தனிப்படுத்தப்படுவதற்கு முன்பும், தள்ளுவதே மெனுவைத் திறக்கும்போது அது திறப்பதற்கு முன்பும் எவ்வளவு தூரம் தள்ள வேண்டும் என்பது. ஆரவழி மெனுக்களில் இது ஸ்டிக்குகள், டச்பேடுகள் இரண்டுக்குமான மையப் பகுதியும் ஆகும்: அதற்குள், மையக் கலம் இருந்தால் அது தேர்ந்தெடுக்கப்படும்.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>திரை மேலடுக்கில் ஒவ்வொரு கலத்தின் லேபிளையும் வரையும்.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>வலைக் கட்டுப்படுத்தியில் காட்டு</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>இந்த மெனுவை வலைக் கட்டுப்படுத்தியின் வலை மெனுக்கள் தளவமைப்பில் ஒரு பக்கமாகக் காட்டும், அங்கே ஓர் ஓட்டைத் தட்டினால் அதன் கலம் தூண்டப்படும்.</value></data>
@@ -5297,12 +5302,12 @@ PadForge-ஆல் PadForge.exe அருகில் உள்ள crash.log இ
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>மேலடுக்கின் அளவு, அதன் இயல்பான அளவின் சதவீதத்தில்.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>மேலடுக்கின் ஒளிபுகாமை. 100% என்பது முழுமையாகத் திடமானது.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>மேலடுக்கில் இந்தக் கலத்தில் காட்டப்படும் உரை.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>இந்தக் கலம் தூண்டப்படும்போது என்ன செய்யும் என்பது: "விசைப்பலகை விசை" ஒரு விசைப்பலகை விசையை அழுத்தும், "கட்டுப்படுத்திப் பொத்தான்" இந்த ஸ்லாட்டின் மெய்நிகர் கட்டுப்படுத்தியில் ஒரு பொத்தானை அழுத்தும். "ஏதுமில்லை" என அமைக்கப்பட்ட கலமும், மேப்பிங்குகளுக்கும் மேக்ரோ தூண்டிகளுக்கும் மெனு-உருப்படி மூலமாகத் தூண்டப்படும்.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>இந்தக் கலம் தூண்டப்படும்போது என்ன செய்யும் என்பது: "விசைப்பலகை விசை" ஒரு விசைப்பலகை விசையை அழுத்தும், "கட்டுப்படுத்திப் பொத்தான்" இந்த ஸ்லாட்டின் மெய்நிகர் கட்டுப்படுத்தியில் ஒரு பொத்தானை அழுத்தும், "மேக்ரோ" இந்த ஸ்லாட்டின் மேக்ரோக்களில் ஒன்றைத் தூண்டும், "மெனுவைத் திற" இந்த மெனுவை மூடி மற்றொன்றைத் திறக்கும். "ஏதுமில்லை" என அமைக்கப்பட்ட கலமும், மேப்பிங்குகளுக்கும் மேக்ரோ தூண்டிகளுக்கும் மெனு-உருப்படி மூலமாகத் தூண்டப்படும்.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>மெய்நிகர் கட்டுப்படுத்தியின் தளவமைப்பிலிருந்து அல்லாமல், இந்த ஸ்லாட்டுக்கு ஒதுக்கப்பட்ட இயற்பியல் கட்டுப்படுத்திகளிலிருந்து படிக்கப்படும். மெனு எதை வெளியீடாகத் தரும் என்பதைக் கீழே உள்ள கலங்கள் சொல்லும்.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>தனிப்பயன் அச்சுகள்</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>செலுத்தும் X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>செலுத்தும் Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>மெனுவைச் செலுத்த ஏதேனும் இரண்டு அச்சுகளைப் பதிவுசெய்யவும், ஒவ்வொன்றையும் செயல்பாட்டு டெட்ஜோனைக் கடந்து தள்ளவும். திறக்கும் உள்ளீடு காலியாக இருக்கும்போது, அந்தத் தள்ளலும் மெனுவைத் திறக்கும். ஜாய்ஸ்டிக்குகள், வீல்கள், கேம்பேட் அல்லாத பிற சாதனங்கள் இப்படித்தான் மெனுக்களை இயக்குகின்றன.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>மெனுவைச் செலுத்த ஏதேனும் இரண்டு அச்சுகளைப் பதிவுசெய்யவும், ஒவ்வொன்றையும் செயல்பாட்டு டெட்ஜோனைக் கடந்து தள்ளவும். திறக்கும் உள்ளீடு என்பதன் கீழுள்ள வரி அவ்வாறு கூறும்போது, அந்தத் தள்ளலும் மெனுவைத் திறக்கும். ஜாய்ஸ்டிக்குகள், வீல்கள், கேம்பேட் அல்லாத பிற சாதனங்கள் இப்படித்தான் மெனுக்களை இயக்குகின்றன.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>கிளிக் உள்ளீடு</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>கிளிக் செய்யும்போது, கிளிக்கை விடும்போது ஆகிய தூண்டல் பயன்முறைகள் பயன்படுத்தும் பொத்தான், ஒதுக்கப்பட்ட எந்தச் சாதனத்திலிருந்தும் பதிவுசெய்யலாம். காலியாக இருந்தால், ஹோஸ்டின் இயல்புநிலை பயன்படும்: ஸ்டிக் கிளிக் அல்லது டிராக்பேட் கிளிக். தனிப்பயன் அச்சுகள் மூலம் திறக்கும் மெனுக்களுக்கு இயல்புநிலை இல்லை, எனவே அந்தத் தூண்டல் பயன்முறைகளைப் பயன்படுத்த ஒன்றைப் பதிவுசெய்யவும்.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(ஹோஸ்ட் இயல்புநிலை)</value></data>
@@ -5613,6 +5618,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>குரல் மேக்ரோக்களுக்கான அழுத்திப் பேசு: இந்த மேக்ரோ பிடிக்கப்பட்டிருக்கும்போது அறிதல் கருவி செவிமடுக்கும். குரல் மேக்ரோக்களை நிர்வகி என்பதில் செவிமடுத்தல் என்பதை அழுத்திப் பேசு என அமைக்கவும்.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>மைக்ரோஃபோன்</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (அப்படி ஒரு மேக்ரோ இல்லை)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (அப்படி ஒரு மெனு இல்லை)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5726,7 +5732,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>இதைக் கொண்டு செலுத்து</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>அடுக்கு இந்த மெனுவைத் திறந்து வைத்திருக்கும்போது, தனிப்படுத்தப்பட்ட கலத்தைச் செலுத்தும் இயற்பியல் உள்ளீடு.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>இந்த ஸ்லாட்டுக்கு ஒதுக்கப்பட்ட இயற்பியல் கட்டுப்படுத்திகளிலிருந்து படிக்கப்படும். அடுக்கு மெனுவைத் திறக்கும், இந்த உள்ளீடு அதைச் செலுத்தும். அது எதை வெளியீடாகத் தரும் என்பதை அதன் கலங்கள் சொல்லும்.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>இந்த மெனுவைச் செலுத்தும் உள்ளீடு, ஸ்லாட்டுக்கு ஒதுக்கப்பட்ட இயற்பியல் கட்டுப்படுத்திகளிலிருந்து படிக்கப்படும். திறக்கும் உள்ளீடு காலியாக இருக்கும்போது இதுவும் மெனுவைத் திறக்கும்: ஸ்டிக் செயல்பாட்டு டெட்ஜோனைக் கடந்து தள்ளப்படும்போது, டச்பேட் தொடும்போது.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>இந்த மெனுவைச் செலுத்தும் உள்ளீடு, ஸ்லாட்டுக்கு ஒதுக்கப்பட்ட இயற்பியல் கட்டுப்படுத்திகளிலிருந்து படிக்கப்படும். திறக்கும் உள்ளீடு என்பதன் கீழுள்ள வரி அவ்வாறு கூறும்போது இதுவும் மெனுவைத் திறக்கும்: ஸ்டிக் செயல்பாட்டு டெட்ஜோனைக் கடந்து தள்ளப்படும்போது, டச்பேட் தொடும்போது.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>ஐகான் அளவு</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>மெனுவின் இயல்பான ஐகான் அளவைப் பொறுத்த ஐகான் அளவு, 25% முதல் 200% வரை. ஐகானை அழித்தால் இது 100%-க்கு மீட்டமைக்கப்படும்.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>கிளிக் உள்ளீடு பிடிக்கப்பட்டிருக்கும்போது தனிப்படுத்தப்பட்ட கலத்தின் பிணைப்பைப் பிடித்து வைக்கும். ஸ்டிக் ஓய்வில் இருக்கும்போது தனிப்படுத்தப்பட்ட ஆரவழி மையம் தூண்டப்படலாம்.</value></data>
@@ -6561,7 +6567,6 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>இந்தச் சுயவிவரம் குறிப்பிடும் சிறப்புச் செயல், அதன் Profiles கோப்புறைக்கு அருகிலுள்ள Actions.xml இல் இல்லை: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>இந்த அமைப்பு இறக்குமதியாகவில்லை: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD இந்த உள்ளீடுகள் Windows-ஐ அடைவதைத் தடுத்தது. சாதனங்கள் பக்கத்தில் {0} க்கு மேப் செய்யப்பட்ட உள்ளீடுகளைத் தடு என்பதை இயக்குங்கள். இது இந்தச் சுயவிவரம் மேப் செய்தவற்றைத் தடுக்கும்.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>அதன் துணை மெனுக்கள் ஒரே வளையத்தில் கூடுதல் ஸ்லாட்டுகளாக மாறின.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>ஸ்டிக் மீண்டும் மையத்துக்கு வரும்போது அல்லது அடுக்கு முடியும்போது உறுதிசெய்யும். reWASD-இன் பயன்படுத்து பொத்தான் பயன்படுத்தப்படுவதில்லை.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>இந்தக் கோப்பு இரண்டு கண்ட்ரோலர்களைத் தனித்தனியாக வைத்திருக்கிறது. PadForge-இல், அந்த ஸ்லாட்டில் உள்ள எந்தக் கண்ட்ரோலரும் இந்த மேப்பிங்குகளைச் செயல்படுத்தும்.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>நகர்வு வேகம் அல்லது ஃபிளிக் இறக்குமதியாகவில்லை.</value></data>
@@ -6747,7 +6752,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>டெய்சி சக்கரம்: எட்டுக் குழுக்களில் ஒன்றைத் தேர்ந்தெடுத்து, பிறகு அதிலுள்ள நான்கு எழுத்துகளில் ஒன்றைத் தேர்ந்தெடுக்கவும்.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>அமைப்பை மீட்டமை</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>திறக்கும் உள்ளீடு</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>இந்த ஸ்லாட்டுக்கு ஒதுக்கிய சாதனத்தின் ஏதேனும் ஓர் உள்ளீடு, டச்பேட் சைகை அல்லது மெனு கலம் உட்பட, அல்லது ஒன்றாகப் பிடித்த இரண்டு. விசைப்பலகையின் ஒரு கட்டுப்பாடும் அதையே பயன்படுத்தாவிட்டால், அதே உள்ளீடு விசைப்பலகையை மூடும். காலியாக இருந்தால் எந்த உள்ளீடும் அதைத் திறக்காது.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>இந்த ஸ்லாட்டுக்கு ஒதுக்கிய சாதனத்தின் ஏதேனும் ஓர் உள்ளீடு, டச்பேட் சைகை அல்லது மெனு கலம் உட்பட, அல்லது ஒன்றாகப் பிடித்த இரண்டு. விசைப்பலகையின் ஒரு கட்டுப்பாடும் அதையே பயன்படுத்தாவிட்டால், அதே உள்ளீடு விசைப்பலகையை மூடும். காலியாக இருந்தால் அதற்கெனச் சொந்தமான எந்த உள்ளீடும் அதைத் திறக்காது.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>திறக்கும் உள்ளீட்டை மீட்டமை</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>உரைப் பெட்டிகளுக்குத் திற</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows பயன்பாடுகளிலும் உலாவிகளிலும், பொத்தான் இல்லாமல். விளையாட்டுகள் தங்கள் உரைப் பெட்டிகளைத் தாமே வரைவதால், விளையாட்டில் இது மேலுள்ள உள்ளீட்டால் திறக்கும்; அடுக்கு மெனுவைத் திறந்தே வைத்திருக்கும் இயக்கத்தில் இருந்தால் அதன் அடுக்கால் திறக்கும்.</value></data>
@@ -6832,10 +6837,11 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>பிடிப்பு நேரத்துக்கு முன் திறக்கும் உள்ளீடு விடப்படும்போது விசைப்பலகையைத் திறக்கும் அல்லது மூடும். நீண்ட அழுத்தம் எதுவும் செய்யாது.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>அழுத்தக் கால வரம்புக்குள் திறக்கும் உள்ளீடு மும்முறை அழுத்தப்படும்போது விசைப்பலகையைத் திறக்கும் அல்லது மூடும்.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>திறக்கும் உள்ளீடு ஒருமுறை அழுத்தப்பட்டு அழுத்தக் கால வரம்பு முடியும்போது விசைப்பலகையைத் திறக்கும் அல்லது மூடும். வரம்புக்குள் இரண்டாவது அழுத்தம் அதை ரத்து செய்யும்.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>இந்த ஸ்லாட்டுக்கு ஒதுக்கிய சாதனத்தின் ஏதேனும் ஓர் உள்ளீடு, டச்பேட் சைகை அல்லது மெனு கலம் உட்பட, அல்லது ஒன்றாகப் பிடித்த இரண்டு. அதன் அழுத்தம் மெனுவை எப்படித் திறக்கும், மூடும் என்பதை திறக்கும் அழுத்தம் தீர்மானிக்கும், இதைக் கொண்டு செலுத்து என்பது தனிப்படுத்தப்பட்டதை மட்டும் நகர்த்தும். காலியாக இருந்தால் இதைக் கொண்டு செலுத்து என்பது மெனுவைத் திறக்கும்.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>இந்த ஸ்லாட்டுக்கு ஒதுக்கிய சாதனத்தின் ஏதேனும் ஓர் உள்ளீடு, டச்பேட் சைகை அல்லது மெனு கலம் உட்பட, அல்லது ஒன்றாகப் பிடித்த இரண்டு. அதன் அழுத்தம் மெனுவை எப்படித் திறக்கும், மூடும் என்பதை திறக்கும் அழுத்தம் தீர்மானிக்கும், இதைக் கொண்டு செலுத்து என்பது தனிப்படுத்தப்பட்டதை மட்டும் நகர்த்தும். திறக்கும் உள்ளீடு காலியாக இருக்கும்போது, அதன் கீழுள்ள வரி மெனுவை எது திறக்கிறது என்று சொல்லும்.</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} தள்ளப்பட்டால் மெனு திறக்கும்</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} அழுத்தப்பட்டால் மெனு திறக்கும்</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} தொடப்பட்டால் மெனு திறக்கும்</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>{0} என்பதன் ஒரு கலம் மெனுவைத் திறக்கும்</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>மெனுவைத் திறக்கும் அல்லது மூடும் அழுத்தம், திறக்கும் உள்ளீடு என்பதில் செய்யப்படுவது.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>திறக்கும் உள்ளீடு அழுத்தப்பட்டவுடன் மெனுவைத் திறக்கும் அல்லது மூடும்.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>திறக்கும் உள்ளீடு விடப்படும்போது மெனுவைத் திறக்கும் அல்லது மூடும்.</value></data>
@@ -7372,6 +7378,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>ஒவ்வொரு திசையும் தள்ளியிருக்கும் வரை இயக்கத்தில் வைக்கப்படும் (Steam-இன் அனலாக் எமுலேஷன் அதைத் துடிப்புகளாக இயக்கி நிறுத்தும், எவ்வளவு தூரம் தள்ளுகிறோமோ அவ்வளவு நீளமாக)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>அனலாக் அளவீடு இல்லாத உள்ளீட்டில் மென் அழுத்தச் செயல்படுத்தி (Steam அதை ஒருபோதும் தூண்டாது)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD-இல், கோப்பு {0}-ஐ மேப்பிங் நீக்கம் இல்லாமல் மேப் செய்வதால் அது இன்னும் Windows-ஐ அடைகிறது. மேப் செய்யப்பட்ட உள்ளீடுகளைத் தடு என்பது இயக்கத்தில் இருந்தால், PadForge அதைத் தடுக்கும்.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>அதன் துணை மெனுக்கள் தனி மெனுக்களாக மாறின. ஒவ்வொன்றின் ஸ்லாட்டிலும் ஸ்டிக்கை வைத்து விடுவிக்கும்போது அது திறக்கும்.</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows ஒரு வட்ட ஸ்டிக்கின் {0}-ஐத் தள்ளும் கோணத்தைக் கொண்டு வடிவமைக்கிறது. PadForge-இன் ஸ்டிக் அட்டை நேர்த் தள்ளலை ஒரே மாதிரியாகவும் மூலைவிட்டத் தள்ளலை வேறுவிதமாகவும் இயக்கும்.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows கைரோ டெட்ஜோனை ஒவ்வொரு அச்சிலும் இயக்கத்தின் கோணத்துக்கு ஏற்ப அளவிடுகிறது. PadForge ஒவ்வொரு அச்சிலிருந்தும் முழு டெட்ஜோனையும் நீக்கும், எனவே நேர் இயக்கம் ஒரே மாதிரியாகவும், மெதுவான மூலைவிட்ட இயக்கம் தாமதமாகவும் தொடங்கும்.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>அடுக்குகள் {0}-ஐ வெவ்வேறு விதமாக அமைப்பதால், ஒவ்வொன்றும் தனக்கான அமைப்பை வைத்திருக்கும். வளைவு மிக அருகிலுள்ள அடுக்கு வளைவாக மாற்றப்பட்டது.</value></data>

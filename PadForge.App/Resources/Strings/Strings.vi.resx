@@ -4451,6 +4451,7 @@ PadForge không ghi được chi tiết vào crash.log cạnh PadForge.exe. Đ�
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Chọn tệp âm thanh cho gói</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Macro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Macro mà ô này kích hoạt. Chế độ kích hoạt riêng của macro được áp dụng khi ô đang được kích hoạt.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menu mà ô này mở. Menu này đóng lại, và menu đã chọn mở ra như thể Mở bằng của nó được nhấn. Menu đã chọn đóng theo cài đặt riêng của nó. Khi lớp của nó không hoạt động, ô không làm gì cả.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Chọn biểu tượng cho ô này: một emoji, một mục từ gói biểu tượng, hoặc một tệp hình ảnh.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Không có biểu tượng</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Chọn biểu tượng</value></data>
@@ -4891,8 +4892,10 @@ PadForge không ghi được chi tiết vào crash.log cạnh PadForge.exe. Đ�
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Chọn chế độ con trỏ mà hành động này áp dụng.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Chế độ con trỏ</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Lớp shift</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Độ sáng đèn LED Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Chuyển lớp</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Mở menu</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Đặt màu Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Tô một màu cho các thiết bị Razer đã gán cho tay cầm ảo này, và mọi thiết bị Razer khác cùng loại, trong lúc hành động chạy.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Trong thời lượng ở trên, tô màu này lên các thiết bị Razer đã gán cho tay cầm ảo này và lên mọi thiết bị Razer khác cùng loại, hoặc lên mọi thiết bị Razer khi hàng Razer Chroma được gán. Nó ghi đè thiết lập đèn của bất kỳ tay cầm ảo nào trong mục Đèn và âm thanh, rồi trả lại quyền điều khiển đèn. Để giữ màu chừng nào bộ kích hoạt còn được giữ, hãy dùng Trong khi giữ cùng với Cho đến khi thả. Khi hai macro tô màu cùng lúc, macro nằm thấp hơn trong danh sách được ưu tiên, vì vậy hãy đặt macro nhấn hết bên dưới macro nhấn nhẹ tương ứng của nó. Khi macro trên hai tay cầm ảo tô cùng một loại thiết bị Razer, số thứ tự người chơi nhỏ hơn được ưu tiên. Cần Razer Synapse đang chạy.</value></data>
@@ -4908,6 +4911,8 @@ PadForge không ghi được chi tiết vào crash.log cạnh PadForge.exe. Đ�
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} trong {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Chuyển sang lớp {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Chuyển khe này sang lớp shift đã chọn. Lớp vẫn hoạt động cho đến khi có một lần chuyển khác, một bộ kích hoạt Chốt hoặc Xoay vòng, hoặc một lần chuyển hồ sơ. Cơ sở sẽ trở về lớp cơ sở. Hãy giới hạn macro này vào một lớp ở trên để cùng một nút chuyển khác nhau theo từng lớp.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Mở menu: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Mở một trong các menu của khe này như thể Mở bằng của nó được nhấn. Menu đang mở trên khe này đóng lại, và menu mới đóng theo cài đặt riêng của nó. Khi lớp của nó không hoạt động, không có gì xảy ra.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Đèn LED nút Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Ánh sáng của nút Guide hoặc Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Độ sáng của nút Guide hoặc Home phát sáng. Tay cầm Xbox One trở về sau nhận lệnh này qua USB. Steam Controller 2015 nhận trên mọi kiểu kết nối, và mọi Steam Controller dùng chung một độ sáng. Switch Pro Controller và Joy-Con phải (dùng riêng, ghép cặp hoặc gắn trong tay cầm sạc) nhận trên mọi kiểu kết nối.</value></data>
@@ -5289,7 +5294,7 @@ PadForge không ghi được chi tiết vào crash.log cạnh PadForge.exe. Đ�
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Kích hoạt một lần khi bạn buông ra: nhấc ngón tay khỏi bàn cảm ứng, hoặc để cần analog bật về giữa trong lúc một ô đang được tô sáng.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Phép gán được giữ suốt thời gian ô được tô sáng. Không cần nhấp.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Thêm một ô giữa, được chọn khi cần analog hoặc ngón tay nằm trong Vùng chết kích hoạt.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Với cần analog, phải đẩy bao xa thì các ô trên vòng mới được tô sáng, và thì menu mới mở khi Mở bằng để trống. Trên menu vòng tròn, đây cũng là vùng giữa cho cả cần analog và bàn cảm ứng: bên trong vùng này, ô giữa được chọn nếu có.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Với cần analog, phải đẩy bao xa thì các ô trên vòng mới được tô sáng, và thì menu mới mở khi thao tác đẩy là thứ mở menu. Trên menu vòng tròn, đây cũng là vùng giữa cho cả cần analog và bàn cảm ứng: bên trong vùng này, ô giữa được chọn nếu có.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Vẽ nhãn của từng ô trên lớp phủ màn hình.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Hiện trên tay cầm web</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Hiện menu này như một trang trong bố cục Menu web của tay cầm web, nơi chạm vào một ô xếp sẽ kích hoạt ô tương ứng.</value></data>
@@ -5297,12 +5302,12 @@ PadForge không ghi được chi tiết vào crash.log cạnh PadForge.exe. Đ�
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Kích thước lớp phủ, tính theo phần trăm kích thước bình thường.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Độ mờ đục của lớp phủ. 100% là đặc hoàn toàn.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Văn bản hiển thị trên ô này trong lớp phủ.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Ô này làm gì khi kích hoạt: "Phím bàn phím" nhấn một phím bàn phím, "Nút tay cầm" nhấn một nút trên tay cầm ảo của khe này. Ô đặt là "Không có" vẫn kích hoạt như một nguồn mục menu cho các ánh xạ và bộ kích hoạt macro.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Ô này làm gì khi kích hoạt: "Phím bàn phím" nhấn một phím bàn phím, "Nút tay cầm" nhấn một nút trên tay cầm ảo của khe này, "Macro" kích hoạt một trong các macro của khe này, và "Mở menu" đóng menu này rồi mở một menu khác. Ô đặt là "Không có" vẫn kích hoạt như một nguồn mục menu cho các ánh xạ và bộ kích hoạt macro.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Được đọc từ các tay cầm vật lý đã gán cho khe này, không phải từ bố cục của tay cầm ảo. Các ô bên dưới cho biết menu xuất ra gì.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Trục tùy chỉnh</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Điều hướng X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Điều hướng Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Ghi hai trục bất kỳ để điều hướng menu, mỗi trục được đẩy vượt quá Vùng chết kích hoạt. Khi Mở bằng để trống, cú đẩy đó cũng mở menu. Đây là cách joystick, vô lăng và các thiết bị không phải tay cầm mở menu.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Ghi hai trục bất kỳ để điều hướng menu, mỗi trục được đẩy vượt quá Vùng chết kích hoạt. Khi dòng bên dưới Mở bằng cho biết như vậy, cú đẩy đó cũng mở menu. Đây là cách joystick, vô lăng và các thiết bị không phải tay cầm mở menu.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Đầu vào nhấp</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Nút mà các thời điểm kích hoạt Khi nhấp và Khi thả nhấp sử dụng, có thể ghi từ bất kỳ thiết bị đã gán nào. Để trống sẽ giữ mặc định của đầu vào mở menu: nhấp cần hoặc nhấp bàn cảm ứng. Kiểu mở bằng Trục tùy chỉnh không có mặc định, vì vậy hãy ghi một nút để dùng các thời điểm kích hoạt đó.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(mặc định của đầu vào mở)</value></data>
@@ -5613,6 +5618,7 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Nhấn để nói cho Macro giọng nói: khi macro này được giữ, bộ nhận dạng sẽ nghe. Hãy đặt Chế độ nghe thành Nhấn để nói trong Quản lý macro giọng nói.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Micrô</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (không có macro này)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (không có menu này)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5726,7 +5732,7 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Điều hướng bằng</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Đầu vào vật lý điều hướng ô được tô sáng trong khi lớp giữ menu này mở.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Được đọc từ các tay cầm vật lý đã gán cho khe này. Lớp mở menu, và đầu vào này điều hướng nó. Các ô của menu cho biết menu xuất ra gì.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Đầu vào điều hướng menu này, được đọc từ các tay cầm vật lý đã gán cho khe. Khi Mở bằng để trống, nó cũng mở menu: cần analog khi được đẩy vượt quá Vùng chết kích hoạt, bàn cảm ứng khi được chạm.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Đầu vào điều hướng menu này, được đọc từ các tay cầm vật lý đã gán cho khe. Khi dòng bên dưới Mở bằng cho biết như vậy, nó cũng mở menu: cần analog khi được đẩy vượt quá Vùng chết kích hoạt, bàn cảm ứng khi được chạm.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Kích thước biểu tượng</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Kích thước biểu tượng so với kích thước biểu tượng bình thường của menu, từ 25% đến 200%. Xóa biểu tượng sẽ đặt lại về 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Giữ phép gán của ô được tô sáng trong khi Đầu vào nhấp được giữ. Ô giữa của vòng tròn đang được tô sáng có thể kích hoạt khi cần analog nghỉ.</value></data>
@@ -6561,7 +6567,6 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Hồ sơ này nêu một hành động đặc biệt không có trong Actions.xml cạnh thư mục Profiles của nó: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Thiết lập này đã không được chuyển sang: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD đã chặn các đầu vào này không đến được Windows. Hãy bật Chặn các đầu vào đã ánh xạ cho {0} trên trang Thiết bị, tùy chọn này chặn những đầu vào mà hồ sơ này ánh xạ.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Các menu con của nó đã thành thêm các ô trên một vòng.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Xác nhận khi cần analog về tâm hoặc khi lớp kết thúc. Nút Apply của reWASD không được dùng.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Tệp này tách riêng hai tay cầm. Trong PadForge, bất kỳ tay cầm nào ở ô này đều kích hoạt các ánh xạ này.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Tốc độ di chuyển hoặc cú gạt nhanh đã không được chuyển sang.</value></data>
@@ -6747,7 +6752,7 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Bánh xe hoa cúc: chọn một trong tám nhóm, rồi một trong bốn ký tự của nhóm đó.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Đặt lại bố cục</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Mở bằng</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Bất kỳ đầu vào nào trên thiết bị được gán cho slot này, kể cả cử chỉ bàn cảm ứng hoặc ô menu, hoặc hai đầu vào giữ cùng lúc. Chính đầu vào đó cũng đóng bàn phím, trừ khi một điều khiển của bàn phím cũng dùng nó. Để trống nghĩa là không có đầu vào nào mở bàn phím.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Bất kỳ đầu vào nào trên thiết bị được gán cho slot này, kể cả cử chỉ bàn cảm ứng hoặc ô menu, hoặc hai đầu vào giữ cùng lúc. Chính đầu vào đó cũng đóng bàn phím, trừ khi một điều khiển của bàn phím cũng dùng nó. Để trống nghĩa là không có đầu vào riêng nào mở bàn phím.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Đặt lại Mở bằng</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Mở cho hộp văn bản</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Trong ứng dụng Windows và trình duyệt, không cần nút nào. Game tự vẽ hộp văn bản, nên trong game bàn phím mở bằng đầu vào ở trên, hoặc bằng lớp của nó khi Lớp giữ menu mở được bật.</value></data>
@@ -6832,10 +6837,11 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Mở hoặc đóng bàn phím khi Mở bằng được thả ra trước thời gian giữ. Nhấn lâu hơn thì không làm gì.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Mở hoặc đóng bàn phím khi Mở bằng được nhấn ba lần trong khoảng thời gian nhấn.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Mở hoặc đóng bàn phím khi khoảng thời gian nhấn kết thúc sau một lần nhấn Mở bằng. Nhấn lần thứ hai trong khoảng đó sẽ hủy.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Bất kỳ đầu vào nào trên thiết bị được gán cho slot này, kể cả cử chỉ bàn cảm ứng hoặc ô menu, hoặc hai đầu vào giữ cùng lúc. Mở khi quyết định kiểu nhấn của nó để mở và đóng menu, và Điều hướng bằng khi đó chỉ di chuyển ô được tô sáng. Để trống nghĩa là Điều hướng bằng mở menu.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Bất kỳ đầu vào nào trên thiết bị được gán cho slot này, kể cả cử chỉ bàn cảm ứng hoặc ô menu, hoặc hai đầu vào giữ cùng lúc. Mở khi quyết định kiểu nhấn của nó để mở và đóng menu, và Điều hướng bằng khi đó chỉ di chuyển ô được tô sáng. Khi Mở bằng để trống, dòng bên dưới nó cho biết cái gì mở menu.</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Đẩy {0} sẽ mở menu</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Nhấn {0} sẽ mở menu</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Chạm {0} sẽ mở menu</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Một ô của {0} sẽ mở menu</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Kiểu nhấn của Mở bằng để mở hoặc đóng menu.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Mở hoặc đóng menu ngay khi Mở bằng được nhấn.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Mở hoặc đóng menu khi Mở bằng được thả ra.</value></data>
@@ -7372,6 +7378,7 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>mỗi hướng được giữ liên tục khi đang đẩy (tính năng mô phỏng analog của Steam bật tắt hướng đó theo từng nhịp, nhịp càng dài khi càng đẩy xa)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>bộ kích hoạt nhấn nhẹ đặt trên đầu vào không có giá trị analog (Steam không bao giờ kích hoạt nó)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Trong reWASD, {0} vẫn đến được Windows vì tệp ánh xạ nó mà không hủy ánh xạ. Khi bật Chặn các đầu vào đã ánh xạ, PadForge sẽ chặn nó.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Các menu con của nó đã thành các menu riêng. Mỗi menu mở khi bạn thả cần analog ở ô của nó.</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows định hình {0} của cần analog tròn theo góc đẩy. Thẻ cần analog của PadForge xử lý cú đẩy thẳng như nhau và cú đẩy chéo thì khác.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows điều chỉnh vùng chết của con quay hồi chuyển trên từng trục theo góc của chuyển động. PadForge trừ toàn bộ vùng chết khỏi từng trục, nên chuyển động thẳng hoạt động như nhau còn chuyển động chéo chậm bắt đầu muộn hơn.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Các lớp tinh chỉnh {0} khác nhau, nên mỗi lớp giữ tinh chỉnh riêng, và đường cong được chuyển sang thành đường cong lũy thừa gần nhất.</value></data>

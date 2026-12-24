@@ -4465,6 +4465,7 @@ PadForge could not write the details to crash.log beside PadForge.exe. To report
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Choose Sound Files for the Package</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Macro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>The macro this cell triggers. The macro’s own trigger mode applies while the cell is fired.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>The menu this cell opens. This menu closes, and the chosen menu opens as if its Opens With had been pressed. The chosen menu closes by its own settings. While its layer is not active, the cell does nothing.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Choose this cell’s icon: an emoji, an entry from an icon package, or an image file.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>No Icon</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Pick an Icon</value></data>
@@ -4905,8 +4906,10 @@ PadForge could not write the details to crash.log beside PadForge.exe. To report
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Pick the pointer mode this action applies.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Pointer Mode</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Shift Layer</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Guide LED Brightness</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Switch Layer</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Open Menu</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Set Chroma Color</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Paints the Razer devices assigned to this virtual controller, and every other Razer device of their kinds, one color while the action runs.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>For the duration above, paints this color on the Razer devices assigned to this virtual controller and on every other Razer device of their kinds, or on every Razer device when the Razer Chroma row is assigned. It overrides the lighting any virtual controller sets under Lights &amp; Sound, then hands the lighting back. To hold the color for as long as the trigger is held, use While Held with Until Release. When two macros paint at once, the one lower in the list wins, so put a full-press macro below its soft-press twin. When macros on two virtual controllers paint the same kind of Razer device, the smaller player number wins. Needs Razer Synapse running.</value></data>
@@ -4922,6 +4925,8 @@ PadForge could not write the details to crash.log beside PadForge.exe. To report
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} for {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Switch to layer {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Jumps this slot to the chosen shift layer. The layer stays engaged until another switch, a Latch or Cycle activator, or a profile switch. Base returns to the base layer. Scope this macro to a layer above to make the same button jump differently per layer.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Open Menu: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Opens one of this slot’s menus as if its Opens With had been pressed. The menu that was open on this slot closes, and the new one closes by its own settings. While its layer is not active, nothing happens.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide Button LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>The glow of the Guide or Home button</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Brightness of the glowing Guide or Home button. Xbox One and later controllers accept it over USB. The 2015 Steam Controller accepts it on any connection, and all Steam Controllers share one brightness. Switch Pro Controllers and right Joy-Cons (alone, paired, or in the charging grip) accept it on any connection.</value></data>
@@ -5310,7 +5315,7 @@ PadForge could not write the details to crash.log beside PadForge.exe. To report
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Fires once when you let go: lift your finger off the pad, or let the stick snap back to center while a cell is highlighted.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>The binding is held the whole time the cell is highlighted. No click needed.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Adds a center cell, selected while the stick or finger rests inside the Engage Deadzone.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>For sticks, how far to push before ring cells highlight, and before the menu opens while Opens With is empty. On radial menus it is also the center region for both sticks and touchpads: inside it, the center cell is selected when one exists.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>For sticks, how far to push before ring cells highlight, and before the menu opens when the push opens it. On radial menus it is also the center region for both sticks and touchpads: inside it, the center cell is selected when one exists.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Draw each cell’s label on the on-screen overlay.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Show on Web Controller</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Shows this menu as a page of the web controller’s Web Menus layout, where a tap on a tile fires its cell.</value></data>
@@ -5318,12 +5323,12 @@ PadForge could not write the details to crash.log beside PadForge.exe. To report
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Overlay size, in percent of its normal size.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Overlay opacity. 100% is fully solid.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Text shown on this cell in the overlay.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>What this cell does when it fires: “Keyboard Key” presses a keyboard key, “Controller Button” presses a button on this slot’s virtual controller. A cell set to “None” still fires as a menu-item source for mappings and macro triggers.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>What this cell does when it fires: “Keyboard Key” presses a keyboard key, “Controller Button” presses a button on this slot’s virtual controller, “Macro” triggers one of this slot’s macros, and “Open Menu” closes this menu and opens another one. A cell set to “None” still fires as a menu-item source for mappings and macro triggers.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Read from the physical controllers assigned to this slot, not from the virtual controller’s layout. The cells below say what the menu outputs.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Custom Axes</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Steer X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Steer Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Record any two axes to steer the menu, each pushed past the Engage Deadzone. While Opens With is empty, that push opens the menu too. This is how joysticks, wheels, and other non-gamepad devices host menus.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Record any two axes to steer the menu, each pushed past the Engage Deadzone. When the line under Opens With says so, that push opens the menu too. This is how joysticks, wheels, and other non-gamepad devices host menus.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Click Input</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>The button the On Click and On Click Release fire modes use, recordable from any assigned device. Empty keeps the host’s default: the stick click or the trackpad click. Custom Axes openers have no default, so record one to use those fire modes.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(Host Default)</value></data>
@@ -5634,6 +5639,7 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Push to talk for Voice Macros: while this macro is held, the recognizer listens. Set Listening to Push to Talk in Manage Voice Macros.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Microphone</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (no such macro)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (no such menu)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5773,7 +5779,7 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Steer With</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>The physical input that steers the highlighted cell while the layer keeps this menu open.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Read from the physical controllers assigned to this slot. The layer opens the menu, and this input steers it. Its cells say what it outputs.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>The input that steers this menu, read from the slot’s assigned physical controllers. While Opens With is empty, it opens the menu too: a stick when pushed past the Engage Deadzone, a touchpad on touch.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>The input that steers this menu, read from the slot’s assigned physical controllers. When the line under Opens With says so, it opens the menu too: a stick when pushed past the Engage Deadzone, a touchpad on touch.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Icon Size</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Icon size relative to the menu’s normal icon size, from 25% to 200%. Clearing the icon resets it to 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Holds the highlighted cell’s binding while the Click Input is held. A highlighted radial center can fire while the stick rests.</value></data>
@@ -6582,7 +6588,7 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>This setting did not come across: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD stopped these inputs reaching Windows. Turn on Consume Mapped Inputs for {0} on the Devices page, which stops the ones this profile maps.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>In reWASD, {0} still reaches Windows because the file maps it without an unmap. With Consume Mapped Inputs on, PadForge holds it back.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Its sub-menus became more slots on one ring.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Its sub-menus became menus of their own. Each opens when you let the stick go on its slot.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Commits when the stick re-centers or the layer ends. reWASD’s Apply button is not used.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>This file keeps two controllers apart. In PadForge, any controller on the slot fires these mappings.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>The movement speed or flick did not come across.</value></data>
@@ -6820,7 +6826,7 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>The daisy wheel: pick one of eight groups, then one of its four characters.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Reset Layout</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Opens With</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Any input on a device assigned to this slot, a touchpad gesture or a menu cell included, or two held together. The same input closes the keyboard, unless a keyboard control uses it too. Empty means no input opens it.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Any input on a device assigned to this slot, a touchpad gesture or a menu cell included, or two held together. The same input closes the keyboard, unless a keyboard control uses it too. Empty means no input of its own opens it.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Reset Opens With</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Open for Text Boxes</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>In Windows apps and browsers, with no button. Games draw their own text boxes, so in a game it opens with the input above, or with its layer when Layer Holds the Menu Open is on.</value></data>
@@ -6908,10 +6914,11 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Opens or closes the keyboard when Opens With is let go before the hold time. A longer press does nothing.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Opens or closes the keyboard when Opens With is pressed three times within the press window.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Opens or closes the keyboard when the press window ends after one press of Opens With. A second press inside the window cancels it.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Any input on a device assigned to this slot, a touchpad gesture or a menu cell included, or two held together. Opens On decides how its press opens and closes the menu, and Steer With then only moves the highlight. Empty means Steer With opens the menu.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Any input on a device assigned to this slot, a touchpad gesture or a menu cell included, or two held together. Opens On decides how its press opens and closes the menu, and Steer With then only moves the highlight. When Opens With is empty, the line under it says what opens the menu.</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Pushing the {0} opens the menu</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Pressing the {0} opens the menu</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Touching {0} opens the menu</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>A cell of {0} opens the menu</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>The press of Opens With that opens or closes the menu.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Opens or closes the menu as soon as Opens With is pressed.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Opens or closes the menu when Opens With is let go.</value></data>

@@ -4451,6 +4451,7 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>เลือกไฟล์เสียงสำหรับแพ็กเกจ</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>แมโคร</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>แมโครที่เซลล์นี้เรียกใช้ โหมดตัวเรียกใช้ของแมโครเองจะมีผลขณะที่เซลล์ถูกสั่งงาน</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>เมนูที่เซลล์นี้เปิด เมนูนี้จะปิด และเมนูที่เลือกจะเปิดเหมือนกับว่ามีการกด เปิดด้วย ของเมนูนั้น เมนูที่เลือกจะปิดตามการตั้งค่าของตัวเอง ขณะที่เลเยอร์ของเมนูนั้นไม่ได้ใช้งาน เซลล์นี้จะไม่ทำอะไร</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>เลือกไอคอนของเซลล์นี้: อีโมจิ รายการจากแพ็กเกจไอคอน หรือไฟล์รูปภาพ</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>ไม่มีไอคอน</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>เลือกไอคอน</value></data>
@@ -4891,8 +4892,10 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>เลือกโหมดตัวชี้ที่แอ็กชันนี้จะใช้</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>โหมดตัวชี้</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>เลเยอร์ชิฟต์</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>เมนู</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>ความสว่าง LED ปุ่ม Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>สลับเลเยอร์</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>เปิดเมนู</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>ตั้งสี Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>ระบายสีเดียวให้อุปกรณ์ Razer ที่กำหนดให้คอนโทรลเลอร์เสมือนนี้ และอุปกรณ์ Razer ชนิดเดียวกันตัวอื่นทั้งหมด ขณะที่แอ็กชันทำงาน</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>ตลอดระยะเวลาด้านบน จะระบายสีนี้ให้อุปกรณ์ Razer ที่กำหนดให้คอนโทรลเลอร์เสมือนนี้และอุปกรณ์ Razer ชนิดเดียวกันตัวอื่นทั้งหมด หรือให้อุปกรณ์ Razer ทุกตัวเมื่อกำหนดแถว Razer Chroma ไว้ โดยจะแทนที่แสงไฟที่คอนโทรลเลอร์เสมือนตัวใดก็ตามตั้งไว้ในส่วนแสงไฟและเสียง แล้วคืนการควบคุมแสงไฟกลับไป หากต้องการคงสีไว้ตลอดเวลาที่กดตัวเรียกใช้ค้าง ให้ใช้ “ขณะกดค้าง” คู่กับ “จนกว่าจะปล่อย” เมื่อแมโครสองรายการระบายสีพร้อมกัน รายการที่อยู่ต่ำกว่าในรายการจะมีผล จึงควรวางแมโครแบบกดสุดไว้ใต้แมโครแบบกดเบาที่คู่กัน เมื่อแมโครบนคอนโทรลเลอร์เสมือนสองตัวระบายสีอุปกรณ์ Razer ชนิดเดียวกัน หมายเลขผู้เล่นที่น้อยกว่าจะมีผล ต้องเปิด Razer Synapse ไว้</value></data>
@@ -4908,6 +4911,8 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} นาน {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>สลับไปเลเยอร์ {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>ย้ายช่องนี้ไปยังเลเยอร์ชิฟต์ที่เลือก เลเยอร์จะใช้งานอยู่จนกว่าจะมีการสลับอีกครั้ง ตัวเปิดใช้งานแบบแลตช์หรือแบบวน หรือการสลับโปรไฟล์ “ฐาน” จะกลับไปที่เลเยอร์ฐาน กำหนดขอบเขตแมโครนี้ให้กับเลเยอร์ด้านบน เพื่อให้ปุ่มเดียวกันย้ายไปต่างกันในแต่ละเลเยอร์</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>เปิดเมนู: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>เปิดเมนูหนึ่งของช่องนี้เหมือนกับว่ามีการกด เปิดด้วย ของเมนูนั้น เมนูที่เปิดอยู่บนช่องนี้จะปิด และเมนูใหม่จะปิดตามการตั้งค่าของตัวเอง ขณะที่เลเยอร์ของเมนูใหม่ไม่ได้ใช้งาน จะไม่มีอะไรเกิดขึ้น</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED ปุ่ม Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>แสงเรืองของปุ่ม Guide หรือ Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>ความสว่างของปุ่ม Guide หรือ Home ที่เรืองแสง คอนโทรลเลอร์ Xbox One และรุ่นหลังจากนั้นรับค่านี้ผ่าน USB Steam Controller รุ่นปี 2015 รับค่านี้ได้ทุกการเชื่อมต่อ และ Steam Controller ทุกตัวใช้ความสว่างร่วมกันค่าเดียว Switch Pro Controller และ Joy-Con ขวา (ตัวเดียว จับคู่ หรืออยู่ในกริปชาร์จ) รับค่านี้ได้ทุกการเชื่อมต่อ</value></data>
@@ -5289,7 +5294,7 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>ทำงานหนึ่งครั้งเมื่อคุณปล่อย: ยกนิ้วออกจากแพด หรือปล่อยให้สติ๊กดีดกลับกึ่งกลางขณะที่มีเซลล์ไฮไลต์อยู่</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>การผูกจะถูกกดค้างตลอดเวลาที่เซลล์ไฮไลต์อยู่ ไม่ต้องคลิก</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>เพิ่มเซลล์กึ่งกลาง ซึ่งถูกเลือกขณะที่สติ๊กหรือนิ้วอยู่ภายในเดดโซนการเริ่มทำงาน</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>สำหรับสติ๊ก คือระยะที่ต้องโยกก่อนที่เซลล์ในวงแหวนจะไฮไลต์ และก่อนที่เมนูจะเปิดขณะที่ เปิดด้วย ว่างอยู่ ในเมนูแบบวงแหวน ค่านี้ยังเป็นพื้นที่กึ่งกลางสำหรับทั้งสติ๊กและทัชแพด: เมื่ออยู่ภายใน เซลล์กึ่งกลางจะถูกเลือกหากมี</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>สำหรับสติ๊ก คือระยะที่ต้องโยกก่อนที่เซลล์ในวงแหวนจะไฮไลต์ และก่อนที่เมนูจะเปิดเมื่อการโยกนั้นเป็นตัวเปิดเมนู ในเมนูแบบวงแหวน ค่านี้ยังเป็นพื้นที่กึ่งกลางสำหรับทั้งสติ๊กและทัชแพด: เมื่ออยู่ภายใน เซลล์กึ่งกลางจะถูกเลือกหากมี</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>แสดงป้ายชื่อของแต่ละเซลล์บนโอเวอร์เลย์บนหน้าจอ</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>แสดงบนคอนโทรลเลอร์บนเว็บ</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>แสดงเมนูนี้เป็นหน้าหนึ่งในเลย์เอาต์ “เมนูบนเว็บ” ของคอนโทรลเลอร์บนเว็บ ซึ่งการแตะที่ไทล์จะสั่งงานเซลล์นั้น</value></data>
@@ -5297,12 +5302,12 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>ขนาดโอเวอร์เลย์ เป็นเปอร์เซ็นต์ของขนาดปกติ</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>ความทึบแสงของโอเวอร์เลย์ 100% คือทึบสนิท</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>ข้อความที่แสดงบนเซลล์นี้ในโอเวอร์เลย์</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>สิ่งที่เซลล์นี้ทำเมื่อถูกสั่งงาน: "คีย์ของคีย์บอร์ด" จะกดคีย์บนคีย์บอร์ด "ปุ่มคอนโทรลเลอร์" จะกดปุ่มบนคอนโทรลเลอร์เสมือนของช่องนี้ เซลล์ที่ตั้งเป็น "ไม่มี" ยังคงทำงานเป็นแหล่งที่มาแบบรายการเมนูสำหรับการแมปและตัวเรียกใช้แมโคร</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>สิ่งที่เซลล์นี้ทำเมื่อถูกสั่งงาน: "คีย์ของคีย์บอร์ด" จะกดคีย์บนคีย์บอร์ด "ปุ่มคอนโทรลเลอร์" จะกดปุ่มบนคอนโทรลเลอร์เสมือนของช่องนี้ "แมโคร" จะเรียกใช้แมโครหนึ่งของช่องนี้ และ "เปิดเมนู" จะปิดเมนูนี้แล้วเปิดอีกเมนูหนึ่ง เซลล์ที่ตั้งเป็น "ไม่มี" ยังคงทำงานเป็นแหล่งที่มาแบบรายการเมนูสำหรับการแมปและตัวเรียกใช้แมโคร</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>อ่านจากคอนโทรลเลอร์จริงที่กำหนดให้ช่องนี้ ไม่ใช่จากเลย์เอาต์ของคอนโทรลเลอร์เสมือน เซลล์ด้านล่างระบุสิ่งที่เมนูส่งออก</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>แกนกำหนดเอง</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>บังคับ X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>บังคับ Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>บันทึกแกนสองแกนใดก็ได้เพื่อบังคับเมนู โดยโยกแต่ละแกนเกินเดดโซนการเริ่มทำงาน ขณะที่ เปิดด้วย ว่างอยู่ การโยกนั้นจะเปิดเมนูด้วย นี่คือวิธีที่จอยสติ๊ก พวงมาลัย และอุปกรณ์อื่นที่ไม่ใช่เกมแพดใช้เปิดเมนู</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>บันทึกแกนสองแกนใดก็ได้เพื่อบังคับเมนู โดยโยกแต่ละแกนเกินเดดโซนการเริ่มทำงาน เมื่อบรรทัดใต้ เปิดด้วย ระบุไว้เช่นนั้น การโยกนั้นจะเปิดเมนูด้วย นี่คือวิธีที่จอยสติ๊ก พวงมาลัย และอุปกรณ์อื่นที่ไม่ใช่เกมแพดใช้เปิดเมนู</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>อินพุตคลิก</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>ปุ่มที่โหมดการสั่งงาน “เมื่อคลิก” และ “เมื่อปล่อยคลิก” ใช้ โดยบันทึกได้จากอุปกรณ์ใดก็ได้ที่กำหนดไว้ เมื่อเว้นว่างจะใช้ค่าเริ่มต้นของตัวเปิดเมนู: คลิกสติ๊กหรือคลิกแทร็กแพด ตัวเปิดเมนูแบบ “แกนกำหนดเอง” ไม่มีค่าเริ่มต้น จึงต้องบันทึกหนึ่งปุ่มเพื่อใช้โหมดการสั่งงานเหล่านั้น</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(ค่าเริ่มต้นของตัวเปิดเมนู)</value></data>
@@ -5613,6 +5618,7 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>กดเพื่อพูดสำหรับแมโครเสียงพูด: ขณะกดแมโครนี้ค้างไว้ ตัวรู้จำจะฟัง ตั้ง “การฟัง” เป็น “กดเพื่อพูด” ใน “จัดการแมโครเสียงพูด”</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>ไมโครโฟน</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (ไม่มีแมโครนี้)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (ไม่มีเมนูนี้)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5726,7 +5732,7 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>บังคับด้วย</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>อินพุตจริงที่บังคับเซลล์ที่ไฮไลต์ ขณะที่เลเยอร์เปิดเมนูนี้ค้างไว้</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>อ่านจากคอนโทรลเลอร์จริงที่กำหนดให้ช่องนี้ เลเยอร์เป็นตัวเปิดเมนู และอินพุตนี้เป็นตัวบังคับเมนู เซลล์ของเมนูระบุสิ่งที่เมนูส่งออก</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>อินพุตที่บังคับเมนูนี้ โดยอ่านจากคอนโทรลเลอร์จริงที่กำหนดให้ช่อง ขณะที่ เปิดด้วย ว่างอยู่ อินพุตนี้เปิดเมนูด้วย คือสติ๊กเมื่อโยกเกินเดดโซนการเริ่มทำงาน ทัชแพดเมื่อสัมผัส</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>อินพุตที่บังคับเมนูนี้ โดยอ่านจากคอนโทรลเลอร์จริงที่กำหนดให้ช่อง เมื่อบรรทัดใต้ เปิดด้วย ระบุไว้เช่นนั้น อินพุตนี้เปิดเมนูด้วย คือสติ๊กเมื่อโยกเกินเดดโซนการเริ่มทำงาน ทัชแพดเมื่อสัมผัส</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>ขนาดไอคอน</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>ขนาดไอคอนเทียบกับขนาดไอคอนปกติของเมนู ตั้งแต่ 25% ถึง 200% การล้างไอคอนจะรีเซ็ตเป็น 100%</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>กดการผูกของเซลล์ที่ไฮไลต์ค้างไว้ขณะกดอินพุตคลิกค้าง เซลล์กึ่งกลางของวงแหวนที่ไฮไลต์อยู่สามารถทำงานได้ขณะที่สติ๊กอยู่นิ่ง</value></data>
@@ -6561,7 +6567,6 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>โปรไฟล์นี้อ้างถึงการกระทำพิเศษที่ไม่มีใน Actions.xml ข้างโฟลเดอร์ Profiles ของมัน: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>การตั้งค่านี้ไม่ถูกนำมาด้วย: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD เคยกันอินพุตเหล่านี้ไม่ให้ไปถึง Windows เปิด ดักอินพุตที่แมปไว้ สำหรับ {0} ในหน้าอุปกรณ์ ซึ่งจะกันอินพุตที่โปรไฟล์นี้แมปไว้</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>เมนูย่อยของมันกลายเป็นช่องเพิ่มเติมบนวงแหวนเดียว</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>ยืนยันเมื่อสติ๊กกลับสู่ศูนย์กลางหรือเมื่อเลเยอร์สิ้นสุด ไม่ใช้ปุ่ม Apply ของ reWASD</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>ไฟล์นี้แยกคอนโทรลเลอร์สองตัวออกจากกัน ใน PadForge คอนโทรลเลอร์ใดก็ตามบนสล็อตจะเรียกใช้การแมปเหล่านี้</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>ความเร็วการเคลื่อนที่หรือการสะบัดไม่ถูกนำมาด้วย</value></data>
@@ -6747,7 +6752,7 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>วงล้อเดซี่: เลือกหนึ่งในแปดกลุ่ม แล้วเลือกหนึ่งในสี่ตัวอักษรของกลุ่มนั้น</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>รีเซ็ตเลย์เอาต์</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>เปิดด้วย</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>อินพุตใดก็ได้บนอุปกรณ์ที่กำหนดให้สล็อตนี้ รวมถึงท่าทางบนทัชแพดหรือเซลล์เมนู หรือสองอินพุตที่กดค้างพร้อมกัน อินพุตเดียวกันนี้ปิดคีย์บอร์ดด้วย เว้นแต่ตัวควบคุมของคีย์บอร์ดใช้อินพุตนั้นอยู่ ถ้าเว้นว่างไว้ จะไม่มีอินพุตใดเปิดคีย์บอร์ด</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>อินพุตใดก็ได้บนอุปกรณ์ที่กำหนดให้สล็อตนี้ รวมถึงท่าทางบนทัชแพดหรือเซลล์เมนู หรือสองอินพุตที่กดค้างพร้อมกัน อินพุตเดียวกันนี้ปิดคีย์บอร์ดด้วย เว้นแต่ตัวควบคุมของคีย์บอร์ดใช้อินพุตนั้นอยู่ ถ้าเว้นว่างไว้ คีย์บอร์ดจะไม่มีอินพุตของตัวเองสำหรับเปิด</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>รีเซ็ต “เปิดด้วย”</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>เปิดสำหรับช่องข้อความ</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>ในแอปและเบราว์เซอร์บน Windows โดยไม่ต้องกดปุ่ม เกมวาดช่องข้อความเอง ดังนั้นในเกมคีย์บอร์ดจะเปิดด้วยอินพุตด้านบน หรือเปิดด้วยเลเยอร์ของมันเมื่อเปิดใช้ เลเยอร์เปิดเมนูค้างไว้</value></data>
@@ -6832,10 +6837,11 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>เปิดหรือปิดคีย์บอร์ดเมื่อปล่อย เปิดด้วย ก่อนถึงเวลากดค้าง การกดที่นานกว่านั้นไม่มีผลใดๆ</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>เปิดหรือปิดคีย์บอร์ดเมื่อกด เปิดด้วย สามครั้งภายในช่วงเวลาการกด</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>เปิดหรือปิดคีย์บอร์ดเมื่อช่วงเวลาการกดสิ้นสุดหลังกด เปิดด้วย หนึ่งครั้ง การกดครั้งที่สองภายในช่วงเวลานั้นจะยกเลิก</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>อินพุตใดก็ได้บนอุปกรณ์ที่กำหนดให้สล็อตนี้ รวมถึงท่าทางบนทัชแพดหรือเซลล์เมนู หรือสองอินพุตที่กดค้างพร้อมกัน เปิดเมื่อ กำหนดว่าการกดนั้นเปิดและปิดเมนูอย่างไร และ บังคับด้วย จะเพียงเลื่อนไฮไลต์ ถ้าเว้นว่างไว้ บังคับด้วย จะเป็นตัวเปิดเมนู</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>อินพุตใดก็ได้บนอุปกรณ์ที่กำหนดให้สล็อตนี้ รวมถึงท่าทางบนทัชแพดหรือเซลล์เมนู หรือสองอินพุตที่กดค้างพร้อมกัน เปิดเมื่อ กำหนดว่าการกดนั้นเปิดและปิดเมนูอย่างไร และ บังคับด้วย จะเพียงเลื่อนไฮไลต์ เมื่อ เปิดด้วย ว่างอยู่ บรรทัดใต้การตั้งค่านี้จะบอกว่าอะไรเปิดเมนู</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>โยก {0} เพื่อเปิดเมนู</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>กด {0} เพื่อเปิดเมนู</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>แตะ {0} เพื่อเปิดเมนู</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>เซลล์ใน {0} จะเปิดเมนู</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>การกด เปิดด้วย ที่เปิดหรือปิดเมนู</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>เปิดหรือปิดเมนูทันทีที่กด เปิดด้วย</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>เปิดหรือปิดเมนูเมื่อปล่อย เปิดด้วย</value></data>
@@ -7372,6 +7378,7 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>แต่ละทิศทางถูกกดค้างไว้ขณะที่ดันอยู่ (การจำลองแอนะล็อกของ Steam จะสั่งทิศทางเป็นจังหวะเปิดปิดซ้ำ ๆ และยิ่งดันไกลจังหวะก็ยิ่งยาว)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>ตัวเปิดใช้งานแบบกดเบาบนอินพุตที่ไม่มีค่าแอนะล็อก (Steam ไม่สั่งให้ทำงานเลย)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>ใน reWASD {0} ยังไปถึง Windows เพราะไฟล์แมปไว้โดยไม่ยกเลิกการแมป เมื่อเปิด ดักอินพุตที่แมปไว้ PadForge จะกันไว้</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>เมนูย่อยของมันกลายเป็นเมนูแยกของตัวเอง แต่ละเมนูจะเปิดเมื่อคุณปล่อยสติ๊กบนช่องของเมนูนั้น</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows ปรับ {0} ของสติ๊กแบบรัศมีตามมุมที่ดัน การ์ดสติ๊กของ PadForge ถือว่าการดันตรงเหมือนกัน และการดันทแยงต่างออกไป</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows ปรับเดดโซนของไจโรในแต่ละแกนตามมุมของการเคลื่อนไหว PadForge หักเดดโซนทั้งหมดออกจากแต่ละแกน การเคลื่อนไหวตรงจึงเหมือนกัน ส่วนการเคลื่อนไหวทแยงช้าๆ จะเริ่มขยับช้ากว่า</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>เลเยอร์ต่างๆ ปรับแต่ง {0} ไม่เหมือนกัน แต่ละเลเยอร์จึงเก็บการปรับแต่งของตัวเองไว้ และเส้นโค้งถูกนำมาเป็นเส้นโค้งยกกำลังที่ใกล้เคียงที่สุด</value></data>

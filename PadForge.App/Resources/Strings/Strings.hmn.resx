@@ -2721,8 +2721,10 @@ PadForge sau tsis tau cov ntsiab lus rau crash.log ib sab ntawm PadForge.exe. Yo
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Xaiv hom pointer uas qhov kev ua no siv.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Hom pointer</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Layer shift</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Kev ci ntawm Guide LED</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Hloov layer</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Qhib menu</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Teeb xim Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Pleev ib xim rau cov khoom siv Razer uas muab rau lub virtual controller no, thiab txhua lub khoom siv Razer hom ntawd, thaum qhov kev ua khiav.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Rau lub sij hawm saum toj no, pleev xim no rau cov khoom siv Razer uas muab rau lub virtual controller no thiab rau txhua lub khoom siv Razer hom ntawd, los yog rau txhua lub khoom siv Razer thaum muab kab Razer Chroma. Nws hloov lub teeb uas txhua lub virtual controller teeb hauv Teeb thiab suab, ces muab lub teeb rov qab. Yog xav tuav cov xim ntev li ntev tus trigger raug tuav, siv Thaum nias tuav nrog Txog thaum tso. Thaum ob tug macro pleev ib zaug, tus nyob qis dua hauv daim ntawv yeej, yog li muab ib tug macro nias puv tso rau hauv qab nws tus ntxaib nias maj mam. Thaum macro ntawm ob lub virtual controller pleev tib hom khoom siv Razer, tus naj npawb player me dua yeej. Yuav tsum muaj Razer Synapse khiav.</value></data>
@@ -2738,6 +2740,8 @@ PadForge sau tsis tau cov ntsiab lus rau crash.log ib sab ntawm PadForge.exe. Yo
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} rau {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Hloov mus rau layer {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Dhia slot no mus rau layer shift uas xaiv. Layer nyob qhib mus txog thaum muaj lwm qhov hloov, ib qho activator Latch lossis Cycle, los yog kev hloov profile. Base rov qab mus rau layer base. Muab macro no rau ib lub layer saum toj no kom tib lub khawm dhia txawv rau txhua layer.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Qhib menu: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Qhib ib lub ntawm slot no cov menu ib yam li thaum nias nws qhov Qhib nrog. Lub menu uas twb qhib ntawm slot no kaw, thiab lub tshiab kaw raws li nws tus kheej cov kev teeb tsa. Thaum nws lub layer tsis qhib, tsis muaj dab tsi tshwm sim.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED ntawm khawm Guide</value></data>
   <data name="Pad_Lighting_GuideLed_Brightness" xml:space="preserve"><value>Kev ci</value></data>
   <data name="Pad_Lighting_GuideLed_Brightness_Tooltip" xml:space="preserve"><value>Kev ci ntawm LED khawm Guide txij 0% (kaw) txog 100% (puv). Siv thaum hom yog Kev ci ruaj.</value></data>
@@ -3005,19 +3009,19 @@ PadForge sau tsis tau cov ntsiab lus rau crash.log ib sab ntawm PadForge.exe. Yo
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Ua ib zaug thaum koj tso: tsa koj tus ntiv tes ntawm pad, los yog cia stick rov dhia mus nruab nrab thaum ib lub cell ci.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Binding raug tuav tag nrho lub sij hawm lub cell ci. Tsis tas nias.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Ntxiv ib lub cell nruab nrab, xaiv thaum stick lossis ntiv tes nyob hauv Deadzone pib.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Rau cov stick, yuav thawb deb npaum li cas ua ntej cov cell nplhaib ci, thiab ua ntej menu qhib thaum Qhib nrog khoob. Ntawm menu radial nws kuj yog cheeb tsam nruab nrab rau ob qho stick thiab touchpad: nyob hauv nws, lub cell nruab nrab raug xaiv thaum muaj ib lub.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Rau cov stick, yuav thawb deb npaum li cas ua ntej cov cell nplhaib ci, thiab ua ntej menu qhib thaum kev thawb yog qhov uas qhib nws. Ntawm menu radial nws kuj yog cheeb tsam nruab nrab rau ob qho stick thiab touchpad: nyob hauv nws, lub cell nruab nrab raug xaiv thaum muaj ib lub.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Kos txhua lub cell lub npe rau ntawm overlay ntawm screen.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Qhia ntawm web controller</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Qhia menu no ua ib nplooj ntawm web controller qhov layout Menu web, qhov uas kov ib lub tile ua nws lub cell.</value></data>
   <data name="Menu_Position_Tip" xml:space="preserve"><value>Qhov chaw nruab nrab ntawm overlay nyob ntawm screen, ua feem pua. 50 thiab 50 yog nruab nrab.</value></data>
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Loj me ntawm overlay, ua feem pua ntawm nws qhov loj li qub.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Ntawv uas qhia ntawm lub cell no hauv overlay.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Yam uas lub cell no ua thaum nws ua haujlwm: “Key keyboard” nias ib lub key keyboard, “Khawm controller” nias ib lub khawm ntawm slot no lub virtual controller. Lub cell uas teeb rau “Tsis muaj” tseem ua haujlwm ua qhov chaw los menu item rau mapping thiab macro trigger.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Yam uas lub cell no ua thaum nws ua haujlwm: “Key keyboard” nias ib lub key keyboard, “Khawm controller” nias ib lub khawm ntawm slot no lub virtual controller, “Macro” khiav ib qho ntawm slot no cov macro, thiab “Qhib menu” kaw lub menu no thiab qhib lwm lub. Lub cell uas teeb rau “Tsis muaj” tseem ua haujlwm ua qhov chaw los menu item rau mapping thiab macro trigger.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Nyeem los ntawm cov controller tiag uas muab rau slot no, tsis yog los ntawm virtual controller qhov layout. Cov cell hauv qab no qhia tias menu xa tawm dab tsi.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Axis koj xaiv</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Tsav X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Tsav Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Ntes ob tug axis twg los tau los tsav menu, txhua tug thawb dhau Deadzone pib. Thaum Qhib nrog khoob, qhov thawb ntawd kuj qhib menu thiab. Qhov no yog txoj kev uas joystick, log, thiab lwm yam khoom siv uas tsis yog gamepad muaj menu.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Ntes ob tug axis twg los tau los tsav menu, txhua tug thawb dhau Deadzone pib. Thaum kab hauv qab Qhib nrog hais li ntawd, qhov thawb ntawd kuj qhib menu thiab. Qhov no yog txoj kev uas joystick, log, thiab lwm yam khoom siv uas tsis yog gamepad muaj menu.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Input nias</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Lub khawm uas hom Thaum nias thiab Thaum tso nias siv, ntes tau los ntawm txhua lub khoom siv uas muab. Khoob yuav siv host tus neej ntawd: nias stick lossis nias trackpad. Axis koj xaiv tsis muaj neej ntawd, yog li ntes ib qho kom siv cov hom no.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(neej ntawd ntawm host)</value></data>
@@ -3185,6 +3189,7 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="MacroAction_Type_VoiceListenWhileHeld" xml:space="preserve"><value>Mloog suab (Thaum tuav)</value></data>
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Nias kom hais rau Macro suab: thaum tuav macro no, tus paub lus mloog. Teeb Mloog rau Nias kom hais hauv Tswj macro suab.</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (tsis muaj macro no)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (tsis muaj menu no)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -3239,7 +3244,7 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Txav nrog</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Lub input physical uas txav lub cell uas highlight thaum layer khaws menu no qhib.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Nyeem los ntawm cov controller physical uas muab rau slot no. Layer qhib menu, thiab input no txav nws. Nws cov cell qhia tias nws output dab tsi.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Qhov input uas txav menu no, nyeem los ntawm cov controller uas muab rau slot no. Thaum Qhib nrog khoob, nws kuj qhib menu thiab: ib tug stick thaum thawb dhau Deadzone pib, ib lub touchpad thaum kov.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Qhov input uas txav menu no, nyeem los ntawm cov controller uas muab rau slot no. Thaum kab hauv qab Qhib nrog hais li ntawd, nws kuj qhib menu thiab: ib tug stick thaum thawb dhau Deadzone pib, ib lub touchpad thaum kov.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Loj me icon</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Icon loj me piv rau qhov icon ib txwm ntawm menu, txij 25% txog 200%. Tshem icon yuav rov teeb nws mus rau 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Tuav binding ntawm lub cell uas highlight thaum Input nias raug tuav. Lub radial nruab nrab uas highlight tuaj yeem ua haujlwm thaum stick so.</value></data>
@@ -5034,7 +5039,7 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Keyboard teeb nws cov yuam sij li cas thiab tus controller xaiv lawv li cas.</value></data>
   <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Txhua ib nrab ntawm keyboard muaj nws tus kheej input txav thiab nws tus kheej input ntaus.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Rov pib dua qauv</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Txhua yam input ntawm ib lub cuab yeej uas muab rau slot no, suav nrog ib qho touchpad gesture los sis ib lub menu cell, los sis ob qho tuav ua ke. Tib qho input ntawd kaw keyboard, tshwj tsis yog ib qho tswj keyboard siv nws thiab. Khoob txhais tau tias tsis muaj input qhib nws.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Txhua yam input ntawm ib lub cuab yeej uas muab rau slot no, suav nrog ib qho touchpad gesture los sis ib lub menu cell, los sis ob qho tuav ua ke. Tib qho input ntawd kaw keyboard, tshwj tsis yog ib qho tswj keyboard siv nws thiab. Khoob txhais tau tias keyboard tsis muaj input ntawm nws tus kheej uas qhib nws.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Rov pib dua Opens With</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Qhib rau cov thawv ntawv</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Kev tswj keyboard</value></data>
@@ -5098,10 +5103,11 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Qhib los sis kaw keyboard thaum tso Qhib nrog ua ntej lub sijhawm tuav. Nias ntev dua tsis ua dab tsi.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Qhib los sis kaw keyboard thaum nias Qhib nrog peb zaug hauv lub sijhawm nias.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Qhib los sis kaw keyboard thaum lub sijhawm nias xaus tom qab nias Qhib nrog ib zaug. Nias zaum ob hauv lub sijhawm ntawd yuav tso tseg nws.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Txhua yam input ntawm ib lub cuab yeej uas muab rau slot no, suav nrog ib qho touchpad gesture los sis ib lub menu cell, los sis ob qho tuav ua ke. Qhib thaum txiav txim seb nws qhov nias qhib thiab kaw menu li cas, thiab Txav nrog ces tsuas txav qhov highlight xwb. Khoob txhais tau tias Txav nrog qhib menu.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Txhua yam input ntawm ib lub cuab yeej uas muab rau slot no, suav nrog ib qho touchpad gesture los sis ib lub menu cell, los sis ob qho tuav ua ke. Qhib thaum txiav txim seb nws qhov nias qhib thiab kaw menu li cas, thiab Txav nrog ces tsuas txav qhov highlight xwb. Thaum Qhib nrog khoob, kab ntawv hauv qab nws qhia tias yam twg qhib menu.</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Thawb {0} qhib menu</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Nias {0} qhib menu</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Kov {0} qhib menu</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Ib lub cell ntawm {0} qhib menu</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Qhov nias Qhib nrog uas qhib los sis kaw menu.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Qhib los sis kaw menu tam sim thaum nias Qhib nrog.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Qhib los sis kaw menu thaum tso Qhib nrog.</value></data>
@@ -5639,4 +5645,6 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="About_FlydigiVaderRefs" xml:space="preserve"><value>Cov ntaub ntawv siv rau Flydigi Vader</value></data>
   <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Thaiv {0}</value></data>
   <data name="About_ConcentusDesc" xml:space="preserve"><value>Opus encoder thiab decoder rau DualSense lub suab hla Bluetooth thiab rau Remote Play lub suab. Los ntawm Logan Stromberg.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Lub menu uas lub cell no qhib. Lub menu no kaw, thiab lub menu uas xaiv qhib ib yam li thaum nias nws qhov Qhib nrog. Lub menu uas xaiv kaw raws li nws tus kheej cov kev teeb tsa. Thaum nws lub layer tsis qhib, lub cell tsis ua dab tsi.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Nws cov sub-menu tau los ua cov menu cais. Txhua lub qhib thaum koj tso tus stick ntawm nws lub slot.</value></data>
 </root>

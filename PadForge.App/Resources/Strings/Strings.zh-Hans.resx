@@ -3438,6 +3438,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>选择要放入声音包的声音文件</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>宏</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>此单元格触发的宏。单元格触发期间应用宏自身的触发模式。</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>此单元格打开的菜单。此菜单关闭，所选菜单打开，如同其“打开方式”被按下一样。所选菜单按其自身的设置关闭。当它所在的层未激活时，此单元格不执行任何操作。</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>选择此单元格的图标：表情符号、图标包中的条目或图像文件。</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>无图标</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>选择图标</value></data>
@@ -4624,8 +4625,10 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>选择此动作应用的指针模式。</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>指针模式</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>切换层</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>菜单</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Guide 指示灯亮度</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>切换层</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>打开菜单</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>设置 Chroma 颜色</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>在动作运行期间，将分配给此虚拟控制器的 Razer 设备，以及与它们同类的其他所有 Razer 设备，点亮为同一种颜色。</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>在上方设定的时长内，将分配给此虚拟控制器的 Razer 设备，以及与它们同类的其他所有 Razer 设备，点亮为此颜色。分配了 Razer Chroma 行时，则点亮所有 Razer 设备。此颜色优先于任何虚拟控制器在“灯光与音频”中设置的灯光，之后再交还灯光。若要在按住触发器期间一直保持该颜色，请将“按住时”与“直到释放”一起使用。两个宏同时着色时，列表中靠下的宏优先，因此请把完全按下的宏放在轻按宏的下方。两个虚拟控制器上的宏为同一类 Razer 设备着色时，玩家编号较小的一方优先。需要运行 Razer Synapse。</value></data>
@@ -4641,6 +4644,8 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0}，持续 {1} 毫秒</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>切换到层{0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>将此插槽切换到所选的Shift层。该层保持激活，直到下一次切换、Latch或Cycle激活器或配置文件切换。Base返回基础层。配合上方的层限定，同一按钮可在不同层上执行不同跳转。</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>打开菜单:{0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>打开此插槽的某个菜单，如同其“打开方式”被按下一样。此插槽上原先打开的菜单会关闭，新菜单按其自身的设置关闭。当它所在的层未激活时，不会发生任何事。</value></data>
   <data name="Pad_ResetSensorBarPos" xml:space="preserve"><value>重置感应条位置</value></data>
   <data name="Pad_ResetSensorBarComp" xml:space="preserve"><value>重置垂直偏移</value></data>
   <data name="Pad_ResetIrSmoothing" xml:space="preserve"><value>重置平滑</value></data>
@@ -5233,7 +5238,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>松手时触发一次:在单元格高亮时抬起手指离开触摸板,或让摇杆弹回中心。</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>单元格高亮期间绑定一直保持按下。无需按压。</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>添加一个中心单元格,摇杆或手指停在触发死区内时选中它。</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>对摇杆而言,决定推动多远后高亮环上的单元格,以及在“打开方式”为空时打开菜单。在径向菜单中,它同时也是摇杆和触摸板的中心区域:在其内部,若存在中心单元格则选中它。</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>对摇杆而言，决定推动多远后高亮环上的单元格，以及当菜单由推动打开时，推动多远后打开菜单。在径向菜单中，它同时也是摇杆和触摸板的中心区域：在其内部，若存在中心单元格则选中它。</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>在屏幕悬浮层上绘制每个单元格的标签。</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>在网页控制器上显示</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>将此菜单显示为网页控制器“Web Menus”布局中的一页。点按图块即可触发其单元格。</value></data>
@@ -5241,12 +5246,12 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>悬浮层大小(相对正常大小的百分比)。</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>悬浮层不透明度。100% 为完全不透明。</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>悬浮层中此单元格上显示的文字。</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>单元格触发时的动作：“键盘按键”按下键盘按键，“控制器按钮”按下此插槽虚拟控制器上的按钮。设为“无”的单元格仍会作为菜单项来源触发，可用于映射和宏触发器。</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>单元格触发时的动作：“键盘按键”按下键盘按键，“控制器按钮”按下此插槽虚拟控制器上的按钮，“宏”触发此插槽的某个宏，“打开菜单”关闭此菜单并打开另一个菜单。设为“无”的单元格仍会作为菜单项来源触发，可用于映射和宏触发器。</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>读取自分配到此插槽的物理控制器，而非虚拟控制器的布局。菜单输出什么由下方的单元格决定。</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>自定义轴</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>操控轴X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>操控轴Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>录制任意两个轴来操控菜单,每个轴都推过激活死区。“打开方式”为空时,这一推也会打开菜单。摇杆、方向盘等非手柄设备就是通过这种方式承载菜单的。</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>录制任意两个轴来操控菜单,每个轴都推过激活死区。当“打开方式”下方的文字如此说明时,这一推也会打开菜单。摇杆、方向盘等非手柄设备就是通过这种方式承载菜单的。</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>点击输入</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>「按下时」和「松开按压时」触发模式使用的按钮,可从任何已分配设备录制。留空则使用打开方式的默认值:摇杆按键或触摸板按键。自定义轴没有默认值,要使用这些模式请录制一个按钮。</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(默认)</value></data>
@@ -5568,6 +5573,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>语音宏的按键说话：按住此宏时识别器收听。请在管理语音宏中将收听设为"按键说话"。</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>麦克风</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0}（无此宏）</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0}（无此菜单）</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5681,7 +5687,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>操控输入</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>在层保持菜单打开期间，用于移动高亮单元格的物理输入。</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>从分配给此插槽的物理控制器读取。层打开菜单，此输入进行操控。输出内容由其单元格决定。</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>操控此菜单的输入,读取自分配到该插槽的物理控制器。“打开方式”为空时,它也会打开菜单：摇杆推过激活死区后打开,触摸板触碰即打开。</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>操控此菜单的输入,读取自分配到该插槽的物理控制器。当“打开方式”下方的文字如此说明时,它也会打开菜单：摇杆推过激活死区后打开,触摸板触碰即打开。</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>图标大小</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>相对于菜单默认图标大小的比例，范围 25% 到 200%。清除图标后恢复为 100%。</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>按住点击输入期间保持高亮单元格的绑定。摇杆静止时，高亮的轮盘中心也可触发。</value></data>
@@ -6516,7 +6522,6 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>此配置文件指定了一个特殊动作，但其 Profiles 文件夹旁的 Actions.xml 中没有它：{0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>此设置未导入：{0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD 会阻止这些输入传到 Windows。请在设备页面为 {0} 开启拦截已映射的输入，这会拦截此配置文件映射的输入。</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>其子菜单变成了同一圆环上的更多插槽。</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>在摇杆回中或层结束时确认。不使用 reWASD 的应用按钮。</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>该文件将两个控制器分开处理。在 PadForge 中，插槽上的任何控制器都会触发这些映射。</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>移动速度或快速甩动未导入。</value></data>
@@ -6702,7 +6707,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>雏菊轮盘：先选八组之一，再选该组的四个字符之一。</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>重置布局</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>打开方式</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>分配给此槽位的设备上的任意输入（包括触控板手势或菜单单元格），或同时按住的两个输入。同一输入也会关闭键盘，除非某个键盘控制也使用它。留空表示没有输入能打开它。</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>分配给此槽位的设备上的任意输入（包括触控板手势或菜单单元格），或同时按住的两个输入。同一输入也会关闭键盘，除非某个键盘控制也使用它。留空表示没有专属于它的输入来打开它。</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>重置打开方式</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>为文本框打开</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>在 Windows 应用和浏览器中，无需按键。游戏自己绘制文本框，因此在游戏中用上方的输入打开，或在“由层保持菜单打开”开启时用其层打开。</value></data>
@@ -6787,10 +6792,11 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>“打开方式”在保持时间之前松开时，打开或关闭键盘。更长的按压不起作用。</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>“打开方式”在连按时间内按下三次时，打开或关闭键盘。</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>“打开方式”按下一次后连按时间结束时，打开或关闭键盘。在该时间内再按第二次则取消。</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>分配给此槽位的设备上的任意输入（包括触控板手势或菜单单元格），或同时按住的两个输入。“打开时机”决定其按法如何打开和关闭菜单，此后“操控输入”只负责移动高亮。留空表示由“操控输入”打开菜单。</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>分配给此槽位的设备上的任意输入（包括触控板手势或菜单单元格），或同时按住的两个输入。“打开时机”决定其按法如何打开和关闭菜单，此后“操控输入”只负责移动高亮。当“打开方式”为空时，其下方的一行文字会说明由什么打开此菜单。</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>推动{0}即可打开菜单</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>按下{0}即可打开菜单</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>触碰{0}即可打开菜单</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>{0}的一个单元格可打开菜单</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>“打开方式”中用于打开或关闭菜单的按法。</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>“打开方式”一按下，就打开或关闭菜单。</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>“打开方式”松开时，打开或关闭菜单。</value></data>
@@ -7327,6 +7333,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>每个方向在推动期间持续保持按下（Steam 的模拟仿真会让它脉冲开关，推得越远脉冲越长）</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>轻按激活方式用在没有模拟读数的输入上（Steam 永远不会触发它）</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>在 reWASD 中，{0} 仍会传到 Windows，因为文件映射了它但没有取消映射。开启拦截已映射的输入后，PadForge 会拦截它。</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>其子菜单变成了各自独立的菜单。在其插槽上松开摇杆时，相应的子菜单就会打开。</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows 按推动的角度来调整放射状摇杆的 {0}。PadForge 的摇杆卡片对笔直推动的处理一致，对斜向推动的处理则不同。</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows 按移动的角度来调整每个轴上的陀螺仪死区。PadForge 会在每个轴上去掉整个死区，因此笔直的移动表现一致，缓慢的斜向移动则开始得更晚。</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>各层对 {0} 的调节不同，因此每层保留各自的调节设置，曲线则导入为最接近的幂曲线。</value></data>

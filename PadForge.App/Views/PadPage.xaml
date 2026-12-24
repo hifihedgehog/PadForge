@@ -15420,6 +15420,26 @@
                                             </controls:FlexLinePanel>
                                         </StackPanel>
                                                         </DataTemplate>
+                                    <!-- Open Menu card (#630): one-shot opening of a menu of
+                                         this slot. The step itself holds the list, since the
+                                         menus are the slot's own and change while the card is
+                                         open. -->
+                                                        <DataTemplate x:Key="StepFieldsOpenMenu">
+                                        <StackPanel common:Reach.Class="Asks" common:Reach.Why="SendsInput">
+                                            <TextBlock Text="{Binding Macro_OpenMenu_Hint, Source={x:Static strings:Strings.Instance}}"
+                                                       FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"
+                                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                                            <controls:FlexLinePanel Style="{DynamicResource RowOptionLine}">
+                                                <TextBlock Style="{DynamicResource RowOptionLabel}" Text="{Binding Macro_OpenMenuName, Source={x:Static strings:Strings.Instance}}"/>
+                                                <ComboBox VerticalAlignment="Center" MinWidth="240" common:ComboBoxWidthBehavior.SizeToItems="True"
+                                                          ItemsSource="{Binding OpenMenuChoices}"
+                                                          AutomationProperties.Name="{Binding Macro_OpenMenuName, Source={x:Static strings:Strings.Instance}}"
+                                                          DisplayMemberPath="Label" SelectedValuePath="Value"
+                                                          SelectedValue="{Binding OpenMenuId, Mode=TwoWay}"/>
+                                                <reset:SettingResetButton controls:FlexLinePanel.AtEnd="True" Margin="{DynamicResource RowOptionResetMargin}" Command="{Binding ResetSettingCommand}" CommandParameter="OpenMenuId" SettingLabel="{Binding Macro_OpenMenuName, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_MacroAction_OpenMenuId_62701"/>
+                                            </controls:FlexLinePanel>
+                                        </StackPanel>
+                                                        </DataTemplate>
                                     <!-- Guide LED brightness card (#209): one transient
                                          brightness write for every capable controller on
                                          the slot (Xbox over USB, 2015 Steam Controller). -->
@@ -16140,6 +16160,7 @@
                                                                 <controls:ShownPart PartTemplate="{StaticResource StepFieldsPointerModeCycle}" Show="{Binding IsPointerModeCycleType}"/>
                                                                 <controls:ShownPart PartTemplate="{StaticResource StepFieldsPointerModeSet}" Show="{Binding IsPointerModeSetType}"/>
                                                                 <controls:ShownPart PartTemplate="{StaticResource StepFieldsSwitchLayer}" Show="{Binding IsSwitchLayerType}"/>
+                                                                <controls:ShownPart PartTemplate="{StaticResource StepFieldsOpenMenu}" Show="{Binding IsOpenMenuType}"/>
                                                                 <controls:ShownPart PartTemplate="{StaticResource StepFieldsGuideLedBrightness}" Show="{Binding IsGuideLedBrightnessType}"/>
                                                                 <controls:ShownPart PartTemplate="{StaticResource StepFieldsAnyRumbleSet}" Show="{Binding IsAnyRumbleSetType}"/>
                                                                 <controls:ShownPart PartTemplate="{StaticResource StepFieldsAnyRumbleStop}" Show="{Binding IsAnyRumbleStopType}"/>
@@ -16948,9 +16969,9 @@
                                                                              ToolTip="{Binding Menu_CellLabel_Tip, Source={x:Static strings:Strings.Instance}}"/>
                                                                     <reset:SettingResetButton controls:FlexLinePanel.AtEnd="True" Margin="{DynamicResource RowOptionResetMargin}" Command="{Binding ResetSettingCommand}" CommandParameter="Label" SettingLabel="{Binding Menu_Cell_Name, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_MenuCellItem_Label"/>
                                                                 </controls:FlexLinePanel>
-                                                                <!-- What the cell does when it fires: the kind, then the key, the button or the
-                                                                     macro of that kind. The pickers size to their widest item, one width
-                                                                     group each, so no long option name is cut off in any language. -->
+                                                                <!-- What the cell does when it fires: the kind, then the key, the button, the
+                                                                     macro or the menu of that kind. The pickers size to their widest item, one
+                                                                     width group each, so no long option name is cut off in any language. -->
                                                                 <controls:FlexLinePanel Style="{DynamicResource RowOptionLine}">
                                                                     <TextBlock Style="{DynamicResource RowOptionLabel}" Text="{Binding Menu_Cell_Action, Source={x:Static strings:Strings.Instance}}" ToolTip="{Binding Menu_BindingKind_Tip, Source={x:Static strings:Strings.Instance}}"/>
                                                                     <ComboBox VerticalAlignment="Center" MinWidth="140"
@@ -16984,6 +17005,15 @@
                                                                               DisplayMemberPath="Label" SelectedValuePath="Descriptor"
                                                                               SelectedValue="{Binding SelectedMacroName, Mode=TwoWay}"
                                                                               Visibility="{Binding ShowMacroPicker, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                                    <!-- #630 Open Menu cells: the slot's other menus, with a removed one marked. -->
+                                                                    <ComboBox VerticalAlignment="Center" AutomationProperties.Name="{Binding Macro_OpenMenuName, Source={x:Static strings:Strings.Instance}}" MinWidth="140" Margin="8,0,0,0"
+                                                                              common:ComboBoxWidthBehavior.SizeToItems="True"
+                                                                              common:ComboBoxWidthBehavior.WidthGroup="MenuCellMenuCombos"
+                                                                              ToolTip="{Binding Menu_OpenMenuPicker_Tip, Source={x:Static strings:Strings.Instance}}"
+                                                                              ItemsSource="{Binding MenuOptions}"
+                                                                              DisplayMemberPath="Label" SelectedValuePath="Value"
+                                                                              SelectedValue="{Binding SelectedMenuId, Mode=TwoWay}"
+                                                                              Visibility="{Binding ShowMenuPicker, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                                                     <reset:SettingResetButton controls:FlexLinePanel.AtEnd="True" Margin="{DynamicResource RowOptionResetMargin}" Command="{Binding ResetSettingCommand}" CommandParameter="BindingKind" SettingLabel="{Binding Menu_Cell_Action, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_MenuCellItem_BindingKind"/>
                                                                 </controls:FlexLinePanel>
                                                                 <!-- The cell's icon: an emoji, a pack entry or an image file, from the shared

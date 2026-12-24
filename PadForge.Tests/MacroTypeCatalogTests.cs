@@ -82,6 +82,7 @@ namespace PadForge.Tests
             Assert.Equal(s.Macro_Cat_Flow, CatOf(MacroActionType.ComboBreak));
             Assert.Equal(s.Macro_Cat_Flow, CatOf(MacroActionType.CycleTapList));
             Assert.Equal(s.Macro_Cat_Layers, CatOf(MacroActionType.SwitchLayer));
+            Assert.Equal(s.Macro_Cat_Layers, CatOf(MacroActionType.OpenMenu));
             Assert.Equal(s.Macro_Cat_Mouse, CatOf(MacroActionType.MoveMouseToScreenPosition));
             Assert.Equal(s.Macro_Cat_System, CatOf(MacroActionType.RunProgram));
             Assert.Equal(s.Macro_Cat_VcAxes, CatOf(MacroActionType.ToggleWheel));

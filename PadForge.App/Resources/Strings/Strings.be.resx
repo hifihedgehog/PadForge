@@ -4451,6 +4451,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Выберыце гукавыя файлы для пакета</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Макрас</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Макрас, які запускае гэтая ячэйка. Пакуль ячэйка актывавана, дзейнічае ўласны рэжым запуску макраса.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Меню, якое адкрывае гэтая ячэйка. Гэтае меню закрываецца, а выбранае адкрываецца так, нібы націснулі яго «Адкрываецца праз». Выбранае меню закрываецца паводле ўласных налад. Пакуль яго слой неактыўны, ячэйка нічога не робіць.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Выберыце значок гэтай ячэйкі: эмодзі, элемент з пакета значкоў або файл выявы.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Без значка</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Выберыце значок</value></data>
@@ -4891,8 +4892,10 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Выберыце рэжым паказальніка, які задае гэта дзеянне.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Рэжым паказальніка</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Слой</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Меню</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Яркасць LED кнопкі Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Пераключыць слой</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Адкрыць меню</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Задаць колер Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Пакуль дзеянне выконваецца, афарбоўвае ў адзін колер прылады Razer, прызначаныя гэтаму віртуальнаму кантролеру, і ўсе іншыя прылады Razer тых жа тыпаў.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>На працягу зададзенага вышэй часу афарбоўвае гэтым колерам прылады Razer, прызначаныя гэтаму віртуальнаму кантролеру, і ўсе іншыя прылады Razer тых жа тыпаў, а калі прызначаны радок Razer Chroma, то ўсе прылады Razer. Перавызначае падсветку, якую задае любы віртуальны кантролер у раздзеле «Святло і гук», а потым вяртае яе. Каб утрымліваць колер, пакуль утрымліваецца запуск, выкарыстоўвайце «Пакуль утрымліваецца» разам з «Да адпускання». Калі два макрасы афарбоўваюць адначасова, перавагу мае той, што ніжэй у спісе, таму размяшчайце макрас поўнага націску ніжэй за яго двайніка для лёгкага націску. Калі макрасы на двух віртуальных кантролерах афарбоўваюць прылады Razer аднаго тыпу, перавагу мае меншы нумар гульца. Патрабуецца запушчаны Razer Synapse.</value></data>
@@ -4908,6 +4911,8 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} на {1} мс</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Пераключыць на слой {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Пераключае гэты слот на выбраны слой. Слой застаецца актыўным да наступнага пераключэння, актыватара «Фіксацыя» або «Цыкл» ці змены профілю. «Базавы» вяртае да базавага слоя. Абмяжуйце гэты макрас слоем вышэй, каб адна і тая ж кнопка пераключала па-рознаму ў розных слаях.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Адкрыць меню: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Адкрывае адно з меню гэтага слота так, нібы націснулі яго «Адкрываецца праз». Меню, якое было адкрыта на гэтым слоце, закрываецца, а новае закрываецца паводле ўласных налад. Пакуль яго слой неактыўны, нічога не адбываецца.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED кнопкі Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Свячэнне кнопкі Guide або Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Яркасць падсветкі кнопкі Guide або Home. Кантролеры Xbox One і навейшыя прымаюць яе па USB. Steam Controller 2015 года прымае яе пры любым падключэнні, і ўсе Steam Controller маюць адну агульную яркасць. Switch Pro Controller і правыя Joy-Con (асобна, у пары або ў зараднай ручцы) прымаюць яе пры любым падключэнні.</value></data>
@@ -5289,7 +5294,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Спрацоўвае адзін раз, калі вы адпускаеце: падніміце палец з панэлі або дайце стыку вярнуцца ў цэнтр, пакуль ячэйка вылучана.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Прызначэнне ўтрымліваецца ўвесь час, пакуль ячэйка вылучана. Націскаць не трэба.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Дадае цэнтральную ячэйку, якая выбіраецца, пакуль стык або палец знаходзіцца ўнутры мёртвай зоны ўключэння.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Для стыкоў: наколькі далёка трэба адхіліць, каб ячэйкі кола вылучыліся, а таксама каб меню адкрылася, пакуль «Адкрываецца праз» пустое. У радыяльных меню гэта таксама цэнтральная вобласць для стыкоў і сэнсарных панэляў: унутры яе выбіраецца цэнтральная ячэйка, калі яна ёсць.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Для стыкоў: наколькі далёка трэба адхіліць, каб ячэйкі кола вылучыліся, а таксама каб меню адкрылася, калі яго адкрывае адхіленне. У радыяльных меню гэта таксама цэнтральная вобласць для стыкоў і сэнсарных панэляў: унутры яе выбіраецца цэнтральная ячэйка, калі яна ёсць.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Маляваць подпіс кожнай ячэйкі на экраннай накладцы.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Паказваць на вэб-кантролеры</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Паказвае гэта меню як старонку макета «Вэб-меню» вэб-кантролера, дзе дотык да плітцы запускае яе ячэйку.</value></data>
@@ -5297,12 +5302,12 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Памер накладкі ў працэнтах ад звычайнага.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Непразрыстасць накладкі. 100% значыць цалкам непразрыстая.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Тэкст, які паказваецца на гэтай ячэйцы ў накладцы.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Што робіць гэтая ячэйка, калі спрацоўвае: «Клавіша клавіятуры» націскае клавішу клавіятуры, «Кнопка кантролера» націскае кнопку на віртуальным кантролеры гэтага слота. Ячэйка са значэннем «Няма» ўсё роўна спрацоўвае як крыніца элемента меню для прызначэнняў і трыгераў макрасаў.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Што робіць гэтая ячэйка, калі спрацоўвае: «Клавіша клавіятуры» націскае клавішу клавіятуры, «Кнопка кантролера» націскае кнопку на віртуальным кантролеры гэтага слота, «Макрас» запускае адзін з макрасаў гэтага слота, а «Адкрыць меню» закрывае гэтае меню і адкрывае іншае. Ячэйка са значэннем «Няма» ўсё роўна спрацоўвае як крыніца элемента меню для прызначэнняў і трыгераў макрасаў.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Чытаецца з фізічных кантролераў, прызначаных гэтаму слоту, а не з раскладкі віртуальнага кантролера. Ячэйкі ніжэй вызначаюць, што выдае меню.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Свае восі</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Кіраванне па X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Кіраванне па Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Запішыце любыя дзве восі для кіравання меню, кожную з іх трэба адхіліць за мёртвую зону ўключэння. Пакуль «Адкрываецца праз» пустое, гэта адхіленне таксама адкрывае меню. Так джойсціки, рулі і іншыя прылады, што не з’яўляюцца геймпадамі, адкрываюць меню.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Запішыце любыя дзве восі для кіравання меню, кожную з іх трэба адхіліць за мёртвую зону ўключэння. Калі радок пад «Адкрываецца праз» паведамляе пра гэта, гэта адхіленне таксама адкрывае меню. Так джойсціки, рулі і іншыя прылады, што не з’яўляюцца геймпадамі, адкрываюць меню.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Увод націску</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Кнопка для рэжымаў запуску «Пры націску» і «Пры адпусканні націску», якую можна запісаць з любой прызначанай прылады. Пустое поле пакідае стандартную кнопку носьбіта: націск стыка або націск трэкпада. У адкрывальнікаў са сваімі восямі стандартнай кнопкі няма, таму запішыце яе, каб карыстацца гэтымі рэжымамі.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(стандарт носьбіта)</value></data>
@@ -5613,6 +5618,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Націсні і кажы для галасавых макрасаў: пакуль гэты макрас утрымліваецца, распазнавальнік слухае. Усталюйце «Праслухоўванне» на «Націсні і кажы» ў «Кіраваць галасавымі макрасамі».</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Мікрафон</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (такога макраса няма)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (такога меню няма)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5726,7 +5732,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Кіраваць праз</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Фізічны ўвод, які кіруе вылучанай ячэйкай, пакуль слой трымае гэтае меню адкрытым.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Чытаецца з фізічных кантролераў, прызначаных гэтаму слоту. Слой адкрывае меню, а гэты ўвод ім кіруе. Яго ячэйкі вызначаюць, што яно выдае.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Увод, які кіруе гэтым меню, чытаецца з фізічных кантролераў, прызначаных слоту. Пакуль Адкрываецца праз пустое, ён адкрывае і меню: стык, калі яго адхіліць за мёртвую зону ўключэння, сэнсарная панэль пры дотыку.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Увод, які кіруе гэтым меню, чытаецца з фізічных кантролераў, прызначаных слоту. Калі радок пад Адкрываецца праз паведамляе пра гэта, ён адкрывае і меню: стык, калі яго адхіліць за мёртвую зону ўключэння, сэнсарная панэль пры дотыку.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Памер значка</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Памер значка адносна звычайнага памеру значкоў меню, ад 25% да 200%. Ачыстка значка скідае яго на 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Утрымлівае прывязку вылучанай ячэйкі, пакуль утрымліваецца «Увод пстрычкі». Вылучаны цэнтр радыяльнага меню можа спрацаваць, пакуль стык у спакоі.</value></data>
@@ -6561,7 +6567,6 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Гэты профіль называе асаблівае дзеянне, якога няма ў Actions.xml побач з яго папкай Profiles: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Гэта налада не перанеслася: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD не пускаў гэтыя ўводы ў Windows. Уключыце Паглынаць прызначаныя ўводы для {0} на старонцы Прылады: гэта спыніць тыя, што прызначае гэты профіль.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Яго падменю сталі дадатковымі слотамі на адным коле.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Прымяняецца, калі стык вяртаецца ў цэнтр або пласт заканчваецца. Кнопка Ужыць у reWASD не выкарыстоўваецца.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Гэты файл трымае два кантролеры асобна. У PadForge гэтыя прызначэнні выконвае любы кантролер на слоце.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Хуткасць руху або рэзкі рух не перанеслася.</value></data>
@@ -6747,7 +6752,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Кола-ромашка: выберыце адну з васьмі груп, потым адзін з яе чатырох сімвалаў.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Скінуць раскладку</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Адкрываецца праз</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Любы ўвод на прыладзе, прызначанай гэтаму слоту, уключна з жэстам сэнсарнай панэлі або ячэйкай меню, або два ўводы разам. Той самы ўвод закрывае клавіятуру, калі яго не выкарыстоўвае таксама які-небудзь элемент кіравання клавіятурай. Пустое поле значыць, што ніякі ўвод яе не адкрывае.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Любы ўвод на прыладзе, прызначанай гэтаму слоту, уключна з жэстам сэнсарнай панэлі або ячэйкай меню, або два ўводы разам. Той самы ўвод закрывае клавіятуру, калі яго не выкарыстоўвае таксама які-небудзь элемент кіравання клавіятурай. Пустое поле значыць, што ў яе няма ўласнага ўводу, які б яе адкрываў.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Скінуць «Адкрываецца праз»</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Адкрываць для тэкставых палёў</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>У праграмах Windows і браўзерах, без кнопкі. Гульні малююць свае тэкставыя палі, таму ў гульні клавіятура адкрываецца ўводам вышэй або яго слоем, калі ўключана Слой трымае меню адкрытым.</value></data>
@@ -6832,10 +6837,11 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Адкрывае або закрывае клавіятуру, калі Адкрываецца праз адпушчана раней, чым мінуў час утрымання. Больш доўгі націск нічога не робіць.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Адкрывае або закрывае клавіятуру, калі Адкрываецца праз націснута тройчы ў акне націску.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Адкрывае або закрывае клавіятуру, калі акно націску заканчваецца пасля аднаго націску Адкрываецца праз. Другі націск у акне скасоўвае гэта.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Любы ўвод на прыладзе, прызначанай гэтаму слоту, уключна з жэстам сэнсарнай панэлі або ячэйкай меню, або два ўводы разам. Адкрываецца пры вызначае, як яго націск адкрывае і закрывае меню, а Кіраваць праз тады толькі перамяшчае вылучэнне. Пустое поле значыць, што меню адкрывае Кіраваць праз.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Любы ўвод на прыладзе, прызначанай гэтаму слоту, уключна з жэстам сэнсарнай панэлі або ячэйкай меню, або два ўводы разам. Адкрываецца пры вызначае, як яго націск адкрывае і закрывае меню, а Кіраваць праз тады толькі перамяшчае вылучэнне. Калі поле «Адкрываецца праз» пустое, радок пад ім паказвае, што адкрывае меню.</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Меню адкрываецца, калі адхіліць: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Меню адкрываецца пры націску: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Меню адкрываецца пры дотыку: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Меню адкрываецца праз ячэйку меню: {0}</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Націск Адкрываецца праз, які адкрывае або закрывае меню.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Адкрывае або закрывае меню, як толькі націснута Адкрываецца праз.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Адкрывае або закрывае меню, калі Адкрываецца праз адпушчана.</value></data>
@@ -7372,6 +7378,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>кожны кірунак утрымліваецца, пакуль ён націснуты (аналагавая эмуляцыя Steam уключае і выключае яго імпульсамі, якія даўжэйшыя пры большым адхіленні)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>актыватар мяккага націску на ўводзе без аналагавага чытання (Steam ніколі яго не запускае)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>У reWASD {0} усё роўна трапляе ў Windows, бо файл прызначае яго без скасавання. Калі ўключана Паглынаць прызначаныя ўводы, PadForge яго стрымлівае.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Яго падменю сталі асобнымі меню. Кожнае адкрываецца, калі адпусціць стык на яго слоце.</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows фармуе {0} радыяльнага стыка па вуглу націску. Картка налад стыка ў PadForge прамы націск праводзіць аднолькава, а дыяганальны па-іншаму.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows памяншае мёртвую зону гіраскопа на кожнай восі ў залежнасці ад вугла руху. PadForge здымае мёртвую зону на кожнай восі цалкам, таму прамы рух працуе аднолькава, а павольны дыяганальны пачынаецца пазней.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Пласты па-рознаму наладжваюць {0}, таму кожны захоўвае ўласную наладу, а крывая пераносіцца як бліжэйшая ступенная крывая.</value></data>

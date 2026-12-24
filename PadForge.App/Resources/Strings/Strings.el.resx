@@ -4451,6 +4451,7 @@
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Επιλογή αρχείων ήχου για το πακέτο</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Μακροεντολή</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Η μακροεντολή που ενεργοποιεί αυτό το κελί. Όσο το κελί είναι ενεργοποιημένο, ισχύει η λειτουργία εναύσματος της ίδιας της μακροεντολής.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Το μενού που ανοίγει αυτό το κελί. Αυτό το μενού κλείνει και το επιλεγμένο μενού ανοίγει σαν να είχε πατηθεί το «Ανοίγει με» του. Το επιλεγμένο μενού κλείνει σύμφωνα με τις δικές του ρυθμίσεις. Όσο το επίπεδό του δεν είναι ενεργό, το κελί δεν κάνει τίποτα.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Επιλέξτε το εικονίδιο αυτού του κελιού: ένα emoji, μια καταχώριση από πακέτο εικονιδίων ή ένα αρχείο εικόνας.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Χωρίς εικονίδιο</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Επιλογή εικονιδίου</value></data>
@@ -4891,8 +4892,10 @@
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Επιλέξτε τη λειτουργία δείκτη που εφαρμόζει αυτή η ενέργεια.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Λειτουργία δείκτη</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Επίπεδο shift</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Μενού</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Φωτεινότητα LED Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Αλλαγή επιπέδου</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Άνοιγμα μενού</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Ορισμός χρώματος Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Χρωματίζει με ένα χρώμα τις συσκευές Razer που έχουν ανατεθεί σε αυτό το εικονικό χειριστήριο, καθώς και κάθε άλλη συσκευή Razer του ίδιου είδους, όσο εκτελείται η ενέργεια.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Για την παραπάνω διάρκεια, χρωματίζει με αυτό το χρώμα τις συσκευές Razer που έχουν ανατεθεί σε αυτό το εικονικό χειριστήριο και κάθε άλλη συσκευή Razer του ίδιου είδους, ή όλες τις συσκευές Razer όταν έχει ανατεθεί η γραμμή Razer Chroma. Παρακάμπτει τον φωτισμό που ορίζει οποιοδήποτε εικονικό χειριστήριο στην ενότητα «Φωτισμός και ήχος» και έπειτα επιστρέφει τον έλεγχο του φωτισμού. Για να κρατηθεί το χρώμα όσο κρατιέται το έναυσμα, χρησιμοποιήστε το «Όσο κρατιέται» με το «Μέχρι την απελευθέρωση». Όταν δύο μακροεντολές χρωματίζουν ταυτόχρονα, υπερισχύει αυτή που βρίσκεται χαμηλότερα στη λίστα, γι' αυτό τοποθετήστε μια μακροεντολή πλήρους πατήματος κάτω από την αντίστοιχη του ελαφρού πατήματος. Όταν μακροεντολές σε δύο εικονικά χειριστήρια χρωματίζουν το ίδιο είδος συσκευής Razer, υπερισχύει ο μικρότερος αριθμός παίκτη. Απαιτεί να εκτελείται το Razer Synapse.</value></data>
@@ -4908,6 +4911,8 @@
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} για {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Αλλαγή στο επίπεδο {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Μεταφέρει αυτή την υποδοχή στο επιλεγμένο επίπεδο shift. Το επίπεδο μένει ενεργό μέχρι να γίνει άλλη αλλαγή, να χρησιμοποιηθεί ενεργοποιητής «Κλείδωμα» ή «Κυκλική εναλλαγή» ή να αλλάξει το προφίλ. Το «Βασικό» επιστρέφει στο βασικό επίπεδο. Περιορίστε αυτή τη μακροεντολή σε ένα επίπεδο παραπάνω, ώστε το ίδιο κουμπί να μεταφέρει σε διαφορετικό επίπεδο ανάλογα με το επίπεδο.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Άνοιγμα μενού: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Ανοίγει ένα από τα μενού αυτής της υποδοχής σαν να είχε πατηθεί το «Ανοίγει με» του. Το μενού που ήταν ανοιχτό σε αυτή την υποδοχή κλείνει και το νέο κλείνει σύμφωνα με τις δικές του ρυθμίσεις. Όσο το επίπεδό του δεν είναι ενεργό, δεν συμβαίνει τίποτα.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED κουμπιού Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Η λάμψη του κουμπιού Guide ή Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Φωτεινότητα του φωτιζόμενου κουμπιού Guide ή Home. Τα χειριστήρια Xbox One και τα νεότερα τη δέχονται μέσω USB. Το Steam Controller του 2015 τη δέχεται σε οποιαδήποτε σύνδεση, και όλα τα Steam Controller μοιράζονται μία φωτεινότητα. Τα Switch Pro Controller και τα δεξιά Joy-Con (μόνα τους, σε ζεύγος ή στη λαβή φόρτισης) τη δέχονται σε οποιαδήποτε σύνδεση.</value></data>
@@ -5289,7 +5294,7 @@
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Εκτελείται μία φορά όταν αφήσετε: σηκώστε το δάχτυλό σας από την επιφάνεια ή αφήστε τον μοχλό να επιστρέψει στο κέντρο ενώ είναι επισημασμένο ένα κελί.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Η αντιστοίχιση κρατιέται για όσο είναι επισημασμένο το κελί. Δεν χρειάζεται κλικ.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Προσθέτει ένα κεντρικό κελί, που επιλέγεται όσο ο μοχλός ή το δάχτυλο βρίσκεται μέσα στη «Νεκρή ζώνη ενεργοποίησης».</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Για τους μοχλούς, πόσο πρέπει να σπρωχτούν πριν επισημανθούν τα κελιά του δακτυλίου και πριν ανοίξει το μενού όσο το «Ανοίγει με» είναι κενό. Στα ακτινικά μενού είναι επίσης η κεντρική περιοχή τόσο για μοχλούς όσο και για επιφάνειες αφής: μέσα σε αυτήν επιλέγεται το κεντρικό κελί, όταν υπάρχει.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Για τους μοχλούς, πόσο πρέπει να σπρωχτούν πριν επισημανθούν τα κελιά του δακτυλίου και πριν ανοίξει το μενού όταν το ανοίγει το σπρώξιμο. Στα ακτινικά μενού είναι επίσης η κεντρική περιοχή τόσο για μοχλούς όσο και για επιφάνειες αφής: μέσα σε αυτήν επιλέγεται το κεντρικό κελί, όταν υπάρχει.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Σχεδιάζει την ετικέτα κάθε κελιού στην επικάλυψη της οθόνης.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Εμφάνιση στο χειριστήριο web</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Εμφανίζει αυτό το μενού ως σελίδα της διάταξης «Μενού web» του χειριστηρίου web, όπου ένα άγγιγμα σε ένα πλακίδιο εκτελεί το κελί του.</value></data>
@@ -5297,12 +5302,12 @@
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Μέγεθος της επικάλυψης, ως ποσοστό του κανονικού της μεγέθους.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Αδιαφάνεια της επικάλυψης. Το 100% είναι πλήρως αδιαφανές.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Το κείμενο που εμφανίζεται σε αυτό το κελί στην επικάλυψη.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Τι κάνει αυτό το κελί όταν εκτελείται: το «Πλήκτρο πληκτρολογίου» πατά ένα πλήκτρο του πληκτρολογίου και το «Κουμπί χειριστηρίου» πατά ένα κουμπί στο εικονικό χειριστήριο αυτής της υποδοχής. Ένα κελί ορισμένο σε «Καμία» εξακολουθεί να ενεργοποιείται ως πηγή στοιχείου μενού για αντιστοιχίσεις και εναύσματα μακροεντολών.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Τι κάνει αυτό το κελί όταν εκτελείται: το «Πλήκτρο πληκτρολογίου» πατά ένα πλήκτρο του πληκτρολογίου, το «Κουμπί χειριστηρίου» πατά ένα κουμπί στο εικονικό χειριστήριο αυτής της υποδοχής, η «Μακροεντολή» ενεργοποιεί μία από τις μακροεντολές αυτής της υποδοχής και το «Άνοιγμα μενού» κλείνει αυτό το μενού και ανοίγει ένα άλλο. Ένα κελί ορισμένο σε «Καμία» εξακολουθεί να ενεργοποιείται ως πηγή στοιχείου μενού για αντιστοιχίσεις και εναύσματα μακροεντολών.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Διαβάζεται από τα φυσικά χειριστήρια που έχουν ανατεθεί σε αυτή την υποδοχή, όχι από τη διάταξη του εικονικού χειριστηρίου. Τα παρακάτω κελιά ορίζουν τι δίνει το μενού ως έξοδο.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Προσαρμοσμένοι άξονες</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Κατεύθυνση X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Κατεύθυνση Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Καταγράψτε οποιουσδήποτε δύο άξονες για να κατευθύνετε το μενού, καθέναν σπρωγμένο πέρα από τη «Νεκρή ζώνη ενεργοποίησης». Όσο το «Ανοίγει με» είναι κενό, αυτή η ώθηση ανοίγει και το μενού. Έτσι φιλοξενούν μενού τα joystick, οι τιμονιέρες και άλλες συσκευές που δεν είναι gamepad.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Καταγράψτε οποιουσδήποτε δύο άξονες για να κατευθύνετε το μενού, καθέναν σπρωγμένο πέρα από τη «Νεκρή ζώνη ενεργοποίησης». Όταν το αναφέρει η γραμμή κάτω από το «Ανοίγει με», αυτή η ώθηση ανοίγει και το μενού. Έτσι φιλοξενούν μενού τα joystick, οι τιμονιέρες και άλλες συσκευές που δεν είναι gamepad.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Είσοδος κλικ</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Το κουμπί που χρησιμοποιούν οι λειτουργίες ενεργοποίησης «Στο κλικ» και «Στην απελευθέρωση του κλικ», το οποίο μπορεί να καταγραφεί από οποιαδήποτε ανατεθειμένη συσκευή. Αν μείνει κενό, διατηρείται η προεπιλογή της εισόδου που ανοίγει το μενού: το κλικ του μοχλού ή το κλικ του trackpad. Όταν το μενού ανοίγει με «Προσαρμοσμένους άξονες», δεν υπάρχει προεπιλογή, γι' αυτό καταγράψτε ένα κουμπί για να χρησιμοποιήσετε αυτές τις λειτουργίες ενεργοποίησης.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(προεπιλογή εισόδου)</value></data>
@@ -5613,6 +5618,7 @@
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Πάτημα για ομιλία για τις φωνητικές μακροεντολές: όσο κρατιέται αυτή η μακροεντολή, η αναγνώριση ακούει. Ορίστε την «Ακρόαση» σε «Πάτημα για ομιλία» στη «Διαχείριση φωνητικών μακροεντολών».</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Μικρόφωνο</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (η μακροεντολή δεν υπάρχει)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (το μενού δεν υπάρχει)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5726,7 +5732,7 @@
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Κατεύθυνση με</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Η φυσική είσοδος που κατευθύνει το επισημασμένο κελί όσο το επίπεδο κρατά αυτό το μενού ανοιχτό.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Διαβάζεται από τα φυσικά χειριστήρια που έχουν ανατεθεί σε αυτή την υποδοχή. Το επίπεδο ανοίγει το μενού και αυτή η είσοδος το κατευθύνει. Τα κελιά του ορίζουν τι δίνει ως έξοδο.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Η είσοδος που κατευθύνει αυτό το μενού, η οποία διαβάζεται από τα φυσικά χειριστήρια που έχουν ανατεθεί στην υποδοχή. Όσο το «Ανοίγει με» είναι κενό, ανοίγει και το μενού: ένας μοχλός όταν σπρωχτεί πέρα από τη «Νεκρή ζώνη ενεργοποίησης», μια επιφάνεια αφής με την επαφή.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Η είσοδος που κατευθύνει αυτό το μενού, η οποία διαβάζεται από τα φυσικά χειριστήρια που έχουν ανατεθεί στην υποδοχή. Όταν το αναφέρει η γραμμή κάτω από το «Ανοίγει με», ανοίγει και το μενού: ένας μοχλός όταν σπρωχτεί πέρα από τη «Νεκρή ζώνη ενεργοποίησης», μια επιφάνεια αφής με την επαφή.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Μέγεθος εικονιδίου</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Μέγεθος εικονιδίου σε σχέση με το κανονικό μέγεθος εικονιδίου του μενού, από 25% έως 200%. Η εκκαθάριση του εικονιδίου το επαναφέρει στο 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Κρατά την αντιστοίχιση του επισημασμένου κελιού όσο κρατιέται η «Είσοδος κλικ». Ένα επισημασμένο ακτινικό κέντρο μπορεί να εκτελεστεί ενώ ο μοχλός είναι σε ηρεμία.</value></data>
@@ -6561,7 +6567,6 @@
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Αυτό το προφίλ αναφέρει μια ειδική ενέργεια που λείπει από το Actions.xml δίπλα στον φάκελο Profiles: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Αυτή η ρύθμιση δεν μεταφέρθηκε: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>Το reWASD εμπόδιζε αυτές τις εισόδους να φτάνουν στα Windows. Ενεργοποιήστε την Κατακράτηση αντιστοιχισμένων εισόδων για τη συσκευή {0} στη σελίδα Συσκευές, ώστε να σταματούν αυτές που αντιστοιχίζει το προφίλ.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Τα υπομενού του έγιναν επιπλέον θέσεις στον ίδιο κύκλο.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Επιβεβαιώνεται όταν ο μοχλός επανέρχεται στο κέντρο ή τελειώνει το επίπεδο. Το κουμπί Εφαρμογή του reWASD δεν χρησιμοποιείται.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Αυτό το αρχείο κρατά δύο χειριστήρια χωριστά. Στο PadForge, οποιοδήποτε χειριστήριο στη θέση ενεργοποιεί αυτές τις αντιστοιχίσεις.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Η ταχύτητα κίνησης ή το απότομο τίναγμα δεν μεταφέρθηκε.</value></data>
@@ -6747,7 +6752,7 @@
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Ο τροχός-μαργαρίτα: διαλέγετε μία από οκτώ ομάδες και μετά έναν από τους τέσσερις χαρακτήρες της.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Επαναφορά διάταξης</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Ανοίγει με</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Οποιαδήποτε είσοδος σε συσκευή που έχει ανατεθεί σε αυτήν τη θέση, συμπεριλαμβανομένων μιας χειρονομίας επιφάνειας αφής ή ενός κελιού μενού, ή δύο μαζί. Η ίδια είσοδος κλείνει το πληκτρολόγιο, εκτός αν τη χρησιμοποιεί και κάποιο χειριστήριο του πληκτρολογίου. Αν μείνει κενό, καμία είσοδος δεν το ανοίγει.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Οποιαδήποτε είσοδος σε συσκευή που έχει ανατεθεί σε αυτήν τη θέση, συμπεριλαμβανομένων μιας χειρονομίας επιφάνειας αφής ή ενός κελιού μενού, ή δύο μαζί. Η ίδια είσοδος κλείνει το πληκτρολόγιο, εκτός αν τη χρησιμοποιεί και κάποιο χειριστήριο του πληκτρολογίου. Αν μείνει κενό, καμία δική του είσοδος δεν το ανοίγει.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Επαναφορά του «Ανοίγει με»</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Άνοιγμα για πλαίσια κειμένου</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Σε εφαρμογές και προγράμματα περιήγησης των Windows, χωρίς κουμπί. Τα παιχνίδια σχεδιάζουν δικά τους πλαίσια κειμένου, οπότε σε παιχνίδι ανοίγει με την παραπάνω είσοδο ή με το επίπεδό του, όταν είναι ενεργό το «Το επίπεδο κρατά το μενού ανοιχτό».</value></data>
@@ -6832,10 +6837,11 @@
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Ανοίγει ή κλείνει το πληκτρολόγιο όταν το «Ανοίγει με» αφεθεί πριν από τον χρόνο κρατήματος. Ένα μεγαλύτερο πάτημα δεν κάνει τίποτα.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Ανοίγει ή κλείνει το πληκτρολόγιο όταν το «Ανοίγει με» πατηθεί τρεις φορές μέσα στο χρονικό παράθυρο πατήματος.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Ανοίγει ή κλείνει το πληκτρολόγιο όταν τελειώσει το χρονικό παράθυρο πατήματος μετά από ένα πάτημα του «Ανοίγει με». Ένα δεύτερο πάτημα μέσα στο παράθυρο το ακυρώνει.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Οποιαδήποτε είσοδος σε συσκευή που έχει ανατεθεί σε αυτήν τη θέση, συμπεριλαμβανομένων μιας χειρονομίας επιφάνειας αφής ή ενός κελιού μενού, ή δύο μαζί. Το «Ανοίγει στο» ορίζει πώς το πάτημά της ανοίγει και κλείνει το μενού, και η «Κατεύθυνση με» μετακινεί τότε μόνο την επισήμανση. Αν μείνει κενό, το μενού ανοίγει με την «Κατεύθυνση με».</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Οποιαδήποτε είσοδος σε συσκευή που έχει ανατεθεί σε αυτήν τη θέση, συμπεριλαμβανομένων μιας χειρονομίας επιφάνειας αφής ή ενός κελιού μενού, ή δύο μαζί. Το «Ανοίγει στο» ορίζει πώς το πάτημά της ανοίγει και κλείνει το μενού, και η «Κατεύθυνση με» μετακινεί τότε μόνο την επισήμανση. Όταν το «Ανοίγει με» είναι κενό, η γραμμή κάτω από αυτό λέει τι ανοίγει το μενού.</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Άνοιγμα μενού με ώθηση: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Άνοιγμα μενού με πάτημα: {0}</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Άνοιγμα μενού με αφή: {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Άνοιγμα μενού από κελί: {0}</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Το πάτημα του «Ανοίγει με» που ανοίγει ή κλείνει το μενού.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Ανοίγει ή κλείνει το μενού μόλις πατηθεί το «Ανοίγει με».</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Ανοίγει ή κλείνει το μενού όταν αφεθεί το «Ανοίγει με».</value></data>
@@ -7372,6 +7378,7 @@
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>κάθε κατεύθυνση παραμένει ενεργή όσο πιέζεται (η αναλογική εξομοίωση του Steam την ενεργοποιεί και την απενεργοποιεί παλμικά, με μεγαλύτερους παλμούς όσο πιο πολύ πιέζεται)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>ενεργοποιητής ελαφρού πατήματος σε είσοδο χωρίς αναλογική ανάγνωση (το Steam δεν τον ενεργοποιεί ποτέ)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Στο reWASD, το {0} εξακολουθεί να φτάνει στα Windows επειδή το αρχείο το αντιστοιχίζει χωρίς αποαντιστοίχιση. Με ενεργή την Κατακράτηση αντιστοιχισμένων εισόδων, το PadForge το κατακρατά.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Τα υπομενού του έγιναν ξεχωριστά μενού. Το καθένα ανοίγει όταν αφήνετε τον μοχλό πάνω στη θέση του.</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>Το DS4Windows διαμορφώνει το {0} ενός ακτινικού μοχλού με βάση τη γωνία της ώθησης. Η κάρτα μοχλού του PadForge αντιμετωπίζει μια ευθεία ώθηση με τον ίδιο τρόπο και μια διαγώνια διαφορετικά.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>Το DS4Windows κλιμακώνει τη νεκρή ζώνη του γυροσκοπίου σε κάθε άξονα με βάση τη γωνία της κίνησης. Το PadForge αφαιρεί ολόκληρη τη νεκρή ζώνη από κάθε άξονα, οπότε μια ευθεία κίνηση συμπεριφέρεται με τον ίδιο τρόπο και μια αργή διαγώνια ξεκινά αργότερα.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Τα επίπεδα ρυθμίζουν διαφορετικά το {0}, γι' αυτό κάθε επίπεδο κρατά τη δική του ρύθμιση και η καμπύλη μεταφέρεται ως η πλησιέστερη καμπύλη δύναμης.</value></data>

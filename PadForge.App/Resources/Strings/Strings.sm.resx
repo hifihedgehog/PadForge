@@ -2012,6 +2012,7 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Faiga o le pointer</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Susulu o le LED Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Sui le layer</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Tatala le menu</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Seti le lanu Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Valivali i se lanu e tasi masini Razer ua tuʻuina atu i lenei controller faʻafoliga, ma isi masini Razer uma o lo latou ituaiga, a o faʻagaoioia le gaioiga.</value></data>
   <data name="MacroAction_Type_ShowDreamcastScreen" xml:space="preserve"><value>Faʻaali le lau Dreamcast</value></data>
@@ -2188,6 +2189,7 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="Menu_Position_Tip" xml:space="preserve"><value>Le nofoaga o le ogatotonu o le overlay i luga o le lau, i le pasene. O le 50 ma le 50 o le ogatotonu lea.</value></data>
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Lapoa o le overlay, i le pasene o lona lapoa masani.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Tusitusiga e faʻaali i lenei sela i le overlay.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>O le mea e fai e lenei sela pe a faʻagaoioia: o le “Ki o le keyboard” e ʻoʻomi ai se ki o le keyboard, o le “Faʻamau o le masini taʻalo” e ʻoʻomi ai se faʻamau i le masini taʻalo faʻafoliga o lenei slot, o le “Macro” e faʻaosofia ai se tasi o macro o lenei slot, ma o le “Tatala le menu” e tapuni ai lenei menu ae tatala se isi. O se sela ua seti i le “Leai” e mafai pea ona faʻaaogā e fai ma puna mai le menu mo mapping ma mea e faʻaosofia ai macro.</value></data>
   <data name="Menu_NotRecorded" xml:space="preserve"><value>(e leʻi setiina)</value></data>
   <data name="Menu_Binding_RowBound" xml:space="preserve"><value>Faʻaaogāina e se mapping po o se macro</value></data>
   <data name="Mapping_MenuItem_Format" xml:space="preserve"><value>Menu {0} Sela {1}</value></data>
@@ -2267,6 +2269,7 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="Voice_RegisteredHeader" xml:space="preserve"><value>Fuaitau</value></data>
   <data name="Voice_Registered_Format" xml:space="preserve"><value>Ua resitalaina “{0}.” Fai atu e galue ai lona faʻamau, ma faʻafesoʻotaʻi i le itulau o se masini taʻalo.</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (e leai se macro faʻapea)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (e leai se menu faʻapea)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -3726,6 +3729,7 @@ O loʻo i lenei pusa faila se kopi o le lomiga muamua: {1}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>E leʻi aumaia lenei faʻatulagaga: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>Na taofi e reWASD nei input mai le oʻo atu i Windows. Ki le Consume Mapped Inputs mo {0} i le itulau Masini, lea e taofi ai mea e faʻafanua e lenei profile.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>I le reWASD, e oʻo pea {0} i Windows ona e faʻafanua e le faila e aunoa ma se unmap. A ki le Consume Mapped Inputs, e taofi e PadForge.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Ua avea ona sub-menu ma menu tutoʻatasi. E tatala menu taʻitasi pe a e tuʻu le stick i lona slot.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>E vavae ese e lenei faila masini taʻalo e lua. I PadForge, e faʻagaoioi e soʻo se masini taʻalo i le slot nei faʻafanua.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>E leʻi aumaia le saoasaoa o le gaioi po o le flick.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>E leʻi aumaia nei mea. Seti i lalo o le Gaioiga ma Paʻi.</value></data>
@@ -3808,6 +3812,7 @@ O loʻo i lenei pusa faila se kopi o le lomiga muamua: {1}</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>E tatala le menu pe a tulei le {0}</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>E tatala le menu pe a ʻoʻomi le {0}</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>E tatala le menu pe a paʻi i le {0}</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>E tatala le menu e se sela o {0}</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>O le ʻoʻomiga o le Tatala i e tatala pe tapuni ai le menu.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>E tatala pe tapuni le menu i le taimi lava e ʻoʻomi ai le Tatala i.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>E tatala pe tapuni le menu pe a tuʻu le Tatala i.</value></data>
@@ -4371,4 +4376,13 @@ E te manaʻo e aveʻese e PadForge i latou nei? E manaʻomia ai le faʻatagaga a
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Tausi le lanu a le taʻaloga</value></data>
   <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>O le umi e tausia ai e lenei masini le moli na seti e se taʻaloga, e faitau mai le mea mulimuli na auina mai e le taʻaloga, e aofia ai ma le gatete. Ona toe foʻi mai lea o le lanu o le tagata taʻalo. O le “Seʻia tapuni le taʻaloga” e tausia ai seʻia tapuni le polokalame a le taʻaloga. Afai e lē iloa e PadForge po o le fea lea polokalame, e tausia le moli mo le 15 sekone.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Seʻia tapuni le taʻaloga</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>O le menu e tatala e lenei sela. E tapuni lenei menu, ae tatala le menu ua filifilia e pei ua ʻoʻomi lana Tatala i. E tapuni le menu ua filifilia e tusa ma ona lava seti. A o lē galue lona layer, e leai se mea e fai e le sela.</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Tatala le menu: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>E tatala se tasi o menu o lenei slot e pei ua ʻoʻomi lana Tatala i. E tapuni le menu sa tatala i lenei slot, ma e tapuni le menu fou e tusa ma ona lava seti. A o lē galue lona layer, e leai se mea e tupu.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Soʻo se input i se masini ua tofia i lenei slot, e aofia ai se gesture o le touchpad po o se sela o se menu, po o ni input se lua e uu faʻatasi. O le Opens On e filifili ai le auala e tatala ma tapuni ai le menu i lona ʻoʻomiga, ma o le Steer With e naʻo le faʻagaoioia lea o le filifiliga. A gaogao le Tatala i, e taʻu mai e le laina i lalo ifo le mea e tatala ai le menu.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>O le input e foeuli ai lenei menu, e faitau mai masini taʻalo moni ua tofia i le slot. A taʻu mai e le laina i lalo o le Tatala i, e tatala foʻi e lea input le menu: o se stick pe a tulei i tua atu o le Engage Deadzone, o se touchpad pe a paʻi i ai.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Puʻe soʻo se axis se lua e foeuli ai le menu, e tulei taʻitasi i tua atu o le Engage Deadzone. A taʻu mai e le laina i lalo o le Tatala i, e tatala foʻi e lea tuleiga le menu. O le auala lea e faʻaaogā ai menu e joystick, foeuli, ma isi masini e lē o ni gamepad.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Mo stick, o le mamao e tulei ai aʻo leʻi faʻailogaina sela o le mama, ma aʻo leʻi tatala le menu pe afai o le tuleiga e tatala ai. I menu Radial, o le vaega ogatotonu foʻi lea mo stick ma touchpad: i totonu o lea vaega, e filifilia le sela ogatotonu pe a iai se tasi.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Soʻo se input i se masini ua tofia i lenei slot, e aofia ai se gesture o le touchpad po o se sela o se menu, po o ni input se lua e uu faʻatasi. O le input lava lea e tasi e tapuni ai le keyboard, seʻi vagana ua faʻaaogā foʻi e se pule o le keyboard. A gaogao, e leai se input a le keyboard lava ia e tatala ai.</value></data>
 </root>

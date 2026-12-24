@@ -4465,6 +4465,7 @@ PadForge ú-pol teitha i narn na crash.log ned PadForge.exe. An teithad hen, ies
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Cilo Parlas Lhôn an i Phôg</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Carthas</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>I carthas i sam sen echuida. Rhaed echuidad i garthas în lúda lo i sam carnen.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>I narth i had hen edra. I narth hen hol, a i narth cilen edra sui ir Edra gu dîn nistannen. I narth cilen hol ben cilith în. Lo i dalan în ú cui, i had car alnad.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Cilo aerem i sam sen: taith, aerem o pôg aerem, egor parlas em.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Pen Aerem</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Cilo Aerem</value></data>
@@ -4905,8 +4906,10 @@ PadForge ú-pol teitha i narn na crash.log ned PadForge.exe. An teithad hen, ies
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Cilo i men till i sesta i carthas hen.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Men till</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Gwisto talan</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Narth</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Calad LED Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Gwisto talan</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Edro narth</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Sesto crui Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Emma i cerf Razer annen na maethas nem hen, a pân carf Razer egel o noss dîn, gu crui min ir i carthas car.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Ne lû or, emma i crui hen bo i cerf Razer annen na maethas nem hen a bo pân carf Razer egel o noss dîn, egor bo pân carf Razer ir i rein Razer Chroma annen. Gwista i celias i sesta pân maethas nem nu Celias a lhôn, a dananna i celias ab. An heb i crui ir manganner i tas, maetho While Held gu Until Release. Ir carthais tâd emmar mi lû min, i carthas nu ne narth car, an panno carthas nistad pant nu i nistad muig dîn. Ir carthais bo maethais nem tâd emmar noss ain o carf Razer, i noth pen telias tithen car. Boe Razer Synapse cui.</value></data>
@@ -4922,6 +4925,8 @@ PadForge ú-pol teitha i narn na crash.log ned PadForge.exe. An teithad hen, ies
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} an {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Gwisto na talan {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Cab i rein hen na talan cilen. I talan heb naden gwistad egel, echuidad Latch egor Cycle, egor gwistad panu. Base dananna na i talan senu. Sesto i carthas hen na talan or an i sarn ain cab ne men egel bo pân talan.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Edro narth: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Edra narth min o i rein hen sui ir Edra gu dîn nistannen. I narth edrannen mi rein hen hol, a i narth gîw hol ben cilith în. Lo i dalan în ú cui, alnad gwista.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED sarn Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Calad i sarn Guide egor Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Calad i sarn Guide egor Home. Maethais Xbox One a i ab hain cav hon bo USB. I Steam Controller 2015 cav hon bo pân iannad, a pân Steam Controller col calad min. Maethais Switch Pro a Joy-Con forvo (erui, ialthannen, egor ne i manc tund) cav hon bo pân iannad.</value></data>
@@ -5310,7 +5315,7 @@ PadForge ú-pol teitha i narn na crash.log ned PadForge.exe. An teithad hen, ies
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Echuida erlu vi leithiad: ortho i leber lín o i blad, egor leithio i bang an dammen na enedh lo sad tanannen.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>I theinas mangannen an pân lû i sad tanannen. Ú aníra nistad.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Goianna sad enedh, cilen lo i bang egor i leber sedh ben Sad lost echuidad.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>An bang, i haered nui said rind tanar, a nui i narth edra ir Edra gu lost. Vi narth gu raith hen eno i ardh enedh an bang a plad aphas: ben hon, i sad enedh cilen ir ennas.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>An bang, i haered nui said rind tanar, a nui i narth edra, ir i nistad edra hon. Vi narth gu raith hen eno i ardh enedh an bang a plad aphas: ben hon, i sad enedh cilen ir ennas.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Teitho eneth ilphen sad bo i esgal.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Tano bo Maethas lhing</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Tana narth hen sui palt vi Narth lhing o i maethas lhing, ir aphad bo sad echuida i sad în.</value></data>
@@ -5318,12 +5323,12 @@ PadForge ú-pol teitha i narn na crash.log ned PadForge.exe. An teithad hen, ies
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Raeth esgal, mi % o i raeth senu.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Lum esgal. 100%: pant.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Peth tanannen bo sad hen vi esgal.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Ir i had hen lacha, care hen: “Ledil” nista ledil bo pan ledil, “Sarn maethas” nista sarn bo maethas nem i rein hen. Sad sestannen na “Alnad” lacha ad sui eithel narth an theinas a iestad carthas.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Ir i had hen lacha, care hen: “Ledil” nista ledil bo pan ledil, “Sarn maethas” nista sarn bo maethas nem i rein hen, “Carthas” echuida carthas min o i rein hen, a “Edro narth” hol i narth hen a edra narth egel. Sad sestannen na “Alnad” lacha ad sui eithel narth an theinas a iestad carthas.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Hennen o i maethais o garf annannen na rein hen, ú o cant i maethas nem. I said nu tanar ma i narth menna.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Tholos cilen</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Perno X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Perno Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Haudho tholos tâd an pernad i narth, il tholos nistannen or Sad lost echuidad. Ir Edra gu lost, i nistad hen edra i narth sui. Sí bang maethas, rind a cerf egel ú maethas telias edrar narth.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Haudho tholos tâd an pernad i narth, il tholos nistannen or Sad lost echuidad. Ir i lîr nu Edra gu pêd sen, i nistad hen edra i narth sui. Sí bang maethas, rind a cerf egel ú maethas telias edrar narth.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Minnad nistad</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>I sarn i maethar Vi Nistad a Vi Leithiad nistad, haudhannen o carf annannen pân. Lost: senu, nistad bang egor nistad plad. Tholos cilen ú gar senu, a haudho min an maetha i men echuidad hen.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(senu)</value></data>
@@ -5634,6 +5639,7 @@ Dangara PadForge hain sí? Sen aníra maeth orchal a lû dithen.</value></data>
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Nisto an paetha an carthas glim: lo hen carthas mangannen, i lathron lasta. Sesto Lastad na Nisto an paetha mi Maetho carthas glim.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Carf glim</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (ú carthas sen)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (ú narth sen)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5773,7 +5779,7 @@ Dangara PadForge hain sí? Sen aníra maeth orchal a lû dithen.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Perno gu</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>I minnad i perna i sad sílannen lo i dalan heb hen narth edrannen.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Hennannen o i maethais annannen na hen rein. I dalan edra i narth, a hen minnad perna hon. I sad tanar i etholad în.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>I minnad i perna narth hen, hennen o maethais o garf annannen na rein. Ir Edra gu lost, edra i narth sui: bang ir nistannen or Sad lost echuidad, plad aphas vi aphad.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>I minnad i perna narth hen, hennen o maethais o garf annannen na rein. Ir i lîr nu Edra gu pêd sen, edra i narth sui: bang ir nistannen or Sad lost echuidad, plad aphas vi aphad.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Raeth em</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Raeth em o i raeth senu i narth, o 25% na 200%. Covrad i em redhia hon na 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Heb i theinas i sad sílannen lo i Minnad nistad mangannen. Enedh rind sílannen pol echuida lo i bang sedh.</value></data>
@@ -6582,7 +6588,7 @@ Dangara PadForge hain sí? Sen aníra maeth orchal a lû dithen.</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>I cilith hen ú gedannen: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD bostant i minnad hen tolo na Windows. Echuido Mado minnad sestannen an {0} bo i balt Cerf, i posta i minnad i sesta i panu hen.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Mi reWASD, {0} tolo na Windows eno, an i parlas sesta hon pen haedad theinas. Ir Mado minnad sestannen cui, PadForge heb hon.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>I narth ivil dîn gwistar na rein am bo cor min.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>I narth ivil dîn gwistar na narth în. Ilphen edra ir leithial i vang bo rein dîn.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Haudha ir i bang dammen na enedh egor ir i dalan metha. Sarn Apply reWASD ú maethannen.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>I parlas hen heb tâd maethais ú iannen. Mi PadForge, pân maethas bo i rein echuida i theinas hen.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Lagor mîn egor cabed ú gedannen.</value></data>
@@ -6820,7 +6826,7 @@ Dangara PadForge hain sí? Sen aníra maeth orchal a lû dithen.</value></data>
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>I rind eirien: cilo min o tolodh pain, ab hen min o canad teith dîn.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Redhio pan</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Edra gu</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Pân minnad bo garf annannen na i rein hen, hant plad aphas egor sath narth sui, egor tâd mangannen godref. I minnad ain hol pan ledil, ir ú maethad pan ledil maetha hon sui. Lost: ú minnad edra hon.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Pân minnad bo garf annannen na i rein hen, hant plad aphas egor sath narth sui, egor tâd mangannen godref. I minnad ain hol pan ledil, ir ú maethad pan ledil maetha hon sui. Lost: pan ledil pen minnad în i edra hon.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Redhio Edra gu</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Edro an colch teithad</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Mi guru Windows a curu raew, pen sarn. Telias teitha i cholch teithad dîn, sí mi telias edra gu i minnad or, egor gu i dalan dîn ir I talan manga i narth edra cui.</value></data>
@@ -6908,10 +6914,11 @@ Dangara PadForge hain sí? Sen aníra maeth orchal a lû dithen.</value></data>
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Edra egor hol pan ledil ir Edra gu leithiannen nui lû manc. Nistad ann car alnad.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Edra egor hol pan ledil ir Edra gu nistannen neledh lû mi lû nistad.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Edra egor hol pan ledil ir lû nistad metha ab nistad min Edra gu. Nistad tadui mi lû dammen hon.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Pân minnad bo garf annannen na i rein hen, hant plad aphas egor sath narth sui, egor tâd mangannen godref. Edra ir cila i nistad dîn i edra a hol i narth, a Perno gu perna ero i sad sílannen. Lost: Perno gu edra i narth.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Pân minnad bo garf annannen na i rein hen, hant plad aphas egor sath narth sui, egor tâd mangannen godref. Edra ir cila i nistad dîn i edra a hol i narth, a Perno gu perna ero i sad sílannen. Ir Edra gu lost, i lîr nu hon pêd man edra i narth.</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} edra i narth ir nistannen</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} edra i narth ir nistannen</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} edra i narth vi aphad</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Sad o {0} edra i narth</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>I nistad Edra gu i edra egor hol i narth.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Edra egor hol i narth lim ir Edra gu nistannen.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Edra egor hol i narth ir Edra gu leithiannen.</value></data>

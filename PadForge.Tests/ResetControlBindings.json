@@ -1003,6 +1003,12 @@
   },
   {
     "File": "PadForge.App/Views/PadPage.xaml",
+    "Id": "Reset_MacroAction_OpenMenuId_62701",
+    "Owner": "PadForge.ViewModels.MacroAction",
+    "Property": "OpenMenuId"
+  },
+  {
+    "File": "PadForge.App/Views/PadPage.xaml",
     "Id": "Reset_MacroAction_GuideLedPercent_2729",
     "Owner": "PadForge.ViewModels.MacroAction",
     "Property": "GuideLedPercent"

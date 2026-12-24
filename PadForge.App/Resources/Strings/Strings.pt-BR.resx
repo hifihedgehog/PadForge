@@ -3438,6 +3438,7 @@ O PadForge não conseguiu gravar os detalhes em crash.log ao lado de PadForge.ex
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Escolha os Arquivos de Som para o Pacote</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Macro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>A macro que esta célula aciona. O modo de acionamento da própria macro se aplica enquanto a célula está ativa.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>O menu que esta célula abre. Este menu fecha, e o menu escolhido abre como se o seu Abre com tivesse sido pressionado. O menu escolhido fecha conforme as próprias configurações. Enquanto a camada dele não está ativa, a célula não faz nada.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Escolher o ícone desta célula: um emoji, um item de um pacote de ícones ou um arquivo de imagem.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Sem Ícone</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Escolher um Ícone</value></data>
@@ -4618,8 +4619,10 @@ O PadForge não conseguiu gravar os detalhes em crash.log ao lado de PadForge.ex
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Escolha o modo de ponteiro que esta ação aplica.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Modo do Ponteiro</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Camada de Shift</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Brilho do LED Guide</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Trocar de Camada</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Abrir Menu</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Definir Cor do Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Pinta de uma cor os dispositivos Razer atribuídos a este controle virtual, e todos os outros dispositivos Razer dos mesmos tipos, enquanto a ação é executada.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Pela duração acima, pinta desta cor os dispositivos Razer atribuídos a este controle virtual e todos os outros dispositivos Razer dos mesmos tipos, ou todos os dispositivos Razer quando a linha Razer Chroma está atribuída. Essa cor prevalece sobre a iluminação que qualquer controle virtual define em Luzes e Som e depois a iluminação é devolvida. Para manter a cor enquanto o gatilho estiver pressionado, use “Enquanto Segurar” com “Até Soltar”. Quando duas macros pintam ao mesmo tempo, vence a que está mais abaixo na lista, então coloque a macro de pressão total abaixo da de pressão leve. Quando macros de dois controles virtuais pintam o mesmo tipo de dispositivo Razer, vence o menor número de jogador. Exige o Razer Synapse em execução.</value></data>
@@ -4635,6 +4638,8 @@ O PadForge não conseguiu gravar os detalhes em crash.log ao lado de PadForge.ex
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} por {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Trocar para a camada {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Leva este slot à camada shift escolhida. A camada permanece ativa até outra troca, um ativador Latch ou Cycle, ou uma troca de perfil. Base retorna à camada base. Limite este macro a uma camada acima para que o mesmo botão salte diferente por camada.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Abrir Menu: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Abre um dos menus deste slot como se o seu Abre com tivesse sido pressionado. O menu que estava aberto neste slot fecha, e o novo fecha conforme as próprias configurações. Enquanto a camada dele não está ativa, nada acontece.</value></data>
   <data name="Pad_ResetSensorBarPos" xml:space="preserve"><value>Restaurar Posição da Barra de Sensores</value></data>
   <data name="Pad_ResetSensorBarComp" xml:space="preserve"><value>Restaurar Deslocamento Vertical</value></data>
   <data name="Pad_ResetIrSmoothing" xml:space="preserve"><value>Restaurar Suavização</value></data>
@@ -5227,7 +5232,7 @@ O PadForge não conseguiu gravar os detalhes em crash.log ao lado de PadForge.ex
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Dispara uma vez quando você solta: tire o dedo do pad ou deixe o analógico voltar ao centro enquanto uma célula está destacada.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>A atribuição fica segurada o tempo todo em que a célula estiver destacada. Não precisa de clique.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Adiciona uma célula central, selecionada enquanto o analógico ou o dedo repousa dentro da zona morta de ativação.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Para analógicos, o quanto empurrar antes de as células do anel se destacarem e, enquanto Abre com estiver vazio, antes de o menu abrir. Em menus radiais também é a região central para analógicos e touchpads: dentro dela, a célula central é selecionada, se existir.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Para analógicos, o quanto empurrar antes de as células do anel se destacarem e antes de o menu abrir, quando é o empurrão que o abre. Em menus radiais também é a região central para analógicos e touchpads: dentro dela, a célula central é selecionada, se existir.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Desenha o rótulo de cada célula na sobreposição na tela.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Mostrar no Controle Web</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Mostra este menu como uma página do layout “Web Menus” no Controle Web. Tocar em um bloco aciona a célula dele.</value></data>
@@ -5235,12 +5240,12 @@ O PadForge não conseguiu gravar os detalhes em crash.log ao lado de PadForge.ex
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Tamanho da sobreposição, em porcentagem do tamanho normal.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Opacidade da sobreposição. 100% é totalmente sólida.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Texto mostrado nesta célula na sobreposição.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>O que esta célula faz ao disparar: "Tecla do Teclado" pressiona uma tecla do teclado, "Botão do Controle" pressiona um botão do controle virtual deste slot. Uma célula em "Nenhuma" ainda dispara como origem de item de menu para mapeamentos e gatilhos de macro.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>O que esta célula faz ao disparar: "Tecla do Teclado" pressiona uma tecla do teclado, "Botão do Controle" pressiona um botão do controle virtual deste slot, "Macro" aciona uma das macros deste slot, e "Abrir Menu" fecha este menu e abre outro. Uma célula em "Nenhuma" ainda dispara como origem de item de menu para mapeamentos e gatilhos de macro.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Lido dos controles físicos atribuídos a este slot, não do layout do controle virtual. As células abaixo dizem o que o menu emite.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Eixos Personalizados</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Direção X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Direção Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Grave dois eixos quaisquer para direcionar o menu, cada um empurrado além da zona morta de ativação. Enquanto Abre com estiver vazio, esse empurrão também abre o menu. É assim que joysticks, volantes e outros dispositivos que não são gamepads hospedam menus.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Grave dois eixos quaisquer para direcionar o menu, cada um empurrado além da zona morta de ativação. Quando a linha abaixo de Abre com indicar isso, esse empurrão também abre o menu. É assim que joysticks, volantes e outros dispositivos que não são gamepads hospedam menus.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Entrada de Clique</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>O botão que os modos Ao clicar e Ao soltar o clique usam, gravável de qualquer dispositivo atribuído. Vazio mantém o padrão do abridor: o clique do analógico ou do trackpad. Eixos personalizados não têm padrão, então grave um para usar esses modos.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(padrão do abridor)</value></data>
@@ -5562,6 +5567,7 @@ Deseja que o PadForge os desinstale agora? Isso exige elevação e pode levar um
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Apertar para falar dos Macros de Voz: enquanto este macro é segurado, o reconhecedor escuta. Defina a Escuta como "Apertar para Falar" em Gerenciar Macros de Voz.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Microfone</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (macro inexistente)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (menu inexistente)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5675,7 +5681,7 @@ Deseja que o PadForge os desinstale agora? Isso exige elevação e pode levar um
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Direcionar Com</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>A entrada física que direciona a célula destacada enquanto a camada mantém o menu aberto.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Lido dos controles físicos atribuídos a este slot. A camada abre o menu e esta entrada o direciona. Suas células dizem o que ele emite.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>A entrada que direciona este menu, lida dos controles físicos atribuídos ao slot. Enquanto Abre com está vazio, ela também abre o menu: um analógico ao ser empurrado além da Zona Morta de Ativação, um touchpad ao toque.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>A entrada que direciona este menu, lida dos controles físicos atribuídos ao slot. Quando a linha abaixo de Abre com indicar isso, ela também abre o menu: um analógico ao ser empurrado além da Zona Morta de Ativação, um touchpad ao toque.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Tamanho do Ícone</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Tamanho do ícone em relação ao tamanho normal do menu, de 25% a 200%. Remover o ícone redefine para 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Mantém o mapeamento da célula destacada enquanto a entrada de clique é mantida. Um centro radial destacado pode disparar com o analógico em repouso.</value></data>
@@ -6510,7 +6516,6 @@ Deseja que o PadForge os desinstale agora? Isso exige elevação e pode levar um
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Este perfil cita uma ação especial que não está no Actions.xml ao lado da pasta Profiles: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Esta configuração não foi trazida: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>O reWASD impedia que estas entradas chegassem ao Windows. Ative Consumir Entradas Mapeadas para {0} na página Dispositivos, o que bloqueia as que este perfil mapeia.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Seus submenus viraram mais slots em um único anel.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Confirma quando o analógico volta ao centro ou a camada termina. O botão Aplicar do reWASD não é usado.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Este arquivo mantém dois controles separados. No PadForge, qualquer controle no slot aciona estes mapeamentos.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>A velocidade do movimento ou o flick não foi trazido.</value></data>
@@ -6696,7 +6701,7 @@ Deseja que o PadForge os desinstale agora? Isso exige elevação e pode levar um
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>A daisy wheel: escolha um de oito grupos e depois um dos seus quatro caracteres.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Redefinir Layout</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Abre com</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Qualquer entrada de um dispositivo atribuído a este slot, incluindo um gesto de touchpad ou uma célula de menu, ou duas seguradas juntas. A mesma entrada fecha o teclado, a menos que um controle do teclado também a use. Vazio significa que nenhuma entrada o abre.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Qualquer entrada de um dispositivo atribuído a este slot, incluindo um gesto de touchpad ou uma célula de menu, ou duas seguradas juntas. A mesma entrada fecha o teclado, a menos que um controle do teclado também a use. Vazio significa que nenhuma entrada própria o abre.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Redefinir Abre com</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Abrir em Caixas de Texto</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Em apps e navegadores do Windows, sem botão. Jogos desenham suas próprias caixas de texto, então em um jogo ele abre com a entrada acima, ou com sua camada quando A Camada Mantém o Menu Aberto está ativado.</value></data>
@@ -6781,10 +6786,11 @@ Deseja que o PadForge os desinstale agora? Isso exige elevação e pode levar um
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Abre ou fecha o teclado quando Abre com é solto antes do Tempo de Retenção. Um toque mais longo não faz nada.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Abre ou fecha o teclado quando Abre com é pressionado três vezes dentro da Janela de Pressão.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Abre ou fecha o teclado quando a Janela de Pressão termina após um toque em Abre com. Um segundo toque dentro da janela o cancela.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Qualquer entrada de um dispositivo atribuído a este slot, incluindo um gesto de touchpad ou uma célula de menu, ou duas seguradas juntas. Abre ao decide como o toque nela abre e fecha o menu, e Direcionar Com passa a apenas mover o destaque. Vazio significa que Direcionar Com abre o menu.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Qualquer entrada de um dispositivo atribuído a este slot, incluindo um gesto de touchpad ou uma célula de menu, ou duas seguradas juntas. Abre ao decide como o toque nela abre e fecha o menu, e Direcionar Com passa a apenas mover o destaque. Quando Abre com está vazio, a linha abaixo dele diz o que abre o menu.</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Empurrar {0} abre o menu</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Pressionar {0} abre o menu</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Tocar em {0} abre o menu</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Uma célula de {0} abre o menu</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>O toque em Abre com que abre ou fecha o menu.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Abre ou fecha o menu assim que Abre com é pressionado.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Abre ou fecha o menu quando Abre com é solto.</value></data>
@@ -7321,6 +7327,7 @@ Deseja que o PadForge os desinstale agora? Isso exige elevação e pode levar um
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>cada direção mantida enquanto pressionada (a emulação analógica do Steam a aciona em pulsos, mais longos quanto mais longe é empurrada)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>ativador de pressão leve em uma entrada sem leitura analógica (o Steam nunca o dispara)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>No reWASD, {0} ainda chegava ao Windows porque o arquivo o mapeia sem um desmapeamento. Com Consumir Entradas Mapeadas ativado, o PadForge o bloqueia.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Seus submenus viraram menus próprios. Cada um abre quando você solta o analógico no slot dele.</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>O DS4Windows molda {0} de um analógico radial pelo ângulo do empurrão. O cartão de Analógicos do PadForge trata um empurrão reto de um jeito e um diagonal de outro.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>O DS4Windows ajusta a Zona Morta do giroscópio em cada eixo pelo ângulo do movimento. O PadForge retira a Zona Morta inteira de cada eixo, então um movimento reto se comporta do mesmo jeito e um diagonal lento começa mais tarde.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>As camadas ajustam {0} de maneiras diferentes, então cada uma mantém o próprio ajuste, e a curva passa para a curva de potência mais próxima.</value></data>

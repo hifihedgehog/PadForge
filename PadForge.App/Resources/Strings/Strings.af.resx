@@ -4263,6 +4263,7 @@ PadForge kon nie die besonderhede na crash.log langs PadForge.exe skryf nie. Om 
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Kies klanklêers vir die pakket</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Die makro wat hierdie sel aktiveer. Die makro se eie snellermodus geld terwyl die sel gevuur word.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Die kieslys wat hierdie sel oopmaak. Hierdie kieslys maak toe, en die gekose kieslys gaan oop asof sy Maak oop met gedruk is. Die gekose kieslys maak volgens sy eie instellings toe. Terwyl sy laag nie aktief is nie, doen die sel niks.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Kies hierdie sel se ikoon: 'n emoji, 'n inskrywing uit 'n ikoonpakket, of 'n beeldlêer.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Geen ikoon</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Kies 'n ikoon</value></data>
@@ -4700,8 +4701,10 @@ PadForge kon nie die besonderhede na crash.log langs PadForge.exe skryf nie. Om 
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Kies die wysermodus wat hierdie aksie toepas.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Wysermodus</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Shift-laag</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Kieslys</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Helderheid van Guide-LED</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Wissel laag</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Maak kieslys oop</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Stel Chroma-kleur</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Verf die Razer-toestelle wat aan hierdie virtuele controller toegewys is, en elke ander Razer-toestel van hul soort, in een kleur terwyl die aksie loop.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Vir die tydsduur hierbo verf dit hierdie kleur op die Razer-toestelle wat aan hierdie virtuele controller toegewys is en op elke ander Razer-toestel van hul soort, of op elke Razer-toestel wanneer die Razer Chroma-ry toegewys is. Dit oorheers die beligting wat enige virtuele controller onder Beligting en oudio stel, en gee dan die beligting terug. Om die kleur te hou solank die sneller vasgehou word, gebruik Terwyl vasgehou met Tot los. Wanneer twee makro’s gelyk verf, wen die een laer in die lys, so plaas ’n volledige-druk-makro onder sy sagte-druk-tweeling. Wanneer makro’s op twee virtuele controllers dieselfde soort Razer-toestel verf, wen die kleiner spelernommer. Vereis dat Razer Synapse loop.</value></data>
@@ -4717,6 +4720,8 @@ PadForge kon nie die besonderhede na crash.log langs PadForge.exe skryf nie. Om 
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} vir {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Wissel na laag {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Spring hierdie gleuf na die gekose shift-laag. Die laag bly aktief tot ’n ander wissel, ’n Latch- of Cycle-aktiveerder, of ’n profielwissel. Base keer terug na die basislaag. Beperk hierdie makro tot ’n laag hierbo sodat dieselfde knoppie per laag anders spring.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Maak kieslys oop: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Maak een van hierdie gleuf se kieslyste oop asof sy Maak oop met gedruk is. Die kieslys wat op hierdie gleuf oop was, maak toe, en die nuwe een maak volgens sy eie instellings toe. Terwyl sy laag nie aktief is nie, gebeur niks nie.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide-knoppie-LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Die gloed van die Guide- of Home-knoppie</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Helderheid van die gloeiende Guide- of Home-knoppie. Xbox One- en later controllers aanvaar dit oor USB. Die 2015 Steam Controller aanvaar dit op enige verbinding, en alle Steam Controllers deel een helderheid. Switch Pro Controllers en regter Joy-Cons (alleen, gepaar of in die laaihouer) aanvaar dit op enige verbinding.</value></data>
@@ -5105,7 +5110,7 @@ PadForge kon nie die besonderhede na crash.log langs PadForge.exe skryf nie. Om 
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Vuur een keer wanneer jy los: lig jou vinger van die pad af, of laat die stokkie terugspring na die middel terwyl ’n sel gemerk is.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Die toewysing word vasgehou solank die sel gemerk is. Geen klik nodig nie.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Voeg ’n middelsel by, gekies solank die stokkie of vinger binne die aktiveringsdooisone rus.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Vir stokkies, hoe ver om te druk voordat ringselle oplig, en voordat die kieslys oopgaan terwyl Maak oop met leeg is. By radiale kieslyste is dit ook die middelstreek vir beide stokkies en raakplate: daarbinne is die middelsel gekies as een bestaan.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Vir stokkies, hoe ver om te druk voordat ringselle oplig, en voordat die kieslys oopgaan wanneer die druk dit oopmaak. By radiale kieslyste is dit ook die middelstreek vir beide stokkies en raakplate: daarbinne is die middelsel gekies as een bestaan.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Teken elke sel se etiket op die skermoverlay.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Wys op webcontroller</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Wys hierdie kieslys as ’n bladsy van die webcontroller se Webkieslyste-uitleg, waar ’n tik op ’n teël sy sel vuur.</value></data>
@@ -5113,12 +5118,12 @@ PadForge kon nie die besonderhede na crash.log langs PadForge.exe skryf nie. Om 
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Overlay-grootte, in persent van sy normale grootte.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Overlay-deursigtigheid. 100% is heeltemal vas.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Teks wat op hierdie sel in die overlay gewys word.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Wat hierdie sel doen wanneer dit vuur: "Sleutelbordsleutel" druk ’n sleutelbordsleutel, "Controller-knoppie" druk ’n knoppie op hierdie gleuf se virtuele controller. ’n Sel op "Geen" vuur steeds as kieslysitembron vir toewysings en makro-snellers.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Wat hierdie sel doen wanneer dit vuur: "Sleutelbordsleutel" druk ’n sleutelbordsleutel, "Controller-knoppie" druk ’n knoppie op hierdie gleuf se virtuele controller, "Makro" aktiveer een van hierdie gleuf se makro’s, en "Maak kieslys oop" maak hierdie kieslys toe en maak ’n ander een oop. ’n Sel op "Geen" vuur steeds as kieslysitembron vir toewysings en makro-snellers.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Gelees van die fisiese controllers wat aan hierdie gleuf toegewys is, nie van die virtuele controller se uitleg nie. Die selle hieronder bepaal wat die kieslys uitvoer.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Pasgemaakte asse</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Stuur X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Stuur Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Neem enige twee asse op om die kieslys te stuur, elk verby die aktiveringsdooisone gedruk. Terwyl Maak oop met leeg is, maak daardie druk ook die kieslys oop. Só huisves stuurstokke, stuurwiele en ander nie-gamepad-toestelle kieslyste.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Neem enige twee asse op om die kieslys te stuur, elk verby die aktiveringsdooisone gedruk. Wanneer die reël onder Maak oop met so sê, maak daardie druk ook die kieslys oop. Só huisves stuurstokke, stuurwiele en ander nie-gamepad-toestelle kieslyste.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Klikinvoer</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Die knoppie wat die vuurmodusse By klik en By klik-los gebruik, opneembaar van enige toegewysde toestel. Leeg behou die gasheer se verstek: die stokkie-klik of die raakplaatklik. Pasgemaakte asse-openers het geen verstek nie, so neem een op om daardie vuurmodusse te gebruik.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(gasheerverstek)</value></data>
@@ -5394,6 +5399,7 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Druk om te praat vir spraakmakro's: terwyl hierdie makro vasgehou word, luister die herkenner. Stel Luister op Druk om te praat in Bestuur spraakmakro's.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Mikrofoon</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (geen sodanige makro nie)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (geen sodanige kieslys nie)</value></data>
   <data name="About_InterhapticsDesc" xml:space="preserve"><value>Haptiese enjin en Razer-verskaffer agter die vibrasie van die Razer Sensa-ry. HAR.dll en Interhaptics.RazerProvider.dll word onveranderd uit die openbare Core SDK saam met PadForge gelewer. Deur Wyvrn.</value></data>
   <data name="About_ValveCadDesc" xml:space="preserve">
     <value>Steam Controlleri (2015) ja Steam Controlleri (2026) 3D-mudelid, võrgustatud Valve'i avaldatud STEP-failidest. Autoriõigus Valve Corporation. CC BY-NC-SA 4.0. PadForge ei ole Valve'iga seotud ega Valve'i poolt heaks kiidetud.</value>
@@ -5474,7 +5480,7 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Stuur met</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Die fisiese invoer wat die uitgeligte sel stuur terwyl die laag hierdie kieslys oophou.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Gelees vanaf die fisiese controllers wat aan hierdie gleuf toegewys is. Die laag open die kieslys, en hierdie invoer stuur dit. Sy selle bepaal wat dit uitvoer.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Die invoer wat hierdie kieslys stuur, gelees van die fisiese controllers wat aan die gleuf toegewys is. Terwyl Maak oop met leeg is, maak dit ook die kieslys oop: ’n stokkie wanneer dit verby die aktiveringsdooisone gedruk word, ’n raakplaat by aanraking.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Die invoer wat hierdie kieslys stuur, gelees van die fisiese controllers wat aan die gleuf toegewys is. Wanneer die reël onder Maak oop met so sê, maak dit ook die kieslys oop: ’n stokkie wanneer dit verby die aktiveringsdooisone gedruk word, ’n raakplaat by aanraking.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Ikoongrootte</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Ikoongrootte relatief tot die kieslys se normale ikoongrootte, van 25% tot 200%. As die ikoon uitgevee word, word dit na 100% teruggestel.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Hou die uitgeligte sel se toewysing vas terwyl die Klik-invoer vasgehou word. 'n Uitgeligte radiale middelpunt kan afgaan terwyl die stokkie rus.</value></data>
@@ -6173,7 +6179,7 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Hierdie instelling is nie oorgedra nie: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD het hierdie invoere gestop om Windows te bereik. Skakel Verbruik toegewysde invoere vir {0} aan op die Toestelle-bladsy, wat die invoere stop wat hierdie profiel toewys.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>In reWASD bereik {0} steeds Windows omdat die lêer dit toewys sonder ’n ontwysing. Met Verbruik toegewysde invoere aan hou PadForge dit terug.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Sy sub-kieslyste het meer gleuwe op een ring geword.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Sy sub-kieslyste het eie kieslyste geword. Elkeen gaan oop wanneer jy die stokkie op sy gleuf laat los.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Bevestig wanneer die stokkie weer sentreer of die laag eindig. reWASD se Pas toe-knoppie word nie gebruik nie.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Hierdie lêer hou twee controllers uitmekaar. In PadForge vuur enige controller op die gleuf hierdie toewysings.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Die bewegingspoed of flick is nie oorgedra nie.</value></data>
@@ -6423,7 +6429,7 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Die madeliefiewiel: kies een van agt groepe, dan een van sy vier karakters.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Stel uitleg terug</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Maak oop met</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Enige invoer op ’n toestel wat aan hierdie gleuf toegewys is, ’n raakplaatgebaar of ’n kieslyssel ingesluit, of twee wat saam vasgehou word. Dieselfde invoer sluit die sleutelbord, tensy ’n sleutelbordkontrole dit ook gebruik. Leeg beteken geen invoer maak dit oop nie.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Enige invoer op ’n toestel wat aan hierdie gleuf toegewys is, ’n raakplaatgebaar of ’n kieslyssel ingesluit, of twee wat saam vasgehou word. Dieselfde invoer sluit die sleutelbord, tensy ’n sleutelbordkontrole dit ook gebruik. Leeg beteken geen invoer van sy eie maak dit oop nie.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Stel Maak oop met terug</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Maak oop vir teksblokkies</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>In Windows-programme en blaaiers, sonder knoppie. Speletjies teken hul eie teksblokkies, so in ’n speletjie maak dit oop met die invoer hierbo, of met sy laag wanneer Laag hou die kieslys oop aan is.</value></data>
@@ -6508,7 +6514,7 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Maak die sleutelbord oop of toe wanneer Maak oop met voor die houtyd losgelaat word. ’n Langer druk doen niks nie.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Maak die sleutelbord oop of toe wanneer Maak oop met drie keer binne die drukvenster gedruk word.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Maak die sleutelbord oop of toe wanneer die drukvenster eindig ná een druk van Maak oop met. ’n Tweede druk binne die venster kanselleer dit.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Enige invoer op ’n toestel wat aan hierdie gleuf toegewys is, ’n raakplaatgebaar of ’n kieslyssel ingesluit, of twee wat saam vasgehou word. Maak oop by bepaal hoe sy druk die kieslys oop- en toemaak, en Stuur met beweeg dan net die uitligting. Leeg beteken Stuur met maak die kieslys oop.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Enige invoer op ’n toestel wat aan hierdie gleuf toegewys is, ’n raakplaatgebaar of ’n kieslyssel ingesluit, of twee wat saam vasgehou word. Maak oop by bepaal hoe sy druk die kieslys oop- en toemaak, en Stuur met beweeg dan net die uitligting. Wanneer Maak oop met leeg is, sê die reël daaronder wat die kieslys oopmaak.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Die overlay lys die toegewysde toestelle wat nie gekoppel is nie, by die name wat die Toestelle-bladsy wys, en sê Almal gekoppel wanneer geeneen ontbreek nie.</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Skermvoering {0}</value></data>
   <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Voeg voering by</value></data>
@@ -7083,6 +7089,7 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>As {0} gestoot word, gaan die kieslys oop</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>As {0} gedruk word, gaan die kieslys oop</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>As {0} aangeraak word, gaan die kieslys oop</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>’n Sel van {0} maak die kieslys oop</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Die druk van Maak oop met wat die kieslys oop- of toemaak.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Maak die kieslys oop of toe sodra Maak oop met gedruk word.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Maak die kieslys oop of toe wanneer Maak oop met losgelaat word.</value></data>

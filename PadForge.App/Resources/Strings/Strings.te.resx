@@ -4451,6 +4451,7 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>ప్యాకేజీ కోసం సౌండ్ ఫైల్లను ఎంచుకోండి</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>మాక్రో</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>ఈ సెల్ ట్రిగ్గర్ చేసే మాక్రో. సెల్ ఫైర్ అయ్యేటప్పుడు మాక్రో సొంత ట్రిగ్గర్ మోడ్ వర్తిస్తుంది.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>ఈ సెల్ తెరిచే మెనూ. ఈ మెనూ మూసుకుంటుంది, ఎంచుకున్న మెనూ దాని దీనితో తెరుచుకుంటుంది నొక్కినట్లుగా తెరుచుకుంటుంది. ఎంచుకున్న మెనూ దాని సొంత సెట్టింగ్‌ల ప్రకారం మూసుకుంటుంది. దాని లేయర్ యాక్టివ్‌గా లేనప్పుడు, సెల్ ఏమీ చేయదు.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>ఈ సెల్ చిహ్నాన్ని ఎంచుకోండి: ఎమోజీ, ఐకాన్ ప్యాకేజీలోని ఒక ఎంట్రీ లేదా ఇమేజ్ ఫైల్.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>చిహ్నం లేదు</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>ఒక చిహ్నాన్ని ఎంచుకోండి</value></data>
@@ -4891,8 +4892,10 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>ఈ చర్య వర్తింపజేసే పాయింటర్ మోడ్ను ఎంచుకోండి.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>పాయింటర్ మోడ్</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>షిఫ్ట్ లేయర్</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>మెనూ</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>గైడ్ LED ప్రకాశం</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>లేయర్ మార్చు</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>మెనూ తెరువు</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>క్రోమా రంగు సెట్ చేయి</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>ఈ వర్చువల్ కంట్రోలర్కు కేటాయించిన Razer పరికరాలను, వాటి రకాలకు చెందిన ఇతర అన్ని Razer పరికరాలను, చర్య నడిచేంత సేపు ఒకే రంగులో వెలిగిస్తుంది.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>పైన ఉన్న వ్యవధి కోసం, ఈ వర్చువల్ కంట్రోలర్కు కేటాయించిన Razer పరికరాలపై, వాటి రకాలకు చెందిన ఇతర అన్ని Razer పరికరాలపై, లేదా Razer Chroma వరుసను కేటాయిస్తే ప్రతి Razer పరికరంపై ఈ రంగును వెలిగిస్తుంది. ఏ వర్చువల్ కంట్రోలర్ అయినా లైటింగ్ &amp; ఆడియో విభాగంలో సెట్ చేసే లైటింగ్ను ఇది మించిపోతుంది, ఆ తర్వాత లైటింగ్ను తిరిగి ఇస్తుంది. ట్రిగ్గర్ పట్టుకున్నంత సేపు రంగును ఉంచడానికి, నొక్కి ఉంచినంత సేపు, విడిచే వరకు ఎంపికతో కలిపి ఉపయోగించండి. రెండు మాక్రోలు ఒకేసారి రంగు వేస్తే, జాబితాలో కింద ఉన్నది నెగ్గుతుంది, కాబట్టి పూర్తి నొక్కు మాక్రోను దాని సాఫ్ట్ నొక్కు జోడీ కింద ఉంచండి. రెండు వర్చువల్ కంట్రోలర్లపై మాక్రోలు ఒకే రకం Razer పరికరానికి రంగు వేస్తే, చిన్న ప్లేయర్ సంఖ్య నెగ్గుతుంది. Razer Synapse నడుస్తూ ఉండాలి.</value></data>
@@ -4908,6 +4911,8 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>క్రోమా {0}, {1} ms కోసం</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>లేయర్ {0} కు మారు</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>ఈ స్లాట్ను ఎంచుకున్న షిఫ్ట్ లేయర్కు మారుస్తుంది. మరొక మార్పు, లాచ్ లేదా సైకిల్ యాక్టివేటర్, లేదా ప్రొఫైల్ మార్పు వచ్చే వరకు లేయర్ అలాగే ఉంటుంది. “బేస్” ఎంపిక బేస్ లేయర్కు తిరిగి వస్తుంది. ప్రతి లేయర్లో ఒకే బటన్ వేర్వేరుగా మారేలా చేయడానికి ఈ మాక్రోను పైన ఉన్న లేయర్కు పరిమితం చేయండి.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>మెనూ తెరువు: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>ఈ స్లాట్ మెనూలలో ఒకదాన్ని, దాని దీనితో తెరుచుకుంటుంది నొక్కినట్లుగా తెరుస్తుంది. ఈ స్లాట్‌లో తెరిచి ఉన్న మెనూ మూసుకుంటుంది, కొత్తది దాని సొంత సెట్టింగ్‌ల ప్రకారం మూసుకుంటుంది. దాని లేయర్ యాక్టివ్‌గా లేనప్పుడు, ఏమీ జరగదు.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>గైడ్ బటన్ LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>గైడ్ లేదా హోమ్ బటన్ వెలుగు</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>వెలిగే గైడ్ లేదా హోమ్ బటన్ ప్రకాశం. Xbox One, ఆ తర్వాతి కంట్రోలర్లు దీన్ని USB ద్వారా అంగీకరిస్తాయి. 2015 Steam Controller ఏ కనెక్షన్లోనైనా అంగీకరిస్తుంది, అన్ని Steam Controller లు ఒకే ప్రకాశాన్ని పంచుకుంటాయి. Switch Pro Controller లు, కుడి Joy-Con లు (ఒంటరిగా, జతగా, లేదా ఛార్జింగ్ గ్రిప్లో) ఏ కనెక్షన్లోనైనా అంగీకరిస్తాయి.</value></data>
@@ -5289,7 +5294,7 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>మీరు విడిచినప్పుడు ఒకసారి అమలవుతుంది: సెల్ హైలైట్ అయి ఉండగా ప్యాడ్ నుండి వేలు ఎత్తండి, లేదా స్టిక్ మధ్యకు తిరిగి వెళ్లనివ్వండి.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>సెల్ హైలైట్ అయి ఉన్నంత సేపు బైండింగ్ పట్టుకోబడుతుంది. క్లిక్ అవసరం లేదు.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>స్టిక్ లేదా వేలు ఎంగేజ్ డెడ్ జోన్ లోపల ఉన్నప్పుడు ఎంచుకోబడే మధ్య సెల్ను జోడిస్తుంది.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>స్టిక్లకు, రింగ్ సెల్లు హైలైట్ అయ్యే ముందు, మరియు దీనితో తెరుచుకుంటుంది ఖాళీగా ఉన్నప్పుడు మెనూ తెరుచుకునే ముందు ఎంత నెట్టాలో. రేడియల్ మెనూలలో ఇది స్టిక్లు, టచ్ ప్యాడ్లు రెండింటికీ మధ్య ప్రాంతం కూడా: దాని లోపల, ఉంటే మధ్య సెల్ ఎంచుకోబడుతుంది.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>స్టిక్లకు, రింగ్ సెల్లు హైలైట్ అయ్యే ముందు, మరియు నెట్టడం వల్లే మెనూ తెరుచుకునేటప్పుడు మెనూ తెరుచుకునే ముందు ఎంత నెట్టాలో. రేడియల్ మెనూలలో ఇది స్టిక్లు, టచ్ ప్యాడ్లు రెండింటికీ మధ్య ప్రాంతం కూడా: దాని లోపల, ఉంటే మధ్య సెల్ ఎంచుకోబడుతుంది.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>ప్రతి సెల్ లేబుల్ను స్క్రీన్పై ఓవర్లేలో చూపుతుంది.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>వెబ్ కంట్రోలర్లో చూపు</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>ఈ మెనూను వెబ్ కంట్రోలర్ వెబ్ మెనూస్ లేఅవుట్లో ఒక పేజీగా చూపుతుంది, అక్కడ టైల్పై ట్యాప్ దాని సెల్ను అమలు చేస్తుంది.</value></data>
@@ -5297,12 +5302,12 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>ఓవర్లే పరిమాణం, దాని సాధారణ పరిమాణంలో శాతంగా.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>ఓవర్లే అపారదర్శకత. 100% అంటే పూర్తిగా ఘనం.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>ఓవర్లేలో ఈ సెల్పై చూపే పాఠ్యం.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>ఈ సెల్ అమలైనప్పుడు ఏం చేస్తుంది: “కీబోర్డ్ కీ” కీబోర్డ్ కీని నొక్కుతుంది, “కంట్రోలర్ బటన్” ఈ స్లాట్ వర్చువల్ కంట్రోలర్లో బటన్ను నొక్కుతుంది. “ఏదీ కాదు” అని సెట్ చేసిన సెల్ ఇప్పటికీ మ్యాపింగ్లకు, మాక్రో ట్రిగ్గర్లకు మెను ఐటెమ్ మూలంగా అమలవుతుంది.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>ఈ సెల్ అమలైనప్పుడు ఏం చేస్తుంది: “కీబోర్డ్ కీ” కీబోర్డ్ కీని నొక్కుతుంది, “కంట్రోలర్ బటన్” ఈ స్లాట్ వర్చువల్ కంట్రోలర్లో బటన్ను నొక్కుతుంది, “మాక్రో” ఈ స్లాట్ మాక్రోలలో ఒకదాన్ని ట్రిగ్గర్ చేస్తుంది, “మెనూ తెరువు” ఈ మెనూను మూసి మరొకదాన్ని తెరుస్తుంది. “ఏదీ కాదు” అని సెట్ చేసిన సెల్ ఇప్పటికీ మ్యాపింగ్లకు, మాక్రో ట్రిగ్గర్లకు మెను ఐటెమ్ మూలంగా అమలవుతుంది.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>ఈ స్లాట్కు కేటాయించిన భౌతిక కంట్రోలర్ల నుండి చదవబడుతుంది, వర్చువల్ కంట్రోలర్ లేఅవుట్ నుండి కాదు. మెనూ ఏమి అవుట్పుట్ చేస్తుందో కింద ఉన్న సెల్లు చెబుతాయి.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>అనుకూల అక్షాలు</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>X నడిపించు</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Y నడిపించు</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>మెనూను నడపడానికి ఏవైనా రెండు అక్షాలను రికార్డ్ చేయండి, ప్రతిదాన్ని ఎంగేజ్ డెడ్ జోన్ దాటి నెట్టండి. దీనితో తెరుచుకుంటుంది ఖాళీగా ఉన్నప్పుడు, ఆ నెట్టడం మెనూను కూడా తెరుస్తుంది. జాయ్స్టిక్లు, వీల్స్, ఇతర గేమ్ప్యాడ్ కాని పరికరాలు మెనూలను ఇలా హోస్ట్ చేస్తాయి.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>మెనూను నడపడానికి ఏవైనా రెండు అక్షాలను రికార్డ్ చేయండి, ప్రతిదాన్ని ఎంగేజ్ డెడ్ జోన్ దాటి నెట్టండి. దీనితో తెరుచుకుంటుంది కింద ఉన్న పంక్తి అలా చెప్పినప్పుడు, ఆ నెట్టడం మెనూను కూడా తెరుస్తుంది. జాయ్స్టిక్లు, వీల్స్, ఇతర గేమ్ప్యాడ్ కాని పరికరాలు మెనూలను ఇలా హోస్ట్ చేస్తాయి.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>క్లిక్ ఇన్పుట్</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>క్లిక్ చేసినప్పుడు, క్లిక్ విడిచినప్పుడు ఫైర్ మోడ్లు ఉపయోగించే బటన్, కేటాయించిన ఏ పరికరం నుండైనా రికార్డ్ చేయవచ్చు. ఖాళీగా ఉంటే హోస్ట్ డిఫాల్ట్ ఉంటుంది: స్టిక్ క్లిక్ లేదా ట్రాక్ప్యాడ్ క్లిక్. అనుకూల అక్షాల ఓపెనర్లకు డిఫాల్ట్ లేదు, కాబట్టి ఆ ఫైర్ మోడ్లను ఉపయోగించడానికి ఒకదాన్ని రికార్డ్ చేయండి.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(హోస్ట్ డిఫాల్ట్)</value></data>
@@ -5613,6 +5618,7 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>వాయిస్ మాక్రోల కోసం నొక్కి మాట్లాడు: ఈ మాక్రోను నొక్కి ఉంచినప్పుడు రికగ్నైజర్ వింటుంది. వాయిస్ మాక్రోలను నిర్వహించులో వినడాన్ని నొక్కి మాట్లాడుకు సెట్ చేయండి.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>మైక్రోఫోన్</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (అలాంటి మాక్రో లేదు)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (అలాంటి మెనూ లేదు)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5726,7 +5732,7 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>దీనితో నడిపించు</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>లేయర్ ఈ మెనును తెరిచి ఉంచినప్పుడు హైలైట్ అయిన సెల్ను నడిపించే భౌతిక ఇన్పుట్.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>ఈ స్లాట్కు కేటాయించిన భౌతిక కంట్రోలర్ల నుండి చదవబడుతుంది. లేయర్ మెనును తెరుస్తుంది, ఈ ఇన్పుట్ దాన్ని నడిపిస్తుంది. అది ఏమి అవుట్పుట్ చేస్తుందో దాని సెల్లు చెబుతాయి.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ఈ మెనూను నడిపే ఇన్పుట్, స్లాట్‌కు కేటాయించిన భౌతిక కంట్రోలర్ల నుండి చదవబడుతుంది. దీనితో తెరుచుకుంటుంది ఖాళీగా ఉన్నప్పుడు అది మెనూను కూడా తెరుస్తుంది: ఎంగేజ్ డెడ్ జోన్ దాటి నెట్టినప్పుడు స్టిక్, తాకినప్పుడు టచ్ ప్యాడ్.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>ఈ మెనూను నడిపే ఇన్పుట్, స్లాట్‌కు కేటాయించిన భౌతిక కంట్రోలర్ల నుండి చదవబడుతుంది. దీనితో తెరుచుకుంటుంది కింద ఉన్న పంక్తి అలా చెప్పినప్పుడు అది మెనూను కూడా తెరుస్తుంది: ఎంగేజ్ డెడ్ జోన్ దాటి నెట్టినప్పుడు స్టిక్, తాకినప్పుడు టచ్ ప్యాడ్.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>ఐకాన్ పరిమాణం</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>మెను యొక్క సాధారణ ఐకాన్ పరిమాణానికి సంబంధించి ఐకాన్ పరిమాణం, 25% నుండి 200% వరకు. ఐకాన్ను క్లియర్ చేస్తే అది 100% కి రీసెట్ అవుతుంది.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>క్లిక్ ఇన్పుట్ను నొక్కి ఉంచినంతసేపు హైలైట్ అయిన సెల్ బైండింగ్ను నొక్కి ఉంచుతుంది. స్టిక్ విశ్రాంతిలో ఉన్నప్పుడు హైలైట్ అయిన రేడియల్ కేంద్రం పనిచేయవచ్చు.</value></data>
@@ -6561,7 +6567,6 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>ఈ ప్రొఫైల్ దాని Profiles ఫోల్డర్ పక్కన ఉన్న Actions.xml లో లేని ప్రత్యేక చర్యను పేర్కొంటోంది: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>ఈ సెట్టింగ్ రాలేదు: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD ఈ ఇన్‌పుట్‌లు Windowsకు చేరకుండా ఆపింది. పరికరాలు పేజీలో {0} కోసం మ్యాప్ చేసిన ఇన్పుట్లను వినియోగించు ను ఆన్ చేయండి, ఇది ఈ ప్రొఫైల్ మ్యాప్ చేసిన వాటిని ఆపుతుంది.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>దీని ఉప-మెనూలు ఒకే వలయంలో మరిన్ని స్లాట్‌లుగా మారాయి.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>స్టిక్ మళ్లీ మధ్యకు వచ్చినప్పుడు లేదా లేయర్ ముగిసినప్పుడు ఖరారవుతుంది. reWASD యొక్క వర్తింపజేయి బటన్ ఉపయోగించబడదు.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>ఈ ఫైల్ రెండు కంట్రోలర్‌లను వేరుగా ఉంచుతుంది. PadForgeలో, ఆ స్లాట్‌లోని ఏ కంట్రోలర్ అయినా ఈ మ్యాపింగ్‌లను అమలు చేస్తుంది.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>కదలిక వేగం లేదా ఫ్లిక్ రాలేదు.</value></data>
@@ -6747,7 +6752,7 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>డైజీ వీల్: ఎనిమిది గుంపులలో ఒకదాన్ని, ఆపై దాని నాలుగు అక్షరాలలో ఒకదాన్ని ఎంచుకోండి.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>లేఅవుట్‌ను రీసెట్ చేయి</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>దీనితో తెరుచుకుంటుంది</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>ఈ స్లాట్‌కు కేటాయించిన పరికరంలోని ఏదైనా ఇన్పుట్, టచ్ ప్యాడ్ సంజ్ఞ లేదా మెనూ సెల్ కూడా సహా, లేదా రెండు కలిపి పట్టుకున్నవి. కీబోర్డ్ నియంత్రణ కూడా అదే ఇన్పుట్ వాడితే తప్ప, అదే ఇన్పుట్ కీబోర్డ్‌ను మూసివేస్తుంది. ఖాళీగా ఉంటే ఏ ఇన్పుట్ దీన్ని తెరవదు.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>ఈ స్లాట్‌కు కేటాయించిన పరికరంలోని ఏదైనా ఇన్పుట్, టచ్ ప్యాడ్ సంజ్ఞ లేదా మెనూ సెల్ కూడా సహా, లేదా రెండు కలిపి పట్టుకున్నవి. కీబోర్డ్ నియంత్రణ కూడా అదే ఇన్పుట్ వాడితే తప్ప, అదే ఇన్పుట్ కీబోర్డ్‌ను మూసివేస్తుంది. ఖాళీగా ఉంటే దీనికంటూ సొంతమైన ఏ ఇన్పుట్ దీన్ని తెరవదు.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>దీనితో తెరుచుకోవడాన్ని రీసెట్ చేయి</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>టెక్స్ట్ బాక్సుల కోసం తెరువు</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows యాప్‌లలో మరియు బ్రౌజర్‌లలో, బటన్ లేకుండా. గేమ్‌లు తమ సొంత టెక్స్ట్ బాక్స్‌లను గీస్తాయి, కాబట్టి గేమ్‌లో ఇది పైన ఉన్న ఇన్పుట్‌తో తెరుచుకుంటుంది, లేదా లేయర్ మెనును తెరిచి ఉంచుతుంది ఆన్‌లో ఉంటే దాని లేయర్‌తో.</value></data>
@@ -6832,10 +6837,11 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>దీనితో తెరుచుకుంటుంది హోల్డ్ సమయానికి ముందే వదిలినప్పుడు కీబోర్డ్‌ను తెరుస్తుంది లేదా మూసివేస్తుంది. ఎక్కువసేపు నొక్కు ఏమీ చేయదు.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>దీనితో తెరుచుకుంటుంది నొక్కు విండో లోపల మూడుసార్లు నొక్కినప్పుడు కీబోర్డ్‌ను తెరుస్తుంది లేదా మూసివేస్తుంది.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>దీనితో తెరుచుకుంటుంది ఒకసారి నొక్కిన తర్వాత నొక్కు విండో ముగిసినప్పుడు కీబోర్డ్‌ను తెరుస్తుంది లేదా మూసివేస్తుంది. విండో లోపల రెండవ నొక్కు దాన్ని రద్దు చేస్తుంది.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>ఈ స్లాట్‌కు కేటాయించిన పరికరంలోని ఏదైనా ఇన్పుట్, టచ్ ప్యాడ్ సంజ్ఞ లేదా మెనూ సెల్ కూడా సహా, లేదా రెండు కలిపి పట్టుకున్నవి. దీనిపై తెరుచుకుంటుంది దాని నొక్కు మెనూను ఎలా తెరుస్తుందో, మూసివేస్తుందో నిర్ణయిస్తుంది, దీనితో నడిపించు హైలైట్‌ను మాత్రమే కదిలిస్తుంది. ఖాళీగా ఉంటే దీనితో నడిపించు మెనూను తెరుస్తుంది.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>ఈ స్లాట్‌కు కేటాయించిన పరికరంలోని ఏదైనా ఇన్పుట్, టచ్ ప్యాడ్ సంజ్ఞ లేదా మెనూ సెల్ కూడా సహా, లేదా రెండు కలిపి పట్టుకున్నవి. దీనిపై తెరుచుకుంటుంది దాని నొక్కు మెనూను ఎలా తెరుస్తుందో, మూసివేస్తుందో నిర్ణయిస్తుంది, దీనితో నడిపించు హైలైట్‌ను మాత్రమే కదిలిస్తుంది. దీనితో తెరుచుకుంటుంది ఖాళీగా ఉన్నప్పుడు, దాని కింద ఉన్న పంక్తి మెనూను ఏది తెరుస్తుందో చెబుతుంది.</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} నెట్టితే మెనూ తెరుచుకుంటుంది</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} నొక్కితే మెనూ తెరుచుకుంటుంది</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} తాకితే మెనూ తెరుచుకుంటుంది</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>{0} యొక్క ఒక సెల్ మెనూను తెరుస్తుంది</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>మెనూను తెరిచే లేదా మూసివేసే దీనితో తెరుచుకుంటుంది యొక్క నొక్కు.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>దీనితో తెరుచుకుంటుంది నొక్కిన వెంటనే మెనూను తెరుస్తుంది లేదా మూసివేస్తుంది.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>దీనితో తెరుచుకుంటుంది వదిలినప్పుడు మెనూను తెరుస్తుంది లేదా మూసివేస్తుంది.</value></data>
@@ -7372,6 +7378,7 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>ప్రతి దిశ నొక్కి ఉంచినంతసేపు ఆన్‌లో ఉంటుంది (Steam అనలాగ్ ఎమ్యులేషన్ దాన్ని పల్స్ చేస్తుంది, ఎంత ఎక్కువ నొక్కితే అంత ఎక్కువసేపు)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>అనలాగ్ రీడింగ్ లేని ఇన్పుట్‌పై సాఫ్ట్-ప్రెస్ యాక్టివేటర్ (Steam దీన్ని ఎప్పుడూ ప్రేరేపించదు)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD-లో {0} ఇంకా Windows-కు చేరుతుంది, ఎందుకంటే ఫైల్ దాన్ని మ్యాప్ తొలగింపు లేకుండా మ్యాప్ చేస్తుంది. మ్యాప్ చేసిన ఇన్పుట్లను వినియోగించు ఆన్ చేసినప్పుడు, PadForge దాన్ని ఆపుతుంది.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>దీని ఉప-మెనూలు వాటి సొంత మెనూలుగా మారాయి. స్టిక్‌ను దాని స్లాట్‌పై వదిలినప్పుడు ప్రతి ఒక్కటి తెరుచుకుంటుంది.</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows రేడియల్ స్టిక్ {0} ను నెట్టిన కోణాన్ని బట్టి ఆకృతి చేస్తుంది. PadForge-లో స్టిక్ కార్డ్ నేరుగా నెట్టడాన్ని ఒకేలా, వికర్ణ నెట్టడాన్ని వేరుగా ప్లే చేస్తుంది.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows ప్రతి అక్షంపై గైరో డెడ్ జోన్ ను కదలిక కోణాన్ని బట్టి తీసివేస్తుంది. PadForge-లో ప్రతి అక్షంపై పూర్తి డెడ్ జోన్ తీసివేయబడుతుంది, కాబట్టి నేరుగా కదలిక ఒకేలా పనిచేస్తుంది, నెమ్మదైన వికర్ణ కదలిక ఆలస్యంగా మొదలవుతుంది.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>లేయర్‌లు {0} ను వేర్వేరుగా ట్యూన్ చేస్తాయి, కాబట్టి ప్రతి లేయర్ తన సొంత ట్యూనింగ్‌ను ఉంచుకుంటుంది, వక్రరేఖ అత్యంత దగ్గరి పవర్ వక్రరేఖగా వస్తుంది.</value></data>

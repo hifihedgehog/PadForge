@@ -32,6 +32,17 @@ namespace PadForge.Engine.Menus
             LastPressMs = long.MinValue;
             Streak = 0;
         }
+
+        /// <summary>Opens or closes the menu from outside its input: an Open
+        /// Menu that names it, or one that opens another menu in its place
+        /// (#630). The press state starts over, so an Opens With held now
+        /// has had its act. Its release still closes a While Held menu, as
+        /// the release of the press that opened it does.</summary>
+        public void Set(bool open)
+        {
+            Reset();
+            Open = open;
+        }
     }
 
     /// <summary>

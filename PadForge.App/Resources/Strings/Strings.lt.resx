@@ -4321,6 +4321,7 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Pasirinkite paketo garso failus</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makrokomanda</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Makrokomanda, kurią paleidžia šis langelis. Kol langelis suveikęs, taikomas pačios makrokomandos suveikimo režimas.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Meniu, kurį atidaro šis langelis. Šis meniu užsidaro, o pasirinktas meniu atsidaro taip, lyg būtų paspausta jo „Atidaroma su“ įvestis. Pasirinktas meniu užsidaro pagal savo paties nustatymus. Kol jo sluoksnis neaktyvus, langelis nieko nedaro.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Pasirinkite šio langelio piktogramą: jaustuką, piktogramų paketo įrašą arba paveikslėlio failą.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Be piktogramos</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Pasirinkite piktogramą</value></data>
@@ -4758,8 +4759,10 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Pasirinkite žymeklio režimą, kurį taiko šis veiksmas.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Žymeklio režimas</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Perjungimo sluoksnis</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Meniu</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>„Guide“ LED ryškumas</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Perjungti sluoksnį</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Atidaryti meniu</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Nustatyti Chroma spalvą</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Kol veiksmas vykdomas, nudažo vienos spalvos šiam virtualiam valdikliui priskirtus „Razer“ įrenginius ir visus kitus tų tipų „Razer“ įrenginius.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Aukščiau nurodytą laiką šia spalva dažo šiam virtualiam valdikliui priskirtus „Razer“ įrenginius ir visus kitus tų tipų „Razer“ įrenginius, o kai priskirta eilutė „Razer Chroma“, dažo visus „Razer“ įrenginius. Ji turi pirmenybę prieš apšvietimą, kurį bet kuris virtualus valdiklis nustato skiltyje „Apšvietimas ir garsas“, o po to grąžina apšvietimo valdymą. Kad spalva laikytųsi tol, kol laikomas paleidiklis, naudokite „Kol laikoma“ su „Iki atleidimo“. Kai vienu metu dažo dvi makrokomandos, laimi esanti žemiau sąraše, todėl visiško paspaudimo makrokomandą dėkite po jos švelnaus paspaudimo dvyne. Kai dviejų virtualių valdiklių makrokomandos dažo to paties tipo „Razer“ įrenginį, laimi mažesnis žaidėjo numeris. Reikia veikiančios „Razer Synapse“.</value></data>
@@ -4775,6 +4778,8 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Perjungti į sluoksnį {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Perjungia šį lizdą į pasirinktą perjungimo sluoksnį. Sluoksnis lieka įjungtas iki kito perjungimo, užfiksavimo ar ciklo aktyviklio arba profilio perjungimo. „Bazinis“ grąžina į bazinį sluoksnį. Aukščiau priskirkite šią makrokomandą sluoksniui, kad tas pats mygtukas kiekviename sluoksnyje perjungtų skirtingai.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Atidaryti meniu: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Atidaro vieną iš šio lizdo meniu taip, lyg būtų paspausta jo „Atidaroma su“ įvestis. Šiame lizde atidarytas meniu užsidaro, o naujasis užsidaro pagal savo paties nustatymus. Kol jo sluoksnis neaktyvus, niekas neįvyksta.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>„Guide“ mygtuko LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>„Guide“ arba „Home“ mygtuko švytėjimas</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Šviečiančio „Guide“ arba „Home“ mygtuko ryškumas. „Xbox One“ ir naujesni valdikliai jį priima per USB. 2015 m. „Steam Controller“ jį priima bet kokiu ryšiu, o visi „Steam Controller“ valdikliai turi bendrą ryškumą. „Switch Pro Controller“ ir dešinieji „Joy-Con“ (atskirai, suporuoti ar įkrovimo laikiklyje) jį priima bet kokiu ryšiu.</value></data>
@@ -5163,7 +5168,7 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Suveikia vieną kartą, kai paleidžiate: kai pakeliate pirštą nuo skydelio arba leidžiate svirtelei grįžti į centrą, kol pažymėtas langelis.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Priskyrimas laikomas visą laiką, kol langelis pažymėtas. Spustelėti nereikia.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Prideda centrinį langelį, kuris pasirenkamas, kol svirtelė ar pirštas yra įsijungimo nejautros zonoje.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Svirtelėms: kiek reikia pastumti, kol bus pažymėti žiedo langeliai, o kol „Atidaroma su“ tuščia, ir kol atsidarys meniu. Radialiniuose meniu tai taip pat yra centrinė sritis ir svirtelėms, ir jutikliniams skydeliams: joje pasirenkamas centrinis langelis, jei jis yra.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Svirtelėms: kiek reikia pastumti, kol bus pažymėti žiedo langeliai ir kol atsidarys meniu, kai jį atidaro pastūmimas. Radialiniuose meniu tai taip pat yra centrinė sritis ir svirtelėms, ir jutikliniams skydeliams: joje pasirenkamas centrinis langelis, jei jis yra.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Rodyti kiekvieno langelio užrašą ekrano perdangoje.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Rodyti žiniatinklio valdiklyje</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Rodo šį meniu kaip žiniatinklio valdiklio išdėstymo „Žiniatinklio meniu“ puslapį, kuriame bakstelėjus plytelę suveikia jos langelis.</value></data>
@@ -5171,12 +5176,12 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Perdangos dydis procentais nuo įprasto dydžio.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Perdangos nepermatomumas. 100% – visiškai nepermatoma.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Tekstas, rodomas šiame perdangos langelyje.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Ką šis langelis daro suveikęs: „Klaviatūros klavišas“ paspaudžia klaviatūros klavišą, „Valdiklio mygtukas“ paspaudžia šio lizdo virtualaus valdiklio mygtuką. Langelis, nustatytas į „Nėra“, vis tiek suveikia kaip meniu elemento šaltinis priskyrimams ir makrokomandų paleidikliams.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Ką šis langelis daro suveikęs: „Klaviatūros klavišas“ paspaudžia klaviatūros klavišą, „Valdiklio mygtukas“ paspaudžia šio lizdo virtualaus valdiklio mygtuką, „Makrokomanda“ paleidžia vieną iš šio lizdo makrokomandų, o „Atidaryti meniu“ uždaro šį meniu ir atidaro kitą. Langelis, nustatytas į „Nėra“, vis tiek suveikia kaip meniu elemento šaltinis priskyrimams ir makrokomandų paleidikliams.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Skaitoma iš šiam lizdui priskirtų fizinių valdiklių, o ne iš virtualaus valdiklio išdėstymo. Toliau esantys langeliai nurodo, ką meniu išveda.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Pasirinktinės ašys</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Valdymas X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Valdymas Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Įrašykite bet kurias dvi ašis meniu valdyti, kiekvieną pastumtą už įsijungimo nejautros zonos. Kol „Atidaroma su“ tuščia, šis pastūmimas taip pat atidaro meniu. Taip meniu gali naudoti vairalazdės, vairai ir kiti įrenginiai, kurie nėra žaidimų pultai.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Įrašykite bet kurias dvi ašis meniu valdyti, kiekvieną pastumtą už įsijungimo nejautros zonos. Kai taip nurodo eilutė po „Atidaroma su“, šis pastūmimas taip pat atidaro meniu. Taip meniu gali naudoti vairalazdės, vairai ir kiti įrenginiai, kurie nėra žaidimų pultai.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Spustelėjimo įvestis</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>Mygtukas, kurį naudoja suveikimo režimai „Spustelėjus“ ir „Atleidus spustelėjimą“. Jį galima įrašyti iš bet kurio priskirto įrenginio. Tuščias lieka pagrindinės įvesties numatytasis: svirtelės arba jutiklinio kilimėlio paspaudimas. Pasirinktinės ašys numatytojo neturi, todėl, norėdami naudoti šiuos režimus, įrašykite mygtuką.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(numatytasis)</value></data>
@@ -5484,6 +5489,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Balso makrokomandų „Spausk ir kalbėk“: kol laikoma ši makrokomanda, atpažinimas klausosi. Lange „Tvarkyti balso makrokomandas“ nustatykite „Klausymasis“ į „Spausk ir kalbėk“.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Mikrofonas</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (tokios makrokomandos nėra)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (tokio meniu nėra)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5597,7 +5603,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Valdyti su</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Fizinė įvestis, valdanti pažymėtą langelį, kol sluoksnis laiko šį meniu atidarytą.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Skaitoma iš šiam lizdui priskirtų fizinių valdiklių. Sluoksnis atidaro meniu, o ši įvestis jį valdo. Ką meniu išveda, nurodo jo langeliai.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Įvestis, kuri valdo šį meniu, skaitoma iš lizdui priskirtų fizinių valdiklių. Kol „Atidaroma su“ tuščia, ji meniu ir atidaro: svirtelė, kai pastumiama už įsijungimo nejautros zonos, jutiklinis skydelis palietus.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Įvestis, kuri valdo šį meniu, skaitoma iš lizdui priskirtų fizinių valdiklių. Kai taip nurodo eilutė po „Atidaroma su“, ji meniu ir atidaro: svirtelė, kai pastumiama už įsijungimo nejautros zonos, jutiklinis skydelis palietus.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Piktogramos dydis</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Piktogramos dydis, palyginti su įprastu meniu piktogramos dydžiu, nuo 25% iki 200%. Pašalinus piktogramą, grąžinama 100%.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Laiko pažymėto langelio priskyrimą, kol laikoma spustelėjimo įvestis. Pažymėtas radialinio meniu centras gali suveikti, kol svirtelė nejuda.</value></data>
@@ -6345,7 +6351,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Šis nustatymas nebuvo perkeltas: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD neleido šioms įvestims pasiekti „Windows“. Puslapyje „Įrenginiai“ įjunkite „Sunaudoti priskirtas įvestis“ įrenginiui {0}, kuris sustabdo šio profilio priskirtas įvestis.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Programoje reWASD {0} vis tiek pasiekia „Windows“, nes failas jį priskiria be atskyrimo. Įjungus „Sunaudoti priskirtas įvestis“, „PadForge“ jį sulaiko.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Jos submeniu tapo papildomais lizdais viename žiede.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Jo submeniu tapo atskirais meniu. Kiekvienas atsidaro, kai svirtelę atleidžiate ties jo lizdu.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Patvirtina, kai svirtelė grįžta į centrą arba sluoksnis baigiasi. reWASD mygtukas „Taikyti“ nenaudojamas.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Šiame faile du valdikliai laikomi atskirai. Programoje „PadForge“ šiuos priskyrimus suaktyvina bet kuris lizdo valdiklis.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Judėjimo greitis arba mostas nebuvo perkelti.</value></data>
@@ -6596,7 +6602,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Ratukas: pasirenkama viena iš aštuonių grupių, tada vienas iš keturių jos ženklų.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Nustatyti išdėstymą iš naujo</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Atidaroma su</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Bet kuri šiam lizdui priskirto įrenginio įvestis, taip pat jutiklinio skydelio gestas ar meniu langelis, arba dvi kartu laikomos įvestys. Ta pati įvestis klaviatūrą ir uždaro, nebent ją naudoja ir klaviatūros valdiklis. Tuščia reiškia, kad jokia įvestis jos neatidaro.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Bet kuri šiam lizdui priskirto įrenginio įvestis, taip pat jutiklinio skydelio gestas ar meniu langelis, arba dvi kartu laikomos įvestys. Ta pati įvestis klaviatūrą ir uždaro, nebent ją naudoja ir klaviatūros valdiklis. Tuščia reiškia, kad klaviatūra neturi savos ją atidarančios įvesties.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Nustatyti „Atidaroma su“ iš naujo</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Atidaryti teksto laukams</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows programose ir naršyklėse, be mygtuko. Žaidimai patys piešia savo teksto laukus, todėl žaidime ji atsidaro naudojant aukščiau nurodytą įvestį arba savo sluoksniu, kai įjungta „Sluoksnis laiko meniu atidarytą“.</value></data>
@@ -6680,7 +6686,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Atidaro arba uždaro klaviatūrą, kai „Atidaroma su“ atleidžiama anksčiau nei laikymo trukmė. Ilgesnis paspaudimas nieko nedaro.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Atidaro arba uždaro klaviatūrą, kai „Atidaroma su“ paspaudžiama tris kartus per paspaudimų langą.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Atidaro arba uždaro klaviatūrą, kai paspaudimų langas baigiasi po vieno „Atidaroma su“ paspaudimo. Antras paspaudimas lange tai atšaukia.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Bet kuri šiam lizdui priskirto įrenginio įvestis, taip pat jutiklinio skydelio gestas ar meniu langelis, arba dvi kartu laikomos įvestys. „Atidarymo būdas“ nusprendžia, kaip jos paspaudimas atidaro ir uždaro meniu, o „Valdyti su“ tada tik judina pažymėjimą. Tuščia reiškia, kad meniu atidaro „Valdyti su“.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Bet kuri šiam lizdui priskirto įrenginio įvestis, taip pat jutiklinio skydelio gestas ar meniu langelis, arba dvi kartu laikomos įvestys. „Atidarymo būdas“ nusprendžia, kaip jos paspaudimas atidaro ir uždaro meniu, o „Valdyti su“ tada tik judina pažymėjimą. Kai „Atidaroma su“ tuščia, po šiuo nustatymu esanti eilutė nurodo, kas atidaro meniu.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Perdangoje išvardyti priskirti įrenginiai, kurie neprisijungę, tais pavadinimais, kuriuos rodo puslapis Įrenginiai, o kai nė vieno netrūksta, rodoma Visi prisijungę.</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Ekrano perdanga {0}</value></data>
   <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Pridėti perdangą</value></data>
@@ -7254,6 +7260,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0}: pastūmus atidaromas meniu</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0}: paspaudus atidaromas meniu</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0}: palietus atidaromas meniu</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>{0}: pasirinkus langelį atidaromas meniu</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>„Atidaroma su“ paspaudimas, kuris atidaro arba uždaro meniu.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Atidaro arba uždaro meniu, vos paspaudus „Atidaroma su“.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Atidaro arba uždaro meniu, kai „Atidaroma su“ atleidžiama.</value></data>

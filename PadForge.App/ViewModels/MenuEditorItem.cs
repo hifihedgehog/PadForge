@@ -50,6 +50,39 @@ namespace PadForge.ViewModels
         public override int GetHashCode() => Value;
     }
 
+    /// <summary>What an Open Menu cell or macro step opens (#630): the menus
+    /// of the slot to pick from, by their numbers, and how a number
+    /// reads.</summary>
+    internal static class OpenMenuTargets
+    {
+        /// <summary>The menu's name, or "Menu 3" for one without a name. A
+        /// number no menu of the slot has reads as that, marked.</summary>
+        internal static string NameOf(IReadOnlyList<MenuDefinitionEntry> menus, int menuId)
+        {
+            string byNumber = string.Format(Strings.Instance.Menu_NewNameFormat, menuId);
+            if (menus == null) return byNumber;
+            var menu = MenuLinks.Find(menus, menuId);
+            if (menu == null) return string.Format(Strings.Instance.Menu_OpenMenu_Missing_Format, byNumber);
+            return string.IsNullOrWhiteSpace(menu.Name) ? byNumber : menu.Name;
+        }
+
+        /// <summary>The slot's menus in their order, without the one of
+        /// <paramref name="self"/>, since a menu cannot open itself. A picked
+        /// number that is not among them stays listed, so the selection never
+        /// lies.</summary>
+        internal static List<MenuIntOption> Options(IReadOnlyList<MenuDefinitionEntry> menus, int self, int picked)
+        {
+            var list = new List<MenuIntOption>();
+            if (menus != null)
+                foreach (var menu in menus)
+                    if (menu != null && menu.MenuId > 0 && menu.MenuId != self)
+                        list.Add(new MenuIntOption { Value = menu.MenuId, Label = NameOf(menus, menu.MenuId) });
+            if (picked > 0 && !list.Exists(o => o.Value == picked))
+                list.Add(new MenuIntOption { Value = picked, Label = NameOf(menus, picked) });
+            return list;
+        }
+    }
+
     /// <summary>
     /// Editor VM for one radial / touch menu (#9 B-17). Wraps the LIVE
     /// <see cref="MenuDefinitionEntry"/> stored on the slot's MappingSet
@@ -436,6 +469,9 @@ namespace PadForge.ViewModels
             OnPropertyChanged(nameof(HostInputLabel));
             OnPropertyChanged(nameof(HostInputTip));
             OnPropertyChanged(nameof(HostInputCaption));
+            // The line under an empty Opens With says when the layer holds the
+            // menu open (#630).
+            _openRow?.RaiseSubtitle();
         }
 
         public RelayCommand ResetLayerCommand => _resetLayer ??= new RelayCommand(() =>
@@ -901,6 +937,11 @@ namespace PadForge.ViewModels
         /// cell already carrying a name keeps its marked entry, the
         /// never-lie convention).</summary>
         internal Func<System.Collections.Generic.IReadOnlyList<string>> MacroNamesProvider;
+
+        /// <summary>#630 Open Menu cells: the slot's menus, live, for the cell
+        /// editor's Menu picker and for the line under an empty Opens With.
+        /// Wired by the owning PadViewModel. Null (tests) offers no menu.</summary>
+        internal Func<IReadOnlyList<MenuDefinitionEntry>> MenusProvider;
 
         /// <summary>Raised after a structural edit (kind, cell count,
         /// center cell, enabled) that changes which "Menu N Item K"
@@ -1554,12 +1595,12 @@ namespace PadForge.ViewModels
             // test DropItemIfEmpty applies, MacroName included (#390): a
             // macro-only cell out past a smaller shape's reach was the one
             // value space this list omitted, so Radial 8 to Grid 4 and
-            // back deleted it.
+            // back deleted it. An Open Menu cell counts the same (#630).
             if (Entry.Items != null)
             {
                 Entry.Items.RemoveAll(it => it == null
                     || ((string.IsNullOrEmpty(it.Label) && string.IsNullOrEmpty(it.Icon)
-                         && string.IsNullOrEmpty(it.MacroName)
+                         && string.IsNullOrEmpty(it.MacroName) && it.OpenMenuId <= 0
                          && it.VirtualKey <= 0 && it.XboxButtons == 0 && it.ExtendedButton <= 0)
                         && (Entry.Kind == MenuKind.Radial
                             ? it.Index > Entry.CellCount || it.Index < 0 || (it.Index == 0 && !Entry.HasCenter)
@@ -1585,6 +1626,7 @@ namespace PadForge.ViewModels
             if (item == null || Entry.Items == null) return;
             if (string.IsNullOrEmpty(item.Label) && string.IsNullOrEmpty(item.Icon)
                 && string.IsNullOrEmpty(item.MacroName)
+                && item.OpenMenuId <= 0
                 && item.VirtualKey <= 0
                 && item.XboxButtons == 0 && item.ExtendedButton <= 0)
                 Entry.Items.Remove(item);
@@ -1594,16 +1636,23 @@ namespace PadForge.ViewModels
 
         /// <summary>Re-raises every cell row's bindings after an external
         /// mutation of the underlying items (#390: the macro-rename
-        /// retag). The cell refresh raises the same property set a
-        /// culture change does, which covers every picker.</summary>
+        /// retag) or of the slot's menus (#630). The cell refresh raises
+        /// the same property set a culture change does, which covers every
+        /// picker.</summary>
         internal void RefreshCellsAfterExternalEdit()
         {
             foreach (var c in Cells) c.RefreshCulture();
         }
+
+        /// <summary>Re-reads the line under an empty Opens With, which another
+        /// menu's cell can answer (#630), after any menu of the slot
+        /// changed.</summary>
+        internal void RefreshOpenerLine() => _openRow?.RaiseSubtitle();
     }
 
     /// <summary>One cell row in the menu editor: label + one direct
-    /// binding (none / keyboard key / virtual-controller button).</summary>
+    /// binding (none / keyboard key / virtual-controller button / macro /
+    /// another menu).</summary>
     public partial class MenuCellItem : ObservableObject
     {
         private readonly MenuEditorItem _owner;
@@ -1658,9 +1707,9 @@ namespace PadForge.ViewModels
             }
         }
 
-        /// <summary>What the cell presses or runs, by the name its picker
-        /// shows: a key, a controller button or a macro. Empty for a cell
-        /// with none of those.</summary>
+        /// <summary>What the cell presses, runs or opens, by the name its
+        /// picker shows: a key, a controller button, a macro or a menu. Empty
+        /// for a cell with none of those.</summary>
         private string TargetName
         {
             get
@@ -1697,6 +1746,8 @@ namespace PadForge.ViewModels
                         break;
                     }
                 }
+                else if (kind == OpenMenuKind)
+                    target = OpenMenuTargets.NameOf(_owner.MenusProvider?.Invoke(), SelectedMenuId);
                 return target;
             }
         }
@@ -1794,6 +1845,13 @@ namespace PadForge.ViewModels
         /// runtime treats the stale name as an inert no-op.</summary>
         internal const int MacroKind = 4;
 
+        /// <summary>Binding-kind value 5 (#630): the cell opens another menu
+        /// of the same slot, by its number, and its own menu closes. Offered
+        /// while the slot has another menu. A cell that names one that was
+        /// removed keeps a marked entry (never-lie), and the runtime leaves
+        /// the menu open and does nothing.</summary>
+        internal const int OpenMenuKind = 5;
+
         /// <summary>Binding kinds, DYNAMIC per slot type: None and
         /// Keyboard Key everywhere, Controller Button only where the
         /// slot's output can actually press one. A stale button binding
@@ -1827,6 +1885,10 @@ namespace PadForge.ViewModels
                 if ((_owner.MacroNamesProvider?.Invoke()?.Count ?? 0) > 0
                     || !string.IsNullOrEmpty(_item?.MacroName))
                     list.Add(new MenuIntOption { Value = MacroKind, Label = s.Menu_Binding_Macro });
+                // #630: Open Menu while there is a menu to open, or one the
+                // cell names already.
+                if (MenuOptions.Count > 0)
+                    list.Add(new MenuIntOption { Value = OpenMenuKind, Label = s.MacroAction_Type_OpenMenu });
                 if (BindingKind == RowBoundKind)
                     list.Add(new MenuIntOption { Value = RowBoundKind, Label = s.Menu_Binding_RowBound });
                 return list;
@@ -1849,20 +1911,23 @@ namespace PadForge.ViewModels
             OnPropertyChanged(nameof(KeyOptions));
             OnPropertyChanged(nameof(ButtonOptions));
             OnPropertyChanged(nameof(MacroOptions));
+            OnPropertyChanged(nameof(MenuOptions));
             // The binding kind was the one selected value not re-raised after
             // its own list was replaced, so that combo went blank on a language
-            // switch while its three neighbors re-resolved.
+            // switch while its neighbors re-resolved.
             OnPropertyChanged(nameof(BindingKind));
             OnPropertyChanged(nameof(SelectedKeyVk));
             OnPropertyChanged(nameof(SelectedButtonFlag));
             OnPropertyChanged(nameof(SelectedMacroName));
+            OnPropertyChanged(nameof(SelectedMenuId));
         }
 
         /// <summary>0 = none, 1 = key, 2 = VC button (Xbox mask on
         /// Xbox / PlayStation slots, 1-based raw button number on
         /// Extended slots, per the owner's button style), 3 = no direct
         /// binding but bound via mapping rows (read-only sentinel; the
-        /// cell still fires as a menu-item source).</summary>
+        /// cell still fires as a menu-item source), 4 = a macro, 5 = another
+        /// menu.</summary>
         public int BindingKind
         {
             get
@@ -1872,6 +1937,7 @@ namespace PadForge.ViewModels
                     if (_item.VirtualKey > 0) return 1;
                     if (_item.XboxButtons != 0 || _item.ExtendedButton > 0) return 2;
                     if (!string.IsNullOrEmpty(_item.MacroName)) return MacroKind;
+                    if (_item.OpenMenuId > 0) return OpenMenuKind;
                 }
                 return _owner.RowBoundProvider?.Invoke(_owner.Entry.MenuId, Index) == true
                     ? RowBoundKind : 0;
@@ -1891,6 +1957,7 @@ namespace PadForge.ViewModels
                         _item.XboxButtons = 0;
                         _item.ExtendedButton = 0;
                         _item.MacroName = "";
+                        _item.OpenMenuId = 0;
                         _owner.DropItemIfEmpty(_item);
                         if (_owner.Entry.Items?.Contains(_item) != true) _item = null;
                     }
@@ -1903,6 +1970,7 @@ namespace PadForge.ViewModels
                         _item.XboxButtons = 0;
                         _item.ExtendedButton = 0;
                         _item.MacroName = "";
+                        _item.OpenMenuId = 0;
                         if (_item.VirtualKey <= 0) _item.VirtualKey = 0x20; // Space
                     }
                     else if (value == MacroKind)
@@ -1912,16 +1980,31 @@ namespace PadForge.ViewModels
                         _item.VirtualKey = 0;
                         _item.XboxButtons = 0;
                         _item.ExtendedButton = 0;
+                        _item.OpenMenuId = 0;
                         if (string.IsNullOrEmpty(_item.MacroName))
                         {
                             var names = _owner.MacroNamesProvider?.Invoke();
                             _item.MacroName = names != null && names.Count > 0 ? names[0] : "";
                         }
                     }
+                    else if (value == OpenMenuKind)
+                    {
+                        // #630: default to the slot's first other menu.
+                        _item.VirtualKey = 0;
+                        _item.XboxButtons = 0;
+                        _item.ExtendedButton = 0;
+                        _item.MacroName = "";
+                        if (_item.OpenMenuId <= 0)
+                        {
+                            var menus = MenuOptions;
+                            _item.OpenMenuId = menus.Count > 0 ? menus[0].Value : 0;
+                        }
+                    }
                     else
                     {
                         _item.VirtualKey = 0;
                         _item.MacroName = "";
+                        _item.OpenMenuId = 0;
                         if (_owner.ButtonStyle == MacroButtonStyle.Numbered)
                         {
                             _item.XboxButtons = 0;
@@ -1934,9 +2017,10 @@ namespace PadForge.ViewModels
                                 _item.XboxButtons = PadForge.Engine.Gamepad.A;
                         }
                     }
-                    // A Macro pick with no macros available authored
-                    // nothing: prune the empty item so the kind snaps
-                    // back instead of stranding a blank cell.
+                    // A Macro pick with no macros available, or an Open Menu
+                    // pick with no other menu, authored nothing: prune the
+                    // empty item so the kind snaps back instead of stranding
+                    // a blank cell.
                     _owner.DropItemIfEmpty(_item);
                     if (_owner.Entry.Items?.Contains(_item) != true) _item = null;
                 }
@@ -1944,10 +2028,13 @@ namespace PadForge.ViewModels
                 OnPropertyChanged(nameof(ShowKeyPicker));
                 OnPropertyChanged(nameof(ShowButtonPicker));
                 OnPropertyChanged(nameof(ShowMacroPicker));
+                OnPropertyChanged(nameof(ShowMenuPicker));
                 OnPropertyChanged(nameof(SelectedKeyVk));
                 OnPropertyChanged(nameof(SelectedButtonFlag));
                 OnPropertyChanged(nameof(SelectedMacroName));
                 OnPropertyChanged(nameof(MacroOptions));
+                OnPropertyChanged(nameof(MenuOptions));
+                OnPropertyChanged(nameof(SelectedMenuId));
                 // The row-bound sentinel entry appears only while no
                 // direct binding exists, so the list follows the kind.
                 OnPropertyChanged(nameof(BindingKindOptions));
@@ -1961,6 +2048,7 @@ namespace PadForge.ViewModels
         public bool ShowKeyPicker => BindingKind == 1;
         public bool ShowButtonPicker => BindingKind == 2;
         public bool ShowMacroPicker => BindingKind == MacroKind;
+        public bool ShowMenuPicker => BindingKind == OpenMenuKind;
 
         /// <summary>The slot's macro names for the Macro kind's picker
         /// (#390). A stale name the slot no longer declares appends as a
@@ -2008,6 +2096,37 @@ namespace PadForge.ViewModels
                 _item.VirtualKey = 0;
                 _item.XboxButtons = 0;
                 _item.ExtendedButton = 0;
+                _item.OpenMenuId = 0;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(Summary));
+                OnPropertyChanged(nameof(RowName));
+                OnPropertyChanged(nameof(IsPlaceName));
+                _owner.RaiseChanged();
+            }
+        }
+
+        /// <summary>The menus an Open Menu cell can open (#630): every other
+        /// menu of the slot, in the slot's order, and a menu the cell names
+        /// that was removed, marked. Built per read, as the macro names
+        /// are.</summary>
+        public IReadOnlyList<MenuIntOption> MenuOptions
+            => OpenMenuTargets.Options(_owner.MenusProvider?.Invoke(), _owner.Entry.MenuId, SelectedMenuId);
+
+        /// <summary>The picked menu's number (#630). Setting it clears the
+        /// other value spaces. A number below 1 comes from a list that was
+        /// replaced, never from a pick.</summary>
+        public int SelectedMenuId
+        {
+            get => _item?.OpenMenuId ?? 0;
+            set
+            {
+                if (value <= 0 || SelectedMenuId == value) return;
+                _item ??= _owner.EnsureItem(Index);
+                _item.OpenMenuId = value;
+                _item.VirtualKey = 0;
+                _item.XboxButtons = 0;
+                _item.ExtendedButton = 0;
+                _item.MacroName = "";
                 OnPropertyChanged();
                 OnPropertyChanged(nameof(Summary));
                 OnPropertyChanged(nameof(RowName));
@@ -2096,6 +2215,8 @@ namespace PadForge.ViewModels
                 _item.VirtualKey = value;
                 _item.XboxButtons = 0;
                 _item.ExtendedButton = 0;
+                _item.MacroName = "";
+                _item.OpenMenuId = 0;
                 OnPropertyChanged();
                 OnPropertyChanged(nameof(Summary));
                 OnPropertyChanged(nameof(RowName));
@@ -2170,6 +2291,8 @@ namespace PadForge.ViewModels
                     _item.ExtendedButton = 0;
                 }
                 _item.VirtualKey = 0;
+                _item.MacroName = "";
+                _item.OpenMenuId = 0;
                 OnPropertyChanged();
                 OnPropertyChanged(nameof(Summary));
                 OnPropertyChanged(nameof(RowName));

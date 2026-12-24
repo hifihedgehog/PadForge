@@ -113,9 +113,10 @@ namespace PadForge.Tests
             // Toggle Screen Overlay 66 (#560), Profile Shortcut 67 (#561),
             // the crosshair and magnifier actions 68 to 70 (#585),
             // Center Mouse Steering 71 and Problem Recording 72 (#597), the
-            // Touch Controller's three 73 to 75 (#599).
+            // Touch Controller's three 73 to 75 (#599) and Open Menu 76
+            // (#630).
             var values = Enum.GetValues<MacroActionType>();
-            Assert.Equal(MacroActionType.SwitchLayer, values[^21]);
+            Assert.Equal(MacroActionType.SwitchLayer, values[^22]);
             Assert.Equal(55, (int)MacroActionType.SwitchLayer);
             Assert.Equal(54, (int)MacroActionType.VoiceListenWhileHeld);
         }

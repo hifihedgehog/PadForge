@@ -2721,6 +2721,7 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Voice_RegisteredHeader" xml:space="preserve"><value>Interuro</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Mikoro</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (iyo macro ntibaho)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (iyo menu ntibaho)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -3591,6 +3592,7 @@ PadForge ntiyashoboye kwandika ibisobanuro muri crash.log iruhande rwa PadForge.
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>Gusunika {0} bifungura menu</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>Gukanda {0} bifungura menu</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>Gukora kuri {0} bifungura menu</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Igice cya {0} gifungura menu</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Bifungura cyangwa bigafunga menu ukimara gukanda Opens With.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Bifungura cyangwa bigafunga menu iyo urekuye Opens With.</value></data>
   <data name="Menu_OpenPress_WhileHeld_Desc" xml:space="preserve"><value>Bifungura menu igihe ukomeje gukanda Opens With, bikayifunga iyo urekuye.</value></data>
@@ -4628,4 +4630,16 @@ Urashaka ko PadForge izikuramo ubu? Ibi bisaba uburenganzira bw'umuyobozi kandi 
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Gumana ibara ry'umukino</value></data>
   <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Igihe iki gikoresho kigumana amatara yashyizweho n'umukino, kibarwa uhereye ku gisohoka cya nyuma cy'umukino cy'ubwoko ubwo ari bwo bwose, harimo no kunyeganyega. Nyuma yaho ibara ry'umukinnyi riragaruka. “Kugeza umukino ufunzwe” irayagumana kugeza porogaramu y'umukino irangiye. Iyo PadForge idashoboye kumenya iyo porogaramu iyo ari yo, ayo matara agumaho amasegonda 15.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Kugeza umukino ufunzwe</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menu iki gice gifungura. Iyi menu irafungwa, maze menu yatoranyijwe igafunguka nk'aho Opens With yayo yakanzwe. Menu yatoranyijwe ifungwa hakurikijwe amagenamiterere yayo bwite. Igihe urwego rwayo rudakora, iki gice nta cyo gikora.</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Fungura menu</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Fungura menu: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Ifungura imwe muri menu z'uyu mwanya nk'aho Opens With yayo yakanzwe. Menu yari ifunguye kuri uyu mwanya irafungwa, kandi inshya ifungwa hakurikijwe amagenamiterere yayo bwite. Igihe urwego rwayo rudakora, nta kiba.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Menu zayo z'imbere zabaye menu zigenga. Buri imwe ifunguka iyo urekuriye agati ku mwanya wayo.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Icyo iki gice gikora iyo gitangiye: “Urufunguzo rwa mwandikisho” ikanda urufunguzo rwa mwandikisho, “Buto ya kontorola” ikanda buto kuri kontorola y'ikoranabuhanga y'uyu mwanya, “Macro” itangiza imwe muri macro z'uyu mwanya, naho “Fungura menu” ifunga iyi menu igafungura indi. Igice gishyizwe kuri “Nta na kimwe” na cyo kiratangira, kikaba inkomoko y'ikintu cyo muri menu ku mahuza no ku bitangiza macro.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Icyinjizwa icyo ari cyo cyose ku gikoresho cyahawe uyu mwanya, harimo ikimenyetso cyo kuri touchpad cyangwa igice cya menu, cyangwa bibiri bifatiwe hamwe. Opens On igena uko kugikanda bifungura kandi bigafunga menu, icyo gihe Steer With yimura gusa ahatoranyijwe. Iyo Opens With irimo ubusa, umurongo w'amagambo uri munsi yayo uvuga igifungura menu.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Icyinjizwa kiyobora iyi menu, gisomwa kuri kontorola zifatika zahawe uyu mwanya. Iyo umurongo uri munsi ya Opens With ubivuze, gifungura na menu: agati iyo gasunitswe karenga Engage Deadzone, touchpad iyo ikozweho.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Fata imirongo ibiri iyo ari yo yose yo kuyobora menu, buri umwe usunitswe ukarenga Engage Deadzone. Iyo umurongo uri munsi ya Opens With ubivuze, uko gusunika gufungura na menu. Uku ni ko za joystick, amavolani n'ibindi bikoresho bitari gamepad bikoresha menu.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Ku duti, ni urugero ugomba gusunikaho mbere y'uko ibice by'uruziga bitoranywa, na mbere y'uko menu ifunguka iyo ari uko gusunika kuyifungura. Kuri menu z'uruziga ni na ko gace ko hagati ku duti no kuri touchpad: imbere yako, igice cyo hagati kiratoranywa iyo gihari.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Icyinjizwa icyo ari cyo cyose ku gikoresho cyahawe uyu mwanya, harimo ikimenyetso cyo kuri touchpad cyangwa igice cya menu, cyangwa bibiri bifatiwe hamwe. Icyo cyinjizwa ni na cyo gifunga mwandikisho, keretse iyo hari igenzura rya mwandikisho na ryo rigikoresha. Iyo harimo ubusa, nta cyinjizwa cyayo bwite kiyifungura.</value></data>
 </root>

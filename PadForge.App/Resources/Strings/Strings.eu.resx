@@ -4330,6 +4330,7 @@ PadForge-k ezin izan ditu xehetasunak crash.log fitxategian idatzi, PadForge.exe
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Aukeratu paketerako soinu-fitxategiak</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makroa</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Gelaxka honek abiarazten duen makroa. Makroaren beraren abiarazte-modua aplikatzen da gelaxka aktibatuta dagoen bitartean.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Gelaxka honek irekitzen duen menua. Menu hau ixten da, eta aukeratutako menua irekitzen da, haren «Honekin irekitzen da» sarrera sakatu balitz bezala. Aukeratutako menua bere ezarpenen arabera ixten da. Haren geruza aktibo ez dagoen bitartean, gelaxkak ez du ezer egiten.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Aukeratu gelaxka honen ikonoa: emoji bat, ikono-pakete bateko sarrera bat edo irudi-fitxategi bat.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Ikonorik ez</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Aukeratu ikono bat</value></data>
@@ -4767,8 +4768,10 @@ PadForge-k ezin izan ditu xehetasunak crash.log fitxategian idatzi, PadForge.exe
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Aukeratu ekintza honek aplikatzen duen erakusle-modua.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Erakusle-modua</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Aldaketa-geruza</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menua</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>Gida LED-aren distira</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Aldatu geruza</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Ireki menua</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Ezarri Chroma kolorea</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Kontrolagailu birtual honi esleitutako Razer gailuak, eta mota bereko gainerako Razer gailu guztiak, kolore bakar batez margotzen ditu ekintza exekutatzen den bitartean.</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Goiko iraupenean, kolore hau margotzen du kontrolagailu birtual honi esleitutako Razer gailuetan eta mota bereko gainerako Razer gailu guztietan, edo Razer gailu guztietan Razer Chroma errenkada esleituta dagoenean. Edozein kontrolagailu birtualek Argiak eta soinua atalean ezartzen duen argiztapenaren gainetik jartzen da, eta gero argiztapena itzultzen du. Kolorea abiarazleari eusten zaion bitartean mantentzeko, erabili «Eutsi bitartean» «Askatu arte» aukerarekin. Bi makrok aldi berean margotzen dutenean, zerrendan beherago dagoenak irabazten du. Beraz, jarri sakatze osoko makroa sakatze leuneko bikiaren azpian. Bi kontrolagailu birtualetako makroek mota bereko Razer gailua margotzen dutenean, jokalari-zenbaki txikienak irabazten du. Razer Synapse exekutatzen egotea behar du.</value></data>
@@ -4784,6 +4787,8 @@ PadForge-k ezin izan ditu xehetasunak crash.log fitxategian idatzi, PadForge.exe
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0}, {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Aldatu geruzara: {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Zirrikitu hau aukeratutako aldaketa-geruzara eramaten du. Geruza aktibatuta geratzen da beste aldaketa bat, Finkatu edo Zikloa aktibatzaile bat edo profil-aldaketa bat gertatu arte. Oinarria aukerak oinarri-geruzara itzultzen du. Mugatu makro hau goiko geruza batera, botoi berak geruza bakoitzean jauzi desberdina egin dezan.</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Ireki menua: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Zirrikitu honen menuetako bat irekitzen du, haren «Honekin irekitzen da» sarrera sakatu balitz bezala. Zirrikitu honetan irekita zegoen menua ixten da, eta berria bere ezarpenen arabera ixten da. Haren geruza aktibo ez dagoen bitartean, ez da ezer gertatzen.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Gida botoiaren LED-a</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Gida edo Hasiera botoiaren distira</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Gida edo Home botoi argitsuaren distira. Xbox One eta ondorengo kontrolagailuek USB bidez onartzen dute. 2015eko Steam Controller-ek edozein konexiotan onartzen du, eta Steam Controller guztiek distira bera partekatzen dute. Switch Pro Controller-ek eta eskuineko Joy-Con-ek (bakarrik, parekatuta edo karga-euskarrian) edozein konexiotan onartzen dute.</value></data>
@@ -5172,7 +5177,7 @@ PadForge-k ezin izan ditu xehetasunak crash.log fitxategian idatzi, PadForge.exe
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>Behin abiarazten da askatzean: altxatu hatza paneletik, edo utzi palanka erdira itzultzen gelaxka bat nabarmenduta dagoen bitartean.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>Esleipenari eusten zaio gelaxka nabarmenduta dagoen denbora osoan. Ez da klikik behar.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Erdiko gelaxka bat gehitzen du, palanka edo hatza aktibatze-gune hilaren barruan dagoen bitartean hautatzen dena.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Palanketan, zenbat bultzatu behar den eraztuneko gelaxkak nabarmendu aurretik, eta menua ireki aurretik Honekin irekitzen da hutsik dagoen bitartean. Menu erradialetan, palanketarako eta ukipen-paneletarako erdiko eremua ere bada: haren barruan, erdiko gelaxka hautatzen da, baldin badago.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Palanketan, zenbat bultzatu behar den eraztuneko gelaxkak nabarmendu aurretik, eta, bultzatzeak menua irekitzen duenean, menua ireki aurretik. Menu erradialetan, palanketarako eta ukipen-paneletarako erdiko eremua ere bada: haren barruan, erdiko gelaxka hautatzen da, baldin badago.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Marraztu gelaxka bakoitzaren etiketa pantailako gainjartzean.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Erakutsi web-kontrolagailuan</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Menu hau web-kontrolagailuaren Web-menuak diseinuko orri gisa erakusten du. Bertan, lauza bat ukitzeak haren gelaxka abiarazten du.</value></data>
@@ -5180,12 +5185,12 @@ PadForge-k ezin izan ditu xehetasunak crash.log fitxategian idatzi, PadForge.exe
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Gainjartzearen tamaina, bere tamaina arruntaren ehunekotan.</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>Gainjartzearen opakutasuna. %100 guztiz opakoa da.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Gainjartzean gelaxka honetan erakusten den testua.</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Gelaxka honek zer egiten duen abiaraztean: «Teklatuko tekla» aukerak teklatuko tekla bat sakatzen du, eta «Kontrolagailuaren botoia» aukerak zirrikitu honen kontrolagailu birtualeko botoi bat sakatzen du. «Bat ere ez» ezarrita duen gelaxka bat menu-elementuko iturburu gisa abiarazten da oraindik, esleipenetarako eta makro-abiarazleetarako.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Gelaxka honek zer egiten duen abiaraztean: «Teklatuko tekla» aukerak teklatuko tekla bat sakatzen du, «Kontrolagailuaren botoia» aukerak zirrikitu honen kontrolagailu birtualeko botoi bat sakatzen du, «Makroa» aukerak zirrikitu honen makro bat abiarazten du, eta «Ireki menua» aukerak menu hau ixten du eta beste bat irekitzen du. «Bat ere ez» ezarrita duen gelaxka bat menu-elementuko iturburu gisa abiarazten da oraindik, esleipenetarako eta makro-abiarazleetarako.</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>Zirrikitu honi esleitutako kontrolagailu fisikoetatik irakurtzen da, ez kontrolagailu birtualaren diseinutik. Beheko gelaxkek adierazten dute menuak zer igortzen duen.</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>Ardatz pertsonalizatuak</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>Gidatu X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>Gidatu Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Grabatu edozein bi ardatz menua gidatzeko, bakoitza aktibatze-gune hila gainditu arte bultzatuta. Honekin irekitzen da hutsik dagoen bitartean, bultzada horrek menua ere irekitzen du. Horrela erabiltzen dituzte menuak joystickek, bolanteek eta gamepad ez diren beste gailuek.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Grabatu edozein bi ardatz menua gidatzeko, bakoitza aktibatze-gune hila gainditu arte bultzatuta. «Honekin irekitzen da» azpiko lerroak hala dioenean, bultzada horrek menua ere irekitzen du. Horrela erabiltzen dituzte menuak joystickek, bolanteek eta gamepad ez diren beste gailuek.</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>Klik-sarrera</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>«Klik egitean» eta «Klika askatzean» abiarazte-moduek erabiltzen duten botoia, esleitutako edozein gailutatik graba daitekeena. Hutsik utziz gero, ostalariaren lehenetsia mantentzen da: palankaren klika edo trackpad-aren klika. Ardatz pertsonalizatuekin irekitzen diren menuek ez dute lehenetsirik. Beraz, grabatu bat abiarazte-modu horiek erabiltzeko.</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(ostalariaren lehenetsia)</value></data>
@@ -5493,6 +5498,7 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Ahots-makroetarako sakatu hitz egiteko: makro honi eutsita dagoen bitartean, ezagutzaileak entzuten du. Ezarri Entzuketa Sakatu hitz egiteko modura Kudeatu ahots-makroak aukeran.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Mikrofonoa</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (ez dago makro hori)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (ez dago menu hori)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5606,7 +5612,7 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Gidatu honekin</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Geruzak menu hau irekita mantentzen duen bitartean nabarmendutako gelaxka gidatzen duen sarrera fisikoa.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Zirrikitu honi esleitutako kontrolagailu fisikoetatik irakurtzen da. Geruzak menua irekitzen du, eta sarrera honek gidatzen du. Menuaren gelaxkek adierazten dute zer igortzen duen.</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Menu hau gidatzen duen sarrera, zirrikituari esleitutako kontrolagailu fisikoetatik irakurria. Honekin irekitzen da hutsik dagoen bitartean, menua ere irekitzen du: palanka batek aktibatze-gune hila gainditzen duenean, ukipen-panel batek ukitzean.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Menu hau gidatzen duen sarrera, zirrikituari esleitutako kontrolagailu fisikoetatik irakurria. «Honekin irekitzen da» azpiko lerroak hala dioenean, menua ere irekitzen du: palanka batek aktibatze-gune hila gainditzen duenean, ukipen-panel batek ukitzean.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Ikonoaren tamaina</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Ikonoaren tamaina, menuaren ikono-tamaina arruntaren aldean, %25 eta %200 artean. Ikonoa garbitzeak %100era berrezartzen du.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Nabarmendutako gelaxkaren esleipenari eutsi egiten dio Klik sarrerari eutsi bitartean. Nabarmendutako zentro erradial bat aktiba daiteke palanka geldirik dagoen bitartean.</value></data>
@@ -6353,7 +6359,7 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Ezarpen hau ez da inportatu: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD aplikazioak sarrera hauek Windowsera iristea eragotzi zuen. Aktibatu Kontsumitu esleitutako sarrerak {0} gailurako Gailuak orrian, profil honek esleitzen dituenak geldiarazten dituena.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD aplikazioan, {0} Windowsera iristen da oraindik, fitxategiak desesleitu gabe esleitzen duelako. Kontsumitu esleitutako sarrerak aktibatuta, PadForge-k atxikitzen du.</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>Bere azpimenuak zirrikitu gehiago bihurtu dira eraztun bakarrean.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Bere azpimenuak menu bereizi bihurtu dira. Bakoitza palanka haren zirrikituan askatzen duzunean irekitzen da.</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Palanka berriro zentratzen denean edo geruza amaitzen denean berresten da. reWASD aplikazioaren Aplikatu botoia ez da erabiltzen.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Fitxategi honek bi kontrolagailu bereiz mantentzen ditu. PadForge-n, zirrikituko edozein kontrolagailuk abiarazten ditu esleipen hauek.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Mugimendu-abiadura edo flick-a ez da inportatu.</value></data>
@@ -6606,7 +6612,7 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Teklatuaren erdi bakoitzak bere gidatze-sarrera eta bere idazte-sarrera ditu.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Berrezarri diseinua</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Honekin irekitzen da</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Zirrikitu honi esleitutako gailu bateko edozein sarrera, ukipen-panelaren keinu bat edo menuko gelaxka bat barne, edo bi batera sakatuta. Sarrera horrek berak teklatua ixten du, teklatuko kontrol batek ere erabiltzen ez badu. Hutsik badago, ez dago teklatua irekitzen duen sarrerarik.</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Zirrikitu honi esleitutako gailu bateko edozein sarrera, ukipen-panelaren keinu bat edo menuko gelaxka bat barne, edo bi batera sakatuta. Sarrera horrek berak teklatua ixten du, teklatuko kontrol batek ere erabiltzen ez badu. Hutsik badago, ez dago teklatua irekitzen duen berezko sarrerarik.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Berrezarri «Honekin irekitzen da»</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Ireki testu-koadroetarako</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows aplikazioetan eta nabigatzaileetan, botoirik gabe. Jokoek beren testu-koadroak marrazten dituzte, beraz jokoan goiko sarrerarekin irekitzen da, edo bere geruzarekin «Geruzak menua irekita mantentzen du» aktibatuta dagoenean.</value></data>
@@ -6693,7 +6699,7 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>Teklatua irekitzen edo ixten du «Honekin irekitzen da» sarrera eutsi-denbora baino lehen askatzen denean. Sakatze luzeago batek ez du ezer egiten.</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Teklatua irekitzen edo ixten du «Honekin irekitzen da» sarrera sakatze-leihoaren barruan hiru aldiz sakatzen denean.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Teklatua irekitzen edo ixten du sakatze-leihoa «Honekin irekitzen da» sarrera behin sakatu ondoren amaitzen denean. Leihoaren barruan bigarren sakatze batek bertan behera uzten du.</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Zirrikitu honi esleitutako gailu bateko edozein sarrera, ukipen-panelaren keinu bat edo menuko gelaxka bat barne, edo bi batera sakatuta. «Irekitzeko unea» aukerak erabakitzen du sakatzeak menua nola irekitzen eta ixten duen, eta «Gidatu honekin» aukerak nabarmendutakoa soilik mugitzen du. Hutsik badago, «Gidatu honekin» aukerak irekitzen du menua.</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Zirrikitu honi esleitutako gailu bateko edozein sarrera, ukipen-panelaren keinu bat edo menuko gelaxka bat barne, edo bi batera sakatuta. «Irekitzeko unea» aukerak erabakitzen du sakatzeak menua nola irekitzen eta ixten duen, eta «Gidatu honekin» aukerak nabarmendutakoa soilik mugitzen du. «Honekin irekitzen da» hutsik dagoenean, haren azpiko lerroak esaten du zerk irekitzen duen menua.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Gainjartzeak konektatuta ez dauden gailu mapatuak zerrendatzen ditu, Gailuak orriak erakusten dituen izenekin, eta Guztiak konektatuta jartzen du bat ere falta ez denean.</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Pantaila-gainjartzea {0}</value></data>
   <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Gehitu gainjartzea</value></data>
@@ -7265,6 +7271,7 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} bultzatzeak menua irekitzen du</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} sakatzeak menua irekitzen du</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} ukitzeak menua irekitzen du</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>{0}: bertako gelaxka batek menua irekitzen du</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>Menua irekitzen edo ixten duen «Honekin irekitzen da» sarreraren sakatze mota.</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>Menua irekitzen edo ixten du «Honekin irekitzen da» sarrera sakatu bezain laster.</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>Menua irekitzen edo ixten du «Honekin irekitzen da» sarrera askatzen denean.</value></data>

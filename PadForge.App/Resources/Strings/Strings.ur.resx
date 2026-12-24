@@ -4451,6 +4451,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>پیکیج کے لیے آواز کی فائلیں منتخب کریں</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>میکرو</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>وہ میکرو جسے یہ خانہ چلاتا ہے۔ خانہ چلنے کے دوران میکرو کا اپنا محرک موڈ لاگو ہوتا ہے۔</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>وہ مینو جسے یہ خانہ کھولتا ہے۔ یہ مینو بند ہو جاتا ہے، اور منتخب مینو ایسے کھلتا ہے جیسے اس کا "اس سے کھلتا ہے" دبایا گیا ہو۔ منتخب مینو اپنی سیٹنگز کے مطابق بند ہوتا ہے۔ جب تک اس کی لیئر فعال نہ ہو، خانہ کچھ نہیں کرتا۔</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>اس خانے کا آئیکن منتخب کریں: کوئی ایموجی، آئیکن پیکیج کا کوئی اندراج، یا کوئی تصویری فائل۔</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>کوئی آئیکن نہیں</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>آئیکن منتخب کریں</value></data>
@@ -4891,8 +4892,10 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>وہ پوائنٹر موڈ منتخب کریں جو یہ ایکشن لاگو کرتا ہے۔</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>پوائنٹر موڈ</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>شفٹ لیئر</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>مینو</value></data>
   <data name="Macro_GuideLedBrightnessName" xml:space="preserve"><value>گائیڈ LED کی چمک</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>لیئر بدلیں</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>مینو کھولیں</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Chroma رنگ سیٹ کریں</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>ایکشن چلنے کے دوران اس ورچوئل کنٹرولر کو تفویض کردہ Razer آلات، اور ان کی قسم کے ہر دوسرے Razer آلے کو ایک رنگ دیتا ہے۔</value></data>
   <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>اوپر دیے گئے دورانیے تک یہ رنگ اس ورچوئل کنٹرولر کو تفویض کردہ Razer آلات اور ان کی قسم کے ہر دوسرے Razer آلے پر لگاتا ہے، یا جب Razer Chroma قطار تفویض ہو تو ہر Razer آلے پر۔ یہ اس لائٹنگ کو اوور رائیڈ کرتا ہے جو کوئی بھی ورچوئل کنٹرولر "لائٹس اور آواز" میں سیٹ کرتا ہے، پھر لائٹنگ واپس کر دیتا ہے۔ جب تک محرک دبا رہے رنگ قائم رکھنے کے لیے "دبائے رکھنے کے دوران" کو "چھوڑنے تک" کے ساتھ استعمال کریں۔ جب دو میکرو ایک ساتھ رنگ لگائیں تو فہرست میں نیچے والا مقدم رہتا ہے، اس لیے پورے دباؤ والا میکرو اس کے ہلکے دباؤ والے جوڑی دار کے نیچے رکھیں۔ جب دو ورچوئل کنٹرولرز کے میکرو ایک ہی قسم کے Razer آلے کو رنگ دیں تو چھوٹے پلیئر نمبر والا مقدم رہتا ہے۔ اس کے لیے Razer Synapse کا چلنا ضروری ہے۔</value></data>
@@ -4908,6 +4911,8 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0}، {1} ملی سیکنڈ تک</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>لیئر {0} پر جائیں</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>اس سلاٹ کو منتخب شفٹ لیئر پر لے جاتا ہے۔ لیئر اس وقت تک فعال رہتی ہے جب تک دوسری تبدیلی، کوئی لیچ یا سائیکل ایکٹیویٹر، یا پروفائل کی تبدیلی نہ ہو۔ "بنیادی" بنیادی لیئر پر واپس لے جاتا ہے۔ اوپر اس میکرو کو کسی لیئر تک محدود کریں تاکہ ایک ہی بٹن ہر لیئر میں الگ جگہ لے جائے۔</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>مینو کھولیں: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>اس سلاٹ کے مینوز میں سے ایک کو ایسے کھولتا ہے جیسے اس کا "اس سے کھلتا ہے" دبایا گیا ہو۔ اس سلاٹ پر جو مینو کھلا تھا وہ بند ہو جاتا ہے، اور نیا مینو اپنی سیٹنگز کے مطابق بند ہوتا ہے۔ جب تک اس کی لیئر فعال نہ ہو، کچھ نہیں ہوتا۔</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>گائیڈ بٹن LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>گائیڈ یا ہوم بٹن کی روشنی</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>روشن گائیڈ یا ہوم بٹن کی چمک۔ Xbox One اور اس کے بعد کے کنٹرولرز اسے USB پر قبول کرتے ہیں۔ 2015 کا Steam Controller اسے ہر کنکشن پر قبول کرتا ہے، اور تمام Steam Controllers کی چمک ایک ہی ہوتی ہے۔ Switch Pro Controller اور دائیں Joy-Con (اکیلا، جوڑے میں، یا چارجنگ گرپ میں) اسے ہر کنکشن پر قبول کرتے ہیں۔</value></data>
@@ -5289,7 +5294,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>چھوڑنے پر ایک بار چلتا ہے: جب کوئی خانہ نمایاں ہو تو انگلی پیڈ سے اٹھا لیں، یا اسٹک کو واپس مرکز پر آنے دیں۔</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>جب تک خانہ نمایاں رہے بائنڈنگ دبی رہتی ہے۔ کلک کی ضرورت نہیں۔</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>ایک مرکزی خانہ شامل کرتا ہے، جو اس وقت منتخب رہتا ہے جب اسٹک یا انگلی "فعال ہونے کا ڈیڈ زون" کے اندر ٹھہری ہو۔</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>اسٹکس کے لیے، حلقے کے خانے نمایاں ہونے سے پہلے، اور جب "اس سے کھلتا ہے" خالی ہو تو مینو کھلنے سے پہلے، کتنا دھکیلنا ہے۔ ریڈیل مینوز میں یہ اسٹکس اور ٹچ پیڈز دونوں کے لیے مرکزی علاقہ بھی ہے: اس کے اندر مرکزی خانہ منتخب ہوتا ہے، اگر موجود ہو۔</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>اسٹکس کے لیے، حلقے کے خانے نمایاں ہونے سے پہلے، اور جب دھکیلنے سے مینو کھلتا ہو تو مینو کھلنے سے پہلے، کتنا دھکیلنا ہے۔ ریڈیل مینوز میں یہ اسٹکس اور ٹچ پیڈز دونوں کے لیے مرکزی علاقہ بھی ہے: اس کے اندر مرکزی خانہ منتخب ہوتا ہے، اگر موجود ہو۔</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>اسکرین کے اوورلے پر ہر خانے کا لیبل دکھائیں۔</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>ویب کنٹرولر پر دکھائیں</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>اس مینو کو ویب کنٹرولر کے "ویب مینوز" لے آؤٹ کے ایک صفحے کے طور پر دکھاتا ہے، جہاں کسی ٹائل پر ٹیپ کرنے سے اس کا خانہ چلتا ہے۔</value></data>
@@ -5297,12 +5302,12 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>اوورلے کا سائز، اس کے عام سائز کے فیصد میں۔</value></data>
   <data name="Menu_Opacity_Tip" xml:space="preserve"><value>اوورلے کی غیر شفافیت۔ 100% پر یہ مکمل طور پر ٹھوس ہوتا ہے۔</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>اوورلے میں اس خانے پر دکھایا جانے والا متن۔</value></data>
-  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>یہ خانہ چلنے پر کیا کرتا ہے: "کی بورڈ کلید" کی بورڈ کی کلید دباتا ہے، "کنٹرولر بٹن" اس سلاٹ کے ورچوئل کنٹرولر کا بٹن دباتا ہے۔ "کوئی نہیں" پر سیٹ خانہ پھر بھی میپنگز اور میکرو محرکات کے لیے مینو آئٹم ماخذ کے طور پر چلتا ہے۔</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>یہ خانہ چلنے پر کیا کرتا ہے: "کی بورڈ کلید" کی بورڈ کی کلید دباتا ہے، "کنٹرولر بٹن" اس سلاٹ کے ورچوئل کنٹرولر کا بٹن دباتا ہے، "میکرو" اس سلاٹ کے میکروز میں سے ایک کو چلاتا ہے، اور "مینو کھولیں" اس مینو کو بند کر کے دوسرا کھولتا ہے۔ "کوئی نہیں" پر سیٹ خانہ پھر بھی میپنگز اور میکرو محرکات کے لیے مینو آئٹم ماخذ کے طور پر چلتا ہے۔</value></data>
   <data name="Menu_HostInput_Caption" xml:space="preserve"><value>اس سلاٹ کو تفویض کردہ فزیکل کنٹرولرز سے پڑھا جاتا ہے، ورچوئل کنٹرولر کے لے آؤٹ سے نہیں۔ نیچے دیے گئے خانے بتاتے ہیں کہ مینو کیا آؤٹ پٹ کرتا ہے۔</value></data>
   <data name="Menu_Host_Custom" xml:space="preserve"><value>حسب ضرورت محور</value></data>
   <data name="Menu_CustomX" xml:space="preserve"><value>اسٹیئر X</value></data>
   <data name="Menu_CustomY" xml:space="preserve"><value>اسٹیئر Y</value></data>
-  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>مینو چلانے کے لیے کوئی بھی دو محور ریکارڈ کریں، ہر ایک کو "فعال ہونے کا ڈیڈ زون" سے آگے دھکیلیں۔ جب "اس سے کھلتا ہے" خالی ہو تو یہی دھکیلنا مینو کو بھی کھولتا ہے۔ جوائے اسٹک، اسٹیئرنگ وہیل اور دیگر غیر گیم پیڈ آلات اسی طرح مینوز چلاتے ہیں۔</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>مینو چلانے کے لیے کوئی بھی دو محور ریکارڈ کریں، ہر ایک کو "فعال ہونے کا ڈیڈ زون" سے آگے دھکیلیں۔ جب "اس سے کھلتا ہے" کے نیچے کی سطر ایسا کہے تو یہی دھکیلنا مینو کو بھی کھولتا ہے۔ جوائے اسٹک، اسٹیئرنگ وہیل اور دیگر غیر گیم پیڈ آلات اسی طرح مینوز چلاتے ہیں۔</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>کلک ان پٹ</value></data>
   <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>وہ بٹن جسے "کلک پر" اور "کلک چھوڑنے پر" فائر موڈز استعمال کرتے ہیں، اور جو کسی بھی تفویض کردہ آلے سے ریکارڈ کیا جا سکتا ہے۔ خالی ہونے پر ہوسٹ کا ڈیفالٹ رہتا ہے: اسٹک کلک یا ٹریک پیڈ کلک۔ "حسب ضرورت محور" سے کھلنے والوں کا کوئی ڈیفالٹ نہیں ہوتا، اس لیے وہ فائر موڈز استعمال کرنے کے لیے ایک ریکارڈ کریں۔</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(ہوسٹ کا ڈیفالٹ)</value></data>
@@ -5613,6 +5618,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>وائس میکروز کے لیے دبا کر بولیں: جب تک یہ میکرو دبا ہو، ریکگنائزر سنتا ہے۔ "وائس میکروز کا انتظام کریں" میں "سننا" کو "دبا کر بولیں" پر سیٹ کریں۔</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>مائیکروفون</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (ایسا کوئی میکرو نہیں)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (ایسا کوئی مینو نہیں)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -5726,7 +5732,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>اس سے چلائیں</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>وہ فزیکل ان پٹ جو نمایاں خانے کو چلاتا ہے جب لیئر اس مینو کو کھلا رکھے۔</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>اس سلاٹ کو تفویض کردہ فزیکل کنٹرولرز سے پڑھا جاتا ہے۔ لیئر مینو کھولتی ہے، اور یہ ان پٹ اسے چلاتا ہے۔ اس کے خانے بتاتے ہیں کہ وہ کیا آؤٹ پٹ کرتا ہے۔</value></data>
-  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>وہ ان پٹ جو اس مینو کو چلاتا ہے، اور سلاٹ کو تفویض کردہ فزیکل کنٹرولرز سے پڑھا جاتا ہے۔ جب "اس سے کھلتا ہے" خالی ہو تو یہ مینو کو کھولتا بھی ہے: اسٹک "فعال ہونے کا ڈیڈ زون" سے آگے دھکیلنے پر، ٹچ پیڈ چھونے پر۔</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>وہ ان پٹ جو اس مینو کو چلاتا ہے، اور سلاٹ کو تفویض کردہ فزیکل کنٹرولرز سے پڑھا جاتا ہے۔ جب "اس سے کھلتا ہے" کے نیچے کی سطر ایسا کہے تو یہ مینو کو کھولتا بھی ہے: اسٹک "فعال ہونے کا ڈیڈ زون" سے آگے دھکیلنے پر، ٹچ پیڈ چھونے پر۔</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>آئیکن کا سائز</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>مینو کے عام آئیکن سائز کے لحاظ سے آئیکن کا سائز، 25% سے 200% تک۔ آئیکن صاف کرنے پر یہ 100% پر ری سیٹ ہو جاتا ہے۔</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>جب تک کلک ان پٹ دبا ہو، نمایاں خانے کی بائنڈنگ دبائے رکھتا ہے۔ نمایاں ریڈیل مرکز اسٹک کے ساکن ہونے پر بھی چل سکتا ہے۔</value></data>
@@ -6561,7 +6567,6 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>یہ پروفائل ایک ایسے خصوصی ایکشن کا ذکر کرتا ہے جو اس کے Profiles فولڈر کے ساتھ موجود Actions.xml میں نہیں ہے: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>یہ سیٹنگ منتقل نہیں ہوئی: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD ان ان پٹس کو Windows تک پہنچنے سے روکتا تھا۔ آلات کے صفحے پر {0} کے لیے میپ شدہ ان پٹ روک لیں آن کریں، جو اس پروفائل میں میپ کیے گئے ان پٹس کو روکتی ہے۔</value></data>
-  <data name="Import_Tr_RadialFlattened" xml:space="preserve"><value>اس کے ذیلی مینیو ایک ہی حلقے میں مزید سلاٹس بن گئے۔</value></data>
   <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>جب اسٹک دوبارہ مرکز پر آتی ہے یا لیئر ختم ہوتی ہے تو انتخاب طے ہو جاتا ہے۔ reWASD کا لاگو کریں بٹن استعمال نہیں ہوتا۔</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>یہ فائل دو کنٹرولرز کو الگ رکھتی ہے۔ PadForge میں سلاٹ پر موجود کوئی بھی کنٹرولر ان میپنگز کو فائر کرتا ہے۔</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>حرکت کی رفتار یا جھٹکا منتقل نہیں ہوا۔</value></data>
@@ -6747,7 +6752,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>ڈیزی وہیل: آٹھ گروپوں میں سے ایک چنیں، پھر اس کے چار حروف میں سے ایک۔</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>لے آؤٹ ری سیٹ کریں</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>اس سے کھلتا ہے</value></data>
-  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>اس سلاٹ کو دیے گئے کسی بھی آلے کا کوئی بھی ان پٹ، ٹچ پیڈ کا اشارہ یا مینو کا خانہ بھی شامل، یا دو ان پٹ ایک ساتھ دبائے ہوئے۔ وہی ان پٹ کی بورڈ کو بند بھی کرتا ہے، جب تک کوئی کی بورڈ کنٹرول بھی اسے استعمال نہ کرے۔ خالی کا مطلب ہے کوئی ان پٹ اسے نہیں کھولتا۔</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>اس سلاٹ کو دیے گئے کسی بھی آلے کا کوئی بھی ان پٹ، ٹچ پیڈ کا اشارہ یا مینو کا خانہ بھی شامل، یا دو ان پٹ ایک ساتھ دبائے ہوئے۔ وہی ان پٹ کی بورڈ کو بند بھی کرتا ہے، جب تک کوئی کی بورڈ کنٹرول بھی اسے استعمال نہ کرے۔ خالی کا مطلب ہے کہ اس کا اپنا کوئی ان پٹ اسے نہیں کھولتا۔</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>"اس سے کھلتا ہے" ری سیٹ کریں</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>ٹیکسٹ باکس کے لیے کھولیں</value></data>
   <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows ایپس اور براؤزرز میں، بغیر کسی بٹن کے۔ گیمز اپنے ٹیکسٹ باکس خود بناتی ہیں، اس لیے گیم میں یہ اوپر والے ان پٹ سے کھلتا ہے، یا اس کی لیئر سے جب "لیئر مینو کو کھلا رکھتی ہے" آن ہو۔</value></data>
@@ -6832,10 +6837,11 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Menu_Keyboard_OpenPress_Short_Desc" xml:space="preserve"><value>جب "اس سے کھلتا ہے" کو دبائے رکھنے کے وقت سے پہلے چھوڑ دیا جائے تو کی بورڈ کھلتا یا بند ہوتا ہے۔ اس سے زیادہ دیر دبانے پر کچھ نہیں ہوتا۔</value></data>
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>جب "اس سے کھلتا ہے" کو دبانے کی مہلت کے اندر تین بار دبایا جائے تو کی بورڈ کھلتا یا بند ہوتا ہے۔</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>"اس سے کھلتا ہے" کو ایک بار دبانے کے بعد جب دبانے کی مہلت ختم ہو تو کی بورڈ کھلتا یا بند ہوتا ہے۔ مہلت کے اندر دوسری بار دبانے سے یہ منسوخ ہو جاتا ہے۔</value></data>
-  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>اس سلاٹ کو دیے گئے کسی بھی آلے کا کوئی بھی ان پٹ، ٹچ پیڈ کا اشارہ یا مینو کا خانہ بھی شامل، یا دو ان پٹ ایک ساتھ دبائے ہوئے۔ "اس پر کھلتا ہے" طے کرتا ہے کہ اس کا دبانا مینو کو کیسے کھولتا اور بند کرتا ہے، اور "اس سے چلائیں" پھر صرف نمایاں خانے کو حرکت دیتا ہے۔ خالی کا مطلب ہے "اس سے چلائیں" مینو کو کھولتا ہے۔</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>اس سلاٹ کو دیے گئے کسی بھی آلے کا کوئی بھی ان پٹ، ٹچ پیڈ کا اشارہ یا مینو کا خانہ بھی شامل، یا دو ان پٹ ایک ساتھ دبائے ہوئے۔ "اس پر کھلتا ہے" طے کرتا ہے کہ اس کا دبانا مینو کو کیسے کھولتا اور بند کرتا ہے، اور "اس سے چلائیں" پھر صرف نمایاں خانے کو حرکت دیتا ہے۔ جب "اس سے کھلتا ہے" خالی ہو تو اس کے نیچے والی سطر بتاتی ہے کہ مینو کس چیز سے کھلتا ہے۔</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} کو دھکیلنے سے مینو کھلتا ہے</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} کو دبانے سے مینو کھلتا ہے</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} کو چھونے سے مینو کھلتا ہے</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>{0} کا ایک خانہ مینو کھولتا ہے</value></data>
   <data name="Menu_OpenPress_Tip" xml:space="preserve"><value>"اس سے کھلتا ہے" کا وہ دبانا جو مینو کو کھولتا یا بند کرتا ہے۔</value></data>
   <data name="Menu_OpenPress_Press_Desc" xml:space="preserve"><value>جیسے ہی "اس سے کھلتا ہے" کو دبایا جائے، مینو کھلتا یا بند ہوتا ہے۔</value></data>
   <data name="Menu_OpenPress_Release_Desc" xml:space="preserve"><value>جب "اس سے کھلتا ہے" کو چھوڑا جائے تو مینو کھلتا یا بند ہوتا ہے۔</value></data>
@@ -7372,6 +7378,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>ہر سمت دبانے کے دوران برقرار رہتی ہے (Steam کا اینالاگ ایمولیشن اسے بار بار آن آف کرتا ہے، جتنا زیادہ دبائیں اتنا لمبا)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>اینالاگ ریڈنگ کے بغیر ان پٹ پر ہلکا دبانے والا ایکٹیویٹر (Steam اسے کبھی نہیں چلاتا)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD میں {0} پھر بھی Windows تک پہنچتی ہے کیونکہ فائل اسے بغیر ان میپ کے میپ کرتی ہے۔ میپ شدہ ان پٹ روک لیں آن ہو تو PadForge اسے روک لیتا ہے۔</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>اس کے ذیلی مینیو الگ مینوز بن گئے۔ ہر ایک تب کھلتا ہے جب آپ اس کے سلاٹ پر اسٹک کو چھوڑتے ہیں۔</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows ریڈیل اسٹک کی {0} کو دھکیلنے کے زاویے کے مطابق ڈھالتا ہے۔ PadForge کا اسٹک کارڈ سیدھے دھکے کو ایک جیسا اور وتری دھکے کو مختلف طور پر چلاتا ہے۔</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows ہر محور پر جائرو کے ڈیڈ زون کو حرکت کے زاویے کے مطابق گھٹاتا بڑھاتا ہے۔ PadForge ہر محور سے پورا ڈیڈ زون ہٹا دیتا ہے، اس لیے سیدھی حرکت ایک جیسی چلتی ہے اور آہستہ وتری حرکت دیر سے شروع ہوتی ہے۔</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>لیئرز {0} کو مختلف طور پر ٹیون کرتے ہیں، اس لیے ہر ایک کی اپنی ٹیوننگ برقرار رہتی ہے، اور کروو قریب ترین پاور کروو کے طور پر منتقل ہوتا ہے۔</value></data>

@@ -189,8 +189,7 @@ namespace PadForge.Tests
             ["SourceCoercion.IsMouseCursorDescriptor"] = (Constant, null),
             ["engine.KindReadsDescriptor"] = (Constant, null),
             // Read in the methods of other types the tick's duty calls reach.
-            ["engine.IsMenuLayerOpen"] = (Live, new[] { "WebControllerServed" }),
-            ["engine.IsWebMenuFireable"] = (Live, new[] { "WebControllerServed" }),
+            ["engine.IsWebMenuShown"] = (Live, new[] { "WebControllerServed" }),
             ["engine.TestRumbleTargetGuid"] = (Slow, null),
         };
 

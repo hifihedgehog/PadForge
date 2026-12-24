@@ -1459,6 +1459,7 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Mapping_MouseGestureUp" xml:space="preserve"><value>ʻOlunga</value></data>
   <data name="Mapping_MouseGestureDown" xml:space="preserve"><value>Lalo</value></data>
   <data name="MacroAction_Type_SwitchLayer" xml:space="preserve"><value>Fetongi laea</value></data>
+  <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Fakaava menu</value></data>
   <data name="Macro_Dreamcast_Pictures" xml:space="preserve"><value>Ngaahi tā</value></data>
   <data name="Macro_Dreamcast_AddPicture" xml:space="preserve"><value>Tānaki ha tā…</value></data>
   <data name="Macro_Dreamcast_RemoveTooltip" xml:space="preserve"><value>Toʻo ʻa e tā</value></data>
@@ -1530,13 +1531,14 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>ʻOku ngāue tuʻo taha ʻi hoʻo tukuange: hiki hake ho louhiʻinima mei he pad, pe tuku ke foki ʻa e stick ki loto lolotonga ʻoku fakamaamaʻi ha puha.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>ʻOku puke ʻa e binding ʻi he taimi kotoa ʻoku fakamaamaʻi ai ʻa e puha. ʻOku ʻikai fiemaʻu ha kiliki.</value></data>
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>ʻOku tānaki ha puha ʻi loto, ʻa ia ʻoku fili lolotonga ʻoku mālōlō ʻa e stick pe louhiʻinima ʻi loto ʻi he Engage Deadzone.</value></data>
-  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Ki he ngaahi stick, ko e mamaʻo ke teke ki muʻa pea fakamaamaʻi ʻa e ngaahi puha ʻo e ring, pea ki muʻa pea fakaava ʻa e menu lolotonga ʻoku ʻatā ʻa e Fakaava ʻaki. ʻI he ngaahi menu radial, ko e feituʻu foki ia ʻi loto ki he ngaahi stick mo e touchpad: ʻi loto ai, ʻoku fili ʻa e puha ʻi loto ʻo kapau ʻoku ʻi ai.</value></data>
+  <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Ki he ngaahi stick, ko e mamaʻo ke teke ki muʻa pea fakamaamaʻi ʻa e ngaahi puha ʻo e ring, pea ki muʻa pea fakaava ʻa e menu ʻi he taimi ʻoku fakaava ai ia ʻe he teke. ʻI he ngaahi menu radial, ko e feituʻu foki ia ʻi loto ki he ngaahi stick mo e touchpad: ʻi loto ai, ʻoku fili ʻa e puha ʻi loto ʻo kapau ʻoku ʻi ai.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Fakahā ʻa e tohi ʻo e puha taki taha ʻi he overlay ʻi he sikilini.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Fakahā ʻi he Web Controller</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>ʻOku fakahā ʻa e menu ni ko ha peesi ʻo e fokotuʻutuʻu Web Menus ʻo e web controller, ʻa ia ʻoku ngāue ai ʻa e puha ʻi hono pāʻi ʻa hono tile.</value></data>
   <data name="Menu_Position_Tip" xml:space="preserve"><value>Ko e feituʻu ʻo e loto ʻo e overlay ʻi he sikilini, ʻi he peseti. Ko e 50 mo e 50 ko e lotolotonga.</value></data>
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Lahi ʻo e overlay, ko e peseti ʻo hono lahi angamaheni.</value></data>
   <data name="Menu_CellLabel_Tip" xml:space="preserve"><value>Tohi ʻoku hā ʻi he puha ni ʻi he overlay.</value></data>
+  <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Ko e meʻa ʻoku fai ʻe he puha ni ʻi heʻene ngāue: ʻoku lomiʻi ʻe he “Kī keyboard” ha kī ʻo e keyboard, ʻoku lomiʻi ʻe he “Button controller” ha button ʻi he virtual controller ʻo e slot ni, ʻoku kamataʻi ʻe he “Macro” ha taha ʻo e ngaahi macro ʻo e slot ni, pea ʻoku tāpuni ʻe he “Fakaava menu” ʻa e menu ni kae fakaava ha menu kehe. Ko ha puha kuo fokotuʻu ki he “ʻIkai ha meʻa” ʻoku kei ngāue pē ia ko ha maʻuʻanga ki he ngaahi mape mo e ngaahi trigger ʻo e macro.</value></data>
   <data name="Menu_NotRecorded" xml:space="preserve"><value>(teʻeki fokotuʻu)</value></data>
   <data name="Menu_Binding_Unsupported_Format" xml:space="preserve"><value>{0} (ʻikai ʻi he faʻahinga slot ko ʻeni)</value></data>
   <data name="Menu_Binding_RowBound" xml:space="preserve"><value>ʻOku ngāueʻaki ʻe ha mape pe macro</value></data>
@@ -1615,6 +1617,7 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="MacroAction_VoiceListenWhileHeld_Tooltip" xml:space="preserve"><value>Lomi ke lea ki he ngaahi macro leʻo: lolotonga ʻoku puke ʻa e macro ni, ʻoku fanongo ʻa PadForge. Fokotuʻu ʻa e Fanongo ki he Lomi ke lea ʻi he Puleʻi ʻa e ngaahi macro leʻo.</value></data>
   <data name="DeviceType_Microphone" xml:space="preserve"><value>Maikalofoni</value></data>
   <data name="Menu_Macro_Missing_Format" xml:space="preserve"><value>{0} (ʻikai ha macro pehē)</value></data>
+  <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (ʻikai ha menu pehē)</value></data>
   <data name="About_Interhaptics" xml:space="preserve">
     <value>Interhaptics (Wyvrn)</value>
   </data>
@@ -2773,6 +2776,7 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Menu_Hotbar_Previous" xml:space="preserve"><value>Ki muʻa</value></data>
   <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Fokotuʻutuʻu</value></data>
   <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Fakaava ʻaki</value></data>
+  <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Ko ha input pē ʻi ha naunau kuo vaheʻi ki he slot ni, kau ai ha gesture ʻo e touchpad pe ha puha ʻo ha menu, pe ko ha input ʻe ua ʻoku puke fakataha. ʻOku tāpuni ʻe he input tatau ʻa e keyboard, tukukehe kapau ʻoku ngāueʻaki foki ia ʻe ha control ʻo e keyboard. Kapau ʻoku ʻatā, ʻoku ʻikai ha input pē ʻoʻona ke ne fakaava ia.</value></data>
   <data name="Menu_TypesThrough_MissingKeyboard_Format" xml:space="preserve"><value>{0} (ʻikai ʻi he komipiuta ko ʻeni)</value></data>
   <data name="Osk_Control_Close" xml:space="preserve"><value>Tāpuni</value></data>
   <data name="Osk_Control_ShiftLeftHand" xml:space="preserve"><value>Shift for the Next Key, Nima toʻohema</value></data>
@@ -3322,4 +3326,13 @@ Naʻe ʻikai lava ʻe PadForge ʻo tohi ʻa e fakaikiiki ki he crash.log ʻi he 
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Tauhi ʻa e lanu ʻo e vaʻinga</value></data>
   <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Ko e lōloa ʻo e taimi ʻoku tauhi ai ʻe he naunau ni ʻa e maama naʻe fokotuʻu ʻe ha vaʻinga, ʻo lau mei he output fakamuimui ʻa e vaʻinga ʻo ha faʻahinga pē, kau ai ʻa e rumble. Hili ia ʻoku foki mai ʻa e lanu ʻo e tokotaha vaʻinga. ʻOku tauhi ia ʻe he “Kae ʻoua kuo tāpuni ʻa e vaʻinga” ʻo aʻu ki he ngata ʻa e polokalama ʻo e vaʻinga. Kapau ʻoku ʻikai lava ʻe PadForge ʻo ʻiloʻi pe ko e fē ʻa e polokalama ko ia, ʻoku ne tauhi ʻa e maama ʻi he sekoni ʻe 15.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Kae ʻoua kuo tāpuni ʻa e vaʻinga</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Ko e menu ʻoku fakaava ʻe he puha ni. ʻOku tāpuni ʻa e menu ni, pea ʻoku fakaava ʻa e menu kuo fili ʻo hangē kuo lomiʻi ʻa hono Fakaava ʻaki. ʻOku tāpuni ʻa e menu kuo fili ʻo fakatatau ki hono ngaahi fokotuʻutuʻu ʻoʻona. Lolotonga ʻoku ʻikai ngāue ʻa hono laea, ʻoku ʻikai fai ʻe he puha ha meʻa.</value></data>
+  <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
+  <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Fakaava menu: {0}</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>ʻOku fakaava ha taha ʻo e ngaahi menu ʻo e slot ni ʻo hangē kuo lomiʻi ʻa hono Fakaava ʻaki. ʻOku tāpuni ʻa e menu naʻe ava ʻi he slot ni, pea ʻoku tāpuni ʻa e menu foʻou ʻo fakatatau ki hono ngaahi fokotuʻutuʻu ʻoʻona. Lolotonga ʻoku ʻikai ngāue ʻa hono laea, ʻoku ʻikai hoko ha meʻa.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Kuo hoko hono ngaahi sub-menu ko e ngaahi menu ʻiate kinautolu pē. ʻOku fakaava ʻa e menu taki taha ʻi hoʻo tukuange ʻa e stick ʻi hono slot.</value></data>
+  <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>ʻOku fakaava ʻe ha puha ʻo e {0} ʻa e menu</value></data>
+  <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Ko ha input pē ʻi ha naunau kuo vaheʻi ki he slot ni, kau ai ha gesture ʻo e touchpad pe ha puha ʻo ha menu, pe ko ha input ʻe ua ʻoku puke fakataha. ʻOku fili ʻe he Opens On ʻa e founga ʻoku fakaava mo tāpuni ai ʻe hono lomi ʻa e menu, pea ʻoku hiki pē leva ʻe he Steer With ʻa e puha ʻoku fakamaamaʻi. Kapau ʻoku ʻatā ʻa e Fakaava ʻaki, ʻoku fakahā ʻe he laine ʻi lalo ai ʻa e meʻa ʻoku ne fakaava ʻa e menu.</value></data>
+  <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Ko e input ʻoku ne fakaʻuli ʻa e menu ni, ʻoku lau mei he ngaahi controller moʻoni kuo vaheʻi ki he slot. ʻI he taimi ʻoku pehē ai ʻe he laine ʻi lalo ʻi he Fakaava ʻaki, ʻoku ne fakaava foki ʻa e menu: ko ha stick ʻi hono teke ʻo laka ʻi he Engage Deadzone, ko ha touchpad ʻi hono ala ki ai.</value></data>
+  <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Lekooti ha axis pē ʻe ua ke fakaʻuli ʻa e menu, ʻo teke taki taha ke laka ʻi he Engage Deadzone. ʻI he taimi ʻoku pehē ai ʻe he laine ʻi lalo ʻi he Fakaava ʻaki, ʻoku fakaava foki ʻe he teke ko ia ʻa e menu. Ko e founga ʻeni ʻoku ngāueʻaki ai ʻa e ngaahi menu ʻi he ngaahi joystick, veʻeteka mo e ngaahi naunau kehe ʻoku ʻikai ko ha gamepad.</value></data>
 </root>

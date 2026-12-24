@@ -167,6 +167,7 @@ namespace PadForge.ViewModels
                 Add(MacroActionType.PointerModeSet, S.MacroAction_Type_PointerModeSet, S.Macro_Cat_Motion, S.MacroAction_PointerModeSet_Tooltip);
                 Add(MacroActionType.PointerModeCycle, S.MacroAction_Type_PointerModeCycle, S.Macro_Cat_Motion, S.MacroAction_PointerModeCycle_Tooltip);
                 Add(MacroActionType.SwitchLayer, S.MacroAction_Type_SwitchLayer, S.Macro_Cat_Layers, S.Macro_SwitchLayer_Hint);
+                Add(MacroActionType.OpenMenu, S.MacroAction_Type_OpenMenu, S.Macro_Cat_Layers, S.Macro_OpenMenu_Hint);
                 Add(MacroActionType.ToggleTouchpadOverlay, S.MacroAction_ToggleTouchpadOverlay, S.Macro_Cat_Layers, null);
                 Add(MacroActionType.ToggleScreenOverlay, S.MacroAction_ToggleScreenOverlay, S.Macro_Cat_Layers, null);
                 Add(MacroActionType.ToggleCrosshair, S.MacroAction_ToggleCrosshair, S.Macro_Cat_Layers, null);

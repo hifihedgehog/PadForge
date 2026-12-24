@@ -98,8 +98,9 @@ namespace PadForge.ViewModels
             Mappings.CollectionChanged += OnMappingsChangedForPipelineChips;
             // The list's columns follow the rows and the devices.
             InitList();
-            // The Sound Macros fold reads the macros and their steps.
-            Macros.CollectionChanged += OnMacrosChangedForSoundList;
+            // The Sound Macros fold reads the macros and their steps, and an
+            // Open Menu step reads this slot's menus.
+            Macros.CollectionChanged += OnMacrosChanged;
             // Bass Shakers rows (#236): the four fixed voice items exist
             // for the slot's lifetime. Built before RebuildMappings because
             // its ReloadRumbleAudio leg re-seeds them from the slot set.
@@ -6496,9 +6497,67 @@ namespace PadForge.ViewModels
                 }
             }
             SelectedMenu = Menus.Count > 0 ? Menus[0] : null;
+            RefreshMenuLinks();
         }
 
-        private void OnMenuEdited() => ConfigItemDirtyCallback?.Invoke();
+        private void OnMenuEdited()
+        {
+            RefreshMenuLinks();
+            ConfigItemDirtyCallback?.Invoke();
+        }
+
+        /// <summary>This slot's menus, live, for the Open Menu cells and macro
+        /// steps (#630).</summary>
+        private IReadOnlyList<PadForge.Engine.Menus.MenuDefinitionEntry> SlotMenus() => SlotMenuSet?.Menus;
+
+        /// <summary>The menus' numbers and names, as the Open Menu cells and
+        /// steps last showed them.</summary>
+        private List<(int Id, string Name)> _shownMenuNames = new();
+
+        /// <summary>Follows the slot's menus where another place names them
+        /// (#630). A menu that came, went or took another name shows in every
+        /// Open Menu cell and step, which hold its number. They are raised only
+        /// then, since a raise on a step counts as an edit and saves the
+        /// settings. The line under an empty Opens With depends on more of the
+        /// other menus than their names, so it is read again every
+        /// time.</summary>
+        private void RefreshMenuLinks()
+        {
+            var names = new List<(int Id, string Name)>();
+            var entries = SlotMenus();
+            if (entries != null)
+                foreach (var entry in entries)
+                    if (entry != null) names.Add((entry.MenuId, entry.Name));
+            if (!names.SequenceEqual(_shownMenuNames))
+            {
+                _shownMenuNames = names;
+                foreach (var menu in Menus) menu.RefreshCellsAfterExternalEdit();
+                foreach (var macro in Macros)
+                    foreach (var step in macro.Actions)
+                        if (step.IsOpenMenuType) step.RefreshOpenMenu();
+            }
+            foreach (var menu in Menus) menu.RefreshOpenerLine();
+        }
+
+        /// <summary>The number of a new menu: one past every menu's, and past
+        /// every number an Open Menu cell or step still names (#630), so a new
+        /// menu is never opened in place of one that was removed.</summary>
+        private int NextMenuId(PadForge.Engine.Data.MappingSet set)
+        {
+            int last = 0;
+            foreach (var menu in set.Menus)
+            {
+                if (menu == null) continue;
+                last = Math.Max(last, menu.MenuId);
+                if (menu.Items == null) continue;
+                foreach (var item in menu.Items)
+                    if (item != null) last = Math.Max(last, item.OpenMenuId);
+            }
+            foreach (var macro in Macros)
+                foreach (var step in macro.Actions)
+                    if (step.IsOpenMenuType) last = Math.Max(last, step.OpenMenuId);
+            return last + 1;
+        }
 
         private RelayCommand _addMenuCommand;
         public RelayCommand AddMenuCommand =>
@@ -6506,9 +6565,7 @@ namespace PadForge.ViewModels
             {
                 var set = SlotMenuSet;
                 if (set == null) return;
-                int id = 1;
-                foreach (var m in set.Menus)
-                    if (m != null && m.MenuId >= id) id = m.MenuId + 1;
+                int id = NextMenuId(set);
                 var entry = new PadForge.Engine.Menus.MenuDefinitionEntry
                 {
                     MenuId = id,
@@ -6547,10 +6604,7 @@ namespace PadForge.ViewModels
                 var set = SlotMenuSet;
                 if (vm == null || set == null) return;
                 var clone = vm.Entry.Clone();
-                int id = 1;
-                foreach (var m in set.Menus)
-                    if (m != null && m.MenuId >= id) id = m.MenuId + 1;
-                clone.MenuId = id;
+                clone.MenuId = NextMenuId(set);
                 clone.Name = string.Format(Strings.Instance.Macro_CopyNameFormat, vm.Entry.Name);
                 InputService.EditMenuConfiguration(PadIndex, () => set.Menus.Add(clone), clone.MenuId);
                 var cloneVm = new MenuEditorItem(clone);
@@ -7249,42 +7303,47 @@ namespace PadForge.ViewModels
 
         public bool HasNoSoundMacros => SoundMacros.Count == 0;
 
-        private void OnMacrosChangedForSoundList(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        private void OnMacrosChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             if (e.OldItems != null)
-                foreach (MacroItem macro in e.OldItems) WatchSoundSteps(macro, false);
+                foreach (MacroItem macro in e.OldItems) WatchSteps(macro, false);
             if (e.NewItems != null)
-                foreach (MacroItem macro in e.NewItems) WatchSoundSteps(macro, true);
+                foreach (MacroItem macro in e.NewItems) WatchSteps(macro, true);
             RaiseSoundMacros();
         }
 
         /// <summary>Follows a macro's steps, or stops following them. A
         /// reset of the list names no old items, and a macro it took away
         /// changes no more, so what it still holds raises nothing.</summary>
-        private void WatchSoundSteps(MacroItem macro, bool on)
+        private void WatchSteps(MacroItem macro, bool on)
         {
             if (macro == null) return;
-            macro.Actions.CollectionChanged -= OnMacroStepsChangedForSoundList;
-            foreach (var step in macro.Actions) step.PropertyChanged -= OnMacroStepChangedForSoundList;
+            macro.Actions.CollectionChanged -= OnMacroStepsChanged;
+            foreach (var step in macro.Actions) step.PropertyChanged -= OnMacroStepChanged;
             if (!on) return;
-            macro.Actions.CollectionChanged += OnMacroStepsChangedForSoundList;
-            foreach (var step in macro.Actions) step.PropertyChanged += OnMacroStepChangedForSoundList;
+            macro.Actions.CollectionChanged += OnMacroStepsChanged;
+            foreach (var step in macro.Actions) WatchStep(step);
         }
 
-        private void OnMacroStepsChangedForSoundList(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        /// <summary>Follows one step, and hands it this slot's menus for Open
+        /// Menu (#630).</summary>
+        private void WatchStep(MacroAction step)
+        {
+            step.PropertyChanged -= OnMacroStepChanged;
+            step.PropertyChanged += OnMacroStepChanged;
+            step.MenusProvider = SlotMenus;
+        }
+
+        private void OnMacroStepsChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             if (e.OldItems != null)
-                foreach (MacroAction step in e.OldItems) step.PropertyChanged -= OnMacroStepChangedForSoundList;
+                foreach (MacroAction step in e.OldItems) step.PropertyChanged -= OnMacroStepChanged;
             if (e.NewItems != null)
-                foreach (MacroAction step in e.NewItems)
-                {
-                    step.PropertyChanged -= OnMacroStepChangedForSoundList;
-                    step.PropertyChanged += OnMacroStepChangedForSoundList;
-                }
+                foreach (MacroAction step in e.NewItems) WatchStep(step);
             RaiseSoundMacros();
         }
 
-        private void OnMacroStepChangedForSoundList(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+        private void OnMacroStepChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
         {
             if (e.PropertyName == nameof(MacroAction.Type)) RaiseSoundMacros();
         }
@@ -7467,6 +7526,9 @@ namespace PadForge.ViewModels
             // Mouse slot's keyboard, or a HIDMaestro keyboard of its own.
             vm.KbmSlotsProvider = KbmSlotChoices;
             vm.RowBoundProvider = IsMenuItemRowBound;
+            // #630 Open Menu cells: the cell editor's Menu picker lists the
+            // slot's other menus, live.
+            vm.MenusProvider = SlotMenus;
             vm.StructureChanged = () => MenusStructureChanged?.Invoke();
             vm.RuntimeEdit = edit => InputService.TryEditMenuConfiguration(PadIndex, edit, vm.Entry.MenuId);
             // #413 layer gate: the menu's picker mirrors this slot's layer

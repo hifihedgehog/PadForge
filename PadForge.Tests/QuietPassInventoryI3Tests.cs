@@ -77,7 +77,7 @@ namespace PadForge.Tests
                 + "PanKeyboardScreen:free TriggerEffect:timed TriggerEffectStop:free SetKeyColors:timed ClearKeyColors:free "
                 + "ToggleScreenOverlay:free ProfileShortcut:free ToggleCrosshair:free ToggleMagnifier:free "
                 + "MagnifierWhileHeld:timed CenterMouseSteering:free ProblemRecording:free "
-                + "ToggleTouchController:free ShowTouchControllerPad:free TouchControllerWhileHeld:timed"),
+                + "ToggleTouchController:free ShowTouchControllerPad:free TouchControllerWhileHeld:timed OpenMenu:free"),
             (typeof(MacroLatchDirection), "Toggle:free On:free Off:free"),
             (typeof(MacroAxisSource), "OutputController:free InputDevice:free"),
             (typeof(MacroAxisDirection), "Any:free Positive:free Negative:free"),

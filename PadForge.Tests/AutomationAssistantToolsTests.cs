@@ -156,6 +156,7 @@ namespace PadForge.Tests
         public async Task TheFolds_ListProfilesWithOne_GetMappingsWithMacros_AndSetMappingsClearAll()
         {
             using var rig = new AssistantRig(AutomationLevel.ChangeSettings);
+            rig.App.Menus.Add(new AssistantMenu { Number = 3, Name = new OutsideText("Wheel"), Items = 4 });
             var client = await rig.ConnectAsync();
             var profiles = S(await client.CallToolAsync("list_profiles", AssistantRig.Args(("profile", "Racing"))));
             Assert.Equal("p1", profiles.GetProperty("profile").GetProperty("id").GetString());
@@ -163,7 +164,8 @@ namespace PadForge.Tests
             Assert.False(plain.TryGetProperty("profile", out _));
             var mappings = S(await client.CallToolAsync("get_mappings", AssistantRig.Args(("controller", 1), ("macros", true))));
             Assert.Equal(JsonValueKind.Array, mappings.GetProperty("macros").ValueKind);
-            Assert.Equal(JsonValueKind.Array, mappings.GetProperty("menus").ValueKind);
+            var menu = Assert.Single(mappings.GetProperty("menus").EnumerateArray());
+            Assert.Equal((3, 4), (menu.GetProperty("number").GetInt32(), menu.GetProperty("items").GetInt32()));
             Assert.False(S(await client.CallToolAsync("get_mappings", AssistantRig.Args(("controller", 1)))).TryGetProperty("macros", out _));
             var cleared = await client.CallToolAsync("set_mappings", AssistantRig.Args(("controller", 1), ("clear_all", true)));
             Assert.False(cleared.IsError == true, AssistantRig.Text(cleared));

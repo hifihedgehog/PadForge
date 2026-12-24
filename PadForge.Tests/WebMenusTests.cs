@@ -806,6 +806,178 @@ namespace PadForge.Tests
             Assert.False(cell.GetProperty("on").GetBoolean());
         }
 
+        /// <summary>Three menus whose tiles open one another (#630): the
+        /// phone's grid, a second grid the phone shows too, and a ring that
+        /// only a controller runs.</summary>
+        private void LinkedMenus()
+        {
+            var first = GridMenu();
+            first.Items.Add(new MenuItemDefinition { Index = 0, OpenMenuId = MenuId + 1 });
+            first.Items.Add(new MenuItemDefinition { Index = 1, OpenMenuId = MenuId + 2 });
+            first.Items.Add(new MenuItemDefinition { Index = 3, OpenMenuId = MenuId });
+            var second = GridMenu();
+            second.MenuId = MenuId + 1;
+            _set.Menus.Add(first);
+            _set.Menus.Add(second);
+            _set.Menus.Add(new MenuDefinitionEntry
+            {
+                MenuId = MenuId + 2, Kind = MenuKind.Radial, CellCount = 4, HasCenter = false,
+                HostDescriptor = "Gamepad RightStick", FireType = MenuFireType.TouchRelease,
+            });
+        }
+
+        /// <summary>An Open Menu tile (#630) carries the page the phone turns
+        /// to. A menu the phone does not show, one outside its layer, and the
+        /// tile's own menu are no page to turn to.</summary>
+        [Fact]
+        public void AnOpenMenuTileNamesThePageItTurnsTo()
+        {
+            LinkedMenus();
+            var (_, ud) = Phone();
+            Assert.Equal(new[] { (0, MenuId + 1) }, PageTiles(ud));
+            _set.Menus[1].LayerMask = "L1";
+            Assert.Empty(PageTiles(ud));
+        }
+
+        /// <summary>The tiles of a phone's first page that turn it to another
+        /// page, each with that page's menu.</summary>
+        private static (int, int)[] PageTiles(UserDevice ud)
+        {
+            var json = new WebMenusService().BuildFeed(ud, new InputManager(),
+                new List<WebMenusService.FeedProfile>(), new Dictionary<string, string>());
+            return Parse(json).GetProperty("pages")[0].GetProperty("cells").EnumerateArray()
+                .Where(c => c.TryGetProperty("open", out _))
+                .Select(c => (c.GetProperty("i").GetInt32(), c.GetProperty("open").GetInt32())).ToArray();
+        }
+
+        /// <summary>The phone turns to a page of its own and nothing opens on
+        /// the PC. Any other menu opens there for the slot's controller, once
+        /// a press.</summary>
+        [Fact]
+        public void AnOpenMenuTileOpensOnThePcWhatThePhoneDoesNotShow()
+        {
+            LinkedMenus();
+            var pad = Pad();
+            var (web, ud) = Phone();
+            var im = new InputManager();
+            void Tick()
+            {
+                im.UpdateMenuContexts(pad, pad.InputState);
+                im.UpdateMenuDirectPresses(ud, web);
+                _now += 5;
+            }
+
+            Tick();
+            web.SetMenuCell(Slot, MenuId, 0, true);
+            web.SetMenuCell(Slot, MenuId, 3, true);
+            Tick();
+            Tick();
+            Assert.True(Fired(im, 0));
+            Assert.Null(im.ActiveMenuOverlay);
+
+            web.SetMenuCell(Slot, MenuId, 1, true);
+            Tick();
+            Assert.Equal(MenuId + 2, im.ActiveMenuOverlay.Menu.MenuId);
+            Tick();
+            Assert.Equal(MenuId + 2, im.ActiveMenuOverlay.Menu.MenuId);
+
+            // The stick closes the ring with the tile still held, and the tile
+            // opens it again only when it is pressed anew.
+            pad.InputState.Axis[3] = 65535;
+            Tick();
+            pad.InputState.Axis[3] = 32768;
+            Tick();
+            Tick();
+            Assert.Null(im.ActiveMenuOverlay);
+            Assert.True(Fired(im, 1));
+            web.SetMenuCell(Slot, MenuId, 1, false);
+            _now += MenuEvaluator.CommitPulseMs;
+            Tick();
+            web.SetMenuCell(Slot, MenuId, 1, true);
+            Tick();
+            Assert.Equal(MenuId + 2, im.ActiveMenuOverlay.Menu.MenuId);
+        }
+
+        /// <summary>A grid made for one phone is a page of that phone alone,
+        /// and a tile of the other phone that names it opens nothing. A tile
+        /// held on one phone keeps no press of the other from opening its
+        /// menu.</summary>
+        [Fact]
+        public void TwoPhones_TurnTheirOwnPages_AndOpenByTheirOwnPresses()
+        {
+            LinkedMenus();
+            var pad = Pad();
+            var (webA, a) = Phone();
+            var (webB, b) = Phone();
+            _set.Menus[1].DeviceGuid = a.InstanceGuidString;
+            Assert.Equal(new[] { (0, MenuId + 1) }, PageTiles(a));
+            Assert.Empty(PageTiles(b));
+
+            var im = new InputManager();
+            void Tick()
+            {
+                im.UpdateMenuContexts(pad, pad.InputState);
+                im.UpdateMenuDirectPresses(a, webA);
+                im.UpdateMenuDirectPresses(b, webB);
+                _now += 5;
+            }
+            Tick();
+            webA.SetMenuCell(Slot, MenuId, 0, true);
+            webB.SetMenuCell(Slot, MenuId, 0, true);
+            Tick();
+            Tick();
+            Assert.True(Fired(im, 0));
+            Assert.Null(im.ActiveMenuOverlay);
+
+            foreach (var web in new[] { webA, webB })
+            {
+                web.SetMenuCell(Slot, MenuId, 1, true);
+                Tick();
+                Assert.Equal(MenuId + 2, im.ActiveMenuOverlay.Menu.MenuId);
+                pad.InputState.Axis[3] = 65535;
+                Tick();
+                pad.InputState.Axis[3] = 32768;
+                Tick();
+                Tick();
+                Assert.Null(im.ActiveMenuOverlay);
+            }
+        }
+
+        /// <summary>A tile whose menu is a keyboard opens the On-Screen
+        /// Keyboard on the PC, with no controller on the slot.</summary>
+        [Fact]
+        public void AnOpenMenuTileOpensTheOnScreenKeyboard()
+        {
+            var first = GridMenu();
+            first.Items.Add(new MenuItemDefinition { Index = 0, OpenMenuId = MenuId + 1 });
+            var keys = KeyboardMenuDefaults.Create(MenuId + 1, "Keys");
+            keys.Suggestions = false;
+            KeyboardMenuDefaults.SetOpenInput(keys, KeyboardInput.None);
+            _set.Menus.Add(first);
+            _set.Menus.Add(keys);
+            var (web, ud) = Phone();
+            var im = new InputManager { OnScreenKeyboardOutputOverride = new OnScreenKeyboardEngineTests.Record() };
+            im.SetOnScreenKeyboardLayout(new OnScreenKeyboardEngineTests.UsLayout());
+            void Tick()
+            {
+                im.UpdateMenuDirectPresses(ud, web);
+                im.TickOnScreenKeyboard();
+                _now += 5;
+            }
+            try
+            {
+                Tick();
+                Assert.Equal((-1, -1), im.OnScreenKeyboardOwner);
+                web.SetMenuCell(Slot, MenuId, 0, true);
+                Tick();
+                Assert.Equal((Slot, MenuId + 1), im.OnScreenKeyboardOwner);
+            }
+            finally
+            {
+                im.ResetOnScreenKeyboardRuntime();
+            }
+        }
+
         [Fact]
         public void ACellWithNoToggleMacroCarriesNoState()
         {

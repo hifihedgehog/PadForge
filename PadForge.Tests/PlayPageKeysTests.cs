@@ -288,6 +288,17 @@ namespace PadForge.Tests
             Assert.Equal("10th", page.Text("inside('1'); inside('10'); inside('10th'); stands()"));
         }
 
+        /// <summary>Something was typed elsewhere after a word, and a suggestion
+        /// makes that word shorter. On the PC the caret stands behind the other
+        /// text, which stays whole.</summary>
+        [Fact]
+        public void AnOlderWordThatGetsShorter_TakesNothingFromThePc()
+        {
+            var page = Open().Run("add('cats'); put(field.value.slice(0, 150) + 'my ' + field.value.slice(150)); put(field.value.slice(0, -1), 'insertReplacementText')");
+            Assert.Equal("catsmy ", page.Text("stands()"));
+            Assert.Equal("catsmy !", page.Text("add('!'); stands()"));
+        }
+
         /// <summary>The caret was swiped back into the word, or to its
         /// beginning. The PC gets the word as the phone has it.</summary>
         [Fact]

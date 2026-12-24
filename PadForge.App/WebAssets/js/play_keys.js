@@ -240,9 +240,10 @@ var PlayKeys = function (field, row, on) {
         // The filler never stood on the PC. What Backspace takes of it alone
         // counts. What a suggestion or a delete by words takes of it along with
         // a word does not. A suggestion can leave the word as it is, and then
-        // the event's name tells the two apart. Where nothing is typed the name
-        // is no help, because Android can call a Backspace a composition.
-        var erased = till <= start && same + end === now.length && (start === caret || /^delete/.test(e.inputType));
+        // the event's name tells the two apart. Where nothing is typed Android
+        // can call a Backspace a composition, and no browser calls it a
+        // replacement. That is a suggestion for an older word.
+        var erased = till <= start && same + end === now.length && (/^delete/.test(e.inputType) || (start === caret && e.inputType !== "insertReplacementText"));
         var gone = caret - (erased ? same : Math.max(same, start));
         end = Math.min(end, was.length - caret);
         var fresh = now.slice(same, now.length - end);

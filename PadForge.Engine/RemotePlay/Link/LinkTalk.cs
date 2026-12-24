@@ -40,6 +40,7 @@ public sealed class LinkTalk
     // Everything below is guarded by the gate of the connection's talks.
     private uint _handled;                                             // the number of the last message whose handler has returned
     private bool _handling;                                            // the one after it is with its handler
+    private byte[][] _pieces;                                          // what came of the one after it, when that comes in pieces
     private readonly Queue<(byte[] Text, Action Heard)> _waiting = new();
     private byte[] _onItsWay;                                          // number _said, sent and not heard yet
     private Action _whenHeard;
@@ -118,7 +119,7 @@ public sealed class LinkTalk
             _waiting.Enqueue((text, heard));
             first = Next();
         }
-        if (first != null) Host.SendTalk(first);
+        if (first != null) _talks.Send(first);
         return true;
     }
 
@@ -161,7 +162,7 @@ public sealed class LinkTalk
         LetGo();
         if (!isFirst) return;
         TellClosed(why);
-        if (next != null) Host.SendTalk(next);
+        if (next != null) _talks.Send(next);
     }
 
     /// <summary>Ends the stream and the input. When this returns, everything that was held is up, whichever thread was first.</summary>
@@ -249,8 +250,24 @@ public sealed class LinkTalk
         // With its handler, or ahead of one that got lost. It comes again.
         if (_handling || n != _handled + 1) return false;
         _handling = true;
+        _pieces = null;
         Post(() => Handle(n, m));
         return false;
+    }
+
+    /// <summary>Takes a piece of a message of this talk, and the message when none is missing. True when it is answered at once.
+    /// Called under the gate.</summary>
+    internal bool OnPiece(uint n, byte[] piece)
+    {
+        int i = piece[LinkTalks.Header], count = piece[LinkTalks.Header + 1];
+        if (n <= _handled) return i == count - 1;                      // the answer got lost. One is enough for all pieces.
+        if (_handling || n != _handled + 1) return false;
+        if (_pieces?.Length != count) _pieces = new byte[count][];
+        _pieces[i] = piece;
+        if (Array.IndexOf(_pieces, null) >= 0) return false;
+        byte[] whole = LinkTalks.Join(_pieces);
+        _pieces = null;
+        return whole != null && OnMessage(n, whole);
     }
 
     /// <summary>The other PC's end is gone, and hears nothing any more. What came before is handled first. Called under the gate.</summary>
@@ -293,7 +310,7 @@ public sealed class LinkTalk
             if (_whenHeard is { } heard) Post(() => { if (IsOpen) heard(); });
             next = Next();
         }
-        if (next != null) Host.SendTalk(next);
+        if (next != null) _talks.Send(next);
     }
 
     private bool IsOpen { get { lock (_talks.Gate) return !_ended && !_over; } }
@@ -347,7 +364,7 @@ public sealed class LinkTalk
                     next = Next();
                 }
             }
-            if (next != null) Host.SendTalk(next);
+            if (next != null) _talks.Send(next);
             if (lost) Lose();
         }
         catch (Exception e) { SdlDiagLog.WriteLine("REMOTE PLAY talk: " + e); }

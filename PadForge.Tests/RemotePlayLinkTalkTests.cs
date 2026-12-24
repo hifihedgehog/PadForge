@@ -179,6 +179,18 @@ namespace PadForge.Tests
         private static bool IsMessage(byte[] m) => m[1] == 1;
         private static bool IsHeard(byte[] m) => m[1] == 2;
         private static bool IsGone(byte[] m) => m[1] == 3;
+        private static bool IsPiece(byte[] m) => m[1] == 5;
+
+        /// <summary>What a message has on the network, behind the seal and the headers of UDP and IPv6.</summary>
+        private static int OnTheNetwork(byte[] m)
+            => m.Length + PadForge.Engine.RemoteLink.LinkSession.HeaderSize + PadForge.Engine.RemoteLink.PeerCrypto.TagSize + 8 + 40;
+
+        /// <summary>A text of so many characters that is the same nowhere, so a piece in a wrong place shows.</summary>
+        private static string Text(int length, int seed)
+        {
+            var random = new Random(seed);
+            return string.Create(length, random, (t, r) => { for (int i = 0; i < t.Length; i++) t[i] = (char)r.Next(32, 127); });
+        }
 
         // ─────────────────────────────────────────────
         //  The talk
@@ -354,13 +366,196 @@ namespace PadForge.Tests
             Assert.True(talk.Say("still open"));
             wire.Turn(0.1);
             Assert.Equal([longest, "still open"], wire.B.Log);
-            Assert.InRange(wire.Talk.Max(m => m.Message.Length), 32 * 1024, PadForge.Engine.RemoteLink.LinkSession.HeaderSize + 33 * 1024);
+            Assert.Equal(28, wire.Talk.Count(m => IsPiece(m.Message)));
 
             // Longer ones do not come from a PadForge.
             var next = wire.A.Talks.Open();
             wire.B.Talks.Receive(LinkTalks.WriteMessage(next.Number, 1, new byte[32 * 1024 + 1]));
             wire.Turn(0.1);
             Assert.Equal(2, wire.B.Log.Count);
+        }
+
+        // ─────────────────────────────────────────────
+        //  Long messages
+        // ─────────────────────────────────────────────
+
+        /// <summary>Many routers pass no part of a datagram on that the network has cut up. A browser's offer and its answer
+        /// have several thousand bytes, and get through all the same.</summary>
+        [Theory]
+        [InlineData(1178)]                                             // the longest that one packet holds
+        [InlineData(1179)]
+        [InlineData(2352)]                                             // two full pieces
+        [InlineData(2353)]
+        [InlineData(6000)]
+        [InlineData(32 * 1024)]
+        public void ALongMessage_NeedsNoLargeDatagram(int length)
+        {
+            var wire = new Wire { LosesTalk = (_, m) => OnTheNetwork(m) > 1280 };
+            string offer = Text(length, 1), answer = Text(length, 2);
+            wire.B.Listens((talk, json) => { if (json == offer) talk.Say(answer); });
+            var talk = wire.A.Notes(wire.A.Talks.Open());
+            int heard = 0;
+            Assert.True(talk.Say("ask"));
+            Assert.True(talk.Say(offer, () => heard++));
+            Assert.True(talk.Say("behind it"));
+            wire.Turn(0.2);
+            Assert.Equal(["ask", offer, "behind it"], wire.B.Log);
+            Assert.Equal([answer], wire.A.Log);
+            Assert.Equal(1, heard);
+            Assert.InRange(wire.Talk.Max(m => OnTheNetwork(m.Message)), 1, 1280);
+            Assert.Equal(length > 1178, wire.Talk.Any(m => IsPiece(m.Message)));
+            // Each of the three was heard with one answer, and so was the one that came back.
+            Assert.Equal((3, 1), (wire.Talk.Count(m => m.From == wire.B && IsHeard(m.Message)), wire.Talk.Count(m => m.From == wire.A && IsHeard(m.Message))));
+        }
+
+        [Fact]
+        public void APiece_IsLaidOutAsTheTwoPcsReadIt()
+        {
+            var wire = new Wire();
+            wire.B.Listens();
+            string text = Text(2500, 3);
+            byte[] bytes = Encoding.UTF8.GetBytes(text);
+            var talk = wire.A.Talks.Open();
+            talk.Say(text);
+            wire.Turn(0.1);
+            byte[] number = new byte[16];
+            BinaryPrimitives.WriteUInt128BigEndian(number, talk.Number);
+            Assert.Equal(4, wire.Talk.Count);
+            for (int i = 0; i < 3; i++)
+                Assert.Equal([1, 5, .. number, 1, 0, 0, 0, (byte)i, 3, .. bytes.Skip(i * 1176).Take(1176)], wire.Talk[i].Message);
+            Assert.Equal([1, 2, .. number, 1, 0, 0, 0], wire.Talk[3].Message);
+            Assert.Equal([text], wire.B.Log);
+        }
+
+        /// <summary>The first message begins the talk, whichever of its pieces comes first.</summary>
+        [Fact]
+        public void PiecesInAnyOrder_AreOneMessage()
+        {
+            foreach (int first in Enumerable.Range(0, 6))
+            {
+                int sent = 0;
+                var wire = new Wire();
+                // Six pieces, and the one after another counts from the first on, round about.
+                wire.Seconds = () => 0.01 * (1 + (sent++ + 6 - first) % 6);
+                wire.B.Listens();
+                string text = Text(6000, first);
+                wire.A.Talks.Open().Say(text);
+                wire.Turn(0.4);
+                Assert.Equal([text], wire.B.Log);
+            }
+        }
+
+        /// <summary>Only one piece gets through each time the message goes out. The ones that came are kept, so eight times are enough.</summary>
+        [Fact]
+        public void APieceThatCame_IsNotNeededAgain()
+        {
+            var wire = new Wire();
+            wire.LosesTalk = (from, m) => IsPiece(m) && m[LinkTalks.Header] != (int)(wire.Time / 0.5);
+            wire.B.Listens();
+            string text = Text(8 * 1176, 4);
+            bool heard = false;
+            wire.A.Talks.Open().Say(text, () => heard = true);
+            wire.Turn(3.4);
+            Assert.Empty(wire.B.Log);
+            wire.Turn(0.3);
+            Assert.Equal([text], wire.B.Log);
+            Assert.True(heard);
+            wire.Turn(5);
+            Assert.Equal(8 * 8, wire.Talk.Count(m => IsPiece(m.Message)));
+        }
+
+        /// <summary>Pieces and answers are lost, delayed, doubled and overtaken, beside short messages, and each message arrives whole,
+        /// once and in order.</summary>
+        [Theory]
+        [InlineData(0.0, true)]
+        [InlineData(0.2, false)]
+        [InlineData(0.2, true)]
+        public void LongMessages_ArriveOnceAndInOrder(double loss, bool doubles)
+        {
+            for (int seed = 0; seed < 8; seed++)
+            {
+                var random = new Random(seed);
+                var wire = new Wire { LosesTalk = (_, _) => random.NextDouble() < loss, Seconds = () => random.NextDouble() * 0.8, Doubles = doubles };
+                wire.B.Listens();
+                var talk = wire.A.Notes(wire.A.Talks.Open());
+                var said = Enumerable.Range(0, 20).Select(i => Text(random.Next(3) == 0 ? random.Next(1, 1178) : random.Next(1179, 32 * 1024 + 1), i)).ToList();
+                foreach (string text in said) Assert.True(talk.Say(text));
+                wire.Turn(120);
+                Assert.Equal(said, wire.B.Log);
+                Assert.Empty(wire.A.Log);
+                talk.End();
+                wire.Turn(30);
+                Assert.Equal((0, 0, 0), wire.Left);
+            }
+        }
+
+        /// <summary>The answer got lost. A message in pieces that comes again is answered once, and not for each of them.</summary>
+        [Fact]
+        public void ALostAnswerToALongMessage_IsGivenAgainOnce()
+        {
+            var wire = new Wire();
+            wire.B.Listens();
+            int answers = 0;
+            bool heard = false;
+            wire.LosesTalk = (_, m) => IsHeard(m) && ++answers < 3;
+            string text = Text(20000, 5);
+            wire.A.Talks.Open().Say(text, () => heard = true);
+            wire.Turn(1.2);
+            Assert.Equal((3, true), (answers, heard));
+            Assert.Equal([text], wire.B.Log);
+        }
+
+        [Fact]
+        public void PiecesThatMakeNoSense_AreDropped()
+        {
+            var wire = new Wire();
+            wire.B.Listens();
+            byte[] Piece(uint n, int i, int count, int size, byte with = (byte)'x')
+            {
+                byte[] m = [.. LinkTalks.WriteMessage(7, n, []), (byte)i, (byte)count, .. Enumerable.Repeat(with, size)];
+                m[1] = 5;
+                return m;
+            }
+            void Comes(params byte[][] pieces) { foreach (byte[] m in pieces) wire.B.Talks.Receive(m); wire.Turn(0.1); }
+            Comes(Piece(1, 0, 0, 1), Piece(1, 0, 1, 10), Piece(1, 0, 29, 1176), Piece(1, 2, 2, 5), Piece(1, 0, 255, 1176));
+            Comes(Piece(1, 0, 2, 1175), Piece(1, 0, 2, 1177), Piece(1, 1, 2, 1177), Piece(1, 1, 2, 0), Piece(0, 0, 2, 1176));
+            Comes(Piece(1, 0, 2, 1176)[..23], Piece(1, 0, 2, 1176)[..22], Piece(2, 0, 2, 1176));       // the second message begins no talk
+            Assert.Equal((0, 0), (wire.B.Kept, wire.Talk.Count));
+
+            // As many as the longest message takes, and together longer than one may be.
+            Comes([.. Enumerable.Range(0, 28).Select(i => Piece(1, i, 28, 1176))]);
+            Assert.Empty(wire.B.Log);
+            // The same message in other pieces: none of the old ones goes into it.
+            Comes(Piece(1, 0, 3, 1176, (byte)'a'), Piece(1, 1, 3, 1176, (byte)'a'), Piece(1, 0, 2, 1176, (byte)'b'), Piece(1, 1, 2, 3, (byte)'b'));
+            Assert.Equal([new string('b', 1179)], wire.B.Log);
+            // A piece of a message that comes whole after it does not wait for the next one.
+            Comes(Piece(2, 0, 2, 1176, (byte)'c'), LinkTalks.WriteMessage(7, 2, "whole"u8.ToArray()), Piece(3, 1, 2, 4, (byte)'d'));
+            Comes(Piece(3, 1, 2, 4, (byte)'d'));
+            Assert.Equal([new string('b', 1179), "whole"], wire.B.Log);
+            Comes(Piece(3, 0, 2, 1176, (byte)'d'));
+            Assert.Equal(new string('d', 1180), wire.B.Log[^1]);
+        }
+
+        /// <summary>The other PC goes away with a message on its way, the first one of the talk.</summary>
+        [Fact]
+        public void ATalkThatBeganWithAPiece_EndsLikeAnyOther()
+        {
+            var wire = new Wire { LosesTalk = (_, m) => IsPiece(m) && m[LinkTalks.Header] == 1 };
+            wire.B.Listens();
+            var talk = wire.A.Notes(wire.A.Talks.Open());
+            talk.Say(Text(5000, 6));
+            wire.Turn(5.2);
+            Assert.Equal(["Lost"], wire.A.Log);
+            Assert.Equal(["Lost"], wire.B.Log);
+            Assert.Equal((0, 0, 0), wire.Left);
+
+            wire.A.Notes(wire.A.Talks.Open()).Say(Text(5000, 6));
+            wire.Turn(0.1);
+            Assert.Equal(1, wire.B.Kept);
+            wire.Drop();
+            wire.Turn(0.1);
+            Assert.Equal(["Lost", "Disconnected"], wire.B.Log);
+            Assert.Equal((0, 0, 0), wire.Left);
         }
 
         [Fact]
@@ -519,11 +714,11 @@ namespace PadForge.Tests
             Assert.Equal((0, 0, 0), wire.Left);
         }
 
-        /// <summary>A long message goes in many pieces, and some ways lose each one of those. The end is short and gets through.</summary>
+        /// <summary>A way that is full can lose a long message each time. The end is short and gets through.</summary>
         [Fact]
         public void AMessageThatNeverArrives_DoesNotHoldTheEnd()
         {
-            var wire = new Wire { LosesTalk = (_, m) => m.Length > 1500 };
+            var wire = new Wire { LosesTalk = (_, m) => IsPiece(m) };
             wire.B.Listens();
             var talk = wire.A.Notes(wire.A.Talks.Open());
             talk.Say("ask");

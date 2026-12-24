@@ -14,21 +14,33 @@ namespace PadForge.Engine.RemotePlay.Link;
 /// reason, tells the other one behind its last message. So neither PC keeps
 /// a talk that is over at the other end.
 ///
+/// <para>A message that one packet does not hold goes in pieces, each a
+/// datagram of its own. A larger datagram would be cut up by the network,
+/// and there are routers that pass no part of such a one on. The other PC
+/// keeps the pieces that came, so when the message goes out again only the
+/// lost ones have to get through, and answers once it has them all.</para>
+///
 /// Message kind 10:
 ///   [0]      version, 1
-///   [1]      1 = a message, 2 = heard, 3 = this end of the talk is gone, 4 = touch, mouse and keyboard
+///   [1]      1 = a message, 2 = heard, 3 = this end of the talk is gone, 4 = touch, mouse and keyboard, 5 = a piece of a message
 ///   [2..17]  the talk's number, 16 random bytes of the PC that began it
 ///   [18..21] the message's number in this direction (u32 LE), from 1. 0 for 4.
 ///   [22..]   the message, JSON in UTF-8, 32 KB at most. Nothing for 2 and 3, and one packet of <see cref="PlayInputWire"/> for 4.
+///            For 5 which piece it is, from 0, how many there are (2 to 28), and its bytes: 1,176, and what is left in the last one.
 /// </summary>
 internal sealed class LinkTalks
 {
-    /// <summary>A browser's offer fits, and the datagram stays under the 64 KB that UDP takes.</summary>
+    /// <summary>A browser's offer fits.</summary>
     public const int LongestMessage = 32 * 1024;
     /// <summary>Where the text begins.</summary>
     public const int Header = 22;
+    /// <summary>The largest datagram of a talk before it is sealed, as large as one of a stream. With the seal and the headers of
+    /// UDP and IPv6 it has 1,278 bytes, and what passes IPv6 passes 1,280.</summary>
+    public const int MaxPacket = LinkCarrier.MaxPacket;
+    /// <summary>Where a piece's bytes begin, how many it has, and how many pieces the longest message takes.</summary>
+    internal const int PieceHeader = Header + 2, PieceSize = MaxPacket - PieceHeader, MostPieces = (LongestMessage + PieceSize - 1) / PieceSize;
 
-    private const byte Version = 1, IsMessage = 1, IsHeard = 2, IsGone = 3, IsInput = 4;
+    private const byte Version = 1, IsMessage = 1, IsHeard = 2, IsGone = 3, IsInput = 4, IsPiece = 5;
     /// <summary>What another PC can make this one keep: the talks that run, those together with the ones whose end was not heard yet, and
     /// the numbers of the last ones that are over. A late copy of the first message must not begin such a talk again.</summary>
     private const int MostTalks = 16, MostKept = 64, MostOver = 64;
@@ -85,7 +97,7 @@ internal sealed class LinkTalks
             talk?.OnInput(m.AsSpan(Header));
             return;
         }
-        if (m[1] is not (IsMessage or IsGone) || n == 0) return;
+        if (m[1] is not (IsMessage or IsGone or IsPiece) || n == 0 || m[1] == IsPiece && !MakesSense(m)) return;
         bool answer;
         lock (Gate)
         {
@@ -107,10 +119,52 @@ internal sealed class LinkTalks
                     var begun = talk;
                     talk.Post(() => opened(begun));
                 }
-                answer = talk.OnMessage(n, m);
+                answer = m[1] == IsPiece ? talk.OnPiece(n, m) : talk.OnMessage(n, m);
             }
         }
         if (answer) SayHeard(number, n);
+    }
+
+    /// <summary>Whether a piece can be one of a message: there are others, and each one but the last is full.</summary>
+    private static bool MakesSense(byte[] m)
+    {
+        if (m.Length <= PieceHeader) return false;
+        int i = m[Header], count = m[Header + 1], size = m.Length - PieceHeader;
+        return count is >= 2 and <= MostPieces && i < count && (i < count - 1 ? size == PieceSize : size <= PieceSize);
+    }
+
+    /// <summary>Sends what a talk has to say: as it is when one packet holds it, else in pieces.</summary>
+    internal void Send(byte[] m)
+    {
+        if (m.Length <= MaxPacket)
+        {
+            Host.SendTalk(m);
+            return;
+        }
+        int count = (m.Length - Header + PieceSize - 1) / PieceSize;
+        for (int i = 0; i < count; i++)
+        {
+            int from = Header + i * PieceSize, size = Math.Min(PieceSize, m.Length - from);
+            var piece = new byte[PieceHeader + size];
+            Buffer.BlockCopy(m, 0, piece, 0, Header);
+            piece[1] = IsPiece;
+            piece[Header] = (byte)i;
+            piece[Header + 1] = (byte)count;
+            Buffer.BlockCopy(m, from, piece, PieceHeader, size);
+            Host.SendTalk(piece);
+        }
+    }
+
+    /// <summary>The message that was sent in these pieces, or null when it is longer than one may be.</summary>
+    internal static byte[] Join(byte[][] pieces)
+    {
+        int size = pieces.Sum(p => p.Length - PieceHeader);
+        if (size > LongestMessage) return null;
+        var m = new byte[Header + size];
+        Buffer.BlockCopy(pieces[0], 0, m, 0, Header);
+        m[1] = IsMessage;
+        for (int i = 0; i < pieces.Length; i++) Buffer.BlockCopy(pieces[i], PieceHeader, m, Header + i * PieceSize, pieces[i].Length - PieceHeader);
+        return m;
     }
 
     internal void SayHeard(UInt128 talk, uint n) => Host.SendTalk(Write(IsHeard, talk, n, []));

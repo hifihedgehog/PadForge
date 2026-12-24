@@ -161,6 +161,7 @@ namespace PadForge.Services.RemotePlay.Picture
 
         private void GiveUp(RemotePlayEnd why)
         {
+            SdlDiagLog.WriteLine($"REMOTE PLAY picture: {(Display.Length > 0 ? Display : "the main display")} gives none. {_now.Count} watching: {why}");
             foreach (var viewer in _now)
             {
                 viewer.End();

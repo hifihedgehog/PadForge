@@ -80,12 +80,12 @@ jobs:
   # 1000 assets, and that is handled with headroom (see limit below).
   #
   # LATEST is one release that every run rewrites, so two runs must never be
-  # inside it at once, and only the newest commit should win. That is what a
-  # concurrency group does: one runs, one waits, and a third arriving replaces
-  # the one that was waiting. Replacing a waiting LATEST is harmless, since a
-  # newer build is about to publish. The same replacement on the archive
-  # would drop that commit's build for good, which is why the group sits on
-  # the latest job alone.
+  # inside it at once, and only the newest commit should win. The concurrency
+  # group lets one run in at a time, and with queue: max the others wait in
+  # the order they came. By default a third would take the place of the one
+  # that waits, and builds do not finish in the order of their commits, so an
+  # older one could throw out the newest. The job's first step lets only a
+  # newer commit publish.
   #
   # !cancelled() lets the feed run when the ARM64 build failed, and keeps a
   # canceled run from publishing. It still cannot publish without x64: the
@@ -198,6 +198,7 @@ jobs:
     concurrency:
       group: latest-${{ github.ref }}
       cancel-in-progress: false
+      queue: max
     env:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}

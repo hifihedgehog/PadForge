@@ -727,7 +727,8 @@ namespace PadForge.Tests
         /// <summary>A device the user did not let control this PC sends no
         /// touches. Its page says once, after a tap, where that can be turned
         /// on: in this PC's list where it has the device, which it has of a
-        /// linked PC's page too. Turned on there, it counts at once.</summary>
+        /// linked PC's page too. Turned on there, it counts at once. Turned
+        /// off again, the page says so once more.</summary>
         [Theory]
         [InlineData("https:", true, "To use touch here, turn on Control This PC on PadForge’s Remote Play page on STUDY.")]
         [InlineData("http:", true, "To use touch here, turn on Control This PC on PadForge’s Remote Play page on STUDY.")]
@@ -746,6 +747,8 @@ namespace PadForge.Tests
             Assert.Equal("[[0,32768,26214],[2,32768,26214]]", Tap().Said());
             Assert.Equal("""["letGo"]""", page.Finger("touchstart", (1, 400, 180)).Run("sockets[0].sent = []").Hear("""{"type":"input","on":false}""").Said());
             Assert.Equal("[]", page.Finger("touchmove", (1, 480, 180)).Finger("touchend", (1, 480, 180)).Said());
+            Assert.Equal(why, Tap().Note);
+            Assert.Equal(("", ""), (page.Run("advance(8000)").Note, Tap().Note));
         }
 
         /// <summary>Touch can be turned off for the picture. Then only the pad
@@ -937,6 +940,13 @@ namespace PadForge.Tests
             Assert.EndsWith("/play/pad?id=d1", page.Text("sockets[2].url"));
             // The controller plays, and brings no pad onto the picture.
             Assert.True(page.Is("nodes.pad.classList.contains('away')"));
+
+            // To pick no pad opens no line, and to pick one shows it.
+            string PickPad(string value) => $"nodes.padPick.value = '{value}'; fire(nodes.padPick, 'change')";
+            page = Allow(new Page(before: "navigator.maxTouchPoints = 0"), "d1").Run(PickPad("none"));
+            Assert.Equal(1, page.Number("sockets.length"));
+            page.Run(PickPad("standard"));
+            Assert.Equal((2, 0, false), (page.Number("sockets.length"), page.Number("sockets[1].closeCalls"), page.Is("nodes.pad.classList.contains('away')")));
         }
 
         /// <summary>In full screen the picture has the whole of a screen of

@@ -290,7 +290,10 @@
                 break;
             case "input":
                 given = !!news.on;
-                if (!given) letGo();
+                if (!given) {
+                    letGo();
+                    saidWhy = false;
+                }
                 keys.lock();
                 showView();
                 hint();
@@ -455,7 +458,7 @@
     }
 
     // A tap or a click did nothing. The page says why, once for each time the
-    // PC lets it watch.
+    // PC lets it watch or takes the right back.
     function vain() {
         if (given || saidWhy) return;
         saidWhy = true;
@@ -1012,7 +1015,8 @@
             $("pad").style.opacity = this.value / 100;
         });
         $("opacity").addEventListener("change", function () { pick("padOpacity", this.value / 100); });
-        $("padPick").addEventListener("change", function () { movePad(false, false); pick("pad", this.value); });
+        // With None picked there is no pad left that would open its line.
+        $("padPick").addEventListener("change", function () { pick("pad", this.value); movePad(false, false); });
         $("display").addEventListener("change", function () { pick("display", this.value); });
 
         ["touchend", "click", "keydown"].forEach(function (kind) {

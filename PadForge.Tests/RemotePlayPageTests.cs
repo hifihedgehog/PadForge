@@ -102,6 +102,25 @@ namespace PadForge.Tests
             Assert.Equal(name, page.Load().Run("emit(0, 'open')").Text("sockets[0].sent[0].name"));
         }
 
+        /// <summary>An iPad says that it is a Mac, and so does an iPhone that
+        /// asks for desktop websites. Fingers on the glass tell both from a Mac,
+        /// and the long screen tells the iPhone from the iPad, held either
+        /// way.</summary>
+        [Theory]
+        [InlineData(5, 393, 852, "iPhone")]
+        [InlineData(5, 852, 393, "iPhone")]
+        [InlineData(5, 375, 667, "iPhone")]
+        [InlineData(5, 744, 1133, "iPad")]
+        [InlineData(5, 1133, 744, "iPad")]
+        [InlineData(5, 1024, 1366, "iPad")]
+        [InlineData(0, 1728, 1117, "Mac")]
+        public void ADeviceThatSaysItIsAMac(int fingers, int width, int height, string name)
+        {
+            var page = new Page(agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/19.1 Safari/605.1.15",
+                before: $"navigator.maxTouchPoints = {fingers}; var screen = {{ width: {width}, height: {height} }};");
+            Assert.Equal(name, page.Load().Run("emit(0, 'open')").Text("sockets[0].sent[0].name"));
+        }
+
         /// <summary>While the card waits, the page counts its time down and
         /// offers to give up, which tells the PC.</summary>
         [Fact]

@@ -970,13 +970,16 @@
     // ── The page and the phone ──
 
     // What the PC's card calls this phone: the name its owner typed on the
-    // home page, and the phone's model where the browser gives it.
+    // home page, and the phone's model where the browser gives it. An iPad
+    // says that it is a Mac, and so does an iPhone that asks for desktop
+    // websites. The iPhone has the longer screen (answer.html reads it alike).
     function deviceName() {
         var ua = navigator.userAgent || "", person = "";
         try { person = localStorage.getItem(VIEWER) || ""; } catch (e) { }
-        var guess = /iPhone/.test(ua) ? "iPhone"
-            : /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "iPad"
-            : /Android/.test(ua) ? (/Mobile/.test(ua) ? "Android phone" : "Android tablet") : /Windows/.test(ua) ? "Windows PC" : /Macintosh/.test(ua) ? "Mac" : "";
+        var mac = /Macintosh/.test(ua), apple = mac && navigator.maxTouchPoints > 1;
+        var tall = apple && Math.max(screen.width, screen.height) > 1.6 * Math.min(screen.width, screen.height);
+        var guess = /iPhone/.test(ua) || tall ? "iPhone" : /iPad/.test(ua) || apple ? "iPad"
+            : /Android/.test(ua) ? (/Mobile/.test(ua) ? "Android phone" : "Android tablet") : /Windows/.test(ua) ? "Windows PC" : mac ? "Mac" : "";
         var whole = function (model) { return person && model ? person + " (" + model + ")" : person || model; };
         var data = navigator.userAgentData;
         if (!data || !data.getHighEntropyValues) return Promise.resolve(whole(guess));

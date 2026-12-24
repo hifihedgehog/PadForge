@@ -191,6 +191,29 @@ namespace PadForge.Tests
             return engine.Evaluate("el('pairLine').textContent").ToString();
         }
 
+        /// <summary>The kind of device that the answer page tells the PC,
+        /// where the browser gives no model.</summary>
+        [Theory]
+        [InlineData("Mozilla/5.0 (iPhone; CPU iPhone OS 19_1 like Mac OS X)", 5, 393, 852, "iPhone")]
+        [InlineData("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)", 5, 393, 852, "iPhone")]
+        [InlineData("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)", 5, 1133, 744, "iPad")]
+        [InlineData("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)", 0, 1728, 1117, "Mac")]
+        [InlineData("Mozilla/5.0 (Linux; Android 16; Pixel 8) Mobile Safari/537.36", 5, 412, 915, "Android phone")]
+        [InlineData("Mozilla/5.0 (Linux; Android 16; SM-X710) Safari/537.36", 5, 800, 1280, "Android tablet")]
+        [InlineData("Mozilla/5.0 (Windows NT 10.0; Win64; x64)", 10, 1536, 1024, "Windows PC")]
+        [InlineData("Mozilla/5.0 (X11; Linux x86_64)", 0, 1920, 1080, "")]
+        public void TheAnswerPage_SaysWhichKindOfDeviceItIsOn(string agent, int fingers, int width, int height, string name)
+        {
+            string page = ExtrasPageTests.RepoText("PadForge.App", "WebAssets", "answer.html").Replace("\r\n", "\n");
+            int start = page.IndexOf("    function deviceName() {", StringComparison.Ordinal);
+            string script = page.Substring(start, page.IndexOf("\n    }\n", start, StringComparison.Ordinal) + 7 - start);
+            var engine = new Jint.Engine(o => o.TimeoutInterval(TimeSpan.FromSeconds(5)));
+            engine.Execute($"var navigator = {{ userAgent: '{agent}', maxTouchPoints: {fingers} }}, screen = {{ width: {width}, height: {height} }}, said = null;");
+            engine.Execute(script + "deviceName().then(function (name) { said = name; });");
+            engine.Advanced.ProcessTasks();
+            Assert.Equal(name, engine.Evaluate("said").ToString());
+        }
+
         private static string Root()
         {
             string root = AppContext.BaseDirectory;

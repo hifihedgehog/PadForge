@@ -276,10 +276,17 @@ namespace PadForge.Engine.Common
         /// <param name="isInjected">Whether a program sent it.</param>
         public bool Shortcut(int vk, uint scan, bool e0, bool isDown, uint time, bool isInjected = false)
         {
-            var part = scan == MadeUpCtrl ? Part.None : PartOf(RawInputListener.KeyIndex(vk, (int)scan, e0));
+            var part = PartOf(RawInputListener.KeyIndex(vk, (int)scan, e0));
             if (part == Part.None) return false;
             lock (_gate)
             {
+                if (scan == MadeUpCtrl)
+                {
+                    // Held with its AltGr since before the hooks, it was noted
+                    // as the left Ctrl, and it is none.
+                    if (_hereAs[0xA2] && _hereAs[0xA5]) _parts &= ~Part.LeftCtrl;
+                    return false;
+                }
                 bool isNew = isDown && (_parts & part) == 0;
                 _parts = isDown ? _parts | part : _parts & ~part;
                 if (!isNew || (_parts & Part.Z) == 0 || (_parts & Part.Shift) == 0 || (_parts & Part.Ctrl) == 0 || (_parts & Part.Alt) == 0) return false;

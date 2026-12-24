@@ -515,6 +515,44 @@ namespace PadForge.Tests
             Assert.Equal(["Shift down", "AltGr down", "Z down"], other.Take());
         }
 
+        /// <summary>AltGr is held on a German keyboard when the hooks go in, and
+        /// Windows calls the Ctrl that it made up held as well. That one is no
+        /// Ctrl for the shortcut, not while AltGr repeats and not when it is up.
+        /// Otherwise Alt+Shift+Z would end the capture.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void AnAltGrHeldBeforeTheHooks_LeavesNoCtrlBehind(bool repeats)
+        {
+            _pc.LockAndUnlock(MadeUpCtrl, RightAlt);
+            if (repeats) Assert.True(_pc.Press(MadeUpCtrl) && _pc.Press(RightAlt));
+            Assert.True(_pc.Release(MadeUpCtrl) && _pc.Release(RightAlt));
+            Assert.Empty(_pc.Held);
+
+            var other = _pc.Watch();
+            _pc.Press(LeftAlt);
+            _pc.Press(LeftShift);
+            _pc.Press(Z);
+            _pc.Clock.Turn(1);
+            Assert.Equal(["Alt down", "Shift down", "Z down"], other.Take());
+            Assert.True(_pc.Capture.Runs);
+        }
+
+        /// <summary>A left Ctrl that the user holds counts for the shortcut,
+        /// before and after an AltGr, whenever it was pressed.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void ACtrlHeldWithAltGr_CountsForTheShortcut(bool beforeTheHooks)
+        {
+            if (beforeTheHooks) _pc.LockAndUnlock(LeftCtrl); else _pc.Press(LeftCtrl);
+            foreach (var key in (Key[])[MadeUpCtrl, RightAlt]) _pc.Press(key);
+            foreach (var key in (Key[])[MadeUpCtrl, RightAlt]) _pc.Release(key);
+            var other = _pc.Watch();
+            foreach (var key in (Key[])[LeftAlt, LeftShift, Z]) _pc.Press(key);
+            Assert.Equal(["Alt down", "Shift down", "all up", "Shortcut"], other.Take());
+        }
+
         /// <summary>With Num Lock on, Shift makes an arrow of the 8, and Windows
         /// lets Shift go for as long as the arrow is down. The 8 that was
         /// pressed before Shift comes up as an arrow. The other PC hears the up

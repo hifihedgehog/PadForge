@@ -352,15 +352,36 @@ namespace PadForge.Tests
         {
             using var rig = new Rig();
             rig.Desk.Arrow = (shown, x is { } atX && y is { } atY ? (atX, atY) : null);
-            rig.Input.AskPointer();
-            rig.Input.AskPointer();
-            Assert.Equal(told + " | " + told, rig.Told());
+            for (int i = 0; i < 2; i++)
+            {
+                rig.Input.AskPointer();
+                Assert.Equal(told, rig.Told());
+            }
 
             string[] parts = told.Split(' ', ',');
             if (parts.Length == 1) return;
             rig.Desk.Arrow = (true, null);
             rig.Input.Point(int.Parse(parts[1]), int.Parse(parts[2]));
             Assert.Equal($"at {x},{y}", rig.Sent());
+        }
+
+        /// <summary>A page asks on and on and reads nothing. One answer waits for
+        /// it, with what was said last, or they would fill PadForge's
+        /// memory.</summary>
+        [Fact]
+        public void AnswersThatNobodyReads_AreOne()
+        {
+            using var rig = new Rig();
+            for (int x = 0; x < 1000; x++)
+            {
+                rig.Desk.Arrow = (true, (x, 270));
+                rig.Input.AskPointer();
+            }
+            Assert.Equal($"shown {InputManager.StepOf(999, 1920)},16414", rig.Told());
+            rig.Input.AskPointer();
+            rig.Desk.Arrow = (false, null);
+            rig.Input.Point(0, 0);
+            Assert.Equal("hidden", rig.Told());
         }
 
         /// <summary>A game hides the pointer, keeps it in the middle, and turns

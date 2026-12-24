@@ -142,8 +142,13 @@ namespace PadForge.Services.RemotePlay
         private readonly Channel<RemotePlayNews> _news =
             Channel.CreateUnbounded<RemotePlayNews>(new UnboundedChannelOptions { SingleReader = true });
         private bool _held, _hidden;
+        /// <summary>The last news of the pointer, while nobody has read it. It
+        /// waits where the first unread one stands.</summary>
+        private RemotePlayNews _pointer;
 
-        internal ChannelReader<RemotePlayNews> News => _news.Reader;
+        internal RemotePlayLine() => News = new Reader(this);
+
+        internal ChannelReader<RemotePlayNews> News { get; }
 
         /// <summary>The session this connection serves, or null for one that
         /// was refused at once.</summary>
@@ -172,12 +177,15 @@ namespace PadForge.Services.RemotePlay
 
         /// <summary>Says whether this PC shows its pointer: when the device
         /// asks, and once for each change. Until it hears otherwise a device
-        /// takes the pointer for shown.</summary>
+        /// takes the pointer for shown. One that nobody has read yet gives way to
+        /// the next, since a device may ask on and on and read
+        /// nothing.</summary>
         internal void Tell(RemotePlayPointer pointer, bool asked)
         {
             if (!asked && pointer.Shown != _hidden) return;
             _hidden = !pointer.Shown;
-            _news.Writer.TryWrite(new RemotePlayNews(null, null, default, Pointer: pointer));
+            var news = new RemotePlayNews(null, null, default, Pointer: pointer);
+            if (Interlocked.Exchange(ref _pointer, news) == null) _news.Writer.TryWrite(news);
         }
 
         /// <summary>Says that the user lets the device control this PC, or no
@@ -195,6 +203,24 @@ namespace PadForge.Services.RemotePlay
         }
 
         internal void Close() => _news.Writer.TryComplete();
+
+        /// <summary>Reads the news in their order. Where the first unread one of
+        /// the pointer stands, it gives the last.</summary>
+        private sealed class Reader(RemotePlayLine line) : ChannelReader<RemotePlayNews>
+        {
+            private readonly ChannelReader<RemotePlayNews> _news = line._news.Reader;
+
+            public override Task Completion => _news.Completion;
+            public override bool TryPeek(out RemotePlayNews news) => _news.TryPeek(out news);
+            public override ValueTask<bool> WaitToReadAsync(CancellationToken over = default) => _news.WaitToReadAsync(over);
+
+            public override bool TryRead(out RemotePlayNews news)
+            {
+                if (!_news.TryRead(out news)) return false;
+                if (news.Pointer != null) news = Interlocked.Exchange(ref line._pointer, null);
+                return true;
+            }
+        }
     }
 
     /// <summary>One device's request and, once allowed, its picture. It

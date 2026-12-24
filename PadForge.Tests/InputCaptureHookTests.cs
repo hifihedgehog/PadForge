@@ -40,11 +40,15 @@ namespace PadForge.Tests
         private sealed class OtherPc : IInputCaptureSink
         {
             internal readonly List<string> Heard = new();
+            internal readonly HashSet<int> Held = new();
             internal int X, Y;
             internal WatchCaptureEnd? Why;
 
             public bool Say(in PlayInputEvent input)
             {
+                if (input.Kind is PlayInputKind.KeyDown) Held.Add(input.Identity);
+                else if (input.Kind is PlayInputKind.KeyUp) Held.Remove(input.Identity);
+                else if (input.Kind is PlayInputKind.ReleaseAll) Held.Clear();
                 Heard.Add(input.Kind is PlayInputKind.ReleaseAll ? "all up" : $"{input.Kind} {(input.Kind is PlayInputKind.Wheel or PlayInputKind.WheelSideways ? (short)input.Code : input.Code):X}");
                 return true;
             }
@@ -397,6 +401,58 @@ namespace PadForge.Tests
             Key(VkEnter, false, flags: 1);
             Assert.True(Key(VkEnter, true) && Key(VkEnter, false));
             Assert.Equal(["KeyDown D", "KeyUp D"], _other.Take());
+        }
+
+        /// <summary>Such buttons type keys that are in the user's words and in
+        /// Ctrl+Alt+Shift+Z as well. Keys go down, repeat and come up in no order
+        /// at all, and captures begin and end. Whenever all keys are up, nothing
+        /// is down on either PC and no hook stays in.</summary>
+        [Theory]
+        [InlineData(1)]
+        [InlineData(2)]
+        [InlineData(3)]
+        [InlineData(4)]
+        public void WhateverTheUserDoesOnAHandheld_NothingStaysDown(int seed)
+        {
+            Handheld([VkB, VkZ], [VkWindows, VkD], [VkAlt, VkA]);
+            var random = new Random(seed);
+            int[] keys = [VkCtrl, VkAlt, VkShift, VkZ, VkB, VkWindows, VkD, VkA];
+            var held = new List<int>();
+            var here = new HashSet<int>();
+            int rests = 0;
+            for (int step = 0; step < 20_000; step++)
+            {
+                _now += 10;
+                int vk = keys[random.Next(keys.Length)];
+                switch (random.Next(9))
+                {
+                    case 0:
+                        if (InputHookManager.Capture.Runs) InputHookManager.Capture.End(_other, WatchCaptureEnd.Asked); else Watch();
+                        break;
+                    case < 4:
+                        if (held.Contains(vk)) break;
+                        held.Add(vk);
+                        Press(vk);
+                        break;
+                    case < 8:
+                        if (held.Remove(vk) && !Key(vk, false)) here.Remove(vk);
+                        break;
+                    case 8 when held.Count > 0:
+                        Press(held[^1]);
+                        break;
+                }
+                if (held.Count > 0) continue;
+                rests++;
+                Assert.Empty(here);
+                Assert.Empty(_other.Held);
+                Assert.Equal(InputHookManager.Capture.Runs, InputHookManager.Capture.NeedsHooks);
+            }
+            Assert.InRange(rests, 100, 20_000);
+
+            void Press(int vk)
+            {
+                if (!Key(vk, true)) here.Add(vk);
+            }
         }
 
         /// <summary>The mouse moves, turns and presses nothing for this PC's

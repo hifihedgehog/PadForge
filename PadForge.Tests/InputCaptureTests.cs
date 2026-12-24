@@ -1118,35 +1118,40 @@ namespace PadForge.Tests
         /// after each one: nothing is down on a PC that the user does not hold,
         /// no new press reaches this PC while the other one has the keyboard,
         /// and none reaches the other PC without a capture. With everything let
-        /// go, this PC is its user's own. The same when a remote control program
-        /// sends all of it and gives its keys one scan code.
+        /// go, this PC is its user's own. The same with the Hangul key of a
+        /// Korean keyboard, which does not say when it comes up, and when a
+        /// remote control program sends all of it and gives its keys one scan
+        /// code.
         /// </summary>
         [Theory]
-        [InlineData(1, false)]
-        [InlineData(2, false)]
-        [InlineData(3, false)]
-        [InlineData(4, false)]
-        [InlineData(5, false)]
-        [InlineData(6, false)]
-        [InlineData(7, false)]
-        [InlineData(8, false)]
-        [InlineData(1, true)]
-        [InlineData(2, true)]
-        [InlineData(3, true)]
-        [InlineData(4, true)]
-        public void WhateverTheUserDoes_NothingStaysDown(int seed, bool isSent)
+        [InlineData(1, false, false)]
+        [InlineData(2, false, false)]
+        [InlineData(3, false, false)]
+        [InlineData(4, false, false)]
+        [InlineData(5, false, true)]
+        [InlineData(6, false, true)]
+        [InlineData(7, false, true)]
+        [InlineData(8, false, true)]
+        [InlineData(1, true, false)]
+        [InlineData(2, true, false)]
+        [InlineData(3, true, false)]
+        [InlineData(4, true, false)]
+        public void WhateverTheUserDoes_NothingStaysDown(int seed, bool isSent, bool isKorean)
         {
             var random = new Random(seed);
             var madeUpCtrl = MadeUpCtrl with { IsSent = isSent };
             // The keys under the user's fingers. A key repeats with the name it
             // has at that moment.
-            Key[] keys = [LeftCtrl, RightCtrl, LeftAlt, RightAlt, LeftShift, RightShift, Z, Y, A, Enter, PadEnter, Pad8, Tab, Windows];
+            Key[] keys = [LeftCtrl, RightCtrl, LeftAlt, RightAlt, LeftShift, RightShift, Z, Y, A, Enter, PadEnter, Pad8, Tab, Windows, PrintScreen, Pause];
+            if (isKorean) keys = [.. keys, Hangul];
             var held = new List<Key>();
             // What Windows has called each of them since it went down.
             var names = new Dictionary<Key, HashSet<int>>();
             // The keys that the hooks know by their index alone, because they
             // were held on the lock screen.
             var noted = new HashSet<int>();
+            // The Shifts that Windows has let go for a key of the number pad.
+            var gone = new List<Key>();
             var buttons = new HashSet<int>();
             OtherPc other = null;
             bool isGerman = false;
@@ -1159,7 +1164,7 @@ namespace PadForge.Tests
                         var key = keys[random.Next(keys.Length)];
                         if (held.Contains(key)) break;
                         Down(key, isNew: true);
-                        held.Add(key);
+                        if (key != Hangul) held.Add(key);
                         break;
                     case < 14 when held.Count > 0:
                         key = held[random.Next(held.Count)];
@@ -1201,12 +1206,16 @@ namespace PadForge.Tests
                         buttons.Clear();
                         var still = held.Select(Now).ToList();
                         if (held.Contains(RightAlt)) still.Add(madeUpCtrl);
+                        // Windows calls this one held since its first press.
+                        if (isKorean) still.Add(Hangul);
+                        gone.Clear();
                         _pc.LockAndUnlock([.. still]);
                         noted = still.Select(k => k.Index).ToHashSet();
                         break;
                 }
                 var down = held.Select(k => Now(k).Place).Concat(buttons.Select(b => ~b)).ToHashSet();
                 if (held.Contains(RightAlt)) down.Add(madeUpCtrl.Place);
+                if (isKorean) down.Add(Hangul.Place);
                 Assert.Subset(down, _pc.Held);
                 if (other != null)
                 {
@@ -1216,20 +1225,26 @@ namespace PadForge.Tests
             }
 
             if (other != null) _pc.Capture.End(other, WatchCaptureEnd.Asked);
-            foreach (var key in held) Up(key);
+            foreach (var key in held.ToList())
+            {
+                Up(key);
+                held.Remove(key);
+            }
             foreach (int button in buttons) _pc.Button(button, false);
             _pc.Clock.Turn(4);
+            _pc.Held.Remove(Hangul.Place);
             _pc.IsItsOwnAgain();
 
             void Down(Key key, bool isNew)
             {
+                if (key == Pad8) LetShiftGo(); else if (isNew) PutShiftBack(isMadeUp: true);
                 bool runs = _pc.Capture.Runs && _pc.IsInFront;
                 if (isNew) names[key] = new();
                 names[key].Add(Now(key).Identity);
                 bool isNoted = noted.Contains(Now(key).Index);
                 if (key == RightAlt) Say(madeUpCtrl, true);
                 bool isHere = Say(Now(key), true);
-                if (isNew && runs && !isNoted) Assert.False(isHere, key.Name);
+                if (isNew && runs && (!isNoted || key == Hangul)) Assert.False(isHere, key.Name);
                 // The Z that a German layout makes of a Y counts as the Z that
                 // is held already.
                 if (isNew && !runs && !_pc.Capture.Runs && !held.Any(k => names[k].Contains(Now(key).Identity))) Assert.True(isHere, key.Name);
@@ -1237,8 +1252,31 @@ namespace PadForge.Tests
 
             void Up(Key key)
             {
+                if (key == Pad8) LetShiftGo();
                 if (key == RightAlt) Say(madeUpCtrl, false);
                 Say(Now(key), false);
+                gone.Remove(key);
+                if (key == Pad8) PutShiftBack(isMadeUp: false);
+            }
+
+            // With Num Lock on, the arrow on the number pad's 8 is one without
+            // Shift. So Windows lets Shift go before the 8 goes down or up. It
+            // puts Shift back when the 8 is up, or before the next other key.
+            void LetShiftGo()
+            {
+                if (isSent) return;
+                foreach (var shift in (Key[])[LeftShift, RightShift])
+                    if (held.Contains(shift) && !gone.Contains(shift))
+                    {
+                        gone.Add(shift);
+                        Say(shift with { Scan = shift.Scan | 0x200 }, false);
+                    }
+            }
+
+            void PutShiftBack(bool isMadeUp)
+            {
+                foreach (var shift in gone) Say(isMadeUp ? shift with { Scan = shift.Scan | 0x200 } : shift, true);
+                gone.Clear();
             }
 
             bool Say(Key key, bool isDown)
@@ -1247,9 +1285,12 @@ namespace PadForge.Tests
                 return _pc.Say(key, isDown);
             }
 
-            // Shift makes an arrow of the number pad's 8.
+            // Shift makes an arrow of the number pad's 8, and Print Screen and
+            // Pause have another scan code with Alt and with Ctrl.
             Key Now(Key key) => isSent ? key with { Scan = 0x1D, IsSent = true }
                 : key == Pad8 && (held.Contains(LeftShift) || held.Contains(RightShift)) ? PadUp
+                : key == PrintScreen && (held.Contains(LeftAlt) || held.Contains(RightAlt)) ? SysRq
+                : key == Pause && (held.Contains(LeftCtrl) || held.Contains(RightCtrl)) ? CtrlPause
                 : isGerman && key == Y ? YInGerman : isGerman && key == Z ? ZInGerman : key;
         }
     }

@@ -231,7 +231,10 @@ namespace PadForge.Tests
             /// one.</param>
             /// <param name="speak">Opens a speaker, or null when nothing is
             /// heard.</param>
-            public ThisPc(Func<StreamGpu> open, Func<long> card = null, DecoderMaker decoder = null, SpeakerMaker speak = null)
+            /// <param name="mostWait">How long a picture waits for the decoder at
+            /// most. It is no limit on a busy PC unless a test is about
+            /// it.</param>
+            public ThisPc(Func<StreamGpu> open, Func<long> card = null, DecoderMaker decoder = null, SpeakerMaker speak = null, long mostWait = long.MaxValue)
             {
                 Pc here = new(_wire), there = new(_wire);
                 (here.Other, there.Other) = (there, here);
@@ -247,7 +250,7 @@ namespace PadForge.Tests
                     var made = new MadeUpDecoder(this, gpu);
                     Decoders.Enqueue(made);
                     return made;
-                }), speak);
+                }), speak, mostWait);
                 int thread = Environment.CurrentManagedThreadId;
                 Player.Shows += () => { Assert.Equal(thread, Environment.CurrentManagedThreadId); Shows++; };
                 Player.Fails += () => { Assert.Equal(thread, Environment.CurrentManagedThreadId); Fails++; };
@@ -413,9 +416,10 @@ namespace PadForge.Tests
             Until(() => pc.Display.On, "the display may go off");
         });
 
-        /// <summary>The other PC is quicker than this one's graphics card. Its
-        /// first pictures wait for the card, and nothing has to be sent
-        /// again.</summary>
+        /// <summary>The other PC is quicker than this one's graphics card. A
+        /// second of pictures waits for the card, and nothing has to be sent
+        /// again. As many come at once when a lost packet of an old one is
+        /// there.</summary>
         [Fact]
         public void PicturesThatComeBeforeTheCard_WaitForIt() => OnSta(() =>
         {
@@ -427,11 +431,11 @@ namespace PadForge.Tests
                 return card.Gpu.Share();
             });
             int number = 0;
-            Until(() => pc.There.Send(number + 1) && ++number == 5, "the other PC was not asked");
+            Until(() => pc.There.Send(number + 1) && ++number == 60, "the other PC was not asked");
             Until(() => pc.Everything, "the pictures are still on their way");
             opens.Set();
-            Until(() => pc.Number() == 5, "the last picture is not in the window");
-            Assert.Equal(new[] { (1, true), (2, false), (3, false), (4, false), (5, false) }, pc.Decoded);
+            Until(() => pc.Number() == 60, "the last picture is not in the window");
+            Assert.Equal(Enumerable.Range(1, 60).Select(n => (n, n == 1)), pc.Decoded);
             Assert.False(pc.There.WantsKey);
         });
 
@@ -483,29 +487,29 @@ namespace PadForge.Tests
             Until(() => pc.Number() == 10, "it is another picture");
         });
 
-        /// <summary>The decoder stands still while pictures go on coming. Those
-        /// there is room for are decoded in order. After the first that had none,
-        /// nothing is shown before the other PC sends a key frame, because it
-        /// would come out torn.</summary>
+        /// <summary>This PC decodes slower than the other one sends. Pictures
+        /// that have waited for a quarter of a second are left out, all of them,
+        /// and a key frame of the other PC's screen as it is now comes in their
+        /// place. The picture would stay late otherwise.</summary>
         [Fact]
-        public void PicturesWithoutRoom_LeadToAKeyFrame() => OnSta(() =>
+        public void OnAPcThatIsTooSlow_ThePictureDoesNotStayLate() => OnSta(() =>
         {
             using var card = new Card();
-            using var pc = new ThisPc(card.Gpu.Share);
+            using var pc = new ThisPc(card.Gpu.Share, mostWait: 250 * MediaClock.Millisecond);
             pc.See(1);
-            int before = pc.Decoded.Count, keys = pc.KeyFrames, number = 1;
+            int before = pc.Decoded.Count;
             pc.MayDecode.Reset();
-            while (number <= WatchPlayer.MostWaiting + 20) pc.There.Send(++number);
+            for (int number = 2; number < 20; number++) pc.There.Send(number);
             Until(() => pc.Everything, "the pictures are still on their way");
+            Thread.Sleep(300);
+            Assert.False(pc.There.WantsKey);
+            pc.There.Send(20);
+            Until(() => pc.There.WantsKey, "no key frame was asked for");
             pc.MayDecode.Set();
-            Until(() =>
-            {
-                pc.There.Send(++number);
-                return pc.KeyFrames > keys;
-            }, "no key frame was asked for");
-            var decoded = pc.Decoded.ToArray();
-            for (int i = 1; i < decoded.Length; i++) Assert.True(decoded[i].Key || decoded[i].Number == decoded[i - 1].Number + 1);
-            Assert.InRange(decoded.Skip(before).TakeWhile(d => !d.Key).Count(), WatchPlayer.MostWaiting, WatchPlayer.MostWaiting + 1);
+            pc.See(21);
+            var decoded = pc.Decoded.Skip(before).ToArray();
+            Assert.Equal((2, false), decoded[0]);
+            Assert.All(decoded.Skip(1), picture => Assert.Equal((21, true), picture));
         });
 
         /// <summary>The window goes to a display of another graphics card. The

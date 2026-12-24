@@ -23,10 +23,12 @@ namespace PadForge.Services.RemotePlay.Watch
     /// </summary>
     internal sealed class WatchPlayer : IDisposable
     {
-        /// <summary>Pictures that wait for the decoder. When a lost packet comes
-        /// after all, everything behind it comes with it, 48 pictures at a round
-        /// trip of 400 ms.</summary>
-        internal const int MostWaiting = 64;
+        /// <summary>A picture waits so long for the decoder at most. On a PC that
+        /// is slower than the stream the picture would come later and later
+        /// otherwise, and stay seconds late. When a lost packet comes after all,
+        /// everything behind it comes with it, 48 pictures at a round trip of
+        /// 400 ms. A graphics card is through with those sooner.</summary>
+        private const long MostWait = 250 * MediaClock.Millisecond;
 
         /// <summary>That many failures in a row, a second apart, and there will
         /// be no picture. A graphics driver is updated in less.</summary>
@@ -45,7 +47,9 @@ namespace PadForge.Services.RemotePlay.Watch
         /// <summary>Guards the queue. The watch is never called under it, because
         /// it hands pictures over under a lock of its own.</summary>
         private readonly object _gate = new();
-        private readonly Queue<LinkPicture> _waiting = new();
+        private readonly Queue<(LinkPicture Picture, long Since)> _waiting = new();
+        private readonly long _mostWait;
+        private int _late;
         private TaskCompletionSource<(uint[] Pixels, int Width, int Height)> _still;
         private volatile bool _fill, _over;
 
@@ -63,9 +67,11 @@ namespace PadForge.Services.RemotePlay.Watch
         /// on.</param>
         /// <param name="open">Test seam: what opens the decoders.</param>
         /// <param name="speak">Test seam: what opens the speaker.</param>
-        internal WatchPlayer(LinkWatch watch, Func<nint, IWatchDisplay> find = null, DecoderMaker open = null, SpeakerMaker speak = null)
+        /// <param name="mostWait">Test seam: how long a picture waits for the
+        /// decoder at most.</param>
+        internal WatchPlayer(LinkWatch watch, Func<nint, IWatchDisplay> find = null, DecoderMaker open = null, SpeakerMaker speak = null, long mostWait = MostWait)
         {
-            _watch = watch;
+            (_watch, _mostWait) = (watch, mostWait);
             _find = find ?? (window => new WatchDisplay(window));
             _decoder = new WatchDecoder(NeedKeyFrame, open);
             _wait = new MediaWait(_done);
@@ -143,23 +149,29 @@ namespace PadForge.Services.RemotePlay.Watch
 
         private void OnPicture(LinkPicture picture)
         {
+            long now = MediaClock.Now;
+            bool late;
             lock (_gate)
             {
-                if (_waiting.Count < MostWaiting && !_over)
+                late = _waiting.TryPeek(out var first) && now - first.Since > _mostWait;
+                if (!late && !_over)
                 {
-                    _waiting.Enqueue(picture);
+                    _waiting.Enqueue((picture, now));
                     picture = null;
                 }
             }
             _wait.Wake();
-            if (picture == null) return;
-            picture.Dispose();
-            _watch.NeedKeyFrame(); // the ones behind it build on it
+            picture?.Dispose();
+            if (!late) return;
+            // None of them is of use any more. The picture goes on with what the other PC shows now.
+            _late++;
+            DropWaiting();
+            _watch.NeedKeyFrame();
         }
 
         private LinkPicture Next()
         {
-            lock (_gate) return _waiting.TryDequeue(out var picture) ? picture : null;
+            lock (_gate) return _waiting.TryDequeue(out var next) ? next.Picture : null;
         }
 
         private int Waiting { get { lock (_gate) return _waiting.Count; } }
@@ -169,7 +181,7 @@ namespace PadForge.Services.RemotePlay.Watch
         /// already.</summary>
         private void NeedKeyFrame()
         {
-            lock (_gate) if (_waiting.Any(p => p.IsKeyFrame)) return;
+            lock (_gate) if (_waiting.Any(w => w.Picture.IsKeyFrame)) return;
             _watch.NeedKeyFrame();
         }
 
@@ -199,7 +211,7 @@ namespace PadForge.Services.RemotePlay.Watch
             _host.Dispatcher.InvokeAsync(_host.Dispose); // not before the swap chain has left the window
             _wait.Dispose();
             _done.Dispose();
-            SdlDiagLog.WriteLine($"REMOTE PLAY watch: {_shown} pictures shown, {_decoded - _shown} left out");
+            SdlDiagLog.WriteLine($"REMOTE PLAY watch: {_shown} pictures shown, {_decoded - _shown} left out, {_late} times too late");
         }
 
         /// <summary>Everything of one device, which works or fails
@@ -245,8 +257,6 @@ namespace PadForge.Services.RemotePlay.Watch
             bool done = _done.WaitOne(0), plays = _card != null && _card.Window == _host.Window;
             if (done) _done.Reset();
             if (plays) Play(done);
-            // The first ones wait half a second for the window and the card. After that the decoder has to begin with a new key frame.
-            else if (Waiting > MostWaiting / 2) DropWaiting();
             if (Interlocked.Exchange(ref _still, null) is { } asked) asked.TrySetResult(Glass is { Shows: true } glass ? glass.Small(480) : default);
             _wait.Until(plays && !_busy && Waiting > 0 ? 0 : _state == LinkWatchState.Ended ? now + 3600 * MediaClock.Second : _nextTick);
         }

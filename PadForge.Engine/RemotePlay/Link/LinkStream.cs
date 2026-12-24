@@ -9,7 +9,7 @@ namespace PadForge.Engine.RemotePlay.Link;
 /// <summary>What the watching PC wants, in the field "stream" of its "ask" and "view".</summary>
 /// <param name="Slot">The number it wants in front of each datagram. Only "ask" has it.</param>
 /// <param name="Width">The room for the picture in its window, in pixels.</param>
-/// <param name="Rate">Its display's refresh rate in hertz, or 0. Only "ask" has it.</param>
+/// <param name="Rate">Its display's refresh rate in hertz, or 0.</param>
 public readonly record struct LinkStreamWish(int Slot, int Width, int Height, double Rate)
 {
     private const int MostPixels = 16384;

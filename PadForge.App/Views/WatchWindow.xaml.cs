@@ -240,6 +240,7 @@ namespace PadForge.Views
             _player = _play(watch);
             _player.Shows += Session.PictureShows;
             _player.Fails += Session.PictureFails;
+            _player.Moves += TellRoom;
             Tune();
             Screen.Child = _player.Element;
         }
@@ -290,13 +291,15 @@ namespace PadForge.Views
         private void TellRoom()
         {
             if (WindowState == WindowState.Minimized) return;
-            Session.Watch?.Resize(Room().Width, Room().Height);
+            Session.Watch?.Resize(Room().Width, Room().Height, Rate());
         }
 
         private double Rate()
         {
-            var at = Stands();
-            return TouchControllerOverlay.RefreshAt(at.Left, at.Top, at.Width, at.Height);
+            // The strip above the picture can still be on the display that the
+            // window comes from.
+            GetWindowRect(Screen.Child is HwndHost { Handle: not 0 } picture ? picture.Handle : Handle, out RECT at);
+            return TouchControllerOverlay.RefreshAt(at.Left, at.Top, at.Right - at.Left, at.Bottom - at.Top);
         }
 
         protected override void OnDpiChanged(DpiScale oldDpi, DpiScale newDpi)

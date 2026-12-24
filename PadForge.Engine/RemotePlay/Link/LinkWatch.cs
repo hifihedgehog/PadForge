@@ -62,11 +62,11 @@ public sealed class LinkWatch : IDisposable
     private const int MostPixels = 16384;
 
     private readonly FindTalks _find;
-    private readonly double _rate;
 
     /// <summary>Guards the fields below. The receiver has a lock of its own and calls handlers under it, so nothing of the receiver is called under this one.</summary>
     private readonly object _gate = new();
     private int _width, _height;
+    private double _rate;
     private bool _resized;
     private long _sayViewAt;
     private Request _request;
@@ -89,6 +89,11 @@ public sealed class LinkWatch : IDisposable
     internal LinkWatch(FindTalks find, int width, int height, double rate)
     {
         _find = find;
+        Take(width, height, rate);
+    }
+
+    private void Take(int width, int height, double rate)
+    {
         _width = Math.Clamp(width, 1, MostPixels);
         _height = Math.Clamp(height, 1, MostPixels);
         _rate = double.IsFinite(rate) && rate > 0 ? rate : 0;
@@ -154,7 +159,7 @@ public sealed class LinkWatch : IDisposable
             {
                 _sayViewAt = 0;
                 talk = request?.Talk;
-                view = new JsonObject { ["type"] = "view", ["stream"] = new JsonObject { ["width"] = _width, ["height"] = _height } }.ToJsonString();
+                view = new JsonObject { ["type"] = "view", ["stream"] = new JsonObject { ["width"] = _width, ["height"] = _height, ["rate"] = _rate } }.ToJsonString();
             }
         }
         // The other PC hears of a loss, and keeps the permission. "leave" would give it up, and this PC is about to ask again with it.
@@ -329,14 +334,15 @@ public sealed class LinkWatch : IDisposable
         return Current?.Talk.Say(json) == true;
     }
 
-    /// <summary>The room for the picture has changed. The other PC hears of it half a second after the last change.</summary>
-    public void Resize(int width, int height)
+    /// <summary>The room for the picture has changed, or the refresh rate of the display it is on. The other PC hears of it half a second
+    /// after the last change.</summary>
+    public void Resize(int width, int height, double rate)
     {
         lock (_gate)
         {
-            _width = Math.Clamp(width, 1, MostPixels);
-            _height = Math.Clamp(height, 1, MostPixels);
-            _resized = true;
+            var before = (_width, _height, _rate);
+            Take(width, height, rate);
+            _resized |= before != (_width, _height, _rate);
         }
     }
 

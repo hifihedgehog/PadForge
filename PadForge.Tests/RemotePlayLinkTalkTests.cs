@@ -1631,19 +1631,38 @@ namespace PadForge.Tests
         {
             var (wire, watcher, screen) = Both();
             wire.Turn(1);
-            for (int i = 0; i < 20; i++) { watcher.Watch.Resize(1000 + i, 700); wire.Turn(0.1); }
+            for (int i = 0; i < 20; i++) { watcher.Watch.Resize(1000 + i, 700, 60); wire.Turn(0.1); }
             Assert.Equal(["ask"], screen.Heard.Select(Type));
             wire.Turn(0.6);
             Assert.Equal(["ask", "view"], screen.Heard.Select(Type));
             var view = JsonDocument.Parse(screen.Heard[1]).RootElement;
-            Assert.Equal(new LinkStreamWish(0, 1019, 700, 0), LinkStreamWish.Read(view));
+            Assert.Equal(new LinkStreamWish(0, 1019, 700, 60), LinkStreamWish.Read(view));
             wire.LosesStream = _ => true;
             wire.Turn(3);
             Assert.Equal(1019, LinkStreamWish.Read(screen.Asks[1]).Value.Width);
             wire.LosesStream = _ => false;
-            watcher.Watch.Resize(0, 1_000_000);                        // a window rolled up, or nonsense
+            watcher.Watch.Resize(0, 1_000_000, double.NaN);            // a window rolled up, or nonsense
             wire.Turn(8);
             Assert.Equal(new LinkStreamWish(0, 1, 16384, 0), LinkStreamWish.Read(JsonDocument.Parse(screen.Heard.Last(h => h[0] == '{')).RootElement));
+        }
+
+        /// <summary>The window went to a display with another refresh rate and kept its size. The other PC hears of that as well, now and with a
+        /// later request. A change that is none says nothing.</summary>
+        [Fact]
+        public void AnotherRefreshRate_IsSaidLikeANewSize()
+        {
+            var (wire, watcher, screen) = Both();
+            wire.Turn(1);
+            watcher.Watch.Resize(1920, 1080, 60);
+            wire.Turn(1);
+            Assert.Equal(["ask"], screen.Heard.Select(Type));
+            watcher.Watch.Resize(1920, 1080, 144);
+            wire.Turn(1);
+            Assert.Equal(["ask", "view"], screen.Heard.Select(Type));
+            Assert.Equal(new LinkStreamWish(0, 1920, 1080, 144), LinkStreamWish.Read(JsonDocument.Parse(screen.Heard[1]).RootElement));
+            wire.LosesStream = _ => true;
+            wire.Turn(3);
+            Assert.Equal(144, LinkStreamWish.Read(screen.Asks[1]).Value.Rate);
         }
 
         /// <summary>The window changed its size before there was anybody to tell. The request has the new one.</summary>
@@ -1653,7 +1672,7 @@ namespace PadForge.Tests
             var wire = new Wire();
             var screen = new Screen(wire, wire.B);
             var watcher = new Watcher(wire, wire.A, linked: false);
-            watcher.Watch.Resize(640, 480);
+            watcher.Watch.Resize(640, 480, 60);
             wire.Turn(2);
             watcher.Linked = true;
             wire.Turn(2);

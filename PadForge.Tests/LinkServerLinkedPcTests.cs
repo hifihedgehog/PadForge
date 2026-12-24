@@ -103,8 +103,9 @@ namespace PadForge.Tests
         /// <summary>From the request to the end. The card names the place that
         /// asks and the PC it is at. Once it is allowed, the picture is made for
         /// that PC's window and goes over the link, and it follows what is said
-        /// there: another size, another display, a window nobody sees. Stop on
-        /// this PC ends it with its reason, and nothing of it stays.</summary>
+        /// there: another size and refresh rate, another display, a window nobody
+        /// sees. Stop on this PC ends it with its reason, and nothing of it
+        /// stays.</summary>
         [Fact]
         public async Task ALinkedPc_WatchesThisOne()
         {
@@ -139,8 +140,8 @@ namespace PadForge.Tests
             var allowed = said.Last();
             Assert.Equal(("allowed", "pad-tv1", 2), (Of(allowed, "type"), Of(allowed, "pad"), allowed.GetProperty("displays").GetArrayLength()));
 
-            watch.Resize(1280, 720);
-            Assert.True(await Until(() => viewer.Wish == new StreamWish(RemotePlayQuality.Best, 1280, 720, 60, 1)), viewer.Wish.ToString());
+            watch.Resize(1280, 720, 30);
+            Assert.True(await Until(() => viewer.Wish == new StreamWish(RemotePlayQuality.Best, 1280, 720, 30, 1)), viewer.Wish.ToString());
             Assert.True(watch.Say("""{"type":"rest","on":true}"""));
             Assert.True(await Until(() => viewer.Resting));
             Assert.True(watch.Say("""{"type":"view","view":{"display":"","quality":"fastest"}}"""));
@@ -148,7 +149,7 @@ namespace PadForge.Tests
             Assert.True(viewer.Ended);
             Assert.True(pc.Watched.TryDequeue(out watched));
             viewer = watched.Viewer;
-            Assert.Equal((FirstDisplay, new StreamWish(RemotePlayQuality.Fastest, 1280, 720, 60, 1), true), (watched.Display, viewer.Wish, viewer.Resting));
+            Assert.Equal((FirstDisplay, new StreamWish(RemotePlayQuality.Fastest, 1280, 720, 30, 1), true), (watched.Display, viewer.Wish, viewer.Resting));
             viewer.Held(true);
             Assert.True(await Until(() => Of(said.Last(), "type") == "held"));
             Assert.True(said.Last().GetProperty("on").GetBoolean());

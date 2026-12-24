@@ -18,6 +18,7 @@ using PadForge.Engine.RemotePlay.Media;
 using PadForge.Resources.Strings;
 using PadForge.Services.RemotePlay;
 using PadForge.Services.RemotePlay.Watch;
+using PadForge.Services.TouchController;
 using PadForge.Views;
 using Xunit;
 using static PadForge.Tests.RemotePlayWatchPlayerTests;
@@ -48,6 +49,8 @@ namespace PadForge.Tests
             public readonly OtherPc There;
             public readonly WatchWindow Window;
             public volatile LinkTalk Talk;
+            /// <summary>The display that the picture is on.</summary>
+            public volatile MadeUpDisplay Display;
             public WatchPlayer Player;
             public bool IsPointerHidden;
 
@@ -68,7 +71,7 @@ namespace PadForge.Tests
                 nint front = 0;
                 Window = new WatchWindow("Living Room", new RemotePlayView(), 50,
                     (width, height, rate) => new LinkWatch((out LinkTalks talks) => { talks = here.Talks; return true; }, width, height, rate),
-                    watch => Player = new WatchPlayer(watch, _ => new MadeUpDisplay(_card.Gpu.Share, _card.Gpu.Luid),
+                    watch => Player = new WatchPlayer(watch, _ => Display = new MadeUpDisplay(_card.Gpu.Share, _card.Gpu.Luid),
                         (gpu, processor) => new WindowsDecoder(gpu, processor), (take, changed) => new Sounds.MadeUpSpeaker(take, changed)),
                     to => new WatchCapture(to, () => front, hidePointer: hide => IsPointerHidden = hide));
                 front = new WindowInteropHelper(Window).EnsureHandle();
@@ -129,6 +132,10 @@ namespace PadForge.Tests
                 while (there is not (null or ButtonBase)) there = VisualTreeHelper.GetParent(there);
                 (there as ButtonBase)?.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
             }
+
+            /// <summary>What the window wants of the stream, as the other PC heard
+            /// it last.</summary>
+            public LinkStreamWish Wish => There.Heard.Select(said => LinkStreamWish.Read(JsonDocument.Parse(said).RootElement)).Last(wish => wish != null).Value;
 
             public void Dispose()
             {
@@ -207,6 +214,22 @@ namespace PadForge.Tests
 
             window.Close();
             Until(() => pc.There.Heard.Any(said => said.Contains("\"leave\"")), "the other PC did not hear of the end");
+        });
+
+        /// <summary>The user drags the window to another display. The other PC
+        /// hears of that one's refresh rate, and sends as many pictures a second
+        /// from then on.</summary>
+        [Fact]
+        public void AnotherDisplay_TellsItsRefreshRate() => Run(pc =>
+        {
+            const double Former = 37;
+            pc.See();
+            var (watch, size) = (pc.Window.Session.Watch, ((WatchHost)pc.Player.Element).Size);
+            watch.Resize(size.Width, size.Height, Former);
+            Until(() => pc.Wish.Rate == Former, "the other PC did not hear of the first refresh rate");
+            pc.Display.Left = true;
+            Until(() => pc.Wish.Rate == TouchControllerOverlay.RefreshAt(0, 0, 800, 600), "the other PC did not hear of the other refresh rate");
+            Assert.Equal(size, (pc.Wish.Width, pc.Wish.Height));
         });
 
         /// <summary>Somebody ends it on the other PC. The picture stays until the

@@ -108,6 +108,11 @@ namespace PadForge.Services.RemotePlay.Watch
         /// thread.</summary>
         internal event Action Shows;
 
+        /// <summary>The picture is on another display now, or on its first one.
+        /// That may have another refresh rate. On the interface's
+        /// thread.</summary>
+        internal event Action Moves;
+
         /// <summary>Why <see cref="Fails"/> comes: nothing on this PC decodes the
         /// picture, or its graphics card failed again and again.</summary>
         internal const string NoDecoder = "noDecoder", NoGraphics = "noGraphics";
@@ -319,6 +324,7 @@ namespace PadForge.Services.RemotePlay.Watch
             _beat?.Dispose();
             _beat = new WatchBeat(_display, _wait.Wake);
             _asked = false;
+            Tell(() => Moves?.Invoke());
             if (_card?.Window == window && _card.Gpu.Luid == _display.Card) return;
             var card = new WatchCard(_display.Open(), window);
             // The last picture stays in the window until the new card has one.

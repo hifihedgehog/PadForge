@@ -222,7 +222,7 @@ namespace PadForge.Tests
             public readonly OtherPc There;
             public readonly LinkWatch Watch;
             public readonly WatchPlayer Player;
-            public int Shows;
+            public int Shows, Moves;
             /// <summary>Why there will be no picture.</summary>
             public readonly List<string> Fails = new();
 
@@ -255,6 +255,7 @@ namespace PadForge.Tests
                 }), speak, mostWait);
                 int thread = Environment.CurrentManagedThreadId;
                 Player.Shows += () => { Assert.Equal(thread, Environment.CurrentManagedThreadId); Shows++; };
+                Player.Moves += () => { Assert.Equal(thread, Environment.CurrentManagedThreadId); Moves++; };
                 Player.Fails += why => { Assert.Equal(thread, Environment.CurrentManagedThreadId); Fails.Add(why); };
                 Window.RootVisual = Player.Element;
             }
@@ -516,7 +517,8 @@ namespace PadForge.Tests
 
         /// <summary>The window goes to a display of another graphics card. The
         /// picture stays in it until the new card has a whole one. A display of
-        /// the same card changes nothing about the picture.</summary>
+        /// the same card changes nothing about the picture. The window is told of
+        /// each, since it may have another refresh rate.</summary>
         [Fact]
         public void AnotherDisplay_TakesThePictureAlong() => OnSta(() =>
         {
@@ -529,6 +531,7 @@ namespace PadForge.Tests
             var first = pc.Display;
             first.Left = true;
             Until(() => pc.Displays.Count == 2 && first.Gone, "the other display was not looked for");
+            Until(() => pc.Moves == 2, "the window was not told of the other display");
             pc.See(11);
             Assert.Single(pc.Decoders);
             Assert.Equal(keys, pc.KeyFrames);
@@ -541,6 +544,7 @@ namespace PadForge.Tests
             pc.See(12);
             Assert.Equal((12, true), pc.Decoded.Last());
             Assert.Empty(pc.Fails);
+            Assert.Equal(3, pc.Moves);
         });
 
         /// <summary>The graphics card is away for a moment, as when its driver is

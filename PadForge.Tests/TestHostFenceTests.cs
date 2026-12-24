@@ -594,7 +594,7 @@ namespace PadForge.Tests
             new object[] { Macros, "private void SetSystemVolume(float volume, bool showOsd = true)", "if (AudioEndpointAccess.Refuses) return;" },
             new object[] { Macros, "internal static bool TrySetSessionVolume(IntPtr pSession, float volume)", "if (AudioEndpointAccess.Refuses) return false;" },
             // Remote Play's silent stream on the default output, which keeps its loopback going.
-            new object[] { Services + "RemotePlay/Sound/SoundCapture.cs", "private static ISoundCapture Open(bool pastMute)", "if (AudioEndpointAccess.Refuses) throw new InvalidOperationException(" },
+            new object[] { Services + "RemotePlay/Sound/SoundCapture.cs", "private static ISoundCapture Open(bool pastMute, bool withoutPadForge)", "if (AudioEndpointAccess.Refuses) throw new InvalidOperationException(" },
             // Mute This PC While Streaming.
             new object[] { PlayOutputs, "internal static IPcOutputs Open(Action news)", "if (AudioEndpointAccess.Refuses) throw new InvalidOperationException(" },
             new object[] { PlayOutputs, "public void SetMute(string id, bool on)", "if (AudioEndpointAccess.Refuses) return;" },

@@ -134,7 +134,7 @@ namespace PadForge.Services.RemotePlay
             {
                 var wish = _wish.Value;
                 int fps = wish.Rate > 0 ? (int)Math.Round(wish.Rate) : UsualRate;
-                _stream = link._host.Make(_line, way, way.Dispose, way.Plan, Profile, wish.Width, wish.Height, fps);
+                _stream = link._host.Make(_line, way, way.Dispose, way.Plan, Profile, wish.Width, wish.Height, fps, linked: true);
                 way.RtcpArrived = _stream.Hear;
                 way.Input = _stream.Input;
                 if (!link._sessions.Show(_line, _stream)) { _stream.End(); return; }

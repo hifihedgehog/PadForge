@@ -43,7 +43,7 @@ namespace PadForge.Services.RemotePlay
         private readonly MediaSender _sender;
         private readonly Action _hangUp;
         private readonly string _profile;
-        private readonly bool _hears;
+        private readonly bool _hears, _linked;
         private int _width, _height, _fps;
         private StreamViewer _viewer;
         private RemotePlayView _view;
@@ -66,9 +66,11 @@ namespace PadForge.Services.RemotePlay
         /// pixels.</param>
         /// <param name="fps">The most pictures a second the device can
         /// show.</param>
-        internal RemotePlayStream(RemotePlayHost host, IRtpPath path, Action hangUp, MediaPlan plan, string profile, int width, int height, int fps)
+        /// <param name="linked">Whether it goes to a linked PC's window, which
+        /// plays the sound on that PC.</param>
+        internal RemotePlayStream(RemotePlayHost host, IRtpPath path, Action hangUp, MediaPlan plan, string profile, int width, int height, int fps, bool linked = false)
         {
-            (_host, _hangUp, _profile, _width, _height, _fps) = (host, hangUp, profile, width, height, fps);
+            (_host, _hangUp, _profile, _width, _height, _fps, _linked) = (host, hangUp, profile, width, height, fps, linked);
             _sender = new MediaSender(path, plan, new RateControl(FirstRate, FirstRate));
             _hears = plan.Audio >= 0;
             Input = new RemotePlayInput(host.Touches, host.Desktop);
@@ -128,7 +130,7 @@ namespace PadForge.Services.RemotePlay
             bool on = _hears && _connected && !_resting && !_ended && _view is { Sound: true };
             if (on == _listens) return;
             _listens = on;
-            _host.Listen(_sender, on);
+            _host.Listen(_sender, on, _linked);
         }
 
         /// <summary>Has a viewer at the display that the pick stands for

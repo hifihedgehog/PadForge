@@ -6,6 +6,7 @@ using System.Threading;
 using PadForge.Common.Input;
 using PadForge.Engine.RemotePlay.Link;
 using PadForge.Engine.RemotePlay.Media;
+using PadForge.Services.RemotePlay.Sound;
 using PadForge.Services.RemotePlay.Watch;
 
 namespace PadForge.Tests
@@ -20,9 +21,10 @@ namespace PadForge.Tests
         /// <summary>A speaker that plays when the test asks for it.</summary>
         internal sealed class MadeUpSpeaker(SpeakerTake take, Action changed) : ISpeaker
         {
-            private readonly float[] _block = new float[RtpOpus.FrameSamples * RtpOpus.Channels];
             private volatile bool _changed;
             public volatile bool Gone;
+            /// <summary>What it played last.</summary>
+            public readonly float[] Block = new float[RtpOpus.FrameSamples * RtpOpus.Channels];
 
             public bool Changed => _changed;
 
@@ -37,8 +39,8 @@ namespace PadForge.Tests
             /// <summary>Plays 10 ms. Returns the loudest sample.</summary>
             public float Play()
             {
-                take(_block);
-                return _block.Max(Math.Abs);
+                take(Block);
+                return Block.Max(Math.Abs);
             }
 
             public void Dispose() => Gone = true;
@@ -71,19 +73,25 @@ namespace PadForge.Tests
             private ushort _number;
             public readonly List<MadeUpSpeaker> Speakers = [];
             public readonly WatchSound Sound;
+            public readonly PlayedHere Here;
             public volatile int NoOutput;
             public volatile bool Stops;
+            /// <summary>A speaker was opened before the window had said that it
+            /// plays.</summary>
+            public volatile bool PlaysUnsaid;
 
-            public Rig()
+            public Rig(PlayedHere here = null)
             {
+                Here = here ?? new PlayedHere();
                 Sound = new WatchSound((take, changed) =>
                 {
+                    if (!Here.Any) PlaysUnsaid = true;
                     if (NoOutput > 0) throw new InvalidOperationException("no output " + NoOutput--);
                     var speaker = new MadeUpSpeaker(take, changed);
                     lock (Speakers) Speakers.Add(speaker);
                     if (Stops) speaker.Leave();
                     return speaker;
-                });
+                }, Here);
                 _tone = new Tone((packet, _) => Sound.Put(new LinkSound(_number, (uint)_number++ * RtpOpus.FrameSamples, packet.ToArray())));
             }
 
@@ -192,6 +200,63 @@ namespace PadForge.Tests
             rig.Hears(Tone.Loud);
             Until(() => rig.Last.Gone, "the speaker is still open");
             rig.Hears(Tone.Loud);
+        }
+
+        /// <summary>What a window plays is left out of what a linked PC gets of
+        /// this one. So the window says that it plays before its speaker is
+        /// open, and also while the user picks another output that does not open
+        /// at once. It takes that back when its speaker is closed: the user turns
+        /// it off, or nothing comes any more.</summary>
+        [Fact]
+        public void TheWindow_SaysThatItPlaysForAsLongAsItsSpeakerMayBeOpen()
+        {
+            using var rig = new Rig();
+            Assert.False(rig.Here.Any);
+            rig.Hears(Tone.Loud);
+            Assert.True(rig.Here.Any);
+
+            var first = rig.Last;
+            rig.NoOutput = 1;
+            first.Leave();
+            Until(() =>
+            {
+                rig.Next();
+                Assert.True(rig.Here.Any);
+                return rig.Last != first;
+            }, "no other output is opened");
+            Assert.False(rig.PlaysUnsaid);
+
+            rig.Sound.On = false;
+            Until(() => !rig.Here.Any, "it says that it plays while it is off");
+            Assert.True(rig.Last.Gone);
+            rig.Sound.On = true;
+            rig.Hears(Tone.Loud);
+            Assert.True(rig.Here.Any);
+            Until(() => !rig.Here.Any, "it says that it plays while nothing comes");
+            Assert.True(rig.Last.Gone);
+        }
+
+        /// <summary>Two windows show two PCs. One is closed, and the other one
+        /// still plays.</summary>
+        [Fact]
+        public void OfTwoWindows_TheLastOneCounts()
+        {
+            var here = new PlayedHere();
+            using (var stays = new Rig(here))
+            {
+                using (var goes = new Rig(here))
+                {
+                    goes.Hears(Tone.Loud);
+                    stays.Hears(Tone.Loud);
+                }
+                for (int i = 0; i < 50; i++)
+                {
+                    stays.Next();
+                    Assert.True(here.Any);
+                    Thread.Sleep(1);
+                }
+            }
+            Until(() => !here.Any, "it says that it plays after both are closed");
         }
 
         /// <summary>The test host opens no real output, whoever asks for

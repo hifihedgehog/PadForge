@@ -38,18 +38,18 @@ namespace PadForge.Services.RemotePlay
         /// <param name="displays">Test seam: the PC's displays.</param>
         /// <param name="watch">Test seam: what takes a viewer to a
         /// display.</param>
-        /// <param name="sound">Test seam: what opens the PC's sound.</param>
+        /// <param name="sound">Test seam: the PC's sound.</param>
         /// <param name="touches">Test seam: what touches the PC's
         /// screen.</param>
         /// <param name="desktop">Test seam: what Windows says of the
         /// desktop.</param>
         internal RemotePlayHost(RemotePlaySessions sessions, Func<IReadOnlyList<RemotePlayDisplay>> displays = null, Action<string, StreamViewer> watch = null,
-            Func<ISoundCapture> sound = null, TouchOutput touches = null, RemotePlayDesktop desktop = null)
+            PcSound sound = null, TouchOutput touches = null, RemotePlayDesktop desktop = null)
         {
             _sessions = sessions ?? throw new ArgumentNullException(nameof(sessions));
             _displays = displays ?? Attached;
             _watch = watch ?? Watch;
-            _sound = new PcSound(sound, sound);
+            _sound = sound ?? new PcSound();
             Touches = touches ?? TouchOutput.Shared;
             Desktop = desktop ?? new RemotePlayDesktop();
         }
@@ -94,7 +94,8 @@ namespace PadForge.Services.RemotePlay
         }
 
         /// <summary>Starts or ends the PC's sound for one viewer.</summary>
-        internal void Listen(MediaSender viewer, bool on) => _sound.Listen(viewer, on);
+        /// <param name="linked">Whether it is a linked PC's window.</param>
+        internal void Listen(MediaSender viewer, bool on, bool linked) => _sound.Listen(viewer, on, linked);
 
         /// <summary>Takes everyone who listens past a mute of the PC's output.
         /// False when they would hear nothing after it.</summary>
@@ -104,9 +105,10 @@ namespace PadForge.Services.RemotePlay
         /// hear when it can show nothing, and the device when Windows keeps the
         /// desktop to itself, a program hides the pointer, or its silence let go
         /// of what it held.</summary>
-        internal RemotePlayStream Make(RemotePlayLine line, IRtpPath path, Action hangUp, MediaPlan plan, string profile, int width, int height, int fps)
+        /// <param name="linked">Whether it goes to a linked PC's window.</param>
+        internal RemotePlayStream Make(RemotePlayLine line, IRtpPath path, Action hangUp, MediaPlan plan, string profile, int width, int height, int fps, bool linked = false)
         {
-            var stream = new RemotePlayStream(this, path, hangUp, plan, profile, width, height, fps) { Held = line.Tell };
+            var stream = new RemotePlayStream(this, path, hangUp, plan, profile, width, height, fps, linked) { Held = line.Tell };
             stream.Failed = why => _sessions.End(stream, why);
             stream.Input.PointerSeen = line.Tell;
             stream.Input.Released = line.TellReleased;

@@ -16,7 +16,8 @@ namespace PadForge.Services.RemotePlay.Sound
     /// down before that loopback hears it. While such an output is turned down,
     /// the loopback of all programs takes its place. That one hears them at
     /// their full level, and on every output of the PC. Windows has it since
-    /// version 2004 (OBS Studio, plugins/win-wasapi/plugin-main.cpp).
+    /// version 2004 (OBS Studio, plugins/win-wasapi/plugin-main.cpp). It can also
+    /// leave out PadForge and the programs PadForge started.
     /// </summary>
     internal sealed unsafe class SoundCapture : ISoundCapture, IMMNotificationClient
     {
@@ -35,23 +36,30 @@ namespace PadForge.Services.RemotePlay.Sound
         private bool _turnedDown;
 
         public bool Changed => _changed;
+        public bool WithoutPadForge { get; private init; }
 
         /// <summary>Throws when there is no output, and when one program keeps
         /// it to itself.</summary>
-        internal static ISoundCapture Open() => Open(false);
+        internal static ISoundCapture Open() => Open(false, false);
 
         /// <summary>One that goes on hearing the PC when its output is muted.
         /// Throws where Windows has no loopback of all programs.</summary>
-        internal static ISoundCapture OpenPastMute() => Open(true);
+        internal static ISoundCapture OpenPastMute() => Open(true, false);
 
-        private static ISoundCapture Open(bool pastMute)
+        /// <summary>One that leaves out PadForge's own sound. It hears past a
+        /// mute, and it stays the right one whatever the user does with the
+        /// outputs. Throws where Windows has no loopback of all
+        /// programs.</summary>
+        internal static ISoundCapture OpenWithoutPadForge() => Open(false, true);
+
+        private static ISoundCapture Open(bool pastMute, bool withoutPadForge)
         {
             if (AudioEndpointAccess.Refuses) throw new InvalidOperationException("no output is opened here");
             // As if the output were turned down now, so the mute that follows is no change.
-            var capture = new SoundCapture { _turnedDown = pastMute };
+            var capture = new SoundCapture { _turnedDown = pastMute, WithoutPadForge = withoutPadForge };
             try
             {
-                capture.Find();
+                if (!withoutPadForge) capture.Find();
                 capture.Start(pastMute);
             }
             catch
@@ -90,11 +98,17 @@ namespace PadForge.Services.RemotePlay.Sound
 
         private void Start(bool pastMute)
         {
-            _client = _turnedDown ? OfPrograms() : null;
+            if (WithoutPadForge) _client = OfPrograms(Environment.ProcessId);
+            else if (_turnedDown)
+            {
+                // Process 4 is Windows' own and plays nothing. Chromium leaves out the same one. In PadForge's place, the games
+                // it started would be silent.
+                try { _client = OfPrograms(4); }
+                catch (Exception e) when (!pastMute) { SdlDiagLog.WriteLine("REMOTE PLAY sound: not from all programs: " + e.Message); }
+            }
             bool programs = _client != null;
             if (!programs)
             {
-                if (pastMute) throw new InvalidOperationException("a mute output is silent here");
                 _client = _output.AudioClient;
                 // An output nothing plays on hands over nothing. One stream that is started and never fed keeps it going.
                 _awake = _output.AudioClient;
@@ -108,7 +122,7 @@ namespace PadForge.Services.RemotePlay.Sound
             _client.SetEventHandle(_ready.SafeWaitHandle.DangerousGetHandle());
             _capture = _client.AudioCaptureClient;
             _client.Start();
-            SdlDiagLog.WriteLine("REMOTE PLAY sound: from " + (programs ? "all programs" : "the default output"));
+            SdlDiagLog.WriteLine("REMOTE PLAY sound: from " + (WithoutPadForge ? "all programs but PadForge" : programs ? "all programs" : "the default output"));
         }
 
         public ReadOnlySpan<float> Read(int millis)
@@ -131,7 +145,7 @@ namespace PadForge.Services.RemotePlay.Sound
 
         public void Dispose()
         {
-            try { _devices.UnregisterEndpointNotificationCallback(this); }
+            try { if (!WithoutPadForge) _devices.UnregisterEndpointNotificationCallback(this); }
             catch (Exception e) { SdlDiagLog.WriteLine("REMOTE PLAY sound: outputs: " + e.Message); }
             _client?.Dispose();
             _awake?.Dispose();
@@ -173,29 +187,21 @@ namespace PadForge.Services.RemotePlay.Sound
             }
         }
 
-        /// <summary>Null on a Windows that has none.</summary>
-        private static AudioClient OfPrograms()
+        /// <summary>Hears all programs but one process and what that started.
+        /// Throws on a Windows that has no such loopback.</summary>
+        private static AudioClient OfPrograms(int but)
         {
-            // AUDIOCLIENT_ACTIVATION_PARAMS: the loopback of all but one process and its children. Process 4 is Windows' own
-            // and plays nothing. Chromium leaves out the same one. In PadForge's place, the games it started would be silent.
-            uint* all = stackalloc uint[] { 1, 4, 1 };
+            // AUDIOCLIENT_ACTIVATION_PARAMS: a loopback of processes, which one, and that it is left out with its children.
+            uint* all = stackalloc uint[] { 1, (uint)but, 1 };
             // A PROPVARIANT that holds it as a VT_BLOB.
             byte* parameters = stackalloc byte[24];
             new Span<byte>(parameters, 24).Clear();
             *(ushort*)parameters = 65;
             *(uint*)(parameters + 8) = 3 * sizeof(uint);
             *(uint**)(parameters + 16) = all;
-            try
-            {
-                var activation = new Activation();
-                ActivateAudioInterfaceAsync(@"VAD\Process_Loopback", new Guid("1CB9AD4C-DBFA-4c32-B178-C2F568A703B2"), parameters, activation, out _);
-                return activation.Wait();
-            }
-            catch (Exception e)
-            {
-                SdlDiagLog.WriteLine("REMOTE PLAY sound: not from all programs: " + e.Message);
-                return null;
-            }
+            var activation = new Activation();
+            ActivateAudioInterfaceAsync(@"VAD\Process_Loopback", new Guid("1CB9AD4C-DBFA-4c32-B178-C2F568A703B2"), parameters, activation, out _);
+            return activation.Wait();
         }
 
         // ─────────────────────────────────────────────

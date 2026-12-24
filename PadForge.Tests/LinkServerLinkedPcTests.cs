@@ -18,6 +18,7 @@ using PadForge.Engine.RemotePlay.Media;
 using PadForge.Engine.RemotePlay.Rtc;
 using PadForge.Services.RemotePlay;
 using PadForge.Services.RemotePlay.Picture;
+using PadForge.Services.RemotePlay.Sound;
 
 namespace PadForge.Tests
 {
@@ -41,11 +42,11 @@ namespace PadForge.Tests
             /// <summary>The newest talk of another PC.</summary>
             public volatile LinkTalk Talk;
 
-            public Shown(Func<string, IPAddress> addressOf = null, TouchOutput touches = null, RemotePlayDesktop desktop = null)
+            public Shown(Func<string, IPAddress> addressOf = null, PcSound sound = null, TouchOutput touches = null, RemotePlayDesktop desktop = null)
             {
                 var host = new RemotePlayHost(Sessions,
                     () => new RemotePlayDisplay[] { new(FirstDisplay, 2560, 1600, true), new(SecondDisplay, 1920, 1080, false) },
-                    (display, viewer) => Watched.Enqueue((display, viewer)), touches: touches, desktop: desktop);
+                    (display, viewer) => Watched.Enqueue((display, viewer)), sound, touches, desktop);
                 using var free = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
                 free.Bind(new IPEndPoint(IPAddress.Loopback, 0));
                 Port = ((IPEndPoint)free.LocalEndPoint).Port;
@@ -210,6 +211,39 @@ namespace PadForge.Tests
             Assert.True(browser.HearsGoodbye(TimeSpan.FromSeconds(5)));
             Assert.True(await WaitUntil(() => page.End == "Lost", 5000));
             Assert.Empty(pc.Sessions.Entries);
+        }
+
+        /// <summary>A window on this PC plays another PC's sound. A page behind a
+        /// linked PC plays on a device of its own and hears that too. The linked
+        /// PC's own window may play on the very PC the sound comes from, so it
+        /// gets the sound without it.</summary>
+        [Fact]
+        public async Task ALinkedPcsWindow_GetsTheSoundWithoutWhatAWindowHerePlays()
+        {
+            var sound = new RemotePlaySoundTests.MadeUpPc();
+            sound.Here.Set("a window", true);
+            using var watches = PlayServer();
+            using var pc = new Shown(sound: sound.Sound);
+            await LinkAsync(watches, pc.Server);
+            var page = new Behind(watches);
+            Assert.True(page.Talk.Say("""{"type":"ask","viewer":"phone1"}"""));
+            page.Hears("waiting");
+            pc.Allow();
+            page.Hears("allowed");
+            using var browser = new RemotePlayRtcTests.Browser(SrtpKeys.AeadAes128Gcm);
+            page.Offers(browser.Offer, null);
+            browser.Take(Of(page.Hears("answer"), "sdp"));
+            browser.Shake();
+            Assert.True(await WaitUntil(() => sound.Captures == "output", 5000), sound.Captures);
+
+            using var watch = new LinkWatch(() => watches, watches.ConnectedFingerprints()[0], 1600, 900, 60) { Ask = () => new JsonObject { ["viewer"] = "tv1" } };
+            Task<bool> Until(Func<bool> done) => WaitUntil(() => { watch.Tick(MediaClock.Now); return done(); }, 5000);
+            Assert.True(await Until(() => watch.State == LinkWatchState.Waiting), watch.State.ToString());
+            Assert.Equal("output", sound.Captures);
+            pc.Allow();
+            Assert.True(await Until(() => sound.Captures == "[output] without"), sound.Captures);
+            foreach (var entry in pc.Sessions.Entries) pc.Sessions.Stop(entry.Id);
+            Assert.True(await WaitUntil(() => sound.Captures == "[output] [without]", 5000), sound.Captures);
         }
 
         /// <summary>A key and a finger at a linked PC. Nothing of them counts

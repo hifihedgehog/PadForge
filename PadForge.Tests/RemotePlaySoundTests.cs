@@ -23,7 +23,7 @@ namespace PadForge.Tests
 
         /// <summary>Noise at the pace of the clock, 10 ms at a time, as Windows
         /// hands over sound.</summary>
-        private sealed class Ear : ISoundCapture
+        internal sealed class Ear : ISoundCapture
         {
             private readonly Random _random = new(1);
             private readonly float[] _sound = new float[48_000];
@@ -35,6 +35,7 @@ namespace PadForge.Tests
             internal long ReadyAt;
 
             public bool Changed => IsChanged;
+            public bool WithoutPadForge { get; init; }
 
             public ReadOnlySpan<float> Read(int millis)
             {
@@ -57,6 +58,71 @@ namespace PadForge.Tests
                 Assert.False(Closed);
                 Closed = true;
             }
+        }
+
+        /// <summary>A PC and every capture PadForge opened on it. Its output can
+        /// be muted. Which of them a mute silences, and which one is to be opened
+        /// again then, is as <see cref="SoundCapture"/> has it.</summary>
+        internal sealed class MadeUpPc
+        {
+            /// <summary>The loopback of the output, of all programs, and of all
+            /// but PadForge.</summary>
+            internal const string Output = "output", Programs = "programs", Without = "without";
+
+            private readonly List<(string What, Ear Ear)> _opened = new();
+            private bool _mute;
+            internal readonly PlayedHere Here = new();
+            internal readonly PcSound Sound;
+            /// <summary>Windows has no loopback without PadForge.</summary>
+            internal volatile bool Refuses;
+            /// <summary>What happens while one is opened. When it throws, that
+            /// one does not open.</summary>
+            internal volatile Action<string, Ear> Opening;
+
+            internal MadeUpPc() => Sound = new PcSound(() => Open(_mute ? Programs : Output), () => Open(Programs), () => Open(Without), Here);
+
+            private Ear Open(string what)
+            {
+                var ear = what == Without && Refuses ? null : new Ear { WithoutPadForge = what == Without };
+                // Windows takes a moment to hear all programs.
+                if (ear != null && what != Output) ear.ReadyAt = MediaClock.Now + 100 * Millisecond;
+                lock (_opened) _opened.Add((what, ear));
+                if (ear == null) throw new InvalidOperationException("Windows has no such loopback");
+                try { Opening?.Invoke(what, ear); }
+                catch
+                {
+                    ear.Dispose();
+                    throw;
+                }
+                return ear;
+            }
+
+            internal void Mute(bool on)
+            {
+                lock (_opened)
+                {
+                    _mute = on;
+                    foreach (var (what, ear) in _opened)
+                        if (what == Output) (ear.Quiet, ear.IsChanged) = (on, on || ear.IsChanged);
+                        else if (what == Programs) ear.IsChanged = !on;
+                }
+            }
+
+            /// <summary>What was opened, one after the other. One that is closed
+            /// stands in brackets.</summary>
+            internal string Captures
+            {
+                get { lock (_opened) return string.Join(" ", _opened.Select(o => o.Ear == null ? "refused" : o.Ear.Closed ? $"[{o.What}]" : o.What)); }
+            }
+
+            internal void Has(string captures)
+            {
+                SpinWait.SpinUntil(() => Captures == captures, 10_000);
+                Assert.Equal(captures, Captures);
+            }
+
+            /// <summary>The one that is read now.</summary>
+            internal Ear Present { get { lock (_opened) return _opened.Last(o => o.Ear is { Closed: false }).Ear; } }
         }
 
         /// <summary>Somebody who watches, and what reaches them.</summary>
@@ -281,6 +347,7 @@ namespace PadForge.Tests
         {
             Assert.Throws<InvalidOperationException>(() => SoundCapture.Open());
             Assert.Throws<InvalidOperationException>(() => SoundCapture.OpenPastMute());
+            Assert.Throws<InvalidOperationException>(() => SoundCapture.OpenWithoutPadForge());
         }
 
         // ─────────────────────────────────────────────
@@ -371,6 +438,363 @@ namespace PadForge.Tests
         }
 
         // ─────────────────────────────────────────────
+        //  Without PadForge's own sound
+        // ─────────────────────────────────────────────
+
+        private static void NoGap(Viewer viewer)
+        {
+            AssertSteady(viewer);
+            Assert.All(viewer.Loudness().Skip(2), l => Assert.InRange(l, 0.2, 0.4));
+        }
+
+        /// <summary>Everybody stops listening. Nothing stays open.</summary>
+        private static void End(MadeUpPc pc, params Viewer[] viewers)
+        {
+            foreach (var viewer in viewers) pc.Sound.Listen(viewer.Sender, false);
+            Until(() => pc.Captures.Split(' ').All(c => c[0] == '[' || c == "refused"));
+        }
+
+        /// <summary>A window here begins to play another PC's sound (W), a linked
+        /// PC to listen (L), and this PC is muted (M). A small letter is the end
+        /// of it. A phone listens all the while. The linked PC gets nothing of
+        /// PadForge's own sound, and in every other case the capture is the one
+        /// it always was: the window alone changes nothing for the phone, nor
+        /// does the linked PC alone. The phone hears no gap, and no
+        /// mute.</summary>
+        [Theory]
+        [InlineData("WLMwlm")]
+        [InlineData("WMLlmw")]
+        [InlineData("LWMmwl")]
+        [InlineData("LMWwml")]
+        [InlineData("MWLlwm")]
+        [InlineData("MLWmlw")]
+        public void PadForgesOwnSound_IsLeftOutWhileAWindowPlaysAndALinkedPcListens(string steps)
+        {
+            var pc = new MadeUpPc();
+            using Viewer phone = new(), linked = new();
+            pc.Sound.Listen(phone.Sender, true);
+            phone.Hears(10);
+            var expected = new List<string> { MadeUpPc.Output };
+            bool plays = false, listens = false, mute = false;
+            foreach (char step in steps)
+            {
+                bool on = char.IsUpper(step);
+                switch (char.ToUpperInvariant(step))
+                {
+                    case 'W': pc.Here.Set("a window", plays = on); break;
+                    case 'L': pc.Sound.Listen(linked.Sender, listens = on, linked: true); break;
+                    default:
+                        if (on) Assert.True(pc.Sound.PassMute());
+                        pc.Mute(mute = on);
+                        break;
+                }
+                string now = plays && listens ? MadeUpPc.Without : mute ? MadeUpPc.Programs : MadeUpPc.Output;
+                if (now != expected[^1]) expected.Add(now);
+                string captures = string.Join(" ", expected.SkipLast(1).Select(e => $"[{e}]").Append(now));
+                pc.Has(captures);
+                phone.Hears(phone.Heard.Count + 5);
+                Assert.Equal(captures, pc.Captures);
+            }
+            End(pc, phone);
+            NoGap(phone);
+        }
+
+        /// <summary>A linked PC that begins to listen while a window here plays
+        /// hears nothing of that window, not even at first. Windows before
+        /// version 2004 cannot leave it out, and the linked PC hears this one all
+        /// the same.</summary>
+        [Theory]
+        [InlineData(false, "without")]
+        [InlineData(true, "refused output")]
+        public void ALinkedPcThatComesLater_HearsThePc(bool refuses, string captures)
+        {
+            var pc = new MadeUpPc { Refuses = refuses };
+            using var linked = new Viewer();
+            pc.Here.Set("a window", true);
+            pc.Sound.Listen(linked.Sender, true, linked: true);
+            linked.Hears(40);
+            Assert.Equal(captures, pc.Captures);
+            End(pc, linked);
+        }
+
+        /// <summary>An output can take a second to open, as a Bluetooth headset
+        /// does. Until it has, the former capture is heard, both when the window
+        /// begins to play and when it ends.</summary>
+        [Fact]
+        public void WhileAnotherCaptureOpens_ThePresentOneIsHeard()
+        {
+            var pc = new MadeUpPc();
+            using Viewer phone = new(), linked = new();
+            using var opens = new AutoResetEvent(false);
+            pc.Sound.Listen(phone.Sender, true);
+            pc.Sound.Listen(linked.Sender, true, linked: true);
+            phone.Hears(10);
+            pc.Opening = (_, ear) =>
+            {
+                opens.WaitOne(10_000);
+                ear.ReadyAt = MediaClock.Now + 100 * Millisecond;
+            };
+            foreach (var (plays, meanwhile, then) in new[] { (true, "output without", "[output] without"), (false, "[output] without output", "[output] [without] output") })
+            {
+                pc.Here.Set("a window", plays);
+                pc.Has(meanwhile);
+                phone.Hears(phone.Heard.Count + 20);
+                Assert.Equal(meanwhile, pc.Captures);
+                opens.Set();
+                pc.Has(then);
+            }
+            phone.Hears(phone.Heard.Count + 10);
+            End(pc, phone, linked);
+            NoGap(phone);
+        }
+
+        /// <summary>Windows before version 2004 has no loopback that leaves a
+        /// program out. The present one goes on. Windows is not asked again and
+        /// again, and once more when a window plays the next time.</summary>
+        [Fact]
+        public void WhereWindowsCannotLeaveOutPadForge_ThePresentOneGoesOn()
+        {
+            var pc = new MadeUpPc { Refuses = true };
+            using Viewer phone = new(), linked = new();
+            pc.Sound.Listen(phone.Sender, true);
+            pc.Sound.Listen(linked.Sender, true, linked: true);
+            phone.Hears(10);
+            pc.Here.Set("a window", true);
+            pc.Has("output refused");
+            phone.Hears(phone.Heard.Count + 30);
+            Assert.Equal("output refused", pc.Captures);
+
+            pc.Here.Set("a window", false);
+            var ear = pc.Present;
+            int reads = ear.Reads;
+            Until(() => ear.Reads > reads + 1);                        // the sound's thread has seen that
+            pc.Refuses = false;
+            pc.Here.Set("a window", true);
+            pc.Has("[output] refused without");
+            phone.Hears(phone.Heard.Count + 10);
+            End(pc, phone, linked);
+            NoGap(phone);
+        }
+
+        /// <summary>What a window plays stays out of it when the capture breaks,
+        /// as when Windows starts its sound anew. That is so for the open one and
+        /// for one that breaks before its turn.</summary>
+        [Fact]
+        public void ACaptureThatBreaksMeanwhile_IsOpenedAgainWithoutPadForge()
+        {
+            var pc = new MadeUpPc();
+            using var linked = new Viewer();
+            pc.Sound.Listen(linked.Sender, true, linked: true);
+            linked.Hears(10);
+            int opened = 0;
+            pc.Opening = (_, ear) => ear.Broken = Interlocked.Increment(ref opened) == 1;
+            pc.Here.Set("a window", true);
+            pc.Has("[output] [without] without");
+            pc.Present.Broken = true;
+            pc.Has("[output] [without] [without] without");
+            linked.Hears(linked.Heard.Count + 10);
+            End(pc, linked);
+            AssertSteady(linked);
+        }
+
+        /// <summary>For a moment Windows has no sound at all, as when its sound
+        /// service starts anew, and nothing opens. That is no refusal. Once the
+        /// sound is back, what the window plays is left out as before.</summary>
+        [Fact]
+        public void AMomentWithoutAnySound_IsNoRefusal()
+        {
+            var pc = new MadeUpPc();
+            using var linked = new Viewer();
+            pc.Here.Set("a window", true);
+            pc.Sound.Listen(linked.Sender, true, linked: true);
+            linked.Hears(10);
+            pc.Refuses = true;
+            pc.Opening = (_, _) => throw new InvalidOperationException("the sound service does not run");
+            pc.Present.Broken = true;
+            Until(() => pc.Captures.StartsWith("[without] refused [output]"));
+            pc.Refuses = false;
+            pc.Opening = null;
+            Until(() => pc.Captures.EndsWith("] without"));
+            linked.Hears(linked.Heard.Count + 10);
+            End(pc, linked);
+        }
+
+        /// <summary>Windows takes long to refuse. Meanwhile the sound broke and
+        /// was opened anew without PadForge. The late answer changes
+        /// nothing.</summary>
+        [Fact]
+        public void ARefusalThatComesLate_ChangesNothing()
+        {
+            var pc = new MadeUpPc();
+            using var linked = new Viewer();
+            using var answers = new ManualResetEventSlim();
+            pc.Sound.Listen(linked.Sender, true, linked: true);
+            linked.Hears(10);
+            var first = pc.Present;
+            int opened = 0;
+            pc.Opening = (_, _) =>
+            {
+                if (Interlocked.Increment(ref opened) > 1) return;
+                answers.Wait(10_000);
+                throw new TimeoutException("no answer");
+            };
+            pc.Here.Set("a window", true);
+            pc.Has("output without");
+            first.Broken = true;
+            pc.Has("[output] without without");
+            answers.Set();
+            pc.Has("[output] [without] without");
+            linked.Hears(linked.Heard.Count + 50);
+            Assert.Equal("[output] [without] without", pc.Captures);
+            End(pc, linked);
+        }
+
+        /// <summary>The window ends just when the PC is muted. The output's own
+        /// loopback was on its way back, and it is silent now. It takes over
+        /// nothing, and another one is opened that hears past the
+        /// mute.</summary>
+        [Fact]
+        public void ACaptureThatTheMuteSilencesBeforeItsTurn_TakesOverNothing()
+        {
+            var pc = new MadeUpPc();
+            using Viewer phone = new(), linked = new();
+            pc.Here.Set("a window", true);
+            pc.Sound.Listen(linked.Sender, true, linked: true);
+            pc.Sound.Listen(phone.Sender, true);
+            phone.Hears(10);
+            pc.Opening = (what, _) => { if (what == MadeUpPc.Output) pc.Mute(true); };
+            pc.Here.Set("a window", false);
+            pc.Has("[without] [output] programs");
+            phone.Hears(phone.Heard.Count + 10);
+            End(pc, phone, linked);
+            NoGap(phone);
+        }
+
+        /// <summary>The PC's output cannot be opened when the window ends, since
+        /// a program has it for itself just then. It is tried again as it always
+        /// was, and heard as soon as it opens.</summary>
+        [Fact]
+        public void AnOutputThatIsNotToBeHadWhenTheWindowEnds_IsTriedAgain()
+        {
+            var pc = new MadeUpPc();
+            using var linked = new Viewer();
+            pc.Here.Set("a window", true);
+            pc.Sound.Listen(linked.Sender, true, linked: true);
+            linked.Hears(10);
+            int tries = 0;
+            pc.Opening = (_, _) => { if (Interlocked.Increment(ref tries) < 3) throw new InvalidOperationException("one program has it"); };
+            pc.Here.Set("a window", false);
+            pc.Has("[without] [output] [output] output");
+            linked.Hears(linked.Heard.Count + 10);
+            End(pc, linked);
+        }
+
+        /// <summary>The PC is about to be muted while the capture changes for a
+        /// window that begins or ends. The mute has to wait for that. The capture
+        /// without PadForge hears past it, so it needs no other. The output's own
+        /// does not.</summary>
+        [Theory]
+        [InlineData(true, "output without", "[output] without")]
+        [InlineData(false, "without output", "[without] [output] programs")]
+        public async Task AMuteWhileTheCaptureChanges_IsHeardPast(bool begins, string meanwhile, string then)
+        {
+            var pc = new MadeUpPc();
+            using Viewer phone = new(), linked = new();
+            using var opens = new ManualResetEventSlim();
+            pc.Here.Set("a window", !begins);
+            pc.Sound.Listen(linked.Sender, true, linked: true);
+            pc.Sound.Listen(phone.Sender, true);
+            phone.Hears(10);
+            pc.Opening = (_, _) => opens.Wait(10_000);
+            pc.Here.Set("a window", begins);
+            pc.Has(meanwhile);
+            var passes = Task.Run(pc.Sound.PassMute);
+            phone.Hears(phone.Heard.Count + 20);
+            Assert.Equal((false, meanwhile), (passes.IsCompleted, pc.Captures));
+            opens.Set();
+            Assert.True(await passes.WaitAsync(TimeSpan.FromSeconds(10)));
+            pc.Mute(true);
+            phone.Hears(phone.Heard.Count + 30);
+            Assert.Equal(then, pc.Captures);
+            End(pc, phone, linked);
+            NoGap(phone);
+        }
+
+        /// <summary>The window begins to play while the way past a mute is being
+        /// opened. One comes after the other, and the one without PadForge
+        /// stays.</summary>
+        [Fact]
+        public async Task AWindowThatPlaysWhileTheMuteBegins_IsLeftOutAfterIt()
+        {
+            var pc = new MadeUpPc();
+            using Viewer phone = new(), linked = new();
+            using var opens = new ManualResetEventSlim();
+            pc.Sound.Listen(linked.Sender, true, linked: true);
+            pc.Sound.Listen(phone.Sender, true);
+            phone.Hears(10);
+            pc.Opening = (_, _) => opens.Wait(10_000);
+            var passes = Task.Run(pc.Sound.PassMute);
+            pc.Has("output programs");
+            pc.Here.Set("a window", true);
+            phone.Hears(phone.Heard.Count + 20);
+            Assert.Equal("output programs", pc.Captures);
+            opens.Set();
+            Assert.True(await passes.WaitAsync(TimeSpan.FromSeconds(10)));
+            pc.Mute(true);
+            pc.Has("[output] [programs] without");
+            phone.Hears(phone.Heard.Count + 10);
+            End(pc, phone, linked);
+            NoGap(phone);
+        }
+
+        /// <summary>The PC is muted at the very moment the window ends. Whichever
+        /// of the two is first, what stays hears past the mute.</summary>
+        [Fact]
+        public void AMuteAsTheWindowEnds_IsHeardPast()
+        {
+            var pc = new MadeUpPc();
+            using Viewer phone = new(), linked = new();
+            pc.Here.Set("a window", true);
+            pc.Sound.Listen(linked.Sender, true, linked: true);
+            pc.Sound.Listen(phone.Sender, true);
+            phone.Hears(10);
+            pc.Here.Set("a window", false);
+            Assert.True(pc.Sound.PassMute());
+            pc.Mute(true);
+            Until(() => pc.Captures is "[without] programs" or "[without] [output] programs");
+            phone.Hears(phone.Heard.Count + 30);
+            End(pc, phone, linked);
+            NoGap(phone);
+        }
+
+        /// <summary>Everybody stops listening while the other capture opens, and
+        /// a phone comes back before it has. The phone hears the PC, and the
+        /// capture nobody waits for any more is closed.</summary>
+        [Fact]
+        public void ACaptureThatNobodyWaitsFor_IsClosed()
+        {
+            var pc = new MadeUpPc();
+            using Viewer phone = new(), linked = new();
+            using var opens = new ManualResetEventSlim();
+            pc.Sound.Listen(phone.Sender, true);
+            pc.Sound.Listen(linked.Sender, true, linked: true);
+            phone.Hears(10);
+            pc.Opening = (what, _) => { if (what == MadeUpPc.Without) opens.Wait(10_000); };
+            pc.Here.Set("a window", true);
+            pc.Has("output without");
+            pc.Sound.Listen(phone.Sender, false);
+            pc.Sound.Listen(linked.Sender, false);
+            pc.Has("[output] without");
+            pc.Sound.Listen(phone.Sender, true);
+            pc.Has("[output] without output");
+            opens.Set();
+            pc.Has("[output] [without] output");
+            phone.Hears(phone.Heard.Count + 10);
+            Assert.Equal("[output] [without] output", pc.Captures);
+            End(pc, phone);
+        }
+
+        // ─────────────────────────────────────────────
         //  When somebody listens
         // ─────────────────────────────────────────────
 
@@ -382,7 +806,7 @@ namespace PadForge.Tests
         {
             var ears = new List<Ear>();
             var host = new RemotePlayHost(new RemotePlaySessions(new RemotePlayStore()), () => [], (_, _) => { },
-                () => { var ear = new Ear(); lock (ears) ears.Add(ear); return ear; });
+                new PcSound(() => { var ear = new Ear(); lock (ears) ears.Add(ear); return ear; }));
             using var viewer = new Viewer();
             RemotePlayStream Stream(int audio) => new(host, viewer, () => { }, Plan(audio), "640c", 1920, 1080, 60);
             void Runs(int opened, bool on)

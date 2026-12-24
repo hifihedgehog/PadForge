@@ -1,6 +1,7 @@
 using PadForge.Engine;
 using PadForge.Engine.RemotePlay.Link;
 using PadForge.Engine.RemotePlay.Media;
+using PadForge.Services.RemotePlay.Sound;
 
 namespace PadForge.Services.RemotePlay.Watch
 {
@@ -26,6 +27,7 @@ namespace PadForge.Services.RemotePlay.Watch
         private const long Retry = MediaClock.Second;
 
         private readonly SpeakerMaker _open;
+        private readonly PlayedHere _here;
         private readonly MediaWait _wait = new();
         private volatile SoundQueue _queue;
         private volatile bool _on = true, _waitsForSound, _over;
@@ -44,9 +46,10 @@ namespace PadForge.Services.RemotePlay.Watch
         private long _leavesAt;
 
         /// <param name="open">Test seam: what opens the speaker.</param>
-        public WatchSound(SpeakerMaker open = null)
+        /// <param name="here">Test seam: the windows that play here.</param>
+        public WatchSound(SpeakerMaker open = null, PlayedHere here = null)
         {
-            _open = open ?? Speaker.Open;
+            (_open, _here) = (open ?? Speaker.Open, here ?? PlayedHere.Shared);
             new Thread(Run) { IsBackground = true, Name = "Remote Play speaker" }.Start();
         }
 
@@ -100,6 +103,7 @@ namespace PadForge.Services.RemotePlay.Watch
                 }
             }
             Close();
+            _here.Set(this, false);
             _wait.Dispose();
         }
 
@@ -109,6 +113,8 @@ namespace PadForge.Services.RemotePlay.Watch
             bool wanted = _on && now < end;
             if (_speaker is { Changed: true } && _leavesAt == 0) _leavesAt = Math.Max(now + Settling, _openAt); // it goes on meanwhile
             if (_speaker != null && (!wanted || _leavesAt != 0 && now >= _leavesAt)) Close();
+            // Said before the speaker is open and until it is closed, so that nothing it plays goes on to a linked PC.
+            _here.Set(this, wanted);
             if (!wanted)
             {
                 _waitsForSound = true;

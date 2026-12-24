@@ -17,7 +17,7 @@ namespace PadForge.Tests
         /// <c>free</c> are the browser's answers.
         /// </summary>
         private const string Browser = """
-            var BIT = [1, 4, 2, 8, 16], down = 0, plays = true, counts = true, notes = [];
+            var BIT = [1, 4, 2, 8, 16], down = 0, plays = true, counts = true, keeps = false, notes = [];
             var stage = document.body.appendChild(new Node({ left: 0, top: 0, width: 800, height: 500 }));
             function place(x, y, held) {
                 if (!held && (x < 0 || x > 799 || y < 25 || y > 474)) return null;
@@ -81,7 +81,7 @@ namespace PadForge.Tests
         private const string Made = """
 
             var play = PlayMouse(stage, {
-                plays: function () { return plays; }, counts: function () { return counts; }, place: place,
+                plays: function () { return plays; }, counts: function () { return counts; }, keeps: function () { return keeps; }, place: place,
                 say: function (m) { said.push(m); }, locked: function (on) { notes.push(on); }
             });
             advance(1000);
@@ -317,6 +317,21 @@ namespace PadForge.Tests
             // It went up and down again.
             page.Run("press(0, 0, 25); news(); down = 0; press(0, 0, 25)");
             Assert.Equal(All(At(0, 0), Button(0, false), Button(0, true)), Said(page));
+        }
+
+        /// <summary>The page keeps a click for itself, as it does with the one
+        /// that starts its sound. The PC hears nothing of the mouse until every
+        /// button is up.</summary>
+        [Fact]
+        public void AClickThatThePageKeeps_StaysHere()
+        {
+            var page = Stage().Run("keeps = true; press(0, 400, 250); keeps = false; move(0, 25); raw(9, 25); press(2, 9, 25); release(0, 9, 25); move(20, 25); release(2, 20, 25); advance(1000)");
+            Assert.Equal("[]", Said(page));
+            page.Run("move(0, 25); advance(10)");
+            Assert.Equal(All(At(0, 0)), Said(page));
+            // Another button makes no click.
+            page.Run("keeps = true; press(2, 0, 25)");
+            Assert.Equal(All(At(0, 0), Button(2, true)), Said(page));
         }
 
         /// <summary>A finger or a pen on the picture is no mouse, since

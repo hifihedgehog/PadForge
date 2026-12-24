@@ -6,7 +6,7 @@
 //       fills:  function () {},                // it covers the stage, and what does not fit is cut off
 //       counts: function () {},                // a finger on it counts on the PC
 //       touchpad: function () {},              // and moves the PC's pointer, as js/play_touchpad.js has it
-//       missed: function (touch, touches) {},  // this finger was meant for a control of the pad
+//       missed: function (touch, touches) {},  // this finger was meant for the page or a control of the pad
 //       vain:   function () {},                // a tap did nothing, because fingers do not count
 //       say:    function (message) {}          // for the PC
 //   });

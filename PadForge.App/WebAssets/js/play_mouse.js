@@ -5,6 +5,7 @@
 //   var mouse = PlayMouse(stage, {
 //       plays:  function () {},              // a picture is on the screen, and nothing lies over it
 //       counts: function () {},              // a mouse on it moves the PC's pointer
+//       keeps:  function () {},              // the click that begins now is for the page, and the PC hears nothing of it
 //       place:  function (x, y, held) {},    // where that place of the window is in the picture, as {x, y} from 0 to
 //                                            // 65535. Outside the picture null, or its nearest edge when held
 //       say:    function (message) {},       // for the PC
@@ -121,7 +122,7 @@ var PlayMouse = function (stage, on) {
     // says there that every move went nowhere. The buttons are read from the
     // second, which has their changes too.
     function onRaw(e) {
-        if (e.pointerType !== "mouse" || !counting()) return;
+        if (e.pointerType !== "mouse" || own || !counting()) return;
         askFirst();
         if (e.movementX || e.movementY) raw = true;
         if (turns()) { dx += e.movementX; dy += e.movementY; }
@@ -132,6 +133,7 @@ var PlayMouse = function (stage, on) {
     // ── Buttons ──
     var seen = 0;                               // the buttons that are down here
     var held = 0;                               // those that are down on the PC
+    var own = false;                            // the page keeps the press that is on, until every button is up
     var pointer = 0, holding = null;
 
     function tell(bits, down) {
@@ -153,6 +155,8 @@ var PlayMouse = function (stage, on) {
         if (e.pointerType !== "mouse") return;
         var fresh = e.type === "pointerdown" ? e.buttons : e.button < 0 ? 0 : e.buttons & ~seen;
         seen = e.buttons;
+        if (e.type === "pointerdown") own = !e.button && on.keeps();
+        if (own) { own = seen > 0; return; }
         if (!counting()) { letGo(); return; }
         if (raw === null) {
             // The first mouse. A phone never has to tell of its fingers this way.

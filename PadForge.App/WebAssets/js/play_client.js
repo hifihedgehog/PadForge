@@ -406,6 +406,7 @@
     var mouse = PlayMouse($("stage"), {
         plays: plays,
         counts: function () { return given; },
+        keeps: forSound,
         place: input.place,
         say: tell,
         locked: function (on) {
@@ -444,7 +445,7 @@
 
     // A thumb that misses a control in a game does not click on the PC.
     function missed(touch, all) {
-        if (!padShown()) return false;
+        if (!padShown()) return forSound();
         var box = $("pad"), x = touch.clientX - box.offsetLeft, y = touch.clientY - box.offsetTop;
         return Date.now() - padLeftAt < AFTER_PAD_MS
             || [].some.call(all, function (t) { return box.contains(t.target); })
@@ -476,6 +477,9 @@
         hint();
     }
 
+    var FOR_SOUND = PRESS + " the picture for sound";
+    var soundPress = null;   // the event of the press that this line got
+
     // One line over the picture. The sound waits for a press, and with no pad
     // on the screen nothing else asks for one. An attached controller's button
     // does not count on an iPhone.
@@ -483,10 +487,15 @@
         var text = state !== "playing" ? "" : !given && Date.now() < notedUntil ? aboutTouch()
             : Date.now() < lockedUntil ? "The mouse is in the game. " + (document.fullscreenElement ? "Hold Esc to free it."
                 : "Esc frees it, and the game gets that Esc too.")
-            : !padShown() && picture.quiet() ? PRESS + " the picture for sound" : "";
+            : !padShown() && picture.quiet() ? FOR_SOUND : "";
         $("note").textContent = text;
         $("note").hidden = !text;
     }
+
+    // The press that the line asks for starts the sound and does nothing on
+    // the PC. The next one plays as always, also when the first brought no
+    // sound. An iPhone gives none after a slide.
+    function forSound() { return !soundPress && $("note").textContent === FOR_SOUND; }
 
     // ── What is picked ──
     function pick(name, value) {
@@ -1006,7 +1015,7 @@
         $("keyButton").addEventListener("click", keys.toggle);
         $("keysOpen").addEventListener("click", function () { openMenu(false); keys.toggle(); });
         // The browser makes no click of a touch that js/play_input.js took.
-        $("stage").addEventListener("click", function () { if (state === "playing") vain(); });
+        $("stage").addEventListener("click", function (e) { if (state === "playing" && e !== soundPress) vain(); });
         $("padAway").addEventListener("click", function () { openMenu(false); togglePad(); });
         $("scrim").addEventListener("click", function () { openMenu(false); });
         document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("menu").hidden) openMenu(false); });
@@ -1031,7 +1040,8 @@
         $("display").addEventListener("change", function () { pick("display", this.value); });
 
         ["touchend", "click", "keydown"].forEach(function (kind) {
-            document.addEventListener(kind, function () {
+            document.addEventListener(kind, function (e) {
+                if (kind !== "keydown" && forSound()) soundPress = e;
                 if (state !== "tap") picture.tapped();
                 hint();
             }, true);

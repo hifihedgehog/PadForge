@@ -472,6 +472,55 @@ namespace PadForge.Tests
             Assert.Equal("", page.Click("sound").Note);
         }
 
+        /// <summary>The tap that the line asks for starts the sound and does
+        /// nothing on the PC. The next one plays there, also when the first
+        /// brought no sound, as an iPhone has it after a slide. Without the
+        /// line no tap is lost.</summary>
+        [Theory]
+        [InlineData("screen", "[[0,32768,26214],[2,32768,26214]]")]
+        [InlineData("touchpad", """["pointer","button","button"]""")]
+        public void TheTapForTheSound_DoesNothingOnThePc(string touch, string plays)
+        {
+            Page Quiet() => Playing(new Page(width: 800, height: 450, kept: $$$"""{"view":{"pad":"none","touch":"{{{touch}}}"}}"""), input: true);
+            string Tap(Page page) => page.Finger("touchstart", (1, 400, 180)).Finger("touchend", (1, 400, 180)).Run("advance(1000)").Said();
+            var page = Quiet();
+            Assert.Equal("Tap the picture for sound", page.Note);
+            page.Finger("touchstart", (1, 400, 180)).Finger("touchstart", (2, 440, 180)).Run("advance(300)").Finger("touchmove", (1, 300, 180), (2, 540, 180));
+            page.Finger("touchend", (1, 300, 180)).Finger("touchmove", (2, 440, 180)).Finger("touchend", (2, 440, 180));
+            Assert.Equal(("[]", "", false), (page.Run("advance(1000)").Said(), page.Note, page.Is("nodes.picture.muted")));
+            Assert.Equal(plays, Tap(page));
+
+            page = Quiet().Run("refuses = 'sound'");
+            Assert.Equal(("[]", "Tap the picture for sound"), (Tap(page), page.Note));
+            Assert.Equal(plays, Tap(page));
+            Assert.Equal(plays, Tap(Quiet().Run("fire(document, 'click')")));
+        }
+
+        /// <summary>The same for the click of a computer's mouse. A key goes to
+        /// the PC while the line stands, since it asks for no key.</summary>
+        [Fact]
+        public void TheClickForTheSound_DoesNothingOnThePc()
+        {
+            const string Click = """
+                mouse('pointerdown', 9, 9, 1); mouse('pointerrawupdate', 99, 9, 1); mouse('pointermove', 99, 9, 1); mouse('pointerup', 99, 9, 0); fire(nodes.picture, 'click');
+                """;
+            var page = AComputer(quiet: true).Run("mouse('pointermove', 9, 9, 0)").Hear("""{"type":"pointer","shown":true}""");
+            Assert.Equal(("Click the picture for sound", """["pointer","mouse"]"""), (page.Note, page.Said()));
+            Assert.Equal(("[]", "", false), (page.Run(Click + "advance(1000)").Said(), page.Note, page.Is("nodes.picture.muted")));
+            Assert.Equal("""["mouse","button","mouse","button"]""", page.Run(Click).Said());
+
+            page = AComputer(quiet: true).Run("key('keydown', 'KeyW'); key('keyup', 'KeyW')");
+            Assert.Equal(("+KeyW -KeyW", "", false), (page.Text("keysSaid()"), page.Note, page.Is("nodes.picture.muted")));
+
+            // The right button brings no sound, so it is the PC's. In a game it locks the mouse, and another line stands then.
+            page = AComputer(quiet: true).Run("mouse('pointermove', 9, 9, 0)").Hear("""{"type":"pointer","shown":false}""");
+            page.Run("advance(200); mouse('pointerdown', 9, 9, 2); mouse('pointerup', 9, 9, 0)");
+            Assert.Equal(("""["pointer","button","button"]""", true), (page.Said(), page.Note.StartsWith("The mouse is in the game.")));
+            Assert.Equal("""["button","button"]""", page.Run("mouse('pointerdown', 9, 9, 1); mouse('pointerup', 9, 9, 0)").Said());
+            Assert.Equal("Click the picture for sound", page.Run("advance(8000)").Note);
+            Assert.Equal(("[]", true), (page.Run("mouse('pointerdown', 9, 9, 1); mouse('pointerup', 9, 9, 0)").Said(), page.Is("document.pointerLockElement === nodes.stage")));
+        }
+
         /// <summary>A page nobody sees tells the PC, which sends nothing
         /// meanwhile. Seen again soon it goes on with the same connection, and
         /// starts what the phone paused. After longer the phone has ended the
@@ -884,15 +933,16 @@ namespace PadForge.Tests
         }
 
         /// <summary>A computer that the PC lets watch and control it, or watch
-        /// alone. Its mouse can be locked.</summary>
-        private static Page AComputer(bool input = true, int width = 800) => Playing(new Page(width: width, height: 450,
-            before: "navigator.maxTouchPoints = 0; navigator.platform = 'Win32'"), input: input).Run("""
+        /// alone. Its mouse can be locked. The sound plays, unless it is to
+        /// wait for a click.</summary>
+        private static Page AComputer(bool input = true, int width = 800, bool quiet = false) => Playing(new Page(width: width, height: 450,
+            before: "navigator.maxTouchPoints = 0; navigator.platform = 'Win32'"), input: input).Run(quiet ? "" : "fire(document, 'click')").Run("""
             document.hasFocus = function () { return true; };
             document.exitPointerLock = function () { lock(null); };
             nodes.stage.requestPointerLock = function () { lock(this); };
             function lock(on) { document.pointerLockElement = on; fire(document, "pointerlockchange"); }
             function mouse(name, x, y, buttons) {
-                fire(nodes.picture, name, { pointerType: "mouse", pointerId: 1, clientX: x, clientY: y, button: name === "pointermove" ? -1 : 0, buttons: buttons, movementX: 0, movementY: 0 });
+                fire(nodes.picture, name, { pointerType: "mouse", pointerId: 1, clientX: x, clientY: y, button: name === "pointermove" ? -1 : buttons === 2 ? 2 : 0, buttons: buttons, movementX: 0, movementY: 0 });
             }
             function full(on) { document.fullscreenElement = on ? document.body : null; fire(document, "fullscreenchange"); }
             function key(name, code, more) {
@@ -947,7 +997,10 @@ namespace PadForge.Tests
         public void AClickWithoutTheRight_SaysWhy()
         {
             const string Why = "To use the mouse and the keyboard here, turn on Control This PC on PadForge’s Remote Play page on STUDY.";
-            var page = AComputer(input: false).Run("mouse('pointerdown', 9, 9, 1); mouse('pointerup', 9, 9, 0); fire(nodes.picture, 'click')");
+            const string Click = "mouse('pointerdown', 9, 9, 1); mouse('pointerup', 9, 9, 0); fire(nodes.picture, 'click')";
+            var page = AComputer(input: false, quiet: true).Run(Click);
+            Assert.Equal(("", false), (page.Note, page.Is("nodes.picture.muted")));      // This one was for the sound.
+            page.Run(Click);
             Assert.Equal(("[]", Why, Why), (page.Said(), page.Note, page.Text("nodes.touchNote.textContent")));
             Assert.Equal("", page.Run("advance(8000); fire(nodes.picture, 'click')").Note);
 
@@ -1139,7 +1192,7 @@ namespace PadForge.Tests
         {
             var page = Playing(new Page(width: 800, height: 450), "d1", input).Run(Attach);
             var stick = page.Rects()[RightStick];
-            page.Run("gp.buttons[1] = { pressed: true, value: 1 }; frame(); sockets[0].sent = []");
+            page.Run("gp.buttons[1] = { pressed: true, value: 1 }; frame(); fire(document, 'click'); sockets[0].sent = []");
             Assert.True(page.Is("nodes.pad.classList.contains('aside')"));
             page.Finger("touchstart", (1, stick.X, stick.Y)).Finger("touchend", (1, stick.X, stick.Y));
             Assert.Equal((input, input), (page.Said() != "[]", page.Is("nodes.pad.classList.contains('aside')")));

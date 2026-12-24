@@ -277,7 +277,13 @@ namespace PadForge.Views
             return ((int)Math.Round(Stage.ActualWidth * dpi.DpiScaleX), (int)Math.Round(Stage.ActualHeight * dpi.DpiScaleY));
         }
 
-        private void TellRoom() => Session.Watch?.Resize(Room().Width, Room().Height);
+        /// <summary>The other PC sends its picture for this room. A minimized
+        /// window has none, and keeps the one it had.</summary>
+        private void TellRoom()
+        {
+            if (WindowState == WindowState.Minimized) return;
+            Session.Watch?.Resize(Room().Width, Room().Height);
+        }
 
         private double Rate()
         {
@@ -422,6 +428,8 @@ namespace PadForge.Views
                 IsFullScreen = false;
             }
             else LieOnDisplay();
+            // The room may have changed while the window was minimized.
+            Dispatcher.BeginInvoke(DispatcherPriority.Loaded, TellRoom);
         }
 
         protected override void OnRenderSizeChanged(SizeChangedInfo sizeInfo)
@@ -433,10 +441,11 @@ namespace PadForge.Views
         /// <summary>Lays the picture on the display's own pixels. The frame of a
         /// maximized window hangs over the display's edges, and wpf-ui keeps the
         /// content on the display by numbers for the main display's scale, which
-        /// can be a pixel off on another one.</summary>
+        /// can be a pixel off on another one. A minimized window lies far off
+        /// every display.</summary>
         private void LieOnDisplay()
         {
-            if (!_fullScreen) return;
+            if (!_fullScreen || WindowState == WindowState.Minimized) return;
             var window = Stands();
             var over = Overhang(window, DisplayBounds.At(window.Left + window.Width / 2, window.Top + window.Height / 2), VisualTreeHelper.GetDpi(this).DpiScaleX);
             for (var above = VisualTreeHelper.GetParent(Root); above != null; above = VisualTreeHelper.GetParent(above))

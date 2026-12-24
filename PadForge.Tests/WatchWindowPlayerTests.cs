@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -71,14 +73,28 @@ namespace PadForge.Tests
                     to => new WatchCapture(to, () => front, hidePointer: hide => IsPointerHidden = hide));
                 front = new WindowInteropHelper(Window).EnsureHandle();
                 // WPF lays out no window that is not shown, so the content lies
-                // in another one, which is not shown either. wpf-ui's title bar
-                // works in a WPF window only, so it stays out.
+                // in another one, which is not shown either, inside the frame
+                // that wpf-ui gives a window. wpf-ui's title bar works in a WPF
+                // window only, so it stays out.
                 var content = (FrameworkElement)Window.Content;
                 Window.Content = null;
                 ((Panel)Window.HeadBar.Parent).Children.Remove(Window.HeadBar);
-                _ground = new HwndSource(new HwndSourceParameters("PadForge test") { WindowStyle = Popup, Width = 800, Height = 600 }) { RootVisual = content };
+                _ground = new HwndSource(new HwndSourceParameters("PadForge test") { WindowStyle = Popup, Width = 800, Height = 600 })
+                {
+                    RootVisual = new Wpf.Ui.Controls.ClientAreaBorder { Child = content },
+                };
                 Window.Open(null, null);
             }
+
+            /// <summary>The room for the picture, as the other PC has heard it
+            /// from the request on.</summary>
+            public (int Width, int Height)[] Rooms => There.Heard.Select(said => JsonDocument.Parse(said).RootElement)
+                .Where(said => said.TryGetProperty("stream", out _)).Select(said => said.GetProperty("stream"))
+                .Select(room => (room.GetProperty("width").GetInt32(), room.GetProperty("height").GetInt32())).ToArray();
+
+            /// <summary>Gives the window's content another size, in
+            /// pixels.</summary>
+            public void Resize(int width, int height) => SetWindowPos(_ground.Handle, 0, 0, 0, width, height, NoMove | NoOrder | NoActivate);
 
             /// <summary>Has the other PC send its screen, until that is to be
             /// seen in the window.</summary>
@@ -136,9 +152,18 @@ namespace PadForge.Tests
             public void Apply(in PlayInputEvent input) => Did.Enqueue($"{input.Kind} {input.Code:X}");
         }
 
+        private const uint NoSize = 1, NoMove = 2, NoOrder = 4, NoActivate = 0x10; // SWP_
+
         [DllImport("user32.dll")]
         [return: MarshalAs(UnmanagedType.Bool)]
         private static extern bool IsWindow(nint window);
+
+        [DllImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool SetWindowPos(nint window, nint after, int left, int top, int width, int height, uint how);
+
+        [DllImport("user32.dll")]
+        private static extern nint SendMessageW(nint window, uint message, nint wide, nint low);
 
         private static int NumberOf(ImageSource picture)
             => picture is BitmapSource still ? Screens.NumberOf(Pixels(still), still.PixelWidth, still.PixelHeight, Height) : -1;
@@ -203,6 +228,51 @@ namespace PadForge.Tests
             pc.See();
             Assert.Same(pc.Player.Element, window.Screen.Child);
             Assert.Equal((2, Visibility.Visible), (pc.There.Asks, window.Screen.Visibility));
+        });
+
+        /// <summary>The user minimizes the window in full screen and comes back.
+        /// The other PC goes on with the size it has, or the first thing to be
+        /// seen would be a small picture, blurred over the whole display. A size
+        /// that has changed meanwhile goes over then.</summary>
+        [Fact]
+        public void AMinimizedWindow_AsksForNoOtherSize() => Run(pc =>
+        {
+            const nint Minimized = 1, Maximized = 2; // SIZE_
+            var window = pc.Window;
+            nint handle = new WindowInteropHelper(window).Handle;
+            var display = FlyoutPlacement.Of(window);
+            // Windows moves the window and then says what it is now.
+            void Windows(nint state, int left, int top)
+            {
+                SetWindowPos(handle, 0, left, top, 0, 0, NoSize | NoOrder | NoActivate);
+                SendMessageW(handle, 5, state, 0); // WM_SIZE
+            }
+            // Longer than a size waits before it goes over.
+            void Wait()
+            {
+                var clock = Stopwatch.StartNew();
+                Until(() => clock.ElapsedMilliseconds > 900, "");
+            }
+
+            window.PutBack(new WatchPlace(display.Left + 40, display.Top + 50, 800, 500));
+            pc.See();
+            window.IsFullScreen = true;
+            Until(() => pc.Rooms[^1] == (800, 600), "the other PC does not know the size of full screen");
+            int said = pc.Rooms.Length;
+            var room = window.Stage.RenderSize;
+
+            Windows(Minimized, -32000, -32000); // where Windows keeps minimized windows
+            Wait();
+            Assert.Equal((WindowState.Minimized, true, room), (window.WindowState, window.IsFullScreen, window.Stage.RenderSize));
+            Assert.Empty(pc.Rooms.Skip(said));
+            pc.Resize(640, 480);
+            Wait();
+            Assert.Empty(pc.Rooms.Skip(said));
+
+            Windows(Maximized, display.Left + 40, display.Top + 50);
+            Until(() => pc.Rooms.Length > said, "the other PC does not hear of the new size");
+            Assert.True(window.IsFullScreen);
+            Assert.All(pc.Rooms.Skip(said), now => Assert.Equal((640, 480), now));
         });
 
         /// <summary>A click anywhere in the picture asks Windows for the keyboard

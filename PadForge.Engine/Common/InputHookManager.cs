@@ -498,9 +498,11 @@ namespace PadForge.Engine.Common
 
         /// <summary>Taps the reserved VK 0xFF while a Win key is down, so the
         /// shell sees "Win plus something" and does not open Start when the
-        /// swallowed chord's Win key releases.</summary>
+        /// swallowed chord's Win key releases. A Win key that works on another
+        /// PC is masked there (<see cref="InputCapture.Mask"/>).</summary>
         public static void InjectWinMask()
         {
+            if (Capture.Mask()) return;
             InjectReplay(0xFF, true);
             InjectReplay(0xFF, false);
         }

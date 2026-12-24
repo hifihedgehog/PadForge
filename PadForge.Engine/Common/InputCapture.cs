@@ -327,6 +327,28 @@ namespace PadForge.Engine.Common
             }
         }
 
+        /// <summary>A handheld's button took the key that came with the Windows
+        /// key or Alt. Nothing then stands between the down and the up of that
+        /// one, so it would open a menu on the PC that has it. When that is the
+        /// other PC, a tap of Ctrl keeps the menu shut there. A Ctrl that is held
+        /// does so by itself.</summary>
+        /// <returns>False when the menu would open on this PC.</returns>
+        internal bool Mask()
+        {
+            lock (_gate)
+            {
+                SayWaiting();
+                bool isTheirs = false, withCtrl = false;
+                foreach (var (id, taken) in _taken)
+                {
+                    isTheirs |= taken.Down.OpensAMenu;
+                    withCtrl |= taken.Down.Code is 0x11 or 0xA2 or 0xA3 && _said.Contains(id);
+                }
+                if (isTheirs && !withCtrl) Tap(new PlayInputEvent(PlayInputKind.KeyDown, false, 0x11, 0x1D));
+                return isTheirs;
+            }
+        }
+
         /// <summary>One event of a mouse button, in the hook's numbers: 0 left,
         /// 1 middle, 2 right, 3 and 4 at the side.</summary>
         public CaptureVerdict Button(int button, bool isDown)

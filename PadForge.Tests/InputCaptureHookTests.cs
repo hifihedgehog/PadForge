@@ -63,6 +63,7 @@ namespace PadForge.Tests
         private readonly bool _paused = InputHookManager.ConsumePaused;
         private readonly Func<uint> _clock = InputHookManager.NotedClock;
         private readonly Func<bool> _swapped = RawInputListener.ButtonsSwapped;
+        private readonly HandheldChordEngine _chords = InputHookManager.ChordEngine;
         private readonly InputHookManager _hooks = new();
         private readonly OtherPc _other = new();
         private long _now = 100_000;
@@ -90,6 +91,7 @@ namespace PadForge.Tests
             InputHookManager.OnDesktopSwitch(_ => false);
             InputHookManager.NotedClock = _clock;
             RawInputListener.ButtonsSwapped = _swapped;
+            InputHookManager.ChordEngine = _chords;
             _hooks.SetSuppressedKeys(null);
             _hooks.SetSuppressedMouseButtons(null);
             Record(buttons: 0x02AA);
@@ -110,6 +112,16 @@ namespace PadForge.Tests
         }
 
         private void Watch() => InputHookManager.Capture.Start(_other, () => true);
+
+        /// <summary>This PC is a handheld whose buttons type these keys, button
+        /// 1 the first of them. The test host sends nothing, so what the engine
+        /// types again is lost.</summary>
+        private static HandheldChordEngine Handheld(params int[][] buttons)
+        {
+            var engine = new HandheldChordEngine();
+            engine.SetChords(buttons.Select((keys, i) => new HandheldChordDefinition { Name = "Button", Button = i + 1, Keys = keys }));
+            return InputHookManager.ChordEngine = engine;
+        }
 
         /// <summary>One key event at the hook. True when the hook swallows
         /// it.</summary>
@@ -291,26 +303,60 @@ namespace PadForge.Tests
         [Fact]
         public void AHandheldsButton_WorksHere_AndCannotTakeTheShortcut()
         {
-            var engine = new HandheldChordEngine();
-            engine.SetChords([new HandheldChordDefinition { Name = "B", Button = 1, Keys = [VkB] }, new HandheldChordDefinition { Name = "Z", Button = 2, Keys = [VkZ] }]);
-            var before = InputHookManager.ChordEngine;
-            InputHookManager.ChordEngine = engine;
-            try
-            {
-                Watch();
-                Assert.True(Key(VkB, true));
-                Assert.True(engine.IsButtonDown(1));
-                Assert.True(Key(VkB, false));
-                Assert.Empty(_other.Take());
+            var engine = Handheld([VkB], [VkZ]);
+            Watch();
+            Assert.True(Key(VkB, true));
+            Assert.True(engine.IsButtonDown(1));
+            Assert.True(Key(VkB, false));
+            Assert.Empty(_other.Take());
 
-                Assert.True(Key(VkCtrl, true) && Key(VkAlt, true) && Key(VkShift, true));
-                Assert.True(InputHookManager.Capture.Runs);
-                Assert.True(Key(VkZ, true));
-                Assert.Equal(WatchCaptureEnd.Shortcut, _other.Why);
-                foreach (int vk in new[] { VkCtrl, VkAlt, VkShift, VkZ }) Assert.True(Key(vk, false));
-                Assert.False(InputHookManager.Capture.NeedsHooks);
-            }
-            finally { InputHookManager.ChordEngine = before; }
+            Assert.True(Key(VkCtrl, true) && Key(VkAlt, true) && Key(VkShift, true));
+            Assert.True(InputHookManager.Capture.Runs);
+            Assert.True(Key(VkZ, true));
+            Assert.Equal(WatchCaptureEnd.Shortcut, _other.Why);
+            foreach (int vk in new[] { VkCtrl, VkAlt, VkShift, VkZ }) Assert.True(Key(vk, false));
+            Assert.False(InputHookManager.Capture.NeedsHooks);
+        }
+
+        /// <summary>Such a button types the Windows key with a letter, or Alt
+        /// with one. The letter is the button's, and the other PC hears the
+        /// Windows key or the Alt alone, which would open a menu there. A Ctrl
+        /// between its down and its up keeps the menu shut, and none is needed
+        /// when one is held.</summary>
+        [Theory]
+        [InlineData(VkWindows)]
+        [InlineData(VkAlt)]
+        public void AHandheldsButton_OpensNoMenuThere(int vk)
+        {
+            var engine = Handheld([vk, VkD]);
+            Watch();
+            Assert.True(Key(vk, true) && Key(VkD, true));
+            Assert.True(engine.IsButtonDown(1));
+            Assert.True(Key(VkD, false) && Key(vk, false));
+            Assert.Equal([$"KeyDown {vk:X}", "KeyDown 11", "KeyUp 11", $"KeyUp {vk:X}"], _other.Take());
+
+            foreach (int key in (int[])[VkCtrl, vk, VkD]) Assert.True(Key(key, true));
+            foreach (int key in (int[])[VkD, vk, VkCtrl]) Assert.True(Key(key, false));
+            Assert.Equal(["KeyDown A2", $"KeyDown {vk:X}", $"KeyUp {vk:X}", "KeyUp A2"], _other.Take());
+        }
+
+        /// <summary>The menu that has to stay shut is on the PC that has the
+        /// Windows key. Held since before the capture it is this one, and the
+        /// other PC hears nothing. A key that the capture took is on neither
+        /// once the capture is over.</summary>
+        [Fact]
+        public void TheMenuStaysShutOnThePcThatHasTheKey()
+        {
+            Key(VkWindows, true);
+            Watch();
+            Assert.False(InputHookManager.Capture.Mask());
+            Key(VkWindows, false);
+            Assert.Empty(_other.Take());
+
+            Key(VkWindows, true);
+            InputHookManager.Capture.End(_other, WatchCaptureEnd.Asked);
+            Assert.True(InputHookManager.Capture.Mask());
+            Assert.Equal(["KeyDown 5B", "all up"], _other.Take());
         }
 
         /// <summary>The mouse moves, turns and presses nothing for this PC's

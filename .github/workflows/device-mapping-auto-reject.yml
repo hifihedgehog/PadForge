@@ -44,7 +44,6 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       ISSUE_NUMBER: ${{ github.event.issue.number }}
       ISSUE_AUTHOR_ASSOCIATION: ${{ github.event.issue.author_association }}
-      ISSUE_BODY: ${{ github.event.issue.body }}
       REPO: ${{ github.repository }}
     steps:
       - name: Skip project members
@@ -67,7 +66,7 @@ jobs:
         run: |
           set -euo pipefail
           BODY_FILE="$(mktemp)"
-          printf '%s' "${ISSUE_BODY:-}" > "$BODY_FILE"
+          jq -r '.issue.body // ""' "$GITHUB_EVENT_PATH" > "$BODY_FILE"
           # Match a markdown table cell that still holds the placeholder.
           # Does not match the checklist sentence "every FILL IN placeholder"
           # because that has no leading pipe.

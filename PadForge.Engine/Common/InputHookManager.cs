@@ -254,7 +254,7 @@ namespace PadForge.Engine.Common
         // the mouse hook eats does reach it (MouseMotionConsume).
         private static readonly bool[] _hookedKeyState = new bool[256];
         private static volatile bool _hasHookedKeys;
-        private static readonly bool[] _hookedMouseState = new bool[5]; // L, M, R, X1, X2 (MouseMessageToButtonId)
+        private static readonly bool[] _hookedMouseState = new bool[5]; // L, M, R, X1, X2 (PressedButton)
         private static volatile bool _hasHookedMouse;
 
         // Keys and buttons whose down the hook let through to Windows and
@@ -683,7 +683,8 @@ namespace PadForge.Engine.Common
 
         /// <summary>
         /// Updates the static set of mouse button identifiers to suppress.
-        /// Button IDs: 0=Left, 1=Middle, 2=Right, 3=XButton1, 4=XButton2.
+        /// Button IDs: 0=Left, 1=Middle, 2=Right, 3=XButton1, 4=XButton2, each
+        /// the mouse's own button (<see cref="PressedButton"/>).
         /// Pass an empty set to stop suppressing mouse input. A held button
         /// keeps its state, as a key does.
         /// </summary>
@@ -867,11 +868,8 @@ namespace PadForge.Engine.Common
             _notedAt = NotedClock();
             Capture.NoteHeld(key => _passedKeyDown[key]);
 
-            // The hook's left and right button are the ones the user made them,
-            // and Windows tells of those the mouse has.
-            bool swapped = RawInputListener.ButtonsSwapped();
             for (int i = 0; i < 5; i++)
-                _passedMouseDown[i] = RawInputListener.IsButtonHeld(swapped && i is 0 or 2 ? 2 - i : i, isHeld);
+                _passedMouseDown[i] = RawInputListener.IsButtonHeld(i, isHeld);
         }
 
         /// <summary>A key that was noted is not held by the user, or not any
@@ -1130,14 +1128,25 @@ namespace PadForge.Engine.Common
                 : MouseMotionConsume.HandleWheel(units, sideways, flags, extraInfo);
         }
 
+        /// <summary>The button that was pressed, by the mouse's own order. Once
+        /// the user has swapped the left and the right one, Windows gives the
+        /// hook the other one's name (<see cref="RawInputListener.ButtonsSwapped"/>).
+        /// The mappings, a handheld's chord with its replay, and PadForge's
+        /// virtual mouse go by the one that was pressed. A finger's or a pen's
+        /// click has no such button and keeps its name.</summary>
+        private static int PressedButton(int buttonId, IntPtr extraInfo)
+            => buttonId is 0 or 2 && !OwnTouch.IsTouch(extraInfo) && RawInputListener.ButtonsSwapped() ? 2 - buttonId : buttonId;
+
         /// <summary>The mouse hook's decision for one button event: true when
-        /// the hook swallows it. Split from the callback so it runs without a
-        /// hook.</summary>
-        internal static bool HandleMouseButton(int buttonId, bool isDown, IntPtr extraInfo, uint flags)
+        /// the hook swallows it. <paramref name="asUsed"/> is the button as
+        /// Windows names it to the hook. Split from the callback so it runs
+        /// without a hook.</summary>
+        internal static bool HandleMouseButton(int asUsed, bool isDown, IntPtr extraInfo, uint flags)
         {
             // PadForge's own output is no physical button (OutputTag), and
             // neither is a click of its own virtual HID mouse (OwnHidOutput).
             if (extraInfo == OutputTag) return false;
+            int buttonId = PressedButton(asUsed, extraInfo);
             if ((flags & LLMHF_INJECTED) == 0 && OwnHidOutput.IsOwnButton(buttonId, isDown)) return false;
             // Nor is a touch of a device that watches this PC (OwnTouch). Its up
             // passes as well when it comes late.
@@ -1151,7 +1160,8 @@ namespace PadForge.Engine.Common
                 return true;
             if (!OwnTouch.IsTouch(extraInfo))
             {
-                var verdict = Capture.Button(buttonId, isDown);
+                // The other PC gets the button as the user made it.
+                var verdict = Capture.Button(asUsed, isDown);
                 if (verdict != CaptureVerdict.NotMine) return verdict == CaptureVerdict.Swallow;
             }
             if (buttonId < 0 || buttonId >= 5) return !_consumePaused && _suppressedMouseButtons.Contains(buttonId);

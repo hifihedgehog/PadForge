@@ -369,7 +369,8 @@ namespace PadForge.Engine.Common
         }
 
         /// <summary>One event of a mouse button, in the hook's numbers: 0 left,
-        /// 1 middle, 2 right, 3 and 4 at the side.</summary>
+        /// 1 middle, 2 right, 3 and 4 at the side. The left and the right one are
+        /// swapped here when the user swapped them.</summary>
         public CaptureVerdict Button(int button, bool isDown)
         {
             lock (_gate)

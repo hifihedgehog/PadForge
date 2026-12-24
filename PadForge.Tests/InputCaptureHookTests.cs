@@ -804,6 +804,37 @@ namespace PadForge.Tests
             Assert.False(Button(0, false));
         }
 
+        /// <summary>The user swapped the left and the right button. Windows then
+        /// calls the mouse's left one the right one when it asks the hook, and
+        /// Raw Input, which a mapping reads, does not. The mapped one is
+        /// consumed, and the other one still clicks. The virtual mouse's left
+        /// click is known as PadForge's. A finger's click stays the left one,
+        /// and so does the button another PC gets.</summary>
+        [Fact]
+        public void WithTheButtonsSwapped_TheMappedOneIsTheOnePressed()
+        {
+            RawInputListener.ButtonsSwapped = () => true;
+            _hooks.SetSuppressedMouseButtons(new HashSet<int> { 0 });
+            Assert.True(Button(2, true));
+            Assert.Equal([true, false, false, false, false], ButtonsForAMapping()[..5]);
+            Assert.True(Button(2, false));
+            Assert.DoesNotContain(true, ButtonsForAMapping());
+            Assert.False(Button(0, true) || Button(0, false));
+            Assert.False(Button(1, true) || Button(1, false));
+
+            OwnHidOutput.NoteButton(0, down: true);
+            Assert.False(Button(2, true));
+            OwnHidOutput.NoteButton(0, down: false);
+            Assert.False(Button(2, false));
+            Assert.True(Button(2, true) && Button(2, false));
+
+            Assert.True(Button(0, true, Finger) && Button(0, false, Finger));
+
+            Watch();
+            Assert.True(Button(0, true) && Button(0, false));
+            Assert.Equal(["ButtonDown 1", "ButtonUp 1"], _other.Take());
+        }
+
         /// <summary>The same for a button that no mapping took when it went
         /// down, and that is held through a security prompt.</summary>
         [Fact]

@@ -1483,6 +1483,45 @@ namespace PadForge.Tests
             Assert.Empty(pair.Messages);
         }
 
+        /// <summary>Alt and the Windows key open a menu when they come up and nothing was pressed meanwhile. Nobody meant that where the capture
+        /// ends, the way falls silent, the permission goes or the stream is over, so Ctrl comes in between.</summary>
+        [Theory]
+        [InlineData(0, 0x38, false, "capture")]
+        [InlineData(0, 0x38, true, "capture")]
+        [InlineData(0, 0x5B, true, "capture")]
+        [InlineData(0x5C, 0x5C, true, "capture")]
+        [InlineData(0x12, 0x38, false, "silence")]
+        [InlineData(0, 0x5B, true, "silence")]
+        [InlineData(0, 0x38, false, "permission")]
+        [InlineData(0, 0x38, false, "stream")]
+        public void AltAndWindows_OpenNoMenuAtTheEnd(int code, int scan, bool extended, string end)
+        {
+            var pair = new Pair();
+            pair.Event(Key(true, code, scan, extended));
+            if (end == "capture") pair.Event(s_releaseAll);
+            else if (end == "silence") { pair.Dead = true; pair.Turn(2 * Second); }
+            else if (end == "permission") pair.Receiver.Output = null;
+            else pair.Receiver.Close();
+            Assert.Equal([Key(true, code, scan, extended), Key(true, 0x11, 0x1D), Key(false, 0x11, 0x1D), Key(false, code, scan, extended)],
+                pair.Notes.Events.Select(e => e.Input));
+        }
+
+        /// <summary>A user who lets go of Alt means its menu, and no other key opens one.</summary>
+        [Fact]
+        public void WhereAMenuIsMeantOrNoneOpens_NoCtrlComesIn()
+        {
+            var pair = new Pair();
+            pair.Event(Key(true, 0, 0x38));
+            pair.Event(Key(false, 0, 0x38));
+            Assert.Equal([Key(true, 0, 0x38), Key(false, 0, 0x38)], pair.Notes.Events.Select(e => e.Input));
+            pair.Notes.Events.Clear();
+            pair.Event(Key(true, 0, 0x2A));
+            pair.Event(Key(true, 0, 0x11));
+            pair.Event(s_releaseAll);
+            Assert.Equal(4, pair.Notes.Events.Count);
+            Assert.DoesNotContain(pair.Notes.Events, e => e.Input.Scan == 0x1D);
+        }
+
         /// <summary>The bytes come from another PC. Nothing is thrown, no key and no button comes out that does not exist, and everything goes up at the end.</summary>
         [Fact]
         public void InventedMessages_DoNoHarm()

@@ -596,6 +596,38 @@ namespace PadForge.Tests
             Assert.Equal($"{key}+ {key}-", rig.Sent());
         }
 
+        /// <summary>The page is left, or a linked PC stops, while Alt or the
+        /// Windows key is all that is held. No menu opens on this PC, whichever
+        /// way its end comes.</summary>
+        [Theory]
+        [InlineData("page")]
+        [InlineData("capture")]
+        [InlineData("silence")]
+        [InlineData("stream")]
+        public void AltOrTheWindowsKeyAlone_OpensNoMenuAtTheEnd(string end)
+        {
+            foreach (var (code, scan, extended, key) in new[] { ("AltLeft", 0x38, false, "38"), ("MetaLeft", 0x5B, true, "E05B") })
+            {
+                using var rig = new Rig();
+                if (end == "page")
+                {
+                    void Says(string json) => PlayPageInput.Give(System.Text.Json.JsonSerializer.Deserialize<System.Text.Json.JsonElement>(json), rig.Input);
+                    Says($$"""{"type":"key","code":"{{code}}","on":true}""");
+                    Says("""{"type":"letGo"}""");
+                }
+                else
+                {
+                    var receiver = new PlayInputReceiver { Output = rig.Input };
+                    var sender = new PlayInputSender(m => receiver.OnMessage(m, 0, new byte[PlayInputWire.AnswerSize]));
+                    sender.Event(new PlayInputEvent(PlayInputKind.KeyDown, extended, 0, (ushort)scan), 0, 0, 0);
+                    if (end == "capture") sender.Event(new PlayInputEvent(PlayInputKind.ReleaseAll, false, 0, 0), 0, 0, 0);
+                    else if (end == "stream") receiver.Close();
+                    else for (int i = 1; i <= 10; i++) receiver.Tick(i * PlayInputReceiver.Beat.Ticks);
+                }
+                Assert.Equal($"{key}+ 11/1D+ 11/1D- {key}-", rig.Sent());
+            }
+        }
+
         // ─────────────────────────────────────────────
         //  What counts, and when everything goes up
         // ─────────────────────────────────────────────

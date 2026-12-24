@@ -44,6 +44,9 @@ public readonly record struct PlayInputEvent(PlayInputKind Kind, bool Extended, 
     internal bool IsModifier => Kind == PlayInputKind.KeyDown && (Code != 0
         ? Code is >= 0x10 and <= 0x12 or >= 0xA0 and <= 0xA5 or 0x5B or 0x5C
         : (Scan & 0x7F) is 0x1D or 0x38 || (Scan & 0x7F) is 0x2A or 0x36 && !Extended || (Scan & 0x7F) is 0x5B or 0x5C && Extended);
+
+    /// <summary>Alt and the Windows key, which open a menu when they come up and nothing was pressed meanwhile.</summary>
+    internal bool OpensAMenu => IsModifier && (Code != 0 ? Code is 0x12 or 0xA4 or 0xA5 or 0x5B or 0x5C : (Scan & 0x7F) is 0x38 or 0x5B or 0x5C);
 }
 
 /// <summary>What the streaming PC does with the other PC's touch, mouse and keyboard. Called from several threads, one call at a time,
@@ -582,6 +585,8 @@ internal sealed class PlayInputReceiver
         }
     }
 
+    private static readonly PlayInputEvent s_ctrl = new(PlayInputKind.KeyDown, false, 0x11, 0x1D);
+
     private void Do(in PlayInputEvent input)
     {
         if (_output == null) return;
@@ -633,6 +638,12 @@ internal sealed class PlayInputReceiver
             if (_fingers[i] is { } at) gone[count++] = new PlayTouch(i, PlayTouchPhase.Cancel, at.X, at.Y);
         Array.Clear(_fingers);
         Touch(gone[..count]);
+        // Nobody meant to open a menu here, so Ctrl comes in between.
+        if (_down.Any(key => _held[key].OpensAMenu))
+        {
+            Apply(s_ctrl);
+            GoesUp(s_ctrl);
+        }
         foreach (int key in _down) GoesUp(_held[key]);
         _down.Clear();
     }

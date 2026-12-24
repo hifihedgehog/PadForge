@@ -208,7 +208,7 @@ namespace PadForge.Views
             FullScreenBar.IsOpen = false;
             _capture.Dispose();
             Session.End();
-            _player?.Dispose();
+            PutAway();
         }
 
         // ─────────────────────────────────────────────
@@ -229,15 +229,12 @@ namespace PadForge.Views
         }
 
         /// <summary>Another watch, or none after an end. The last picture stays
-        /// behind the panel.</summary>
+        /// until the panel hides it, or the window would be black for a
+        /// moment.</summary>
         private void TakeWatch()
         {
-            if (_player != null)
-            {
-                Behind.Source = _player.Still() ?? Behind.Source;
-                _player.Dispose();
-                _player = null;
-            }
+            if (Session.Watch == null && Screen.Visibility == Visibility.Visible) return;
+            PutAway();
             if (Session.Watch is not { } watch || _play == null) return;
             Behind.Source = null;
             _player = _play(watch);
@@ -245,6 +242,12 @@ namespace PadForge.Views
             _player.Fails += Session.PictureFails;
             Tune();
             Screen.Child = _player.Element;
+        }
+
+        private void PutAway()
+        {
+            _player?.Dispose();
+            _player = null;
         }
 
         private void Tune()
@@ -267,7 +270,12 @@ namespace PadForge.Views
             Stage.Cursor = null;
             // The picture lies over the panel until that is drawn. The window
             // would be black for a moment otherwise.
-            Dispatcher.BeginInvoke(DispatcherPriority.Loaded, () => { if (Session.Panel != null) Screen.Visibility = Visibility.Hidden; });
+            Dispatcher.BeginInvoke(DispatcherPriority.Loaded, () =>
+            {
+                if (Session.Panel == null) return;
+                Screen.Visibility = Visibility.Hidden;
+                if (Session.Watch == null) PutAway();
+            });
         }
 
         /// <summary>The room for the picture, in the display's pixels.</summary>

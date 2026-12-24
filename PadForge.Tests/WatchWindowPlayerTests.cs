@@ -209,9 +209,10 @@ namespace PadForge.Tests
             Until(() => pc.There.Heard.Any(said => said.Contains("\"leave\"")), "the other PC did not hear of the end");
         });
 
-        /// <summary>Somebody ends it on the other PC. The last picture lies
-        /// behind the words, and the button that comes with them brings the
-        /// screen again.</summary>
+        /// <summary>Somebody ends it on the other PC. The picture stays until the
+        /// words are drawn, so the window is never black. It lies behind them
+        /// then, and the button that comes with them brings the screen
+        /// again.</summary>
         [Fact]
         public void AfterAnEnd_TheButtonBringsTheScreenAgain() => Run(pc =>
         {
@@ -219,10 +220,13 @@ namespace PadForge.Tests
             pc.See();
             var first = pc.Player;
             nint picture = ((WatchHost)first.Element).Handle;
+            int lastSeen = 0;
+            window.Screen.IsVisibleChanged += (_, _) => { if (!window.Screen.IsVisible) lastSeen = NumberOf(first.Still()); };
             pc.Talk.End("{\"type\":\"ended\",\"why\":\"stopped\"}");
             Until(() => window.Session.Panel is { Again: true, CanPress: true }, "the window did not hear of the end");
             Assert.Equal(Pictures, NumberOf(window.Behind.Source));
             Until(() => !IsWindow(picture) && window.Screen.Visibility == Visibility.Hidden, "the picture is still there");
+            Assert.Equal(Pictures, lastSeen);
 
             window.Session.PanelCommand.Execute(null);
             Assert.Null(window.Behind.Source);

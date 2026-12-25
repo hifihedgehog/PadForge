@@ -169,6 +169,61 @@ namespace PadForge.Tests
             finally { SettingsManager.UserDevices = saved; }
         }
 
+        /// <summary>Mouse Move and Mouse Scroll added their push once a pass,
+        /// so 500 passes a second moved half as far as the default 1000, and
+        /// 4000 four times as far. A push counts the length of its pass now,
+        /// and the default rate keeps its speed.</summary>
+        [Theory]
+        [InlineData(1000, false)]
+        [InlineData(500, false)]
+        [InlineData(4000, false)]
+        [InlineData(125, true)]
+        public void AMouseStepGoesAsFarAtEveryPollingRate(int hz, bool extended)
+        {
+            var im = new InputManager();
+            im.PassTicks = System.Diagnostics.Stopwatch.Frequency / hz;
+            MacroItem Step(MacroActionType type, float sensitivity)
+            {
+                var m = new MacroItem { IsEnabled = true, TriggerMode = MacroTriggerMode.Always };
+                m.Actions.Add(new MacroAction { Type = type, AxisTarget = MacroAxisTarget.RightStickX, MouseSensitivity = sensitivity });
+                return m;
+            }
+            var macros = new[] { Step(MacroActionType.MouseMove, 10), Step(MacroActionType.MouseScroll, 1) };
+
+            InputManager.DrainPendingMouseMoveForTests();
+            InputManager.DrainPendingScrollForTests();
+            int moved = 0, scrolled = 0;
+            for (int pass = 0; pass < hz; pass++)
+            {
+                if (extended)
+                {
+                    var raw = RawHidState.Create(8, 32, 1);
+                    raw.Axes[3] = short.MaxValue;
+                    im.EvaluateSlotMacrosExtended(ref raw, macros);
+                }
+                else
+                {
+                    var gp = new Gamepad { ThumbRX = short.MaxValue };
+                    im.EvaluateSlotMacros(ref gp, macros);
+                }
+                moved += InputManager.DrainPendingMouseMoveForTests().Dx;
+                scrolled += InputManager.DrainPendingScrollForTests().Vertical;
+            }
+            // One second at full deflection: Sensitivity times 1000.
+            Assert.InRange(moved, 9990, 10010);
+            Assert.InRange(scrolled / 120, 998, 1001);
+        }
+
+        /// <summary>The polling loop measures each pass from the start of the
+        /// one before it, and the first one after a rest takes the rate's own
+        /// length.</summary>
+        [Fact]
+        public void TheLoopSaysHowLongEachPassIs()
+        {
+            string loop = ExtrasPageTests.RepoText("PadForge.App", "Common", "Input", "InputManager.cs");
+            Assert.Matches(@"lastPassStart = passStart;\s+PassTicks = passGap != 0 \? passGap : Stopwatch\.Frequency / rateHz;", loop);
+        }
+
         // C177: injected keys lost the extended-key prefix.
 
         /// <summary>The E0 keys need the extended flag or the OS types their

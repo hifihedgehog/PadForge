@@ -2526,6 +2526,7 @@ namespace PadForge.Common.Input
                             : 1.0 / rateHz;
                     long passGap = lastPassStart != 0 ? passStart - lastPassStart : 0;
                     lastPassStart = passStart;
+                    PassTicks = passGap != 0 ? passGap : Stopwatch.Frequency / rateHz;
 
                     try
                     {

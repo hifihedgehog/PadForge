@@ -6604,7 +6604,8 @@ namespace PadForge.ViewModels
 
         private float _mouseSensitivity = 10f;
 
-        /// <summary>For MouseMove/MouseScroll: pixels (or scroll units) per frame at full deflection. Range 1-100.</summary>
+        /// <summary>For MouseMove/MouseScroll: pixels (or scroll units) per millisecond at full deflection, whatever the
+        /// polling rate. Range 1-100.</summary>
         public float MouseSensitivity
         {
             get => _mouseSensitivity;

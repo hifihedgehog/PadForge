@@ -3297,6 +3297,18 @@ namespace PadForge.Common.Input
         private OutputCause LatchOutputCause(MacroAction a, bool readsPressure)
             => readsPressure && a.PressureScaledRate ? a.LatchCause.And(DeviceAxisCause(a)) : a.LatchCause;
 
+        /// <summary>How long the pass under way is, from the start of the one
+        /// before it, in Stopwatch ticks. The polling loop sets it.</summary>
+        internal long PassTicks = Stopwatch.Frequency / PadForge.Engine.Common.Mapping.SourceCoercion.ReferencePassHz;
+
+        /// <summary>The pass under way in passes of the default polling rate,
+        /// which a Mouse Move or Mouse Scroll step's Sensitivity counts in: 1
+        /// at 1000 Hz, 2 at 500 Hz. A stall counts for 50 ms at most, as it
+        /// does for a mouse mapping.</summary>
+        private float ReferencePasses()
+            => KeyboardMouseVirtualController.ClampSubmitDt((double)PassTicks / Stopwatch.Frequency)
+                * PadForge.Engine.Common.Mapping.SourceCoercion.ReferencePassHz;
+
         /// <summary>Executes a single continuous action (no advance logic).</summary>
         private void ExecuteSingleAction(ref Gamepad gp, MacroItem macro, MacroAction action)
         {
@@ -3339,7 +3351,7 @@ namespace PadForge.Common.Input
                     float deflection = useDevice ? ReadAxisFromDeviceAsMouse(action)
                         : ReadAxisAsMouse(in gp, action.AxisTarget);
                     if (action.InvertAxis) deflection = -deflection;
-                    action.MouseAccumulator += deflection * action.MouseSensitivity;
+                    action.MouseAccumulator += deflection * action.MouseSensitivity * ReferencePasses();
                     int delta = (int)action.MouseAccumulator;
                     action.MouseAccumulator -= delta;
                     bool isY = useDevice
@@ -3353,7 +3365,7 @@ namespace PadForge.Common.Input
                     float deflection = useDevice ? ReadAxisFromDeviceAsMouse(action)
                         : ReadAxisAsMouse(in gp, action.AxisTarget);
                     if (action.InvertAxis) deflection = -deflection;
-                    action.MouseAccumulator += deflection * action.MouseSensitivity;
+                    action.MouseAccumulator += deflection * action.MouseSensitivity * ReferencePasses();
                     int delta = (int)action.MouseAccumulator;
                     action.MouseAccumulator -= delta;
                     if (delta != 0)
@@ -6449,7 +6461,7 @@ namespace PadForge.Common.Input
                     float deflection = useDevice ? ReadAxisFromDeviceAsMouse(action)
                         : ReadAxisAsMouseRaw(in raw, action.AxisTarget);
                     if (action.InvertAxis) deflection = -deflection;
-                    action.MouseAccumulator += deflection * action.MouseSensitivity;
+                    action.MouseAccumulator += deflection * action.MouseSensitivity * ReferencePasses();
                     int delta = (int)action.MouseAccumulator;
                     action.MouseAccumulator -= delta;
                     bool isY = useDevice
@@ -6463,7 +6475,7 @@ namespace PadForge.Common.Input
                     float deflection = useDevice ? ReadAxisFromDeviceAsMouse(action)
                         : ReadAxisAsMouseRaw(in raw, action.AxisTarget);
                     if (action.InvertAxis) deflection = -deflection;
-                    action.MouseAccumulator += deflection * action.MouseSensitivity;
+                    action.MouseAccumulator += deflection * action.MouseSensitivity * ReferencePasses();
                     int delta = (int)action.MouseAccumulator;
                     action.MouseAccumulator -= delta;
                     if (delta != 0)

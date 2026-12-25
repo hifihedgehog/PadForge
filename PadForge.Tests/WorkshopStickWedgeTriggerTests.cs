@@ -99,8 +99,8 @@ namespace PadForge.Tests
         [Fact]
         public void BareAxisDescriptor_WithoutShape_KeepsTheEntryDefaults()
         {
-            // Control: no shape carried, the entry stays the picker default
-            // (full axis, 50 percent), the pre-v12 form.
+            // Control: no shape carried, the entry stays the picker default:
+            // for a stick the half above its rest, past 50 percent.
             var data = Materialize(new TranslatedMacro
             {
                 Name = "Tap F5 (dpad_north)",
@@ -111,7 +111,7 @@ namespace PadForge.Tests
             });
 
             Assert.Equal(
-                "in:00000000-0000-0000-0000-000000000000:ax:LeftStickY:0:0:50:0",
+                "in:00000000-0000-0000-0000-000000000000:ax:LeftStickY:1:0:50:0",
                 data.TriggerInputs);
         }
 

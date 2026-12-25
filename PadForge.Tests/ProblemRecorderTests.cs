@@ -349,9 +349,9 @@ namespace PadForge.Tests
             finally { RecordingCapture.Active = before; }
             string path = recorder.Stop(wait: true).Path;
             // W is bit 23 of the second word, Q bit 17, and the typed key bit
-            // 40 of the fourth.
+            // 40 of the fourth. 5 after Q changes nothing in the frame.
             Assert.Equal(new[] { "kk1=0x0000000000800000", "kk3=0x0000010000000000", "kk1=0x0000000000820000", "kk3=0x0000000000000000" },
-                RecorderTestKit.Events(path).Where(e => e.Layer == RecordingCodec.LayerOutput && !e.Payload.StartsWith("full", StringComparison.Ordinal))
+                RecorderTestKit.Events(path).Where(e => e.Layer == RecordingCodec.LayerOutput)
                     .SelectMany(e => e.Payload.Split(' ')).Where(t => t.StartsWith("kk", StringComparison.Ordinal)));
         }
 

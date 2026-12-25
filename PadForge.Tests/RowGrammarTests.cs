@@ -356,6 +356,20 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>A trigger's Activator Mode offers a button that is not
+        /// held in general words, While Not Held. It read Release to Aim,
+        /// which is the gyro card's word for its own.</summary>
+        [Fact]
+        public void TheTriggerRoutingActivatorMode_SaysNothingOfAiming()
+        {
+            var page = Page();
+            string TextOf(string mode) => (string)page.Descendants()
+                .Single(e => e.Name.LocalName == "ComboBox" && (string)e.Attribute("SelectedValue") == "{Binding " + mode + ", Mode=TwoWay}")
+                .Elements().Single(e => (string)e.Attribute("Tag") == "ReleaseToEngage").Attribute("Content");
+            foreach (string side in new[] { "Left", "Right" })
+                Assert.StartsWith("{Binding Pad_GyroActivation_Release,", TextOf(side + "TriggerRouteActivatorMode"));
+        }
+
         private static bool HoldsSlider(XElement row) => row.Elements().Any(e => e.Name.LocalName == "Slider");
 
         /// <summary>The Flick Stick card's sliders end at one line: its rows

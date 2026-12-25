@@ -7277,7 +7277,7 @@
                                                       common:ComboBoxWidthBehavior.SizeToItems="True" common:ComboBoxWidthBehavior.WidthGroup="TriggerRoutingCombos">
                                                 <ComboBoxItem Content="{Binding Settings_GyroAimEngageMode_Hold, Source={x:Static strings:Strings.Instance}}" Tag="Hold"/>
                                                 <ComboBoxItem Content="{Binding Settings_GyroAimEngageMode_Toggle, Source={x:Static strings:Strings.Instance}}" Tag="Toggle"/>
-                                                <ComboBoxItem Content="{Binding Settings_GyroAimEngageMode_ReleaseToEngage, Source={x:Static strings:Strings.Instance}}" Tag="ReleaseToEngage"/>
+                                                <ComboBoxItem Content="{Binding Pad_GyroActivation_Release, Source={x:Static strings:Strings.Instance}}" Tag="ReleaseToEngage"/>
                                                 <ComboBoxItem Content="{Binding Pad_TriggerRouting_ActivatorMode_AlwaysOn, Source={x:Static strings:Strings.Instance}}" Tag="AlwaysOn"/>
                                             </ComboBox>
                                             <ui:Button Command="{Binding ResetLeftTriggerRouteActivatorModeCommand}" Style="{StaticResource ResetButton}"
@@ -7368,7 +7368,7 @@
                                                       common:ComboBoxWidthBehavior.SizeToItems="True" common:ComboBoxWidthBehavior.WidthGroup="TriggerRoutingCombos">
                                                 <ComboBoxItem Content="{Binding Settings_GyroAimEngageMode_Hold, Source={x:Static strings:Strings.Instance}}" Tag="Hold"/>
                                                 <ComboBoxItem Content="{Binding Settings_GyroAimEngageMode_Toggle, Source={x:Static strings:Strings.Instance}}" Tag="Toggle"/>
-                                                <ComboBoxItem Content="{Binding Settings_GyroAimEngageMode_ReleaseToEngage, Source={x:Static strings:Strings.Instance}}" Tag="ReleaseToEngage"/>
+                                                <ComboBoxItem Content="{Binding Pad_GyroActivation_Release, Source={x:Static strings:Strings.Instance}}" Tag="ReleaseToEngage"/>
                                                 <ComboBoxItem Content="{Binding Pad_TriggerRouting_ActivatorMode_AlwaysOn, Source={x:Static strings:Strings.Instance}}" Tag="AlwaysOn"/>
                                             </ComboBox>
                                             <ui:Button Command="{Binding ResetRightTriggerRouteActivatorModeCommand}" Style="{StaticResource ResetButton}"

@@ -931,7 +931,11 @@ namespace PadForge.Engine
             if (ScaledMagnitude(force, overallGain) == 0)
             {
                 if (!listed)
+                {
+                    // The rumble takes the main effect from the force.
+                    _forceSent = null;
                     return SetHapticForces(device, v.LeftMotorSpeed, v.RightMotorSpeed);
+                }
                 if (_main.Created)
                     StopAndDestroyHapticEffect(device);
                 return (_condition.Created && _conditionAsked == condition) || AskForCondition(device, condition, overallGain);

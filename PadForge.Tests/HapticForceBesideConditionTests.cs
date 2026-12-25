@@ -186,6 +186,29 @@ public sealed class HapticForceBesideConditionTests
         Assert.Empty(h.Allocated);
     }
 
+    /// <summary>A device with nothing but a constant force plays a friction
+    /// as rumble while there is no force, and that rumble is a constant force
+    /// too. The game's force takes its place when it comes back as it
+    /// was.</summary>
+    [Fact]
+    public void AForceThatComesBack_TakesTheRumblesPlace()
+    {
+        using var h = Device();
+        h.Set("HapticFeatures", SDL_HAPTIC_CONSTANT);
+        h.Set("HapticStrategy", HapticEffectStrategy.Constant);
+        var game = new FfbGame();
+        game.Force(5000);
+        game.Friction(4000);
+        Pass(h, game);
+        Assert.Equal(16380, h.Writes[^1].constant.level);
+        game.EndForce();
+        Assert.Equal(Update, Pass(h, game));
+        Assert.NotEqual(16380, h.Writes[^1].constant.level);
+        game.Force(5000);
+        Assert.Equal(Update, Pass(h, game));
+        Assert.Equal(16380, h.Writes[^1].constant.level);
+    }
+
     /// <summary>The game closes, or the device leaves its controller, while
     /// both play: neither stays on the device.</summary>
     [Fact]

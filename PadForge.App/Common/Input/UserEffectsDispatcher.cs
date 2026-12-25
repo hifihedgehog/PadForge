@@ -309,20 +309,25 @@ namespace PadForge.Common.Input
         // Bluetooth volumes reach only PadForge's own stream.
         private static readonly System.Collections.Concurrent.ConcurrentDictionary<Guid, (string Path, HMProfile Profile)> s_headphoneLowered = new();
 
-        // Sony pads whose motors turn, by the last frame that landed on each,
-        // and the slot that sent it. The firmware holds a rumble until a report
-        // ends it (#434), so a pad would shake on once nobody writes it any
-        // more. StopOrphanedMotors stops the pads no slot drives, and
+        // Sony pads whose motors turn and DualSenses with a trigger effect on,
+        // by the last frame that landed on each, and the slot that sent it. The
+        // firmware holds both until a report ends them (#434), so a pad would
+        // shake on, or keep its triggers stiff, once nobody writes it any more.
+        // StopOrphanedMotors stops the pads no slot drives, and
         // ReleaseAudioRoutes all of them. An entry changes under s_writeGate
         // alone, in place, so the frames of a rumble allocate nothing here.
-        // A pad that a peer's game left running comes in with slot -1
-        // (MovePeerEffects).
+        // A pad that a peer's game or a pass-through lane's left running comes
+        // in with slot -1 (MovePeerEffects, EndLaneTriggers).
         private sealed class ShakingPad
         {
             public int Slot;
             public string Path;
             public HMProfile Profile;
             public IReadOnlyDictionary<string, object> Frame;
+            public bool Motors;
+            /// <summary>The trigger effects that are on, by their bits in
+            /// valid_flag0.</summary>
+            public byte Triggers;
         }
         private static readonly System.Collections.Concurrent.ConcurrentDictionary<Guid, ShakingPad> s_shaking = new();
 
@@ -620,10 +625,12 @@ namespace PadForge.Common.Input
         private static bool IsDs5Frame(IReadOnlyDictionary<string, object> fields) => fields.ContainsKey("validFlag2");
 
         /// <summary>Lists or clears a pad in <see cref="s_shaking"/> from a frame
-        /// that landed, and returns whether the frame shakes it. A DualSense
-        /// frame that selects no rumble ends the pad's. A DualShock 4 keeps its
-        /// motors as they are when a frame's flag leaves them out. On another PC
-        /// it takes the bytes of every frame, since the flags are SDL's there
+        /// that landed, and returns whether the pad shakes or has a trigger
+        /// effect on after it. A DualSense frame that selects no rumble ends the
+        /// pad's, and a trigger whose bit is clear keeps its effect. A DualShock
+        /// 4 keeps its motors as they are when a frame's flag leaves them out. On
+        /// another PC it takes the bytes of every frame, since the flags are
+        /// SDL's there
         /// (<see cref="PlayStationEffectWriter.SonyEffectBodyOffset"/>).</summary>
         private static bool NoteDeliveredMotors(Guid device, int slot, string path, HMProfile profile,
             IReadOnlyDictionary<string, object> fields)
@@ -634,14 +641,17 @@ namespace PadForge.Common.Input
                 ? (flag0 & 0x03) != 0 || ((byte)fields["validFlag2"] & 0x04) != 0
                 : (flag0 & 0x01) != 0 || RemoteLinkOutputRouter.IsPeerPath(path);
             if (!sets && !ds5) return false;
-            if (!sets || ((byte)fields["rightMotor"] | (byte)fields["leftMotor"]) == 0)
+            bool motors = sets && ((byte)fields["rightMotor"] | (byte)fields["leftMotor"]) != 0;
+            bool listed = s_shaking.TryGetValue(device, out var pad);
+            byte triggers = !ds5 ? (byte)0 : Ds5EffectSynthesizer.TriggersOnAfter(pad?.Triggers ?? 0, flag0,
+                ((byte[])fields["rightTriggerEffect"])[0], ((byte[])fields["leftTriggerEffect"])[0]);
+            if (!motors && triggers == 0)
             {
-                s_shaking.TryRemove(device, out _);
+                if (listed) s_shaking.TryRemove(device, out _);
                 return false;
             }
-            bool listed = s_shaking.TryGetValue(device, out var pad);
             pad ??= new ShakingPad();
-            (pad.Slot, pad.Path, pad.Profile, pad.Frame) = (slot, path, profile, fields);
+            (pad.Slot, pad.Path, pad.Profile, pad.Frame, pad.Motors, pad.Triggers) = (slot, path, profile, fields, motors, triggers);
             if (!listed) s_shaking[device] = pad;
             return true;
         }
@@ -916,15 +926,47 @@ namespace PadForge.Common.Input
                 Path = effects.Path,
                 Profile = ResolveSonyProfile(effects.ProductId, PlayStationEffectWriter.IsBluetoothPath(effects.Path)),
                 Frame = effects.ProductId is PidStandard or PidEdge
-                    ? Ds5EffectSynthesizer.MotorStopFields(triggers: true)
+                    ? Ds5EffectSynthesizer.MotorStopFields(motors: true, Ds5EffectSynthesizer.BothTriggers)
                     : new Dictionary<string, object>
                     {
                         { "btReserved", AudioPassthroughService.Ds4AudioMode(device) },
                         { "lightbar",   new byte[3] },
                     },
+                Motors = true,
+                Triggers = Ds5EffectSynthesizer.BothTriggers,
             };
             return true;
         }
+
+        /// <summary>Ends a game's trigger effects on a DualSense that has left
+        /// the pass-through lane which wrote them: the pad left the slot, or the
+        /// slot went. The pad is listed like one that a peer left, so a slot that
+        /// drives it now says everything again, and with none it gets its stop.
+        /// On the thread pool, since the pad may take a write.</summary>
+        /// <param name="triggers">The effects that are on, by their bits in
+        /// valid_flag0.</param>
+        internal static void EndLaneTriggers(Guid device, string path, ushort productId, byte triggers)
+            => System.Threading.ThreadPool.QueueUserWorkItem(_ =>
+            {
+                try
+                {
+                    lock (s_writeGate)
+                    {
+                        s_shaking.TryGetValue(device, out var pad);
+                        s_shaking[device] = new ShakingPad
+                        {
+                            Slot = -1,
+                            Path = path,
+                            Profile = ResolveSonyProfile(productId, PlayStationEffectWriter.IsBluetoothPath(path)),
+                            Frame = Ds5EffectSynthesizer.MotorStopFields(motors: false, triggers),
+                            Motors = pad?.Motors ?? false,
+                            Triggers = (byte)(triggers | (pad?.Triggers ?? 0)),
+                        };
+                    }
+                    StopOrphanedMotors();
+                }
+                catch { }
+            });
 
         /// <summary>Puts one pad back on its headset and at full Headphone
         /// Volume. Called under s_writeGate. True when nothing is left to put
@@ -948,9 +990,10 @@ namespace PadForge.Common.Input
             return done;
         }
 
-        /// <summary>Stops every pad that shakes, for a slot or for a peer's game,
-        /// puts every pad PadForge left off the headset back on it, and every
-        /// DualSense it left at a lowered Headphone Volume back at full. duaLib
+        /// <summary>Stops every pad that shakes or has a trigger effect on, for a
+        /// slot or for a peer's game, puts every pad PadForge left off the headset
+        /// back on it, and every DualSense it left at a lowered Headphone Volume
+        /// back at full. duaLib
         /// releases a pad when it closes too (duaLibUtils.cpp letGo, from
         /// scePadClose and scePadTerminate), but it turns a DualShock 4's route
         /// off (AudioOutput::Disabled), which would leave Windows audio to the
@@ -1026,8 +1069,9 @@ namespace PadForge.Common.Input
             }
         }
 
-        /// <summary>Stops every pad that shakes and puts every pad on the two
-        /// audio lists back. Called under s_writeGate.</summary>
+        /// <summary>Stops every pad that shakes or has a trigger effect on, and
+        /// puts every pad on the two audio lists back. Called under
+        /// s_writeGate.</summary>
         private static void LetGoOfEveryListedPad()
         {
             foreach (var pad in s_shaking) StopMotors(pad.Key, pad.Value);
@@ -1216,13 +1260,14 @@ namespace PadForge.Common.Input
             return false;
         }
 
-        /// <summary>Stops each pad that shakes although no slot drives it any
-        /// more: its slot went in the middle of a rumble, the pad left the slot,
-        /// or the peer whose game it played is gone. A pad that another slot
-        /// drives now gets a pass of that slot instead, which says what its
-        /// motors do. After a peer that pass says everything again, since the
-        /// slot wrote the pad before the peer did and leaves out what has not
-        /// changed for it. An offline pad takes no report and only leaves the
+        /// <summary>Stops each pad that shakes, or has a trigger effect on,
+        /// although no slot drives it any more: its slot went in the middle of a
+        /// rumble, the pad left the slot, or the peer whose game it played is
+        /// gone. A pad that another slot drives now gets a pass of that slot
+        /// instead, which says what its motors and triggers do. After a peer or a
+        /// pass-through lane that pass says everything again, since the slot may
+        /// have written the pad before them and leaves out what has not changed
+        /// for it. An offline pad takes no report and only leaves the
         /// list. The decision and its sequence are taken under the capture lock,
         /// so a slot that maps the pad afterwards captures a newer frame, and
         /// that frame wins. A pad that did not take its stop stays listed for the
@@ -1295,17 +1340,16 @@ namespace PadForge.Common.Input
             return writer;
         }
 
-        /// <summary>Stops one pad's motors, gives back the triggers of a
-        /// DualSense that a peer left, and takes the pad off
-        /// <see cref="s_shaking"/> once it has the report. Called under
-        /// s_writeGate.</summary>
+        /// <summary>Stops one pad's motors, turns the trigger effects of a
+        /// DualSense off, and takes the pad off <see cref="s_shaking"/> once it
+        /// has the report. Called under s_writeGate.</summary>
         private static void StopMotors(Guid device, ShakingPad pad)
         {
             bool written = false;
             try
             {
                 written = PlayStationEffectWriter.Write(pad.Path, pad.Profile, IsDs5Frame(pad.Frame)
-                    ? Ds5EffectSynthesizer.MotorStopFields(triggers: pad.Slot < 0)
+                    ? Ds5EffectSynthesizer.MotorStopFields(pad.Motors, pad.Triggers)
                     : Ds4EffectSynthesizer.MotorStopFields(pad.Frame));
             }
             catch { }
@@ -2773,15 +2817,23 @@ namespace PadForge.Common.Input
                     RequestFullRefresh(slot);
         }
 
-        /// <summary>The pass-through lane hands the triggers back, because the
-        /// game has been silent for so long that it counts as gone. A
-        /// DualSense on another PC gets a pass of its slot for it when it has
-        /// a game's trigger effect.</summary>
-        internal static void ReleaseRemoteTriggers(int padIndex)
+        /// <summary>The pass-through lane has handed the triggers back, because
+        /// the game has been silent for so long that it counts as gone. Its
+        /// report turned every trigger effect off, so the slot runs a pass that
+        /// puts the pads' own back, and so does each slot that writes a DualSense
+        /// this one shares. The same pass ends a game's effect on a DualSense on
+        /// another PC, which the lane does not write. A slot without a Sony pad
+        /// runs none, since a pass would take the game's effect from the pads
+        /// that go on playing it (<see cref="RequestLightRefresh"/>).</summary>
+        internal static void TriggersHandedBack(int padIndex)
         {
-            if (!_instances.TryGetValue(padIndex, out var d) || d == null || !d._remoteTriggers) return;
-            d._remoteTriggersOver = true;
+            if (!_instances.TryGetValue(padIndex, out var d) || d == null) return;
+            if (d._remoteTriggers) d._remoteTriggersOver = true;
+            else if (!d._hasSonyPad) return;
             RequestFullRefresh(padIndex);
+            int owners = d._sharedOwners;
+            for (int slot = 0; owners != 0; slot++, owners >>= 1)
+                if ((owners & 1) != 0) RequestFullRefresh(slot);
         }
 
         /// <summary>The holds of the slot's devices. A DualSense that another
@@ -2924,10 +2976,10 @@ namespace PadForge.Common.Input
                 }
             }
             // A deleted slot takes its dispatcher with it, and no other slot
-            // may dispatch soon, so the pads it left shaking are stopped from
-            // here, and those it left off their headsets or at a lowered
-            // Headphone Volume are swept (#546). Off this thread: both may
-            // write.
+            // may dispatch soon, so the pads it left shaking or with a trigger
+            // effect on are stopped from here, and those it left off their
+            // headsets or at a lowered Headphone Volume are swept (#546). Off
+            // this thread: both may write.
             if (!s_shaking.IsEmpty || !s_routedOffHeadset.IsEmpty || !s_headphoneLowered.IsEmpty)
                 System.Threading.ThreadPool.QueueUserWorkItem(static _ =>
                 {
@@ -4378,7 +4430,11 @@ namespace PadForge.Common.Input
                         owners, ref groupMask);
             }
             _groupSlotsMask = groupMask;
-            if (OnAssignmentSetObserved(guids, devices)) StopOrphanedMotors();
+            if (OnAssignmentSetObserved(guids, devices))
+            {
+                StopOrphanedMotors();
+                DualSensePassthroughDispatcher.NotePadLeft(_padIndex);
+            }
             SweepOrphanedRoutes();
             if (guids.Count == 0)
             {
@@ -5285,7 +5341,9 @@ namespace PadForge.Common.Input
                                 devCfg, devPeak, nowMs,
                                 _randomColor, devPulseColor, devPulseIntensity,
                                 rR, rL, assertRumbleEnable,
-                                assertRightTrig, assertLeftTrig, devOverrides, pctByte,
+                                // Released triggers stay released until the engine starts.
+                                assertRightTrig && !s_audioRoutesReleased, assertLeftTrig && !s_audioRoutesReleased,
+                                devOverrides, pctByte,
                                 devPlayerNumber, assertMicLed, assertAudioMute,
                                 assertPips, hpVol, assertHeadphone,
                                 pathVal, assertAudioCtl, assertLightbar,
@@ -5536,8 +5594,8 @@ namespace PadForge.Common.Input
                         }
                         NoteDeliveredHeadphoneVolume(w.Device, w.Path, w.Profile, w.Fields);
                         // The slot went, or the pad left it, while this frame
-                        // was on its way, and the look for pads left shaking
-                        // may be over already.
+                        // was on its way, and the look for pads left shaking or
+                        // with a trigger effect on may be over already.
                         if (NoteDeliveredMotors(w.Device, _padIndex, w.Path, w.Profile, w.Fields)
                             && (w.Seq < System.Threading.Interlocked.Read(ref s_motorLookSeq) || _disposed))
                             shakesUnseen = true;

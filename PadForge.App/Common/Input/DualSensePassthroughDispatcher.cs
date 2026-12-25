@@ -344,6 +344,54 @@ namespace PadForge.Common.Input
         private const int RightTriggerModeOffset = 10;
         private const int LeftTriggerModeOffset = 21;
 
+        /// <summary>The pads that a frame of this lane left a trigger effect on,
+        /// and which of the two, by their bits in valid_flag0. The release above
+        /// goes to the slot's pads, and one of these may have left the slot. The
+        /// worker's alone while it runs.</summary>
+        private readonly Dictionary<Guid, (DualSenseTarget Pad, byte On)> _triggersOn = new();
+
+        /// <summary>Whether a pad has left the slot since the worker's last
+        /// look.</summary>
+        private volatile bool _padLeft;
+
+        /// <summary>A pass of the slot found a pad gone from it. The worker looks
+        /// whether that pad has a game's trigger effect on
+        /// (<see cref="LetGoOfPadsThatLeft"/>).</summary>
+        internal static void NotePadLeft(int padIndex)
+        {
+            if (!_bySlot.TryGetValue(padIndex, out var d) || d._disposed) return;
+            d._padLeft = true;
+            if (d._signal.CurrentCount == 0)
+            {
+                try { d._signal.Release(); } catch (SemaphoreFullException) { } catch (ObjectDisposedException) { }
+            }
+        }
+
+        /// <summary>Notes what a frame says to a pad's triggers.</summary>
+        private void NoteTriggers(in DualSenseTarget target, ReadOnlySpan<byte> payload)
+        {
+            if ((payload[0] & TriggerEffectValidBits) == 0) return;
+            _triggersOn.TryGetValue(target.DeviceGuid, out var was);
+            byte on = Ds5EffectSynthesizer.TriggersOnAfter(was.On, payload[0],
+                payload[RightTriggerModeOffset], payload[LeftTriggerModeOffset]);
+            if (on == 0) _triggersOn.Remove(target.DeviceGuid);
+            else _triggersOn[target.DeviceGuid] = (target, on);
+        }
+
+        /// <summary>Ends the game's trigger effects on the pads that left the
+        /// slot with one on. Nobody else knows of them: the slot's passes do not
+        /// write a game's effect to a pad this lane writes, unless one runs in its
+        /// grace window.</summary>
+        private void LetGoOfPadsThatLeft()
+        {
+            foreach (var (device, (pad, on)) in new List<KeyValuePair<Guid, (DualSenseTarget Pad, byte On)>>(_triggersOn))
+            {
+                if (IsPassthroughTarget(_padIndex, device)) continue;
+                _triggersOn.Remove(device);
+                UserEffectsDispatcher.EndLaneTriggers(device, pad.DevicePath, pad.IsEdge ? PidEdge : PidStandard, on);
+            }
+        }
+
         /// <summary>Whether the pad should be released, given how long the
         /// game's stream has been silent. Pure, so the rule is testable without
         /// a controller or a clock.</summary>
@@ -930,6 +978,14 @@ namespace PadForge.Common.Input
                 catch { /* shutdown must not throw */ }
             }
 
+            // A deleted slot's rows go before its controller does, so the
+            // release above found none of its pads.
+            if (!_skipShutdownRelease && workerExited)
+            {
+                try { LetGoOfPadsThatLeft(); }
+                catch { /* shutdown must not throw */ }
+            }
+
             // Hand every rental back. The worker has stopped (or timed
             // out), and the latch holds at most one payload. The
             // OutputReceived subscription must be unsubscribed BEFORE
@@ -1015,6 +1071,11 @@ namespace PadForge.Common.Input
                         _drivingState = true;
                     }
                     ReleaseIfSourceIdle();
+                    if (_padLeft)
+                    {
+                        _padLeft = false;
+                        LetGoOfPadsThatLeft();
+                    }
                     HeartbeatTick();
                 }
             }
@@ -1035,9 +1096,10 @@ namespace PadForge.Common.Input
         }
 
         /// <summary>Hands the adaptive triggers back once the game's stream has
-        /// been silent long enough to call it gone. A DualSense on another PC
-        /// is not this lane's to write, so the slot's dispatcher does it there.
-        /// Runs on the worker, which wakes at least once a second even with
+        /// been silent long enough to call it gone. The slot's dispatcher then
+        /// puts the pads' own trigger effects back, and ends the game's on a
+        /// DualSense on another PC, which is not this lane's to write. Runs on
+        /// the worker, which wakes at least once a second even with
         /// nothing arriving, so an idle lane still reaches this.</summary>
         private void ReleaseIfSourceIdle()
         {
@@ -1068,7 +1130,7 @@ namespace PadForge.Common.Input
             SdlDiagLog.WriteLine(
                 "DS5EFFECT slot=" + _padIndex + " RELEASE triggers (source idle "
                 + SourceIdleReleaseMs + "ms)");
-            UserEffectsDispatcher.ReleaseRemoteTriggers(_padIndex);
+            UserEffectsDispatcher.TriggersHandedBack(_padIndex);
         }
 
         private void DispatchOne(in Ds5Effect effect)
@@ -1271,6 +1333,7 @@ namespace PadForge.Common.Input
             if (length > payload.Length) length = payload.Length;
             byte[] report = BuildEffectReport(target.IsBt, payload.AsSpan(0, length), rumbleClaim);
             SendReport(target, report);
+            NoteTriggers(target, report.AsSpan(PayloadStart(target.IsBt)));
             if (!RunsAMotor(report.AsSpan(PayloadStart(target.IsBt)))) return;
             if (IsPassthroughTarget(_padIndex, target.DeviceGuid)) return;
             var stop = new byte[StandardPayloadSize];

@@ -808,23 +808,41 @@ namespace PadForge.Common.Input
             { "headphoneVolume", HeadphoneVolumeFull },
         };
 
-        /// <summary>A report that stops the motors alone, with every other valid
-        /// flag clear: the bits of rumble PadForge authors
-        /// (<see cref="ResolveRumble"/>) over two motors at zero, as in the frame
-        /// that ends a rumble. PadForge sends it to a pad that still shakes when
-        /// no slot drives it any more
+        /// <summary>A report that ends what a pad still plays when no slot drives
+        /// it any more, with every other valid flag clear
         /// (UserEffectsDispatcher.StopOrphanedMotors).</summary>
-        /// <param name="triggers">Turns both trigger effects off as well, whose
-        /// blocks are zero here. A game on another PC left them.</param>
-        internal static Dictionary<string, object> MotorStopFields(bool triggers = false) => new()
+        /// <param name="motors">Stops the motors: the bits of rumble PadForge
+        /// authors (<see cref="ResolveRumble"/>) over two motors at zero, as in
+        /// the frame that ends a rumble. Without them a pad that does not shake
+        /// keeps its audio haptics.</param>
+        /// <param name="triggers">The trigger effects to turn off, by their bits
+        /// in validFlag0. Their blocks are zero here.</param>
+        internal static Dictionary<string, object> MotorStopFields(bool motors, byte triggers) => new()
         {
             { "btTag",      NextBtSeqTag() },
-            { "validFlag0", (byte)(HapticsSelect | LegacyRumbleEmulation
-                | (triggers ? EnableRightTrigger | EnableLeftTrigger : 0)) },
+            { "validFlag0", (byte)((motors ? HapticsSelect | LegacyRumbleEmulation : 0) | triggers) },
             { "rightMotor", (byte)0 },
             { "leftMotor",  (byte)0 },
-            { "validFlag2", EnableImprovedRumbleEmulation },
+            { "validFlag2", motors ? EnableImprovedRumbleEmulation : (byte)0 },
         };
+
+        /// <summary>Both trigger effects, by their bits in validFlag0.</summary>
+        internal const byte BothTriggers = EnableRightTrigger | EnableLeftTrigger;
+
+        /// <summary>The trigger effects that are on after a report, by their bits
+        /// in validFlag0. The firmware keeps an effect until a report ends it, so
+        /// a trigger whose bit is clear stays as it was. A block whose first byte
+        /// is 0x00 or 0x05 is no effect.</summary>
+        /// <param name="before">The ones that were on before it.</param>
+        /// <param name="right">The first byte of the right trigger's block.</param>
+        /// <param name="left">The first byte of the left trigger's block.</param>
+        internal static byte TriggersOnAfter(byte before, byte validFlag0, byte right, byte left)
+        {
+            int on = before & ~validFlag0;
+            if ((validFlag0 & EnableRightTrigger) != 0 && right is not (0x00 or 0x05)) on |= EnableRightTrigger;
+            if ((validFlag0 & EnableLeftTrigger) != 0 && left is not (0x00 or 0x05)) on |= EnableLeftTrigger;
+            return (byte)on;
+        }
 
         // Linear interpolation between two RGB colors. t is clamped
         // 0..1; t=0 returns color A, t=1 returns color B.

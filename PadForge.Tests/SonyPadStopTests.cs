@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using System.IO;
 using PadForge.Common.Input;
+using PadForge.ViewModels;
 
 namespace PadForge.Tests;
 
@@ -9,7 +10,8 @@ namespace PadForge.Tests;
 /// slot's dispatcher is what sends it. When the slot goes, or the pad leaves
 /// it, or the engine stops, the pad gets one report that stops its motors,
 /// unless another slot goes on writing it. A pad that plays on another PC gets
-/// it from its own PC, once the link between the two is gone.
+/// it from its own PC, once the link between the two is gone. A DualSense holds
+/// the effects on its triggers the same way, and the same report ends them.
 /// </summary>
 [Collection("AudioProfileLifecycle")]
 public sealed class SonyPadStopTests : GameLightRig
@@ -261,6 +263,118 @@ public sealed class SonyPadStopTests : GameLightRig
         Assert.True(pad.Is(Shaking), "the pad shakes: " + pad.Last);
         UserEffectsDispatcher.ReleaseAudioRoutes();
         Assert.True(pad.Is(Stopped), "the pad shakes on: " + pad.Last);
+    }
+
+    // ── A trigger effect ──
+
+    /// <summary>The first byte of the left trigger's block in the last report
+    /// that speaks of it. Zero is no effect.</summary>
+    static int? LeftEffect(Pads pad)
+    {
+        int flags = pad.At switch { Where.AnotherPc => 0, Where.Usb => 1, _ => 3 };
+        return pad.Reports().LastOrDefault(report => (report[flags] & 0x08) != 0)?[flags + 21];
+    }
+
+    public enum Gone { Slot, Pad, Engine }
+
+    public static TheoryData<Where, Gone> EveryLeave
+    {
+        get
+        {
+            var data = new TheoryData<Where, Gone>();
+            foreach (var where in Enum.GetValues<Where>())
+                foreach (var gone in Enum.GetValues<Gone>())
+                    data.Add(where, gone);
+            return data;
+        }
+    }
+
+    /// <summary>The card gives the left trigger an effect, and the pad does not
+    /// shake. The report that ends the effect leaves the motors alone. A card
+    /// that changes after the engine's stop says nothing to the pad.</summary>
+    [Theory, MemberData(nameof(EveryLeave))]
+    public void ACardsTriggerEffect_EndsWhenThePadIsLetGo(Where where, Gone gone)
+    {
+        rumbles = false;
+        var pad = Add(First, DualSense, where);
+        var card = On(First)[pad.Id];
+        card.LeftTriggerMode = AdaptiveTriggerMode.Weapon;
+        var dispatcher = Start(First);
+        Assert.Equal(0x02, LeftEffect(pad));
+
+        if (gone == Gone.Slot) dispatcher.Dispose();
+        else if (gone == Gone.Pad)
+        {
+            Unassign(pad.Id, First);
+            dispatcher.ApplyOnce();
+        }
+        else UserEffectsDispatcher.ReleaseAudioRoutes();
+        Until(() => LeftEffect(pad) == 0, "the effect ends");
+        Assert.False(pad.Last.Motors, "the report speaks of the motors");
+        if (gone != Gone.Engine) return;
+        card.LeftTriggerMode = AdaptiveTriggerMode.Feedback;
+        dispatcher.ApplyOnce();
+        Assert.True(LeftEffect(pad) is null or 0, "an effect is back on");
+    }
+
+    /// <summary>A game's effect reaches the pad through the pass-through lane,
+    /// and no pass of the slot knows of it. When the user deletes the slot its
+    /// rows go before its controller does, so the lane has no pad any more to
+    /// hand the triggers back to.</summary>
+    [Theory]
+    [InlineData(Where.Usb, false)]
+    [InlineData(Where.Usb, true)]
+    [InlineData(Where.Bluetooth, false)]
+    [InlineData(Where.Bluetooth, true)]
+    public void AGamesTriggerEffect_EndsWhenThePadIsLetGo(Where where, bool slotGoes)
+    {
+        rumbles = false;
+        var pad = Add(First, DualSense, where);
+        var dispatcher = Start(First);
+        using var lane = Play(pad);
+        Unassign(pad.Id, First);
+        if (slotGoes)
+        {
+            lane.Dispose();
+            dispatcher.Dispose();
+        }
+        else dispatcher.ApplyOnce();
+        Until(() => LeftEffect(pad) == 0, "the effect ends");
+    }
+
+    /// <summary>A second slot has the pad as well, with an effect on its card.
+    /// It writes the pad once the first slot is gone, and wrote nothing for as
+    /// long as that one did.</summary>
+    [Fact]
+    public void AGamesTriggerEffect_GivesWayToTheCardOfTheSlotThatStays()
+    {
+        rumbles = false;
+        var pad = Add(First, DualSense, Where.Usb);
+        Assign(pad.Id, Second, new() { LeftTriggerMode = AdaptiveTriggerMode.Weapon });
+        var dispatcher = Start(First);
+        Start(Second);
+        using var lane = Play(pad);
+        Unassign(pad.Id, First);
+        lane.Dispose();
+        dispatcher.Dispose();
+        Until(() => LeftEffect(pad) == 0x02, "the card's effect is on");
+    }
+
+    /// <summary>A game that puts an effect on the left trigger of a
+    /// pad.</summary>
+    static DualSensePassthroughDispatcher Play(Pads pad)
+    {
+        Opened(pad.Id);
+        DualSensePassthroughDispatcher.ReportSeam = static (path, report) =>
+        {
+            File.WriteAllBytes(path, report);
+            return true;
+        };
+        var lane = new DualSensePassthroughDispatcher(First);
+        lane.Start();
+        lane.Enqueue(0x02, Payload(left: Program));
+        Until(() => LeftEffect(pad) == Program[0], "the pad has the game's effect");
+        return lane;
     }
 
     // ── A pad of this PC that plays on another one ──

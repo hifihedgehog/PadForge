@@ -627,9 +627,9 @@ namespace PadForge.Tests
         // ─────────────────────────────────────────────
 
         /// <summary>One RTP packet, with what the shared sender never uses.</summary>
-        private static byte[] Rtp(uint ssrc, ushort sequence, uint timestamp, bool marker, byte[] payload, int sources = 0, byte[] extension = null, int padding = 0)
+        private static byte[] Rtp(uint ssrc, ushort sequence, uint timestamp, bool marker, byte[] payload, int sources = 0, byte[] extension = null, int padding = 0, int type = 96)
         {
-            var b = new List<byte> { (byte)(0x80 | (padding > 0 ? 0x20 : 0) | (extension != null ? 0x10 : 0) | sources), (byte)(96 | (marker ? 0x80 : 0)) };
+            var b = new List<byte> { (byte)(0x80 | (padding > 0 ? 0x20 : 0) | (extension != null ? 0x10 : 0) | sources), (byte)(type | (marker ? 0x80 : 0)) };
             void Add(uint value, int bytes) { for (int i = bytes - 1; i >= 0; i--) b.Add((byte)(value >> 8 * i)); }
             Add(sequence, 2);
             Add(timestamp, 4);
@@ -721,6 +721,161 @@ namespace PadForge.Tests
             Assert.Equal(2, pictures.Count);
         }
 
+        // ─────────────────────────────────────────────
+        //  HEVC
+        // ─────────────────────────────────────────────
+
+        private const int Hevc = 99, HevcRepair = 100;
+
+        /// <summary>Parameter sets and slices with the two-byte header of HEVC: video, sequence, picture, a slice of a key picture, another slice.</summary>
+        private static readonly byte[] s_vps = [0x40, 1, 5], s_sps5 = [0x42, 1, 1, 2], s_pps5 = [0x44, 1, 3], s_idr = [0x26, 1, 9, 9, 9], s_trail = [0x02, 1, 8];
+
+        private static byte[] Units(params byte[][] units) => units.SelectMany(u => new byte[] { 0, 0, 0, 1 }.Concat(u)).ToArray();
+
+        private static (StreamReceiver, List<(PictureCodec Codec, bool Key, byte[] Data)>, List<byte[]>) AloneWithCodecs()
+        {
+            var (receiver, _, said) = Alone();
+            List<(PictureCodec, bool, byte[])> pictures = new();
+            receiver.PictureReady = p => { using (p) pictures.Add((p.Codec, p.IsKeyFrame, p.Data.ToArray())); };
+            return (receiver, pictures, said);
+        }
+
+        [Fact]
+        public void EveryFormOfAnHevcPacket_IsRead()
+        {
+            var (receiver, pictures, said) = AloneWithCodecs();
+            void Packet(ushort n, bool marker, byte[] payload) => receiver.OnPacket(Rtp(s_terms.Video, n, n, marker, payload, type: Hevc), 1);
+            byte[] whole = Units(s_vps, s_sps5, s_pps5, s_idr);
+            // Each unit in a packet of its own.
+            Packet(10, false, s_vps);
+            Packet(11, false, s_sps5);
+            Packet(12, false, s_pps5);
+            Packet(13, true, s_idr);
+            // The parameter sets in one aggregation packet, and the slice in three pieces: kind 49, and the slice's own kind behind it.
+            Packet(14, false, [0x60, 1, 0, 3, .. s_vps, 0, 4, .. s_sps5, 0, 3, .. s_pps5]);
+            Packet(15, false, [0x62, 1, 0x80 | 19, 9]);
+            Packet(16, false, [0x62, 1, 19, 9]);
+            Packet(17, true, [0x62, 1, 0x40 | 19, 9]);
+            Assert.All(pictures, p => Assert.Equal((PictureCodec.Hevc, true), (p.Codec, p.Key)));
+            Assert.Equal([whole, whole], pictures.Select(p => p.Data));
+
+            // The smallest pieces, a second slice behind them, and a header whose layer and time are not the usual ones.
+            Packet(18, false, [0x63, 0x0A, 0x80 | 1]);
+            Packet(19, false, [0x63, 0x0A, 0x40 | 1, 7]);
+            Packet(20, true, s_trail);
+            Assert.Equal((PictureCodec.Hevc, false), (pictures[2].Codec, pictures[2].Key));
+            Assert.Equal(Units([0x03, 0x0A, 7], s_trail), pictures[2].Data);
+            // Nothing but padding in the middle, and a slice of kind 0.
+            Packet(21, false, [0x00, 1, 4]);
+            receiver.OnPacket(Rtp(s_terms.Video, 22, 22, false, [], padding: 1, type: Hevc), 1);
+            Packet(23, true, s_trail);
+            Assert.Equal(Units([0x00, 1, 4], s_trail), pictures[3].Data);
+            Assert.Empty(said);
+        }
+
+        public static TheoryData<string> HevcNonsense => new()
+        {
+            "620113AA,620153AA",         // the first piece of a unit is not there
+            "620193AA,620193AA",         // it begins twice
+            "620193AA",                  // it does not end
+            "620193AA,2601AA",           // another unit in the middle
+            "6001",                      // an aggregation packet without units: nothing comes out
+            "60010000",                  // a unit without a byte
+            "6001000126",                // a unit with half a header
+            "600100052601",              // a unit longer than the packet
+            "600100",                    // half a length
+            "60", "26",                  // half a header
+            "6201",                      // a piece without its third byte
+            "6401AAAA", "7E01AAAA",      // kinds this form of the packets does not have
+        };
+
+        /// <summary>A picture that does not fit together is left out, and the next key picture is shown.</summary>
+        [Theory]
+        [MemberData(nameof(HevcNonsense))]
+        public void AnHevcPictureThatDoesNotFitTogether_IsLeftOut(string packets)
+        {
+            var (receiver, pictures, said) = AloneWithCodecs();
+            ushort n = 65530;
+            void Packet(bool marker, byte[] payload, long now) => receiver.OnPacket(Rtp(s_terms.Video, n++, 1, marker, payload, type: Hevc), now);
+            void Key(long now)
+            {
+                Packet(false, s_vps, now);
+                Packet(false, s_sps5, now);
+                Packet(false, s_pps5, now);
+                Packet(true, s_idr, now);
+            }
+            Key(Second);
+            Assert.Single(pictures);
+            Assert.Empty(said);
+            var parts = packets.Split(',');
+            for (int i = 0; i < parts.Length; i++) Packet(i == parts.Length - 1, Convert.FromHexString(parts[i]), 2 * Second);
+            Assert.Single(pictures);
+            Assert.True(RtcpReader.Read(Assert.Single(said), 0).KeyFrame);
+            Packet(true, s_trail, 2 * Second);
+            Assert.Single(pictures);
+            Key(2 * Second);
+            Assert.Equal(2, pictures.Count);
+        }
+
+        /// <summary>The type of a packet says its codec, and a stream goes from one to the other and back at a key picture.</summary>
+        [Fact]
+        public void TheCodec_ChangesAtAKeyPicture()
+        {
+            var (receiver, pictures, said) = AloneWithCodecs();
+            ushort n = 65533;
+            void Packet(int type, bool marker, byte[] payload) => receiver.OnPacket(Rtp(s_terms.Video, n++, 1, marker, payload, type: type), Second);
+            Packet(96, false, s_sps); Packet(96, true, s_slice);
+            Packet(96, true, [0x41, 1]);
+            Packet(Hevc, false, s_vps); Packet(Hevc, true, s_idr);
+            Packet(Hevc, true, s_trail);
+            Packet(96, false, s_sps); Packet(96, true, s_slice);
+            Packet(96, true, [0x41, 2]);
+            Assert.Equal([PictureCodec.H264, PictureCodec.H264, PictureCodec.Hevc, PictureCodec.Hevc, PictureCodec.H264, PictureCodec.H264], pictures.Select(p => p.Codec));
+            Assert.Equal([true, false, true, false, true, false], pictures.Select(p => p.Key));
+            Assert.Equal([Units(s_sps, s_slice), Units([0x41, 1]), Units(s_vps, s_idr), Units(s_trail), Units(s_sps, s_slice), Units([0x41, 2])], pictures.Select(p => p.Data));
+            Assert.Empty(said);
+        }
+
+        /// <summary>A picture that follows one of the other codec without being a key picture cannot be decoded. Neither can one whose packets
+        /// are of both.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void TheOtherCodecInBetween_NeedsAKeyPicture(bool insideAPicture)
+        {
+            var (receiver, pictures, said) = AloneWithCodecs();
+            ushort n = 1;
+            void Packet(int type, bool marker, byte[] payload) => receiver.OnPacket(Rtp(s_terms.Video, n++, 1, marker, payload, type: type), 2 * Second);
+            Packet(Hevc, false, s_vps); Packet(Hevc, true, s_idr);
+            if (insideAPicture) Packet(Hevc, false, s_trail);
+            Packet(96, true, [0x41, 1]);
+            Packet(Hevc, true, s_trail);
+            Assert.Single(pictures);
+            Assert.True(receiver.Numbers.KeyFramesAsked == 0 && said.Count == 0);        // the first request may go out 300 ms after the last one
+            receiver.Tick(3 * Second);
+            Assert.Contains(said, s => RtcpReader.Read(s, 0).KeyFrame);
+            Packet(Hevc, false, s_vps); Packet(Hevc, true, s_idr);
+            Assert.Equal([PictureCodec.Hevc, PictureCodec.Hevc], pictures.Select(p => p.Codec));
+        }
+
+        /// <summary>A repair of HEVC has a type of its own, and it fills the gap. The first packet of a key picture may be the one that was lost.</summary>
+        [Fact]
+        public void ALostHevcPacket_ComesAsARepair()
+        {
+            var (receiver, pictures, said) = AloneWithCodecs();
+            void Packet(ushort n, bool marker, byte[] payload) => receiver.OnPacket(Rtp(s_terms.Video, n, 1, marker, payload, type: Hevc), Second);
+            void Repair(ushort lost, bool marker, byte[] payload)
+                => receiver.OnPacket(Rtp(s_terms.Repair, (ushort)(500 + lost), 1, marker, [(byte)(lost >> 8), (byte)lost, .. payload], type: HevcRepair), Second);
+            Packet(2, true, s_idr);
+            Assert.Contains(((uint)s_terms.Video, (ushort)1), RtcpReader.Read(said[0], 0).Lost.Select(l => (l.Ssrc, l.Sequence)));
+            Repair(1, false, s_vps);
+            Packet(3, false, [0x62, 1, 0x80 | 1, 5]);
+            Packet(5, true, [0x62, 1, 0x40 | 1, 7]);
+            Repair(4, false, [0x62, 1, 1, 6]);
+            Assert.Equal([Units(s_vps, s_idr), Units([0x02, 1, 5, 6, 7])], pictures.Select(p => p.Data));
+            Assert.Equal(2, receiver.Numbers.Repaired);
+        }
+
         /// <summary>Whatever comes, nothing is thrown, nothing is read beyond a packet, and the next key picture is shown.</summary>
         [Fact]
         public void InventedPackets_DoNoHarm()
@@ -737,10 +892,13 @@ namespace PadForge.Tests
                     now += random.Next((int)(2 * Ms));
                     byte[] payload = new byte[random.Next(0, 60)];
                     random.NextBytes(payload);
-                    if (payload.Length > 0) payload[0] = (byte)(payload[0] & 0xE0 | new[] { 1, 5, 7, 24, 28, 28, 28, random.Next(32) }[random.Next(8)]);
+                    int type = random.Next(3) switch { 0 => 96, 1 => 99, _ => random.Next(128) };
+                    if (payload.Length > 0)
+                        payload[0] = type is 99 or 100 ? (byte)(payload[0] & 0x81 | new[] { 1, 19, 32, 48, 49, 49, 49, random.Next(64) }[random.Next(8)] << 1)
+                            : (byte)(payload[0] & 0xE0 | new[] { 1, 5, 7, 24, 28, 28, 28, random.Next(32) }[random.Next(8)]);
                     number += random.Next(100) switch { 0 => random.Next(-40000, 40000), < 10 => random.Next(-20, 20), _ => 1 };
                     byte[] p = Rtp(random.Next(10) switch { 0 => s_terms.Repair, 1 => s_terms.Audio, _ => s_terms.Video }, (ushort)number, (uint)i, random.Next(4) == 0, payload,
-                        random.Next(20) == 0 ? random.Next(16) : 0, random.Next(5) == 0 ? [0xBE, 0xDE, 0, (byte)random.Next(3), (byte)random.Next(256), (byte)random.Next(256), (byte)random.Next(256), 0] : null, random.Next(9) == 0 ? random.Next(256) : 0);
+                        random.Next(20) == 0 ? random.Next(16) : 0, random.Next(5) == 0 ? [0xBE, 0xDE, 0, (byte)random.Next(3), (byte)random.Next(256), (byte)random.Next(256), (byte)random.Next(256), 0] : null, random.Next(9) == 0 ? random.Next(256) : 0, type);
                     for (int flips = random.Next(3) == 0 ? random.Next(1, 6) : 0; flips > 0; flips--) p[random.Next(p.Length)] = (byte)random.Next(256);
                     receiver.OnPacket(random.Next(10) == 0 ? p.AsSpan(0, random.Next(p.Length)) : p, now);
                     if (random.Next(3) == 0) receiver.Tick(now);
@@ -941,6 +1099,7 @@ namespace PadForge.Tests
             Assert.Equal(Enumerable.Range(1, 16).Select(i => (byte)i).Concat(terms.Salt), terms.KeySalt(number));
             var plan = read.Plan();
             Assert.Equal((96, 97, 98), (plan.Video, plan.Repair, plan.Audio));
+            Assert.Equal((99, 100), (plan.Hevc, plan.HevcRepair));
             Assert.Equal((terms.Video, terms.Repair, terms.Audio), (plan.VideoSsrc, plan.RepairSsrc, plan.AudioSsrc));
             Assert.Equal((new RtpExtensions(1, 0, 0, null), new RtpExtensions(1, 0, 0, null)), (plan.VideoExtensions, plan.AudioExtensions));
         }
@@ -977,6 +1136,41 @@ namespace PadForge.Tests
                 "{'stream':{'width':800,'height':16385}}", "{'stream':{'width':800,'height':1e99}}", "{'stream':{'slot':-1,'width':800,'height':600}}",
                 "{'stream':{'slot':256,'width':800,'height':600}}", "{'stream':{'slot':1.5,'width':800,'height':600}}", "{'stream':{'width':'800','height':600}}",
             }) Assert.Null(Read(bad));
+        }
+
+        /// <summary>What a PC decodes: its favorite first, without names from a later version, without a codec twice, and H.264 for a PC that says nothing.</summary>
+        [Theory]
+        [InlineData("[{'codec':'hevc','width':4096,'height':2176},{'codec':'h264','width':1920,'height':1088}]", "Hevc 4096x2176, H264 1920x1088")]
+        [InlineData("[{'codec':'h264','width':1920,'height':1088},{'codec':'hevc','width':4096,'height':2176}]", "H264 1920x1088, Hevc 4096x2176")]
+        [InlineData("[{'codec':'av1','width':7680,'height':4320},{'codec':'hevc','width':1920,'height':1080}]", "Hevc 1920x1080")]
+        [InlineData("[{'codec':'hevc','width':1920,'height':1080},{'codec':'hevc','width':800,'height':600}]", "Hevc 1920x1080")]
+        [InlineData("[{'codec':'hevc'},{'codec':'hevc','width':0,'height':9},{'codec':'hevc','width':9,'height':16385},{'codec':'h264','width':640,'height':480}]", "H264 640x480")]
+        [InlineData("[{'codec':'HEVC','width':1,'height':1},{'codec':5,'width':1,'height':1},{'width':1,'height':1},null,7,[],'hevc']", "H264 16384x16384")]
+        [InlineData("[]", "H264 16384x16384")]
+        [InlineData("{'codec':'hevc','width':1920,'height':1080}", "H264 16384x16384")]
+        [InlineData("null", "H264 16384x16384")]
+        [InlineData(null, "H264 16384x16384")]
+        public void TheCodecsOfAWish_AreReadWithCare(string codecs, string expected)
+        {
+            string message = "{'stream':{'width':800,'height':600" + (codecs == null ? "" : ",'codecs':" + codecs) + "}}";
+            var wish = LinkStreamWish.Read(Json(message.Replace('\'', '"'))).Value;
+            Assert.Equal(expected, string.Join(", ", wish.Codecs.Select(c => $"{c.Codec} {c.Width}x{c.Height}")));
+            Assert.Equal((800, 600), (wish.Width, wish.Height));
+        }
+
+        /// <summary>Two wishes are the same when they say the same, whichever message they came with.</summary>
+        [Fact]
+        public void TwoWishes_AreComparedByWhatTheySay()
+        {
+            LinkStreamWish With(params LinkCodec[] codecs) => new(1, 800, 600, 60) { Codecs = codecs };
+            LinkCodec hevc = new(PictureCodec.Hevc, 1920, 1080), h264 = new(PictureCodec.H264, 1920, 1080);
+            Assert.Equal(With(hevc, h264), With(hevc, h264));
+            Assert.Equal(With(hevc, h264).GetHashCode(), With(hevc, h264).GetHashCode());
+            Assert.NotEqual(With(hevc, h264), With(h264, hevc));
+            Assert.NotEqual(With(hevc, h264), With(hevc));
+            Assert.NotEqual(With(h264), new LinkStreamWish(1, 800, 600, 60));
+            Assert.Equal(With(), new LinkStreamWish(1, 800, 600, 60));
+            Assert.Equal(With(hevc) with { Slot = 9 }, new LinkStreamWish(9, 800, 600, 60) { Codecs = [hevc] });
         }
 
         /// <summary>The report of the watching side, byte by byte.</summary>

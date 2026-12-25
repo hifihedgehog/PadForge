@@ -67,7 +67,8 @@ public sealed class LinkWatch : IDisposable
     private readonly object _gate = new();
     private int _width, _height;
     private double _rate;
-    private bool _resized;
+    private LinkCodec[] _codecs;                                       // null for H.264 alone, which needs no word
+    private bool _resized, _newCodecs;
     private long _sayViewAt;
     private Request _request;
     private string _resume;
@@ -97,6 +98,26 @@ public sealed class LinkWatch : IDisposable
         _width = Math.Clamp(width, 1, MostPixels);
         _height = Math.Clamp(height, 1, MostPixels);
         _rate = double.IsFinite(rate) && rate > 0 ? rate : 0;
+    }
+
+    /// <summary>What this PC decodes, its favorite first, each with the largest picture its decoder takes. H.264 alone, of any size, until the
+    /// program says more, which it does before the first <see cref="Tick"/>. The other PC takes the first one it can encode. It may be set again,
+    /// as by a program whose decoder failed: the other PC hears of it at the next <see cref="Tick"/> and goes on in what is left, with a key
+    /// picture. Pictures of the old codec that were on their way still come.</summary>
+    public LinkCodec[] Codecs
+    {
+        get { lock (_gate) return _codecs ?? LinkCodec.H264Alone; }
+        set
+        {
+            var codecs = value?.Select(c => new LinkCodec(c.Codec, Math.Clamp(c.Width, 1, MostPixels), Math.Clamp(c.Height, 1, MostPixels)))
+                .DistinctBy(c => c.Codec).ToArray();
+            if (codecs is null or { Length: 0 } || codecs.AsSpan().SequenceEqual(LinkCodec.H264Alone)) codecs = null;
+            lock (_gate)
+            {
+                _newCodecs |= !_codecs.AsSpan().SequenceEqual(codecs);
+                _codecs = codecs;
+            }
+        }
     }
 
     /// <summary>The program's own fields of "ask": name, controllers, view. Called for each request. The type, the
@@ -158,11 +179,12 @@ public sealed class LinkWatch : IDisposable
             if (look) _nextLook = now + LookInterval;
             if (_resized) _sayViewAt = now + ResizeSettles;
             _resized = false;
-            if (_sayViewAt != 0 && now >= _sayViewAt)
+            if (_newCodecs || _sayViewAt != 0 && now >= _sayViewAt)
             {
+                _newCodecs = false;
                 _sayViewAt = 0;
                 talk = request?.Talk;
-                view = new JsonObject { ["type"] = "view", ["stream"] = new JsonObject { ["width"] = _width, ["height"] = _height, ["rate"] = _rate } }.ToJsonString();
+                view = new JsonObject { ["type"] = "view", ["stream"] = Wish() }.ToJsonString();
             }
         }
         // The other PC hears of a loss, and keeps the permission. "leave" would give it up, and this PC is about to ask again with it.
@@ -180,6 +202,14 @@ public sealed class LinkWatch : IDisposable
             _state = state;
         }
         StateChanged?.Invoke(state);
+    }
+
+    /// <summary>The field "stream" of "view", and of "ask" with the slot besides. Called under the gate.</summary>
+    private JsonObject Wish()
+    {
+        var wish = new JsonObject { ["width"] = _width, ["height"] = _height, ["rate"] = _rate };
+        if (_codecs != null) wish["codecs"] = new JsonArray(_codecs.Select(c => (JsonNode)c.Write()).ToArray());
+        return wish;
     }
 
     /// <summary>Called under the gate.</summary>
@@ -265,7 +295,9 @@ public sealed class LinkWatch : IDisposable
             else _request = request;
             _nextAsk = now + AskInterval;
             if (_resume != null) ask["resume"] = _resume;
-            ask["stream"] = new JsonObject { ["slot"] = number, ["width"] = _width, ["height"] = _height, ["rate"] = _rate };
+            var wish = Wish();
+            wish["slot"] = number;
+            ask["stream"] = wish;
         }
         if (talk == null) request.Talk.End();
         else if (!talk.Say(ask.ToJsonString())) OnClosed(request);     // the connection went before the request was the one that runs

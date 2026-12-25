@@ -1753,6 +1753,71 @@ namespace PadForge.Tests
             Assert.Equal(144, LinkStreamWish.Read(screen.Asks[1]).Value.Rate);
         }
 
+        /// <summary>What the program decodes goes with each request and each "view". A PC that decodes H.264 alone says nothing about it, as every
+        /// PadForge before HEVC did.</summary>
+        [Fact]
+        public void TheCodecs_GoWithEachRequest()
+        {
+            LinkCodec hevc = new(PictureCodec.Hevc, 4096, 2176), h264 = new(PictureCodec.H264, 1920, 1088);
+            var wire = new Wire();
+            var screen = new Screen(wire, wire.B);
+            var watcher = new Watcher(wire, wire.A, linked: false);
+            Assert.Equal([new LinkCodec(PictureCodec.H264, 16384, 16384)], watcher.Watch.Codecs);
+            watcher.Watch.Codecs = [hevc, h264];
+            wire.Turn(1);
+            watcher.Linked = true;
+            wire.Turn(1);
+            Assert.Equal(["ask"], screen.Heard.Select(Type));          // it was set before there was anybody to tell, so the request says it all
+            Assert.Equal([hevc, h264], LinkStreamWish.Read(screen.Asks[0]).Value.Codecs);
+            watcher.Watch.Resize(800, 600, 60);
+            wire.Turn(1);
+            var view = LinkStreamWish.Read(JsonDocument.Parse(screen.Heard[1]).RootElement).Value;
+            Assert.Equal((800, 600), (view.Width, view.Height));
+            Assert.Equal([hevc, h264], view.Codecs);
+            wire.LosesStream = _ => true;
+            wire.Turn(3);
+            Assert.Equal([hevc, h264], LinkStreamWish.Read(screen.Asks[1]).Value.Codecs);
+        }
+
+        /// <summary>The decoder for one codec failed. The other PC hears of what is left at once, also while a new size settles, and once.</summary>
+        [Fact]
+        public void OtherCodecs_AreSaidAtOnce()
+        {
+            LinkCodec hevc = new(PictureCodec.Hevc, 4096, 2176), h264 = new(PictureCodec.H264, 1920, 1088);
+            var (wire, watcher, screen) = Both();
+            watcher.Watch.Codecs = [hevc, h264];
+            wire.Turn(1);
+            int before = screen.Heard.Count;
+            watcher.Watch.Codecs = [hevc, h264];                       // no news
+            wire.Turn(1);
+            Assert.Equal(before, screen.Heard.Count);
+            watcher.Watch.Resize(1000, 700, 60);
+            wire.Turn(0.1);
+            watcher.Watch.Codecs = [h264];
+            wire.Turn(0.1);
+            Assert.Equal(before + 1, screen.Heard.Count);
+            var view = LinkStreamWish.Read(JsonDocument.Parse(screen.Heard[^1]).RootElement).Value;
+            Assert.Equal(new LinkStreamWish(0, 1000, 700, 60) { Codecs = [h264] }, view);
+            wire.Turn(2);
+            Assert.Equal(before + 1, screen.Heard.Count);              // the size went along
+            watcher.Watch.Codecs = null;
+            wire.Turn(0.1);
+            var stream = JsonDocument.Parse(screen.Heard[^1]).RootElement.GetProperty("stream");
+            Assert.Equal(["width", "height", "rate"], stream.EnumerateObject().Select(p => p.Name));
+            Assert.Equal(before + 2, screen.Heard.Count);
+        }
+
+        /// <summary>A list no reader would take is put right where it is set: sizes within what a message may say, and each codec once.</summary>
+        [Fact]
+        public void ImpossibleCodecs_ArePutRight()
+        {
+            using var watch = new LinkWatch(() => null, "aa", 800, 600, 60);
+            watch.Codecs = [new(PictureCodec.Hevc, 0, 100_000), new(PictureCodec.Hevc, 5, 5), new(PictureCodec.H264, 640, -1)];
+            Assert.Equal([new LinkCodec(PictureCodec.Hevc, 1, 16384), new LinkCodec(PictureCodec.H264, 640, 1)], watch.Codecs);
+            watch.Codecs = [];
+            Assert.Equal([new LinkCodec(PictureCodec.H264, 16384, 16384)], watch.Codecs);
+        }
+
         /// <summary>The window changed its size before there was anybody to tell. The request has the new one.</summary>
         [Fact]
         public void ANewSizeBeforeTheRequest_IsInIt()

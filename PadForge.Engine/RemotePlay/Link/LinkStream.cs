@@ -6,13 +6,54 @@ using PadForge.Engine.RemotePlay.Media;
 
 namespace PadForge.Engine.RemotePlay.Link;
 
+/// <summary>A codec that a watching PC decodes, and how large its pictures may be.</summary>
+/// <param name="Width">The width of the largest picture its decoder takes, in pixels. One that stands upright may have the two sides the other way around.</param>
+public readonly record struct LinkCodec(PictureCodec Codec, int Width, int Height)
+{
+    internal const int MostPixels = 16384;
+
+    /// <summary>What a PC decodes that does not say.</summary>
+    internal static readonly LinkCodec[] H264Alone = [new(PictureCodec.H264, MostPixels, MostPixels)];
+
+    internal JsonObject Write() => new() { ["codec"] = Codec == PictureCodec.Hevc ? "hevc" : "h264", ["width"] = Width, ["height"] = Height };
+
+    /// <summary>Reads a list of them. A codec this version does not know is left out, and so is an entry that makes no sense. Null when none is left.</summary>
+    internal static LinkCodec[] Read(JsonElement stream)
+    {
+        if (!stream.TryGetProperty("codecs", out var list) || list.ValueKind != JsonValueKind.Array) return null;
+        var codecs = new List<LinkCodec>(2);
+        foreach (var entry in list.EnumerateArray())
+        {
+            if (entry.ValueKind != JsonValueKind.Object || !entry.TryGetProperty("codec", out var name) || name.ValueKind != JsonValueKind.String) continue;
+            PictureCodec codec;
+            if (name.ValueEquals("hevc")) codec = PictureCodec.Hevc;
+            else if (name.ValueEquals("h264")) codec = PictureCodec.H264;
+            else continue;
+            int width = LinkTerms.Int(entry, "width", 0), height = LinkTerms.Int(entry, "height", 0);
+            if (width is < 1 or > MostPixels || height is < 1 or > MostPixels || codecs.Exists(c => c.Codec == codec)) continue;
+            codecs.Add(new(codec, width, height));
+        }
+        return codecs.Count > 0 ? codecs.ToArray() : null;
+    }
+}
+
 /// <summary>What the watching PC wants, in the field "stream" of its "ask" and "view".</summary>
 /// <param name="Slot">The number it wants in front of each datagram. Only "ask" has it.</param>
 /// <param name="Width">The room for the picture in its window, in pixels.</param>
 /// <param name="Rate">Its display's refresh rate in hertz, or 0.</param>
 public readonly record struct LinkStreamWish(int Slot, int Width, int Height, double Rate)
 {
-    private const int MostPixels = 16384;
+    private const int MostPixels = LinkCodec.MostPixels;
+
+    private readonly LinkCodec[] _codecs;
+
+    /// <summary>What it decodes, its favorite first, each codec once. H.264 alone, of any size, for a PC that does not say. Never empty.</summary>
+    public LinkCodec[] Codecs { get => _codecs ?? LinkCodec.H264Alone; init => _codecs = value is { Length: > 0 } ? value : null; }
+
+    public bool Equals(LinkStreamWish other)
+        => Slot == other.Slot && Width == other.Width && Height == other.Height && Rate.Equals(other.Rate) && Codecs.AsSpan().SequenceEqual(other.Codecs);
+
+    public override int GetHashCode() => HashCode.Combine(Slot, Width, Height, Rate, Codecs[0]);
 
     /// <summary>Reads the field, or gives null for a message without one, as a browser's is, and for one that makes no sense.</summary>
     public static LinkStreamWish? Read(JsonElement message)
@@ -20,16 +61,20 @@ public readonly record struct LinkStreamWish(int Slot, int Width, int Height, do
         if (message.ValueKind != JsonValueKind.Object || !message.TryGetProperty("stream", out var stream) || stream.ValueKind != JsonValueKind.Object) return null;
         int slot = LinkTerms.Int(stream, "slot", 0), width = LinkTerms.Int(stream, "width", 0), height = LinkTerms.Int(stream, "height", 0);
         double rate = stream.TryGetProperty("rate", out var r) && r.ValueKind == JsonValueKind.Number && r.TryGetDouble(out double hertz) && hertz is > 0 and < 10_000 ? hertz : 0;
-        return slot is < 0 or > 255 || width is < 1 or > MostPixels || height is < 1 or > MostPixels ? null : new(slot, width, height, rate);
+        return slot is < 0 or > 255 || width is < 1 or > MostPixels || height is < 1 or > MostPixels
+            ? null : new(slot, width, height, rate) { Codecs = LinkCodec.Read(stream) };
     }
 }
 
 /// <summary>
 /// What the streaming PC says about its stream, in the field "stream" of
 /// "allowed". The rest is fixed, where a browser's offer would decide it:
-/// H.264 as type 96, its repairs as 97, Opus as 98, and one header extension,
-/// the number that counts the packets of all streams. The types 64 to 95 are
-/// RTCP's (RFC 5761 4). The playout delay and the stream's name are for browsers.
+/// H.264 as type 96, its repairs as 97, Opus as 98, HEVC as 99, its repairs as
+/// 100, and one header extension, the number that counts the packets of all
+/// streams. Both codecs share the picture's stream, so the type of a packet
+/// alone says which one it is, and a stream changes from one to the other at a
+/// key picture. The types 64 to 95 are RTCP's (RFC 5761 4). The playout delay
+/// and the stream's name are for browsers.
 /// </summary>
 internal readonly record struct LinkTerms(int Slot, byte[] Salt, uint Video, uint Repair, uint Audio)
 {
@@ -46,7 +91,7 @@ internal readonly record struct LinkTerms(int Slot, byte[] Salt, uint Video, uin
 
     public MediaPlan Plan() => new()
     {
-        Video = 96, Repair = 97, Audio = 98,
+        Video = 96, Repair = 97, Audio = 98, Hevc = 99, HevcRepair = 100,
         VideoSsrc = Video, RepairSsrc = Repair, AudioSsrc = Audio,
         VideoExtensions = new RtpExtensions(1, 0, 0, null), AudioExtensions = new RtpExtensions(1, 0, 0, null),
     };

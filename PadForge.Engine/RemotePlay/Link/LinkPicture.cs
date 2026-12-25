@@ -1,24 +1,28 @@
 using System.Buffers;
+using PadForge.Engine.RemotePlay.Media;
 
 namespace PadForge.Engine.RemotePlay.Link;
 
-/// <summary>One whole picture of another PC: an H.264 access unit with start codes (Annex B), ready for a decoder.</summary>
+/// <summary>One whole picture of another PC: an access unit of H.264 or HEVC with start codes (Annex B), ready for a decoder.</summary>
 public sealed class LinkPicture : IDisposable
 {
     private byte[] _array;
     private int _length;
 
-    internal LinkPicture(byte[] pooled, int length, bool isKeyFrame, long arrived)
+    internal LinkPicture(byte[] pooled, int length, bool isKeyFrame, long arrived, PictureCodec codec = PictureCodec.H264)
     {
         _array = pooled;
         _length = length;
         IsKeyFrame = isKeyFrame;
         Arrived = arrived;
+        Codec = codec;
     }
 
     public ReadOnlyMemory<byte> Data => new(_array, 0, _length);
     /// <summary>A decoder can start with this one.</summary>
     public bool IsKeyFrame { get; }
+    /// <summary>What it is encoded with. It changes with a key picture and never in between.</summary>
+    public PictureCodec Codec { get; }
     /// <summary>When its last missing packet came, on the media clock.</summary>
     public long Arrived { get; }
 

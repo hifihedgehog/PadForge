@@ -48,11 +48,12 @@ internal sealed class StreamReceiver
     private const uint Self = 1;                                       // the number of this side in RTCP. It sends no stream, so any will do.
     private const byte RtpFeedback = 205, PayloadFeedback = 206;
 
-    private struct Slot { public long Number; public int Length; public bool Marker; }
+    private struct Slot { public long Number; public int Length; public bool Marker; public PictureCodec Codec; }
     private struct Miss { public long Number, Since, Next, Asked; public int Times; }
 
     private readonly object _gate = new();
     private readonly uint _video, _repair, _audio;
+    private readonly int _hevc, _hevcRepair;
     private readonly byte _runningId;
     private readonly Action<byte[], int> _sendRtcp;
     private readonly byte[] _out = new byte[LinkCarrier.MaxPacket + IRtpPath.Tail];
@@ -67,6 +68,8 @@ internal sealed class StreamReceiver
     /// <summary>The same for the newest key picture, or -1.</summary>
     private long _key = -1, _keyUpTo;
     private bool _needKey = true;
+    /// <summary>The codec of the last picture that went out.</summary>
+    private PictureCodec _codec;
     private long _highestAt, _endAsked, _keyAsked;
 
     // The packets that are missing, in the order of their numbers.
@@ -100,6 +103,8 @@ internal sealed class StreamReceiver
         _video = plan.VideoSsrc;
         _repair = plan.RepairSsrc;
         _audio = plan.AudioSsrc;
+        _hevc = plan.Hevc;
+        _hevcRepair = plan.HevcRepair;
         _runningId = plan.VideoExtensions.Sequence;
         _sendRtcp = sendRtcp;
         _keyAsked = now;
@@ -179,9 +184,11 @@ internal sealed class StreamReceiver
         ushort sequence = BinaryPrimitives.ReadUInt16BigEndian(p[2..]);
         uint ssrc = BinaryPrimitives.ReadUInt32BigEndian(p[8..]);
         bool marker = (p[1] & 0x80) != 0;
-        if (ssrc == _video) OnVideo(payload, sequence, marker, false, now);
+        int type = p[1] & 0x7F;
+        var codec = type == _hevc || type == _hevcRepair ? PictureCodec.Hevc : PictureCodec.H264;
+        if (ssrc == _video) OnVideo(payload, codec, sequence, marker, false, now);
         // A repair has the lost packet's number in front of its payload (RFC 4588 4).
-        else if (ssrc == _repair && payload.Length >= 2) OnVideo(payload[2..], BinaryPrimitives.ReadUInt16BigEndian(payload), marker, true, now);
+        else if (ssrc == _repair && payload.Length >= 2) OnVideo(payload[2..], codec, BinaryPrimitives.ReadUInt16BigEndian(payload), marker, true, now);
         else if (ssrc == _audio && payload.Length > 0)
         {
             bool first = !_sounds;
@@ -220,10 +227,10 @@ internal sealed class StreamReceiver
     private ref Slot SlotOf(long n) => ref _slots[n & Slots - 1];
     private Span<byte> BytesOf(long n) => _bytes.AsSpan((int)(n & Slots - 1) * LinkCarrier.MaxPacket, SlotOf(n).Length);
 
-    private void OnVideo(ReadOnlySpan<byte> payload, ushort sequence, bool marker, bool repair, long now)
+    private void OnVideo(ReadOnlySpan<byte> payload, PictureCodec codec, ushort sequence, bool marker, bool repair, long now)
     {
         long n = Extend(_highest, sequence);
-        bool startsKey = StartsKey(payload);
+        bool startsKey = StartsKey(payload, codec);
         if (_highest < 0)
         {
             _first = _next = _upTo = n;
@@ -266,7 +273,7 @@ internal sealed class StreamReceiver
             _endAsked = 0;
         }
 
-        SlotOf(n) = new Slot { Number = n, Length = payload.Length, Marker = marker };
+        SlotOf(n) = new Slot { Number = n, Length = payload.Length, Marker = marker, Codec = codec };
         payload.CopyTo(BytesOf(n));
         if (startsKey && n > _key) _key = _keyUpTo = n;
         if (_needKey && !KeyStartsAt(_next))
@@ -282,11 +289,19 @@ internal sealed class StreamReceiver
         if (_needKey) AskForKey(now);
     }
 
-    /// <summary>A key picture begins with its sequence parameter set, alone or first in a STAP-A.</summary>
-    private static bool StartsKey(ReadOnlySpan<byte> payload)
-        => payload.Length > 0 && ((payload[0] & 31) == 7 || (payload[0] & 31) == 24 && payload.Length > 3 && (payload[3] & 31) == 7);
+    /// <summary>A key picture begins with its first parameter set, alone or first in a packet of several units: the sequence parameter set of
+    /// H.264 (7, in a STAP-A 24), the video parameter set of HEVC (32, in an aggregation packet 48).</summary>
+    private static bool StartsKey(ReadOnlySpan<byte> payload, PictureCodec codec)
+    {
+        if (payload.Length == 0) return false;
+        if (codec == PictureCodec.Hevc) return HevcType(payload[0]) == 32 || HevcType(payload[0]) == 48 && payload.Length > 4 && HevcType(payload[4]) == 32;
+        return (payload[0] & 31) == 7 || (payload[0] & 31) == 24 && payload.Length > 3 && (payload[3] & 31) == 7;
+    }
 
-    private bool KeyStartsAt(long n) => SlotOf(n).Number == n && StartsKey(BytesOf(n));
+    /// <summary>The kind of a NAL unit or packet of HEVC, from the first of the two bytes of its header.</summary>
+    private static int HevcType(byte header) => header >> 1 & 63;
+
+    private bool KeyStartsAt(long n) => SlotOf(n).Number == n && StartsKey(BytesOf(n), SlotOf(n).Codec);
 
     /// <summary>Forgets everything in front of this packet.</summary>
     private void MoveTo(long n)
@@ -324,10 +339,13 @@ internal sealed class StreamReceiver
             long from = _next, to = _upTo;
             _next = _upTo = to + 1;
             bool key = KeyStartsAt(from);
+            // No picture builds on one of the other codec.
+            _needKey |= !key && SlotOf(from).Codec != _codec;
             if (_needKey && !key) continue;
             var picture = Join(from, to, key, now);
             _needKey = picture == null;
             if (picture == null) continue;
+            _codec = picture.Codec;
             _pictures++;
             if (PictureReady is { } ready) ready(picture);
             else picture.Dispose();
@@ -342,40 +360,68 @@ internal sealed class StreamReceiver
         byte[] data = ArrayPool<byte>.Shared.Rent(count.Length);
         var units = new Units(data);
         Join(from, to, ref units);
-        return new LinkPicture(data, units.Length, key, now);
+        return new LinkPicture(data, units.Length, key, now, SlotOf(from).Codec);
     }
 
     private bool Join(long from, long to, ref Units units)
     {
+        var codec = SlotOf(from).Codec;
         bool open = false;                                             // a unit that came in pieces is not finished
         for (long n = from; n <= to; n++)
         {
             ReadOnlySpan<byte> p = BytesOf(n);
             if (p.Length == 0) continue;
-            int type = p[0] & 31;
-            bool piece = type == 28 && p.Length >= 2;                  // FU-A, RFC 6184 5.8
-            if (open != (piece && (p[1] & 0x80) == 0)) return false;
-            if (type is >= 1 and <= 23) units.Add(p);                  // a single NAL unit, 5.6
-            else if (piece)
-            {
-                if (!open) units.Add([(byte)(p[0] & 0xE0 | p[1] & 31)]);
-                units.Continue(p[2..]);
-                open = (p[1] & 0x40) == 0;
-            }
-            else if (type == 24)                                       // STAP-A, 5.7.1
-            {
-                for (int at = 1; at < p.Length;)
-                {
-                    int length = at + 2 <= p.Length ? BinaryPrimitives.ReadUInt16BigEndian(p[at..]) : 0;
-                    at += 2;
-                    if (length == 0 || at + length > p.Length) return false;
-                    units.Add(p.Slice(at, length));
-                    at += length;
-                }
-            }
-            else return false;
+            if (SlotOf(n).Codec != codec) return false;
+            if (!(codec == PictureCodec.Hevc ? AddHevc(p, ref open, ref units) : AddH264(p, ref open, ref units))) return false;
         }
         return !open;
+    }
+
+    private static bool AddH264(ReadOnlySpan<byte> p, ref bool open, ref Units units)
+    {
+        int type = p[0] & 31;
+        bool piece = type == 28 && p.Length >= 2;                      // FU-A, RFC 6184 5.8
+        if (open != (piece && (p[1] & 0x80) == 0)) return false;
+        if (type is >= 1 and <= 23) units.Add(p);                      // a single NAL unit, 5.6
+        else if (piece)
+        {
+            if (!open) units.Add([(byte)(p[0] & 0xE0 | p[1] & 31)]);
+            units.Continue(p[2..]);
+            open = (p[1] & 0x40) == 0;
+        }
+        else return type == 24 && AddEach(p[1..], 1, ref units);       // STAP-A, 5.7.1
+        return true;
+    }
+
+    /// <summary>HEVC without the numbers for another order of decoding (RFC 7798), which no sender here uses.</summary>
+    private static bool AddHevc(ReadOnlySpan<byte> p, ref bool open, ref Units units)
+    {
+        int type = HevcType(p[0]);
+        bool piece = type == 49 && p.Length >= 3;                      // a fragmentation unit, 4.4.3
+        if (open != (piece && (p[2] & 0x80) == 0)) return false;
+        if (type < 48 && p.Length >= 2) units.Add(p);                  // a single NAL unit, 4.4.1
+        else if (piece)
+        {
+            // The unit's own header has its kind in place of the packet's.
+            if (!open) units.Add([(byte)(p[0] & 0x81 | (p[2] & 63) << 1), p[1]]);
+            units.Continue(p[3..]);
+            open = (p[2] & 0x40) == 0;
+        }
+        else return type == 48 && p.Length >= 2 && AddEach(p[2..], 2, ref units);      // an aggregation packet, 4.4.2
+        return true;
+    }
+
+    /// <summary>Units one behind the other, each with its length in two bytes in front. A unit has at least its header.</summary>
+    private static bool AddEach(ReadOnlySpan<byte> rest, int header, ref Units units)
+    {
+        while (rest.Length > 0)
+        {
+            int length = rest.Length >= 2 ? BinaryPrimitives.ReadUInt16BigEndian(rest) : 0;
+            if (length < header || length > rest.Length - 2) return false;
+            units.Add(rest.Slice(2, length));
+            rest = rest[(2 + length)..];
+        }
+        return true;
     }
 
     /// <summary>NAL units one behind the other, each with a start code of four bytes. Without a place to put them it only counts.</summary>

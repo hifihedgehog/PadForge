@@ -367,4 +367,120 @@ namespace PadForge.Tests
             }
         }
     }
+
+    /// <summary>
+    /// An added line that holds a button on a row with two directions keeps
+    /// its own direction when another button is recorded on it. + Opposite
+    /// Direction adds the line that pushes the other way, and Record on that
+    /// line made both buttons push the same way (2026-12-25).
+    /// </summary>
+    [Collection("SettingsManagerStatics")]
+    public sealed class RecorderLineDirectionTests : IDisposable
+    {
+        private static readonly MethodInfo PollTick = typeof(RecorderService)
+            .GetMethod("PollTick", BindingFlags.Instance | BindingFlags.NonPublic);
+        private readonly DeviceCollection _devices = SettingsManager.UserDevices;
+        private readonly SettingsCollection _settings = SettingsManager.UserSettings;
+        private readonly UserDevice _pad;
+        private readonly PadViewModel _slot;
+        private readonly RecorderService _recorder;
+
+        public RecorderLineDirectionTests()
+        {
+            SettingsManager.UserDevices = new DeviceCollection();
+            SettingsManager.UserSettings = new SettingsCollection();
+            _pad = new UserDevice
+            {
+                InstanceGuid = Guid.NewGuid(), ProductName = "Pad", IsOnline = true,
+                CapType = InputDeviceType.Gamepad, HasTouchpad = true, InputState = AtRest(),
+            };
+            lock (SettingsManager.UserDevices.SyncRoot) SettingsManager.UserDevices.Items.Add(_pad);
+            var vm = new MainViewModel();
+            _slot = vm.Pads[0];
+            _slot.OutputType = VirtualControllerType.PlayStation;
+            _slot.MappedDevices.Add(new PadViewModel.MappedDeviceInfo { InstanceGuid = _pad.InstanceGuid, Name = "Pad", IsOnline = true });
+            _recorder = new RecorderService(vm);
+        }
+
+        public void Dispose()
+        {
+            if (_recorder.IsRecording) _recorder.CancelRecording();
+            SettingsManager.UserDevices = _devices;
+            SettingsManager.UserSettings = _settings;
+        }
+
+        private static CustomInputState AtRest()
+        {
+            var state = new CustomInputState();
+            Array.Fill(state.Axis, 32768);
+            return state;
+        }
+
+        private MappingItem Row(string target)
+            => System.Linq.Enumerable.Single(_slot.Mappings, m => m.TargetSettingName == target);
+
+        /// <summary>Record on a line, as the window starts it: a stick's Y
+        /// records up first.</summary>
+        private void Record(MappingItem row, MappingSourceItem line, string input)
+        {
+            var state = _pad.InputState = AtRest();
+            _recorder.StartRecordingExtraSource(row, line, 0, negRecording: row.TargetSettingName.Contains("AxisY"));
+            if (input == "POV 0 Left") state.Povs[0] = 27000;
+            else if (input == "Touchpad 0 Click") state.Buttons[16] = true;
+            else if (input == "Axis 0") state.Axis[0] = 65535;
+            else state.Buttons[int.Parse(input.Substring("Button ".Length))] = true;
+            for (int i = 0; i < 5 && _recorder.IsRecording; i++) PollTick.Invoke(_recorder, new object[] { null, EventArgs.Empty });
+            Assert.False(_recorder.IsRecording);
+            Assert.Equal(input, line.Descriptor);
+        }
+
+        [Theory]
+        [InlineData("LeftThumbAxisX", "Button 3")]
+        [InlineData("LeftThumbAxisX", "POV 0 Left")]
+        [InlineData("LeftThumbAxisX", "Touchpad 0 Click")]
+        [InlineData("RightThumbAxisX", "Button 3")]
+        [InlineData("MotionYaw", "Button 3")]
+        public void TheOppositeLine_PushesTheOtherWay_WithTheButtonRecordedOnIt(string target, string input)
+        {
+            var row = Row(target);
+            row.LoadDescriptor("Button 0");
+            row.PrimarySourceDeviceGuid = _pad.InstanceGuidString;
+            Assert.True(row.ShouldShowEmptyDirectionHint);
+            row.AddOppositeDirectionCommand.Execute(null);
+            var line = Assert.Single(row.ExtraSources);
+
+            Record(row, line, input);
+            Assert.Equal((MappingSourceItem.DirectionPositive, MappingSourceItem.DirectionNegative), (row.LineDirection, line.LineDirection));
+            // Recorded once more, it is still the opposite line.
+            Record(row, line, "Button 5");
+            Assert.Equal(MappingSourceItem.DirectionNegative, line.LineDirection);
+        }
+
+        [Fact]
+        public void ALineSetToPushDown_GoesOnPushingDown()
+        {
+            var row = Row("LeftThumbAxisY");
+            var down = new MappingSourceItem { Kind = "Direct", Descriptor = "Button 1" };
+            row.ExtraSources.Add(down);
+            Record(row, down, "Button 3");
+            Assert.False(down.Invert);
+        }
+
+        /// <summary>A new line has no direction yet: a button on it pushes
+        /// right, or up. A stick has both, so the way it was moved decides on
+        /// every line.</summary>
+        [Fact]
+        public void ANewLine_AndAStick_RecordAsTheyDid()
+        {
+            MappingItem x = Row("LeftThumbAxisX"), y = Row("LeftThumbAxisY");
+            MappingSourceItem right = new(), up = new(), stick = new() { Descriptor = "Button 1", Invert = true };
+            x.ExtraSources.Add(right);
+            y.ExtraSources.Add(up);
+            x.ExtraSources.Add(stick);
+            Record(x, right, "Button 3");
+            Record(y, up, "Button 3");
+            Record(x, stick, "Axis 0");
+            Assert.Equal((false, true, false), (right.Invert, up.Invert, stick.Invert));
+        }
+    }
 }

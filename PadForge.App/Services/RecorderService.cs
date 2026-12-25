@@ -1406,6 +1406,7 @@ namespace PadForge.Services
                 // DeviceGuid (cross-device extras are first-class — a keyboard
                 // key extra-source on a stick axis legitimately stores the
                 // keyboard's GUID here).
+                bool pressNegative = PressPushesNegative(mapping, extraSource, negRec);
                 extraSource.DeviceGuid = winningGuidStr;
                 if (!string.IsNullOrEmpty(winningGuidStr))
                     extraSource.DeviceLabel = ResolveDeviceLabel(winningDevice);
@@ -1423,8 +1424,9 @@ namespace PadForge.Services
                     // negative quadrant of a bipolar axis should contribute -1
                     // when pressed — encode that as Invert=true so the engine
                     // reads it as the negative direction. Positive quadrant →
-                    // Invert=false (contributes +1).
-                    extraSource.Invert = negRec;
+                    // Invert=false (contributes +1). A line that already
+                    // pushes one way goes on that way.
+                    extraSource.Invert = pressNegative;
                     extraSource.HalfAxis = false;
                 }
                 // Sync the per-source picker selection to the new state.
@@ -1434,7 +1436,7 @@ namespace PadForge.Services
                 // extra sources and reads extraSource directly). Mirror the
                 // legacy "I" prefix form so the status reads e.g. "IButton 7"
                 // for an inverted neg button.
-                bool extraInverted = (type == MapType.Axis || type == MapType.Slider) ? shouldInvert : negRec;
+                bool extraInverted = (type == MapType.Axis || type == MapType.Slider) ? shouldInvert : pressNegative;
                 finalDescriptor = (extraInverted ? "I" : "") + descriptor;
             }
             else
@@ -1530,6 +1532,15 @@ namespace PadForge.Services
             if (isMouse) return inverted;
             return !InputManager.AxisRestsAtZero(descriptor, device);
         }
+
+        /// <summary>Whether a press recorded on an added line pushes the row its
+        /// negative way. A line that holds a press on a row with two directions
+        /// has its own way already, the one its mark shows, and keeps it:
+        /// + Opposite Direction adds its line before the button for it is
+        /// recorded. Any other line takes the way the recording was started
+        /// for.</summary>
+        private static bool PressPushesNegative(MappingItem mapping, MappingSourceItem line, bool negRecording)
+            => mapping.HasNegDirection && line.IsButtonClassDescriptor ? line.Invert : negRecording;
 
         /// <summary>The source kinds that read their input as a press (#461,
         /// #482), on a trigger the same as on a button.</summary>
@@ -1672,15 +1683,18 @@ namespace PadForge.Services
             if (extraSource != null)
             {
                 // Extra-source target on a multi-source row (e.g. a touchpad
-                // click added alongside an analog stick axis).
+                // click added alongside an analog stick axis). A MIDI
+                // control or pitch bend goes both ways by itself, so the
+                // line it lands on gives it no direction.
+                bool negative = MidiAxisClass(descriptor) ? negRec : PressPushesNegative(mapping, extraSource, negRec);
                 extraSource.DeviceGuid = winningGuidStr;
                 if (!string.IsNullOrEmpty(winningGuidStr))
                     extraSource.DeviceLabel = ResolveDeviceLabel(winningDevice);
                 extraSource.Descriptor = descriptor;
-                extraSource.Invert = negRec;   // neg quadrant → contributes -1
+                extraSource.Invert = negative;   // neg quadrant → contributes -1
                 extraSource.HalfAxis = false;
                 extraSource.SyncSelectedInputFromState(mapping.AvailableInputs);
-                finalDescriptor = (negRec ? "I" : "") + descriptor;
+                finalDescriptor = (negative ? "I" : "") + descriptor;
             }
             else
             {

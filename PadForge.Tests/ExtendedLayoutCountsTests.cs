@@ -174,6 +174,40 @@ namespace PadForge.Tests
                 Body(src, "private void ExtendedOverride_Changed(object sender, RoutedEventArgs e)"));
         }
 
+        /// <summary>The identity boxes show the preset's own name and IDs
+        /// while the user has set none. Leaving such a box without typing
+        /// stored that value as the user's, and the next preset went out under
+        /// the old one's name and IDs. A value the user typed stays, and so
+        /// does an empty box, which means the preset's own.</summary>
+        [Fact]
+        public void LeavingAnIdentityBoxAsItWasStoresNothing()
+        {
+            var cfg = new ViewModels.ExtendedSlotConfig();
+            cfg.TakeProductString("Steam Deck", "Steam Deck");
+            cfg.TakeVendorId(0x28DE, 0x28DE);
+            cfg.TakeProductId(0x1205, 0x1205);
+            Assert.Equal((string.Empty, 0, 0), (cfg.ProductString, cfg.VendorId, cfg.ProductId));
+
+            cfg.TakeProductString("My Pad", "Steam Deck");
+            cfg.TakeVendorId(0x1234, 0x28DE);
+            cfg.TakeProductId(0x5678, 0x1205);
+            Assert.Equal(("My Pad", 0x1234, 0x5678), (cfg.ProductString, cfg.VendorId, cfg.ProductId));
+
+            // Typed back to the preset's own: none is the user's again.
+            cfg.TakeProductString("Steam Deck", "Steam Deck");
+            cfg.TakeVendorId(0x28DE, 0x28DE);
+            cfg.TakeProductId(0, 0x1205);
+            Assert.Equal((string.Empty, 0, 0), (cfg.ProductString, cfg.VendorId, cfg.ProductId));
+
+            // The boxes write through these and no other way, and Reset All
+            // leaves no name of the user's behind.
+            string left = Body(PadPage(), "private void ExtendedOverride_Changed(object sender, RoutedEventArgs e)");
+            Assert.Equal(3, Regex.Matches(left, @"vm\.ExtendedConfig\.Take\w+\(").Count);
+            Assert.DoesNotMatch(@"vm\.ExtendedConfig\.(ProductString|VendorId|ProductId)\s*=", left);
+            Assert.Contains("vm.ExtendedConfig.ProductString = string.Empty;",
+                Body(PadPage(), "private void ExtendedResetDefaults_Click(object sender, RoutedEventArgs e)"));
+        }
+
         /// <summary>Displaying the config means the card has to hear the config
         /// change. Picking a preset seeds all four counts, and without these
         /// the boxes kept showing the previous preset's numbers. The identity

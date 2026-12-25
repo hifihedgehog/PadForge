@@ -4940,8 +4940,7 @@ namespace PadForge.Views
             // the Extended config bar from its metadata. The profile IS the
             // VC's identity in v3 — all fields reflect it directly rather
             // than the v2 Extended per-slot overrides.
-            var profile = vm.AvailableProfiles?.FirstOrDefault(p =>
-                string.Equals(p.Id, vm.ProfileId, System.StringComparison.OrdinalIgnoreCase));
+            var preset = PresetIdentity(vm);
 
             // ProductString is the OS-visible identity — written to the
             // device registry's iProduct, surfaced to joy.cpl and games via
@@ -4955,21 +4954,18 @@ namespace PadForge.Views
             // field always shows the OS-visible identity. Falls back to
             // profile.Name for catalog entries where ProductString is unset.
             string persistedProductString = vm.ExtendedConfig?.ProductString ?? string.Empty;
-            string profileProductString = !string.IsNullOrEmpty(profile?.ProductString)
-                ? profile.ProductString
-                : profile?.Name ?? string.Empty;
             ExtendedProductStringBox.Text = !string.IsNullOrEmpty(persistedProductString)
                 ? persistedProductString
-                : profileProductString;
+                : preset.Name;
             // Show the user's override when set (non-zero); otherwise display the
             // active profile's identity. Editing persists the override via
             // ExtendedOverride_Changed; 0 means "use the profile's value."
             int vidOverride = vm.ExtendedConfig?.VendorId ?? 0;
             int pidOverride = vm.ExtendedConfig?.ProductId ?? 0;
             ExtendedVidBox.Text = vidOverride > 0 ? $"0x{vidOverride:X4}"
-                : (profile != null ? $"0x{profile.VendorId:X4}" : string.Empty);
+                : (preset.Known ? $"0x{preset.VendorId:X4}" : string.Empty);
             ExtendedPidBox.Text = pidOverride > 0 ? $"0x{pidOverride:X4}"
-                : (profile != null ? $"0x{profile.ProductId:X4}" : string.Empty);
+                : (preset.Known ? $"0x{preset.ProductId:X4}" : string.Empty);
             ExtendedOemOverrideChk.IsChecked = vm.ExtendedConfig?.OemNameOverride == true;
             ExtendedCustomizeChk.IsChecked = vm.ExtendedConfig?.Customize == true;
 
@@ -5002,21 +4998,37 @@ namespace PadForge.Views
             RawButtonCountBox.Text = vm.ExtendedConfig.ButtonCount.ToString();
         }
 
+        /// <summary>The name and the IDs the slot's preset goes out under by
+        /// itself, which the identity boxes show while the user has set none.
+        /// Known is false while the preset is not in the picker's
+        /// list.</summary>
+        private static (bool Known, string Name, int VendorId, int ProductId) PresetIdentity(PadViewModel vm)
+        {
+            var profile = vm.AvailableProfiles?.FirstOrDefault(p =>
+                string.Equals(p.Id, vm.ProfileId, System.StringComparison.OrdinalIgnoreCase));
+            if (profile == null) return (false, string.Empty, 0, 0);
+            return (true, !string.IsNullOrEmpty(profile.ProductString) ? profile.ProductString : profile.Name ?? string.Empty,
+                profile.VendorId, profile.ProductId);
+        }
+
         private void ExtendedOverride_Changed(object sender, RoutedEventArgs e)
         {
             // Persist the user-edited override fields to the slot's ExtendedConfig.
             // ProductString feeds HMOemNameOverride when OEM Name Override is active;
             // VID/PID feed HMProfileBuilder.Vid/.Pid at VC-create time (Customize-
             // gated). A VID/PID of 0 (empty or malformed entry) means "use the
-            // active profile's value."
+            // active profile's value." A box that still shows the preset's own
+            // value stores none: leaving it without typing used to keep the
+            // value as the user's, and the next preset went out under it.
             if (_syncingExtendedConfig) return;
             if (DataContext is not PadViewModel vm || vm.ExtendedConfig == null) return;
+            var preset = PresetIdentity(vm);
             if (sender == ExtendedProductStringBox)
-                vm.ExtendedConfig.ProductString = ExtendedProductStringBox.Text ?? string.Empty;
+                vm.ExtendedConfig.TakeProductString(ExtendedProductStringBox.Text ?? string.Empty, preset.Name);
             else if (sender == ExtendedVidBox)
-                vm.ExtendedConfig.VendorId = ParseHexId(ExtendedVidBox.Text);
+                vm.ExtendedConfig.TakeVendorId(ParseHexId(ExtendedVidBox.Text), preset.VendorId);
             else if (sender == ExtendedPidBox)
-                vm.ExtendedConfig.ProductId = ParseHexId(ExtendedPidBox.Text);
+                vm.ExtendedConfig.TakeProductId(ParseHexId(ExtendedPidBox.Text), preset.ProductId);
         }
 
         /// <summary>Parses a "0xVVVV" / "VVVV" hex VID/PID entry to 0..0xFFFF.
@@ -5885,9 +5897,9 @@ namespace PadForge.Views
             _syncingExtendedConfig = true;
             try
             {
-                vm.ExtendedConfig.ProductString = !string.IsNullOrEmpty(profile.ProductString)
-                    ? profile.ProductString
-                    : profile.Name ?? string.Empty;
+                // No name of the user's is left, so the card shows the
+                // preset's and the next preset brings its own.
+                vm.ExtendedConfig.ProductString = string.Empty;
                 // The counts come from the ONE seeder, which reads the
                 // profile's own StickCount and TriggerCount and applies the
                 // Nintendo and Valve corrections. Deriving them here from

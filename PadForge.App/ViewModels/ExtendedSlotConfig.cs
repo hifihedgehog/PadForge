@@ -111,10 +111,10 @@ namespace PadForge.ViewModels
 
         private string _productString = string.Empty;
         /// <summary>
-        /// User-editable product string. Populated from the active profile's
-        /// <c>ProductString</c> when a profile is selected and the field is
-        /// empty. When <see cref="OemNameOverride"/> is enabled this becomes
-        /// the label pushed to the DirectInput OEM-name registry via
+        /// User product string. Empty means "use the active profile's name"
+        /// (the box then displays the profile value). When
+        /// <see cref="OemNameOverride"/> is enabled the name the card shows
+        /// becomes the label pushed to the DirectInput OEM-name registry via
         /// <see cref="HIDMaestro.HMOemNameOverride.Set"/>.
         /// </summary>
         public string ProductString
@@ -146,6 +146,21 @@ namespace PadForge.ViewModels
             get => _productId;
             set => SetProperty(ref _productId, value);
         }
+
+        /// <summary>Takes what the Product String box holds when it is left.
+        /// The box shows the preset's own name while the user has set none,
+        /// so that name is stored as no name of the user's: the next preset
+        /// then goes out under its own.</summary>
+        internal void TakeProductString(string text, string presets)
+            => ProductString = string.Equals(text, presets, StringComparison.Ordinal) ? string.Empty : text;
+
+        /// <summary>As <see cref="TakeProductString"/>, for the VID
+        /// box.</summary>
+        internal void TakeVendorId(int typed, int presets) => VendorId = typed == presets ? 0 : typed;
+
+        /// <summary>As <see cref="TakeProductString"/>, for the PID
+        /// box.</summary>
+        internal void TakeProductId(int typed, int presets) => ProductId = typed == presets ? 0 : typed;
 
         /// <summary>Resets every field to its fresh-install default IN
         /// PLACE. The instance must never be replaced: MainWindow wires

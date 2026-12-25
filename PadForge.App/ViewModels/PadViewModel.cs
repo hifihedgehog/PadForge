@@ -187,6 +187,7 @@ namespace PadForge.ViewModels
             foreach (var dev in MappedDevices) dev.RaiseWords();
             foreach (var voice in RumbleAudioVoices) voice.RaiseWords();
             OnPropertyChanged(nameof(MotionGripOptions));
+            RaiseMagCalibration();
             RaiseCenteringWords();
 
             // Pipeline chip summaries carry localized preset names, so
@@ -1954,6 +1955,7 @@ namespace PadForge.ViewModels
                     // The engage picker projection reads the NEW device's
                     // config, so re-resolve after the config swap (#185).
                     OnPropertyChanged(nameof(MirrorEngageSelectedInput));
+                    RaiseMagCalibration();
                     SelectedDeviceChanged?.Invoke(this, value);
                 }
             }
@@ -2013,6 +2015,7 @@ namespace PadForge.ViewModels
             if (IsTabShown(AudioTabIndex)) RefreshMirrorSources();
             else OnPropertyChanged(nameof(SelectedMirrorSourceId));
             OnPropertyChanged(nameof(MirrorEngageSelectedInput));
+            RaiseMagCalibration();
             OnPropertyChanged(nameof(SelectedMappedDevice));
             SelectedDeviceChanged?.Invoke(this, _selectedMappedDevice);
         }
@@ -4273,19 +4276,36 @@ namespace PadForge.ViewModels
                 : PadForge.Engine.SimulatedGyro.DefaultSmoothingMs);
         }
 
-        private bool _magCalibrating;
-        /// <summary>True while the figure-8 magnetometer capture runs
-        /// (drives the Calibrate button's label swap).</summary>
-        public bool MagCalibrating
+        // What the last press of Calibrate Magnetometer did, and for which
+        // device: its capture runs, or was stored at this time, or was not.
+        private Guid _magCalDevice;
+        private bool _magCalRuns;
+        private DateTime? _magCalStored;
+        private bool IsMagCalDevice => _magCalDevice != Guid.Empty && _magCalDevice == SelectedMappedDevice?.InstanceGuid;
+
+        /// <summary>True while the figure-8 magnetometer capture of the
+        /// selected device runs (drives the Calibrate button's label
+        /// swap).</summary>
+        public bool MagCalibrating => IsMagCalDevice && _magCalRuns;
+
+        /// <summary>How the selected device's capture ended, beside the
+        /// button: when its calibration was stored, or that it was not done
+        /// and the one before it stays. Empty until one ends.</summary>
+        public string MagCalibrationLabel
+            => !IsMagCalDevice || _magCalRuns ? ""
+             : _magCalStored is { } at ? string.Format(Strings.Instance.Settings_GyroLastCalibrated_Format, at)
+             : Strings.Instance.Automation_Result_NotDone;
+
+        private void RaiseMagCalibration()
         {
-            get => _magCalibrating;
-            set => SetProperty(ref _magCalibrating, value);
+            OnPropertyChanged(nameof(MagCalibrating));
+            OnPropertyChanged(nameof(MagCalibrationLabel));
         }
 
         /// <summary>Wired by InputService: toggles the magnetometer
-        /// calibration capture for a device GUID, returns true while
-        /// capturing.</summary>
-        public static Func<Guid, bool> MagCalibrationToggle { get; set; }
+        /// calibration capture for a device GUID, returns null while
+        /// capturing and whether it was stored once it ends.</summary>
+        public static Func<Guid, bool?> MagCalibrationToggle { get; set; }
 
         private RelayCommand _magCalibrateCommand;
         public RelayCommand MagCalibrateCommand =>
@@ -4294,7 +4314,11 @@ namespace PadForge.ViewModels
                 var dev = SelectedMappedDevice;
                 var toggle = MagCalibrationToggle;
                 if (dev == null || dev.InstanceGuid == Guid.Empty || toggle == null) return;
-                MagCalibrating = toggle(dev.InstanceGuid);
+                bool? stored = toggle(dev.InstanceGuid);
+                _magCalDevice = dev.InstanceGuid;
+                _magCalRuns = stored == null;
+                _magCalStored = stored == true ? DateTime.Now : null;
+                RaiseMagCalibration();
             });
 
         private bool _gyroInvertYaw;

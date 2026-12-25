@@ -1,8 +1,15 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 using System.Xml.Serialization;
+using PadForge.Common.Input;
+using PadForge.Engine;
 using PadForge.Engine.Common.Mapping;
 using PadForge.Engine.Data;
+using PadForge.Resources.Strings;
+using PadForge.Services;
+using PadForge.ViewModels;
 using Xunit;
 
 namespace PadForge.Tests
@@ -127,6 +134,89 @@ namespace PadForge.Tests
         }
 
         // ── PadSetting surface ──
+
+        // ── Calibrate Magnetometer ──
+
+        /// <summary>Finish Calibration says how it ended: when the calibration
+        /// was stored, or that it was not done where too little came in and
+        /// the one before it stays. The button's name and that line belong to
+        /// the controller that was calibrated.</summary>
+        [Fact]
+        public void FinishingTheMagnetometersCalibrationSaysHowItEnded()
+        {
+            var (settings, devices, toggle) = (SettingsManager.UserSettings, SettingsManager.UserDevices, PadViewModel.MagCalibrationToggle);
+            try
+            {
+                SettingsManager.UserSettings = new SettingsCollection();
+                SettingsManager.UserDevices = new DeviceCollection();
+                var setting = new UserSetting { InstanceGuid = Guid.NewGuid(), MapTo = 0 };
+                setting.SetPadSetting(new PadSetting { MagBiasX = "12.5", MagFieldNorm = "400" });
+                SettingsManager.UserSettings.Items.Add(setting);
+                var vm = new MainViewModel();
+                var service = new InputService(vm);
+                PadViewModel.MagCalibrationToggle = service.ToggleMagCalibration;
+                var pad = vm.Pads[0];
+                var controller = new PadViewModel.MappedDeviceInfo { InstanceGuid = setting.InstanceGuid };
+                pad.SelectedMappedDevice = controller;
+                var raised = new List<string>();
+                pad.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
+                Assert.Equal("", Line());
+
+                pad.MagCalibrateCommand.Execute(null);
+                Assert.True(pad.MagCalibrating);
+                Assert.Equal("", Line());
+                // Finished with no reading of the magnetometer.
+                raised.Clear();
+                pad.MagCalibrateCommand.Execute(null);
+                Assert.False(pad.MagCalibrating);
+                Assert.Equal(Strings.Instance.Automation_Result_NotDone, Line());
+                Assert.Contains(nameof(pad.MagCalibrationLabel), raised);
+                Assert.Equal(("12.5", "400"), (setting.GetPadSetting().MagBiasX, setting.GetPadSetting().MagFieldNorm));
+
+                // Finished after a turn in the hand.
+                pad.MagCalibrateCommand.Execute(null);
+                Assert.Equal("", Line());
+                Turn(service);
+                string Stored() => string.Format(Strings.Instance.Settings_GyroLastCalibrated_Format, DateTime.Now);
+                string before = Stored();
+                pad.MagCalibrateCommand.Execute(null);
+                Assert.Contains(Line(), new[] { before, Stored() });
+                Assert.Equal(("20", "300"), (setting.GetPadSetting().MagBiasX, setting.GetPadSetting().MagFieldNorm));
+
+                // Another controller has neither the line nor a calibration
+                // that runs, and the first one has them again.
+                raised.Clear();
+                pad.SelectedMappedDevice = new PadViewModel.MappedDeviceInfo { InstanceGuid = Guid.NewGuid() };
+                Assert.Equal("", Line());
+                Assert.Contains(nameof(pad.MagCalibrationLabel), raised);
+                pad.SelectedMappedDevice = controller;
+                Assert.NotEqual("", Line());
+                pad.MagCalibrateCommand.Execute(null);
+                pad.SelectedMappedDevice = new PadViewModel.MappedDeviceInfo { InstanceGuid = Guid.NewGuid() };
+                Assert.False(pad.MagCalibrating);
+                pad.SelectedMappedDevice = controller;
+                Assert.True(pad.MagCalibrating);
+                Assert.Contains("Text=\"{Binding MagCalibrationLabel}\"", ExtrasPageTests.RepoText("PadForge.App", "Views", "PadPage.xaml"));
+
+                string Line() => pad.MagCalibrationLabel;
+            }
+            finally
+            {
+                (SettingsManager.UserSettings, SettingsManager.UserDevices, PadViewModel.MagCalibrationToggle) = (settings, devices, toggle);
+            }
+
+            // A field of 300 around a bias of 20, read 32 times.
+            static void Turn(InputService service)
+            {
+                const BindingFlags own = BindingFlags.Instance | BindingFlags.NonPublic;
+                void Set(string field, float value) => typeof(InputService).GetField(field, own)!.SetValue(service, value);
+                var samples = (List<(float x, float y, float z)>)typeof(InputService).GetField("_magCalSamples", own)!.GetValue(service);
+                for (int i = 0; i < 32; i++) samples!.Add((i % 2 == 0 ? 320f : -280f, 0f, 0f));
+                Set("_magCalMinX", -280f); Set("_magCalMaxX", 320f);
+                Set("_magCalMinY", 0f); Set("_magCalMaxY", 0f);
+                Set("_magCalMinZ", 0f); Set("_magCalMaxZ", 0f);
+            }
+        }
 
         [Fact]
         public void PadSetting_CompassFields_DefaultUncalibratedAndOff()

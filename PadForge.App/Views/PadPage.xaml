@@ -9656,7 +9656,7 @@
                                         </StackPanel>
                                     </controls:FoldCard.Switch>
                                     <StackPanel>
-                                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                        <WrapPanel Margin="0,8,0,0">
                                             <Button Command="{Binding MagCalibrateCommand}" Padding="12,6">
                                                 <Button.Style>
                                                     <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
@@ -9669,7 +9669,10 @@
                                                     </Style>
                                                 </Button.Style>
                                             </Button>
-                                        </StackPanel>
+                                            <!-- How the capture ended. -->
+                                            <TextBlock Text="{Binding MagCalibrationLabel}"
+                                                       FontSize="13" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                                        </WrapPanel>
                                     </StackPanel>
                                 </controls:FoldCard>
                                 </controls:FoldList>

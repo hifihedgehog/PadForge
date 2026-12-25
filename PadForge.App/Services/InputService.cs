@@ -18901,12 +18901,13 @@ namespace PadForge.Services
         private readonly List<(float x, float y, float z)> _magCalSamples = new();
 
         /// <summary>Starts or finishes the magnetometer calibration for
-        /// the device. Returns true when a capture is now RUNNING. On
+        /// the device. Returns null when a capture is now RUNNING, and
+        /// whether the calibration was stored when it is finished. On
         /// finish, writes the bias triple + field norm to every
         /// assignment row's PadSetting for the device and marks dirty. The
         /// rows are written after _gravityStateLock is let go, so nothing
         /// that holds it waits for UserSettings.SyncRoot.</summary>
-        public bool ToggleMagCalibration(Guid deviceGuid)
+        public bool? ToggleMagCalibration(Guid deviceGuid)
         {
             float bx, by, bz, norm;
             lock (_gravityStateLock)
@@ -18917,7 +18918,7 @@ namespace PadForge.Services
                     _magCalMinX = _magCalMinY = _magCalMinZ = float.MaxValue;
                     _magCalMaxX = _magCalMaxY = _magCalMaxZ = float.MinValue;
                     _magCalSamples.Clear();
-                    return true;
+                    return null;
                 }
 
                 _magCalGuid = Guid.Empty;
@@ -18939,6 +18940,7 @@ namespace PadForge.Services
                 if (norm <= 0f) return false;
             }
 
+            bool stored = false;
             var settings = SettingsManager.UserSettings;
             if (settings != null)
             {
@@ -18954,6 +18956,7 @@ namespace PadForge.Services
                         ps.MagBiasY = by.ToString(inv);
                         ps.MagBiasZ = bz.ToString(inv);
                         ps.MagFieldNorm = norm.ToString(inv);
+                        stored = true;
                     }
                 }
             }
@@ -18963,7 +18966,7 @@ namespace PadForge.Services
                 _compassState.Remove(deviceGuid);
             }
             _settingsService?.MarkDirty();
-            return false;
+            return stored;
         }
 
         private readonly Dictionary<Guid, float> _compassCorr = new();

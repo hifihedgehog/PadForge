@@ -124,6 +124,17 @@ namespace PadForge.Engine.Common.Mapping
         }
         private static object Arg(object[] a, int i) => (a != null && i < a.Length) ? a[i] : "";
 
+        /// <summary>The most brackets inside each other in a formula, and the
+        /// most parts over each other in the tree it makes, where a sign, a
+        /// question mark and each link of a chain such as "a + b + c" is one.
+        /// The parser and the tree work by recursion, a formula comes in with
+        /// a profile, and a stack that is used up ends the program: no catch
+        /// block holds it. Past either one the formula is refused like any
+        /// other faulty one. Its length has no bound, because an import joins
+        /// a dozen gated inputs of one axis into thousands of words that nest
+        /// little.</summary>
+        internal const int MostNested = 64, MostDeep = 1000;
+
 
         /// <summary>Result of compiling an expression. <c>IsValid</c>
         /// false carries <see cref="Error"/> with the parse failure
@@ -325,6 +336,8 @@ namespace PadForge.Engine.Common.Mapping
         {
             private readonly List<Token> _tokens;
             private int _pos;
+            private int _nested;
+            private int _deep;
 
             public Parser(List<Token> tokens) { _tokens = tokens; _pos = 0; }
             public bool HasMore => _tokens[_pos].Kind != TokenKind.End;
@@ -338,7 +351,39 @@ namespace PadForge.Engine.Common.Mapping
                 return Advance();
             }
 
-            public Node ParseExpression() => ParseTernary();
+            /// <summary>The formula, and each part of it in brackets.</summary>
+            public Node ParseExpression()
+            {
+                if (_nested++ > MostNested) throw TooDeep();
+                var node = ParseTernary();
+                _nested--;
+                return node;
+            }
+
+            /// <summary>What refuses a formula that goes too deep, with the
+            /// place the parser got to.</summary>
+            private ParseException TooDeep()
+                => new(FormatError(ParseError.UnexpectedToken, Peek().Text, Peek().Position));
+
+            /// <summary>Reads the part behind a sign or a question mark, one
+            /// call deeper.</summary>
+            private Node Deeper(Func<Node> parse)
+            {
+                if (_deep++ >= MostDeep) throw TooDeep();
+                var node = parse();
+                _deep--;
+                return node;
+            }
+
+            /// <summary>A node with its height over its parts, which is as
+            /// deep as its Eval and its Walk go.</summary>
+            private Node Over(Node node, params Node[] parts)
+            {
+                foreach (var part in parts) node.Height = Math.Max(node.Height, part.Height + 1);
+                return node.Height > MostDeep ? throw TooDeep() : node;
+            }
+
+            private Node Join(string op, Node l, Node r) => Over(new BinaryNode { Op = op, L = l, R = r }, l, r);
 
             private Node ParseTernary()
             {
@@ -346,10 +391,10 @@ namespace PadForge.Engine.Common.Mapping
                 if (Peek().Kind == TokenKind.Question)
                 {
                     Advance();
-                    var then = ParseTernary();
+                    var then = Deeper(ParseTernary);
                     Expect(TokenKind.Colon, FormatError(ParseError.ExpectedColonInTernary));
-                    var els = ParseTernary();
-                    return new TernaryNode { Cond = cond, Then = then, Else = els };
+                    var els = Deeper(ParseTernary);
+                    return Over(new TernaryNode { Cond = cond, Then = then, Else = els }, cond, then, els);
                 }
                 return cond;
             }
@@ -358,21 +403,21 @@ namespace PadForge.Engine.Common.Mapping
             {
                 var left = ParseAnd();
                 while (Peek().Kind == TokenKind.OrOr)
-                { Advance(); left = new BinaryNode { Op = "||", L = left, R = ParseAnd() }; }
+                { Advance(); left = Join("||", left, ParseAnd()); }
                 return left;
             }
             private Node ParseAnd()
             {
                 var left = ParseEquality();
                 while (Peek().Kind == TokenKind.AndAnd)
-                { Advance(); left = new BinaryNode { Op = "&&", L = left, R = ParseEquality() }; }
+                { Advance(); left = Join("&&", left, ParseEquality()); }
                 return left;
             }
             private Node ParseEquality()
             {
                 var left = ParseComparison();
                 while (Peek().Kind == TokenKind.Eq || Peek().Kind == TokenKind.Ne)
-                { var op = Advance().Text; left = new BinaryNode { Op = op, L = left, R = ParseComparison() }; }
+                { var op = Advance().Text; left = Join(op, left, ParseComparison()); }
                 return left;
             }
             private Node ParseComparison()
@@ -380,28 +425,32 @@ namespace PadForge.Engine.Common.Mapping
                 var left = ParseAdditive();
                 while (Peek().Kind == TokenKind.Lt || Peek().Kind == TokenKind.Le ||
                        Peek().Kind == TokenKind.Gt || Peek().Kind == TokenKind.Ge)
-                { var op = Advance().Text; left = new BinaryNode { Op = op, L = left, R = ParseAdditive() }; }
+                { var op = Advance().Text; left = Join(op, left, ParseAdditive()); }
                 return left;
             }
             private Node ParseAdditive()
             {
                 var left = ParseMultiplicative();
                 while (Peek().Kind == TokenKind.Plus || Peek().Kind == TokenKind.Minus)
-                { var op = Advance().Text; left = new BinaryNode { Op = op, L = left, R = ParseMultiplicative() }; }
+                { var op = Advance().Text; left = Join(op, left, ParseMultiplicative()); }
                 return left;
             }
             private Node ParseMultiplicative()
             {
                 var left = ParseUnary();
                 while (Peek().Kind == TokenKind.Star || Peek().Kind == TokenKind.Slash || Peek().Kind == TokenKind.Percent)
-                { var op = Advance().Text; left = new BinaryNode { Op = op, L = left, R = ParseUnary() }; }
+                { var op = Advance().Text; left = Join(op, left, ParseUnary()); }
                 return left;
             }
             private Node ParseUnary()
             {
-                if (Peek().Kind == TokenKind.Plus) { Advance(); return ParseUnary(); }
-                if (Peek().Kind == TokenKind.Minus) { Advance(); return new UnaryNode { Op = "-", Operand = ParseUnary() }; }
-                if (Peek().Kind == TokenKind.Not) { Advance(); return new UnaryNode { Op = "!", Operand = ParseUnary() }; }
+                if (Peek().Kind == TokenKind.Plus) { Advance(); return Deeper(ParseUnary); }
+                if (Peek().Kind == TokenKind.Minus || Peek().Kind == TokenKind.Not)
+                {
+                    var op = Advance().Text;
+                    var operand = Deeper(ParseUnary);
+                    return Over(new UnaryNode { Op = op, Operand = operand }, operand);
+                }
                 return ParsePrimary();
             }
             private Node ParsePrimary()
@@ -445,7 +494,7 @@ namespace PadForge.Engine.Common.Mapping
                             // the bare-identifier arm below.
                             if (!CallNode.IsKnownFunction(t.Text))
                                 throw new ParseException(FormatError(ParseError.UnknownIdentifier, t.Text, t.Position));
-                            return new CallNode { Name = t.Text, Args = args };
+                            return Over(new CallNode { Name = t.Text, Args = args }, args.ToArray());
                         }
                         // Indexed source `s[i]`
                         if (t.Text == "s" && Peek().Kind == TokenKind.LBracket)
@@ -453,7 +502,7 @@ namespace PadForge.Engine.Common.Mapping
                             Advance();
                             var idxNode = ParseExpression();
                             Expect(TokenKind.RBracket, FormatError(ParseError.ExpectedRBracketAfterIndex));
-                            return new IndexedSourceNode { IndexNode = idxNode };
+                            return Over(new IndexedSourceNode { IndexNode = idxNode }, idxNode);
                         }
                         // Constants / single-letter variables / true/false
                         if (t.Text.Equals("true", StringComparison.Ordinal)) return new NumberNode(1);
@@ -490,6 +539,9 @@ namespace PadForge.Engine.Common.Mapping
 
         internal abstract class Node
         {
+            /// <summary>The nodes on the longest way down from here, this one
+            /// among them.</summary>
+            public int Height = 1;
             public abstract double Eval(IList<float> sources, IList<float> activeFlags);
             public virtual void Walk(ref Compiled c) { }
         }

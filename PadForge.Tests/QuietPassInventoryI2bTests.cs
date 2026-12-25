@@ -420,6 +420,10 @@ namespace PadForge.Tests
             new("MappingExpression.cs", "state", "Parser", "_tokens =", 1, "S carried state"),
             new("MappingExpression.cs", "state", "Parser", "_pos =", 1, "S carried state"),
             new("MappingExpression.cs", "state", "Advance", "_pos++", 1, "S carried state"),
+            new("MappingExpression.cs", "state", "ParseExpression", "_nested++", 1, "S carried state"),
+            new("MappingExpression.cs", "state", "ParseExpression", "_nested--", 1, "S carried state"),
+            new("MappingExpression.cs", "state", "Deeper", "_deep++", 1, "S carried state"),
+            new("MappingExpression.cs", "state", "Deeper", "_deep--", 1, "S carried state"),
             new("MappingExpression.cs", "state", "NumberNode", "_v =", 1, "S carried state"),
             // InputService.cs
             new("InputService.cs", "os", "wire_GyroBiasProvider", "GyroBiasProvider", 1, "A1 the provider wired, or a provider it reads"),

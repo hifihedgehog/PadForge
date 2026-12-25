@@ -1765,6 +1765,13 @@ namespace PadForge.Common.Input
             // a removed device's pulses ride the same teardown funnel.
             PadForge.Common.Input.VoicePulse.Forget(ud.InstanceGuid);
 
+            NeutralizeOutputStates(ud);
+        }
+
+        /// <summary>Lets go of what the device holds in every controller it is
+        /// assigned to.</summary>
+        private void NeutralizeOutputStates(UserDevice ud)
+        {
             var allSettings = SettingsManager.UserSettings;
             if (allSettings != null)
             {

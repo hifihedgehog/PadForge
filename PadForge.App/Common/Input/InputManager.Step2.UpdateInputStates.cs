@@ -14,6 +14,14 @@ namespace PadForge.Common.Input
         //  Also applies force feedback (rumble) to devices that support it.
         // ─────────────────────────────────────────────
 
+        /// <summary>Whether the device reads nothing once its reports stopped
+        /// for seconds, though it is still connected: a linked PC's device and
+        /// a Sony headset. Its row goes offline then, lets go of what it held
+        /// in its controllers, and is back with its next report.</summary>
+        private static bool AnswersAfterSilence(ISdlInputDevice device)
+            => device is PadForge.Engine.RemoteLink.RemotePeerDevice { IsAttached: true }
+                or SonyHeadsetMotionDevice { IsAttached: true };
+
         /// <summary>
         /// Step 2: Read current input states from all online devices and apply force feedback.
         ///
@@ -89,9 +97,7 @@ namespace PadForge.Common.Input
                 _pausedMice.Clear();
                 for (int i = 0; i < devices.Count; i++)
                 {
-                    // A live remote connection can recover after its input deadline.
-                    if (devices[i].IsOnline
-                        || devices[i].Device is PadForge.Engine.RemoteLink.RemotePeerDevice { IsAttached: true })
+                    if (devices[i].IsOnline || AnswersAfterSilence(devices[i].Device))
                     {
                         online++;
                         // A device nothing reads is not read, and none of
@@ -200,8 +206,15 @@ namespace PadForge.Common.Input
                     {
                         // Read failed — device may have been disconnected.
                         // Its click and swipe haptics seed again on its
-                        // return, as above.
-                        if (ud.IsOnline) ForgetTouchpadHaptics(ud.InstanceGuid);
+                        // return, as above. One silent for seconds lets go of
+                        // what it held in its controllers, which Step 4 keeps
+                        // while another device has them in use. A read that
+                        // fails for a moment keeps it (Step 3).
+                        if (ud.IsOnline)
+                        {
+                            ForgetTouchpadHaptics(ud.InstanceGuid);
+                            if (AnswersAfterSilence(inputDevice)) NeutralizeOutputStates(ud);
+                        }
                         ud.IsOnline = false;
                         RecordReadFailed(ud, inputDevice);
                         InvalidateGyroTiltGravity(ud.InstanceGuid);
@@ -209,8 +222,7 @@ namespace PadForge.Common.Input
                         continue;
                     }
 
-                    if (!ud.IsOnline
-                        && ud.Device is PadForge.Engine.RemoteLink.RemotePeerDevice { IsAttached: true })
+                    if (!ud.IsOnline && AnswersAfterSilence(ud.Device))
                     {
                         ud.IsOnline = true;
                         DevicesUpdated?.Invoke(this, EventArgs.Empty);

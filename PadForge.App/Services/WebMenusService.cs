@@ -210,6 +210,10 @@ namespace PadForge.Services
                     tokens[token] = icon;
                     cell.Img = "/api/menuicon?t=" + token;
                 }
+                // A tile without a label or an icon says what it does, as the
+                // overlay's cell does.
+                if (cell.Label.Length == 0 && cell.Glyph == null && cell.Img == null)
+                    cell.Label = MenuCellNames.Of(im, slot, item);
                 cell.On = ToggleState(im, slot, item.MacroName);
                 // Open Menu (#630): the phone turns to a menu it shows itself.
                 // The engine opens any other on the PC.

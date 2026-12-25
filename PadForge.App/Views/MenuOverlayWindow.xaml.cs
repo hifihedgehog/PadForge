@@ -50,7 +50,13 @@ namespace PadForge.Views
         /// the window refuses to build an unbounded visual.</summary>
         private const int MaxRenderCells = 64;
 
+        /// <summary>Names what a cell of a slot's menu does, for a cell with
+        /// no label.</summary>
+        internal Func<int, MenuItemDefinition, string> CellName { get; init; }
+
         private MenuDefinitionEntry _menu;
+        /// <summary>The slot whose menu shows.</summary>
+        private int _slot;
         private string _geometrySig;
         /// <summary>The work area of the monitor that held the window in
         /// front when the overlay came up. It stays while the menu is
@@ -109,6 +115,7 @@ namespace PadForge.Views
             }
 
             var menu = snap.Menu;
+            _slot = snap.Slot;
             // The monitor of the window in front, the game's (#600 item 42),
             // read once as the overlay comes up, before it shows.
             if (Visibility != Visibility.Visible) _area = FlyoutPlacement.Front();
@@ -156,7 +163,7 @@ namespace PadForge.Views
 
         private long _sigCheckedTick;
 
-        private static string GeometrySig(MenuDefinitionEntry m)
+        private string GeometrySig(MenuDefinitionEntry m)
         {
             var sb = new System.Text.StringBuilder();
             sb.Append((int)m.Kind).Append('|').Append(m.CellCount).Append('|')
@@ -170,7 +177,7 @@ namespace PadForge.Views
                 {
                     var it = m.Items[i];
                     if (it != null)
-                        sb.Append('|').Append(it.Index).Append('=').Append(it.Label)
+                        sb.Append('|').Append(it.Index).Append('=').Append(TextOf(it))
                           .Append('~').Append(it.Icon)
                           .Append('~').Append(it.IconScalePercent);
                 }
@@ -382,7 +389,7 @@ namespace PadForge.Views
                         * Math.Clamp(item.IconScalePercent, 25, 200) / 100.0;
                     cw = Math.Max(cw, iconWidth + 8 * scale);
                 }
-                if (menu.ShowLabels && !string.IsNullOrEmpty(item.Label))
+                if (menu.ShowLabels && TextOf(item).Length > 0)
                     cw = Math.Max(cw, 36);
             }
             foreach (var pair in bound)
@@ -392,11 +399,12 @@ namespace PadForge.Views
                 bool hasIcon = HasDrawnIcon(item);
                 double iconSize = 30 * Math.Max(scale, 0.7)
                     * Math.Clamp(item.IconScalePercent, 25, 200) / 100.0;
-                bool labelShown = menu.ShowLabels && !string.IsNullOrEmpty(item.Label);
+                string text = menu.ShowLabels ? TextOf(item) : "";
+                bool labelShown = text.Length > 0;
                 double halfHeight = hasIcon ? iconSize / 2 : 0;
                 if (labelShown)
                 {
-                    var label = MakeLabel(item.Label, cw - 12, fontSize);
+                    var label = MakeLabel(text, cw - 12, fontSize);
                     label.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
                     halfHeight = hasIcon
                         ? Math.Max(iconSize * 0.95, iconSize * 0.55 + label.DesiredSize.Height / 2)
@@ -444,6 +452,15 @@ namespace PadForge.Views
                && (Common.MenuIconResolver.IsGlyph(item.Icon)
                    || Common.MenuIconResolver.Resolve(item.Icon) != null);
 
+        /// <summary>The text a cell draws: its label, or what it does when it
+        /// has none. A cell with an icon and no label keeps to its
+        /// icon.</summary>
+        private string TextOf(MenuItemDefinition item)
+        {
+            if (!string.IsNullOrEmpty(item.Label)) return item.Label;
+            return HasDrawnIcon(item) ? "" : CellName?.Invoke(_slot, item) ?? "";
+        }
+
         private static Dictionary<int, MenuItemDefinition> BoundItems(MenuDefinitionEntry menu)
         {
             var map = new Dictionary<int, MenuItemDefinition>();
@@ -459,10 +476,10 @@ namespace PadForge.Views
         /// <summary>Renders one bound cell's content centered on (cx, cy):
         /// the Steam icon glyph when the item carries a name the local
         /// Steam install resolves (translator v21, never shipped, read at
-        /// display time), the text label per ShowLabels, both stacked when
-        /// both exist. An icon that fails to resolve (no Steam, file
-        /// absent, bad name) degrades to exactly the pre-icon rendering:
-        /// the label alone. Icons never restyle on hover, so only labels
+        /// display time), the text per ShowLabels (<see cref="TextOf"/>), both
+        /// stacked when both exist. An icon that fails to resolve (no Steam,
+        /// file absent, bad name) degrades to exactly the pre-icon rendering:
+        /// the text alone. Icons never restyle on hover, so only labels
         /// register in <see cref="_cellLabels"/>.</summary>
         private void PlaceCellContent(MenuItemDefinition item, bool showLabels, int index,
             double cx, double cy, double maxLabelWidth, double fontSize, double scale)
@@ -473,7 +490,8 @@ namespace PadForge.Views
             ImageSource iconSrc = glyph || string.IsNullOrEmpty(item.Icon)
                 ? null : Common.MenuIconResolver.Resolve(item.Icon);
             bool hasIcon = glyph || iconSrc != null;
-            bool labelShown = showLabels && !string.IsNullOrEmpty(item.Label);
+            string labelText = showLabels ? TextOf(item) : "";
+            bool labelShown = labelText.Length > 0;
             // Per-cell size (#413): the menu's shared icon box times the
             // cell's own percent. 100 is the identity, so every menu authored
             // before the field renders exactly as before. The label offsets
@@ -518,7 +536,7 @@ namespace PadForge.Views
 
             if (labelShown)
             {
-                var label = MakeLabel(item.Label, maxLabelWidth, fontSize);
+                var label = MakeLabel(labelText, maxLabelWidth, fontSize);
                 PlaceLabel(label, cx, hasIcon ? cy + iconSize * 0.55 : cy);
                 _cellLabels[index] = label;
             }

@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using PadForge.Common.Input;
+using PadForge.Engine;
 using PadForge.Engine.Menus;
 using PadForge.Resources.Strings;
 
@@ -102,6 +104,43 @@ namespace PadForge.ViewModels
             if (picked > 0 && !list.Exists(o => o.Value == picked))
                 list.Add(new MenuIntOption { Value = picked, Label = NameOf(menus, picked) });
             return list;
+        }
+    }
+
+    /// <summary>What a cell without a label does, by the name the editor's
+    /// list gives it (<see cref="MenuCellItem.RowName"/>), for the places that
+    /// draw a menu without its editor: the overlay and the phone's Web Menus
+    /// page. Empty for a cell with no binding of its own.</summary>
+    internal static class MenuCellNames
+    {
+        internal static string Of(InputManager im, int slot, MenuItemDefinition item)
+        {
+            if (item.VirtualKey > 0)
+                return MacroAction.VirtualKeyDisplayName((PadForge.Common.VirtualKey)item.VirtualKey);
+            if (item.XboxButtons != 0 || item.ExtendedButton > 0)
+                return im == null ? "" : ButtonName(im.SlotControllerTypes[slot], im.SlotProfileIds[slot], item);
+            if (!string.IsNullOrEmpty(item.MacroName)) return item.MacroName;
+            return item.OpenMenuId > 0
+                ? OpenMenuTargets.NameOf(SettingsManager.SlotMappingSets?[slot]?.Menus, item.OpenMenuId) : "";
+        }
+
+        /// <summary>The button in the slot's lettering, from whichever of the
+        /// cell's two values the slot's type reads
+        /// (<see cref="MenuCellItem.SelectedButtonFlag"/>).</summary>
+        private static string ButtonName(VirtualControllerType type, string preset, MenuItemDefinition item)
+        {
+            var style = MacroButtonNames.DeriveStyle(type, preset);
+            if (style == MacroButtonStyle.Numbered)
+            {
+                int number = item.ExtendedButton > 0
+                    ? item.ExtendedButton : MacroButtonNames.NumberFromMask(item.XboxButtons);
+                return number > 0 ? MacroButtonNames.RawButtonLabel(preset, number) : "";
+            }
+            int flag = item.XboxButtons != 0
+                ? item.XboxButtons : MacroButtonNames.MaskFromNumber(item.ExtendedButton);
+            foreach (var (label, mask) in MacroButtonNames.GetButtonDefs(style))
+                if (mask == flag) return label;
+            return "";
         }
     }
 

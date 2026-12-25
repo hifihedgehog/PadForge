@@ -9,7 +9,10 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using PadForge.Common;
+using PadForge.Common.Input;
+using PadForge.Engine;
 using PadForge.Engine.Menus;
+using PadForge.ViewModels;
 using PadForge.Views;
 using Xunit;
 
@@ -141,6 +144,49 @@ namespace PadForge.Tests
                     typeof(MenuOverlayWindow).GetMethod("SetHovered", flags).Invoke(window, new object[] { 0 });
                     Assert.NotSame(rest, glyph.Foreground);
                     Assert.Same(label.Foreground, glyph.Foreground);
+                }
+                finally { window.Close(); }
+            }));
+        }
+
+        /// <summary>A cell without a label draws what it does, by the name the
+        /// editor's list gives it. It was blank. A label, an icon and a cell
+        /// that does nothing stay as they were.</summary>
+        [Theory]
+        [InlineData(MenuKind.Grid)]
+        [InlineData(MenuKind.Radial)]
+        public void ACellWithoutALabelDrawsWhatItDoes(MenuKind kind)
+        {
+            RunSta(() => WithIcon(() =>
+            {
+                var im = new InputManager();
+                im.SlotControllerTypes[0] = VirtualControllerType.PlayStation;
+                var menu = new MenuDefinitionEntry
+                {
+                    Kind = kind, CellCount = 7, ShowLabels = true, ScalePercent = 100, OpacityPercent = 100,
+                };
+                menu.Items.Add(new MenuItemDefinition { Index = 1, VirtualKey = 0x52 });
+                menu.Items.Add(new MenuItemDefinition { Index = 2, XboxButtons = 0x1000 });
+                menu.Items.Add(new MenuItemDefinition { Index = 3, MacroName = "Quick Combo" });
+                menu.Items.Add(new MenuItemDefinition { Index = 4, Label = "Reload", VirtualKey = 0x52 });
+                menu.Items.Add(new MenuItemDefinition { Index = 5, Icon = "grid_render_test.png", VirtualKey = 0x52 });
+                menu.Items.Add(new MenuItemDefinition { Index = 6, Label = "" });
+                var window = new MenuOverlayWindow { CellName = (slot, item) => MenuCellNames.Of(im, slot, item) };
+                try
+                {
+                    var flags = BindingFlags.Instance | BindingFlags.NonPublic;
+                    typeof(MenuOverlayWindow).GetMethod("RefreshThemeBrushes", flags).Invoke(window, null);
+                    typeof(MenuOverlayWindow).GetMethod(kind == MenuKind.Radial ? "BuildRadial" : "BuildGrid", flags)
+                        .Invoke(window, new object[] { menu });
+                    var editor = new MenuEditorItem(menu)
+                    {
+                        ButtonStyle = MacroButtonStyle.DualShock4, MacroNamesProvider = () => new[] { "Quick Combo" },
+                    };
+                    string Listed(int index) => editor.Cells.Single(c => c.Index == index).RowName;
+                    Assert.Equal(new[] { "R", Listed(2), "Quick Combo", "Reload" },
+                        ((Canvas)window.FindName("MenuCanvas")).Children.OfType<TextBlock>().Select(t => t.Text));
+                    Assert.Equal("R", Listed(1));
+                    Assert.NotEqual(editor.Cells.Single(c => c.Index == 2).Header, Listed(2));
                 }
                 finally { window.Close(); }
             }));

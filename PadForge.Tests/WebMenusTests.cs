@@ -852,6 +852,35 @@ namespace PadForge.Tests
             Assert.False(cell.GetProperty("on").GetBoolean());
         }
 
+        /// <summary>A tile without a label or an icon says what its cell does:
+        /// a key, a controller button in the slot's lettering, a macro or a
+        /// menu. It was blank.</summary>
+        [Fact]
+        public void ATileWithoutALabelSaysWhatItDoes()
+        {
+            var menu = GridMenu();
+            menu.CellCount = 6;
+            menu.Items.Clear();
+            menu.Items.Add(new MenuItemDefinition { Index = 0, VirtualKey = 0x52 });
+            menu.Items.Add(new MenuItemDefinition { Index = 1, ExtendedButton = 1 });
+            menu.Items.Add(new MenuItemDefinition { Index = 2, MacroName = "Quick Combo" });
+            menu.Items.Add(new MenuItemDefinition { Index = 3, OpenMenuId = MenuId + 1 });
+            menu.Items.Add(new MenuItemDefinition { Index = 4, Icon = "\U0001F6EC", VirtualKey = 0x52 });
+            menu.Items.Add(new MenuItemDefinition { Index = 5 });
+            _set.Menus.Add(menu);
+            _set.Menus.Add(new MenuDefinitionEntry { MenuId = MenuId + 1, Name = "Radio", Kind = MenuKind.Radial });
+            var (_, ud) = Phone();
+            var im = new InputManager();
+            im.SlotControllerTypes[Slot] = VirtualControllerType.Nintendo;
+            im.SlotProfileIds[Slot] = "switch-pro";
+
+            var json = new WebMenusService().BuildFeed(ud, im,
+                new List<WebMenusService.FeedProfile>(), new Dictionary<string, string>());
+            Assert.Equal(new[] { "R", "B", "Quick Combo", "Radio", "", "" },
+                Parse(json).GetProperty("pages")[0].GetProperty("cells").EnumerateArray()
+                    .Select(c => c.GetProperty("label").GetString()));
+        }
+
         /// <summary>Three menus whose tiles open one another (#630): the
         /// phone's grid, a second grid the phone shows too, and a ring that
         /// only a controller runs.</summary>

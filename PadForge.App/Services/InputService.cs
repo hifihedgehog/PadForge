@@ -15242,7 +15242,10 @@ namespace PadForge.Services
                 _menuOverlay?.UpdateFromSnapshot(null);
                 return;
             }
-            _menuOverlay ??= new Views.MenuOverlayWindow();
+            _menuOverlay ??= new Views.MenuOverlayWindow
+            {
+                CellName = (slot, item) => MenuCellNames.Of(_inputManager, slot, item),
+            };
             _menuOverlay.UpdateFromSnapshot(snap);
         }
         // What the flyout shows and for how long (#581). The director reads

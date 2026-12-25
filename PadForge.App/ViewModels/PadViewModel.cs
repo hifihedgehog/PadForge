@@ -407,6 +407,10 @@ namespace PadForge.ViewModels
                     // rows onto a wire that has nothing to do with them.
                     bool bothLettered = Models2D.NintendoPreviewMap.IsLettered(value)
                         && Models2D.NintendoPreviewMap.IsLettered(fromWire);
+                    // What the user cleared is read while the rows are still
+                    // the outgoing preset's, for the fill below.
+                    var cleared = liveRetarget && _outputType is VirtualControllerType.Extended or VirtualControllerType.Nintendo
+                        ? DeviceService.RowsTheUserCleared(PadIndex, _outputType, fromWire, _extendedConfig, value) : null;
                     if (liveRetarget
                         && (_outputType == VirtualControllerType.Nintendo || bothLettered))
                         SettingsManager.TranslateNintendoRawMappings(PadIndex, value);
@@ -430,11 +434,10 @@ namespace PadForge.ViewModels
                         // translation above moves what was already bound;
                         // it cannot fill a target the outgoing wire never
                         // had, and those are exactly the rows that came up
-                        // empty when switching to a Valve profile. Fill is
-                        // additive, so a binding the user authored or
-                        // deliberately cleared on THIS wire survives, and it
-                        // runs only on a live re-target so a restore never
-                        // refills what the user cleared.
+                        // empty when switching to a Valve profile. What the
+                        // user bound stays, and so does a row the user
+                        // cleared, on the outgoing wire too. It runs only on a
+                        // live re-target, so a restore fills nothing.
                         //
                         // Merge into the slot's MappingSet before the
                         // rebuild below, the same order the type-change path
@@ -457,7 +460,7 @@ namespace PadForge.ViewModels
                                 SeedExtendedConfigFromProfile(layout);
                                 DeviceService.MapUntouchedDevicesAgain(PadIndex, fromWire, _extendedConfig, value, layout);
                             }
-                            DeviceService.FillEmptyAutoMappingsForSlot(PadIndex, _outputType, value);
+                            DeviceService.FillEmptyAutoMappingsForSlot(PadIndex, _outputType, value, cleared);
                             SettingsService.RefreshMappingSetsFromLegacy();
                         }
 

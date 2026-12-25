@@ -163,23 +163,77 @@ namespace PadForge.Tests
             Assert.DoesNotContain("RawBtn10", targets);
         }
 
-        /// <summary>The 2026 pad's D-pad is four discrete buttons at 18-21.
-        /// The Deck's wire ends at 17, so nothing was ever bound there and
-        /// only the automap can fill them.</summary>
+        /// <summary>The 2015 pad has no right-stick click and no Quick Access
+        /// button. The 2026 pad has both, so nothing was ever bound there and
+        /// only the automap can fill them. The D-pad moves by its role, from
+        /// the hat to the four buttons at 18-21.</summary>
         [Fact]
         public void SwitchingToAProfileWithMoreControlsAutoMapsTheNewOnes()
         {
             var vm = ExtendedSlot();
-            var ps = Arrange(Deck, withDevice: true, ("RawBtn10", "Button 11"));
+            var ps = Arrange(SC2015, withDevice: true,
+                ("RawPov0Up", "POV 0 Up"), ("RawPov0Down", "POV 0 Down"),
+                ("RawPov0Left", "POV 0 Left"), ("RawPov0Right", "POV 0 Right"));
+            var before = Raw(Default(SC2015)).Keys.Select(t => NintendoPreviewMap.TranslateRawTarget(t, SC2015, SC2026)).ToHashSet();
 
             vm.ProfileId = SC2026;
 
             var raw = Raw(ps);
-            foreach (var target in new[] { "RawBtn18", "RawBtn19", "RawBtn20", "RawBtn21" })
-                Assert.True(raw.ContainsKey(target),
-                    target + " is a 2026 D-pad button and came up empty, so the profile "
+            Assert.Equal(new[] { "POV 0 Up", "POV 0 Down", "POV 0 Left", "POV 0 Right" },
+                new[] { raw["RawBtn18"], raw["RawBtn19"], raw["RawBtn20"], raw["RawBtn21"] });
+            var added = Raw(Default(SC2026)).Where(r => !before.Contains(r.Key)).ToList();
+            Assert.NotEmpty(added);
+            foreach (var (target, input) in added)
+                Assert.True(raw.TryGetValue(target, out string has) && has == input,
+                    target + " is a control the 2026 pad adds and came up empty, so the profile "
                     + "change never ran the automap for the controls it added");
         }
+
+        /// <summary>A row the user cleared stays empty on the next preset,
+        /// and the controls that preset adds still fill. The fill took each
+        /// empty row for one the outgoing preset never had, so the Guide
+        /// button a user had taken off came back with a pick of another
+        /// preset. A D-pad cleared on a hat stays cleared on four buttons,
+        /// and the motion pair and the trackpads count as rows too.</summary>
+        [Theory]
+        [InlineData(VirtualControllerType.Extended, SC2015, SC2026)]
+        [InlineData(VirtualControllerType.Extended, Deck, SC2026)]
+        [InlineData(VirtualControllerType.Extended, SC2026, SC2015)]
+        [InlineData(VirtualControllerType.Extended, "steam-deck-composite", SInput)]
+        [InlineData(VirtualControllerType.Extended, Deck, "steam-deck-composite")]
+        [InlineData(VirtualControllerType.Nintendo, "switch-pro", "switch2-pro-controller")]
+        [InlineData(VirtualControllerType.Nintendo, "switch2-pro-controller", "switch-pro")]
+        public void ARowTheUserClearedStaysEmptyOnTheNextPreset(VirtualControllerType type, string from, string to)
+        {
+            var vm = new PadViewModel(Pad) { OutputType = type, ProfileId = from };
+            Arrange(from, withDevice: true);
+            var ud = SettingsManager.FindDeviceByInstanceGuid(Dev);
+            (ud.HasTouchpad, ud.CapTouchpadCount, ud.HasGyro, ud.HasAccel) = (true, 2, true, true);
+            var ps = Default(from, type);
+            SettingsManager.UserSettings.Items[0].SetPadSetting(ps);
+            SettingsService.RefreshMappingSetsFromLegacy();
+            string[] roles = { "ButtonGuide", "ButtonA", "DPadUp", "LeftThumbAxisX" };
+            foreach (var role in roles) Empty(NintendoPreviewMap.ToRaw(role, from));
+            ps.MotionGyro = string.Empty;
+            bool touch = !string.IsNullOrEmpty(ps.TouchpadX1);
+            ps.TouchpadX1 = string.Empty;
+
+            vm.ProfileId = to;
+
+            var cleared = roles.Select(role => NintendoPreviewMap.ToRaw(role, to)).ToHashSet();
+            var all = Raw(Default(to, type)).Keys;
+            Assert.Equal(all.Where(r => !cleared.Contains(r)).OrderBy(r => r, StringComparer.Ordinal),
+                Raw(ps).Where(r => !string.IsNullOrEmpty(r.Value)).Select(r => r.Key).OrderBy(r => r, StringComparer.Ordinal));
+            Assert.Equal(4, all.Count(cleared.Contains));
+            Assert.True(string.IsNullOrEmpty(ps.MotionGyro));
+            Assert.Equal("Motion Accel", ps.MotionAccel);
+            // The plain Deck preset has no trackpad rows to clear, so the
+            // next preset fills its own.
+            Assert.Equal(touch ? string.Empty : Default(to, type).TouchpadX1 ?? string.Empty, ps.TouchpadX1 ?? string.Empty);
+        }
+
+        private static PadSetting Default(string preset, VirtualControllerType type = VirtualControllerType.Extended)
+            => SettingsManager.CreateDefaultPadSetting(SettingsManager.FindDeviceByInstanceGuid(Dev), type, preset);
 
         /// <summary>A launch restore stamps the incoming wire first, so the
         /// setter must do NOTHING: no move, and no refill of a target the
@@ -316,6 +370,36 @@ namespace PadForge.Tests
             string rows = RawRows();
             Assert.DoesNotContain("=Button 10", rows);
             Assert.Contains("RawBtn4=Button 4, RawBtn5=Button 5, RawBtn6=Button 6,", rows);
+        }
+
+        /// <summary>From numbers to names the input counts, since a numbered
+        /// row has no role: the Guide button and the left trigger whose rows
+        /// the user emptied on Custom get none on SInput, whether the rest is
+        /// mapped again or, with a row of the user's own, keeps its numbers.
+        /// Half of the trigger on another row does not bring its own row
+        /// back.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void AnEmptiedRowStaysEmptyOnTheWayToNames(bool ownRow)
+        {
+            var pad = NumberedSlotWithAGamepad(null, out _);
+            Empty("RawBtn10");
+            Empty("RawAxis2");
+            if (ownRow)
+            {
+                SettingsManager.SlotMappingSets[Pad].Rows.Single(r => r.Target == "RawAxis5").Sources[0].Descriptor = "IHAxis 2";
+                var ps = SettingsManager.UserSettings.Items[0].GetPadSetting();
+                ps.SetRawMapping("RawAxis5", "IHAxis 2");
+                ps.FlushRawMappings();
+            }
+
+            pad.ProfileId = SInput;
+
+            string rows = RawRows();
+            Assert.DoesNotContain("=Button 10", rows);
+            Assert.DoesNotContain("=Axis 2", rows);
+            Assert.Contains(ownRow ? "RawAxis5=IHAxis 2" : "RawAxis5=Axis 5", rows);
         }
 
         /// <summary>Empties a row as the grid does: the row stays without a

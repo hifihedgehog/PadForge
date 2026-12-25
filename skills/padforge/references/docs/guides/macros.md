@@ -9,12 +9,12 @@ Each slot has its own macro list. Open a controller, go to its **Macros & Menus*
 
 <figure class="pf-video">
 <video controls playsinline preload="none" width="1920" height="1080"
-       poster="/assets/video/padforge-tutorial-macros-poster.jpg?v=2"
-       aria-label="Video: a chord macro and a Text Block macro, recorded live in PadForge 6.1.0">
-<source src="https://padforge.org/assets/video/padforge-tutorial-macros.mp4?v=2" type="video/mp4">
-<track kind="captions" srclang="en" label="English" src="https://padforge.org/assets/video/padforge-tutorial-macros.vtt?v=2" default>
+       poster="/assets/video/padforge-tutorial-macros-poster.jpg?v=3"
+       aria-label="Video: a chord macro and a Text Block macro, recorded live in PadForge 7.0.0">
+<source src="https://padforge.org/assets/video/padforge-tutorial-macros.mp4?v=3" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="https://padforge.org/assets/video/padforge-tutorial-macros.vtt?v=3" default>
 </video>
-<figcaption>A chord macro, both shoulder buttons sending Ctrl+Shift+Esc, and a Text Block macro on D-pad up that types a message, made in the Macros & Menus section and recorded live in PadForge 6.1.0 in 1 minute 26 seconds. Neither macro was fired during the take. The narration is a generated voice, with English captions. The Sonic the Hedgehog theme's picture: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA's own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA. <a href="https://padforge.org/assets/video/padforge-tutorial-macros-transcript.txt?v=2">Read the transcript</a>.</figcaption>
+<figcaption>A chord macro, both shoulder buttons sending Ctrl+Shift+Esc, and a Text Block macro on D-pad up that types a message, made in the Macros & Menus section and recorded live in PadForge 7.0.0 in 1 minute 28 seconds. The DualSense was simulated, and a script pressed its D-pad. The message goes into PadForge's own search box, and the chord macro was not fired during the take. The narration is a generated voice, with English captions. The Sonic the Hedgehog theme's picture: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA's own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA. <a href="https://padforge.org/assets/video/padforge-tutorial-macros-transcript.txt?v=3">Read the transcript</a>.</figcaption>
 </figure>
 
 ---
@@ -27,7 +27,7 @@ Each slot has its own macro list. Open a controller, go to its **Macros & Menus*
 4. Add one or more **actions**. The steps that run when the trigger fires.
 5. Pick a **fire mode** and a **repeat mode**.
 
-Each macro has an **Enabled** switch at the top of its editor. A macro switched off stays in your settings but does not fire.
+Each macro has an **Enabled** switch at the top of its editor. A macro switched off stays in your settings but does not fire. The macros of a virtual controller that is [turned off](../features/controller-slots.md#enable-and-disable) rest too, except one with a **Profile Shortcut** step.
 
 ---
 
@@ -341,7 +341,7 @@ A key and a click go down and up at once. Buttons and axes are held for 50 ms. O
 
 ### Profile Shortcut
 
-Does what a [profile shortcut](profiles.md) does. The **Profile Shortcut** list picks **Specific Profile**, **Next Profile**, **Previous Profile**, **Show or Hide PadForge** or **Turn Virtual Controllers On or Off**. Specific Profile adds a box for the profile's name, matched without regard to case. A name no profile has does nothing. The action runs once and the macro moves on.
+Does what a [profile shortcut](profiles.md) does. The **Profile Shortcut** list picks **Specific Profile**, **Next Profile**, **Previous Profile**, **Show or Hide PadForge** or **Turn Virtual Controllers On or Off**. Specific Profile adds a box for the profile's name, matched without regard to case. A name no profile has does nothing. The action runs once and the macro moves on. A macro with this step also runs while its own controller is turned off, except for **Show or Hide PadForge**.
 
 ### Problem Recording
 
@@ -716,7 +716,7 @@ Drives the slot's macro gyro-engage bit, OR-combined with the [Gyro](gyro.md) ca
 
 Per slot, volatile (resets on profile switch and app restart). Lets a macro hold gyro on for one trigger pull then release it without rebinding the engage button. Combines with the Aim Engage button via OR. Either source can engage. Both must release to disengage.
 
-Without an **Aim Engage Button** the gyro counts as engaged all the time, so this action changes nothing. To turn the gyro on from macros alone, set the **Aim Engage Button** to an input you never press.
+Without an **Aim Engage Button** the gyro is on until this action first runs, and from then on the action decides, so **Toggle** turns the gyro off first. A profile switch or a restart of PadForge turns it on again. To start with the gyro off, set the **Aim Engage Button** to an input you never press.
 
 ### Gyro Recenter
 

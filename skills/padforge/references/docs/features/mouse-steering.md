@@ -5,7 +5,8 @@
 
 A mouse can drive a stick or a wheel axis in several ways, and each way is its own source in a mapping row's **Source** picker. Pick the one that fits the game, set it on the source's own line, and the row's **Value** meter shows the result.
 
-<!-- SCREENSHOT: pad-mouse-steering (a mapping row with Mouse Travel X and its settings line, Centering on Spring) -->
+<!-- SCREENSHOT: pad-mouse-steering -->
+![The Left Stick X row with Mouse Travel X as its source, and its settings: Travel to Full Lock, Centering on Spring, Return Time, Steer, Smoothing and Lock at Speed](https://padforge.org/docs/images/pad-mouse-steering.png)
 
 ---
 

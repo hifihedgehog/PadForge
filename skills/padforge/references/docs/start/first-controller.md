@@ -9,12 +9,12 @@ You need PadForge installed and running. If it is not,
 
 <figure class="pf-video">
 <video controls playsinline preload="none" width="1920" height="1080"
-       poster="/assets/video/padforge-tutorial-first-controller-poster.jpg?v=2"
-       aria-label="Video: your first virtual controller, recorded live in PadForge 6.1.0">
-<source src="https://padforge.org/assets/video/padforge-tutorial-first-controller.mp4?v=2" type="video/mp4">
-<track kind="captions" srclang="en" label="English" src="https://padforge.org/assets/video/padforge-tutorial-first-controller.vtt?v=2" default>
+       poster="/assets/video/padforge-tutorial-first-controller-poster.jpg?v=3"
+       aria-label="Video: your first virtual controller, recorded live in PadForge 7.0.0">
+<source src="https://padforge.org/assets/video/padforge-tutorial-first-controller.mp4?v=3" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="https://padforge.org/assets/video/padforge-tutorial-first-controller.vtt?v=3" default>
 </video>
-<figcaption>Home's first page and its Xbox tile with a DualSense connected, the controller PadForge makes and its List, then the DualSense taken off under Used By and dragged back onto the controller, and HidHide's row in Settings, recorded live in PadForge 6.1.0 in 1 minute 44 seconds. The download is told in the narration, not shown, and no driver installed during the take. The narration is a generated voice, with English captions. The Sonic the Hedgehog theme's picture: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA's own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA. <a href="https://padforge.org/assets/video/padforge-tutorial-first-controller-transcript.txt?v=2">Read the transcript</a>.</figcaption>
+<figcaption>Home's first page and its Xbox tile with a DualSense connected, the controller PadForge makes and its List, then the DualSense taken off under Used By and dragged back onto the controller, and HidHide's row in Settings, recorded live in PadForge 7.0.0 in 1 minute 44 seconds. The DualSense was simulated, and a script moved it. The download is told in the narration, not shown, and no driver installed during the take. The narration is a generated voice, with English captions. The Sonic the Hedgehog theme's picture: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA's own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA. <a href="https://padforge.org/assets/video/padforge-tutorial-first-controller-transcript.txt?v=3">Read the transcript</a>.</figcaption>
 </figure>
 
 ---
@@ -72,7 +72,7 @@ controller another device, click **Add Device**, which opens the Devices
 page. There, select the device and click the controller under **Used By**,
 or drag the device onto the controller in the sidebar. A second click on the
 controller under **Used By** takes the device off, and so does the X on its
-pill under **Driven by**.
+pill under **Driven by**. Both ask first: choose **Unassign**.
 
 ## 4. Launch a game
 

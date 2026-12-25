@@ -9,12 +9,12 @@ Useful for an extra controller, a phone as a second pad, or touchscreen play on 
 
 <figure class="pf-video">
 <video controls playsinline preload="none" width="1920" height="1080"
-       poster="/assets/video/padforge-tutorial-web-controller-poster.jpg?v=2"
-       aria-label="Video: a browser as a controller, recorded live in PadForge 6.1.0">
-<source src="https://padforge.org/assets/video/padforge-tutorial-web-controller.mp4?v=2" type="video/mp4">
-<track kind="captions" srclang="en" label="English" src="https://padforge.org/assets/video/padforge-tutorial-web-controller.vtt?v=2" default>
+       poster="/assets/video/padforge-tutorial-web-controller-poster.jpg?v=3"
+       aria-label="Video: a browser as a controller, recorded live in PadForge 7.0.0">
+<source src="https://padforge.org/assets/video/padforge-tutorial-web-controller.mp4?v=3" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="https://padforge.org/assets/video/padforge-tutorial-web-controller.vtt?v=3" default>
 </video>
-<figcaption>The server turned on from its Extras page, its address opened in a browser on the same PC, PadForge's certificate accepted once, the Xbox Series layout given to a virtual controller under Used By and its stick dragged, recorded live in PadForge 6.1.0 in 1 minute 24 seconds. No phone took part, and no game ran during the take. The narration is a generated voice, with English captions. The Sonic the Hedgehog theme's picture: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA's own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA. <a href="https://padforge.org/assets/video/padforge-tutorial-web-controller-transcript.txt?v=2">Read the transcript</a>.</figcaption>
+<figcaption>The server turned on from its Extras page, its address opened in a browser on the same PC, PadForge's certificate accepted once, the Xbox Series layout given to a virtual controller under Used By and its stick dragged, recorded live in PadForge 7.0.0 in 1 minute 24 seconds. No phone took part, and no game ran during the take. The narration is a generated voice, with English captions. The Sonic the Hedgehog theme's picture: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA's own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA. <a href="https://padforge.org/assets/video/padforge-tutorial-web-controller-transcript.txt?v=3">Read the transcript</a>.</figcaption>
 </figure>
 
 ---
@@ -100,9 +100,9 @@ The touchscreen gamepad layouts draw the same 2D controller art the desktop app 
 | **Steam Deck** | Dual trackpads and four grips |
 | **Steam Controller** | Dual trackpads and paddles |
 | **Browser Gamepad** | Forwards a controller detected by the browser |
-| **Touchpad** | Multi-touch surface only |
+| **Touchpad** | A touch surface with a Click button |
 | **Web Menus** | A slot's Touch Grid menus as tiles |
-| **Build Your Own** | Drag widgets onto a blank pad |
+| **Build Your Own** | Your own controls where you want them |
 
 Switch layouts at any time by going back to the home page.
 
@@ -117,10 +117,10 @@ The layouts whose hardware has lighting draw it on the controller itself, where 
 | Layout | What lights up |
 |---|---|
 | **DualShock 4** | The lightbar, front strip and rear glow both |
-| **DualSense**, **DualSense Edge** | The lightbar around the touchpad, plus the player indicator row beneath it |
+| **DualSense**, **DualSense Edge** | The lightbar around the touchpad, the player indicator row beneath it and the light on the mute button |
 | Everything else | Nothing. An Xbox pad and a Switch Pro have no lightbar, so none is drawn |
 
-The lightbar follows the phone's own **Lighting** card. A color that a game sets does not reach the phone. The indicator row shows the controller's number in the symmetric pattern of a DualSense: one LED in the middle for player one, the outer pair for player two, outward from there. Another **Player Pattern** does not reach it.
+The lightbar follows the phone's own **Lighting** card. A color that a game sets does not reach the phone. The indicator row shows the controller's number in the symmetric pattern of a DualSense: one LED in the middle for player one, the outer pair for player two, outward from there. **Player Pattern**, **LED Brightness** and **Mute LED Mode** on the **Indicator LEDs** card change the row and the mute light on the phone too.
 
 A web DualShock 4 or DualSense is configurable from the controller page's **Lights & Sound** section exactly like a physical one (see [Lighting](../features/lighting.md)). Pick a color, a mode, or an animation and the phone shows it. Animated modes run the same engine the hardware pads use rather than a still approximation of it.
 
@@ -159,7 +159,7 @@ Each slot the phone is assigned to carries its own toggles and tuning.
 
 ## Build your own layout
 
-**Build Your Own** opens a builder that starts from a blank pad. Tap **Edit** in the lower left corner to bring up the tools, a panel its grip moves, which fades while you drag a control. **+ Add widget** adds buttons, sticks, trigger sliders, a D-pad or a touch area, and a new one lands in the free place nearest the middle. Drag each where your thumbs sit, resize it, name the pad, and **Save**. **Grid** snaps to a square grid, **Remove** takes out the selected widget, and **Delete pad** deletes the pad. A pad holds up to 64 widgets.
+**Build Your Own** opens a builder with four controls in place. Tap **Edit** in the lower left corner to bring up the tools, a panel its grip moves, which fades while you drag a control. **+ Add widget** adds buttons, sticks, trigger sliders, a D-pad or a touch area, and a new one lands in the free place nearest the middle. Drag each where your thumbs sit, resize it, name the pad, and **Save**. **Grid** snaps to a square grid, **Remove** takes out the selected widget, and **Delete pad** deletes the pad. A pad holds up to 64 widgets.
 
 A control keeps its shape on any screen. Its size is measured against the screen's shorter side, so a stick and a D-pad stay square and a button stays a circle or a pill. Controls that sit together move as a group: a group on the left keeps its distance from the left edge, one on the right from the right edge, one at the middle stays there, and every group keeps its distance from the bottom. Where groups would meet or leave the screen, the whole pad is drawn smaller.
 

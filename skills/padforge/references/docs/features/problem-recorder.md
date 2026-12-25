@@ -103,6 +103,8 @@ Before anything is written, PadForge replaces your user name, PC name, domain an
 
 ## Send a recording
 
+New discussions on PadForge's GitHub page are open from January 18, 2027. Until then, press **Save…** and keep the file.
+
 A recording is scrubbed before it is written, and the review shows exactly what it holds. Once you have read it, you may attach it to a public bug report or discussion.
 
 Anything you would still rather not post publicly goes by a direct message to the maintainer on [PadForge's Discord](https://discord.gg/qawTZHVhNH) instead. A recording goes in the message as a file when your Discord account takes a file that large, and otherwise by link, as a memory dump does below. A recording that stopped at its 20 MB limit is a little over 20 MB. Post the report without it, and say in the report that a file was sent privately.

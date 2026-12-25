@@ -73,7 +73,7 @@ A hidden device keeps working. Its controllers, macros, scripts and recordings s
 
 With more than one row selected, the panel holds one card for all of them: their kind tiles stacked, "*N* devices selected", their kinds, and the first four names, with "and *N* more" under them past four.
 
-Its **Used By** has a chip for each controller. A chip is filled while every selected device is on that controller and has an ember edge while some are. A click puts every selected device on that controller, or, from filled, takes every one off. With no controller made, Used By is left out, since **New Controller** makes a controller for one device.
+Its **Used By** has a chip for each controller. A chip is filled while every selected device is on that controller and has an ember edge while some are. A click puts every selected device on that controller, or, from filled, takes every one off after a question, which **Unassign** answers. With no controller made, Used By is left out, since **New Controller** makes a controller for one device.
 
 Under them stand **Hide from List** or **Show in List**, **Copy Details**, which copies every selected device's record one after another, and **Remove Devices**, which asks once: "*N* devices will be removed from the device list and their saved settings forgotten."
 
@@ -89,7 +89,7 @@ Lines about the device stand under the name when they apply: a Bliss-Box port's 
 
 ### Used By
 
-**Used By** lists a chip for each virtual controller, named by type and number. A click on a chip puts the device on that controller or takes it off (tooltip: "Assigns this device to this controller, or takes it off."). More than one chip can be on at the same time (see [Multi-controller assignment](#multi-controller-assignment)). **New Controller** after the chips opens Add a Controller for this device while a controller can still be added.
+**Used By** lists a chip for each virtual controller, named by type and number. A click on a chip puts the device on that controller or takes it off (tooltip: "Assigns this device to this controller, or takes it off."). Taking it off asks first, since the device's inputs leave the controller's mappings: "*Device* will stop driving *controller*, and its inputs will be taken out of this controller's mappings." **Unassign** goes on, and **Cancel** leaves the device where it is. More than one chip can be on at the same time (see [Multi-controller assignment](#multi-controller-assignment)). **New Controller** after the chips opens Add a Controller for this device while a controller can still be added.
 
 ### Test Inputs
 
@@ -200,7 +200,7 @@ One USB ID serves the Namco USIO boards of Taiko no Tatsujin and Tekken cabinets
 
 ### Used By chips
 
-Click a chip under **Used By** in the panel to put the device on that [virtual controller](controller-slots.md) or take it off. A lit chip means assigned.
+Click a chip under **Used By** in the panel to put the device on that [virtual controller](controller-slots.md) or take it off. A lit chip means assigned, and a click on one asks before the device comes off.
 
 Assigning a device builds a default [mapping](mappings.md) if none exists and updates the row's Used By pills. You stay on the Devices page. Open the controller's page from the sidebar when you want to tune the mapping.
 

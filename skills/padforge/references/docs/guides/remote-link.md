@@ -22,6 +22,7 @@ Feedback travels the other way too. When the game on the consumer drives the sha
 - Wheel force feedback (native on Logitech, Fanatec, and Thrustmaster, with other wheels and FFB joysticks driven through their DirectInput haptic effects, and rumble as the last fallback)
 - DualSense adaptive triggers
 - Lightbar color of a DualSense, DualSense Edge or DualShock 4
+- Color of a PS Move's sphere, when both PCs have PadForge 7
 - Player-number LEDs
 - Guide button LED brightness (Xbox One and later pads on USB, the Home button LED on the 2015 Steam Controller, and the Switch HOME button LED on a Pro Controller or right Joy-Con)
 - Controller speaker audio
@@ -29,7 +30,7 @@ Feedback travels the other way too. When the game on the consumer drives the sha
 
 A wheel shared from the den shakes in the den while the race runs on the PC in the office, and a DualSense lights its bar and buzzes its triggers on the couch while the game plays upstairs.
 
-The sphere of a PS Move and the lights of a keyboard, a mouse or another lit device do not come back over the link. They follow the PC the device is plugged into.
+The lights of a keyboard, a mouse or another lit device do not come back over the link. They follow the PC the device is plugged into. A PS Move that a controller on its own PC uses keeps that controller's color.
 
 The **Details** card of a shared device on the [Devices](../features/devices.md) page shows the owner's firmware and revision text, because the copy has no open device to read them from. The copy of a DualShock 4 also learns whether the owner's pad is on a cable or on Bluetooth. That decides whether a first-model pad on a cable gets speaker audio, which it cannot play. An owner running a build before 5.3.0 sends none of this, and the copy's rows stay as they were.
 

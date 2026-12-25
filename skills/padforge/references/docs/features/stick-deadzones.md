@@ -269,7 +269,7 @@ A circular preview next to the sliders shows the stick in real time.
 - **Deadzone region.** Shaded shape in the center matching the selected geometry (circle, cross, or wedges).
 - **Measured boundary.** After you run Calibrate Boundary, the mapped edge draws as an outline. The gap between it and the outer ring is what the reshape corrects. A Keyboard + Mouse slot has no boundary calibration and draws no outline, also when **Copy From** brought one along from a gamepad.
 
-On an Xbox or a PlayStation controller each card shows the picked device's own stick on that side, not what the mappings send. With swapped sticks, a wheel or a joystick, look at the picture of the controller instead. On a Keyboard + Mouse slot the cards show what the mappings send. The **Scroll Wheel** card has scrolling sideways on its horizontal axis and scrolling up and down on its vertical one.
+Each card shows what the mappings take from the picked device for that stick, also with swapped sticks, a wheel or a joystick. **Calibrate Center** measures the same. When several devices move one stick, the card shows the picked device's share. The **Scroll Wheel** card has scrolling sideways on its horizontal axis and scrolling up and down on its vertical one.
 
 ### What the preview tells you
 

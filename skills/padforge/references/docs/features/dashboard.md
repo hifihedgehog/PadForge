@@ -32,7 +32,7 @@ Driver install status is on the driver cards of the [Settings](settings.md) page
 
 | Part | Description |
 |------|-------------|
-| **Flame** | Starts and stops the engine. Its tooltip reads "Engine running. Click to stop.", "Engine idle. Click to stop.", "Engine stopped. Click to start." or "Stopping…". |
+| **Flame** | Starts and stops the engine. Its tooltip reads "Engine running. Click to stop.", "Engine idle. Click to stop.", "Engine stopped. Click to start." or "Stopping…". A click while it reads "Stopping…" starts the engine again once the stop is through. |
 | **State** | One word in large type: "Forging", "Idle", "Stopping…" or "Stopped". |
 | **Line under the state** | "Games see every controller that is live." while forging, "The engine is on and no controller is live." while idle, and "Start the engine to bring your controllers back." while stopped. |
 | **Polling rate** | The measured rate, for example `998 Hz`, in whole hertz. A dash while the engine is stopped. |
@@ -192,7 +192,7 @@ The page's switch is **Enable Remote Link Server**. **Paired PCs** lists your pa
 
 ### Motion Server
 
-The page's switch is **Enable DSU Motion Server (CemuHook Motion Provider Protocol)**. **More** holds **Motion Server Port**, default `26760`. The DSU protocol has 4 slots, so only the first 4 virtual controllers send motion. See [DSU Motion Server](https://padforge.org/docs/reference/dsu-motion-server/).
+The page's switch is **Enable DSU Motion Server (CemuHook Motion Provider Protocol)**. **More** holds **Motion Server Port**, default `26760`. The DSU protocol has 4 slots, so only the first 4 virtual controllers you added send motion. See [DSU Motion Server](https://padforge.org/docs/reference/dsu-motion-server/).
 
 ### Game Mods
 

@@ -41,8 +41,6 @@ Games never talk to your physical controller directly.
 
 PadForge applies this on every polling cycle, 1,000 times a second at the default polling rate. DualSense and DualShock 4 pads take it in their combined effect update, about 30 times a second.
 
-A DualSense that drives a DualSense virtual controller gets a game's rumble without step 3. See [Rumble settings](#rumble-settings).
-
 The same slot rumble reaches a haptic mouse or the Razer Sensa row assigned to the slot. See [Haptic mice and the Razer Sensa row](#haptic-mice-and-the-razer-sensa-row).
 
 ### Multi-slot rumble
@@ -53,12 +51,12 @@ When one physical controller is assigned to several virtual slots, PadForge take
 
 <figure class="pf-video">
 <video controls playsinline preload="none" width="1920" height="1080"
-       poster="/assets/video/padforge-tutorial-dualsense-haptics-as-rumble-poster.jpg?v=2"
-       aria-label="Video: DualSense haptics on a rumble pad, recorded live in PadForge 6.1.0">
-<source src="https://padforge.org/assets/video/padforge-tutorial-dualsense-haptics-as-rumble.mp4?v=2" type="video/mp4">
-<track kind="captions" srclang="en" label="English" src="https://padforge.org/assets/video/padforge-tutorial-dualsense-haptics-as-rumble.vtt?v=2" default>
+       poster="/assets/video/padforge-tutorial-dualsense-haptics-as-rumble-poster.jpg?v=3"
+       aria-label="Video: DualSense haptics on a rumble pad, recorded live in PadForge 7.0.0">
+<source src="https://padforge.org/assets/video/padforge-tutorial-dualsense-haptics-as-rumble.mp4?v=3" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="https://padforge.org/assets/video/padforge-tutorial-dualsense-haptics-as-rumble.vtt?v=3" default>
 </video>
-<figcaption>A PlayStation virtual controller on DualSense (PS5): Full with an Xbox Series X Controller on it, and its Overall Gain on the Force Feedback card, recorded live in PadForge 6.1.0 in 1 minute 6 seconds. No game ran during the take. The narration is a generated voice, with English captions. The Sonic the Hedgehog theme's picture: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA's own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA. <a href="https://padforge.org/assets/video/padforge-tutorial-dualsense-haptics-as-rumble-transcript.txt?v=2">Read the transcript</a>.</figcaption>
+<figcaption>A PlayStation virtual controller on DualSense (PS5): Full with an Xbox controller on it, and its Overall Gain on the Force Feedback card, recorded live in PadForge 7.0.0 in 1 minute 5 seconds. The Xbox controller was simulated, and no game ran during the take. The narration is a generated voice, with English captions. The Sonic the Hedgehog theme's picture: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA's own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA. <a href="https://padforge.org/assets/video/padforge-tutorial-dualsense-haptics-as-rumble-transcript.txt?v=3">Read the transcript</a>.</figcaption>
 </figure>
 
 A game that supports the DualSense's haptics over USB plays them through the controller's audio and sends no rumble. On a **DualSense (PS5): Full** or **DualSense Edge (PS5): Full** virtual controller, PadForge turns the loudness of the left haptic channel into left motor rumble and the right channel into right motor rumble. Every controller on the slot gets it the way it gets game rumble: through its own Overall Gain, motor strengths and swap, and combined with any game rumble by taking the stronger of the two. Overall Gain at 0% turns it off for that controller. On a real DualSense that a game also writes through the virtual one, PadForge's rumble rides the game's own frames, so the game's writes do not cut it off. When a game hands its rumble back to the haptics, a DualSense that cannot play them gets the converted rumble at once.
@@ -78,8 +76,6 @@ Overall Gain is on the card. The rest are under **More**.
 | Right Motor | 0–100% | 100% | High-frequency motor strength. Its **Test** button runs this motor alone. |
 | Swap Left and Right Motors | On/Off | Off | Flips which physical motor receives the left vs. right signal. Use when rumble feels backwards. Not shown for a haptic mouse or keyboard, or for the Razer Sensa row, which play the stronger motor whichever side it is on. |
 | Fold Trigger Rumble into Main Motors | On/Off | Off | Sends each trigger channel to the body motor on the same side. Shows only on a pad that rumbles but has no trigger motors, where impulse trigger data would otherwise go unfelt. |
-
-A real DualSense or DualSense Edge on a DualSense virtual controller is the exception. PadForge passes the game's reports on to it as the game wrote them, so Overall Gain, the motor strengths and the swap do not change a game's rumble there, although the Output bars follow them. They do set Test Rumble and audio rumble, which play while the game sends no rumble. For a weaker rumble, lower the vibration in the game's own settings or pick another type of virtual controller.
 
 ---
 
@@ -181,7 +177,7 @@ A wheel or a force feedback stick plays a game's force and one of these effects 
 
 When a slot uses **Extended** output, force feedback flows through the DirectInput pipeline.
 
-- Games send DirectInput effects (constant force, sine, ramp, sawtooth, condition effects) to the Extended virtual controller. A ramp moves from its start to its end, and an effect fades in and out as the game set it.
+- Games send DirectInput effects (constant force, sine, ramp, sawtooth, condition effects) to the Extended virtual controller. A ramp moves from its start to its end, and an effect fades in and out as the game set it. Each effect plays at the strength the game gave it and after its own start delay. A wave begins where the game set it and swings around the steady force the game put under it.
 - PadForge turns those effects into rumble or haptic output on your physical controller.
 - Overall Gain applies to every effect. Left Motor, Right Motor, and Swap Left and Right Motors apply when an effect reaches the pad as rumble. Directional and condition forces on a wheel or force feedback stick use Overall Gain alone.
 
@@ -412,7 +408,7 @@ The default frequencies are starting points, not measured shaker frequencies. Sh
 |---|---|
 | No vibration at all | Check Overall Gain > 0%. Click Test Rumble to confirm the device supports it. |
 | Vibration too weak | Raise Overall Gain and per-motor sliders. |
-| Vibration too strong | Lower Overall Gain or per-motor sliders. On a DualSense that drives a DualSense virtual controller, lower it in the game. |
+| Vibration too strong | Lower Overall Gain or per-motor sliders. |
 | Rumble feels reversed | Turn on **Swap Left and Right Motors**. |
 | Rumble stops intermittently | Check no other software (Steam Input, etc.) is competing for the device. |
 | Audio rumble not working | Confirm audio plays through your default output. Check the Level meter. Raise sensitivity if it barely moves. |

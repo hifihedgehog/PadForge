@@ -219,7 +219,7 @@ New in 4.4.0. Five HIDMaestro profiles in the **Extended** category present as V
 | `steam-controller` | Steam Controller (Wired) | 28DE:1102 | One vendor-page HID interface, 64-byte reports |
 | `steam-controller-composite` | Steam Controller (Composite) | 28DE:1102 | The wired 2015 pad's whole USB configuration: lizard-mode mouse, boot keyboard, vendor controller on interface 2 |
 | `steam-controller-2` | Steam Controller (2026) | 28DE:1302 | One HID interface carrying everything by report id: mouse 0x40, keyboard 0x41, controller state 0x42 |
-| `steam-deck` | Steam Deck Controller | 28DE:1205 | A plain HID gamepad descriptor, 6 axes / 21 buttons / 1 hat |
+| `steam-deck` | Steam Deck Controller | 28DE:1205 | A plain HID gamepad descriptor, 6 axes / 21 buttons / 1 hat, without the trackpads |
 | `steam-deck-composite` | Steam Deck Controller (Composite) | 28DE:1205 | The Deck's five-interface configuration, down to the CDC ACM pair |
 
 Ids, names and USB identities are HIDMaestro's, from the profile JSON embedded in `HIDMaestro.Core.dll` (`HIDMaestro.Profiles.valve\*.json`). `steam-controller-composite`, `steam-controller-2` and `steam-deck-composite` run on HIDMaestro's USB/IP backend, because the identity Steam inspects is the whole configuration rather than the controller interface alone. No Valve id is in `HMaestroProfileCatalog.WithheldProfileIds`, and `ValveProfileArtworkTests` fails the build if one is put back into it. Since HIDMaestro 2.0.0 the set holds the GameCube adapter's Full persona alone.
@@ -646,19 +646,19 @@ private EffectState _pending;                              // EBI=0 parameter bu
 2. `SetFeature(0x11)` Create New Effect. Driver allocates `EBI=N`.
 3. Set Effect (0x11) with `EBI=N` to bind type, duration, direction.
 
-Step 1 carries the magnitude, the period, the two ends of a ramp and the envelope. `_pending` captures them, then `OnHidFeature` (step 2) drains them into the freshly created effect at `EBI=N`. `DecodeSetEffect` also drains `_pending` when it sees a non-zero EBI, because some host stacks pick the EBI internally and never round-trip through `SetFeature`.
+Step 1 carries the magnitude, a wave's offset, phase and period, the two ends of a ramp and the envelope. `_pending` captures them, then `OnHidFeature` (step 2) drains them into the freshly created effect at `EBI=N`. `DecodeSetEffect` also drains `_pending` when it sees a non-zero EBI, because some host stacks pick the EBI internally and never round-trip through `SetFeature`.
 
 ### Apply(Vibration vib) and ApplyIfDue(Vibration vib)
 
-`Apply` at `HMaestroFfbDecoder.cs`. `ApplyIfDue`. `ApplyIfDue` is the poll-tick entry used by `TickFfb`: it runs the full `Apply` only when effect state changed (`_applyDirty`) or when a finite effect's expiry or the next step of a moving strength is due (`_nextDueTick`). Skipping is byte-identical: `vib` retains the last computed values and `LastComputedMotors` is unchanged. Before this gate, the identical projection was recomputed under the lock at poll rate.
+`Apply` at `HMaestroFfbDecoder.cs`. `ApplyIfDue`. `ApplyIfDue` is the poll-tick entry used by `TickFfb`: it runs the full `Apply` only when effect state changed (`_applyDirty`) or when a finite effect's expiry, the end of a start delay or the next step of a moving strength is due (`_nextDueTick`). Skipping is byte-identical: `vib` retains the last computed values and `LastComputedMotors` is unchanged. Before this gate, the identical projection was recomputed under the lock at poll rate.
 
 `Apply` aggregates running effects into the supplied `Vibration`:
 
-1. For each running effect, take its strength now (`StrengthAt`). A ramp goes in a straight line from its start to its end over the duration. An envelope takes the strength from the attack level up to full, and at the end from full to the fade level. Both move in steps of 10 ms, and every other effect holds its magnitude. For a strength that is not zero: gain-scale it (`absMag * (es.Gain / 255.0)`), pick dominant by gain-scaled magnitude, polar-split via `sin((direction / 32767 * 360 + 180) % 360)` into `leftScale` / `rightScale`, accumulate into `leftSum` / `rightSum`.
+1. For each running effect whose start delay has passed, take its strength now (`StrengthAt`). A ramp goes in a straight line from its start to its end over the duration. An envelope takes the strength from the attack level up to full, and at the end from full to the fade level. Both move in steps of 10 ms, and every other effect holds its magnitude. For a strength that is not zero: gain-scale it (`Math.Abs(strength) * (es.Gain / 255.0)`), pick dominant by gain-scaled magnitude, to which a wave adds the size of its offset, polar-split via `sin((direction / 32767 * 360 + 180) % 360)` into `leftScale` / `rightScale`, accumulate into `leftSum` / `rightSum`. A wave whose strength is zero and whose offset is not goes on as a constant force of the offset, and it moves no motor.
 2. Apply device-level gain: `* (_deviceGain / 255.0)`.
 3. Scale 0..10000 to 0..65535 and clamp. Write to `vib.LeftMotorSpeed` and `vib.RightMotorSpeed`.
-4. If any effect was running, set `vib.HasDirectionalData = true` and populate `EffectType`, `SignedMagnitude`, `Direction`, `Period`, `DeviceGain` from the dominant effect. `ForceFeedbackState` consumes these to drive `SDL_HapticEffect` on physical FFB devices.
-5. If a Spring / Damper / Inertia / Friction effect is running, populate `vib.ConditionAxes` from its `ConditionAxisCount` axes, then `vib.HasConditionData = true`. `ForceFeedbackState.SetConditionHapticForces` maps these to `SDL_HapticCondition`. `vib.Beside` holds the effects by kind and the force beside them, for a wheel or a stick, which plays them side by side.
+4. If any effect was running, set `vib.HasDirectionalData = true` and populate `EffectType`, `SignedMagnitude`, `Direction`, `Period`, `WavePlacement`, `DeviceGain` from the dominant effect. The signed magnitude carries the effect's own gain, and so does a wave's offset. `WavePlacement` holds the offset, where in its cycle the wave begins, and when. `ForceFeedbackState` consumes these to drive `SDL_HapticEffect` on physical FFB devices.
+5. If a Spring / Damper / Inertia / Friction effect is running, populate `vib.ConditionAxes` from its `ConditionAxisCount` axes, scaled by the effect's own gain, then `vib.HasConditionData = true`. `ForceFeedbackState.SetConditionHapticForces` maps these to `SDL_HapticCondition`. `vib.Beside` holds the effects by kind and the force beside them, for a wheel or a stick, which plays them side by side.
 
 The "where force COMES FROM" to "toward" 180-degree shift is per HID PID 1.0: a force coming from East (90 degrees) pushes West, biasing the left motor.
 

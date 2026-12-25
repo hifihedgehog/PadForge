@@ -5,7 +5,8 @@
 
 PadForge reads gamepads through SDL, which knows a controller's layout from a mapping: one row that says which button is A, which axis is the left stick, and so on. SDL carries its own rows, PadForge's build adds the community SDL_GameControllerDB, and you can download newer community rows or add your own. The panel of a gamepad or joystick shows which row it reads through.
 
-<!-- SCREENSHOT: devices-sdl-mapping (a gamepad's SDL Mapping card with More open, one row marked differs) -->
+<!-- SCREENSHOT: devices-sdl-mapping -->
+![The SDL Mapping card of a DualSense with More open. SDL’s own driver reads this controller, so its mapping has “*” for a name](https://padforge.org/docs/images/devices-sdl-mapping.png)
 
 ---
 
@@ -17,7 +18,7 @@ A device whose layout PadForge supplies itself, such as a phone's pad, has no su
 
 | Line | What it says |
 |---|---|
-| **Read as** | **A gamepad, “…”** with the name in SDL's mapping, **A joystick. SDL has no mapping for it.**, or **A joystick. PadForge reads it raw, so SDL’s mapping is not used.** A joystick SDL does not read, such as a plugin's device, reads **A joystick, laid out as a gamepad by your row.** once you add a row for it. A device that is not connected says **The device is not connected. SDL reads it once it is.**, and with the engine stopped the line reads **SDL reads devices while the engine runs.** |
+| **Read as** | **A gamepad, “…”** with the name in SDL's mapping, or the controller's own name where SDL made the mapping itself, **A joystick. SDL has no mapping for it.**, or **A joystick. PadForge reads it raw, so SDL’s mapping is not used.** A joystick SDL does not read, such as a plugin's device, reads **A joystick, laid out as a gamepad by your row.** once you add a row for it. A device that is not connected says **The device is not connected. SDL reads it once it is.**, and with the engine stopped the line reads **SDL reads devices while the engine runs.** |
 | **From** | Where the mapping came from: **SDL**, **The SDL_GAMECONTROLLERCONFIG variable, which SDL holds above any row you add**, **The community copy built in** with its date, **Downloaded** with its date, **PadForge’s own file**, or **Yours, added** with its date. |
 | **ID** | The device's ID as SDL reports it. |
 

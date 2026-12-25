@@ -8,12 +8,12 @@
 
 <figure class="pf-video">
 <video controls playsinline preload="none" width="1920" height="1080"
-       poster="/assets/video/padforge-tutorial-dualsense-triggers-light-sound-poster.jpg?v=2"
-       aria-label="Video: a DualSense&#x27;s adaptive triggers, lightbar and speaker, recorded live in PadForge 6.1.0">
-<source src="https://padforge.org/assets/video/padforge-tutorial-dualsense-triggers-light-sound.mp4?v=2" type="video/mp4">
-<track kind="captions" srclang="en" label="English" src="https://padforge.org/assets/video/padforge-tutorial-dualsense-triggers-light-sound.vtt?v=2" default>
+       poster="/assets/video/padforge-tutorial-dualsense-triggers-light-sound-poster.jpg?v=3"
+       aria-label="Video: a DualSense&#x27;s adaptive triggers, lightbar and speaker, recorded live in PadForge 7.0.0">
+<source src="https://padforge.org/assets/video/padforge-tutorial-dualsense-triggers-light-sound.mp4?v=3" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="https://padforge.org/assets/video/padforge-tutorial-dualsense-triggers-light-sound.vtt?v=3" default>
 </video>
-<figcaption>The left trigger set to Weapon on the Adaptive Triggers card, the lightbar to Rainbow Cycle, and the PC's sound mirrored to the DualSense speaker, recorded live in PadForge 6.1.0 in 1 minute 7 seconds. No game ran during the take. The narration is a generated voice, with English captions. The Sonic the Hedgehog theme's picture: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA's own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA. <a href="https://padforge.org/assets/video/padforge-tutorial-dualsense-triggers-light-sound-transcript.txt?v=2">Read the transcript</a>.</figcaption>
+<figcaption>The left trigger set to Weapon on the Adaptive Triggers card, the lightbar to Rainbow Cycle, and the switch that mirrors the PC's sound to the DualSense speaker, recorded live in PadForge 7.0.0 in 1 minute 7 seconds. The DualSense was simulated, and a script pulled its trigger. No game ran during the take. The narration is a generated voice, with English captions. The Sonic the Hedgehog theme's picture: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA's own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA. <a href="https://padforge.org/assets/video/padforge-tutorial-dualsense-triggers-light-sound-transcript.txt?v=3">Read the transcript</a>.</figcaption>
 </figure>
 
 ---
@@ -52,7 +52,7 @@ The card is per pad per slot. Pick a different device under **Driven by** and th
 
 ### Priority chain
 
-A [web controller](../guides/web-controller.md) showing the DualShock 4 or DualSense layout gets this card too, and it behaves the same: the phone draws the pad's own lightbar in whatever color and mode you pick, animations included. The DualSense layout also carries its player indicator row, which always shows the controller's number. A color that a game sets does not reach the phone.
+A [web controller](../guides/web-controller.md) showing the DualShock 4 or DualSense layout gets this card too, and it behaves the same: the phone draws the pad's own lightbar in whatever color and mode you pick, animations included. The DualSense layout also draws the player indicator row and the mute light, and both follow the **Indicator LEDs** card. A color that a game sets does not reach the phone.
 
 On a virtual DualSense, game writes always win at packet level. A virtual DualShock 4 does not forward the game's lightbar writes to the physical pad, so the settings on this card stay in charge there. Macro lightbar overrides beat user settings. The Input Reactive overlay layers on top of the base mode. User settings apply when nothing else is driving the lightbar. While the mode is Player Number and the overlay is off, a line at the foot of the mode rows reads *Games take over whenever they write lighting.* It shows for a device that a game's color reaches, as the [Keep the Game’s Color](#keep-the-games-color) row above it does.
 

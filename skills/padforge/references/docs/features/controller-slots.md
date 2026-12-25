@@ -97,9 +97,9 @@ For PCSX2 and RPCS3, pick **DualShock 3 (SIXAXIS): Full**. It presents a DualSho
 
 HIDMaestro-backed. Four presets: **Nintendo Switch Pro Controller** (the default), **Nintendo Switch Pro Controller (USB)**, **Nintendo Switch 2 Pro Controller**, and **Nintendo Switch 2 Pro Controller: Full**. Pick one from the **Preset** picker in the page header.
 
-The Switch Pro preset gives 2 sticks, 1 D-Pad, and 14 buttons with Nintendo lettering: B, A, Y, X, L, R, ZL, ZR, Minus, Plus, the stick clicks, Home, and Capture. Both Switch 2 Pro presets carry 21, adding C, GL, and GR among others, on their own wire order. None of the three has analog triggers (ZL and ZR are digital buttons), so Trigger Deadzones does not appear in Sticks & Triggers. There is no Customize surface on any of them. The controller deploys the preset as-is.
+Both Switch Pro presets give 2 sticks, 1 D-Pad, and 14 buttons with Nintendo lettering: B, A, Y, X, L, R, ZL, ZR, Minus, Plus, the stick clicks, Home, and Capture. Both Switch 2 Pro presets carry 21, adding C, GL, and GR among others, on their own wire order. None of the four has analog triggers (ZL and ZR are digital buttons), so Trigger Deadzones does not appear in Sticks & Triggers. There is no Customize surface on any of them. The controller deploys the preset as-is.
 
-On the Switch Pro preset, map a motion source on the slot, or a stick on the [Motion Pitch, Yaw and Roll](mappings.md#motion-pitch-yaw-and-roll) rows, and it streams into the virtual pad's gyro and accelerometer, so games and emulators that read Switch Pro motion get it natively. Rumble the game sends to that virtual pad is decoded, so [Force Feedback](force-feedback.md) to the mapped device and Bass Shakers both work.
+On either Switch Pro preset, map a motion source on the slot, or a stick on the [Motion Pitch, Yaw and Roll](mappings.md#motion-pitch-yaw-and-roll) rows, and it streams into the virtual pad's gyro and accelerometer, so games and emulators that read Switch Pro motion get it natively. Rumble the game sends to that virtual pad is decoded, so [Force Feedback](force-feedback.md) to the mapped device and Bass Shakers both work.
 
 The two Switch 2 Pro presets are one pad in two forms, and the program that reads it decides which to pick.
 
@@ -153,7 +153,7 @@ The mapping grid uses Valve's names. Buttons are A, B, X, Y, L1, R1, L3, Steam, 
 | Right stick | Real stick | The right trackpad, ridden as a stick | Real stick |
 | Touch sensors | Left Stick Touch, Right Stick Touch | None | Left Stick Touch, Right Stick Touch, Left Grip Touch, Right Grip Touch |
 
-Every profile carries Left Stick X / Y, Right Stick X / Y, Left Trigger, Right Trigger, both trackpads as Left Pad X, Left Pad Y, Left Pad Touch, Right Pad X, Right Pad Y, Right Pad Touch, the Motion Gyro and Motion Accelerometer rows, and the Motion Pitch, Motion Yaw, and Motion Roll rows. The virtual pad carries one finger per trackpad, so the left pad follows the slot's first touch finger and the right pad the second.
+Every profile but the plain **Steam Deck Controller** carries both trackpads, as Left Pad X, Left Pad Y, Left Pad Touch, Right Pad X, Right Pad Y and Right Pad Touch. The plain one has no place for them in its report. Every profile carries Left Stick X / Y, Right Stick X / Y, Left Trigger, Right Trigger, the Motion Gyro and Motion Accelerometer rows, and the Motion Pitch, Motion Yaw, and Motion Roll rows. The virtual pad carries one finger per trackpad, so the left pad follows the slot's first touch finger and the right pad the second.
 
 Assign a Steam Deck, a Steam Controller, or any other gamepad and the slot auto-maps it: the face buttons, bumpers, sticks, triggers, View / Menu, Steam, and Quick Access from the pad's buttons, the rear buttons from SDL's four paddle positions (the two grips on the 2015 wire), the D-Pad from the device's hat, each trackpad from the device's matching touchpad (a one-pad device lands on the left pad), the pad clicks from the click buttons the device advertises, gyro and accelerometer from the device's sensors, and the stick and grip touch sensors from the ones the pad has. A Steam Deck lists its two stick tops and a 2026 Steam Controller its stick tops and grips under the pad's own name in the source picker. Over the preview, a row of capsules shows each sensor the slot's pad carries: a capsule lights while its output is on, and a click on it records its row.
 
@@ -199,12 +199,12 @@ Xbox, PlayStation, Nintendo, and Extended slots get the same card for button pai
 
 <figure class="pf-video">
 <video controls playsinline preload="none" width="1920" height="1080"
-       poster="/assets/video/padforge-tutorial-padforge-as-a-midi-device-poster.jpg?v=2"
-       aria-label="Video: a controller as a MIDI device, recorded live in PadForge 6.1.0">
-<source src="https://padforge.org/assets/video/padforge-tutorial-padforge-as-a-midi-device.mp4?v=2" type="video/mp4">
-<track kind="captions" srclang="en" label="English" src="https://padforge.org/assets/video/padforge-tutorial-padforge-as-a-midi-device.vtt?v=2" default>
+       poster="/assets/video/padforge-tutorial-padforge-as-a-midi-device-poster.jpg?v=3"
+       aria-label="Video: a controller as a MIDI device, recorded live in PadForge 7.0.0">
+<source src="https://padforge.org/assets/video/padforge-tutorial-padforge-as-a-midi-device.mp4?v=3" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="https://padforge.org/assets/video/padforge-tutorial-padforge-as-a-midi-device.vtt?v=3" default>
 </video>
-<figcaption>A MIDI controller made from Add a Controller with a DualSense driving it: the MIDI Output card and its More, the CC sliders and note keys, and the Windows MIDI Services row in Settings, recorded live in PadForge 6.1.0 in 1 minute 8 seconds. No music app was connected during the take. The narration is a generated voice, with English captions. The Sonic the Hedgehog theme's picture: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA's own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA. <a href="https://padforge.org/assets/video/padforge-tutorial-padforge-as-a-midi-device-transcript.txt?v=2">Read the transcript</a>.</figcaption>
+<figcaption>A MIDI controller made from Add a Controller with a DualSense driving it: the MIDI Output card and its More, the CC sliders and note keys, and the Windows MIDI Services row in Settings, recorded live in PadForge 7.0.0 in 1 minute 9 seconds. The DualSense was simulated, and a script moved it. No music app was connected during the take. The narration is a generated voice, with English captions. The Sonic the Hedgehog theme's picture: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA's own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA. <a href="https://padforge.org/assets/video/padforge-tutorial-padforge-as-a-midi-device-transcript.txt?v=3">Read the transcript</a>.</figcaption>
 </figure>
 
 Backed by Windows MIDI Services. Axes send Control Change (CC) messages. Buttons send Note On / Note Off. The **MIDI Output** card under the picture sets the channel, and under its **More** the CC count, note count, starting CC and note numbers, and velocity. Changes reach a running slot on its next poll, on the same port, so a DAW listening to it stays connected. A sustain pedal or other on/off controller (CC 64 to 69) that PadForge left on is turned off on its old channel and CC number when either changes, and when the slot stops. Creates a system-wide virtual MIDI device with no third-party loopback software needed. Turn any gamepad into a MIDI controller for DAWs (Ableton Live, FL Studio, Reaper), VJ software, or stage lighting.
@@ -304,7 +304,7 @@ The Windows **XInput API** only exposes **4 Xbox-type controllers**. This is a W
 
 ### DSU/Cemuhook 4-slot limit
 
-The [DSU/Cemuhook motion protocol](https://padforge.org/docs/reference/dsu-motion-server/) supports a maximum of **4 slots**. Only the first 4 broadcast motion data. Slots 5 to 16 work normally for gamepad output but skip DSU. This is a protocol limit.
+The [DSU/Cemuhook motion protocol](https://padforge.org/docs/reference/dsu-motion-server/) supports a maximum of **4 slots**. Only the first 4 virtual controllers you added broadcast motion data, whatever numbers Home gives them. The others work normally for gamepad output but skip DSU. This is a protocol limit.
 
 ---
 
@@ -313,6 +313,8 @@ The [DSU/Cemuhook motion protocol](https://padforge.org/docs/reference/dsu-motio
 ### Enable and disable
 
 Click the power flame on a controller's sidebar pill, or the state pill on its [Home](dashboard.md#controller-state) card, to turn it on or off. The page header's power button does the same, with the state word beside it. The flame's fill and glow show the controller's state.
+
+A controller that is turned off sends nothing. Its [macros](../guides/macros.md) and the keys of its [menus](../guides/menus.md) rest with it, also while another controller is on. A macro with a **Profile Shortcut** step goes on, so that it can turn the controllers on again.
 
 | Flame | Meaning |
 |-------|---------|
@@ -424,7 +426,7 @@ One physical controller can feed several virtual controllers at once.
 
 ### How to assign
 
-1. **[Devices](devices.md) page.** A device's panel lists a chip for each controller under **Used By**. Click a chip to assign or unassign.
+1. **[Devices](devices.md) page.** A device's panel lists a chip for each controller under **Used By**. Click a chip to assign or unassign. Unassigning asks first.
 2. **Sidebar.** Drag a device's row onto a controller's pill.
 3. **The offer band.** With [Assignment Prompts](settings.md#assignment-prompts) on, a controller's page shows a band under **Driven by** when a game-input device is online and not yet on that controller: "*Device name* just connected. Assign it to this virtual controller?" with **Assign** and **Not Now**. Two settings decide who is offered, both on by default. **Offer New Devices to the Open Virtual Controller** covers devices PadForge has never seen before. **Offer Any Connecting Device When the Open Virtual Controller Has No Devices** covers any device, new or known, while the open controller has nothing assigned. The band is a standing condition, not a one-shot event: it appears whether the device connected before or after you opened the page, and it stays until you assign the device, click Not Now (which dismisses that device for that controller for the rest of the session), or the device goes offline. Keyboards, mice, touchpads and media-key devices are never offered, and nothing is offered on the first device walk after the engine starts.
 

@@ -8394,6 +8394,23 @@ function Capture-PlayPageShots {
     }
 }
 
+# Waits for a note of PadForge's on the screen to go: who started to watch, a
+# device that connected, a new profile. A note stands at the lower edge of
+# the screen, over the window, for up to twice the Overlays page's Duration,
+# which is 10 s at most. It is the one window PadForge shows beside its own
+# while no dialog and no card is open.
+function Wait-NoteGone {
+    param([int]$TimeoutMs = 22000)
+    $sw = [System.Diagnostics.Stopwatch]::StartNew()
+    while ((Find-PadForgeWindow -Retries 1 -DelayMs 1) -ne [IntPtr]::Zero) {
+        if ($sw.ElapsedMilliseconds -gt $TimeoutMs) {
+            Write-Host "  !! a second window of PadForge stayed on the screen, so the next frame may show it" -ForegroundColor Yellow
+            return
+        }
+        Microsoft.PowerShell.Utility\Start-Sleep -Milliseconds 100
+    }
+}
+
 # Somebody asks to watch this PC, and then watches it (PadForge 7). Here
 # /play opens for real, in the Edge with no window and with no stand-in, as a
 # phone's browser. It is told of no touch: a device without touch gets no
@@ -8454,6 +8471,8 @@ function Capture-RemotePlayLive {
             Refuse-Shots $watching "no picture reached the browser. The page says '$(Read-PlayPage $page $says)'"
             return
         }
+        # PadForge has said on the screen who watches since Allow was pressed.
+        Wait-NoteGone
         if (Want "remote-play-watching") {
             if (-not (Find-UIA -Name "Stop and Block")) { Write-Host "  !! the card Watching Now has no Stop and Block button" -ForegroundColor Yellow }
             if (Show-ExtraAnchors -Anchors @($top, "Watching Now", "Connect a Phone, Tablet or PC") -At 0.12) { Cap "remote-play-watching" }

@@ -144,6 +144,15 @@ namespace PadForge.Engine.Data
         /// |axis| &gt;= 0.5 engages.</summary>
         [XmlAttribute] public double AxisThreshold { get; set; } = 0.5;
 
+        /// <summary>The end of its range that the axis of an axis activator
+        /// rests at: -1 the low one, 1 the high one, 0 neither. A wheel's
+        /// pedal or a flight stick's throttle does not say which, so the
+        /// layer's window stores the end the axis is at when it is saved.
+        /// <see cref="AxisThreshold"/> then counts the travel from that end,
+        /// 0 to 1. <see cref="AxisHalf"/> picks its own direction and leaves
+        /// this unread.</summary>
+        [XmlAttribute] public int AxisRest { get; set; } = 0;
+
         /// <summary>v5 axis activator half selector (translator v15 swipe
         /// flicks). When <c>false</c> (default) the Axis kind keeps its
         /// legacy direction-blind |axis| &gt;= threshold test. When

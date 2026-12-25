@@ -2311,10 +2311,13 @@ namespace PadForge.Common.Input
                     // instead, 0 at rest and 1 fully pulled, and engage past
                     // the threshold in that one direction. The half selector
                     // has no meaning on a unipolar source and is not applied.
-                    if (IsUnipolarActivatorSource(act.Descriptor, readGuid))
+                    // A pedal or a throttle saved with the end it rests at
+                    // reads the same way, from that end.
+                    int rest = act.AxisHalf ? 0 : act.AxisRest;
+                    if (rest != 0 || IsUnipolarActivatorSource(act.Descriptor, readGuid))
                     {
                         float pull = SourceKindRuntimeReadTriggerLikeFloat(state, act.Descriptor, readGuid, slotIndex);
-                        return pull >= act.AxisThreshold;
+                        return (rest > 0 ? 1f - pull : pull) >= act.AxisThreshold;
                     }
                     // v2: axis past threshold. ReadAxisLike returns [-1..+1].
                     float axisVal = SourceKindRuntimeReadAxisLikeFloat(state, act.Descriptor,
@@ -2538,6 +2541,30 @@ namespace PadForge.Common.Input
             if (canonical.StartsWith("Slider ", System.StringComparison.Ordinal)) return true;
             if (SourceCoercion.IsAnalogKeyDescriptor(canonical)) return true;
             return CanonicalAxisRestsAtZero(canonical, descriptor, dev);
+        }
+
+        /// <summary>The end that the axis or slider <paramref name="descriptor"/>
+        /// names on the device rests at, for a layer that is saved now
+        /// (ShiftActivator.AxisRest): -1 the low one, 1 the high one, 0
+        /// neither. Nothing says where a wheel's pedal or a flight stick's
+        /// throttle rests, so it is the end the axis is at, within a tenth of
+        /// its range. An axis with a rest PadForge can name goes by that one.
+        /// Null while the device is away.</summary>
+        internal static int? EndAxisRestsAt(string descriptor, string deviceGuid)
+        {
+            if (string.IsNullOrEmpty(descriptor) || string.IsNullOrEmpty(deviceGuid)) return 0;
+            var dev = LookupUserDevice(deviceGuid);
+            var state = dev != null && dev.IsOnline ? dev.InputState : null;
+            if (state == null) return null;
+            string canonical = SourceCoercion.ResolveGamepadAlias(descriptor) ?? descriptor.Trim();
+            bool slider = canonical.StartsWith("Slider ", System.StringComparison.Ordinal);
+            if (!slider && (!canonical.StartsWith("Axis ", System.StringComparison.Ordinal)
+                || CanonicalAxisRestsAtZero(canonical, descriptor, dev))) return 0;
+            if (!int.TryParse(canonical.AsSpan(slider ? 7 : 5), out int index) || index < 0
+                || index >= (slider ? CustomInputState.MaxSliders : CustomInputState.MaxAxis)) return 0;
+            int value = PadForge.Services.Automation.AutomationDevices.RestOf(dev, slider ? ProgramAxis.FirstSlider + index : index)
+                ?? (slider ? state.Sliders[index] : state.Axis[index]);
+            return value <= 6553 ? -1 : value >= 58982 ? 1 : 0;
         }
 
         private static bool CanonicalAxisRestsAtZero(string canonical, string descriptor, UserDevice dev)

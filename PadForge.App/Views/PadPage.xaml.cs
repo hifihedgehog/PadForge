@@ -3599,6 +3599,7 @@ namespace PadForge.Views
                 || existing.ChordSecondDeviceGuid != replacement.ChordSecondDeviceGuid
                 || existing.ChordSecondDescriptor != replacement.ChordSecondDescriptor
                 || existing.AxisThreshold != replacement.AxisThreshold
+                || existing.AxisRest != replacement.AxisRest
                 || existing.HostLayerMask != replacement.HostLayerMask
                 || existing.CycleLayers != replacement.CycleLayers
                 || existing.CyclePrevDeviceGuid != replacement.CyclePrevDeviceGuid
@@ -3621,6 +3622,7 @@ namespace PadForge.Views
                 existing.ChordSecondDeviceGuid = replacement.ChordSecondDeviceGuid;
                 existing.ChordSecondDescriptor = replacement.ChordSecondDescriptor;
                 existing.AxisThreshold = replacement.AxisThreshold;
+                existing.AxisRest = replacement.AxisRest;
                 existing.HostLayerMask = replacement.HostLayerMask;
                 existing.CycleLayers = replacement.CycleLayers;
                 existing.CyclePrevDeviceGuid = replacement.CyclePrevDeviceGuid;

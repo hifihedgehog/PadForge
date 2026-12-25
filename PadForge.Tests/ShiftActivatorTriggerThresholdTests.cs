@@ -4,6 +4,8 @@ using System.Reflection;
 using PadForge.Common.Input;
 using PadForge.Engine;
 using PadForge.Engine.Data;
+using PadForge.ViewModels;
+using PadForge.Views;
 using Xunit;
 
 namespace PadForge.Tests
@@ -111,12 +113,12 @@ namespace PadForge.Tests
         /// <summary>The reporter's layer: Axis Past Threshold on the left
         /// trigger at 0.50, Hold, plus one row on that layer so engagement
         /// is visible on the output.</summary>
-        private void ArmTriggerLayer(Guid device, string descriptor, CustomInputState state)
+        private void ArmTriggerLayer(Guid device, string descriptor, CustomInputState state, int axisRest = 0)
         {
             _set.ShiftActivators.Add(new ShiftActivator
             {
                 DeviceGuid = device.ToString(), Descriptor = descriptor, Kind = "Axis",
-                AxisThreshold = 0.5, Mode = "Hold", LayerMask = "Shift", LayerName = "Shift",
+                AxisThreshold = 0.5, Mode = "Hold", LayerMask = "Shift", LayerName = "Shift", AxisRest = axisRest,
             });
             _set.Rows.Add(new MappingRow
             {
@@ -175,6 +177,59 @@ namespace PadForge.Tests
             ArmTriggerLayer(StickGuid, "Slider 0", _stickState);
             Assert.False(Pass(_stickState, StickGuid).IsButtonPressed(Gamepad.B));
             _stickState.Sliders[0] = 65535;
+            Assert.True(Pass(_stickState, StickGuid).IsButtonPressed(Gamepad.B));
+        }
+
+        /// <summary>A wheel's pedal or a flight stick's throttle rests at one
+        /// end of its axis, some at the low one and some at the high one. The
+        /// layer's window stores the end the axis is at when it is saved, and
+        /// the threshold counts the travel from there. Read centered, the
+        /// layer was on while nobody touched the pedal and off around half
+        /// travel.</summary>
+        [Theory]
+        [InlineData("Axis 2", 0)]
+        [InlineData("Axis 2", 65535)]
+        [InlineData("Slider 0", 0)]
+        [InlineData("Slider 0", 65535)]
+        public void ALayerOnAPedalIsOffAtItsRest(string descriptor, int atRest)
+        {
+            ref int axis = ref (descriptor == "Axis 2" ? ref _stickState.Axis[2] : ref _stickState.Sliders[0]);
+            axis = atRest;
+            int rest = ShiftActivatorDialog.AxisRestOf(
+                new InputChoice { DeviceGuid = StickGuid.ToString(), Descriptor = descriptor }, null);
+            Assert.Equal(atRest == 0 ? -1 : 1, rest);
+            ArmTriggerLayer(StickGuid, descriptor, _stickState, rest);
+            foreach (var (percent, on) in new[] { (0, false), (40, false), (60, true), (100, true), (0, false) })
+            {
+                int travel = 65535 * percent / 100;
+                axis = atRest == 0 ? travel : 65535 - travel;
+                Assert.Equal(on, Pass(_stickState, StickGuid).IsButtonPressed(Gamepad.B));
+            }
+        }
+
+        /// <summary>The end is stored for an axis PadForge cannot name a rest
+        /// for: a gamepad's trigger and a stick held at its end as the window
+        /// is saved store none, and neither does an axis that rests in the
+        /// middle. While the device is away the end saved for the same input
+        /// stays. A layer saved before holds none and reads as it did.</summary>
+        [Fact]
+        public void TheWindowStoresTheEndOfAnAxisWithNoRestOfItsOwn()
+        {
+            int Rest(Guid device, string descriptor, ShiftActivator before = null) => ShiftActivatorDialog.AxisRestOf(
+                new InputChoice { DeviceGuid = device.ToString(), Descriptor = descriptor }, before);
+            _padState.Axis[0] = 65535;
+            Assert.Equal(0, Rest(PadGuid, "Axis 0"));
+            Assert.Equal(0, Rest(PadGuid, "Gamepad LeftTrigger"));
+            Assert.Equal(0, Rest(StickGuid, "Axis 2"));
+
+            var saved = new ShiftActivator { DeviceGuid = StickGuid.ToString(), Descriptor = "Axis 2", AxisRest = 1 };
+            Assert.Equal(0, Rest(StickGuid, "Axis 2", saved));
+            SettingsManager.UserDevices.Items.Single(d => d.InstanceGuid == StickGuid).IsOnline = false;
+            Assert.Equal(1, Rest(StickGuid, "Axis 2", saved));
+            Assert.Equal(0, Rest(StickGuid, "Axis 3", saved));
+
+            _stickState.Axis[2] = 65535;
+            ArmTriggerLayer(StickGuid, "Axis 2", _stickState);
             Assert.True(Pass(_stickState, StickGuid).IsButtonPressed(Gamepad.B));
         }
     }

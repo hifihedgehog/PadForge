@@ -77,6 +77,7 @@ namespace PadForge.Views
         private readonly IReadOnlyList<InputChoice> _buttonChoices;
         private readonly IReadOnlyList<InputChoice> _axisChoices;
         private readonly IReadOnlyList<ShiftActivator> _otherActivators;
+        private readonly ShiftActivator _existing;
         private readonly PadForge.Services.RecorderService _recorder;
         private readonly int _padIndex;
         private bool _colorSet;
@@ -233,6 +234,7 @@ namespace PadForge.Views
             bool flyoutEnabled = false)
         {
             InitializeComponent();
+            _existing = existing;
             _recorder = recorder;
             _padIndex = padIndex;
             // Whether the Shift Layer Flyout is on, which is when the
@@ -1005,6 +1007,7 @@ namespace PadForge.Views
                 ChordSecondDeviceGuid = isCycle ? "" : (chordSecond?.DeviceGuid ?? ""),
                 ChordSecondDescriptor = isCycle ? "" : (chordSecond?.Descriptor ?? ""),
                 AxisThreshold = AxisThresholdSlider.Value,
+                AxisRest = kind == "Axis" ? AxisRestOf(input, _existing) : 0,
                 HostLayerMask = hostLayerMask,
                 CycleLayers = cycleLayers,
                 CyclePrevDeviceGuid = isCycle ? (chordSecond?.DeviceGuid ?? "") : "",
@@ -1027,6 +1030,16 @@ namespace PadForge.Views
             DialogResult = true;
             Close();
         }
+
+        /// <summary>The end the picked axis rests at (ShiftActivator.AxisRest),
+        /// read as the window is saved. While its device is away the one
+        /// saved for the same input stays.</summary>
+        internal static int AxisRestOf(InputChoice input, ShiftActivator existing)
+            => input == null ? 0
+            : PadForge.Common.Input.InputManager.EndAxisRestsAt(input.Descriptor, input.DeviceGuid)
+                ?? (existing != null && existing.Descriptor == input.Descriptor
+                    && string.Equals(existing.DeviceGuid, input.DeviceGuid, StringComparison.OrdinalIgnoreCase)
+                        ? existing.AxisRest : 0);
 
         private void ResetAutoCancel_Click(object sender, RoutedEventArgs e)
         {

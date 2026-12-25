@@ -112,6 +112,24 @@ namespace PadForge.Tests
             Assert.Equal(1f, Math.Abs(SourceCoercion.EvaluateForBipolarAxisTarget(StateWithYaw(1000f), src, -1)), 3);
         }
 
+        /// <summary>Neither has a row's own Anti-Deadzone. It is where the
+        /// pointer's pace starts, and it held the pace of 500 deg/s for every
+        /// faster turn. A stick row keeps its end.</summary>
+        [Fact]
+        public void ARowsAntiDeadzone_IsAFloorAndNoCeiling()
+        {
+            var src = YawSource();
+            src.ParamAntiDeadzone = 0.1;
+            float full = CountsX(500f);
+            foreach (float rate in new[] { 100f, 500f, 1000f, 2000f })
+            {
+                float counts = SourceCoercion.ReadGyroMouseCounts(
+                    StateWithYaw(rate), src, slotIndex: -1, deviceGuid: "", dtSeconds: NominalDt, forX: true).X;
+                Assert.Equal(full * 0.1f + CountsX(rate) * 0.9f, counts, 2);
+            }
+            Assert.Equal(1f, Math.Abs(SourceCoercion.EvaluateForBipolarAxisTarget(StateWithYaw(1000f), src, -1)), 3);
+        }
+
         [Fact]
         public void MotionIsLinearInRotationRate_AwayFromTheTremorBand()
         {

@@ -1193,9 +1193,13 @@ namespace PadForge.Engine.Common.Mapping
         /// the remapped 0..1 value. Sign is extracted once and re-applied to
         /// the shaped magnitude; a second sign operation here would recreate
         /// the multi-layer sign bug. Both params 0 (the serialized default)
-        /// returns the input unchanged, as does exponent 1 with no outer.</summary>
+        /// returns the input unchanged, as does exponent 1 with no outer.
+        /// <paramref name="endless"/> is the gyro's mouse lane: a value over 1
+        /// is a turn past the reference rate there, and the Anti-Deadzone's
+        /// floor leaves it alone. The Outer Range is where the output is full,
+        /// so it ends every lane.</summary>
         private static float ApplyCurveRangeShaping(float v, MappingSource src,
-            CustomInputState state = null, int pairIdx = -1)
+            CustomInputState state = null, int pairIdx = -1, bool endless = false)
         {
             double outer = src.ParamRangeOuter;
             double exponent = src.ParamCurveExponent;
@@ -1216,7 +1220,7 @@ namespace PadForge.Engine.Common.Mapping
             // after the exponent so the floor is exact at every curve.
             if (hasAnti)
             {
-                mag = Math.Min(1f, mag);
+                if (!endless) mag = Math.Min(1f, mag);
                 // Radial floor for a declared pair (#330): when the row
                 // stamps the Steam Circle geometry (shape 2) and the read
                 // is a full stick axis, floor the PAIR magnitude and scale
@@ -6053,7 +6057,7 @@ namespace PadForge.Engine.Common.Mapping
                 // The row's own on the same curve. ApplyPerSourceAccel would
                 // bring the clamp back.
                 v = ApplyGyroAcceleration(v, (float)src.ParamAccel);
-                v = ApplyCurveRangeShaping(v, src);
+                v = ApplyCurveRangeShaping(v, src, endless: true);
 
                 float counts = v * GyroCountsPerUnitAxis
                                * (dtSeconds / GyroNominalPollSeconds);

@@ -13815,11 +13815,10 @@ namespace PadForge.Services
         /// <summary>1 while a pass over the PCs near by is due.</summary>
         private int _nearbyPcsPassDue;
 
-        /// <summary>Discovery has heard a change. The address of a paired PC is
-        /// taken at once, since the next beacon can put another in its place. Any
-        /// program on the network can send beacons, thousands in a second and each
-        /// with another name, and a pass over the list builds the page's rows anew.
-        /// All that comes within a quarter second is one pass.</summary>
+        /// <summary>Discovery has heard a change. A paired PC is called at once.
+        /// Any program on the network can send beacons, thousands in a second and
+        /// each with another name, and a pass over the list builds the page's rows
+        /// anew. All that comes within a quarter second is one pass.</summary>
         private void OnNearbyPcsChanged()
         {
             CallPairedPcsNearBy();
@@ -13840,7 +13839,9 @@ namespace PadForge.Services
         /// <summary>Auto-reconnect (#138): when a paired PC appears on the LAN and we aren't
         /// linked, dial it without a click. Only ONE side initiates (the lower fingerprint)
         /// so two PCs that both see each other don't both connect. The other just listens.
-        /// A pause (ReconnectPause) keeps a failing dial from spamming every discovery tick.</summary>
+        /// A pause (ReconnectPause) keeps a failing dial from spamming every discovery tick.
+        /// A PC that is heard at several addresses is called at one after the other until a
+        /// call reaches it.</summary>
         private void CallPairedPcsNearBy()
         {
             var disc = _linkDiscovery;
@@ -13858,11 +13859,13 @@ namespace PadForge.Services
                 if (string.CompareOrdinal(myFp, fp) >= 0) continue;                                          // the lower fingerprint dials, the other listens
                 if (connectedFps.Any(f => string.Equals(f, fp, StringComparison.OrdinalIgnoreCase))) continue; // already linked
                 if (link.IsPeerConnecting(fp)) continue;                                                     // on its way
-                if (disc.Find(fp) is not { } heard) continue;
-                if (_reconnectPause.Begin(fp, heard.Endpoint.Address, now) is not { } wait) continue;
-                // Marshal the dial to the UI thread: ReconnectToPeer mutates VM state, while
-                // this runs on background (discovery / UDP / reaper / handshake) threads (#138 F09).
-                _dispatcher.BeginInvoke(() => ReconnectToPeer(heard.Endpoint, entry, wait));
+                foreach (var heard in ReconnectPause.InTurn(disc.HeardAt(fp)))
+                {
+                    if (_reconnectPause.Begin(fp, heard.Endpoint.Address, now) is not { } wait) continue;
+                    // Marshal the dial to the UI thread: ReconnectToPeer mutates VM state, while
+                    // this runs on background (discovery / UDP / reaper / handshake) threads (#138 F09).
+                    _dispatcher.BeginInvoke(() => ReconnectToPeer(heard.Endpoint, entry, wait));
+                }
             }
         }
 
@@ -13921,13 +13924,18 @@ namespace PadForge.Services
             });
         }
 
-        /// <summary>Connect on the row of a paired peer. The address is the one its last
-        /// beacon came from.</summary>
+        /// <summary>Connect on the row of a paired peer. The row has the address the peer was
+        /// heard at first. Its firewall can be open in another network alone, so the other
+        /// addresses it is heard at follow, a second apart, until a call reaches it.</summary>
         private void OnPeerConnectRequested(string fingerprintHex, string hostPort)
         {
             StartLinkForACall();
             var peer = _settingsService?.RemoteLink?.Trust?.Peers.FirstOrDefault(p => string.Equals(p.FingerprintHex, fingerprintHex, StringComparison.OrdinalIgnoreCase));
-            if (peer != null && System.Net.IPEndPoint.TryParse(hostPort, out var at)) ReconnectToPeer(at, peer);
+            if (peer == null || !System.Net.IPEndPoint.TryParse(hostPort, out var at)) return;
+            ReconnectToPeer(at, peer);
+            int wait = 0;
+            foreach (var heard in ReconnectPause.InTurn(_linkDiscovery?.HeardAt(fingerprintHex) ?? []))
+                if (!heard.Endpoint.Equals(at)) ReconnectToPeer(heard.Endpoint, peer, wait += ReconnectPause.LaterAddressMs);
         }
 
         /// <summary>Calls a paired peer near by. Nobody but that peer can answer

@@ -23,8 +23,9 @@ namespace PadForge.Tests
 
         /// <summary>Runs a test on an interface thread of its own, with the
         /// discovery wired as the start of Remote Link wires it. A test that has
-        /// PadForge call other PCs says who this PC is.</summary>
-        private static void Run(Action<MainViewModel, SettingsService, LinkDiscovery, Func<Func<bool>, bool>> body, PeerIdentity self = null)
+        /// PadForge call other PCs says who this PC is, and whether a call may
+        /// bring a link.</summary>
+        private static void Run(Action<MainViewModel, SettingsService, LinkDiscovery, Func<Func<bool>, bool>> body, PeerIdentity self = null, bool running = false)
         {
             Exception failure = null;
             string file = Path.Combine(Path.GetTempPath(), $"PadForge-{Guid.NewGuid():N}.xml");
@@ -39,6 +40,7 @@ namespace PadForge.Tests
                     using var service = new InputService(vm) { SettingsService = settings };
                     using var discovery = new LinkDiscovery(() => 1_000_000);
                     using var link = self == null ? null : new LinkServer(self, settings.RemoteLink.Trust, _ => false);
+                    if (running) LinkServerTests.StartOnFreePort(link);
                     typeof(InputService).GetField("_linkDiscovery", Inside).SetValue(service, discovery);
                     typeof(InputService).GetField("_linkServer", Inside).SetValue(service, link);
                     typeof(InputService).GetField("_remoteLinkIdentity", Inside).SetValue(service, self);
@@ -105,9 +107,9 @@ namespace PadForge.Tests
             });
         }
 
-        /// <summary>Discovery holds the address of a PC's last beacon alone. It is
-        /// read as soon as the PC is heard, so what comes after that beacon does
-        /// not lead the call elsewhere.</summary>
+        /// <summary>A beacon from elsewhere can hold a paired PC's fingerprint and
+        /// come before the PC's own. The PC is called at each address it is heard
+        /// at, so that leads no call away from it.</summary>
         [Fact]
         public void APairedPc_IsCalledWhereItWasHeard()
         {
@@ -123,6 +125,68 @@ namespace PadForge.Tests
                 foreach (var address in new[] { elsewhere, Den, elsewhere }) discovery.Hear(beacon, address);
                 Assert.True(until(() => said.Contains(Den.ToString())), "the paired PC was not called: " + said);
             }, self);
+        }
+
+        /// <summary>A PC that is in two of this PC's networks is heard in both,
+        /// every two seconds. Its row and the address on it changed with each
+        /// beacon, and a row that is made anew under the mouse loses the
+        /// click.</summary>
+        [Fact]
+        public void APcInTwoNetworks_IsOneRowThatStays()
+        {
+            Run((vm, _, discovery, until) =>
+            {
+                byte[] beacon = LinkDiscovery.BuildBeacon(27500, "DEN", "AB12");
+                IPAddress tunnel = new([10, 147, 17, 10]);
+                void Hear() { foreach (var address in new[] { Den, tunnel }) discovery.Hear(beacon, address); }
+                int passes = 0;
+                vm.Settings.NearbyUnpaired.CollectionChanged += (_, e) => { if (e.Action == NotifyCollectionChangedAction.Reset) passes++; };
+
+                Hear();
+                Assert.True(until(() => vm.Settings.NearbyUnpaired.Count > 0), "the PC never came");
+                // A pass over the list comes a quarter second after a change.
+                void Hold(int ms, Action meanwhile) { long end = Environment.TickCount64 + ms; until(() => { meanwhile(); return Environment.TickCount64 > end; }); }
+                Hold(500, () => { });
+                var row = Assert.Single(vm.Settings.NearbyUnpaired);
+                Assert.Equal(Den + ":27500", row.HostPort);
+                passes = 0;
+                Hold(1000, Hear);
+                Assert.Same(row, Assert.Single(vm.Settings.NearbyUnpaired));
+                Assert.Equal(0, passes);
+            });
+        }
+
+        /// <summary>A paired PC in two networks is called in one of them. When that
+        /// call has brought the link, the other network brings none.</summary>
+        [Fact]
+        public void APairedPcInTwoNetworks_GetsOneCall()
+        {
+            PeerIdentity self = PeerIdentity.Generate(), den = PeerIdentity.Generate();
+            if (string.CompareOrdinal(self.FingerprintHex, den.FingerprintHex) > 0) (self, den) = (den, self);     // the lower one calls
+            var knows = new PeerTrustStore();
+            knows.Grant(self.PublicKey, "Here", "t", reconnect: true, gamepadOnly: false);
+            using var there = new LinkServer(den, knows, _ => false);
+            int port = LinkServerTests.StartOnFreePort(there);
+            Run((vm, settings, discovery, until) =>
+            {
+                settings.RemoteLink.Trust.Grant(den.PublicKey, "Den", "t", reconnect: true, gamepadOnly: false);
+                vm.Settings.RefreshTrustedPeers(settings.RemoteLink.Trust.Peers, []);
+                var said = new List<string>();
+                vm.Dashboard.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(vm.Dashboard.RemoteLinkStatus)) said.Add(vm.Dashboard.RemoteLinkStatus); };
+                byte[] beacon = LinkDiscovery.BuildBeacon(port, "DEN", den.FingerprintHex);
+                IPAddress tunnel = new([10, 147, 17, 10]);
+
+                discovery.Hear(beacon, IPAddress.Loopback);
+                discovery.Hear(beacon, IPAddress.Loopback);
+                Assert.True(until(() => there.ConnectedFingerprints().Count == 1), "no link came: " + string.Join(" | ", said));
+                for (int i = 0; i < 3; i++) foreach (var address in new[] { tunnel, IPAddress.Loopback }) discovery.Hear(beacon, address);
+                // A further address is called a second after it is heard.
+                long end = Environment.TickCount64 + 1500;
+                until(() => Environment.TickCount64 > end);
+                Assert.Contains(IPAddress.Loopback.ToString(), Assert.Single(said));
+                Assert.Single(there.ConnectedFingerprints());
+                Assert.Equal(IPAddress.Loopback + ":" + port, Assert.Single(vm.Settings.TrustedPeers).ReachableHostPort);
+            }, self, running: true);
         }
     }
 }

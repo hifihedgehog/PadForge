@@ -122,7 +122,7 @@ namespace PadForge.Tests
         /// on.</para></summary>
         /// <param name="candidate">The ports to start on, for the test of
         /// the retry. <see cref="FreePort"/> by default.</param>
-        private static int StartOnFreePort(LinkServer s, int avoid = -1, Func<int> candidate = null)
+        internal static int StartOnFreePort(LinkServer s, int avoid = -1, Func<int> candidate = null)
         {
             for (int attempt = 0; attempt < 25; attempt++)
             {

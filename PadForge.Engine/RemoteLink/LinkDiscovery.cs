@@ -3,26 +3,29 @@ using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
+using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Text;
 using System.Threading;
 
 namespace PadForge.Engine.RemoteLink
 {
-    /// <summary>A PadForge instance found on the local network (issue #138).</summary>
+    /// <summary>A PadForge instance found on the local network (issue #138), at
+    /// one of the addresses it is heard at.</summary>
     public sealed class DiscoveredPeer
     {
         public string Name { get; init; }
         public IPEndPoint Endpoint { get; init; }
         public string FingerprintHex { get; init; }
-        public long LastSeenTicks { get; set; }
+        public long LastSeenTicks { get; init; }
     }
 
     /// <summary>
     /// Zero-config LAN discovery so a layman never types an IP: each instance
     /// announces itself with a small UDP broadcast (its name, link port, and
-    /// identity fingerprint), and listens for others. Discovered PCs surface in a
-    /// "Nearby PCs" list to click. Same-subnet only; cross-network uses a code.
+    /// identity fingerprint) on each of its network cards, and listens for others.
+    /// Discovered PCs surface in a "Nearby PCs" list to click. Same-subnet only;
+    /// cross-network uses a code.
     ///
     /// A deliberately simple PadForge-to-PadForge beacon, not full mDNS — no
     /// dependency, and the connection itself is still gated by the crypto pairing,
@@ -37,7 +40,9 @@ namespace PadForge.Engine.RemoteLink
         private const byte Version = 1;
 
         private readonly object _lock = new();
-        private readonly Dictionary<string, DiscoveredPeer> _peers = new(); // keyed by fingerprint hex
+        // Keyed by fingerprint hex. A PC is heard in each network it shares with this one, so there
+        // is an entry for each of its addresses. The one it was heard at first is in front.
+        private readonly Dictionary<string, List<DiscoveredPeer>> _peers = new();
         private readonly Func<long> _nowTicks;
         private readonly long _staleTicks;
 
@@ -46,6 +51,8 @@ namespace PadForge.Engine.RemoteLink
         private CancellationTokenSource _cts;
         private byte[] _beacon;
         private string _ownFingerprintHex;
+        private volatile IPEndPoint[] _announceTo = [new(IPAddress.Broadcast, DiscoveryPort)];
+        private int _networksRead;
 
         /// <summary>Raised (on a background thread) when a PC is found, changes or
         /// falls silent.</summary>
@@ -94,14 +101,23 @@ namespace PadForge.Engine.RemoteLink
             }
 
             IsRunning = true;
+            try { NetworkChange.NetworkAddressChanged += OnAddressChanged; }
+            catch (NetworkInformationException) { /* the networks stay as the first announcement reads them */ }
+            OnAddressChanged(null, EventArgs.Empty);
             _ = ReceiveLoopAsync(_cts.Token);
-            _announceTimer = new Timer(_ => { PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.LinkAnnounce); Announce(); DropSilent(); }, null, 0, AnnounceIntervalMs);
+            _announceTimer = new Timer(_ =>
+            {
+                PadForge.Engine.LoopWakes.Mark(PadForge.Engine.LoopWakes.Site.LinkAnnounce);
+                Announce(to => _socket?.SendTo(_beacon, to));
+                DropSilent();
+            }, null, 0, AnnounceIntervalMs);
         }
 
         public void Stop()
         {
             if (!IsRunning) return;
             IsRunning = false;
+            NetworkChange.NetworkAddressChanged -= OnAddressChanged;
             try { _cts.Cancel(); } catch { }
             _announceTimer?.Dispose(); _announceTimer = null;
             try { _socket?.Close(); } catch { }
@@ -109,54 +125,113 @@ namespace PadForge.Engine.RemoteLink
             lock (_lock) _peers.Clear();
         }
 
-        /// <summary>The PCs that can be heard now.</summary>
+        /// <summary>The PCs that can be heard now, each of them once. One that is
+        /// heard at several addresses keeps the first for as long as it is heard
+        /// there.</summary>
         public IReadOnlyList<DiscoveredPeer> Peers
         {
             get
             {
                 long now = _nowTicks();
                 lock (_lock)
-                    return _peers.Values.Where(p => !IsSilent(p, now)).OrderBy(p => p.Name, StringComparer.OrdinalIgnoreCase).ToList();
+                    return _peers.Values.Select(heard => heard.Find(p => !IsSilent(p, now))).Where(p => p != null)
+                        .OrderBy(p => p.Name, StringComparer.OrdinalIgnoreCase).ToList();
             }
         }
 
-        /// <summary>The PC with this fingerprint, or null while it cannot be heard.</summary>
-        public DiscoveredPeer Find(string fingerprintHex)
+        /// <summary>The PC with this fingerprint at every address it can be heard
+        /// at now, the one that <see cref="Peers"/> has first. Empty while it
+        /// cannot be heard.</summary>
+        public IReadOnlyList<DiscoveredPeer> HeardAt(string fingerprintHex)
         {
             long now = _nowTicks();
             lock (_lock)
-                return _peers.TryGetValue(fingerprintHex, out var peer) && !IsSilent(peer, now) ? peer : null;
+                return _peers.TryGetValue(fingerprintHex, out var heard) ? heard.Where(p => !IsSilent(p, now)).ToList() : [];
         }
 
         private bool IsSilent(DiscoveredPeer peer, long now) => now - peer.LastSeenTicks > _staleTicks;
 
-        /// <summary>Lets go of the PCs that have been silent for too long and
-        /// says so. A PC that is turned off sends nothing that would.</summary>
+        /// <summary>Lets go of the PCs, and of the addresses of a PC, that have
+        /// been silent for too long and says so. A PC that is turned off sends
+        /// nothing that would.</summary>
         internal void DropSilent()
         {
             bool dropped = false;
             long now = _nowTicks();
             lock (_lock)
-                foreach (var (fingerprint, peer) in _peers)
-                    if (IsSilent(peer, now)) dropped |= _peers.Remove(fingerprint);
+                foreach (var (fingerprint, heard) in _peers)
+                {
+                    dropped |= heard.RemoveAll(p => IsSilent(p, now)) > 0;
+                    if (heard.Count == 0) _peers.Remove(fingerprint);
+                }
             if (!dropped) return;
             // On the timer's thread nothing else catches what a listener throws, and it would end PadForge.
             try { PeersChanged?.Invoke(); }
             catch (Exception e) { PadForge.Engine.SdlDiagLog.WriteLine("Remote Link discovery, a PC fell silent: " + e); }
         }
 
-        // Cap the discovered-peer table so a LAN beacon flood (rotating fingerprints) can't
-        // grow it without bound; known peers keep refreshing and are never evicted by the cap (#138 F24).
+        // Cap the discovered-peer table, every address of every PC, so a LAN beacon flood (rotating
+        // fingerprints) can't grow it without bound; known peers keep refreshing and are never
+        // evicted by the cap (#138 F24).
         private const int MaxPeers = 256;
         /// <summary>How many of them one address may hold. A PC announces one
         /// fingerprint, and without this a single program could keep a new PC
         /// off the list.</summary>
         private const int MaxPeersFromOneAddress = 4;
 
-        private void Announce()
+        /// <summary>Sends the beacon into every network this PC is in. A broadcast
+        /// to 255.255.255.255 leaves by one network card, the one Windows' routes
+        /// prefer, and that can be a cable with no router or a virtual card while
+        /// the other PC is on the Wi-Fi. So the beacon goes to the broadcast
+        /// address of each card's network as well.</summary>
+        internal void Announce(Action<IPEndPoint> send)
         {
-            try { _socket?.SendTo(_beacon, new IPEndPoint(IPAddress.Broadcast, DiscoveryPort)); }
-            catch { /* interface down / no network — silent */ }
+            // Reading the cards takes tens of milliseconds, so it waits for a change of the addresses.
+            if (Interlocked.Exchange(ref _networksRead, 1) == 0)
+            {
+                try { _announceTo = BroadcastAddresses(OwnAddresses()).Select(address => new IPEndPoint(address, DiscoveryPort)).ToArray(); }
+                catch { Volatile.Write(ref _networksRead, 0); /* a card went away meanwhile: they are read again next time */ }
+            }
+            foreach (var to in _announceTo)
+            {
+                try { send(to); }
+                catch { /* that card is down, and the others still announce */ }
+            }
+        }
+
+        /// <summary>An address of this PC came, went or changed.</summary>
+        internal void OnAddressChanged(object sender, EventArgs e) => Volatile.Write(ref _networksRead, 0);
+
+        /// <summary>This PC's IPv4 addresses, each with its mask. A test gives its
+        /// own.</summary>
+        internal Func<IReadOnlyList<(IPAddress Address, IPAddress Mask)>> OwnAddresses { get; init; } = ReadOwnAddresses;
+
+        /// <summary>The addresses of the network cards that are up. One whose state
+        /// is unknown counts, since a beacon that gets nowhere does no harm.</summary>
+        private static IReadOnlyList<(IPAddress Address, IPAddress Mask)> ReadOwnAddresses()
+            => (from card in NetworkInterface.GetAllNetworkInterfaces()
+                where card.OperationalStatus is OperationalStatus.Up or OperationalStatus.Unknown
+                    && card.NetworkInterfaceType != NetworkInterfaceType.Loopback
+                from own in card.GetIPProperties().UnicastAddresses
+                where own.Address.AddressFamily == AddressFamily.InterNetwork
+                select (own.Address, own.IPv4Mask)).ToList();
+
+        /// <summary>255.255.255.255 and the broadcast address of each network
+        /// these addresses are in, every one once.</summary>
+        internal static IPAddress[] BroadcastAddresses(IEnumerable<(IPAddress Address, IPAddress Mask)> own)
+            => own.Select(o => BroadcastAddress(o.Address, o.Mask)).Where(address => address != null)
+                .Prepend(IPAddress.Broadcast).Distinct().ToArray();
+
+        /// <summary>The address at which every device of a card's network hears a
+        /// packet, or null in a network of two addresses (RFC 3021) or one, which
+        /// has none.</summary>
+        internal static IPAddress BroadcastAddress(IPAddress address, IPAddress mask)
+        {
+            uint hosts = ~BinaryPrimitives.ReadUInt32BigEndian(mask.GetAddressBytes());
+            if (hosts <= 1) return null;
+            byte[] bytes = address.GetAddressBytes();
+            BinaryPrimitives.WriteUInt32BigEndian(bytes, BinaryPrimitives.ReadUInt32BigEndian(bytes) | hosts);
+            return new IPAddress(bytes);
         }
 
         private async System.Threading.Tasks.Task ReceiveLoopAsync(CancellationToken ct)
@@ -175,26 +250,33 @@ namespace PadForge.Engine.RemoteLink
             }
         }
 
-        /// <summary>Takes in what a PC on the network has announced.</summary>
+        /// <summary>Takes in what a PC on the network has announced. It is told by
+        /// its fingerprint, so one that is heard twice, by both broadcasts on one
+        /// card or in two networks, stays one PC. Its beacons are news when they
+        /// come from an address for the first time or say something
+        /// else.</summary>
         internal void Hear(ReadOnlySpan<byte> beacon, IPAddress from)
         {
             if (!TryParseBeacon(beacon, out int linkPort, out string name, out string fpHex))
                 return;
             if (fpHex == _ownFingerprintHex) return; // ignore our own announce
 
-            var endpoint = new IPEndPoint(from, linkPort);
+            var peer = new DiscoveredPeer { Name = name, Endpoint = new IPEndPoint(from, linkPort), FingerprintHex = fpHex, LastSeenTicks = _nowTicks() };
             bool changed = false;
             lock (_lock)
             {
-                if (_peers.TryGetValue(fpHex, out var existing))
+                if (!_peers.TryGetValue(fpHex, out var heard)) heard = [];
+                int at = heard.FindIndex(p => p.Endpoint.Address.Equals(from));
+                if (at >= 0)
                 {
-                    existing.LastSeenTicks = _nowTicks();
-                    changed = existing.Name != name || !existing.Endpoint.Equals(endpoint);
-                    if (changed) _peers[fpHex] = new DiscoveredPeer { Name = name, Endpoint = endpoint, FingerprintHex = fpHex, LastSeenTicks = _nowTicks() };
+                    changed = heard[at].Name != name || heard[at].Endpoint.Port != linkPort;
+                    heard[at] = peer;
                 }
-                else if (_peers.Count < MaxPeers && _peers.Values.Count(p => p.Endpoint.Address.Equals(from)) < MaxPeersFromOneAddress)
+                else if (_peers.Values.Sum(p => p.Count) < MaxPeers
+                    && _peers.Values.Sum(p => p.Count(a => a.Endpoint.Address.Equals(from))) < MaxPeersFromOneAddress)
                 {
-                    _peers[fpHex] = new DiscoveredPeer { Name = name, Endpoint = endpoint, FingerprintHex = fpHex, LastSeenTicks = _nowTicks() };
+                    heard.Add(peer);
+                    _peers[fpHex] = heard;
                     changed = true;
                 }
             }

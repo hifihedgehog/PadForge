@@ -26,10 +26,23 @@ namespace PadForge.Tests
         [Fact]
         public void OnePcIsCalledAtFourAddressesInFiveSeconds()
         {
-            for (byte i = 1; i <= 4; i++) Assert.NotNull(_pause.Begin("DEN", At(i), i));
+            // One after the other, each with a second to bring the link.
+            for (byte i = 1; i <= 4; i++) Assert.Equal((i - 1) * 1000, _pause.Begin("DEN", At(i), i));
             Assert.Null(_pause.Begin("DEN", At(5), 5));
             Assert.Equal(0, _pause.Begin("ATTIC", At(5), 5));
             Assert.NotNull(_pause.Begin("DEN", At(5), 5001));
+        }
+
+        /// <summary>Four made-up addresses that are heard before the PC would take
+        /// its turns every time.</summary>
+        [Fact]
+        public void MadeUpAddresses_LeaveThePcItsTurn()
+        {
+            static byte[] Order(int addresses) => ReconnectPause.InTurn([.. Enumerable.Range(1, addresses).Select(i => new DiscoveredPeer { Endpoint = new(At((byte)i), 27500) })])
+                .Select(p => p.Endpoint.Address.GetAddressBytes()[3]).ToArray();
+            Assert.Equal([1, 2, 3, 4], Order(4));
+            Assert.Equal([6, 5, 4, 3, 2, 1], Order(6));
+            Assert.Empty(Order(0));
         }
     }
 

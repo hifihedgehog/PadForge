@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
+using PadForge.Engine.RemoteLink;
 
 namespace PadForge.Services
 {
@@ -12,13 +13,13 @@ namespace PadForge.Services
     /// addresses at most are called for a PC in that time.
     ///
     /// <para>One PC can be heard on two networks at once, and two PCs can carry
-    /// one portable identity. So each address after the first waits a second,
-    /// time enough for the first call to bring the link.</para>
+    /// one portable identity. So each further address waits a second more, time
+    /// enough for the call before it to bring the link.</para>
     /// </summary>
     internal sealed class ReconnectPause
     {
         internal const long PauseMs = 5000;
-        private const int LaterAddressMs = 1000;
+        internal const int LaterAddressMs = 1000;
         private const int MostAddresses = 4;
         private readonly Dictionary<(string Fingerprint, IPAddress Address), long> _calls = new();
 
@@ -31,8 +32,16 @@ namespace PadForge.Services
                 foreach (var over in _calls.Where(call => now - call.Value >= PauseMs).Select(call => call.Key).ToList()) _calls.Remove(over);
                 int called = _calls.Keys.Count(call => call.Fingerprint == fingerprint);
                 if (called >= MostAddresses || !_calls.TryAdd((fingerprint, address), now)) return null;
-                return called == 0 ? 0 : LaterAddressMs;
+                return called * LaterAddressMs;
             }
         }
+
+        /// <summary>The addresses of a PC in the order to call them, which is the
+        /// one they were heard in, so the address on its row comes first. No PC
+        /// shares more than four networks with this one. More addresses are made
+        /// up, and any that came before the PC would take its turns for good, so
+        /// then the last one heard comes first.</summary>
+        internal static IEnumerable<DiscoveredPeer> InTurn(IReadOnlyList<DiscoveredPeer> heard)
+            => heard.Count > MostAddresses ? heard.Reverse() : heard;
     }
 }

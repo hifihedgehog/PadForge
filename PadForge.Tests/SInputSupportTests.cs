@@ -17,9 +17,9 @@ namespace PadForge.Tests
     /// and the packer behind the HIDMaestro <c>sinput</c> persona.
     ///
     /// <para>The wire side is checked against a port of SDL's own SInput code
-    /// at fork 85535d5409: the feature reply parse
-    /// (SDL_hidapi_sinput.c:437-557), the style decode (:274-434), the report
-    /// decode (:839-1052) and the mapping builder (SDL_gamepad.c:851-1069).
+    /// at fork 7bd9f13988: the feature reply parse
+    /// (SDL_hidapi_sinput.c:429-551), the style decode (:274-426), the report
+    /// decode (:833-1046) and the mapping builder (SDL_gamepad.c:921-1139).
     /// The persona's feature reply is the one HIDMaestro#75 specifies, so the
     /// packer, the reply and SDL's mapping are checked against one another
     /// rather than against this repo's reading of them.</para>
@@ -30,8 +30,8 @@ namespace PadForge.Tests
 
         // ── identity ───────────────────────────────────────────────────
 
-        /// <summary>SDL_IsJoystickSInputController, SDL_joystick.c:4483-4499,
-        /// with the IDs at usb_ids.h:30, 95 and 320-330.</summary>
+        /// <summary>SDL_IsJoystickSInputController, SDL_joystick.c:4546-4562,
+        /// with the IDs at usb_ids.h:30, 95 and 324-334.</summary>
         [Theory]
         [InlineData(0x2E8A, 0x10C6, true)]   // generic SInput
         [InlineData(0x2E8A, 0x10DF, true)]   // ProGCC
@@ -79,10 +79,10 @@ namespace PadForge.Tests
             /// <summary>Mapping element to joystick button index.</summary>
             public readonly Dictionary<string, int> Buttons = new();
 
-            /// <summary>ProcessSDLFeaturesResponse (SDL_hidapi_sinput.c:437-557)
-            /// with DeviceDynamicEncodingSetup (:274-434) and the mapping
-            /// builder (SDL_gamepad.c:851-1069). The reply's report ID is byte
-            /// 0, and SDL parses from byte 2 (:599-600).</summary>
+            /// <summary>ProcessSDLFeaturesResponse (SDL_hidapi_sinput.c:429-551)
+            /// with DeviceDynamicEncodingSetup (:274-426) and the mapping
+            /// builder (SDL_gamepad.c:921-1139). The reply's report ID is byte
+            /// 0, and SDL parses from byte 2 (SDL_hidapi_sinput.c:593-594).</summary>
             public static SdlSInput FromReply(byte[] reply)
             {
                 var s = new SdlSInput();
@@ -104,7 +104,7 @@ namespace PadForge.Tests
                 s.TouchpadCount = d[16];
                 s.FingerCount = d[17];
 
-                // DeviceDynamicEncodingSetup, :274-434.
+                // DeviceDynamicEncodingSetup, :274-426.
                 byte[] mask = new byte[4];
                 mask[0] = 0xFF;
                 mask[2] |= 0x01;   // start
@@ -139,10 +139,10 @@ namespace PadForge.Tests
                 mask[3] = miscButtons switch { 4 => 0x0F, 3 => 0x07, 2 => 0x03, 1 => 0x01, _ => 0 };
                 Array.Copy(mask, s.Masks, 4);
 
-                // The D-pad becomes the hat (:543-552).
+                // The D-pad becomes the hat (:537-546).
                 if ((s.Masks[0] & 0xF0) == 0xF0) { s.Dpad = true; s.Masks[0] &= 0x0F; }
 
-                // SDL_SInputStylesMapExtraction, SDL_gamepad.c:851-1069.
+                // SDL_SInputStylesMapExtraction, SDL_gamepad.c:921-1139.
                 int b = 0;
                 int miscButton = 2, miscEnd = 2 + miscButtons;
                 void Add(string name) => s.Buttons[name] = b++;
@@ -173,12 +173,12 @@ namespace PadForge.Tests
             /// <summary>The mapping string SDL_GetGamepadMapping returns, the
             /// buttons only, in the builder's order.</summary>
             public string MappingString() =>
-                "03000000000000000000000000000000,SInput,face:abxy,"
+                "03000000000000000000000000000000,SInput,face:abxy,type:standard,"
                 + string.Concat(Buttons.OrderBy(kv => kv.Value).Select(kv => $"{kv.Key}:b{kv.Value},"))
                 + "platform:Windows,";
 
             /// <summary>The mapping elements whose joystick button a report
-            /// presses: HandleStatePacket's loop (SDL_hidapi_sinput.c:848-870)
+            /// presses: HandleStatePacket's loop (SDL_hidapi_sinput.c:842-864)
             /// numbers the enabled bits in order.</summary>
             public HashSet<string> Pressed(byte[] report)
             {
@@ -194,27 +194,27 @@ namespace PadForge.Tests
                 return Buttons.Where(kv => down.Contains(kv.Value)).Select(kv => kv.Key).ToHashSet();
             }
 
-            /// <summary>The hat, from byte 3's D-pad bits (:872-886).</summary>
+            /// <summary>The hat, from byte 3's D-pad bits (:866-880).</summary>
             public (bool up, bool down, bool left, bool right) Hat(byte[] report)
                 => ((report[3] & 0x10) != 0, (report[3] & 0x20) != 0, (report[3] & 0x40) != 0, (report[3] & 0x80) != 0);
 
             private static short S16(byte[] r, int i) => (short)(r[i] | (r[i + 1] << 8));
 
-            /// <summary>The gyroscope in SDL's frame, rad/s (:986-999, scale :260-263).</summary>
+            /// <summary>The gyroscope in SDL's frame, rad/s (:980-993, scale :260-263).</summary>
             public (float x, float y, float z) Gyro3(byte[] r)
             {
                 float k = MathF.PI / 180f / (32768f / GyroRange);
                 return (-S16(r, 29) * k, S16(r, 33) * k, -S16(r, 31) * k);
             }
 
-            /// <summary>The accelerometer in SDL's frame, m/s² (:1001-1013, scale :266-269).</summary>
+            /// <summary>The accelerometer in SDL's frame, m/s² (:995-1007, scale :266-269).</summary>
             public (float x, float y, float z) Accel3(byte[] r)
             {
                 float k = 9.80665f / (32768f / AccelRange);
                 return (-S16(r, 23) * k, S16(r, 27) * k, -S16(r, 25) * k);
             }
 
-            /// <summary>One touchpad's finger (:1017-1049).</summary>
+            /// <summary>One touchpad's finger (:1011-1043).</summary>
             public (bool down, float x, float y, float pressure) Touch(byte[] r, int pad)
             {
                 int o = pad == 0 ? 35 : 41;
@@ -257,7 +257,7 @@ namespace PadForge.Tests
             Assert.Equal(SInputReportPacker.GyroRangeDps, sdl.GyroRange);
             Assert.Equal((2, 1), (sdl.TouchpadCount, sdl.FingerCount));
             Assert.True(sdl.Dpad);
-            // SDL_gamepad.c:851-1069 for these masks, in order.
+            // SDL_gamepad.c:921-1139 for these masks, in order.
             Assert.Equal(new[]
                 {
                     "a", "b", "x", "y", "leftstick", "rightstick", "leftshoulder", "rightshoulder",
@@ -755,8 +755,8 @@ namespace PadForge.Tests
         }
 
         /// <summary>SDL lights an SInput pad's player LED from the index it
-        /// gives the pad itself (SDL_joystick.c:3621-3626 and 2433-2438,
-        /// SDL_hidapi_sinput.c:691-709), so the wrapper writes the slot's index
+        /// gives the pad itself (SDL_joystick.c:3656-3661 and 2465-2470,
+        /// SDL_hidapi_sinput.c:685-703), so the wrapper writes the slot's index
         /// over it, and both ends of the remote link carry the number.</summary>
         [Fact]
         public void PlayerIndex_ReachesSInputPadsHereAndOverTheLink()

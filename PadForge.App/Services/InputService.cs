@@ -11983,9 +11983,9 @@ namespace PadForge.Services
                         // player-index DEFAULT color to the lightbar at
                         // multiple points after a fresh open:
                         //   - When the joystick opens, with the player index
-                        //     SDL gave it at connect (SDL_joystick.c:2433-2436),
+                        //     SDL gave it at connect (SDL_joystick.c:2465-2468),
                         //     and on any later index change while it is open
-                        //     (:1473-1475). USB hits the firmware right away.
+                        //     (:1505-1509). USB hits the firmware right away.
                         //   - On the first SDL_SendGamepadEffect call when
                         //     enhanced_mode is false (sets enhanced mode +
                         //     fires UpdateEffects(LED|PadLights), then
@@ -20321,7 +20321,7 @@ namespace PadForge.Services
                                     return;
                                 }
                                 // SDL's record of a level would be resent every
-                                // 2 s (SDL_joystick.c:1652-1657) over whatever the
+                                // 2 s (SDL_joystick.c:1683-1688) over whatever the
                                 // raw writer holds, so SDL stops and the raw
                                 // report takes the level.
                                 Buzz(0, 0);

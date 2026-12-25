@@ -207,7 +207,7 @@ namespace PadForge.Engine
         /// reader's to say.</para>
         ///
         /// <para>A HID interface or collection. SDL's HIDAPI enumeration
-        /// skips it (hid.c:1430 at a322fcfced), and so does its DirectInput backend
+        /// skips it (hid.c:1434 at 7bd9f13988), and so does its DirectInput backend
         /// (SDL_dinputjoystick.c:477), when a hardware id of the HID node
         /// or one of its four parents names HIDMaestro
         /// (hid_internal_is_hidmaestro_device, hid.c:1116-1224). The host

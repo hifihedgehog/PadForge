@@ -1454,7 +1454,7 @@ namespace PadForge.Common.Input
                 //    joystick has left SDL's list is this device, connected
                 //    again under a new SDL id, as a first-generation Flydigi
                 //    pad is once its serial arrives
-                //    (SDL_hidapi_flydigi.c:1055-1058 at 50bbb8d7b4). It takes
+                //    (SDL_hidapi_flydigi.c:1137-1140 at 7bd9f13988). It takes
                 //    its entry back as it is, as the flapped-unit rebind above
                 //    does, and its next arrival with the serial renames the
                 //    entry once offline.

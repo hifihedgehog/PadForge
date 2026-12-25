@@ -135,7 +135,7 @@ namespace PadForge.Tests
             int count = ControllerDatabaseStatus.BuiltInCount(baseline, own);
             Assert.True(count == 629, "PadForge reads " + count + " mappings out of the box: " + baseline.SdlWindowsRows + " of SDL's, "
                 + baseline.KeptRows + " community rows the fork kept and " + own.Count + " of its own. The README names the kept share.");
-            Assert.Equal(873, baseline.WindowsRows);
+            Assert.Equal(874, baseline.WindowsRows);
         }
 
         [Fact]

@@ -1401,10 +1401,10 @@ namespace PadForge.Common
         /// (<see cref="PadForge.Engine.HidMaestroAncestry.ReadersDrop"/>).
         ///
         /// <para>SDL's GameInput backend makes no such test
-        /// (SDL_gameinputjoystick.cpp:265-421), so PadForge reads what it
+        /// (SDL_gameinputjoystick.cpp:265-427), so PadForge reads what it
         /// lists wherever it sits. With the hints PadForge sets it lists
         /// only the instruments of its raw report table (lines 292-302 and
-        /// 533-569, SDL_gameinput_rawtype.h:43-99). Those are Xbox One
+        /// 539-575, SDL_gameinput_rawtype.h:43-99). Those are Xbox One
         /// instruments, which Windows puts under xboxgip like an Xbox One
         /// pad, where neither walk reaches the stamp.</para></summary>
         internal static bool ReadersDrop(IReadOnlyList<OwnerHop> hops, Func<string, bool> carriesXusb)

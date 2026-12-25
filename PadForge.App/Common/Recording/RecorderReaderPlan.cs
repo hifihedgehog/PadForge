@@ -78,7 +78,7 @@ namespace PadForge.Common.Recording
         // ─────────────────────────────────────────────
 
         /// <summary>The driver signature in byte 14 of SDL's joystick GUID
-        /// (SDL_joystick.c:4095), from PadForge's GUID string, or -1.</summary>
+        /// (SDL_joystick.c:4151), from PadForge's GUID string, or -1.</summary>
         internal static int Signature(string sdlGuid)
         {
             if (string.IsNullOrEmpty(sdlGuid) || sdlGuid.Length != 32) return -1;
@@ -86,7 +86,7 @@ namespace PadForge.Common.Recording
         }
 
         /// <summary>The bus in bytes 0 and 1 of SDL's joystick GUID, little
-        /// endian (SDL_joystick.c:4086), or -1.</summary>
+        /// endian (SDL_joystick.c:4142), or -1.</summary>
         internal static int Bus(string sdlGuid)
         {
             if (string.IsNullOrEmpty(sdlGuid) || sdlGuid.Length != 32) return -1;
@@ -103,7 +103,7 @@ namespace PadForge.Common.Recording
         /// signatures are SDL's: 0 DirectInput (SDL_dinputjoystick.c:1095-1105),
         /// h HIDAPI (SDL_hidapijoystick.c:852, 1159) and the Bluetooth LE Switch 2
         /// driver (SDL_ble_switch2joystick.c:1599), x XInput (SDL_xinputjoystick.c:
-        /// 186), g GameInput (SDL_gameinputjoystick.cpp:450), v virtual
+        /// 186), g GameInput (SDL_gameinputjoystick.cpp:456), v virtual
         /// (SDL_virtualjoystick.c:320), l BLE GATT (SDL_blegattjoystick.c:1339),
         /// s serial (SDL_serialjoystick.c:1448-1451), d DJI TCP
         /// (SDL_djitcpjoystick.c:734), b RFCOMM (SDL_rfcommjoystick.c:932), i iCade
@@ -157,17 +157,17 @@ namespace PadForge.Common.Recording
         /// DirectInput row share, each by the report usage that carries it. The
         /// proof, control by control, is RecorderReaderMatchTests.
         /// TheSonyDriversMeaning_IsTheDirectInputRowsThroughTheDescriptor: the
-        /// byte or bit each driver reads (SDL_hidapi_ps4.c:81-106, 1067-1145,
-        /// SDL_hidapi_ps5.c:84-103, 1279-1363, at 50bbb8d7b4) holds the usage the descriptor
+        /// byte or bit each driver reads (SDL_hidapi_ps4.c:81-106, 1100-1178,
+        /// SDL_hidapi_ps5.c:84-103, 1279-1363, at 7bd9f13988) holds the usage the descriptor
         /// gives that place (ControllersInfo, dualshock4 and dualsense report
         /// descriptors), and that usage is the one SDL's DirectInput row names
-        /// for the control (SDL_gamepad_db.h:239-241) through SDL's numbering.
+        /// for the control (SDL_gamepad_db.h:237-239) through SDL's numbering.
         /// A trigger whose digital bit is set while its analog value is 0 reads
         /// 0, its last value or a full trigger, by what the driver has seen of
         /// that trigger since it opened the pad (SDL_hidapi_ps_trigger.h:71-94
-        /// at 50bbb8d7b4), so the comparison leaves it out. The touchpad click and the
+        /// at 7bd9f13988), so the comparison leaves it out. The touchpad click and the
         /// DualSense's mute are left out: the DualSense driver calls mute Misc1
-        /// (SDL_gamepad.c:1527-1529) where the row calls the touchpad click
+        /// (SDL_gamepad.c:1689-1691) where the row calls the touchpad click
         /// Misc1, and PadForge's touchpad block decides the touchpad position
         /// (SdlDeviceWrapper.cs:2247-2346).
         /// </summary>
@@ -335,7 +335,7 @@ namespace PadForge.Common.Recording
                         if (SignedValue(values[c], control) == control.LogicalMin && f >= 0 && values[f] != 0) continue;
                         long full = Linear(values[c], control);
                         // SDL_GetGamepadAxis takes the joystick axis's whole
-                        // range to 0..32767 (SDL_gamepad.c:3862-3866), and
+                        // range to 0..32767 (SDL_gamepad.c:4072-4076), and
                         // PadForge spreads that to 0..65535 (SdlDeviceWrapper.cs:2128).
                         short sdl = (short)(full - 32768);
                         int trigger = (int)((float)(sdl - RecorderReaderMatch.AxisMin) / (RecorderReaderMatch.AxisMax - RecorderReaderMatch.AxisMin) * RecorderReaderMatch.AxisMax);
@@ -370,7 +370,7 @@ namespace PadForge.Common.Recording
         private static long SignedValue(uint raw, in HidControl c) => RecorderReaderMatch.SignExtend(raw, c.BitSize, c.LogicalMin);
 
         /// <summary>A value spread over 0..65535 by its logical range, as a
-        /// HIDAPI driver spreads a byte (value times 257, SDL_hidapi_ps4.c:1138-1145 at 50bbb8d7b4 for the sticks).</summary>
+        /// HIDAPI driver spreads a byte (value times 257, SDL_hidapi_ps4.c:1171-1178 at 7bd9f13988 for the sticks).</summary>
         private static int Linear(uint raw, in HidControl c)
         {
             long value = SignedValue(raw, c);

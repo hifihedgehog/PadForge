@@ -41,7 +41,7 @@ namespace PadForge.Common.Recording
     internal enum BindKind : byte { None, Axis, Button, Hat }
 
     /// <summary>One binding of SDL's gamepad mapping, as
-    /// SDL_PrivateParseGamepadElement makes it (SDL_gamepad.c:1900-2018).</summary>
+    /// SDL_PrivateParseGamepadElement makes it (SDL_gamepad.c:2136-2251).</summary>
     internal readonly record struct GamepadBinding(BindKind InputKind, int Input, int InputMin, int InputMax, int HatMask,
         BindKind OutputKind, int Output, int OutputMin, int OutputMax);
 
@@ -88,7 +88,7 @@ namespace PadForge.Common.Recording
     internal static class RecorderReaderMatch
     {
         /// <summary>The fork commit of SDL the rules here were read from.</summary>
-        internal const string SdlRevision = "a322fcfced";
+        internal const string SdlRevision = "7bd9f13988";
 
         // ─────────────────────────────────────────────
         //  DirectInput, as dinput.h lays it out
@@ -394,7 +394,7 @@ namespace PadForge.Common.Recording
         internal const int South = 0, East = 1, West = 2, North = 3, Back = 4, Guide = 5, Start = 6, LeftStick = 7,
             RightStick = 8, LeftShoulder = 9, RightShoulder = 10, DpadUp = 11, DpadDown = 12, DpadLeft = 13, DpadRight = 14;
 
-        /// <summary>SDL_GetGamepadAxisFromString (SDL_gamepad.c:1777-1797).</summary>
+        /// <summary>SDL_GetGamepadAxisFromString (SDL_gamepad.c:2013-2033).</summary>
         private static int AxisFromName(string name)
         {
             if (string.IsNullOrEmpty(name)) return -1;
@@ -405,7 +405,7 @@ namespace PadForge.Common.Recording
         }
 
         /// <summary>SDL_PrivateGetGamepadButtonFromString with its face swaps
-        /// (SDL_gamepad.c:1841-1880).</summary>
+        /// (SDL_gamepad.c:2077-2116).</summary>
         private static int ButtonFromName(string name, bool axby, bool baxy)
         {
             if (string.IsNullOrEmpty(name)) return -1;
@@ -434,14 +434,14 @@ namespace PadForge.Common.Recording
 
         /// <summary>
         /// The bindings of a mapping SDL handed back. Its text is
-        /// "GUID,name,body" (CreateMappingString, SDL_gamepad.c:3087-3122), and
+        /// "GUID,name,body" (CreateMappingString, SDL_gamepad.c:3303-3359), and
         /// the body is read as SDL_PrivateParseGamepadConfigString reads it,
         /// into its two fixed buffers of 20 and 128 characters: fields split on
         /// commas, spaces dropped, each colon writing the input from its start
         /// again over what it held, a name too long ending the parse
-        /// (2023-2070), each field made a binding by
-        /// SDL_PrivateParseGamepadElement (1900-2018), an equal binding kept
-        /// once. A DirectInput GUID gets no fixup after the parse (2344-2347).
+        /// (2256-2303), each field made a binding by
+        /// SDL_PrivateParseGamepadElement (2136-2251), an equal binding kept
+        /// once. A DirectInput GUID gets no fixup after the parse (2558-2561).
         /// </summary>
         internal static List<GamepadBinding> ParseMapping(string text)
         {
@@ -592,7 +592,7 @@ namespace PadForge.Common.Recording
         };
 
         /// <summary>
-        /// SDL_GetGamepadAxis over the bindings (SDL_gamepad.c:3844-3916), or
+        /// SDL_GetGamepadAxis over the bindings (SDL_gamepad.c:4054-4126), or
         /// null when a binding of the axis reads an input that is not known or
         /// no binding sets it.
         /// </summary>
@@ -649,7 +649,7 @@ namespace PadForge.Common.Recording
         }
 
         /// <summary>
-        /// SDL_GetGamepadButton over the bindings (SDL_gamepad.c:3951-4000), or
+        /// SDL_GetGamepadButton over the bindings (SDL_gamepad.c:4161-4210), or
         /// null when a binding of the button reads an input that is not known or
         /// no binding sets it.
         /// </summary>

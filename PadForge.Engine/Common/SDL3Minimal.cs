@@ -345,7 +345,7 @@ namespace SDL3
         /// joystick lock and one object check. With no SDL_UpdateJoysticks
         /// between them, each value equals the single getter's. The layout is
         /// the fork's, 64 bytes on x64 and ARM64, which its compile-time
-        /// asserts pin (SDL_gamepad.c:4289-4293).
+        /// asserts pin (SDL_gamepad.c:4578-4582).
         /// </summary>
         [StructLayout(LayoutKind.Explicit, Size = 64)]
         public struct SDL_GamepadSnapshot

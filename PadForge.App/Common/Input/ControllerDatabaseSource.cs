@@ -195,10 +195,10 @@ namespace PadForge.Common.Input
         /// <summary>The controllers SDL gives the GameCube label hint
         /// (initial_gamecube_devices in SDL_joystick.c), as vendor and
         /// product.</summary>
-        private static readonly (ushort Vendor, ushort Product)[] GameCube =
+        internal static readonly (ushort Vendor, ushort Product)[] GameCube =
         {
             (0x0079, 0x1843), (0x0079, 0x1844), (0x0079, 0x1846), (0x057e, 0x0337), (0x057e, 0x2073), (0x05e3, 0x0681),
-            (0x0926, 0x8888), (0x0e6f, 0x0185), (0x1a34, 0xf705), (0x20d6, 0xa711),
+            (0x0926, 0x2526), (0x0926, 0x8888), (0x0e6f, 0x0185), (0x1a34, 0xf705), (0x20d6, 0xa711),
         };
 
         private const string Hint = "hint:";

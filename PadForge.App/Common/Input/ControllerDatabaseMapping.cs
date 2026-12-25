@@ -80,11 +80,14 @@ namespace PadForge.Common.Input
         /// <summary>SDL's axis fields, in SDL's order.</summary>
         internal static readonly string[] AxisFields = { "leftx", "lefty", "rightx", "righty", "lefttrigger", "righttrigger" };
 
-        /// <summary>SDL's gamepad types (map_StringForGamepadType).</summary>
+        /// <summary>SDL's gamepad types (map_StringForGamepadType) and the
+        /// other names SDL reads as one of them (gamepad_type_aliases).</summary>
         private static readonly HashSet<string> Types = new(StringComparer.Ordinal)
         {
             "unknown", "standard", "xbox360", "xboxone", "ps3", "ps4", "ps5", "switchpro", "joyconleft", "joyconright",
-            "joyconpair", "gamecube", "steam",
+            "joyconpair", "gamecube", "steam", "nes", "snes", "n64", "wii", "genesis",
+            "psx", "ps2", "joyconlefthoriz", "joyconrighthoriz", "wiiclassic", "wiiu", "wiiupro", "mastersystem", "saturn",
+            "dreamcast", "xbox", "xboxsx", "xboxelite", "neogeo", "3do",
         };
 
         /// <summary>The two hints SDL's own rows carry: the face buttons
@@ -377,7 +380,7 @@ namespace PadForge.Common.Input
         /// rows at one step the first in its list. 5 to 8: steps 1 to 4 for the
         /// device's GUID on the USB bus (ControllerDatabaseRow.UsbBusFallback),
         /// which SDL tries only after every step for its own GUID
-        /// (SDL_gamepad.c:1653-1668).
+        /// (SDL_gamepad.c:1817-1832).
         /// </summary>
         internal static int Reach(string rowGuid, string deviceGuid)
         {

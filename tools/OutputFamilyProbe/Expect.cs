@@ -191,7 +191,7 @@ namespace PadForge.Tools.OutputFamilyProbe
         /// layout, whose ZL is a button (NintendoPreviewMap.TriggerCount).
         /// <paramref name="stickYUp"/> reads a 12-bit pair's Y with up high, as
         /// the pad sends it and SDL's Switch 2 driver reads it
-        /// (SDL_hidapi_switch2.c HandleSwitchProState, 1299-1370, maps Y
+        /// (SDL_hidapi_switch2.c HandleSwitchProState, 1432-1514, maps Y
         /// inverted), for a persona whose report its own state block builds
         /// with Y inverted, where the spec's field does not say so.</summary>
         /// <para>The DualShock 3's fields (profiles/sony/dualshock-3*.json):
@@ -424,9 +424,9 @@ namespace PadForge.Tools.OutputFamilyProbe
         /// trigger bits at byte 4 bits 4 and 5 (sinput_lib_types.h:242-249),
         /// and the sticks and triggers signed 16-bit at 7, 9, 11, 13, 15 and
         /// 17 (SDL_hidapi_sinput.c:69-74), the sticks Y down positive and a
-        /// trigger from -32768 at rest (SDL_hidapi_sinput.c:889-930). The SDL
+        /// trigger from -32768 at rest (SDL_hidapi_sinput.c:883-924). The SDL
         /// fork names bit 0 EAST (SDL_hidapi_sinput.c:90) and reads the bits in
-        /// order with no name (:848-870), so the device side's name is the
+        /// order with no name (:842-864), so the device side's name is the
         /// one used here.</summary>
         internal static Verdict SInput(byte[] delivered)
         {

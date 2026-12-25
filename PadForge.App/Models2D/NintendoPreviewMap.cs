@@ -164,12 +164,12 @@ public static class NintendoPreviewMap
 
     // SInput (sinput, #584). The order is the wire's own bit order, report
     // 0x01 bytes 3 to 5 (SINPUT-LIB-HID include/sinput_lib_types.h:222-283,
-    // which SDL reads in that order, SDL_hidapi_sinput.c:848-870), less the
+    // which SDL reads in that order, SDL_hidapi_sinput.c:842-864), less the
     // two digital trigger bits, which the packer sets at the analog pull as
     // the Valve packers do (TriggerClickPull). The paddles take SDL's names:
     // the left paddle 1 bit is SDL's paddle2, LEFT_PADDLE1, Paddle2 here, as
-    // SDL's SInput mapping binds it (SDL_gamepad.c:1012-1014 and 1041-1043,
-    // names at 2187-2190). The D-pad is four buttons on this wire. Append
+    // SDL's SInput mapping binds it (SDL_gamepad.c:1082-1084 and 1111-1113,
+    // names at 2061-2064). The D-pad is four buttons on this wire. Append
     // only, as on the Valve tables.
     private static readonly string[] PreviewBySInputBtn =
     {
@@ -478,7 +478,7 @@ public static class NintendoPreviewMap
         new("RightThumbButton", GamepadInput.Button, 9, "RightThumbButton", "RightThumbButton"),
         new("ButtonGuide", GamepadInput.Button, 10, "ButtonGuide", "ButtonGuide"), // Home, Steam
         // Misc 1 is Quick Access on a Valve wire and Share on SInput's
-        // (SDL_gamepad.c:1031-1034 maps SInput's share bit as misc1).
+        // (SDL_gamepad.c:1101-1104 maps SInput's share bit as misc1).
         new("ButtonShare", GamepadInput.Button, 11, "ButtonShare", "ButtonQuickAccess", "ButtonShare"),   // misc 1
         new("ButtonMute", GamepadInput.Button, 11, "ButtonShare", "ButtonQuickAccess", "ButtonShare"),    // misc 1
         new("RightPaddle", GamepadInput.Button, 12, "RightPaddle", "Paddle1", "RightGrip"),

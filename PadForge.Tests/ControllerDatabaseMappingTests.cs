@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
 using System.Xml.Serialization;
 using PadForge.Common.Input;
 using PadForge.Engine.Data;
@@ -89,6 +91,60 @@ namespace PadForge.Tests
         {
             var row = Read(Id(0x1234, 0x0001) + ",Pad,a:b0,");
             Assert.EndsWith(",a:b0,platform:Windows,", row.Text);
+        }
+
+        // ── SDL's gamepad types ──
+
+        /// <summary>A row as the library holds it: 32 hex digits, a comma and
+        /// text up to the string's end.</summary>
+        private static readonly Regex WholeRow = new(@"(?<![0-9a-f])[0-9a-f]{32},[^\x00]{1,1200}(?=\x00)", RegexOptions.Compiled);
+
+        private static string LibraryText(string arch) => Encoding.Latin1.GetString(System.IO.File.ReadAllBytes(
+            Path.Combine(OffLimitsSource.RepoRoot(), "PadForge.App", "Resources", "SDL3", arch, "SDL3.dll")));
+
+        /// <summary>SDL hands back a mapping's text as it holds it, so
+        /// PadForge knows every field, type and face style that a row of
+        /// either SDL3.dll names. A take that brings a new one trips this. A
+        /// few of SDL's rows name a field twice or give it no input, and
+        /// those alone are refused.</summary>
+        [Theory]
+        [MemberData(nameof(ControllerDatabaseBaselineTests.Architectures), MemberType = typeof(ControllerDatabaseBaselineTests))]
+        public void EveryFieldAndTypeOfThatSdlLibrary_IsKnown(string arch)
+        {
+            string library = LibraryText(arch);
+            var rows = WholeRow.Matches(library).Select(m => Encoding.UTF8.GetString(Encoding.Latin1.GetBytes(m.Value))).ToList();
+            // Positive control: the scan reads the library's rows.
+            Assert.True(rows.Count > 600, "the scan found " + rows.Count + " rows in " + arch + "/SDL3.dll");
+            var refused = rows.Select(text => (Text: text, Taken: SdlMappingRow.TryParse(text, out _, out var why), Why: why))
+                .Where(r => !r.Taken && r.Why is not (SdlRowRefusal.RepeatedField or SdlRowRefusal.BadBinding))
+                .Select(r => r.Why + " " + r.Text).ToList();
+            Assert.True(refused.Count == 0, refused.Count + " of " + rows.Count + " rows of " + arch + "/SDL3.dll are refused: "
+                + string.Join(" | ", refused.Take(4)));
+            Assert.InRange(rows.Count(text => !SdlMappingRow.TryParse(text, out _, out _)), 0, 10);
+
+            var types = Regex.Matches(library, @"(?<![a-z])type:([a-z0-9]+),").Select(m => m.Groups[1].Value).Distinct().ToList();
+            Assert.Contains("ps5", types);
+            Assert.All(types, type => Assert.Equal(type, Read(Id(0x1234, 0x0001) + ",Pad,a:b0,type:" + type + ",").Type));
+        }
+
+        /// <summary>SDL's gamepad types (map_StringForGamepadType) and the
+        /// names it reads as one of them (gamepad_type_aliases, SDL_gamepad.c:
+        /// 1877-1925), each a string of both libraries. A row may name any of
+        /// them, and the name stays as written.</summary>
+        [Theory]
+        [InlineData("unknown,standard,xbox360,xboxone,ps3,ps4,ps5,switchpro,joyconleft,joyconright,joyconpair,gamecube,steam,nes,snes,n64,wii,genesis")]
+        [InlineData("psx,ps2,joyconlefthoriz,joyconrighthoriz,wiiclassic,wiiu,wiiupro,mastersystem,saturn,dreamcast,xbox,xboxsx,xboxelite,neogeo,3do")]
+        public void ATypeSdlReads_IsTaken_AndStays(string names)
+        {
+            string x64 = LibraryText("x64"), arm64 = LibraryText("arm64");
+            Assert.All(names.Split(','), name =>
+            {
+                var row = Read(Id(0x1234, 0x0001) + ",Pad,a:b0,type:" + name + ",");
+                Assert.Equal(name, row.Type);
+                Assert.Contains(",type:" + name + ",", row.Text);
+                Assert.Contains("\0" + name + "\0", x64);
+                Assert.Contains("\0" + name + "\0", arm64);
+            });
         }
 
         // ── What a paste checks (DB-15) ──

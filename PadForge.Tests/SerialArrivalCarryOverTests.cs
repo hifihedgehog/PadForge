@@ -131,9 +131,9 @@ namespace PadForge.Tests
         /// <summary>A first-generation Flydigi receiver that arrives with its
         /// pad off opens on its path, with no serial. When the pad is turned
         /// on, the SDL fork learns its serial and connects the joystick again
-        /// under a new SDL id on the same path (SDL_hidapi_flydigi.c:1055-1058
-        /// at 50bbb8d7b4), as upstream SDL's PS4 dongle does when its pad
-        /// comes back (SDL_hidapi_ps4.c:1370-1388 at 878e0fc5d). When Step 1
+        /// under a new SDL id on the same path (SDL_hidapi_flydigi.c:1137-1140
+        /// at 7bd9f13988), as upstream SDL's PS4 dongle does when its pad
+        /// comes back (SDL_hidapi_ps4.c:1403-1421 at 878e0fc5d). When Step 1
         /// sees the new joystick before the old row's debounce ends, the
         /// arrival keeps the path row, with its assignments, and not the
         /// first offline row of its model.</summary>

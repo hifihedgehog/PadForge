@@ -389,7 +389,7 @@ public class GyroSimulationTests
 
     /// <summary>A Vader 3 or Vader 3 Pro at rest reports 4096 counts on the
     /// axis that points up. SDL's fork scales its accelerometer by gravity
-    /// over 4096 (SDL_hidapi_flydigi.c:162-171 at 50bbb8d7b4), so the pad
+    /// over 4096 (SDL_hidapi_flydigi.c:167-174 at 7bd9f13988), so the pad
     /// reads 1 g and the estimate starts. The 256 per g the Vader 3 Pro had
     /// before read the same counts as 16 g, and it never started.</summary>
     [Fact]

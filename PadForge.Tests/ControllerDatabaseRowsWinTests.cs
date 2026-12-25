@@ -245,8 +245,8 @@ namespace PadForge.Tests
 
         /// <summary>A row whose ID names a checksum maps only devices of that
         /// name: SDL writes the ID's checksum into the row as it adds it
-        /// (SDL_gamepad.c:2494) and passes over a row whose checksum is not
-        /// the device's (:1586). A row with none maps every name of its model,
+        /// (SDL_gamepad.c:2708) and passes over a row whose checksum is not
+        /// the device's (:1756). A row with none maps every name of its model,
         /// so the card says "yours" only for a device SDL reads through the
         /// row.</summary>
         [Fact]
@@ -270,9 +270,9 @@ namespace PadForge.Tests
         /// <summary>
         /// A row reaches a device at the step of SDL's lookup that would read
         /// it (SDL_PrivateGetGamepadMappingForGUID): the device's version with
-        /// its checksum (SDL_gamepad.c:1619), its version with a row naming no
-        /// checksum (:1623), then any version, with the checksum and then
-        /// without (:1630, :1635), for a device whose ID names a vendor and a
+        /// its checksum (SDL_gamepad.c:1783), its version with a row naming no
+        /// checksum (:1789), then any version, with the checksum and then
+        /// without (:1796, :1801), for a device whose ID names a vendor and a
         /// product in SDL's standard form and is no MFi controller's
         /// (SDL_JoystickGUIDUsesVersion). A row naming another checksum is
         /// never read. So a row of another firmware maps the device, at SDL's
@@ -368,7 +368,7 @@ namespace PadForge.Tests
 
         /// <summary>
         /// SDL tries a device's exact version and checksum first
-        /// (SDL_gamepad.c:1619), so a row of SDL's that names them stands
+        /// (SDL_gamepad.c:1783), so a row of SDL's that names them stands
         /// over a row of the model with neither, as Add Rows keeps. Where SDL
         /// reads such a device through another row, the user's row is given
         /// to it once more under the device's own ID, as Paste gives one. A
@@ -451,13 +451,13 @@ namespace PadForge.Tests
         private const string Pad = "030000004c050000e60c000000000000";
 
         /// <summary>The Wii U GameCube adapter, 057E:0337, on SDL's GameCube
-        /// list (SDL_joystick.c:540-551).</summary>
+        /// list (SDL_joystick.c:541-553).</summary>
         private const string GameCubeAdapter = "030000007e0500003703000000000000";
 
         /// <summary>A row whose first hint is the button-label hint is stored
         /// with a and b, and x and y, swapped, and the hint marked "!"
-        /// (SDL_gamepad.c:2858, :2997). The GameCube hint swaps b and x
-        /// (:2784, :2936). A hint already marked "!" leaves the row as it is.
+        /// (SDL_gamepad.c:3074, :3213). The GameCube hint swaps b and x
+        /// (:3044, :3201). A hint already marked "!" leaves the row as it is.
         /// SDL's own text for the mapping is the stored form, so the two read
         /// the same.</summary>
         [Fact]
@@ -478,7 +478,7 @@ namespace PadForge.Tests
         }
 
         /// <summary>A row for a controller on SDL's GameCube list that names
-        /// no GameCube hint gets it as SDL adds the row (SDL_gamepad.c:2940),
+        /// no GameCube hint gets it as SDL adds the row (SDL_gamepad.c:3156),
         /// and is stored with b and x swapped. One that names it marked "!"
         /// stays, and a row of another controller gets nothing.</summary>
         [Fact]
@@ -491,12 +491,48 @@ namespace PadForge.Tests
             Assert.Equal("a:b0,b:b1,x:b2,y:b3,", ControllerDatabaseSource.StoredLayoutOf(Pad + ",Pad,a:b0,b:b1,x:b2,y:b3,"));
         }
 
+        /// <summary>PadForge's copy of SDL's GameCube list is the one in each
+        /// SDL3.dll: the same 32-bit vendor and product pairs in the same
+        /// order (initial_gamecube_devices), and as many as the library's
+        /// list counts (num_initial_entries of its SDL_vidpid_list, which
+        /// stands before the pointer to the pairs). A take that adds a
+        /// controller to SDL's list trips this.</summary>
+        [Theory]
+        [MemberData(nameof(ControllerDatabaseBaselineTests.Architectures), MemberType = typeof(ControllerDatabaseBaselineTests))]
+        public void TheGameCubeList_IsThatSdlLibrarys(string arch)
+        {
+            byte[] image = System.IO.File.ReadAllBytes(System.IO.Path.Combine(OffLimitsSource.RepoRoot(), "PadForge.App", "Resources", "SDL3", arch, "SDL3.dll"));
+            var pairs = ControllerDatabaseSource.GameCube;
+            byte[] run = pairs.SelectMany(p => BitConverter.GetBytes(((uint)p.Vendor << 16) | p.Product)).ToArray();
+            int at = image.AsSpan().IndexOf(run);
+            Assert.True(at >= 0, arch + "/SDL3.dll does not hold PadForge's " + pairs.Length + " GameCube pairs in a row");
+
+            using var pe = new System.Reflection.PortableExecutable.PEReader(new System.IO.MemoryStream(image));
+            var section = pe.PEHeaders.SectionHeaders.Single(s => at >= s.PointerToRawData && at < s.PointerToRawData + s.SizeOfRawData);
+            ulong address = pe.PEHeaders.PEHeader.ImageBase + (ulong)(at - section.PointerToRawData + section.VirtualAddress);
+            int pointer = image.AsSpan().IndexOf(BitConverter.GetBytes(address));
+            Assert.True(pointer > 8, "no list of " + arch + "/SDL3.dll starts at the pairs");
+            Assert.Equal(pairs.Length, BitConverter.ToInt32(image, pointer - 8));
+        }
+
+        /// <summary>The unlicensed GameCube controller 0926:2526 is on SDL's
+        /// GameCube list, so a row for it that names no hint is stored with b
+        /// and x swapped, and SDL's own text for it goes back with its
+        /// bindings as they are.</summary>
+        [Fact]
+        public void TheUnlicensedGameCubeController_IsOnTheList()
+        {
+            const string row = "03000000260900002625000000000000,Gamecube Controller,a:b0,b:b1,x:b2,y:b3,";
+            Assert.Equal("a:b0,b:b2,x:b1,y:b3,", ControllerDatabaseSource.StoredLayoutOf(row));
+            Assert.Equal(row + "hint:!SDL_GAMECONTROLLER_USE_GAMECUBE_LABELS:=1,", ControllerDatabaseSource.ForSdlAgain(row));
+        }
+
         /// <summary>
         /// The text SDL hands back for a mapping it holds is read as it is.
         /// It is the stored form already, and a mapping SDL builds itself
         /// never passes the conversion: a driver's automatic mapping goes
         /// straight into SDL's table with no hint
-        /// (SDL_PrivateGenerateAutomaticGamepadMapping, SDL_gamepad.c:2701),
+        /// (SDL_PrivateGenerateAutomaticGamepadMapping, SDL_gamepad.c:2917),
         /// for a controller on the GameCube list too. A row of the user's in
         /// the same bindings, which SDL stores with b and x swapped, is then
         /// not the mapping SDL reads the controller through: the card does not
@@ -571,8 +607,8 @@ namespace PadForge.Tests
         /// A mapping given back is SDL's own text, and SDL takes it through
         /// the turn again (SDL_PrivateAddGamepadMapping). Under an ID on the
         /// GameCube list, a text with no hint field would get the GameCube
-        /// hint unmarked (SDL_gamepad.c:2940) and have b and x swapped
-        /// (:2936), so it goes back with the hint marked "!", which SDL keeps
+        /// hint unmarked (SDL_gamepad.c:3156) and have b and x swapped
+        /// (:3201), so it goes back with the hint marked "!", which SDL keeps
         /// as it is. SDL stores that hint for such an ID whatever it is given,
         /// so only the swap is avoided. A text with a hint field, or under
         /// another ID, goes back as it is.

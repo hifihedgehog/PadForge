@@ -18,28 +18,28 @@ namespace PadForge.Common.Input
     ///
     /// <para>The frame, report ID at byte 0, as SINPUT-LIB-HID 8dd1e5a builds
     /// it (sinput_lib_protocol.c:81-176, filled at :406-487) and SDL reads it
-    /// (SDL fork 85535d5409, SDL_hidapi_sinput.c:66-88, decoded at
-    /// :839-1052):</para>
+    /// (SDL fork 7bd9f13988, SDL_hidapi_sinput.c:66-88, decoded at
+    /// :833-1046):</para>
     /// <list type="bullet">
     /// <item>1 plug status, 2 charge percent.</item>
     /// <item>3 to 6 the 32 buttons, south at bit 0 (sinput_lib_types.h:222-283).
     /// SDL numbers the buttons the persona's feature reply enables in that bit
-    /// order (:848-870) and its mapping binds button 0 to a, the south button
-    /// (SDL_gamepad.c:970).</item>
+    /// order (:842-864) and its mapping binds button 0 to a, the south button
+    /// (SDL_gamepad.c:1040).</item>
     /// <item>7 to 14 the sticks, then 15 and 17 the triggers, signed 16-bit
-    /// little-endian. SDL passes the sticks through unchanged (:889-912), so Y
+    /// little-endian. SDL passes the sticks through unchanged (:883-906), so Y
     /// is down-positive, as the raw surface already is, and a trigger runs from
-    /// -32768 at rest to 32767 at full pull (:917-930).</item>
+    /// -32768 at rest to 32767 at full pull (:911-924).</item>
     /// <item>19 the IMU timestamp in microseconds, which SDL turns into sensor
-    /// time by its change, across the 32-bit wrap (:966-984).</item>
+    /// time by its change, across the 32-bit wrap (:960-978).</item>
     /// <item>23 to 28 the accelerometer and 29 to 34 the gyroscope, in the
     /// ranges the feature reply advertises, <see cref="AccelRangeG"/> and
     /// <see cref="GyroRangeDps"/> (HIDMaestro#75). SDL rotates them into its
-    /// own frame as SDL.x = -x, SDL.y = z, SDL.z = -y (:986-1013), and
+    /// own frame as SDL.x = -x, SDL.y = z, SDL.z = -y (:980-1007), and
     /// MotionSnapshot is in SDL's frame, so the packer applies the inverse.</item>
     /// <item>35 to 46 the two touch points: X, Y and pressure, which SDL reads
     /// as x / 65536 + 0.5, y / 65536 + 0.5 and pressure / 32768, a finger down
-    /// while the pressure is above zero (:1017-1049).</item>
+    /// while the pressure is above zero (:1011-1043).</item>
     /// </list>
     /// </summary>
     internal static class SInputReportPacker
@@ -60,7 +60,7 @@ namespace PadForge.Common.Input
         internal const int GyroRangeDps = 2000;
 
         /// <summary>Plug status on the wire (SINPUT-LIB-HID
-        /// sinput_lib_types.h:88-92, SDL_hidapi_sinput.c:932-960).</summary>
+        /// sinput_lib_types.h:88-92, SDL_hidapi_sinput.c:926-954).</summary>
         internal const byte PlugUnknown = 0, PlugNoBattery = 1, PlugCharging = 2, PlugCharged = 3, PlugOnBattery = 4;
 
         /// <summary>True for a profile on the SInput wire.</summary>
@@ -121,7 +121,7 @@ namespace PadForge.Common.Input
             // The trigger bits
             // set at the pull the Valve packers use, TriggerClickPull, and SDL
             // reads them as Misc 3 and Misc 4 beside the analog axes, its
-            // dual-stage shape (SDL_gamepad.c:999-1006).
+            // dual-stage shape (SDL_gamepad.c:1069-1076).
             byte b4 = 0;
             if (ValveReportPackers.Btn(raw, P, "LeftThumbButton")) b4 |= 0x01;
             if (ValveReportPackers.Btn(raw, P, "RightThumbButton")) b4 |= 0x02;

@@ -319,8 +319,8 @@ namespace PadForge.Common.Input
 
         /// <summary>The combined gen-1 Joy-Con pair (issue #184 sibling): SDL merges
         /// two Joy-Cons into one virtual device with the synthetic path
-        /// "nintendo_joycons_combined" (SDL_hidapijoystick.c:1300) and PID 0x2008
-        /// (controller_list.h:599), so the path predicate cannot see it even though
+        /// "nintendo_joycons_combined" (SDL_hidapijoystick.c:1303) and PID 0x2008
+        /// (controller_list.h:600), so the path predicate cannot see it even though
         /// both halves hold classic-BT links a single Joy-Con would pass with. Its
         /// serial is the two child serials comma-joined (SDL_hidapi_combined.c:82),
         /// which <see cref="TryDisconnect"/> splits to drop both links. The Switch 2
@@ -329,7 +329,7 @@ namespace PadForge.Common.Input
         public static bool IsJoyConPair(ushort vendorId, ushort productId)
             => vendorId == 0x057E && productId == 0x2008;
 
-        /// <summary>The Switch 2 family, mirroring SDL usb_ids.h:198-202 in
+        /// <summary>The Switch 2 family, mirroring SDL usb_ids.h:202-206 in
         /// full (Joy-Con 2 L/R/pair, Pro 2, NSO GameCube), never a hand-picked
         /// subset.</summary>
         public static bool IsSwitch2(ushort vendorId, ushort productId)
@@ -516,14 +516,14 @@ namespace PadForge.Common.Input
 
         /// <summary>The XInput user-index space PadForge actually runs in:
         /// SDL enumerates 16 slots (SDL_xinput.h:45 XUSER_MAX_COUNT=16,
-        /// SDL_xinputjoystick.c:369), and the bundled OpenXInput fork is
+        /// SDL_xinputjoystick.c:375), and the bundled OpenXInput fork is
         /// built with OPENXINPUT_XUSER_MAX_COUNT=16, so its ordinals accept
         /// the full range in-process. Microsoft's 4-slot limit does not
         /// apply here.</summary>
         private const uint XInputSlotCount = 16;
 
         /// <summary>Parses SDL's XInput-backend joystick path ("XInput#N",
-        /// SDL_xinputjoystick.c:181, where N is the XInput user index).</summary>
+        /// SDL_xinputjoystick.c:184, where N is the XInput user index).</summary>
         public static bool TryParseXInputSlot(string devicePath, out uint slot)
         {
             slot = 0;
@@ -652,7 +652,7 @@ namespace PadForge.Common.Input
         /// answers with PID 0 and the wireless flag (OpenXInput's XUSB 1.1
         /// translate, OpenXinput.cpp:1260-1270 at 359dfbc, gives VID and PID 0
         /// for the receiver 045E:0719), and SDL names that pad 045E:02A1
-        /// (SDL_xinputjoystick.c:116-120), so the slot is read the way SDL
+        /// (SDL_xinputjoystick.c:119-123), so the slot is read the way SDL
         /// reads it.</summary>
         internal static bool CapsMatch(in XINPUT_CAPABILITIES_EX caps, ushort vendorId, ushort productId)
         {

@@ -57,13 +57,15 @@ namespace PadForge.Tests
                 Assert.Contains("," + binding + ",", aim);
         }
 
-        /// <summary>The GameSir G7 Pro keeps the Windows mapping it shipped with.
-        /// Upstream SDL maps the pad in its macOS section alone, and since
-        /// SDL#53 the fork keeps the community's Windows row for such a pad,
-        /// so PadForge's file no longer carries it. The release's list of
-        /// carried rows holds this row, binding for binding, by its hash.</summary>
+        /// <summary>The GameSir G7 Pro (3537:1022) needs no row on Windows:
+        /// SDL's GameSir driver reads it (SDL_IsJoystickGameSirController,
+        /// SDL_joystick.c:4580-4589). The fork keeps no community row for a
+        /// pad one of SDL's drivers reads, and PadForge's file has none. The
+        /// release's list holds the community's row, binding for binding, by
+        /// its hash, as one SDL's own table maps on another platform
+        /// only.</summary>
         [Fact]
-        public void TheGameSirG7Pro_KeepsItsWindowsMapping()
+        public void TheGameSirG7Pro_NeedsNoRow_SinceSdlsDriverReadsIt()
         {
             const string g7 = "03000000373500002210000000000000";
             Assert.DoesNotContain(MappingLines(), l => l.StartsWith(g7 + ",", StringComparison.Ordinal));
@@ -71,7 +73,7 @@ namespace PadForge.Tests
                 + "leftshoulder:b6,leftstick:b13,lefttrigger:b8,leftx:a0,lefty:a1,rightshoulder:b7,rightstick:b14,righttrigger:b9,"
                 + "rightx:a3,righty:a4,start:b11,x:b3,y:b4,platform:Windows,";
             Assert.True(PadForge.Common.Input.ControllerDatabaseBaseline.Embedded.TryFind(g7, out var entry));
-            Assert.Equal(new PadForge.Common.Input.ControllerDatabaseBaselineEntry(PadForge.Common.Input.ControllerDatabaseVerdict.Kept,
+            Assert.Equal(new PadForge.Common.Input.ControllerDatabaseBaselineEntry(PadForge.Common.Input.ControllerDatabaseVerdict.SdlElsewhere,
                 PadForge.Common.Input.ControllerDatabaseRow.HashOf(row)), entry);
         }
     }

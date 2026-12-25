@@ -89,9 +89,9 @@ namespace PadForge.Common.Input
                 {
                     case 0x2006: return Family.JoyConL;   // Switch Joy-Con (Left)
                     case 0x2007: return Family.JoyConR;   // Switch Joy-Con (Right)
-                    // Combined gen-1 Joy-Con pair (SwitchJoyConPair, controller_list.h:599).
+                    // Combined gen-1 Joy-Con pair (SwitchJoyConPair, controller_list.h:600).
                     // SDL combines two Joy-Cons by default (HIDAPI_COMBINE_JOY_CONS = "1",
-                    // SDL_hints.h:1745), so a paired set enumerates as 0x2008. Without
+                    // SDL_hints.h:1747), so a paired set enumerates as 0x2008. Without
                     // this it would get no Audio group. The sink opens BOTH children and
                     // drives both coils, routing the tone by the slot's commanded motor
                     // sides (#223); with one child missing it degrades to that child's
@@ -127,7 +127,7 @@ namespace PadForge.Common.Input
             }
             // SInput (#584), every ID SDL's SInput driver opens: its tone is a
             // type 1 frame in output report 0x03, which SDL's driver never
-            // sends (it writes type 2 only, SDL_hidapi_sinput.c:766-788).
+            // sends (it writes type 2 only, SDL_hidapi_sinput.c:760-782).
             else if (Engine.SInputControllerIdentity.IsSInput(ud.VendorId, ud.ProdId))
             {
                 return Family.SInput;
@@ -1662,7 +1662,7 @@ namespace PadForge.Common.Input
                 else if (!steamViaSdl)
                 {
                     // The combined Joy-Con pair's SDL path is a synthetic placeholder
-                    // ("nintendo_joycons_combined", SDL_hidapijoystick.c:1300), not a
+                    // ("nintendo_joycons_combined", SDL_hidapijoystick.c:1303), not a
                     // real \\?\HID#... path, so CreateFileW fails and the pair gets no
                     // tone (issue #184). Both physical Joy-Cons are still present as
                     // real HID devices (0x057E/0x2006 L, 0x2007 R); resolve BOTH real
@@ -3381,7 +3381,7 @@ namespace PadForge.Common.Input
         // when the tone changes, not every tick, and ONE stop when the cue
         // ends: the Joy-Con lane's one-neutral-then-quiet shape. A held tone
         // is sent again every SInputRefreshMs, because SDL's own rumble write
-        // (type 2, SDL_hidapi_sinput.c:766-788) replaces the frame the pad
+        // (type 2, SDL_hidapi_sinput.c:760-782) replaces the frame the pad
         // holds whenever a game changes its rumble. A touchpad pulse's frame
         // (SendTouchpadPulses) holds until SInputPulseUntilMs, then the same
         // stop ends it unless a tone has taken the pad over.

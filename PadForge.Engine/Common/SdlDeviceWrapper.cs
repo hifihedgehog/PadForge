@@ -501,7 +501,7 @@ namespace PadForge.Engine
         /// from the GUID's driver-signature byte (SDL_CreateJoystickGUID puts
         /// it at data[14], hex chars 28-29 of the GUID string): 'x' XInput,
         /// 'h' HIDAPI, 'g' GameInput (the Xbox One instruments its raw
-        /// report path lists by default, SDL_gameinputjoystick.cpp:450),
+        /// report path lists by default, SDL_gameinputjoystick.cpp:456),
         /// 'v' a virtual joystick (SDL_virtualjoystick.c, the joysticks
         /// PadForge's own readers attach), and DirectInput leaves it zero.
         /// Any other byte prints as hex.
@@ -905,7 +905,7 @@ namespace PadForge.Engine
             // NFC reader (issue #241/#248, SDL#15). The NFC/IR MCU lives on
             // the classic Switch right Joy-Con (PID 0x2007) and Pro
             // Controller (PID 0x2009). The combined pair (synthetic PID
-            // 0x2008, SDL_hidapijoystick.c:1303) contains a right Joy-Con,
+            // 0x2008, SDL_hidapijoystick.c:1306) contains a right Joy-Con,
             // and SDL propagates the combined joystick to every child
             // (SDL_hidapijoystick.c:989-992), so the right child posts the
             // tag UID onto the pair's joystick exactly like its GYRO_R.
@@ -2297,9 +2297,9 @@ namespace PadForge.Engine
                     // Pressure fallback for a pad whose click SDL's mapping
                     // does not bind. The gen-1 Steam Controller is the case:
                     // its generated mapping is paddle1/paddle2 only, no
-                    // touchpad and no misc2 (SDL_gamepad.c:1459, against the
-                    // Deck's and Triton's touchpad:b17,misc2:b16 at 1461 and
-                    // 1464), while its driver registers two pads and encodes
+                    // touchpad and no misc2 (SDL_gamepad.c:1610, against the
+                    // Deck's and Triton's touchpad:b17,misc2:b16 at 1612 and
+                    // 1615), while its driver registers two pads and encodes
                     // the click purely in pressure: 0.5 for a finger down,
                     // plus another 0.5 when clicked (SDL_hidapi_steam.c
                     // 1730-1732 for the left pad, 1750-1752 for the right).
@@ -2423,12 +2423,12 @@ namespace PadForge.Engine
         ///
         /// <para>SDL's SInput driver sends the two touchpad clicks as
         /// consecutive joystick buttons, report bits 22 and 23 in order
-        /// (SDL_hidapi_sinput.c:848-870, which numbers the buttons by the
+        /// (SDL_hidapi_sinput.c:842-864, which numbers the buttons by the
         /// pad's usage masks), and SDL's mapping binds the first to
         /// <c>touchpad</c> and the next to a misc button
-        /// (SDL_gamepad.c:1054-1058). Which misc depends on the pad: the misc
+        /// (SDL_gamepad.c:1124-1128). Which misc depends on the pad: the misc
         /// buttons before it and a dual-stage trigger's two clicks move it
-        /// past Misc 2 (:996-1003). On OpenPuck's shape, dual-stage triggers
+        /// past Misc 2 (:1068-1078). On OpenPuck's shape, dual-stage triggers
         /// and two touchpads (OpenPuck mode_sinput.cpp:155-185), it is Misc 5.
         /// So the click is the misc button bound to the joystick button after
         /// the touchpad's.</para>
@@ -2569,19 +2569,19 @@ namespace PadForge.Engine
         //  Rumble (SDL only)
         //
         //  SDL caps the duration of one rumble call at 0xFFFF ms
-        //  (SDL_MAX_RUMBLE_DURATION_MS, SDL_sysjoystick.h:292), and its
+        //  (SDL_MAX_RUMBLE_DURATION_MS, SDL_sysjoystick.h:294), and its
         //  update loop stops the motors once that time runs out
-        //  (SDL_joystick.c:1647-1650, the trigger motors at :1660-1663).
+        //  (SDL_joystick.c:1678-1681, the trigger motors at :1691-1694).
         //  PadForge holds a level until it changes, as XInput does, so a
         //  call made with uint.MaxValue is held here and renewed before the
         //  cap (RenewHeldRumble, #572). A call that repeats the level SDL
         //  holds only moves the end time and never reaches the driver
-        //  (SDL_joystick.c:3191-3194, :3237-3239, and SDL_gamepad.c:4676
+        //  (SDL_joystick.c:3226-3229, :3272-3274, and SDL_gamepad.c:4965
         //  for the trigger motors), so a renewal sends the device nothing.
         // ─────────────────────────────────────────────
 
         /// <summary>SDL's cap on one rumble call in milliseconds,
-        /// SDL_MAX_RUMBLE_DURATION_MS (SDL_sysjoystick.h:292).</summary>
+        /// SDL_MAX_RUMBLE_DURATION_MS (SDL_sysjoystick.h:294).</summary>
         internal const uint SdlRumbleCapMs = 0xFFFF;
 
         /// <summary>How old a held level gets before it is renewed: half of
@@ -2759,9 +2759,9 @@ namespace PadForge.Engine
         /// SDL's PS4/PS5 drivers would fight the sole-writer Sony dispatcher.
         ///
         /// SInput pads (#584) are allowed too. SDL gives every gamepad a player
-        /// index of its own when it is added (SDL_joystick.c:3621-3626) and the
+        /// index of its own when it is added (SDL_joystick.c:3656-3661) and the
         /// SInput driver sends it to the pad's player LED, plus one, when the pad
-        /// opens (SDL_hidapi_sinput.c:691-709), so without this call the LED shows
+        /// opens (SDL_hidapi_sinput.c:685-703), so without this call the LED shows
         /// SDL's connection order rather than the slot.
         /// </summary>
         public bool SetPlayerIndex(int playerIndex)

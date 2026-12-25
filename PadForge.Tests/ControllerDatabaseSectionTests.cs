@@ -80,8 +80,7 @@ namespace PadForge.Tests
 
         /// <summary>A controller PadForge's own file has a row for takes no
         /// downloaded row, whatever its verdict: the release carries it. The
-        /// GameSir G7 Pro is the case today, a controller SDL maps elsewhere
-        /// only whose Windows row PadForge carries itself.</summary>
+        /// PS VR Aim Controller is the case today.</summary>
         [Fact]
         public void ARowForAControllerOfPadForgesOwnFile_IsNotKept()
         {
@@ -106,15 +105,16 @@ namespace PadForge.Tests
             Assert.False(Pinned().HasOwnRow(Id(0x1000, 0x0003)));
 
             // The list this build carries knows PadForge's own file: the PS
-            // VR Aim Controller takes no row. The GameSir G7 Pro, which SDL
-            // maps elsewhere only, is a row the fork carries since SDL#53, and
-            // PadForge's file has none for it any more.
+            // VR Aim Controller takes no row. The GameSir G7 Pro, which SDL's
+            // table maps elsewhere only, has none in PadForge's file, so a
+            // downloaded row for it is New.
             const string aim = "030000004c050000b20b000000000000", g7 = "03000000373500002210000000000000";
             var embedded = ControllerDatabaseBaseline.Embedded;
             Assert.True(embedded.HasOwnRow(aim));
             Assert.Null(ControllerDatabaseSection.Classify(embedded, Parsed(aim + ",Sony PS VR Aim Controller,a:b1,b:b2,platform:Windows,")));
-            Assert.True(embedded.TryFind(g7, out var entry) && entry.Verdict == ControllerDatabaseVerdict.Kept);
+            Assert.True(embedded.TryFind(g7, out var entry) && entry.Verdict == ControllerDatabaseVerdict.SdlElsewhere);
             Assert.False(embedded.HasOwnRow(g7));
+            Assert.Equal(ControllerDatabaseRowKind.New, ControllerDatabaseSection.Classify(embedded, Parsed(g7 + ",GameSir G7 Pro,a:b0,b:b1,platform:Windows,")));
         }
 
         /// <summary>The second: a changed row the fork kept is Changed.</summary>

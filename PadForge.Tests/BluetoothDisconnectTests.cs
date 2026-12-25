@@ -106,7 +106,7 @@ namespace PadForge.Tests
         [InlineData("XInput#15", 15u)]
         public void XInputSlot_ParsesSdlBackendPath(string path, uint expected)
         {
-            // SDL_xinputjoystick.c:181: path = "XInput#%u" with the XInput
+            // SDL_xinputjoystick.c:184: path = "XInput#%u" with the XInput
             // user index. SDL's own XUSER_MAX_COUNT is 16 (SDL_xinput.h:45)
             // and the bundled OpenXInput fork is built to match, so the full
             // range must parse. The user's Xbox Series pad persists as
@@ -154,7 +154,7 @@ namespace PadForge.Tests
         [InlineData(0x2073)] // NSO GameCube
         public void Switch2Family_MirrorsSdlUsbIds(int pid)
         {
-            // The full family from SDL usb_ids.h:198-202, never a subset.
+            // The full family from SDL usb_ids.h:202-206, never a subset.
             Assert.True(BluetoothLinkHelper.IsSwitch2(0x057E, (ushort)pid));
         }
 
@@ -202,7 +202,7 @@ namespace PadForge.Tests
         /// and PID. An Xbox 360 wireless pad on its receiver answers
         /// XInputGetCapabilitiesEx with VID 0, PID 0 and the wireless flag
         /// (OpenXInput's XUSB 1.1 translate for 045E:0719), and SDL names it
-        /// 045E:02A1 (SDL_xinputjoystick.c:116-120), so the slot must be read
+        /// 045E:02A1 (SDL_xinputjoystick.c:119-123), so the slot must be read
         /// as 045E:02A1 too, or the walk never finds the pad.</summary>
         [Fact]
         public void XInputPowerOffWalk_Reads360WirelessPadAsSdlNamesIt()

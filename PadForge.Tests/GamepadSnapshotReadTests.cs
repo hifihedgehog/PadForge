@@ -230,7 +230,7 @@ public sealed class GamepadSnapshotReadTests
     }
 
     /// <summary>The layout the fork's compile-time asserts pin
-    /// (SDL_gamepad.c:4289-4293): 64 bytes, the axes at 2, the buttons at
+    /// (SDL_gamepad.c:4578-4582): 64 bytes, the axes at 2, the buttons at
     /// 16, the joystick button count at 24, the joystick buttons at 32.</summary>
     [Fact]
     public void TheSnapshot_HasTheForksLayout()

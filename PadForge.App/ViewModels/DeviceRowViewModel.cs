@@ -791,7 +791,7 @@ namespace PadForge.ViewModels
         /// pad on the Xbox Wireless Adapter. XInput's battery report has a
         /// type and a level and no charging state, and SDL reads an XInput
         /// pad as charging only when the type is wired
-        /// (SDL_xinputjoystick.c:201-202). xusb22.sys answers a 360 wireless
+        /// (SDL_xinputjoystick.c:207-208). xusb22.sys answers a 360 wireless
         /// pad with its battery pack's type and level and never as wired
         /// (its GetBatteryInformation), so a cable on that pad is never
         /// read. An XInput pad has no serial, so neither of

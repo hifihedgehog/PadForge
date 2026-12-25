@@ -948,8 +948,8 @@ namespace PadForge.Tests
         /// whitelist on, which is its default where a platform backend
         /// exists, it lets through only devices that need libusb
         /// (SDL3-build SDL src/hidapi/libusb/hid.c:1167-1171 and
-        /// 1259-1268, SDL_hidapi_vendorusb.c:290-295, SDL_hidapi.c:803-811
-        /// and 1168-1169). No TouchSense mouse is on that list, so SDL
+        /// 1259-1268, SDL_hidapi_vendorusb.c:292-297, SDL_hidapi.c:881-889
+        /// and 1257-1258). No TouchSense mouse is on that list, so SDL
         /// never opens one as long as nothing here turns the whitelist
         /// off.</summary>
         [Fact]

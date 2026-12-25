@@ -137,7 +137,12 @@ namespace PadForge.Engine.Menus
             }
 
             if (fireHeld && def.HotbarDismissOnFire) st.HotbarShown = false;
-            if (!st.HotbarShown && def.HotbarRecenter) sel = -1;
+            // On Click Release fires on the poll after Fire hid the bar, so the
+            // selection stays until then. The client drops it at once and
+            // fires its middle cell. On Touch Release does the same here, as
+            // the line under Fire Mode says.
+            bool stillToFire = def.FireType == MenuFireType.ClickRelease && st.HotbarArmed;
+            if (!st.HotbarShown && def.HotbarRecenter && !stillToFire) sel = -1;
 
             st.StepIndex = sel;
             st.AssertedIndex = st.HotbarHeld;

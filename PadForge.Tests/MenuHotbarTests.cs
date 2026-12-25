@@ -16,8 +16,9 @@ namespace PadForge.Tests
     /// selection, Previous and Next step over unbound cells and stop at the
     /// ends unless Wrap is on, Fire fires by the fire type and holds a cell
     /// at least 1/30 s, Hide After Firing hides on Fire, and Re-Center Each
-    /// Time drops the selection while the bar is hidden. The client keeps a
-    /// cell with no binding held for good, and here it lets go.
+    /// Time drops the selection while the bar is hidden. Two things are not
+    /// the client's: it keeps a cell with no binding held for good, and On
+    /// Click Release re-centers before it fires.
     /// </summary>
     public class MenuHotbarTests
     {
@@ -181,9 +182,30 @@ namespace PadForge.Tests
             Assert.Equal(-1, st.AssertedIndex);
             Poll(st, def, t + 1, fire: true);
             // The bar hid, so Fire no longer counts as held, which the client
-            // reads as its release: the middle cell fires, Re-Center Each Time
-            // having dropped the selection as the bar hid.
+            // reads as its release.
             Assert.Equal(1, st.AssertedIndex);
+        }
+
+        /// <summary>With Hide After Firing and Re-Center Each Time on, as a
+        /// new bar has them, On Click Release fires the selected cell, and the
+        /// bar opens on the middle one the next time. The selection went as
+        /// the bar hid, so the middle cell fired whatever was selected.</summary>
+        [Fact]
+        public void ClickRelease_FiresTheSelectedCell_AndReCentersAfterIt()
+        {
+            var def = Bar(5, 0, 1, 2, 3, 4);
+            def.FireType = MenuFireType.ClickRelease;
+            var st = new MenuRuntimeState();
+            long t = Tap(st, def, 0, show: true);
+            t = Tap(st, def, t, next: true);
+            Assert.Equal(3, st.HoveredIndex);
+            t = Tap(st, def, t, fire: true);
+            Assert.False(st.HotbarShown);
+            Assert.Equal(3, st.AssertedIndex);
+
+            Poll(st, def, t + 40);
+            Tap(st, def, t + 41, show: true);
+            Assert.Equal(2, st.HoveredIndex);
         }
 
         [Fact]

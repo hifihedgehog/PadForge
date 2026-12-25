@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PadForge.Common;
@@ -1317,11 +1318,30 @@ namespace PadForge.ViewModels
 
         private RelayCommand<int> _toggleSlotCommand;
 
+        /// <summary>Asks before a chip takes devices off a controller, which
+        /// drops their mappings there. The page sets it.</summary>
+        internal Func<int, IReadOnlyList<DeviceRowViewModel>, bool> ConfirmUnassign;
+
+        /// <summary>Whether a click on a chip goes ahead. Only one that takes
+        /// devices off asks.</summary>
+        private bool MayUnassign(SlotButtonItem chip, int padIndex, IReadOnlyList<DeviceRowViewModel> devices)
+        {
+            if (ConfirmUnassign == null || ConfirmUnassign(padIndex, devices)) return true;
+            // The click turned the button off by itself, and the assignment
+            // behind it stands.
+            chip?.RaiseAssigned();
+            return false;
+        }
+
         /// <summary>Command to toggle the selected device's assignment to a slot.</summary>
         public RelayCommand<int> ToggleSlotCommand =>
             _toggleSlotCommand ??= new RelayCommand<int>(
                 slotIndex =>
                 {
+                    var device = _selectedDevice;
+                    if (device != null && SettingsManager.GetAssignedSlots(device.InstanceGuid).Contains(slotIndex)
+                        && !MayUnassign(ActiveSlotItems.FirstOrDefault(c => c.PadIndex == slotIndex), slotIndex, new[] { device }))
+                        return;
                     ToggleSlotRequested?.Invoke(this, slotIndex);
                     RefreshSlotButtons();
                 },
@@ -1501,6 +1521,9 @@ namespace PadForge.ViewModels
             get => _isAssigned;
             set => SetProperty(ref _isAssigned, value);
         }
+
+        /// <summary>The chip's button reads its state again.</summary>
+        internal void RaiseAssigned() => OnPropertyChanged(nameof(IsAssigned));
 
         private bool _isPartly;
         /// <summary>With several devices picked, whether some of them are

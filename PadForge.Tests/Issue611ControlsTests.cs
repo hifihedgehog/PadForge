@@ -4,7 +4,9 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using PadForge.Common.Input;
 using PadForge.Controls;
+using PadForge.Engine.Data;
 using PadForge.ViewModels;
 using PadForge.Views;
 using Xunit;
@@ -311,5 +313,111 @@ namespace PadForge.Tests
                 PadPage.ConfirmUnassign = confirm;
             }
         }, TimeSpan.FromMinutes(2), "The X test timed out.");
+
+        /// <summary>A click on a lit chip beside Used By takes the device off
+        /// the controller and its inputs out of the mappings there, as the X
+        /// does, so it asks the same. On no, the chip is lit as before. A
+        /// click on a chip that is off asks nothing.</summary>
+        [Fact]
+        public void ALitChip_AsksAsTheXDoes_AndStaysLitOnNo() => PageRenderDumpPages.WithApp((app, dispatcher) =>
+        {
+            var confirm = PadPage.ConfirmUnassign;
+            var devices = SettingsManager.UserDevices;
+            var settings = SettingsManager.UserSettings;
+            var asked = new List<PadPage.UnassignQuestion>();
+            bool answer = false;
+            Window window = null;
+            try
+            {
+                SettingsManager.UserDevices = new DeviceCollection();
+                SettingsManager.UserSettings = new SettingsCollection();
+                var vm = new DevicesViewModel();
+                DeviceRowViewModel Add(string name)
+                {
+                    var row = new DeviceRowViewModel
+                    {
+                        InstanceGuid = Guid.NewGuid(), DeviceName = name, ProductName = name,
+                        DeviceTypeKey = "Gamepad", DevicePath = "path:" + name, IsOnline = true,
+                    };
+                    vm.Devices.Add(row);
+                    return row;
+                }
+                var pad = Add("DualSense Wireless Controller");
+                var other = Add("Xbox Wireless Controller");
+                vm.RefreshCounts();
+                var page = new DevicesPage { DataContext = vm };
+                window = new Window
+                {
+                    Width = 1280, Height = 900, ShowActivated = false, ShowInTaskbar = false,
+                    Left = -10000, Top = -10000, Content = page,
+                };
+                window.Show();
+                vm.SetPicked(new[] { pad });
+                foreach (int slot in new[] { 0, 3 })
+                    vm.ActiveSlotItems.Add(new SlotButtonItem
+                    {
+                        PadIndex = slot, SlotNumber = slot + 1, TypeNumber = slot + 1,
+                        VcType = PadForge.Engine.VirtualControllerType.Xbox, IsAssigned = slot == 0,
+                    });
+                SettingsManager.UserSettings.Items.Add(new UserSetting { InstanceGuid = pad.InstanceGuid, MapTo = 0 });
+                PageRenderDump.Settle(dispatcher);
+                window.UpdateLayout();
+                PadPage.ConfirmUnassign = (_, q) => { asked.Add(q); return answer; };
+
+                // The answer is no.
+                var raised = new List<int>();
+                vm.ToggleSlotRequested += (_, slot) => raised.Add(slot);
+                var lit = Chip(page, "UsedByChips", 0);
+                Assert.True(lit.IsChecked);
+                Click(lit);
+                Assert.Empty(raised);
+                Assert.Equal(PadPage.UnassignQuestionFor(pad.DeviceName, vm.ActiveSlotItems[0].Label, false, false), Assert.Single(asked));
+                Assert.True(lit.IsChecked);
+
+                // Two devices, both on the controller.
+                SettingsManager.UserSettings.Items.Add(new UserSetting { InstanceGuid = other.InstanceGuid, MapTo = 0 });
+                vm.SetPicked(new[] { pad, other });
+                foreach (int slot in new[] { 0, 3 })
+                    vm.ActiveSlotItems.Add(new SlotButtonItem { PadIndex = slot, SlotNumber = slot + 1, TypeNumber = slot + 1, VcType = PadForge.Engine.VirtualControllerType.Xbox });
+                vm.RefreshBatchSlots();
+                PageRenderDump.Settle(dispatcher);
+                window.UpdateLayout();
+                var batch = new List<bool>();
+                vm.BatchSlotRequested += (_, request) => batch.Add(request.Assign);
+                lit = Chip(page, "BatchUsedByChips", 0);
+                Assert.True(lit.IsChecked);
+                Click(lit);
+                Assert.Empty(batch);
+                Assert.Equal(2, asked.Count);
+                Assert.Contains(pad.DeviceName, asked[1].Message);
+                Assert.Contains(other.DeviceName, asked[1].Message);
+                Assert.True(lit.IsChecked);
+
+                // Off to on asks nothing, and yes takes them off.
+                Click(Chip(page, "BatchUsedByChips", 1));
+                Assert.True(Assert.Single(batch));
+                answer = true;
+                Click(Chip(page, "BatchUsedByChips", 0));
+                Assert.Equal(3, asked.Count);
+                Assert.Equal(new[] { true, false }, batch);
+            }
+            finally
+            {
+                window?.Close();
+                PadPage.ConfirmUnassign = confirm;
+                SettingsManager.UserDevices = devices;
+                SettingsManager.UserSettings = settings;
+            }
+        }, TimeSpan.FromMinutes(2), "The chip test timed out.");
+
+        private static System.Windows.Controls.Primitives.ToggleButton Chip(DevicesPage page, string list, int index)
+            => Under<System.Windows.Controls.Primitives.ToggleButton>((ItemsControl)page.FindName(list)).ElementAt(index);
+
+        /// <summary>A click as the mouse makes one: the button changes, then
+        /// its command runs.</summary>
+        private static void Click(System.Windows.Controls.Primitives.ToggleButton button)
+            => typeof(System.Windows.Controls.Primitives.ToggleButton)
+                .GetMethod("OnClick", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                .Invoke(button, null);
     }
 }

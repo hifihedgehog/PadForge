@@ -5894,6 +5894,31 @@ function Select-DeviceByName36 {
     return $false
 }
 
+# A lit chip beside Used By asks before it takes its device off, so this
+# presses the question's own button. The question is looked up in PadForge's
+# windows by handle, since the root's scan never lists these dialogs, and its
+# button is invoked, which needs neither the pointer nor the foreground.
+function Answer-UnassignQuestion {
+    param([string]$Label, [int]$Retries = 20, [int]$DelayMs = 200)
+    $action = New-Object System.Windows.Automation.PropertyCondition(
+        [System.Windows.Automation.AutomationElement]::AutomationIdProperty, "ActionButton")
+    for ($i = 0; $i -lt $Retries; $i++) {
+        foreach ($h in [Win32]::WindowsForPid([uint32]$script:proc.Id)) {
+            if ([IntPtr]$h -eq [IntPtr]$script:hwnd -or -not [Win32]::IsWindowVisible($h)) { continue }
+            try {
+                $btn = [System.Windows.Automation.AutomationElement]::FromHandle($h).FindFirst($TD, $action)
+                if (-not $btn) { continue }
+                $btn.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+                Start-Sleep -Milliseconds 700
+                return $true
+            } catch {}
+        }
+        Start-Sleep -Milliseconds $DelayMs
+    }
+    Write-Host "  !! the question over taking $Label off did not come up" -ForegroundColor Red
+    return $false
+}
+
 function Assign-DeviceToSlot {
     param([string]$DeviceNamePart, [string]$SlotNumberLabel, [switch]$Unassign, [switch]$Reassert)
     # The device is picked as every Devices recipe picks one, and the chips
@@ -5970,11 +5995,13 @@ function Assign-DeviceToSlot {
                 Write-Host "  !! the re-assert click did not land for $DeviceNamePart" -ForegroundColor Red
                 return $false
             }
+            if (-not (Answer-UnassignQuestion $DeviceNamePart)) { return $false }
         }
         if ((Click-El $btn -Label "Slot $SlotNumberLabel chip ($DeviceNamePart)" -Delay 900) -ne $true) {
             Write-Host "  !! the slot $SlotNumberLabel click did not land for $DeviceNamePart" -ForegroundColor Red
             return $false
         }
+        if ($Unassign -and -not (Answer-UnassignQuestion $DeviceNamePart)) { return $false }
         Write-Host "  $verb $DeviceNamePart $(if ($Unassign) { 'from' } else { 'to' }) slot $SlotNumberLabel" -ForegroundColor Green
         return $true
     } finally {

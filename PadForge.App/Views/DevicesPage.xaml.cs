@@ -7,6 +7,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
+using PadForge.Common.Input;
 using PadForge.Resources.Strings;
 
 namespace PadForge.Views
@@ -389,10 +390,14 @@ namespace PadForge.Views
         private void OnDataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
         {
             if (e.OldValue is ViewModels.DevicesViewModel oldVm)
+            {
                 oldVm.PropertyChanged -= OnVmPropertyChanged;
+                oldVm.ConfirmUnassign = null;
+            }
             if (e.NewValue is ViewModels.DevicesViewModel newVm)
             {
                 newVm.PropertyChanged += OnVmPropertyChanged;
+                newVm.ConfirmUnassign = AskToUnassign;
                 // The views are made here, on the page's thread.
                 newVm.EnsureListViews();
                 // A CollectionContainer is outside the tree, so a binding could
@@ -601,6 +606,21 @@ namespace PadForge.Views
                 Strings.Instance.Common_Remove);
             if (!confirmed) return;
             RemoveRows(vm, devices);
+        }
+
+        /// <summary>A click on a lit chip beside Used By asks what the X on
+        /// the controller's page asks, and says the same: it takes the device
+        /// off the controller and its inputs out of the mappings there.</summary>
+        private bool AskToUnassign(int padIndex, IReadOnlyList<ViewModels.DeviceRowViewModel> devices)
+        {
+            if (DataContext is not ViewModels.DevicesViewModel vm) return true;
+            bool hidingEnds = devices.Any(d => SettingsManager.GetAssignedSlots(d.InstanceGuid).All(s => s == padIndex)
+                && SettingsManager.FindDeviceByInstanceGuid(d.InstanceGuid) is { } ud
+                && (ud.HidHideEnabled || ud.ConsumeInputEnabled));
+            return PadPage.ConfirmUnassign(Window.GetWindow(this), PadPage.UnassignQuestionFor(
+                string.Join(Strings.Instance.Search_WhereSeparator, devices.Select(d => d.DeviceName)),
+                vm.ActiveSlotItems.FirstOrDefault(c => c.PadIndex == padIndex)?.Label,
+                lastController: hidingEnds, hidingOn: hidingEnds));
         }
 
         /// <summary>Whether a row is a DualShock 3, and whether it is of the

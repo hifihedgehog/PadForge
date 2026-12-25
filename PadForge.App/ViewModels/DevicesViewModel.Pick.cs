@@ -220,6 +220,8 @@ namespace PadForge.ViewModels
                 {
                     var devices = _picked.ToList();
                     bool all = devices.All(d => SettingsManager.GetAssignedSlots(d.InstanceGuid).Contains(padIndex));
+                    if (all && !MayUnassign(BatchSlotItems.FirstOrDefault(c => c.PadIndex == padIndex), padIndex, devices))
+                        return;
                     BatchSlotRequested?.Invoke(this, (padIndex, !all, devices.Select(d => d.InstanceGuid).ToList()));
                     RefreshBatchSlots();
                 },

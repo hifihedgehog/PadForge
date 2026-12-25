@@ -798,7 +798,7 @@ namespace PadForge.Services
         {
             bool selfTest = Environment.TickCount64 < System.Threading.Volatile.Read(ref ses.SelfTestUntil);
             bool gate = ListenGateOpen;
-            bool fires = !selfTest && gate && conf >= MinConfidence;
+            bool fires = !selfTest && gate && conf >= MinConfidence && VoicePhraseRegistry.HoldsAPhrase(text);
             Engine.SdlDiagLog.WriteLine($"VOICE [{ses.DisplayName}] heard \"{text}\" conf={conf:F2} gate={(gate ? 1 : 0)} fires={(fires ? 1 : 0)}"
                 + (selfTest ? " (self-test)" : ""));
             PhraseHeard?.Invoke(ses.DisplayName, text ?? string.Empty, conf, fires);

@@ -1,6 +1,9 @@
 using System;
 using System.Linq;
+using System.Reflection;
+using System.Runtime.CompilerServices;
 using PadForge.Common.Input;
+using PadForge.Services;
 using Xunit;
 
 namespace PadForge.Tests
@@ -35,6 +38,49 @@ namespace PadForge.Tests
                 PadForge.Services.VoskSession.ExtractJsonString(
                     "{\"result\":[{\"conf\":0.98,\"word\":\"hello\"}],\"text\":\"hello\"}", "text"));
             Assert.Null(PadForge.Services.VoskSession.ExtractJsonString("{\"other\":1}", "text"));
+        }
+
+        /// <summary>The recognizer's phrase list is a model of its words, so
+        /// it also hands back a part of a phrase. Only a phrase said whole
+        /// presses anything, by itself or with more words around it.</summary>
+        [Theory]
+        [InlineData("open map", true, true)]
+        [InlineData("open", false, false)]
+        [InlineData("map", false, false)]
+        [InlineData("open maps", false, false)]
+        [InlineData("open map open map", true, false)]
+        public void OnlyAWholePhrase_PressesAnyPhrase(string heard, bool any, bool own)
+        {
+            const BindingFlags hidden = BindingFlags.Instance | BindingFlags.NonPublic;
+            var save = VoicePhraseRegistry.Phrases;
+            var pad = Guid.NewGuid();
+            bool? fired = null;
+            Action<string, string, float, bool> note = (_, _, _, fires) => fired = fires;
+            VoiceMacroService.PhraseHeard += note;
+            int mode = VoiceMacroService.ListeningMode;
+            try
+            {
+                VoiceMacroService.ListeningMode = 0;
+                foreach (var ph in save) VoicePhraseRegistry.Remove(ph.Phrase);
+                VoicePhraseRegistry.Register("open map", "Map");
+                int button = VoicePhraseRegistry.ButtonForPhrase("open map");
+                var session = Activator.CreateInstance(typeof(VoiceMacroService).GetNestedType("Session", BindingFlags.NonPublic)!, true)!;
+                session.GetType().GetField("PadGuid")!.SetValue(session, pad);
+                typeof(VoiceMacroService).GetMethod("OnRecognized", hidden)!.Invoke(
+                    RuntimeHelpers.GetUninitializedObject(typeof(VoiceMacroService)), new[] { session, heard, 0.99f });
+                var state = new PadForge.Engine.CustomInputState();
+                VoicePulse.Apply(pad, state);
+                Assert.Equal((any, own, any),
+                    (state.Buttons[VoicePulse.ButtonBase], state.Buttons[VoicePulse.ButtonBase + button], fired));
+            }
+            finally
+            {
+                VoiceMacroService.PhraseHeard -= note;
+                VoiceMacroService.ListeningMode = mode;
+                VoicePulse.Forget(pad);
+                foreach (var ph in VoicePhraseRegistry.Phrases) VoicePhraseRegistry.Remove(ph.Phrase);
+                foreach (var ph in save) VoicePhraseRegistry.Register(ph.Phrase, ph.Name);
+            }
         }
 
         [Fact]

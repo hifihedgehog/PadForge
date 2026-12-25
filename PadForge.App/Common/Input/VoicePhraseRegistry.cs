@@ -128,6 +128,16 @@ namespace PadForge.Common.Input
             }
         }
 
+        /// <summary>Whether a recognition holds a registered phrase whole, by
+        /// itself or among other words. The recognizer's phrase list is a model
+        /// of its words, so it also hands back a part of a phrase.</summary>
+        public static bool HoldsAPhrase(string text)
+        {
+            string norm = " " + NormalizePhrase(text) + " ";
+            lock (_lock)
+                return _phrases.Any(p => norm.Contains(" " + p.Phrase + " ", StringComparison.Ordinal));
+        }
+
         /// <summary>Registers (or renames) a phrase. The normalized text is the
         /// identity; re-registering the same phrase updates its name and KEEPS
         /// its button. A new phrase gets the lowest free button, which never

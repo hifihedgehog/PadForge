@@ -5123,7 +5123,7 @@
                                                 <Slider AutomationProperties.AutomationId="StickDeadZoneBothSlider"
                                                         Value="{Binding DeadZoneBoth, Mode=TwoWay}"
                                                         Style="{StaticResource DzSlider}"/>
-                                                <TextBox Text="{Binding DeadZoneBoth, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                                <TextBox Text="{Binding DeadZoneBoth, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}"
                                                          Style="{StaticResource DzValueEdit}"/>
                                                 <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
                                                 <ui:Button Command="{Binding ResetDeadZoneBothCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Common_Reset_DeadZone, Source={x:Static strings:Strings.Instance}}"/>
@@ -5496,7 +5496,7 @@
                                                 <TextBlock Text="{Binding Pad_CenterOffsetX, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
                                                 <Slider Value="{Binding CenterOffsetX, Mode=TwoWay}"
                                                         Style="{StaticResource OffsetSlider}"/>
-                                                <TextBox Text="{Binding CenterOffsetX, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                                <TextBox Text="{Binding CenterOffsetX, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}"
                                                          Style="{StaticResource DzValueEdit}"/>
                                                 <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
                                                 <TextBox Text="{Binding CenterOffsetXDigit, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
@@ -5507,7 +5507,7 @@
                                                 <TextBlock Text="{Binding Pad_CenterOffsetY, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
                                                 <Slider Value="{Binding CenterOffsetY, Mode=TwoWay}"
                                                         Style="{StaticResource OffsetSlider}"/>
-                                                <TextBox Text="{Binding CenterOffsetY, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                                <TextBox Text="{Binding CenterOffsetY, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}"
                                                          Style="{StaticResource DzValueEdit}"/>
                                                 <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
                                                 <TextBox Text="{Binding CenterOffsetYDigit, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
@@ -5535,7 +5535,7 @@
                                                 <TextBlock Text="{Binding Pad_DeadZoneX, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
                                                 <Slider Value="{Binding DeadZoneX, Mode=TwoWay}"
                                                         Style="{StaticResource DzSlider}"/>
-                                                <TextBox Text="{Binding DeadZoneX, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                                <TextBox Text="{Binding DeadZoneX, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}"
                                                          Style="{StaticResource DzValueEdit}"/>
                                                 <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
                                                 <TextBox Text="{Binding DeadZoneXDigit, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
@@ -5546,7 +5546,7 @@
                                                 <TextBlock Text="{Binding Pad_DeadZoneY, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
                                                 <Slider Value="{Binding DeadZoneY, Mode=TwoWay}"
                                                         Style="{StaticResource DzSlider}"/>
-                                                <TextBox Text="{Binding DeadZoneY, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                                <TextBox Text="{Binding DeadZoneY, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}"
                                                          Style="{StaticResource DzValueEdit}"/>
                                                 <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
                                                 <TextBox Text="{Binding DeadZoneYDigit, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
@@ -5557,7 +5557,7 @@
                                                 <TextBlock Text="{Binding Pad_AntiDeadZoneX, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
                                                 <Slider Value="{Binding AntiDeadZoneX, Mode=TwoWay}"
                                                         Style="{StaticResource DzSlider}"/>
-                                                <TextBox Text="{Binding AntiDeadZoneX, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                                <TextBox Text="{Binding AntiDeadZoneX, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}"
                                                          Style="{StaticResource DzValueEdit}"/>
                                                 <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
                                                 <TextBox Text="{Binding AntiDeadZoneXDigit, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
@@ -5568,7 +5568,7 @@
                                                 <TextBlock Text="{Binding Pad_AntiDeadZoneY, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
                                                 <Slider Value="{Binding AntiDeadZoneY, Mode=TwoWay}"
                                                         Style="{StaticResource DzSlider}"/>
-                                                <TextBox Text="{Binding AntiDeadZoneY, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                                <TextBox Text="{Binding AntiDeadZoneY, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}"
                                                          Style="{StaticResource DzValueEdit}"/>
                                                 <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
                                                 <TextBox Text="{Binding AntiDeadZoneYDigit, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
@@ -5579,7 +5579,7 @@
                                                 <TextBlock Text="{Binding Pad_Linear, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
                                                 <Slider Value="{Binding Linear, Mode=TwoWay}"
                                                         Style="{StaticResource DzSlider}"/>
-                                                <TextBox Text="{Binding Linear, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                                <TextBox Text="{Binding Linear, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}"
                                                          Style="{StaticResource DzValueEdit}"/>
                                                 <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
                                                 <Border Style="{StaticResource DzDigitRoom}"/>
@@ -5673,7 +5673,7 @@
                                                 <Slider Value="{Binding MaxRangeXNeg, Mode=TwoWay}"
                                                         Minimum="1" Maximum="100"
                                                         Style="{StaticResource DzSlider}"/>
-                                                <TextBox Text="{Binding MaxRangeXNeg, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                                <TextBox Text="{Binding MaxRangeXNeg, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}"
                                                          Style="{StaticResource DzValueEdit}"/>
                                                 <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
                                                 <TextBox Text="{Binding MaxRangeXNegDigit, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
@@ -5685,7 +5685,7 @@
                                                 <Slider Value="{Binding MaxRangeX, Mode=TwoWay}"
                                                         Minimum="1" Maximum="100"
                                                         Style="{StaticResource DzSlider}"/>
-                                                <TextBox Text="{Binding MaxRangeX, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                                <TextBox Text="{Binding MaxRangeX, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}"
                                                          Style="{StaticResource DzValueEdit}"/>
                                                 <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
                                                 <TextBox Text="{Binding MaxRangeXDigit, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
@@ -5697,7 +5697,7 @@
                                                 <Slider Value="{Binding MaxRangeDown, Mode=TwoWay}"
                                                         Minimum="1" Maximum="100"
                                                         Style="{StaticResource DzSlider}"/>
-                                                <TextBox Text="{Binding MaxRangeDown, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                                <TextBox Text="{Binding MaxRangeDown, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}"
                                                          Style="{StaticResource DzValueEdit}"/>
                                                 <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
                                                 <TextBox Text="{Binding MaxRangeDownDigit, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
@@ -5709,7 +5709,7 @@
                                                 <Slider Value="{Binding MaxRangeUp, Mode=TwoWay}"
                                                         Minimum="1" Maximum="100"
                                                         Style="{StaticResource DzSlider}"/>
-                                                <TextBox Text="{Binding MaxRangeUp, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                                <TextBox Text="{Binding MaxRangeUp, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}"
                                                          Style="{StaticResource DzValueEdit}"/>
                                                 <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
                                                 <TextBox Text="{Binding MaxRangeUpDigit, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
@@ -5740,20 +5740,20 @@
                                                 <controls:SettingRow Grow="True" MinHeight="44">
                                                     <TextBlock Text="{Binding Pad_Steering_WindRange, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
                                                     <Slider Value="{Binding WindRangeDeg, Mode=TwoWay}" Minimum="90" Maximum="2520" Style="{StaticResource DzSlider}"/>
-                                                    <TextBox Text="{Binding WindRangeDeg, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource DzValueEdit}"/>
+                                                    <TextBox Text="{Binding WindRangeDeg, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}" Style="{StaticResource DzValueEdit}"/>
                                                     <TextBlock Text="&#176;" Style="{StaticResource DzPercent}"/>
                                                     <ui:Button Command="{Binding ResetWindRangeCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Pad_Steering_Reset_WindRange, Source={x:Static strings:Strings.Instance}}"/>
                                                 </controls:SettingRow>
                                                 <controls:SettingRow Grow="True" MinHeight="44">
                                                     <TextBlock Text="{Binding Pad_Steering_WindPower, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
                                                     <Slider Value="{Binding WindPower, Mode=TwoWay}" Minimum="0" Maximum="4" Style="{StaticResource DzSlider}"/>
-                                                    <TextBox Text="{Binding WindPower, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource DzValueEdit}"/>
+                                                    <TextBox Text="{Binding WindPower, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}" Style="{StaticResource DzValueEdit}"/>
                                                     <ui:Button Command="{Binding ResetWindPowerCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Pad_Steering_Reset_WindPower, Source={x:Static strings:Strings.Instance}}"/>
                                                 </controls:SettingRow>
                                                 <controls:SettingRow Grow="True" MinHeight="44">
                                                     <TextBlock Text="{Binding Pad_Steering_WindUnwindRate, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
                                                     <Slider Value="{Binding WindUnwindRate, Mode=TwoWay}" Minimum="0" Maximum="10000" Style="{StaticResource DzSlider}"/>
-                                                    <TextBox Text="{Binding WindUnwindRate, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource DzValueEdit}"/>
+                                                    <TextBox Text="{Binding WindUnwindRate, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}" Style="{StaticResource DzValueEdit}"/>
                                                     <ui:Button Command="{Binding ResetWindUnwindRateCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Pad_Steering_Reset_WindUnwindRate, Source={x:Static strings:Strings.Instance}}"/>
                                                 </controls:SettingRow>
                                             </StackPanel>
@@ -5776,14 +5776,14 @@
                                                 <controls:SettingRow Grow="True" MinHeight="44">
                                                     <TextBlock Text="{Binding Pad_Steering_AngleInnerDz, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
                                                     <Slider Value="{Binding AngleInnerDz, Mode=TwoWay}" Minimum="0" Maximum="89" Style="{StaticResource DzSlider}"/>
-                                                    <TextBox Text="{Binding AngleInnerDz, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource DzValueEdit}"/>
+                                                    <TextBox Text="{Binding AngleInnerDz, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}" Style="{StaticResource DzValueEdit}"/>
                                                     <TextBlock Text="&#176;" Style="{StaticResource DzPercent}"/>
                                                     <ui:Button Command="{Binding ResetAngleInnerDzCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Pad_Steering_Reset_AngleInnerDz, Source={x:Static strings:Strings.Instance}}"/>
                                                 </controls:SettingRow>
                                                 <controls:SettingRow Grow="True" MinHeight="44">
                                                     <TextBlock Text="{Binding Pad_Steering_AngleOuterDz, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
                                                     <Slider Value="{Binding AngleOuterDz, Mode=TwoWay}" Minimum="0" Maximum="89" Style="{StaticResource DzSlider}"/>
-                                                    <TextBox Text="{Binding AngleOuterDz, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource DzValueEdit}"/>
+                                                    <TextBox Text="{Binding AngleOuterDz, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}" Style="{StaticResource DzValueEdit}"/>
                                                     <TextBlock Text="&#176;" Style="{StaticResource DzPercent}"/>
                                                     <ui:Button Command="{Binding ResetAngleOuterDzCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Pad_Steering_Reset_AngleOuterDz, Source={x:Static strings:Strings.Instance}}"/>
                                                 </controls:SettingRow>
@@ -5949,7 +5949,7 @@
                                         <controls:SettingRow Grow="True" MinHeight="44">
                                             <TextBlock Text="{Binding Pad_Steering_Lock_PulseMs, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
                                             <Slider Value="{Binding SteeringLockPulseMs, Mode=TwoWay}" Minimum="0" Maximum="2000" Style="{StaticResource DzSlider}"/>
-                                            <TextBox Text="{Binding SteeringLockPulseMs, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource DzValueEdit}"/>
+                                            <TextBox Text="{Binding SteeringLockPulseMs, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}" Style="{StaticResource DzValueEdit}"/>
                                             <TextBlock Text="{Binding Common_Ms, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzPercent}"/>
                                             <ui:Button Command="{Binding ResetSteeringLockPulseCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Pad_Steering_Reset_PulseMs, Source={x:Static strings:Strings.Instance}}"/>
                                         </controls:SettingRow>
@@ -6119,14 +6119,14 @@
                                              the macro lightbar rows already carry. -->
                                         <TextBlock Text="{Binding Macro_TriggerHoldMs_Label, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
                                         <Slider Value="{Binding SteeringLockLightbarHoldMs, Mode=TwoWay}" Minimum="0" Maximum="2000" Style="{StaticResource DzSlider}"/>
-                                        <TextBox Text="{Binding SteeringLockLightbarHoldMs, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource DzValueEdit}"/>
+                                        <TextBox Text="{Binding SteeringLockLightbarHoldMs, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}" Style="{StaticResource DzValueEdit}"/>
                                         <TextBlock Text="{Binding Common_Ms, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzPercent}"/>
                                         <ui:Button Command="{Binding ResetSteeringLockLightbarHoldCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Pad_Steering_Reset_LightbarHold, Source={x:Static strings:Strings.Instance}}"/>
                                     </controls:SettingRow>
                                     <controls:SettingRow Grow="True" MinHeight="44">
                                         <TextBlock Text="{Binding Macro_LightbarDecay_Label, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
                                         <Slider Value="{Binding SteeringLockLightbarFadeMs, Mode=TwoWay}" Minimum="0" Maximum="5000" Style="{StaticResource DzSlider}"/>
-                                        <TextBox Text="{Binding SteeringLockLightbarFadeMs, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource DzValueEdit}"/>
+                                        <TextBox Text="{Binding SteeringLockLightbarFadeMs, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}" Style="{StaticResource DzValueEdit}"/>
                                         <TextBlock Text="{Binding Common_Ms, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzPercent}"/>
                                         <ui:Button Command="{Binding ResetSteeringLockFadeCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Pad_Steering_Reset_LightbarFadeMs, Source={x:Static strings:Strings.Instance}}"/>
                                     </controls:SettingRow>
@@ -6159,7 +6159,7 @@
                                             <TextBlock Text="{Binding Settings_FlickCountsPer360, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"
                                                        ToolTip="{Binding Settings_FlickCountsPer360_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                             <Slider Value="{Binding FlickCountsPer360, Mode=TwoWay}" Minimum="100" Maximum="100000" Style="{StaticResource DzSlider}"/>
-                                            <TextBox Text="{Binding FlickCountsPer360, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource DzValueEdit}"/>
+                                            <TextBox Text="{Binding FlickCountsPer360, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}" Style="{StaticResource DzValueEdit}"/>
                                             <reset:SettingResetButton Command="{Binding ResetFlickCountsPer360Command}" SettingLabel="{Binding Settings_FlickCountsPer360, Source={x:Static strings:Strings.Instance}}"/>
                                         </controls:SettingRow>
                                         <controls:SettingRow Grow="True" ValueWidth="110" MinHeight="44">
@@ -6170,7 +6170,7 @@
                                                  first realization and wrote the clamped number back
                                                  through the two-way binding. -->
                                             <Slider Value="{Binding FlickTime, Mode=TwoWay}" Minimum="0.01" Maximum="2" TickFrequency="0.01" Style="{StaticResource DzSlider}"/>
-                                            <TextBox Text="{Binding FlickTime, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource DzValueEdit}"/>
+                                            <TextBox Text="{Binding FlickTime, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}" Style="{StaticResource DzValueEdit}"/>
                                             <TextBlock Text="{Binding Common_Seconds, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzPercent}"/>
                                             <reset:SettingResetButton Command="{Binding ResetFlickTimeCommand}" SettingLabel="{Binding Settings_FlickTime, Source={x:Static strings:Strings.Instance}}"/>
                                         </controls:SettingRow>
@@ -6178,7 +6178,7 @@
                                             <TextBlock Text="{Binding Settings_FlickThreshold, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"
                                                        ToolTip="{Binding Settings_FlickThreshold_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                             <Slider Value="{Binding FlickThreshold, Mode=TwoWay}" Minimum="0.1" Maximum="1" Style="{StaticResource DzSlider}"/>
-                                            <TextBox Text="{Binding FlickThreshold, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource DzValueEdit}"/>
+                                            <TextBox Text="{Binding FlickThreshold, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}" Style="{StaticResource DzValueEdit}"/>
                                             <reset:SettingResetButton Command="{Binding ResetFlickThresholdCommand}" SettingLabel="{Binding Settings_FlickThreshold, Source={x:Static strings:Strings.Instance}}"/>
                                         </controls:SettingRow>
                                         <controls:SettingRow Grow="True" MinHeight="44">
@@ -6198,14 +6198,14 @@
                                             <TextBlock Text="{Binding Settings_FlickSnapStrength, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"
                                                        ToolTip="{Binding Settings_FlickSnapStrength_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                             <Slider Value="{Binding FlickSnapStrength, Mode=TwoWay}" Minimum="0" Maximum="1" Style="{StaticResource DzSlider}"/>
-                                            <TextBox Text="{Binding FlickSnapStrength, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource DzValueEdit}"/>
+                                            <TextBox Text="{Binding FlickSnapStrength, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}" Style="{StaticResource DzValueEdit}"/>
                                             <reset:SettingResetButton Command="{Binding ResetFlickSnapStrengthCommand}" SettingLabel="{Binding Settings_FlickSnapStrength, Source={x:Static strings:Strings.Instance}}"/>
                                         </controls:SettingRow>
                                         <controls:SettingRow Grow="True" ValueWidth="110" MinHeight="44">
                                             <TextBlock Text="{Binding Settings_FlickForwardDeadzone, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"
                                                        ToolTip="{Binding Settings_FlickForwardDeadzone_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                             <Slider Value="{Binding FlickForwardDeadzone, Mode=TwoWay}" Minimum="0" Maximum="180" Style="{StaticResource DzSlider}"/>
-                                            <TextBox Text="{Binding FlickForwardDeadzone, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource DzValueEdit}"/>
+                                            <TextBox Text="{Binding FlickForwardDeadzone, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}" Style="{StaticResource DzValueEdit}"/>
                                             <TextBlock Text="&#176;" Style="{StaticResource DzPercent}"/>
                                             <reset:SettingResetButton Command="{Binding ResetFlickForwardDeadzoneCommand}" SettingLabel="{Binding Settings_FlickForwardDeadzone, Source={x:Static strings:Strings.Instance}}"/>
                                         </controls:SettingRow>
@@ -6213,14 +6213,14 @@
                                             <TextBlock Text="{Binding Settings_FlickSmoothing, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"
                                                        ToolTip="{Binding Settings_FlickSmoothing_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                             <Slider Value="{Binding FlickSmoothing, Mode=TwoWay}" Minimum="-1" Maximum="0.5" Style="{StaticResource DzSlider}"/>
-                                            <TextBox Text="{Binding FlickSmoothing, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource DzValueEdit}"/>
+                                            <TextBox Text="{Binding FlickSmoothing, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}" Style="{StaticResource DzValueEdit}"/>
                                             <reset:SettingResetButton Command="{Binding ResetFlickSmoothingCommand}" SettingLabel="{Binding Settings_FlickSmoothing, Source={x:Static strings:Strings.Instance}}"/>
                                         </controls:SettingRow>
                                         <controls:SettingRow Grow="True" ValueWidth="110" MinHeight="44">
                                             <TextBlock Text="{Binding Settings_FlickRotationOffset, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"
                                                        ToolTip="{Binding Settings_FlickRotationOffset_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                             <Slider Value="{Binding FlickRotationOffset, Mode=TwoWay}" Minimum="-180" Maximum="180" Style="{StaticResource DzSlider}"/>
-                                            <TextBox Text="{Binding FlickRotationOffset, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource DzValueEdit}"/>
+                                            <TextBox Text="{Binding FlickRotationOffset, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}" Style="{StaticResource DzValueEdit}"/>
                                             <reset:SettingResetButton Command="{Binding ResetFlickRotationOffsetCommand}" SettingLabel="{Binding Settings_FlickRotationOffset, Source={x:Static strings:Strings.Instance}}"/>
                                         </controls:SettingRow>
                                         <!-- One on/off setting: a switch row, as the
@@ -6315,7 +6315,7 @@
                                                 <TextBlock Text="{Binding Pad_AntiDeadZone, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzFirstLabel}"/>
                                                 <Slider Value="{Binding AntiDeadZone, Mode=TwoWay}"
                                                         Style="{StaticResource DzSlider}"/>
-                                                <TextBox Text="{Binding AntiDeadZone, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                                <TextBox Text="{Binding AntiDeadZone, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}"
                                                          Style="{StaticResource DzValueEdit}"/>
                                                 <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
                                                 <ui:Button Command="{Binding ResetAntiDeadZoneCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Pad_ResetAntiDeadZone, Source={x:Static strings:Strings.Instance}}"/>
@@ -6434,11 +6434,11 @@
                                         <StackPanel MaxWidth="560" HorizontalAlignment="Left">
                                             <controls:SettingRow Grow="True" MinHeight="44">
                                                 <TextBlock Text="{Binding Pad_Range, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
-                                                <TextBox Text="{Binding DeadZone, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                                <TextBox Text="{Binding DeadZone, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}"
                                                          Style="{StaticResource DzValueEdit}" Margin="0"/>
                                                 <TextBlock Text="{Binding Common_To, Source={x:Static strings:Strings.Instance}}" VerticalAlignment="Center" Margin="6,0,0,0"
                                                            FontSize="13" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
-                                                <TextBox Text="{Binding MaxRange, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                                <TextBox Text="{Binding MaxRange, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}"
                                                          Style="{StaticResource DzValueEdit}"/>
                                                 <TextBlock Text="%" Style="{StaticResource DzPercent}"/>
                                                 <TextBox Text="{Binding DeadZoneDigit, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
@@ -9527,14 +9527,14 @@
                                             <controls:SettingRow Grow="True" ValueWidth="80" MinHeight="44">
                                                 <TextBlock Text="{Binding Pad_Steering_MotionInnerDz, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
                                                 <Slider Value="{Binding MotionSteerInnerDz, Mode=TwoWay}" Minimum="0" Maximum="179" Style="{StaticResource DzSlider}"/>
-                                                <TextBox Text="{Binding MotionSteerInnerDz, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource DzValueEdit}"/>
+                                                <TextBox Text="{Binding MotionSteerInnerDz, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}" Style="{StaticResource DzValueEdit}"/>
                                                 <TextBlock Text="&#176;" Style="{StaticResource DzPercent}"/>
                                                 <ui:Button Command="{Binding ResetMotionSteerInnerCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Pad_Steering_Reset_MotionInnerDz, Source={x:Static strings:Strings.Instance}}"/>
                                             </controls:SettingRow>
                                             <controls:SettingRow Grow="True" ValueWidth="80" MinHeight="44">
                                                 <TextBlock Text="{Binding Pad_Steering_MotionOuterDz, Source={x:Static strings:Strings.Instance}}" Style="{StaticResource DzLabel}"/>
                                                 <Slider Value="{Binding MotionSteerOuterDz, Mode=TwoWay}" Minimum="0" Maximum="179" Style="{StaticResource DzSlider}"/>
-                                                <TextBox Text="{Binding MotionSteerOuterDz, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource DzValueEdit}"/>
+                                                <TextBox Text="{Binding MotionSteerOuterDz, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}" Style="{StaticResource DzValueEdit}"/>
                                                 <TextBlock Text="&#176;" Style="{StaticResource DzPercent}"/>
                                                 <ui:Button Command="{Binding ResetMotionSteerOuterCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Pad_Steering_Reset_MotionOuterDz, Source={x:Static strings:Strings.Instance}}"/>
                                             </controls:SettingRow>
@@ -9575,7 +9575,7 @@
                                                            ToolTip="{Binding Pad_GyroTilt_Range_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                                 <Slider Value="{Binding GyroTiltRangeDeg, Mode=TwoWay}" Minimum="1" Maximum="90" Style="{StaticResource DzSlider}"
                                                         ToolTip="{Binding Pad_GyroTilt_Range_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
-                                                <TextBox Text="{Binding GyroTiltRangeDeg, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource DzValueEdit}"/>
+                                                <TextBox Text="{Binding GyroTiltRangeDeg, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}" Style="{StaticResource DzValueEdit}"/>
                                                 <TextBlock Text="&#176;" Style="{StaticResource DzPercent}"/>
                                                 <ui:Button Command="{Binding ResetGyroTiltRangeCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Pad_GyroTilt_Reset_Range, Source={x:Static strings:Strings.Instance}}"/>
                                             </controls:SettingRow>
@@ -9587,7 +9587,7 @@
                                                      stored value back on realization. -->
                                                 <Slider Value="{Binding GyroTiltInnerDz, Mode=TwoWay}" Minimum="0" Maximum="89" Style="{StaticResource DzSlider}"
                                                         ToolTip="{Binding Pad_GyroTilt_Deadzone_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
-                                                <TextBox Text="{Binding GyroTiltInnerDz, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Style="{StaticResource DzValueEdit}"/>
+                                                <TextBox Text="{Binding GyroTiltInnerDz, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.##}}" Style="{StaticResource DzValueEdit}"/>
                                                 <TextBlock Text="&#176;" Style="{StaticResource DzPercent}"/>
                                                 <ui:Button Command="{Binding ResetGyroTiltInnerCommand}" Style="{StaticResource ResetButton}" ToolTip="{Binding Pad_GyroTilt_Reset_Deadzone, Source={x:Static strings:Strings.Instance}}"/>
                                             </controls:SettingRow>

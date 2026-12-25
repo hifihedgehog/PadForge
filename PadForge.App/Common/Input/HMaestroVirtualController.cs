@@ -2021,7 +2021,7 @@ namespace PadForge.Common.Input
                     // Capture per-subsystem state from the external write.
                     // The user-effects dispatcher mirrors each touched
                     // subsystem (rumble / triggers / mic / lightbar /
-                    // player) verbatim for the grace window, while still
+                    // player) for the grace window, while still
                     // animating subsystems the writer didn't touch.
                     // For a remote DualSense this merged output is forwarded at the
                     // PlayStationEffectWriter chokepoint (issue #138), not here.

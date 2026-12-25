@@ -2762,7 +2762,16 @@ namespace PadForge.Common.Input
                 if (audioL > baseL) baseL = audioL;
                 if (audioR > baseR) baseR = audioR;
             }
+            ScaleMotors(baseL, baseR, ps, out scaledLeft, out scaledRight);
+        }
 
+        /// <summary>Two motor levels through a device's Overall Gain, motor
+        /// strengths and swap. Unchanged with <paramref name="ps"/>
+        /// null.</summary>
+        internal static void ScaleMotors(
+            ushort left, ushort right, PadSetting ps,
+            out ushort scaledLeft, out ushort scaledRight)
+        {
             int overallGain = 100;
             int leftGain = 100;
             int rightGain = 100;
@@ -2774,8 +2783,8 @@ namespace PadForge.Common.Input
                 rightGain = Math.Clamp(TryParseIntStatic(ps.RightMotorStrength, 100), 0, 100);
                 swap = TryParseBool(ps.ForceSwapMotor);
             }
-            double sL = baseL * (leftGain / 100.0) * (overallGain / 100.0);
-            double sR = baseR * (rightGain / 100.0) * (overallGain / 100.0);
+            double sL = left * (leftGain / 100.0) * (overallGain / 100.0);
+            double sR = right * (rightGain / 100.0) * (overallGain / 100.0);
             ushort finalL = (ushort)Math.Clamp(sL, 0, 65535);
             ushort finalR = (ushort)Math.Clamp(sR, 0, 65535);
             if (swap) (finalL, finalR) = (finalR, finalL);

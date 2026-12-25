@@ -111,7 +111,8 @@ namespace PadForge.Common.Input
         {
             // Per-subsystem mirroring: when a host has recently written
             // rumble or lightbar to our virtual, mirror their bytes
-            // verbatim instead of overwriting with PadForge's own values.
+            // instead of overwriting with PadForge's own values. The
+            // rumble comes with this pad's own gains in it.
             // PadForge keeps owning whichever subsystems the external
             // writer DIDN'T touch (animation continues on lightbar if the
             // writer only sent rumble, and vice versa). Same pattern as

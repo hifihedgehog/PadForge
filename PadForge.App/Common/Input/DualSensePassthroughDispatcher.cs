@@ -599,8 +599,9 @@ namespace PadForge.Common.Input
         // publishes the rumble it asserts per device, and this lane writes
         // that rumble into each forwarded frame that does not select rumble
         // itself. A frame with bit 1 set is the game driving rumble and goes
-        // out as the game wrote it. The pass mirrors the game's rumble then
-        // and publishes nothing.
+        // out with the game's, through the pad's own gains
+        // (UserEffectsDispatcher.GameRumbleFor). The pass mirrors the same
+        // rumble then and publishes nothing.
 
         /// <summary>How long a published claim stands without a refresh:
         /// three of the dispatcher's 33 ms passes. A pass that stops running
@@ -1247,9 +1248,9 @@ namespace PadForge.Common.Input
                 // PadForge owns the device's audio session (mirror or a
                 // sound macro — i.e. an active sink), mask the audio
                 // fields so the game's packet can't clobber the speaker
-                // routing / volume / pre-gain mid-stream. Rumble,
-                // triggers, lightbar, and LEDs forward untouched either
-                // way; the game gets the pad back when the sink drops.
+                // routing / volume / pre-gain mid-stream. Triggers,
+                // lightbar and LEDs forward untouched either way, and
+                // the game gets the pad back when the sink drops.
                 byte[] buf = effect.Buffer;
                 bool wantsPath = AudioPassthroughService.WantsSpeakerPath(target.DeviceGuid);
                 bool hasAudioBits = effect.Length > 7
@@ -1293,6 +1294,20 @@ namespace PadForge.Common.Input
                         MaskAudioControl(sanitized);
                     }
                     buf = sanitized;
+                }
+
+                // The game's rumble goes through the pad's own gains. The
+                // slot's other pads read the same buffer, so a frame that
+                // changes is a copy.
+                if (forwardLen >= StandardPayloadSize && RunsAMotor(buf))
+                {
+                    var (right, left) = UserEffectsDispatcher.GameRumbleFor(_padIndex, target.DeviceGuid, buf[2], buf[3]);
+                    if (right != buf[2] || left != buf[3])
+                    {
+                        buf = buf.AsSpan(0, forwardLen).ToArray();
+                        buf[2] = right;
+                        buf[3] = left;
+                    }
                 }
 
                 try

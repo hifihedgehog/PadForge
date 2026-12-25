@@ -39,8 +39,9 @@ namespace PadForge.Common.Input
     /// keeps asserting them for
     /// one frame after the motors drop to zero so the firmware sees the
     /// stop. While a game drives rumble through the pass-through lane,
-    /// the frame carries the game's last rumble bits and motor bytes
-    /// verbatim, including a frame that cleared every rumble bit, which
+    /// the frame carries the game's last rumble bits, and its motors
+    /// through the pad's own gains, as the lane does, including a frame
+    /// that cleared every rumble bit, which
     /// the firmware treats as a stop (SDL3 SDL_hidapi_ps5.c
     /// HIDAPI_DriverPS5_UpdateEffects: "Leaving emulated rumble bits off
     /// will restore audio haptics", and that is how SDL3 stops rumble).
@@ -307,7 +308,7 @@ namespace PadForge.Common.Input
 
             // Per-subsystem external mirroring: when a host has recently
             // written a particular subsystem to the virtual, our dispatch
-            // mirrors that subsystem's bytes verbatim instead of writing
+            // mirrors that subsystem's bytes instead of writing
             // our own animated / configured value. PadForge keeps owning
             // every subsystem the external writer didn't touch, so the
             // animation lightbar (or any other unaffected subsystem)

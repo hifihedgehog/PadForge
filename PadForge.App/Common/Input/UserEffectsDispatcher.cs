@@ -2477,6 +2477,19 @@ namespace PadForge.Common.Input
             return driven;
         }
 
+        /// <summary>A game's rumble as a pad of the slot gets it: through the
+        /// pad's own Overall Gain, motor strengths and swap. The pass and the
+        /// pass-through lane write the same DualSense, so both take it from
+        /// here.</summary>
+        internal static (byte Right, byte Left) GameRumbleFor(int padIndex, Guid device, byte right, byte left)
+        {
+            if ((right | left) == 0) return (right, left);
+            InputManager.ScaleMotors((ushort)(left * 257), (ushort)(right * 257),
+                SettingsManager.FindSettingByInstanceGuidAndSlot(device, padIndex)?.GetPadSetting(),
+                out ushort l, out ushort r);
+            return ((byte)(r >> 8), (byte)(l >> 8));
+        }
+
         private static ExternalSubsystemOverrides GetActiveOverrides(int padIndex)
         {
             var ov = default(ExternalSubsystemOverrides);
@@ -4829,6 +4842,9 @@ namespace PadForge.Common.Input
                     // outer `overrides` is preserved as the read-only external
                     // capture; the per-device copy carries dispatcher adds.
                     var devOverrides = overrides;
+                    if (devOverrides.RumbleRight is byte gameRight && devOverrides.RumbleLeft is byte gameLeft)
+                        (devOverrides.RumbleRight, devOverrides.RumbleLeft) =
+                            GameRumbleFor(_padIndex, ud.InstanceGuid, gameRight, gameLeft);
 
                     // Resolve this device's per-device lighting config.
                     // Falls back to the slot's anchor config if missing

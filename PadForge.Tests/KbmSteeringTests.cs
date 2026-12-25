@@ -203,6 +203,70 @@ namespace PadForge.Tests
             Assert.Equal(first ? new[] { kept, plain } : new[] { plain, kept }, Held("KbmMouseX"));
         }
 
+        /// <summary>The wheel turns with both directions of the stick,
+        /// whatever the game gets from the other one. A player clears that
+        /// row, since winding the stick moves it as well, or puts a trigger
+        /// or a button on it. The wheel read the other direction out of the
+        /// row and stopped.</summary>
+        [Theory]
+        [InlineData("")]
+        [InlineData("Gamepad RightTrigger")]
+        [InlineData("Button 3")]
+        public void TheWheelTurns_WhateverTheOtherRowHolds(string onTheOtherRow)
+        {
+            var pad = Controller();
+            pad.StickConfigs[0].SteeringModeIndex = 1;
+            pad.StickConfigs[0].WindRangeDeg = 360;
+            _service.PushUiExtraSourcesIntoSlotMappingSets();
+            pad.Mappings.Single(m => m.TargetSettingName == "KbmMouseY").SourceDescriptor = onTheOtherRow;
+            _service.PushUiExtraSourcesIntoSlotMappingSets();
+            Assert.Equal(new[] { ("WindingStick", "Axis 0", "Axis 1") }, Held("KbmMouseX"));
+
+            // Three quarters of a turn to the right leave the stick pointing
+            // to the left and the wheel at its lock on the right.
+            KbmRawState sent = default;
+            for (int i = 0; i <= 18; i++)
+            {
+                sent = Sent(Math.Sin(i * Math.PI / 12), -Math.Cos(i * Math.PI / 12));
+                if (onTheOtherRow == "") Assert.Equal(0, sent.MouseDeltaY);
+            }
+            Assert.True(sent.MouseDeltaX > 30000, $"three quarters of a turn to the right sent {sent.MouseDeltaX}");
+        }
+
+        /// <summary>An edit while a layer is open stamps the steering onto
+        /// Base again. It read the stick's axes from the rows of that layer,
+        /// which has none of its own there, and Base lost the stick: the
+        /// wheel stopped, and the row came back empty.</summary>
+        [Fact]
+        public void AnEditOnALayer_LeavesTheWheelOnBaseItsStick()
+        {
+            var pad = Controller();
+            pad.StickConfigs[0].SteeringModeIndex = 1;
+            _service.PushUiExtraSourcesIntoSlotMappingSets();
+            SettingsManager.SlotMappingSets[Slot].ShiftActivators.Add(new ShiftActivator
+            {
+                LayerMask = "Layer_1", LayerName = "Layer 1", Kind = "Button", Descriptor = "Button 9",
+            });
+            void Open(string layer)
+            {
+                pad.ActiveLayerMask = layer;
+                InputService.RefreshMappingsToViewModel(pad);
+                _service.PushUiExtraSourcesIntoSlotMappingSets();
+            }
+            var steered = new[] { ("WindingStick", "Axis 0", "Axis 1") };
+            Open("Layer_1");
+            Assert.Equal(steered, Held("KbmMouseX"));
+            Open("Base");
+            Assert.Equal(steered, Held("KbmMouseX"));
+            Assert.Equal(new[] { ("Direct", "Axis 1", "") }, Held("KbmMouseY"));
+
+            // Off on the layer, the row is the stick's own again.
+            Open("Layer_1");
+            pad.StickConfigs[0].SteeringModeIndex = 0;
+            _service.PushUiExtraSourcesIntoSlotMappingSets();
+            Assert.Equal(new[] { ("Direct", "Axis 0", "") }, Held("KbmMouseX"));
+        }
+
         /// <summary>The cards are made anew when the controller's type
         /// changes, and the device's saved steering goes back into them.</summary>
         [Fact]

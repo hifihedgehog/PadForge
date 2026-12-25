@@ -1507,7 +1507,7 @@ namespace PadForge.Services
                             Target = baseRow.Target, LayerMask = baseRow.LayerMask,
                             Sources = baseRow.Sources.Select(src => src?.Clone()).ToList(),
                         };
-                        ApplySteeringKindToRow(staged, target, padVm, slot);
+                        ApplySteeringKindToRow(staged, target, padVm, slot, ms);
                         baseRow.Sources = staged.Sources;
                     }
                 }
@@ -1520,8 +1520,9 @@ namespace PadForge.Services
         // wheel with the right axes). A source whose device isn't steering on this channel
         // is reverted to a plain Direct mapping on its own axis. An input beside the stick
         // that is no plain axis is left as it is (TakesSteering). Returns true if any source
-        // on the row received a steering kind.
-        private static bool ApplySteeringKindToRow(MappingRow row, string target, PadViewModel padVm, int slot)
+        // on the row received a steering kind. <paramref name="stored"/>: GetDeviceAxisDescriptor.
+        private static bool ApplySteeringKindToRow(MappingRow row, string target, PadViewModel padVm, int slot,
+            MappingSet stored = null)
         {
             if (row?.Sources == null || row.Sources.Count == 0 || padVm == null) return false;
             // Resolve this row's target to a stick index + its X/Y axis targets, covering
@@ -1554,8 +1555,10 @@ namespace PadForge.Services
                     // AngleToAxisY on the Y row still gets X from the X target.
                     if (!string.Equals(cfg.Kind, "MotionLeanX", StringComparison.Ordinal))
                     {
-                        src.Descriptor = GetDeviceAxisDescriptor(padVm, xTarget, src.DeviceGuid);
-                        src.ParamYDescriptor = GetDeviceAxisDescriptor(padVm, yTarget, src.DeviceGuid);
+                        string x = GetDeviceAxisDescriptor(padVm, xTarget, src.DeviceGuid, stored);
+                        string y = GetDeviceAxisDescriptor(padVm, yTarget, src.DeviceGuid, stored);
+                        src.Descriptor = rowIsY ? OtherStickAxis(x, y, src.DeviceGuid) : x;
+                        src.ParamYDescriptor = rowIsY ? y : OtherStickAxis(y, x, src.DeviceGuid);
                     }
                     src.ParamWindRangeDeg = cfg.WindRange;
                     src.ParamWindPower = cfg.WindPower;
@@ -1575,7 +1578,7 @@ namespace PadForge.Services
                     // A normal mapping the user put on this axis (a button, a two-button
                     // neg-pair, an axis) is left untouched: rewriting every source's descriptor
                     // here clobbered neg-pairs down to the primary and broke button→axis maps.
-                    RevertSourceToDirect(src, target, padVm);
+                    RevertSourceToDirect(src, target, padVm, stored);
                 }
             }
             return any;
@@ -2012,10 +2015,11 @@ namespace PadForge.Services
         // (e.g. "Axis 2"), from the UI mappings' primary source or its ExtraSources: the
         // device's first axis there, before a button or a flick stick that shares the row.
         // Its first input when it has no axis on that target, and empty when it has none.
-        private static string GetDeviceAxisDescriptor(PadViewModel padVm, string target, string deviceGuid)
+        // The page shows the rows of the layer that is open, so for a stamp of Base while
+        // another layer is open <paramref name="stored"/> gives its Base rows.
+        private static string GetDeviceAxisDescriptor(PadViewModel padVm, string target, string deviceGuid,
+            MappingSet stored = null)
         {
-            var m = padVm?.Mappings?.FirstOrDefault(x => x.TargetSettingName == target);
-            if (m == null) return "";
             string first = "";
             // True once the device's axis is found.
             bool Read(string descriptor, string owner)
@@ -2027,20 +2031,52 @@ namespace PadForge.Services
                 if (axis || first.Length == 0) first = bare;
                 return axis;
             }
+            if (stored != null)
+            {
+                foreach (var row in stored.Rows)
+                {
+                    if (row?.Sources == null || row.Target != target || (row.LayerMask ?? "Base") != "Base") continue;
+                    foreach (var src in row.Sources)
+                        if (src != null && Read(src.Kind == "AngleToAxisY" ? src.ParamYDescriptor : src.Descriptor, src.DeviceGuid)) break;
+                }
+                return first;
+            }
+            var m = padVm?.Mappings?.FirstOrDefault(x => x.TargetSettingName == target);
+            if (m == null) return "";
             if (Read(m.SourceDescriptor, m.PrimarySourceDeviceGuid) || m.ExtraSources == null) return first;
             foreach (var e in m.ExtraSources)
                 if (e != null && Read(e.Descriptor, e.DeviceGuid)) break;
             return first;
         }
 
+        // The stick's other direction, which a steering mode turns with as well. The row it is
+        // mapped on may be cleared, since winding the stick moves that one too, or hold a
+        // trigger or a button. The stick's own axis is read then.
+        private static string OtherStickAxis(string onItsRow, string steered, string deviceGuid)
+        {
+            if (Engine.Common.Mapping.SourceKindRuntime.SteeringAxisRead(onItsRow) >= 0
+                && !InputManager.AxisRestsAtZero(onItsRow, Guid.TryParse(deviceGuid, out var g) ? SettingsManager.FindDeviceByInstanceGuid(g) : null))
+                return onItsRow;
+            string other = Engine.Common.Mapping.SourceKindRuntime.SteeringAxisRead(steered) switch
+            {
+                0 => "Gamepad LeftStickY", 1 => "Gamepad LeftStickX",
+                3 => "Gamepad RightStickY", 4 => "Gamepad RightStickX",
+                _ => null,
+            };
+            return other == null ? onItsRow
+                : Engine.Common.Mapping.SourceCoercion.IsGamepadAliasDescriptor(steered) ? other
+                : Engine.Common.Mapping.SourceCoercion.ResolveGamepadAlias(other);
+        }
+
         // Reverts ONE source to a plain Direct read of its row's own device axis — but only
         // if it's currently a steering kind. A normal Direct mapping (button, neg-pair, axis)
         // is left untouched so this stamp never rewrites the user's own axis mappings.
-        private static void RevertSourceToDirect(Engine.Data.MappingSource src, string target, PadViewModel padVm)
+        private static void RevertSourceToDirect(Engine.Data.MappingSource src, string target, PadViewModel padVm,
+            MappingSet stored = null)
         {
             if (src == null || !IsSteeringKind(src.Kind)) return;
             src.Kind = "Direct";
-            src.Descriptor = GetDeviceAxisDescriptor(padVm, target, src.DeviceGuid);
+            src.Descriptor = GetDeviceAxisDescriptor(padVm, target, src.DeviceGuid, stored);
             src.ParamYDescriptor = "";
             src.ParamWindRangeDeg = 0; src.ParamWindPower = 0; src.ParamWindUnwindRate = 0;
             src.ParamAngleInnerDz = 0; src.ParamAngleOuterDz = 0;

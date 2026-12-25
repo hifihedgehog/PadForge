@@ -159,14 +159,16 @@ namespace PadForge.Tests
             }
         }
 
-        /// <summary>Non-key KbM targets must be ones the engine routes.</summary>
+        /// <summary>Non-key KbM targets must be ones the engine routes. The
+        /// four Neg names are not among them: they belong to a device's own
+        /// settings, and no row is read under one. A row says which way by
+        /// its sources' Invert.</summary>
         [Fact]
         public void EveryNonKeyKbmTarget_IsRecognized()
         {
             var known = new HashSet<string>(StringComparer.Ordinal)
             {
-                "KbmMouseX", "KbmMouseXNeg", "KbmMouseY", "KbmMouseYNeg",
-                "KbmScroll", "KbmScrollNeg", "KbmScrollH", "KbmScrollHNeg",
+                "KbmMouseX", "KbmMouseY", "KbmScroll", "KbmScrollH",
                 "KbmMBtn0", "KbmMBtn1", "KbmMBtn2", "KbmMBtn3", "KbmMBtn4",
             };
             foreach (var (key, set) in Sets())
@@ -905,8 +907,10 @@ namespace PadForge.Tests
             // True whether middle click is bound elsewhere or not bound at all.
             Assert.DoesNotContain(SetOf("wasd").Rows, r => r.Target == "KbmMBtn2"      // MMB
                 && r.Sources.Any(s => s.Descriptor == "Gamepad RightStick"));
-            Assert.Contains("Gamepad LeftShoulder", DescriptorsOf("wasd", "KbmScrollNeg"));
-            Assert.Contains("Gamepad RightShoulder", DescriptorsOf("wasd", "KbmScroll"));
+            // Valve: SCROLL_DOWN on the left bumper, SCROLL_UP on the right. On
+            // the scroll row a press scrolls down and an inverted one up.
+            Assert.Equal(new[] { ("Gamepad LeftShoulder", false), ("Gamepad RightShoulder", true) },
+                RowOf("wasd", "KbmScroll").Sources.Select(s => (s.Descriptor, s.Invert)));
         }
 
         /// <summary>The cursor-driven genres host the cursor on the LEFT

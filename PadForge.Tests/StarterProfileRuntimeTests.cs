@@ -7,6 +7,7 @@ using PadForge.Engine.Common;
 using PadForge.Engine.Common.Mapping;
 using PadForge.Engine.Data;
 using PadForge.Services;
+using PadForge.SteamWorkshop.Translation;
 using Xunit;
 
 namespace PadForge.Tests
@@ -201,6 +202,124 @@ namespace PadForge.Tests
 
             Assert.True(stuck.Count == 0,
                 "these bindings are asserted with the pad at rest:\n  " + string.Join("\n  ", stuck));
+        }
+
+        // ── Through the passes, with the shift layers at work ───────────
+
+        /// <summary>The two presses a starter keeps for its own switch: Back
+        /// holds Emulation's hotkeys, and a click of the right stick turns
+        /// Space Sim's Precision on and off. The game gets neither.</summary>
+        private static readonly string[] s_kept = { "emulation: ButtonBack", "spacesim: RightThumbButton" };
+
+        /// <summary>
+        /// Every target on a starter's Base layer goes out when one of its
+        /// inputs is pressed alone, as a tap of 60 ms and as a hold of
+        /// 500 ms: from the first pass of the press to its release.
+        ///
+        /// <para>The tests above ask a row's source. A press that opens a
+        /// layer goes to that layer alone, and only the passes show it: both
+        /// clicks of Hotbar and Isometric RPG sat on the triggers that open
+        /// their layers, so neither was ever sent.</para>
+        /// </summary>
+        [Fact]
+        public void EveryBaseTarget_GoesOut_WhenOneOfItsInputsIsPressed()
+        {
+            var silent = new List<string>();
+            int pressed = 0;
+            foreach (var info in StarterProfileCatalog.All)
+            {
+                var profile = info.Build();
+                using var rig = new SlotQuietTests.Rig(new[] { DevGuid }, null, () => new PadSetting()) { MsPerPass = 20 };
+                // A stick pushed left or up reads 0, which an "(Any device)"
+                // source takes only from a pad that says it has the axis.
+                rig.Pads[0].Row.CapAxeCount = 6;
+                for (int slot = 0; slot < profile.SlotCreated.Length; slot++)
+                {
+                    if (!profile.SlotCreated[slot]) continue;
+                    SettingsManager.SlotCreated[slot] = true;
+                    SettingsManager.SlotMappingSets[slot] = InputService.CloneMappingSetDeep(profile.SlotMappingSets[slot]);
+                    rig.Im.SlotControllerTypes[slot] = (VirtualControllerType)profile.SlotControllerTypes[slot];
+                    if (slot == 0) continue;   // the rig's pad is on slot 0 already
+                    var setting = new UserSetting { InstanceGuid = DevGuid, MapTo = slot };
+                    setting.SetPadSetting(new PadSetting());
+                    SettingsManager.UserSettings.Items.Add(setting);
+                }
+                for (int slot = 0; slot < profile.SlotCreated.Length; slot++)
+                {
+                    if (!profile.SlotCreated[slot]) continue;
+                    foreach (var target in BaseRows(SettingsManager.SlotMappingSets[slot]).GroupBy(r => r.Target))
+                    {
+                        var inputs = target.SelectMany(r => r.Sources)
+                            .Where(s => s.Descriptor.StartsWith("Gamepad ", StringComparison.Ordinal)).ToList();
+                        pressed += inputs.Count;
+                        if (!inputs.Any(s => GoesOut(rig, slot, target.Key, s)))
+                            silent.Add($"{info.Key}: {target.Key}");
+                    }
+                }
+            }
+            Assert.True(pressed > 200, $"only {pressed} inputs pressed; the catalog is not covered");
+            Assert.True(silent.SequenceEqual(s_kept),
+                "only " + string.Join(" and ", s_kept) + " may stay silent when pressed, but these do:\n  " + string.Join("\n  ", silent));
+        }
+
+        /// <summary>Presses one input, short and long, and looks at what the
+        /// slot sends on each pass and after the release.</summary>
+        private static bool GoesOut(SlotQuietTests.Rig rig, int slot, string target, MappingSource source)
+        {
+            bool goes = true;
+            var state = new CustomInputState();
+            foreach (int ms in new[] { 60, 500 })
+            {
+                // The press before may have turned a layer on.
+                InputManager.ClearAllShiftRuntime();
+                Reset(state);
+                Assert.True(Press(state, source.Descriptor, source.HalfAxis && source.Invert), source.Descriptor);
+                Put(rig.Pads[0].Pad, state);
+                for (int t = 0; t < ms; t += rig.MsPerPass)
+                {
+                    rig.Pass();
+                    goes &= Sent(rig.Im, slot, target);
+                }
+                Reset(state);
+                Put(rig.Pads[0].Pad, state);
+                rig.Pass();
+                goes &= !Sent(rig.Im, slot, target);
+            }
+            return goes;
+        }
+
+        private static void Put(WebControllerDevice pad, CustomInputState state)
+        {
+            for (int i = 0; i < 16; i++) pad.UpdateButton(i, state.Buttons[i]);
+            for (int i = 0; i < 6; i++) pad.UpdateAxis(i, state.Axis[i]);
+            pad.UpdatePov(state.Povs[0]);
+        }
+
+        /// <summary>Whether a slot's output carries the target. A target
+        /// nothing reads is never sent.</summary>
+        private static bool Sent(InputManager im, int slot, string target)
+        {
+            var kbm = im.CombinedKbmRawStates[slot];
+            var pad = im.CombinedOutputStates[slot];
+            bool Far(short v) => Math.Abs((int)v) > short.MaxValue / 2;
+            if (target.StartsWith("KbmKey", StringComparison.Ordinal))
+                return kbm.GetKey(Convert.ToByte(target.Substring(6), 16));
+            if (target.StartsWith("KbmMBtn", StringComparison.Ordinal))
+                return kbm.GetMouseButton(target[7] - '0');
+            return target switch
+            {
+                "KbmMouseX" => Far(kbm.MouseDeltaX),
+                "KbmMouseY" => Far(kbm.MouseDeltaY),
+                "KbmScroll" => Far(kbm.ScrollDelta),
+                "KbmScrollH" => Far(kbm.ScrollDeltaH),
+                "LeftThumbAxisX" => Far(pad.ThumbLX),
+                "LeftThumbAxisY" => Far(pad.ThumbLY),
+                "RightThumbAxisX" => Far(pad.ThumbRX),
+                "RightThumbAxisY" => Far(pad.ThumbRY),
+                "LeftTrigger" => pad.LeftTrigger > 0,
+                "RightTrigger" => pad.RightTrigger > 0,
+                _ => pad.IsButtonPressed(XInputTargetTable.BitForTarget(target)),
+            };
         }
 
         // ── The specific claims the profiles make ───────────────────────

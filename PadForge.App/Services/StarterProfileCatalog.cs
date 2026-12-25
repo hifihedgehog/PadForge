@@ -156,7 +156,6 @@ namespace PadForge.Services
         // Keyboard + mouse targets.
         private const string MouseX = "KbmMouseX", MouseY = "KbmMouseY";
         private const string Scroll = "KbmScroll", ScrollH = "KbmScrollH";
-        private const string ScrollNeg = "KbmScrollNeg";
         private const string MLeft = "KbmMBtn0", MRight = "KbmMBtn1", MMiddle = "KbmMBtn2";
 
         /// <summary>The cursor pair every mouse-driving starter profile
@@ -300,9 +299,11 @@ namespace PadForge.Services
                 Row(Key(VkF), Src(PadY), Src("Gamepad Paddle2")),       // Flashlight
                 // Valve labels these Previous / Next Weapon and binds them to
                 // the wheel rather than letter keys, which is what makes them
-                // work in games that number their slots differently.
-                Row(ScrollNeg, Src(PadLB)),
-                Row(Scroll, Src(PadRB)),
+                // work in games that number their slots differently. Previous
+                // is the wheel's step down and Next its step up. Both are
+                // sources of the one scroll row, where a press scrolls down
+                // and an inverted press up.
+                Row(Scroll, Src(PadLB), Src(PadRB, invert: true)),
                 Row(Key(VkShift), Src(PadLS)),  // Sprint
 
                 Row(Key(Vk1), Src(PadUp)),
@@ -336,15 +337,20 @@ namespace PadForge.Services
                 Row(Key(VkA), Left(PadLX)),
                 Row(Key(VkD), Right(PadLX)),
 
-                Row(MLeft, Src(PadRT)),
-                Row(MRight, Src(PadLT)),
+                // The clicks sit on the bumpers, because the triggers open the
+                // banks below and an opener's press goes to its layer alone.
+                // The hands stay as in the other starters, left click right.
+                // An index finger holds a click with both thumbs on the
+                // sticks, and with a bank open as well.
+                Row(MLeft, Src(PadRB)),
+                Row(MRight, Src(PadLB)),
 
                 Row(Key(VkSpace), Src(PadA)),
                 Row(Key(VkEscape), Src(PadB)),
                 Row(Key(VkTab), Src(PadX)),
                 Row(Key(VkF), Src(PadY)),
-                Row(Key(VkR), Src(PadLB)),
-                Row(Key(VkC), Src(PadRB)),
+                Row(Key(VkR), Src(PadLeft)),
+                Row(Key(VkC), Src(PadRight)),
                 Row(Key(VkShift), Src(PadLS)),
                 Row(Key(VkV), Src(PadRS)),
                 Row(Key(VkM), Src(PadBack)),
@@ -631,9 +637,12 @@ namespace PadForge.Services
                 Row(MRight, Src(PadLT)),
                 Row(MMiddle, Src(PadRS)),
 
-                // The two modifiers the genre lives on.
+                // The two modifiers the genre lives on. RB opens the number
+                // wheel below, and an opener's press goes to its layer alone,
+                // so Ctrl is the left stick's click: the left thumb holds it
+                // while RT clicks or RB picks a number.
                 Row(Key(VkShift), Src(PadLB)),
-                Row(Key(VkControl), Src(PadRB)),
+                Row(Key(VkControl), Src(PadLS)),
 
                 Row(Key(VkSpace), Src(PadA)),
                 Row(Key(VkEscape), Src(PadB)),
@@ -673,12 +682,16 @@ namespace PadForge.Services
                 Row(Key(VkLeft), Left(PadRX), Src(PadLeft)),
                 Row(Key(VkRight), Right(PadRX), Src(PadRight)),
 
-                Row(MLeft, Src(PadRT)),
-                Row(MRight, Src(PadLT)),
+                // Larian's A interacts and X opens the context menu, which are
+                // the left and the right click of a mouse-only game. The
+                // triggers open the two wheels below, and an opener's press
+                // goes to its layer alone.
+                Row(MLeft, Src(PadA)),
+                Row(MRight, Src(PadX)),
 
-                Row(Key(VkSpace), Src(PadA), Src(PadUp)),   // pause, and jump on the D-pad
+                Row(Key(VkSpace), Src(PadUp)),  // pause, and jump
                 Row(Key(VkEscape), Src(PadB)),
-                Row(Key(VkI), Src(PadX)),       // inventory
+                Row(Key(VkI), Src(PadBack)),    // inventory
                 Row(Key(VkReturn), Src(PadY)),  // Larian's End Turn
                 Row(Key(VkTab), Src(PadRS)),    // highlight interactables
 
@@ -689,7 +702,7 @@ namespace PadForge.Services
 
                 // Larian's D-pad examines and toggles stealth. Cycling
                 // interactables shares the camera's arrow rows above, and
-                // jump shares A's Space row, so neither duplicates a target.
+                // jump shares the pause row, so neither duplicates a target.
                 Row(Key(VkV), Src(PadDown)),       // examine
                 Row(Key(VkF5), Src(PadStart)),     // quicksave
             });
@@ -1399,8 +1412,7 @@ namespace PadForge.Services
                 set.Rows.Add(LayerRow(layer, Key(keys[i]), Src(buttons[i])));
 
             // Every physical input this bank consumes: its eight slots plus the
-            // trigger that opens it (holding LT to reach the bank must not also
-            // hold the left click LT drives on Base).
+            // trigger that opens it.
             var consumed = new HashSet<string>(StringComparer.Ordinal) { activator };
             for (int i = 0; i < n; i++) consumed.Add(buttons[i]);
 

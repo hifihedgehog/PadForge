@@ -1261,6 +1261,44 @@ function Seed-AudioDsp {
 # attributes by NAME rather than by position, so unlike the macro elements
 # these carry no ordering hazard. Idempotent: a second call finds them and
 # leaves them alone.
+#
+# Set-MouseSteeringRow, above it, holds one row more that is staged for one
+# frame alone. Slot 0's Left Stick X reads the merged mouse's Mouse Travel X
+# with Centering on Spring while $script:MouseSteering is set
+# (Capture-MouseSteering). The first write after that gives the row its own
+# sources back.
+$script:MouseSteering = $false
+$script:SteeredRowBefore = $null
+function Set-MouseSteeringRow {
+    param([xml]$Doc, $Set)
+    $row = $Set.SelectSingleNode("Row[@Target='LeftThumbAxisX' and @LayerMask='Base']")
+    if (-not $script:MouseSteering) {
+        if ($row -and $null -ne $script:SteeredRowBefore) {
+            $row.InnerXml = $script:SteeredRowBefore
+            Write-Host "  slot 0 Left Stick X: its own sources are back"
+        }
+        $script:SteeredRowBefore = $null
+        return
+    }
+    $mouse = $null
+    foreach ($d in $Doc.PadForgeSettings.SelectNodes("Devices/Device")) {
+        $n = $d.SelectSingleNode("InstanceName")
+        if ($n -and $n.InnerText -like "*All Mice (Merged)*") { $mouse = $d.SelectSingleNode("InstanceGuid").InnerText; break }
+    }
+    if (-not $row -or -not $mouse) {
+        Write-Host "  !! slot 0 has no Left Stick X row, or the list has no merged mouse -- pad-mouse-steering has no row to show" -ForegroundColor Red
+        return
+    }
+    if ($null -eq $script:SteeredRowBefore) { $script:SteeredRowBefore = $row.InnerXml }
+    $row.InnerXml = ""
+    $src = $Doc.CreateElement("Source")
+    $src.SetAttribute("DeviceGuid", $mouse)
+    $src.SetAttribute("Kind", "Direct")
+    $src.SetAttribute("Descriptor", "Mouse Travel X")
+    $src.SetAttribute("ParamTravelCentering", "Spring")
+    $row.AppendChild($src) | Out-Null
+    Write-Host "  slot 0 Left Stick X: Mouse Travel X, Centering on Spring" -ForegroundColor Green
+}
 function Write-SlotStructures {
     param([xml]$Doc)
     $setsNode = $Doc.PadForgeSettings.SelectSingleNode("SlotMappingSets")
@@ -1425,6 +1463,7 @@ function Write-SlotStructures {
     } else {
         Write-Host "  !! no slot 0 Right Stick X source -- mapping-source-shaping shows no shaping rows" -ForegroundColor Red
     }
+    Set-MouseSteeringRow -Doc $Doc -Set $set
     #   Slot 1 (PlayStation), Motion Roll: R1 rolls right and L1, inverted,
     #   rolls left, the pair "+ Opposite Direction" builds. Two sources
     #   keep the row out of the compact trivial rendering, so selecting it
@@ -5665,6 +5704,7 @@ function Set-TestInputsMore {
 # panel's top the CC Outputs bars lay under the frame in the 6.1.0 run.
 $script:DevicePanelAnchors = @{
     "devices-power" = "Settings"
+    "devices-sdl-mapping" = "SDL Mapping"
     "devices-move"  = "Test Inputs"
     "midi-input"    = "Test Inputs"
     "midi-input-mode-devices-page" = "Test Inputs"
@@ -10495,6 +10535,98 @@ function Capture-RowOptionShots {
     Drop-RowPick | Out-Null
 }
 
+# The SDL Mapping card (#600 item 45) of the DualSense on the Xbox slot, from
+# its title down with its More row open: how SDL reads the controller, its
+# row, and beside each row of the slot the place SDL's row gives it
+# (features/controller-database.md). The Right Trigger row reads "differs",
+# since Write-SlotStructures made its source a Rapid Trigger. SDL reads only
+# a controller that is connected, so this frame needs a real DualSense: a
+# stand-in row's card says that the device is not connected, and then the
+# frame is refused. A start of PadForge can take the controller away for some
+# seconds, so the reading is waited for.
+function Read-SdlMappingTexts {
+    $page = Find-UIA -Aid "DevicesPageView"
+    $panel = if ($page) { Find-UIA -Parent $page -Aid "Devices_PanelScroll" } else { $null }
+    if (-not $panel) { return }
+    $texts = New-Object System.Windows.Automation.PropertyCondition(
+        [System.Windows.Automation.AutomationElement]::ControlTypeProperty,
+        [System.Windows.Automation.ControlType]::Text)
+    foreach ($el in (Find-AllSafe $panel $texts)) { try { "$($el.Current.Name)" } catch { } }
+}
+function Capture-SdlMappingCard {
+    if (-not (Want "devices-sdl-mapping") -or $script:RefusedShots -contains "devices-sdl-mapping") { return }
+    Write-Host "[7.0.0] Devices: the SDL Mapping card"
+    Nav "Devices"; Start-Sleep -Milliseconds 800
+    if (-not (Select-DeviceByName36 "DualSense Wireless Controller")) {
+        Refuse-Shots @("devices-sdl-mapping") "no DualSense Wireless Controller row"
+        Close-DeviceFolds
+        return
+    }
+    $readAs = @()
+    $clock = [System.Diagnostics.Stopwatch]::StartNew()
+    while ($readAs.Count -eq 0 -and $clock.Elapsed.TotalSeconds -lt 30) {
+        $readAs = @(Read-SdlMappingTexts | Where-Object { $_.StartsWith("A gamepad, ", [StringComparison]::Ordinal) })
+        if ($readAs.Count -eq 0) { Start-Sleep -Seconds 1 }
+    }
+    if ($readAs.Count -eq 0) {
+        Refuse-Shots @("devices-sdl-mapping") "SDL reads no DualSense. This frame needs one that is connected"
+        Close-DeviceFolds
+        return
+    }
+    Write-Host "  read as: $($readAs[0])"
+    $more = Find-UIA -Aid "Devices_More_SdlMapping"
+    $fold = $null
+    try {
+        $fold = $more.GetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern)
+        $fold.Expand()
+        Start-Sleep -Milliseconds 600
+    } catch { }
+    $differs = @(Read-SdlMappingTexts | Where-Object { $_.EndsWith(", differs", [StringComparison]::Ordinal) })
+    if ($fold -and $differs.Count -gt 0) {
+        Write-Host "  marked: $($differs -join ' | ')"
+        Cap-Device "devices-sdl-mapping"
+    } else {
+        Refuse-Shots @("devices-sdl-mapping") "the card's More row shows no row of the Xbox slot that differs from SDL's"
+    }
+    if ($fold) { try { $fold.Collapse() } catch { } }
+    Close-DeviceFolds
+}
+
+# A row that a mouse steers (#600, features/mouse-steering.md): Left Stick X
+# of the Xbox slot on Mouse Travel X with Centering on Spring, open in the
+# List view with its settings. The merged mouse joins the slot for it, as the
+# two mice of Capture-PeripheralTabs do, so it runs after every other shot of
+# that slot's rows. Two restarts: the assignment, then the row
+# (Set-MouseSteeringRow).
+function Capture-MouseSteering {
+    if (-not (Want "pad-mouse-steering") -or $script:RefusedShots -contains "pad-mouse-steering") { return }
+    Write-Host "[7.0.0] Xbox slot: a row that a mouse steers"
+    $okS = Ensure-DeviceAssigned -DeviceNamePart "All Mice (Merged)" -PadIndex 0 -SlotType 0 `
+        -XmlPath $PadForgeXml -ExePath $PadForgeExe
+    if (-not (@($okS)[-1] -eq $true)) {
+        Refuse-Shots @("pad-mouse-steering") "the merged mouse was not staged on the Xbox slot"
+        return
+    }
+    $script:MouseSteering = $true
+    Ensure-MacrosLoaded -XmlPath $PadForgeXml -ExePath $PadForgeExe | Out-Null
+    # The next write of the settings file gives the row its own sources back.
+    $script:MouseSteering = $false
+    Start-Sleep -Milliseconds 2000
+    $script:uiaWin = [System.Windows.Automation.AutomationElement]::FromHandle([IntPtr]$script:hwnd)
+    $ppS = Open-SlotPage -Type 0 -Label "Xbox slot (Mouse Steering)"
+    if ($ppS) { Dismiss-AssignBanner | Out-Null }
+    $steerRow = if ($ppS -and (Tab "Mappings")) { Select-MappingRow -Output "Left Stick X" } else { $null }
+    $steerName = ""
+    if ($steerRow) {
+        try { $steerName = "$($steerRow.Current.Name)" } catch { }
+        try { $steerRow.GetCurrentPattern([System.Windows.Automation.ScrollItemPattern]::Pattern).ScrollIntoView() } catch { }
+        Start-Sleep -Milliseconds 600
+    }
+    if ($steerName -like "*Mouse Travel*" -and (Find-UIA -Name "Travel to Full Lock")) { Cap "pad-mouse-steering" }
+    else { Refuse-Shots @("pad-mouse-steering") "the Left Stick X row did not open on Mouse Travel X (it reads '$steerName')" }
+    Drop-RowPick | Out-Null
+}
+
 
 # The Voice Macros dialog, opened from the picked microphone's Settings card.
 function Capture-VoiceDialog {
@@ -11263,7 +11395,8 @@ if ($Only.Count -gt 0) {
     # assignment made through the Devices page, so this stages the way the 2D
     # entry does, then lets Ensure-MacrosLoaded write the rows these shots show
     # (Write-SlotStructures) with the app closed.
-    $xboxGridShots = @("pad-mappings", "mapping-source-shaping", "mapping-sensitivity", "mapping-rapid-trigger", "pad-stick-trim", "icon-picker")
+    $xboxGridShots = @("pad-mappings", "mapping-source-shaping", "mapping-sensitivity", "mapping-rapid-trigger", "pad-stick-trim", "icon-picker",
+        "devices-sdl-mapping", "pad-mouse-steering")
     $gridWanted = @($xboxGridShots | Where-Object { Want $_ })
     $motionWanted = Want "mapping-motion-rows"
     if ($gridWanted.Count -gt 0 -or $motionWanted) {
@@ -11311,6 +11444,7 @@ if ($Only.Count -gt 0) {
                     # for, and the last leaves a fresh process behind it.
                     Capture-RowOptionShots
                 } else { Refuse-Shots $gridWanted "the Xbox slot's Mappings tab did not open" }
+                Capture-SdlMappingCard
             }
             if ($motionWanted) {
                 $ppP = Open-SlotPage -Type 1 -Label "PlayStation slot (Motion Roll)"
@@ -11335,6 +11469,7 @@ if ($Only.Count -gt 0) {
     Capture-RemotePlayLive
     Capture-WatchShots
     Capture-UninstallPreviews
+    Capture-MouseSteering
     Capture-PeripheralTabs
     Capture-ScreenColorLighting
     Capture-FalconPadShots
@@ -12115,6 +12250,9 @@ if ($menuSeen -lt 1) {
     else { Refuse-Shots $menuShots "the Xbox slot's page did not open" }
 }
 
+# --- The SDL Mapping card, while the Xbox slot is as the staging made it ---
+Capture-SdlMappingCard
+
 # --- Mapping source picker: Wii-family gated sources (#146/#151/#154) ---
 # Each Wii device is swapped onto the XBOX slot (SlotNumber 1) ALONE so its
 # mapping grid is single-source. The Xbox slot's normal captures are already done
@@ -12425,6 +12563,7 @@ Write-Host ""
 Write-Host "=== 5.1.0 surfaces ===" -ForegroundColor Cyan
 try {
     Capture-UninstallPreviews
+    Capture-MouseSteering
     Capture-PeripheralTabs
     Capture-ScreenColorLighting
     Capture-FalconPadShots

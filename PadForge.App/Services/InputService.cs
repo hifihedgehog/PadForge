@@ -11853,6 +11853,7 @@ namespace PadForge.Services
                 // may be one a direct backend finds by its own collection,
                 // so the host walks the present collections again as well.
                 _peripheralHost?.DevicesChanged();
+                SettingsManager.DropUnusedWebPads();
                 SyncDevicesList();
                 RefreshVoiceObjects();
                 RefreshChatObjects();

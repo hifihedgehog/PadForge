@@ -654,6 +654,45 @@ namespace PadForge.Common.Input
             return removed;
         }
 
+        /// <summary>The most rows kept of web controller pads that nothing
+        /// uses.</summary>
+        internal const int MostUnusedWebPads = 64;
+
+        /// <summary>Drops the rows of web controller pads that are offline and
+        /// that no assignment and no profile names, all but the
+        /// <see cref="MostUnusedWebPads"/> seen last. The web controller's main
+        /// address takes any client in the network, and the client picks its
+        /// ID and its layout, so without a bound the settings file grows with
+        /// each made-up one. A row the user gave a name stays too. For the
+        /// window's thread, where the profiles change. Returns the number
+        /// dropped.</summary>
+        internal static int DropUnusedWebPads()
+        {
+            var devices = UserDevices;
+            if (devices == null) return 0;
+            lock (devices.SyncRoot)
+            {
+                var away = devices.Items.FindAll(d => d != null && !d.IsOnline && string.IsNullOrEmpty(d.DisplayName)
+                    && d.DevicePath != null && d.DevicePath.StartsWith("web://", StringComparison.Ordinal));
+                if (away.Count <= MostUnusedWebPads) return 0;
+
+                var used = new HashSet<Guid>();
+                if (UserSettings is { } settings)
+                    lock (settings.SyncRoot)
+                        foreach (var us in settings.Items)
+                            if (us != null) used.Add(us.InstanceGuid);
+                // The default profile's entries are in its snapshot while
+                // another profile is active.
+                foreach (var profile in Profiles.Append(PendingDefaultSnapshot))
+                    foreach (var entry in profile?.Entries ?? Array.Empty<ProfileEntry>())
+                        if (entry != null) used.Add(entry.InstanceGuid);
+
+                var gone = away.Where(d => !used.Contains(d.InstanceGuid))
+                    .OrderByDescending(d => d.DateUpdated).Skip(MostUnusedWebPads).ToHashSet();
+                return devices.Items.RemoveAll(gone.Contains);
+            }
+        }
+
         // ─────────────────────────────────────────────
         //  UserSetting management
         // ─────────────────────────────────────────────

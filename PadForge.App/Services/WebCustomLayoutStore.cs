@@ -169,7 +169,7 @@ namespace PadForge.Services
             return text.Substring(0, char.IsHighSurrogate(text[most - 1]) ? most - 1 : most);
         }
 
-        private static bool IsSafeId(string id)
+        internal static bool IsSafeId(string id)
         {
             if (string.IsNullOrEmpty(id) || id.Length > 32) return false;
             foreach (char c in id)

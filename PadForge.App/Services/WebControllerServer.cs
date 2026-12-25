@@ -123,11 +123,26 @@ namespace PadForge.Services
         internal bool IsRunning => _running;
         internal long Generation => Volatile.Read(ref _startGeneration);
 
+        /// <summary>The most pads that keep a number while they are
+        /// away.</summary>
+        internal const int MostNumberedPads = 64;
+
         internal int? AllocateClientNumber(long generation, string compositeKey, string typeKey)
         {
             lock (_registrationLock)
             {
                 if (!IsServing(generation)) return null;
+                // A client picks its own ID, so without a bound the numbers
+                // grow with each made-up one. Past it the pads that are away
+                // give theirs up. A connected pad keeps its own.
+                if (_clientPadIds.Count >= MostNumberedPads && !_clientPadIds.ContainsKey(compositeKey))
+                {
+                    foreach (string pad in _clientPadIds.Keys)
+                        if (!_clients.ContainsKey(pad)) _clientPadIds.TryRemove(pad, out _);
+                    foreach (string type in _typePadCounters.Keys)
+                        if (!_clientPadIds.Keys.Any(pad => pad.StartsWith(type + ":", StringComparison.Ordinal)))
+                            _typePadCounters.TryRemove(type, out _);
+                }
                 return _clientPadIds.GetOrAdd(compositeKey,
                     _ => _typePadCounters.AddOrUpdate(typeKey, 1, (_, value) => value + 1));
             }
@@ -1458,15 +1473,12 @@ namespace PadForge.Services
             {
                 // Extract client ID from query string.
                 var clientId = play?.Id ?? ctx.Request.QueryString["id"] ?? Guid.NewGuid().ToString("N");
+                if (play == null && clientId.Length > MaxClientIdLength) clientId = clientId.Substring(0, MaxClientIdLength);
                 var clientType = (play == null ? ctx.Request.QueryString["type"] : null) ?? "xbox360";
-                var layoutParam = play != null ? PlayLayout : ctx.Request.QueryString["layout"] ?? "xbox360";
                 // Only a Web Menus socket (#471) makes a menu surface, and only
                 // a pad Remote Play let in is one of its pads. Another page
                 // naming either layout gets the default one.
-                if ((layoutParam.Equals(WebControllerDevice.MenusLayoutKey, StringComparison.OrdinalIgnoreCase)
-                     && !clientType.Equals(WebControllerDevice.MenusLayoutKey, StringComparison.OrdinalIgnoreCase))
-                    || (play == null && layoutParam.Equals(PlayLayout, StringComparison.OrdinalIgnoreCase)))
-                    layoutParam = "xbox360";
+                var layoutParam = play != null ? PlayLayout : LayoutKeyOf(ctx.Request.QueryString["layout"]);
                 // The cheap pre-filter must not reject a client whose id is
                 // already registered: that is a reconnect the locked
                 // registration below retires and replaces (#402 review). It
@@ -2678,6 +2690,22 @@ namespace PadForge.Services
             foreach (var d in LayoutDefs)
                 if (d.TypeKey == k) return d;
             return LayoutDefs[0];
+        }
+
+        /// <summary>The longest ID a client gives its pad. A page's has 36
+        /// characters, and the ID goes into the pad's row in the settings
+        /// file.</summary>
+        internal const int MaxClientIdLength = 64;
+
+        /// <summary>The key a pad connects under: a stock layout's, the
+        /// forwarded gamepad's (#402) or a built pad's own (#296). Each key is
+        /// a product of its own in the device list, so a name no page offers
+        /// is the default layout and not one more product.</summary>
+        internal static string LayoutKeyOf(string layout)
+        {
+            string key = layout?.Trim().ToLowerInvariant() ?? "";
+            bool built = key.StartsWith("custom:", StringComparison.Ordinal) && WebCustomLayoutStore.IsSafeId(key.Substring(7));
+            return key == "gamepad" || built ? key : ResolveLayout(key).TypeKey;
         }
 
         private static readonly Dictionary<string, (string kind, int code)> _targetInputMap = new()

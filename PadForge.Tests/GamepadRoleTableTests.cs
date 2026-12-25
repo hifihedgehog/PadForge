@@ -119,6 +119,7 @@ namespace PadForge.Tests
         [InlineData(VirtualControllerType.Extended, "steam-deck", "full")]
         [InlineData(VirtualControllerType.Extended, "steam-deck", "dualsense")]
         [InlineData(VirtualControllerType.Extended, "steam-deck", "unlisted")]
+        [InlineData(VirtualControllerType.Extended, "steam-deck-composite", "full")]
         [InlineData(VirtualControllerType.Extended, "steam-controller", "full")]
         [InlineData(VirtualControllerType.Extended, "steam-controller", "dualsense")]
         [InlineData(VirtualControllerType.Extended, "steam-controller", "unlisted")]
@@ -147,9 +148,12 @@ namespace PadForge.Tests
             ["switch2-pro-controller unlisted"] =
                 "RawAxis0=Axis 0; RawAxis1=Axis 1; RawAxis2=Axis 3; RawAxis3=Axis 4; RawBtn0=Button 0; RawBtn1=Button 1; RawBtn10=POV 0 Left; RawBtn11=POV 0 Up; RawBtn12=Button 4; RawBtn13=Axis 2; RawBtn14=Button 6; RawBtn15=Button 8; RawBtn16=Button 10; RawBtn2=Button 2; RawBtn3=Button 3; RawBtn4=Button 5; RawBtn5=Axis 5; RawBtn6=Button 7; RawBtn7=Button 9; RawBtn8=POV 0 Down; RawBtn9=POV 0 Right",
             ["steam-deck full"] =
+                "RawAxis0=Axis 0; RawAxis1=Axis 1; RawAxis2=Axis 2; RawAxis3=Axis 3; RawAxis4=Axis 4; RawAxis5=Axis 5; RawBtn0=Button 0; RawBtn1=Button 1; RawBtn10=Button 10; RawBtn11=Button 11; RawBtn12=Button 12; RawBtn13=Button 13; RawBtn14=Button 14; RawBtn15=Button 15; RawBtn16=Button 16; RawBtn17=Button 17; RawBtn2=Button 2; RawBtn3=Button 3; RawBtn4=Button 4; RawBtn5=Button 5; RawBtn6=Button 6; RawBtn7=Button 7; RawBtn8=Button 8; RawBtn9=Button 9; RawPov0Down=POV 0 Down; RawPov0Left=POV 0 Left; RawPov0Right=POV 0 Right; RawPov0Up=POV 0 Up; MotionGyro=Motion Gyro; MotionAccel=Motion Accel",
+            // The composite preset alone sends the trackpads.
+            ["steam-deck-composite full"] =
                 "RawAxis0=Axis 0; RawAxis1=Axis 1; RawAxis2=Axis 2; RawAxis3=Axis 3; RawAxis4=Axis 4; RawAxis5=Axis 5; RawBtn0=Button 0; RawBtn1=Button 1; RawBtn10=Button 10; RawBtn11=Button 11; RawBtn12=Button 12; RawBtn13=Button 13; RawBtn14=Button 14; RawBtn15=Button 15; RawBtn16=Button 16; RawBtn17=Button 17; RawBtn2=Button 2; RawBtn3=Button 3; RawBtn4=Button 4; RawBtn5=Button 5; RawBtn6=Button 6; RawBtn7=Button 7; RawBtn8=Button 8; RawBtn9=Button 9; RawPov0Down=POV 0 Down; RawPov0Left=POV 0 Left; RawPov0Right=POV 0 Right; RawPov0Up=POV 0 Up; TouchpadX1=Touchpad 0 Finger 0 X; TouchpadY1=Touchpad 0 Finger 0 Y; TouchpadX2=Touchpad 1 Finger 0 X; TouchpadY2=Touchpad 1 Finger 0 Y; TouchpadContact1=Touchpad 0 Finger 0 Down; TouchpadContact2=Touchpad 1 Finger 0 Down; MotionGyro=Motion Gyro; MotionAccel=Motion Accel",
             ["steam-deck dualsense"] =
-                "RawAxis0=Axis 0; RawAxis1=Axis 1; RawAxis2=Axis 2; RawAxis3=Axis 3; RawAxis4=Axis 4; RawAxis5=Axis 5; RawBtn0=Button 0; RawBtn1=Button 1; RawBtn10=Button 10; RawBtn11=Button 11; RawBtn16=Button 16; RawBtn2=Button 2; RawBtn3=Button 3; RawBtn4=Button 4; RawBtn5=Button 5; RawBtn6=Button 6; RawBtn7=Button 7; RawBtn8=Button 8; RawBtn9=Button 9; RawPov0Down=POV 0 Down; RawPov0Left=POV 0 Left; RawPov0Right=POV 0 Right; RawPov0Up=POV 0 Up; TouchpadX1=Touchpad 0 Finger 0 X; TouchpadY1=Touchpad 0 Finger 0 Y; TouchpadContact1=Touchpad 0 Finger 0 Down; MotionGyro=Motion Gyro; MotionAccel=Motion Accel",
+                "RawAxis0=Axis 0; RawAxis1=Axis 1; RawAxis2=Axis 2; RawAxis3=Axis 3; RawAxis4=Axis 4; RawAxis5=Axis 5; RawBtn0=Button 0; RawBtn1=Button 1; RawBtn10=Button 10; RawBtn11=Button 11; RawBtn16=Button 16; RawBtn2=Button 2; RawBtn3=Button 3; RawBtn4=Button 4; RawBtn5=Button 5; RawBtn6=Button 6; RawBtn7=Button 7; RawBtn8=Button 8; RawBtn9=Button 9; RawPov0Down=POV 0 Down; RawPov0Left=POV 0 Left; RawPov0Right=POV 0 Right; RawPov0Up=POV 0 Up; MotionGyro=Motion Gyro; MotionAccel=Motion Accel",
             ["steam-deck unlisted"] =
                 "RawAxis0=Axis 0; RawAxis1=Axis 1; RawAxis2=Axis 2; RawAxis3=Axis 3; RawAxis4=Axis 4; RawAxis5=Axis 5; RawBtn0=Button 0; RawBtn1=Button 1; RawBtn10=Button 10; RawBtn2=Button 2; RawBtn3=Button 3; RawBtn4=Button 4; RawBtn5=Button 5; RawBtn6=Button 6; RawBtn7=Button 7; RawBtn8=Button 8; RawBtn9=Button 9; RawPov0Down=POV 0 Down; RawPov0Left=POV 0 Left; RawPov0Right=POV 0 Right; RawPov0Up=POV 0 Up",
             ["steam-controller full"] =

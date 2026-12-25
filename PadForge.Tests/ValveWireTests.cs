@@ -5,6 +5,7 @@ using System.Linq;
 using System.Reflection;
 using PadForge.Common.Input;
 using PadForge.Engine;
+using PadForge.Engine.Data;
 using PadForge.Models2D;
 using PadForge.Services;
 using PadForge.ViewModels;
@@ -55,6 +56,38 @@ namespace PadForge.Tests
         [InlineData(null, NintendoPreviewMap.Family.None)]
         public void FamilyOf_ResolvesEveryIdPrefixInTheRightOrder(string id, NintendoPreviewMap.Family want)
             => Assert.Equal(want, NintendoPreviewMap.FamilyOf(id));
+
+        /// <summary>A preset has trackpad rows, and takes trackpads from the
+        /// automap, exactly when the report PadForge builds for it carries
+        /// them. The plain Steam Deck preset's own report has none, and its
+        /// six rows sent nothing.</summary>
+        [Fact]
+        public void OnlyAPresetWhoseReportHasTrackpads_HasRowsForThem()
+        {
+            var pad = new UserDevice
+            {
+                InstanceGuid = Guid.NewGuid(), CapType = InputDeviceType.Gamepad,
+                HasTouchpad = true, CapTouchpadCount = 2,
+            };
+            var ids = HMaestroProfileCatalog.ExtendedProfiles.Select(p => p.Id).Where(NintendoPreviewMap.UsesValveRoles).ToList();
+            Assert.Contains("steam-deck", ids);
+            Assert.Contains("sinput", ids);
+            foreach (string id in ids)
+            {
+                bool sends = ValveReportPackers.ForProfile(id) != null || NintendoPreviewMap.IsSInput(id);
+                Assert.Equal(sends, HMaestroProfileCatalog.ReportCarriesTouchpad(id));
+
+                var grid = RestoredPad.Build(0, VirtualControllerType.Extended, id);
+                Assert.Equal(sends ? 6 : 0, grid.Mappings.Count(m => m.TargetSettingName.StartsWith("Touchpad", StringComparison.Ordinal)));
+
+                var ps = SettingsManager.CreateDefaultPadSetting(pad, VirtualControllerType.Extended, id);
+                Assert.Equal(sends, ps.TouchpadX1 == "Touchpad 0 Finger 0 X" && ps.TouchpadContact2 == "Touchpad 1 Finger 0 Down");
+                Assert.Equal(sends, !string.IsNullOrEmpty(ps.TouchpadX1 + ps.TouchpadX2 + ps.TouchpadContact1));
+                // The clicks are buttons of the report, on every one.
+                Assert.Contains(ps.RawMappingEntries, e => e.Key == NintendoPreviewMap.ToRaw("LeftTouchpadClick", id));
+                Assert.Contains(ps.RawMappingEntries, e => e.Key == NintendoPreviewMap.ToRaw("RightTouchpadClick", id));
+            }
+        }
 
         /// <summary>Each family's table is a bijection: no role twice, and
         /// every raw index round-trips through ToRaw / ToPreview.</summary>

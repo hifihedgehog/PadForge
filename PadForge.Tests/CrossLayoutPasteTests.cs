@@ -1559,9 +1559,10 @@ namespace PadForge.Tests
             Assert.DoesNotContain(SettingsManager.SlotMappingSets[TargetSlot].Rows, r => r.Target == Gyro);
         }
 
-        /// <summary>A Steam Deck slot is an Extended slot with the two
-        /// trackpads as touchpad rows, the names a PlayStation slot's
-        /// touchpad has. Those cross. The Deck's pad clicks are raw buttons,
+        /// <summary>A Steam Deck slot on the composite preset is an Extended
+        /// slot with the two trackpads as touchpad rows, the names a
+        /// PlayStation slot's touchpad has. Those cross. The Deck's pad
+        /// clicks are raw buttons,
         /// so it has no row for the PlayStation touchpad's click, which is
         /// dropped.</summary>
         [Theory]
@@ -1571,7 +1572,7 @@ namespace PadForge.Tests
         {
             Arrange(PlayStation, Extended);
             var deck = _vm.Pads[TargetSlot];
-            deck.ProfileId = "steam-deck";
+            deck.ProfileId = "steam-deck-composite";
             deck.RebuildMappings();
             Assert.True(deck.MappingsViewLoaded);
             Assert.Contains(deck.Mappings, m => m.TargetSettingName == "TouchpadX1");

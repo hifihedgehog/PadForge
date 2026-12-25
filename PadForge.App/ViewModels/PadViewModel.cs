@@ -3633,13 +3633,17 @@ namespace PadForge.ViewModels
                 // pad (sLeftPad / sRightPad), so the slot's two-finger touch
                 // surface splits as finger 0 = left pad, finger 1 = right
                 // pad, the split ValveReportPackers.Pads makes. The clicks
-                // are the raw button rows above.
-                Mappings.Add(new MappingItem(Strings.Instance.Mapping_LeftPadX,      "TouchpadX1",       MappingCategory.Touchpad));
-                Mappings.Add(new MappingItem(Strings.Instance.Mapping_LeftPadY,      "TouchpadY1",       MappingCategory.Touchpad));
-                Mappings.Add(new MappingItem(Strings.Instance.Mapping_LeftPadTouch,  "TouchpadContact1", MappingCategory.Touchpad));
-                Mappings.Add(new MappingItem(Strings.Instance.Mapping_RightPadX,     "TouchpadX2",       MappingCategory.Touchpad));
-                Mappings.Add(new MappingItem(Strings.Instance.Mapping_RightPadY,     "TouchpadY2",       MappingCategory.Touchpad));
-                Mappings.Add(new MappingItem(Strings.Instance.Mapping_RightPadTouch, "TouchpadContact2", MappingCategory.Touchpad));
+                // are the raw button rows above. The plain Steam Deck preset
+                // sends no trackpad, so it has no rows for them.
+                if (HMaestroProfileCatalog.ReportCarriesTouchpad(ProfileId))
+                {
+                    Mappings.Add(new MappingItem(Strings.Instance.Mapping_LeftPadX,      "TouchpadX1",       MappingCategory.Touchpad));
+                    Mappings.Add(new MappingItem(Strings.Instance.Mapping_LeftPadY,      "TouchpadY1",       MappingCategory.Touchpad));
+                    Mappings.Add(new MappingItem(Strings.Instance.Mapping_LeftPadTouch,  "TouchpadContact1", MappingCategory.Touchpad));
+                    Mappings.Add(new MappingItem(Strings.Instance.Mapping_RightPadX,     "TouchpadX2",       MappingCategory.Touchpad));
+                    Mappings.Add(new MappingItem(Strings.Instance.Mapping_RightPadY,     "TouchpadY2",       MappingCategory.Touchpad));
+                    Mappings.Add(new MappingItem(Strings.Instance.Mapping_RightPadTouch, "TouchpadContact2", MappingCategory.Touchpad));
+                }
 
                 AddMotionRows();
                 return;

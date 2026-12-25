@@ -1239,19 +1239,27 @@ namespace PadForge.Common.Input
                     // 54-55). A pad that advertises neither (the 2015
                     // controller, mapping paddle1/paddle2 only) clicks
                     // through the wrapper's pressure descriptors instead.
+                    // The plain Steam Deck preset has the clicks alone.
                     int pads = ud.HasTouchpad ? Math.Max(1, ud.CapTouchpadCount) : 0;
+                    bool surface = HMaestroProfileCatalog.ReportCarriesTouchpad(profileId);
                     if (pads >= 1)
                     {
-                        ps.TouchpadX1 = "Touchpad 0 Finger 0 X";
-                        ps.TouchpadY1 = "Touchpad 0 Finger 0 Y";
-                        ps.TouchpadContact1 = "Touchpad 0 Finger 0 Down";
+                        if (surface)
+                        {
+                            ps.TouchpadX1 = "Touchpad 0 Finger 0 X";
+                            ps.TouchpadY1 = "Touchpad 0 Finger 0 Y";
+                            ps.TouchpadContact1 = "Touchpad 0 Finger 0 Down";
+                        }
                         MapValve("LeftTouchpadClick", Extra(16) ?? "Touchpad 0 Click");
                     }
                     if (pads >= 2)
                     {
-                        ps.TouchpadX2 = "Touchpad 1 Finger 0 X";
-                        ps.TouchpadY2 = "Touchpad 1 Finger 0 Y";
-                        ps.TouchpadContact2 = "Touchpad 1 Finger 0 Down";
+                        if (surface)
+                        {
+                            ps.TouchpadX2 = "Touchpad 1 Finger 0 X";
+                            ps.TouchpadY2 = "Touchpad 1 Finger 0 Y";
+                            ps.TouchpadContact2 = "Touchpad 1 Finger 0 Down";
+                        }
                         MapValve("RightTouchpadClick", Extra(17) ?? "Touchpad 1 Click");
                     }
 

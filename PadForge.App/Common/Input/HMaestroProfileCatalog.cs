@@ -862,11 +862,16 @@ namespace PadForge.Common.Input
             profileId != null && profileId.StartsWith("dualshock-3", StringComparison.OrdinalIgnoreCase);
 
         /// <summary>
-        /// True when a PlayStation slot's preset has a touchpad to send:
-        /// every one but the DualShock 3's. A slot with no preset yet runs
-        /// the category default, dualsense-composite, which has one.
+        /// True when the preset of a controller type with touch surfaces has
+        /// one to send. Two DualShock 3 presets have none, nor has the plain
+        /// Steam Deck: its report is six axes, 21 buttons and a hat
+        /// (profiles/valve/steam-deck.json), and the trackpads are in the
+        /// report of its composite preset alone. A PlayStation slot with no
+        /// preset yet runs the category default, dualsense-composite, which
+        /// has one.
         /// </summary>
-        internal static bool ReportCarriesTouchpad(string profileId) => !IsDualShock3(profileId);
+        internal static bool ReportCarriesTouchpad(string profileId) => !IsDualShock3(profileId)
+            && !string.Equals(profileId, "steam-deck", StringComparison.OrdinalIgnoreCase);
 
         /// <summary>
         /// Resolve a profile id to the 2D + 3D asset folders PadForge should

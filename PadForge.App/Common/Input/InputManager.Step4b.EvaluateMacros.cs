@@ -8802,6 +8802,8 @@ namespace PadForge.Common.Input
         /// <summary>
         /// Checks whether all buttons in the trigger combo are currently pressed.
         /// Supports cross-device combos: each button entry specifies its own device.
+        /// With Any Connected Device on the row, another device that has the
+        /// same inputs and holds them answers as well.
         /// For "Any Device" entries (DeviceInstanceGuid == Empty), checks all devices
         /// with matching product GUID.
         /// </summary>
@@ -8813,17 +8815,67 @@ namespace PadForge.Common.Input
             var devices = SettingsManager.UserDevices?.Items;
             if (devices == null) return false;
 
+            bool any = gm.TriggerDeviceGuid == Guid.Empty;
             lock (SettingsManager.UserDevices.SyncRoot)
             {
                 for (int i = 0; i < entries.Length; i++)
                 {
                     var entry = entries[i];
-                    if (!IsEntryActive(entry, devices))
+                    if (!IsEntryActive(entry, devices)
+                        && !(any && HeldOnAnotherDevice(entries, entry.DeviceInstanceGuid, devices)))
                         return false;
                 }
             }
             return true;
         }
+
+        /// <summary>Whether a connected device that the shortcut does not name
+        /// has the inputs of <paramref name="recorded"/> and holds every one
+        /// that the shortcut has there. A device that could stand in for two of
+        /// the shortcut's devices stands in for none, so a combination across
+        /// two controllers still takes two.</summary>
+        private static bool HeldOnAnotherDevice(TriggerButtonEntry[] entries, Guid recorded,
+            System.Collections.Generic.List<Engine.Data.UserDevice> devices)
+        {
+            if (recorded == Guid.Empty) return false;
+            for (int d = 0; d < devices.Count; d++)
+            {
+                var ud = devices[d];
+                if (!ud.IsOnline || ud.InputState == null) continue;
+                bool stands = true;
+                for (int i = 0; i < entries.Length && stands; i++)
+                    if (entries[i].DeviceInstanceGuid == recorded) stands = IsEntryHeld(ud.InputState, entries[i]);
+                if (!stands || ud.InstanceGuid == recorded
+                    || ud.DevicePath?.StartsWith("aggregate://", StringComparison.Ordinal) == true)
+                    continue;
+                for (int i = 0; i < entries.Length && stands; i++)
+                    stands = HasTheInputsOf(ud, entries[i], devices) == (entries[i].DeviceInstanceGuid == recorded);
+                if (stands) return true;
+            }
+            return false;
+        }
+
+        /// <summary>Whether the numbers of a recorded device's inputs mean the
+        /// same on <paramref name="ud"/>: on any gamepad for a gamepad, on any
+        /// keyboard for a keyboard and on any mouse for a mouse. Any other
+        /// device's are its model's own.</summary>
+        private static bool HasTheInputsOf(Engine.Data.UserDevice ud, TriggerButtonEntry entry,
+            System.Collections.Generic.List<Engine.Data.UserDevice> devices)
+        {
+            Engine.Data.UserDevice recorded = null;
+            for (int d = 0; d < devices.Count && recorded == null; d++)
+                if (devices[d].InstanceGuid == entry.DeviceInstanceGuid) recorded = devices[d];
+            if (recorded == null) return entry.DeviceProductGuid != Guid.Empty && ud.ProductGuid == entry.DeviceProductGuid;
+            if (IsAnyGamepad(recorded)) return IsAnyGamepad(ud);
+            if (recorded.IsKeyboard) return ud.IsKeyboard;
+            if (recorded.IsMouse) return ud.IsMouse;
+            return recorded.ProductGuid != Guid.Empty && ud.ProductGuid == recorded.ProductGuid && !IsAnyGamepad(ud);
+        }
+
+        /// <summary>Whether a device's inputs have the places every gamepad's
+        /// have: it is read in SDL's gamepad layout.</summary>
+        internal static bool IsAnyGamepad(Engine.Data.UserDevice ud)
+            => ud != null && SpeaksGamepadLayout(ud) && PlacementOf(ud) == null;
 
         private static bool IsEntryActive(TriggerButtonEntry entry, System.Collections.Generic.List<Engine.Data.UserDevice> devices)
         {
@@ -8835,9 +8887,7 @@ namespace PadForge.Common.Input
                     var ud = devices[d];
                     if (ud.InstanceGuid != entry.DeviceInstanceGuid) continue;
                     if (!ud.IsOnline || ud.InputState == null) return false;
-                    return entry.IsAxis
-                        ? CheckAxisActive(ud.InputState, entry.AxisIndex, entry.AxisThreshold, entry.AxisDirection)
-                        : CheckButtonActive(ud.InputState, entry.ButtonIndex);
+                    return IsEntryHeld(ud.InputState, entry);
                 }
                 return false;
             }
@@ -8856,12 +8906,24 @@ namespace PadForge.Common.Input
                 // threshold" against a threshold that encodes a LOW value
                 // (0.25 for stick-left), so a resting stick at 0.5 satisfied
                 // it and the macro fired continuously (round 34).
-                bool active = entry.IsAxis
-                    ? CheckAxisActive(ud.InputState, entry.AxisIndex, entry.AxisThreshold, entry.AxisDirection)
-                    : CheckButtonActive(ud.InputState, entry.ButtonIndex);
-                if (active) return true;
+                if (IsEntryHeld(ud.InputState, entry)) return true;
             }
             return false;
+        }
+
+        private static bool IsEntryHeld(Engine.CustomInputState state, TriggerButtonEntry entry)
+            => entry.IsAxis ? CheckAxisActive(state, entry.AxisIndex, entry.AxisThreshold, entry.AxisDirection)
+                : entry.PovIndex >= 0 ? CheckPovActive(state, entry.PovIndex, entry.PovAngle)
+                : CheckButtonActive(state, entry.ButtonIndex);
+
+        /// <summary>A hat held within 22.5 degrees of the recorded direction,
+        /// as a macro's trigger reads one.</summary>
+        private static bool CheckPovActive(Engine.CustomInputState state, int index, int angle)
+        {
+            var povs = state.Povs;
+            if (index >= povs.Length || povs[index] < 0) return false;
+            int apart = Math.Abs(povs[index] - angle) % 36000;
+            return Math.Min(apart, 36000 - apart) <= 2250;
         }
 
         private static bool CheckButtonActive(Engine.CustomInputState state, int index)

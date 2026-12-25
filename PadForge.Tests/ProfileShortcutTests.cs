@@ -1,0 +1,250 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Runtime.ExceptionServices;
+using System.Threading;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Threading;
+using System.Xml.Serialization;
+using PadForge.Common.Input;
+using PadForge.Engine;
+using PadForge.Engine.Data;
+using PadForge.Services;
+using PadForge.ViewModels;
+using PadForge.Views;
+using Xunit;
+using Strings = PadForge.Resources.Strings.Strings;
+
+namespace PadForge.Tests
+{
+    /// <summary>
+    /// The Profiles page's shortcuts: what Record keeps of a combination, and
+    /// which controllers answer it.
+    /// </summary>
+    [Collection("SettingsManagerStatics")]
+    public sealed class ProfileShortcutTests : IDisposable
+    {
+        private const BindingFlags Any = BindingFlags.Instance | BindingFlags.NonPublic;
+        private readonly DeviceCollection _devices = SettingsManager.UserDevices;
+
+        public ProfileShortcutTests() => SettingsManager.UserDevices = new DeviceCollection();
+
+        public void Dispose() => SettingsManager.UserDevices = _devices;
+
+        private static UserDevice Device(int type, string name, Guid product = default)
+        {
+            var state = new CustomInputState();
+            Array.Fill(state.Axis, 32768);
+            Array.Fill(state.Povs, -1);
+            var device = new UserDevice
+            {
+                InstanceGuid = Guid.NewGuid(), ProductGuid = product == default ? Guid.NewGuid() : product,
+                InstanceName = name, IsOnline = true, CapType = type, InputState = state,
+            };
+            lock (SettingsManager.UserDevices.SyncRoot) SettingsManager.UserDevices.Items.Add(device);
+            return device;
+        }
+
+        private static void Press(UserDevice device, bool down, params int[] buttons)
+        {
+            foreach (int button in buttons) device.InputState.Buttons[button] = down;
+        }
+
+        /// <summary>Records a shortcut with the page's own Record button, a
+        /// tick after each step, and Stop at the end.</summary>
+        private static ProfileShortcutViewModel Record(Guid picked, params Action[] steps)
+        {
+            var row = new ProfileShortcutViewModel(new GlobalMacroData { TriggerDeviceGuid = picked }, null, null);
+            Exception failure = null;
+            var thread = new Thread(() =>
+            {
+                try
+                {
+                    var page = RuntimeHelpers.GetUninitializedObject(typeof(ProfilesPage));
+                    var click = typeof(ProfilesPage).GetMethod("ShortcutLearn_Click", Any);
+                    var tick = typeof(ProfilesPage).GetMethod("RecordTimer_Tick", Any);
+                    var button = new Border { DataContext = row };
+                    click.Invoke(page, new object[] { button, null });
+                    Assert.True(row.IsRecording);
+                    foreach (var step in steps)
+                    {
+                        step();
+                        tick.Invoke(page, new object[] { null, EventArgs.Empty });
+                    }
+                    click.Invoke(page, new object[] { button, null });
+                    Assert.False(row.IsRecording);
+                }
+                catch (Exception error) { failure = error; }
+                finally { Dispatcher.CurrentDispatcher.InvokeShutdown(); }
+            }) { IsBackground = true };
+            thread.SetApartmentState(ApartmentState.STA);
+            thread.Start();
+            Assert.True(thread.Join(30000), "the recording did not end");
+            if (failure != null) ExceptionDispatchInfo.Capture(failure).Throw();
+            return row;
+        }
+
+        /// <summary>Whether the engine takes the shortcut as held.</summary>
+        private static bool Held(ProfileShortcutViewModel row)
+            => (bool)typeof(InputManager).GetMethod("CheckGlobalMacroTrigger", Any)
+                .Invoke(RuntimeHelpers.GetUninitializedObject(typeof(InputManager)), new object[] { row.Data });
+
+        /// <summary>A shortcut on Any Connected Device answered the
+        /// controller it was recorded on and no other.</summary>
+        [Fact]
+        public void AnyConnectedDevice_AnswersEveryGamepad()
+        {
+            var own = Device(InputDeviceType.Gamepad, "Own");
+            var other = Device(InputDeviceType.Gamepad, "Other");
+            var raw = Device(InputDeviceType.Gamepad, "Raw", own.ProductGuid);
+            raw.ForceRawJoystickMode = true;
+            var row = Record(Guid.Empty, () => Press(own, true, 6, 7));
+            Assert.True(Held(row));
+            var s = Strings.Instance;
+            Assert.Equal(new[] { (s.Btn_Back, ""), (s.Btn_Start, "") }, row.ComboParts.Select(p => (p.Name, p.DeviceTail)));
+            Assert.Equal(s.Btn_Back + " + " + s.Btn_Start, row.ButtonComboDisplay);
+
+            Press(own, false, 6, 7);
+            Press(other, true, 6, 7);
+            Assert.True(Held(row));
+            own.IsOnline = false;
+            Assert.True(Held(row));
+            own.IsOnline = true;
+
+            // One half on each is no combination, and a pad read raw has its
+            // buttons elsewhere.
+            Press(other, false, 7);
+            Press(own, true, 7);
+            Press(raw, true, 6, 7);
+            Assert.False(Held(row));
+
+            // With a controller picked it is that one alone.
+            Press(own, false, 7);
+            Press(other, true, 7);
+            row.TriggerDeviceGuid = own.InstanceGuid;
+            Assert.False(Held(row));
+            Press(own, true, 6, 7);
+            Assert.True(Held(row));
+        }
+
+        /// <summary>A keyboard's keys are every keyboard's. A joystick's
+        /// buttons are its model's, so their keys go on naming the
+        /// device.</summary>
+        [Fact]
+        public void AnyConnectedDevice_AnswersTheSameInputsAlone()
+        {
+            var keyboard = Device(InputDeviceType.Keyboard, "Keyboard");
+            var secondKeyboard = Device(InputDeviceType.Keyboard, "Second Keyboard");
+            var stick = Device(InputDeviceType.Joystick, "Stick");
+            var sameStick = Device(InputDeviceType.Joystick, "Stick", stick.ProductGuid);
+            var otherStick = Device(InputDeviceType.Joystick, "Other Stick");
+            var pad = Device(InputDeviceType.Gamepad, "Pad");
+
+            var key = Record(Guid.Empty, () => Press(keyboard, true, 0x70));
+            Press(keyboard, false, 0x70);
+            Assert.False(Held(key));
+            Press(pad, true, 0x70);
+            Press(stick, true, 0x70);
+            Assert.False(Held(key));
+            Press(pad, false, 0x70);
+            Press(stick, false, 0x70);
+            Press(secondKeyboard, true, 0x70);
+            Assert.True(Held(key));
+            Press(secondKeyboard, false, 0x70);
+
+            var button = Record(Guid.Empty, () => Press(stick, true, 4));
+            Assert.Equal("  Stick", Assert.Single(button.ComboParts).DeviceTail);
+            Press(stick, false, 4);
+            Press(otherStick, true, 4);
+            Press(pad, true, 4);
+            Assert.False(Held(button));
+            Press(sameStick, true, 4);
+            Assert.True(Held(button));
+        }
+
+        /// <summary>A combination across devices names each on its key. A
+        /// third controller stands in for the gamepad beside a keyboard, and
+        /// for neither of two gamepads: it would press both halves at
+        /// once.</summary>
+        [Fact]
+        public void ACombinationAcrossDevices_StillTakesTwo()
+        {
+            var keyboard = Device(InputDeviceType.Keyboard, "Keyboard");
+            var first = Device(InputDeviceType.Gamepad, "First");
+            var second = Device(InputDeviceType.Gamepad, "Second");
+            var third = Device(InputDeviceType.Gamepad, "Third");
+
+            var mixed = Record(Guid.Empty, () => { Press(keyboard, true, 0x10); Press(first, true, 7); });
+            Assert.Equal(new[] { "  Keyboard", "  First" }, mixed.ComboParts.Select(p => p.DeviceTail));
+            Press(first, false, 7);
+            Assert.False(Held(mixed));
+            Press(third, true, 7);
+            Assert.True(Held(mixed));
+            Press(keyboard, false, 0x10);
+            Assert.False(Held(mixed));
+            Press(third, false, 7);
+
+            var two = Record(Guid.Empty, () => { Press(first, true, 0); Press(second, true, 0); });
+            Assert.Equal(2, two.Data.TriggerEntries.Length);
+            Assert.True(Held(two));
+            Press(second, false, 0);
+            Press(third, true, 0);
+            Assert.False(Held(two));
+            Press(first, false, 0);
+            Assert.False(Held(two));
+        }
+
+        /// <summary>The D-pad was not recorded. It is one now, with its
+        /// direction, and stays one in the settings file. A shortcut of an
+        /// older file reads as it did.</summary>
+        [Fact]
+        public void TheDPad_IsRecorded_AndKeptInTheSettingsFile()
+        {
+            var pad = Device(InputDeviceType.Gamepad, "Pad");
+            var row = Record(Guid.Empty, () => { Press(pad, true, 6); pad.InputState.Povs[0] = 9000; });
+            Assert.Equal(new[] { Strings.Instance.Btn_Back, MacroItem.FormatPovTrigger("0:9000") }, row.ComboParts.Select(p => p.Name));
+
+            var xml = new XmlSerializer(typeof(GlobalMacroData));
+            var text = new StringWriter();
+            xml.Serialize(text, row.Data);
+            var read = (GlobalMacroData)xml.Deserialize(new StringReader(text.ToString()));
+            Assert.Equal(new[] { (6, -1, -1), (-1, 0, 9000) }, read.TriggerEntries.Select(e => (e.ButtonIndex, e.PovIndex, e.PovAngle)));
+            // A button's entry is written as it always was.
+            Assert.Single(System.Text.RegularExpressions.Regex.Matches(text.ToString(), "<PovIndex>"));
+
+            var again = new ProfileShortcutViewModel(read, null, null);
+            Assert.True(Held(again));
+            pad.InputState.Povs[0] = 0;
+            Assert.False(Held(again));
+            pad.InputState.Povs[0] = -1;
+            Assert.False(Held(again));
+        }
+
+        /// <summary>Nobody lets two buttons go in one instant. The one let go
+        /// first dropped out of the combination.</summary>
+        [Fact]
+        public void ACombinationLetGoUnevenly_KeepsEveryInput()
+        {
+            var pad = Device(InputDeviceType.Gamepad, "Pad");
+            int[] Buttons(ProfileShortcutViewModel row) => row.Data.TriggerEntries.Select(e => e.ButtonIndex).ToArray();
+            void Nothing() { }
+
+            Assert.Equal(new[] { 6, 7 }, Buttons(Record(Guid.Empty,
+                () => Press(pad, true, 6), () => Press(pad, true, 7), () => Press(pad, false, 6), () => Press(pad, false, 7), Nothing)));
+
+            // The first press after the last button is up starts again.
+            Assert.Equal(new[] { 1, 2 }, Buttons(Record(Guid.Empty,
+                () => Press(pad, true, 6, 7), () => Press(pad, false, 6), () => Press(pad, false, 7),
+                () => Press(pad, true, 1, 2), () => Press(pad, false, 1, 2))));
+
+            // A diagonal is left through one of its halves, and is entered
+            // through one.
+            var diagonal = Record(Guid.Empty, () => pad.InputState.Povs[0] = 0, () => pad.InputState.Povs[0] = 4500,
+                () => pad.InputState.Povs[0] = 9000, () => pad.InputState.Povs[0] = -1);
+            Assert.Equal(4500, Assert.Single(diagonal.Data.TriggerEntries).PovAngle);
+        }
+    }
+}

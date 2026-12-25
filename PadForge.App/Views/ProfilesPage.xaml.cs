@@ -293,6 +293,9 @@ namespace PadForge.Views
         private ProfileShortcutViewModel _recordingShortcut;
         private DispatcherTimer _recordTimer;
         private TriggerButtonEntry[] _lastRecordedEntries;
+        /// <summary>What was held together, however unevenly it is let
+        /// go.</summary>
+        private RecordedCombo<TriggerButtonEntry> _recordedCombo;
         /// <summary>The combo that was on the shortcut before recording began.
         /// Starting a Learn clears TriggerEntries so the capture starts from
         /// empty, and without this the existing combo was simply destroyed:
@@ -327,6 +330,7 @@ namespace PadForge.Views
 
             _recordingShortcut = shortcut;
             _lastRecordedEntries = null;
+            _recordedCombo = new RecordedCombo<TriggerButtonEntry>(IsPartOf);
             _preRecordEntries = shortcut.Data.TriggerEntries;
             shortcut.IsRecording = true;
             shortcut.Data.TriggerEntries = null;
@@ -353,6 +357,15 @@ namespace PadForge.Views
             _recordTimer.Tick += RecordTimer_Tick;
             _recordTimer.Start();
         }
+
+        /// <summary>Whether an input held now is a recorded one: the same
+        /// button, axis and way, or hat and direction, on the same
+        /// device.</summary>
+        private static bool IsPartOf(TriggerButtonEntry held, TriggerButtonEntry recorded)
+            => held.DeviceInstanceGuid == recorded.DeviceInstanceGuid
+               && held.IsAxis == recorded.IsAxis && held.AxisIndex == recorded.AxisIndex && held.AxisDirection == recorded.AxisDirection
+               && held.ButtonIndex == recorded.ButtonIndex && held.PovIndex == recorded.PovIndex
+               && (held.PovIndex < 0 || RecordedHat.IsPartOf(held.PovAngle, recorded.PovAngle));
 
         private void StopRecording()
         {
@@ -435,6 +448,23 @@ namespace PadForge.Views
                         }
                     }
 
+                    // Detect hats, the D-pad of a gamepad among them.
+                    var povs = ud.InputState.Povs;
+                    for (int i = 0; i < povs.Length; i++)
+                    {
+                        if (povs[i] >= 0)
+                        {
+                            entries.Add(new TriggerButtonEntry
+                            {
+                                ButtonIndex = -1,
+                                PovIndex = i,
+                                PovAngle = povs[i],
+                                DeviceInstanceGuid = ud.InstanceGuid,
+                                DeviceProductGuid = ud.ProductGuid
+                            });
+                        }
+                    }
+
                     // Detect axes that moved significantly from their baseline.
                     var axes = ud.InputState.Axis;
                     if (axes != null && _recordAxisBaselines != null
@@ -486,9 +516,10 @@ namespace PadForge.Views
             }
 
             // Update live display if buttons are pressed.
+            var combo = _recordedCombo.Look(entries);
             if (entries.Count > 0)
             {
-                _lastRecordedEntries = entries.ToArray();
+                _lastRecordedEntries = combo.ToArray();
                 // Temporarily set entries for display, but don't save yet.
                 _recordingShortcut.Data.TriggerEntries = _lastRecordedEntries;
                 _recordingShortcut.NotifyComboChanged();

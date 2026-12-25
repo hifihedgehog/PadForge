@@ -10154,6 +10154,19 @@ namespace PadForge.Services
         [XmlElement]
         public AxisTriggerDirection AxisDirection { get; set; }
 
+        /// <summary>The hat this entry reads (a gamepad's D-pad is hat 0), or
+        /// -1 for a button or an axis. An entry with a hat has no
+        /// button.</summary>
+        [XmlElement]
+        [System.ComponentModel.DefaultValue(-1)]
+        public int PovIndex { get; set; } = -1;
+
+        /// <summary>The hat's recorded direction in centidegrees, 0 up and
+        /// 9000 right.</summary>
+        [XmlElement]
+        [System.ComponentModel.DefaultValue(-1)]
+        public int PovAngle { get; set; } = -1;
+
         /// <summary>Instance GUID of the device this entry was recorded from.</summary>
         [XmlElement]
         public Guid DeviceInstanceGuid { get; set; }

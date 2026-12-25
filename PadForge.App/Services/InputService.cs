@@ -562,6 +562,7 @@ namespace PadForge.Services
         /// for the first device only, for back-compat with the single-device
         /// finalize path.</summary>
         private List<MacroItem.TriggerInputEntry> _recordedInputEntries;
+        private RecordedCombo<MacroItem.TriggerInputEntry> _recordedCombo;
 
         // ── Per-device axis-deflection tracking for multi-device combos ──
         // Buttons + POVs are rebuilt each frame from current state; axes
@@ -20918,6 +20919,7 @@ namespace PadForge.Services
             _recordedAxisDirections = new Dictionary<MacroAxisTarget, MacroAxisDirection>();
             _recordedPovs = new HashSet<string>();
             _recordedInputEntries = new List<MacroItem.TriggerInputEntry>();
+            _recordedCombo = new RecordedCombo<MacroItem.TriggerInputEntry>(IsPartOfRecorded);
             _perDeviceAxisBaseline = new Dictionary<Guid, int[]>();
             _perDeviceAxisCandidates = new Dictionary<Guid, AxisCandidate>();
             _recordedPerDeviceAxisEntries = new List<MacroItem.TriggerInputEntry>();
@@ -21076,6 +21078,7 @@ namespace PadForge.Services
             _recordedAxisDirections = null;
             _recordedPovs = null;
             _recordedInputEntries = null;
+            _recordedCombo = null;
             _perDeviceAxisBaseline = null;
             _perDeviceAxisCandidates = null;
             _recordedPerDeviceAxisEntries = null;
@@ -21083,6 +21086,29 @@ namespace PadForge.Services
             _macroAxisCandidate = MacroAxisTarget.None;
             _macroAxisCandidateDelta = 0f;
             _macroAxisHoldCounter = 0;
+        }
+
+        /// <summary>Whether an input held now is a recorded one, the same
+        /// button, hat and direction or named input of the same
+        /// device.</summary>
+        private static bool IsPartOfRecorded(MacroItem.TriggerInputEntry held, MacroItem.TriggerInputEntry recorded)
+            => held.DeviceGuid == recorded.DeviceGuid && held.RawButton == recorded.RawButton
+               && string.Equals(held.SourceDescriptor, recorded.SourceDescriptor, StringComparison.Ordinal)
+               && (string.Equals(held.Pov, recorded.Pov, StringComparison.Ordinal)
+                   || (MacroItem.ParsePovTrigger(held.Pov, out int hat, out int angle)
+                       && MacroItem.ParsePovTrigger(recorded.Pov, out int recordedHat, out int recordedAngle)
+                       && hat == recordedHat && RecordedHat.IsPartOf(angle, recordedAngle)));
+
+        /// <summary>The slot's own buttons that the recording holds, one bit
+        /// each, by the same rule as a device's inputs.</summary>
+        private uint[] RecordedBits(uint[] held)
+        {
+            var bits = new List<MacroItem.TriggerInputEntry>();
+            for (int b = 0; b < held.Length * 32; b++)
+                if ((held[b >> 5] & (1u << (b & 31))) != 0) bits.Add(new MacroItem.TriggerInputEntry { RawButton = b });
+            var kept = new uint[held.Length];
+            foreach (var bit in _recordedCombo.Look(bits)) kept[bit.RawButton >> 5] |= 1u << (bit.RawButton & 31);
+            return kept;
         }
 
         /// <summary>Per-device axis detection for multi-device combos. Iterates
@@ -21391,15 +21417,16 @@ namespace PadForge.Services
                     }
                 }
 
+                // What was held together, however unevenly it is let go. The
+                // last combo stays after the user releases all keys.
+                currentEntries = new List<MacroItem.TriggerInputEntry>(_recordedCombo.Look(currentEntries));
+
                 // Merge confirmed per-device axis entries — these accumulate
                 // across frames (held for 3 cycles before being confirmed),
                 // unlike buttons/POVs which are rebuilt each frame.
                 if (_recordedPerDeviceAxisEntries != null)
                     currentEntries.AddRange(_recordedPerDeviceAxisEntries);
 
-                // Replace the recorded set with the current frame's state.
-                // Only update if SOMETHING is pressed (keeps the last combo
-                // visible after the user releases all keys).
                 if (currentEntries.Count > 0)
                 {
                     _recordedInputEntries = currentEntries;
@@ -21477,17 +21504,11 @@ namespace PadForge.Services
             }
             else if (_recordingMacro.ButtonStyle == MacroButtonStyle.Numbered)
             {
-                // Custom Extended: capture current frame's buttons (not accumulated).
+                // Custom Extended: the buttons held together.
                 var rawState = _inputManager.CombinedRawHidStates[_recordingPadIndex];
                 if (rawState.Buttons != null && _recordedCustomButtons != null)
-                {
-                    bool anyPressed = false;
-                    for (int w = 0; w < rawState.Buttons.Length && w < _recordedCustomButtons.Length; w++)
-                        if (rawState.Buttons[w] != 0) anyPressed = true;
-                    if (anyPressed)
-                        Array.Copy(rawState.Buttons, _recordedCustomButtons,
-                            Math.Min(rawState.Buttons.Length, _recordedCustomButtons.Length));
-                }
+                    Array.Copy(RecordedBits(rawState.Buttons), _recordedCustomButtons,
+                        Math.Min(rawState.Buttons.Length, _recordedCustomButtons.Length));
 
                 // Update live display (buttons + axes combined).
                 {
@@ -21502,11 +21523,9 @@ namespace PadForge.Services
             }
             else
             {
-                // Gamepad preset OutputController: capture current frame's buttons (not accumulated).
+                // Gamepad preset OutputController: the buttons held together.
                 var gp = _inputManager.CombinedOutputStates[_recordingPadIndex];
-                ushort xboxButtons = gp.Buttons;
-                if (xboxButtons != 0)
-                    _recordedButtons = xboxButtons;
+                _recordedButtons = (ushort)RecordedBits(new uint[] { gp.Buttons })[0];
 
                 // Update live display (buttons + axes combined).
                 {

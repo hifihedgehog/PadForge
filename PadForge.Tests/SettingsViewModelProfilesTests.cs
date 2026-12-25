@@ -107,10 +107,11 @@ namespace PadForge.Tests
         }
 
         /// <summary>A key names its device only where the row's own device
-        /// does not. With Any Connected Device picked every key says which
-        /// device it is on, since the shortcut answers that device alone.
-        /// With the device itself picked there is no second mention. The
-        /// sentence a screen reader hears names it either way.</summary>
+        /// does not. With Any Connected Device picked a gamepad's keys name
+        /// none, since every gamepad answers, and the keys of a combination
+        /// across devices say which one each is on. With the device itself
+        /// picked there is no second mention, and the sentence a screen reader
+        /// hears names it.</summary>
         [Fact]
         public void AShortcutsKey_NamesItsDevice_OnlyWhereTheRowsDeviceDoesNot()
         {
@@ -128,8 +129,14 @@ namespace PadForge.Tests
             };
             var vm = new ProfileShortcutViewModel(data, null, null);
             Assert.Equal(new[] { s.Btn_Guide, s.Btn_RightShoulder }, vm.ComboParts.Select(p => p.Name));
-            Assert.All(vm.ComboParts, p => Assert.Equal("Xbox Controller", p.Device));
-            Assert.Equal("  Xbox Controller", vm.ComboParts[0].DeviceTail);
+            Assert.All(vm.ComboParts, p => Assert.Equal(string.Empty, p.DeviceTail));
+            Assert.Equal(s.Btn_Guide + " + " + s.Btn_RightShoulder, vm.ButtonComboDisplay);
+
+            var keyboard = new UserDevice { InstanceGuid = Guid.NewGuid(), InstanceName = "Keyboard", CapType = InputDeviceType.Keyboard, IsOnline = true };
+            lock (SettingsManager.UserDevices.SyncRoot) SettingsManager.UserDevices.Items.Add(keyboard);
+            data.TriggerEntries[1].DeviceInstanceGuid = keyboard.InstanceGuid;
+            Assert.Equal(new[] { "  Xbox Controller", "  Keyboard" }, vm.ComboParts.Select(p => p.DeviceTail));
+            data.TriggerEntries[1].DeviceInstanceGuid = pad.InstanceGuid;
 
             var changed = new List<string>();
             vm.PropertyChanged += (_, e) => changed.Add(e.PropertyName);

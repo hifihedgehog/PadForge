@@ -259,10 +259,11 @@ namespace PadForge.ViewModels
                 if (entries == null || entries.Length == 0)
                     return Strings.Instance.Common_None;
 
+                bool anyGamepad = AnswersAnyGamepad;
                 string combo = string.Join(" + ", entries.Select(e =>
                 {
                     string name = NameOf(e);
-                    string deviceName = ResolveDeviceName(e.DeviceInstanceGuid);
+                    string deviceName = anyGamepad ? null : ResolveDeviceName(e.DeviceInstanceGuid);
                     return deviceName != null ? $"{name} ({deviceName})" : name;
                 }));
                 return _isRecording ? combo + " " + Countdown : combo;
@@ -272,19 +273,28 @@ namespace PadForge.ViewModels
         /// <summary>The recorded inputs, one for each key the row draws
         /// (#574). A key names its device only where the row's own device
         /// does not: an input of the picked device needs no second
-        /// mention, and with Any Connected Device picked every key says
-        /// which device it is on, since the shortcut answers that device
-        /// alone.</summary>
+        /// mention, and neither does one of a gamepad with Any Connected
+        /// Device picked, since every gamepad answers. Any other key says
+        /// which device it was recorded on.</summary>
         public IReadOnlyList<ShortcutKeyPart> ComboParts
         {
             get
             {
                 var entries = Data.TriggerEntries;
                 if (entries == null || entries.Length == 0) return Array.Empty<ShortcutKeyPart>();
+                bool anyGamepad = AnswersAnyGamepad;
                 return entries.Select(e => new ShortcutKeyPart(NameOf(e),
-                    e.DeviceInstanceGuid == Data.TriggerDeviceGuid ? null : ResolveDeviceName(e.DeviceInstanceGuid))).ToArray();
+                    anyGamepad || e.DeviceInstanceGuid == Data.TriggerDeviceGuid ? null : ResolveDeviceName(e.DeviceInstanceGuid))).ToArray();
             }
         }
+
+        /// <summary>Whether every gamepad answers the shortcut: Any Connected
+        /// Device is picked, and all its inputs were recorded on one
+        /// gamepad.</summary>
+        private bool AnswersAnyGamepad
+            => Data.TriggerDeviceGuid == Guid.Empty && Data.TriggerEntries is { Length: > 0 } entries
+               && entries.All(e => e.DeviceInstanceGuid == entries[0].DeviceInstanceGuid)
+               && InputManager.IsAnyGamepad(FindDevice(entries[0].DeviceInstanceGuid));
 
         /// <summary>Whether any input is recorded.</summary>
         public bool HasCombo => Data.TriggerEntries is { Length: > 0 };
@@ -306,6 +316,7 @@ namespace PadForge.ViewModels
 
         private static string NameOf(TriggerButtonEntry e) => e.IsAxis
             ? ResolveAxisName(e.AxisIndex, e.DeviceInstanceGuid, e.AxisDirection)
+            : e.PovIndex >= 0 ? MacroItem.FormatPovTrigger(e.PovIndex + ":" + e.PovAngle)
             : ResolveButtonName(e.ButtonIndex, e.DeviceInstanceGuid);
 
         /// <summary>Every reading of the recorded inputs: the sentence, the

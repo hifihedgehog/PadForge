@@ -96,6 +96,50 @@ namespace PadForge.Tests
                 e.SourceDescriptor ?? (e.RawButton >= 0 ? "Button " + e.RawButton : e.Pov ?? e.AxisTarget.ToString())));
         }
 
+        /// <summary>The buttons of a macro's trigger are let go one after
+        /// another. The one let go first dropped out of the trigger, and a
+        /// button held with an axis did too.</summary>
+        [Fact]
+        public void ATriggersButtons_LetGoUnevenly_AllStay()
+        {
+            var pad = Device(InputDeviceType.Gamepad);
+            Array.Fill(pad.InputState.Povs, -1);
+            pad.InputState.Axis[2] = 0;
+            var state = pad.InputState;
+            Assert.Equal("Button 6 + 0:9000", RecordTrigger(
+                () => state.Buttons[6] = true, () => state.Povs[0] = 9000, () => state.Buttons[6] = false, () => state.Povs[0] = -1, () => { }));
+            Assert.Equal("Button 6 + LeftTrigger", RecordTrigger(
+                () => { state.Axis[2] = 65535; state.Buttons[6] = true; }, () => { }, () => { }, () => { },
+                () => state.Buttons[6] = false, () => state.Axis[2] = 0));
+        }
+
+        /// <summary>The same for a trigger of the virtual controller's own
+        /// buttons, named or numbered.</summary>
+        [Fact]
+        public void AVirtualControllersButtons_LetGoUnevenly_AllStay()
+        {
+            var im = new InputManager();
+            (ushort Named, uint[] Numbered) Record(MacroButtonStyle style, params uint[] ticks)
+            {
+                var service = Service();
+                typeof(InputService).GetField("_inputManager", Any).SetValue(service, im);
+                var macro = new MacroItem { Name = "m", PadIndex = 0, TriggerSource = MacroTriggerSource.OutputController, ButtonStyle = style };
+                service.StartMacroTriggerRecording(macro, 0);
+                foreach (uint held in ticks)
+                {
+                    im.CombinedOutputStates[0].Buttons = (ushort)held;
+                    im.CombinedRawHidStates[0].Buttons = new uint[] { held, 0, 0, held };
+                    typeof(InputService).GetMethod("UpdateMacroTriggerRecording", Any).Invoke(service, null);
+                }
+                service.StopMacroTriggerRecording();
+                return (macro.TriggerButtons, macro.TriggerCustomButtonWords);
+            }
+            Assert.Equal(0x0030, Record(MacroButtonStyle.Xbox360, 0x0010, 0x0030, 0x0020, 0).Named);
+            Assert.Equal(new uint[] { 5, 0, 0, 5 }, Record(MacroButtonStyle.Numbered, 1, 5, 4, 0).Numbered);
+            // The next press after the last button is up starts again.
+            Assert.Equal(0x1000, Record(MacroButtonStyle.Xbox360, 0x0030, 0, 0x1000, 0).Named);
+        }
+
         /// <summary>A registered tag, phrase or chat command holds its own
         /// button and the row's "any" button together. Record takes the one
         /// that was meant.</summary>

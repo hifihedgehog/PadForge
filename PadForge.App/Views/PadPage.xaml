@@ -8910,8 +8910,16 @@
                                                         Style="{StaticResource DzSlider}" TickFrequency="0.05" MinWidth="60" VerticalAlignment="Center"
                                                         ToolTip="{Binding Settings_GyroSensitivityH_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                                 <TextBox Text="{Binding GyroSensitivityH, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.00}}"
-                                                         Style="{StaticResource DzValueEdit}"/>
-                                                <TextBlock Text="×" Style="{StaticResource DzPercent}"/>
+                                                         Style="{StaticResource DzValueEdit}"
+                                                         Visibility="{Binding GyroSensitivityInDegrees, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Invert}"/>
+                                                <TextBlock Text="×" Style="{StaticResource DzPercent}"
+                                                           Visibility="{Binding GyroSensitivityInDegrees, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Invert}"/>
+                                                <!-- The same number with Units on Degrees per Screen Turn. -->
+                                                <TextBox Text="{Binding GyroSensitivityH_DegPerTurn, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                                         Style="{StaticResource DzValueEdit}"
+                                                         Visibility="{Binding GyroSensitivityInDegrees, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                <TextBlock Text="°" Style="{StaticResource DzPercent}"
+                                                           Visibility="{Binding GyroSensitivityInDegrees, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                                 <ui:Button Command="{Binding ResetGyroSensitivityHCommand}" Style="{StaticResource ResetButton}"
                                                         ToolTip="{Binding Pad_ResetGyroSensitivityH, Source={x:Static strings:Strings.Instance}}"/>
                                             </controls:SettingRow>
@@ -8923,8 +8931,15 @@
                                                         Style="{StaticResource DzSlider}" TickFrequency="0.05" MinWidth="60" VerticalAlignment="Center"
                                                         ToolTip="{Binding Settings_GyroSensitivityV_Tooltip, Source={x:Static strings:Strings.Instance}}"/>
                                                 <TextBox Text="{Binding GyroSensitivityV, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:0.00}}"
-                                                         Style="{StaticResource DzValueEdit}"/>
-                                                <TextBlock Text="×" Style="{StaticResource DzPercent}"/>
+                                                         Style="{StaticResource DzValueEdit}"
+                                                         Visibility="{Binding GyroSensitivityInDegrees, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Invert}"/>
+                                                <TextBlock Text="×" Style="{StaticResource DzPercent}"
+                                                           Visibility="{Binding GyroSensitivityInDegrees, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Invert}"/>
+                                                <TextBox Text="{Binding GyroSensitivityV_DegPerTurn, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                                         Style="{StaticResource DzValueEdit}"
+                                                         Visibility="{Binding GyroSensitivityInDegrees, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                                                <TextBlock Text="°" Style="{StaticResource DzPercent}"
+                                                           Visibility="{Binding GyroSensitivityInDegrees, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                                 <ui:Button Command="{Binding ResetGyroSensitivityVCommand}" Style="{StaticResource ResetButton}"
                                                         ToolTip="{Binding Pad_ResetGyroSensitivityV, Source={x:Static strings:Strings.Instance}}"/>
                                             </controls:SettingRow>

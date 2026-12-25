@@ -58,6 +58,15 @@ public class GyroTiltDeviceSwitchTests
                 .Invoke(service, new object[] { vm, ud.InstanceGuid, false });
             Assert.Equal("60", assignment.GetPadSetting().GetRawMapping("GyroTiltRange"));
             Assert.Equal("12", assignment.GetPadSetting().GetRawMapping("GyroTiltInner"));
+
+            // A sensitivity typed as 270 degrees per turn is 1.333 times. Two
+            // decimals of it came back as 271 degrees.
+            vm.GyroSensitivityH = vm.GyroSensitivityV = 360.0 / 270;
+            typeof(InputService).GetMethod("SaveViewModelToPadSetting", BindingFlags.NonPublic | BindingFlags.Instance)
+                .Invoke(service, new object[] { vm, ud.InstanceGuid, false });
+            var back = new MainViewModel().Pads[0];
+            InputService.LoadPadSettingIntoViewModel(back, assignment.GetPadSetting());
+            Assert.Equal((270.0, 270.0), (back.GyroSensitivityH_DegPerTurn, back.GyroSensitivityV_DegPerTurn));
         }
         finally
         {

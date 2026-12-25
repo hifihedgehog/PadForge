@@ -932,6 +932,54 @@ namespace PadForge.Tests
                 && e.Attributes().Any(a => a.Name.LocalName == "SettingRow.Fills" && a.Value == "True"));
         }
 
+        /// <summary>Units picks what the box beside each sensitivity slider
+        /// of the gyro shows and takes: the multiplier, or the degrees the
+        /// controller turns for one full turn. The picker changed
+        /// nothing.</summary>
+        [Theory]
+        [InlineData("H")]
+        [InlineData("V")]
+        public void TheGyrosSensitivityBoxFollowsUnits(string axis)
+        {
+            string slider = "{Binding GyroSensitivity" + axis + ", Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}";
+            var row = Page().Descendants().Single(e => e.Name.LocalName == "Slider" && (string)e.Attribute("Value") == slider).Parent;
+            var vm = new PadViewModel(0) { GyroSensitivityH = 2.5, GyroSensitivityV = 2.5 };
+            var raised = new HashSet<string>();
+            vm.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
+            System.Reflection.PropertyInfo Bound(XElement e, string attribute)
+                => typeof(PadViewModel).GetProperty(System.Text.RegularExpressions.Regex.Match((string)e.Attribute(attribute) ?? "", @"^\{Binding (\w+)").Groups[1].Value);
+            bool Stands(XElement e)
+                => Bound(e, "Visibility") is not { } shown || (bool)shown.GetValue(vm) != ((string)e.Attribute("Visibility")).Contains("Invert");
+            XElement Box() => Assert.Single(row.Elements(), e => e.Name.LocalName == "TextBox" && Stands(e));
+            (object, string) Shown() => (Bound(Box(), "Text").GetValue(vm),
+                (string)Assert.Single(row.Elements(), e => (string)e.Attribute("Style") == "{StaticResource DzPercent}" && Stands(e)).Attribute("Text"));
+            void Type(double typed) => Bound(Box(), "Text").SetValue(vm, typed);
+            double Multiplier() => axis == "H" ? vm.GyroSensitivityH : vm.GyroSensitivityV;
+
+            Assert.Equal((2.5, "\u00d7"), Shown());
+            vm.GyroSensitivityUnits = "DegPerScreenTurn";
+            Assert.Equal((144.0, "\u00b0"), Shown());
+            Assert.Contains(Bound(Box(), "Visibility").Name, raised);
+            Type(270);
+            Assert.Equal((270.0, "\u00b0"), Shown());
+            Assert.Equal(360.0 / 270, Multiplier(), 9);
+            // The box shows whole degrees, and to enter what it shows sets
+            // nothing else.
+            Type(327);
+            vm.GyroSensitivityH = vm.GyroSensitivityV = 1.1;
+            Type(327);
+            Assert.Equal(1.1, Multiplier());
+            // The slider's ends are the box's.
+            Type(20);
+            Assert.Equal((36.0, 10.0), (Shown().Item1, Multiplier()));
+            Type(0);
+            Assert.Equal(10.0, Multiplier());
+            Type(9000);
+            Assert.Equal((3600.0, 0.1), (Shown().Item1, Multiplier()));
+            vm.GyroSensitivityUnits = "Multiplier";
+            Assert.Equal((0.1, "\u00d7"), Shown());
+        }
+
         /// <summary>The pickers of Motion & Touch and of Lights & Sound are
         /// as wide as their choices, as the boards draw a select (#574): a
         /// least width of 120, at the left of the room their row gives

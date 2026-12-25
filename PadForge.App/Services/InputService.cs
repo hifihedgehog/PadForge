@@ -8014,8 +8014,8 @@ namespace PadForge.Services
             // SettingsService.UpdatePadSettingsFromViewModels for the
             // four-way sync (VM ↔ PadSetting ↔ XML ↔ engine) to be
             // race-free.
-            ps.GyroSensitivityH = padVm.GyroSensitivityH.ToString("F2", ic);
-            ps.GyroSensitivityV = padVm.GyroSensitivityV.ToString("F2", ic);
+            ps.GyroSensitivityH = padVm.GyroSensitivityH.ToString(ic);
+            ps.GyroSensitivityV = padVm.GyroSensitivityV.ToString(ic);
             ps.GyroDeadZoneDegPerSec = padVm.GyroDeadZoneDegPerSec.ToString("F1", ic);
             ps.GyroSmoothingAlpha = padVm.GyroSmoothingAlpha.ToString("F2", ic);
             ps.GyroAcceleration = padVm.GyroAcceleration.ToString("F2", ic);

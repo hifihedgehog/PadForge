@@ -3787,13 +3787,21 @@ namespace PadForge.ViewModels
         /// <summary>Real-world readout: whole degrees of physical rotation
         /// per one full screen turn at the current H sensitivity, which its
         /// row under Sensitivity's More says (Pad_Gyro_DegPerTurn_Format).
-        /// Steam-style reference, 360 at multiplier 1.0.</summary>
+        /// Steam-style reference, 360 at multiplier 1.0. With Units on
+        /// degrees the box beside the slider shows it and takes it. The
+        /// number it shows, entered again, leaves the multiplier alone.</summary>
         public double GyroSensitivityH_DegPerTurn
-            => _gyroSensitivityH > 0 ? Math.Round(360.0 / _gyroSensitivityH) : 0;
+        {
+            get => _gyroSensitivityH > 0 ? Math.Round(360.0 / _gyroSensitivityH) : 0;
+            set { if (value != GyroSensitivityH_DegPerTurn) GyroSensitivityH = 360.0 / Math.Max(1, value); }
+        }
 
         /// <summary>The same for the V sensitivity.</summary>
         public double GyroSensitivityV_DegPerTurn
-            => _gyroSensitivityV > 0 ? Math.Round(360.0 / _gyroSensitivityV) : 0;
+        {
+            get => _gyroSensitivityV > 0 ? Math.Round(360.0 / _gyroSensitivityV) : 0;
+            set { if (value != GyroSensitivityV_DegPerTurn) GyroSensitivityV = 360.0 / Math.Max(1, value); }
+        }
 
         private double _gyroDeadZoneDegPerSec = 3.0;
         public double GyroDeadZoneDegPerSec
@@ -3845,8 +3853,16 @@ namespace PadForge.ViewModels
         public string GyroSensitivityUnits
         {
             get => _gyroSensitivityUnits;
-            set => SetProperty(ref _gyroSensitivityUnits, value ?? "Multiplier");
+            set
+            {
+                if (SetProperty(ref _gyroSensitivityUnits, value ?? "Multiplier"))
+                    OnPropertyChanged(nameof(GyroSensitivityInDegrees));
+            }
         }
+
+        /// <summary>Whether the boxes beside the two sensitivity sliders show
+        /// and take degrees per turn in place of the multiplier.</summary>
+        public bool GyroSensitivityInDegrees => _gyroSensitivityUnits == "DegPerScreenTurn";
 
         public System.Collections.Generic.IReadOnlyList<GyroLabeledOption> GyroSensitivityUnitsOptions { get; } = new[]
         {

@@ -687,7 +687,8 @@ namespace PadForge.Engine.Data
         /// default) or DegPerScreenTurn (Steam-style — degrees of
         /// physical rotation per one full screen turn). Underlying
         /// stored values remain multipliers; the dropdown only changes
-        /// how the slider value is presented + entered.</summary>
+        /// how the slider value is presented + entered, in the box beside
+        /// the slider (PadViewModel.GyroSensitivityInDegrees).</summary>
         [XmlElement] public string GyroSensitivityUnits { get; set; } = "Multiplier";
 
         /// <summary>Easy-Aim right-stick deflection threshold (0–100%).

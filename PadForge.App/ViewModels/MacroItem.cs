@@ -971,16 +971,15 @@ namespace PadForge.ViewModels
             public CommunityToolkit.Mvvm.Input.RelayCommand ResetDeadZoneCommand =>
                 _resetDeadZoneCommand ??= new CommunityToolkit.Mvvm.Input.RelayCommand(() => DeadZone = 50);
 
-            /// <summary>Device name resolved from <see cref="DeviceGuid"/> for the
-            /// per-entry editor UI.</summary>
+            /// <summary>The name the Devices page shows for
+            /// <see cref="DeviceGuid"/>, for the per-entry editor UI.</summary>
             [System.Xml.Serialization.XmlIgnore]
             public string DeviceLabel
             {
                 get
                 {
                     if (_deviceGuid == Guid.Empty) return "";
-                    var ud = SettingsManager.FindDeviceByInstanceGuid(_deviceGuid);
-                    return ud?.ResolvedName ?? "";
+                    return InputService.LocalizedDeviceName(SettingsManager.FindDeviceByInstanceGuid(_deviceGuid)) ?? "";
                 }
             }
 

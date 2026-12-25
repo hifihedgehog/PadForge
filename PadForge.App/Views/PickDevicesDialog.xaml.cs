@@ -6,6 +6,7 @@ using System.Windows;
 using PadForge.Common.Input;
 using PadForge.Engine.Data;
 using PadForge.Resources.Strings;
+using PadForge.Services;
 using PadForge.Services.Automation;
 
 namespace PadForge.Views
@@ -58,8 +59,7 @@ namespace PadForge.Views
             if (list == null) return Array.Empty<(Guid, string)>();
             lock (list.SyncRoot)
                 return list.Items.Where(d => d != null && d.InstanceGuid != Guid.Empty)
-                    .Select(d => (d.InstanceGuid, !string.IsNullOrWhiteSpace(d.DisplayName) ? d.DisplayName
-                        : !string.IsNullOrWhiteSpace(d.ProductName) ? d.ProductName : d.InstanceName))
+                    .Select(d => (d.InstanceGuid, InputService.LocalizedDeviceName(d)))
                     .Where(d => !string.IsNullOrWhiteSpace(d.Item2)).ToList();
         }
 

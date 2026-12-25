@@ -819,7 +819,8 @@ namespace PadForge.ViewModels
                 var args = new RecordTouchpadGestureArgs
                 {
                     DeviceGuid = guid,
-                    DeviceName = us?.InstanceName ?? string.Empty,
+                    DeviceName = PadForge.Services.InputService.LocalizedDeviceName(SettingsManager.FindDeviceByInstanceGuid(guid))
+                        ?? us?.InstanceName ?? string.Empty,
                     PadIndex = _selectedTouchpadIndex,
                 };
                 RecordTouchpadGestureRequested?.Invoke(this, args);

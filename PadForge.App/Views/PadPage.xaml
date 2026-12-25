@@ -14693,7 +14693,7 @@
                                         <controls:FlexLinePanel Style="{DynamicResource RowOptionLine}">
                                             <TextBlock Style="{DynamicResource RowOptionLabel}" Text="{Binding Macro_Device, Source={x:Static strings:Strings.Instance}}"/>
                                             <ComboBox VerticalAlignment="Center" MinWidth="200"
-                                                      DisplayMemberPath="ResolvedName"
+                                                      DisplayMemberPath="Name"
                                                       SelectedValuePath="InstanceGuid"
                                                       SelectedValue="{Binding SourceDeviceGuid, Mode=TwoWay}"
                                                       DropDownOpened="DeviceAxisPicker_DropDownOpened"
@@ -15849,7 +15849,7 @@
                                                 <TextBlock Style="{DynamicResource RowOptionLabel}" Text="{Binding Macro_Device, Source={x:Static strings:Strings.Instance}}"/>
                                                 <ComboBox VerticalAlignment="Center" x:Name="SysVolDevicePicker"
                                                           MinWidth="200"
-                                                          DisplayMemberPath="ResolvedName"
+                                                          DisplayMemberPath="Name"
                                                           SelectedValuePath="InstanceGuid"
                                                           SelectedValue="{Binding SourceDeviceGuid, Mode=TwoWay}"
                                                           DropDownOpened="DeviceAxisPicker_DropDownOpened"
@@ -15954,7 +15954,7 @@
                                                 <TextBlock Style="{DynamicResource RowOptionLabel}" Text="{Binding Macro_Device, Source={x:Static strings:Strings.Instance}}"/>
                                                 <ComboBox VerticalAlignment="Center" x:Name="AppVolDevicePicker"
                                                           MinWidth="200"
-                                                          DisplayMemberPath="ResolvedName"
+                                                          DisplayMemberPath="Name"
                                                           SelectedValuePath="InstanceGuid"
                                                           SelectedValue="{Binding SourceDeviceGuid, Mode=TwoWay}"
                                                           DropDownOpened="DeviceAxisPicker_DropDownOpened"
@@ -16042,7 +16042,7 @@
                                                 <TextBlock Style="{DynamicResource RowOptionLabel}" Text="{Binding Macro_Device, Source={x:Static strings:Strings.Instance}}"/>
                                                 <ComboBox VerticalAlignment="Center" x:Name="MouseDevicePicker"
                                                           MinWidth="200"
-                                                          DisplayMemberPath="ResolvedName"
+                                                          DisplayMemberPath="Name"
                                                           SelectedValuePath="InstanceGuid"
                                                           SelectedValue="{Binding SourceDeviceGuid, Mode=TwoWay}"
                                                           DropDownOpened="DeviceAxisPicker_DropDownOpened"

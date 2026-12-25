@@ -8808,16 +8808,11 @@ namespace PadForge
         /// and the macro Copy From read the same (#112).</summary>
         internal static string CopyFromSlotName(PadViewModel pad) => $"{pad.OutputTypeDisplayName} #{pad.TypeInstanceLabel}";
 
-        /// <summary>A device's name for a Copy From row: the name the user
-        /// gave it, else its product's, else nothing.</summary>
-        private static string CopyFromDeviceName(Guid device)
-        {
-            if (device == Guid.Empty) return string.Empty;
-            var ud = SettingsManager.FindDeviceByInstanceGuid(device);
-            string name = ud?.InstanceName;
-            if (string.IsNullOrEmpty(name)) name = ud?.ProductName;
-            return name ?? string.Empty;
-        }
+        /// <summary>A device's name for a Copy From row: the one the Devices
+        /// page shows, else nothing.</summary>
+        internal static string CopyFromDeviceName(Guid device)
+            => device == Guid.Empty ? string.Empty
+                : InputService.LocalizedDeviceName(SettingsManager.FindDeviceByInstanceGuid(device)) ?? string.Empty;
 
         /// <summary>The slot Paste's macro leg. Internal so the tests can drive
         /// it without the clipboard; the rules it applies are the ones the

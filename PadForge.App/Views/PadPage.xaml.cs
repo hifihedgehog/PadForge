@@ -6760,7 +6760,16 @@ namespace PadForge.Views
             if (_currentPadVm == null)
                 return;
 
-            int slotIndex = _currentPadVm.PadIndex;
+            cb.ItemsSource = DevicesOfSlot(_currentPadVm.PadIndex);
+        }
+
+        /// <summary>A device of a macro's device picker, by the name the
+        /// Devices page shows.</summary>
+        internal sealed record AxisPickerDevice(Guid InstanceGuid, string Name);
+
+        /// <summary>The devices on a slot, for a macro's device picker.</summary>
+        internal static List<AxisPickerDevice> DevicesOfSlot(int slotIndex)
+        {
             var devices = new List<PadForge.Engine.Data.UserDevice>();
 
             // Both collections are mutated by the polling thread's device /
@@ -6783,7 +6792,7 @@ namespace PadForge.Views
                 }
             }
 
-            cb.ItemsSource = devices;
+            return devices.ConvertAll(ud => new AxisPickerDevice(ud.InstanceGuid, PadForge.Services.InputService.LocalizedDeviceName(ud)));
         }
 
         /// <summary>

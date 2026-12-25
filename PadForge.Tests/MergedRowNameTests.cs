@@ -115,6 +115,37 @@ namespace PadForge.Tests
             InEnglishThenGerman(ud, name => Assert.Equal("My stream", name), name => Assert.Equal("My stream", name));
         }
 
+        /// <summary>Every other list that names a device says what the Devices
+        /// page says, in the language in use and with the name the user gave:
+        /// Pick Devices, a Copy From row, a macro's device picker and the
+        /// device of a macro's trigger input.</summary>
+        [Theory]
+        [InlineData("aggregate://mice", "All Mice (Merged)", "")]
+        [InlineData("twitch://chat", "Twitch Chat", "")]
+        [InlineData(@"\\?\hid#vid_054c&pid_0ce6", "DualSense Wireless Controller", "Blue pad")]
+        public void TheOtherListsNameADeviceAsTheDevicesPageDoes(string devicePath, string english, string given)
+        {
+            var ud = Row(devicePath, english);
+            ud.DisplayName = given;
+            SettingsManager.UserDevices = new DeviceCollection();
+            SettingsManager.UserSettings = new SettingsCollection();
+            SettingsManager.UserDevices.Items.Add(ud);
+            SettingsManager.UserSettings.Items.Add(new UserSetting { InstanceGuid = ud.InstanceGuid, MapTo = 0 });
+            var before = CultureInfo.CurrentUICulture;
+            try
+            {
+                Change("de");
+                string name = InputService.LocalizedDeviceName(ud);
+                Assert.NotEqual(english, name);
+                Assert.Equal((ud.InstanceGuid, name), Assert.Single(PadForge.Views.PickDevicesDialog.DevicesNow()));
+                Assert.Equal(name, PadForge.MainWindow.CopyFromDeviceName(ud.InstanceGuid));
+                Assert.Equal(new PadForge.Views.PadPage.AxisPickerDevice(ud.InstanceGuid, name),
+                    Assert.Single(PadForge.Views.PadPage.DevicesOfSlot(0)));
+                Assert.Equal(name, new MacroItem.TriggerInputEntry { DeviceGuid = ud.InstanceGuid }.DeviceLabel);
+            }
+            finally { Strings.ChangeCulture(before); }
+        }
+
         /// <summary>The name the Devices page shows for the one row there is,
         /// in English and after the change to German.</summary>
         private static void InEnglishThenGerman(UserDevice ud, Action<string> english, Action<string> german)

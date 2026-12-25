@@ -244,7 +244,7 @@ public partial class InputService
             if (!IsTouchpadCollectionRow(ud)) continue;
             string id = HidHideController.DevicePathToInstanceId(ud.DevicePath);
             if (TakeTouchpadHideOff(ud)) EndTouchpadTask(id);
-            _mainVm.StatusText = string.Format(Strings.Instance.Status_TouchpadKeepExpired_Format, ud.InstanceName);
+            _mainVm.StatusText = string.Format(Strings.Instance.Status_TouchpadKeepExpired_Format, LocalizedDeviceName(ud));
         }
         if (ended.Count > 0) _settingsService?.Save();
         if (engineStarting) return;
@@ -557,7 +557,7 @@ public partial class InputService
         if (row != null) row.TouchpadOnlyInPadForge = false;
         _settingsService?.MarkDirty();
         _mainVm.StatusText = string.Format(Strings.Instance.Status_TouchpadReadFailed_Format,
-            string.IsNullOrWhiteSpace(capture.Name) ? ud.InstanceName : capture.Name);
+            string.IsNullOrWhiteSpace(capture.Name) ? LocalizedDeviceName(ud) : capture.Name);
         PadForge.Engine.SdlDiagLog.WriteLine($"TOUCHPAD given back after a failed read: {capture.DeviceInstanceId}: {error}");
         ApplyAutomaticDeviceHiding();
         _mainVm.Devices.RefreshDriverOffer();

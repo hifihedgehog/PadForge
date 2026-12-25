@@ -163,7 +163,7 @@ namespace PadForge.Engine.RemoteLink
         {
             public LinkStatusKind Kind { get; }
             public int Port { get; }
-            public string Peer { get; }       // short fingerprint, for PeerTimedOut / PeerConnected
+            public string Peer { get; }       // fingerprint, for PeerTimedOut / PeerConnected
             public int DeviceCount { get; }   // for PeerConnected
             public string Message { get; }    // exception text (already runtime English) for *Failed / Rejected
             public LinkStatus(LinkStatusKind kind, int port = 0, string peer = null, int deviceCount = 0, string message = null)
@@ -767,7 +767,7 @@ namespace PadForge.Engine.RemoteLink
                 dead = _connections.Where(c => now - System.Threading.Interlocked.Read(ref c.LastActivityTicks) > IdleDropTicks).ToArray();
                 foreach (var c in dead) _connections.Remove(c);
             }
-            foreach (var c in dead) { DropConnection(c); StatusChanged?.Invoke(new LinkStatus(LinkStatusKind.PeerTimedOut, peer: Short(c.PeerFingerprintHex))); }
+            foreach (var c in dead) { DropConnection(c); StatusChanged?.Invoke(new LinkStatus(LinkStatusKind.PeerTimedOut, peer: c.PeerFingerprintHex)); }
         }
 
         /// <summary>Initiate an outbound pairing/reconnect to a peer, optionally exposing local devices.</summary>
@@ -2202,7 +2202,7 @@ namespace PadForge.Engine.RemoteLink
                 // Neither the admission gate nor the membership lock is held during retirement.
                 foreach (var d in dupes) DropConnection(d, replaced: true);
                 foreach (var device in conn.RemoteDevices.Values) DeviceConnected?.Invoke(device);
-                StatusChanged?.Invoke(new LinkStatus(LinkStatusKind.PeerConnected, peer: Short(conn.PeerFingerprintHex), deviceCount: conn.RemoteDevices.Count));
+                StatusChanged?.Invoke(new LinkStatus(LinkStatusKind.PeerConnected, peer: conn.PeerFingerprintHex, deviceCount: conn.RemoteDevices.Count));
                 try
                 {
                     var currentInventory = ExposeProvider?.Invoke();

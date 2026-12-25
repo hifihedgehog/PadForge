@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Specialized;
 using System.IO;
 using System.Linq;
@@ -10,6 +11,7 @@ using System.Windows.Threading;
 using PadForge.Engine.RemoteLink;
 using PadForge.Services;
 using PadForge.ViewModels;
+using Strings = PadForge.Resources.Strings.Strings;
 
 namespace PadForge.Tests
 {
@@ -235,6 +237,60 @@ namespace PadForge.Tests
                 });
             }
             finally { there.Dispose(); }
+        }
+
+        /// <summary>The line about the link called a PC by the start of its
+        /// fingerprint while the list under it showed the PC's name. It has that
+        /// name now: the user's own for the PC, or what the PC calls itself. Only
+        /// one without a name keeps the start of its fingerprint. A name from the
+        /// other PC stands as it is, on one line.</summary>
+        [Fact]
+        public void TheLineAboutTheLink_NamesAPcAsTheListDoes()
+        {
+            PeerIdentity self = PeerIdentity.Generate(), den = PeerIdentity.Generate();
+            var knows = new PeerTrustStore();
+            knows.Grant(self.PublicKey, "Here", "t", reconnect: true, gamepadOnly: false);
+            using var there = new LinkServer(den, knows, _ => false);
+            int port = LinkServerTests.StartOnFreePort(there);
+            LinkServer here = null;
+            Func<LinkServer.LinkStatus, string> words = null;
+            var told = new ConcurrentQueue<LinkServer.LinkStatus>();
+            Run((vm, settings, _, until) =>
+            {
+                var trust = settings.RemoteLink.Trust;
+                trust.Grant(den.PublicKey, "", "t", reconnect: true, gamepadOnly: false);
+                var call = here.ConnectAsync("127.0.0.1", port, []);
+                Assert.True(until(() => call.IsCompleted) && call.Result, "no link came");
+                Assert.True(told.TryDequeue(out var linked));
+                vm.Settings.RefreshTrustedPeers(trust.Peers, here.ConnectedFingerprints());
+                var row = Assert.Single(vm.Settings.TrustedPeers);
+                Assert.Equal(Environment.MachineName, row.Name);
+                Assert.Equal(string.Format(Strings.Instance.RemoteLink_StatusPeerConnected, row.Name, 0), words(linked));
+
+                row.Name = "Living Room";
+                there.Dispose();
+                // Its silence has lasted long enough for the link to end.
+                lock (typeof(LinkServer).GetField("_lock", Inside).GetValue(here))
+                    foreach (object connection in (System.Collections.IEnumerable)typeof(LinkServer).GetField("_connections", Inside).GetValue(here))
+                        connection.GetType().GetField("LastActivityTicks").SetValue(connection, 1L);
+                Assert.True(until(() => !told.IsEmpty), "the link did not end");
+                Assert.True(told.TryDequeue(out var gone));
+                Assert.Equal(string.Format(Strings.Instance.RemoteLink_StatusPeerTimedOut, "Living Room"), words(gone));
+
+                void Named(string by, string shown)
+                {
+                    (trust.Peers[0].Name, trust.Peers[0].HostName) = ("", by);
+                    Assert.Equal(string.Format(Strings.Instance.RemoteLink_StatusPeerTimedOut, shown), words(gone));
+                }
+                Named("DEN {0} {9}", "DEN {0} {9}");
+                Named("DEN\r\n timed out\u202E", "DEN timed out");
+                foreach (string none in new[] { "", null, "\u200B\r\n" }) Named(none, den.FingerprintHex[..8]);
+            }, self, running: (link, service) =>
+            {
+                LinkServerTests.StartOnFreePort(here = link);
+                link.StatusChanged += told.Enqueue;
+                words = status => (string)typeof(InputService).GetMethod("FormatLinkStatus", Inside | BindingFlags.Static).Invoke(service, [status]);
+            });
         }
     }
 }

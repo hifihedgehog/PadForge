@@ -14138,7 +14138,7 @@ namespace PadForge.Services
 
         /// <summary>Map an engine LinkServer status CODE to a localized string for the Remote Link page. The
         /// engine can't reach the App's resources, so it emits a code and the App localizes (#138 F35).</summary>
-        private static string FormatLinkStatus(LinkServer.LinkStatus st)
+        private string FormatLinkStatus(LinkServer.LinkStatus st)
         {
             var S = Strings.Instance;
             switch (st.Kind)
@@ -14146,12 +14146,20 @@ namespace PadForge.Services
                 case LinkServer.LinkStatusKind.Listening:     return string.Format(S.RemoteLink_StatusListening, st.Port);
                 case LinkServer.LinkStatusKind.Stopped:       return S.Common_Stopped;
                 case LinkServer.LinkStatusKind.StartFailed:   return string.Format(S.RemoteLink_StatusStartFailed, st.Message);
-                case LinkServer.LinkStatusKind.PeerTimedOut:  return string.Format(S.RemoteLink_StatusPeerTimedOut, st.Peer);
+                case LinkServer.LinkStatusKind.PeerTimedOut:  return string.Format(S.RemoteLink_StatusPeerTimedOut, LinkedPcName(st.Peer));
                 case LinkServer.LinkStatusKind.ConnectFailed: return string.Format(S.RemoteLink_StatusConnectFailed, st.Message);
                 case LinkServer.LinkStatusKind.LinkRejected:  return string.Format(S.RemoteLink_StatusLinkRejected, st.Message);
-                case LinkServer.LinkStatusKind.PeerConnected: return string.Format(S.RemoteLink_StatusPeerConnected, st.Peer, st.DeviceCount);
+                case LinkServer.LinkStatusKind.PeerConnected: return string.Format(S.RemoteLink_StatusPeerConnected, LinkedPcName(st.Peer), st.DeviceCount);
                 default:                                      return "";
             }
+        }
+
+        /// <summary>The name the list of paired PCs shows for a fingerprint, or the start of the fingerprint
+        /// while the PC has none. The name can be the one that PC sent, so it is made fit for one line.</summary>
+        private string LinkedPcName(string fingerprint)
+        {
+            string name = ShownText.Clean(_settingsService?.RemoteLink?.Trust?.ResolvePeerLabel(fingerprint));
+            return string.IsNullOrWhiteSpace(name) ? fingerprint[..Math.Min(8, fingerprint.Length)] : name;
         }
 
         /// <summary>Load the persisted Remote Link identity, minting + saving one on first use.</summary>

@@ -43,8 +43,17 @@ namespace PadForge.Engine.Touchpad
         /// alignment, 0 = perpendicular / inverted at every segment.
         /// A reasonable accept threshold for in-box shapes (Circle /
         /// Square / Triangle / etc.) is ≥ 0.55; user-recorded
-        /// gestures vary more and may need 0.45-0.5.</summary>
+        /// gestures vary more and may need 0.45-0.5. This one holds at
+        /// the default Shape Match Threshold.</summary>
         public const float DefaultAcceptScore = 0.55f;
+
+        /// <summary>The score a shape needs at a Shape Match Threshold
+        /// (<see cref="TouchpadGestureSettings.GestureMatchThreshold"/>).
+        /// The setting is a distance, so it scales how far a shape may
+        /// stay below a perfect score: 0.45 at the default, less at a
+        /// stricter setting, more at a looser one.</summary>
+        public static float AcceptScoreAt(float matchThreshold)
+            => 1f - (1f - DefaultAcceptScore) * (matchThreshold / TouchpadGestureSettings.DefaultGestureMatchThreshold);
 
         /// <summary>Returns the segment-angle array a recognizer
         /// template needs. Resamples <paramref name="rawPath"/> to
@@ -150,9 +159,10 @@ namespace PadForge.Engine.Touchpad
 
         /// <summary>Walk a catalog of angle-signature templates and
         /// return the name of the best-scoring template plus its
-        /// confidence in [0..1]. Returns (null, 0) on empty catalog
-        /// or invalid candidate. Pass the same <paramref name="segments"/>
-        /// the templates were built with.
+        /// confidence in [0..1]. Returns (null, 0) on empty catalog,
+        /// invalid candidate, or when no template reaches its
+        /// <see cref="AngularTemplate.AcceptScore"/>. Pass the same
+        /// <paramref name="segments"/> the templates were built with.
         ///
         /// <para>Per-template flags control match permissiveness:
         /// <see cref="AngularTemplate.IsClosed"/> tries all cyclic
@@ -206,7 +216,7 @@ namespace PadForge.Engine.Touchpad
                     if (rs > s) s = rs;
                 }
 
-                if (s > bestScore)
+                if (s > bestScore && s >= t.AcceptScore)
                 {
                     bestScore = s;
                     bestName = t.Name;
@@ -307,6 +317,10 @@ namespace PadForge.Engine.Touchpad
         /// <summary>Per-template gate. Disabled templates skip the
         /// score loop — same shape as <see cref="ShapeTemplate.Enabled"/>.</summary>
         public bool Enabled = true;
+
+        /// <summary>The lowest score that matches this template. 0 takes
+        /// any.</summary>
+        public float AcceptScore;
 
         /// <summary>Custom user gestures flag this true so the
         /// engine can apply per-pad enable toggles independently of

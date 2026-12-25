@@ -1049,7 +1049,6 @@ namespace PadForge.Engine.Touchpad
             // result because it's the more discriminative algorithm
             // for the corner-shapes it was designed to detect.
             string angName = null;
-            float angScore = 0f;
             if (fingerCount == 1)
             {
                 // Build a single-finger angular candidate-template list
@@ -1072,15 +1071,15 @@ namespace PadForge.Engine.Touchpad
                         IsCustom = t.IsCustom,
                         IsClosed = t.AngularIsClosed,
                         IsDirectionAgnostic = t.AngularIsDirectionAgnostic,
+                        // The pad's setting, or the gesture's own in its
+                        // place, as the point-cloud matcher takes them.
+                        AcceptScore = AngularMarginRecognizer.AcceptScoreAt(
+                            t.ThresholdOverride > 0f ? t.ThresholdOverride : settings.GestureMatchThreshold),
                     });
                 }
                 var path = fingerPaths.Count > 0 ? fingerPaths[0] : null;
                 if (path != null && angTemplates.Count > 0)
-                {
-                    (angName, angScore) = AngularMarginRecognizer.Match(path, angTemplates);
-                    if (angScore < AngularMarginRecognizer.DefaultAcceptScore)
-                        angName = null;
-                }
+                    angName = AngularMarginRecognizer.Match(path, angTemplates).Name;
             }
 
             string firedName = angName ?? cloudMatchName;

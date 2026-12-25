@@ -358,7 +358,56 @@ namespace PadForge.Tests
                 Assert.DoesNotContain($"Touchpad 0 {name}", ctx.FiredGesturesThisFrame);
         }
 
+        // ── Shape Match Threshold rules both matchers ─────────────────
+
+        /// <summary>One finger's stroke goes through two matchers, and Shape
+        /// Match Threshold set only one. The match by angles accepted from
+        /// one fixed score, so an L pressed Square at the strictest setting.
+        /// A stricter setting now asks more of both, a drawn square still
+        /// presses Square, and the default accepts what it did.</summary>
+        [Theory]
+        [InlineData(3.0f, true)]
+        [InlineData(1.0f, false)]
+        [InlineData(0.1f, false)]
+        public void ShapeMatchThreshold_RulesTheMatchByAnglesToo(float threshold, bool anLPressesSquare)
+        {
+            var corner = new Vector2[] { new(0.3f, 0.2f), new(0.3f, 0.8f), new(0.7f, 0.8f) };
+            var square = new Vector2[] { new(0.3f, 0.3f), new(0.7f, 0.3f), new(0.7f, 0.7f), new(0.3f, 0.7f), new(0.3f, 0.3f) };
+
+            Assert.Equal(anLPressesSquare, Presses(corner, "Square", threshold));
+            Assert.True(Presses(square, "Square", threshold));
+
+            // Without the setting ever touched, the match by angles accepts
+            // from the very score it always did.
+            Assert.Equal(AngularMarginRecognizer.DefaultAcceptScore,
+                AngularMarginRecognizer.AcceptScoreAt(new TouchpadGestureSettings().GestureMatchThreshold));
+        }
+
         // ── helpers ───────────────────────────────────────────────────
+
+        /// <summary>Whether one finger drawn along <paramref name="corners"/>
+        /// presses the in-box shape.</summary>
+        private static bool Presses(Vector2[] corners, string shape, float threshold)
+        {
+            var ctx = new TouchpadGestureContext();
+            var s = new TouchpadGestureSettings
+            {
+                Enabled = true, EnableShapeGestures = true, GestureMatchThreshold = threshold, Mode = "Both",
+            };
+            var catalog = InBoxShapeTemplates.Build();
+            var pad = Pad();
+            long t = 100;
+            foreach (int side in System.Linq.Enumerable.Range(0, corners.Length - 1))
+                for (int i = 0; i <= 10; i++, t += 10)
+                {
+                    var at = Vector2.Lerp(corners[side], corners[side + 1], i / 10f);
+                    SetFinger(pad, 0, true, at.X, at.Y, 1);
+                    GestureRecognizer.Update(0, ctx, pad, s, t, catalog);
+                }
+            SetFinger(pad, 0, false, corners[^1].X, corners[^1].Y, 1);
+            GestureRecognizer.Update(0, ctx, pad, s, t, catalog);
+            return ctx.FiredGesturesThisFrame.Contains($"Touchpad 0 {shape}");
+        }
 
         private static ShapeTemplate MakeCustomZigzag()
         {

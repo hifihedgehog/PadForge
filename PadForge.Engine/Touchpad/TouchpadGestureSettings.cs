@@ -145,15 +145,19 @@ namespace PadForge.Engine.Touchpad
         /// flag (<see cref="TouchpadCustomGesture.Enabled"/>).</summary>
         [XmlAttribute] public bool EnableShapeGestures { get; set; }
 
+        /// <summary>The default <see cref="GestureMatchThreshold"/>.</summary>
+        public const float DefaultGestureMatchThreshold = 3.0f;
+
         /// <summary>Point-cloud shape-recognizer match threshold (the
         /// engine uses <see cref="ShapeRecognizer"/>'s $Q implementation).
         /// Lower = stricter (fewer false-positives), higher = looser
         /// (more matches). 3.0 keeps the same scale the prior $P
         /// implementation used so user-tuned values transfer across
         /// the $P → $Q migration without re-tuning. The angular-margin
-        /// matcher that runs alongside the point-cloud recognizer uses
-        /// its own per-axis tolerance internally.</summary>
-        [XmlAttribute] public float GestureMatchThreshold { get; set; } = 3.0f;
+        /// matcher, which runs alongside the point-cloud recognizer for
+        /// one finger, takes the score it asks for from this setting too
+        /// (<see cref="AngularMarginRecognizer.AcceptScoreAt"/>).</summary>
+        [XmlAttribute] public float GestureMatchThreshold { get; set; } = DefaultGestureMatchThreshold;
 
         // ─── Joystick / D-pad output (anchor-relative continuous) ───────
         //

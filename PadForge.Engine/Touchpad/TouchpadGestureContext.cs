@@ -172,6 +172,20 @@ namespace PadForge.Engine.Touchpad
         /// them; see the comment in GestureRecognizer.Update.</summary>
         public HashSet<string> FiredGesturesThisFrame = new HashSet<string>();
 
+        /// <summary>Set while something is bound to a diagonal swipe of
+        /// several fingers. No list offers one, but Record could store one
+        /// with 8-Way Swipes on, and it goes on working.</summary>
+        public bool ReadsMultiFingerDiagonals;
+
+        /// <summary>Whether the gesture is asserted, for what is bound to
+        /// it.</summary>
+        public bool IsFired(string key)
+        {
+            if (key[^1] is 'E' or 'W' && key.Contains("FingerSwipe", System.StringComparison.Ordinal))
+                ReadsMultiFingerDiagonals = true;
+            return FiredGesturesThisFrame.Contains(key);
+        }
+
         /// <summary>True while the context is known clean (set by the
         /// recognizer's disabled path after its one-shot Reset, cleared on
         /// any enabled-path tick) so the disabled branch skips per-tick
@@ -206,6 +220,7 @@ namespace PadForge.Engine.Touchpad
             FiredRotateCCWThisSession = false;
             CurrentRadialZone = -1;
             CurrentTouchSpot = null;
+            ReadsMultiFingerDiagonals = false;
             FiredGesturesThisFrame.Clear();
         }
     }

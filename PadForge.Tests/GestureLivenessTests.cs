@@ -312,6 +312,61 @@ namespace PadForge.Tests
             Assert.Contains("Touchpad 0 TwoFingerSwipeRight", ctx.FiredGesturesThisFrame);
         }
 
+        // ── 8-Way Swipes is the one-finger swipes' switch ─────────────
+
+        /// <summary>The lists offer a swipe of two, three or four fingers
+        /// up, down, left and right. With 8-Way Swipes on, one that ran more
+        /// than 22.5 degrees off its axis went by a diagonal's name, which no
+        /// list has, and what was bound to the swipe did nothing.</summary>
+        [Theory]
+        [InlineData(1, "SwipeNE")]
+        [InlineData(2, "TwoFingerSwipeRight")]
+        [InlineData(3, "ThreeFingerSwipeRight")]
+        [InlineData(4, "FourFingerSwipeRight")]
+        public void ASwipeOfSeveralFingers_HasFourDirections(int fingers, string fired)
+        {
+            Assert.Equal(new[] { "Touchpad 0 " + fired }, Swipe(fingers, 30f));
+        }
+
+        /// <summary>Record could store such a diagonal while the swipe went
+        /// by its name. What is bound to one keeps it, and the pad's other
+        /// swipes keep their eight directions with it.</summary>
+        [Theory]
+        [InlineData(2, "TwoFingerSwipeNE", "TwoFingerSwipeNE")]
+        [InlineData(3, "ThreeFingerSwipeSW", "ThreeFingerSwipeNE")]
+        [InlineData(4, "FourFingerSwipeNE", "FourFingerSwipeNE")]
+        [InlineData(2, "TwoFingerSwipeRight", "TwoFingerSwipeRight")]
+        [InlineData(2, "SwipeNE", "TwoFingerSwipeRight")]
+        public void ARecordedDiagonalOfSeveralFingers_StaysBound(int fingers, string read, string fired)
+        {
+            Assert.Equal(new[] { "Touchpad 0 " + fired }, Swipe(fingers, 30f, read));
+        }
+
+        /// <summary>The gestures that <paramref name="fingers"/> fingers fire
+        /// that move side by side, <paramref name="degrees"/> up from the
+        /// right, with every swipe turned on, while something is bound to
+        /// <paramref name="read"/>.</summary>
+        private static string[] Swipe(int fingers, float degrees, string read = null)
+        {
+            var ctx = new TouchpadGestureContext();
+            var s = new TouchpadGestureSettings
+            {
+                Enabled = true, EnableFourWaySwipes = true, EnableEightWaySwipes = true, EnableTwoFingerSwipes = true,
+                EnableThreeFingerGestures = true, EnableFourFingerGestures = true, SwipeTimeWindowMs = 2000, Mode = "Both",
+            };
+            var pad = Pad(4);
+            var way = new Vector2(MathF.Cos(degrees * MathF.PI / 180f), -MathF.Sin(degrees * MathF.PI / 180f));
+            for (int step = 0; step <= 4; step++)
+            {
+                for (int f = 0; f < fingers; f++)
+                    SetFinger(pad, f, step < 4, 0.3f + way.X * 0.1f * Math.Min(step, 3), 0.4f + f * 0.1f + way.Y * 0.1f * Math.Min(step, 3), f + 1);
+                GestureRecognizer.Update(0, ctx, pad, s, 100 + step * 16);
+                if (read != null) ctx.IsFired("Touchpad 0 " + read);
+            }
+            return System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Where(ctx.FiredGesturesThisFrame,
+                k => !k.EndsWith(" Left") && !k.EndsWith(" Right")));
+        }
+
         // ── Shape gate: in-box templates stay off with the toggle (C12) ─
 
         [Fact]

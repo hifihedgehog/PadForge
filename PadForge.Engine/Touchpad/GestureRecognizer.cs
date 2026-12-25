@@ -168,6 +168,7 @@ namespace PadForge.Engine.Touchpad
                 // fires from the prior gesture so they don't bleed into
                 // this one's recognition window.
                 ctx.FiredGesturesThisFrame.Clear();
+                ctx.ReadsMultiFingerDiagonals = false;
             }
 
             // ─────────────────────────────────────────────────────────────
@@ -745,6 +746,13 @@ namespace PadForge.Engine.Touchpad
                 return;
             }
 
+            // A swipe of several fingers goes up, down, left or right, as the
+            // lists offer it, also with 8-Way Swipes on: that is the
+            // one-finger swipes' switch. It named these swipes by diagonals
+            // that no list has, so past 22.5 degrees off its axis a bound
+            // swipe did nothing.
+            bool diagonals = settings.EnableEightWaySwipes && ctx.ReadsMultiFingerDiagonals;
+
             // Two-finger end-of-gesture: 2-finger swipe (parallel motion)
             // + 2-finger tap (short, no significant motion on either path).
             if (fingerCount == 2)
@@ -765,7 +773,7 @@ namespace PadForge.Engine.Touchpad
                             && d0.Length() >= settings.SwipeDistanceThreshold
                             && d1.Length() >= settings.SwipeDistanceThreshold)
                         {
-                            string dir = ClassifyDirection((d0 + d1) * 0.5f, settings.EnableEightWaySwipes);
+                            string dir = ClassifyDirection((d0 + d1) * 0.5f, diagonals);
                             if (dir != null)
                                 ctx.FiredGesturesThisFrame.Add($"Touchpad {padIdx} TwoFingerSwipe{dir}");
                         }
@@ -876,7 +884,7 @@ namespace PadForge.Engine.Touchpad
                 // suppresses both arms, via the `gate` check above.
                 if (parallel && firstNorm != Vector2.Zero)
                 {
-                    string dir = ClassifyDirection(sumDelta / contributing, settings.EnableEightWaySwipes);
+                    string dir = ClassifyDirection(sumDelta / contributing, diagonals);
                     if (dir != null)
                         ctx.FiredGesturesThisFrame.Add($"Touchpad {padIdx} {countWord}Swipe{dir}");
                 }

@@ -38,7 +38,8 @@ namespace PadForge.Engine.Touchpad
         /// <summary>8-way diagonals enabled (NE/NW/SE/SW). Composes with
         /// <see cref="EnableFourWaySwipes"/>: with both on, swipes
         /// classify into 8 buckets; with only 4-way on, diagonals fold
-        /// to the nearest axial.</summary>
+        /// to the nearest axial. One finger's swipes alone: a swipe of
+        /// several fingers has four directions.</summary>
         [XmlAttribute] public bool EnableEightWaySwipes { get; set; }
 
         /// <summary>Radial-zone fire on a finger held in an angular

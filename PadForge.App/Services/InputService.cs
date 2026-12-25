@@ -2053,7 +2053,7 @@ namespace PadForge.Services
                 string firedKey = s_gestureFiredKeyCache.GetOrAdd(
                     (padIdx, gestureName),
                     static k => $"Touchpad {k.Item1} {k.Item2}");
-                return ctx.FiredGesturesThisFrame.Contains(firedKey);
+                return ctx.IsFired(firedKey);
             };
 
             // Menu-item fired reads (#9 B-17): the menu runtime asserts /

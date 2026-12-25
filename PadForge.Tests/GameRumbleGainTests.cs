@@ -4,21 +4,33 @@ using PadForge.Engine.Data;
 
 namespace PadForge.Tests;
 
-/// <summary>Overall Gain, the motor strengths and the swap of a pad act on the
-/// rumble a game sends to a virtual DualSense, as they act on every other
-/// rumble. The pass-through lane forwards it to a DualSense on this PC, and
-/// the dispatcher's pass writes it to every Sony pad of the slot.</summary>
+/// <summary>Overall Gain, the motor strengths, the swap and the redirect of
+/// Trigger Routing act on the rumble a game sends to a virtual DualSense, as
+/// they act on every other rumble. The pass-through lane forwards it to a
+/// DualSense on this PC, and the dispatcher's pass writes it to every Sony pad
+/// of the slot.</summary>
 [Collection("AudioProfileLifecycle")]
 public sealed class GameRumbleGainTests : GameLightRig
 {
     const int Slot = 14;
     const byte Right = 200, Left = 100;
 
+    readonly Func<int, Guid, (bool Left, bool Right)> redirect = UserEffectsDispatcher.MainMotorRedirectProvider;
+
+    public GameRumbleGainTests() => UserEffectsDispatcher.MainMotorRedirectProvider = null;
+
     public override void Dispose()
     {
         base.Dispose();
         DualSensePassthroughDispatcher.ReportSeam = null;
+        UserEffectsDispatcher.MainMotorRedirectProvider = redirect;
     }
+
+    /// <summary>Trigger Routing of one pad on Redirect, for the motors it
+    /// takes.</summary>
+    static void Redirect(Guid pad, bool left, bool right)
+        => UserEffectsDispatcher.MainMotorRedirectProvider
+            = (slot, device) => slot == Slot && device == pad ? (left, right) : default;
 
     /// <summary>200 at 80 and at 50 percent is 80, 100 at 50 percent is 50, and
     /// the two change sides.</summary>
@@ -95,6 +107,26 @@ public sealed class GameRumbleGainTests : GameLightRig
         Assert.Equal((0x03, 0, 0), (report[1], report[3], report[4]));
     }
 
+    /// <summary>Redirect moves a main motor's strength to a trigger, so that
+    /// motor is silent. The other motor and the slot's other pads rumble
+    /// on.</summary>
+    [Theory]
+    [InlineData(true, false, 50, 0)]
+    [InlineData(false, true, 0, 80)]
+    [InlineData(true, true, 0, 0)]
+    public void ARedirect_SilencesTheMotorsItTakes(bool left, bool right, int rightByte, int leftByte)
+    {
+        var (routed, _) = LocalPad(Slot);
+        var (plain, _) = LocalPad(Slot);
+        Set(routed, Gains());
+        Set(plain, new PadSetting());
+        Redirect(routed, left, right);
+        string routedPath = Opened(routed), plainPath = Opened(plain);
+        var reports = Forwarded(Rumble(0x03), 2);
+        Assert.Equal((0x03, rightByte, leftByte), (reports[routedPath][1], reports[routedPath][3], reports[routedPath][4]));
+        Assert.Equal((Right, Left), (reports[plainPath][3], reports[plainPath][4]));
+    }
+
     /// <summary>A frame goes out byte for byte at the settings a pad starts
     /// with, and so does one whose motors the game has not flagged.</summary>
     [Theory]
@@ -134,6 +166,21 @@ public sealed class GameRumbleGainTests : GameLightRig
         int at = model == DualSense ? 3 : 4;
         Assert.Equal((right, left), (report[at], report[at + 1]));
         Assert.NotEqual(0, report[1] & 0x01);
+    }
+
+    [Theory]
+    [InlineData(DualSense)]
+    [InlineData(DualShock4)]
+    public void ThePassSilencesAMotorTheRedirectTakes(int model)
+    {
+        var (pad, file) = LocalPad(Slot, model);
+        Set(pad, new PadSetting());
+        Redirect(pad, left: true, right: false);
+        var dispatcher = Start(Slot);
+        Play(dispatcher);
+        byte[] report = Report(file);
+        int at = model == DualSense ? 3 : 4;
+        Assert.Equal((Right, 0), (report[at], report[at + 1]));
     }
 
     [Fact]

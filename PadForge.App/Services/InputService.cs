@@ -1312,6 +1312,17 @@ namespace PadForge.Services
                 PersonaHapticRumble.ForDevice(_inputManager, padIndex, deviceGuid, Environment.TickCount64,
                     _personaReleaseScratchSony ??= new PersonaHapticRumble.DeviceScratch());
 
+            // The main motors a device's Trigger Routing silences, for the
+            // rumble a game sends to a virtual DualSense. The providers above
+            // apply the same redirect to the rumble they send. The
+            // pass-through lane asks from its own thread.
+            UserEffectsDispatcher.MainMotorRedirectProvider = (padIndex, deviceGuid) =>
+            {
+                if (_inputManager is not { } manager) return default;
+                manager.GetTriggerRouteMainRedirect(padIndex, deviceGuid, out bool left, out bool right);
+                return (left, right);
+            };
+
             // Slot's raw rumble for change-detection inside the audio
             // dispatch tick — see SlotRawRumbleProvider docs.
             UserEffectsDispatcher.SlotRawRumbleProvider = padIndex =>
@@ -2825,6 +2836,7 @@ namespace PadForge.Services
                 UserEffectsDispatcher.SlotButtonsProvider = null;
                 UserEffectsDispatcher.SlotRumbleForDeviceProvider = null;
                 UserEffectsDispatcher.SlotPersonaRumbleForDeviceProvider = null;
+                UserEffectsDispatcher.MainMotorRedirectProvider = null;
                 UserEffectsDispatcher.SlotRawRumbleProvider = null;
                 UserEffectsDispatcher.SlotImpulseTriggerForDeviceProvider = null;
                 UserEffectsDispatcher.SteeringAtResistanceProvider = null;

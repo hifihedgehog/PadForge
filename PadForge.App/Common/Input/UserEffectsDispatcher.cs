@@ -130,6 +130,11 @@ namespace PadForge.Common.Input
         /// DualSense gets.</summary>
         public static Func<int, Guid, (byte right, byte left)> SlotPersonaRumbleForDeviceProvider { get; set; }
 
+        /// <summary>Static provider for the main motors a device's own Trigger
+        /// Routing silences (Mode Redirect) on a slot. InputService wires it
+        /// to <see cref="InputManager.GetTriggerRouteMainRedirect"/>.</summary>
+        public static Func<int, Guid, (bool Left, bool Right)> MainMotorRedirectProvider { get; set; }
+
         /// <summary>Static provider for the slot's raw (unscaled) rumble
         /// used for change detection only — when this changes mid audio
         /// tick, the dispatcher forces a fresh dispatch so the per-device
@@ -2478,7 +2483,8 @@ namespace PadForge.Common.Input
         }
 
         /// <summary>A game's rumble as a pad of the slot gets it: through the
-        /// pad's own Overall Gain, motor strengths and swap. The pass and the
+        /// pad's own Overall Gain, motor strengths and swap, and without a
+        /// main motor its Trigger Routing silences. The pass and the
         /// pass-through lane write the same DualSense, so both take it from
         /// here.</summary>
         internal static (byte Right, byte Left) GameRumbleFor(int padIndex, Guid device, byte right, byte left)
@@ -2487,7 +2493,8 @@ namespace PadForge.Common.Input
             InputManager.ScaleMotors((ushort)(left * 257), (ushort)(right * 257),
                 SettingsManager.FindSettingByInstanceGuidAndSlot(device, padIndex)?.GetPadSetting(),
                 out ushort l, out ushort r);
-            return ((byte)(r >> 8), (byte)(l >> 8));
+            var silent = MainMotorRedirectProvider?.Invoke(padIndex, device) ?? default;
+            return (silent.Right ? (byte)0 : (byte)(r >> 8), silent.Left ? (byte)0 : (byte)(l >> 8));
         }
 
         private static ExternalSubsystemOverrides GetActiveOverrides(int padIndex)

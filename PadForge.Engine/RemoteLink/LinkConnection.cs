@@ -157,37 +157,18 @@ namespace PadForge.Engine.RemoteLink
             }
 
             // ── Admission: an unknown key always needs an explicit grant ──
-            var decision = trust.Decide(result.PeerStaticPublicKey);
-            if (decision == TrustDecision.FirstContact)
+            PairingApproval approval = null;
+            if (trust.Decide(result.PeerStaticPublicKey) == TrustDecision.FirstContact)
             {
-                PairingApproval approval = approve?.Invoke(new PendingPairing
+                approval = approve?.Invoke(new PendingPairing
                 {
                     Sas = result.Sas,
                     PeerFingerprintHex = Convert.ToHexString(result.PeerFingerprint),
                 }) ?? false;
                 if (!approval.Approved)
                     throw new LinkConnectionException("Pairing rejected by the user.");
-                void Grant() => trust.Grant(result.PeerStaticPublicKey, name: "", pairedUtc: nowUtc, reconnect: true,
-                    gamepadOnly: approval.GamepadOnly, allowRemoteAssignments: approval.AllowRemoteAssignments);
-                UpdateTrust(Grant);
             }
             // KnownAutoSelect / KnownManual: already pinned, the signature proved possession.
-
-            // Derive and persist the pairwise DHT rendezvous capability (#294)
-            // on the FIRST handshake that lacks one. Both peers run this in the
-            // SAME session, so both derive the identical value from the shared
-            // session secret and the symmetric (sorted-fingerprint) transcript,
-            // then store it. Later sessions find it already set and skip
-            // (SetRendezvousCapability is set-if-absent), so the value is stable
-            // for the life of the pairing even though each session's ephemeral
-            // secret differs. Legacy peers paired before the lane existed get one
-            // on their next reconnect. Never overwrites, never weakens trust.
-            if (trust.GetRendezvousCapability(result.PeerStaticPublicKey) == null)
-            {
-                var transcript = Dht.PresenceRecord.PairingTranscript(identity.Fingerprint, result.PeerFingerprint);
-                var capability = Dht.PresenceRecord.DeriveCapability(result.SessionKey, transcript);
-                UpdateTrust(() => trust.SetRendezvousCapability(result.PeerStaticPublicKey, capability));
-            }
 
             // ── Separate control + data keys from the one session secret ──
             byte[] controlKey = PeerCrypto.DeriveKey(result.SessionKey, salt: null, ControlInfo);
@@ -218,6 +199,31 @@ namespace PadForge.Engine.RemoteLink
             bool peerReadsFullLists;
             try { peerInfos = DecodeDeviceList(peerListPayload, out peerMachineName, out peerReadsFullLists); }
             catch { throw new LinkConnectionException("Malformed device-list payload."); }
+
+            // Both sides said yes. The peer sends its list only after its own
+            // yes, so a pairing is pinned here and no sooner: when the other
+            // side says no, closes the question or goes away, this side keeps
+            // nothing, and the next try asks both again.
+            if (approval != null)
+                UpdateTrust(() => trust.Grant(result.PeerStaticPublicKey, name: "", pairedUtc: nowUtc, reconnect: true,
+                    gamepadOnly: approval.GamepadOnly, allowRemoteAssignments: approval.AllowRemoteAssignments));
+
+            // Derive and persist the pairwise DHT rendezvous capability (#294)
+            // on the FIRST handshake that lacks one. Both peers run this in the
+            // SAME session, so both derive the identical value from the shared
+            // session secret and the symmetric (sorted-fingerprint) transcript,
+            // then store it. Later sessions find it already set and skip
+            // (SetRendezvousCapability is set-if-absent), so the value is stable
+            // for the life of the pairing even though each session's ephemeral
+            // secret differs. Legacy peers paired before the lane existed get one
+            // on their next reconnect. Never overwrites, never weakens trust.
+            if (trust.GetRendezvousCapability(result.PeerStaticPublicKey) == null)
+            {
+                var transcript = Dht.PresenceRecord.PairingTranscript(identity.Fingerprint, result.PeerFingerprint);
+                var capability = Dht.PresenceRecord.DeriveCapability(result.SessionKey, transcript);
+                UpdateTrust(() => trust.SetRendezvousCapability(result.PeerStaticPublicKey, capability));
+            }
+
             // Persist the peer's machine name so every later surface (device
             // rows, the peer manager, the hot-plug reconcile) labels it too.
             if (!string.IsNullOrWhiteSpace(peerMachineName))

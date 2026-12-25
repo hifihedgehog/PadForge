@@ -255,6 +255,36 @@ namespace PadForge.Tests
             Assert.False(deviceAppeared);
         }
 
+        /// <summary>One side presses Pair and the other Reject. Neither keeps
+        /// the other as paired, and the next try shows the same digits on both
+        /// again.</summary>
+        [Theory]
+        [InlineData(true, false)]
+        [InlineData(false, true)]
+        public async Task OneSideRejects_NeitherSideKeepsThePairing(bool callerPairs, bool hostPairs)
+        {
+            var callerTrust = new PeerTrustStore();
+            var hostTrust = new PeerTrustStore();
+            var digits = new System.Collections.Concurrent.ConcurrentQueue<string>();
+            Func<PendingPairing, PairingApproval> Answer(bool pairs) => asked => { digits.Enqueue(asked.Sas); return pairs; };
+            using var caller = new LinkServer(PeerIdentity.Generate(), callerTrust, Answer(callerPairs));
+            using var host = new LinkServer(PeerIdentity.Generate(), hostTrust, Answer(hostPairs));
+            int ended = 0;
+            host.StatusChanged += status => { if (status.Kind == LinkServer.LinkStatusKind.LinkRejected) ended++; };
+            int port = StartOnFreePort(host);
+            StartOnFreePort(caller, avoid: port);
+
+            for (int attempt = 1; attempt <= 2; attempt++)
+            {
+                Assert.False(await caller.ConnectAsync("127.0.0.1", port, new[] { PadInfo() }));
+                Assert.True(await WaitUntil(() => Volatile.Read(ref ended) == attempt, 5000), "the host never saw the end");
+                Assert.Empty(callerTrust.Peers);
+                Assert.Empty(hostTrust.Peers);
+                Assert.Equal(2 * attempt, digits.Count);
+                Assert.Single(digits.Skip(2 * attempt - 2).Distinct());
+            }
+        }
+
         [Fact]
         public void StartStop_IsClean()
         {

@@ -210,6 +210,31 @@ namespace PadForge.Tests
             Assert.Equal(1, ControllerDatabaseMine.Current.Count);
         }
 
+        /// <summary>SDL names each row it makes itself "*", which stands for
+        /// the device's own name. The card and Find a Mapping write that name,
+        /// and a row with a name keeps it.</summary>
+        [Fact]
+        public async Task ARowSdlMadeItself_ShowsTheDevicesOwnName()
+        {
+            var ud = Arrange(PadSdlGuid, InputDeviceType.Gamepad);
+            (ud.ProductName, ud.IsOnline) = ("DualSense Wireless Controller", true);
+            using var h = new Harness();
+            string made = PadSdlGuid + ",*,a:b0,b:b1,", named = "030000005e0400008e02000000000000,Xbox 360 Controller,a:b0,b:b1,platform:Windows,";
+            new FakeEngine { Facts = new SdlDeviceFacts(PadSdlGuid, made, true, true) }.Attach(h.Controller);
+            h.Controller.HeldRows = () => Task.FromResult(new List<string> { named, made });
+
+            var facts = await h.Controller.ReadAsync(Pad);
+            Assert.Equal(SdlReading.Gamepad, facts.Reading);
+            var card = h.Vm.Devices.SdlMapping;
+            card.Show(facts, Array.Empty<SdlControllerChoice>());
+            Assert.Equal(string.Format(PadForge.Resources.Strings.Strings.Instance.SdlMapping_Gamepad_Format, "DualSense Wireless Controller"), card.ReadAsText);
+
+            var (rows, _) = await h.Controller.AllRowsAsync(Pad);
+            Assert.Equal(new[] { "DualSense Wireless Controller", "Xbox 360 Controller" }, rows.Select(r => r.Name));
+            // The row keeps SDL's own text.
+            Assert.Equal("*", rows[0].Row.Name);
+        }
+
         /// <summary>The first time the device is read through the row, its
         /// rows are mapped again from the new layout, once, and the device is
         /// recorded as mapped, so a restart does not map them again.</summary>

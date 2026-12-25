@@ -101,7 +101,7 @@ namespace PadForge.Services
     /// <summary>One row of Find a Mapping's list (#600 item 48).</summary>
     internal sealed record SdlFindRow(SdlMappingRow Row, SdlMappingSource Source, bool ThisDevice)
     {
-        public string Name => Row.Name;
+        public string Name { get; init; } = Row.Name;
         public string Detail { get; init; }
         public string ReadName => Name + ", " + Detail;
     }
@@ -188,6 +188,19 @@ namespace PadForge.Services
 
         private static UserDevice DeviceOf(Guid instance) => SettingsManager.FindDeviceByInstanceGuid(instance);
 
+        /// <summary>The name a row is shown under. SDL names each row it makes
+        /// itself "*" and calls the device by its own name instead
+        /// (SDL_GetGamepadName), so such a row takes the name of the device,
+        /// or of the listed device it maps.</summary>
+        private static string NameOf(SdlMappingRow row, UserDevice device = null)
+        {
+            if (row?.Name != "*") return row?.Name;
+            if (device == null && SettingsManager.UserDevices is { } known)
+                lock (known.SyncRoot)
+                    device = known.Items.FirstOrDefault(d => !string.IsNullOrEmpty(d.SdlGuid) && SdlMappingRow.Maps(row.Guid, d.SdlGuid));
+            return device == null ? row.Name : string.IsNullOrEmpty(device.ProductName) ? device.ResolvedName : device.ProductName;
+        }
+
         /// <summary>Whether a device has inputs a row could name: a joystick
         /// of any kind, a plugin's or a script's device included.</summary>
         internal static bool IsJoystickClass(UserDevice ud) => ud != null && ud.CapType is InputDeviceType.Gamepad
@@ -247,7 +260,7 @@ namespace PadForge.Services
                 : facts.OpenedAsGamepad && !ud.ForceRawJoystickMode ? SdlReading.Gamepad
                 : SdlReading.ReadRaw;
             var yours = mine.ForSdlDevice(facts.Guid);
-            return Build(reading, row?.Name, facts.Guid, source, yours, row, row?.TextUnder(SdlMappingRow.CommunityId(facts.Guid)),
+            return Build(reading, NameOf(row, ud), facts.Guid, source, yours, row, row?.TextUnder(SdlMappingRow.CommunityId(facts.Guid)),
                 instance, reading == SdlReading.Gamepad);
         }
 
@@ -1178,7 +1191,7 @@ namespace PadForge.Services
             {
                 var source = ControllerDatabaseSource.OfRow(row.Guid, mine, section, OwnRows, baseline);
                 bool own = deviceGuid != null && SdlMappingRow.Maps(row.Guid, deviceGuid);
-                list.Add(new SdlFindRow(row, source, own) { Detail = SourceWords(source, SourceDateOf(source, row.Guid)) });
+                list.Add(new SdlFindRow(row, source, own) { Name = NameOf(row), Detail = SourceWords(source, SourceDateOf(source, row.Guid)) });
             }
             list.Sort((a, b) => a.ThisDevice != b.ThisDevice ? (a.ThisDevice ? -1 : 1)
                 : string.Compare(a.Name, b.Name, StringComparison.CurrentCultureIgnoreCase));
@@ -1239,7 +1252,7 @@ namespace PadForge.Services
                     Page = SettingsTag,
                     Element = YourRowsRow,
                 };
-                items.Add(new LiveItem(id, LiveKind.Setting, r.Row.Name, ReachClass.Free)
+                items.Add(new LiveItem(id, LiveKind.Setting, NameOf(r.Row, r.ForPadForgeDevice ? DeviceOf(r.Device) : null), ReachClass.Free)
                 {
                     Read = () => r.Text,
                     Where = s.Settings_ControllerDatabase,

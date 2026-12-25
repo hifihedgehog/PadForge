@@ -1,8 +1,12 @@
-﻿Add-Type -AssemblyName System.Drawing
-# The GitHub wiki was retired 2026-07-30; the live docs source is the
-# padforge.org repo, which is where capture_all.ps1 now writes.
-$srcDir = "C:\Users\sonic\OneDrive\Documents\GitHub\padforge.org\wiki\images"
-$dstDir = "C:\Users\sonic\OneDrive\Documents\GitHub\PadForge\screenshots"
+﻿param(
+    # The GitHub wiki was retired 2026-07-30; the live docs source is the
+    # padforge.org repo, which is where capture_all.ps1 now writes. A run
+    # with an -OutputDir of its own is converted from that folder.
+    [string]$SrcDir = "C:\Users\sonic\OneDrive\Documents\GitHub\padforge.org\wiki\images",
+    # Where README.md reads its pictures.
+    [string]$DstDir = "C:\Users\sonic\OneDrive\Documents\GitHub\PadForge\screenshots"
+)
+Add-Type -AssemblyName System.Drawing
 
 $map = @{
     'settings-steamvr'       = 'settings-steamvr'
@@ -201,6 +205,31 @@ $map = @{
     "touch-controller-arrange"        = "touch-controller-arrange"
     "settings-record-problem"         = "settings-record-problem"
     "settings-theme-builder"          = "settings-theme-builder"
+    # 7.0.0: Remote Play in PadForge, on its page and on another PC, the
+    # game's color, and a menu that a macro or a cell opens.
+    "extras-remote-play"              = "extras-remote-play"
+    "extras-remote-play-zerotier"     = "extras-remote-play-zerotier"
+    "extras-remote-play-more"         = "extras-remote-play-more"
+    "remote-play-card"                = "remote-play-card"
+    "remote-play-watching"            = "remote-play-watching"
+    "remote-play-watching-mark"       = "remote-play-watching-mark"
+    "remote-play-page-start"          = "remote-play-page-start"
+    "remote-play-page-waiting"        = "remote-play-page-waiting"
+    "remote-play-phone"               = "remote-play-phone"
+    "remote-play-phone-upright"       = "remote-play-phone-upright"
+    "remote-play-menu"                = "remote-play-menu"
+    "remote-play-menu-upright"        = "remote-play-menu-upright"
+    "remote-play-touchpad"            = "remote-play-touchpad"
+    "remote-play-keyboard"            = "remote-play-keyboard"
+    "remote-play-keyboard-sideways"   = "remote-play-keyboard-sideways"
+    "remote-play-computer"            = "remote-play-computer"
+    "remote-play-computer-menu"       = "remote-play-computer-menu"
+    "remote-play-watch-card"          = "remote-play-watch-card"
+    "remote-play-watch-window"        = "remote-play-watch-window"
+    "remote-play-watch-fullscreen"    = "remote-play-watch-fullscreen"
+    "pad-lighting-game-color"         = "pad-lighting-game-color"
+    "macro-open-menu"                 = "macro-open-menu"
+    "menu-open-menu-cell"             = "menu-open-menu-cell"
     # Captured before 6.0.0 and encoded one file at a time at a release prep,
     # each under its PNG's own name. Mapped so a full conversion refreshes
     # them with the rest.

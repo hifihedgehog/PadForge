@@ -12,7 +12,10 @@ The rule that replaces all of that: every destination is refreshed from a
 source, and any destination without one is an ERROR, not a note. A mirror that
 cannot explain every file it manages is not finished.
 
-Run from anywhere. Paths are resolved from this file's location.
+Run from anywhere. Paths are resolved from this file's location, and the site
+is the padforge.org folder beside this repository unless another one is named:
+
+    python tools/mirror_screenshots.py [site folder]
 """
 
 import io
@@ -23,7 +26,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PADFORGE = os.path.dirname(HERE)
-SITE = os.path.join(os.path.dirname(PADFORGE), "padforge.org")
+SITE = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(os.path.dirname(PADFORGE), "padforge.org")
 SRC = os.path.join(SITE, "wiki", "images")
 REPO_SHOTS = os.path.join(PADFORGE, "screenshots")
 SITE_ASSETS = os.path.join(SITE, "assets")

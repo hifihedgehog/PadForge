@@ -1955,6 +1955,20 @@ function Set-StagedNfcTags {
     return $true
 }
 
+# A pad that a USB test board presented once (vendor 1D6B) is no device
+# anybody owns, so its row leaves the run's copy and no frame lists it. STEP 0
+# and the reused-file block call it on the run's copy, after the owner's file
+# went to the backup.
+function Remove-TestBoardPads {
+    param($DevicesNode)
+    if ($null -eq $DevicesNode) { return }
+    foreach ($d in @($DevicesNode.SelectNodes("Device[VendorId='7531']"))) {
+        $name = $d.SelectSingleNode("InstanceName")
+        [void]$DevicesNode.RemoveChild($d)
+        Write-Host ("  Left out '{0}', a USB test board's pad" -f $(if ($name) { $name.InnerText } else { "?" }))
+    }
+}
+
 # Remote Play for the run (PadForge 7): on, with three devices in its Devices
 # card, so its page shows what somebody who uses it sees (extras-remote-play).
 # There is one of each permission: a phone that may always watch and may also
@@ -2087,6 +2101,38 @@ function Wait-MessageClear {
         if ($msg) { try { $msgText = "$($msg.Current.Name)" } catch { } }
         if (-not $msgText) { return $true }
         if ((Get-Date) -gt $msgDeadline) { return $false }
+        Start-Sleep -Milliseconds 500
+    }
+}
+
+# Waits, up to TimeoutSec, until the sidebar's readout (EngineFootRate, whose
+# name is the rate as text) shows the staged 1000 Hz to within a tenth, and
+# says whether it did. The readout is an average that takes about 20 s to
+# climb after a start, and it dips when a controller comes back or a virtual
+# one is made. Twelve frames of the 7.0.0 run showed 475 to 893 Hz.
+# A window without the readout is not waited for.
+$script:RateText = $null
+$script:RateTextHwnd = [IntPtr]::Zero
+function Wait-FullRate {
+    param([int]$TimeoutSec = 25)
+    if ($script:RateTextHwnd -ne [IntPtr]$script:hwnd) {
+        $rateCond = New-Object System.Windows.Automation.PropertyCondition(
+            [System.Windows.Automation.AutomationElement]::AutomationIdProperty, "EngineFootRate")
+        $script:RateText = $null
+        foreach ($rateScope in $TC, $TD) {
+            if ($script:RateText) { break }
+            try { $script:RateText = $script:uiaWin.FindFirst($rateScope, $rateCond) } catch { }
+        }
+        $script:RateTextHwnd = [IntPtr]$script:hwnd
+        if (-not $script:RateText) { Write-Host "  !! the sidebar's polling rate (EngineFootRate) was not found, so no frame waits for it" -ForegroundColor Yellow }
+    }
+    if (-not $script:RateText) { return $true }
+    $rateDeadline = (Get-Date).AddSeconds($TimeoutSec)
+    while ($true) {
+        $rate = 0
+        try { $rate = [int]("0" + ("$($script:RateText.Current.Name)" -replace '\D', '')) } catch { }
+        if ($rate -ge 900) { return $true }
+        if ((Get-Date) -gt $rateDeadline) { return $false }
         Start-Sleep -Milliseconds 500
     }
 }
@@ -2269,6 +2315,9 @@ function Cap {
     # page's lower corner in view.
     if (-not (Wait-MessageClear -TimeoutSec 12)) {
         Write-Host "  !! the message line stayed up for 12 s, so $Name may carry a message" -ForegroundColor Yellow
+    }
+    if (-not (Wait-FullRate)) {
+        Write-Host "  !! the polling rate stayed low for 25 s, so $Name shows a low one" -ForegroundColor Yellow
     }
     # Last, so the frame lands inside the 2 s before the boxes' autosave.
     $aoFrame = $script:AssignOfferFrames -contains $Name
@@ -5037,6 +5086,9 @@ if ($appSettings) {
     # Two named NFC tags, in place of any the file held (Set-StagedNfcTags).
     [void](Set-StagedNfcTags -Doc $xml -AppSettings $appSettings)
 
+    # No row of a USB test board (Remove-TestBoardPads).
+    Remove-TestBoardPads -DevicesNode $xml.PadForgeSettings.SelectSingleNode("Devices")
+
     # Remote Play on, with its devices and a paired PC (Set-StagedRemotePlay).
     [void](Set-StagedRemotePlay -Doc $xml -AppSettings $appSettings)
 
@@ -5111,6 +5163,7 @@ if (-not $script:doSetup) {
             $si = $script:StandInSerials[$sg]
             [void](Set-StandInSerial -DevicesNode $tDevices -Vid $si.Vid -ProdId $si.ProdId -Name $si.Name -Serial $si.Serial -OwnGuid $sg)
         }
+        Remove-TestBoardPads -DevicesNode $tDevices
         [void](Set-StagedNfcTags -Doc $tx -AppSettings $tApp)
         [void](Set-StagedRemotePlay -Doc $tx -AppSettings $tApp)
         $tNode = $tApp.SelectSingleNode("Use2DControllerView")
@@ -5134,7 +5187,7 @@ Write-Host ""
 Write-Host "=== STEP 1: Start PadForge ===" -ForegroundColor Cyan
 Start-Process $PadForgeExe
 Write-Host "  Waiting for PadForge to start..."
-$timeout = 15
+$timeout = 120
 $proc = Wait-PadForgeReady -TimeoutSec $timeout
 $started = [bool]$proc
 if (-not $started) {
@@ -10416,6 +10469,51 @@ function Capture-RowOptionShots {
 }
 
 
+# The Voice Macros dialog, opened from the picked microphone's Settings card.
+function Capture-VoiceDialog {
+    if (-not (Want "voice-phrases")) { return }
+    # The dialog behind "Manage Voice Macros" is where phrases are registered.
+    # Modal FluentWindows never appear in the UIA root child scan, so this
+    # clicks the button, finds the modal that comes up, captures it and
+    # closes it.
+    # The button is among the Settings card's tools (#574), brought into view
+    # first.
+    Scroll-PaneToAnchor -Anchor "Manage Voice Macros" | Out-Null
+    $voiceBtn = Find-UIA -Name "Manage Voice Macros" -CT ([System.Windows.Automation.ControlType]::Button)
+    if ($voiceBtn) {
+        Click-El $voiceBtn -Label "Manage Voice Macros" -Delay 1200 | Out-Null
+        # The Voice Macros dialog (RegisterVoicePhraseDialog) is a wpf-ui
+        # FluentWindow shown via ShowDialog, the same family as Pair /
+        # NFC-register / the gesture recorder: Close-AnyModal CANNOT see it
+        # (RootElement's Window enumeration never surfaces these), so the
+        # 2026-08-19 run left it up, it disabled the main window, and every
+        # later Cap photographed this dialog frozen over the Devices page
+        # (midi-input, dsu-port-box, remote-link, devices-nfc,
+        # nfc-live-preview, settings-community-configs all shipped as the
+        # Voice Macros modal).
+        #
+        # Find it by ENUMERATION, not by foreground. Get-ForegroundDialogHwnd
+        # needs the modal to hold foreground at the exact call moment and
+        # returned Zero here, so the close was a no-op against Zero and the
+        # dialog stayed up through the whole rest of the run.
+        #
+        # The frame waits for the dialog to be found. Taken before the
+        # search, a dialog that never opened left the Devices page saved
+        # under voice-phrases, as nfc-register once was.
+        $voiceDlg = Find-DialogHwndByEnum
+        if ($voiceDlg -and [IntPtr]$voiceDlg -ne [IntPtr]::Zero) {
+            Cap "voice-phrases" -AllowModal
+            Close-DialogHwnd $voiceDlg
+        } else {
+            Refuse-Shots @("voice-phrases") "the Voice Macros dialog did not open"
+        }
+        Close-AnyModal | Out-Null
+    } else {
+        Refuse-Shots @("voice-phrases") "'Manage Voice Macros' button not found"
+    }
+}
+
+
 if ($Only.Count -gt 0) {
     Write-Host ""
     Write-Host "=== FOCUSED PASS ($($Only.Count) target(s)) ===" -ForegroundColor Cyan
@@ -10429,6 +10527,7 @@ if ($Only.Count -gt 0) {
         @{ Match = "NFC";           Shots = @("devices-nfc", "nfc-live-preview") },
         @{ Match = "MIDI Keyboard"; Shots = @("midi-input", "midi-input-mode-devices-page") },
         @{ Match = "Microphone";    Shots = @("devices-voice") },
+        @{ Match = "Consumer Control"; Shots = @("devices-consumer") },
         @{ Match = "PlayStation Move"; Shots = @("devices-move") },
         # The full product name. A bare "DualSense" also matches the
         # web-controller lane's "DualSense Web Controller 1" rows, which sort
@@ -10448,6 +10547,14 @@ if ($Only.Count -gt 0) {
         } else {
             Refuse-Shots $wanted "no '$($t.Match)' row"
         }
+        Close-DeviceFolds
+    }
+
+    if (Want "voice-phrases") {
+        Write-Host "[focused] Devices: Voice Macros"
+        Nav "Devices"; Start-Sleep -Milliseconds 800
+        if (Select-DeviceByName36 "Microphone") { Capture-VoiceDialog }
+        else { Refuse-Shots @("voice-phrases") "no Microphone device row" }
         Close-DeviceFolds
     }
 
@@ -12101,45 +12208,7 @@ Write-Host "[3b] Voice macros (microphone row)"
 Nav "Devices"; Start-Sleep -Milliseconds 600
 if (Select-DeviceByName36 "Microphone") {
     Cap "devices-voice"
-    # The dialog behind "Manage Voice Macros" is where phrases are registered.
-    # Modal FluentWindows never appear in the UIA root child scan, so this
-    # clicks the button, finds the modal that comes up, captures it and
-    # closes it.
-    # The button is among the Settings card's tools (#574), brought into view
-    # first.
-    Scroll-PaneToAnchor -Anchor "Manage Voice Macros" | Out-Null
-    $voiceBtn = Find-UIA -Name "Manage Voice Macros" -CT ([System.Windows.Automation.ControlType]::Button)
-    if ($voiceBtn) {
-        Click-El $voiceBtn -Label "Manage Voice Macros" -Delay 1200 | Out-Null
-        # The Voice Macros dialog (RegisterVoicePhraseDialog) is a wpf-ui
-        # FluentWindow shown via ShowDialog, the same family as Pair /
-        # NFC-register / the gesture recorder: Close-AnyModal CANNOT see it
-        # (RootElement's Window enumeration never surfaces these), so the
-        # 2026-08-19 run left it up, it disabled the main window, and every
-        # later Cap photographed this dialog frozen over the Devices page
-        # (midi-input, dsu-port-box, remote-link, devices-nfc,
-        # nfc-live-preview, settings-community-configs all shipped as the
-        # Voice Macros modal).
-        #
-        # Find it by ENUMERATION, not by foreground. Get-ForegroundDialogHwnd
-        # needs the modal to hold foreground at the exact call moment and
-        # returned Zero here, so the close was a no-op against Zero and the
-        # dialog stayed up through the whole rest of the run.
-        #
-        # The frame waits for the dialog to be found. Taken before the
-        # search, a dialog that never opened left the Devices page saved
-        # under voice-phrases, as nfc-register once was.
-        $voiceDlg = Find-DialogHwndByEnum
-        if ($voiceDlg -and [IntPtr]$voiceDlg -ne [IntPtr]::Zero) {
-            Cap "voice-phrases" -AllowModal
-            Close-DialogHwnd $voiceDlg
-        } else {
-            Refuse-Shots @("voice-phrases") "the Voice Macros dialog did not open"
-        }
-        Close-AnyModal | Out-Null
-    } else {
-        Refuse-Shots @("voice-phrases") "'Manage Voice Macros' button not found"
-    }
+    Capture-VoiceDialog
 } else {
     Refuse-Shots @("devices-voice", "voice-phrases") "no Microphone device row"
 }

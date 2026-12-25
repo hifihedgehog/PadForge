@@ -186,6 +186,31 @@ namespace PadForge.Common.Input
             return (byte)((1 << lit) - 1);
         }
 
+        /// <summary>The player row a device's settings ask for, bit 0 the
+        /// leftmost LED, for a DualSense and for a phone that draws one. At
+        /// the PlayerNumber default, or with no settings yet, it shows the
+        /// virtual controller's number (#191). The other modes show their
+        /// fixed pattern.</summary>
+        internal static byte PlayerRowFor(DeviceSlotConfig cfg, int playerNumber, byte batteryPercent)
+        {
+            if (cfg == null || cfg.PlayerLedMode == PlayerLedMode.PlayerNumber)
+                return playerNumber > 0 ? PlayerIdentityDefaults.PipsFor(playerNumber) : (byte)0;
+            if (cfg.PlayerLedMode == PlayerLedMode.Battery) return BatteryPips(batteryPercent);
+            // A mode the table does not hold shows nothing.
+            int ledIdx = (int)cfg.PlayerLedMode;
+            return ledIdx < 0 || ledIdx >= PlayerLedBits.Length ? (byte)0 : PlayerLedBits[ledIdx];
+        }
+
+        /// <summary>The mute light a device's settings ask for: 0 off, 1 lit,
+        /// 2 pulsing, which are the numbers of MicLedMode. FollowDeviceMute is
+        /// read now: lit while the picked endpoint is muted.</summary>
+        internal static byte MuteLightFor(DeviceSlotConfig cfg)
+        {
+            if (cfg == null) return 0;
+            if (cfg.MicLedMode != MicLedMode.FollowDeviceMute) return (byte)cfg.MicLedMode;
+            return AudioMuteService.GetMuteState(cfg.MicLedFollowDeviceId) == true ? (byte)1 : (byte)0;
+        }
+
         // DS5 firmware trigger mode opcodes. The simple set (0x01/0x02/0x06)
         // takes scalar parameters; the official set (0x21/0x26) takes a
         // 10-zone bitmap + packed 3-bit strengths and is what
@@ -379,35 +404,10 @@ namespace PadForge.Common.Input
             // floor (#191) already stands down: assert while PadForge is
             // authoring, while mirroring, or for one transition frame.
             if (assertPlayerIndicatorEnable) enableBits |= EnablePlayerIndicator;
-            byte playerIndicator;
-            if (overrides.PlayerIndicator.HasValue)
-            {
-                playerIndicator = overrides.PlayerIndicator.Value;
-            }
-            else if (cfg == null || cfg.PlayerLedMode == PlayerLedMode.PlayerNumber)
-            {
-                // Player-identity idle floor (#191): at the PlayerNumber
-                // default (or with no config yet) the row shows the
-                // virtual controller number. Game writes keep winning
-                // via the override branch above.
-                playerIndicator = (byte)(PlayerIndicatorNoFade
-                    | (playerNumber > 0 ? PlayerIdentityDefaults.PipsFor(playerNumber) : (byte)0));
-            }
-            else if (cfg.PlayerLedMode == PlayerLedMode.Battery)
-            {
-                playerIndicator = (byte)(PlayerIndicatorNoFade | BatteryPips(batteryPercent));
-            }
-            else
-            {
-                // Deliberate mode: Off extinguishes the row
-                // (PlayerLedBits[0] == 0, so the byte degenerates to the
-                // no-fade bit alone), PlayerN / All show their fixed
-                // pattern. PlayerNumber (6) never reaches this branch,
-                // so the index stays inside PlayerLedBits.
-                int ledIdx = (int)cfg.PlayerLedMode;
-                if (ledIdx < 0 || ledIdx >= PlayerLedBits.Length) ledIdx = 0;
-                playerIndicator = (byte)(PlayerIndicatorNoFade | PlayerLedBits[ledIdx]);
-            }
+            // Game writes win over the settings. Off extinguishes the row,
+            // the byte then being the no-fade bit alone.
+            byte playerIndicator = overrides.PlayerIndicator
+                ?? (byte)(PlayerIndicatorNoFade | PlayerRowFor(cfg, playerNumber, batteryPercent));
             byte ledBrightness = overrides.LedBrightness
                 ?? (cfg != null ? (byte)cfg.PlayerLedBrightness : (byte)0);
 
@@ -532,26 +532,10 @@ namespace PadForge.Common.Input
                 ledB = overrides.LastLightbarRgb[2];
             }
 
-            // Mic LED mode: 0 = off, 1 = solid, 2 = pulse. Values 0-2
-            // map directly from MicLedMode enum. FollowDeviceMute (3) is
-            // resolved at write-time via AudioMuteService — muted
-            // endpoint -> Solid (1), unmuted -> Off (0). External
+            // Mic LED mode: 0 = off, 1 = solid, 2 = pulse. External
             // writer's value (overrides.MuteLed) wins when they own the
             // mic-LED subsystem during the grace window.
-            byte muteLed;
-            if (overrides.MuteLed.HasValue)
-            {
-                muteLed = overrides.MuteLed.Value;
-            }
-            else if (cfg != null && cfg.MicLedMode == MicLedMode.FollowDeviceMute)
-            {
-                bool? muted = AudioMuteService.GetMuteState(cfg.MicLedFollowDeviceId);
-                muteLed = (muted == true) ? (byte)1 : (byte)0;
-            }
-            else
-            {
-                muteLed = cfg != null ? (byte)cfg.MicLedMode : (byte)0;
-            }
+            byte muteLed = overrides.MuteLed ?? MuteLightFor(cfg);
             // Same retain-on-idle rule the triggers use below. Asserting
             // the mic-light enable every tick republishes our MicLedMode
             // over whatever an external writer set, 1.5 s after their

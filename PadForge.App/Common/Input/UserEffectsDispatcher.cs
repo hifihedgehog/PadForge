@@ -4652,6 +4652,11 @@ namespace PadForge.Common.Input
                                 _randomColor, webPulse, webPulseIntensity, 100, webPlayer,
                                 out byte wr, out byte wg, out byte wb, PlayerIdentityDefaults.WebColorFor(webPlayer));
                             webPad.SetLed(wr, wg, wb);
+                            // The player row and the mute light, as a DualSense
+                            // gets them. No charge to read here either.
+                            if (webPad.HasIndicatorLeds)
+                                webPad.SetIndicatorLeds(Ds5EffectSynthesizer.PlayerRowFor(webCfg, webPlayer, 100),
+                                    (byte)webCfg.PlayerLedBrightness, Ds5EffectSynthesizer.MuteLightFor(webCfg));
                         }
                         continue;
                     }

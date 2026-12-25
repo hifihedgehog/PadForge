@@ -99,8 +99,10 @@
                 // Lightbar feedback (#296): the strip glows in the color the
                 // slot drives, exactly like a DualShock's bar.
                 setLedColor(msg.r | 0, msg.g | 0, msg.b | 0);
-            } else if (msg.type === "player") {
-                setPlayerPips(msg.index | 0);
+            } else if (msg.type === "indicators") {
+                // The DualSense's player row and mute light, as the Indicator
+                // LEDs card sets them.
+                setIndicators(msg.row | 0, msg.brightness | 0, msg.microphone | 0);
             }
         };
 
@@ -315,10 +317,10 @@
     // DualShock 4, indicator LEDs for the DualSense family alone) and the same
     // mask art the tab's preview draws. A layout with no lighting sends none
     // and nothing is created here, so nothing can appear.
-    var ledBars = [], pipEls = [], pipOnColor = "#7CFC00";
+    var ledBars = [], pipEls = [], pipOnColor = "#fff", muteLight = null;
 
     function buildLighting(layout, container) {
-        ledBars = []; pipEls = [];
+        ledBars = []; pipEls = []; muteLight = null;
         var pct = function (v, base) { return (v / base * 100) + "%"; };
 
         var bars = layout.lightbar || [];
@@ -358,6 +360,19 @@
                 container.appendChild(d);
                 pipEls.push(d);
             }
+            // The mute light is the mute button's own bar, lit.
+            for (var m = 0; m < layout.overlays.length; m++) {
+                var mute = layout.overlays[m];
+                if (mute.target !== "ButtonMute") continue;
+                muteLight = document.createElement("div");
+                muteLight.className = "mic-light";
+                muteLight.style.left = pct(mute.x, layout.baseWidth);
+                muteLight.style.top = pct(mute.y, layout.baseHeight);
+                muteLight.style.width = pct(mute.w, layout.baseWidth);
+                muteLight.style.height = pct(mute.h, layout.baseHeight);
+                container.appendChild(muteLight);
+                break;
+            }
         }
     }
 
@@ -369,29 +384,30 @@
             ledBars[i].style.backgroundColor = c;
             ledBars[i].style.opacity = dark ? "0" : "1";
         }
-        pipOnColor = c;
+        // The row takes the bar's color at full strength, since its own
+        // brightness is a setting, and keeps it while the bar is dark.
+        var top = Math.max(r, g, b);
+        if (!dark) pipOnColor = "rgb(" + [r, g, b].map(function (v) { return Math.round(v * 255 / top); }).join(",") + ")";
         refreshPips();
     }
 
-    // The DualSense lights a SYMMETRIC pattern rather than one dot per
-    // player, which is what the pad itself does: one center LED for player 1,
-    // the outer pair for player 2, and so on outward.
-    var PIP_PATTERNS = [
-        [0, 0, 1, 0, 0],
-        [0, 1, 0, 1, 0],
-        [1, 0, 1, 0, 1],
-        [1, 1, 0, 1, 1],
-        [1, 1, 1, 1, 1]
-    ];
-    var pipIndex = 0;
-    function setPlayerPips(index) { pipIndex = index | 0; refreshPips(); }
+    // The five lights of the player row, bit 0 the leftmost, and how bright
+    // they are: high, medium, low. The program works both out as it does for a
+    // DualSense.
+    var ROW_LEVELS = [1, 0.55, 0.25];
+    var rowBits = 0, rowLevel = 1;
+    function setIndicators(row, brightness, microphone) {
+        rowBits = row;
+        rowLevel = ROW_LEVELS[brightness] || 1;
+        refreshPips();
+        if (muteLight) muteLight.className = "mic-light" + (microphone === 1 ? " on" : microphone === 2 ? " pulse" : "");
+    }
     function refreshPips() {
-        if (!pipEls.length) return;
-        var pat = PIP_PATTERNS[Math.min(Math.max(pipIndex, 1), 5) - 1];
         for (var i = 0; i < pipEls.length; i++) {
-            var on = pipIndex > 0 && pat[i];
+            var on = (rowBits >> i) & 1;
             pipEls[i].style.background = on ? pipOnColor : "#2a2a2a";
             pipEls[i].style.boxShadow = on ? "0 0 6px " + pipOnColor : "none";
+            pipEls[i].style.opacity = on ? rowLevel : 1;
         }
     }
 

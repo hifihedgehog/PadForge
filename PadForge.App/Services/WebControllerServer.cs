@@ -1694,6 +1694,13 @@ namespace PadForge.Services
                     if (cts.IsCancellationRequested || ws.State != WebSocketState.Open) return;
                     _ = SendJsonAsync(ws, new { type = "player", index = idx }, cts.Token, session.SendGate);
                 };
+                // A drawn DualSense's player row, its brightness and its mute
+                // light, as the Indicator LEDs card sets them.
+                device.IndicatorLedsChanged += (row, brightness, microphone) =>
+                {
+                    if (cts.IsCancellationRequested || ws.State != WebSocketState.Open) return;
+                    _ = SendJsonAsync(ws, new { type = "indicators", row = (int)row, brightness = (int)brightness, microphone = (int)microphone }, cts.Token, session.SendGate);
+                };
                 // Web Menus (#471): the page's snapshot, prebuilt JSON, and a
                 // profile the page asked for. Both come off at teardown: the
                 // profile handler holds this server, and an offline row keeps

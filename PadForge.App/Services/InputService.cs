@@ -5612,6 +5612,12 @@ namespace PadForge.Services
                                 {
                                     var (wr, wg, wb) = ResolveWebLightbar(padVm, dev.InstanceGuid, wn);
                                     web.SetLed(wr, wg, wb);
+                                    if (web.HasIndicatorLeds)
+                                    {
+                                        padVm.PerDeviceSlotConfigs.TryGetValue(dev.InstanceGuid, out var stored);
+                                        web.SetIndicatorLeds(Ds5EffectSynthesizer.PlayerRowFor(stored, wn, 100),
+                                            (byte)(stored?.PlayerLedBrightness ?? PlayerLedBrightness.High), Ds5EffectSynthesizer.MuteLightFor(stored));
+                                    }
                                 }
                             }
                         }

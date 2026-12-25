@@ -54,8 +54,8 @@ namespace PadForge.Services
         /// identity passes reach only the devices a slot holds
         /// (ReseedPlayerIdentities, ApplyGuideLeds), as the direct Sony
         /// services are told 0 when no slot holds their pad
-        /// (InputManager.UpdateDs3PlayerNumber). A web pad's page shows no
-        /// pips for 0 (controller_client.js refreshPips).
+        /// (InputManager.UpdateDs3PlayerNumber). A web pad that draws a
+        /// DualSense puts its player row and its mute light out as well.
         /// </summary>
         /// <param name="held">The devices a virtual controller holds.</param>
         internal static void LetGoOfUnheldRelayedDevices(DeviceCollection devices, ICollection<Guid> held)
@@ -82,6 +82,7 @@ namespace PadForge.Services
                 {
                     if (web.ShownPlayer > 0) web.SetPlayerNumber(0);
                     if (web.ShowsLight) web.SetLed(0, 0, 0);
+                    if (web.ShowsIndicatorLeds) web.SetIndicatorLeds(0, 0, 0);
                 }
             }
         }

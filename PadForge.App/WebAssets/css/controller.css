@@ -110,6 +110,27 @@ body {
     z-index: 2;
 }
 
+/* A drawn DualSense's mute light, over the mute button's bar. */
+#controller-container .mic-light {
+    position: absolute;
+    pointer-events: none;
+    z-index: 4;
+    border-radius: 99px;
+    background: var(--wait);
+    box-shadow: 0 0 8px var(--wait);
+    opacity: 0;
+}
+#controller-container .mic-light.on {
+    opacity: 1;
+}
+#controller-container .mic-light.pulse {
+    animation: mic-light 2s ease-in-out infinite;
+}
+@keyframes mic-light {
+    0%, 100% { opacity: 0.1; }
+    50% { opacity: 1; }
+}
+
 /* Touch layer covers entire viewport, above the controller images */
 #touch-layer {
     position: absolute;

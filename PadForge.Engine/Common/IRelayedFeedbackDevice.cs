@@ -34,5 +34,12 @@ namespace PadForge.Engine
 
         /// <summary>The player number the device shows, from 1.</summary>
         void SetPlayerNumber(int number);
+
+        /// <summary>The indicator LEDs, in a DualSense's own values: the
+        /// player row (bit 0 the leftmost of its five), the row's brightness
+        /// (0 high, 1 medium, 2 low) and the microphone light (0 off, 1 lit, 2
+        /// pulsing). A device that has none (<see cref="HasIndicatorLeds"/>)
+        /// takes nothing.</summary>
+        void SetIndicatorLeds(byte row, byte brightness, byte microphone) { }
     }
 }

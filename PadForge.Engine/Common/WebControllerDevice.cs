@@ -261,8 +261,14 @@ namespace PadForge.Engine
         /// shows Xbox-ring-style pips for the slot's displayed number.</summary>
         public event Action<int> PlayerIndexChanged;
 
+        /// <summary>The indicator LEDs of a drawn DualSense for the browser:
+        /// the player row, its brightness and the microphone light
+        /// (<see cref="SetIndicatorLeds"/>).</summary>
+        public event Action<byte, byte, byte> IndicatorLedsChanged;
+
         private int _lastLed = -1;
         private int _lastPlayer = -1;
+        private int _lastIndicators = -1;
 
         /// <summary>The player number the browser shows now, 0 or below for
         /// none (#600).</summary>
@@ -289,11 +295,27 @@ namespace PadForge.Engine
             PlayerIndexChanged?.Invoke(number);
         }
 
+        /// <summary>Whether the browser shows a lit player row or a lit
+        /// microphone light now.</summary>
+        public bool ShowsIndicatorLeds => _lastIndicators > 0 && (_lastIndicators & 0xFF00FF) != 0;
+
+        /// <summary>Sets the indicator LEDs shown on the browser client, in
+        /// the DualSense's own values
+        /// (<see cref="IRelayedFeedbackDevice.SetIndicatorLeds"/>).</summary>
+        public void SetIndicatorLeds(byte row, byte brightness, byte microphone)
+        {
+            int packed = (microphone << 16) | (brightness << 8) | row;
+            if (packed == _lastIndicators) return;
+            _lastIndicators = packed;
+            IndicatorLedsChanged?.Invoke(row, brightness, microphone);
+        }
+
         /// <summary>Re-emits the current LED + player state, for a client that
         /// reconnected after the last change was pushed.</summary>
         public void ResendIdentity()
         {
             if (_lastPlayer > 0) PlayerIndexChanged?.Invoke(_lastPlayer);
+            if (_lastIndicators >= 0) IndicatorLedsChanged?.Invoke((byte)_lastIndicators, (byte)(_lastIndicators >> 8), (byte)(_lastIndicators >> 16));
             if (_lastLed >= 0) LedChanged?.Invoke((byte)(_lastLed >> 16), (byte)(_lastLed >> 8), (byte)_lastLed);
         }
 

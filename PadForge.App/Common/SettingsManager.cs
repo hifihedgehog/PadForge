@@ -654,44 +654,104 @@ namespace PadForge.Common.Input
             return removed;
         }
 
-        /// <summary>The most rows kept of web controller pads that nothing
-        /// uses.</summary>
-        internal const int MostUnusedWebPads = 64;
+        /// <summary>The most rows kept that nothing uses, for the web
+        /// controller's pads and for each linked PC's devices.</summary>
+        internal const int MostUnusedRows = 64;
 
-        /// <summary>Drops the rows of web controller pads that are offline and
-        /// that no assignment and no profile names, all but the
-        /// <see cref="MostUnusedWebPads"/> seen last. The web controller's main
-        /// address takes any client in the network, and the client picks its
-        /// ID and its layout, so without a bound the settings file grows with
-        /// each made-up one. A row the user gave a name stays too. For the
-        /// window's thread, where the profiles change. Returns the number
-        /// dropped.</summary>
-        internal static int DropUnusedWebPads()
+        /// <summary>Drops the rows of web controller pads and of a linked PC's
+        /// devices that are offline and that the user has no use for, all but
+        /// the <see cref="MostUnusedRows"/> seen last. The web controller's
+        /// main address takes any client in the network, and the client picks
+        /// its ID and its layout. A linked PC picks the IDs of its devices. So
+        /// without a bound the settings file grows with each made-up one. A row
+        /// stays for an assignment, for a setting of its own
+        /// (<see cref="HoldsASetting"/>) and for each place that names its
+        /// device (<see cref="NamedDevices"/>). <paramref name="live"/> is what
+        /// only the view models hold of the running profile, read when a row is
+        /// about to go. For the window's thread, where the profiles change.
+        /// Returns the number dropped.</summary>
+        internal static int DropUnusedNetworkRows(object live = null)
         {
             var devices = UserDevices;
             if (devices == null) return 0;
             lock (devices.SyncRoot)
+                if (UnusedPastTheBound(devices, new HashSet<Guid>()).Count == 0) return 0;
+
+            // Read without the list's lock, which the poll loop takes on every
+            // pass. When a collection changes under the walk, no row goes, and
+            // the next change of the devices tries again.
+            HashSet<Guid> named;
+            try { named = NamedDevices(live); }
+            catch (Exception) { return 0; }
+
+            lock (devices.SyncRoot)
             {
-                var away = devices.Items.FindAll(d => d != null && !d.IsOnline && string.IsNullOrEmpty(d.DisplayName)
-                    && d.DevicePath != null && d.DevicePath.StartsWith("web://", StringComparison.Ordinal));
-                if (away.Count <= MostUnusedWebPads) return 0;
-
-                var used = new HashSet<Guid>();
-                if (UserSettings is { } settings)
-                    lock (settings.SyncRoot)
-                        foreach (var us in settings.Items)
-                            if (us != null) used.Add(us.InstanceGuid);
-                // The default profile's entries are in its snapshot while
-                // another profile is active.
-                foreach (var profile in Profiles.Append(PendingDefaultSnapshot))
-                    foreach (var entry in profile?.Entries ?? Array.Empty<ProfileEntry>())
-                        if (entry != null) used.Add(entry.InstanceGuid);
-
-                var gone = away.Where(d => !used.Contains(d.InstanceGuid))
-                    .OrderByDescending(d => d.DateUpdated).Skip(MostUnusedWebPads).ToHashSet();
-                return devices.Items.RemoveAll(gone.Contains);
+                // A row that a new connection took over is still named by its
+                // old ID until the window carries the change over
+                // (InputService.DrainPendingDeviceGuidMigrations).
+                lock (InputManager.PendingDeviceGuidMigrationsLock)
+                    foreach (var (old, now) in InputManager.PendingDeviceGuidMigrations)
+                        if (named.Contains(old)) named.Add(now);
+                return devices.Items.RemoveAll(UnusedPastTheBound(devices, named).Contains);
             }
         }
+
+        /// <summary>Of each source's rows that are offline, hold no setting of
+        /// their own, have no assignment and are not in
+        /// <paramref name="named"/>, all but the <see cref="MostUnusedRows"/>
+        /// seen last. Under the list's lock.</summary>
+        private static HashSet<UserDevice> UnusedPastTheBound(DeviceCollection devices, HashSet<Guid> named)
+        {
+            var away = devices.Items.Where(d => d != null && !d.IsOnline && !HoldsASetting(d) && !named.Contains(d.InstanceGuid))
+                .GroupBy(d => NetworkSource(d.DevicePath)).Where(rows => rows.Key != null && rows.Count() > MostUnusedRows).ToList();
+            var assigned = new HashSet<Guid>();
+            if (away.Count > 0 && UserSettings is { } settings)
+                lock (settings.SyncRoot)
+                    foreach (var us in settings.Items)
+                        if (us != null) assigned.Add(us.InstanceGuid);
+            return away.SelectMany(rows => rows.Where(d => !assigned.Contains(d.InstanceGuid))
+                .OrderByDescending(d => d.DateUpdated).Skip(MostUnusedRows)).ToHashSet();
+        }
+
+        /// <summary>Whether the row holds something the user set on it: a name,
+        /// a switch or number of its card on the Devices page, or a
+        /// calibration.</summary>
+        private static bool HoldsASetting(UserDevice d)
+            => !string.IsNullOrEmpty(d.DisplayName) || !d.IsEnabled || d.HiddenFromList || d.HidHideEnabled
+                || d.ConsumeInputEnabled || d.ForceRawJoystickMode || d.TouchpadOnlyInPadForge || d.QuickChargeEnabled
+                || d.IdleDisconnectSeconds != 0 || d.MouseDpi != 0 || !string.IsNullOrEmpty(d.GunCalibration)
+                || !string.IsNullOrEmpty(d.FalconCalibration) || !string.IsNullOrEmpty(d.WheelCalibration);
+
+        /// <summary>Every device named outside the list and the assignments:
+        /// by the running mapping sets and pad settings, the saved profiles,
+        /// the default profile's snapshot, which holds it while another
+        /// profile is active, the profile shortcuts, the user's own controller
+        /// mappings and <paramref name="live"/>.</summary>
+        private static HashSet<Guid> NamedDevices(object live)
+        {
+            var padSettings = new List<PadSetting>();
+            if (UserSettings is { } settings)
+                lock (settings.SyncRoot)
+                    foreach (var us in settings.Items)
+                        if (us?.GetPadSetting() is { } own) padSettings.Add(own);
+            var named = new HashSet<Guid>();
+            ConfigDeviceReferences.Collect(new object[]
+            {
+                SlotMappingSets, padSettings, Profiles, PendingDefaultSnapshot, GlobalMacros, live,
+            }, named);
+            foreach (var row in ControllerDatabaseMine.Current.Rows) named.Add(row.Device);
+            return named;
+        }
+
+        /// <summary>Whose device a path names: "web" for a web controller pad,
+        /// the start of a linked PC's fingerprint
+        /// (peer://fingerprint/device), or null for a device of this
+        /// PC.</summary>
+        private static string NetworkSource(string path)
+            => path == null ? null
+                : path.StartsWith("web://", StringComparison.Ordinal) ? "web"
+                : path.StartsWith("peer://", StringComparison.Ordinal) ? path.Split('/', 4)[2]
+                : null;
 
         // ─────────────────────────────────────────────
         //  UserSetting management

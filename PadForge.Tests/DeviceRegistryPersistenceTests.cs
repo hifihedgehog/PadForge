@@ -42,8 +42,9 @@ namespace PadForge.Tests
             => InputService.BuildDeviceRegistrySignature(devices);
 
         /// <summary>THE IDLE REWRITE. DateUpdated changes on every re-open of
-        /// a device and nothing reads it back, so it must not reach the
-        /// signature: including it is what rewrote the config forever.</summary>
+        /// a device and only the order in which unused rows go reads it back,
+        /// so it must not reach the signature: including it is what rewrote the
+        /// config forever.</summary>
         [Fact]
         public void DateUpdated_DoesNotCountAsAChange()
         {

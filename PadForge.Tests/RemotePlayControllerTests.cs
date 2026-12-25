@@ -243,6 +243,29 @@ namespace PadForge.Tests
             Assert.Equal(new[] { 0 }, SettingsManager.GetAssignedSlots(phone));
         });
 
+        /// <summary>The walk of the device list keeps the rows of the pads that
+        /// only the window's view models name: in a macro, as the engage device
+        /// of a haptic mirror and as one hidden from a controller's input list.
+        /// The oldest row that nothing uses goes.</summary>
+        [Fact]
+        public void PadsThatOnlyTheViewModelsName_KeepTheirRows() => Play(room =>
+        {
+            static UserDevice Row(int day)
+            {
+                var row = new UserDevice { InstanceGuid = Guid.NewGuid(), DevicePath = "web://made-up:" + day, DateUpdated = new DateTime(2026, 1, 1).AddDays(day) };
+                SettingsManager.UserDevices.Items.Add(row);
+                return row;
+            }
+            UserDevice macro = Row(0), mirror = Row(0), hidden = Row(0);
+            var pad = room.Vm.Pads[3];
+            pad.Macros.Add(new MacroItem { TriggerDeviceGuid = macro.InstanceGuid });
+            pad.GetOrCreateDeviceConfig(Guid.NewGuid()).AudioMirrorEngageDeviceGuid = mirror.InstanceGuidString;
+            pad.HiddenPickerDeviceKeys.Add(hidden.InstanceGuidString);
+            var others = Enumerable.Range(1, SettingsManager.MostUnusedRows + 1).Select(Row).ToArray();
+            room.Walks();
+            Assert.Equal(new[] { macro, mirror, hidden }.Concat(others.Skip(1)), SettingsManager.UserDevices.Items);
+        });
+
         // ── Helpers ──
 
         /// <summary>Remote Play turned on in a service that has its settings and

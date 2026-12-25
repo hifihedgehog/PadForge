@@ -11853,7 +11853,14 @@ namespace PadForge.Services
                 // may be one a direct backend finds by its own collection,
                 // so the host walks the present collections again as well.
                 _peripheralHost?.DevicesChanged();
-                SettingsManager.DropUnusedWebPads();
+                // The devices only the view models name: those of each
+                // controller's macros, of its haptic mirrors' engage buttons
+                // and those hidden from its input list.
+                SettingsManager.DropUnusedNetworkRows(_mainVm.Pads.Select(pad => new object[]
+                {
+                    pad.Macros, pad.HiddenPickerDeviceKeys,
+                    pad.PerDeviceSlotConfigs.Values.Select(config => config.AudioMirrorEngageDeviceGuid),
+                }));
                 SyncDevicesList();
                 RefreshVoiceObjects();
                 RefreshChatObjects();
@@ -11896,8 +11903,9 @@ namespace PadForge.Services
                 //
                 // The signature answers the real question, so neither
                 // re-entry nor a minted row can get it wrong. DateUpdated is
-                // deliberately absent from it: it is bookkeeping, it changes
-                // on every re-open, and nothing reads it back.
+                // deliberately absent from it: it changes on every re-open,
+                // and only the order in which unused rows go reads it back
+                // (SettingsManager.DropUnusedNetworkRows).
                 string sig = BuildDeviceRegistrySignature();
                 if (!string.Equals(sig, _deviceRegistrySignature, StringComparison.Ordinal))
                 {
@@ -17844,13 +17852,14 @@ namespace PadForge.Services
         /// address the idle disconnect targets.
         ///
         /// <para>DateUpdated is excluded on purpose. It changes on every
-        /// re-open, nothing reads it back, and including it would rewrite the
-        /// config forever on an idle machine. Everything else the arrival path
-        /// stamps is here: a field written by LoadFromDevice and absent from
-        /// this list is a field whose change never reaches disk, which is the
-        /// defect this signature exists to prevent. Device and
-        /// ForceFeedbackState are the only two it writes that are runtime-only
-        /// and therefore correctly absent.</para></summary>
+        /// re-open, only the order in which unused rows go reads it back
+        /// (<see cref="SettingsManager.DropUnusedNetworkRows"/>), and including
+        /// it would rewrite the config forever on an idle machine. Everything
+        /// else the arrival path stamps is here: a field written by
+        /// LoadFromDevice and absent from this list is a field whose change
+        /// never reaches disk, which is the defect this signature exists to
+        /// prevent. Device and ForceFeedbackState are the only two it writes
+        /// that are runtime-only and therefore correctly absent.</para></summary>
         internal static string BuildDeviceRegistrySignature(
             System.Collections.Generic.IEnumerable<UserDevice> devices)
         {

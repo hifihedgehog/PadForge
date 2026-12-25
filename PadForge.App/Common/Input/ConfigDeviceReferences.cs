@@ -42,16 +42,25 @@ namespace PadForge.Common.Input
         /// <summary>Whether the walk reads the members of an object of type
         /// <paramref name="type"/>: the engine's types (mapping sets, rows,
         /// sources, activators, menus, pad settings, slot settings), the
-        /// macro types and the global macros.</summary>
+        /// macro types, and the saved forms of the profile shortcuts and the
+        /// profiles with what a profile holds (its assignments, macros and
+        /// slot settings).</summary>
         internal static bool Walks(Type type)
         {
             if (type == null || type.IsPrimitive || type.IsEnum || typeof(Delegate).IsAssignableFrom(type)) return false;
             string ns = type.Namespace ?? string.Empty;
             if (ns == "PadForge.Engine" || ns.StartsWith("PadForge.Engine.", StringComparison.Ordinal)) return true;
-            if (ns == "PadForge.ViewModels") return IsMacroViewModel(type);
-            return type == typeof(PadForge.Services.GlobalMacroData)
-                || type.DeclaringType == typeof(PadForge.Services.GlobalMacroData);
+            return s_saved.Contains(type) || IsMacroViewModel(type);
         }
+
+        // The saved forms the walk reads.
+        private static readonly HashSet<Type> s_saved = new()
+        {
+            typeof(PadForge.Services.GlobalMacroData), typeof(PadForge.Services.TriggerButtonEntry),
+            typeof(PadForge.Services.ProfileData), typeof(PadForge.Services.ProfileEntry),
+            typeof(PadForge.Services.MacroData), typeof(PadForge.Services.ActionData),
+            typeof(PadForge.ViewModels.DeviceSlotConfigData),
+        };
 
         /// <summary>The members the walk reads on <paramref name="type"/>:
         /// public instance fields, and public instance properties with a

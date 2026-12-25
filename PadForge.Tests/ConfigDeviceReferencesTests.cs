@@ -14,17 +14,18 @@ namespace PadForge.Tests
 {
     /// <summary>
     /// The walk that finds every device the configuration names, which
-    /// decides whose reads may pause. Every member of the configuration's
-    /// types whose name speaks of a device or a guid is either read by the
-    /// walk or listed here with the reason it names no device. A member
-    /// added to any of the types fails <see cref="EveryDeviceMemberIsReadOrExplained"/>
-    /// until it is one or the other.
+    /// decides whose reads may pause and which rows of the device list may
+    /// go. Every member of the configuration's types whose name speaks of a
+    /// device or a guid is either read by the walk or listed here with the
+    /// reason it names no device. A member added to any of the types fails
+    /// <see cref="EveryDeviceMemberIsReadOrExplained"/> until it is one or the
+    /// other.
     /// </summary>
     public class ConfigDeviceReferencesTests
     {
         private static readonly Type[] s_roots =
         {
-            typeof(MappingSet), typeof(PadSetting), typeof(MacroItem), typeof(GlobalMacroData),
+            typeof(MappingSet), typeof(PadSetting), typeof(MacroItem), typeof(GlobalMacroData), typeof(ProfileData),
         };
 
         // Members the walk does not read, and why none of them names a device

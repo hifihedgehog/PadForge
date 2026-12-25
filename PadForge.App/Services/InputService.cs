@@ -14953,6 +14953,8 @@ namespace PadForge.Services
                             byte brake    = (byte)(effect.Vibration.LeftMotorSpeed >> 8);  // XInput left  -> brake
                             byte throttle = (byte)(effect.Vibration.RightMotorSpeed >> 8); // XInput right -> throttle
                             FanatecRawHidWriter.WritePedalRumble(source.DevicePath, throttle, brake);
+                            // The local pass writes its own level over it once the peer lets go.
+                            _inputManager?.NoteRemoteWheelWrite(source.DevicePath);
                         }
                         else if (ud != null
                             && PadForge.Engine.PadixConverterIdentity.IsPlayStationConverter(ud.VendorId, ud.ProdId))

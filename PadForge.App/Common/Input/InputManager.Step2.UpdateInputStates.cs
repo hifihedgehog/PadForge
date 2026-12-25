@@ -927,11 +927,12 @@ namespace PadForge.Common.Input
         /// haptics, and had neither when it was loaded. Or it is a wheel
         /// PadForge's own writers drive, which needs neither. SDL drives a few
         /// Logitech wheels itself. Any other wheel has haptics there only with
-        /// its maker's driver installed.</summary>
+        /// its maker's driver installed, and so do Fanatec's pedals.</summary>
         internal static bool NeedsARumbleCache(UserDevice ud)
             => ud != null && ud.ForceFeedbackState == null && ud.Device != null
                && (ud.Device.HasRumble || ud.Device.HasHaptic
-                   || WheelCenteringFacts.IsNativeWheel(ud.VendorId, ud.ProdId));
+                   || WheelCenteringFacts.IsNativeWheel(ud.VendorId, ud.ProdId)
+                   || FanatecRawHidWriter.IsFanatecPedal(ud.VendorId, ud.ProdId));
 
         /// <summary>A program's device that takes trigger effects (#600 item
         /// 18) hears the ones the game, a game mod or a macro sent the
@@ -1221,12 +1222,7 @@ namespace PadForge.Common.Input
                         if (!RemoteLinkOutputRouter.IsClaimedByPeer(ud.DevicePath)
                             && !RemoteLinkOutputRouter.PeerWroteLast(ud.DevicePath))
                         {
-                            if (isFanatecPedal)
-                            {
-                                FanatecRawHidWriter.WritePedalRumble(ud.DevicePath, 0, 0);
-                                _appliedWheelFfb.TryRemove(ud.DevicePath, out _);
-                            }
-                            else if (!StopNativeWheel(ud)) WheelRefused(ud.DevicePath, hapticNow);
+                            if (!StopNativeWheel(ud)) WheelRefused(ud.DevicePath, hapticNow);
                         }
                     }
                     finally { System.Threading.Monitor.Exit(ud.OutputSync); }
@@ -1716,7 +1712,17 @@ namespace PadForge.Common.Input
                 {
                     byte brake    = (byte)(combinedL >> 8); // XInput left  -> brake
                     byte throttle = (byte)(combinedR >> 8); // XInput right -> throttle
-                    FanatecRawHidWriter.WritePedalRumble(ud.DevicePath, throttle, brake);
+                    // Pedals hold a level until the next report, as a wheel holds
+                    // its force (hid-ftec.c, ftec_set_rumble writes one once). So
+                    // it is written when it changes, and noted, for its stop when
+                    // no slot has the pedals or the engine stops.
+                    if (string.IsNullOrEmpty(ud.DevicePath)) return;
+                    var level = WheelFfbSig.Pedals(throttle, brake);
+                    bool known = _appliedWheelFfb.TryGetValue(ud.DevicePath, out var held);
+                    if (known && (held.Equals(level)
+                        || held.Equals(WheelFfbSig.Unknown) && WheelRests(ud.DevicePath, hapticNow))) return;
+                    if (FanatecRawHidWriter.WritePedalRumble(ud.DevicePath, throttle, brake)) _appliedWheelFfb[ud.DevicePath] = level;
+                    else WheelRefused(ud.DevicePath, hapticNow);
                 }
                 else // a wheel — Logitech / Fanatec / Thrustmaster
                 {
@@ -2129,7 +2135,8 @@ namespace PadForge.Common.Input
             bool logitech = LogitechRawHidWriter.IsLogitechWheel(ud.VendorId, ud.ProdId);
             bool fanatec = FanatecRawHidWriter.IsFanatecWheel(ud.VendorId, ud.ProdId);
             bool thrustmaster = ThrustmasterRawHidWriter.IsThrustmasterWheel(ud.VendorId, ud.ProdId);
-            if (!logitech && !fanatec && !thrustmaster) return true;
+            bool pedals = FanatecRawHidWriter.IsFanatecPedal(ud.VendorId, ud.ProdId);
+            if (!logitech && !fanatec && !thrustmaster && !pedals) return true;
 
             bool taken = true;
             if (RemoteLinkOutputRouter.IsPeerPath(path))
@@ -2144,6 +2151,7 @@ namespace PadForge.Common.Input
             {
                 taken = logitech ? LogitechRawHidWriter.WriteStopEffect(path, 0)
                     : fanatec ? FanatecRawHidWriter.WriteWheelConstantForce(path, 0, ud.ProdId)
+                    : pedals ? FanatecRawHidWriter.WritePedalRumble(path, 0, 0)
                     : ThrustmasterRawHidWriter.WriteStop(path);
                 // Spring mode's centering spring stays on a Fanatec base, as it
                 // stays in a Logitech's or a Thrustmaster's firmware.
@@ -2299,6 +2307,10 @@ namespace PadForge.Common.Input
             /// pass wrote to it, or after it refused a report: no force this
             /// pass sends compares equal.</summary>
             public static readonly WheelFfbSig Unknown = new(false, false, int.MaxValue, 0, 0, 0, 0, 0, 0, default, 0, 0, 0, 0, 0, 0, 0);
+            /// <summary>What Fanatec pedals hold: a level for each of their
+            /// two motors.</summary>
+            public static WheelFfbSig Pedals(byte throttle, byte brake)
+                => new(false, false, throttle << 8 | brake, 0, 0, 0, 0, 0, 0, default, 0, 0, 0, 0, 0, 0, 0);
             /// <summary>The force alone, without the condition effects
             /// beside it.</summary>
             public bool SameForce(in WheelFfbSig o)

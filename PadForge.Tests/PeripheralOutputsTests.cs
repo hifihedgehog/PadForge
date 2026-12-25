@@ -3188,9 +3188,9 @@ namespace PadForge.Tests
                          "public static ProfileData Import(string srcPath, out List<string> registeredPackages)",
                          "public static ProfileData Import(byte[] bytes, out List<string> registeredPackages)",
                      })
-                Assert.Contains("return ImportFrom(zip, registeredPackages);", MethodBody(transfer, signature));
+                Assert.Contains("return ImportFrom(zip, registeredPackages, RoomFor(", MethodBody(transfer, signature));
             string import = MethodBody(transfer,
-                "private static ProfileData ImportFrom(ZipArchive zip, List<string> registeredPackages)");
+                "internal static ProfileData ImportFrom(ZipArchive zip, List<string> registeredPackages, long room)");
             Assert.Contains("PeripheralSwitchMigration.MigrateImported(profile);", import);
         }
 

@@ -49,6 +49,19 @@ namespace PadForge.Common
         /// the previous behavior.</para></summary>
         private const string AliasMapEntry = "packages/_aliases.txt";
 
+        /// <summary>The packages of a kind that one profile file lands beside
+        /// the exe, unless its profile refers to more. An export holds one for
+        /// each name that the profile refers to.</summary>
+        internal const int MostPackages = 200;
+
+        /// <summary>The bytes that the packages of one profile file may take
+        /// beside the exe, all of them together: ten times the file's own
+        /// length, and 2 GB where that is less. A package is a zip already, so
+        /// it lands at about the size it has in an export. A small file can
+        /// hold ones that unpack to far more, and the sizes an archive states
+        /// are its author's word.</summary>
+        internal static long RoomFor(long fileBytes) => Math.Max(2L * 1024 * 1024 * 1024, 10 * fileBytes);
+
         private static readonly XmlSerializer Serializer = new(typeof(ProfileData));
 
         /// <summary>Writes <paramref name="profile"/> and its referenced
@@ -198,7 +211,7 @@ namespace PadForge.Common
             try
             {
                 using var zip = ZipFile.OpenRead(srcPath);
-                return ImportFrom(zip, registeredPackages);
+                return ImportFrom(zip, registeredPackages, RoomFor(new FileInfo(srcPath).Length));
             }
             catch
             {
@@ -215,7 +228,7 @@ namespace PadForge.Common
             try
             {
                 using var zip = new ZipArchive(new MemoryStream(bytes ?? Array.Empty<byte>(), writable: false), ZipArchiveMode.Read);
-                return ImportFrom(zip, registeredPackages);
+                return ImportFrom(zip, registeredPackages, RoomFor(bytes.Length));
             }
             catch
             {
@@ -223,7 +236,9 @@ namespace PadForge.Common
             }
         }
 
-        private static ProfileData ImportFrom(ZipArchive zip, List<string> registeredPackages)
+        /// <param name="room">The bytes that the packages may take, which
+        /// <see cref="RoomFor"/> gives for a file.</param>
+        internal static ProfileData ImportFrom(ZipArchive zip, List<string> registeredPackages, long room)
         {
             var pe = zip.GetEntry(ProfileEntry);
             if (pe == null) return null;
@@ -264,7 +279,8 @@ namespace PadForge.Common
             string appDir = AppDomain.CurrentDomain.BaseDirectory;
             foreach (var e in zip.Entries.Where(x =>
                          x.FullName.StartsWith(PackagesPrefix, StringComparison.OrdinalIgnoreCase)
-                         && x.Name.EndsWith(SoundPackageManager.FileExtension, StringComparison.OrdinalIgnoreCase)))
+                         && x.Name.EndsWith(SoundPackageManager.FileExtension, StringComparison.OrdinalIgnoreCase))
+                         .Take(Math.Max(MostPackages, ReferencedPackages(profile).Count())))
             {
                 // Entry names come from the archive: strip every path
                 // component (both separator styles); the shared landing
@@ -273,11 +289,15 @@ namespace PadForge.Common
                 string slashed = e.Name.Replace('\\', '/');
                 string fileName = slashed.Substring(slashed.LastIndexOf('/') + 1);
                 if (string.IsNullOrWhiteSpace(fileName)) continue;
-                string target = TryLandEntry(e, appDir, fileName, SoundPackageManager.FileExtension);
+                string target = TryLandEntry(e, appDir, fileName, SoundPackageManager.FileExtension, ref room, out bool landed);
                 if (target == null) continue; // skip this package, keep importing the profile
 
                 string name = SoundPackageManager.Register(target, out string probedName);
-                if (name == null) continue;
+                if (name == null)
+                {
+                    if (landed) TryDelete(target);
+                    continue;
+                }
                 registeredPackages.Add(name);
 
                 // Rewrite the profile's refs onto whatever name this
@@ -312,16 +332,21 @@ namespace PadForge.Common
                 System.Collections.Generic.ReferenceEqualityComparer.Instance);
             foreach (var e in zip.Entries.Where(x =>
                          x.FullName.StartsWith(IconsPrefix, StringComparison.OrdinalIgnoreCase)
-                         && x.Name.EndsWith(IconPackageManager.FileExtension, StringComparison.OrdinalIgnoreCase)))
+                         && x.Name.EndsWith(IconPackageManager.FileExtension, StringComparison.OrdinalIgnoreCase))
+                         .Take(Math.Max(MostPackages, ReferencedIconPackages(profile).Count())))
             {
                 string slashed = e.Name.Replace('\\', '/');
                 string fileName = slashed.Substring(slashed.LastIndexOf('/') + 1);
                 if (string.IsNullOrWhiteSpace(fileName)) continue;
-                string target = TryLandEntry(e, appDir, fileName, IconPackageManager.FileExtension);
+                string target = TryLandEntry(e, appDir, fileName, IconPackageManager.FileExtension, ref room, out bool landed);
                 if (target == null) continue;
 
                 string name = IconPackageManager.Register(target, out string probedName);
-                if (name == null) continue;
+                if (name == null)
+                {
+                    if (landed) TryDelete(target);
+                    continue;
+                }
                 registeredPackages.Add(name);
 
                 bool rewrote = false;
@@ -455,9 +480,13 @@ namespace PadForge.Common
         /// compare, never name plus size), the dedup-suffix rename, and
         /// a bounded copy that deletes the partial file on overrun.
         /// Returns the landed path, or null when the entry was
-        /// skipped.</summary>
-        private static string TryLandEntry(ZipArchiveEntry e, string appDir, string fileName, string fileExtension)
+        /// skipped. <paramref name="landed"/> is false for a file that was
+        /// there already. What is written comes off
+        /// <paramref name="room"/>, also when it is deleted again.</summary>
+        private static string TryLandEntry(ZipArchiveEntry e, string appDir, string fileName, string fileExtension,
+            ref long room, out bool landed)
         {
+            landed = false;
             string target = Path.GetFullPath(Path.Combine(appDir, fileName));
             if (!target.StartsWith(Path.GetFullPath(appDir), StringComparison.OrdinalIgnoreCase))
                 return null;
@@ -490,17 +519,24 @@ namespace PadForge.Common
                 while ((got = src.Read(chunk, 0, chunk.Length)) > 0)
                 {
                     total += got;
-                    if (total > MaxPackageBytes)
+                    room -= got;
+                    if (total > MaxPackageBytes || room < 0)
                         throw new IOException("bundled package exceeds the size cap");
                     dst.Write(chunk, 0, got);
                 }
             }
             catch
             {
-                try { File.Delete(target); } catch { }
+                TryDelete(target);
                 return null;
             }
+            landed = true;
             return target;
+        }
+
+        private static void TryDelete(string path)
+        {
+            try { File.Delete(path); } catch { }
         }
 
         /// <summary>Rewrites every icon ref pointing at

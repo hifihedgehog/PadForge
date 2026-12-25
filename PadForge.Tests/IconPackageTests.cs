@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
@@ -240,6 +241,62 @@ namespace PadForge.Tests
                 string f = IconPackageManager.ResolvePackageFile(n);
                 IconPackageManager.Unregister(n);
                 try { if (f != null && File.Exists(f)) File.Delete(f); } catch { }
+            }
+        }
+
+        /// <summary>A profile file's packages land in PadForge's own folder,
+        /// and a small file can hold ones that unpack to far more than its
+        /// size. There is room for so many bytes and so many files, the rest
+        /// stays out, and a file that is no package does not stay. A longer
+        /// file has more room, and each package the profile refers to has a
+        /// place.</summary>
+        [Fact]
+        public void ProfileImport_LandsWhatThereIsRoomFor_AndKeepsNoFileThatIsNoPackage()
+        {
+            Assert.Equal(2L << 30, PadForge.Common.ProfileTransfer.RoomFor(50L << 20));
+            Assert.Equal(50L << 30, PadForge.Common.ProfileTransfer.RoomFor(5L << 30));
+
+            string id = Guid.NewGuid().ToString("N");
+            var profile = new PadForge.Services.ProfileData { Name = "P" };
+            byte[] pack = File.ReadAllBytes(MakePack("room.pficons", "Room"));
+            string[] Beside() => Directory.GetFiles(AppDomain.CurrentDomain.BaseDirectory, id + "*");
+
+            List<string> Imported(long room, params (string Name, byte[] Bytes)[] files)
+            {
+                using var file = new MemoryStream();
+                PadForge.Common.ProfileTransfer.Export(profile, file);
+                using (var zip = new ZipArchive(file, ZipArchiveMode.Update, leaveOpen: true))
+                    foreach (var (name, bytes) in files)
+                        using (var entry = zip.CreateEntry("icons/" + id + name + ".pficons").Open()) entry.Write(bytes);
+                var registered = new List<string>();
+                using (var zip = new ZipArchive(file, ZipArchiveMode.Read))
+                    Assert.NotNull(PadForge.Common.ProfileTransfer.ImportFrom(zip, registered, room));
+                return registered;
+            }
+
+            try
+            {
+                Assert.Equal(new[] { "Room" }, Imported(pack.Length + 100, ("none", new byte[100]), ("a", pack), ("b", pack)));
+                Assert.EndsWith(id + "a.pficons", Assert.Single(Beside()));
+
+                // The file that was there before stays, though it is no package.
+                File.WriteAllBytes(Beside()[0], new byte[100]);
+                Assert.Empty(Imported(1000, ("a", new byte[100])));
+                Assert.Single(Beside());
+
+                var many = Enumerable.Range(0, PadForge.Common.ProfileTransfer.MostPackages).Select(i => ("n" + i, new byte[1]));
+                Assert.Empty(Imported(long.MaxValue, many.Append(("last", pack)).ToArray()));
+                Assert.Single(Beside());
+
+                var menu = new PadForge.Engine.Menus.MenuDefinitionEntry { MenuId = 1 };
+                for (int i = 0; i <= PadForge.Common.ProfileTransfer.MostPackages; i++)
+                    menu.Items.Add(new PadForge.Engine.Menus.MenuItemDefinition { Index = i, Icon = IconPackageManager.MakeRef("Pack " + i, "icon.png") });
+                profile.SlotMappingSets = new[] { new PadForge.Engine.Data.MappingSet { Menus = { menu } } };
+                Assert.Single(Imported(long.MaxValue, many.Append(("last", pack)).ToArray()));
+            }
+            finally
+            {
+                foreach (string file in Beside()) File.Delete(file);
             }
         }
 

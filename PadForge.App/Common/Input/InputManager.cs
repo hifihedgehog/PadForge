@@ -772,6 +772,13 @@ namespace PadForge.Common.Input
         /// <see cref="GyroEngagedFromButton"/> by the gyro evaluators.</summary>
         public volatile bool[] GyroEngagedFromMacro = new bool[MaxPads];
 
+        /// <summary>Set once a macro sets the gyro on a slot with no engage
+        /// button: from then on <see cref="GyroEngagedFromMacro"/> decides
+        /// there alone. Until then the gyro is on, as nothing gates it.
+        /// Cleared when no macro of the slot sets the gyro any more, so it
+        /// never stays off for a step nobody can run.</summary>
+        private readonly bool[] _macrosGateGyro = new bool[MaxPads];
+
         /// <summary>Per-slot gyro activation lane: false while the slot's
         /// Gyro card activation (<c>PadSetting.GyroActivation</c>) says the
         /// gyro is off for the engaged layer (or Base), true otherwise and
@@ -3061,16 +3068,54 @@ namespace PadForge.Common.Input
                 if (!ReferenceEquals(_gyroEngageCfg[slot]?.Activation, cfg.Activation))
                     _activationToggled[slot] = null;
 
+                if (_macrosGateGyro[slot] && !AMacroSetsGyro(slot)) _macrosGateGyro[slot] = false;
+
                 _gyroEngageCfg[slot] = cfg;
             }
+        }
+
+        /// <summary>Whether a macro of the slot that is on has a Set Gyro
+        /// Engaged step.</summary>
+        private bool AMacroSetsGyro(int slot)
+        {
+            if (MacroSnapshots[slot] is not { } macros) return false;
+            try
+            {
+                foreach (var macro in macros)
+                    for (int i = 0; macro?.IsEnabled == true && i < macro.Actions.Count; i++)
+                        if (macro.Actions[i]?.Type == ViewModels.MacroActionType.SetGyroEngaged) return true;
+            }
+            catch (ArgumentOutOfRangeException)
+            {
+                return true; // a step left the list meanwhile, the next read decides
+            }
+            return false;
+        }
+
+        /// <summary>Set Gyro Engaged: turns the slot's macro bit on or off,
+        /// or the other way round. With no engage button the gyro is on until
+        /// the first such step runs, so a toggle turns it off then.</summary>
+        private void SetGyroEngagedFromMacro(int slot, ViewModels.MacroSetGyroEngagedMode mode)
+        {
+            if ((uint)slot >= MaxPads) return;
+            bool noButton = _gyroEngageCfg[slot] is { Descriptor.Length: 0 };
+            bool on = GyroEngagedFromMacro[slot] || (noButton && !_macrosGateGyro[slot]);
+            GyroEngagedFromMacro[slot] = mode switch
+            {
+                ViewModels.MacroSetGyroEngagedMode.On => true,
+                ViewModels.MacroSetGyroEngagedMode.Off => false,
+                _ => !on,
+            };
+            if (noButton) _macrosGateGyro[slot] = true;
         }
 
         /// <summary>Settles each slot's <see cref="GyroEngagedFromButton"/>
         /// bit once per tick from the slot's configured
         /// <c>GyroAimEngageButton</c> + <c>GyroAimEngageMode</c>. Hold mode
-        /// tracks the button state directly (empty descriptor = always-on);
-        /// Toggle mode flips the sticky bit on each rising edge (empty
-        /// descriptor = no-op, the bit stays whatever the macro last set).
+        /// tracks the button state directly, Toggle mode flips the sticky bit
+        /// on each rising edge. With no button on the slot its mode is not
+        /// read: the bit is on, so the gyro is, until a macro sets the gyro
+        /// (<see cref="_macrosGateGyro"/>).
         /// Runs between Step 2 (UpdateInputStates) and Step 3
         /// (UpdateOutputStates) so both gyro evaluators — mapping-row reads
         /// and motion passthrough — see a single, consistent engaged
@@ -3103,6 +3148,7 @@ namespace PadForge.Common.Input
                 {
                     GyroEngagedFromButton[slot] = false;
                     GyroActivationOn[slot] = true;
+                    _macrosGateGyro[slot] = false;
                     _prevAimEngageButtonDown[slot] = false;
                     _activationToggled[slot] = null;
                     _prevGyroEngagedResolved[slot] = false;
@@ -3150,9 +3196,11 @@ namespace PadForge.Common.Input
                 {
                     // Hold mode (default). Empty descriptor reads as
                     // always-on to preserve the pre-v3.2.4 behavior where
-                    // no engage button = no gating from this source.
+                    // no engage button = no gating from this source. Once a
+                    // macro sets the gyro, its bit is the gate: held on here,
+                    // the step turned nothing off.
                     GyroEngagedFromButton[slot] = string.IsNullOrEmpty(descriptor)
-                        ? true
+                        ? !_macrosGateGyro[slot]
                         : (string.Equals(mode, "ReleaseToEngage", StringComparison.Ordinal)
                             ? !buttonDown : buttonDown);
                 }
@@ -3629,6 +3677,7 @@ namespace PadForge.Common.Input
             {
                 GyroEngagedFromButton[i] = false;
                 GyroEngagedFromMacro[i] = false;
+                _macrosGateGyro[i] = false;
                 GyroActivationOn[i] = true;
                 _prevAimEngageButtonDown[i] = false;
                 _activationToggled[i] = null;

@@ -8,6 +8,7 @@ using PadForge.Engine.Common.Mapping;
 using PadForge.Engine.Data;
 using PadForge.SteamWorkshop.Translation;
 using PadForge.Services;
+using PadForge.ViewModels;
 using Xunit;
 
 namespace PadForge.Tests
@@ -260,6 +261,114 @@ namespace PadForge.Tests
             Assert.True(_im.IsGyroEngaged(0));
             Assert.True(_im.IsGyroEngaged(-1));
             Assert.True(_im.IsGyroEngaged(InputManager.MaxPads));
+        }
+
+        // ── Set Gyro Engaged ──
+
+        /// <summary>Runs <paramref name="macro"/> once, press and release,
+        /// through the loop of a gamepad slot or of a raw one.</summary>
+        private void Fire(MacroItem macro, bool raw)
+        {
+            foreach (bool down in new[] { true, false })
+                if (raw)
+                {
+                    var state = RawHidState.Create(8, 32, 1);
+                    if (down) state.Buttons[0] = 1;
+                    _im.EvaluateSlotMacrosExtended(ref state, new[] { macro });
+                }
+                else
+                {
+                    var state = new Gamepad();
+                    if (down) state.Buttons = Gamepad.A;
+                    _im.EvaluateSlotMacros(ref state, new[] { macro });
+                }
+        }
+
+        private static MacroItem GyroMacro(MacroSetGyroEngagedMode mode, bool raw)
+        {
+            var macro = new MacroItem
+            {
+                Name = "gyro", IsEnabled = true, PadIndex = 0, TriggerButtons = raw ? (ushort)0 : Gamepad.A,
+                TriggerCustomButtons = raw ? "00000001,00000000,00000000,00000000" : "",
+                TriggerMode = MacroTriggerMode.OnPress, RepeatMode = MacroRepeatMode.Once, ConsumeTriggerButtons = false,
+            };
+            macro.Actions.Add(new MacroAction { Type = MacroActionType.SetGyroEngaged, SetGyroEngagedMode = mode });
+            return macro;
+        }
+
+        /// <summary>With no Aim Engage Button the gyro is on until a macro
+        /// turns it off, and from then on the macro decides. The button that
+        /// was not there held it on, so the action changed nothing.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void WithNoEngageButton_AMacroTurnsTheGyroOffAndOn(bool raw)
+        {
+            var (toggle, on, off) = (GyroMacro(MacroSetGyroEngagedMode.Toggle, raw),
+                GyroMacro(MacroSetGyroEngagedMode.On, raw), GyroMacro(MacroSetGyroEngagedMode.Off, raw));
+            _im.MacroSnapshots[0] = new[] { toggle, on, off };
+            bool Engaged() { Settle(); return _im.IsGyroEngaged(0); }
+            Stamp("");
+            Assert.True(Engaged());
+            Fire(on, raw);
+            Assert.True(Engaged());
+            Fire(off, raw);
+            Assert.False(Engaged());
+            Assert.False(Engaged());
+            Fire(on, raw);
+            Assert.True(Engaged());
+            Fire(toggle, raw);
+            Assert.False(Engaged());
+
+            // A new profile starts with the gyro on, and the first toggle
+            // turns it off.
+            _im.ResetGyroEngageStates();
+            Assert.True(Engaged());
+            Fire(toggle, raw);
+            Assert.False(Engaged());
+            Fire(toggle, raw);
+            Assert.True(Engaged());
+
+            // With no macro left that could turn it on, the gyro is on.
+            Fire(off, raw);
+            Assert.False(Engaged());
+            on.IsEnabled = toggle.IsEnabled = false;
+            Stamp("");
+            Assert.False(Engaged());
+            off.Actions.Clear();
+            Stamp("");
+            Assert.True(Engaged());
+        }
+
+        /// <summary>With an Aim Engage Button either one engages and neither
+        /// turns off what the other turned on, as before. A button taken away
+        /// afterward leaves the gyro on.</summary>
+        [Fact]
+        public void WithAnEngageButton_TheMacroAndTheButtonEachEngage()
+        {
+            var toggle = GyroMacro(MacroSetGyroEngagedMode.Toggle, raw: false);
+            _im.MacroSnapshots[0] = new[] { toggle };
+            bool Engaged() { Settle(); return _im.IsGyroEngaged(0); }
+            void Button(string descriptor)
+            {
+                Stamp("");
+                _device.GetPadSetting().GyroAimEngageButton = descriptor;
+            }
+            Button("Gamepad ButtonB");
+            Assert.False(Engaged());
+            _down.Add("Gamepad ButtonB");
+            Assert.True(Engaged());
+            Fire(toggle, raw: false);
+            Fire(toggle, raw: false);
+            Assert.True(Engaged());
+            _down.Clear();
+            Assert.False(Engaged());
+            Fire(toggle, raw: false);
+            Assert.True(Engaged());
+            Fire(toggle, raw: false);
+            Assert.False(Engaged());
+            Button("");
+            Assert.True(Engaged());
         }
 
         /// <summary>The gyro evaluators ask the engage provider, and the

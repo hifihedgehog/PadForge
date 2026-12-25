@@ -4224,27 +4224,9 @@ namespace PadForge.Common.Input
                 }
 
                 case MacroActionType.SetGyroEngaged:
-                {
-                    int slotIndex = macro.PadIndex;
-                    if (slotIndex >= 0 && slotIndex < MaxPads)
-                    {
-                        switch (action.SetGyroEngagedMode)
-                        {
-                            case MacroSetGyroEngagedMode.On:
-                                GyroEngagedFromMacro[slotIndex] = true;
-                                break;
-                            case MacroSetGyroEngagedMode.Off:
-                                GyroEngagedFromMacro[slotIndex] = false;
-                                break;
-                            case MacroSetGyroEngagedMode.Toggle:
-                            default:
-                                GyroEngagedFromMacro[slotIndex] = !GyroEngagedFromMacro[slotIndex];
-                                break;
-                        }
-                    }
+                    SetGyroEngagedFromMacro(macro.PadIndex, action.SetGyroEngagedMode);
                     AdvanceAction(macro);
                     break;
-                }
 
                 case MacroActionType.MouseRecenter:
                 {
@@ -7147,27 +7129,9 @@ namespace PadForge.Common.Input
                     break;
 
                 case MacroActionType.SetGyroEngaged:
-                {
-                    int gyroSlot = macro.PadIndex;
-                    if (gyroSlot >= 0 && gyroSlot < MaxPads)
-                    {
-                        switch (action.SetGyroEngagedMode)
-                        {
-                            case MacroSetGyroEngagedMode.On:
-                                GyroEngagedFromMacro[gyroSlot] = true;
-                                break;
-                            case MacroSetGyroEngagedMode.Off:
-                                GyroEngagedFromMacro[gyroSlot] = false;
-                                break;
-                            case MacroSetGyroEngagedMode.Toggle:
-                            default:
-                                GyroEngagedFromMacro[gyroSlot] = !GyroEngagedFromMacro[gyroSlot];
-                                break;
-                        }
-                    }
+                    SetGyroEngagedFromMacro(macro.PadIndex, action.SetGyroEngagedMode);
                     AdvanceAction(macro);
                     break;
-                }
 
                 case MacroActionType.SwitchLayer:
                 {

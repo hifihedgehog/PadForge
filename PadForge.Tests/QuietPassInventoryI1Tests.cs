@@ -146,7 +146,7 @@ namespace PadForge.Tests
         /// numbers, and every InputManager.cs member they and Step 2 call.</summary>
         internal static readonly string[] InputManagerMembers =
         {
-            "IsGyroEngaged", "UpdateDs3PlayerNumber", "UpdateMovePlayerNumber", "RefreshGyroEngageCfg",
+            "IsGyroEngaged", "UpdateDs3PlayerNumber", "UpdateMovePlayerNumber", "RefreshGyroEngageCfg", "AMacroSetsGyro",
             "UpdateGyroEngageStates", "UpdateHapticMirrorEngageStates", "UpdateTriggerRouteEngageStates",
             "FindRouteCell", "ParseRouteSource", "RouteSideActive", "ParseRouteScale", "ApplyTriggerRouting",
             "RouteMain", "MarkRedirect", "SettleRouteActivator", "GetAssignedSlotsSnapshot",

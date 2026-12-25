@@ -32,7 +32,7 @@ namespace PadForge.Tests
 
         /// <summary>A keyboard with a 2 by 3 matrix of five keys, a logo and
         /// an underglow of two, in Static mode.</summary>
-        internal static OpenRgbController Keyboard(string path = KeyboardPath, int active = 1) => new()
+        internal static OpenRgbController Keyboard(string path = KeyboardPath, int active = 1, uint flags = 0) => new()
         {
             Type = OpenRgbProtocol.DeviceKeyboard,
             Name = "Razer BlackWidow V3",
@@ -52,7 +52,7 @@ namespace PadForge.Tests
             },
             Leds = new[] { "Key: Escape", "Key: F1", "Key: A", "Key: Media Mute", "Key: Macro 1", "Logo", "Underglow LED 1", "Underglow LED 2" },
             Colors = new uint[] { 0x0000FF, 0x0000FF, 0x0000FF, 0x0000FF, 0x0000FF, 0x00FF00, 0xFF0000, 0xFF0000 },
-            Flags = 0,
+            Flags = flags,
         };
 
         /// <summary>A mouse behind a LIGHTSPEED receiver, in Direct mode.</summary>

@@ -89,6 +89,13 @@ namespace PadForge.Common.Input.Peripherals
         /// yet waits before the next lookup.</summary>
         internal const int ContainerRetryMs = HidLightingBackend.ContainerRetryMs;
 
+        /// <summary>How long after a list that names a device of PadForge's
+        /// own the list is read once more. A real pad attached over USB/IP
+        /// counts as one while a composite virtual controller of its model
+        /// lives, and for <see cref="InputManager.PersonaRetireGraceMs"/>
+        /// after.</summary>
+        internal const int OwnAgainMs = (int)InputManager.PersonaRetireGraceMs + RetryMs;
+
         /// <summary>What sets the controller back: the mode it was in, by
         /// index, as the server described it, and its colors.</summary>
         internal sealed record HandBack(int ModeIndex, OpenRgbMode Mode, uint[] Colors);
@@ -151,6 +158,7 @@ namespace PadForge.Common.Input.Peripherals
         private readonly Func<long> _ticks;
         private readonly Func<bool> _runs;
         private readonly Func<OpenRgbServerAddress> _address;
+        private readonly Func<string, bool> _own;
         private readonly int _idleTickMs;
         private readonly int _stopJoinMs;
         private readonly int _versionWaitMs;
@@ -175,19 +183,22 @@ namespace PadForge.Common.Input.Peripherals
         /// <summary>Test seam: the connection maker (address, timeout), the
         /// container lookup, the clock, whether OpenRGB runs, the address the
         /// server listens on (<see cref="OpenRgbServerPort.Find"/>), the
-        /// idle tick, Stop's wait and the session's two waits. The connection
+        /// idle tick, Stop's wait, the session's two waits and whether a HID
+        /// path is a device PadForge made itself. The connection
         /// maker is the worker's only way to the server, and its default
         /// connects to nothing in the test host
         /// (<see cref="OpenRgbTcpLink.OffLimitsForTest"/>).</summary>
         internal OpenRgbBackend(Func<OpenRgbServerAddress, int, IOpenRgbLink> connect, Func<string, Guid> containerOf, Func<long> ticks,
             Func<bool> runs, Func<OpenRgbServerAddress> address, int idleTickMs, int stopJoinMs = StopJoinMs,
-            int versionWaitMs = OpenRgbSession.VersionWaitMs, int replyWaitMs = OpenRgbSession.ReplyWaitMs)
+            int versionWaitMs = OpenRgbSession.VersionWaitMs, int replyWaitMs = OpenRgbSession.ReplyWaitMs,
+            Func<string, bool> own = null)
         {
             _connect = connect ?? OpenRgbTcpLink.Connect;
             _containerOf = containerOf ?? AudioPassthroughService.DevicePathContainerId;
             _ticks = ticks ?? (() => Environment.TickCount64);
             _runs = runs ?? OpenRgbRuns;
             _address = address ?? OpenRgbServerPort.Find;
+            _own = own ?? HidHideController.IsHidMaestroDevicePath;
             _idleTickMs = idleTickMs;
             _stopJoinMs = stopJoinMs;
             _versionWaitMs = versionWaitMs;
@@ -306,7 +317,7 @@ namespace PadForge.Common.Input.Peripherals
             var units = new List<Unit>();
             OpenRgbSession session = null;
             bool published = false, unanswered = false;
-            long nextConnect = 0;
+            long nextConnect = 0, askAgain = long.MaxValue;
             try
             {
                 while (!run.Stop)
@@ -349,21 +360,34 @@ namespace PadForge.Common.Input.Peripherals
                                 session.ListChanged = true;
                             }
                         }
-                        if (session != null && session.ListChanged)
+                        if (session != null && (session.ListChanged || now >= askAgain))
                         {
-                            if (!List(session, units, now)) Lose(ref session, units, now, ref nextConnect, ref changed);
-                            else changed = true;
+                            bool noticed = session.ListChanged;
+                            if (!List(run, session, units, out bool leftOut)) Lose(ref session, units, now, ref nextConnect, ref changed);
+                            else
+                            {
+                                changed = true;
+                                askAgain = noticed && leftOut ? now + OwnAgainMs : long.MaxValue;
+                            }
                         }
-                        if (session == null) Soonest(ref due, nextConnect);
+                        Soonest(ref due, session == null ? nextConnect : askAgain);
                     }
 
-                    foreach (var unit in units)
+                    for (int i = units.Count - 1; i >= 0; i--)
                     {
-                        if (unit.Container == Guid.Empty && unit.HidPath != null)
+                        var unit = units[i];
+                        if (unit.Container != Guid.Empty || unit.HidPath == null) continue;
+                        if (now >= unit.ContainerRetryAt && LookUp(unit, now))
                         {
-                            if (now >= unit.ContainerRetryAt && LookUp(unit, now)) changed = true;
-                            if (unit.Container == Guid.Empty) Soonest(ref due, unit.ContainerRetryAt);
+                            changed = true;
+                            // IsOwn knows a device only while it is in the
+                            // tree. An OpenRGB before 1.0 goes on listing a
+                            // virtual pad that has gone, so its list can have
+                            // been read before the engine made the pad again.
+                            if (IsOwn(unit.Controller.Location) && !LeaveOut(run, session, units, unit) && session != null)
+                                Lose(ref session, units, now, ref nextConnect, ref changed);
                         }
+                        else Soonest(ref due, unit.ContainerRetryAt);
                     }
 
                     var links = PeripheralOutputs.Links;
@@ -532,10 +556,13 @@ namespace PadForge.Common.Input.Peripherals
 
         /// <summary>Reads the server's list and brings the units in line
         /// with it, by key: a unit keeps what it holds when it is listed
-        /// again at another index. False when the server stopped
+        /// again at another index. A device PadForge made itself gets no
+        /// unit (<see cref="IsOwn"/>), and <paramref name="leftOut"/> says
+        /// that there was one. False when the server stopped
         /// answering.</summary>
-        private bool List(OpenRgbSession session, List<Unit> units, long now)
+        private bool List(WorkerRun run, OpenRgbSession session, List<Unit> units, out bool leftOut)
         {
+            leftOut = false;
             var controllers = session.ReadControllers();
             if (controllers == null) return false;
             var keys = KeysOf(controllers);
@@ -549,19 +576,34 @@ namespace PadForge.Common.Input.Peripherals
                 Unit unit = null;
                 foreach (var known in units)
                     if (known.Key == keys[i]) { unit = known; break; }
+                if (IsOwn(controller.Location))
+                {
+                    leftOut = true;
+                    if (unit == null)
+                    {
+                        if (carried == null || !carried.Remove(keys[i], out var owed)) continue;
+                        units.Add(unit = new Unit { Key = keys[i], Owed = owed });
+                        Describe(unit, controller, present);
+                    }
+                    unit.Index = (uint)i;
+                    if (LeaveOut(run, session, units, unit)) continue;
+                    // The controllers after it get theirs with the next list.
+                    if (carried != null) Volatile.Write(ref s_carried, carried);
+                    return false;
+                }
                 if (unit == null)
                 {
                     unit = new Unit { Key = keys[i] };
-                    if (carried != null && carried.TryGetValue(keys[i], out var owed)) unit.Owed = owed;
+                    if (carried != null && carried.Remove(keys[i], out var owed)) unit.Owed = owed;
                     units.Add(unit);
-                    Describe(unit, controller, present, now);
+                    Describe(unit, controller, present);
                     PadForge.Engine.SdlDiagLog.WriteLine(
                         $"PERIPHERAL OpenRGB lists {unit.Label} at {unit.VendorId:X4}:{unit.ProductId:X4}, {unit.Map?.Lights.Count ?? 0} LEDs"
                         + (unit.DirectMode < 0 ? ", no Direct mode" : string.Empty));
                 }
                 else
                 {
-                    Describe(unit, controller, present, now);
+                    Describe(unit, controller, present);
                 }
                 unit.Index = (uint)i;
                 unit.Asleep = false;
@@ -592,11 +634,47 @@ namespace PadForge.Common.Input.Peripherals
             return true;
         }
 
+        /// <summary>Whether a listed controller is a virtual controller,
+        /// mouse or keyboard of PadForge's own. OpenRGB finds devices by
+        /// vendor and product ID, so it lists a slot's virtual DualShock 4 as
+        /// a real one. As a unit that pad was a lit device on the Devices page
+        /// that is not plugged in. It also sits in the computer's own
+        /// container, where one with no IDs is taken for a laptop's own
+        /// keyboard, whose colors then went to the pad. A device that is not
+        /// in the tree is not known as PadForge's. It is listed asleep, and
+        /// asked about again once Windows names its container.</summary>
+        private bool IsOwn(string location)
+        {
+            string path = OpenRgbDevices.HidPath(location);
+            try { return path != null && _own(path); }
+            catch { return false; }
+        }
+
+        /// <summary>Drops the unit of a device that is PadForge's own. One
+        /// that was lit was none then: a real pad attached over USB/IP, and a
+        /// composite virtual controller of its model has started since. It gets
+        /// its own lighting back first, also when the run before this one lit
+        /// it. False when that did not go out: the unit stays, and the list of
+        /// the next session drops it.</summary>
+        private bool LeaveOut(WorkerRun run, OpenRgbSession session, List<Unit> units, Unit unit)
+        {
+            if (unit.Entered || unit.Owed != null)
+            {
+                if (session == null || !(unit.Entered ? SendBack(session, unit) : PayOwed(session, unit))) return false;
+                s_workers.HandedBack(unit.Key, run);
+            }
+            Unrecord(unit);
+            PeripheralLightMaps.Remove(PathOf(unit));
+            units.Remove(unit);
+            PadForge.Engine.SdlDiagLog.WriteLine($"PERIPHERAL OpenRGB {unit.Label} is PadForge's own and left out");
+            return true;
+        }
+
         /// <summary>Takes a controller's description into its unit: the
         /// device it names, its Direct mode and its light map, which is
         /// published for the Key Colors card while the unit can be
         /// colored.</summary>
-        private void Describe(Unit unit, OpenRgbController controller, IReadOnlyList<HidCollectionInfo> present, long now)
+        private void Describe(Unit unit, OpenRgbController controller, IReadOnlyList<HidCollectionInfo> present)
         {
             bool first = unit.Controller == null;
             string location = controller.Location;
@@ -620,7 +698,6 @@ namespace PadForge.Common.Input.Peripherals
                                 unit.ProductId = collection.ProductId;
                                 break;
                             }
-                    LookUp(unit, now);
                 }
             }
             var map = OpenRgbDevices.Map(controller);
@@ -660,7 +737,11 @@ namespace PadForge.Common.Input.Peripherals
                     BuiltInKeyboard = unit.BuiltInKeyboard,
                     HeldKey = unit.HeldKey,
                     NoDirectMode = unit.DirectMode < 0,
-                    Asleep = unit.Asleep,
+                    // With no container a device of this PC is not in the
+                    // tree. One that another PC's OpenRGB passes on never is,
+                    // and its light works.
+                    Asleep = unit.Asleep || unit.HidPath != null && unit.Container == Guid.Empty
+                             && (unit.Controller.Flags & OpenRgbProtocol.ControllerRemote) == 0,
                 };
             }
             Volatile.Write(ref _snapshot, new DirectBackendSnapshot(list) { ProgramUnanswered = unanswered });
@@ -727,7 +808,7 @@ namespace PadForge.Common.Input.Peripherals
                 session.ListChanged = true;
                 return true;
             }
-            Describe(unit, fresh, null, _ticks());
+            Describe(unit, fresh, null);
             if (unit.DirectMode < 0)
             {
                 changed = true;

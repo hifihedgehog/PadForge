@@ -74,6 +74,11 @@ namespace PadForge.Common.Input.Peripherals
         /// <summary>The highest protocol version PadForge speaks.</summary>
         internal const uint ClientVersion = 5;
 
+        /// <summary>The flag of a controller that this OpenRGB got from the
+        /// OpenRGB of another PC (RGBControllerInterface.h:222 of release_1.0,
+        /// CONTROLLER_FLAG_REMOTE).</summary>
+        internal const uint ControllerRemote = 1u << 1;
+
         internal const int HeaderLength = 16;
 
         /// <summary>The largest packet the server accepts

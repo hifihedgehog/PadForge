@@ -76,11 +76,11 @@ namespace PadForge.Engine
         /// node of HIDMaestro's own driver: the node it creates for a
         /// virtual controller is given root\HIDMaestro (HIDMaestro's
         /// DeviceNodeCreator.CreateDeviceNode, and
-        /// DeviceOrchestrator.CreateGamepadCompanion for the Xbox profiles
-        /// xinputhid binds to), and the HID interface under it is the one
-        /// SDL opens. No real device sits under such a node, so the answer
-        /// is <see cref="UsbipAncestry.HidMaestroNode"/> wherever it is
-        /// met.</para>
+        /// DeviceOrchestrator.CreateSoftwareParent for a mouse and for the
+        /// Xbox profiles xinputhid binds to), and the HID interface under it
+        /// is the one SDL opens. No real device sits under such a node, so
+        /// the answer is <see cref="UsbipAncestry.HidMaestroNode"/> wherever
+        /// it is met.</para>
         ///
         /// <para>The device's own node counts, as it does in the SDL fork's
         /// filter (hid_internal_is_hidmaestro_device), which finds

@@ -267,6 +267,21 @@ namespace PadForge.Tests
         private volatile int _port = OpenRgbProtocol.DefaultPort;
         private volatile System.Net.IPAddress _host = System.Net.IPAddress.Loopback;
 
+        /// <summary>The HID path that is a device PadForge made
+        /// itself.</summary>
+        private volatile string _own;
+
+        /// <summary>The HID path of a device PadForge makes right after the
+        /// worker first asked whether it is one.</summary>
+        private volatile string _comes;
+        private int _asked;
+
+        private bool Own(string path) => path == _own || path == _comes && Interlocked.Increment(ref _asked) > 1;
+
+        /// <summary>The HID path of a device that is not in the device
+        /// tree.</summary>
+        private volatile string _gone;
+
         /// <summary>Set: the worker's next look at whether OpenRGB runs
         /// holds until it is reset, and <see cref="_held"/> says it is
         /// there.</summary>
@@ -317,8 +332,8 @@ namespace PadForge.Tests
         }
 
         private OpenRgbBackend Unstarted(int stopJoinMs = OpenRgbBackend.StopJoinMs)
-            => new OpenRgbBackend(Connect, _ => Box, Tick, Runs, () => new OpenRgbServerAddress(_host, _port),
-                idleTickMs: 5, stopJoinMs: stopJoinMs, versionWaitMs: 50, replyWaitMs: 50);
+            => new OpenRgbBackend(Connect, path => path == _gone ? Guid.Empty : Box, Tick, Runs, () => new OpenRgbServerAddress(_host, _port),
+                idleTickMs: 5, stopJoinMs: stopJoinMs, versionWaitMs: 50, replyWaitMs: 50, own: Own);
 
         private OpenRgbBackend Started(int stopJoinMs = OpenRgbBackend.StopJoinMs)
         {
@@ -441,6 +456,142 @@ namespace PadForge.Tests
             Assert.Null(PeripheralLightMaps.For(new OutputPath(OutputFamily.OpenRgbDevice, units[1].Key)));
             Assert.Empty(Writes());
             Assert.Equal("PadForge", _server.ClientName);
+        }
+
+        /// <summary>OpenRGB lists a slot's virtual DualShock 4 as the real
+        /// one. PadForge leaves it out, and the controllers behind it keep
+        /// the server's numbers.</summary>
+        [Fact]
+        public void AVirtualPadOfPadForgesOwn_IsLeftOut()
+        {
+            _own = @"\\?\hid#hidclass#1&2d595ca7&0&0000#{4d1e55b2-f16f-11cf-88cb-001111000030}";
+            _server.Controllers.Insert(0, OpenRgbSamples.Keyboard(_own));
+            using var backend = Started();
+            Assert.Equal(new[] { OpenRgbSamples.Keyboard().Location, OpenRgbSamples.Mousepad().Location },
+                backend.Snapshot.Units.Select(u => u.Key));
+            Link(KeyboardPath);
+            Light(0x112233);
+            Passes(backend);
+            Assert.Equal(new[] { ModePacket(1, 0, OpenRgbSamples.Direct()), Leds(1, Repeat(0x112233)) }, Writes());
+        }
+
+        /// <summary>An OpenRGB before 1.0 keeps a virtual pad in its list
+        /// after the pad has gone, and PadForge reads that list before its
+        /// engine has made the pad again. The pad is asleep until then and
+        /// left out from then on. A real device that comes late keeps its
+        /// unit.</summary>
+        [Fact]
+        public void APadThatIsMadeAgain_IsNeverAwake_AndLeftOutOnceItIsThere()
+        {
+            const string pad = @"\\?\hid#hidclass#1&2d595ca7&0&0000#{4d1e55b2-f16f-11cf-88cb-001111000030}";
+            string key = OpenRgbSamples.Keyboard(pad).Location;
+            _gone = pad;
+            _server.Controllers.Add(OpenRgbSamples.Keyboard(pad));
+            using var backend = Started();
+            Assert.Equal(new[] { false, false, true }, backend.Snapshot.Units.Select(u => u.Asleep));
+            Assert.Equal(key, backend.Snapshot.Units[2].Key);
+            int awake = 0;
+            backend.SnapshotChanged += () =>
+            {
+                if (backend.Snapshot.Units.Any(u => u.Key == key && !u.Asleep)) Interlocked.Increment(ref awake);
+            };
+            _own = pad;
+            _gone = null;
+            Advance(OpenRgbBackend.ContainerRetryMs);
+            Passes(backend);
+            Assert.DoesNotContain(backend.Snapshot.Units, u => u.Key == key);
+            Assert.Equal(2, backend.Snapshot.Units.Count);
+            Assert.Equal(0, Volatile.Read(ref awake));
+        }
+
+        /// <summary>A virtual pad enters the device tree while the list that
+        /// names it is worked through, after PadForge asked whether the pad is
+        /// its own.</summary>
+        [Fact]
+        public void APadThatComesWhileItsListIsRead_IsLeftOut()
+        {
+            _comes = OpenRgbSamples.KeyboardPath;
+            using var backend = Started();
+            Assert.Equal(new[] { OpenRgbSamples.Mousepad().Location }, backend.Snapshot.Units.Select(u => u.Key));
+            Assert.Equal(2, Volatile.Read(ref _asked));
+        }
+
+        /// <summary>OpenRGB passes on what the OpenRGB of another PC lists,
+        /// with the path the device has there. This PC's device tree never
+        /// holds it, and its light works.</summary>
+        [Fact]
+        public void ADeviceOfAnotherPc_IsAwake()
+        {
+            _gone = OpenRgbSamples.KeyboardPath;
+            _server.Controllers[0] = OpenRgbSamples.Keyboard(flags: OpenRgbProtocol.ControllerRemote);
+            using var backend = Lit(0x112233);
+            Assert.False(backend.Snapshot.Units[0].Asleep);
+            Assert.Equal(Guid.Empty, backend.Snapshot.Units[0].ContainerId);
+            Assert.Equal(new[] { ModePacket(0, 0, OpenRgbSamples.Direct()), Leds(0, Repeat(0x112233)) }, Writes());
+        }
+
+        [Fact]
+        public void ADeviceThatComesLate_IsAsleepUntilItIsThere()
+        {
+            _gone = OpenRgbSamples.KeyboardPath;
+            using var backend = Started();
+            Assert.Equal(new[] { true, false }, backend.Snapshot.Units.Select(u => u.Asleep));
+            _gone = null;
+            Advance(OpenRgbBackend.ContainerRetryMs);
+            Passes(backend);
+            Assert.Equal(new[] { false, false }, backend.Snapshot.Units.Select(u => u.Asleep));
+            Assert.Equal(Box, backend.Snapshot.Units[0].ContainerId);
+        }
+
+        /// <summary>A real pad attached over USB/IP counts as PadForge's own
+        /// while a composite virtual controller of its model lives, and for ten
+        /// seconds after. It gets its lighting back before it is left out, and
+        /// it is lit again once that time is over.</summary>
+        [Fact]
+        public void ARealPadBesideAVirtualOneOfItsModel_GetsItsLightingBack_AndIsLitAgainAfter()
+        {
+            string key = OpenRgbSamples.Keyboard().Location;
+            using var backend = Lit(0x112233);
+            _server.Clear();
+            _own = OpenRgbSamples.KeyboardPath;
+            _server.Controllers.Insert(0, OpenRgbSamples.Mouse());
+            lock (_links) _links.Last().Notice();
+            Passes(backend, 3);
+            Assert.DoesNotContain(backend.Snapshot.Units, u => u.Key == key);
+            Assert.Equal(new[] { ModePacket(1, 1, OpenRgbSamples.Static()) }, Writes());
+            Assert.Empty(backend.Recorded);
+
+            // The virtual controller goes. OpenRGB says so at once, while the
+            // pad still counts as PadForge's own.
+            _server.Controllers.RemoveAt(0);
+            lock (_links) _links.Last().Notice();
+            Passes(backend, 3);
+            Assert.DoesNotContain(backend.Snapshot.Units, u => u.Key == key);
+            _server.Clear();
+            _own = null;
+            Advance(OpenRgbBackend.OwnAgainMs);
+            Passes(backend, 3);
+            Assert.Contains(backend.Snapshot.Units, u => u.Key == key && !u.Asleep);
+            Assert.Equal(new[] { ModePacket(0, 0, OpenRgbSamples.Direct()), Leds(0, Repeat(0x112233)) }, Writes());
+        }
+
+        /// <summary>A list with a pad of PadForge's own is read once more and
+        /// then only when OpenRGB says that it changed. One without such a pad
+        /// is read once.</summary>
+        [Theory]
+        [InlineData(true, 1)]
+        [InlineData(false, 0)]
+        public void AListWithAPadOfPadForgesOwn_IsReadOnceMore(bool own, int more)
+        {
+            _own = own ? OpenRgbSamples.KeyboardPath : null;
+            using var backend = Started();
+            _server.Clear();
+            for (int i = 0; i < 3; i++)
+            {
+                Advance(OpenRgbBackend.OwnAgainMs);
+                Passes(backend);
+            }
+            Assert.Equal(more, _server.Packets().Count(p => BitConverter.ToUInt32(p, 8) == OpenRgbProtocol.RequestControllerCount));
         }
 
         /// <summary>A claim's first pass reads the controller again, sets
@@ -778,6 +929,54 @@ namespace PadForge.Tests
             using var next = Started();
             Passes(next, 3);
             Assert.Equal(new[] { ModePacket(0, 1, OpenRgbSamples.Static()) }, Writes());
+        }
+
+        /// <summary>The engine stops with the server not answering, and starts
+        /// again with a virtual controller of the pad's model. The pad counts as
+        /// PadForge's own at the first list of the next run, and gets its
+        /// lighting back before it is left out. When the server fails at that,
+        /// the pad and those after it in the list stay owed theirs. It is the
+        /// same for one that counts as PadForge's own only while that list is
+        /// worked through.</summary>
+        [Theory]
+        [InlineData(false, false)]
+        [InlineData(true, false)]
+        [InlineData(false, true)]
+        [InlineData(true, true)]
+        public void AHandBackOwedAtAStop_IsPaid_BeforeThePadIsLeftOut(bool fails, bool late)
+        {
+            string second = OpenRgbSamples.KeyboardPath.Replace("mi_02", "mi_03");
+            _server.Controllers.Insert(1, OpenRgbSamples.Keyboard(second));
+            string[] keys = { OpenRgbSamples.Keyboard().Location, OpenRgbSamples.Keyboard(second).Location };
+            Link(keys.Select(key => new OutputPath(OutputFamily.OpenRgbDevice, key)).ToArray());
+            Light(0x112233);
+            using var backend = Started();
+            Passes(backend);
+            _server.Down = true;
+            Passes(backend);
+            backend.Dispose();
+            Unlight();
+
+            if (late) _comes = OpenRgbSamples.KeyboardPath;
+            else _own = OpenRgbSamples.KeyboardPath;
+            _server.Down = false;
+            _server.Clear();
+            for (int i = 0; i < 2; i++) _server.Controllers[i] = OpenRgbSamples.Keyboard(i == 0 ? OpenRgbSamples.KeyboardPath : second, active: 0);
+            int asked = 0;
+            _server.ControllerDataAsked = () =>
+            {
+                // The third controller's data is the list's last read, and the hand-back is what goes out next.
+                if (fails && Interlocked.Increment(ref asked) == 3) lock (_links) _links.Last().RefuseSends = true;
+            };
+            using var next = Started();
+            if (fails)
+            {
+                Assert.Empty(Writes());
+                Advance(OpenRgbBackend.RetryMs);
+            }
+            Passes(next, 3);
+            Assert.Equal(new[] { ModePacket(0, 1, OpenRgbSamples.Static()), ModePacket(1, 1, OpenRgbSamples.Static()) }, Writes());
+            Assert.Equal(new[] { keys[1], OpenRgbSamples.Mousepad().Location }, next.Snapshot.Units.Select(u => u.Key));
         }
 
         /// <summary>A run that never reaches the server leaves what the run

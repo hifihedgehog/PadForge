@@ -1730,6 +1730,29 @@ namespace PadForge.Tests
             Assert.Null(HidCollectionRuntime.Collect(cache, null, Probe));
         }
 
+        /// <summary>A virtual controller, mouse or keyboard PadForge made
+        /// itself is in no list. It is judged once per appearance and never
+        /// opened.</summary>
+        [Fact]
+        public void TheWalk_LeavesOutWhatPadForgeMadeItself()
+        {
+            var cache = new Dictionary<string, HidCollectionInfo>(StringComparer.OrdinalIgnoreCase);
+            var judged = new List<string>();
+            var probes = new List<string>();
+            bool Own(string path) { judged.Add(path); return path == "own"; }
+            HidCollectionInfo Probe(string path) { probes.Add(path); return new HidCollectionInfo { Path = path }; }
+
+            for (int walk = 0; walk < 2; walk++)
+                Assert.Equal(new[] { "real" }, HidCollectionRuntime.Collect(cache, new[] { "own", "real" }, Probe, Own).Select(c => c.Path));
+            Assert.Equal(new[] { "own", "real" }, judged);
+            Assert.Equal(new[] { "real" }, probes);
+
+            // It left, and what comes back on its path is judged again.
+            HidCollectionRuntime.Collect(cache, new[] { "real" }, Probe, Own);
+            HidCollectionRuntime.Collect(cache, new[] { "own", "real" }, Probe, Own);
+            Assert.Equal(new[] { "own", "real", "own" }, judged);
+        }
+
         /// <summary>The filters the existing walk has, which this one drops:
         /// the usage page floor and the input report.</summary>
         [Fact]

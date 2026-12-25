@@ -50,7 +50,11 @@ namespace PadForge.Common.Input
     /// Enumerates every present HID collection (#494), for the peripheral
     /// backends that find their devices by descriptor: a LampArray on usage
     /// page 0x59, a Razer control collection by its 91-byte feature report, a
-    /// SteelSeries vendor collection by its interface.
+    /// SteelSeries vendor collection by its interface. The virtual
+    /// controllers, mice and keyboards PadForge makes itself are left out.
+    /// They carry the descriptor of the model they stand for, so the Razer
+    /// backend took a slot's virtual Razer mouse for a real one and gave it a
+    /// row on the Devices page.
     /// <see cref="VendorHidRuntime.Enumerate"/> makes the same walk and
     /// cannot serve them: it drops every collection below usage page 0xFF00
     /// and every collection with no input report
@@ -75,6 +79,10 @@ namespace PadForge.Common.Input
         private static readonly Dictionary<string, HidCollectionInfo> s_verdicts =
             new(StringComparer.OrdinalIgnoreCase);
 
+        /// <summary>The verdict on a device PadForge made itself, kept like
+        /// any other and handed to nobody.</summary>
+        private static readonly HidCollectionInfo s_own = new();
+
         internal static void InvalidateCache()
         {
             lock (s_verdicts) s_verdicts.Clear();
@@ -83,9 +91,10 @@ namespace PadForge.Common.Input
         /// <summary>Every present collection that could be read, or null
         /// when the enumeration itself failed, kept apart from "none
         /// present" so one failed SetupAPI call never reads as every device
-        /// unplugged.</summary>
+        /// unplugged. PadForge's own virtual devices are not among
+        /// them.</summary>
         internal static List<HidCollectionInfo> Enumerate()
-            => Collect(s_verdicts, PresentPaths(), Probe);
+            => Collect(s_verdicts, PresentPaths(), Probe, HidHideController.IsHidMaestroDevicePath);
 
         /// <summary>The walk over a list of present paths, apart from the
         /// SetupAPI call that produces it and the probe that reads one, so a
@@ -93,9 +102,11 @@ namespace PadForge.Common.Input
         /// <paramref name="cache"/> or from <paramref name="probe"/>, a
         /// probe that could not read its collection (null) is not kept, and
         /// a path that left the list leaves the cache, so a device that
-        /// comes back on the same path is read again.</summary>
+        /// comes back on the same path is read again. A path
+        /// <paramref name="own"/> answers for is PadForge's own device: it is
+        /// asked once per appearance, never probed and never listed.</summary>
         internal static List<HidCollectionInfo> Collect(Dictionary<string, HidCollectionInfo> cache,
-            IReadOnlyList<string> present, Func<string, HidCollectionInfo> probe)
+            IReadOnlyList<string> present, Func<string, HidCollectionInfo> probe, Func<string, bool> own = null)
         {
             if (present == null) return null;
             var result = new List<HidCollectionInfo>(present.Count);
@@ -109,12 +120,12 @@ namespace PadForge.Common.Input
                 if (!known)
                 {
                     // Outside the lock: a probe opens a handle.
-                    try { verdict = probe(path); }
+                    try { verdict = own?.Invoke(path) == true ? s_own : probe(path); }
                     catch { verdict = null; }
                     if (verdict != null)
                         lock (cache) cache[path] = verdict;
                 }
-                if (verdict != null) result.Add(verdict);
+                if (verdict != null && !ReferenceEquals(verdict, s_own)) result.Add(verdict);
             }
             lock (cache)
             {

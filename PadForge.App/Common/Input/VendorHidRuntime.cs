@@ -28,7 +28,8 @@ namespace PadForge.Common.Input
     /// Enumerates vendor-defined HID collections (issue #343). No VID/PID
     /// list: every present HID interface whose top-level usage page is in
     /// the vendor range is a candidate, which is what lets a handheld
-    /// released tomorrow be learned. Per-path verdicts are cached the way
+    /// released tomorrow be learned. PadForge's own virtual devices are the
+    /// exception. Per-path verdicts are cached the way
     /// the headset runtime caches its marker probe, so a descriptor read that
     /// succeeds runs once per appearance and one that fails runs again on the
     /// next sweep (<see cref="Lookup"/>). Blocking device I/O: sweep worker only.
@@ -93,6 +94,7 @@ namespace PadForge.Common.Input
                     var verdict = Lookup(path, () =>
                     {
                         var probed = Probe(path, out bool unreadable);
+                        if (probed != null && HidHideController.IsHidMaestroDevicePath(path)) probed = null;
                         return (probed, unreadable);
                     });
                     if (verdict != null) result.Add(verdict);

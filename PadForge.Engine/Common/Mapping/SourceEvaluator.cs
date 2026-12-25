@@ -429,11 +429,14 @@ namespace PadForge.Engine.Common.Mapping
         /// before it reaches the target: -1 for a row whose Invert on Hold is
         /// held, times -1 for a stick's Y, which the gamepad writer negates.
         /// From the Game's Force on a travel source works in it.</param>
+        /// <param name="stickX">True for a raw axis that is the X of a stick
+        /// (CustomControllerLayout.IsStickX). A stick X with a name of its own
+        /// needs no word.</param>
         public static float EvaluateForBipolarAxisTarget(
             CustomInputState state, MappingSource src,
             int slotIndex, string target, int sourceIndex,
             SourceKindRuntime runtime, double frameDeltaSeconds,
-            string evaluatedDeviceGuid = null, string layer = null, double rowSign = 1.0)
+            string evaluatedDeviceGuid = null, string layer = null, double rowSign = 1.0, bool stickX = false)
         {
             if (src == null || IsUnmappedDirect(src)) return 0f;
             using var placement = SourceCoercion.ReadingDevice(src, evaluatedDeviceGuid);
@@ -459,13 +462,13 @@ namespace PadForge.Engine.Common.Mapping
             if (kind == "RapidTrigger") kind = "Direct";
             if (kind != "Toggle")
                 return EvaluateBipolarKind(kind, state, src, slotIndex, target, sourceIndex,
-                    runtime, frameDeltaSeconds, evaluatedDeviceGuid, oneWay, layer, rowSign);
+                    runtime, frameDeltaSeconds, evaluatedDeviceGuid, oneWay, layer, rowSign, stickX);
 
             // Toggle latches the Direct read of the same input at full
             // scale, in the direction the latching press pointed.
             if (runtime == null) return 0f;
             float direct = EvaluateBipolarKind("Direct", state, src, slotIndex, target, sourceIndex,
-                runtime, frameDeltaSeconds, evaluatedDeviceGuid, oneWay, layer, rowSign);
+                runtime, frameDeltaSeconds, evaluatedDeviceGuid, oneWay, layer, rowSign, stickX);
             return (float)runtime.TickToggle(slotIndex, target, sourceIndex,
                 Math.Abs(direct) >= TogglePressLevel(src), direct < 0 ? -1.0 : 1.0, layer);
         }
@@ -474,7 +477,7 @@ namespace PadForge.Engine.Common.Mapping
             CustomInputState state, MappingSource src,
             int slotIndex, string target, int sourceIndex,
             SourceKindRuntime runtime, double frameDeltaSeconds,
-            string evaluatedDeviceGuid, bool oneWay, string layer, double rowSign)
+            string evaluatedDeviceGuid, bool oneWay, string layer, double rowSign, bool stickX)
         {
             if (oneWay && kind == "Direct")
             {
@@ -614,7 +617,7 @@ namespace PadForge.Engine.Common.Mapping
                     // This is a SHARED seam (sticks, extended axes, KBM mouse,
                     // and the touchpad-output passthrough all reach it), so the
                     // sign rules MUST stay keyed on (source, target) there.
-                    if (ShouldFlipForAxisFrame(src, target))
+                    if (ShouldFlipForAxisFrame(src, target, stickX))
                         v = -v;
                     return v;
                 }
@@ -653,12 +656,16 @@ namespace PadForge.Engine.Common.Mapping
         /// <para><b>Gyro horizontal family (yaw / roll / horizontal, NOT pitch) → stick X.</b>
         /// The gyro reports a right-hand-rule angular RATE; a leftward twist lands on
         /// +X. A stick is a position, so it must deflect TOWARD the twist (twist left →
-        /// stick left). Flip.</para>
+        /// stick left). Flip. That holds for the X of every stick: a gamepad's two, a VR
+        /// controller's two, and a raw axis the slot's layout names as a stick's X, which
+        /// the caller says in <paramref name="stickX"/>. A raw trigger, a CC and a mouse
+        /// axis stay as they are.</para>
         ///
         /// <para><b>Why X only, and why nothing else.</b>
         /// <c>InputManager.WriteBipolarAxisTarget</c> already encodes the engine's
         /// stick sign convention: it negates Y for EVERY source (the SDL "+Y down → -axis"
-        /// rule, <c>gp.ThumbLY = -value</c>) and leaves X alone. So a correction belongs
+        /// rule, <c>gp.ThumbLY = -value</c>) and leaves X alone. A raw Y and a VR Y take
+        /// SDL's +Y down as it comes. So a correction belongs
         /// here only where that downstream step does nothing — the X axis. Flipping a Y
         /// target here would double-negate it. That is exactly what an earlier touchpad
         /// branch did (finger-up drove the stick DOWN), and it was removed. Touchpad finger-Y
@@ -676,10 +683,11 @@ namespace PadForge.Engine.Common.Mapping
         /// the pitch source to look up for the nose up. Pitch must not be flipped here
         /// without the hardware re-test named above.</para>
         /// </summary>
-        private static bool ShouldFlipForAxisFrame(MappingSource src, string target)
+        private static bool ShouldFlipForAxisFrame(MappingSource src, string target, bool stickX)
         {
             if (src == null) return false;
-            if (target != "LeftThumbAxisX" && target != "RightThumbAxisX") return false;
+            if (!stickX && target is not ("LeftThumbAxisX" or "RightThumbAxisX" or VrLayout.LStickX or VrLayout.RStickX))
+                return false;
             string desc = src.Descriptor ?? "";
             // The gravity-lean pair (v26) is a POSITION already authored in
             // the stick sign frame (Lean X positive = tilt right = stick

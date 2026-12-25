@@ -4266,9 +4266,10 @@ namespace PadForge.Common.Input
         // offline still contribute 0, exactly as before.
         /// <param name="rowSign">The sign the caller puts on the combined
         /// value before it reaches the target (SourceEvaluator's rowSign).</param>
+        /// <param name="stickX">SourceEvaluator's stickX.</param>
         private static List<float> BuildCustomContribsForBipolarAxis(
             MappingRow row, int slotIndex, double dt,
-            CustomInputState currentState, string currentDeviceGuid, double rowSign = 1.0)
+            CustomInputState currentState, string currentDeviceGuid, double rowSign = 1.0, bool stickX = false)
         {
             var slotRuntime = (slotIndex >= 0 && slotIndex < _slotSourceKindRuntime.Length)
                 ? _slotSourceKindRuntime[slotIndex] : null;
@@ -4315,7 +4316,7 @@ namespace PadForge.Common.Input
                     // each device in the walk below (ReadsKeysOnPassInHand).
                     list.Add(SourceEvaluator.EvaluateForBipolarAxisTarget(
                         currentState, src, slotIndex, row.Target, i, slotRuntime, dt,
-                        evaluatedDeviceGuid: currentDeviceGuid, layer: row.LayerMask, rowSign: rowSign));
+                        evaluatedDeviceGuid: currentDeviceGuid, layer: row.LayerMask, rowSign: rowSign, stickX: stickX));
                     continue;
                 }
                 if (posAny || negAny)
@@ -4351,12 +4352,12 @@ namespace PadForge.Common.Input
                             float pv = posPhone || posKeys
                                 ? SourceEvaluator.EvaluateForBipolarAxisTarget(
                                     posState, src, slotIndex, row.Target, i, slotRuntime, dt,
-                                    evaluatedDeviceGuid: posGuid, layer: row.LayerMask, rowSign: rowSign)
+                                    evaluatedDeviceGuid: posGuid, layer: row.LayerMask, rowSign: rowSign, stickX: stickX)
                                 : 0f;
                             if (negPhone || negKeys)
                                 pv += SourceEvaluator.EvaluateForBipolarAxisTarget(
                                     negState, negSrc, slotIndex, row.Target, 1, slotRuntime, dt,
-                                    evaluatedDeviceGuid: negGuid, layer: row.LayerMask, rowSign: rowSign);
+                                    evaluatedDeviceGuid: negGuid, layer: row.LayerMask, rowSign: rowSign, stickX: stickX);
                             list.Add(pv);
                             continue;
                         }
@@ -4375,7 +4376,7 @@ namespace PadForge.Common.Input
                         float v = !posAny || HasAxesFor(slotOwners[d], src, slotStates[d], stickRead: true)
                             ? SourceEvaluator.EvaluateForBipolarAxisTarget(
                                 pState, src, slotIndex, row.Target, i, slotRuntime, dt,
-                                evaluatedDeviceGuid: slotOwners[d], layer: row.LayerMask, rowSign: rowSign)
+                                evaluatedDeviceGuid: slotOwners[d], layer: row.LayerMask, rowSign: rowSign, stickX: stickX)
                             : 0f;
                         if (useNeg)
                         {
@@ -4383,7 +4384,7 @@ namespace PadForge.Common.Input
                             if (nState != null && (!negAny || HasAxesFor(slotOwners[d], negSrc, slotStates[d], stickRead: true)))
                                 v += SourceEvaluator.EvaluateForBipolarAxisTarget(
                                     nState, negSrc, slotIndex, row.Target, 1, slotRuntime, dt,
-                                    evaluatedDeviceGuid: slotOwners[d], layer: row.LayerMask, rowSign: rowSign);
+                                    evaluatedDeviceGuid: slotOwners[d], layer: row.LayerMask, rowSign: rowSign, stickX: stickX);
                         }
                         if (System.Math.Abs(v) > System.Math.Abs(best)) best = v;
                     }
@@ -4396,14 +4397,14 @@ namespace PadForge.Common.Input
                 if (devState == null) { list.Add(0f); continue; }
                 float val = SourceEvaluator.EvaluateForBipolarAxisTarget(
                     devState, src, slotIndex, row.Target, i, slotRuntime, dt,
-                    evaluatedDeviceGuid: currentDeviceGuid, layer: row.LayerMask, rowSign: rowSign);
+                    evaluatedDeviceGuid: currentDeviceGuid, layer: row.LayerMask, rowSign: rowSign, stickX: stickX);
                 if (useNeg)
                 {
                     var negState = LookupDeviceStateFast(negSrc.DeviceGuid, currentState, currentDeviceGuid);
                     if (negState != null)
                         val += SourceEvaluator.EvaluateForBipolarAxisTarget(
                             negState, negSrc, slotIndex, row.Target, 1, slotRuntime, dt,
-                            evaluatedDeviceGuid: currentDeviceGuid, layer: row.LayerMask, rowSign: rowSign);
+                            evaluatedDeviceGuid: currentDeviceGuid, layer: row.LayerMask, rowSign: rowSign, stickX: stickX);
                 }
                 list.Add(val);
             }
@@ -5077,7 +5078,7 @@ namespace PadForge.Common.Input
         /// departed layer's own row that gave it (never the reused stand-in).
         /// False when no commit reaches the target.</summary>
         private static bool TryLayerExitCommitAxis(CustomInputState state, MappingSet mappingSet,
-            string thisDeviceGuid, int slotIndex, string targetName, out short value, out MappingRow row)
+            string thisDeviceGuid, int slotIndex, string targetName, bool stickX, out short value, out MappingRow row)
         {
             value = 0;
             row = null;
@@ -5089,7 +5090,7 @@ namespace PadForge.Common.Input
                 var standIn = LayerExitCommitStandIn(t_exitCommitTargetRows[i], t_exitCommitTargetLayers[i],
                     slotIndex, nowMs);
                 using var commit = SourceKindRuntime.UseCommitLayer(t_exitCommitTargetLayers[i]);
-                if (!EvaluateBipolarAxisRow(state, standIn, thisDeviceGuid, slotIndex, targetName, out short v))
+                if (!EvaluateBipolarAxisRow(state, standIn, thisDeviceGuid, slotIndex, targetName, out short v, stickX))
                     continue;
                 if (!found || System.Math.Abs((int)v) > System.Math.Abs((int)value))
                 {
@@ -5266,15 +5267,16 @@ namespace PadForge.Common.Input
         /// <summary>Evaluates a bipolar-axis target through the per-VC
         /// MappingSet. <paramref name="value"/> = combined float clamped to
         /// [-1, +1] converted to signed short (-32768..32767); returns
-        /// <c>false</c> when no row exists.</summary>
+        /// <c>false</c> when no row exists. <paramref name="stickX"/> says that
+        /// a raw axis is the X of a stick (SourceEvaluator's stickX).</summary>
         public static bool TryEvaluateMappingSetBipolarAxis(
             CustomInputState state, MappingSet mappingSet, string thisDeviceGuid,
             int slotIndex, string targetName,
-            out short value)
+            out short value, bool stickX = false)
             => TryEvaluateMappingSetBipolarAxis(state, mappingSet, thisDeviceGuid, slotIndex, targetName,
-                out value, out _);
+                out value, out _, stickX);
 
-        /// <summary><see cref="TryEvaluateMappingSetBipolarAxis(CustomInputState, MappingSet, string, int, string, out short)"/>
+        /// <summary><see cref="TryEvaluateMappingSetBipolarAxis(CustomInputState, MappingSet, string, int, string, out short, bool)"/>
         /// with <paramref name="commitRow"/>, the departed layer's row when a
         /// layer-exit commit gives the value (DC20), and null when the row the
         /// engaged layer reads gives it. The motion stage shapes the value
@@ -5282,14 +5284,14 @@ namespace PadForge.Common.Input
         internal static bool TryEvaluateMappingSetBipolarAxis(
             CustomInputState state, MappingSet mappingSet, string thisDeviceGuid,
             int slotIndex, string targetName,
-            out short value, out MappingRow commitRow)
+            out short value, out MappingRow commitRow, bool stickX = false)
         {
             commitRow = null;
             bool owned = TryEvaluateMappingSetBipolarAxisCore(state, mappingSet, thisDeviceGuid,
-                slotIndex, targetName, out value);
+                slotIndex, targetName, stickX, out value);
             // DC20: a layer-exit commit's row merges in like a second
             // contributor, the larger deflection winning.
-            if (TryLayerExitCommitAxis(state, mappingSet, thisDeviceGuid, slotIndex, targetName,
+            if (TryLayerExitCommitAxis(state, mappingSet, thisDeviceGuid, slotIndex, targetName, stickX,
                     out short commit, out var departed)
                 && System.Math.Abs((int)commit) > System.Math.Abs((int)value))
             {
@@ -5302,13 +5304,13 @@ namespace PadForge.Common.Input
 
         private static bool TryEvaluateMappingSetBipolarAxisCore(
             CustomInputState state, MappingSet mappingSet, string thisDeviceGuid,
-            int slotIndex, string targetName,
+            int slotIndex, string targetName, bool stickX,
             out short value)
         {
             value = 0;
             var row = FindActiveRowForTarget(mappingSet, targetName, slotIndex, out bool shiftSuppressed);
             if (shiftSuppressed) return true; // shift layer forces this target off; skip legacy fallback
-            return EvaluateBipolarAxisRow(state, row, thisDeviceGuid, slotIndex, targetName, out value);
+            return EvaluateBipolarAxisRow(state, row, thisDeviceGuid, slotIndex, targetName, out value, stickX);
         }
 
         /// <summary>The bipolar-axis evaluation of the row the lookup picked.
@@ -5316,7 +5318,7 @@ namespace PadForge.Common.Input
         private static bool EvaluateBipolarAxisRow(
             CustomInputState state, MappingRow row, string thisDeviceGuid,
             int slotIndex, string targetName,
-            out short value)
+            out short value, bool stickX = false)
         {
             value = 0;
             if (row == null || row.Sources == null || row.Sources.Count == 0)
@@ -5339,7 +5341,7 @@ namespace PadForge.Common.Input
 
             if (isMultiSource)
             {
-                var positional = BuildCustomContribsForBipolarAxis(row, slotIndex, dt, state, thisDeviceGuid, rowSign);
+                var positional = BuildCustomContribsForBipolarAxis(row, slotIndex, dt, state, thisDeviceGuid, rowSign, stickX);
                 if (positional.Count == 0) return false;
                 combined = isCustom
                     ? ClampBipolar(EvaluateCustomFloat(row, positional))
@@ -5382,7 +5384,7 @@ namespace PadForge.Common.Input
                     }
                     combined = ClampBipolar(SourceEvaluator.EvaluateForBipolarAxisTarget(
                         devState, src, slotIndex, targetName, 0, slotRuntime, dt,
-                        evaluatedDeviceGuid: thisDeviceGuid, layer: row.LayerMask, rowSign: rowSign));
+                        evaluatedDeviceGuid: thisDeviceGuid, layer: row.LayerMask, rowSign: rowSign, stickX: stickX));
                 }
             }
 

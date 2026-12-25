@@ -2496,7 +2496,8 @@ namespace PadForge.Common.Input
                 short axisValue;
                 if (isTrigger
                     ? TryEvaluateMappingSetRawTrigger(state, mappingSet, thisDeviceGuid, slotIndex, axisKey, out axisValue)
-                    : TryEvaluateMappingSetBipolarAxis(state, mappingSet, thisDeviceGuid, slotIndex, axisKey, out axisValue))
+                    : TryEvaluateMappingSetBipolarAxis(state, mappingSet, thisDeviceGuid, slotIndex, axisKey, out axisValue,
+                        stickX: cfg.IsStickX(i)))
                 {
                     raw.Axes[i] = axisValue;
                 }

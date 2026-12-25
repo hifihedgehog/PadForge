@@ -77,5 +77,22 @@ namespace PadForge.Engine
             int trailingTriggerCount = System.Math.Max(0, Triggers - interleave);
             return axisIndex < trailingStickEnd + trailingTriggerCount;
         }
+
+        /// <summary>
+        /// Returns <c>true</c> when <paramref name="axisIndex"/> in this layout
+        /// is the X axis of a stick: the first of each interleaved (X, Y,
+        /// trigger) group and of each trailing (X, Y) pair.
+        /// </summary>
+        public bool IsStickX(int axisIndex)
+        {
+            if (axisIndex < 0) return false;
+
+            int interleave = System.Math.Min(Sticks, Triggers);
+            if (axisIndex < interleave * 3)
+                return axisIndex % 3 == 0;
+
+            int trailing = axisIndex - interleave * 3;
+            return trailing < System.Math.Max(0, Sticks - interleave) * 2 && trailing % 2 == 0;
+        }
     }
 }

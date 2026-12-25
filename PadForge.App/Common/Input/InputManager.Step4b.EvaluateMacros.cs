@@ -291,6 +291,10 @@ namespace PadForge.Common.Input
             MacroPassTick++;
 
             _currentMacroSlotRestricted = false; // global macros emit no keystrokes
+            // A press or a looping sound whose macro was turned off or
+            // removed, or whose step changed, has nobody left to end it.
+            if (_pressDownSent.Count > 0) ReleasePressesNoRunEnds();
+            if (_soundLoops.Count > 0) StopLoopsNoMacroKeeps();
             EvaluateGlobalMacros();
 
             // Per-frame rebuild of the ToggleKey desired set (issue #9 wave
@@ -982,7 +986,7 @@ namespace PadForge.Common.Input
                     macro.ReleaseLingerStartUtc = DateTime.MinValue;
                     // Looping macro sounds are trigger-bound on this path:
                     // release stops them (one-shots play out).
-                    SoundMacroService.StopLoopsForMacro(macro.PadIndex, macro);
+                    StopLoopsOf(macro);
                     // A press leg the release cut short owes its up, and no
                     // later pass of this run will send it (EndMacroRun's drain).
                     ReleasePendingPresses(macro);
@@ -1573,7 +1577,7 @@ namespace PadForge.Common.Input
             macro.CurrentActionIndex = 0;
             macro.ComboResumeIndex = 0;
             ClearAxisYields(macro);
-            SoundMacroService.StopLoopsForMacro(macro.PadIndex, macro);
+            StopLoopsOf(macro);
         }
 
         /// <summary>Shared DoublePress trigger evaluation (translator v17,
@@ -1906,11 +1910,13 @@ namespace PadForge.Common.Input
         /// actionElapsed &lt; 1 convention swallowed the Down whenever a
         /// loaded frame arrived later than 1 ms after the action became
         /// current (a Delay leg in front made that the common case), while
-        /// the Up at DurationMs still fired. Keyed by action reference
-        /// because the latch cannot live on MacroAction itself (that DTO's
-        /// file belongs to the macro editor batch). Entries are removed on
-        /// completion, on macro restart, and on engine stop. Poll thread
-        /// only. Internal for the PadForge.Tests dispatch pins.</summary>
+        /// the Up at DurationMs still fired. Keyed by action reference.
+        /// What went down stands on the action itself
+        /// (<see cref="ViewModels.MacroAction.PressedKeys"/>,
+        /// <see cref="ViewModels.MacroAction.PressedButton"/>). Entries are
+        /// removed on completion, on macro restart, on engine stop, and by
+        /// <see cref="ReleasePressesNoRunEnds"/>. Poll thread only. Internal
+        /// for the PadForge.Tests dispatch pins.</summary>
         internal readonly HashSet<ViewModels.MacroAction> _pressDownSent = new();
 
         /// <summary>Sends the up a press leg still owes, then retires it.
@@ -1931,15 +1937,15 @@ namespace PadForge.Common.Input
         {
             if (action == null || !_pressDownSent.Remove(action)) return;
 
-            if (action.Type == ViewModels.MacroActionType.MouseButtonPress)
+            if (action.PressedButton is { } button)
             {
-                if (!_latchedMouseButtonsDown.Contains(action.MouseButton)
-                    && !AnyPendingPressWantsMouseButton(action.MouseButton))
-                    SendMouseButtonInput(action.MouseButton, down: false);
+                if (!_latchedMouseButtonsDown.Contains(button)
+                    && !AnyPendingPressWantsMouseButton(button))
+                    SendMouseButtonInput(button, down: false);
                 return;
             }
 
-            var codes = action.ParsedKeyCodes;
+            var codes = action.PressedKeys;
             if (codes == null) return;
             for (int i = codes.Length - 1; i >= 0; i--)
             {
@@ -1953,8 +1959,7 @@ namespace PadForge.Common.Input
         {
             foreach (var a in _pressDownSent)
             {
-                if (a == null || a.Type == ViewModels.MacroActionType.MouseButtonPress) continue;
-                var codes = a.ParsedKeyCodes;
+                var codes = a?.PressedKeys;
                 if (codes == null) continue;
                 for (int i = 0; i < codes.Length; i++)
                     if ((ushort)codes[i] == vk) return true;
@@ -1965,8 +1970,7 @@ namespace PadForge.Common.Input
         private bool AnyPendingPressWantsMouseButton(ViewModels.MacroMouseButton button)
         {
             foreach (var a in _pressDownSent)
-                if (a != null && a.Type == ViewModels.MacroActionType.MouseButtonPress
-                    && a.MouseButton == button) return true;
+                if (a?.PressedButton == button) return true;
             return false;
         }
 
@@ -1977,6 +1981,125 @@ namespace PadForge.Common.Input
             if (macro?.Actions == null) return;
             for (int i = 0; i < macro.Actions.Count; i++)
                 ReleasePendingPress(macro.Actions[i]);
+        }
+
+        // Scratch for the sweep below (no per-frame alloc).
+        private readonly List<ViewModels.MacroAction> _pressSweepScratch = new();
+
+        /// <summary>Sends the up of every press that no run will end. Turning
+        /// a macro off or on another mode ends its run on the UI thread, and
+        /// a macro, a controller, a profile or a step that was removed is not
+        /// evaluated again, so none of them reaches the drains above. Asked
+        /// at the start of a pass, and only while something is down.</summary>
+        private void ReleasePressesNoRunEnds()
+        {
+            _pressSweepScratch.Clear();
+            foreach (var action in _pressDownSent)
+                if (!ARunIsOnThisPress(action)) _pressSweepScratch.Add(action);
+            for (int i = 0; i < _pressSweepScratch.Count; i++)
+                ReleasePendingPress(_pressSweepScratch[i]);
+            _pressSweepScratch.Clear();
+        }
+
+        /// <summary>Whether a press will get its up from its own run: the
+        /// step still names what went down, and it is the step an enabled,
+        /// running macro of some slot is on.</summary>
+        private bool ARunIsOnThisPress(ViewModels.MacroAction action)
+        {
+            if (action == null) return false;
+            bool namesWhatIsDown = action.Type switch
+            {
+                ViewModels.MacroActionType.KeyPress =>
+                    action.PressedKeys.AsSpan().SequenceEqual(action.ParsedKeyCodes),
+                ViewModels.MacroActionType.MouseButtonPress => action.PressedButton == action.MouseButton,
+                _ => false,
+            };
+            if (!namesWhatIsDown) return false;
+            for (int slot = 0; slot < MaxPads; slot++)
+            {
+                var macros = MacroSnapshots[slot];
+                if (macros == null) continue;
+                for (int m = 0; m < macros.Length; m++)
+                {
+                    var macro = macros[m];
+                    if (macro == null || !macro.IsEnabled || !macro.IsExecuting) continue;
+                    int at = macro.CurrentActionIndex;
+                    try
+                    {
+                        if (at < macro.Actions.Count && ReferenceEquals(macro.Actions[at], action)) return true;
+                    }
+                    catch (ArgumentOutOfRangeException)
+                    {
+                        // A step left the list between the two reads. The next
+                        // pass sees the list as it is now.
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        /// <summary>Every looping sound a macro started and nothing has ended
+        /// yet, with the slot it plays on. Poll thread only.</summary>
+        private readonly List<(int Slot, MacroItem Macro, string File)> _soundLoops = new();
+
+        /// <summary>Remembers a looping sound this macro starts, so that it
+        /// ends with the macro.</summary>
+        private void NoteSoundLoop(MacroItem macro, string file)
+        {
+            if (string.IsNullOrWhiteSpace(file)) return; // the service plays nothing
+            for (int i = 0; i < _soundLoops.Count; i++)
+                if (ReferenceEquals(_soundLoops[i].Macro, macro) && _soundLoops[i].Slot == macro.PadIndex
+                    && string.Equals(_soundLoops[i].File, file, StringComparison.OrdinalIgnoreCase)) return;
+            _soundLoops.Add((macro.PadIndex, macro, file));
+        }
+
+        /// <summary>Stops the looping sounds a macro started. One-shots play
+        /// out.</summary>
+        private void StopLoopsOf(MacroItem macro)
+        {
+            for (int i = _soundLoops.Count - 1; i >= 0; i--)
+                if (ReferenceEquals(_soundLoops[i].Macro, macro)) StopLoopAt(i);
+        }
+
+        private void StopLoopAt(int index)
+        {
+            var loop = _soundLoops[index];
+            _soundLoops.RemoveAt(index);
+            SoundMacroService.StopLoopsForMacro(loop.Slot, loop.Macro, loop.File);
+        }
+
+        /// <summary>Stops every looping sound whose macro was turned off or
+        /// removed, or has no step left that loops it. Asked at the start of
+        /// a pass, and only while a loop plays.</summary>
+        private void StopLoopsNoMacroKeeps()
+        {
+            for (int i = _soundLoops.Count - 1; i >= 0; i--)
+                if (!AMacroKeepsLoop(_soundLoops[i])) StopLoopAt(i);
+        }
+
+        private bool AMacroKeepsLoop((int Slot, MacroItem Macro, string File) loop)
+        {
+            if (!loop.Macro.IsEnabled) return false;
+            bool onASlot = false;
+            for (int slot = 0; slot < MaxPads && !onASlot; slot++)
+                onASlot = MacroSnapshots[slot] is { } macros && Array.IndexOf(macros, loop.Macro) >= 0;
+            if (!onASlot) return false;
+            try
+            {
+                for (int i = 0; i < loop.Macro.Actions.Count; i++)
+                {
+                    var step = loop.Macro.Actions[i];
+                    if (step != null && step.Type == MacroActionType.PlaySound && step.SoundLoop
+                        && string.Equals(step.SoundFilePath, loop.File, StringComparison.OrdinalIgnoreCase))
+                        return true;
+                }
+            }
+            catch (ArgumentOutOfRangeException)
+            {
+                return true; // a step left the list meanwhile, the next pass decides
+            }
+            return false;
         }
 
         private readonly List<ViewModels.MacroMouseButton> _mouseLatchReleaseScratch = new();
@@ -2206,6 +2329,7 @@ namespace PadForge.Common.Input
             // last active pass is not current here, so a macro a held cell
             // named gets its release.
             MacroPassTick++;
+            if (_soundLoops.Count > 0) StopLoopsNoMacroKeeps();
             BeginLatchWants();
             for (int i = 0; i < MaxPads; i++)
             {
@@ -3589,11 +3713,16 @@ namespace PadForge.Common.Input
                     // swallowed the Down while the Up still fired.
                     if (_pressDownSent.Add(action))
                     {
+                        action.PressedKeys = keyCodes;
+                        action.PressedButton = null;
                         for (int k = 0; k < keyCodes.Length; k++)
                             SendKeyInput((ushort)keyCodes[k], keyUp: false);
                     }
                     if (actionElapsed >= action.DurationMs)
                     {
+                        // The keys that went down, which an edit since the
+                        // pass began may not name any more.
+                        keyCodes = action.PressedKeys ?? keyCodes;
                         for (int k = keyCodes.Length - 1; k >= 0; k--)
                             SendKeyInput((ushort)keyCodes[k], keyUp: true);
                         _pressDownSent.Remove(action); // re-arm for the next pass
@@ -3749,10 +3878,15 @@ namespace PadForge.Common.Input
                 case MacroActionType.MouseButtonPress:
                     // One-shot latch, the KeyPress rationale above (M5).
                     if (_pressDownSent.Add(action))
-                        SendMouseButtonInput(action.MouseButton, down: true);
+                    {
+                        var button = action.MouseButton;
+                        action.PressedKeys = null;
+                        action.PressedButton = button;
+                        SendMouseButtonInput(button, down: true);
+                    }
                     if (actionElapsed >= action.DurationMs)
                     {
-                        SendMouseButtonInput(action.MouseButton, down: false);
+                        SendMouseButtonInput(action.PressedButton ?? action.MouseButton, down: false);
                         _pressDownSent.Remove(action); // re-arm for the next pass
                         AdvanceAction(macro);
                     }
@@ -3901,6 +4035,7 @@ namespace PadForge.Common.Input
                     // stack instances.
                     SoundMacroService.Play(macro.PadIndex, macro,
                         action.SoundFilePath, action.SoundVolume, action.SoundLoop);
+                    if (action.SoundLoop) NoteSoundLoop(macro, action.SoundFilePath);
                     AdvanceAction(macro);
                     break;
                 }
@@ -3908,6 +4043,8 @@ namespace PadForge.Common.Input
                 case MacroActionType.SoundStop:
                 {
                     SoundMacroService.StopSlot(macro.PadIndex);
+                    for (int l = _soundLoops.Count - 1; l >= 0; l--)
+                        if (_soundLoops[l].Slot == macro.PadIndex) _soundLoops.RemoveAt(l);
                     AdvanceAction(macro);
                     break;
                 }
@@ -5978,7 +6115,7 @@ namespace PadForge.Common.Input
                     macro.ReleaseLingerStartUtc = DateTime.MinValue;
                     // Looping macro sounds are trigger-bound on this path:
                     // release stops them (one-shots play out).
-                    SoundMacroService.StopLoopsForMacro(macro.PadIndex, macro);
+                    StopLoopsOf(macro);
                     // A press leg the release cut short owes its up, and no
                     // later pass of this run will send it (EndMacroRun's drain).
                     ReleasePendingPresses(macro);
@@ -6374,11 +6511,16 @@ namespace PadForge.Common.Input
                     // One-shot latch (M5), the Gamepad-path executor's twin.
                     if (_pressDownSent.Add(action))
                     {
+                        action.PressedKeys = keyCodes;
+                        action.PressedButton = null;
                         for (int k = 0; k < keyCodes.Length; k++)
                             SendKeyInput((ushort)keyCodes[k], keyUp: false);
                     }
                     if (actionElapsed >= action.DurationMs)
                     {
+                        // The keys that went down, which an edit since the
+                        // pass began may not name any more.
+                        keyCodes = action.PressedKeys ?? keyCodes;
                         for (int k = keyCodes.Length - 1; k >= 0; k--)
                             SendKeyInput((ushort)keyCodes[k], keyUp: true);
                         _pressDownSent.Remove(action); // re-arm for the next pass
@@ -6530,10 +6672,15 @@ namespace PadForge.Common.Input
                 case MacroActionType.MouseButtonPress:
                     // One-shot latch (M5), the Gamepad-path executor's twin.
                     if (_pressDownSent.Add(action))
-                        SendMouseButtonInput(action.MouseButton, down: true);
+                    {
+                        var button = action.MouseButton;
+                        action.PressedKeys = null;
+                        action.PressedButton = button;
+                        SendMouseButtonInput(button, down: true);
+                    }
                     if (actionElapsed >= action.DurationMs)
                     {
-                        SendMouseButtonInput(action.MouseButton, down: false);
+                        SendMouseButtonInput(action.PressedButton ?? action.MouseButton, down: false);
                         _pressDownSent.Remove(action); // re-arm for the next pass
                         AdvanceAction(macro);
                     }
@@ -6695,6 +6842,7 @@ namespace PadForge.Common.Input
                     // stack instances.
                     SoundMacroService.Play(macro.PadIndex, macro,
                         action.SoundFilePath, action.SoundVolume, action.SoundLoop);
+                    if (action.SoundLoop) NoteSoundLoop(macro, action.SoundFilePath);
                     AdvanceAction(macro);
                     break;
                 }
@@ -6702,6 +6850,8 @@ namespace PadForge.Common.Input
                 case MacroActionType.SoundStop:
                 {
                     SoundMacroService.StopSlot(macro.PadIndex);
+                    for (int l = _soundLoops.Count - 1; l >= 0; l--)
+                        if (_soundLoops[l].Slot == macro.PadIndex) _soundLoops.RemoveAt(l);
                     AdvanceAction(macro);
                     break;
                 }

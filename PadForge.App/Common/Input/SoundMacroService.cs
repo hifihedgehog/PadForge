@@ -260,21 +260,24 @@ namespace PadForge.Common.Input
             return samples;
         }
 
-        /// <summary>Stops every loop the given macro started on the slot
-        /// (one-shots play out — a release shouldn't clip an explosion).</summary>
-        public static void StopLoopsForMacro(int slot, object macroKey)
+        /// <summary>Stops every loop the given macro started on the slot, or
+        /// its loop of one file. One-shots play out, so a release never clips
+        /// an explosion.</summary>
+        public static void StopLoopsForMacro(int slot, object macroKey, string filePath = null)
         {
             if ((uint)slot >= MaxPads || macroKey == null) return;
             lock (_lock)
             {
                 // Cancel any in-flight uncached decode for this macro's loops, so a
                 // decode that finishes after this release can't start an orphan loop.
-                _pendingLoops.RemoveAll(p => p.slot == slot && ReferenceEquals(p.macroKey, macroKey));
+                _pendingLoops.RemoveAll(p => p.slot == slot && ReferenceEquals(p.macroKey, macroKey)
+                    && (filePath == null || string.Equals(p.filePath, filePath, StringComparison.OrdinalIgnoreCase)));
 
                 var list = _active[slot];
                 for (int i = list.Count - 1; i >= 0; i--)
                 {
-                    if (list[i].Loop && ReferenceEquals(list[i].MacroKey, macroKey))
+                    if (list[i].Loop && ReferenceEquals(list[i].MacroKey, macroKey)
+                        && (filePath == null || string.Equals(list[i].FilePath, filePath, StringComparison.OrdinalIgnoreCase)))
                     {
                         RemovePlacements_NoLock(list[i]);
                         list.RemoveAt(i);

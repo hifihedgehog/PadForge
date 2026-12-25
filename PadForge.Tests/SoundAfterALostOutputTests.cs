@@ -124,7 +124,7 @@ public sealed class SoundAfterALostOutputTests : IDisposable
 
     /// <summary>Stands for WasapiOut, down to the state that does not
     /// change.</summary>
-    private sealed class Player : IWavePlayer
+    internal sealed class Player : IWavePlayer
     {
         private IWaveProvider _sound;
         public int Disposals;

@@ -5972,6 +5972,16 @@ namespace PadForge.ViewModels
         /// (#600), which the latched key, button or wheel sends with.</summary>
         internal PadForge.Common.Input.OutputCause LatchCause;
 
+        /// <summary>The keys a Key Press step sent down last. Its up names
+        /// these, also when the step was edited in between. Null when it
+        /// pressed a mouse button. Poll thread only. Never
+        /// serialized.</summary>
+        internal int[] PressedKeys;
+
+        /// <summary>The mouse button a Mouse Button Press step sent down
+        /// last, the twin of <see cref="PressedKeys"/>.</summary>
+        internal MacroMouseButton? PressedButton;
+
         /// <summary>Volatile latch bit for
         /// <see cref="MacroActionType.ToggleMouseButton"/> (v18). While set,
         /// the engine's per-frame mouse-button reconcile holds

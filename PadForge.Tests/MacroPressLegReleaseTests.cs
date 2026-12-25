@@ -283,5 +283,93 @@ namespace PadForge.Tests
             Assert.False(twin.IsExecuting);
             Assert.DoesNotContain(twinLeg, Pending(im));
         }
+
+        // ── What takes a run away from outside sends the up as well ──
+
+        /// <summary>One whole pass, as the polling loop runs it. The pad is
+        /// the person's own, so a window with rights in front of the test run
+        /// holds nothing.</summary>
+        private static void Pass(InputManager im, bool held)
+        {
+            im.CombinedOutputStates[0].Buttons = held ? Gamepad.A : (ushort)0;
+            im.SlotMacroCauses[0] = OutputCause.Own;
+            typeof(InputManager).GetMethod("EvaluateMacros", BindingFlags.NonPublic | BindingFlags.Instance)
+                .Invoke(im, null);
+            InputManager.FlushPendingInput();
+        }
+
+        /// <summary>A press with a minute to go, and everything that can take
+        /// its run away: none of it runs one of the run's own ends, so the key
+        /// or button stayed down until the engine stopped.</summary>
+        [Theory]
+        [InlineData("macro off", false)]
+        [InlineData("macro off", true)]
+        [InlineData("macro off and on", false)]
+        [InlineData("another mode", false)]
+        [InlineData("macro removed", false)]
+        [InlineData("controller removed", false)]
+        [InlineData("another profile", false)]
+        [InlineData("step removed", false)]
+        [InlineData("step removed", true)]
+        [InlineData("step moved", false)]
+        [InlineData("step names another key", false)]
+        [InlineData("step names another key", true)]
+        [InlineData("step is a delay now", false)]
+        [InlineData("step is a delay now", true)]
+        public void WhatTakesTheRunAway_SendsTheUpOfWhatIsDown(string how, bool mouse)
+        {
+            var sent = new List<InputManager.InjectedEvent>();
+            InputManager.FlushPendingInput();
+            InputManager.SentForTest = batch => { lock (sent) sent.AddRange(batch); };
+            try
+            {
+                (int Down, int Up) Sent()
+                {
+                    // KEYEVENTF_KEYUP is 2. X2 goes down as 0x80 and up as 0x100.
+                    lock (sent)
+                        return mouse
+                            ? (sent.FindAll(e => !e.Keyboard && (e.Flags & 0x80) != 0).Count,
+                               sent.FindAll(e => !e.Keyboard && (e.Flags & 0x100) != 0).Count)
+                            : (sent.FindAll(e => e.Keyboard && e.Vk == InertKey && (e.Flags & 2) == 0).Count,
+                               sent.FindAll(e => e.Keyboard && e.Vk == InertKey && (e.Flags & 2) != 0).Count);
+                }
+
+                var im = new InputManager();
+                var leg = mouse
+                    ? new MacroAction { Type = MacroActionType.MouseButtonPress, MouseButton = MacroMouseButton.X2, DurationMs = 60000 }
+                    : InertLeg();
+                var macro = OnA(MacroTriggerMode.OnPress, MacroRepeatMode.Once, leg);
+                macro.Actions.Add(new MacroAction { Type = MacroActionType.Delay, DurationMs = 60000 });
+                im.MacroSnapshots[0] = new[] { macro };
+                Pass(im, held: false);
+                Pass(im, held: true);
+                // Control: the run goes on after the release, and so does the press.
+                for (int i = 0; i < 3; i++) Pass(im, held: false);
+                Assert.Equal((1, 0), Sent());
+
+                switch (how)
+                {
+                    case "macro off": macro.IsEnabled = false; break;
+                    case "macro off and on": macro.IsEnabled = false; macro.IsEnabled = true; break;
+                    case "another mode": macro.TriggerMode = MacroTriggerMode.DoublePress; break;
+                    case "macro removed": im.MacroSnapshots[0] = Array.Empty<MacroItem>(); break;
+                    case "controller removed": im.MacroSnapshots[0] = null; break;
+                    case "another profile": im.MacroSnapshots[0] = new[] { OnA(MacroTriggerMode.OnPress, MacroRepeatMode.Once, InertLeg()) }; break;
+                    case "step removed": macro.Actions.RemoveAt(0); break;
+                    case "step moved": macro.Actions.Move(0, 1); break;
+                    case "step names another key":
+                        if (mouse) leg.MouseButton = MacroMouseButton.Middle; else leg.KeyCode = 0xFB;
+                        break;
+                    case "step is a delay now": leg.Type = MacroActionType.Delay; break;
+                }
+                for (int i = 0; i < 3; i++) Pass(im, held: false);
+                Assert.Equal((1, 1), Sent());
+            }
+            finally
+            {
+                InputManager.SentForTest = null;
+                InputManager.FlushPendingInput();
+            }
+        }
     }
 }

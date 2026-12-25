@@ -6507,8 +6507,8 @@ namespace PadForge.ViewModels
         }
 
         /// <summary>This slot's menus, live, for the Open Menu cells and macro
-        /// steps (#630).</summary>
-        private IReadOnlyList<PadForge.Engine.Menus.MenuDefinitionEntry> SlotMenus() => SlotMenuSet?.Menus;
+        /// steps (#630), and for a copy of its macros, which names them.</summary>
+        internal IReadOnlyList<PadForge.Engine.Menus.MenuDefinitionEntry> SlotMenus() => SlotMenuSet?.Menus;
 
         /// <summary>The menus' numbers and names, as the Open Menu cells and
         /// steps last showed them.</summary>
@@ -6539,9 +6539,45 @@ namespace PadForge.ViewModels
             foreach (var menu in Menus) menu.RefreshOpenerLine();
         }
 
+        /// <summary>Settles the Open Menu steps of macros that come from
+        /// another controller, or whose controller got other menus (#630).
+        /// <paramref name="from"/> is the menus their numbers mean, or null
+        /// where nobody knows, and then the numbers stay. A step takes the
+        /// number of this slot's menu of the same kind and name. Where the slot
+        /// has none, the step opens nothing and says so, as after the menu's
+        /// removal: it keeps a number no menu here has, and takes a new one
+        /// where another menu has its own.</summary>
+        internal void SettleOpenMenus(IEnumerable<MacroItem> macros,
+            IReadOnlyList<PadForge.Engine.Menus.MenuDefinitionEntry> from)
+        {
+            var set = SlotMenuSet;
+            if (set == null || from == null) return;
+            var named = macros.SelectMany(m => m.Actions).Where(a => a.IsOpenMenuType && a.OpenMenuId > 0)
+                .GroupBy(a => a.OpenMenuId).ToList();
+            if (named.Count == 0) return;
+            int free = Math.Max(NextMenuId(set), named.Max(steps => steps.Key) + 1);
+            foreach (var steps in named)
+            {
+                int number = steps.Key;
+                var menu = OpenMenuTargets.SameAs(set.Menus, PadForge.Engine.Menus.MenuLinks.Find(from, number));
+                if (menu != null) number = menu.MenuId;
+                else if (PadForge.Engine.Menus.MenuLinks.Find(set.Menus, number) != null) number = free++;
+                if (number == steps.Key) continue;
+                foreach (var step in steps)
+                {
+                    step.OpenMenuId = number;
+                    step.RefreshOpenMenu();
+                }
+            }
+        }
+
         /// <summary>The number of a new menu: one past every menu's, and past
-        /// every number an Open Menu cell or step still names (#630), so a new
-        /// menu is never opened in place of one that was removed.</summary>
+        /// every number something here still names, so a new menu never stands
+        /// in for one that was removed. An Open Menu cell or step holds the
+        /// number alone (#630). A mapping, a layer, a menu's own input, a
+        /// macro's trigger and an engage button of one of the slot's devices
+        /// name a cell, "Menu 2 Item 1", which any of their texts may
+        /// hold.</summary>
         private int NextMenuId(PadForge.Engine.Data.MappingSet set)
         {
             int last = 0;
@@ -6556,6 +6592,26 @@ namespace PadForge.ViewModels
             foreach (var macro in Macros)
                 foreach (var step in macro.Actions)
                     if (step.IsOpenMenuType) last = Math.Max(last, step.OpenMenuId);
+
+            // A text may hold more than the cell, as a device's gyro activation
+            // does, so the number is looked for anywhere in it.
+            void Read(string text)
+            {
+                foreach (System.Text.RegularExpressions.Match cell in
+                    System.Text.RegularExpressions.Regex.Matches(text, @"Menu (\d+) Item \d"))
+                    if (int.TryParse(cell.Groups[1].Value, out int number)) last = Math.Max(last, number);
+            }
+            ConfigDeviceReferences.EachText(set, Read);
+            ConfigDeviceReferences.EachText(Macros, Read);
+            var devices = SettingsManager.UserSettings;
+            if (devices != null)
+                lock (devices.SyncRoot)
+                    foreach (var device in devices.Items)
+                        if (device != null && device.MapTo == PadIndex)
+                            ConfigDeviceReferences.EachText(device.GetPadSetting(), Read);
+            // A device's other settings on this slot name one input, the one
+            // that engages its haptic mirror.
+            foreach (var config in PerDeviceSlotConfigs.Values) Read(config?.AudioMirrorEngageButton ?? "");
             return last + 1;
         }
 

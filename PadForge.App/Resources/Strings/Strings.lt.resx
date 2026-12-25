@@ -299,7 +299,7 @@
   <data name="Status_EngineStopped" xml:space="preserve"><value>Variklis sustabdytas.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Klaida: {0}</value></data>
   <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>Nepavyko sukurti: {0}.</value></data>
-  <data name="Status_DeviceFailed" xml:space="preserve"><value>Nepavyko atidaryti, nuskaityti ar susieti įrenginio. Diagnostikos žurnale nurodytas jo pavadinimas.</value></data>
+  <data name="Status_DeviceFailed" xml:space="preserve"><value>Nepavyko atidaryti, nuskaityti ar priskirti įrenginio. Diagnostikos žurnale nurodytas jo pavadinimas.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} susidūrė su klaida. Diagnostikos žurnale yra priežastis.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>Įvesties variklis susidūrė su klaida. Diagnostikos žurnale yra priežastis.</value></data>
   <data name="Status_SdlFailed" xml:space="preserve"><value>Nepavyko paleisti SDL. Diagnostikos žurnale yra priežastis.</value></data>
@@ -656,7 +656,7 @@
   <data name="Extras_Automation_Level_SendInputs" xml:space="preserve"><value>Įvesčių siuntimas</value></data>
   <data name="Extras_Automation_Level_ChangeSettings" xml:space="preserve"><value>Nustatymų keitimas</value></data>
   <data name="Extras_Automation_LevelLine_Commands" xml:space="preserve"><value>Programos gali perjungti profilius ir juos atlaisvinti, paleisti ir sustabdyti variklį, įjungti ir išjungti virtualius valdiklius, rodyti ir slėpti langą, uždaryti „PadForge“, paklausti, kas veikia, išsaugoti diagnostikos momentinę kopiją bei pradėti, sustabdyti ir pažymėti problemos įrašą.</value></data>
-  <data name="Extras_Automation_LevelLine_Read" xml:space="preserve"><value>Viskas, kas lygyje Komandos, o programos dar gali matyti įrenginius, virtualius valdiklius, susiejimus, profilius ir nustatymus, realiu laiku sekti kiekvieno įrenginio įvestis ir parodyti jums vietą „PadForge“. Skaitymo lygio programa mato kiekvieną bet kuriame įrenginyje paspaustą klavišą, įskaitant klavišus, įvestus į langus, veikiančius administratoriaus teisėmis.</value></data>
+  <data name="Extras_Automation_LevelLine_Read" xml:space="preserve"><value>Viskas, kas lygyje Komandos, o programos dar gali matyti įrenginius, virtualius valdiklius, priskyrimus, profilius ir nustatymus, realiu laiku sekti kiekvieno įrenginio įvestis ir parodyti jums vietą „PadForge“. Skaitymo lygio programa mato kiekvieną bet kuriame įrenginyje paspaustą klavišą, įskaitant klavišus, įvestus į langus, veikiančius administratoriaus teisėmis.</value></data>
   <data name="Extras_Automation_LevelLine_SendInputs" xml:space="preserve"><value>Viskas, kas lygyje Skaitymas, o programos dar gali pridėti savo įrenginių ir jais valdyti, laikyti bet kurio įrenginio valdiklį ir perduoti pavadintas reikšmes makrokomandų paleidikliams.</value></data>
   <data name="Extras_Automation_LevelLine_ChangeSettings" xml:space="preserve"><value>Viskas, kas lygyje Įvesčių siuntimas, o programos dar gali keisti tai, ką galite keisti puslapiuose. Kai kurie pakeitimai visada pirmiau klausia jūsų „PadForge“ klausimo kortelėje.</value></data>
   <data name="Extras_Automation_Card_Assistants" xml:space="preserve"><value>Asistentai</value></data>
@@ -675,9 +675,9 @@
   <data name="Extras_Plugins_Status_None" xml:space="preserve"><value>Nė vienas įskiepis neveikia.</value></data>
   <data name="Plugins_Card_BuiltIn" xml:space="preserve"><value>Integruoti</value></data>
   <data name="Plugins_TestController" xml:space="preserve"><value>Bandomasis valdiklis</value></data>
-  <data name="Plugins_TestController_Note" xml:space="preserve"><value>Valdiklis, kuris juda pats, kad susiejimą būtų galima išbandyti neturint įrenginio. Jo lazdelės, jungikliai arba abu juda kartu ir paskui nurimsta, o mygtukai, kuriuos jis spaudžia, keičia vienas kitą.</value></data>
+  <data name="Plugins_TestController_Note" xml:space="preserve"><value>Valdiklis, kuris juda pats, kad priskyrimą būtų galima išbandyti neturint įrenginio. Jo svirtelės, gaidukai arba abu juda kartu ir paskui nurimsta, o mygtukai, kuriuos jis spaudžia, keičia vienas kitą.</value></data>
   <data name="Plugins_Replay" xml:space="preserve"><value>Atkūrimas</value></data>
-  <data name="Plugins_Replay_Note" xml:space="preserve"><value>Atkuria problemos įrašą kaip įrenginius, kurie jį sukūrė, su tuo pačiu laiku. Tai nauji įrenginiai šiame kompiuteryje, susieti taip, kaip juos susiejate jūs ar profilis.</value></data>
+  <data name="Plugins_Replay_Note" xml:space="preserve"><value>Atkuria problemos įrašą kaip įrenginius, kurie jį sukūrė, su tuo pačiu laiku. Tai nauji įrenginiai šiame kompiuteryje, priskirti taip, kaip juos priskiriate jūs ar profilis.</value></data>
   <data name="Plugins_Replay_Recording" xml:space="preserve"><value>Įrašas</value></data>
   <data name="Plugins_Replay_Open" xml:space="preserve"><value>Atidaryti įrašą…</value></data>
   <data name="Plugins_Replay_None" xml:space="preserve"><value>Neatidarytas joks įrašas.</value></data>
@@ -914,7 +914,7 @@
   <data name="Automation_Tool_ListDevices" xml:space="preserve"><value>Išvardyti įrenginius</value></data>
   <data name="Automation_Tool_GetDevice" xml:space="preserve"><value>Skaityti įrenginį</value></data>
   <data name="Automation_Tool_WaitForInput" xml:space="preserve"><value>Laukti jūsų įvesties</value></data>
-  <data name="Automation_Tool_GetMappings" xml:space="preserve"><value>Skaityti valdiklio susiejimus</value></data>
+  <data name="Automation_Tool_GetMappings" xml:space="preserve"><value>Skaityti valdiklio priskyrimus</value></data>
   <data name="Automation_Tool_RecordProblem" xml:space="preserve"><value>Įrašyti problemą</value></data>
   <data name="Automation_Tool_Show" xml:space="preserve"><value>Parodyti jums vietą</value></data>
   <data name="Automation_Tool_Find" xml:space="preserve"><value>Ieškoti vietų „PadForge“</value></data>
@@ -936,8 +936,8 @@
   <data name="Automation_Tool_RemoveController" xml:space="preserve"><value>Pašalinti virtualų valdiklį</value></data>
   <data name="Automation_Tool_SetControllerType" xml:space="preserve"><value>Keisti valdiklio tipą</value></data>
   <data name="Automation_Tool_AssignDevice" xml:space="preserve"><value>Priskirti įrenginį</value></data>
-  <data name="Automation_Tool_SetMappings" xml:space="preserve"><value>Nustatyti susiejimo eilutes</value></data>
-  <data name="Automation_Tool_AutoMap" xml:space="preserve"><value>Automatiškai susieti valdiklį</value></data>
+  <data name="Automation_Tool_SetMappings" xml:space="preserve"><value>Nustatyti priskyrimo eilutes</value></data>
+  <data name="Automation_Tool_AutoMap" xml:space="preserve"><value>Automatiškai sukurti valdiklio priskyrimus</value></data>
   <data name="Automation_Tool_SaveMacro" xml:space="preserve"><value>Išsaugoti makrokomandą</value></data>
   <data name="Automation_Tool_DeleteMacro" xml:space="preserve"><value>Ištrinti makrokomandą</value></data>
   <data name="Automation_Tool_Undo" xml:space="preserve"><value>Anuliuoti jos pakeitimus</value></data>
@@ -977,7 +977,7 @@
   <data name="Automation_Ask_File_Format" xml:space="preserve"><value>Failas: {0}</value></data>
   <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>Keičia, kurios programos gali skaityti įrenginį, per nustatymą Naudoti tik „PadForge“.</value></data>
   <data name="Automation_Prompt_SetUp_Title" xml:space="preserve"><value>Nustatyti valdiklį</value></data>
-  <data name="Automation_Prompt_SetUp_Description" xml:space="preserve"><value>Raskite įrenginį, sukurkite jam virtualų valdiklį, priskirkite jį ir susiekite tai, ko reikia žaidimui.</value></data>
+  <data name="Automation_Prompt_SetUp_Description" xml:space="preserve"><value>Raskite įrenginį, sukurkite jam virtualų valdiklį, priskirkite jį ir nustatykite priskyrimus, kurių reikia žaidimui.</value></data>
   <data name="Automation_Prompt_NotSeen_Title" xml:space="preserve"><value>Kodėl žaidimas nemato mano valdiklio</value></data>
   <data name="Automation_Prompt_NotSeen_Description" xml:space="preserve"><value>Patikrinkite variklį, virtualų valdiklį, įrenginį, tvarkykles ir HidHide paeiliui.</value></data>
   <data name="Automation_Prompt_Import_Title" xml:space="preserve"><value>Perkelti profilį</value></data>
@@ -1006,7 +1006,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>ir dar {0}</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} iš {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Neatsakius per {0}, laikoma, kad atsakyta ne.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Veikia su „OpenTrack“ ir bet kuriuo sekikliu, kuris siunčia UDP išvestį arba rašo į FreeTrack 2.0 bendrąją atmintį, taip pat su šio kompiuterio OpenXR vykdymo aplinka, galinčia vykdyti seansą fone.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Veikia su „OpenTrack“ ir bet kuriuo sekikliu, kuris siunčia duomenis „OpenTrack“ UDP formatu arba rašo į FreeTrack 2.0 bendrąją atmintį, taip pat su šio kompiuterio OpenXR vykdymo aplinka, galinčia vykdyti seansą fone.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Skaityti „Logitech“ G klavišus</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Skaito G klavišus per „Logitech“ G-key SDK. Reikia, kad veiktų „Logitech Gaming Software“ 8.55 ar naujesnė versija. Toje programoje nuvilkite komandą „G-key“ ant kiekvieno klavišo „PadForge“ profilyje. Nustatykite tą profilį kaip nuolatinį („Set as Persistent“), kitaip klavišai pasieks „PadForge“ tik tada, kai jos langas bus priekiniame plane. Pelė G600 arba G300 taip pat turi būti išjungta iš vidinės atminties režimo.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>Šiame kompiuteryje nėra „Logitech“ G-key SDK. Jis įdiegiamas kartu su „Logitech Gaming Software“ 8.55 ar naujesne versija.</value></data>
@@ -1118,7 +1118,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>„PadForge“ toliau veikia, kai spustelėjate „Uždaryti“ arba paspaudžiate Alt+F4. Norėdami išeiti, pranešimų srities meniu pasirinkite „Išeiti“.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Sumažinus langą, „PadForge“ lieka pranešimų srityje, o ne užduočių juostoje.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Paleidus „PadForge“, jis atsiduria pranešimų srityje arba, kai išjungta „Sumažinti į pranešimų sritį“, užduočių juostoje sumažintas. Programa veikia ir priskiria įvestis kaip įprastai.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Automatiškai paleisti „PadForge“, kai prisijungiate prie „Windows“. Kol tai įjungta, „PadForge“ taip pat paleidžiamas be „Windows“ raginimo iš nuorodos, scenarijaus ar kitos programos.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Automatiškai paleisti „PadForge“, kai prisijungiate prie „Windows“.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>„PadForge“ veikia iš {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>„PadForge“ nepavyko sukurti užrakto, kuris leidžia veikti tik vienai kopijai, todėl ji nepasileido.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Visada rodyti pranešimų srityje</value></data>
@@ -1135,7 +1135,7 @@
   <data name="Settings_InstallAndRestart" xml:space="preserve"><value>Įdiegti ir paleisti iš naujo</value></data>
   <data name="Settings_ReleaseNotes" xml:space="preserve"><value>Leidimo informacija</value></data>
   <data name="Settings_ControllerDatabase" xml:space="preserve"><value>Valdiklių duomenų bazė</value></data>
-  <data name="Settings_ControllerDatabaseDesc" xml:space="preserve"><value>Atnaujinti dabar atsisiunčia bendruomenės valdiklių duomenų bazę (SDL_GameControllerDB) iš „GitHub“ arba iš adreso, nustatyto skiltyje Daugiau, ir nustatymų faile (PadForge.xml) saugo susiejimus, kurių šioje „PadForge“ versijoje nėra. Jie naudojami iškart. Iš kito adreso saugomi tik nauji susiejimai. Naujas susiejimas pirmą kartą naudojamas tik valdikliui, kurį SDL praneša kaip žaidimų pultą arba be konkretaus tipo, kurio niekas kitas neskaito kaip žaidimų pulto, kuris nepriskirtas ir kuris nėra režime Priverstinai naudoti neapdorotą vairalazdės režimą (apeiti žaidimų pulto perskirstymą). Pradėtas naudoti susiejimas lieka naudojamas ir priskyrus valdiklį. Nustatymas iš naujo pašalina atsisiųstus susiejimus ir grąžina Atsisiųsti iš prie bendruomenės failo, kurį atsisiunčia kitas Atnaujinti dabar. Jūsų pačių eilutės, esančios skiltyje Daugiau, lieka.</value></data>
+  <data name="Settings_ControllerDatabaseDesc" xml:space="preserve"><value>Atnaujinti dabar atsisiunčia bendruomenės valdiklių duomenų bazę (SDL_GameControllerDB) iš „GitHub“ arba iš adreso, nustatyto skiltyje Daugiau, ir nustatymų faile (PadForge.xml) saugo priskyrimus, kurių šioje „PadForge“ versijoje nėra. Jie naudojami iškart. Iš kito adreso saugomi tik nauji priskyrimai. Naujas priskyrimas pirmą kartą naudojamas tik valdikliui, kurį SDL praneša kaip žaidimų pultą arba be konkretaus tipo, kurio niekas kitas neskaito kaip žaidimų pulto, kuris nepriskirtas ir kuris nėra režime Priverstinai naudoti neapdorotą vairalazdės režimą (apeiti žaidimų pulto perskirstymą). Pradėtas naudoti priskyrimas lieka naudojamas ir priskyrus valdiklį. Nustatymas iš naujo pašalina atsisiųstus priskyrimus ir grąžina Atsisiųsti iš prie bendruomenės failo, kurį atsisiunčia kitas Atnaujinti dabar. Jūsų pačių eilutės, esančios skiltyje Daugiau, lieka.</value></data>
   <data name="Settings_ControllerDatabaseUpdateNow" xml:space="preserve"><value>Atnaujinti dabar</value></data>
   <data name="Settings_ControllerDatabaseUpdating" xml:space="preserve"><value>Atnaujinama…</value></data>
   <data name="Update_Checking" xml:space="preserve"><value>Ieškoma naujinimų…</value></data>
@@ -1163,10 +1163,10 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Update_WaitingForClose_Format" xml:space="preserve"><value>„PadForge“ neužsidarė per dvi minutes. Naujinimas bus įdiegtas, kai tik programa užsidarys. Pasirinkite {0}, jei norite laukti toliau, arba {1}, jei norite praleisti šį naujinimą. Bet kuriuo atveju „PadForge“ vėl pasileis, kai užsidarys.</value></data>
   <data name="Update_PendingFailed_Format" xml:space="preserve"><value>Naujinimas į „PadForge“ {0} nebuvo baigtas diegti. Norėdami bandyti dar kartą, įdiekite jį skiltyje „Nustatymai“.</value></data>
   <data name="Update_Updated_Format" xml:space="preserve"><value>„PadForge“ atnaujinta iki versijos {0}.</value></data>
-  <data name="ControllerDatabase_BuiltIn_Format" xml:space="preserve"><value>Įtraukta: susiejimų {0}, bendruomenės kopija nuo {1}.</value></data>
-  <data name="ControllerDatabase_BuiltInUpdated_Format" xml:space="preserve"><value>Įtraukta: susiejimų {0}, bendruomenės kopija nuo {1}. Atsisiųsta {2}: naujų eilučių {3}, pakeistų {4}.</value></data>
-  <data name="ControllerDatabase_BuiltInUpdatedFrom_Format" xml:space="preserve"><value>Įtraukta: susiejimų {1}, bendruomenės kopija nuo {2}. Atsisiųsta {3} iš {4}: naujų eilučių {0}.</value></data>
-  <data name="ControllerDatabase_BuiltInUpdatedFrom_One_Format" xml:space="preserve"><value>Įtraukta: susiejimų {1}, bendruomenės kopija nuo {2}. Atsisiųsta {3} iš {4}: nauja eilutė {0}.</value></data>
+  <data name="ControllerDatabase_BuiltIn_Format" xml:space="preserve"><value>Įtraukta: priskyrimų {0}, bendruomenės kopija nuo {1}.</value></data>
+  <data name="ControllerDatabase_BuiltInUpdated_Format" xml:space="preserve"><value>Įtraukta: priskyrimų {0}, bendruomenės kopija nuo {1}. Atsisiųsta {2}: naujų eilučių {3}, pakeistų {4}.</value></data>
+  <data name="ControllerDatabase_BuiltInUpdatedFrom_Format" xml:space="preserve"><value>Įtraukta: priskyrimų {1}, bendruomenės kopija nuo {2}. Atsisiųsta {3} iš {4}: naujų eilučių {0}.</value></data>
+  <data name="ControllerDatabase_BuiltInUpdatedFrom_One_Format" xml:space="preserve"><value>Įtraukta: priskyrimų {1}, bendruomenės kopija nuo {2}. Atsisiųsta {3} iš {4}: nauja eilutė {0}.</value></data>
   <data name="ControllerDatabase_NothingChanged" xml:space="preserve"><value>Bendruomenės duomenų bazė nepasikeitė nuo paskutinio naujinimo.</value></data>
   <data name="ControllerDatabase_NothingChangedAt_Format" xml:space="preserve"><value>Failas adresu {0} nepasikeitė nuo paskutinio naujinimo.</value></data>
   <data name="ControllerDatabase_NoNetwork_Format" xml:space="preserve"><value>Nepavyko pasiekti „GitHub“: {0}</value></data>
@@ -1302,7 +1302,7 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Kol veikia variklis, atmintyje laiko paskutinę to, ką laiko įrašas, minutę, problemai, kuri pasitaiko kartą per vakarą. Išsaugoti paskutines 60 sekundžių ją atidaro, kad perskaitytumėte prieš išsaugodami.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Išsaugoti paskutines 60 sekundžių</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Rašyti įvestas raides ir skaičius kaip vieną klavišą</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Įrašas raidžių ir skaičių klavišus, kurių nenaudoja joks susiejimas ar makrokomanda, užrašo kaip vieną klavišą, kiekvieną paspaudimą jo laiku. Kiti klavišai ir kiekvienas klavišas, kurį skaito susiejimas ar makrokomanda, užrašomi taip, kaip paspausti.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Įrašas raidžių ir skaičių klavišus, kurių nenaudoja joks priskyrimas ar makrokomanda, užrašo kaip vieną klavišą, kiekvieną paspaudimą jo laiku. Kiti klavišai ir kiekvienas klavišas, kurį skaito priskyrimas ar makrokomanda, užrašomi taip, kaip paspausti.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Ką įrašyti, paskutinės 60 sekundžių, įvestos raidės</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Išsaugoti momentinę kopiją</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>„PadForge“, „Windows“, jūsų įrenginiai ir nustatymai tokie, kokie yra dabar, per tą pačią peržiūrą.</value></data>
@@ -1931,8 +1931,8 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Apšvietimas</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Apšvietimas</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Nustatykite priskirto fizinio valdiklio šviesos juostos pagrindinę spalvą ir reakciją į garsą. Žaidimo nustatytos spalvos visada turi pirmenybę. Naudotojo nustatymai taikomi, kai joks žaidimas nevaldo šviesos juostos.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Kai nustatyta „Žaidėjo numeris“, ramybės būsenos pultas rodo savo virtualaus valdiklio žaidėją: „Sony“ žaidėjo spalvą šviesos juostoje (1 mėlyna, 2 raudona, 3 žalia, 4 rožinė) ir atitinkamus žaidėjo indikatorius „DualSense“ pulte. Visi to paties virtualaus valdiklio įrenginiai rodo tą patį numerį. Žaidimas perima valdymą, kai tik nustato apšvietimą. Bet kuris kitas čia nustatytas režimas pakeičia žaidėjo spalvą, o „Išjungta“ visiškai užgesina lemputę.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Nustatykite priskirto fizinio valdiklio šviesos juostos pagrindinę spalvą ir reakciją į garsą. Naudotojo nustatymai taikomi, kai joks žaidimas nevaldo šviesos juostos.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Kai nustatyta „Žaidėjo numeris“, ramybės būsenos pultas rodo savo virtualaus valdiklio žaidėją: „Sony“ žaidėjo spalvą šviesos juostoje (1 mėlyna, 2 raudona, 3 žalia, 4 rožinė) ir atitinkamus žaidėjo indikatorius „DualSense“ pulte. Visi to paties virtualaus valdiklio įrenginiai rodo tą patį numerį. Bet kuris kitas čia nustatytas režimas pakeičia žaidėjo spalvą, o „Išjungta“ visiškai užgesina lemputę.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Šis virtualus valdiklis apšviečia įrenginį tais pačiais režimais, kuriuos turi „DualSense“ šviesos juosta, nustatytais čia tik šiam valdikliui. „PlayStation“ virtualiame valdiklyje žaidimas, nustatantis šviesos juostą, perima valdymą taip pat, kaip „DualSense“ pulte.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Valdyti šio įrenginio apšvietimą</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Apšvietimo valdymas</value></data>
@@ -1985,7 +1985,7 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>pelės kilimėliai, ausinės ir ausinių stovai</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Žaidimai perima valdymą, kai tik nustato apšvietimą.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Išlaikyti žaidimo spalvą</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Kiek laiko šis įrenginys išlaiko žaidimo nustatytą apšvietimą, skaičiuojant nuo paskutinės bet kokios žaidimo išvesties, įskaitant vibraciją. Tada grįžta žaidėjo spalva. „Kol žaidimas bus uždarytas“ išlaiko apšvietimą, kol baigia veikti žaidimo programa. Jei PadForge negali nustatyti, kuri tai programa, apšvietimas išlaikomas 15 sekundžių.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Kiek laiko šis įrenginys išlaiko žaidimo nustatytą apšvietimą, skaičiuojant nuo paskutinės bet kokios žaidimo išvesties, įskaitant vibraciją. Tada grįžta žaidėjo spalva. „Kol žaidimas bus uždarytas“ išlaiko apšvietimą tol, kol veikia žaidimo programa, ir bent 15 sekundžių po paskutinės žaidimo išvesties. Jei PadForge negali nustatyti, kuri tai programa, apšvietimas išlaikomas tas 15 sekundžių.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Kol žaidimas bus uždarytas</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Įveskite šešiaženklį šešioliktainį spalvos kodą (RRGGBB arba #RRGGBB) ir paspauskite Enter arba spustelėkite kitur, kad pritaikytumėte.</value></data>
@@ -3122,9 +3122,9 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Pagreitis</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Nuo greičio priklausantis stiprinimas. 0 = išjungta (tiesinis mastelis). Didesnės reikšmės lėtus judesius praleidžia nepakeistus, o greitus sustiprina. Naudinga derinant tikslų taikymą su greitais posūkiais.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Išvesties kreivė</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Keičia atsako formą. „Tiesinė“ = be pakeitimų. „Agresyvi“ = x² (lėtas lieka lėtas, greitas sustiprinamas). „Atpalaiduota“ = √x (lėtas sustiprinamas, greitas įsisotina). „Plati“ / „Labai plati“ (ExtraWide) yra tarp agresyvios ir įsisotinusios. Derinama su pagreičiu.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Keičia atsako formą. „Tiesinė“ = be pakeitimų. „Agresyvi“ = x² (lėtas lieka lėtas, greitas sustiprinamas). „Atpalaiduota“ = √x (lėtas sustiprinamas, greitas įsisotina). „Plati“ / „Labai plati“ yra tarp agresyvios ir įsisotinusios. Derinama su pagreičiu.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Vienetai</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Jautrumo vienetų rodymas. „Daugiklis“ yra vidinis × mastelis (1 = bazinis). DegPerScreenTurn yra „Steam“ stiliaus: fizinio valdiklio pasukimo laipsniai vienam visam ekrano apsisukimui.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Jautrumo vienetų rodymas. „Daugiklis“ yra vidinis × mastelis (1 = bazinis). „Laipsniai vienam ekrano apsisukimui“ yra „Steam“ stiliaus: fizinio valdiklio pasukimo laipsniai vienam visam ekrano apsisukimui.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Lengvo taikymo slenkstis</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Įjungimo svirtelės nuokrypis (0–100%), kuriam esant mažesniam giroskopo išvestis nunulinama. 0 = visada įjungta. „Steam“ pojūtis „giroskopas įjungtas taikant“. Giroskopas veikia tik tada, kai naudotojas pastumia tą svirtelę už slenksčio.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Giroskopas</value></data>
@@ -3236,9 +3236,9 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Pad_GyroActivation_Layer" xml:space="preserve"><value>Sluoksnis</value></data>
   <data name="Pad_GyroActivation_Layer_Tooltip" xml:space="preserve"><value>Sluoksnis, kurio nustatymą „Giroskopas įjungtas“ rodo ir keičia žemiau esančios eilutės.</value></data>
   <data name="Pad_GyroActivation" xml:space="preserve"><value>Giroskopas įjungtas</value></data>
-  <data name="Pad_GyroActivation_Tooltip" xml:space="preserve"><value>Kada giroskopas veikia šiame sluoksnyje, be įjungimo mygtuko. Lygiavertis sluoksnis, nustatytas į „Kaip pagrindinis“, seka pagrindinį sluoksnį.</value></data>
+  <data name="Pad_GyroActivation_Tooltip" xml:space="preserve"><value>Kada giroskopas veikia šiame sluoksnyje, be įjungimo mygtuko. Perjungimo sluoksnis, nustatytas į „Kaip bazinis“, seka bazinį sluoksnį.</value></data>
   <data name="Pad_GyroActivation_Always" xml:space="preserve"><value>Visada įjungta</value></data>
-  <data name="Pad_GyroActivation_SameAsBase" xml:space="preserve"><value>Kaip pagrindinis</value></data>
+  <data name="Pad_GyroActivation_SameAsBase" xml:space="preserve"><value>Kaip bazinis</value></data>
   <data name="Pad_GyroActivation_Hold" xml:space="preserve"><value>Kol laikoma</value></data>
   <data name="Pad_GyroActivation_Release" xml:space="preserve"><value>Kol nelaikoma</value></data>
   <data name="Pad_GyroActivation_Toggle" xml:space="preserve"><value>Perjungti kiekvienu paspaudimu</value></data>
@@ -3364,7 +3364,7 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>Rutuliniam manipuliatoriui arba sukamam ratukui, kuris praneša, kiek pasisuko. Įjungus, ašis laiko padėtį kaip Pelės eiga ir naudoja eigos nustatymus. SDL skaito bendrą valdiklį per DirectInput, kuris kiekvieną ašį skaito kaip padėtį, todėl šis jungiklis nurodo, kurios ašys juda taip.</value></data>
   <data name="Mapping_MouseTravelCounts_Centimeters" xml:space="preserve"><value>{0}, {1} cm</value></data>
   <data name="Mapping_Preview" xml:space="preserve"><value>Peržiūra</value></data>
-  <data name="Mapping_Preview_Tooltip" xml:space="preserve"><value>Parodo, kaip ši šeima seka jūsų pelę. Niekas nesusiejama, kol jos nepasirenkate.</value></data>
+  <data name="Mapping_Preview_Tooltip" xml:space="preserve"><value>Parodo, kaip ši šeima seka jūsų pelę. Niekas nepriskiriama, kol jos nepasirenkate.</value></data>
   <data name="Mapping_Preview_Moving" xml:space="preserve"><value>Peržiūra. Judinkite pelę.</value></data>
   <data name="Mapping_Preview_Held_Format" xml:space="preserve"><value>Laikoma: {0}</value></data>
   <data name="Mapping_Preview_At_Format" xml:space="preserve"><value>Padėtis: {0}</value></data>
@@ -3376,7 +3376,7 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Mapping_Preview_Waits_Format" xml:space="preserve"><value>Juda, kol laikoma: {0}.</value></data>
   <data name="Devices_MouseDpi" xml:space="preserve"><value>Pelės DPI</value></data>
   <data name="Devices_MouseDpi_Tooltip" xml:space="preserve"><value>Taškai, kuriuos ši pelė praneša už kiekvieną colį, kurį pajuda, kaip nustato jos gamintojo programa.</value></data>
-  <data name="Devices_MouseDpi_Note" xml:space="preserve"><value>Nustačius DPI, Mouse Travel rodo savo eigą ir centimetrais. 0 reiškia nenustatyta.</value></data>
+  <data name="Devices_MouseDpi_Note" xml:space="preserve"><value>Nustačius DPI, „Pelės eiga“ rodo savo eigą ir centimetrais. 0 reiškia nenustatyta.</value></data>
   <data name="Mapping_IrPointerX" xml:space="preserve"><value>IR žymeklis X</value></data>
   <data name="Mapping_IrPointerY" xml:space="preserve"><value>IR žymeklis Y</value></data>
   <data name="Mapping_JoyConIrBrightness" xml:space="preserve"><value>IR ryškumas</value></data>
@@ -3955,8 +3955,8 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Pad_Shift_BaseTabLabel" xml:space="preserve"><value>Bazinis</value></data>
   <data name="Pad_Shift_DialogTitle" xml:space="preserve"><value>Perjungimo sluoksnis</value></data>
   <data name="Pad_Shift_BaseConfigTitle" xml:space="preserve"><value>Konfigūruoti bazinį</value></data>
-  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Bazinio sluoksnio pavadinimas, piktograma ir spalva perdangoje „Sluoksnio iškylantysis langas“ bei sluoksnių eilutėje.</value></data>
-  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Bazinio sluoksnio pavadinimas, piktograma ir spalva perdangoje „Sluoksnio iškylantysis langas“ bei sluoksnių eilutėje ir kiek laiko iššokantis skydelis juos rodo.</value></data>
+  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Bazinio sluoksnio pavadinimas, piktograma ir spalva perdangoje „Perjungimo sluoksnio iššokantis skydelis“ bei sluoksnių eilutėje.</value></data>
+  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Bazinio sluoksnio pavadinimas, piktograma ir spalva perdangoje „Perjungimo sluoksnio iššokantis skydelis“ bei sluoksnių eilutėje ir kiek laiko iššokantis skydelis juos rodo.</value></data>
   <data name="Pad_Shift_LayerName" xml:space="preserve"><value>Sluoksnio pavadinimas</value></data>
   <data name="Pad_Shift_NameLabel" xml:space="preserve"><value>Pavadinimas</value></data>
   <data name="Pad_Shift_HeldWith" xml:space="preserve"><value>Laikoma su</value></data>
@@ -4321,7 +4321,7 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Pasirinkite paketo garso failus</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makrokomanda</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Makrokomanda, kurią paleidžia šis langelis. Kol langelis suveikęs, taikomas pačios makrokomandos suveikimo režimas.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Meniu, kurį atidaro šis langelis. Šis meniu užsidaro, o pasirinktas meniu atsidaro taip, lyg būtų paspausta jo „Atidaroma su“ įvestis. Pasirinktas meniu užsidaro pagal savo paties nustatymus. Kol jo sluoksnis neaktyvus, langelis nieko nedaro.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Meniu, kurį atidaro šis langelis. Šis meniu užsidaro, o pasirinktas meniu atsidaro taip, lyg būtų paspausta jo „Atidaroma su“ įvestis. Pasirinktas meniu užsidaro pagal savo paties nustatymus. Kol jo sluoksnis neaktyvus, langelis nieko nedaro. Tipo „Radialinis žiedas“, „Lietimo tinklelis“ arba „Greitųjų veiksmų juosta“ meniu atsidaro tik tada, kai jį gali valdyti šiam lizdui priskirtas įrenginys.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Pasirinkite šio langelio piktogramą: jaustuką, piktogramų paketo įrašą arba paveikslėlio failą.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Be piktogramos</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Pasirinkite piktogramą</value></data>
@@ -4502,7 +4502,7 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ir DependencyInjection.Abstractions, kuriais remiasi MCP C# SDK, sukūrė Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Nuotolinio žaidimo šaltiniai</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Kaip „Nuotolinis žaidimas“ siunčia vaizdą ir garsą, priima įvestį ir jungiasi, perskaityta iš Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) bei jos nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) ir ZeroTier (MPL-2.0). Tik dokumentacija, joks kodas neįtraukiamas.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Kaip „Nuotolinis žaidimas“ siunčia vaizdą ir garsą, priima įvestį ir jungiasi, perskaityta iš Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) bei jos nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) ir ZeroTier (MPL-2.0). Tik dokumentacija, joks kodas neįtraukiamas.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner nuorodos</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Perdangos, rodomos per RivaTuner Statistics Server, rašomos pagal RivaTuner SDK RTSSSharedMemory.h (licencija nepaskelbta) struktūrą, kaip jas rašo CapFrameX (MIT) ir RTSSSharedMemoryNET (LGPL-3.0) ir kaip jas valdo Handheld Companion bei steam-deck-tools (CC BY-NC-SA 4.0). Tik dokumentacija, joks kodas neįtraukiamas.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Programų pasirašytojų nuorodos</value></data>
@@ -4779,7 +4779,7 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Perjungti į sluoksnį {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Perjungia šį lizdą į pasirinktą perjungimo sluoksnį. Sluoksnis lieka įjungtas iki kito perjungimo, užfiksavimo ar ciklo aktyviklio arba profilio perjungimo. „Bazinis“ grąžina į bazinį sluoksnį. Aukščiau priskirkite šią makrokomandą sluoksniui, kad tas pats mygtukas kiekviename sluoksnyje perjungtų skirtingai.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Atidaryti meniu: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Atidaro vieną iš šio lizdo meniu taip, lyg būtų paspausta jo „Atidaroma su“ įvestis. Šiame lizde atidarytas meniu užsidaro, o naujasis užsidaro pagal savo paties nustatymus. Kol jo sluoksnis neaktyvus, niekas neįvyksta.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Atidaro vieną iš šio lizdo meniu taip, lyg būtų paspausta jo „Atidaroma su“ įvestis. Šiame lizde atidarytas meniu užsidaro, o naujasis užsidaro pagal savo paties nustatymus. Kol jo sluoksnis neaktyvus, niekas neįvyksta. Tipo „Radialinis žiedas“, „Lietimo tinklelis“ arba „Greitųjų veiksmų juosta“ meniu atsidaro tik tada, kai jį gali valdyti šiam lizdui priskirtas įrenginys.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>„Guide“ mygtuko LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>„Guide“ arba „Home“ mygtuko švytėjimas</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Šviečiančio „Guide“ arba „Home“ mygtuko ryškumas. „Xbox One“ ir naujesni valdikliai jį priima per USB. 2015 m. „Steam Controller“ jį priima bet kokiu ryšiu, o visi „Steam Controller“ valdikliai turi bendrą ryškumą. „Switch Pro Controller“ ir dešinieji „Joy-Con“ (atskirai, suporuoti ar įkrovimo laikiklyje) jį priima bet kokiu ryšiu.</value></data>
@@ -5159,7 +5159,7 @@ Ankstesnės versijos kopija yra šiame aplanke: {1}</value></data>
   <data name="Menu_Binding_None" xml:space="preserve"><value>Nėra</value></data>
   <data name="Menu_Binding_Key" xml:space="preserve"><value>Klaviatūros klavišas</value></data>
   <data name="Menu_Binding_Button" xml:space="preserve"><value>Valdiklio mygtukas</value></data>
-  <data name="Menu_Style_Tip" xml:space="preserve"><value>„Radialinis žiedas“ langelį parenka pagal kryptį, kaip ginklų ratas. „Lietimo tinklelis“ langelį parenka pagal padėtį: kur pirštas yra ant skydelio arba kur nukreipta svirtelė.</value></data>
+  <data name="Menu_Style_Tip" xml:space="preserve"><value>„Radialinis žiedas“ langelį parenka pagal kryptį, kaip ginklų ratas. „Lietimo tinklelis“ langelį parenka pagal padėtį: kur pirštas yra ant skydelio arba kur nukreipta svirtelė. „Greitųjų veiksmų juosta“ rodo langelių eilę, juda per ją ir paleidžia pasirinktą langelį, o kiekvienas veiksmas turi savo valdiklį.</value></data>
   <data name="Menu_HostInput_Tip" xml:space="preserve"><value>Įvestis, kurios keturios kryptys užpildo tuščius šios juostos valdiklius, skaitoma iš lizdui priskirtų fizinių valdiklių. Žemyn rodo arba slepia juostą, kairėn ir dešinėn juda per ją, o aukštyn paleidžia pasirinktą langelį. Svirtelė arba jutiklinio skydelio pirštas skaitomas pasiekus Įsijungimo nejautros zonos ribą, skydelis tik tada, kai paspaustas. Pasirinktinės ašys neužpildo nieko.</value></data>
   <data name="Menu_HostHalf_Tip" xml:space="preserve"><value>Apriboja šį meniu viena jutiklinio kilimėlio puse, kad du meniu galėtų dalytis skydeliu.</value></data>
   <data name="Menu_FireMode_Tip" xml:space="preserve"><value>Kada pažymėtas langelis įvykdo savo priskyrimą. Kiekviena parinktis paaiškinta toliau.</value></data>
@@ -5617,7 +5617,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Menu_Fire_ClickRelease_LayerHold_Desc" xml:space="preserve"><value>Suveikia vieną kartą, kai atleidžiama spustelėjimo įvestis. Jei tuo pačiu metu atleidžiamas ir paviršius, suveikia ankstesnis pasirinkimas.</value></data>
   <data name="Menu_Fire_TouchRelease_LayerHold_Desc" xml:space="preserve"><value>Suveikia vieną kartą, kai pakeliate pirštą arba grąžinate svirtelę į įsijungimo nejautros zoną, o meniu lieka atidarytas. Išėjus iš sluoksnio taip pat patvirtinamas dar valdomas pasirinkimas.</value></data>
   <data name="Menu_Fire_Always_LayerHold_Desc" xml:space="preserve"><value>Laiko priskyrimą, kol jo langelis pažymėtas. Radialinio meniu centras gali suveikti iš karto, kai sluoksnis atidaro meniu.</value></data>
-  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>Krypčių paspaudimai pereina per langelius ir suveikdina kiekvieną naujai pasirinktą langelį. Šis greitųjų veiksmų juostos elgesys nenaudoja suveikimo režimo ar spustelėjimo įvesties.</value></data>
+  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>Krypčių paspaudimai pereina per langelius ir paleidžia kiekvieną naujai pasirinktą langelį be suveikimo režimo ar spustelėjimo įvesties. Stilius „Greitųjų veiksmų juosta“ pereina per langelius jų nepaleisdamas ir paleidžia juos savo valdikliu „Paleisti“.</value></data>
   <data name="Settings_FlydigiEnhanced" xml:space="preserve"><value>„Flydigi“ išplėstinis protokolas</value></data>
   <data name="Settings_FlydigiEnhancedTooltip" xml:space="preserve"><value>Įjungia papildomus mygtukus ir judesio jutiklius palaikomuose „Flydigi“ valdikliuose.</value></data>
   <data name="Flydigi_ServiceWarning_Format" xml:space="preserve"><value>Veikia „Flydigi“ programinė įranga: {0}. Ji su valdikliu bendrauja per sąsają, kurią naudoja „PadForge“. Jei šis valdiklis atsijungia ir vėl prisijungia, naudodami „PadForge“ sustabdykite tą programinę įrangą.</value></data>
@@ -5902,13 +5902,13 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="KeyboardScreens_Status_G19OtherDriver_Format" xml:space="preserve"><value>G19 ekranas naudoja kitą tvarkyklę ({0}), todėl paleiskite „Logitech Gaming Software“</value></data>
   <data name="KeyboardScreens_Status_G19ForeignDriver_Format" xml:space="preserve"><value>G19 ekranas naudoja kitos programos tvarkyklę ({0}), kurios PadForge neliečia</value></data>
   <data name="Ds3Pair_Step_Drivers" xml:space="preserve"><value>Tikrinamos „PadForge“ skirtos „PlayStation“ Bluetooth tvarkyklės…</value></data>
-  <data name="Ds3Pair_Step_Radio" xml:space="preserve"><value>Skaitomas šio kompiuterio Bluetooth radijas…</value></data>
+  <data name="Ds3Pair_Step_Radio" xml:space="preserve"><value>Skaitomas šio kompiuterio Bluetooth radijo modulis…</value></data>
   <data name="Ds3Pair_Step_Usb" xml:space="preserve"><value>Atidaromas valdiklis per jo USB laidą…</value></data>
   <data name="Ds3Pair_Step_Write" xml:space="preserve"><value>Į valdiklį įrašomas šio kompiuterio Bluetooth adresas…</value></data>
   <data name="Ds3Pair_Step_Register" xml:space="preserve"><value>Valdiklis registruojamas „Windows“ Bluetooth…</value></data>
   <data name="Ds3Pair_Step_Restart" xml:space="preserve"><value>Paleidžiamas iš naujo Bluetooth…</value></data>
   <data name="Ds3Pair_FaultAccess" xml:space="preserve"><value>Susiejimas sustojo: „Windows“ neleido „PadForge“ pasiekti valdiklio ar Bluetooth nustatymų. Išsami informacija yra diagnostikos žurnale.</value></data>
-  <data name="Ds3Pair_FaultDevice" xml:space="preserve"><value>Susiejimas sustojo: nepavyko perskaityti valdiklio ar Bluetooth radijo arba į juos įrašyti. Išsami informacija yra diagnostikos žurnale.</value></data>
+  <data name="Ds3Pair_FaultDevice" xml:space="preserve"><value>Susiejimas sustojo: nepavyko perskaityti valdiklio ar Bluetooth radijo modulio arba į juos įrašyti. Išsami informacija yra diagnostikos žurnale.</value></data>
   <data name="Ds3Pair_FaultOther" xml:space="preserve"><value>Susiejimas sustojo dėl klaidos, kurios „PadForge“ nesitikėjo. Išsami informacija yra diagnostikos žurnale.</value></data>
   <data name="KeyboardScreens_Status_ArxNoLibrary" xml:space="preserve"><value>reikia „Logitech Gaming Software“ 8.52 ar naujesnės versijos</value></data>
   <data name="KeyboardScreens_Status_ArxLoadFailed" xml:space="preserve"><value>rado savo biblioteką, bet negalėjo jos naudoti, o diagnostikos žurnale nurodyta kodėl</value></data>
@@ -5923,7 +5923,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>V.E.N.O.M. ekrane pasirinkite PadForge</value></data>
   <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>V.E.N.O.M. ekrane</value></data>
   <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>ekrano nerasta</value></data>
-  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, laukiama šviesos juostos spalvos</value></data>
+  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, nėra šviesos juostos spalvos</value></data>
   <data name="KeyboardScreens_Status_NoPicture_Format" xml:space="preserve"><value>{0}, paveikslėlis nepasirinktas</value></data>
   <data name="KeyboardScreens_LgsShared_Format" xml:space="preserve"><value>Kol veikia „Logitech Gaming Software“, kiekvienas šio tipo ekranas rodo paveikslėlį, nustatytą eilutei „{0}“.</value></data>
   <data name="DeviceType_KeyboardScreenKeys" xml:space="preserve"><value>Klaviatūros ekranas</value></data>
@@ -5962,7 +5962,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="MacroAction_Type_ShowKeyboardScreen" xml:space="preserve"><value>Rodyti klaviatūros ekraną</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Tooltip" xml:space="preserve"><value>Rodo paveikslėlius kiekviename pasirinkto tipo klaviatūros ekrane, kuris gauna duomenis iš šio lizdo, o paskui grąžina kiekvieną ekraną į jo paties režimą. „Ekrano perdanga“ juos ima iš bet kurio lizdo.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Format" xml:space="preserve"><value>Rodyti {0} paveikslėlius: {1} × {2} ms, kartojimų skaičius {3}</value></data>
-  <data name="MacroAction_ShowKeyboardScreen_Hint" xml:space="preserve"><value>Paveikslėliai pritaikomi ekranui: 160 × 43 nespalvotų taškų vienspalviame ekrane, 320 × 240 „G19“ ekrane ir 480 × 320 „Arx Control“ ir „S.T.R.I.K.E. 7“. „Ekrano perdanga“ palieka kiekvieno paveikslėlio formą, iki 800 taškų ilgesniąja puse. Trumpiausias kadro laikas yra viena dešimtoji sekundės. Kartojimų skaičius 0 reiškia grojimą, kol ateis kita „Rodyti klaviatūros ekraną“ arba „Klaviatūros ekrano režimas“ makrokomanda.</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hint" xml:space="preserve"><value>Paveikslėliai pritaikomi ekranui: 160 × 43 nespalvotų pikselių vienspalviame ekrane, 320 × 240 „G19“ ekrane ir 480 × 320 „Arx Control“ ir „S.T.R.I.K.E. 7“. „Ekrano perdanga“ palieka kiekvieno paveikslėlio formą, iki 800 pikselių ilgesniąja puse. Trumpiausias kadro laikas yra viena dešimtoji sekundės. Kartojimų skaičius 0 reiškia grojimą, kol ateis kita „Rodyti klaviatūros ekraną“ arba „Klaviatūros ekrano režimas“ makrokomanda.</value></data>
   <data name="MacroAction_Type_KeyboardScreenMode" xml:space="preserve"><value>Klaviatūros ekrano režimas</value></data>
   <data name="MacroAction_KeyboardScreenMode_Tooltip" xml:space="preserve"><value>Perjungia kiekvieną pasirinkto tipo klaviatūros ekraną, gaunantį duomenis iš šio lizdo, į kitą režimą ir išsaugo tai kaip to ekrano nustatymą. „Ekrano perdanga“ tai ima iš bet kurio lizdo.</value></data>
   <data name="MacroAction_KeyboardScreenMode_Format" xml:space="preserve"><value>{0}: rodoma {1}</value></data>
@@ -6073,7 +6073,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="DeviceType_GameTelemetry" xml:space="preserve"><value>Žaidimų telemetrija</value></data>
   <data name="DeviceType_TwitchChat" xml:space="preserve"><value>„Twitch“ pokalbis</value></data>
   <data name="Dashboard_GameTelemetry" xml:space="preserve"><value>Žaidimų telemetrija</value></data>
-  <data name="Dashboard_GameTelemetryDescription" xml:space="preserve"><value>Rodo vairavimo žaidimų siunčiamą telemetriją ir Assetto Corsa bendrąją atmintį Įrenginių puslapio eilutėje Žaidimų telemetrija. Priskirkite jos greitį, pedalus ir pavaras kaip bet kurį įvestį, paleiskite jomis makrokomandas arba išbandykite jas pasirinktinėje išraiškoje. Kol klausoma, vairo RPM pavarų perjungimo LED žaidimą taip pat skaito iš čia.</value></data>
+  <data name="Dashboard_GameTelemetryDescription" xml:space="preserve"><value>Rodo vairavimo žaidimų siunčiamą telemetriją ir Assetto Corsa bendrąją atmintį Įrenginių puslapio eilutėje Žaidimų telemetrija. Priskirkite jos greitį, pedalus ir pavaras kaip bet kurią įvestį, paleiskite jais makrokomandas arba išbandykite juos pasirinktinėje išraiškoje. Kol klausoma, vairo RPM pavarų perjungimo LED žaidimą taip pat skaito iš čia.</value></data>
   <data name="Dashboard_EnableGameTelemetry" xml:space="preserve"><value>Klausytis žaidimų telemetrijos</value></data>
   <data name="Dashboard_GameTelemetryGame" xml:space="preserve"><value>Žaidimas</value></data>
   <data name="Dashboard_GameTelemetryGame_Tooltip" xml:space="preserve"><value>Aptikti automatiškai atpažįsta žaidimą pagal jo paketus. Pasirinkus Project CARS 2 ir Automobilista 2 arba sunkvežimių simuliatorius, taip pat nustatomas prievadas, į kurį tie žaidimai visada siunčia.</value></data>
@@ -6097,11 +6097,11 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>Jūs, jūsų moderatoriai arba du kiti žiūrovai</value></data>
   <data name="TwitchChat_Pause" xml:space="preserve"><value>Pristabdyti</value></data>
   <data name="TwitchChat_Resume" xml:space="preserve"><value>Tęsti</value></data>
-  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Sustabdo grojamą komandą, išvalo eilę ir ignoruoja pokalbio komandas, kol tęsite.</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Sustabdo vykdomą komandą, išvalo eilę ir ignoruoja pokalbio komandas, kol tęsite.</value></data>
   <data name="TwitchChat_Skip" xml:space="preserve"><value>Praleisti</value></data>
-  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Sustabdo grojamą komandą. Pradedama kita eilėje.</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Sustabdo vykdomą komandą. Pradedama kita eilėje.</value></data>
   <data name="TwitchChat_ClearLine" xml:space="preserve"><value>Išvalyti eilutę</value></data>
-  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Pašalina eilėje laukiančias komandas. Grojama komanda baigiama.</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Pašalina eilėje laukiančias komandas. Vykdoma komanda baigiama.</value></data>
   <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>Baigia išskirtinį valdymą, kurį žiūrovas perėmė komanda !claim.</value></data>
   <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>Įveskite savo kanalo pavadinimą.</value></data>
   <data name="TwitchChat_Status_Connecting_Format" xml:space="preserve"><value>Jungiamasi prie pokalbio: {0}…</value></data>
@@ -6111,7 +6111,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>Pristabdyta.</value></data>
   <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>Pridėkite šį adresą į „OBS“ kaip naršyklės šaltinį.</value></data>
   <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>Paveikslėliui reikia funkcijos „Žiniatinklio valdiklis“ ir jos paprasto HTTP adreso. Puslapyje „Žiniatinklio valdiklis“, skiltyje „Daugiau“, įjunkite „Taip pat teikti paprastą HTTP“. „Tik šiame kompiuteryje“ pakanka, kai „OBS“ veikia šiame kompiuteryje.</value></data>
-  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Žiūrovai keičiasi eilės tvarka komanda !claim, o komandą praleidžia komanda !skip. Eilėje laukia naujausios 20 komandų, o komanda grojama ne ilgiau kaip 10 sekundžių.</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Žiūrovai keičiasi eilės tvarka komanda !claim, o komandą praleidžia komanda !skip. Eilėje laukia naujausios 20 komandų, o komanda vykdoma ne ilgiau kaip 10 sekundžių.</value></data>
   <data name="TwitchChat_ManageButton" xml:space="preserve"><value>Tvarkyti pokalbio komandas</value></data>
   <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>Pokalbio komandos</value></data>
   <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>Kiekvienas žodis yra mygtukas eilutėje „Twitch“ pokalbis. Žiūrovas jį rašo su šauktuku.</value></data>
@@ -6286,7 +6286,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Dashboard_EnableScreenOverlay" xml:space="preserve"><value>Įjungti ekrano perdangą</value></data>
   <data name="Dashboard_ScreenOverlayChoose" xml:space="preserve"><value>Ką rodo: pasirinkti…</value></data>
   <data name="Dashboard_ScreenOverlayWindowTitle" xml:space="preserve"><value>„PadForge“ ekrano perdanga</value></data>
-  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Kol kas nėra ką rodyti. Pasirinkite, ką rodyti, puslapyje „Ekrano perdanga“, skiltyje „Priedai“.</value></data>
+  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Kol kas nėra ką rodyti. Pasirinkite, ką rodyti, puslapyje „Ekrano perdanga“, skiltyje „Papildai“.</value></data>
   <data name="Macro_EveryCrosshair" xml:space="preserve"><value>Visi taikikliai</value></data>
   <data name="Macro_Crosshair" xml:space="preserve"><value>Taikiklis</value></data>
   <data name="MacroAction_ToggleScreenOverlay" xml:space="preserve"><value>Perjungti ekrano perdangą</value></data>
@@ -6351,15 +6351,15 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD savo taikiklius laiko savo nustatymuose, o ne konfigūracijoje. Savąjį nustatykite puslapyje „Taikiklis“.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Svirtelės virpesių ir drebėjimo nustatymai nebuvo perkelti.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Analoginių klavišų suveikimo taškai nebuvo perkelti.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD išsiuntė šį valdiklį į kitą įrenginį per adapterį. „PadForge“ jį leidžia šiame kompiuteryje, o „Nuotolinis ryšys“ siunčia jį į kitą kompiuterį, kuriame veikia „PadForge“.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD išsiuntė šį valdiklį į kitą įrenginį per adapterį. „PadForge“ jį naudoja šiame kompiuteryje, o „Nuotolinis ryšys“ siunčia jį į kitą kompiuterį, kuriame veikia „PadForge“.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>„PadForge“ skaito dvi svirteles, o čia minima trečioji.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Vairo emuliavimas nebuvo perkeltas. Priskirkite vairą skiltyje „Priskyrimai“.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Šis profilis nurodo specialų veiksmą, kurio nėra faile Actions.xml šalia jo aplanko „Profiles“: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Šis nustatymas nebuvo perkeltas: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD neleido šioms įvestims pasiekti „Windows“. Puslapyje „Įrenginiai“ įjunkite „Sunaudoti priskirtas įvestis“ įrenginiui {0}, kuris sustabdo šio profilio priskirtas įvestis.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Programoje reWASD {0} vis tiek pasiekia „Windows“, nes failas jį priskiria be atskyrimo. Įjungus „Sunaudoti priskirtas įvestis“, „PadForge“ jį sulaiko.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Jo submeniu tapo atskirais meniu. Kiekvienas atsidaro, kai svirtelę atleidžiate ties jo lizdu.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Patvirtina, kai svirtelė grįžta į centrą arba sluoksnis baigiasi. reWASD mygtukas „Taikyti“ nenaudojamas.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Jo submeniu tapo atskirais meniu. Kiekvienas atsidaro, kai atleidžiate valdymo elementą ties jo lizdu.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Patvirtina, kai atleidžiate valdymo elementą arba kai baigiasi sluoksnis. reWASD mygtukas „Taikyti“ nenaudojamas.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Šiame faile du valdikliai laikomi atskirai. Programoje „PadForge“ šiuos priskyrimus suaktyvina bet kuris lizdo valdiklis.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Judėjimo greitis arba mostas nebuvo perkelti.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Šie nebuvo perkelti. Nustatykite juos skiltyje „Judesys ir lietimas“.</value></data>
@@ -6371,8 +6371,8 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>DS4Windows nustatydavo žymeklį ten, kur nukreipta svirtelė. Programoje „PadForge“ svirtelė vietoj to judina žymeklį.</value></data>
   <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>{0} skaito svirtelę prieš jos pasukimą. DS4Windows skaitė po jo.</value></data>
   <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>{0} skaito svirtelės kampą prieš jos zonas ir kreivę. DS4Windows skaitė po jų.</value></data>
-  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows radialinės svirtelės {0} formuoja pagal stūmimo kampą. „PadForge“ svirtelės kortelė tiesų stūmimą atkuria vienodai, o įstrižą skirtingai.</value></data>
-  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows giroskopo nejautros zoną kiekvienoje ašyje keičia pagal judesio kampą. „PadForge“ nuo kiekvienos ašies atima visą nejautros zoną, todėl tiesus judesys atkuriamas vienodai, o lėtas įstrižas prasideda vėliau.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows radialinės svirtelės {0} formuoja pagal stūmimo kampą. „PadForge“ svirtelės kortelė tiesų stūmimą apdoroja vienodai, o įstrižą skirtingai.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows giroskopo nejautros zoną kiekvienoje ašyje keičia pagal judesio kampą. „PadForge“ nuo kiekvienos ašies atima visą nejautros zoną, todėl tiesus judesys veikia vienodai, o lėtas įstrižas prasideda vėliau.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Sluoksniai derina {0} skirtingai, todėl kiekvienas išlaiko savo derinimą, o kreivė perkeliama kaip artimiausia laipsninė kreivė.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX tai saugo kaip {0} ir neskelbia, ką reiškia jo skaičiai.</value></data>
   <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX nenurodo tam vieneto, todėl „PadForge“ naudoja savąjį.</value></data>
@@ -6415,7 +6415,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Perkelti šiuos įrankius</value></data>
   <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Tinklelis</value></data>
   <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Automatiškai pritaikyti</value></data>
-  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Atmeta šio ekrano išdėstymą ir pritaiko valdiklį čia pagal išdėstymą, sukurtą kitam ekrano laikymo būdui.</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Atmeta šio ekrano išdėstymą ir pritaiko pultelį čia pagal išdėstymą, sukurtą kitam ekrano laikymo būdui.</value></data>
   <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Atlikta</value></data>
   <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Apvalus</value></data>
   <data name="TouchController_Arrange_Slide" xml:space="preserve"><value>Slydimas</value></data>
@@ -6423,8 +6423,8 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Užrašas</value></data>
   <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Pritaikyta šiam ekranui. Perkelkite valdymo elementą, kad išdėstytumėte čia.</value></data>
   <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Pirmiausia pridėkite bent vieną valdymo elementą.</value></data>
-  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Valdiklyje gali būti ne daugiau kaip {0} valdymo elementų.</value></data>
-  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Valdiklis neišsaugotas.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Pultelyje gali būti ne daugiau kaip {0} valdymo elementų.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Pultelis neišsaugotas.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>Rodyti paveikslėlių: {0}, {1} × {2} ms, kol bus kita rodymo ar režimo makrokomanda</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>Importuoti profilį</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}, {1} failas.</value></data>
@@ -6612,7 +6612,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Bet kuri šiam lizdui priskirto įrenginio įvestis, taip pat jutiklinio skydelio gestas ar meniu langelis, arba dvi kartu laikomos įvestys. Ta pati įvestis klaviatūrą ir uždaro, nebent ją naudoja ir klaviatūros valdiklis. Tuščia reiškia, kad klaviatūra neturi savos ją atidarančios įvesties.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Nustatyti „Atidaroma su“ iš naujo</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Atidaryti teksto laukams</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows programose ir naršyklėse, be mygtuko. Žaidimai patys piešia savo teksto laukus, todėl žaidime ji atsidaro naudojant aukščiau nurodytą įvestį arba savo sluoksniu, kai įjungta „Sluoksnis laiko meniu atidarytą“.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows programose ir naršyklėse, be mygtuko. Žaidimai patys piešia savo teksto laukus, o šie klaviatūros neatidaro.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Kryptinis klavišas</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Veiksmo mygtukai</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Klaviatūros valdikliai</value></data>
@@ -6752,7 +6752,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>Nukopijuota.</value></data>
   <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>Nenukopijuota. „Windows“ neleido „PadForge“ naudoti mainų srities.</value></data>
   <data name="Extras_Automation_Message_Format" xml:space="preserve"><value>Prisijunkite prie „PadForge“, valdiklių priskyrimo programos mano kompiuteryje. Tai vietinis MCP serveris, veikiantis per stdio: komanda yra {0}, su argumentu --mcp. JSON nustatymai: {1} Prisijungę pirmiausia iškvieskite jo būsenos įrankį, tada paklauskite, ką noriu nustatyti, pavyzdžiui: „Parodyk, kur priskirti mano valdiklio gaidukus.“</value></data>
-  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>Automatizavimas išjungtas. Pirmiausia įjunkite jį programoje „PadForge“ skiltyje „Priedai“, „Automatizavimas“.</value></data>
+  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>Automatizavimas išjungtas. Pirmiausia įjunkite jį programoje „PadForge“ skiltyje „Papildai“, „Automatizavimas“.</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>Leidžiamos programos</value></data>
   <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>Programa, kuri nori lygio Skaitymas ar aukštesnio, paklausia vieną kartą, pirmą kartą prisijungdama, ir gauna prašomą lygį, ne aukštesnį už pirmiau nurodytą. Aukščiau pridėtas asistentas jau yra leidžiamas.</value></data>
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}. {1}. {2}</value></data>
@@ -6764,12 +6764,12 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Prisijungę iš interneto: {0}. Spustelėkite, kad atidarytumėte Automatizavimą.</value></data>
   <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Šį kompiuterį stebi: {0}. Spustelėkite, kad atvertumėte puslapį „Nuotolinis žaidimas“.</value></data>
   <data name="Main_Watched_Format" xml:space="preserve"><value>Šį kompiuterį stebi: {0}</value></data>
-  <data name="SdlMapping_Title" xml:space="preserve"><value>SDL susiejimas</value></data>
+  <data name="SdlMapping_Title" xml:space="preserve"><value>SDL priskyrimas</value></data>
   <data name="SdlMapping_ReadAs" xml:space="preserve"><value>Nuskaitoma kaip</value></data>
   <data name="SdlMapping_From" xml:space="preserve"><value>Iš</value></data>
   <data name="SdlMapping_Gamepad_Format" xml:space="preserve"><value>Žaidimų pultas „{0}“</value></data>
-  <data name="SdlMapping_Joystick" xml:space="preserve"><value>Vairalazdė. SDL jai susiejimo neturi.</value></data>
-  <data name="SdlMapping_ReadRaw" xml:space="preserve"><value>Vairalazdė. „PadForge“ skaito ją neapdorotą, todėl SDL susiejimas nenaudojamas.</value></data>
+  <data name="SdlMapping_Joystick" xml:space="preserve"><value>Vairalazdė. SDL jai priskyrimo neturi.</value></data>
+  <data name="SdlMapping_ReadRaw" xml:space="preserve"><value>Vairalazdė. „PadForge“ skaito ją neapdorotą, todėl SDL priskyrimas nenaudojamas.</value></data>
   <data name="SdlMapping_PadForgeDeviceMapped" xml:space="preserve"><value>Vairalazdė, išdėstyta kaip žaidimų pultas pagal jūsų eilutę.</value></data>
   <data name="SdlMapping_Stopped" xml:space="preserve"><value>SDL skaito įrenginius, kol veikia variklis.</value></data>
   <data name="SdlMapping_Away" xml:space="preserve"><value>Įrenginys neprijungtas. SDL jį perskaitys, kai jis bus prijungtas.</value></data>
@@ -6780,17 +6780,17 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="SdlMapping_From_Downloaded_Format" xml:space="preserve"><value>Atsisiųsta {0}</value></data>
   <data name="SdlMapping_From_PadForge" xml:space="preserve"><value>„PadForge“ savasis failas</value></data>
   <data name="SdlMapping_From_Yours_Format" xml:space="preserve"><value>Jūsų, pridėta {0}</value></data>
-  <data name="SdlMapping_Copy" xml:space="preserve"><value>Kopijuoti SDL susiejimą</value></data>
-  <data name="SdlMapping_CopyTip" xml:space="preserve"><value>Padeda įrenginio susiejimą į mainų sritį kaip bendruomenės duomenų bazės eilutę, su įrenginio ID, kurio kontrolinė suma ir versija nunulintos.</value></data>
-  <data name="SdlMapping_Paste" xml:space="preserve"><value>Įklijuoti SDL susiejimą…</value></data>
+  <data name="SdlMapping_Copy" xml:space="preserve"><value>Kopijuoti SDL priskyrimą</value></data>
+  <data name="SdlMapping_CopyTip" xml:space="preserve"><value>Padeda įrenginio priskyrimą į mainų sritį kaip bendruomenės duomenų bazės eilutę, su įrenginio ID, kurio kontrolinė suma ir versija nunulintos.</value></data>
+  <data name="SdlMapping_Paste" xml:space="preserve"><value>Įklijuoti SDL priskyrimą…</value></data>
   <data name="SdlMapping_PasteTip" xml:space="preserve"><value>Priima šio įrenginio eilutę, ją patikrina, išsaugo kaip jūsų ir iškart pritaiko.</value></data>
-  <data name="SdlMapping_Find" xml:space="preserve"><value>Rasti susiejimą…</value></data>
+  <data name="SdlMapping_Find" xml:space="preserve"><value>Rasti priskyrimą…</value></data>
   <data name="SdlMapping_FindTip" xml:space="preserve"><value>Pagal pavadinimą ieško tarp visų eilučių, kurias turi „PadForge“, ir pritaiko pasirinktą šiam įrenginiui, skirta klonui, kurio ID skiriasi.</value></data>
   <data name="SdlMapping_Guess" xml:space="preserve"><value>Atspėti išdėstymą</value></data>
   <data name="SdlMapping_GuessTip" xml:space="preserve"><value>Atspėja žaidimų pulto išdėstymą pagal įrenginio ašis, mygtukus ir kryptinius jungiklius, kai jo nežino jokia duomenų bazė. Patikrinkite skiltyje Įvesties bandymas.</value></data>
   <data name="SdlMapping_RemoveMine" xml:space="preserve"><value>Pašalinti mano</value></data>
   <data name="SdlMapping_RemoveMineNote" xml:space="preserve"><value>Pašalinti mano grąžina ankstesnę eilutę ir valdiklių eilutes.</value></data>
-  <data name="SdlMapping_MapAgain" xml:space="preserve"><value>Susieti iš naujo</value></data>
+  <data name="SdlMapping_MapAgain" xml:space="preserve"><value>Priskirti iš naujo</value></data>
   <data name="SdlMapping_MapAgainTip" xml:space="preserve"><value>Iš naujo sukuria įrenginio eilutes kiekviename valdiklyje, kuriame jis yra, pagal SDL išdėstymą, kaip tai daro priskyrimas.</value></data>
   <data name="SdlMapping_CommunityLink" xml:space="preserve"><value>Bendruomenės duomenų bazės puslapis</value></data>
   <data name="SdlMapping_More_Format" xml:space="preserve"><value>Eilutė ir kuo ji skiriasi nuo {0}</value></data>
@@ -6811,27 +6811,27 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="SdlMapping_LeftOut_Keys" xml:space="preserve"><value>klaviatūros ir pelės išvesčių</value></data>
   <data name="SdlMapping_LeftOut_Actions" xml:space="preserve"><value>turbo, perjungiklių ir kitų veiksmų</value></data>
   <data name="SdlMapping_ListAnd_Format" xml:space="preserve"><value>{0} ir {1}</value></data>
-  <data name="SdlMapping_CopyNothing" xml:space="preserve"><value>Nėra ką kopijuoti: SDL šiam įrenginiui susiejimo neturi, o jis nėra jokiame valdiklyje.</value></data>
-  <data name="SdlMapping_CopyUnreadable" xml:space="preserve"><value>Nėra ką kopijuoti: „PadForge“ negali perskaityti SDL susiejimo šiam įrenginiui, o nė viena jo valdiklių eilutė nepateikia SDL formos priimamo susiejimo.</value></data>
-  <data name="SdlMapping_CopyNothingInRows_Format" xml:space="preserve"><value>Nėra ką kopijuoti: SDL šiam įrenginiui susiejimo neturi, o nė viena {0} eilutė neskaito jo mygtukų, ašių ar kryptukų taip, kaip priima SDL forma.</value></data>
-  <data name="SdlMapping_CopyOnlyLeftOut_Format" xml:space="preserve"><value>Nėra ką kopijuoti: SDL šiam įrenginiui susiejimo neturi, o {0} eilutės jį skaito tik dėl {1}, ko SDL forma negali laikyti.</value></data>
-  <data name="SdlMapping_CopyNotRead" xml:space="preserve"><value>Nėra ką kopijuoti: „PadForge“ dabar negali perskaityti SDL susiejimo šiam įrenginiui, o jis nėra jokiame valdiklyje.</value></data>
-  <data name="SdlMapping_CopyNotReadInRows_Format" xml:space="preserve"><value>Nėra ką kopijuoti: „PadForge“ dabar negali perskaityti SDL susiejimo šiam įrenginiui, o nė viena {0} eilutė nepateikia SDL formos priimamo susiejimo.</value></data>
+  <data name="SdlMapping_CopyNothing" xml:space="preserve"><value>Nėra ką kopijuoti: SDL šiam įrenginiui priskyrimo neturi, o jis nėra jokiame valdiklyje.</value></data>
+  <data name="SdlMapping_CopyUnreadable" xml:space="preserve"><value>Nėra ką kopijuoti: „PadForge“ negali perskaityti SDL priskyrimo šiam įrenginiui, o nė viena jo valdiklių eilutė nepateikia SDL formos priimamo priskyrimo.</value></data>
+  <data name="SdlMapping_CopyNothingInRows_Format" xml:space="preserve"><value>Nėra ką kopijuoti: SDL šiam įrenginiui priskyrimo neturi, o nė viena {0} eilutė neskaito jo mygtukų, ašių ar kryptukų taip, kaip priima SDL forma.</value></data>
+  <data name="SdlMapping_CopyOnlyLeftOut_Format" xml:space="preserve"><value>Nėra ką kopijuoti: SDL šiam įrenginiui priskyrimo neturi, o {0} eilutės jį skaito tik dėl {1}, ko SDL forma negali laikyti.</value></data>
+  <data name="SdlMapping_CopyNotRead" xml:space="preserve"><value>Nėra ką kopijuoti: „PadForge“ dabar negali perskaityti SDL priskyrimo šiam įrenginiui, o jis nėra jokiame valdiklyje.</value></data>
+  <data name="SdlMapping_CopyNotReadInRows_Format" xml:space="preserve"><value>Nėra ką kopijuoti: „PadForge“ dabar negali perskaityti SDL priskyrimo šiam įrenginiui, o nė viena {0} eilutė nepateikia SDL formos priimamo priskyrimo.</value></data>
   <data name="SdlMapping_ClipboardBusy" xml:space="preserve"><value>Mainų sritį naudoja kita programa. Niekas nenukopijuota.</value></data>
   <data name="SdlMapping_Removed" xml:space="preserve"><value>Jūsų eilutė pašalinta. Įrenginys skaitomas taip, kaip prieš ją.</value></data>
-  <data name="SdlMapping_MappedAgain_Format" xml:space="preserve"><value>Susieta iš naujo pagal SDL išdėstymą: {0}.</value></data>
+  <data name="SdlMapping_MappedAgain_Format" xml:space="preserve"><value>Priskirta iš naujo pagal SDL išdėstymą: {0}.</value></data>
   <data name="SdlMapping_Applied" xml:space="preserve"><value>Naudojama dabar. Eilutė yra jūsų ir šiam įrenginiui turi pirmenybę.</value></data>
   <data name="SdlMapping_AppliesAtStart" xml:space="preserve"><value>Išsaugota kaip jūsų. Ji naudojama, kai veikia variklis ir įrenginys prijungtas.</value></data>
   <data name="SdlMapping_SdlRefused" xml:space="preserve"><value>SDL eilutės nepriėmė. Šiam įrenginiui niekas nepasikeitė.</value></data>
   <data name="SdlMapping_Full_Format" xml:space="preserve"><value>Neišsaugota. „PadForge“ saugo iki {0:N0} jūsų eilučių ir dabar jų jau tiek yra.</value></data>
-  <data name="SdlMappingDialog_Title" xml:space="preserve"><value>Įklijuoti SDL susiejimą</value></data>
-  <data name="SdlMappingDialog_PasteTitle_Format" xml:space="preserve"><value>Įklijuoti SDL susiejimą įrenginiui {0}</value></data>
-  <data name="SdlMappingDialog_FindTitle_Format" xml:space="preserve"><value>Rasti susiejimą įrenginiui {0}</value></data>
+  <data name="SdlMappingDialog_Title" xml:space="preserve"><value>Įklijuoti SDL priskyrimą</value></data>
+  <data name="SdlMappingDialog_PasteTitle_Format" xml:space="preserve"><value>Įklijuoti SDL priskyrimą įrenginiui {0}</value></data>
+  <data name="SdlMappingDialog_FindTitle_Format" xml:space="preserve"><value>Rasti priskyrimą įrenginiui {0}</value></data>
   <data name="SdlMappingDialog_GuessTitle_Format" xml:space="preserve"><value>Atspėti išdėstymą įrenginiui {0}</value></data>
   <data name="SdlMappingDialog_AddTitle" xml:space="preserve"><value>Pridėti eilutes iš failo arba mainų srities</value></data>
   <data name="SdlMappingDialog_Paste" xml:space="preserve"><value>Įklijuoti</value></data>
   <data name="SdlMappingDialog_OpenFile" xml:space="preserve"><value>Atidaryti failą…</value></data>
-  <data name="SdlMappingDialog_FileFilter" xml:space="preserve"><value>Susiejimų failai (*.txt)</value></data>
+  <data name="SdlMappingDialog_FileFilter" xml:space="preserve"><value>Priskyrimų failai (*.txt)</value></data>
   <data name="SdlMappingDialog_FileTooLarge" xml:space="preserve"><value>Failas didesnis nei 4 MB. Visas bendruomenės failas yra apie 0.6 MB.</value></data>
   <data name="SdlMappingDialog_Search" xml:space="preserve"><value>Ieškoti pagal pavadinimą, ID arba VID:PID</value></data>
   <data name="SdlMappingDialog_FindList" xml:space="preserve"><value>Eilutės, kurias turi „PadForge“</value></data>
@@ -6839,7 +6839,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="SdlMappingDialog_FindNote_Format" xml:space="preserve"><value>Pasirinkta eilutė taikoma įrenginiui {0} su jo paties ID, per tą pačią patikrą ir tą patį pasirinkimą kaip Įklijuoti.</value></data>
   <data name="SdlMappingDialog_FindStopped" xml:space="preserve"><value>Variklis sustabdytas, todėl sąraše nėra eilučių, kurias laiko SDL, tiek jos pačios, tiek į ją įtrauktos bendruomenės kopijos. Jos bus išvardytos, kai variklis veiks.</value></data>
   <data name="SdlMappingDialog_FindNoAnswer" xml:space="preserve"><value>SDL laiku neatsakė, todėl sąraše nėra eilučių, kurias ji laiko, tiek jos pačios, tiek į ją įtrauktos bendruomenės kopijos.</value></data>
-  <data name="SdlMappingDialog_RowBox" xml:space="preserve"><value>SDL susiejimo eilutė</value></data>
+  <data name="SdlMappingDialog_RowBox" xml:space="preserve"><value>SDL priskyrimo eilutė</value></data>
   <data name="SdlMappingDialog_ForThisDevice" xml:space="preserve"><value>Šio įrenginio eilutė.</value></data>
   <data name="SdlMappingDialog_GuessLead" xml:space="preserve"><value>Atspėtas išdėstymas.</value></data>
   <data name="SdlMappingDialog_Detail_ItsId_Format" xml:space="preserve"><value>Windows, laukų: {0}, jos ID atitinka šį įrenginį.</value></data>
@@ -6853,7 +6853,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="SdlMappingDialog_Detail_PadForge_One_Format" xml:space="preserve"><value>{0} laukas. SDL šio įrenginio neskaito, todėl „PadForge“ išdėsto jo įvestis pagal eilutę.</value></data>
   <data name="SdlMappingDialog_Detail_LeftOut_Format" xml:space="preserve"><value>„PadForge“ šiems laukams paprasto mygtuko ar ašies neturi ir jų praleidžia: {0}.</value></data>
   <data name="SdlMappingDialog_Detail_Guess_One_Format" xml:space="preserve"><value>{0} laukas, pagal įrenginio ašis, mygtukus ir kryptinius jungiklius. Patikrinkite Įvesties bandymas, tada palikite arba pakeiskite čia.</value></data>
-  <data name="SdlMappingDialog_Remaps_Format" xml:space="preserve"><value>Tai pakeičia, kaip skaitomas {0}. Jo eilutės: {1} susiejamos iš naujo pagal naują išdėstymą.</value></data>
+  <data name="SdlMappingDialog_Remaps_Format" xml:space="preserve"><value>Tai pakeičia, kaip skaitomas {0}. Jo eilutės: {1} priskiriamos iš naujo pagal naują išdėstymą.</value></data>
   <data name="SdlMappingDialog_NoController_Format" xml:space="preserve"><value>Tai pakeičia, kaip skaitomas {0}. Jis nėra jokiame valdiklyje, todėl jokios eilutės nesikeičia.</value></data>
   <data name="SdlMappingDialog_Shortcuts_Format" xml:space="preserve"><value>Profilių spartieji klavišai, kurie skaito {0}, išlaiko įvestis, į kurias buvo nustatyti.</value></data>
   <data name="SdlMappingDialog_Note" xml:space="preserve"><value>Eilutė PadForge.xml išsaugoma kaip jūsų ir šiam įrenginiui turi pirmenybę prieš bet kurį kitą šaltinį. Pašalinti mano grąžina senąją eilutę ir senąsias eilutes.</value></data>
@@ -6872,13 +6872,13 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="SdlMappingDialog_Refused_Name" xml:space="preserve"><value>Eilutės pavadinimas tuščias, ilgesnis nei 128 simboliai, turi SDL skaitomą lauko žymą, pavyzdžiui, „type:“, arba turi simbolį, kuris nėra raidė, skaitmuo, skyrybos ženklas, simbolis ar paprastas tarpas.</value></data>
   <data name="SdlMappingDialog_Refused_Hint" xml:space="preserve"><value>Eilutėje yra užuomina arba Android laukas, kurio „PadForge“ nepriima.</value></data>
   <data name="SdlMappingDialog_Refused_UnknownField" xml:space="preserve"><value>Eilutėje yra laukas, kurio SDL nepažįsta.</value></data>
-  <data name="SdlMappingDialog_Refused_BadBinding" xml:space="preserve"><value>Susiejimas nėra SDL formos, pavyzdžiui, b3, a2, +a2, a2~ ar h0.4.</value></data>
+  <data name="SdlMappingDialog_Refused_BadBinding" xml:space="preserve"><value>Priskyrimas nėra SDL formos, pavyzdžiui, b3, a2, +a2, a2~ ar h0.4.</value></data>
   <data name="SdlMappingDialog_Refused_RepeatedField" xml:space="preserve"><value>Eilutėje tas pats laukas nurodytas du kartus.</value></data>
   <data name="SdlMappingDialog_Refused_TooLong" xml:space="preserve"><value>Eilutė ilgesnė nei 1 024 simboliai.</value></data>
   <data name="SdlMappingDialog_Refused_NoBindings" xml:space="preserve"><value>Eilutė nesieja jokio valdiklio.</value></data>
   <data name="Settings_More_ControllerDatabase" xml:space="preserve"><value>Iš kur atsisiunčiama, jūsų pačių eilutės</value></data>
   <data name="ControllerDatabase_YourRows" xml:space="preserve"><value>Jūsų eilutės</value></data>
-  <data name="ControllerDatabase_YourRowsTip" xml:space="preserve"><value>Eilutės, kurias pridedate čia arba įklijuojate įrenginio kortelėje SDL susiejimas, savo įrenginiams turi pirmenybę prieš bet kurį kitą šaltinį ir išlieka po atstatymo.</value></data>
+  <data name="ControllerDatabase_YourRowsTip" xml:space="preserve"><value>Eilutės, kurias pridedate čia arba įklijuojate įrenginio kortelėje SDL priskyrimas, savo įrenginiams turi pirmenybę prieš bet kurį kitą šaltinį ir išlieka po atstatymo.</value></data>
   <data name="ControllerDatabase_AddRows" xml:space="preserve"><value>Pridėti eilutes iš failo arba mainų srities…</value></data>
   <data name="ControllerDatabase_Rows_Format" xml:space="preserve"><value>Eilučių: {0:N0}. Jūsų eilutės viršesnės už visus kitus šaltinius.</value></data>
   <data name="ControllerDatabase_Rows_One_Format" xml:space="preserve"><value>{0:N0} eilutė, jūsų eilutės viršesnės už visus kitus šaltinius.</value></data>
@@ -6951,7 +6951,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Extras_Automation_Scripts_Checking" xml:space="preserve"><value>Tikrinama…</value></data>
   <data name="Extras_Automation_Scripts_Installing" xml:space="preserve"><value>Diegiama…</value></data>
   <data name="Extras_Automation_Scripts_CheckFailed_Format" xml:space="preserve"><value>„PadForge“ nepavyko to patikrinti: {0}</value></data>
-  <data name="Extras_Automation_Scripts_Hint" xml:space="preserve"><value>Įdiegti padeda „PadForge“ biblioteką ten, kur tą kalbą randa. Ją įkeliantis scenarijus skaito įrenginius ir valdo susiejimus pirmiau nurodytu lygiu.</value></data>
+  <data name="Extras_Automation_Scripts_Hint" xml:space="preserve"><value>Įdiegti padeda „PadForge“ biblioteką ten, kur tą kalbą randa. Ją įkeliantis scenarijus skaito įrenginius ir valdo priskyrimus pirmiau nurodytu lygiu.</value></data>
   <data name="Extras_More_Scripts" xml:space="preserve"><value>Išsaugoti biblioteką bet kur</value></data>
   <data name="Extras_Automation_Scripts_Installed" xml:space="preserve"><value>Įdiegtos kopijos</value></data>
   <data name="Extras_Automation_Scripts_RemoveAll" xml:space="preserve"><value>Šalinti visas</value></data>
@@ -6983,7 +6983,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>„PadForge“ paleidžia pagalbinę programą, veikiančią su tomis pačiomis teisėmis kaip „PadForge“ ir klausančią tik šiame kompiuteryje, o jūsų pasirinkta tunelio programa suteikia jai viešą adresą. Žiniatinklio asistentas patenka tik tada, kai leidžiate jo prisijungimą „PadForge“ klausimų kortelėje, ir veikia aukščiau nurodytu lygiu.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Prievadas</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Keisti…</value></data>
-  <data name="Net_Note_Rule" xml:space="preserve"><value>Skambučiai ir jų raktas šiuo tinklu keliauja nešifruoti. „Windows“ užkardos taisyklė, kurią „PadForge“ sukuria šiam prievadui, nurodo tik privačius tinklus.</value></data>
+  <data name="Net_Note_Rule" xml:space="preserve"><value>Iškvietimai ir jų raktas šiuo tinklu keliauja nešifruoti. „Windows“ užkardos taisyklė, kurią „PadForge“ sukuria šiam prievadui, nurodo tik privačius tinklus.</value></data>
   <data name="Net_Port_Taken_Format" xml:space="preserve"><value>Prievadu {0} naudojasi kita programa. Pakeiskite jį, kad pasiektumėte „PadForge“ iš šio tinklo.</value></data>
   <data name="Net_Port_NoReservation_Format" xml:space="preserve"><value>„Windows“ neturi „PadForge“ pagalbininko rezervacijos prievadui {0}. Išjunkite ir vėl įjunkite šią parinktį, ir „PadForge“ ją sukurs iš naujo.</value></data>
   <data name="Net_Port_Failed_Format" xml:space="preserve"><value>„PadForge“ pagalbininkas negalėjo klausytis prievado {0}. Pakeiskite prievadą arba išjunkite ir vėl įjunkite šią parinktį.</value></data>
@@ -7006,7 +7006,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Net_Add_NoName" xml:space="preserve"><value>Suteikite jam pavadinimą.</value></data>
   <data name="Net_Add_Full_Format" xml:space="preserve"><value>„PadForge“ laiko ne daugiau kaip {0} tinklo raktų. Pirmiausia vieną atšaukite.</value></data>
   <data name="Net_Key_Title_Format" xml:space="preserve"><value>Raktas: {0}</value></data>
-  <data name="Net_Key_Subtitle" xml:space="preserve"><value>Jis rodomas tik vieną kartą. „PadForge“ saugo tik jo maišą, todėl nukopijuokite jį dabar. Atšaukimas skiltyje „Šio tinklo asistentai“ jį nutraukia.</value></data>
+  <data name="Net_Key_Subtitle" xml:space="preserve"><value>Jis rodomas tik vieną kartą. „PadForge“ saugo tik jo maišą, todėl nukopijuokite jį dabar. Mygtukas „Atšaukti leidimą“ skiltyje „Šio tinklo asistentai“ jį nutraukia.</value></data>
   <data name="Net_Key_Label" xml:space="preserve"><value>Raktas</value></data>
   <data name="Net_Key_For" xml:space="preserve"><value>Skirta</value></data>
   <data name="Net_Key_Other" xml:space="preserve"><value>Bet kuris kitas pagrindinis kompiuteris</value></data>
@@ -7119,7 +7119,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Net lėčiausias lygis šiame kompiuteryje reikalauja daugiau, todėl parenkamas lėčiausias.</value></data>
   <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Panaikinti priskyrimą šiam valdikliui</value></data>
   <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Panaikinti įrenginio priskyrimą</value></data>
-  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} nebevaldys {1}, o jo įvestys bus pašalintos iš šio valdiklio susiejimų.</value></data>
+  <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} nebevaldys {1}, o jo įvestys bus pašalintos iš šio valdiklio priskyrimų.</value></data>
   <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>Jis nevaldo jokio kito valdiklio, todėl jam išjungiami Slėpti nuo žaidimų (HidHide) ir Sulaikyti priskirtas įvestis (perėmimas).</value></data>
   <data name="Common_Unassign" xml:space="preserve"><value>Panaikinti priskyrimą</value></data>
   <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>Pasirinkta įrenginių: {0}</value></data>
@@ -7207,9 +7207,9 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Watch_Card_Line" xml:space="preserve"><value>Matykite ir girdėkite susietą kompiuterį čia ir žaiskite jame savo valdikliais.</value></data>
   <data name="Watch_Card_None" xml:space="preserve"><value>Čia rodomi prisijungę susieti kompiuteriai, kuriuose yra „PadForge“ 7 ar naujesnė versija. Susiekite kompiuterį puslapyje [Nuotolinis ryšys].</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Žaidimas išskirtiniu viso ekrano režimu slepia „{0}“ (ekranas: {1}). Paleiskite žaidimą lango arba be rėmelių režimu.</value></data>
-  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Nepasirinktas joks pultelis. Pasirinkite jį kortelėje „Pads“ arba sukurkite naują per „Naujas pultelis“.</value></data>
-  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Pasirinktas valdiklis dingo. Pasirinkite kitą skiltyje „Valdikliai“.</value></data>
-  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Variklis sustabdytas. Valdiklis rodomas, kai tik variklis paleidžiamas.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Nepasirinktas joks pultelis. Pasirinkite jį kortelėje „Pultai“ arba sukurkite naują per „Naujas pultelis“.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Pasirinktas pultelis dingo. Pasirinkite kitą kortelėje „Pultai“.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Variklis sustabdytas. Pultelis rodomas, kai tik variklis paleidžiamas.</value></data>
   <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>pagrindinis ekranas</value></data>
   <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>ekranas {0}</value></data>
   <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Pultai</value></data>
@@ -7229,9 +7229,9 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Nepermatomumas</value></data>
   <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Kiek vientisi valdymo elementai, kai nenaudojami. Paspaustas elementas šviečia visu ryškumu.</value></data>
   <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Blukti, kai nenaudojama</value></data>
-  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Valdiklis išblėsta po tiek laiko nuo paskutinio prisilietimo. Pirmas prisilietimas jį sugrąžina.</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Pultelis išblėsta po tiek laiko nuo paskutinio prisilietimo. Pirmas prisilietimas jį sugrąžina.</value></data>
   <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Blukti, kol žaidžiama kitu įrenginiu</value></data>
-  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Valdiklis išblėsta, kol kitas to paties virtualaus valdiklio įrenginys siunčia įvestį, pavyzdžiui, rankinio kompiuterio įmontuotas valdiklis.</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Pultelis išblėsta, kol kitas to paties virtualaus valdiklio įrenginys siunčia įvestį, pavyzdžiui, rankinio kompiuterio įmontuotas valdiklis.</value></data>
   <data name="Extras_TouchController_Size" xml:space="preserve"><value>Dydis</value></data>
   <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Užrašai</value></data>
   <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Kaip parašyta</value></data>
@@ -7253,10 +7253,10 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Trumpas impulsas to paties virtualaus valdiklio vibracijos įrenginiuose, pavyzdžiui, rankinio kompiuterio įmontuotame valdiklyje.</value></data>
   <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Ekranas</value></data>
   <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Slėpti įrašuose</value></data>
-  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Valdiklis lieka ekrane, bet į ekrano nuotraukas, įrašus ir transliacijas nepatenka.</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Pultelis lieka ekrane, bet į ekrano nuotraukas, įrašus ir transliacijas nepatenka.</value></data>
   <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>„Windows“ gestai</value></data>
   <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Atverti jutiklinio ekrano nustatymus</value></data>
-  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>„Windows“ trijų ir keturių pirštų gestai veikia virš visų langų, taip pat ir virš valdiklio. Išjunkite juos „Windows“ lietimo nustatymuose. Pradiniai šablonai laiko valdymo elementus atokiau nuo kairiojo ir dešiniojo ekrano kraštų, kur „Windows“ priima braukimus nuo krašto.</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>„Windows“ trijų ir keturių pirštų gestai veikia virš visų langų, taip pat ir virš pultelio. Išjunkite juos „Windows“ lietimo nustatymuose. Pradiniai šablonai laiko valdymo elementus atokiau nuo kairiojo ir dešiniojo ekrano kraštų, kur „Windows“ priima braukimus nuo krašto.</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pultelis yra eilutė „Jutiklinis valdiklis“ skiltyje [Įrenginiai], priskiriama kaip bet kuris valdiklis.</value></data>
   <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>„Rodyti / slėpti jutiklinį valdiklį“, „Rodyti jutiklinio valdiklio pultelį“ ir „Jutiklinis valdiklis (kol laikoma)“ yra veiksmai valdiklio skiltyje [Makrokomandos ir meniu].</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Pultelis rodomas virš langų režimu ir be rėmelių veikiančių žaidimų. Žaidimas išskirtiniu viso ekrano režimu jį slepia, todėl paleiskite jį lango ar be rėmelių režimu.</value></data>

@@ -117,7 +117,7 @@ namespace PadForge.Engine
         bool IsConnected { get; }
 
         /// The pad slot index this VC currently occupies. Set by RegisterFeedbackCallback
-        /// and moved by RetargetToPad after a slot reorder, so feedback callbacks
+        /// and moved by RetargetToPads after a slot reorder, so feedback callbacks
         /// write to the correct VibrationStates element. -1 after UnregisterFeedback.
         int FeedbackPadIndex { get; set; }
 
@@ -159,7 +159,7 @@ All six bool extras are set unconditionally. Since HM v1.5.1 the buttonMaps carr
 
 ### FeedbackPadIndex
 
-Tracks which slot this VC occupies for correct `VibrationStates[]` writes. The runtime writers are `RegisterFeedbackCallback` (sets the initial index), `RetargetToPad` (`HMaestroVirtualController.cs`, invoked by `InputManager.RerouteVirtualControllersForReorder` at `InputManager.Step5.VirtualDevices.cs` on intra-group reorder, which also rebuilds the DS5 passthrough and user-effects dispatchers against the new pad), and `UnregisterFeedback` (`HMaestroVirtualController.cs`, parks the index at -1 on destroy so late driver callbacks no-op). The feedback handler reads the property on every callback (not a captured copy), so it always resolves the current slot index after a reorder.
+Tracks which slot this VC occupies for correct `VibrationStates[]` writes. The runtime writers are `RegisterFeedbackCallback` (sets the initial index), `RetargetToPads` (`HMaestroVirtualController.cs`, invoked by `InputManager.RerouteVirtualControllersForReorder` at `InputManager.Step5.VirtualDevices.cs` on intra-group reorder, which moves all of the reorder's controllers together, takes what their games set along with them, and rebuilds the DS5 passthrough and user-effects dispatchers against the new pads), and `UnregisterFeedback` (`HMaestroVirtualController.cs`, parks the index at -1 on destroy so late driver callbacks no-op). The feedback handler reads the property on every callback (not a captured copy), so it always resolves the current slot index after a reorder.
 
 ### Type-Specific Submit Methods
 
@@ -347,9 +347,9 @@ These six, the Bluetooth forms of the Joy-Cons and the Nintendo Switch Online pa
 | `BuildsItsOwnReports` | `bool` | `HMProfile.BuildsItsOwnReports`, read once through `DeviceBuildsReports`. True for a profile that takes a state block and no finished frame. |
 | `_ffbDecoder` | `HMaestroFfbDecoder` | Set when the active profile's HID descriptor contains a PID FFB block (`DescriptorHasPidFfbBlock(descriptorHex)` at `Connect()` time). Includes the synthetic Custom profile and any catalog profile whose FFB capability is wired via `HMProfileBuilder`. Null when the profile has no PID block. |
 | `_fbVibrationStates` | `Vibration[]` | Cached feedback array from `RegisterFeedbackCallback`, read by `TickFfb()` for the per-tick PID re-evaluation on the engine clock. |
-| `_ds5Dispatcher` | `DualSensePassthroughDispatcher` | Per-VC dispatcher forwarding DS5 effect messages (adaptive triggers, lightbar, audio, rumble) to the assigned physical DualSense. Created in `RegisterFeedbackCallback` only when `IsDualSenseVirtual`, and rebuilt by `RetargetToPad`. Torn down first in `Disconnect()`. |
+| `_ds5Dispatcher` | `DualSensePassthroughDispatcher` | Per-VC dispatcher forwarding DS5 effect messages (adaptive triggers, lightbar, audio, rumble) to the assigned physical DualSense. Created in `RegisterFeedbackCallback` only when `IsDualSenseVirtual`, and rebuilt by `RetargetToPads`. Torn down first in `Disconnect()`. |
 | `_userEffectsDispatcher` | `UserEffectsDispatcher` | Synthesizes user-configured trigger / lightbar / audio effects from the attached `DeviceSlotConfig` and forwards them via `SDL_SendGamepadEffect`. Created by `PrepareDeviceEffectsForPublication` when Step 5 publishes the controller, or by `AttachDeviceConfig` when none exists. Torn down in `Disconnect()`. |
-| `_dispatcherLock` | `object` | Orders `AttachDeviceConfig` (UI thread) against `Disconnect` (the poll thread's destroy pass) so a teardown cannot race an attach into a zombie dispatcher. `PrepareDeviceEffectsForPublication`, `ReApplyUserEffects` and `RetargetToPad` take it too. |
+| `_dispatcherLock` | `object` | Orders `AttachDeviceConfig` (UI thread) against `Disconnect` (the poll thread's destroy pass) so a teardown cannot race an attach into a zombie dispatcher. `PrepareDeviceEffectsForPublication`, `ReApplyUserEffects` and `RetargetToPads` take it too. |
 | `_inboundRumblePack` | `long` | Controller-local packed game-feedback state for the rumble-to-audio feature (issue #236). See [Inbound game-feedback pack](#inbound-game-feedback-pack-issue-236). |
 | `_axLeftStickX` .. `_axRightTrigger` | `HMAxis` | Cached wire-axis keys for the profile's first two sticks and two triggers, resolved once at construction from `_profile.AxisMap` so the per-pass hot path avoids re-walking the layout lists. `HMAxis.None` means the slot doesn't exist on the profile and the hot path skips it. |
 | `_axLeftTriggerField`, `_axRightTriggerField` | `HMAxis` | Secondary mirror targets for the trigger rows' own wire-field keys (X360 reads triggers from Vx/Vy while its canonical positions are Z/Rz). `HMAxis.None` when they coincide with the canonical key. Both positions are written so every HM SDK lane reads live trigger values (discussion #130). |

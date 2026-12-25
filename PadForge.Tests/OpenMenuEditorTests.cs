@@ -1,17 +1,22 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Reflection;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Threading;
+using System.Xml.Linq;
 using PadForge.Common.Input;
 using PadForge.Engine;
 using PadForge.Engine.Data;
 using PadForge.Engine.Menus;
 using PadForge.Resources.Strings;
+using PadForge.Services;
 using PadForge.ViewModels;
 using Xunit;
 
@@ -20,9 +25,10 @@ namespace PadForge.Tests
     /// <summary>
     /// Open Menu in the menu editor (#630): the cell's action with its Menu
     /// box, the numbers a new menu may take, a menu's new name and its removal
-    /// wherever another place names it, and the line under an empty Opens With.
-    /// A cell and a macro step hold the menu's number, so a rename changes
-    /// nothing they save, and a menu that is gone stays picked and marked.
+    /// wherever another place names it, a macro that goes to another
+    /// controller, and the line under an empty Opens With. A cell and a macro
+    /// step hold the menu's number, so a rename changes nothing they save, and
+    /// a menu that is gone stays picked and marked.
     /// </summary>
     [Collection("SettingsManagerStatics")]
     public class OpenMenuEditorTests : IDisposable
@@ -30,10 +36,19 @@ namespace PadForge.Tests
         private const string RightStick = "Gamepad RightStick", LeftStick = "Gamepad LeftStick";
 
         private readonly MappingSet[] _sets = SettingsManager.SlotMappingSets;
+        private readonly SettingsCollection _devices = SettingsManager.UserSettings;
 
-        public OpenMenuEditorTests() => SettingsManager.SlotMappingSets = new MappingSet[InputManager.MaxPads];
+        public OpenMenuEditorTests()
+        {
+            SettingsManager.SlotMappingSets = new MappingSet[InputManager.MaxPads];
+            SettingsManager.UserSettings = new SettingsCollection();
+        }
 
-        public void Dispose() => SettingsManager.SlotMappingSets = _sets;
+        public void Dispose()
+        {
+            SettingsManager.SlotMappingSets = _sets;
+            SettingsManager.UserSettings = _devices;
+        }
 
         private static MenuDefinitionEntry Menu(int id, string name, string host = RightStick)
             => new() { MenuId = id, Name = name, CellCount = 4, HasCenter = false, HostDescriptor = host };
@@ -58,6 +73,17 @@ namespace PadForge.Tests
         private static string ByNumber(int id) => string.Format(Strings.Instance.Menu_NewNameFormat, id);
 
         private static string Gone(int id) => string.Format(Strings.Instance.Menu_OpenMenu_Missing_Format, ByNumber(id));
+
+        /// <summary>How a step reads that opens this menu.</summary>
+        private static string Reads(string menu) => string.Format(Strings.Instance.MacroAction_OpenMenu_Format, menu);
+
+        /// <summary>A new list clears a box's pick, so the number has to be
+        /// raised after it.</summary>
+        private static void ListBeforeNumber(List<string> raised, string list, string number)
+        {
+            Assert.Contains(list, raised);
+            Assert.True(raised.IndexOf(number) > raised.IndexOf(list), string.Join(", ", raised));
+        }
 
         // ── The cell's action ────────────────────────────────────
 
@@ -134,6 +160,31 @@ namespace PadForge.Tests
             Assert.Equal((0, 0, (int)Gamepad.B, ""), Held());
             cell.SelectedMenuId = 2;
             Assert.Equal((2, 0, 0, ""), Held());
+            cell.SelectedMacroName = "Jump";
+            cell.SelectedKeyVk = 0x51;
+            Assert.Equal((0, 0x51, 0, ""), Held());
+            cell.SelectedMacroName = "Jump";
+            cell.SelectedButtonFlag = Gamepad.B;
+            Assert.Equal((0, 0, (int)Gamepad.B, ""), Held());
+        }
+
+        /// <summary>The page shows a Menu box once it hears that it may.</summary>
+        [Fact]
+        public void PickingOpenMenu_TellsThePageToShowTheMenuBox()
+        {
+            var raised = new List<string>();
+            var cell = Cell(Editor("One", "Two").Editor);
+            cell.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
+            cell.BindingKind = MenuCellItem.OpenMenuKind;
+            Assert.Contains(nameof(MenuCellItem.ShowMenuPicker), raised);
+            ListBeforeNumber(raised, nameof(MenuCellItem.MenuOptions), nameof(MenuCellItem.SelectedMenuId));
+
+            raised.Clear();
+            var step = new MacroAction();
+            step.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
+            step.Type = MacroActionType.OpenMenu;
+            Assert.Contains(nameof(MacroAction.IsOpenMenuType), raised);
+            ListBeforeNumber(raised, nameof(MacroAction.OpenMenuChoices), nameof(MacroAction.OpenMenuId));
         }
 
         /// <summary>A box whose list was replaced writes back a number below 1,
@@ -190,20 +241,39 @@ namespace PadForge.Tests
 
         // ── The slot's menus, and who names them ─────────────────
 
+        private static void SetMenus(int slot, params MenuDefinitionEntry[] menus)
+        {
+            var set = new MappingSet();
+            set.Menus.AddRange(menus);
+            SettingsManager.SlotMappingSets[slot] = set;
+        }
+
+        /// <summary>A slot with these menus.</summary>
+        private static PadViewModel Slot(int slot, params MenuDefinitionEntry[] menus)
+        {
+            SetMenus(slot, menus);
+            var pad = new PadViewModel(slot);
+            pad.ReloadMenus();
+            return pad;
+        }
+
+        /// <summary>A macro on a slot, with one Open Menu step for each
+        /// number.</summary>
+        private static MacroItem Opens(PadViewModel pad, params int[] menus)
+        {
+            var macro = new MacroItem { Name = "Open" };
+            foreach (int menu in menus)
+                macro.Actions.Add(new MacroAction { Type = MacroActionType.OpenMenu, OpenMenuId = menu });
+            pad.Macros.Add(macro);
+            return macro;
+        }
+
         /// <summary>A pad whose first slot has these menus, and a macro with
         /// one Open Menu step.</summary>
         private static (PadViewModel Pad, MacroAction Step) Pad(int stepOpens, params MenuDefinitionEntry[] menus)
         {
-            var set = new MappingSet();
-            set.Menus.AddRange(menus);
-            SettingsManager.SlotMappingSets[0] = set;
-            var pad = new PadViewModel(0);
-            pad.ReloadMenus();
-            var step = new MacroAction { Type = MacroActionType.OpenMenu, OpenMenuId = stepOpens };
-            var macro = new MacroItem { Name = "Open" };
-            macro.Actions.Add(step);
-            pad.Macros.Add(macro);
-            return (pad, step);
+            var pad = Slot(0, menus);
+            return (pad, Opens(pad, stepOpens).Actions[0]);
         }
 
         private static void Remove(PadViewModel pad, int menuId)
@@ -232,6 +302,61 @@ namespace PadForge.Tests
             Assert.Equal(2, Assert.Single(pad.SelectedMenu.Entry.Items).OpenMenuId);
         }
 
+        /// <summary>An input reads a cell as "Menu 2 Item 1", and keeps that
+        /// text when menu 2 is removed. A new menu under that number would press
+        /// what the removed one pressed. A device counts on its own slot
+        /// alone.</summary>
+        [Theory]
+        [InlineData("nothing", 2)]
+        [InlineData("a mapping", 3)]
+        [InlineData("a key of a mapping", 3)]
+        [InlineData("a layer", 3)]
+        [InlineData("another menu's Opens With", 3)]
+        [InlineData("a macro's trigger", 3)]
+        [InlineData("the gyro of a device", 3)]
+        [InlineData("the gyro of a device on another slot", 2)]
+        [InlineData("the haptic mirror of a device", 3)]
+        public void ANewMenu_TakesNoNumberThatAnInputStillReads(string reader, int number)
+        {
+            const string Input = "Menu 2 Item 1";
+            var (pad, _) = Pad(0, Menu(1, "One"), Menu(2, "Two"));
+            var set = SettingsManager.SlotMappingSets[0];
+            switch (reader)
+            {
+                case "a mapping":
+                    set.Rows.Add(new MappingRow { Target = "ButtonA", Sources = { new MappingSource { Descriptor = Input } } });
+                    break;
+                case "a key of a mapping":
+                    set.Rows.Add(new MappingRow
+                    {
+                        Target = "LeftThumbAxisX",
+                        Sources = { new MappingSource { Kind = "Ramped", ParamUp = "Button 5", ParamDown = Input } },
+                    });
+                    break;
+                case "a layer":
+                    set.ShiftActivators.Add(new ShiftActivator { LayerMask = "Aim", LayerName = "Aim", Descriptor = Input });
+                    break;
+                case "another menu's Opens With":
+                    KeyboardMenuDefaults.SetOpenInput(set.Menus[0], new KeyboardInput(Input));
+                    break;
+                case "a macro's trigger":
+                    pad.Macros[0].TriggerInputs = $"in:{Guid.Empty}:sd:{Input}";
+                    break;
+                case "the gyro of a device":
+                case "the gyro of a device on another slot":
+                    var device = new UserSetting { InstanceGuid = Guid.NewGuid(), MapTo = reader.EndsWith("slot") ? 1 : 0 };
+                    device.SetPadSetting(new PadSetting { GyroActivation = "Aim=Hold,Any,Button 4|" + Input });
+                    SettingsManager.UserSettings.Items.Add(device);
+                    break;
+                case "the haptic mirror of a device":
+                    pad.GetOrCreateDeviceConfig(Guid.NewGuid()).AudioMirrorEngageButton = Input;
+                    break;
+            }
+            Remove(pad, 2);
+            pad.AddMenuCommand.Execute(null);
+            Assert.Equal(number, pad.SelectedMenu.Entry.MenuId);
+        }
+
         [Fact]
         public void AMenusNewName_AndItsRemoval_ShowInEveryCellAndStepThatOpensIt()
         {
@@ -239,7 +364,6 @@ namespace PadForge.Tests
             one.Items.Add(new MenuItemDefinition { Index = 1, OpenMenuId = 2 });
             var (pad, step) = Pad(2, one, Menu(2, "Two"));
             var cell = Cell(pad.Menus[0]);
-            string Reads(string menu) => string.Format(Strings.Instance.MacroAction_OpenMenu_Format, menu);
             Assert.Equal(("Two", Reads("Two")), (cell.RowName, step.DisplayText));
 
             var raised = new List<string>();
@@ -263,9 +387,48 @@ namespace PadForge.Tests
             Assert.Equal((2, 2), (cell.SelectedMenuId, step.OpenMenuId));
         }
 
-        /// <summary>The cell's Menu box and the step's, bound as PadPage.xaml
-        /// binds them. A new list of names clears a box, and the number raised
-        /// after it picks the menu again, with no red outline left.</summary>
+        /// <summary>The slot's menus are loaded again after a paste of a
+        /// controller, a Copy From and a profile, where macros may
+        /// stay.</summary>
+        [Fact]
+        public void MenusLoadedAgain_ShowInAStepThatStayed()
+        {
+            var (pad, step) = Pad(2, Menu(1, "One"), Menu(2, "Two"));
+            var raised = new List<string>();
+            step.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
+            SetMenus(0, Menu(1, "One"), Menu(2, "Spells"));
+            pad.ReloadMenus();
+            Assert.Equal(Reads("Spells"), step.DisplayText);
+            Assert.Contains(nameof(MacroAction.DisplayText), raised);
+            ListBeforeNumber(raised, nameof(MacroAction.OpenMenuChoices), nameof(MacroAction.OpenMenuId));
+        }
+
+        [Fact]
+        public void AStepAddedToAMacroOfTheSlot_OffersTheSlotsMenus()
+        {
+            var (pad, _) = Pad(0, Menu(1, "One"), Menu(2, "Two"));
+            pad.Macros[0].AddActionCommand.Execute(null);
+            var step = pad.Macros[0].Actions[1];
+            step.Type = MacroActionType.OpenMenu;
+            Assert.Equal(new[] { Strings.Instance.Common_None, "One", "Two" }, step.OpenMenuChoices.Select(o => o.Label));
+        }
+
+        /// <summary>None, "Menu 3" and the mark of a menu that is gone are
+        /// words of the program's language.</summary>
+        [Fact]
+        public void ANewLanguage_ShowsInAStep()
+        {
+            var (_, step) = Pad(9, Menu(1, "One"));
+            var raised = new List<string>();
+            step.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
+            typeof(MacroAction).GetMethod("OnCultureChanged", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(step, null);
+            Assert.Contains(nameof(MacroAction.DisplayText), raised);
+            ListBeforeNumber(raised, nameof(MacroAction.OpenMenuChoices), nameof(MacroAction.OpenMenuId));
+        }
+
+        /// <summary>The cell's Menu box and the step's, as PadPage.xaml binds
+        /// them. A new list of names clears a box, and the number raised after
+        /// it picks the menu again, with no red outline left.</summary>
         [Fact]
         public void TheMenuBoxes_KeepTheirMenu_ThroughANewNameAndARemoval() => RunSta(() =>
         {
@@ -273,33 +436,14 @@ namespace PadForge.Tests
             one.Items.Add(new MenuItemDefinition { Index = 1, OpenMenuId = 2 });
             var (pad, step) = Pad(2, one, Menu(2, "Two"), Menu(3, "Three"));
             var cell = Cell(pad.Menus[0]);
-            var boxes = new[]
+            var boxes = new[] { CellBox(cell), StepBox(step) };
+            OnScreen(boxes, show =>
             {
-                Box(cell, nameof(MenuCellItem.MenuOptions), nameof(MenuCellItem.SelectedMenuId)),
-                Box(step, nameof(MacroAction.OpenMenuChoices), nameof(MacroAction.OpenMenuId)),
-            };
-            var panel = new StackPanel();
-            foreach (var box in boxes) panel.Children.Add(box);
-            var window = new Window
-            {
-                Content = panel, Width = 300, Height = 160, ShowActivated = false, ShowInTaskbar = false,
-                Left = -10000, Top = -10000, WindowStyle = WindowStyle.None,
-            };
-            void Shows(string label)
-            {
-                window.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
-                foreach (var box in boxes)
+                void Shows(string label)
                 {
-                    Assert.Equal(2, box.SelectedValue);
-                    Assert.Equal(label, Assert.IsType<MenuIntOption>(box.SelectedItem).Label);
-                    Assert.False(Validation.GetHasError(box));
+                    show(2, label);
+                    Assert.Equal((2, 2), (cell.SelectedMenuId, step.OpenMenuId));
                 }
-                Assert.Equal((2, 2), (cell.SelectedMenuId, step.OpenMenuId));
-            }
-
-            window.Show();
-            try
-            {
                 Shows("Two");
                 pad.Menus[1].Name = "Spells";
                 Shows("Spells");
@@ -308,15 +452,70 @@ namespace PadForge.Tests
                 boxes[0].SelectedValue = 3;
                 boxes[1].SelectedValue = 3;
                 Assert.Equal((3, 3), (cell.SelectedMenuId, step.OpenMenuId));
-            }
-            finally { window.Close(); }
+            });
         });
 
-        private static ComboBox Box(object source, string list, string value)
+        /// <summary>Shows boxes in a window off the screen. The body gets the
+        /// check that every box shows a number under a name.</summary>
+        private static void OnScreen(ComboBox[] boxes, Action<Action<int, string>> body)
         {
-            var box = new ComboBox { DataContext = source, DisplayMemberPath = "Label", SelectedValuePath = "Value" };
-            box.SetBinding(ItemsControl.ItemsSourceProperty, new Binding(list));
-            box.SetBinding(Selector.SelectedValueProperty, new Binding(value) { Mode = BindingMode.TwoWay });
+            var panel = new StackPanel();
+            foreach (var box in boxes) panel.Children.Add(box);
+            var window = new Window
+            {
+                Content = panel, Width = 300, Height = 160, ShowActivated = false, ShowInTaskbar = false,
+                Left = -10000, Top = -10000, WindowStyle = WindowStyle.None,
+            };
+            window.Show();
+            try
+            {
+                body((number, label) =>
+                {
+                    window.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+                    foreach (var box in boxes)
+                    {
+                        Assert.Equal(number, box.SelectedValue);
+                        Assert.Equal(label, Assert.IsType<MenuIntOption>(box.SelectedItem).Label);
+                        Assert.False(Validation.GetHasError(box));
+                    }
+                });
+            }
+            finally { window.Close(); }
+        }
+
+        private static readonly Lazy<XDocument> s_page = new(() => XDocument.Load(
+            AuditDelta20260823Tests.FindRepoFile(Path.Combine("PadForge.App", "Views", "PadPage.xaml"))));
+
+        private static ComboBox CellBox(MenuCellItem cell) => PageBox(cell,
+            box => ((string)box.Attribute("Visibility"))?.Contains("{Binding ShowMenuPicker,", StringComparison.Ordinal) == true);
+
+        private static ComboBox StepBox(MacroAction step) => PageBox(step, box => box.Ancestors().Any(
+            a => (string)a.Attribute(XName.Get("Key", "http://schemas.microsoft.com/winfx/2006/xaml")) == "StepFieldsOpenMenu"));
+
+        /// <summary>A box over <paramref name="source"/> with the list, the
+        /// pick and the two paths that the page's own box has.</summary>
+        private static ComboBox PageBox(object source, Func<XElement, bool> which)
+        {
+            var written = Assert.Single(s_page.Value.Descendants(), e => e.Name.LocalName == "ComboBox" && which(e));
+            Binding Bound(string property)
+            {
+                string text = (string)written.Attribute(property);
+                var parts = Regex.Match(text ?? "", @"^\{Binding (\w+)(?:, Mode=(\w+))?\}$");
+                Assert.True(parts.Success, property + " reads " + text);
+                return new Binding(parts.Groups[1].Value)
+                {
+                    Mode = parts.Groups[2].Success ? Enum.Parse<BindingMode>(parts.Groups[2].Value) : BindingMode.Default,
+                };
+            }
+            Assert.Equal(nameof(MenuIntOption.Label), (string)written.Attribute("DisplayMemberPath"));
+            var box = new ComboBox
+            {
+                DataContext = source,
+                DisplayMemberPath = (string)written.Attribute("DisplayMemberPath"),
+                SelectedValuePath = (string)written.Attribute("SelectedValuePath"),
+            };
+            box.SetBinding(ItemsControl.ItemsSourceProperty, Bound("ItemsSource"));
+            box.SetBinding(Selector.SelectedValueProperty, Bound("SelectedValue"));
             return box;
         }
 
@@ -335,6 +534,112 @@ namespace PadForge.Tests
             Assert.True(t.Join(20000), "STA test body timed out");
             if (failure != null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failure).Throw();
         }
+
+        // ── A macro that goes to another controller ──────────────
+
+        /// <summary>A menu's number counts from 1 on every controller, so a
+        /// step that goes to another one finds its menu there by kind and name,
+        /// on every way a macro has. Where the controller has none, the step
+        /// opens nothing and says so, under a number no menu there has: its own
+        /// while it is free, else a new one. "Map" is a grid there, and number 9
+        /// named nothing where it came from.</summary>
+        [Theory]
+        [InlineData("Paste")]
+        [InlineData("Paste of a controller")]
+        [InlineData("Copy From")]
+        public void AStepOnAnotherController_OpensTheMenuOfItsName_OrNone(string way)
+        {
+            var map = Menu(3, "Map");
+            map.Kind = MenuKind.Grid;
+            var from = Slot(0, Menu(1, "Weapons"), Menu(2, "Magic"), Menu(3, "Map"), Menu(5, "Radio"), Menu(6, ""));
+            var macro = Opens(from, 1, 2, 3, 5, 6, 9, 1);
+            var to = Slot(1, Menu(1, "Magic"), Menu(2, "Emotes"), map, Menu(6, " "), Menu(9, "Chat"));
+
+            if (way == "Paste") Assert.True(MainWindow.PasteMacros(to, MainWindow.CopiedMacroText(from, macro)));
+            else if (way == "Copy From") MainWindow.CopyMacros(from, to);
+            else MainWindow.ApplySlotMacrosFromClipboard(to, SettingsService.SerializeMacrosToClipboard(
+                new[] { SettingsService.BuildMacroDataForMacro(macro, 0) }, from.SlotMenus()));
+
+            var steps = Assert.Single(to.Macros).Actions;
+            Assert.Equal(new[] { 10, 1, 11, 5, 6, 12, 10 }, steps.Select(s => s.OpenMenuId));
+            Assert.Equal(new[] { Gone(10), "Magic", Gone(11), Gone(5), ByNumber(6), Gone(12), Gone(10) }.Select(Reads),
+                steps.Select(s => s.DisplayText));
+            Assert.Equal(new[] { 1, 2, 3, 5, 6, 9, 1 }, macro.Actions.Select(s => s.OpenMenuId));
+        }
+
+        [Fact]
+        public void OfTwoMenusOfItsName_AStepTakesTheOneWithItsNumber()
+        {
+            var from = Slot(0, Menu(2, "Magic"));
+            Opens(from, 2);
+            var to = Slot(1, Menu(1, "Magic"), Menu(2, "MAGIC"));
+            MainWindow.CopyMacros(from, to);
+            Assert.Equal(2, Assert.Single(to.Macros).Actions[0].OpenMenuId);
+        }
+
+        /// <summary>The macro clipboard names the menus its steps open and no
+        /// others. A text without them, as the clipboard of a macro was before
+        /// it named any, leaves the numbers.</summary>
+        [Fact]
+        public void AClipboardThatNamesNoMenus_LeavesTheNumbers()
+        {
+            var from = Slot(0, Menu(1, "Weapons"), Menu(2, "Magic"));
+            var data = new[] { SettingsService.BuildMacroDataForMacro(Opens(from, 2), 0) };
+            var named = SettingsService.TryParseMacroClipboard(SettingsService.SerializeMacrosToClipboard(data, from.SlotMenus()));
+            Assert.Equal((2, "Magic"), (Assert.Single(named.Menus).MenuId, named.Menus[0].Name));
+
+            string text = SettingsService.SerializeMacrosToClipboard(data);
+            Assert.DoesNotContain("\"Menus\"", text);
+            var to = Slot(1, Menu(1, "Magic"), Menu(2, "Emotes"));
+            Assert.True(MainWindow.PasteMacros(to, text));
+            Assert.Equal(2, to.Macros[0].Actions[0].OpenMenuId);
+
+            data = new[] { SettingsService.BuildMacroDataForMacro(new MacroItem { Name = "Jump" }, 0) };
+            Assert.DoesNotContain("\"Menus\"", SettingsService.SerializeMacrosToClipboard(data, from.SlotMenus()));
+        }
+
+        /// <summary>The clipboard names a menu as it was called at the copy, and
+        /// the menu may take another name before the paste.</summary>
+        [Fact]
+        public void APaste_FindsAMenuThatWasRenamedSinceTheCopy()
+        {
+            var pad = Slot(0, Menu(1, "One"), Menu(2, "Two"));
+            string text = MainWindow.CopiedMacroText(pad, Opens(pad, 2));
+            pad.Menus[1].Name = "Spells";
+            Assert.True(MainWindow.PasteMacros(pad, text));
+            Assert.Equal((2, Reads("Spells")), (pad.Macros[1].Actions[0].OpenMenuId, pad.Macros[1].Actions[0].DisplayText));
+
+            Remove(pad, 2);
+            Assert.True(MainWindow.PasteMacros(pad, text));
+            Assert.Equal((2, Reads(Gone(2))), (pad.Macros[2].Actions[0].OpenMenuId, pad.Macros[2].Actions[0].DisplayText));
+        }
+
+        /// <summary>A slot that gets other menus settles its own steps the same
+        /// way, and the box of a step on the page follows, also where the new
+        /// menus have the old numbers and names.</summary>
+        [Fact]
+        public void TheStepsBox_FollowsItsMenu_WhenTheSlotGetsOtherMenus() => RunSta(() =>
+        {
+            var (pad, step) = Pad(2, Menu(1, "One"), Menu(2, "Two"));
+            void Get(params MenuDefinitionEntry[] menus)
+            {
+                var before = pad.SlotMenus();
+                SetMenus(0, menus);
+                pad.SettleOpenMenus(pad.Macros, before);
+                pad.ReloadMenus();
+            }
+            OnScreen(new[] { StepBox(step) }, show =>
+            {
+                show(2, "Two");
+                Get(Menu(1, "Two"), Menu(2, "One"));
+                show(1, "Two");
+                var grid = Menu(1, "Two");
+                grid.Kind = MenuKind.Grid;
+                Get(grid, Menu(2, "One"));
+                show(3, Gone(3));
+                Assert.Equal(3, step.OpenMenuId);
+            });
+        });
 
         // ── The line under an empty Opens With ───────────────────
 
@@ -437,9 +742,53 @@ namespace PadForge.Tests
             Assert.Equal(byCell, Line());
         }
 
-        /// <summary>A layer that holds the menu open is what opens it, whatever
-        /// cell names it. A hotbar has no such state, and its flag changes
-        /// nothing.</summary>
+        /// <summary>Of two linked menus that one layer holds open, the layer
+        /// opens the one whose cell leads to the other, whichever sticks steer
+        /// them. The other one's line names the menu whose cell opens it, and
+        /// the tooltip of its Steer With does not say that the layer does. A
+        /// keyboard opens with the layer all the same.</summary>
+        [Fact]
+        public void OfTwoLinkedMenusOneLayerHoldsOpen_TheSecondNamesTheMenuWhoseCellOpensIt()
+        {
+            var s = Strings.Instance;
+            var menus = new List<MenuDefinitionEntry> { Menu(1, "Wheel"), Menu(2, "Spells", LeftStick) };
+            menus[0].Items.Add(new MenuItemDefinition { Index = 2, OpenMenuId = 2 });
+            foreach (var menu in menus) (menu.LayerMask, menu.LayerHoldsOpen) = ("L1", true);
+            string byCell = string.Format(s.Menu_OpensWith_Empty_Cell_Format, "Wheel");
+            void Says(int which, string line)
+            {
+                var editor = Editor(menus, which);
+                Assert.Equal(line, editor.OpenRow.Subtitle);
+                Assert.Equal(line == s.Menu_LayerHoldsOpen ? s.Menu_Host_SteerWith_Caption : s.Menu_HostInput_Caption,
+                    editor.HostInputCaption);
+            }
+
+            Says(0, s.Menu_LayerHoldsOpen);
+            Says(1, byCell);
+            menus[1].Kind = MenuKind.Grid;
+            Says(1, byCell);
+
+            // In a circle the layer opens the one that stands first.
+            menus[1].Items.Add(new MenuItemDefinition { Index = 2, OpenMenuId = 1 });
+            Says(0, s.Menu_LayerHoldsOpen);
+            Says(1, byCell);
+
+            // Only a menu that the same layer holds open too stands before it.
+            menus[0].LayerHoldsOpen = false;
+            Says(1, s.Menu_LayerHoldsOpen);
+            (menus[0].LayerHoldsOpen, menus[0].LayerMask) = (true, "L2");
+            Says(1, s.Menu_LayerHoldsOpen);
+            (menus[0].LayerMask, menus[0].Enabled) = ("L1", false);
+            Says(1, s.Menu_LayerHoldsOpen);
+            menus[0].Enabled = true;
+            Says(1, byCell);
+            menus[1].Kind = MenuKind.Keyboard;
+            Says(1, s.Menu_LayerHoldsOpen);
+        }
+
+        /// <summary>A layer that holds the menu open is what opens it, also when
+        /// a cell of a menu that opens by a push names it. A hotbar has no such
+        /// state, and its flag changes nothing.</summary>
         [Fact]
         public void TheLineSaysThatTheLayerHoldsTheMenuOpen()
         {
@@ -473,6 +822,25 @@ namespace PadForge.Tests
             Assert.Equal(byCell, seen);
         }
 
+        /// <summary>Open for Text Boxes says when that switch opens the
+        /// keyboard and names no other way. A keyboard with an empty Opens
+        /// With and no layer that holds it is opened by another menu's cell
+        /// all the same.</summary>
+        [Fact]
+        public void TheTextBoxSwitch_NamesNoOtherWayToOpenTheKeyboard()
+        {
+            var menus = new List<MenuDefinitionEntry> { Menu(1, "Wheel"), Menu(2, "Keys") };
+            menus[0].Items.Add(new MenuItemDefinition { Index = 2, OpenMenuId = 2 });
+            menus[1].Kind = MenuKind.Keyboard;
+            var keyboard = Editor(menus, 1);
+            Assert.Equal(string.Format(Strings.Instance.Menu_OpensWith_Empty_Cell_Format, "Wheel"), keyboard.OpenRow.Subtitle);
+            Assert.False(keyboard.LayerHoldsOpen);
+
+            string caption = LocaleFiles.Read("Strings.resx")["Menu_OpenOnTextFocus_Caption"];
+            Assert.DoesNotContain("input above", caption);
+            Assert.DoesNotContain("layer", caption, StringComparison.OrdinalIgnoreCase);
+        }
+
         [Fact]
         public void TheLineUnderAnEmptyOpensWith_FollowsTheOtherMenus()
         {
@@ -487,6 +855,23 @@ namespace PadForge.Tests
             Assert.Equal(string.Format(Strings.Instance.Menu_OpensWith_Empty_Cell_Format, "Wheel"), seen);
             pad.Menus[0].Name = "Main";
             Assert.Equal(string.Format(Strings.Instance.Menu_OpensWith_Empty_Cell_Format, "Main"), seen);
+
+            // One layer opens the first of two that it holds open, and the
+            // second one's line and tooltip follow.
+            string caption = null;
+            pad.Menus[1].PropertyChanged += (_, e) =>
+            {
+                if (e.PropertyName == nameof(MenuEditorItem.HostInputCaption)) caption = pad.Menus[1].HostInputCaption;
+            };
+            foreach (int which in new[] { 1, 0 })
+            {
+                pad.Menus[which].LayerMask = "L1";
+                pad.Menus[which].LayerHoldsOpen = true;
+                Assert.Equal(which == 1
+                    ? (Strings.Instance.Menu_LayerHoldsOpen, Strings.Instance.Menu_Host_SteerWith_Caption)
+                    : (string.Format(Strings.Instance.Menu_OpensWith_Empty_Cell_Format, "Main"), Strings.Instance.Menu_HostInput_Caption),
+                    (seen, caption));
+            }
         }
     }
 }

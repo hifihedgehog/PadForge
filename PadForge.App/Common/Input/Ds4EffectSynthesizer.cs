@@ -204,6 +204,23 @@ namespace PadForge.Common.Input
             return fields;
         }
 
+        /// <summary>A report that stops the motors alone. PadForge sends it to a
+        /// pad that still shakes when no slot drives it any more
+        /// (UserEffectsDispatcher.StopOrphanedMotors). The audio mode and the
+        /// color are those of <paramref name="last"/>, the last frame the pad
+        /// took: no flag guards the mode, and a pad on another PC takes the color
+        /// without its flag
+        /// (<see cref="PlayStationEffectWriter.SonyEffectBodyOffset"/>).</summary>
+        internal static Dictionary<string, object> MotorStopFields(IReadOnlyDictionary<string, object> last) => new()
+        {
+            { "btTag",      BtFramingTag },
+            { "btReserved", last["btReserved"] },
+            { "validFlag0", (byte)(ValidFlagsAll & 0x01) },
+            { "rightMotor", (byte)0 },
+            { "leftMotor",  (byte)0 },
+            { "lightbar",   last["lightbar"] },
+        };
+
         // ────────────────────────────────────────────────
         //  Lightbar resolution
         // ────────────────────────────────────────────────

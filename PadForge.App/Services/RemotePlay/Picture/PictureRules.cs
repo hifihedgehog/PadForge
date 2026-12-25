@@ -75,6 +75,12 @@ namespace PadForge.Services.RemotePlay.Picture
         /// media-driver, media_libva_caps.h).</summary>
         private const int SureLong = 4096, SureShort = 2176;
 
+        /// <summary>A picture in HEVC is that wide at least. AMD's newest encoders
+        /// for it take none that is narrower (Mesa, src/amd/common/ac_video.c, from
+        /// VCN 5 on). That of a display that stands upright would be 360 wide on a
+        /// thin line or in a small window.</summary>
+        private const int LeastWidth = 384;
+
         /// <summary>Whether an older encoder for HEVC may refuse a picture for
         /// its size.</summary>
         public static bool MayBeRefused(EncoderPlan plan)
@@ -83,23 +89,32 @@ namespace PadForge.Services.RemotePlay.Picture
         /// <summary>What a viewer decodes in HEVC, held to what every encoder
         /// takes.</summary>
         public static LinkCodec Sure(LinkCodec codec)
-            => codec with { Width = Math.Min(Math.Max(codec.Width, codec.Height), SureLong), Height = Math.Min(Math.Min(codec.Width, codec.Height), SureShort) };
+        {
+            var (width, height) = codec.AsIs || codec.Width > codec.Height ? (codec.Width, codec.Height) : (codec.Height, codec.Width);
+            return codec with { Width = Math.Min(width, SureLong), Height = Math.Min(height, SureShort) };
+        }
 
         /// <summary>The largest picture of the display's shape that fits the
         /// viewer's screen and its decoder and has at most that many lines, all
-        /// held the same way round. It is never larger than the display: the
-        /// viewer's screen enlarges it for nothing. An encoder wants even sides,
-        /// and Intel's, AMD's and NVIDIA's take 256 by 128 and more. NVIDIA's
-        /// decoder takes no HEVC of fewer than 144 lines (Chromium,
+        /// held the same way round. Only the size of a decoder that takes it as it
+        /// is (<see cref="LinkCodec.AsIs"/>) is not turned, and an upright picture is
+        /// no higher than that. In HEVC neither the screen nor the lines make
+        /// it narrower than <see cref="LeastWidth"/>. It is never larger than the
+        /// display: the viewer's screen enlarges it for nothing. An encoder wants
+        /// even sides, and Intel's, AMD's and NVIDIA's take 256 by 128 and more.
+        /// NVIDIA's decoder takes no HEVC of fewer than 144 lines (Chromium,
         /// media/gpu/windows/supported_profile_helpers.cc).</summary>
         /// <param name="codec">What the picture is encoded in, with the largest
         /// one the viewer decodes.</param>
         public static (int Width, int Height) Fit(int width, int height, StreamWish wish, int lines, LinkCodec codec)
         {
             bool hevc = codec.Codec == PictureCodec.Hevc;
-            int longer = Math.Min(wish.Long, Math.Max(codec.Width, codec.Height)), shorter = Math.Min(wish.Short, Math.Min(codec.Width, codec.Height));
-            double scale = Math.Min(1, Math.Min((hevc ? longer : Math.Min(longer, Longest)) / (double)Math.Max(width, height),
-                Math.Min(shorter, lines) / (double)Math.Min(width, height)));
+            double Within(int longer, int shorter) => Math.Min(longer / (double)Math.Max(width, height), shorter / (double)Math.Min(width, height));
+            double room = Within(wish.Long, Math.Min(wish.Short, lines));
+            if (hevc) room = Math.Max(room, LeastWidth / (double)width);
+            var (across, down) = codec.AsIs || (codec.Width > codec.Height) == (width > height) ? (codec.Width, codec.Height) : (codec.Height, codec.Width);
+            int most = hevc ? int.MaxValue : Longest;
+            double scale = Math.Min(1, Math.Min(room, Math.Min(Math.Min(across, most) / (double)width, Math.Min(down, most) / (double)height)));
             static int Even(double side, int least) => Math.Max((int)(side / 2 + 0.001) * 2, least);
             return (Even(width * scale, 256), Even(height * scale, hevc ? 144 : 128));
         }

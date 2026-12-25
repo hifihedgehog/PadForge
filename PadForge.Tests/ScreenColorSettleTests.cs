@@ -312,6 +312,49 @@ public sealed class ScreenColorSettleTests : IDisposable
             Assert.True(now[change].Length > 0, $"tick {change} wrote nothing");
     }
 
+    /// <summary>A game's color that another device of the slot keeps for an
+    /// hour holds no settled Screen Color awake (#629). Fifteen seconds after
+    /// the game's last output the writer sleeps, with the color still on
+    /// record, and while the game writes it runs.</summary>
+    [Theory]
+    [InlineData(16_000L, true)]
+    [InlineData(0L, false)]
+    public void AGamesHeldColor_LetsASettledScreenColorSleepOnceTheGameIsSilent(long silence, bool sleeps)
+    {
+        var parked = typeof(UserEffectsDispatcher).GetField("_parked", Instance)!;
+        bool sleptBefore = false, sleepsAfter = false, held = false;
+        Play(asBefore: false, sleeps: true, 160, (t, run) =>
+        {
+            switch (t)
+            {
+                case 0:
+                    var both = new Dictionary<Guid, DeviceSlotConfig>
+                    {
+                        [Pad] = run.Config,
+                        [new Guid("00000000-0000-0000-0000-0000000005c2")] = new() { GameColorHoldSeconds = 3600 },
+                    };
+                    UserEffectsDispatcher.SlotPerDeviceConfigsProvider = _ => both;
+                    break;
+                case 3: run.Show(0x204060); break;
+                case 120:
+                    sleptBefore = (bool)parked.GetValue(run.Dispatcher)!;
+                    var payload = new byte[47];
+                    payload[1] = 0x04;
+                    payload[46] = 7;
+                    UserEffectsDispatcher.NotifyExternalSubsystems(Slot, payload,
+                        new GameFrame(GameOutput.TheGame, false, Environment.TickCount64 - silence));
+                    break;
+                case 159:
+                    sleepsAfter = (bool)parked.GetValue(run.Dispatcher)!;
+                    held = UserEffectsDispatcher.PeekExternalOverrides(Slot).LastLightbarRgb != null;
+                    break;
+            }
+        }, out _);
+        Assert.True(sleptBefore, "the writer slept before the game wrote");
+        Assert.True(held, "the color is still on record");
+        Assert.Equal(sleeps, sleepsAfter);
+    }
+
     /// <summary>A demand that lands after a tick read its inputs and before
     /// it slept, here a game's rumble from the poll thread, keeps the timer
     /// awake, and the next tick writes it.</summary>

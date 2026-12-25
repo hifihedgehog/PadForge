@@ -508,6 +508,9 @@ namespace PadForge
                 // The mappings came from the file, so what Input Hiding holds
                 // back is worked out anew, as after a save and a reset.
                 _inputService.ApplyDeviceHiding();
+                // The lighting came from it too, and the settings of a device
+                // the page does not show ask for no pass.
+                UserEffectsDispatcher.RequestFullRefreshAll();
             };
             _viewModel.Settings.ResetRequested += (s, e) =>
             {
@@ -8381,7 +8384,7 @@ namespace PadForge
                 var macroData = new List<MacroData>(padVm.Macros.Count);
                 foreach (var m in padVm.Macros)
                     macroData.Add(SettingsService.BuildMacroDataForMacro(m, padVm.PadIndex));
-                ps.SlotMacrosJson = SettingsService.SerializeMacrosToClipboard(macroData.ToArray());
+                ps.SlotMacrosJson = SettingsService.SerializeMacrosToClipboard(macroData.ToArray(), padVm.SlotMenus());
 
                 // Bundle EVERY device's PadSetting on the source slot so
                 // per-device tuning (deadzones, sensitivity, FFB, Gyro,
@@ -8451,6 +8454,7 @@ namespace PadForge
                 bool copiesWhole = InputService.CopiesWhole(copiedFrom, targetLayout);
                 var wire = InputService.WireMoveOf(copiedFrom, targetLayout);
                 var layersBefore = PadForge.Views.PadPage.DeclaredLayers(padVm.PadIndex);
+                var menusBefore = padVm.SlotMenus();
                 InputService.ApplySlotRowsFromClipboard(padVm.PadIndex, ps,
                     srcType, srcIsExtended, InputService.SlotLayoutOf(padVm));
 
@@ -8474,6 +8478,10 @@ namespace PadForge
                 if (!string.IsNullOrEmpty(ps.SlotMenusJson) && copiesWhole)
                 {
                     InputService.ApplyMenusSnapshotJson(padVm.PadIndex, ps.SlotMenusJson);
+                    // An older clipboard carries no macros and leaves this
+                    // slot's own, whose Open Menu steps then follow its menus by
+                    // name (#630).
+                    padVm.SettleOpenMenus(padVm.Macros, menusBefore);
                 }
 
                 // Rumble audio, gamepad SOCD and Keep Awake, same ordering as
@@ -8506,7 +8514,8 @@ namespace PadForge
                 // keeps the source's trigger buttons and may read as inert until
                 // it is re-bound. A layer the destination does not declare is
                 // dropped rather than left gating the macro on a foreign slot's
-                // layer, and the trigger device travels verbatim too: the
+                // layer, an Open Menu step takes the destination's menu of the
+                // same name, and the trigger device travels verbatim too: the
                 // runtime treats a device that is not on the slot as inert.
                 ApplySlotMacrosFromClipboard(padVm, ps.SlotMacrosJson);
 
@@ -8631,14 +8640,30 @@ namespace PadForge
             {
                 var macro = padVm.SelectedMacro;
                 if (macro == null) return;
-                var data = SettingsService.BuildMacroDataForMacro(macro, padVm.PadIndex);
-                PadForge.Common.ShellLaunch.SetClipboardText(SettingsService.SerializeMacrosToClipboard(new[] { data }));
+                PadForge.Common.ShellLaunch.SetClipboardText(CopiedMacroText(padVm, macro));
                 _viewModel.StatusText = Strings.Instance.Status_MacroCopied;
             }
             catch (Exception ex)
             {
                 _viewModel.SetStatus(string.Format(Strings.Instance.Status_CopyFailed_Format, ex.Message), persist: true);
             }
+        }
+
+        /// <summary>The text of the last macro copied, and the menus its
+        /// controller had, live. The text names a menu as it was called at the
+        /// copy, so a Paste of it reads these instead, and a menu that took
+        /// another name since is still found.</summary>
+        private static (string Text, IReadOnlyList<PadForge.Engine.Menus.MenuDefinitionEntry> Menus) s_copiedMacro;
+
+        /// <summary>A macro as Copy puts it on the clipboard. Internal, with
+        /// <see cref="PasteMacros"/>, so the tests can drive the two without the
+        /// clipboard.</summary>
+        internal static string CopiedMacroText(PadViewModel padVm, MacroItem macro)
+        {
+            var data = SettingsService.BuildMacroDataForMacro(macro, padVm.PadIndex);
+            string text = SettingsService.SerializeMacrosToClipboard(new[] { data }, padVm.SlotMenus());
+            s_copiedMacro = (text, padVm.SlotMenus()?.ToList());
+            return text;
         }
 
         /// <summary>True when ANY slot's layer set declares the mask, so a
@@ -8691,24 +8716,11 @@ namespace PadForge
         {
             try
             {
-                var env = SettingsService.TryParseMacroClipboard(given != null ? given.Text : Clipboard.GetText());
-                if (env == null) { _viewModel.SetStatus(Strings.Instance.Status_MacroClipboardInvalid, persist: true); return; }
-                MacroItem last = null;
-                foreach (var md in env.Macros)
+                if (!PasteMacros(padVm, given != null ? given.Text : Clipboard.GetText()))
                 {
-                    var macro = SettingsService.LoadMacroFromData(md, padVm.OutputType, padVm.ExtendedConfig?.ButtonCount, padVm.ProfileId);
-                    macro.PadIndex = padVm.PadIndex;
-                    // A layer scope belongs to the SOURCE slot's layer set
-                    // (audit 2026-07-25, C8). Carrying it across slots left
-                    // the copy gated on a foreign slot's layer through the
-                    // split-config fallback, and on a slot with no layers
-                    // the picker could not show or clear it. Keep the mask
-                    // only when the destination declares it.
-                    if (!DestinationDeclaresLayer(padVm, macro.LayerMask)) macro.LayerMask = "";
-                    padVm.Macros.Add(macro);
-                    last = macro;
+                    _viewModel.SetStatus(Strings.Instance.Status_MacroClipboardInvalid, persist: true);
+                    return;
                 }
-                if (last != null) padVm.SelectedMacro = last;
                 _settingsService.MarkDirty();
                 _viewModel.StatusText = Strings.Instance.Status_MacroPasted;
             }
@@ -8716,6 +8728,47 @@ namespace PadForge
             {
                 _viewModel.SetStatus(string.Format(Strings.Instance.Status_PasteFailed_Format, ex.Message), persist: true);
             }
+        }
+
+        /// <summary>Adds the macros of a clipboard text to a controller and
+        /// picks the last of them. False when the text is not one of
+        /// macros.</summary>
+        internal static bool PasteMacros(PadViewModel padVm, string text)
+        {
+            var env = SettingsService.TryParseMacroClipboard(text);
+            if (env == null) return false;
+            var macros = MacrosFromClipboard(padVm, env, text == s_copiedMacro.Text ? s_copiedMacro.Menus : env.SourceMenus());
+            foreach (var macro in macros) padVm.Macros.Add(macro);
+            if (macros.Count > 0) padVm.SelectedMacro = macros[^1];
+            return true;
+        }
+
+        /// <summary>The macros of a clipboard as the controller they are pasted
+        /// on takes them, for both Pastes. <paramref name="menus"/> is the menus
+        /// of the controller they came from, or null where the clipboard names
+        /// none.</summary>
+        private static List<MacroItem> MacrosFromClipboard(PadViewModel padVm, SettingsService.MacroClipboardEnvelope env,
+            IReadOnlyList<PadForge.Engine.Menus.MenuDefinitionEntry> menus)
+        {
+            var macros = new List<MacroItem>(env.Macros.Length);
+            foreach (var md in env.Macros)
+            {
+                if (md == null) continue;
+                var macro = SettingsService.LoadMacroFromData(md, padVm.OutputType, padVm.ExtendedConfig?.ButtonCount, padVm.ProfileId);
+                macro.PadIndex = padVm.PadIndex;
+                // A layer scope belongs to the SOURCE slot's layer set
+                // (audit 2026-07-25, C8). Carrying it across slots left
+                // the copy gated on a foreign slot's layer through the
+                // split-config fallback, and on a slot with no layers
+                // the picker could not show or clear it. Keep the mask
+                // only when the destination declares it.
+                if (!DestinationDeclaresLayer(padVm, macro.LayerMask)) macro.LayerMask = "";
+                macros.Add(macro);
+            }
+            // A menu's number belongs to the source slot too, and counts from 1
+            // on every slot, so a step finds its menu here by name (#630).
+            padVm.SettleOpenMenus(macros, menus);
+            return macros;
         }
 
         /// <summary>A controller as a Copy From row and its subtitle name it:
@@ -8759,15 +8812,8 @@ namespace PadForge
             // paste that only touches this one.
             PadForge.Common.Input.SoundMacroService.StopSlot(padVm.PadIndex);
             padVm.Macros.Clear();
-            foreach (var md in env.Macros)
-            {
-                if (md == null) continue;
-                var macro = SettingsService.LoadMacroFromData(
-                    md, padVm.OutputType, padVm.ExtendedConfig?.ButtonCount, padVm.ProfileId);
-                macro.PadIndex = padVm.PadIndex;
-                if (!DestinationDeclaresLayer(padVm, macro.LayerMask)) macro.LayerMask = "";
+            foreach (var macro in MacrosFromClipboard(padVm, env, env.SourceMenus()))
                 padVm.Macros.Add(macro);
-            }
             padVm.SelectedMacro = padVm.Macros.Count > 0 ? padVm.Macros[padVm.Macros.Count - 1] : null;
         }
 
@@ -8809,8 +8855,16 @@ namespace PadForge
 
             int srcSlot = dialog.SelectedEntry.SourceSlot;
             if (srcSlot < 0 || srcSlot >= _viewModel.Pads.Count) return;
-            var source = _viewModel.Pads[srcSlot];
+            CopyMacros(_viewModel.Pads[srcSlot], padVm);
+            _settingsService.MarkDirty();
+            _viewModel.StatusText = Strings.Instance.Status_MacroCopiedFrom;
+        }
 
+        /// <summary>Adds a copy of every macro of one controller to another and
+        /// picks the last of them. Internal so the tests can drive it without
+        /// the picker.</summary>
+        internal static void CopyMacros(PadViewModel source, PadViewModel padVm)
+        {
             // Hold-pair identifiers are allocated per source profile, counting
             // from one, not per slot, so two profiles' first pairs both carry
             // one. Appending one slot's pairs beside another's let a cancel or
@@ -8823,7 +8877,7 @@ namespace PadForge
                 if (present != null && present.PairId > nextPairId) nextPairId = present.PairId;
             var copiedPairIds = new Dictionary<int, int>();
 
-            MacroItem last = null;
+            var clones = new List<MacroItem>();
             foreach (var macro in source.Macros.ToList())
             {
                 var data = SettingsService.BuildMacroDataForMacro(macro, padVm.PadIndex);
@@ -8837,12 +8891,12 @@ namespace PadForge
                 }
                 // Same rule as the paste path above (audit C8).
                 if (!DestinationDeclaresLayer(padVm, clone.LayerMask)) clone.LayerMask = "";
-                padVm.Macros.Add(clone);
-                last = clone;
+                clones.Add(clone);
             }
-            if (last != null) padVm.SelectedMacro = last;
-            _settingsService.MarkDirty();
-            _viewModel.StatusText = Strings.Instance.Status_MacroCopiedFrom;
+            // And the paste path's rule for the menus the steps open (#630).
+            padVm.SettleOpenMenus(clones, source.SlotMenus());
+            foreach (var clone in clones) padVm.Macros.Add(clone);
+            if (clones.Count > 0) padVm.SelectedMacro = clones[^1];
         }
 
         private void OnCopyFrom(PadViewModel padVm)
@@ -9031,8 +9085,12 @@ namespace PadForge
                 var layersBefore = PadForge.Views.PadPage.DeclaredLayers(padVm.PadIndex);
                 if (otherSlot && InputService.CopiesWhole(sourceLayout, targetLayout))
                 {
+                    var menusBefore = padVm.SlotMenus();
                     InputService.ReplaceSlotMappingSet(padVm.PadIndex, srcEntry.SourceSlot,
                         InputService.WireMoveOf(sourceLayout, targetLayout));
+                    // This slot keeps its macros and takes the source's menus,
+                    // so an Open Menu step follows its menu by name (#630).
+                    padVm.SettleOpenMenus(padVm.Macros, menusBefore);
                     // Don't also run the per-device multi-source merge below.
                     // ReplaceSlotMappingSet already set the whole table, and
                     // merging the picked device's slice on top would just

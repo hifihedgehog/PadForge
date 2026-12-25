@@ -86,7 +86,7 @@ namespace PadForge.Engine
 
         /// <summary>
         /// The pad slot index this VC currently occupies. Set by RegisterFeedbackCallback
-        /// and moved by RetargetToPad after a slot reorder, so feedback callbacks
+        /// and moved by RetargetToPads after a slot reorder, so feedback callbacks
         /// name the right pad. -1 after UnregisterFeedback.
         /// </summary>
         int FeedbackPadIndex { get; set; }

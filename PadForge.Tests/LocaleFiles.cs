@@ -27,6 +27,12 @@ namespace PadForge.Tests
         internal static string FileOfTag(string tag)
             => string.Equals(tag, "en", System.StringComparison.OrdinalIgnoreCase) ? "Strings.resx" : FileOf(LanguageCatalog.Find(tag));
 
+        /// <summary>The strings a file holds, by key, read from the source
+        /// in the tree.</summary>
+        internal static Dictionary<string, string> Read(string file)
+            => System.Xml.Linq.XDocument.Parse(ExtrasPageTests.RepoText("PadForge.App", "Resources", "Strings", file)).Root.Elements("data")
+                .ToDictionary(d => (string)d.Attribute("name"), d => (string)d.Element("value") ?? "", System.StringComparer.Ordinal);
+
         /// <summary>True for a variety of English other than the American
         /// English of Strings.resx.</summary>
         internal static bool IsOtherEnglish(LanguageInfo language)

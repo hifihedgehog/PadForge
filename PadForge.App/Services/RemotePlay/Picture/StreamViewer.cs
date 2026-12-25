@@ -20,9 +20,9 @@ namespace PadForge.Services.RemotePlay.Picture
     ///
     /// <para>The picture is HEVC where the graphics card encodes that and the
     /// viewer decodes it. Else it is H.264, from the card, or from the
-    /// processor where the card has no encoder at all. A viewer that decodes
-    /// HEVC alone gets that or nothing. A change from one to another is a new
-    /// encoder, whose first picture is a key frame.</para>
+    /// processor where the card has no encoder or its own keeps failing. A
+    /// viewer that decodes HEVC alone gets that or nothing. A change from one to
+    /// another is a new encoder, whose first picture is a key frame.</para>
     /// </summary>
     internal sealed class StreamViewer
     {
@@ -36,6 +36,11 @@ namespace PadForge.Services.RemotePlay.Picture
         /// <summary>What the viewer left on the card is tried again after that
         /// long, and each time it is left again after twice as long.</summary>
         internal const long FirstAway = 60 * MediaClock.Second;
+
+        /// <summary>The card counts an encoder until it has closed. A viewer
+        /// waits for the end of its own that long at most, since NVIDIA's takes
+        /// five seconds now and then.</summary>
+        internal const long LongestClosing = MediaClock.Second;
 
         /// <summary>A key frame that is asked for comes at once or with one of
         /// the next pictures. A viewer that waits for one shows nothing
@@ -52,6 +57,9 @@ namespace PadForge.Services.RemotePlay.Picture
             public EncoderPlan Wanted;
             public PictureCodec Codec => Wanted.Codec;
             public IPictureEncoder Encoder;
+            /// <summary>Another one of this viewer's was still closing on the
+            /// card when it was to be opened there.</summary>
+            public bool Beside;
             /// <summary>Why it did not open, or null.</summary>
             public Exception Refused;
             /// <summary>The picture at the viewer's size, before it becomes
@@ -69,24 +77,27 @@ namespace PadForge.Services.RemotePlay.Picture
             public volatile string Fault;
         }
 
-        /// <summary>What this viewer does without on one device: the card's
-        /// encoders, or HEVC.</summary>
+        /// <summary>What this viewer does without on one graphics card: its
+        /// encoders, HEVC, or HEVC's large pictures. An encoder that hangs the card
+        /// costs the device, and the next device is of the same card. So it goes by
+        /// the card.</summary>
         private sealed class Left
         {
-            private StreamGpu _gpu;
+            /// <summary>The card's <see cref="StreamGpu.Luid"/>.</summary>
+            private long? _card;
             private long _away;
             private int _failed;
 
             /// <summary>Then it is tried again.</summary>
             public long Until;
 
-            public bool On(StreamGpu gpu, long now) => _gpu == gpu && now < Until;
+            public bool On(StreamGpu gpu, long now) => _card == gpu.Luid && now < Until;
 
             /// <param name="forGood">There is nothing to try again.</param>
             public void Leave(StreamGpu gpu, bool forGood, long now)
             {
-                (_away, _failed) = _gpu == gpu ? (_away * 2, _failed) : (FirstAway, 0);
-                (_gpu, Until) = (gpu, forGood ? long.MaxValue : now + _away);
+                (_away, _failed) = _card == gpu.Luid ? (_away * 2, _failed) : (FirstAway, 0);
+                (_card, Until) = (gpu.Luid, forGood ? long.MaxValue : now + _away);
             }
 
             /// <summary>It opened and failed at its work. A card that was busy for
@@ -94,9 +105,13 @@ namespace PadForge.Services.RemotePlay.Picture
             /// tries.</summary>
             public void Fail(StreamGpu gpu, long now)
             {
-                Leave(gpu, _gpu == gpu && _failed + 1 >= MostTroubles, now);
+                Leave(gpu, _card == gpu.Luid && _failed + 1 >= MostTroubles, now);
                 _failed++;
             }
+
+            /// <summary>It was no reason to do without. The next time counts as
+            /// the first.</summary>
+            public void Forget() => _card = null;
         }
 
         private readonly MediaSender _sender;
@@ -105,9 +120,12 @@ namespace PadForge.Services.RemotePlay.Picture
         private readonly PicturePace _pace = new();
         private readonly PictureLines _lines = new();
         private readonly Queue<long> _troubles = new();
-        private readonly Left _cardLeft = new(), _hevcLeft = new();
-        /// <summary>The device that refused a large picture in HEVC.</summary>
-        private StreamGpu _small;
+        private readonly Left _cardLeft = new(), _hevcLeft = new(), _largeLeft = new();
+        /// <summary>The card's encoders that this viewer let go of and that have
+        /// not closed yet. After a refusal it waits for them until that
+        /// moment.</summary>
+        private readonly List<IPictureEncoder> _closing = new();
+        private long _closeBy;
         /// <summary>Held while a picture goes to the sender. So an encoder or a
         /// viewer that is over has sent its last one whole before another one's
         /// first.</summary>
@@ -251,22 +269,23 @@ namespace PadForge.Services.RemotePlay.Picture
         /// thread does it, and the present one goes on meanwhile.</summary>
         private void Prepare(DisplayPictures pictures, long now)
         {
-            if (_encoding is { } former && former.On != pictures.Gpu) Let(pictures);
+            if (_closing.Count > 0)
+            {
+                _closing.RemoveAll(static e => e.Gone);
+                if (_closing.Count == 0 && _openAt == _closeBy) _openAt = 0; // that wait was for their end alone
+            }
+            if (_encoding is { } former && former.On != pictures.Gpu)
+            {
+                Let(pictures);
+                // One hang counts once. An encoder that was being opened meanwhile is the likelier cause, and Take counts that one.
+                if (_opening == null) CountHang(former, pictures, now);
+            }
             if (_opening is { IsCompleted: true } done)
             {
                 _opening = null;
                 Take(done.Result, pictures, now);
             }
-            if ((_encoding?.Encoder.Fault ?? _encoding?.Fault) is { } fault)
-            {
-                SdlDiagLog.WriteLine("REMOTE PLAY encoder: " + fault);
-                if (_encoding.Codec == PictureCodec.Hevc && _wish.H264 != null)
-                {
-                    Let(pictures);
-                    _hevcLeft.Fail(pictures.Gpu, now);
-                }
-                else Trouble(pictures, now, _encoding.Codec);
-            }
+            if ((_encoding?.Encoder.Fault ?? _encoding?.Fault) is { } fault) Broke(fault, _encoding.Codec, pictures, now);
             if (_opening != null || now < _openAt) return;
             var wish = _wish;
             // The processor's encoder makes H.264 alone.
@@ -278,7 +297,7 @@ namespace PadForge.Services.RemotePlay.Picture
             }
             if (_encoding is { } e && e.OnProcessor == processor && e.Encoder.Plan == wanted) return;
 
-            var made = new Encoding { On = pictures.Gpu, OnProcessor = processor, Wanted = wanted };
+            var made = new Encoding { On = pictures.Gpu, OnProcessor = processor, Wanted = wanted, Beside = !processor && _closing.Count > 0 };
             var share = pictures.Gpu.Share();
             int rate = _sender.Rate.Target;
             _opening = Task.Run(() =>
@@ -293,9 +312,14 @@ namespace PadForge.Services.RemotePlay.Picture
         /// was not.</summary>
         private void Take(Encoding made, DisplayPictures pictures, long now)
         {
-            // The display has another device by now, and this says nothing about that one.
-            if (made.On != pictures.Gpu) made.Encoder?.Dispose();
-            else if (made.Refused == null)
+            if (made.On != pictures.Gpu)
+            {
+                // The display has another device by now. This says nothing about that one, unless it is of the same card and the former one hung.
+                if (made.Encoder != null) Close(made);
+                CountHang(made, pictures, now);
+                return;
+            }
+            if (made.Refused == null)
             {
                 Let(pictures);
                 _encoding = made; // before its picture, so that it is let go of when the card has no room for that
@@ -303,20 +327,30 @@ namespace PadForge.Services.RemotePlay.Picture
                 made.Picture = pictures.Gpu.Texture(plan.Width, plan.Height, FORMAT_B8G8R8A8_UNORM, StreamGpu.ShaderDraws | StreamGpu.ShaderReads);
                 // It starts with a whole picture, also of a screen that stands still.
                 Volatile.Write(ref _wantsWhole, 1);
+                return;
             }
-            else
+            SdlDiagLog.WriteLine("REMOTE PLAY encoder: " + made.Refused.Message);
+            bool none = made.Refused is NotSupportedException, hevc = made.Codec == PictureCodec.Hevc;
+            // The card may only have been full, with one of this viewer's still closing. It is asked again when that has closed, and the present encoder goes on until then.
+            if (made.Beside && !none && (_closing.Count == 0 || now < _closeBy))
             {
-                SdlDiagLog.WriteLine("REMOTE PLAY encoder: " + made.Refused.Message);
-                bool none = made.Refused is NotSupportedException, hevc = made.Codec == PictureCodec.Hevc;
-                // An older card's encoder for HEVC ends at a smaller picture, which gets its try at once. When that is refused too, it was not the size.
-                bool large = hevc && !none && PictureSize.MayBeRefused(made.Wanted);
-                if (hevc) _small = large ? pictures.Gpu : null;
-                if (large) return;
-                // An encoder that shows the picture without what was tried is not given up for another try.
-                bool goesOn = hevc ? _wish.H264 != null && _encoding is { Codec: PictureCodec.H264 } : _encoding is { OnProcessor: true };
-                if (!made.OnProcessor && (none || goesOn)) Leave(made.Codec, pictures.Gpu, none, now);
-                else Trouble(pictures, now, made.Codec);
+                _openAt = _closing.Count == 0 ? now : _closeBy;
+                return;
             }
+            if (hevc && !none)
+            {
+                // An older card's encoder for HEVC ends at a smaller picture, which gets its try at once. When that is refused too, it was not the size.
+                if (!PictureSize.MayBeRefused(made.Wanted)) _largeLeft.Forget();
+                else if (!made.Beside)
+                {
+                    _largeLeft.Leave(pictures.Gpu, false, now);
+                    return;
+                }
+            }
+            // An encoder that shows the picture without what was tried is not given up for another try.
+            bool goesOn = hevc ? _wish.H264 != null && _encoding is { Codec: PictureCodec.H264 } : _encoding is { OnProcessor: true };
+            if (!made.OnProcessor && (none || goesOn)) Leave(made.Codec, pictures.Gpu, none, now);
+            else Trouble(pictures, now, made.Codec, refused: true);
         }
 
         /// <summary>What the viewer's encoder has to be now, or null when it
@@ -324,7 +358,7 @@ namespace PadForge.Services.RemotePlay.Picture
         private EncoderPlan Plan(DisplayPictures pictures, StreamWish wish, bool processor, long now)
         {
             if ((!processor && wish.Hevc is { } hevc && !_hevcLeft.On(pictures.Gpu, now) ? hevc : wish.H264) is not { } codec) return null;
-            if (codec.Codec == PictureCodec.Hevc && _small == pictures.Gpu) codec = PictureSize.Sure(codec);
+            if (codec.Codec == PictureCodec.Hevc && _largeLeft.On(pictures.Gpu, now)) codec = PictureSize.Sure(codec);
             var limits = processor ? QualityLimits.OnProcessor(wish.Quality) : QualityLimits.Of(wish.Quality);
             int fps = Math.Min(limits.Fps, wish.Fps);
             (int Width, int Height) Size(int lines) => PictureSize.Fit(pictures.Width, pictures.Height, wish, Math.Min(limits.Lines, lines), codec);
@@ -342,16 +376,41 @@ namespace PadForge.Services.RemotePlay.Picture
             return new EncoderPlan(width, height, fps, most, _profile, codec.Codec);
         }
 
+        /// <summary>An encoder was on a device that has ended, or was being opened
+        /// there. When the device's own work hung the card, and the display is still
+        /// on that card, the encoder has failed.</summary>
+        private void CountHang(Encoding e, DisplayPictures pictures, long now)
+        {
+            if (!e.OnProcessor && e.On.Hung && e.On.Luid == pictures.Gpu.Luid) Broke(e.Wanted.Format + " hung the graphics card", e.Codec, pictures, now);
+        }
+
+        /// <summary>An encoder failed at its work. A viewer that also takes H.264
+        /// goes on without HEVC at once.</summary>
+        private void Broke(string why, PictureCodec codec, DisplayPictures pictures, long now)
+        {
+            SdlDiagLog.WriteLine("REMOTE PLAY encoder: " + why);
+            if (codec == PictureCodec.Hevc && _wish.H264 != null)
+            {
+                Let(pictures);
+                _hevcLeft.Fail(pictures.Gpu, now);
+                _openAt = now; // also when the next one for HEVC was to wait
+                _troubles.Clear(); // they were HEVC's
+            }
+            else Trouble(pictures, now, codec, refused: false);
+        }
+
         /// <summary>An encoder failed or did not open. The card lets a program
         /// have so many of them, and the viewer's own may be the one too many, so
-        /// it goes too. The next one waits a moment, since the card counts an
-        /// encoder until it has closed.</summary>
-        private void Trouble(DisplayPictures pictures, long now, PictureCodec codec)
+        /// it goes too. After a refusal the next one waits until the card counts
+        /// the former one no longer (<see cref="LongestClosing"/>). Else it waits a
+        /// moment, since a card that is busy fails at the next one too.</summary>
+        private void Trouble(DisplayPictures pictures, long now, PictureCodec codec, bool refused)
         {
             Let(pictures);
             _troubles.Enqueue(now);
             while (now - _troubles.Peek() > TroubleLife) _troubles.Dequeue();
             _openAt = now + _troubles.Count * 100 * MediaClock.Millisecond;
+            if (refused && _closing.Count > 0) _openAt = Math.Max(_openAt, _closeBy);
             if (_troubles.Count < MostTroubles) return;
             if (_wish.H264 != null && !LeftFor(codec).On(pictures.Gpu, now)) Leave(codec, pictures.Gpu, false, now);
             else Fail();
@@ -387,7 +446,17 @@ namespace PadForge.Services.RemotePlay.Picture
             lock (_sending) _encoding = null;
             pictures?.Work?.Forget();
             Release(ref e.Picture);
+            Close(e);
+        }
+
+        /// <summary>Closes an encoder, and keeps one of the card's in mind until
+        /// that is over.</summary>
+        private void Close(Encoding e)
+        {
             e.Encoder.Dispose();
+            if (e.OnProcessor) return;
+            _closing.Add(e.Encoder);
+            _closeBy = MediaClock.Now + LongestClosing;
         }
 
         /// <summary>The same, and of one that is still being opened. For a viewer

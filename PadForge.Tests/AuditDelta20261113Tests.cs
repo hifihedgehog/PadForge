@@ -1715,10 +1715,10 @@ namespace PadForge.Tests
         /// opens Controller Presets names it, and the button's tooltip, the
         /// two file dialogs and the two problems say preset as the dialog
         /// does. The window picker's empty line says what it looked for, the
-        /// Workshop's legacy line says what was read, the player number hint
-        /// gives one rule for who wins, the icon credits name only icons
-        /// PadForge draws, and a percent is written as the other English
-        /// percents are.</summary>
+        /// Workshop's legacy line says what was read, the tooltip of the
+        /// Lighting card's title leaves a game's writes to the card's foot
+        /// line, the icon credits name only icons PadForge draws, and a
+        /// percent is written as the other English percents are.</summary>
         [Fact]
         public void TheEnglish_SaysWhatTheProgramDoes()
         {
@@ -1734,9 +1734,16 @@ namespace PadForge.Tests
             Assert.DoesNotContain("2016", legacy);
             Assert.DoesNotContain("CDN", legacy);
             Assert.StartsWith("Steam lists no file to download for this config", legacy);
-            string idle = English("Pad_Lighting_PlayerIdle_Hint");
-            Assert.DoesNotContain("always wins", idle);
-            Assert.Contains("A game takes over whenever it writes lighting.", idle);
+            // The title's tooltip shows for every device with a lightbar,
+            // also for one that no game's color reaches.
+            Assert.Contains("take over", English("Pad_Lighting_GamesWin_Hint"));
+            foreach (var file in new[] { "Strings.resx", "Strings.en-GB.resx" })
+                foreach (var key in new[] { "Pad_Lighting_Subtitle", "Pad_Lighting_PlayerIdle_Hint" })
+                {
+                    string text = Table(file)[key];
+                    Assert.DoesNotContain("always win", text);
+                    Assert.DoesNotContain("takes over", text);
+                }
             Assert.DoesNotContain("Ionicons", English("About_IconSourcesDesc"));
             Assert.Equal("{0}%", English("Pad_Value_Percent_Format"));
             Assert.DoesNotContain(Table("Strings.resx").Values, v => (v ?? "").Contains("} %"));

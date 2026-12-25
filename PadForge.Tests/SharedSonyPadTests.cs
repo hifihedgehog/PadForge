@@ -453,6 +453,7 @@ public sealed class SharedSonyPadTests : IDisposable
             Marks.Clear();
             typeof(UserEffectsDispatcher).GetField("s_headphoneLowered", Static)!.GetValue(null)!
                 .GetType().GetMethod("Clear")!.Invoke(typeof(UserEffectsDispatcher).GetField("s_headphoneLowered", Static)!.GetValue(null), null);
+            ((System.Collections.IDictionary)typeof(UserEffectsDispatcher).GetField("s_peerEffects", Static)?.GetValue(null))?.Clear();
         }
     }
 

@@ -25,9 +25,10 @@ namespace PadForge.Services.RemotePlay
     /// <para><c>stream:{width, height, rate, codecs}</c> is the device's room for
     /// the picture, the most pictures a second it takes, and in
     /// <c>codecs:[{codec, width, height}]</c> what it decodes, its favorite
-    /// first, each with its largest picture. Without that list it is H.264
-    /// alone. <c>{type:"view", stream}</c> says that one of them is another now,
-    /// also because the device could not keep up.</para>
+    /// first, each with its largest picture. <c>asIs: true</c> beside a size says
+    /// that the decoder takes it as it is and not turned by 90 degrees. Without
+    /// that list it is H.264 alone. <c>{type:"view", stream}</c> says that one of
+    /// them is another now, also because the device could not keep up.</para>
     ///
     /// <para><c>input</c> in <c>allowed</c> says whether the device may also
     /// control this PC, and <c>{type:"input", on}</c> that the user changed

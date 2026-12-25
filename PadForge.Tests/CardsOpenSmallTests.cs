@@ -370,23 +370,23 @@ namespace PadForge.Tests
             var reactive = Row("DeviceConfig.InputReactiveMode");
             Assert.Contains(mode, reactive.ElementsBeforeSelf());
             // What Input Reactive opens follows its row and shows by its
-            // own state, then comes how long a game's color stays (#629), and
-            // the card ends on the line its board writes at its foot.
+            // own state. The card ends on the host that holds how long a
+            // game's color stays (#629) and the line its board writes at its
+            // foot.
             var after = reactive.ElementsAfterSelf().ToList();
-            Assert.Equal(5, after.Count);
+            Assert.Equal(4, after.Count);
             Assert.Contains("DeviceConfig.IsInputReactiveActive", (string)after[0].Attribute("Visibility"));
             Assert.Contains("DeviceConfig.ShowPaletteForOverlay", (string)after[1].Attribute("Visibility"));
             Assert.Contains("DeviceConfig.IsInputReactiveFixed", (string)after[2].Attribute("Visibility"));
             Assert.Equal("GameColorHoldHost", Name(after[3]));
-            Assert.Equal("LightbarGamesLine", Name(after[4]));
         }
 
         /// <summary>Keep the Game's Color (#629): a row over the card's foot
-        /// line, under that line's own condition, since a game's color stays
-        /// nowhere else. Its host shows it only for a device a game's color
-        /// reaches. The list is one for every page, a screen reader reads the
-        /// lengths as they are drawn, and the reset puts the setting
-        /// back.</summary>
+        /// line, both under one condition, since a game's color stays nowhere
+        /// else. One host holds the two and shows them only for a device a
+        /// game's color reaches. The list is one for every page, a screen
+        /// reader reads the lengths as they are drawn, and the reset puts the
+        /// setting back.</summary>
         [Fact]
         public void KeepTheGamesColor_ShowsWhereAGamesColorStays()
         {
@@ -397,10 +397,11 @@ namespace PadForge.Tests
 
             var host = page.Descendants().Single(e => Name(e) == "GameColorHoldHost");
             Assert.Equal("Collapsed", (string)host.Attribute("Visibility"));
-            var line = page.Descendants().Single(e => Name(e) == "LightbarGamesLine");
-            Assert.Same(line, host.ElementsAfterSelf().First());
-            var row = Assert.Single(host.Elements());
-            Assert.Equal("SettingRow", row.Name.LocalName);
+            var both = Assert.Single(host.Elements());
+            Assert.Equal("StackPanel", both.Name.LocalName);
+            Assert.Equal(new[] { "SettingRow", "LightbarGamesLine" }, both.Elements().Select(e => Name(e) ?? e.Name.LocalName));
+            var row = both.Elements().First();
+            var line = both.Elements().Last();
             var style = Assert.Single(Assert.Single(row.Elements(), e => e.Name.LocalName == "SettingRow.Style").Elements());
             Assert.Equal("Collapsed", (string)style.Elements().Single(e => e.Name.LocalName == "Setter").Attribute("Value"));
             Assert.Equal(Conditions(line), Conditions(row));

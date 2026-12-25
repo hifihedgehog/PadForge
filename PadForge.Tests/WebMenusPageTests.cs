@@ -17,9 +17,10 @@ namespace PadForge.Tests
             return new PageScript().Run(Browser).Run(script).Run("sockets[0].readyState = 1; sockets[0].onopen({});");
         }
 
-        // What of a browser the page uses beyond PageScript's. hear(layer) is a
-        // feed: one grid, and while its layer is on a second one, which the
-        // first one's second tile opens.
+        // What of a browser the page uses beyond PageScript's. An element that
+        // is taken out has no parent, and the focus it had falls to the body.
+        // hear(layer) is a feed: one grid, and while its layer is on a second
+        // one, which the first one's second tile opens.
         private const string Browser = """
             var nodes = {}, sockets = [];
             document.getElementById = function (id) { return nodes[id] || (nodes[id] = document.body.appendChild(new Node())); };
@@ -30,6 +31,13 @@ namespace PadForge.Tests
                 return this.children.filter(function (c) { return c.getAttribute(by[1]) === by[2]; })[0] || null;
             };
             Node.prototype.setPointerCapture = function () { };
+            (function (text) {
+                Object.defineProperty(Node.prototype, "textContent", { get: text.get, set: function (words) {
+                    if (this.children.length && this.contains(document.activeElement)) document.activeElement = document.body;
+                    this.children.forEach(function (c) { c.parentNode = null; });
+                    text.set.call(this, words);
+                } });
+            })(Object.getOwnPropertyDescriptor(Node.prototype, "textContent"));
             var sessionStorage = { getItem: function () { return null; }, setItem: function () { }, removeItem: function () { } };
             var crypto = { randomUUID: function () { return "test"; } };
             var location = { protocol: "http:", host: "padforge.test" };
@@ -42,15 +50,21 @@ namespace PadForge.Tests
                 said.push((m.down ? "down " : "up ") + m.menu + ":" + m.cell);
             };
 
-            function hear(layer) {
+            function pages(layer) {
                 var first = { slot: 0, menu: 1, name: "First", count: 2, labels: true, cells: [{ i: 0, label: "Talk" }, { i: 1, label: "More" }] };
                 var second = { slot: 0, menu: 2, name: "Second", count: 1, labels: true, cells: [{ i: 0, label: "Map" }] };
                 if (layer) first.cells[1].open = 2;
-                sockets[0].onmessage({ data: JSON.stringify({ type: "menus", state: "ok", slots: [0], pages: layer ? [first, second] : [first] }) });
+                return layer ? [first, second] : [first];
             }
+            function tell(pages) { sockets[0].onmessage({ data: JSON.stringify({ type: "menus", state: "ok", slots: [0], pages: pages }) }); }
+            function hear(layer) { tell(pages(layer)); }
+            var third = { slot: 0, menu: 3, name: "Third", count: 0, labels: true, cells: [] };
             function tile(cell) { return nodes.grid.querySelector('[data-cell="' + cell + '"]'); }
-            function press(cell) { fire(tile(cell), "pointerdown", { pointerType: "touch", pointerId: 1, button: 0 }); }
+            function press(cell, finger) { fire(tile(cell), "pointerdown", { pointerType: "touch", pointerId: finger || 1, button: 0 }); }
+            function lift(node, finger) { fire(node, "pointerup", { pointerType: "touch", pointerId: finger || 1, button: 0 }); }
             function shown() { return nodes.tabs.querySelector('[aria-selected="true"]').textContent; }
+            function tap(name) { fire(nodes.tabs.children.filter(function (t) { return t.textContent === name; })[0], "click"); }
+            function tabHasFocus() { return document.activeElement === nodes.tabs.querySelector('[aria-selected="true"]'); }
             """;
 
         /// <summary>The second tile's page comes and goes with its layer (#630).
@@ -66,8 +80,135 @@ namespace PadForge.Tests
                 Assert.True(page.Is("tile(0) === held && held.classList.contains('down')"));
                 Assert.Equal("[]", page.Json("news()"));
             }
-            page.Run("fire(held, 'pointerup')");
+            page.Run("lift(held)");
             Assert.Equal("[\"up 1:0\"]", page.Json("news()"));
+        }
+
+        /// <summary>The finger alone lets go of its tile: as it lifts, as the
+        /// browser takes it, and as it comes down elsewhere after a lift the
+        /// page never heard of. A key or the focus does not.</summary>
+        [Theory]
+        [InlineData("lift(tile(0))", "[\"up 1:0\"]")]
+        [InlineData("fire(tile(0), 'pointercancel', { pointerId: 1 })", "[\"up 1:0\"]")]
+        [InlineData("fire(tile(0), 'lostpointercapture', { pointerId: 1 })", "[\"up 1:0\"]")]
+        [InlineData("press(1)", "[\"up 1:0\",\"down 1:1\"]")]
+        [InlineData("lift(tile(0), 2)", "[]")]
+        [InlineData("fire(tile(0), 'keyup', { key: ' ' })", "[]")]
+        [InlineData("fire(tile(0), 'blur', {}, true)", "[]")]
+        public void ATileLetsGoWithItsFinger(string then, string told)
+        {
+            var page = Page().Run("hear(false); press(0); news(); " + then);
+            Assert.Equal(told, page.Json("news()"));
+            Assert.Equal(told == "[]", page.Is("tile(0).classList.contains('down')"));
+        }
+
+        /// <summary>A tile may be what holds a page's layer on (#630). Its
+        /// finger goes on holding it when another finger opens that page, and
+        /// the lift counts on the page that is there by then, on the tile that
+        /// is gone, or on the whole document, as browsers send it.</summary>
+        [Theory]
+        [InlineData("lift(tile(0))")]
+        [InlineData("lift(held)")]
+        [InlineData("fire(held, 'pointercancel', { pointerId: 1 })")]
+        [InlineData("lift(document)")]
+        [InlineData("fire(document, 'pointercancel', { pointerId: 1 })")]
+        public void AHeldTileOutlivesThePageAnotherFingerTurns(string lifts)
+        {
+            var page = Page().Run("hear(false); press(0); var held = tile(0); hear(true); news(); press(1, 2);");
+            Assert.Equal("Second", page.Text("shown()"));
+            Assert.Equal("[\"down 1:1\",\"up 1:1\"]", page.Json("news()"));
+
+            // The tile that is gone loses its pointer, and the other finger
+            // lifts. Neither lets go of it.
+            page.Run("fire(held, 'lostpointercapture', { pointerId: 1 }); lift(tile(0), 2); hear(true);");
+            Assert.Equal("[]", page.Json("news()"));
+
+            // After a lapse the PC hears of it again, off screen or not.
+            const string Resync = "sockets[0].onmessage({ data: '{\"type\":\"resync\"}' });";
+            page.Run(Resync);
+            Assert.Equal("[\"down 1:0\"]", page.Json("news()"));
+            page.Run(lifts);
+            Assert.Equal("[\"up 1:0\"]", page.Json("news()"));
+            page.Run("lift(held);" + Resync);
+            Assert.Equal("[]", page.Json("news()"));
+        }
+
+        /// <summary>A tab turns the page under a held tile too, and the tile
+        /// shows its press when its page is back. Of two fingers on one tile
+        /// the later one holds it, so a tap frees a tile whose lift never
+        /// came.</summary>
+        [Fact]
+        public void AHeldTileOutlivesATab_AndShowsItsPressOnItsPage()
+        {
+            var page = Page().Run("hear(true); press(0); news(); tap('Second');");
+            Assert.Equal("Second", page.Text("shown()"));
+            Assert.Equal("[]", page.Json("news()"));
+            page.Run("tap('First')");
+            Assert.True(page.Is("tile(0).classList.contains('down') && !tile(1).classList.contains('down')"));
+            page.Run("press(0, 2); lift(tile(0));");
+            Assert.Equal("[]", page.Json("news()"));
+            page.Run("lift(tile(0), 2)");
+            Assert.Equal("[\"up 1:0\"]", page.Json("news()"));
+            Assert.False(page.Is("tile(0).classList.contains('down')"));
+        }
+
+        /// <summary>A held tile lets go once its page is gone, or has other
+        /// cells, on screen or not.</summary>
+        [Theory]
+        [InlineData("tell([pages(true)[1]])")]
+        [InlineData("var changed = pages(true); changed[0].cells[0].label = 'Listen'; tell(changed)")]
+        public void AHeldTileLetsGo_WhenThePcTakesItsPageAway(string feed)
+        {
+            foreach (string turn in new[] { "", "tap('Second'); " })
+            {
+                var page = Page().Run("hear(true); press(0); news(); " + turn);
+                Assert.Equal("[]", page.Json("news()"));
+                page.Run(feed);
+                Assert.Equal("[\"up 1:0\"]", page.Json("news()"));
+            }
+        }
+
+        /// <summary>A key holds the tile that has the focus. It lets go with its
+        /// page, since the tile no longer hears the key come up.</summary>
+        [Fact]
+        public void ATileAKeyHolds_LetsGoWithItsPage()
+        {
+            var page = Page().Run("hear(true); tile(0).focus(); fire(tile(0), 'keydown', { key: ' ' });");
+            Assert.Equal("[\"down 1:0\"]", page.Json("news()"));
+            page.Run("lift(tile(0)); tap('Second');");
+            Assert.Equal("[\"up 1:0\"]", page.Json("news()"));
+        }
+
+        /// <summary>The PC turns a page's layer on with one tile, and the phone
+        /// hears of the page a moment later. A tile pressed in between opens it
+        /// then, lifted or not. One that a finger holds may be that layer's
+        /// switch itself, so it goes with the lift, and one that a key holds
+        /// goes with its page.</summary>
+        [Theory]
+        [InlineData("press(1); lift(more);", "[\"down 1:1\",\"up 1:1\"]", "[]")]
+        [InlineData("press(1);", "[\"down 1:1\"]", "[\"up 1:1\"]")]
+        [InlineData("more.focus(); fire(more, 'keydown', { key: ' ' });", "[\"down 1:1\",\"up 1:1\"]", "[]")]
+        public void ATilePressedJustBeforeItsPageComes_TurnsToIt(string presses, string told, string atTheLift)
+        {
+            var page = Page().Run("hear(false); var more = tile(1); " + presses + " advance(150); hear(true);");
+            Assert.Equal("Second", page.Text("shown()"));
+            Assert.Equal(told, page.Json("news()"));
+            page.Run("lift(more);");
+            Assert.Equal(atTheLift, page.Json("news()"));
+        }
+
+        /// <summary>Not when the press is long over, or when another tile or a
+        /// tab came after it.</summary>
+        [Theory]
+        [InlineData("advance(500); hear(true);")]
+        [InlineData("press(0, 2); hear(true);")]
+        [InlineData("tap('Third'); tell(pages(true).concat(third)); tap('First');")]
+        public void ATilePressedBeforeItsPageComes_TurnsNoPageLater(string then)
+        {
+            var page = Page().Run("tell(pages(false).concat(third)); press(1); lift(tile(1)); " + then);
+            Assert.Equal("First", page.Text("shown()"));
+            page.Run("press(1);");
+            Assert.Equal("Second", page.Text("shown()"));
         }
 
         /// <summary>A tile whose cell opens a menu this phone shows turns the
@@ -78,7 +219,7 @@ namespace PadForge.Tests
         {
             var page = Page().Run("hear(false); press(1);");
             Assert.Equal("First", page.Text("shown()"));
-            page.Run("fire(tile(1), 'pointerup'); news(); hear(true); press(1);");
+            page.Run("lift(tile(1)); news(); advance(500); hear(true); press(1);");
             Assert.Equal("Second", page.Text("shown()"));
             Assert.Equal("Map", page.Text("tile(0).getAttribute('aria-label')"));
             Assert.Equal("[\"down 1:1\",\"up 1:1\"]", page.Json("news()"));
@@ -95,7 +236,33 @@ namespace PadForge.Tests
         {
             var page = Page().Run("hear(true); tile(1).focus(); fire(tile(1), 'keydown', { key: 'Enter' });");
             Assert.Equal("Second", page.Text("shown()"));
-            Assert.True(page.Is("document.activeElement === nodes.tabs.querySelector('[aria-selected=\"true\"]')"));
+            Assert.True(page.Is("tabHasFocus()"));
+        }
+
+        /// <summary>It stays on its tab when a feed changes a tile, and in the
+        /// tabs when it changes those.</summary>
+        [Fact]
+        public void AFeedLeavesTheFocusInTheTabs()
+        {
+            var page = Page().Run("hear(true); tap('Second'); var tab = nodes.tabs.children[1]; tab.focus();");
+            Assert.True(page.Is("tabHasFocus()"));
+            page.Run("var changed = pages(true); changed[0].cells[0].on = true; tell(changed);");
+            Assert.True(page.Is("tabHasFocus() && document.activeElement === tab"));
+            page.Run("tell(changed.concat(third))");
+            Assert.True(page.Is("tabHasFocus()"));
+            Assert.Equal("Second", page.Text("shown()"));
+            page.Run("tell([changed[0], third])");
+            Assert.True(page.Is("tabHasFocus()"));
+            Assert.Equal("First", page.Text("shown()"));
+        }
+
+        /// <summary>A finger's press has no focus to hand on.</summary>
+        [Fact]
+        public void ATouchThatTurnsThePage_MovesNoFocus()
+        {
+            var page = Page().Run("hear(true); press(1);");
+            Assert.Equal("Second", page.Text("shown()"));
+            Assert.True(page.Is("document.activeElement === document.body"));
         }
     }
 }

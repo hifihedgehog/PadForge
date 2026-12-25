@@ -905,8 +905,8 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Light</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Light</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Assign karaa physical controller pe lightbar ke base color aur audio behavior set karo. Game ke likha hamesha chale hai. Jab koi game lightbar nai chalaawe hai, tab user settings lage hai.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Player number pe set rahe pe, pad idle samay apan virtual controller ke player pehchaan dikhaawe hai: lightbar pe Sony player color (1 blue, 2 red, 3 green, 4 pink) aur DualSense pe uske player pip. Ek hi virtual controller pe har device same number dikhaawe hai. Jab bhi game lighting likhe hai, game control le lewe hai. Hian set karaa koi dusra mode player color ke badal dewe hai, aur Band light ke pura andhera kar dewe hai.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Assign karaa physical controller pe lightbar ke base color aur audio behavior set karo. Jab koi game lightbar nai chalaawe hai, tab user settings lage hai.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Player number pe set rahe pe, pad idle samay apan virtual controller ke player pehchaan dikhaawe hai: lightbar pe Sony player color (1 blue, 2 red, 3 green, 4 pink) aur DualSense pe uske player pip. Ek hi virtual controller pe har device same number dikhaawe hai. Hian set karaa koi dusra mode player color ke badal dewe hai, aur Band light ke pura andhera kar dewe hai.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Ii virtual controller device ke uu mode se light kare hai jon DualSense lightbar me hai, hian khaali ii controller ke liye set karaa. PlayStation virtual controller pe, lightbar likhe wala game control le lewe hai, jaise DualSense pe.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Ii device ke lighting control karo</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Lighting control</value></data>
@@ -959,7 +959,7 @@
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>mousepad, headset, aur headset stand</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Jab bhi game lighting likhe hai, game control le lewe hai.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Game ke color rakho</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Game jon lighting set karis, ii device uske ketna der tak rakhe hai. Time game ke aakhri output se gina jaawe hai, koi bhi kisam ke, rumble bhi. Uske baad player color waapas aawe hai. “Game band hoe tak” ise tab tak rakhe hai jab tak game ke program band nahi hoe. Agar PadForge nai jaan sake ki uu kon program hai, to lighting ke 15 second tak rakhe hai.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Game jon lighting set karis, ii device uske ketna der tak rakhe hai. Time game ke aakhri output se gina jaawe hai, koi bhi kisam ke, rumble bhi. Uske baad player color waapas aawe hai. “Game band hoe tak” ise tab tak rakhe hai jab tak game ke program chale hai, aur game ke aakhri output ke baad kam se kam 15 second tak. Agar PadForge nai jaan sake ki uu kon program hai, to lighting wahi 15 second tak rahe hai.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Game band hoe tak</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Chhe digit ke hex color (RRGGBB ya #RRGGBB) likho aur lagaae ke liye Enter dabao ya bahar click karo.</value></data>
@@ -1059,12 +1059,12 @@
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Abhi Windows screen ke pakde hai, isliye light apan aakhri color rakhe hai.</value></data>
   <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge abhi ii PC pe screen nai padhe sake hai aur try karte rahe hai. Settings me Ek snapshot save karo karan record kare hai.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Display reset karo</value></data>
-  <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Screen area reset karo</value></data>
-  <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Left edge reset karo</value></data>
-  <data name="Pad_ResetScreenColorTop" xml:space="preserve"><value>Top edge reset karo</value></data>
-  <data name="Pad_ResetScreenColorWidth" xml:space="preserve"><value>Width reset karo</value></data>
-  <data name="Pad_ResetScreenColorHeight" xml:space="preserve"><value>Height reset karo</value></data>
-  <data name="Pad_ResetScreenColorMethod" xml:space="preserve"><value>Rang reset karo</value></data>
+  <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Screen ke hissa reset karo</value></data>
+  <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Left kinara reset karo</value></data>
+  <data name="Pad_ResetScreenColorTop" xml:space="preserve"><value>Upar ke kinara reset karo</value></data>
+  <data name="Pad_ResetScreenColorWidth" xml:space="preserve"><value>Chaudai reset karo</value></data>
+  <data name="Pad_ResetScreenColorHeight" xml:space="preserve"><value>Unchai reset karo</value></data>
+  <data name="Pad_ResetScreenColorMethod" xml:space="preserve"><value>Color reset karo</value></data>
   <data name="Pad_ResetScreenColorSaturation" xml:space="preserve"><value>Saturation reset karo</value></data>
   <data name="Pad_ResetScreenColorSmoothing" xml:space="preserve"><value>Smoothing reset karo</value></data>
   <data name="Pad_Lighting_PaletteHeader" xml:space="preserve"><value>Palette</value></data>
@@ -1230,19 +1230,19 @@
   <data name="Pad_KeepAwake_Reset_Deflection" xml:space="preserve"><value>Deflection reset karo</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Motion add karo ke reset karo</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Style reset karo</value></data>
-  <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Opens With reset karo</value></data>
+  <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Kis se khule reset karo</value></data>
   <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Steer With reset karo</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Custom X reset karo</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Custom Y reset karo</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Click reset karo</value></data>
-  <data name="Menu_Reset_HostHalf" xml:space="preserve"><value>Pad half reset karo</value></data>
+  <data name="Menu_Reset_HostHalf" xml:space="preserve"><value>Pad ke aadha reset karo</value></data>
   <data name="Menu_Reset_FireMode" xml:space="preserve"><value>Fire mode reset karo</value></data>
   <data name="Menu_Reset_Deadzone" xml:space="preserve"><value>Engage deadzone reset karo</value></data>
   <data name="Menu_Reset_Geometry" xml:space="preserve"><value>Menu geometry reset karo</value></data>
   <data name="Menu_Reset_Cell" xml:space="preserve"><value>Cell reset karo</value></data>
   <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>Sensitivity reset karo</value></data>
   <data name="Common_Reset_DeadZone" xml:space="preserve"><value>Deadzone reset karo</value></data>
-  <data name="Macro_Reset_HoldTime" xml:space="preserve"><value>Hold time reset karo</value></data>
+  <data name="Macro_Reset_HoldTime" xml:space="preserve"><value>Pakde ke time reset karo</value></data>
   <data name="Macro_Reset_PressWindow" xml:space="preserve"><value>Press window reset karo</value></data>
   <data name="Macro_Reset_Interval" xml:space="preserve"><value>Interval reset karo</value></data>
   <data name="Macro_Reset_SlowInterval" xml:space="preserve"><value>Slow interval reset karo</value></data>
@@ -1622,7 +1622,7 @@
   <data name="MacroAction_MouseLimitRegion_Tooltip" xml:space="preserve"><value>Dabae pe ek cursor region clamp toggle kare hai. Cursor ke region ke andar rakhe ke ek dafe dabao, chhode ke fir se dabao.</value></data>
   <data name="MacroAction_MouseLimitRegion_Format" xml:space="preserve"><value>Mouse region limit karo: {0}</value></data>
   <data name="MacroAction_Type_MoveMouseToScreenPosition" xml:space="preserve"><value>Mouse ke position pe le jao</value></data>
-  <data name="MacroAction_MoveMouseToScreenPosition_Tooltip" xml:space="preserve"><value>Dabae pe desktop cursor ke ek fixed screen position pe le jaawe hai. Cursor se jagah pakde ke Pick on screen use karo.</value></data>
+  <data name="MacroAction_MoveMouseToScreenPosition_Tooltip" xml:space="preserve"><value>Dabae pe desktop cursor ke ek fixed screen position pe le jaawe hai. Cursor se jagah pakde ke Screen pe chuno use karo.</value></data>
   <data name="MacroAction_MoveMouseToScreenPosition_Format" xml:space="preserve"><value>Mouse ke {0}, {1} pe le jao</value></data>
   <data name="MacroAction_Type_RepeatKeyWhileHeld" xml:space="preserve"><value>Dabaae rakhe pe key repeat karo</value></data>
   <data name="MacroAction_RepeatKeyWhileHeld_Tooltip" xml:space="preserve"><value>Trigger jab tak dabaa rahe, tab tak key ke ek fixed interval pe dabaawe hai (autofire / turbo).</value></data>
@@ -2022,9 +2022,9 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Acceleration</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Rate pe depend gain. 0 = band (linear scaling). Jaada value se dheere movement waise hi rahe hai aur tez movement badh jaawe hai. Precision aim aur jaldi turn ke ek saath chaahi to kaam aawe hai.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Output curve</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Response ke shape badle hai. Linear = jaise hai waise. Aggressive = x² (dheere dheere rahe, tez badhe). Relaxed = √x (dheere badhe, tez saturate hoe). Wide / ExtraWide aggressive aur saturated ke beech me hai. Acceleration ke saath kaam kare hai.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Response ke shape badle hai. Linear = jaise hai waise. Aggressive = x² (dheere dheere rahe, tez badhe). Relaxed = √x (dheere badhe, tez saturate hoe). Wide / Extra Wide aggressive aur saturated ke beech me hai. Acceleration ke saath kaam kare hai.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Unit</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Sensitivity unit dikhaawe ke tarika. Multiplier andar wala × scale hai (1 = baseline). DegPerScreenTurn Steam jaisa hai: ek pura screen turn ke liye controller kitna degree ghoome hai.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Sensitivity unit dikhaawe ke tarika. Multiplier andar wala × scale hai (1 = baseline). “Har screen turn pe degree” Steam jaisa hai: ek pura screen turn ke liye controller kitna degree ghoome hai.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Easy aim threshold</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Engage stick (0 se 100%) ke deflection je se niche gyro output zero hoe jaawe hai. 0 = hamesa chalu. Steam ke “aim kare time gyro chalu” jaisa feel. Gyro khali tab chale hai jab user uu stick ke threshold se aage dhakele hai.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Gyro</value></data>
@@ -2125,7 +2125,7 @@
   <data name="Pad_GyroTilt_Reset_Range" xml:space="preserve"><value>Pura tilt range reset karo</value></data>
   <data name="Pad_GyroTilt_Reset_Deadzone" xml:space="preserve"><value>Tilt deadzone reset karo</value></data>
   <data name="Pad_GyroTilt_Reset_All" xml:space="preserve"><value>Gyro tilt reset karo</value></data>
-  <data name="Pad_CombineChip_Tooltip" xml:space="preserve"><value>Jab ek se jaada source chalu rahe, tab ii row ke source kaise mile hai. Isse badle ke liye row kholo aur Combine me dekho.</value></data>
+  <data name="Pad_CombineChip_Tooltip" xml:space="preserve"><value>Jab ek se jaada source chalu rahe, tab ii row ke source kaise mile hai. Isse badle ke liye row kholo aur Milao me dekho.</value></data>
   <data name="Pad_StickMomentumGlide_Tooltip" xml:space="preserve"><value>Flick ke baad cursor ketna dur jaawe hai. Range ke sabse upar pe uu tab tak chalte rahe hai jab tak tum stick ke phir se nai chalao.</value></data>
   <data name="Pad_ResetTouchpadMomentumFlingGain" xml:space="preserve"><value>Fling boost reset karo</value></data>
   <data name="Pad_ResetTouchpadMomentumMinLift" xml:space="preserve"><value>Fling threshold reset karo</value></data>
@@ -2246,7 +2246,7 @@
   <data name="Pad_ResetOverallGain" xml:space="preserve"><value>Overall gain reset karo</value></data>
   <data name="Pad_ResetAudioSensitivity" xml:space="preserve"><value>Sensitivity reset karo</value></data>
   <data name="Pad_ResetAudioCutoff" xml:space="preserve"><value>Bass cutoff reset karo</value></data>
-  <data name="Pad_ResetStrength" xml:space="preserve"><value>Strength reset karo</value></data>
+  <data name="Pad_ResetStrength" xml:space="preserve"><value>Taakat reset karo</value></data>
   <data name="Pad_ResetFrequency" xml:space="preserve"><value>Frequency reset karo</value></data>
 
   <!-- ═══ Pad: Adaptive Triggers reset tooltips ═══ -->
@@ -2256,7 +2256,7 @@
   <data name="Pad_ResetLedBrightness" xml:space="preserve"><value>LED brightness reset karo</value></data>
   <data name="Pad_ResetPlayerPattern" xml:space="preserve"><value>Player pattern reset karo</value></data>
   <data name="Pad_ResetMuteLedMode" xml:space="preserve"><value>Mute LED mode reset karo</value></data>
-  <data name="Pad_ResetLightbarPeriod" xml:space="preserve"><value>Period reset karo</value></data>
+  <data name="Pad_ResetLightbarPeriod" xml:space="preserve"><value>Samay reset karo</value></data>
   <data name="Pad_ResetLightbarRainbowBrightness" xml:space="preserve"><value>Brightness reset karo</value></data>
   <data name="Pad_ResetLightbarInputHold" xml:space="preserve"><value>Pulse hold reset karo</value></data>
   <data name="Pad_ResetLightbarInputDecay" xml:space="preserve"><value>Pulse decay reset karo</value></data>
@@ -2508,7 +2508,7 @@
   <data name="Pad_Centering_Grip_Tooltip" xml:space="preserve"><value>Road ke grip. Jahan aage wala tire ke grip khatam hoe hai, uhan steering halka hoe jaawe hai.</value></data>
   <data name="Pad_Centering_FixedSpeed" xml:space="preserve"><value>Fixed speed</value></data>
   <data name="Pad_Centering_WheelTorque" xml:space="preserve"><value>Wheel torque</value></data>
-  <data name="Pad_Centering_Status_TorqueUnset" xml:space="preserve"><value>Ii wheel ke liye Wheel torque set nai hai, to uske force kam rakha jaawe hai. More me isse daalo.</value></data>
+  <data name="Pad_Centering_Status_TorqueUnset" xml:space="preserve"><value>Ii wheel ke liye Wheel torque set nai hai, to uske force kam rakha jaawe hai. Aur ke niche isse daalo.</value></data>
   <data name="Pad_Centering_Status_HeldBack" xml:space="preserve"><value>Wheel apne se jhule lagis, to force kam rakha hai. Release test chalao.</value></data>
   <data name="Pad_Centering_Status_Stopped" xml:space="preserve"><value>Force band hai kaahe ki wheel jhulte rahis ya center se bhaag gais. Release test chalao.</value></data>
   <data name="Pad_Centering_ReleaseTest" xml:space="preserve"><value>Release test</value></data>
@@ -2585,7 +2585,7 @@
   <data name="Macro_Sound_Browse" xml:space="preserve"><value>Dhoondo…</value></data>
   <data name="Macro_Sound_Preview" xml:space="preserve"><value>Sun ke dekho</value></data>
   <data name="Macro_Sound_Loop" xml:space="preserve"><value>Band kare tak loop karo</value></data>
-  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>Awaaz ke tab tak dohraao jab tak ek Awaaz band karo action chale, nahi to Pakda rahe tab / Until Released macro ke liye, jab tak trigger chhoda nai jaawe</value></data>
+  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>Awaaz ke tab tak dohraao jab tak ek Awaaz band karo action chale, nahi to Pakda rahe tab / Chhode tak macro ke liye, jab tak trigger chhoda nai jaawe</value></data>
   <data name="Pad_Audio_Mirror" xml:space="preserve"><value>System audio ke controller speaker pe mirror karo</value></data>
   <data name="Pad_Audio_Engage_Label" xml:space="preserve"><value>Mirror audio bajao</value></data>
   <data name="Pad_ResetMirrorEngageMode" xml:space="preserve"><value>Engage mode reset karo</value></data>
@@ -2861,7 +2861,7 @@
   <data name="MapKeyLights_DeviceLabel" xml:space="preserve"><value>Device:</value></data>
   <data name="MapKeyLights_Progress_Format" xml:space="preserve"><value>Naam diya key: {0} / {1}</value></data>
   <data name="MapKeyLights_NoLights" xml:space="preserve"><value>Ii device me koi key light nai hai jon ke naam PadForge seekh sake.</value></data>
-  <data name="MapKeyLights_Ready" xml:space="preserve"><value>Start pehla key light jalaawe hai jon ke naam nai hai.</value></data>
+  <data name="MapKeyLights_Ready" xml:space="preserve"><value>Suru karo pehla key light jalaawe hai jon ke naam nai hai.</value></data>
   <data name="MapKeyLights_Ask_Format" xml:space="preserve"><value>Light {0} jale hai. Uske niche wala key dabao.</value></data>
   <data name="MapKeyLights_AskNamed_Format" xml:space="preserve"><value>Light {0} jale hai aur uske naam {1} hai. Fir se naam de ke liye uske niche wala key dabao.</value></data>
   <data name="MapKeyLights_Start" xml:space="preserve"><value>Suru karo</value></data>
@@ -2891,7 +2891,7 @@
   <data name="Settings_Handheld" xml:space="preserve"><value>Handheld PC button</value></data>
   <data name="Settings_HandheldDesc" xml:space="preserve"><value>Handheld gaming PC aur laptop me aisan button hai jon operating system kabhi controller jaisan nahi dikhaawe hai: peechhe ke paddle, menu key, wheel, company ke hotkey. Isse chalu karo aur ek dafe dabaay ke unke seekho, fir unke koi aur button jaisan map karo. Machine ke apan gyroscope bhi ek motion device jaisan jode hai.</value></data>
   <data name="Settings_HandheldEnable" xml:space="preserve"><value>Handheld PC button chalu karo</value></data>
-  <data name="Settings_HandheldEnable_Tooltip" xml:space="preserve"><value>Devices page pe ek Chhupa button device aur ek System Motion device jode hai. Band rahe pe kuch nahi chale hai.</value></data>
+  <data name="Settings_HandheldEnable_Tooltip" xml:space="preserve"><value>Device page pe ek Chhupa button device aur ek System Motion device jode hai. Band rahe pe kuch nahi chale hai.</value></data>
   <data name="Pad_MouseGestures_Header" xml:space="preserve"><value>Mouse gesture</value></data>
   <data name="Pad_MouseGestures_Desc" xml:space="preserve"><value>Gesture button pakdo, flick karo, aur chhode pe ek action chale hai: left, right, upar, niche, ya flick distance se kam pe khali ek click. Paanch gesture ke koi bhi output pe map karo ya macro trigger jaisan use karo.</value></data>
   <data name="Pad_MouseGestures_Enabled" xml:space="preserve"><value>Mouse gesture chalu karo</value></data>
@@ -2938,7 +2938,7 @@
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Layer {0} pe jao</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Ii slot ke chuna shift layer pe le jaawe hai. Layer tab tak lagaa rahe hai jab tak duusra switch, Latch ya Cycle activator, ya profile switch nahi hoe. Base waapas base layer pe le jaawe hai. Ek hi button ke har layer me alag jump karaae ke liye ii macro ke upar ke ek layer tak scope karo.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Menu kholo: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Ii slot ke ek menu ke waise khole hai jaise uske Kis se khule dabaawa gais. Ii slot pe jon menu khula rahaa, uu band hoe jaawe hai, aur nawaa menu apan setting se band hoe hai. Jab tak uske layer active nahi hai, kuch nahi hoe hai.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Ii slot ke ek menu ke waise khole hai jaise uske Kis se khule dabaawa gais. Ii slot pe jon menu khula rahaa, uu band hoe jaawe hai, aur nawaa menu apan setting se band hoe hai. Jab tak uske layer active nahi hai, kuch nahi hoe hai. Radial ring, Touch grid ya Hotbar tab hi khule hai jab ii slot pe koi device ise chalaae sake.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide button LED</value></data>
   <data name="Pad_Lighting_GuideLed_Brightness" xml:space="preserve"><value>Brightness</value></data>
   <data name="Pad_Lighting_GuideLed_Brightness_Tooltip" xml:space="preserve"><value>Guide button LED ke brightness 0% (band) se 100% (pura) tak. Jab mode Fix brightness hai tab lage hai.</value></data>
@@ -2949,7 +2949,7 @@
   <data name="MacroAction_GuideLedBrightness_Format" xml:space="preserve"><value>Guide LED brightness: {0}%</value></data>
   <data name="MacroAction_GuideLedBrightness_Tooltip" xml:space="preserve"><value>Slot pe har sake waala controller ke Guide ya Home button LED brightness set kare hai. Xbox controller isse khali USB pe maane hai.</value></data>
   <data name="Macro_GuideLedBrightness_Hint" xml:space="preserve"><value>USB pe Xbox controller, 2015 Steam Controller, aur Home button LED waala Switch controller pe lage hai. Macro suru hoe pe LED chamkaae aur khatam hoe pe waapas kare ke liye aise do action jodo.</value></data>
-  <data name="Pad_ResetSensorBarPos" xml:space="preserve"><value>Sensor bar position reset karo</value></data>
+  <data name="Pad_ResetSensorBarPos" xml:space="preserve"><value>Sensor bar ke jagah reset karo</value></data>
   <data name="Pad_ResetSensorBarComp" xml:space="preserve"><value>Vertical offset reset karo</value></data>
   <data name="Pad_ResetIrSmoothing" xml:space="preserve"><value>Smoothing reset karo</value></data>
   <data name="Pad_ResetAudioMirror" xml:space="preserve"><value>Audio mirror reset karo</value></data>
@@ -3417,7 +3417,7 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Code se connect hoe raha hai…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Peer tak seedha nai pahunche sakis. VPN pe Address se connect karo ke try karo.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Ii PC ke code</value></data>
-  <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Dusra aadmi ke saath code badlo: unke wala More ke neeche Address se connect karo me paste karo, jab uu tumhar wala paste kare, phir tum dono Pair / Connect click karo. Isse internet ke paar ek seedha raasta khule hai, koi VPN nai chahi. Remote Link chale tak code naya hoe rahe hai.</value></data>
+  <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Dusra aadmi ke saath code badlo: unke wala Aur ke neeche Address se connect karo me paste karo, jab uu tumhar wala paste kare, phir tum dono Pair / Connect click karo. Isse internet ke paar ek seedha raasta khule hai, koi VPN nai chahi. Remote Link chale tak code naya hoe rahe hai.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Ii network seedha connection nai banaae sake (ii mobile hotspot ya carrier grade NAT jaisa lage hai). Tab link ek relay se jaawe hai, jisse deri badhe hai. ZeroTier jaisa VPN, ya ghar ke broadband, isse bachae sake hai.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Ii PC ke public address nai mila (network shayad jaruri traffic ke rok de hai). Seedha connection yahan nai chale. Ek VPN use karo, ya wahi network pe Address se connect karo.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Controller ke battery kam hai</value></data>
@@ -3457,7 +3457,7 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   <data name="Voice_ConfidenceLabel" xml:space="preserve"><value>Kam se kam confidence</value></data>
   <data name="Voice_ConfidenceTooltip" xml:space="preserve"><value>Phrase chale se pahile recognizer ke kitna pakka hoe ke chahi. Agar random baat macro chalaawe to ise badhao, agar tumhar phrase chhoot jaawe to ise ghataao.</value></data>
   <data name="Voice_ListeningIdle" xml:space="preserve"><value>Baat ke intazaar hai. Recognition yahan apna confidence ke saath dikhe hai.</value></data>
-  <data name="Voice_ListeningOff" xml:space="preserve"><value>Sunna band hai. More me isse chalu karo.</value></data>
+  <data name="Voice_ListeningOff" xml:space="preserve"><value>Sunna band hai. Aur ke niche isse chalu karo.</value></data>
   <data name="Voice_HeardFired_Format" xml:space="preserve"><value>{1} pe {0} suna</value></data>
   <data name="Voice_HeardIgnored_Format" xml:space="preserve"><value>{1} pe {0} suna. Uu confidence floor se neeche rahaa, ya talk key upar rahaa.</value></data>
   <data name="Voice_PhraseLabel" xml:space="preserve"><value>Phrase</value></data>
@@ -3779,7 +3779,7 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   <data name="About_ThemeArtEnterpriseModel" xml:space="preserve"><value>Theme picture: USS Enterprise studio model</value></data>
   <data name="About_ThemeArtEnterpriseD" xml:space="preserve"><value>Theme picture: USS Enterprise-D</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Keyboard ke screen</value></data>
-  <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Logitech ke GamePanel keyboard aur Mad Catz S.T.R.I.K.E. 7 me bana screen pe, aur Logitech Arx Control se ek phone pe dikhaawe hai: profile, ek ghadi, khele ke time, ek stopwatch, ek picture, ya ek DualShock 4 ya DualSense lightbar ke rang. Har screen ke Devices page pe apna row mile hai, jahan tum set karo ki uu ka dikhaawe. Screen ke bagal wala key uske row ke button hai.</value></data>
+  <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Logitech ke GamePanel keyboard aur Mad Catz S.T.R.I.K.E. 7 me bana screen pe, aur Logitech Arx Control se ek phone pe dikhaawe hai: profile, ek ghadi, khele ke time, ek stopwatch, ek picture, ya ek DualShock 4 ya DualSense lightbar ke rang. Har screen ke Device page pe apna row mile hai, jahan tum set karo ki uu ka dikhaawe. Screen ke bagal wala key uske row ke button hai.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>Keyboard ke screen chalao</value></data>
   <data name="Settings_KeyboardScreensTooltip" xml:space="preserve"><value>Logitech G15, G15 v2, G510, G13, Z-10, GamePanel aur G19 screen pe, Arx Control pe aur Mad Catz S.T.R.I.K.E. 7 pe dikhaawe hai. Jab Logitech Gaming Software chale hai, PadForge usse dikhaawe hai. Uske bina, PadForge monochrome screen pe HID se likhe hai aur G19 ke screen interface pe WinUSB bind kare hai. Ise band kare se G19 ke screen Windows ke waapas mile hai.</value></data>
   <data name="KeyboardScreens_Configure_Monochrome" xml:space="preserve"><value>Monochrome screen…</value></data>
@@ -4154,7 +4154,7 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   <data name="Dashboard_EnableScreenOverlay" xml:space="preserve"><value>Screen overlay chalu karo</value></data>
   <data name="Dashboard_ScreenOverlayChoose" xml:space="preserve"><value>Uu ka dikhae, chuno…</value></data>
   <data name="Dashboard_ScreenOverlayWindowTitle" xml:space="preserve"><value>PadForge screen overlay</value></data>
-  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Abhi dikhae ke kuch nai hai. Extras me Screen overlay page pe chuno ki uu ka dikhae.</value></data>
+  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Abhi dikhae ke kuch nai hai. Extra me Screen overlay page pe chuno ki uu ka dikhae.</value></data>
   <data name="Macro_EveryCrosshair" xml:space="preserve"><value>Sab crosshair</value></data>
   <data name="Macro_Crosshair" xml:space="preserve"><value>Crosshair</value></data>
   <data name="MacroAction_ToggleScreenOverlay" xml:space="preserve"><value>Screen overlay toggle karo</value></data>
@@ -4279,7 +4279,7 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Jab ek jori ke dono key pakda rahe, tab game kon press dekhe hai</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Stick ke thoda sa hila ke rakhe hai, jisse game controller ke prompt dikhaate rahe</value></data>
   <data name="Engine_Forging" xml:space="preserve"><value>Forge hoe rahaa</value></data>
-  <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Lean deadzone, controller orientation</value></data>
+  <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Lean deadzone, Controller ke disa</value></data>
   <data name="Pad_MotionSteer_Subtitle" xml:space="preserve"><value>Motion Lean input ke setting: controller ke wheel jaise jhukao. Mapping me “Motion Lean” ke ek stick axis pe map karo.</value></data>
   <data name="Pad_MotionSteer_Reset_All" xml:space="preserve"><value>Motion steering reset karo</value></data>
   <data name="Mapping_FlickStickRight" xml:space="preserve"><value>Flick Stick (Daayaan stick)</value></data>
@@ -4404,7 +4404,7 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   <data name="Pad_Audio_Packages_Empty" xml:space="preserve"><value>Koi awaaz package add nai karaa gais.</value></data>
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Package ke liye awaaz file chuno</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Uu macro jon ii cell chalaawe hai. Jab cell fire hoe hai, macro ke apne trigger mode lage hai.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Uu menu jon ii cell khole hai. Ii menu band hoe jaawe hai, aur chuna menu waise khule hai jaise uske Kis se khule dabaawa gais. Chuna menu apan setting se band hoe hai. Jab tak uske layer active nahi hai, cell kuch nahi kare hai.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Uu menu jon ii cell khole hai. Ii menu band hoe jaawe hai, aur chuna menu waise khule hai jaise uske Kis se khule dabaawa gais. Chuna menu apan setting se band hoe hai. Jab tak uske layer active nahi hai, cell kuch nahi kare hai. Radial ring, Touch grid ya Hotbar tab hi khule hai jab ii slot pe koi device ise chalaae sake.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Ii cell ke icon chuno: ek emoji, ek icon package se ek entry, nahi to ek image file.</value></data>
   <data name="Pad_IconPackages_FoldHint" xml:space="preserve"><value>Menu cell khatir image ke zip file</value></data>
   <data name="Pad_Menus_IconPackages_Desc" xml:space="preserve"><value>Icon package .pficons extension wala image ke ek zip file hai. Ego hiyaan add karo, phir koi bhi menu cell pe uske icon chuno. PadForge seedha file se padhe hai aur ise kabhi unpack nai kare hai. Portable rahe ke liye package ke PadForge.exe ke paas rakho.</value></data>
@@ -4675,8 +4675,8 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>{1} pe “{0}” chhupa hai. Grip pe ek tap ise wapas laawe hai.</value></data>
   <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>{1} pe “{0}” arrange hoe rahaa hai.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Exclusive full screen wala ek game {1} pe “{0}” ke chhupaa dewe hai. Game ke windowed ya borderless chalao.</value></data>
-  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Koi pad nai chuna gaya hai. Pads ke niche ek chuno, ya Naya pad se ek banao.</value></data>
-  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Chuna gaya pad ab nai hai. Pads ke niche dusra chuno.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Koi pad nai chuna gaya hai. Pad ke niche ek chuno, ya Naya pad se ek banao.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Chuna gaya pad ab nai hai. Pad ke niche dusra chuno.</value></data>
   <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Engine ruka hai. Engine shuru hoe pe pad dikhi.</value></data>
   <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>main display</value></data>
   <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>display {0}</value></data>
@@ -4705,7 +4705,7 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   <data name="Devices_More_TestInputs" xml:space="preserve"><value>Har axis, button aur sensor</value></data>
   <data name="Devices_More_ScriptNames" xml:space="preserve"><value>Iske control, script wala naam se</value></data>
   <data name="Devices_Pressed_Format" xml:space="preserve"><value>Dabaa hai: {0}</value></data>
-  <data name="Devices_Details_FoldHint" xml:space="preserve"><value>ID, path, capability, Force Raw Joystick Mode</value></data>
+  <data name="Devices_Details_FoldHint" xml:space="preserve"><value>ID, path, capability, Raw joystick mode force karo</value></data>
   <data name="Devices_Details_FoldHintShort" xml:space="preserve"><value>ID, path, capability</value></data>
   <data name="Devices_CopyDetails" xml:space="preserve"><value>Detail copy karo</value></data>
   <data name="Devices_Detail_Product" xml:space="preserve"><value>Product</value></data>
@@ -4833,7 +4833,7 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   <data name="AddController_Midi_Line" xml:space="preserve"><value>Music software ke liye note aur control change.</value></data>
   <data name="AddController_Vr_Line" xml:space="preserve"><value>SteamVR se virtual VR controller.</value></data>
   <data name="AddController_Foot" xml:space="preserve"><value>Baad me type badle ke liye, controller pe type chip click karo. Khaali ek click lage.</value></data>
-  <data name="AddController_MidiNotRunning" xml:space="preserve"><value>Windows MIDI Services jawaab nai dewe hai. Ise Settings me, Drivers ke niche dekho.</value></data>
+  <data name="AddController_MidiNotRunning" xml:space="preserve"><value>Windows MIDI Services jawaab nai dewe hai. Ise Settings me, Driver ke niche dekho.</value></data>
   <data name="AddController_VrNeedsSteamVr" xml:space="preserve"><value>SteamVR chahi. Settings me Driver ke niche se install karo.</value></data>
   <data name="AddController_VrOnlyOne" xml:space="preserve"><value>Ek VR controller pahile se hai. Ek hi dono haath chalaae.</value></data>
   <data name="AddController_Full_Format" xml:space="preserve"><value>PadForge ke paas {0} controller hai, jitna uu chalaae sake. Dusra add kare ke liye ek delete karo.</value></data>
@@ -4933,7 +4933,7 @@ PadForge details ke PadForge.exe ke bagal me crash.log me nai likh sakis. Iske r
   <data name="DreamcastScreen_Subtitle" xml:space="preserve"><value>Save kare tak port tak kuch nai pahunche.</value></data>
   <data name="Common_CurveEditor" xml:space="preserve"><value>curve editor</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Live: {1} me se {0}</value></data>
-  <data name="Macro_EmptyHint" xml:space="preserve"><value>List me ek macro chuno, ya naya banae ke liye Macros ke bagal me + dabao.</value></data>
+  <data name="Macro_EmptyHint" xml:space="preserve"><value>List me ek macro chuno, ya naya banae ke liye Macro ke bagal me + dabao.</value></data>
   <data name="Profiles_Starters" xml:space="preserve"><value>Starter profile</value></data>
   <data name="Profiles_StartersHint" xml:space="preserve"><value>Ek pura genre ke liye taiyaar profile. Ek chuno, koi bhi controller assign karo, aur khelo.</value></data>
   <data name="Profiles_AutoSwitch" xml:space="preserve"><value>Game ke hisaab se profile badlo</value></data>
@@ -4991,7 +4991,7 @@ PadForge details ke PadForge.exe ke bagal me crash.log me nai likh sakis. Iske r
   <data name="Home_Stage_On_Format" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="Home_Stage_LeftStick" xml:space="preserve"><value>Baaya stick</value></data>
   <data name="Home_Stage_RightStick" xml:space="preserve"><value>Daaya stick</value></data>
-  <data name="Home_MoreExtras" xml:space="preserve"><value>[Extras] me {0} aur. Ek extra Off rahe hai jab tak aap ise On nai karo.</value></data>
+  <data name="Home_MoreExtras" xml:space="preserve"><value>[Extra] me {0} aur. Ek extra Off rahe hai jab tak aap ise On nai karo.</value></data>
   <data name="Home_OpenExtras" xml:space="preserve"><value>Extra kholo</value></data>
   <data name="Home_ShowQr" xml:space="preserve"><value>QR dikhao</value></data>
   <data name="Home_Offer_Format" xml:space="preserve"><value>{0} connect hai aur use me nai hai.</value></data>
@@ -5089,7 +5089,7 @@ PadForge details ke PadForge.exe ke bagal me crash.log me nai likh sakis. Iske r
   <data name="Pad_Steering_Reset_LightbarHold" xml:space="preserve"><value>Lightbar hold reset karo</value></data>
   <data name="Pad_Audio" xml:space="preserve"><value>Awaaz</value></data>
   <data name="Pad_Pointer_Header" xml:space="preserve"><value>IR pointer</value></data>
-  <data name="Pad_Pointer_Subtitle" xml:space="preserve"><value>Ii Wii Remote ke uske IR camera se screen pe aim karo. Display ke upar nahi to niche ek sensor bar, nahi to do infrared LED, chahi. Ekdam sahi jagah pe aim kare ke liye Devices page pe ise light gun ke rup me calibrate karo. Calibrate karaa remote Sensor bar ke jagah aur Vertical offset ke ignore kare hai.</value></data>
+  <data name="Pad_Pointer_Subtitle" xml:space="preserve"><value>Ii Wii Remote ke uske IR camera se screen pe aim karo. Display ke upar nahi to niche ek sensor bar, nahi to do infrared LED, chahi. Ekdam sahi jagah pe aim kare ke liye Device page pe ise light gun ke rup me calibrate karo. Calibrate karaa remote Sensor bar ke jagah aur Vertical offset ke ignore kare hai.</value></data>
   <data name="Pad_Pointer_SensorBar" xml:space="preserve"><value>Sensor bar ke jagah</value></data>
   <data name="About_RetroArch" xml:space="preserve"><value>RetroArch</value></data>
   <data name="About_RetroArchDesc" xml:space="preserve"><value>Ek custom web pad chauda screen pe har cluster ke uske nagich wala kinara se same duri pe rakhta hai, jaise RetroArch ke overlay apan dui aadha ke alag karta hai, aur Touch controller ke touch rule iske overlay ke peechhe chale hai. Khaali documentation ke rakam padha gaya, koi GPL code saath me nai jaata hai.</value></data>
@@ -5154,14 +5154,14 @@ PadForge details ke PadForge.exe ke bagal me crash.log me nai likh sakis. Iske r
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Startup aur minimize ke behavior.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>System tray me minimize karo</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>System tray me band karo</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Close click kare pe ya Alt+F4 dabae pe PadForge chalu rakho. Band kare ke liye system tray menu me Exit use karo.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Close click kare pe ya Alt+F4 dabae pe PadForge chalu rakho. Band kare ke liye system tray menu me Band karo use karo.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Window minimize kare pe PadForge ke taskbar ke jagah notification area me rakho.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge system tray me shuru hoe hai, ya jab System tray me minimize karo off hai tab taskbar pe minimize hoe ke. Uu hamesha jaisan chale aur map kare hai.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows me sign in kare pe PadForge apne aap shuru karo.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge {0} se chale hai.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge uu lock nai banaa sakis jon ise ek chalta copy tak rakhe hai, isliye ii shuru nai bhais.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Hamesha system tray me dekhao</value></data>
-  <data name="Settings_AlwaysShowTrayIconTip" xml:space="preserve"><value>Window khula rahe pe bhi tray icon dekhao, taki uske menu me Exit hamesha ek click door rahe.</value></data>
+  <data name="Settings_AlwaysShowTrayIconTip" xml:space="preserve"><value>Window khula rahe pe bhi tray icon dekhao, taki uske menu me “Band karo” hamesha ek click door rahe.</value></data>
   <data name="Settings_Updates" xml:space="preserve"><value>Update</value></data>
   <data name="Settings_UpdatesDesc" xml:space="preserve"><value>PadForge ke naya version ke liye GitHub check karo aur hian se install karo, aur controller database update karo. PadForge khaali GitHub (api.github.com, github.com aur uske download server, aur controller database ke liye raw.githubusercontent.com) se, aur Controller database row ke Kahan se download me aap jon address set karo, us se baat kare hai. Uu khaali apan version number bheje hai aur, controller database ke liye, uu tag jon server pichhla download ke dees.</value></data>
   <data name="Settings_CheckForUpdates" xml:space="preserve"><value>Update apne aap check karo</value></data>
@@ -5189,14 +5189,14 @@ PadForge details ke PadForge.exe ke bagal me crash.log me nai likh sakis. Iske r
   <data name="Main_DeviceIsBack_Format" xml:space="preserve"><value>{0} wapas aae gais</value></data>
   <data name="Main_DevicesAreBack_Format" xml:space="preserve"><value>{0} device wapas aae gais: {1}</value></data>
   <data name="Main_KBM_Max_Format" xml:space="preserve"><value>Keyboard + Mouse (max {0})</value></data>
-  <data name="Main_MIDI_NotRunning" xml:space="preserve"><value>MIDI (chalu nai hai, Settings me Drivers ke niche Windows MIDI Services dekho)</value></data>
+  <data name="Main_MIDI_NotRunning" xml:space="preserve"><value>MIDI (chalu nai hai, Settings me Driver ke niche Windows MIDI Services dekho)</value></data>
   <data name="Main_VR_RequiresSteamVR" xml:space="preserve"><value>VR (SteamVR chahi)</value></data>
   <data name="Status_InstallingHidHide" xml:space="preserve"><value>HidHide install hoe rahaa…</value></data>
   <data name="Status_UninstallingHidHide" xml:space="preserve"><value>HidHide uninstall hoe rahaa…</value></data>
   <data name="Status_HidHideRefusedPadForge" xml:space="preserve"><value>HidHide PadForge ke ek aisan device se rokis jon PadForge chhupais, isliye PadForge device chhupaana band karis.</value></data>
   <data name="Status_HidHideInverse" xml:space="preserve"><value>HidHide ke Inverse application cloak on hai, isliye PadForge koi device nai chhupaawe hai.</value></data>
   <data name="Status_UninstallingMidi" xml:space="preserve"><value>Windows MIDI Services runtime uninstall hoe rahaa…</value></data>
-  <data name="Status_MidiNotRunning_Format" xml:space="preserve"><value>{0} shuru nai hoe sakis kahe ki MIDI chalu nai hai. Settings me Drivers ke niche Windows MIDI Services dekho.</value></data>
+  <data name="Status_MidiNotRunning_Format" xml:space="preserve"><value>{0} shuru nai hoe sakis kahe ki MIDI chalu nai hai. Settings me Driver ke niche Windows MIDI Services dekho.</value></data>
   <data name="Status_MidiCreateFailed_Format" xml:space="preserve"><value>{0} shuru nai hoe sakis kahe ki Windows MIDI Services apan port nai banais.</value></data>
   <data name="Status_MidiPortNotPicked_Format" xml:space="preserve"><value>{0} ke koi Output Port nai hai. Uske page pe ek chuno.</value></data>
   <data name="Status_MidiPortNotConnected_Format" xml:space="preserve"><value>{0} ke Output Port “{1}” connect nai hai. Port wapas aawe pe slot shuru hoi.</value></data>
@@ -5226,7 +5226,7 @@ PadForge details ke PadForge.exe ke bagal me crash.log me nai likh sakis. Iske r
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Program jon device dete hai, uu add karo.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Port, saadha HTTP, access code</value></data>
   <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Virtual controller, awaaz, port</value></data>
-  <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Auto-Reconnect, port, pairing identity, address se connect</value></data>
+  <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Apne se fir connect karo, port, pairing identity, address se connect</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Mapping wala device ke naam jab uu disconnect hoe.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Mapping wala device ke naam aur jon virtual controller ke uu chalaawe hai, jab uu connect hoe.</value></data>
   <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Device ke naam jab uu connect hoe aur koi virtual controller isse use nai kare.</value></data>
@@ -5482,7 +5482,7 @@ PadForge details ke PadForge.exe ke bagal me crash.log me nai likh sakis. Iske r
   <data name="Automation_Consent_Started_Format" xml:space="preserve"><value>{0} shuru karis</value></data>
   <data name="Automation_Consent_Signed_Format" xml:space="preserve"><value>{0} sign karis.</value></data>
   <data name="Automation_Consent_NotSigned" xml:space="preserve"><value>Sign nahi hai.</value></data>
-  <data name="Automation_Consent_ReadsKeys" xml:space="preserve"><value>Read aur upar pe ii har device pe dabaawa har key dekhe hai, keyboard bhi.</value></data>
+  <data name="Automation_Consent_ReadsKeys" xml:space="preserve"><value>Padho aur upar pe ii har device pe dabaawa har key dekhe hai, keyboard bhi.</value></data>
   <data name="Automation_Consent_AsksOnce" xml:space="preserve"><value>Ii ek baar puchhe hai. Aap ise Automation page pe hataawe sake hai.</value></data>
   <data name="Automation_Consent_StartedByUnknown" xml:space="preserve"><value>Ek program shuru karis jiske PadForge pehchaan nai sakis.</value></data>
   <data name="Automation_Consent_AsksEachTime" xml:space="preserve"><value>PadForge ii program ke dusra program se alag nai pehchaane sake, isliye agla connection pe ii fir se puchhi.</value></data>
@@ -5520,7 +5520,7 @@ PadForge details ke PadForge.exe ke bagal me crash.log me nai likh sakis. Iske r
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>aur {0} baaki</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{1} me se {0}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>{0} me jawaab nai mile to nai gina jaai.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>OpenTrack aur koi bhi tracker jon apan UDP output bheje hai ya FreeTrack 2.0 shared memory likhe hai, aur ii machine pe ek OpenXR runtime jon background me session chalae sake hai, sab ke saath kaam kare hai.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>OpenTrack aur koi bhi tracker jon OpenTrack ke UDP output bheje hai ya FreeTrack 2.0 shared memory likhe hai, aur ii machine pe ek OpenXR runtime jon background me session chalae sake hai, sab ke saath kaam kare hai.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Logitech G-Keys padho</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Logitech G-key SDK se G-key padhe hai. Logitech Gaming Software 8.55 ya uske baad wala chalu rahe ke chahi. Uu software me, G-key command ke PadForge profile ke har key pe drag karo. Uu profile ke persistent banao, nai to key khaali tab PadForge tak pahunche hai jab uske window aage hai. G600 ya G300 mouse ke on-board memory mode se bahar bhi hoe ke chahi.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>Ii machine pe koi Logitech G-key SDK nai hai. Ii Logitech Gaming Software 8.55 ya uske baad wala ke saath install hoe hai.</value></data>
@@ -5550,7 +5550,7 @@ PadForge details ke PadForge.exe ke bagal me crash.log me nai likh sakis. Iske r
   <data name="Dashboard_WebPlainLocalOnlyHint" xml:space="preserve"><value>Ii PC pe ek tunnel ya reverse proxy ke liye. Dusra device plain address nai khole sake.</value></data>
   <data name="Dashboard_WebAccessCode" xml:space="preserve"><value>Access code</value></data>
   <data name="Dashboard_WebAccessCodeHint" xml:space="preserve"><value>Plain address khaali ii code se khule hai, aur niche wala link me ii code hai. Naya code plain address pe sab ke disconnect kar de hai.</value></data>
-  <data name="Settings_ControllerDatabaseDesc" xml:space="preserve"><value>Abhi update karo GitHub se, ya Aur ke niche set karaa address se, community controller database (SDL_GameControllerDB) download kare hai, aur settings file me uu mapping rakhe hai jon PadForge ke ii version me nai hai. Uu turant use me hai. Dusra address se ii khali naya mapping rakhe hai. Naya mapping pahile khali uu controller ke liye use hoi jiske SDL gamepad, ya bina koi khaas type ke, batawe hai, jiske aur koi gamepad jaisan nai padhe, jon assign nai hai aur jon Force Raw Joystick Mode me nai hai. Ek baar use me aawe pe, controller assign hoe ke baad bhi uu use me rahi. Reset download karaa mapping hataawe hai aur Kahan se download ke community ke file pe wapas set kare hai, jiske agla Abhi update karo download kari. Aap ke apan row, Aur ke niche, rahi.</value></data>
+  <data name="Settings_ControllerDatabaseDesc" xml:space="preserve"><value>Abhi update karo GitHub se, ya Aur ke niche set karaa address se, community controller database (SDL_GameControllerDB) download kare hai, aur settings file me uu mapping rakhe hai jon PadForge ke ii version me nai hai. Uu turant use me hai. Dusra address se ii khali naya mapping rakhe hai. Naya mapping pahile khali uu controller ke liye use hoi jiske SDL gamepad, ya bina koi khaas type ke, batawe hai, jiske aur koi gamepad jaisan nai padhe, jon assign nai hai aur jon “Raw joystick mode force karo” me nai hai. Ek baar use me aawe pe, controller assign hoe ke baad bhi uu use me rahi. Reset download karaa mapping hataawe hai aur Kahan se download ke community ke file pe wapas set kare hai, jiske agla Abhi update karo download kari. Aap ke apan row, Aur ke niche, rahi.</value></data>
   <data name="Settings_ControllerDatabaseUpdateNow" xml:space="preserve"><value>Abhi update karo</value></data>
   <data name="Settings_ControllerDatabaseUpdating" xml:space="preserve"><value>Update hoe rahaa…</value></data>
   <data name="Update_Checking" xml:space="preserve"><value>Update check hoe rahaa…</value></data>
@@ -5597,7 +5597,7 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="Mapping_MouseTravelReturnTime" xml:space="preserve"><value>Wapas aawe ke time</value></data>
   <data name="Mapping_MouseTravelReturnTime_Tooltip" xml:space="preserve"><value>Spring ke wheel ke 95% raasta wapas laawe me kitna time lage hai. 0 ise turant center kare hai. Telemetry se sukha road pe 100 km/h pe center ke nagich se itna time le hai.</value></data>
   <data name="Mapping_MouseTravelSteer" xml:space="preserve"><value>Steering</value></data>
-  <data name="Mapping_MouseTravelSteer_Tooltip" xml:space="preserve"><value>Always mouse ke hamesha steer kare de hai. Pakde rahe tak, phir center pe aawe mouse ke khaali tab steer kare de hai jab Steering input pakda rahe, fir ise center pe wapas laawe hai, Centering se jahan source me uu hai aur turant jahan nai hai. Pakde rahe tak, phir rukaa rahe mouse ke khaali tab steer kare de hai jab input pakda rahe aur ise wahin chhod dewe hai jahan chhoda gaya. Toggle Steering input ke har press se steering On ya Off kare hai. Aise ek mouse steer bhi kare sake aur chaaro taraf dekh bhi sake.</value></data>
+  <data name="Mapping_MouseTravelSteer_Tooltip" xml:space="preserve"><value>Hamesa mouse ke hamesha steer kare de hai. Pakde rahe tak, phir center pe aawe mouse ke khaali tab steer kare de hai jab Steering input pakda rahe, fir ise center pe wapas laawe hai, Centering se jahan source me uu hai aur turant jahan nai hai. Pakde rahe tak, phir rukaa rahe mouse ke khaali tab steer kare de hai jab input pakda rahe aur ise wahin chhod dewe hai jahan chhoda gaya. Toggle Steering input ke har press se steering On ya Off kare hai. Aise ek mouse steer bhi kare sake aur chaaro taraf dekh bhi sake.</value></data>
   <data name="Mapping_MouseTravelSteer_Always" xml:space="preserve"><value>Hamesa</value></data>
   <data name="Mapping_MouseTravelSteer_Held" xml:space="preserve"><value>Pakde rahe tak, phir center pe aawe</value></data>
   <data name="Mapping_MouseTravelSteer_Toggle" xml:space="preserve"><value>Toggle</value></data>
@@ -5619,7 +5619,7 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions aur DependencyInjection.Abstractions, jon pe MCP C# SDK banaa hai, Microsoft ke banaawa.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Remote Play reference</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Remote Play kaise picture aur awaaz bheje hai, input lewe hai aur connect kare hai, Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) aur uske nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) aur ZeroTier (MPL-2.0) se padha. Khaali documentation, koi code saath me nai jaata hai.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Remote Play kaise picture aur awaaz bheje hai, input lewe hai aur connect kare hai, Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) aur uske nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) aur ZeroTier (MPL-2.0) se padha. Khaali documentation, koi code saath me nai jaata hai.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner reference</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server se dikhaawa overlay, RivaTuner SDK ke RTSSSharedMemory.h (koi license publish nai bhais) ke layout me likha, jaise CapFrameX (MIT) aur RTSSSharedMemoryNET (LGPL-3.0) likhe hai, aur jaise Handheld Companion aur steam-deck-tools (CC BY-NC-SA 4.0) chalaawe hai. Khaali documentation, koi code saath nai aawe hai.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Program signer reference</value></data>
@@ -5748,7 +5748,7 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="Import_ImportedCleanly" xml:space="preserve"><value>Thik se import bhais</value></data>
   <data name="Import_Detail_Format" xml:space="preserve"><value>{0}. {1}</value></data>
   <data name="Import_NothingToImport" xml:space="preserve"><value>Ii file kuch map nai kare hai jon PadForge use kare sake.</value></data>
-  <data name="Import_NoteController" xml:space="preserve"><value>Ii profile load kare ke baad, Devices page pe apan controller ke uske slot me assign karo.</value></data>
+  <data name="Import_NoteController" xml:space="preserve"><value>Ii profile load kare ke baad, Device page pe apan controller ke uske slot me assign karo.</value></data>
   <data name="Profiles_ImportFilterAll" xml:space="preserve"><value>Profile</value></data>
   <data name="Import_Tr_FileUnreadable" xml:space="preserve"><value>PadForge uu file nai padh sakis.</value></data>
   <data name="Import_Tr_FileTooLarge" xml:space="preserve"><value>Uu file profile hoe ke liye bahut bada hai.</value></data>
@@ -5760,11 +5760,11 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Stick jitter aur shaking import nai hoe sakis.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Analog key actuation point import nai hoe sakis.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge do stick padhe hai, aur ii ek teesra stick ke naam le hai.</value></data>
-  <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Steering wheel emulation import nai hoe sakis. Mappings me wheel map karo.</value></data>
+  <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Steering wheel emulation import nai hoe sakis. Mapping me wheel map karo.</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Ii setting import nai hoe sakis: {0}</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Movement speed ya flick import nai hoe sakis.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Ii sab import nai hoe sakis. Inke Motion aur Touch me set karo.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Ii file me kuch bhi ii layer nai khole hai. Mappings me layer pe right click karo aur Configure Activator chuno.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Ii file me kuch bhi ii layer nai khole hai. Mapping me layer pe right click karo aur “Activator configure karo” chuno.</value></data>
   <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX iske liye koi unit nai de hai, to PadForge apan wala use kare hai.</value></data>
   <data name="Import_Tr_DsxShaping" xml:space="preserve"><value>DSX nai batae hai ki uske {0} setting ka kare hai, to PadForge apan wala use kare hai.</value></data>
   <data name="Import_Tr_AppSetting" xml:space="preserve"><value>PadForge {0} ke apan app settings me rakhe hai, koi profile ke bahar.</value></data>
@@ -5887,15 +5887,17 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Keyboard ke har aadha hissa ke apan steering input aur apan type input mile hai.</value></data>
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Daisy wheel: aath group me se ek chuno, phir uske chaar character me se ek.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Layout reset karo</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Kis se khule</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Ii slot pe assign karaa koi device pe koi bhi input, touchpad gesture ya menu cell bhi, ya do input ek saath dabaa ke. Wahi input keyboard ke band kare hai, jab tak koi keyboard control bhi usko use nai kare. Khaali ke matlab iske apan koi input nai hai jon ise khole.</value></data>
-  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Opens With reset karo</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Kis se khule reset karo</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Text box ke liye kholo</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows ke app aur browser me, bina button ke. Game apan text box khud banaawe hai, to game me ii upar wala input se khule hai, ya apan layer se jab Layer menu ke khula rakhe hai on hai.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows ke app aur browser me, bina button ke. Game apan text box khud banaawe hai, aur uu text box keyboard ke nai khole hai.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Face button</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Keyboard control</value></data>
   <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>{0} layout, {1} control</value></data>
   <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>Ii slot pe assign karaa physical controller se padha jaae hai. Har control ek button, ek axis direction, ek hat, ek touchpad, ya do input ek saath dabaa ke lewe hai, koi bhi controller pe. Axis apan Axis se button deadzone pe ek key dabaawe hai. Jab tak keyboard controller ke rok ke rakhe hai, gesture aur menu cell ruk jaawe hai, to khali Kis se khule unke lewe hai. Ek record button pe click karo aur input dabao, ya combination ke liye ek input dabaae rakho aur dusra dabao. Sab map karo unke kram se record kare hai.</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>Sab map karo</value></data>
   <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>Layout ke har control ke kram se record kare hai. Status line uu control ke naam bataawe hai jiske liye input dabaana hai.</value></data>
   <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>{0} ke input dabao ({2} me se {1})</value></data>
   <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Har keyboard control record hoe gais.</value></data>
@@ -5913,7 +5915,7 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="Menu_SymbolsPage" xml:space="preserve"><value>Symbol page</value></data>
   <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>Keyboard ke symbol page pe character. Ii Unicode character jaisan type hoe hai.</value></data>
   <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Symbol page reset karo</value></data>
-  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Uu row jon har menu me pahile se hai. Keyboard ke upar wala bar ya kona wala grip ke kheech ke, ya Move the Keyboard dabaae rakh ke, bhi ii set hoe hai.</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>Uu row jon har menu me pahile se hai. Keyboard ke upar wala bar ya kona wala grip ke kheech ke, ya “Keyboard hilao” dabaae rakh ke, bhi ii set hoe hai.</value></data>
   <data name="Osk_Title" xml:space="preserve"><value>Screen pe keyboard</value></data>
   <data name="Osk_Control_TypeKey" xml:space="preserve"><value>Key likho</value></data>
   <data name="Osk_Control_Backspace" xml:space="preserve"><value>Backspace</value></data>
@@ -6028,7 +6030,7 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="Extras_Automation_CopyMessage" xml:space="preserve"><value>Ek message copy karo</value></data>
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>Copy hoe gais.</value></data>
   <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>Copy nai bhais. Windows PadForge ke clipboard use kare nai dees.</value></data>
-  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>PadForge ke Automation abhi band hai: pehle PadForge me Extras, Automation me isse chalu karo.</value></data>
+  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>PadForge ke Automation abhi band hai: pehle PadForge me Extra, Automation me isse chalu karo.</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>Allow karaa program</value></data>
   <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>Jon program Padho ya aur mange hai, uu ek baar puchhe hai, pahila baar connect hoe pe, aur jon level mange uu paawe hai, upar wala level tak. Jon assistant aap upar add karo, uu ii se allow hai.</value></data>
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}. {1}. {2}</value></data>
@@ -6294,7 +6296,7 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="Automation_Consent_OwnDevices" xml:space="preserve"><value>Uu khali apan device chalaawe ke puche hai.</value></data>
   <data name="Automation_Consent_AsksOnceReach" xml:space="preserve"><value>Uu ek dafe puche hai. Tum isse hatae sakta ya Automation page pe iske reach badal sakta.</value></data>
   <data name="Reach_Pick_Title" xml:space="preserve"><value>Device chuno</value></data>
-  <data name="Reach_Pick_None" xml:space="preserve"><value>Devices page pe koi device nai hai.</value></data>
+  <data name="Reach_Pick_None" xml:space="preserve"><value>Device page pe koi device nai hai.</value></data>
   <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>Niche ek runtime key aur ek tunnel ID paste karo, aur tunnel shuru hoe hai.</value></data>
   <data name="Web_ChatGpt_KeyLabel" xml:space="preserve"><value>Runtime key</value></data>
   <data name="Web_ChatGpt_MakeOne" xml:space="preserve"><value>Ek banao</value></data>
@@ -6428,7 +6430,7 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="Extras_Automation_Level_SendInputs" xml:space="preserve"><value>Input bhejo</value></data>
   <data name="Extras_Automation_Level_ChangeSettings" xml:space="preserve"><value>Settings badlo</value></data>
   <data name="Extras_Automation_LevelLine_Commands" xml:space="preserve"><value>Program profile switch kare aur chhode sake hai, engine shuru aur band kare sake hai, virtual controller On aur Off kare sake hai, window dikhaawe aur chhupaawe sake hai, PadForge band kare sake hai, puchhe sake hai ki ka chale hai, ek diagnostics snapshot save kare sake hai, aur ek problem recording shuru, band aur mark kare sake hai.</value></data>
-  <data name="Extras_Automation_LevelLine_Read" xml:space="preserve"><value>Commands ke sab kuch, aur program device, virtual controller, mapping, profile aur settings dekhe sake hai, har device ke input jaise hoe hai waise follow kare sake hai, aur aap ke PadForge me ek jagah dikhaawe sake hai. Read pe ek program har device pe dabaawa har key dekhe hai, administrator ke rakam chale wala window me type karaa key bhi.</value></data>
+  <data name="Extras_Automation_LevelLine_Read" xml:space="preserve"><value>Command ke sab kuch, aur program device, virtual controller, mapping, profile aur settings dekhe sake hai, har device ke input jaise hoe hai waise follow kare sake hai, aur aap ke PadForge me ek jagah dikhaawe sake hai. Padho pe ek program har device pe dabaawa har key dekhe hai, administrator ke rakam chale wala window me type karaa key bhi.</value></data>
   <data name="Extras_Automation_LevelLine_SendInputs" xml:space="preserve"><value>Padho ke sab kuch, aur program apan device add kare aur chalaawe sake hai, koi bhi device ke ek control pakde sake hai aur macro trigger ke naam wala value de sake hai.</value></data>
   <data name="Extras_Automation_LevelLine_ChangeSettings" xml:space="preserve"><value>Input bhejo ke sab kuch, aur program uu badle sake hai jon aap page pe badle sake hai. Kuch badlaw hamesha pahile PadForge ke question card pe aap se puchhe hai.</value></data>
   <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Ii controller se unassign karo</value></data>
@@ -6520,5 +6522,6 @@ Pichhla version ke ek copy ii folder me hai: {1}</value></data>
   <data name="Watch_Card_Title" xml:space="preserve"><value>Dusra PC dekho</value></data>
   <data name="Watch_Card_Line" xml:space="preserve"><value>Pair karaa PC ke yahan dekho aur suno, aur uspe apan controller se khelo.</value></data>
   <data name="Watch_Card_None" xml:space="preserve"><value>PadForge 7 ya uske baad wala version ke pair karaa PC yahan dikhe hai jab tak uu connect hai. [Remote Link] page pe ek PC pair karo.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Iske sub menu apan alag menu ban gais. Har ek tab khule hai jab tum uske slot pe stick ke chhodo.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Iske sub menu apan alag menu ban gais. Har ek tab khule hai jab tum uske slot pe chhodo.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Jab tum chhodo ya jab layer khatam hoe, tab commit hoe hai. reWASD ke Apply button use nai hoe hai.</value></data>
 </root>

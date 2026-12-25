@@ -1070,7 +1070,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>還有 {0} 項</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} / {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>{0} 內沒有回應即視為不允許。</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>適用於 OpenTrack 以及任何能傳送其 UDP 輸出或寫入 FreeTrack 2.0 共用記憶體的追蹤器，亦適用於這部電腦上能在背景執行工作階段的 OpenXR 執行階段。</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>適用於 OpenTrack 以及任何能傳送與 OpenTrack 相同的 UDP 輸出或寫入 FreeTrack 2.0 共用記憶體的追蹤器，亦適用於這部電腦上能在背景執行工作階段的 OpenXR 執行階段。</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>讀取 Logitech G 鍵</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>透過 Logitech G-key SDK 讀取 G 鍵。需要執行 Logitech Gaming Software 8.55 或更新版本。請在該軟件中，把 G-key 指令拖曳到 PadForge 設定檔的每個按鍵上。請將該設定檔設為常駐，否則只有當 PadForge 視窗位於最前時，這些按鍵才會傳到 PadForge。此外，G600 或 G300 滑鼠必須離開內置記憶體模式。</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>這部電腦上沒有 Logitech G-key SDK。它會隨 Logitech Gaming Software 8.55 或更新版本一併安裝。</value></data>
@@ -1223,7 +1223,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>按一下「關閉」或按 Alt+F4 時，PadForge 會繼續執行。如要結束程式，請使用系統匣選單中的「結束」。</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>最小化視窗時，把 PadForge 保留在通知區域，而不是工作列上。</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge 會啟動到系統匣，在「最小化到系統匣」關閉時則以最小化狀態顯示在工作列。程式會照常執行和對應。</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>登入 Windows 時自動啟動 PadForge。此選項開啟時，從捷徑、指令碼或其他程式啟動 PadForge，也不會出現 Windows 的提示。</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>登入 Windows 時自動啟動 PadForge。</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge 從 {0} 執行。</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge 無法建立限制只能執行一個副本的鎖定，因此沒有啟動。</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>一律在系統匣顯示</value></data>
@@ -2071,8 +2071,8 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>燈光</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>燈光</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>設定已指派實體控制器的光條基本顏色和音訊行為。遊戲的寫入一律優先。沒有遊戲驅動光條時，才會套用用戶設定。</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>設為「玩家編號」時，控制器閒置時會顯示其虛擬控制器的玩家身分：光條顯示 Sony 的玩家顏色（1 藍、2 紅、3 綠、4 粉紅），DualSense 亦會亮起相應的玩家指示燈。同一虛擬控制器上的所有裝置都顯示相同編號。遊戲寫入燈光時會由遊戲接管。你在這裡設定的任何其他模式會取代玩家顏色，而「關閉」會讓該燈完全熄滅。</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>設定已指派實體控制器的光條基本顏色和音訊行為。沒有遊戲驅動光條時，才會套用用戶設定。</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>設為「玩家編號」時，控制器閒置時會顯示其虛擬控制器的玩家身分：光條顯示 Sony 的玩家顏色（1 藍、2 紅、3 綠、4 粉紅），DualSense 亦會亮起相應的玩家指示燈。同一虛擬控制器上的所有裝置都顯示相同編號。你在這裡設定的任何其他模式會取代玩家顏色，而「關閉」會讓該燈完全熄滅。</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>此虛擬控制器會以 DualSense 光條所具備的相同模式為該裝置亮燈，這裡的設定只適用於此控制器。在 PlayStation 虛擬控制器上，寫入光條的遊戲會像在 DualSense 上一樣接管燈光。</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>控制此裝置的燈光</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>燈光控制</value></data>
@@ -2125,7 +2125,7 @@
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>滑鼠墊、耳機和耳機架</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>遊戲寫入燈光時會由遊戲接管。</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>保留遊戲顏色</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>此裝置保留遊戲所設燈光的時間，由遊戲最後一次任何輸出起計，震動亦計算在內。之後會回復玩家顏色。「直至遊戲關閉」會一直保留燈光，直至遊戲程式結束。如果 PadForge 無法辨別哪個是遊戲程式，便會保留燈光 15 秒。</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>此裝置保留遊戲所設燈光的時間，由遊戲最後一次任何輸出起計，震動亦計算在內。之後會回復玩家顏色。「直至遊戲關閉」會在遊戲程式執行期間一直保留燈光，並在遊戲最後一次輸出後至少保留 15 秒。如果 PadForge 無法辨別哪個是遊戲程式，燈光便保留這 15 秒。</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>直至遊戲關閉</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>輸入六位十六進制顏色（RRGGBB 或 #RRGGBB），然後按 Enter 或按一下其他位置以套用。</value></data>
@@ -3263,9 +3263,9 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>加速</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>隨速率變化的增益。0 = 關閉（線性縮放）。數值越高，慢速移動會原樣通過，快速移動則會被放大。適合兼顧精準瞄準和快速轉向。</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>輸出曲線</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>重塑反應。線性 = 原樣通過。激進 = x²（慢的保持慢，快的被放大）。平緩 = √x（慢的被放大，快的趨向飽和）。Wide / ExtraWide（寬 / 特寬）介乎激進與飽和之間。可與「加速」疊加使用。</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>重塑反應。線性 = 原樣通過。激進 = x²（慢的保持慢，快的被放大）。平緩 = √x（慢的被放大，快的趨向飽和）。寬 / 特寬介乎激進與飽和之間。可與「加速」疊加使用。</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>單位</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>靈敏度的顯示單位。「倍數」是內部的 × 比例（1 = 基準）。DegPerScreenTurn 是 Steam 的方式：畫面轉動一整圈所需的控制器實際旋轉度數。</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>靈敏度的顯示單位。「倍數」是內部的 × 比例（1 = 基準）。「畫面每轉一圈的度數」 是 Steam 的方式：畫面轉動一整圈所需的控制器實際旋轉度數。</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>輕鬆瞄準閾值</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>啟用搖桿的推動幅度（0–100%）低於此值時，陀螺儀輸出會歸零。0 = 一直開啟。即 Steam「瞄準時啟用陀螺儀」的手感。只有當用戶把該搖桿推過閾值時，陀螺儀才會生效。</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>陀螺儀</value></data>
@@ -3337,7 +3337,7 @@
   <data name="Settings_GyroEngageStickDirection_YNeg" xml:space="preserve"><value>下（Y-）</value></data>
   <data name="Settings_GyroEngageStickDirection_YPos" xml:space="preserve"><value>上（Y+）</value></data>
   <data name="Pad_Gyro_Engage_Header" xml:space="preserve"><value>啟用</value></data>
-  <data name="Pad_GyroEngage_FoldHint" xml:space="preserve"><value>啟用按鈕、啟用搖桿、陀螺儀啟用、重新置中、輕鬆瞄準閾值</value></data>
+  <data name="Pad_GyroEngage_FoldHint" xml:space="preserve"><value>瞄準啟用按鈕、啟用模式、陀螺儀啟用、重新置中、輕鬆瞄準閾值</value></data>
   <data name="Pad_Gyro_Engage_Subtitle" xml:space="preserve"><value>用來限制陀螺儀何時生效的選用條件。啟用搖桿的推動幅度和瞄準啟用按鈕可各自設定。只有所有已設定的條件同時成立時，陀螺儀才會生效。</value></data>
   <data name="Pad_Gyro_Space_Local" xml:space="preserve"><value>本地</value></data>
   <data name="Pad_Gyro_Space_Player" xml:space="preserve"><value>玩家</value></data>
@@ -3517,7 +3517,7 @@
   <data name="Mapping_Preview_Waits_Format" xml:space="preserve"><value>按住 {0} 時才會移動。</value></data>
   <data name="Devices_MouseDpi" xml:space="preserve"><value>滑鼠 DPI</value></data>
   <data name="Devices_MouseDpi_Tooltip" xml:space="preserve"><value>這隻滑鼠每移動一吋所回報的計數，按其製造商軟體的設定而定。</value></data>
-  <data name="Devices_MouseDpi_Note" xml:space="preserve"><value>設定 DPI 後，Mouse Travel也會以公分顯示其移動距離。0 表示未設定。</value></data>
+  <data name="Devices_MouseDpi_Note" xml:space="preserve"><value>設定 DPI 後，滑鼠移動量也會以公分顯示其移動距離。0 表示未設定。</value></data>
   <data name="Mapping_IrPointerX" xml:space="preserve"><value>紅外線指標 X</value></data>
   <data name="Mapping_IrPointerY" xml:space="preserve"><value>紅外線指標 Y</value></data>
   <data name="Mapping_JoyConIrBrightness" xml:space="preserve"><value>紅外線亮度</value></data>
@@ -4451,7 +4451,7 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>選擇要放入套件的聲音檔案</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>巨集</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>此格所觸發的巨集。此格觸發期間，會套用巨集本身的觸發模式。</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>此格所開啟的選單。本選單會關閉，而所選選單會開啟，如同按下了其「開啟方式」一樣。所選選單按其本身的設定關閉。當其所屬的層未啟用時，此格不會有任何作用。</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>此格所開啟的選單。本選單會關閉，而所選選單會開啟，如同按下了其「開啟方式」一樣。所選選單按其本身的設定關閉。當其所屬的層未啟用時，此格不會有任何作用。「徑向環」、「觸控格」或「快捷列」選單，只有在此插槽上有裝置可以操控它時才會開啟。</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>選擇此格的圖示：表情符號、圖示套件中的項目，或圖像檔案。</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>沒有圖示</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>選擇圖示</value></data>
@@ -4635,7 +4635,7 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions、Logging.Abstractions 和 DependencyInjection.Abstractions，MCP C# SDK 以它們為基礎，由 Microsoft 開發。</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>遙控遊玩參考資料</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>遙控遊玩傳送畫面和聲音、接收輸入和建立連接的方式，參考自 Android(Apache-2.0)、BoringSSL(Apache-2.0)、Chromium(BSD-3-Clause)、displayrecorder(MIT)、FFmpeg(LGPL-2.1-or-later)、Firefox(MPL-2.0)及其 nICEr(BSD-3-Clause)、libdatachannel(MPL-2.0)、libinput(MIT)、libjuice(MPL-2.0)、libpeer(MIT)、libsrtp(BSD-3-Clause)、libwebrtc(BSD-3-Clause)、Moonlight(GPL-3.0)、noVNC(MPL-2.0)、OBS Studio(GPL-2.0-or-later)、Pion Interceptor(MIT)、QEMU(GPL-2.0)、Selkies(MPL-2.0)、SharpSRTP(MIT)、spice-gtk(LGPL-2.1-or-later)、Sunshine(GPL-3.0)、WebKit(BSD-2-Clause)和 ZeroTier(MPL-2.0)。只作參考文件，並無隨附任何程式碼。</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>遙控遊玩傳送畫面和聲音、接收輸入和建立連接的方式，參考自 Android(Apache-2.0)、BoringSSL(Apache-2.0)、Chromium(BSD-3-Clause)、displayrecorder(MIT)、FFmpeg(LGPL-2.1-or-later)、Firefox(MPL-2.0)及其 nICEr(BSD-3-Clause)、Intel Media Driver(MIT)、libdatachannel(MPL-2.0)、libinput(MIT)、libjuice(MPL-2.0)、libpeer(MIT)、libsrtp(BSD-3-Clause)、libwebrtc(BSD-3-Clause)、Mesa(MIT)、Moonlight(GPL-3.0)、noVNC(MPL-2.0)、OBS Studio(GPL-2.0-or-later)、Pion Interceptor(MIT)、QEMU(GPL-2.0)、Selkies(MPL-2.0)、SharpSRTP(MIT)、spice-gtk(LGPL-2.1-or-later)、Sunshine(GPL-3.0)、WebKit(BSD-2-Clause)和 ZeroTier(MPL-2.0)。只作參考文件，並無隨附任何程式碼。</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner 參考資料</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>經 RivaTuner Statistics Server 顯示的覆疊層，按 RivaTuner SDK 的 RTSSSharedMemory.h(未公佈授權)的配置寫入，寫法與 CapFrameX(MIT)和 RTSSSharedMemoryNET(LGPL-3.0)相同，並與 Handheld Companion 和 steam-deck-tools(CC BY-NC-SA 4.0)驅動它的方式一致。只作參考文件，並無隨附任何程式碼。</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>程式簽署者參考資料</value></data>
@@ -4912,7 +4912,7 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>切換到層 {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>把此插槽跳到所選的 Shift 層。該層會一直生效，直至另一次切換、「鎖定」或「循環」啟動器動作，或切換設定檔為止。「基礎層」會返回基礎層。在上方把此巨集限定於某一層，便可讓同一個按鈕在不同層跳到不同的層。</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>開啟選單：{0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>開啟此插槽的其中一個選單，如同按下了其「開啟方式」一樣。此插槽上原本開啟的選單會關閉，新選單則按其本身的設定關閉。當其所屬的層未啟用時，不會有任何動作。</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>開啟此插槽的其中一個選單，如同按下了其「開啟方式」一樣。此插槽上原本開啟的選單會關閉，新選單則按其本身的設定關閉。當其所屬的層未啟用時，不會有任何動作。「徑向環」、「觸控格」或「快捷列」選單，只有在此插槽上有裝置可以操控它時才會開啟。</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide 按鈕 LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Guide 或 Home 按鈕的發光</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>發光的 Guide 或 Home 按鈕的亮度。Xbox One 及其後的控制器可經 USB 接受此設定。2015 年的 Steam Controller 在任何連接方式下均可接受，而所有 Steam Controller 共用同一個亮度。Switch Pro 控制器和右 Joy-Con（單獨使用、成對使用或裝在充電握把上）在任何連接方式下均可接受。</value></data>
@@ -6415,7 +6415,7 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>持續指定時間</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>直至停止</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>時間</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>會在此插槽上的每個 DualSense、DualSense Edge 和 Flydigi Apex 播放。遊戲本身的扳機效果和遊戲模組的效果優先，效果結束後會恢復「自適應扳機」卡片的設定。區由靜止時的 0 至完全按下時的 9。Bow、Galloping 和 Machine 不是官方的 DualSense 效果，韌體更新後可能會移除。開啟「轉換自適應扳機震動」後，Xbox 控制器會把震動效果感受為扳機震動。</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>會在此插槽上的每個 DualSense、DualSense Edge 和 Flydigi Apex 播放。遊戲本身的扳機效果和遊戲模組的效果優先，效果結束後會恢復「自適應扳機」卡片的設定。區由靜止時的 0 至完全按下時的 9。「弓」、「奔馬」和「機械」不是官方的 DualSense 效果，韌體更新後可能會移除。開啟「轉換自適應扳機震動」後，Xbox 控制器會把震動效果感受為扳機震動。</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{1}：{0}，持續 {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{1}：{0}，按住期間</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{1}：{0}，直至停止</value></data>
@@ -6574,7 +6574,7 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>此設定檔指明了一個特殊動作，但其 Profiles 資料夾旁的 Actions.xml 中沒有它：{0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>此設定未能帶過來：{0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD 曾阻止這些輸入傳到 Windows。請在裝置頁面為 {0} 開啟攔截已對應的輸入，這會攔截此設定檔所對應的輸入。</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>當搖桿回到中心或該層結束時確認。不使用 reWASD 的套用按鈕。</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>當你放開或該層結束時確認。不使用 reWASD 的套用按鈕。</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>此檔案把兩個控制器分開處理。在 PadForge 中，插槽上的任何控制器都會觸發這些對應。</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>移動速度或快速甩動未能帶過來。</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>這些未能帶過來。請在「體感與觸控」中設定。</value></data>
@@ -6762,7 +6762,7 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>指派給此插槽的任何裝置上的任何輸入（包括觸控板手勢或選單格子），或同時按住的兩個輸入。同一個輸入亦會關閉鍵盤，除非有鍵盤控制項同樣使用它。留空表示鍵盤本身沒有用來開啟它的輸入。</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>重設開啟方式</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>為文字方塊開啟</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>在 Windows 應用程式和瀏覽器中，無需按鈕。遊戲會自行繪製文字方塊，所以在遊戲中會以上面的輸入開啟，或在開啟「由層保持選單開啟」時以其層開啟。</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>在 Windows 應用程式和瀏覽器中，無需按鈕。遊戲會自行繪製文字方塊，這些文字方塊不會開啟鍵盤。</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>十字鍵</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>正面按鈕</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>鍵盤控制項</value></data>
@@ -7385,8 +7385,8 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>每個方向在推動期間會保持按住（Steam 的類比模擬會以脈衝方式開關該方向，推得愈遠脈衝愈長）</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>輕按啟動器設在沒有類比讀數的輸入上（Steam 不會觸發）</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>在 reWASD 中，{0} 仍會傳到 Windows，因為檔案對應了它但沒有取消對應。開啟攔截已對應的輸入後，PadForge 會攔截它。</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>其子選單變成獨立的選單。在子選單所在的插槽放開搖桿，便會開啟該子選單。</value></data>
-  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows 按推動的角度來調整放射狀搖桿的 {0}。PadForge 的搖桿卡片對直推和斜推一視同仁。</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>其子選單變成獨立的選單。在子選單所在的插槽放開，便會開啟該子選單。</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows 按推動的角度來調整放射狀搖桿的 {0}。PadForge 的搖桿卡片對直推的處理相同，對斜推的處理則不同。</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows 按移動的角度來調整陀螺儀每個軸的死區。PadForge 會在每個軸扣除整個死區，因此直向移動兩邊一視同仁，緩慢的斜向移動則較遲才開始。</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>各層對 {0} 的調校不同，因此各自保留自己的調校，曲線則以最接近的次方曲線帶過來。</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX 將此設定儲存為 {0}，並未公開這些數字代表甚麼。</value></data>

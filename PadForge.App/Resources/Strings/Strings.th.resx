@@ -1070,7 +1070,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>และอีก {0} รายการ</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} จาก {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>หากไม่ตอบใน {0} จะถือว่าไม่อนุญาต</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>ใช้งานได้กับ OpenTrack และตัวติดตามใดก็ตามที่ส่งเอาต์พุต UDP หรือเขียนหน่วยความจำที่ใช้ร่วมกันแบบ FreeTrack 2.0 รวมถึงรันไทม์ OpenXR บนเครื่องนี้ที่รันเซสชันในเบื้องหลังได้</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>ใช้งานได้กับ OpenTrack และตัวติดตามใดก็ตามที่ส่งเอาต์พุต UDP ของ OpenTrack หรือเขียนหน่วยความจำที่ใช้ร่วมกันแบบ FreeTrack 2.0 รวมถึงรันไทม์ OpenXR บนเครื่องนี้ที่รันเซสชันในเบื้องหลังได้</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>อ่าน G-Keys ของ Logitech</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>อ่าน G-key ผ่าน Logitech G-key SDK ต้องเปิด Logitech Gaming Software 8.55 ขึ้นไปไว้ ในซอฟต์แวร์นั้น ให้ลากคำสั่ง G-key ไปวางบนแต่ละคีย์ในโปรไฟล์ PadForge และตั้งโปรไฟล์นั้นเป็นแบบถาวร (Persistent) ไม่เช่นนั้นคีย์จะส่งถึง PadForge เฉพาะตอนที่หน้าต่างของ PadForge อยู่ด้านหน้าเท่านั้น เมาส์ G600 หรือ G300 ยังต้องออกจากโหมดหน่วยความจำในตัว (On-Board Memory) ด้วย</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>เครื่องนี้ไม่มี Logitech G-key SDK ซึ่งจะติดตั้งมาพร้อมกับ Logitech Gaming Software 8.55 ขึ้นไป</value></data>
@@ -1223,7 +1223,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>ให้ PadForge ทำงานต่อเมื่อคุณคลิก “ปิด” หรือกด Alt+F4 ใช้ “ออก” ในเมนูถาดระบบเพื่อออกจากโปรแกรม</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>เก็บ PadForge ไว้ในพื้นที่แจ้งเตือนเมื่อคุณย่อหน้าต่าง แทนที่จะอยู่บนแถบงาน</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>เริ่ม PadForge ในถาดระบบ หรือแบบย่อไว้บนแถบงานเมื่อปิด “ย่อไปที่ถาดระบบ” โปรแกรมจะทำงานและแมปตามปกติ</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>เริ่ม PadForge โดยอัตโนมัติเมื่อคุณลงชื่อเข้าใช้ Windows ขณะที่เปิดตัวเลือกนี้ PadForge จะเริ่มโดยไม่ผ่านการแจ้งเตือนของ Windows เมื่อเรียกจากทางลัด สคริปต์ หรือโปรแกรมอื่นด้วย</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>เริ่ม PadForge โดยอัตโนมัติเมื่อคุณลงชื่อเข้าใช้ Windows</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge ทำงานจาก {0}</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge สร้างตัวล็อกที่จำกัดให้ทำงานได้เพียงสำเนาเดียวไม่ได้ จึงไม่ได้เริ่มทำงาน</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>แสดงในถาดระบบเสมอ</value></data>
@@ -2071,8 +2071,8 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>แสงไฟ</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>แสงไฟ</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>ตั้งสีพื้นฐานของแถบไฟและลักษณะการตอบสนองต่อเสียงบนคอนโทรลเลอร์จริงที่กำหนดไว้ ค่าที่เกมเขียนจะมีผลเหนือกว่าเสมอ การตั้งค่าของผู้ใช้จะมีผลเมื่อไม่มีเกมใดควบคุมแถบไฟ</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>เมื่อตั้งเป็น “หมายเลขผู้เล่น” เกมแพดจะแสดงตัวตนผู้เล่นของคอนโทรลเลอร์เสมือนขณะไม่ได้ใช้งาน: สีผู้เล่นของ Sony บนแถบไฟ (1 น้ำเงิน, 2 แดง, 3 เขียว, 4 ชมพู) และจุดไฟผู้เล่นที่ตรงกันบน DualSense ทุกอุปกรณ์บนคอนโทรลเลอร์เสมือนเดียวกันจะแสดงหมายเลขเดียวกัน เกมจะเข้าควบคุมทุกครั้งที่เขียนค่าแสงไฟ โหมดอื่นที่ตั้งไว้ที่นี่จะแทนที่สีผู้เล่น และ “ปิด” จะดับไฟสนิท</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>ตั้งสีพื้นฐานของแถบไฟและลักษณะการตอบสนองต่อเสียงบนคอนโทรลเลอร์จริงที่กำหนดไว้ การตั้งค่าของผู้ใช้จะมีผลเมื่อไม่มีเกมใดควบคุมแถบไฟ</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>เมื่อตั้งเป็น “หมายเลขผู้เล่น” เกมแพดจะแสดงตัวตนผู้เล่นของคอนโทรลเลอร์เสมือนขณะไม่ได้ใช้งาน: สีผู้เล่นของ Sony บนแถบไฟ (1 น้ำเงิน, 2 แดง, 3 เขียว, 4 ชมพู) และจุดไฟผู้เล่นที่ตรงกันบน DualSense ทุกอุปกรณ์บนคอนโทรลเลอร์เสมือนเดียวกันจะแสดงหมายเลขเดียวกัน โหมดอื่นที่ตั้งไว้ที่นี่จะแทนที่สีผู้เล่น และ “ปิด” จะดับไฟสนิท</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>คอนโทรลเลอร์เสมือนนี้ให้แสงไฟแก่อุปกรณ์ด้วยโหมดเดียวกับที่แถบไฟของ DualSense มี โดยตั้งค่าที่นี่สำหรับคอนโทรลเลอร์นี้เท่านั้น บนคอนโทรลเลอร์เสมือนแบบ PlayStation เกมที่เขียนค่าแถบไฟจะเข้าควบคุมแบบเดียวกับที่ทำบน DualSense</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>ควบคุมแสงไฟของอุปกรณ์นี้</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>การควบคุมแสงไฟ</value></data>
@@ -2125,7 +2125,7 @@
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>แผ่นรองเมาส์ ชุดหูฟัง และแท่นวางชุดหูฟัง</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>เกมจะเข้าควบคุมทุกครั้งที่เขียนค่าแสงไฟ</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>คงสีของเกมไว้</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>ระยะเวลาที่อุปกรณ์นี้คงแสงไฟที่เกมตั้งไว้ โดยนับจากเอาต์พุตล่าสุดของเกมไม่ว่าชนิดใด รวมถึงการสั่น จากนั้นสีของผู้เล่นจะกลับมา “จนกว่าเกมจะปิด” จะคงแสงไฟไว้จนกว่าโปรแกรมของเกมจะสิ้นสุดการทำงาน ถ้า PadForge ระบุไม่ได้ว่าโปรแกรมของเกมคือโปรแกรมใด จะคงแสงไฟไว้ 15 วินาที</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>ระยะเวลาที่อุปกรณ์นี้คงแสงไฟที่เกมตั้งไว้ โดยนับจากเอาต์พุตล่าสุดของเกมไม่ว่าชนิดใด รวมถึงการสั่น จากนั้นสีของผู้เล่นจะกลับมา “จนกว่าเกมจะปิด” จะคงแสงไฟไว้ตลอดเวลาที่โปรแกรมของเกมทำงานอยู่ และอย่างน้อย 15 วินาทีหลังเอาต์พุตล่าสุดของเกม ถ้า PadForge ระบุไม่ได้ว่าโปรแกรมของเกมคือโปรแกรมใด แสงไฟจะคงอยู่ตลอด 15 วินาทีนั้น</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>จนกว่าเกมจะปิด</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>ป้อนสีฐานสิบหกหกหลัก (RRGGBB หรือ #RRGGBB) แล้วกด Enter หรือคลิกที่อื่นเพื่อนำไปใช้</value></data>
@@ -3263,9 +3263,9 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>ความเร่ง</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>เกนที่ขึ้นกับอัตราการหมุน 0 = ปิด (ปรับสเกลแบบเชิงเส้น) ค่าที่สูงขึ้นจะปล่อยให้การเคลื่อนไหวช้า ๆ ผ่านไปโดยไม่เปลี่ยนแปลง ขณะที่ขยายการเคลื่อนไหวเร็ว มีประโยชน์สำหรับการผสานการเล็งที่แม่นยำเข้ากับการหันอย่างรวดเร็ว</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>เส้นโค้งเอาต์พุต</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>ปรับรูปร่างการตอบสนองใหม่ เชิงเส้น = ส่งผ่านตามเดิม ดุดัน = x² (ช้ายังคงช้า เร็วถูกขยาย) ผ่อนคลาย = √x (ช้าถูกขยาย เร็วอิ่มตัว) กว้าง / กว้างพิเศษ (Wide / ExtraWide) อยู่ระหว่างแบบดุดันกับแบบอิ่มตัว ทำงานร่วมกับความเร่ง</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>ปรับรูปร่างการตอบสนองใหม่ เชิงเส้น = ส่งผ่านตามเดิม ดุดัน = x² (ช้ายังคงช้า เร็วถูกขยาย) ผ่อนคลาย = √x (ช้าถูกขยาย เร็วอิ่มตัว) กว้าง / กว้างพิเศษ อยู่ระหว่างแบบดุดันกับแบบอิ่มตัว ทำงานร่วมกับความเร่ง</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>หน่วย</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>การแสดงหน่วยความไว “ตัวคูณ” คือสเกล × ภายใน (1 = ค่าฐาน) DegPerScreenTurn เป็นแบบ Steam: จำนวนองศาที่ต้องหมุนคอนโทรลเลอร์จริงต่อการหมุนหน้าจอครบหนึ่งรอบ</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>การแสดงหน่วยความไว “ตัวคูณ” คือสเกล × ภายใน (1 = ค่าฐาน) “องศาต่อการหมุนหน้าจอหนึ่งรอบ” เป็นแบบ Steam: จำนวนองศาที่ต้องหมุนคอนโทรลเลอร์จริงต่อการหมุนหน้าจอครบหนึ่งรอบ</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>ค่าเกณฑ์การเล็งแบบง่าย</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>ระยะโยกของสติ๊กเปิดใช้ (0–100%) ซึ่งหากต่ำกว่านี้เอาต์พุตไจโรจะเป็นศูนย์ 0 = เปิดตลอด ให้ความรู้สึกแบบ “ไจโรทำงานขณะเล็ง” ของ Steam ไจโรจะทำงานเฉพาะเมื่อผู้ใช้โยกสติ๊กนั้นเกินค่าเกณฑ์</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>ไจโร</value></data>
@@ -3377,9 +3377,9 @@
   <data name="Pad_GyroActivation_Layer" xml:space="preserve"><value>เลเยอร์</value></data>
   <data name="Pad_GyroActivation_Layer_Tooltip" xml:space="preserve"><value>เลเยอร์ที่แถวด้านล่างแสดงและเปลี่ยนการตั้งค่าไจโรทำงาน</value></data>
   <data name="Pad_GyroActivation" xml:space="preserve"><value>ไจโรทำงาน</value></data>
-  <data name="Pad_GyroActivation_Tooltip" xml:space="preserve"><value>เวลาที่ไจโรทำงานบนเลเยอร์นี้ นอกเหนือจากปุ่มเปิดใช้ เลเยอร์ชิฟต์ที่ตั้งเป็นเหมือนเลเยอร์หลักจะทำตามเลเยอร์หลัก</value></data>
+  <data name="Pad_GyroActivation_Tooltip" xml:space="preserve"><value>เวลาที่ไจโรทำงานบนเลเยอร์นี้ นอกเหนือจากปุ่มเปิดใช้ เลเยอร์ชิฟต์ที่ตั้งเป็นเหมือนเลเยอร์ฐานจะทำตามเลเยอร์ฐาน</value></data>
   <data name="Pad_GyroActivation_Always" xml:space="preserve"><value>ทำงานตลอด</value></data>
-  <data name="Pad_GyroActivation_SameAsBase" xml:space="preserve"><value>เหมือนเลเยอร์หลัก</value></data>
+  <data name="Pad_GyroActivation_SameAsBase" xml:space="preserve"><value>เหมือนเลเยอร์ฐาน</value></data>
   <data name="Pad_GyroActivation_Hold" xml:space="preserve"><value>ขณะกดค้าง</value></data>
   <data name="Pad_GyroActivation_Release" xml:space="preserve"><value>ขณะไม่ได้กดค้าง</value></data>
   <data name="Pad_GyroActivation_Toggle" xml:space="preserve"><value>สลับทุกครั้งที่กด</value></data>
@@ -4451,7 +4451,7 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>เลือกไฟล์เสียงสำหรับแพ็กเกจ</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>แมโคร</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>แมโครที่เซลล์นี้เรียกใช้ โหมดตัวเรียกใช้ของแมโครเองจะมีผลขณะที่เซลล์ถูกสั่งงาน</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>เมนูที่เซลล์นี้เปิด เมนูนี้จะปิด และเมนูที่เลือกจะเปิดเหมือนกับว่ามีการกด เปิดด้วย ของเมนูนั้น เมนูที่เลือกจะปิดตามการตั้งค่าของตัวเอง ขณะที่เลเยอร์ของเมนูนั้นไม่ได้ใช้งาน เซลล์นี้จะไม่ทำอะไร</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>เมนูที่เซลล์นี้เปิด เมนูนี้จะปิด และเมนูที่เลือกจะเปิดเหมือนกับว่ามีการกด เปิดด้วย ของเมนูนั้น เมนูที่เลือกจะปิดตามการตั้งค่าของตัวเอง ขณะที่เลเยอร์ของเมนูนั้นไม่ได้ใช้งาน เซลล์นี้จะไม่ทำอะไร เมนูแบบ “วงแหวนรัศมี” “ตารางสัมผัส” หรือ “ฮอตบาร์” จะเปิดก็ต่อเมื่อมีอุปกรณ์บนช่องนี้ที่บังคับเมนูนั้นได้</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>เลือกไอคอนของเซลล์นี้: อีโมจิ รายการจากแพ็กเกจไอคอน หรือไฟล์รูปภาพ</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>ไม่มีไอคอน</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>เลือกไอคอน</value></data>
@@ -4635,7 +4635,7 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions และ DependencyInjection.Abstractions ซึ่ง MCP C# SDK สร้างขึ้นบนพื้นฐานนี้ โดย Microsoft</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>แหล่งอ้างอิงการเล่นระยะไกล</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>วิธีที่การเล่นระยะไกลส่งภาพและเสียง รับอินพุต และเชื่อมต่อ อ่านจาก Android (Apache-2.0) BoringSSL (Apache-2.0) Chromium (BSD-3-Clause) displayrecorder (MIT) FFmpeg (LGPL-2.1-or-later) Firefox (MPL-2.0) และ nICEr ที่อยู่ใน Firefox (BSD-3-Clause) libdatachannel (MPL-2.0) libinput (MIT) libjuice (MPL-2.0) libpeer (MIT) libsrtp (BSD-3-Clause) libwebrtc (BSD-3-Clause) Moonlight (GPL-3.0) noVNC (MPL-2.0) OBS Studio (GPL-2.0-or-later) Pion Interceptor (MIT) QEMU (GPL-2.0) Selkies (MPL-2.0) SharpSRTP (MIT) spice-gtk (LGPL-2.1-or-later) Sunshine (GPL-3.0) WebKit (BSD-2-Clause) และ ZeroTier (MPL-2.0) ใช้เป็นเอกสารอ้างอิงเท่านั้น ไม่มีโค้ดรวมอยู่ในโปรแกรม</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>วิธีที่การเล่นระยะไกลส่งภาพและเสียง รับอินพุต และเชื่อมต่อ อ่านจาก Android (Apache-2.0) BoringSSL (Apache-2.0) Chromium (BSD-3-Clause) displayrecorder (MIT) FFmpeg (LGPL-2.1-or-later) Firefox (MPL-2.0) และ nICEr ที่อยู่ใน Firefox (BSD-3-Clause) Intel Media Driver (MIT) libdatachannel (MPL-2.0) libinput (MIT) libjuice (MPL-2.0) libpeer (MIT) libsrtp (BSD-3-Clause) libwebrtc (BSD-3-Clause) Mesa (MIT) Moonlight (GPL-3.0) noVNC (MPL-2.0) OBS Studio (GPL-2.0-or-later) Pion Interceptor (MIT) QEMU (GPL-2.0) Selkies (MPL-2.0) SharpSRTP (MIT) spice-gtk (LGPL-2.1-or-later) Sunshine (GPL-3.0) WebKit (BSD-2-Clause) และ ZeroTier (MPL-2.0) ใช้เป็นเอกสารอ้างอิงเท่านั้น ไม่มีโค้ดรวมอยู่ในโปรแกรม</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>แหล่งอ้างอิง RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>โอเวอร์เลย์ที่แสดงผ่าน RivaTuner Statistics Server เขียนตามโครงสร้างของ RTSSSharedMemory.h จาก RivaTuner SDK (ไม่มีการเผยแพร่ใบอนุญาต) แบบเดียวกับที่ CapFrameX (MIT) และ RTSSSharedMemoryNET (LGPL-3.0) เขียน และแบบเดียวกับที่ Handheld Companion และ steam-deck-tools (CC BY-NC-SA 4.0) ใช้งาน ใช้เป็นเอกสารอ้างอิงเท่านั้น ไม่มีโค้ดรวมอยู่ในโปรแกรม</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>แหล่งอ้างอิงผู้ลงนามโปรแกรม</value></data>
@@ -4912,7 +4912,7 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>สลับไปเลเยอร์ {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>ย้ายช่องนี้ไปยังเลเยอร์ชิฟต์ที่เลือก เลเยอร์จะใช้งานอยู่จนกว่าจะมีการสลับอีกครั้ง ตัวเปิดใช้งานแบบแลตช์หรือแบบวน หรือการสลับโปรไฟล์ “ฐาน” จะกลับไปที่เลเยอร์ฐาน กำหนดขอบเขตแมโครนี้ให้กับเลเยอร์ด้านบน เพื่อให้ปุ่มเดียวกันย้ายไปต่างกันในแต่ละเลเยอร์</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>เปิดเมนู: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>เปิดเมนูหนึ่งของช่องนี้เหมือนกับว่ามีการกด เปิดด้วย ของเมนูนั้น เมนูที่เปิดอยู่บนช่องนี้จะปิด และเมนูใหม่จะปิดตามการตั้งค่าของตัวเอง ขณะที่เลเยอร์ของเมนูใหม่ไม่ได้ใช้งาน จะไม่มีอะไรเกิดขึ้น</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>เปิดเมนูหนึ่งของช่องนี้เหมือนกับว่ามีการกด เปิดด้วย ของเมนูนั้น เมนูที่เปิดอยู่บนช่องนี้จะปิด และเมนูใหม่จะปิดตามการตั้งค่าของตัวเอง ขณะที่เลเยอร์ของเมนูใหม่ไม่ได้ใช้งาน จะไม่มีอะไรเกิดขึ้น เมนูแบบ “วงแหวนรัศมี” “ตารางสัมผัส” หรือ “ฮอตบาร์” จะเปิดก็ต่อเมื่อมีอุปกรณ์บนช่องนี้ที่บังคับเมนูนั้นได้</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED ปุ่ม Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>แสงเรืองของปุ่ม Guide หรือ Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>ความสว่างของปุ่ม Guide หรือ Home ที่เรืองแสง คอนโทรลเลอร์ Xbox One และรุ่นหลังจากนั้นรับค่านี้ผ่าน USB Steam Controller รุ่นปี 2015 รับค่านี้ได้ทุกการเชื่อมต่อ และ Steam Controller ทุกตัวใช้ความสว่างร่วมกันค่าเดียว Switch Pro Controller และ Joy-Con ขวา (ตัวเดียว จับคู่ หรืออยู่ในกริปชาร์จ) รับค่านี้ได้ทุกการเชื่อมต่อ</value></data>
@@ -6266,11 +6266,11 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>คุณ ผู้ดูแลของคุณ หรือผู้ชมอีกสองคน</value></data>
   <data name="TwitchChat_Pause" xml:space="preserve"><value>หยุดชั่วคราว</value></data>
   <data name="TwitchChat_Resume" xml:space="preserve"><value>ทำต่อ</value></data>
-  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>หยุดคำสั่งที่กำลังเล่น ล้างคิว และไม่สนใจคำสั่งในแชตจนกว่าคุณจะกดทำต่อ</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>หยุดคำสั่งที่กำลังทำงาน ล้างคิว และไม่สนใจคำสั่งในแชตจนกว่าคุณจะกดทำต่อ</value></data>
   <data name="TwitchChat_Skip" xml:space="preserve"><value>ข้าม</value></data>
-  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>หยุดคำสั่งที่กำลังเล่น แล้วเริ่มคำสั่งถัดไปในคิว</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>หยุดคำสั่งที่กำลังทำงาน แล้วเริ่มคำสั่งถัดไปในคิว</value></data>
   <data name="TwitchChat_ClearLine" xml:space="preserve"><value>ล้างคิว</value></data>
-  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>ทิ้งคำสั่งที่รออยู่ในคิว คำสั่งที่กำลังเล่นจะเล่นจนจบ</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>ทิ้งคำสั่งที่รออยู่ในคิว คำสั่งที่กำลังทำงานจะทำงานจนจบ</value></data>
   <data name="TwitchChat_EndClaim" xml:space="preserve"><value>จบการครอบครอง</value></data>
   <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>จบการควบคุมแต่เพียงผู้เดียวที่ผู้ชมรับไปด้วย !claim</value></data>
   <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>ใส่ชื่อแชนเนลของคุณ</value></data>
@@ -6281,7 +6281,7 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>หยุดชั่วคราว</value></data>
   <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>เพิ่มที่อยู่นี้ใน OBS เป็นบราวเซอร์ซอร์ส</value></data>
   <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>ภาพนี้ต้องใช้คอนโทรลเลอร์บนเว็บและที่อยู่ HTTP ธรรมดาของมัน เปิดใช้ ให้บริการ HTTP ธรรมดาด้วย ในหน้าคอนโทรลเลอร์บนเว็บ ใต้เพิ่มเติม เฉพาะพีซีเครื่องนี้ ก็เพียงพอสำหรับ OBS บนพีซีเครื่องนี้</value></data>
-  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>ผู้ชมผลัดกันเล่นด้วย !claim และข้ามคำสั่งด้วย !skip คิวเก็บ 20 คำสั่งล่าสุด และแต่ละคำสั่งเล่นนานสุด 10 วินาที</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>ผู้ชมผลัดกันเล่นด้วย !claim และข้ามคำสั่งด้วย !skip คิวเก็บ 20 คำสั่งล่าสุด และแต่ละคำสั่งทำงานนานสุด 10 วินาที</value></data>
   <data name="TwitchChat_ManageButton" xml:space="preserve"><value>จัดการคำสั่งแชต</value></data>
   <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>คำสั่งแชต</value></data>
   <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>แต่ละคำคือปุ่มบนแถวแชต Twitch ผู้ชมพิมพ์คำนั้นพร้อมเครื่องหมายอัศเจรีย์</value></data>
@@ -6568,13 +6568,13 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD เก็บเป้าเล็งไว้ในการตั้งค่าของตัวเอง ไม่ได้อยู่ในคอนฟิก ตั้งค่าเป้าเล็งของคุณได้ที่หน้าเป้าเล็ง</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>การสั่นและการเขย่าของสติ๊กไม่ถูกนำมาด้วย</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>จุดสั่งการของปุ่มอนาล็อกไม่ถูกนำมาด้วย</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD เคยส่งคอนโทรลเลอร์นี้ไปยังอุปกรณ์อื่นผ่านอะแดปเตอร์ PadForge จะเล่นคอนโทรลเลอร์นี้บนพีซีเครื่องนี้ และลิงก์ระยะไกลจะส่งไปยังพีซีอีกเครื่องที่รัน PadForge</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD เคยส่งคอนโทรลเลอร์นี้ไปยังอุปกรณ์อื่นผ่านอะแดปเตอร์ PadForge จะใช้คอนโทรลเลอร์นี้บนพีซีเครื่องนี้ และลิงก์ระยะไกลจะส่งไปยังพีซีอีกเครื่องที่รัน PadForge</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge อ่านสติ๊กสองอัน แต่ไฟล์นี้อ้างถึงอันที่สาม</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>การจำลองพวงมาลัยไม่ถูกนำมาด้วย ให้แมปพวงมาลัยในส่วนการแมป</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>โปรไฟล์นี้อ้างถึงการกระทำพิเศษที่ไม่มีใน Actions.xml ข้างโฟลเดอร์ Profiles ของมัน: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>การตั้งค่านี้ไม่ถูกนำมาด้วย: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD เคยกันอินพุตเหล่านี้ไม่ให้ไปถึง Windows เปิด ดักอินพุตที่แมปไว้ สำหรับ {0} ในหน้าอุปกรณ์ ซึ่งจะกันอินพุตที่โปรไฟล์นี้แมปไว้</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>ยืนยันเมื่อสติ๊กกลับสู่ศูนย์กลางหรือเมื่อเลเยอร์สิ้นสุด ไม่ใช้ปุ่ม Apply ของ reWASD</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>ยืนยันเมื่อคุณปล่อยหรือเมื่อเลเยอร์สิ้นสุด ไม่ใช้ปุ่ม Apply ของ reWASD</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>ไฟล์นี้แยกคอนโทรลเลอร์สองตัวออกจากกัน ใน PadForge คอนโทรลเลอร์ใดก็ตามบนสล็อตจะเรียกใช้การแมปเหล่านี้</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>ความเร็วการเคลื่อนที่หรือการสะบัดไม่ถูกนำมาด้วย</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>รายการเหล่านี้ไม่ถูกนำมาด้วย ตั้งค่าได้ในส่วนการเคลื่อนไหวและสัมผัส</value></data>
@@ -6762,7 +6762,7 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>อินพุตใดก็ได้บนอุปกรณ์ที่กำหนดให้สล็อตนี้ รวมถึงท่าทางบนทัชแพดหรือเซลล์เมนู หรือสองอินพุตที่กดค้างพร้อมกัน อินพุตเดียวกันนี้ปิดคีย์บอร์ดด้วย เว้นแต่ตัวควบคุมของคีย์บอร์ดใช้อินพุตนั้นอยู่ ถ้าเว้นว่างไว้ คีย์บอร์ดจะไม่มีอินพุตของตัวเองสำหรับเปิด</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>รีเซ็ต “เปิดด้วย”</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>เปิดสำหรับช่องข้อความ</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>ในแอปและเบราว์เซอร์บน Windows โดยไม่ต้องกดปุ่ม เกมวาดช่องข้อความเอง ดังนั้นในเกมคีย์บอร์ดจะเปิดด้วยอินพุตด้านบน หรือเปิดด้วยเลเยอร์ของมันเมื่อเปิดใช้ เลเยอร์เปิดเมนูค้างไว้</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>ในแอปและเบราว์เซอร์บน Windows โดยไม่ต้องกดปุ่ม เกมวาดช่องข้อความเอง ซึ่งช่องข้อความเหล่านั้นจะไม่เปิดคีย์บอร์ด</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>ปุ่มทิศทาง</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>ปุ่มด้านหน้า</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>ตัวควบคุมคีย์บอร์ด</value></data>
@@ -7385,7 +7385,7 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>แต่ละทิศทางถูกกดค้างไว้ขณะที่ดันอยู่ (การจำลองแอนะล็อกของ Steam จะสั่งทิศทางเป็นจังหวะเปิดปิดซ้ำ ๆ และยิ่งดันไกลจังหวะก็ยิ่งยาว)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>ตัวเปิดใช้งานแบบกดเบาบนอินพุตที่ไม่มีค่าแอนะล็อก (Steam ไม่สั่งให้ทำงานเลย)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>ใน reWASD {0} ยังไปถึง Windows เพราะไฟล์แมปไว้โดยไม่ยกเลิกการแมป เมื่อเปิด ดักอินพุตที่แมปไว้ PadForge จะกันไว้</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>เมนูย่อยของมันกลายเป็นเมนูแยกของตัวเอง แต่ละเมนูจะเปิดเมื่อคุณปล่อยสติ๊กบนช่องของเมนูนั้น</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>เมนูย่อยของมันกลายเป็นเมนูแยกของตัวเอง แต่ละเมนูจะเปิดเมื่อคุณปล่อยบนช่องของเมนูนั้น</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows ปรับ {0} ของสติ๊กแบบรัศมีตามมุมที่ดัน การ์ดสติ๊กของ PadForge ถือว่าการดันตรงเหมือนกัน และการดันทแยงต่างออกไป</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows ปรับเดดโซนของไจโรในแต่ละแกนตามมุมของการเคลื่อนไหว PadForge หักเดดโซนทั้งหมดออกจากแต่ละแกน การเคลื่อนไหวตรงจึงเหมือนกัน ส่วนการเคลื่อนไหวทแยงช้าๆ จะเริ่มขยับช้ากว่า</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>เลเยอร์ต่างๆ ปรับแต่ง {0} ไม่เหมือนกัน แต่ละเลเยอร์จึงเก็บการปรับแต่งของตัวเองไว้ และเส้นโค้งถูกนำมาเป็นเส้นโค้งยกกำลังที่ใกล้เคียงที่สุด</value></data>

@@ -59,6 +59,24 @@ namespace PadForge.Tests
                 (choices[at].Label, choices[at].Category, choices[at].Tooltip));
         }
 
+        /// <summary>The step's line and the tooltip of a cell's Menu box name
+        /// both cases in which nothing opens: the menu's layer is not active,
+        /// and no device on the slot can steer it. The second holds for the
+        /// three styles they name and not for a Keyboard, which opens without
+        /// such a device (OpenMenuRuntimeTests).</summary>
+        [Fact]
+        public void TheStepsLine_AndTheCellsTooltip_NameTheMenusADeviceMustSteer()
+        {
+            var english = LocaleFiles.Read("Strings.resx");
+            foreach (string key in new[] { "Macro_OpenMenu_Hint", "Menu_OpenMenuPicker_Tip" })
+            {
+                string text = english[key];
+                Assert.Contains("layer is not active", text);
+                Assert.Contains($"{english["Menu_Style_Radial"]}, {english["Menu_Style_Grid"]} or {english["Menu_Style_Hotbar"]} opens only when a device on this slot can steer it", text);
+                Assert.DoesNotContain(english["Menu_Style_Keyboard"], text);
+            }
+        }
+
         [Fact]
         public void TheStepReads_ItsMenuByName_OrThatItIsGone()
         {

@@ -105,8 +105,13 @@ namespace PadForge.Services.RemotePlay.Picture
             Guid device = IID_IDXGIDevice;
             ulong version;
             if (((delegate* unmanaged[Stdcall]<nint, Guid*, ulong*, int>)Slot(adapter, 9))(adapter, &device, &version) < 0) version = 0;
-            return new Version((int)(version >> 48), (int)(version >> 32 & 0xFFFF), (int)(version >> 16 & 0xFFFF), (int)(version & 0xFFFF));
+            return VersionOf(version);
         }
+
+        /// <summary>A driver's version, whose four parts have 16 bits
+        /// each.</summary>
+        internal static Version VersionOf(ulong packed)
+            => new((int)(packed >> 48), (int)(packed >> 32 & 0xFFFF), (int)(packed >> 16 & 0xFFFF), (int)(packed & 0xFFFF));
 
         /// <summary>What <see cref="EndedBy"/> says when the device's own work was
         /// the reason: it hung the card, or the driver failed at it
@@ -122,6 +127,10 @@ namespace PadForge.Services.RemotePlay.Picture
         /// crashed, or the card was switched off. Nothing made on it works any
         /// more.</summary>
         public bool Ended => EndedBy != 0;
+
+        /// <summary>Whether the device's own work was the reason for its end. It
+        /// is known once this holder has let go of the device.</summary>
+        public bool Hung { get; private set; }
 
         [StructLayout(LayoutKind.Sequential)]
         private struct Subresource { public uint* Data; public uint Pitch, Slice; }
@@ -188,6 +197,7 @@ namespace PadForge.Services.RemotePlay.Picture
 
         public void Dispose()
         {
+            if (_device != 0) Hung = EndedBy is CardHung or DriverFailed;
             Release(ref _context);
             Release(ref _device);
         }

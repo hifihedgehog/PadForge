@@ -300,10 +300,15 @@ namespace PadForge.Tests
             foreach (string type in new[] { "49", "118" })
                 Assert.Equal(new[] { "nack", "nack pli", "ccm fir", "transport-cc" }, lines.Where(l => l.StartsWith($"a=rtcp-fb:{type} ", StringComparison.Ordinal)).Select(l => l[$"a=rtcp-fb:{type} ".Length..]));
 
-            // One without repairs for HEVC alone.
-            answer = Answer(offer.Replace("a=fmtp:50 apt=49\r\n", ""));
-            Assert.Equal((49, -1, 118, 119), (answer.Plan.Hevc, answer.Plan.HevcRepair, answer.Plan.Video, answer.Plan.Repair));
-            Assert.Contains("m=video 8080 UDP/TLS/RTP/SAVPF 49 118 119", answer.Text.Split("\r\n"));
+            // Repairs for one codec alone have their stream too, whichever codec it is.
+            foreach (var (without, plan, types) in new[] { ("a=fmtp:50 apt=49\r\n", (49, -1, 118, 119), "49 118 119"), ("a=fmtp:119 apt=118\r\n", (49, 50, 118, -1), "49 50 118") })
+            {
+                answer = Answer(offer.Replace(without, ""));
+                Assert.Equal(plan, (answer.Plan.Hevc, answer.Plan.HevcRepair, answer.Plan.Video, answer.Plan.Repair));
+                lines = answer.Text.Split("\r\n");
+                Assert.Contains("m=video 8080 UDP/TLS/RTP/SAVPF " + types, lines);
+                Assert.Contains($"a=ssrc-group:FID {answer.Plan.VideoSsrc} {answer.Plan.RepairSsrc}", lines);
+            }
         }
 
         /// <summary>The main profile with all of a picture in one stream counts,

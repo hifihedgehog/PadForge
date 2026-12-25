@@ -761,10 +761,10 @@ namespace PadForge.Services.Automation
             {
                 place.Takes = "list";
                 place.Enabled = listBox.IsEnabled;
-                place.Choices = listBox.Items.Cast<object>().Select(i => ItemText(listBox, i)).ToList();
+                place.Choices = listBox.Items.Cast<object>().Select(i => SearchLocator.ItemText(listBox, i)).ToList();
                 if (listBox.SelectedItem != null)
                 {
-                    place.ValueText = AutomationReadScrub.ForReach(cls, ItemText(listBox, listBox.SelectedItem));
+                    place.ValueText = AutomationReadScrub.ForReach(cls, SearchLocator.ItemText(listBox, listBox.SelectedItem));
                     if (place.ValueText != null) place.Value = JsonSerializer.SerializeToElement(place.ValueText);
                 }
             }
@@ -884,7 +884,7 @@ namespace PadForge.Services.Automation
         private static List<string> Choices(ComboBox combo)
         {
             var list = new List<string>();
-            foreach (object item in combo.Items) list.Add(ItemText(combo, item));
+            foreach (object item in combo.Items) list.Add(SearchLocator.ItemText(combo, item));
             return list;
         }
 
@@ -898,11 +898,11 @@ namespace PadForge.Services.Automation
         /// </summary>
         private static string RowText(ItemsControl list, object item)
         {
-            if (item is ContentControl || item == null || !string.IsNullOrEmpty(list.DisplayMemberPath)) return ItemText(list, item);
+            if (item is ContentControl || item == null || !string.IsNullOrEmpty(list.DisplayMemberPath)) return SearchLocator.ItemText(list, item);
             var template = list.ItemTemplate ?? list.ItemTemplateSelector?.SelectTemplate(item, list)
                            ?? list.TryFindResource(new DataTemplateKey(item.GetType())) as DataTemplate;
             if (template != null && TemplateText(template, item) is { } drawn) return drawn;
-            return ItemText(list, item);
+            return SearchLocator.ItemText(list, item);
         }
 
         /// <summary>The texts a template shows for an item, in order: the
@@ -942,13 +942,6 @@ namespace PadForge.Services.Automation
         {
             try { BindingOperations.GetBindingExpressionBase(element, property)?.UpdateTarget(); }
             catch (InvalidOperationException) { }
-        }
-
-        private static string ItemText(ItemsControl list, object item)
-        {
-            if (item is ContentControl cc) return cc.Content as string ?? cc.Content?.ToString() ?? string.Empty;
-            if (!string.IsNullOrEmpty(list.DisplayMemberPath)) return BindingProbe.Read(item, list.DisplayMemberPath)?.ToString() ?? string.Empty;
-            return item?.ToString() ?? string.Empty;
         }
 
         // ─────────────────────────────────────────────
@@ -1473,7 +1466,7 @@ namespace PadForge.Services.Automation
             if (parts.OfType<ListBox>().FirstOrDefault() is { } list)
             {
                 if (!list.IsEnabled) throw new AssistantRefusal("not-available", "The page has this list turned off for now.");
-                var rows = list.Items.Cast<object>().Select(i => ItemText(list, i)).ToList();
+                var rows = list.Items.Cast<object>().Select(i => SearchLocator.ItemText(list, i)).ToList();
                 int at = PickOf(rows, value);
                 list.SelectedIndex = at;
                 foreach (var property in new[] { Selector.SelectedItemProperty, Selector.SelectedValueProperty, Selector.SelectedIndexProperty })

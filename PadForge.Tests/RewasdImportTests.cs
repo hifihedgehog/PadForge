@@ -69,6 +69,13 @@ namespace PadForge.Tests
 
         private static ActionData Only(MacroData m) => Assert.Single(m.Actions);
 
+        // What each slot's rows read and send, to compare two files.
+        private static IEnumerable<string> RowsOf(ProfileData p)
+            => p.SlotMappingSets.SelectMany((set, slot) => set.Rows.Select(r => slot + " " + r.LayerMask + " " + r.Target
+                + " " + string.Join(",", r.Sources.Select(s => s.Descriptor))));
+
+        private const string Pause40 = """{"pause":{"value":40}}""";
+
         private static CustomInputState Centered()
         {
             var state = new CustomInputState();
@@ -961,10 +968,10 @@ namespace PadForge.Tests
 
         // ── Commands ────────────────────────────────────────────────────
 
-        private static ForeignImportResult Command(int type, string name, string more = "")
+        private static ForeignImportResult Command(int type, string name, string more = "", string mode = "onetime")
             => Import(File(commands: "[{\"id\":1,\"type\":" + type + ",\"name\":\"" + name + "\"" + more + "}]",
                 masks: "[" + Mask(1, 1, 1) + "]",
-                mappings: "[" + Map(1, """[{"command":{"id":1}}]""", mode: "onetime") + "]"));
+                mappings: "[" + Map(1, """[{"command":{"id":1}}]""", mode: mode) + "]"));
 
         [Theory]
         [InlineData(6, MacroSetGyroEngagedMode.Toggle)]
@@ -1083,6 +1090,105 @@ namespace PadForge.Tests
             Assert.Contains(r.Report.Entries, e => e.ReasonKey == ImportReasons.UnknownCommand && e.ReasonArgs.Contains("COMMAND_ANTIBOSS"));
         }
 
+        /// <summary>A command acts once a press, however long the button stays
+        /// down, where a held key stays down with it.</summary>
+        [Theory]
+        [InlineData(1, MacroActionType.ProfileShortcut)]
+        [InlineData(2, MacroActionType.DisconnectController)]
+        [InlineData(5, MacroActionType.GyroRecenter)]
+        [InlineData(6, MacroActionType.SetGyroEngaged)]
+        [InlineData(8, MacroActionType.RunProgram)]
+        [InlineData(12, MacroActionType.KeyPress)]
+        [InlineData(101, MacroActionType.ToggleCrosshair)]
+        [InlineData(1000, MacroActionType.RunProgram)]
+        public void ACommandOnAHeldButton_RunsOnceAPress(int type, MacroActionType action)
+        {
+            var m = Assert.Single(Command(type, "x", mode: "hold_until_release").Profile.Macros);
+            Assert.Equal(action, Only(m).Type);
+            Assert.Equal((MacroTriggerMode.OnPress, MacroRepeatMode.Once), (m.TriggerMode, m.RepeatMode));
+        }
+
+        // The A button held on these steps. Commands 1 and 2 are the first two
+        // crosshairs.
+        private static MacroData[] HeldMacros(string steps, string type = "single", string more = "")
+            => HeldProfile(steps, type, more).Macros;
+
+        private static ProfileData HeldProfile(string steps, string type = "single", string more = "")
+            => Profile(File(commands: """[{"id":1,"type":101,"name":"one"},{"id":2,"type":102,"name":"two"}]""",
+                masks: "[" + Mask(1, 1, 1) + "]", mappings: "[" + Map(1, "[" + steps + "]", type) + more + "]"));
+
+        private static string Crosshair(int id) => "{\"command\":{\"id\":" + id + "}}";
+
+        private static bool TogglesACrosshair(MacroData m) => m.Actions.Any(a => a.Type == MacroActionType.ToggleCrosshair);
+
+        private static string Shape(MacroData m) => m.TriggerMode + " " + m.RepeatMode + " " + m.RepeatDelayMs + ": "
+            + string.Join(", ", m.Actions.Select(a => a.Type));
+
+        [Fact]
+        public void ARumbleOnAHeldButton_RunsOnceAPress()
+        {
+            var m = Assert.Single(HeldMacros("""{"rumble":{"duration":250,"amplitude":{"motor":{"left":80,"right":20}}}}"""));
+            Assert.Equal((MacroActionType.Rumble, 250), (Only(m).Type, Only(m).RumbleHoldMs));
+            Assert.Equal((MacroTriggerMode.OnPress, MacroRepeatMode.Once), (m.TriggerMode, m.RepeatMode));
+        }
+
+        [Fact]
+        public void ACommandBesideAHeldKey_LeavesTheKeyItsRow()
+        {
+            var both = HeldProfile(Key(57) + "," + Crosshair(1));
+            var alone = HeldProfile(Key(57));
+            Assert.Contains(RowsOf(alone), r => r.Contains("KbmKey20"));
+            Assert.Equal(RowsOf(alone), RowsOf(both));
+            var m = Assert.Single(both.Macros);
+            Assert.Equal((MacroActionType.ToggleCrosshair, MacroRepeatMode.Once), (Only(m).Type, m.RepeatMode));
+        }
+
+        /// <summary>A pause in front of a command counts while the button is
+        /// down, so the command's macro ends at the release, and the break at
+        /// its end keeps it from starting over. The keys beside it do what they
+        /// do without the command.</summary>
+        [Fact]
+        public void ACommandInAHeldSequence_WaitsWithTheButtonDown_AndLeavesTheKeysAsTheyWere()
+        {
+            var both = HeldMacros(Key(30) + "," + Pause40 + "," + Crosshair(1) + "," + Key(31)).ToList();
+            var alone = HeldMacros(Key(30) + "," + Pause40 + "," + Key(31));
+            var command = Assert.Single(both, TogglesACrosshair);
+            Assert.Equal("OnPress UntilRelease 0: Delay, ToggleCrosshair, ComboBreak", Shape(command));
+            Assert.Equal(40, command.Actions[0].DurationMs);
+            both.Remove(command);
+            Assert.NotEmpty(alone);
+            Assert.Equal(alone.Select(Shape), both.Select(Shape));
+        }
+
+        /// <summary>Where nothing is held any more when the command's turn
+        /// comes, the pause in front of it runs out: after a release, after a
+        /// single press beside a double one, and on a menu's item.</summary>
+        [Theory]
+        [InlineData("a release", "OnRelease")]
+        [InlineData("a single press beside a double one", "SinglePress")]
+        [InlineData("a menu's item", "OnPress")]
+        public void ACommandAfterAPause_RunsThePauseOut_WhereNothingIsHeld(string way, string mode)
+        {
+            string steps = Pause40 + "," + Crosshair(1);
+            var macros = way switch
+            {
+                "a release" => HeldMacros(steps, "release"),
+                "a menu's item" => Profile(Ring(1, Map(91, "[" + steps + "]", shift: 2), commands: """[{"id":1,"type":101}]""")).Macros,
+                _ => HeldMacros(steps, more: "," + Map(1, "[" + Key(57) + "]", "double")),
+            };
+            Assert.Equal(mode + " Once 100: Delay, ToggleCrosshair", Shape(Assert.Single(macros, TogglesACrosshair)));
+        }
+
+        /// <summary>A break splits a combo into parts of one press each, and a
+        /// command stays in its part.</summary>
+        [Fact]
+        public void CommandsAroundABreak_StayOnThePressOfTheirPart()
+        {
+            var m = Assert.Single(HeldMacros(Crosshair(1) + """,{"break":{}},""" + Crosshair(2)));
+            Assert.Equal("OnPress Once 100: ToggleCrosshair, ComboBreak, ToggleCrosshair", Shape(m));
+            Assert.Equal((1, 2), (m.Actions[0].CrosshairNumber, m.Actions[2].CrosshairNumber));
+        }
+
         // ── Layers ──────────────────────────────────────────────────────
 
         private const string OneLayer = """[{"id":1,"type":"default","description":"Combat"}]""";
@@ -1144,6 +1250,21 @@ namespace PadForge.Tests
             Assert.Equal("Shift1", Only(m).SwitchLayerMask);
             // ApplyMacroLayerSwitch ignores a mask the slot does not declare.
             Assert.Contains(p.SlotMappingSets[0].ShiftActivators, a => a.LayerMask == "Shift1" && a.Mode == "Passive");
+        }
+
+        /// <summary>A file with keys beside its virtual controller makes two
+        /// slots. Each has the layers and switches its own, so each has the jump
+        /// into the layer and the jump back out of it.</summary>
+        [Fact]
+        public void AOneShotJump_SwitchesTheLayerOnEverySlot()
+        {
+            var p = Profile(File(shifts: OneLayer,
+                masks: "[" + Mask(1, 1, 5) + "," + Mask(2, 1, 6) + "," + Mask(3, 1, 1) + "]", mappings: "["
+                + Jump(1, 1, mode: "onetime") + "," + Jump(2, 0, mode: "onetime", shift: 1) + ","
+                + Map(3, "[" + Key(57) + "]", shift: 1) + "]"));
+            Assert.Equal(new[] { true, true, false }, p.SlotCreated.Take(3));
+            Assert.Equal(new[] { "0 Base to Shift1", "0 Shift1 to Base", "1 Base to Shift1", "1 Shift1 to Base" },
+                p.Macros.Select(m => m.PadIndex + " " + m.LayerMask + " to " + Only(m).SwitchLayerMask).Order(StringComparer.Ordinal));
         }
 
         [Fact]
@@ -1772,6 +1893,70 @@ namespace PadForge.Tests
             Assert.DoesNotContain(r.Report.Entries, e => e.ReasonKey == ImportReasons.UnknownCommand);
         }
 
+        // One ring on a layer the right bumper holds. Mask 90 is the bumper,
+        // and masks 91 up are the ring's sectors in their order.
+        private static string Ring(int sectors, string mappings, string masks = "", string commands = "[]",
+            string shifts = "", string hardware = PadAndKbm)
+        {
+            string Each(Func<int, string> text) => string.Join(",", Enumerable.Range(1, sectors).Select(text));
+            return File(
+                shifts: """[{"id":2,"type":"radialMenu"}""" + shifts + "]",
+                hardware: hardware,
+                masks: "[" + Mask(90, 1, 6) + "," + Each(s => "{\"id\":" + (90 + s) + ",\"radialMenuSet\":[{\"circleId\":1,\"sectorId\":" + s + "}]}") + masks + "]",
+                commands: commands,
+                mappings: "[" + Jump(90, 2) + "," + mappings + "]",
+                extra: ",\"radialMenuCircles\":[{\"id\":1,\"sectors\":[" + Each(s => s.ToString()) + "]}],\"radialMenuSectors\":["
+                    + Each(s => "{\"parentCircleId\":1,\"id\":" + s + "}") + "]");
+        }
+
+        /// <summary>A ring opens on the control the file steers its menu with.
+        /// Of several, a stick comes before the others, the left one first, and
+        /// a ring that nothing steers takes the right stick.</summary>
+        [Theory]
+        [InlineData(0, "42", "Gamepad LeftStick")]
+        [InlineData(30, "42", "Gamepad LeftStick")]
+        [InlineData(0, "47", "Gamepad RightStick")]
+        [InlineData(0, "93", "Touchpad 0")]
+        [InlineData(0, "100", "Touchpad 1")]
+        [InlineData(0, "33", "Gamepad DPad")]
+        [InlineData(0, "4", "Gamepad Diamond")]
+        [InlineData(0, "36 100", "Gamepad DPad")]
+        [InlineData(0, "47 100", "Gamepad RightStick")]
+        [InlineData(0, "33 47", "Gamepad RightStick")]
+        [InlineData(0, "33 47 40", "Gamepad LeftStick")]
+        [InlineData(0, "40 47 33", "Gamepad LeftStick")]
+        [InlineData(0, "5", "Gamepad RightStick")]
+        public void ARing_OpensOnTheControlItsDirectionsSitOn(int rotation, string buttons, string host)
+        {
+            var ids = buttons.Split(' ').Select(int.Parse).ToArray();
+            var p = Profile(Ring(1,
+                hardware: Tuned("{\"sticks\":[{\"name\":\"left\",\"rotation\":" + rotation + "}]}"),
+                masks: string.Concat(ids.Select((id, i) => "," + Mask(i + 1, 1, id))),
+                commands: """[{"id":1,"type":134,"name":"OVERLAY_MENU_UP"}]""",
+                mappings: Map(91, "[" + Key(57) + "]", shift: 2)
+                    + string.Concat(ids.Select((_, i) => "," + Map(i + 1, """[{"command":{"id":1}}]""", shift: 2)))));
+            Assert.Equal(new[] { host, host }, p.SlotMappingSets.SelectMany(s => s.Menus).Select(m => m.HostDescriptor));
+        }
+
+        /// <summary>A sector can jump to a layer, as a button can. Each slot of
+        /// the file has the ring and the layer, so each has the macro, on Base
+        /// with what the ring's other items do.</summary>
+        [Fact]
+        public void ASectorThatJumpsToALayer_SwitchesToItOnEverySlot()
+        {
+            var r = Import(Ring(2, Map(91, "[" + Key(57) + "]", shift: 2) + "," + Jump(92, 3, shift: 2),
+                shifts: """,{"id":3,"type":"default","description":"Combat"}"""));
+            Assert.Equal(new[] { 0, 1 }, r.Profile.Macros.Select(m => m.PadIndex).Order());
+            Assert.All(r.Profile.Macros, m =>
+            {
+                Assert.Contains("Menu 1 Item 2", m.TriggerInputs);
+                Assert.Equal((MacroActionType.SwitchLayer, "Shift3"), (Only(m).Type, Only(m).SwitchLayerMask));
+                Assert.Equal(("Base", MacroTriggerMode.OnPress, MacroRepeatMode.Once), (m.LayerMask, m.TriggerMode, m.RepeatMode));
+            });
+            // The ring opens the layer, so no line says that nothing does.
+            Assert.DoesNotContain(r.Report.Entries, e => e.ReasonKey == ImportReasons.LayerNoInput);
+        }
+
         /// <summary>A sub-menu is a menu of its own on the same layer and
         /// stick, and the slot that had it opens it (#630). A mapping on that
         /// slot stays, and so does a sub-menu inside a sub-menu.</summary>
@@ -1804,6 +1989,27 @@ namespace PadForge.Tests
             Assert.Equal("Menu 3 Item 1", Row(r.Profile, "KbmKey41").Sources[0].Descriptor);
             Assert.Equal(new[] { "Menu 1", "Menu 2" }, r.Report.Entries.Where(e => e.ReasonKey == ImportReasons.RadialSubMenus)
                 .Select(e => e.Emitted).Order());
+        }
+
+        /// <summary>A sector whose sub-menu has no sectors, or is the ring it
+        /// stands in, stays a slot with what it is mapped to. No menu without
+        /// slots is made, and no slot opens one.</summary>
+        [Theory]
+        [InlineData(2)]
+        [InlineData(1)]
+        public void ASectorWithNoSubMenuToOpen_StaysASlot(int child)
+        {
+            var r = Import(File(
+                shifts: """[{"id":2,"type":"radialMenu"}]""",
+                masks: "[" + Mask(9, 1, 6) + """,{"id":4,"radialMenuSet":[{"circleId":1,"sectorId":1}]}]""",
+                mappings: "[" + Jump(9, 2) + "," + Map(4, "[" + Key(28) + "]", shift: 2) + "]",
+                extra: ""","radialMenuCircles":[{"id":1,"sectors":[1,2]},{"id":2,"parentSectorId":1,"sectors":[]}],"radialMenuSectors":[{"parentCircleId":1,"id":1,"childCircleId":""" + child + ""","description":"Weapons"},{"parentCircleId":1,"id":2}]"""));
+            var menus = r.Profile.SlotMappingSets.SelectMany(s => s.Menus).ToList();
+            Assert.Equal(new[] { (1, 2), (1, 2) }, menus.Select(m => (m.MenuId, m.CellCount)));
+            Assert.All(menus, m => Assert.Equal(new[] { (1, 0), (2, 0) }, m.Items.Select(i => (i.Index, i.OpenMenuId))));
+            Assert.All(menus, m => Assert.Equal("Weapons", m.Items[0].Label));
+            Assert.Equal("Menu 1 Item 1", Row(r.Profile, "KbmKey0D").Sources[0].Descriptor);
+            Assert.DoesNotContain(r.Report.Entries, e => e.ReasonKey == ImportReasons.RadialSubMenus);
         }
 
         private const string Back = """{"command":{"id":1}}""";
@@ -1849,14 +2055,80 @@ namespace PadForge.Tests
             Assert.Equal(2, r.Report.Entries.Count(e => e.Emitted == "OpenMenu" && e.Status == TranslationStatus.Clean));
         }
 
-        /// <summary>With one ring there is nothing to go back to, and Back
-        /// stays the menu's own business, as the other directions are.</summary>
+        /// <summary>With one ring there is nothing to go back to. Back would
+        /// close the ring without a pick, which has no counterpart here, so each
+        /// mapping of it is named as left out.</summary>
         [Fact]
-        public void RadialBack_InAMenuWithoutASubMenu_MakesNothing()
+        public void RadialBack_InAMenuWithoutASubMenu_MakesNothing_AndIsNamed()
         {
             var r = Import(RadialWithBack(false, Map(5, "[" + Back + "]", shift: 2), Map(6, "[" + Back + "]", shift: 2)));
             Assert.Empty(r.Profile.Macros);
-            Assert.DoesNotContain(r.Report.Entries, e => e.Emitted == "OpenMenu" || e.ReasonKey == ImportReasons.UnknownCommand);
+            Assert.DoesNotContain(r.Report.Entries, e => e.Emitted == "OpenMenu");
+            var left = r.Report.Entries.Where(e => e.Status == TranslationStatus.Skipped).ToList();
+            Assert.Equal(2, left.Select(e => e.SourcePath).Distinct().Count());
+            Assert.All(left, e => Assert.Equal((ImportReasons.UnknownCommand, "OVERLAY_MENU_CANCEL"), (e.ReasonKey, Assert.Single(e.ReasonArgs))));
+        }
+
+        /// <summary>Two radial layers each have a ring with a sub-menu, and Back
+        /// on a layer opens that layer's ring.</summary>
+        [Fact]
+        public void RadialBack_OnEachOfTwoLayers_OpensThatLayersRing()
+        {
+            // Circle 1 with sub-menu 2 is on shift 2, circle 3 with sub-menu 4
+            // on shift 3.
+            var p = Profile(File(
+                shifts: """[{"id":2,"type":"radialMenu"},{"id":3,"type":"radialMenu"}]""",
+                masks: "[" + Mask(8, 1, 5) + "," + Mask(9, 1, 6) + "," + Mask(5, 1, 2)
+                    + """,{"id":3,"radialMenuSet":[{"circleId":1,"sectorId":2}]},{"id":4,"radialMenuSet":[{"circleId":3,"sectorId":5}]}]""",
+                commands: """[{"id":1,"type":133,"name":"OVERLAY_MENU_CANCEL"}]""",
+                mappings: "[" + Jump(8, 2) + "," + Jump(9, 3) + ","
+                    + Map(3, "[" + Key(57) + "]", shift: 2) + "," + Map(4, "[" + Key(28) + "]", shift: 3) + ","
+                    + Map(5, "[" + Back + "]", shift: 2) + "," + Map(5, "[" + Back + "]", shift: 3) + "]",
+                extra: ""","radialMenuCircles":[{"id":1,"sectors":[1,2]},{"id":2,"parentSectorId":1,"sectors":[3]},{"id":3,"sectors":[4,5]},{"id":4,"parentSectorId":4,"sectors":[6]}],"radialMenuSectors":[{"parentCircleId":1,"id":1,"childCircleId":2},{"parentCircleId":1,"id":2},{"parentCircleId":2,"id":3},{"parentCircleId":3,"id":4,"childCircleId":4},{"parentCircleId":3,"id":5},{"parentCircleId":4,"id":6}]"""));
+            Assert.Equal(new[] { (1, "Shift2"), (2, "Shift2"), (3, "Shift3"), (4, "Shift3") },
+                p.SlotMappingSets[0].Menus.Select(m => (m.MenuId, m.LayerMask)));
+            Assert.Equal(new[] { "0 Shift2 1", "0 Shift3 3", "1 Shift2 1", "1 Shift3 3" },
+                p.Macros.Select(m => m.PadIndex + " " + m.LayerMask + " " + Only(m).OpenMenuId).Order(StringComparer.Ordinal));
+        }
+
+        /// <summary>A ring on the main layer, beside a layer that inherits
+        /// nothing. The main layer's macros stop on it, so it has its own copy
+        /// of Back, on every slot.</summary>
+        [Fact]
+        public void RadialBack_OnTheMainLayer_IsOnALayerThatInheritsNothingToo_OnEverySlot()
+        {
+            // The A button runs one macro on Base and another on the layer,
+            // which only a layer that inherits nothing can keep apart.
+            var p = Profile(File(shifts: OneLayer,
+                masks: "[" + Mask(1, 1, 1) + "," + Mask(7, 1, 5) + "," + Mask(5, 1, 6) + """,{"id":3,"radialMenuSet":[{"circleId":1,"sectorId":2}]}]""",
+                commands: """[{"id":1,"type":133,"name":"OVERLAY_MENU_CANCEL"}]""",
+                mappings: "[" + Jump(7, 1) + ","
+                    + Map(1, "[" + Key(57) + "]", mode: "onetime") + "," + Map(1, "[" + Key(15) + "]", mode: "onetime", shift: 1) + ","
+                    + Map(3, "[" + Key(28) + "]") + "," + Map(5, "[" + Back + "]") + "]",
+                extra: ""","radialMenuCircles":[{"id":1,"sectors":[1,2]},{"id":2,"parentSectorId":1,"sectors":[3]}],"radialMenuSectors":[{"parentCircleId":1,"id":1,"childCircleId":2},{"parentCircleId":1,"id":2},{"parentCircleId":2,"id":3}]"""));
+            Assert.False(Assert.Single(p.SlotMappingSets[0].ShiftActivators).InheritUnmapped);
+            Assert.Equal(new[] { "0 Base", "0 Shift1", "1 Base", "1 Shift1" },
+                p.Macros.Where(OpensAMenu).Select(m => m.PadIndex + " " + m.LayerMask).Order(StringComparer.Ordinal));
+        }
+
+        [Fact]
+        public void RadialBack_AfterAWaitAlone_IsTheOnlyMacro()
+        {
+            var macros = Import(RadialWithBack(true, Map(5, "[" + Pause40 + "," + Back + "]", shift: 2))).Profile.Macros;
+            Assert.Equal(new[] { 0, 1 }, macros.Select(m => m.PadIndex).Order());
+            Assert.All(macros, m => Assert.True(OpensAMenu(m)));
+        }
+
+        [Fact]
+        public void RadialBack_BesideAHeldKey_LeavesTheKeyItsRow()
+        {
+            var both = Import(RadialWithBack(true, Map(5, "[" + Key(30) + "," + Back + "]", shift: 2))).Profile;
+            var alone = Import(RadialWithBack(true, Map(5, "[" + Key(30) + "]", shift: 2))).Profile;
+            Assert.Contains(RowsOf(alone), r => r.Contains("KbmKey41"));
+            Assert.Equal(RowsOf(alone), RowsOf(both));
+            Assert.Empty(alone.Macros);
+            Assert.Equal(new[] { 0, 1 }, both.Macros.Select(m => m.PadIndex).Order());
+            Assert.All(both.Macros, m => Assert.True(OpensAMenu(m)));
         }
 
         /// <summary>Back beside other steps keeps the waits before it and goes
@@ -2172,7 +2444,7 @@ namespace PadForge.Tests
                 masks: "[" + Mask(9, 1, 6) + "]", mappings: "[" + Jump(9, 2) + "]",
                 extra: ""","radialMenuCircles":[{"id":1,"sectors":[1,2]}],"radialMenuSectors":[{"id":1,"childCircleId":1},{"id":2},{"id":2}]"""));
             Assert.False(r.Refused);
-            Assert.Equal(1, r.Profile.SlotMappingSets[0].Menus.Single().CellCount);
+            Assert.Equal(2, r.Profile.SlotMappingSets[0].Menus.Single().CellCount);
         }
 
         [Fact]
@@ -2185,7 +2457,14 @@ namespace PadForge.Tests
 
             circles = string.Join(",", Enumerable.Range(1, 2000).Select(i => "{\"id\":" + i + ",\"sectors\":[" + i + "]}"));
             sectors = string.Join(",", Enumerable.Range(1, 2000).Select(i => "{\"id\":" + i + ",\"childCircleId\":" + (i + 1) + "}"));
-            Assert.False(Import(File(extra: ",\"radialMenuCircles\":[" + circles + "],\"radialMenuSectors\":[" + sectors + "]")).Refused);
+            r = Import(File(extra: ",\"radialMenuCircles\":[" + circles + "],\"radialMenuSectors\":[" + sectors + "]"));
+            Assert.False(r.Refused);
+            // The first ring has eight under it, each opened by the one slot of
+            // the ring above. The last one's slot opens nothing.
+            var menus = r.Profile.SlotMappingSets[0].Menus.ToDictionary(m => m.MenuId);
+            int rings = 0;
+            for (int menu = 1; menu != 0; menu = Assert.Single(menus[menu].Items).OpenMenuId) rings++;
+            Assert.Equal(9, rings);
         }
 
         [Fact]

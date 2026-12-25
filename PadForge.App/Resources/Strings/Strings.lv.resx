@@ -452,7 +452,7 @@
   <data name="Extras_Tile_GameMods" xml:space="preserve"><value>Saņemiet mēlīšu un gaismas efektus no spēļu modifikācijām.</value></data>
   <data name="Extras_Tile_Overlays" xml:space="preserve"><value>Rādiet izvēlnes, slāņus, profilu pārslēgšanu un ierīču savienojumus spēles laikā.</value></data>
   <data name="Extras_Tile_TouchpadOverlay" xml:space="preserve"><value>Ekrāna skārienvirsma PlayStation skārienpaliktņa spēlēm.</value></data>
-  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Jūsu veidots kontrolieris, kas skārienekrānā tiek zīmēts virs spēles.</value></data>
+  <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Jūsu veidots kontrolleris, kas skārienekrānā tiek zīmēts virs spēles.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Attēls, taimeris vai pulkstenis virs citiem logiem.</value></data>
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Jūsu pašu krustiņš virs spēles.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Palielinātājstikls, pilnekrāna tālummaiņa vai prožektors.</value></data>
@@ -646,8 +646,8 @@
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Tumsas pakāpe</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows neuzsāka lupu.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Palielinātājstikls un prožektors tiek rādīti virs spēlēm logā un bezrāmju režīmā, un klikšķi iet tiem cauri. Pilnekrāna režīms pietuvina visu darbvirsmu ar Windows pilnekrāna lupu. Makross var parādīt vai paslēpt lupu vai rādīt to tikai turot.</value></data>
-  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Jūsu veidots panelis virs spēles skārienekrānā. Tā vadīklas tiek piesaistītas kā jebkura kontroliera.</value></data>
-  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Rādīt skārienkontrolieri</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Jūsu veidots panelis virs spēles skārienekrānā. Tā vadīklas tiek piesaistītas kā jebkura kontrollera.</value></data>
+  <data name="Extras_TouchController_Show" xml:space="preserve"><value>Rādīt skārienkontrolleri</value></data>
   <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>Rāda paneli “{0}” {1}.</value></data>
   <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>Panelis “{0}” ir paslēpts {1}. Pieskāriens rokturim to atgriež.</value></data>
   <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>Izkārto paneli “{0}” {1}.</value></data>
@@ -676,13 +676,13 @@
   <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Izbalināt bezdarbībā</value></data>
   <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Panelis izbalē pēc tik ilga laika kopš pēdējā skāriena. Pirmais skāriens to atgriež.</value></data>
   <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Izbalināt, kamēr spēlē cita ierīce</value></data>
-  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Panelis izbalē, kamēr cita ierīce tajā pašā virtuālajā kontrolierī sūta ievadi, piemēram, portatīvās ierīces iebūvētais kontrolieris.</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Panelis izbalē, kamēr cita ierīce tajā pašā virtuālajā kontrollerī sūta ievadi, piemēram, portatīvās ierīces iebūvētais kontrolleris.</value></data>
   <data name="Extras_TouchController_Size" xml:space="preserve"><value>Izmērs</value></data>
   <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Uzraksti</value></data>
   <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Kā rakstīts</value></data>
   <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Nav</value></data>
   <data name="Extras_TouchController_Labels_FollowMapping" xml:space="preserve"><value>Sekot piesaistei</value></data>
-  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>Sekot piesaistei rāda, ko katra vadīkla dara kontrolierī, kuram tā ir piesaistīta, šī kontroliera simbolos.</value></data>
+  <data name="Extras_TouchController_LabelsNote" xml:space="preserve"><value>Sekot piesaistei rāda, ko katra vadīkla dara kontrollerī, kuram tā ir piesaistīta, šī kontrollera simbolos.</value></data>
   <data name="Extras_TouchController_Card_Feel" xml:space="preserve"><value>Sajūta</value></data>
   <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Jaunās sviras</value></data>
   <data name="Extras_TouchController_Stick_Floating" xml:space="preserve"><value>Peldoša</value></data>
@@ -695,15 +695,15 @@
   <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>Īkšķis, kas noslīd no pogas uz citu, atlaiž pirmo un nospiež otru.</value></data>
   <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Nospiešanas skaņa</value></data>
   <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Nospiešanas vibrācija</value></data>
-  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Īss impulss vibrācijas ierīcēs, kas piešķirtas tam pašam virtuālajam kontrolierim, piemēram, portatīvās ierīces iebūvētajam kontrolierim.</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Īss impulss vibrācijas ierīcēs, kas piešķirtas tam pašam virtuālajam kontrollerim, piemēram, portatīvās ierīces iebūvētajam kontrollerim.</value></data>
   <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Displejs</value></data>
   <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Slēpt ierakstos</value></data>
   <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Panelis paliek ekrānā, bet netiek iekļauts ekrānuzņēmumos, ierakstos un straumēs.</value></data>
   <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Windows žesti</value></data>
   <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Atvērt skārienu iestatījumus</value></data>
   <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Windows trīs un četru pirkstu žesti darbojas virs visiem logiem, arī virs paneļa. Izslēdziet tos Windows skārienu iestatījumos. Sagataves tur vadīklas ārpus ekrāna kreisās un labās malas, kur Windows uztver malu vilcienus.</value></data>
-  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Panelis ir rinda Skārienkontrolieris lapā [Ierīces], piesaistāma kā jebkurš kontrolieris.</value></data>
-  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Pārslēgt skārienkontrolieri, Rādīt skārienkontroliera paneli un Skārienkontrolieris (turot) ir soļi kontroliera sadaļā [Makrosi un izvēlnes].</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Panelis ir rinda Skārienkontrolleris lapā [Ierīces], piesaistāma kā jebkurš kontrolleris.</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Pārslēgt skārienkontrolleri, Rādīt skārienkontrollera paneli un Skārienkontrolleris (turot) ir soļi kontrollera sadaļā [Makrosi un izvēlnes].</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Panelis tiek rādīts virs spēlēm logā un bezrāmju režīmā. Spēle ekskluzīvā pilnekrāna režīmā to paslēpj, tāpēc palaidiet to logā vai bezrāmju režīmā.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Automatizācija</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Atļaut ārējās programmas</value></data>
@@ -867,8 +867,8 @@
   <data name="Dashboard_GameModStandIn_Tooltip" xml:space="preserve"><value>Dažas modifikācijas, piemēram, DualSense4GTAV, izslēdzas pašas, ja nedarbojas programma ar nosaukumu DSX. Šī opcija palaiž nelielu aizstājēju ar šādu nosaukumu, kamēr serveris klausās.</value></data>
   <data name="Dashboard_GameModsFooter" xml:space="preserve"><value>Darbojas ar DSX paredzētajām modifikācijām, piemēram, spēlēm GTA V, Red Dead Redemption 2, Skyrim un Forza. Kamēr serveris klausās, PadForge ieraksta savu portu tur, kur šīs modifikācijas to meklē.</value></data>
   <data name="GameMods_Sending_Format" xml:space="preserve"><value>Klausās :{0}. {1} sūta uz virtuālo kontrolleri {2}.</value></data>
-  <data name="GameMods_SendingNoController_Format" xml:space="preserve"><value>Klausās :{0}. {1} sūta, bet nevienam virtuālajam kontrolleram nav pievienots DualSense vai DualShock 4.</value></data>
-  <data name="GameMods_SendingPastControllers_Format" xml:space="preserve"><value>Klausās :{0}. {1} sūta uz kontrollera indeksu {2}, un nevienam virtuālajam kontrolleram ar DualSense vai DualShock 4 nav šāda indeksa.</value></data>
+  <data name="GameMods_SendingNoController_Format" xml:space="preserve"><value>Klausās :{0}. {1} sūta, bet nevienam virtuālajam kontrollerim nav pievienots DualSense vai DualShock 4.</value></data>
+  <data name="GameMods_SendingPastControllers_Format" xml:space="preserve"><value>Klausās :{0}. {1} sūta uz kontrollera indeksu {2}, un nevienam virtuālajam kontrollerim ar DualSense vai DualShock 4 nav šāda indeksa.</value></data>
   <data name="GameMods_PortInUse_Format" xml:space="preserve"><value>Portu {0} izmanto cita programma, piemēram, DSX. Aizveriet to vai izvēlieties citu portu.</value></data>
   <data name="GameMods_UnknownSender" xml:space="preserve"><value>Spēles modifikācija</value></data>
   <data name="Automation_Status_NameTaken_Format" xml:space="preserve"><value>Cita programma jau izmanto cauruļvada nosaukumu {0}. Aizveriet to programmu.</value></data>
@@ -1070,7 +1070,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>un vēl {0}</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} no {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Ja atbildes nav {0} laikā, tas tiek uzskatīts par atteikumu.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Darbojas ar OpenTrack un jebkuru izsekotāju, kas sūta savu UDP izvadi vai raksta FreeTrack 2.0 koplietojamajā atmiņā, kā arī ar šī datora OpenXR izpildlaiku, kas spēj darbināt sesiju fonā.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Darbojas ar OpenTrack un jebkuru izsekotāju, kas sūta datus OpenTrack UDP formātā vai raksta FreeTrack 2.0 koplietojamajā atmiņā, kā arī ar šī datora OpenXR izpildlaiku, kas spēj darbināt sesiju fonā.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Lasīt Logitech G taustiņus</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Lasa G taustiņus, izmantojot Logitech G-key SDK. Jādarbojas Logitech Gaming Software 8.55 vai jaunākai versijai. Šajā programmatūrā velciet G-key komandu uz katru taustiņu PadForge profilā. Padariet šo profilu pastāvīgu, citādi taustiņi sasniegs PadForge tikai tad, kad tā logs ir priekšplānā. Pelei G600 vai G300 arī jābūt ārpus iebūvētās atmiņas režīma.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>Šajā datorā nav Logitech G-key SDK. Tas tiek instalēts kopā ar Logitech Gaming Software 8.55 vai jaunāku versiju.</value></data>
@@ -1120,7 +1120,7 @@
   <data name="RemoteLink_Identity" xml:space="preserve"><value>Identitāte</value></data>
   <data name="RemoteLink_ConsentWarning" xml:space="preserve"><value>Pārī savienots dators var vadīt šī datora spēļu pults izvadi un, ja vien jūs to neierobežojat, arī tā tastatūru, peli un makrosus.</value></data>
   <data name="RemoteLink_PairedPeers" xml:space="preserve"><value>Pārī savienotie datori</value></data>
-  <data name="RemoteLink_PairedPeersDescription" xml:space="preserve"><value>Datori, kas savienoti pārī Attālajam savienojumam. Atsauciet kādu no tiem, lai tas vairs nesavienotos. Tad tam būtu atkārtoti jāsavieno pārī.</value></data>
+  <data name="RemoteLink_PairedPeersDescription" xml:space="preserve"><value>Datori, kas savienoti pārī Attālajam savienojumam. Atsauciet kādu no tiem, lai tas vairs nesavienotos. Tad tam būtu atkārtoti jāsavienojas pārī.</value></data>
   <data name="RemoteLink_Revoke" xml:space="preserve"><value>Atsaukt</value></data>
   <data name="RemoteLink_RevokeAll" xml:space="preserve"><value>Atsaukt visus</value></data>
   <data name="Dashboard_TouchpadOverlay" xml:space="preserve"><value>Skārienpaliktņa pārklājums</value></data>
@@ -1129,7 +1129,7 @@
   <data name="Dashboard_TouchpadOverlayOpacity" xml:space="preserve"><value>Necaurredzamība</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Atiestatīt pozīciju</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Turiet nospiestu peles labo pogu, lai vilktu</value></data>
-  <data name="Dashboard_TouchController" xml:space="preserve"><value>Skārienkontrolieris</value></data>
+  <data name="Dashboard_TouchController" xml:space="preserve"><value>Skārienkontrolleris</value></data>
   <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Pilns gamepads</value></data>
   <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Sacīkšu panelis</value></data>
   <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Portatīvās ierīces panelis</value></data>
@@ -1223,7 +1223,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge turpina darboties, kad noklikšķināt uz „Aizvērt” vai nospiežat Alt+F4. Lai izietu, paziņojumu apgabala izvēlnē izmantojiet „Iziet”.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Minimizējot logu, PadForge paliek paziņojumu apgabalā, nevis uzdevumjoslā.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Palaists PadForge atrodas paziņojumu apgabalā vai, ja iestatījums „Minimizēt uz paziņojumu apgabalu” ir izslēgts, ir minimizēts uzdevumjoslā. Programma darbojas un piesaista ievadi kā parasti.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Automātiski startēt PadForge, kad pierakstāties sistēmā Windows. Kamēr tas ir ieslēgts, PadForge startē arī bez Windows uzaicinājuma no saīsnes, skripta vai citas programmas.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Automātiski startēt PadForge, kad pierakstāties sistēmā Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge darbojas no {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge nevarēja izveidot bloķētāju, kas ļauj darboties tikai vienai kopijai, tāpēc tas netika startēts.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Vienmēr rādīt paziņojumu apgabalā</value></data>
@@ -1330,7 +1330,7 @@ Iepriekšējās versijas kopija atrodas šajā mapē: {1}</value></data>
   <data name="HIDMaestroUninstall_KindAppsEntry" xml:space="preserve"><value>Instalēto lietotņu ieraksts</value></data>
   <data name="HIDMaestroUninstall_KindUsbipImport" xml:space="preserve"><value>USB/IP ierīce</value></data>
   <data name="Settings_BthPS3" xml:space="preserve"><value>BthPS3 Bluetooth</value></data>
-  <data name="Settings_BthPS3Desc" xml:space="preserve"><value>Ļauj PlayStation 3 kontrolleriem, PlayStation Move un Navigation kontrolleram izveidot savienojumu, izmantojot Bluetooth. Iegults PadForge un tiek instalēts, kad kāds no tiem tiek savienots pārī pirmo reizi.</value></data>
+  <data name="Settings_BthPS3Desc" xml:space="preserve"><value>Ļauj PlayStation 3 kontrolleriem, PlayStation Move un Navigation kontrollerim izveidot savienojumu, izmantojot Bluetooth. Iegults PadForge un tiek instalēts, kad kāds no tiem tiek savienots pārī pirmo reizi.</value></data>
   <data name="Settings_BthPS3Line" xml:space="preserve"><value>Savieno PlayStation 3 kontrollerus pa Bluetooth.</value></data>
   <data name="BthPS3Uninstall_Title" xml:space="preserve"><value>Atinstalēt BthPS3</value></data>
   <data name="BthPS3Uninstall_Message" xml:space="preserve"><value>Tālāk norādītais tiks noņemts no šī datora. PlayStation 3, Move un Navigation kontrolleri pēc tam darbojas tikai caur USB, līdz to savienošana pārī atkal instalē BthPS3.</value></data>
@@ -1490,7 +1490,7 @@ Iepriekšējās versijas kopija atrodas šajā mapē: {1}</value></data>
   <data name="About_GitHub" xml:space="preserve"><value>GitHub</value></data>
   <data name="About_CheckForUpdates" xml:space="preserve"><value>Pārbaudīt atjauninājumus</value></data>
   <data name="About_Tagline" xml:space="preserve"><value>Mūsdienīgs x360ce atzarojums, pārbūvēts ar SDL3, WPF un .NET 10</value></data>
-  <data name="About_Description" xml:space="preserve"><value>PadForge liek jebkurai ievadei izskatīties kā jebkuram kontrolleram. Spēļu pultis, kursorsviras, stūres, tastatūras, peles, skārienekrāni, MIDI ierīces un tālruņi vada virtuālos kontrollerus, ko spēles uztver kā īstu aparatūru: Xbox, PlayStation, Nintendo un Steam pultis, SInput pultis, VR rokas kontrollerus, MIDI izvadi, tastatūru un peli vai pielāgotu ierīci, piemēram, lidojumu kursorsviru vai stūri. HIDMaestro izveido virtuālās spēļu pultis, SDL3 nolasa kontrollerus, Windows Raw Input nolasa tastatūras un peles, HidHide paslēpj ierīci no spēlēm, un Windows MIDI Services pārnes MIDI ievadi un izvadi.</value></data>
+  <data name="About_Description" xml:space="preserve"><value>PadForge liek jebkurai ievadei izskatīties kā jebkuram kontrollerim. Spēļu pultis, kursorsviras, stūres, tastatūras, peles, skārienekrāni, MIDI ierīces un tālruņi vada virtuālos kontrollerus, ko spēles uztver kā īstu aparatūru: Xbox, PlayStation, Nintendo un Steam pultis, SInput pultis, VR rokas kontrollerus, MIDI izvadi, tastatūru un peli vai pielāgotu ierīci, piemēram, lidojumu kursorsviru vai stūri. HIDMaestro izveido virtuālās spēļu pultis, SDL3 nolasa kontrollerus, Windows Raw Input nolasa tastatūras un peles, HidHide paslēpj ierīci no spēlēm, un Windows MIDI Services pārnes MIDI ievadi un izvadi.</value></data>
   <data name="About_Overview" xml:space="preserve"><value>Apraksts</value></data>
   <data name="About_BuiltWith" xml:space="preserve"><value>Veidots ar</value></data>
   <data name="About_SearchCredits" xml:space="preserve"><value>Meklēt atzinības</value></data>
@@ -1717,7 +1717,7 @@ Iepriekšējās versijas kopija atrodas šajā mapē: {1}</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Apturēts. Pirms nosūtāt vēlreiz, izslēdziet un ieslēdziet kontrolleri ar tā paša slēdzi.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Ekrāna ports neatvērās, tāpēc nekas netika nosūtīts. Izslēdziet un ieslēdziet kontrolleri ar tā paša slēdzi un nosūtiet vēlreiz.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Attēlā ir vairāk kadru, nekā var ietilpt šī kontrollera ekrānā.</value></data>
-  <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Attēls šim kontrolleram jau tiek sūtīts. Pagaidiet, līdz tas beidzas.</value></data>
+  <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Attēls šim kontrollerim jau tiek sūtīts. Pagaidiet, līdz tas beidzas.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Ekrāns pieprasīja attēlu adresē, uz kuru PadForge neraksta, tāpēc nekas netika nosūtīts. Izslēdziet un ieslēdziet kontrolleri ar tā paša slēdzi un nosūtiet vēlreiz.</value></data>
   <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Attēls tika nosūtīts, bet kontrolleris nepārslēdzās atpakaļ DInput režīmā. Pārslēdziet to atpakaļ ar tā paša slēdzi.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Kontrolleris nepieņēma komandu, kas to sagatavo, tāpēc nekas netika nosūtīts. Pārbaudiet, vai tas ir pievienots, un nosūtiet vēlreiz.</value></data>
@@ -2071,8 +2071,8 @@ Iepriekšējās versijas kopija atrodas šajā mapē: {1}</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Apgaismojums</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Apgaismojums</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Iestatiet piešķirtā fiziskā kontrollera gaismas joslas pamatkrāsu un audio darbību. Spēles ieraksti vienmēr ir prioritāri. Lietotāja iestatījumi tiek piemēroti, kad neviena spēle nevada gaismas joslu.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Kad iestatīts „Spēlētāja numurs”, spēļu pults dīkstāvē rāda sava virtuālā kontrollera spēlētāja identitāti: Sony spēlētāja krāsu gaismas joslā (1 zila, 2 sarkana, 3 zaļa, 4 rozā) un atbilstošos spēlētāja punktus DualSense kontrollerī. Visas ierīces vienā virtuālajā kontrollerī rāda vienu un to pašu numuru. Spēle pārņem vadību ikreiz, kad raksta apgaismojumu. Jebkurš cits šeit iestatīts režīms aizstāj spēlētāja krāsu, un „Izslēgts” pilnībā izslēdz gaismu.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Iestatiet piešķirtā fiziskā kontrollera gaismas joslas pamatkrāsu un audio darbību. Lietotāja iestatījumi tiek piemēroti, kad neviena spēle nevada gaismas joslu.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Kad iestatīts „Spēlētāja numurs”, spēļu pults dīkstāvē rāda sava virtuālā kontrollera spēlētāja identitāti: Sony spēlētāja krāsu gaismas joslā (1 zila, 2 sarkana, 3 zaļa, 4 rozā) un atbilstošos spēlētāja punktus DualSense kontrollerī. Visas ierīces vienā virtuālajā kontrollerī rāda vienu un to pašu numuru. Jebkurš cits šeit iestatīts režīms aizstāj spēlētāja krāsu, un „Izslēgts” pilnībā izslēdz gaismu.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Šis virtuālais kontrolleris izgaismo ierīci ar tiem pašiem režīmiem, kas ir DualSense gaismas joslai, un tie šeit tiek iestatīti tikai šim kontrollerim. PlayStation virtuālajā kontrollerī spēle, kas raksta gaismas joslā, pārņem vadību tāpat kā DualSense kontrollerī.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Vadīt šīs ierīces apgaismojumu</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Apgaismojuma vadība</value></data>
@@ -2125,7 +2125,7 @@ Iepriekšējās versijas kopija atrodas šajā mapē: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>peles paliktņus, austiņas un austiņu statīvus</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Spēles pārņem vadību ikreiz, kad tās raksta apgaismojumu.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Paturēt spēles krāsu</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Cik ilgi šī ierīce patur spēles iestatīto apgaismojumu, skaitot no jebkāda veida pēdējās spēles izvades, ieskaitot vibrāciju. Pēc tam atgriežas spēlētāja krāsa. „Līdz spēles aizvēršanai” patur apgaismojumu, līdz spēles programma beidz darbu. Ja PadForge nevar noteikt, kura programma tā ir, apgaismojums tiek paturēts 15 sekundes.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Cik ilgi šī ierīce patur spēles iestatīto apgaismojumu, skaitot no jebkāda veida pēdējās spēles izvades, ieskaitot vibrāciju. Pēc tam atgriežas spēlētāja krāsa. „Līdz spēles aizvēršanai” patur apgaismojumu, kamēr darbojas spēles programma, un vismaz 15 sekundes pēc pēdējās spēles izvades. Ja PadForge nevar noteikt, kura programma tā ir, apgaismojums tiek paturēts šīs 15 sekundes.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Līdz spēles aizvēršanai</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Ievadiet sešciparu heksadecimālu krāsu (RRGGBB vai #RRGGBB) un nospiediet Enter vai noklikšķiniet citur, lai to lietotu.</value></data>
@@ -2310,7 +2310,7 @@ Iepriekšējās versijas kopija atrodas šajā mapē: {1}</value></data>
   <data name="Pad_ExtendedClone_Confirm_Format" xml:space="preserve"><value>Klonēt {0} šajā slotā kā 1:1 tiešo pārsūtīšanu? Izkārtojumā būs {1}, {2}, {3}, un šīs ierīces rindas slotā tiks aizstātas ar tās pašas ievadēm.</value></data>
   <data name="Pad_ExtendedClone_Overflow_Format" xml:space="preserve"><value>Šai ierīcei ir vairāk ievadu, nekā spēj pārnēsāt paplašinātais kontrolleris. Piesaistīts: {0} no ({1}), {2} no ({3}) un {4} no ({5}). Pārējās palika nepiesaistītas.</value></data>
   <data name="ManageProfiles_Title" xml:space="preserve"><value>Kontrolleru sagataves</value></data>
-  <data name="ManageProfiles_Description" xml:space="preserve"><value>Pievienojiet sagatavi kontrolleram, ko PadForge nepiegādā, no faila vai no paša kontrollera.</value></data>
+  <data name="ManageProfiles_Description" xml:space="preserve"><value>Pievienojiet sagatavi kontrollerim, ko PadForge nepiegādā, no faila vai no paša kontrollera.</value></data>
   <data name="ManageProfiles_Imported" xml:space="preserve"><value>Importēts</value></data>
   <data name="ManageProfiles_ImportFromDevice" xml:space="preserve"><value>Importēt no pievienotas ierīces</value></data>
   <data name="ManageProfiles_Export" xml:space="preserve"><value>Eksportēt…</value></data>
@@ -3263,9 +3263,9 @@ Iepriekšējās versijas kopija atrodas šajā mapē: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Paātrinājums</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>No ātruma atkarīgs pastiprinājums. 0 = izslēgts (lineāra mērogošana). Lielākas vērtības ļauj lēnām kustībām iziet cauri nemainītām, bet pastiprina ātras kustības. Noderīgi, lai apvienotu precīzu tēmēšanu ar ātriem pagriezieniem.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Izvades līkne</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Pārveido reakciju. Lineāra = bez izmaiņām. Agresīva = x² (lēnais paliek lēns, ātrais pastiprinās). Atslābināta = √x (lēnais pastiprinās, ātrais piesātinās). Plata / ExtraWide ir starp agresīvu un piesātinātu. Darbojas kopā ar paātrinājumu.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Pārveido reakciju. Lineāra = bez izmaiņām. Agresīva = x² (lēnais paliek lēns, ātrais pastiprinās). Atslābināta = √x (lēnais pastiprinās, ātrais piesātinās). Plata / Īpaši plata ir starp agresīvu un piesātinātu. Darbojas kopā ar paātrinājumu.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Mērvienības</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Jutības mērvienību attēlojums. „Reizinātājs” ir iekšējā × skala (1 = bāzes līmenis). DegPerScreenTurn ir Steam stilā: fiziskā kontrollera rotācijas grādi uz vienu pilnu ekrāna apgriezienu.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Jutības mērvienību attēlojums. „Reizinātājs” ir iekšējā × skala (1 = bāzes līmenis). „Grādi uz ekrāna apgriezienu” ir Steam stilā: fiziskā kontrollera rotācijas grādi uz vienu pilnu ekrāna apgriezienu.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Vieglās tēmēšanas slieksnis</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Aktivizēšanas sviras novirze (0–100%), zem kuras žiroskopa izvade ir nulle. 0 = vienmēr ieslēgts. Steam „žiroskops aktīvs tēmēšanas laikā” sajūta. Žiroskops darbojas tikai tad, kad lietotājs pārvieto šo sviru pāri slieksnim.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Žiroskops</value></data>
@@ -3337,7 +3337,7 @@ Iepriekšējās versijas kopija atrodas šajā mapē: {1}</value></data>
   <data name="Settings_GyroEngageStickDirection_YNeg" xml:space="preserve"><value>Lejup (Y-)</value></data>
   <data name="Settings_GyroEngageStickDirection_YPos" xml:space="preserve"><value>Augšup (Y+)</value></data>
   <data name="Pad_Gyro_Engage_Header" xml:space="preserve"><value>Aktivizēšana</value></data>
-  <data name="Pad_GyroEngage_FoldHint" xml:space="preserve"><value>Aktivizēšanas svira, aktivizēšanas virziens, žiroskopa ieslēgšana, atkārtota centrēšana, vieglās tēmēšanas slieksnis</value></data>
+  <data name="Pad_GyroEngage_FoldHint" xml:space="preserve"><value>Tēmēšanas aktivizēšanas poga, aktivizēšanas režīms, žiroskopa ieslēgšana, atkārtota centrēšana, vieglās tēmēšanas slieksnis</value></data>
   <data name="Pad_Gyro_Engage_Subtitle" xml:space="preserve"><value>Neobligāti nosacījumi, kas ierobežo, kad žiroskops ir aktīvs. Var konfigurēt gan aktivizēšanas sviras novirzi, gan tēmēšanas aktivizēšanas pogu. Žiroskops darbojas tikai tad, kad ir aktīvi visi konfigurētie nosacījumi.</value></data>
   <data name="Pad_Gyro_Space_Local" xml:space="preserve"><value>Lokālā</value></data>
   <data name="Pad_Gyro_Space_Player" xml:space="preserve"><value>Spēlētāja</value></data>
@@ -3502,7 +3502,7 @@ Iepriekšējās versijas kopija atrodas šajā mapē: {1}</value></data>
   <data name="Mapping_MousePositionAnchor" xml:space="preserve"><value>Sākt no vietas, kur stūrēšana sākās</value></data>
   <data name="Mapping_MousePositionAnchor_Tooltip" xml:space="preserve"><value>Ar stūrēšanas ievadi svira mēra no vietas, kur rādītājs bija, kad sākās stūrēšana, kā svira telefona ekrānā sākas tur, kur nolaižas pirksts. Izslēgts, tā mēra no rādītāja monitora centra.</value></data>
   <data name="Mapping_AxisRelative" xml:space="preserve"><value>Šī ass kustas relatīvi</value></data>
-  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>Bumbai vai griežamajai ierīcei, kas ziņo, cik tālu tā pagriezta. Ieslēgts, ass tur pozīciju kā Peles nobīde un izmanto nobīdes iestatījumus. SDL nolasa vispārīgu kontrolleri caur DirectInput, kas katru asi nolasa kā pozīciju, tāpēc šis slēdzis norāda, kuras asis kustas šādi.</value></data>
+  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>Bumbai vai griežamajai ierīcei, kas ziņo, cik tālu tā pagriezta. Kad ieslēgts, ass tur pozīciju kā Peles nobīde un izmanto nobīdes iestatījumus. SDL nolasa vispārīgu kontrolleri caur DirectInput, kas katru asi nolasa kā pozīciju, tāpēc šis slēdzis norāda, kuras asis kustas šādi.</value></data>
   <data name="Mapping_MouseTravelCounts_Centimeters" xml:space="preserve"><value>{0}, {1} cm</value></data>
   <data name="Mapping_Preview" xml:space="preserve"><value>Priekšskatījums</value></data>
   <data name="Mapping_Preview_Tooltip" xml:space="preserve"><value>Rāda, kā šī saime seko jūsu pašu pelei. Nekas netiek piesaistīts, kamēr jūs to neizvēlaties.</value></data>
@@ -4085,8 +4085,8 @@ PadForge nevarēja ierakstīt detalizēto informāciju failā crash.log blakus P
   <data name="Pad_Shift_BaseTabLabel" xml:space="preserve"><value>Pamata</value></data>
   <data name="Pad_Shift_DialogTitle" xml:space="preserve"><value>Slānis</value></data>
   <data name="Pad_Shift_BaseConfigTitle" xml:space="preserve"><value>Konfigurēt pamata slāni</value></data>
-  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Pamata slāņa nosaukums, ikona un krāsa maiņas slāņa izlecošajā logā un slāņu rindā.</value></data>
-  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Pamata slāņa nosaukums, ikona un krāsa maiņas slāņa izlecošajā logā un slāņu rindā un tas, cik ilgi uznirstošais panelis tos rāda.</value></data>
+  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Pamata slāņa nosaukums, ikona un krāsa slāņa uznirstošajā panelī un slāņu rindā.</value></data>
+  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Pamata slāņa nosaukums, ikona un krāsa slāņa uznirstošajā panelī un slāņu rindā un tas, cik ilgi uznirstošais panelis tos rāda.</value></data>
   <data name="Pad_Shift_LayerName" xml:space="preserve"><value>Slāņa nosaukums</value></data>
   <data name="Pad_Shift_NameLabel" xml:space="preserve"><value>Nosaukums</value></data>
   <data name="Pad_Shift_HeldWith" xml:space="preserve"><value>Tur kopā ar</value></data>
@@ -4326,7 +4326,7 @@ PadForge nevarēja ierakstīt detalizēto informāciju failā crash.log blakus P
   <data name="ReleaseTest_Fail_NearLock" xml:space="preserve"><value>Stūre pietuvojās diapazona galam. Centrējiet to un palaidiet testu vēlreiz.</value></data>
   <data name="ReleaseTest_Fail_Unreadable" xml:space="preserve"><value>Stūres kustību neizdevās nolasīt. Palaidiet testu vēlreiz.</value></data>
   <data name="ReleaseTest_Fail_Stalled" xml:space="preserve"><value>Stūre pārstāja atbildēt. Pārbaudiet, vai tā ir pievienota un vai dzinējs darbojas.</value></data>
-  <data name="ReleaseTest_Fail_NotInUse" xml:space="preserve"><value>Šī stūre netiek izmantota. Piešķiriet to kontrolleram, palaidiet dzinēju un tad palaidiet testu.</value></data>
+  <data name="ReleaseTest_Fail_NotInUse" xml:space="preserve"><value>Šī stūre netiek izmantota. Piešķiriet to kontrollerim, palaidiet dzinēju un tad palaidiet testu.</value></data>
   <data name="ReleaseTest_Inertia" xml:space="preserve"><value>Inerce</value></data>
   <data name="ReleaseTest_Result_Before_Format" xml:space="preserve"><value>Pirms tam stūre aizsvārstījās {0}° aiz centra.</value></data>
   <data name="ReleaseTest_Result_After_Format" xml:space="preserve"><value>Tagad tā aizsvārstās {0}° aiz centra un apstājas {1}° no centra.</value></data>
@@ -4451,7 +4451,7 @@ PadForge nevarēja ierakstīt detalizēto informāciju failā crash.log blakus P
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Izvēlieties pakotnes skaņas failus</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makross</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Makross, ko aktivizē šī šūna. Kamēr šūna ir aktivizēta, tiek piemērots paša makrosa trigera režīms.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Izvēlne, ko atver šī šūna. Šī izvēlne aizveras, un izvēlētā izvēlne atveras tā, it kā būtu nospiesta tās „Atver ar” ievade. Izvēlētā izvēlne aizveras pēc saviem iestatījumiem. Kamēr tās slānis nav aktīvs, šūna neko nedara.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Izvēlne, ko atver šī šūna. Šī izvēlne aizveras, un izvēlētā izvēlne atveras tā, it kā būtu nospiesta tās „Atver ar” ievade. Izvēlētā izvēlne aizveras pēc saviem iestatījumiem. Kamēr tās slānis nav aktīvs, šūna neko nedara. Izvēlne ar stilu „Radiāls aplis”, „Skāriena režģis” vai „Ātrās piekļuves josla” atveras tikai tad, ja kāda šim slotam piešķirta ierīce var to vadīt.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Izvēlieties šīs šūnas ikonu: emocijzīmi, ikonu pakotnes vienumu vai attēla failu.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Bez ikonas</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Izvēlieties ikonu</value></data>
@@ -4583,7 +4583,7 @@ PadForge nevarēja ierakstīt detalizēto informāciju failā crash.log blakus P
   </data>
   <data name="Macro_Sound_BrowseFiles" xml:space="preserve"><value>Pārlūkot failus…</value></data>
   <data name="PickSound_Title" xml:space="preserve"><value>Izvēlieties skaņu</value></data>
-  <data name="PickSound_Subtitle" xml:space="preserve"><value>Skaņa tiek atskaņota kontrollera skaļrunī vai datora skaļrunī, ja kontrolleram tā nav.</value></data>
+  <data name="PickSound_Subtitle" xml:space="preserve"><value>Skaņa tiek atskaņota kontrollera skaļrunī vai datora skaļrunī, ja kontrollerim tā nav.</value></data>
   <data name="PickSound_Use" xml:space="preserve"><value>Lietot skaņu</value></data>
   <data name="PickSound_Play_Format" xml:space="preserve"><value>Atskaņot {0}</value></data>
   <data name="About_NAudio" xml:space="preserve"><value>NAudio</value></data>
@@ -4635,7 +4635,7 @@ PadForge nevarēja ierakstīt detalizēto informāciju failā crash.log blakus P
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions un DependencyInjection.Abstractions, uz kuriem balstīts MCP C# SDK, autors Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Attālās spēlēšanas atsauces</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Tas, kā Attālā spēlēšana sūta attēlu un skaņu, saņem ievadi un izveido savienojumu, nolasīts no Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) un tā nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) un ZeroTier (MPL-2.0). Tikai dokumentācija, kods netiek izplatīts.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Tas, kā Attālā spēlēšana sūta attēlu un skaņu, saņem ievadi un izveido savienojumu, nolasīts no Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) un tā nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) un ZeroTier (MPL-2.0). Tikai dokumentācija, kods netiek izplatīts.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner atsauces</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server rādītie pārklājumi, rakstīti pēc RivaTuner SDK RTSSSharedMemory.h (licence nav publicēta) izkārtojuma, kā tos raksta CapFrameX (MIT) un RTSSSharedMemoryNET (LGPL-3.0) un kā tos vada Handheld Companion un steam-deck-tools (CC BY-NC-SA 4.0). Tikai dokumentācija, kods netiek izplatīts.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Programmu parakstītāju atsauces</value></data>
@@ -4912,7 +4912,7 @@ PadForge nevarēja ierakstīt detalizēto informāciju failā crash.log blakus P
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Pārslēgt uz slāni {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Pārslēdz šo slotu uz izvēlēto slāni. Slānis paliek aktīvs līdz nākamajai pārslēgšanai, fiksācijas vai cikla aktivatoram vai profila maiņai. „Pamata” atgriež pamata slānī. Laukā „Slānis” iepriekš norādiet šī makrosa slāni, lai viena un tā pati poga katrā slānī pārslēgtu citādi.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Atvērt izvēlni: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Atver vienu no šī slota izvēlnēm tā, it kā būtu nospiesta tās „Atver ar” ievade. Šajā slotā atvērtā izvēlne aizveras, un jaunā aizveras pēc saviem iestatījumiem. Kamēr tās slānis nav aktīvs, nekas nenotiek.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Atver vienu no šī slota izvēlnēm tā, it kā būtu nospiesta tās „Atver ar” ievade. Šajā slotā atvērtā izvēlne aizveras, un jaunā aizveras pēc saviem iestatījumiem. Kamēr tās slānis nav aktīvs, nekas nenotiek. Izvēlne ar stilu „Radiāls aplis”, „Skāriena režģis” vai „Ātrās piekļuves josla” atveras tikai tad, ja kāda šim slotam piešķirta ierīce var to vadīt.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide pogas LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Guide vai Home pogas mirdzums</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Spīdošās Guide vai Home pogas spilgtums. Xbox One un jaunāki kontrolleri to pieņem ar USB. 2015. gada Steam Controller to pieņem ar jebkuru savienojumu, un visiem Steam Controller ir viens kopīgs spilgtums. Switch Pro Controller un labie Joy-Con (atsevišķi, pārī vai uzlādes rokturī) to pieņem ar jebkuru savienojumu.</value></data>
@@ -5763,7 +5763,7 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
     <value>Ierīces, kas koplietotas ar {0}</value>
   </data>
   <data name="RemoteLink_AssignmentDescription" xml:space="preserve">
-    <value>Izvēlieties ierīci un tad kontrollerus tajā datorā, kurus tai jāvada.</value>
+    <value>Izvēlieties ierīci un tad kontrollerus tajā datorā, kuri tai jāvada.</value>
   </data>
   <data name="RemoteLink_SharedFromThisPc" xml:space="preserve"><value>Koplietots no šī datora</value></data>
   <data name="RemoteLink_ControllersOn_Format" xml:space="preserve"><value>Kontrolleri datorā {0}</value></data>
@@ -6011,7 +6011,7 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="About_MenuRefs" xml:space="preserve"><value>Izvēlņu atsauces</value></data>
   <data name="About_MenuRefsDesc" xml:space="preserve"><value>Ekrāna tastatūras Riteņa izkārtojums un tās pirmās trīs rakstzīmju kopas, iegūti no daisywheeljs (MIT), un kursorsviras novirzes, kas ieslēdz un atlaiž radiālās izvēlnes izvēli, iegūtas no sc-controller (GPL-2.0). GPL kods netiek izplatīts.</value></data>
   <data name="About_ObsBrowser" xml:space="preserve"><value>obs-browser</value></data>
-  <data name="About_ObsBrowserDesc" xml:space="preserve"><value>OBS pārlūks atceļ lapu, kuras sertifikātam neuzticas, tāpēc kontroliera attēla lapa OBS pārlūka avotam tiek pasniegta parastajā adresē. Izmantots tikai kā dokumentācija, GPL kods netiek izplatīts.</value></data>
+  <data name="About_ObsBrowserDesc" xml:space="preserve"><value>OBS pārlūks atceļ lapu, kuras sertifikātam neuzticas, tāpēc kontrollera attēla lapa OBS pārlūka avotam tiek pasniegta parastajā adresē. Izmantots tikai kā dokumentācija, GPL kods netiek izplatīts.</value></data>
   <data name="About_ProfileImportRefs" xml:space="preserve"><value>Profilu importēšanas atsauces</value></data>
   <data name="About_ProfileImportRefsDesc" xml:space="preserve"><value>reWASD profila formāts, iegūts no hcn1z1 shunt shēmas izrakstiem (MIT), DatMoshu reWASD-Powertools dokumentācijas (MIT) un reWASD palīdzības, DS4Windows profila formāts, iegūts no Schmaldeo DS4Windows atzarojuma (GPL-3.0-or-later), un DSX profila formāts, iegūts no winkywong1998 DSX-profile-share profiliem, RAIZ-Zzz DualSense projekta (MIT) un Paliverse veidotās DSX sistēmas Mod System (Apache-2.0). Tikai dokumentācija, kods netiek izplatīts.</value></data>
   <data name="About_ScreenColorRefs" xml:space="preserve"><value>Ekrāna krāsas atsauces</value></data>
@@ -6074,7 +6074,7 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Ds3Pair_Step_Write" xml:space="preserve"><value>Notiek šī datora Bluetooth adreses ierakstīšana kontrollerī…</value></data>
   <data name="Ds3Pair_Step_Register" xml:space="preserve"><value>Notiek kontrollera reģistrēšana sistēmas Windows Bluetooth…</value></data>
   <data name="Ds3Pair_Step_Restart" xml:space="preserve"><value>Notiek Bluetooth restartēšana…</value></data>
-  <data name="Ds3Pair_FaultAccess" xml:space="preserve"><value>Savienošana pārī apstājās: sistēma Windows liedza PadForge piekļuvi kontrolleram vai Bluetooth iestatījumiem. Diagnostikas žurnālā ir detalizēta informācija.</value></data>
+  <data name="Ds3Pair_FaultAccess" xml:space="preserve"><value>Savienošana pārī apstājās: sistēma Windows liedza PadForge piekļuvi kontrollerim vai Bluetooth iestatījumiem. Diagnostikas žurnālā ir detalizēta informācija.</value></data>
   <data name="Ds3Pair_FaultDevice" xml:space="preserve"><value>Savienošana pārī apstājās: neizdevās nolasīt vai ierakstīt kontrolleri vai Bluetooth radio. Diagnostikas žurnālā ir detalizēta informācija.</value></data>
   <data name="Ds3Pair_FaultOther" xml:space="preserve"><value>Savienošana pārī apstājās kļūdas dēļ, ko PadForge negaidīja. Diagnostikas žurnālā ir detalizēta informācija.</value></data>
   <data name="KeyboardScreens_Status_ArxNoLibrary" xml:space="preserve"><value>nepieciešama Logitech Gaming Software 8.52 vai jaunāka versija</value></data>
@@ -6157,7 +6157,7 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Devices_GameModTriggersAndLights_Format" xml:space="preserve"><value>{0} iestata šī kontrollera mēlītes un gaismas.</value></data>
   <data name="Devices_GameModImpulse_Format" xml:space="preserve"><value>{0} atskaņo mēlīšu vibrācijas šī kontrollera impulsa mēlītēs.</value></data>
   <data name="Devices_ClearModEffects" xml:space="preserve"><value>Notīrīt modifikāciju efektus</value></data>
-  <data name="Devices_ClearModEffects_Tooltip" xml:space="preserve"><value>Pārtrauc to, ko spēļu modifikācijas ir iestatījušas šim kontrolleram. Kontrollera paša iestatījumi atgriežas, līdz modifikācija atkal sūta efektus.</value></data>
+  <data name="Devices_ClearModEffects_Tooltip" xml:space="preserve"><value>Pārtrauc to, ko spēļu modifikācijas ir iestatījušas šim kontrollerim. Kontrollera paša iestatījumi atgriežas, līdz modifikācija atkal sūta efektus.</value></data>
   <data name="Falcon_Axis_LeftRight" xml:space="preserve"><value>Pa kreisi/pa labi</value></data>
   <data name="Falcon_Axis_UpDown" xml:space="preserve"><value>Augšup/lejup</value></data>
   <data name="Falcon_Axis_InOut" xml:space="preserve"><value>Iekšā/ārā</value></data>
@@ -6422,8 +6422,8 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="MacroAction_TriggerEffectStop_Format" xml:space="preserve"><value>Apturēt mēlītes efektu: {0}</value></data>
   <data name="MacroAction_Type_SetKeyColors" xml:space="preserve"><value>Iestatīt taustiņu krāsas</value></data>
   <data name="MacroAction_Type_ClearKeyColors" xml:space="preserve"><value>Notīrīt taustiņu krāsas</value></data>
-  <data name="MacroAction_SetKeyColors_Tooltip" xml:space="preserve"><value>Izgaismo taustiņus krāsā tastatūrās un citās ierīcēs, ko apgaismo šis virtuālais kontrolieris: nemainīgi, izdziestot vai atskaitot pa vienam taustiņam.</value></data>
-  <data name="MacroAction_ClearKeyColors_Tooltip" xml:space="preserve"><value>Beidz darbību “Iestatīt taustiņu krāsas”, kas šajā virtuālajā kontrolierī izgaismo kādu no šeit izvēlētajiem taustiņiem, vai visas, ja neviens nav izvēlēts.</value></data>
+  <data name="MacroAction_SetKeyColors_Tooltip" xml:space="preserve"><value>Izgaismo taustiņus krāsā tastatūrās un citās ierīcēs, ko apgaismo šis virtuālais kontrolleris: nemainīgi, izdziestot vai atskaitot pa vienam taustiņam.</value></data>
+  <data name="MacroAction_ClearKeyColors_Tooltip" xml:space="preserve"><value>Beidz darbību “Iestatīt taustiņu krāsas”, kas šajā virtuālajā kontrollerī izgaismo kādu no šeit izvēlētajiem taustiņiem, vai visas, ja neviens nav izvēlēts.</value></data>
   <data name="MacroAction_ClearKeyColors_All" xml:space="preserve"><value>Notīrīt visas taustiņu krāsas</value></data>
   <data name="MacroAction_ClearKeyColors_Format" xml:space="preserve"><value>Notīrīt taustiņu krāsas, gaismas: {0}</value></data>
   <data name="MacroAction_ClearKeyColors_One_Format" xml:space="preserve"><value>Notīrīt taustiņu krāsas, gaismas: {0}</value></data>
@@ -6450,7 +6450,7 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="MacroAction_KeyColors_HoldCleared" xml:space="preserve"><value>Līdz notīrīšanai</value></data>
   <data name="MacroAction_KeyColors_Duration" xml:space="preserve"><value>Laiks</value></data>
   <data name="MacroAction_KeyColors_RestKeep" xml:space="preserve"><value>Paturēt to krāsas</value></data>
-  <data name="MacroAction_SetKeyColors_Hint" xml:space="preserve"><value>Darbība izgaismo vienus un tos pašus taustiņus visās tastatūrās, ko apgaismo šis virtuālais kontrolieris, virs krāsām, ko tas tiem iestata sadaļā „Apgaismojums un audio”. Cipari rāda izvēles secību. Atskaite izslēdz taustiņus pa vienam, sākot ar pēdējo izvēlēto, tāpēc ciparu rindā izvēlieties no 1 līdz 0, lai iegūtu atkārtotas izmantošanas taimeri. Tastatūra vai pele izgaismojas tikai tad, ja ir ieslēgts Vadīt šīs ierīces apgaismojumu.</value></data>
+  <data name="MacroAction_SetKeyColors_Hint" xml:space="preserve"><value>Darbība izgaismo vienus un tos pašus taustiņus visās tastatūrās, ko apgaismo šis virtuālais kontrolleris, virs krāsām, ko tas tiem iestata sadaļā „Apgaismojums un audio”. Cipari rāda izvēles secību. Atskaite izslēdz taustiņus pa vienam, sākot ar pēdējo izvēlēto, tāpēc ciparu rindā izvēlieties no 1 līdz 0, lai iegūtu atkārtotas izmantošanas taimeri. Tastatūra vai pele izgaismojas tikai tad, ja ir ieslēgts Vadīt šīs ierīces apgaismojumu.</value></data>
   <data name="Pad_Lighting_KeyColors_OtherGroup" xml:space="preserve"><value>Citi</value></data>
   <data name="Pad_Lighting_KeyColors_LightOrder_Format" xml:space="preserve"><value>{0}, numurs {1}</value></data>
   <data name="Dashboard_ScreenOverlay" xml:space="preserve"><value>Ekrāna pārklājums</value></data>
@@ -6487,16 +6487,16 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Pārslēgt lupu</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Lupa (turot)</value></data>
   <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Rāda lupu, kamēr šis makross tiek turēts, mērķējot caur tēmekli. Iestatiet to lapā Lupa.</value></data>
-  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Pārslēgt skārienkontrolieri</value></data>
-  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Ieslēdz vai izslēdz skārienkontrolieri lietotajā profilā. Iestatiet to lapā Skārienkontrolieris.</value></data>
-  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Rādīt skārienkontroliera paneli</value></data>
-  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Parāda paneli skārienkontrolierī un to ieslēdz: paneli pēc nosaukuma, nākamo vai iepriekšējo paneli.</value></data>
-  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Rādīt skārienkontroliera paneli: {0}</value></data>
+  <data name="MacroAction_ToggleTouchController" xml:space="preserve"><value>Pārslēgt skārienkontrolleri</value></data>
+  <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Ieslēdz vai izslēdz skārienkontrolleri lietotajā profilā. Iestatiet to lapā Skārienkontrolleris.</value></data>
+  <data name="MacroAction_Type_ShowTouchControllerPad" xml:space="preserve"><value>Rādīt skārienkontrollera paneli</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Parāda paneli skārienkontrollerī un to ieslēdz: paneli pēc nosaukuma, nākamo vai iepriekšējo paneli.</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Rādīt skārienkontrollera paneli: {0}</value></data>
   <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Panelis pēc nosaukuma</value></data>
   <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Nākamais panelis</value></data>
   <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Iepriekšējais panelis</value></data>
-  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Skārienkontrolieris (turot)</value></data>
-  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Rāda skārienkontroliera paneli, kamēr šis makross tiek turēts. Iestatiet to lapā Skārienkontrolieris.</value></data>
+  <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Skārienkontrolleris (turot)</value></data>
+  <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Rāda skārienkontrollera paneli, kamēr šis makross tiek turēts. Iestatiet to lapā Skārienkontrolleris.</value></data>
   <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Izkārtot</value></data>
   <data name="TouchController_Arrange_Buttons" xml:space="preserve"><value>Pogas</value></data>
   <data name="TouchController_Arrange_Sticks" xml:space="preserve"><value>Sviras</value></data>
@@ -6526,7 +6526,7 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Import_ImportedCleanly" xml:space="preserve"><value>Importēts bez problēmām</value></data>
   <data name="Import_Detail_Format" xml:space="preserve"><value>{0}. {1}</value></data>
   <data name="Import_NothingToImport" xml:space="preserve"><value>Šis fails nepiesaista neko, ko PadForge varētu izmantot.</value></data>
-  <data name="Import_NoteController" xml:space="preserve"><value>Pēc šī profila ielādes piešķiriet savu kontrolieri tā slotiem lapā Ierīces.</value></data>
+  <data name="Import_NoteController" xml:space="preserve"><value>Pēc šī profila ielādes piešķiriet savu kontrolleri tā slotiem lapā Ierīces.</value></data>
   <data name="Import_NoteAssignsOne_Format" xml:space="preserve"><value>Ielādējot tas piešķir {0} saviem slotiem.</value></data>
   <data name="Import_NoteAssignsTwo_Format" xml:space="preserve"><value>Ielādējot tas piešķir {0} un {1} saviem slotiem.</value></data>
   <data name="Profiles_ImportFilterAll" xml:space="preserve"><value>Profili</value></data>
@@ -6553,7 +6553,7 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Import_RightTriggerEffectMacro" xml:space="preserve"><value>Labās mēlītes efekts</value></data>
   <data name="Import_ButtonMappingMacro_Format" xml:space="preserve"><value>Pogu kartēšana {0}</value></data>
   <data name="Import_MenuItem_Format" xml:space="preserve"><value>Vienums {0}</value></data>
-  <data name="Import_Line_Controller" xml:space="preserve"><value>Kontrolieris</value></data>
+  <data name="Import_Line_Controller" xml:space="preserve"><value>Kontrolleris</value></data>
   <data name="Import_Line_Native" xml:space="preserve"><value>Saglabā savas izvades</value></data>
   <data name="Import_Line_ToLayer_Format" xml:space="preserve"><value>Uz {0}</value></data>
   <data name="Import_Tr_FileUnreadable" xml:space="preserve"><value>PadForge nevarēja nolasīt šo failu.</value></data>
@@ -6564,24 +6564,24 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Import_Tr_UnknownInput" xml:space="preserve"><value>PadForge neatpazīst šo ievadi: {0}</value></data>
   <data name="Import_Tr_UnknownOutput" xml:space="preserve"><value>PadForge neatpazīst šo izvadi: {0}</value></data>
   <data name="Import_Tr_UnknownCommand" xml:space="preserve"><value>PadForge nepazīst šādu komandu: {0}</value></data>
-  <data name="Import_Tr_NoSuchPadButton" xml:space="preserve"><value>Virtuālajam kontrolierim nav šādas pogas: {0}</value></data>
+  <data name="Import_Tr_NoSuchPadButton" xml:space="preserve"><value>Virtuālajam kontrollerim nav šādas pogas: {0}</value></data>
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD savus krustiņus glabā savos iestatījumos, nevis konfigurācijā. Iestatiet savus lapā Krustiņš.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Kursorsviras trīcēšana un kratīšana netika pārnesta.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Analogo taustiņu aktivizācijas punkti netika pārnesti.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD nosūtīja šo kontrolieri uz citu ierīci, izmantojot adapteri. PadForge to atskaņo šajā datorā, un Attālais savienojums to nosūta uz citu datoru, kurā darbojas PadForge.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD nosūtīja šo kontrolleri uz citu ierīci, izmantojot adapteri. PadForge to darbina šajā datorā, un Attālais savienojums to nosūta uz citu datoru, kurā darbojas PadForge.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge nolasa divas kursorsviras, bet šeit minēta trešā.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Stūres emulācija netika pārnesta. Piesaistiet stūri sadaļā Piesaistes.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Šis profils min īpašu darbību, kuras nav failā Actions.xml blakus tā mapei Profiles: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Šis iestatījums netika pārnests: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD neļāva šiem ievades signāliem nonākt līdz Windows. Ieslēdziet Pārtvert piesaistīto ievadi ierīcei {0} lapā Ierīces, un tas apturēs tos, ko piesaista šis profils.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Apstiprina, kad kursorsvira atgriežas centrā vai slānis beidzas. reWASD poga Apply netiek izmantota.</value></data>
-  <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Šajā failā abi kontrolieri ir nošķirti. PadForge šīs piesaistes aktivizē jebkurš slotā esošs kontrolieris.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Apstiprina, kad atlaižat vadīklu vai kad slānis beidzas. reWASD poga Apply netiek izmantota.</value></data>
+  <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Šajā failā abi kontrolleri ir nošķirti. PadForge šīs piesaistes aktivizē jebkurš slotā esošs kontrolleris.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Kustības ātrums vai grūdiens netika pārnests.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Tie netika pārnesti. Iestatiet tos sadaļā Kustība un skāriens.</value></data>
   <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Nekas šajā failā neatver šo slāni. Sadaļā Piesaistes ar peles labo pogu noklikšķiniet uz slāņa un izvēlieties Konfigurēt aktivatoru.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Tā pogas, tās nospiežot, palaiž šo: {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Profila saīsne</value></data>
-  <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Veic to pašu, ko profila saīsne: ielādē norādītu profilu, nākamo vai iepriekšējo profilu, parāda vai paslēpj logu, vai izslēdz un ieslēdz virtuālos kontrolierus.</value></data>
+  <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Veic to pašu, ko profila saīsne: ielādē norādītu profilu, nākamo vai iepriekšējo profilu, parāda vai paslēpj logu, vai izslēdz un ieslēdz virtuālos kontrollerus.</value></data>
   <data name="MacroAction_ProfileShortcut_Format" xml:space="preserve"><value>Profila saīsne: {0}</value></data>
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Problēmas ierakstīšana</value></data>
   <data name="MacroAction_ProblemRecording_Tooltip" xml:space="preserve"><value>Sāk vai aptur problēmas ierakstu, atzīmē to, kas darbojas, vai saglabā pēdējās 60 sekundes, neizejot no spēles.</value></data>
@@ -6602,9 +6602,9 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Mapping_Stage_Soft" xml:space="preserve"><value>Mīkstā nospiešana</value></data>
   <data name="Mapping_Stage_Full" xml:space="preserve"><value>Pilnā nospiešana</value></data>
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Ielādējot tas pats palaiž šo programmu: {0}.</value></data>
-  <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD paslēpa šo kontrolieri no spēlēm. Ieslēdziet tam Paslēpt no spēlēm lapā Ierīces.</value></data>
+  <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD paslēpa šo kontrolleri no spēlēm. Ieslēdziet tam Paslēpt no spēlēm lapā Ierīces.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge nepazīst šādu iestatījumu: {0}</value></data>
-  <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xbox virtuālajam kontrolierim nav kustības. Lai sūtītu kustību, izvēlieties PlayStation vai Nintendo kontroliera tipu.</value></data>
+  <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xbox virtuālajam kontrollerim nav kustības. Lai sūtītu kustību, izvēlieties PlayStation vai Nintendo kontrollera tipu.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows ar pogu atgriezās šajā profilā no profila {0}. Lai to izdarītu programmā PadForge, lapā Profili pievienojiet šim profilam profila īsinājumu.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">
     <value>Režģis</value>
@@ -6753,7 +6753,7 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Menu_Fire_Always_Hotbar_Desc" xml:space="preserve"><value>Atlasītā šūna tiek turēta visu laiku, kamēr josla ir redzama. Pārvietojoties atlase atlaiž vienu šūnu un notur nākamo.</value></data>
   <data name="Menu_Style_Caption" xml:space="preserve"><value>„Radiāls aplis”, „Skāriena režģis” un „Ātrās piekļuves josla” aktivizē savu šūnu darbības. „Tastatūra” raksta lietotā Windows izkārtojuma taustiņus.</value></data>
   <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Izkārtojums</value></data>
-  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Kā tastatūra izkārto taustiņus un kā kontrolieris tos izvēlas.</value></data>
+  <data name="Menu_KeyboardLayout_Tip" xml:space="preserve"><value>Kā tastatūra izkārto taustiņus un kā kontrolleris tos izvēlas.</value></data>
   <data name="Menu_KeyboardLayout_Grid_Desc" xml:space="preserve"><value>Viens iezīmējums, ko pārvieto ar sviru vai četrām ievadēm. Šādu izkārtojumu izmanto Windows, Xbox un Steam.</value></data>
   <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Katrai tastatūras pusei ir sava vadības ievade un sava rakstīšanas ievade.</value></data>
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Margrietiņas ritenis: izvēlieties vienu no astoņām grupām, tad vienu no tās četrām rakstzīmēm.</value></data>
@@ -6762,12 +6762,12 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Jebkura ievade ierīcē, kas piešķirta šim slotam, ieskaitot skārienpaliktņa žestu vai izvēlnes šūnu, vai divas kopā turētas ievades. Tā pati ievade tastatūru arī aizver, ja vien to neizmanto kāda tastatūras vadīkla. Ja lauks ir tukšs, tastatūrai nav savas ievades, kas to atvērtu.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Atiestatīt „Atver ar”</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Atvērt teksta lodziņiem</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows lietotnēs un pārlūkos, bez pogas. Spēles zīmē savus teksta lodziņus, tāpēc spēlē tastatūra atveras ar iepriekš norādīto ievadi vai ar savu slāni, ja ir ieslēgts „Slānis notur izvēlni atvērtu”.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows lietotnēs un pārlūkos, bez pogas. Spēles zīmē savus teksta lodziņus, un tie neatver tastatūru.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Darbības pogas</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Tastatūras vadīklas</value></data>
   <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Izkārtojums: {0}, vadīklas: {1}</value></data>
-  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>Nolasa no fiziskajiem kontrolieriem, kas piešķirti šim slotam. Katrai vadīklai var izmantot pogu, ass virzienu, hat slēdzi, skārienpaliktni vai divas kopā turētas ievades jebkurā no tiem. Ass nospiež taustiņu pie „Nejutības zona asij kā pogai”. Žesti un izvēlnes šūnas apstājas, kamēr tastatūra tur kontrolieri miera stāvoklī, tāpēc tos izmanto tikai „Atver ar”. Noklikšķiniet uz ierakstīšanas pogas un nospiediet ievadi vai turiet vienu ievadi un nospiediet otru, lai iegūtu kombināciju. „Piesaistīt visu” ieraksta tās pēc kārtas.</value></data>
+  <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>Nolasa no fiziskajiem kontrolleriem, kas piešķirti šim slotam. Katrai vadīklai var izmantot pogu, ass virzienu, hat slēdzi, skārienpaliktni vai divas kopā turētas ievades jebkurā no tiem. Ass nospiež taustiņu pie „Nejutības zona asij kā pogai”. Žesti un izvēlnes šūnas apstājas, kamēr tastatūra tur kontrolleri miera stāvoklī, tāpēc tos izmanto tikai „Atver ar”. Noklikšķiniet uz ierakstīšanas pogas un nospiediet ievadi vai turiet vienu ievadi un nospiediet otru, lai iegūtu kombināciju. „Piesaistīt visu” ieraksta tās pēc kārtas.</value></data>
   <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>Piesaistīt visu</value></data>
   <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>Ieraksta visas izkārtojuma vadīklas pēc kārtas. Statusa rindā ir norādīta vadīkla, kurai jānospiež ievade.</value></data>
   <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Nospiediet ievadi vadīklai {0} ({1} no {2})</value></data>
@@ -7145,7 +7145,7 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Net_Reach_Label" xml:space="preserve"><value>Piekļūt PadForge no šī tīkla</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>Asistents citā datorā šajā tīklā piekļūst PadForge ar atslēgu, ko izveidojat šeit, bez tuneļa programmas un ārēja konta. Ieslēdzot to, vispirms tiek jautāts jums.</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Piekļūt PadForge no šī tīkla?</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>PadForge palīgs darbojas ar tādām pašām tiesībām kā PadForge un klausās šī datora tīkla adreses. PadForge atļauj tā portu tikai privātajos tīklos. Asistents citā datorā tiek iekšā tikai ar atslēgu, ko izveidojat šeit. Zvani un to atslēga šķērso tīklu nešifrēti.</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>PadForge palīgs darbojas ar tādām pašām tiesībām kā PadForge un klausās šī datora tīkla adreses. PadForge atļauj tā portu tikai privātajos tīklos. Asistents citā datorā tiek iekšā tikai ar atslēgu, ko izveidojat šeit. Izsaukumi un to atslēga šķērso tīklu nešifrēti.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Ports</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Mainīt…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>Izsaukumi un to atslēga šajā tīklā tiek sūtīti nešifrēti. Windows ugunsmūra noteikums, ko PadForge izveido šim portam, nosauc tikai privātos tīklus.</value></data>
@@ -7161,7 +7161,7 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Net_When_Today_Format" xml:space="preserve"><value>šodien plkst. {0}</value></data>
   <data name="Net_When_Day_Format" xml:space="preserve"><value>{0} plkst. {1}</value></data>
   <data name="Net_When_Time_Format" xml:space="preserve"><value>plkst. {0}</value></data>
-  <data name="Net_Keys_Hint" xml:space="preserve"><value>Katram asistentam ir sava atslēga ar nosaukumu un līmeni līdz augstāk norādītajam. Atslēga tiek rādīta vienreiz. Tās izveide šeit ir jūsu piekrišana, tāpēc pirmais zvans neko nejautā.</value></data>
+  <data name="Net_Keys_Hint" xml:space="preserve"><value>Katram asistentam ir sava atslēga ar nosaukumu un līmeni līdz augstāk norādītajam. Atslēga tiek rādīta vienreiz. Tās izveide šeit ir jūsu piekrišana, tāpēc pirmais izsaukums neko nejautā.</value></data>
   <data name="Net_Add" xml:space="preserve"><value>Pievienot tīkla asistentu…</value></data>
   <data name="Net_Add_Title" xml:space="preserve"><value>Pievienot tīkla asistentu</value></data>
   <data name="Net_Add_Subtitle" xml:space="preserve"><value>Nosauciet otru datoru vai tā asistentu un izvēlieties, ko tas drīkst darīt. Pēc tam PadForge izveido tā atslēgu.</value></data>
@@ -7385,8 +7385,8 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>katrs virziens tiek turēts, kamēr to spiež (Steam analogā emulācija to ieslēdz un izslēdz impulsos, kas kļūst garāki, jo tālāk to spiež)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>mīkstā nospiediena aktivators ievadei bez analogā nolasījuma (Steam to nekad neaktivizē)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Programmā reWASD {0} joprojām nonāk līdz Windows, jo fails to piesaista bez atcelšanas. Ja ir ieslēgts Pārtvert piesaistīto ievadi, PadForge to aptur.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Tās apakšizvēlnes kļuva par atsevišķām izvēlnēm. Katra atveras, kad atlaižat sviru uz tās slota.</value></data>
-  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows veido radiālās kursorsviras {0} pēc grūdiena leņķa. PadForge kursorsviras iestatījumi taisnu grūdienu atskaņo vienādi, bet diagonālu citādi.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Tās apakšizvēlnes kļuva par atsevišķām izvēlnēm. Katra atveras, kad atlaižat vadīklu uz tās slota.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows veido radiālās kursorsviras {0} pēc grūdiena leņķa. PadForge kursorsviras iestatījumi taisnu grūdienu apstrādā vienādi, bet diagonālu citādi.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows žiroskopa nejutības zonu katrai asij pielāgo pēc kustības leņķa. PadForge no katras ass atņem visu nejutības zonu, tāpēc taisna kustība darbojas vienādi, bet lēna diagonāla sākas vēlāk.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Slāņi {0} noregulē atšķirīgi, tāpēc katrs saglabā savus iestatījumus, un līkne tiek pārnesta kā tuvākā pakāpes līkne.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX šo saglabā kā {0} un nepublicē, ko tās skaitļi nozīmē.</value></data>
@@ -7397,7 +7397,7 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Import_Tr_DsxPreset" xml:space="preserve"><value>DSX uz šo sagatavi pārslēdzas ar saīsni. Tās makross ir kontrollera sadaļā Makrosi un izvēlnes, gatavs piesaistei pogai.</value></data>
   <data name="Import_Tr_DsxModeName" xml:space="preserve"><value>Neviens publicētais DSX profils neizmanto {0}, tāpēc PadForge nevar noteikt, ko tas dara.</value></data>
   <data name="Import_Tr_DsxPassthrough" xml:space="preserve"><value>DSX ļauj spēlei to iestatīt, kamēr tā tiešās pārsūtīšanas slēdzis ir ieslēgts, tāpēc PadForge to arī atstāj spēlei.</value></data>
-  <data name="Import_Tr_DsxNoData" xml:space="preserve"><value>Režīmā Native Mode ar izslēgtu Send Data to Device DSX kontrolleram nesūta neko savu, tāpēc PadForge to arī atstāj spēlei.</value></data>
+  <data name="Import_Tr_DsxNoData" xml:space="preserve"><value>Režīmā Native Mode ar izslēgtu Send Data to Device DSX kontrollerim nesūta neko savu, tāpēc PadForge to arī atstāj spēlei.</value></data>
   <data name="Import_Tr_DsxTurbo" xml:space="preserve"><value>DSX nepublicē, kā tā turbo laiko katru nospiedienu, tāpēc PadForge starp nospiedieniem gaida {0} ms.</value></data>
   <data name="Import_Tr_DsxKeyName" xml:space="preserve"><value>Neviens publicētais DSX profils nerāda pielāgotu taustiņu, tāpēc PadForge {0} nolasa kā Windows taustiņu nosaukumus.</value></data>
   <data name="Import_Tr_DsxMotionAxes" xml:space="preserve"><value>DSX nepublicē, uz kuru pusi griežas tā kustības asis. PadForge nolasa X kā slīpumu, Y kā pagriezienu un Z kā sānsveri, kā DualSense paša asis.</value></data>

@@ -11,10 +11,21 @@ namespace PadForge.Common.Input
         //  Open Menu (#630)
         //
         //  A menu cell, a cell's tile on a phone or a macro step opens a menu
-        //  of its slot in place of the one that is open. All of it runs on the
-        //  poll thread, inside the frame's menu publication: a cell and a tile
-        //  in Step 2, a macro step in Step 4b.
+        //  of its slot in place of the one that is open. A menu that its Opens
+        //  With, its Show or Hide or its layer opens takes the place of the
+        //  open ones whose cells lead to it or to which its own lead. One that
+        //  a push on its own Steer With opens stays beside them. All of it runs
+        //  on the poll thread, inside the frame's menu publication: a cell and
+        //  a tile in Step 2, a macro step in Step 4b.
         // ─────────────────────────────────────────────
+
+        /// <summary>A test's answer in place of <see cref="MenuLinks.InUse"/>,
+        /// which the whole process shares.</summary>
+        internal bool? OpenMenuInUseForTest { get; set; }
+
+        /// <summary>Whether anything can open a menu at all: the one check a poll
+        /// makes for Open Menu where nobody uses it.</summary>
+        private bool OpenMenuInUse => OpenMenuInUseForTest ?? MenuLinks.InUse;
 
         /// <summary>Opens a menu as a press of its own Opens With would, and
         /// closes whatever else is open on the slot: one menu at a time, with
@@ -52,8 +63,12 @@ namespace PadForge.Common.Input
             }
             if (keyboard ? IsSlotRestricted(slot) : on == Guid.Empty) return false;
 
+            // A menu that its layer holds counts as open before its first poll
+            // in that layer, where a macro's Switch Layer step came just before.
             foreach (var kv in contexts)
-                if (kv.Key.Slot == slot && kv.Key.MenuId != menuId && kv.Value.Open)
+                if (kv.Key.Slot == slot && kv.Key.MenuId != menuId
+                    && (kv.Value.Open || (MenuEvaluator.LayerHolds(kv.Value.Definition)
+                                          && IsMenuLayerOpen(slot, set, kv.Value.Definition))))
                     CloseMenu(slot, kv.Value, ReferenceEquals(kv.Value, holder) ? cell : -1, nowMs);
 
             if (keyboard) RequestKeyboardOpen(slot, menuId);
@@ -69,13 +84,16 @@ namespace PadForge.Common.Input
             if (shown != null && shown.Slot != slot && nowMs - shown.StampMs <= MenuContextStaleMs) return true;
             if (keyboard) _activeMenuOverlay = null;
             else if (!open || shown?.Slot != slot || !ReferenceEquals(shown.Menu, target))
-            {
-                _menuDrivers[(slot, menuId)] = new MenuDriverRecord { Device = on, StampMs = nowMs };
-                _activeMenuOverlay = new MenuOverlayState
-                    { Slot = slot, Device = on, Menu = target, HoveredIndex = -1, StampMs = nowMs };
-                PadForge.Services.UiWake.Request();
-            }
+                ShowOpened(slot, on, target, nowMs);
             return true;
+        }
+
+        /// <summary>Puts a menu that opens now on screen with nothing picked,
+        /// and lets this controller drive it.</summary>
+        private void ShowOpened(int slot, Guid device, MenuDefinitionEntry def, long nowMs)
+        {
+            _menuDrivers[(slot, def.MenuId)] = new MenuDriverRecord { Device = device, StampMs = nowMs };
+            ShowMenu(slot, device, def, -1, nowMs);
         }
 
         /// <summary>Holds a ring, a grid or a hotbar open on the slot's
@@ -103,29 +121,127 @@ namespace PadForge.Common.Input
                 // Open as of now, so another Open Menu of the same poll finds
                 // it and closes it.
                 ctx.Open = ctx.CellWaits = true;
-                // A push that steers another menu with the same Steer With
-                // comes along, so it is let go here by the lower of the two
-                // deadzones and steers nothing, however far it goes on.
-                foreach (var other in contexts)
-                {
-                    if (other.Key.Slot != slot || other.Key.Device != kv.Key.Device || !other.Value.Push.Taken
-                        || !MenuLinks.SteerAlike(other.Value.Definition, target)) continue;
-                    ctx.Push = other.Value.Push;
-                    ctx.Push.Taken = false;
-                    break;
-                }
+                BringPush(contexts, slot, kv.Key.Device, ctx);
                 WaitForRelease(ctx);
             }
             if (!byLayer && target.Kind != MenuKind.Hotbar
                 && _menuOpeners.TryGetValue((slot, target.MenuId), out var opener)) opener.Opener.Set(true);
         }
 
+        /// <summary>A push that steers another menu with the same Steer With
+        /// comes along into a menu that opens, so it is let go here by the
+        /// lower of the two deadzones and steers nothing, however far it goes
+        /// on. <paramref name="from"/> says which menus it may come from, every
+        /// one without it. Returns whether one came.</summary>
+        private static bool BringPush(KeyValuePair<(int Slot, Guid Device, int MenuId), MenuTickContext>[] contexts,
+            int slot, Guid device, MenuTickContext ctx, Func<MenuDefinitionEntry, bool> from = null)
+        {
+            foreach (var kv in contexts)
+            {
+                var other = kv.Value;
+                if (kv.Key.Slot != slot || kv.Key.Device != device || !other.Push.Taken
+                    || !MenuLinks.SteerAlike(other.Definition, ctx.Definition)
+                    || (from != null && !from(other.Definition))) continue;
+                ctx.Push = other.Push;
+                ctx.Push.Taken = false;
+                return true;
+            }
+            return false;
+        }
+
+        /// <summary>Whether a ring or a grid opens now that its layer or its
+        /// Opens With opens it. It stays closed when that belongs to a menu
+        /// connected with it (<see cref="ActIsAnothers"/>), else it takes the
+        /// place of those that are open. It opens once for the slot, so the
+        /// other controllers that run it follow the first.</summary>
+        private bool OpensByItsAct(int slot, MappingSet set, MenuTickContext ctx, Guid device, bool byLayer, long nowMs)
+        {
+            foreach (var kv in MenuContextsSnapshot())
+                if (kv.Key.Slot == slot && kv.Value.Open && ReferenceEquals(kv.Value.Definition, ctx.Definition)
+                    && nowMs - kv.Value.LastTickMs <= MenuContextStaleMs) return true;
+            MenuOpenerShared opener = null;
+            if (!byLayer) _menuOpeners.TryGetValue((slot, ctx.Definition.MenuId), out opener);
+            if (!ActIsAnothers(slot, set, ctx.Definition, opener?.Presser ?? device, byLayer, nowMs))
+            {
+                TakePlace(slot, set, ctx, device, nowMs);
+                return true;
+            }
+            if (byLayer) ctx.LayerClosed = true;
+            else opener?.Opener.Set(false);
+            return false;
+        }
+
+        /// <summary>Whether what opens a menu now, a press of its Opens With or
+        /// its layer, opens another menu too whose cell opens this one
+        /// (<see cref="MenuLinks.WaitsFor"/>). That one opens alone, as a push
+        /// they share is its push. A press opens the menus that run on the
+        /// controller that makes it, <paramref name="device"/>. One that two
+        /// controllers make, where that is empty, opens the rings and grids of
+        /// any controller, since a hotbar and a menu set to one controller hear
+        /// no other. A layer opens those of every controller.</summary>
+        private bool ActIsAnothers(int slot, MappingSet set, MenuDefinitionEntry def, Guid device, bool byLayer, long nowMs)
+        {
+            foreach (var kv in MenuContextsSnapshot())
+            {
+                var other = kv.Value.Definition;
+                if (kv.Key.Slot != slot || ReferenceEquals(other, def) || !other.Enabled
+                    || nowMs - kv.Value.LastTickMs > MenuContextStaleMs) continue;
+                bool hears = kv.Key.Device == device
+                    || (device == Guid.Empty && other.Kind != MenuKind.Hotbar && string.IsNullOrEmpty(other.DeviceGuid));
+                bool same = byLayer
+                    ? MenuEvaluator.LayerHolds(other) && string.Equals(other.LayerMask, def.LayerMask, StringComparison.Ordinal)
+                    : hears && !MenuEvaluator.LayerHolds(other) && MenuLinks.OpenAlike(def, other)
+                      && IsMenuLayerOpen(slot, set, other);
+                if (same && MenuLinks.WaitsFor(set.Menus, def, other, between => IsMenuLayerOpen(slot, set, between)))
+                    return true;
+            }
+            return false;
+        }
+
+        /// <summary>Closes the open menus that Open Menu cells connect with one
+        /// that its Opens With, its Show or Hide or its layer opens. The push
+        /// that steered them and the click held now count in it once they are
+        /// let go. A menu whose layer has ended closes by itself and still
+        /// fires its cell, and a bar another controller showed for itself
+        /// stays, one bar for each controller. Returns whether it came in the
+        /// place of another.</summary>
+        private bool TakePlace(int slot, MappingSet set, MenuTickContext ctx, Guid device, long nowMs)
+        {
+            var def = ctx.Definition;
+            bool Linked(MenuDefinitionEntry other) => !ReferenceEquals(other, def)
+                && (MenuLinks.Leads(set.Menus, other, def) || MenuLinks.Leads(set.Menus, def, other));
+            var contexts = MenuContextsSnapshot();
+            var shown = _activeMenuOverlay;
+            bool closed = false, came = false, showed = false;
+            foreach (var kv in contexts)
+            {
+                var other = kv.Value;
+                if (kv.Key.Slot != slot || !other.Open || !Linked(other.Definition)
+                    || !IsMenuLayerOpen(slot, set, other.Definition)
+                    || (ctx.IsHotbar && other.IsHotbar && !other.BarShared && kv.Key.Device != device)) continue;
+                CloseMenu(slot, other, -1, nowMs);
+                closed = true;
+                showed |= shown?.Slot == slot && shown.Device == kv.Key.Device && ReferenceEquals(shown.Menu, other.Definition);
+            }
+            foreach (var kv in contexts)
+            {
+                var mine = kv.Value;
+                if (kv.Key.Slot != slot || !ReferenceEquals(mine.Definition, def)
+                    || (ctx.IsHotbar && !ReferenceEquals(mine, ctx))) continue;
+                bool push = BringPush(contexts, slot, kv.Key.Device, mine, Linked);
+                if (push) mine.PushWaits = came = true;
+                if (push || closed) mine.ClickWaits = true;
+            }
+            // On screen at once, as in OpenMenu.
+            if (showed) ShowOpened(slot, device, def, nowMs);
+            return closed || came;
+        }
+
         /// <summary>Whether a controller has what the menu is steered with: a
         /// stick or an axis, a touchpad, the D-pad or the face buttons, and
         /// for a hotbar any one of its controls. Without it nobody could pick
-        /// a cell there, or close a menu that only an Open Menu holds open. A
-        /// keyboard and a mouse have buttons of these numbers too, which are
-        /// no face buttons.</summary>
+        /// a cell there, or close a menu that only an Open Menu holds
+        /// open.</summary>
         private static bool CanSteer(MenuTickContext ctx, Guid device)
         {
             var ud = FindUserDevice(device);
@@ -137,10 +253,7 @@ namespace PadForge.Common.Input
             if (ud == null) return true;
             bool deviceFree = string.IsNullOrEmpty(ctx.Definition.DeviceGuid);
             if (ctx.IsButtonPair && !ctx.IsHotbar)
-                return !deviceFree || (ctx.SrcUp.Descriptor == "Gamepad DPadUp"
-                    ? ud.CapPovCount > 0
-                    : ud.CapType is InputDeviceType.Joystick or InputDeviceType.Gamepad or InputDeviceType.Driving
-                        or InputDeviceType.Flight or InputDeviceType.FirstPerson or InputDeviceType.Supplemental);
+                return !deviceFree || (ctx.SrcUp.Descriptor == "Gamepad DPadUp" ? ud.CapPovCount > 0 : HasFaceButtons(ud));
             int pads = ud.HasTouchpad ? Math.Max(1, ud.CapTouchpadCount) : 0;
             bool Has(MappingSource src, bool stick)
                 => src != null && TouchpadOf(src.Descriptor) < pads
@@ -149,6 +262,12 @@ namespace PadForge.Common.Input
                 ? Has(ctx.SrcDown, false) || Has(ctx.SrcUp, false) || Has(ctx.SrcLeft, false) || Has(ctx.SrcRight, false)
                 : Has(ctx.SrcX, true) || Has(ctx.SrcY, true);
         }
+
+        /// <summary>Whether a device has face buttons. A keyboard and a mouse
+        /// have buttons of these numbers too, which are none.</summary>
+        private static bool HasFaceButtons(UserDevice ud)
+            => ud.CapType is InputDeviceType.Joystick or InputDeviceType.Gamepad or InputDeviceType.Driving
+                or InputDeviceType.Flight or InputDeviceType.FirstPerson or InputDeviceType.Supplemental;
 
         /// <summary>Closes a menu on one controller, from outside its own
         /// input. Nothing commits. A menu its layer holds stays closed until
@@ -185,7 +304,8 @@ namespace PadForge.Common.Input
         }
 
         /// <summary>A controller that joins a menu finds it as the slot's other
-        /// controllers have it: held open, or closed, by an Open Menu.</summary>
+        /// controllers have it: held open by an Open Menu, or closed on its
+        /// layer for another menu.</summary>
         private void JoinOpenMenu(int slot, MenuTickContext ctx, long nowMs)
         {
             foreach (var kv in MenuContextsSnapshot())
@@ -271,18 +391,27 @@ namespace PadForge.Common.Input
         /// <summary>The held controls of a hotbar that count this tick, without
         /// those that wait for their release. A push of a stick or a click of
         /// a touchpad waits as a whole, wherever it goes on to, and a button
-        /// by itself, so the next one counts while it is still down. Show or
-        /// Hide on the host's own direction opens the bar by a push, so its
-        /// first tick asks whose push it is. <paramref name="host"/> holds the
+        /// by itself, so the next one counts while it is still down. A press of
+        /// Show or Hide that opens the bar first asks whose it is, as a push
+        /// when it is the host's own direction and as a press otherwise. The
+        /// bar then takes the place of the menus connected with it, and what is
+        /// held beside Show or Hide waits. <paramref name="host"/> holds the
         /// controls that read the host.</summary>
         private int HotbarInputs(MenuTickContext ctx, int slot, MappingSet set, Guid device, bool layerOk, int held,
             int host, long nowMs)
         {
             ctx.BarWaits &= held;
             if (ctx.PushWaits && !ctx.IsButtonPair) held &= ~host;
-            if ((held & host & ~ctx.BarWaits & ~ctx.State.PrevStepMask & MenuHotbar.ShowBit) != 0 && layerOk && !ctx.Open
-                && PushIsAnothers(slot, set, ctx.Definition, device, nowMs))
-                ctx.BarWaits |= MenuHotbar.ShowBit;
+            int show = held & ~ctx.BarWaits & ~ctx.State.PrevStepMask & MenuHotbar.ShowBit;
+            bool opens = show != 0 && layerOk && !ctx.Open && OpenMenuInUse;
+            if (opens && ((show & host) != 0
+                    ? PushIsAnothers(slot, set, ctx.Definition, device, nowMs)
+                    : ActIsAnothers(slot, set, ctx.Definition, device, false, nowMs)))
+            {
+                ctx.BarWaits |= show;
+                opens = false;
+            }
+            if (opens && TakePlace(slot, set, ctx, device, nowMs)) ctx.BarWaits |= held & ~show;
             held &= ~ctx.BarWaits;
             if (held != 0 && ctx.BarShared)
             {

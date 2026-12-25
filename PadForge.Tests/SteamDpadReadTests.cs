@@ -1,8 +1,10 @@
 using System;
+using System.Diagnostics;
 using System.Threading;
 using PadForge.Engine;
 using PadForge.Engine.Common.Mapping;
 using PadForge.Engine.Data;
+using PadForge.Engine.Menus;
 using Xunit;
 
 namespace PadForge.Tests
@@ -85,9 +87,52 @@ namespace PadForge.Tests
             // A wedge's hold is Steam's 1/120 s in clock ticks, as BoundedReads
             // works it out.
             HoldWindow.AssertHeld(() => { Stick(90, 33); return Read(North()); }, () => Stick(90, 10), () => Read(North()),
-                System.Diagnostics.Stopwatch.Frequency / 120);
+                Stopwatch.Frequency / 120);
             Thread.Sleep(15);
             Assert.False(Read(North()));
+        }
+
+        /// <summary>At exact rest there is no angle to read. A stick that jumps
+        /// there while the hold still says engaged keeps the direction it had
+        /// for the rest of the hold, and presses no other one. An imported D-pad
+        /// reads by this, and a hotbar on its own stick.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void Wedge_AtRestInsideTheHold_KeepsTheDirectionItHad(bool hotbar)
+        {
+            var bar = new MenuDefinitionEntry
+            {
+                Kind = MenuKind.Hotbar, HostDescriptor = "Gamepad LeftStick",
+                EngageDeadzonePercent = MenuHotbar.SteamDeadzonePercent,
+            };
+            var north = new MappingSource { Descriptor = hotbar ? MenuHotbar.DefaultControl(bar, HotbarControl.Fire) : North() };
+            var east = new MappingSource
+            {
+                Descriptor = hotbar ? MenuHotbar.DefaultControl(bar, HotbarControl.Next)
+                    : BoundedReads.Wedge(0, 67.5, 2.7, Press, Release, BoundedGate.None, Ring),
+            };
+            // A thread paused past the hold between the two polls has proved
+            // nothing. A device not seen before then starts it over.
+            for (int tries = 0; tries < 200; tries++)
+            {
+                var device = Guid.NewGuid();
+                (bool North, bool East) Poll()
+                {
+                    BoundedReads.StepPulls(device, device.ToString(), _state, _now++);
+                    return (SourceCoercion.EvaluateForButtonTarget(_state, north, 50, 0, device.ToString()),
+                        SourceCoercion.EvaluateForButtonTarget(_state, east, 50, 0, device.ToString()));
+                }
+                long before = Stopwatch.GetTimestamp();
+                Stick(90, 80);
+                Assert.Equal((true, false), Poll());
+                Stick(0, 0);
+                var held = Poll();
+                if (Stopwatch.GetTimestamp() - before >= Stopwatch.Frequency / 120) continue;
+                Assert.Equal((true, false), held);
+                return;
+            }
+            Assert.Fail("the thread was paused past the hold every time");
         }
 
         [Theory]

@@ -323,7 +323,7 @@
   <data name="Automation_Result_Refused" xml:space="preserve"><value>PadForge kò gba ìsopọ̀ ìṣàfilọ́lẹ̀ yìí</value></data>
   <data name="Automation_Result_UnnamedProgram" xml:space="preserve"><value>PadForge kò ṣe ẹ̀rọ kankan, nítorí Windows kò dárúkọ fáìlì ìṣàfilọ́lẹ̀ náà</value></data>
   <data name="Automation_Result_TooSoon" xml:space="preserve"><value>A tún béèrè ní kíákíá jù</value></data>
-  <data name="Automation_Result_TooManyWaiting" xml:space="preserve"><value>Irú èyí tí àwọn ìṣàfilọ́lẹ̀ fi sílẹ̀ de àyẹ̀wò rẹ lórí Home pọ̀ jù</value></data>
+  <data name="Automation_Result_TooManyWaiting" xml:space="preserve"><value>Irú èyí tí àwọn ìṣàfilọ́lẹ̀ fi sílẹ̀ de àyẹ̀wò rẹ lórí Ilé pọ̀ jù</value></data>
   <data name="Automation_Result_UnknownTool" xml:space="preserve"><value>PadForge kò ní irú irinṣẹ́ bẹ́ẹ̀</value></data>
   <data name="Automation_Result_Stale" xml:space="preserve"><value>Ìṣàfilọ́lẹ̀ náà ka ipò àtijọ́</value></data>
   <data name="Automation_Result_UnknownSetting" xml:space="preserve"><value>Kò sí ohun tí ó ní ID yẹn</value></data>
@@ -373,8 +373,8 @@
   <data name="Automation_Asked_Set_Format" xml:space="preserve"><value>Ṣètò àwọn ìdarí ẹ̀rọ {0}</value></data>
   <data name="Automation_Asked_Gone_Format" xml:space="preserve"><value>Yọ ẹ̀rọ {0} kúrò</value></data>
   <data name="Automation_Asked_Rest_Format" xml:space="preserve"><value>Fi gbogbo ìdarí ẹ̀rọ {0} sí ìsinmi</value></data>
-  <data name="Automation_Asked_Held_Format" xml:space="preserve"><value>A dá ìjáde àtẹ bọ́tìnnì àti asín tí ó ń fi ránṣẹ́ dúró fún {0}, tí ó ń ṣiṣẹ́ gẹ́gẹ́ bí alábòójútó</value></data>
-  <data name="Automation_Asked_Held" xml:space="preserve"><value>A dá ìjáde àtẹ bọ́tìnnì àti asín tí ó ń fi ránṣẹ́ dúró fún fèrèsé kan tí ó ń ṣiṣẹ́ gẹ́gẹ́ bí alábòójútó</value></data>
+  <data name="Automation_Asked_Held_Format" xml:space="preserve"><value>A dá ìjáde kọ́kọ́rọ́ àti máòsì tí ó ń fi ránṣẹ́ dúró fún {0}, tí ó ń ṣiṣẹ́ gẹ́gẹ́ bí alábòójútó</value></data>
+  <data name="Automation_Asked_Held" xml:space="preserve"><value>A dá ìjáde kọ́kọ́rọ́ àti máòsì tí ó ń fi ránṣẹ́ dúró fún fèrèsé kan tí ó ń ṣiṣẹ́ gẹ́gẹ́ bí alábòójútó</value></data>
   <data name="Automation_Ask_RunsProgram" xml:space="preserve"><value>Ó ń mú kí PadForge ṣí ìṣàfilọ́lẹ̀ kan.</value></data>
   <data name="Automation_Ask_OpensPlace" xml:space="preserve"><value>Ó ń ṣí fáìlì, fódà tàbí ojú ìwé wẹ́ẹ̀bù kan.</value></data>
   <data name="Automation_Ask_SendsInput" xml:space="preserve"><value>Ó ń mú kí PadForge fi kọ́kọ́rọ́ tàbí ìgbéwọlé máòsì ránṣẹ́ sí Windows.</value></data>
@@ -445,8 +445,8 @@
   <data name="Automation_Consent_Started_Format" xml:space="preserve"><value>{0} ni ó bẹ̀rẹ̀ rẹ̀</value></data>
   <data name="Automation_Consent_Signed_Format" xml:space="preserve"><value>{0} ló fọwọ́ sí i.</value></data>
   <data name="Automation_Consent_NotSigned" xml:space="preserve"><value>A kò buwọ́ lù ú.</value></data>
-  <data name="Automation_Consent_ReadsKeys" xml:space="preserve"><value>Ní Read àti lókè rẹ̀, ó ń rí gbogbo kọ́kọ́rọ́ tí a tẹ̀ lórí gbogbo ẹ̀rọ, pẹ̀lú àwọn pátákó ìtẹ̀wé.</value></data>
-  <data name="Automation_Consent_AsksOnce" xml:space="preserve"><value>Ó ń béèrè lẹ́ẹ̀kan. O lè yọ ọ́ kúrò lójú ìwé Automation.</value></data>
+  <data name="Automation_Consent_ReadsKeys" xml:space="preserve"><value>Ní Kíkà àti lókè rẹ̀, ó ń rí gbogbo kọ́kọ́rọ́ tí a tẹ̀ lórí gbogbo ẹ̀rọ, pẹ̀lú àwọn pátákó ìtẹ̀wé.</value></data>
+  <data name="Automation_Consent_AsksOnce" xml:space="preserve"><value>Ó ń béèrè lẹ́ẹ̀kan. O lè yọ ọ́ kúrò lójú ìwé Ìṣiṣẹ́ aládàáṣe.</value></data>
   <data name="Automation_Consent_StartedByUnknown" xml:space="preserve"><value>Ìṣàfilọ́lẹ̀ kan tí PadForge kò lè dá mọ̀ ló bẹ̀rẹ̀ rẹ̀.</value></data>
   <data name="Automation_Consent_AsksEachTime" xml:space="preserve"><value>PadForge kò lè ya ìṣàfilọ́lẹ̀ yìí sọ́tọ̀ kúrò lára òmíràn, nítorí náà yóò tún béèrè nígbà ìsopọ̀ rẹ̀ tó kàn.</value></data>
   <data name="Automation_Consent_CommandLine" xml:space="preserve"><value>Ìlà àṣẹ PadForge</value></data>
@@ -596,7 +596,7 @@
   <data name="Settings_RecordProblem_FolderIsLink" xml:space="preserve"><value>Fódà àwọn ìgbàsílẹ̀ jẹ́ líǹkì sí ibòmíràn, èyí tí PadForge kò ní tẹ̀lé.</value></data>
   <data name="Settings_RecordProblem_Busy" xml:space="preserve"><value>A ṣì ń parí ìgbàsílẹ̀ tó kẹ́yìn.</value></data>
   <data name="Settings_RecordProblem_NothingKept" xml:space="preserve"><value>Pa ìṣẹ́jú-àáyá 60 tó kẹ́yìn mọ́ kò tàn, nítorí náà kò sí nǹkan láti fi pamọ́.</value></data>
-  <data name="Settings_RecordProblem_LeftOver_Format" xml:space="preserve"><value>Ìgbàsílẹ̀ kan tí PadForge kò dá dúró ń dúró dè ọ́ láti kà á lórí Home: {0}</value></data>
+  <data name="Settings_RecordProblem_LeftOver_Format" xml:space="preserve"><value>Ìgbàsílẹ̀ kan tí PadForge kò dá dúró ń dúró dè ọ́ láti kà á lórí Ilé: {0}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinute" xml:space="preserve"><value>Pa ìṣẹ́jú-àáyá 60 tó kẹ́yìn mọ́</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Nígbà tí ẹ́ńjìnnì bá ń ṣiṣẹ́, ó ń pa ìṣẹ́jú tó kẹ́yìn ohun tí ìgbàsílẹ̀ kan ń gbà mọ́ sínú ìrántí, fún ìṣòro tí ó ń wá lẹ́ẹ̀kan ní alẹ́ kan. Fi ìṣẹ́jú-àáyá 60 tó kẹ́yìn pamọ́ ń ṣí i fún ọ láti kà kí o tó fi í pamọ́.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Fi ìṣẹ́jú-àáyá 60 tó kẹ́yìn pamọ́</value></data>
@@ -609,7 +609,7 @@
   <data name="Settings_RecordProblem_WhatToRecord" xml:space="preserve"><value>Ohun tí a ó gbà sílẹ̀</value></data>
   <data name="Settings_RecordProblem_WhatToRecord_Hint" xml:space="preserve"><value>Gbogbo apá ló tàn ní àìyípadà. Apá tí a pa kò ní sí nínú ìgbàsílẹ̀ tó kàn, fáìlì náà sì ń sọ àwọn apá tí ó ní.</value></data>
   <data name="Settings_RecordProblem_KeepLastMinute_Hint" xml:space="preserve"><value>Fún ìṣòro tí ó ń wá lẹ́ẹ̀kan ní alẹ́ kan.</value></data>
-  <data name="Settings_RecordProblem_Waiting" xml:space="preserve"><value>Ìgbàsílẹ̀ náà ń dúró dè ọ́ láti kà á lórí Home.</value></data>
+  <data name="Settings_RecordProblem_Waiting" xml:space="preserve"><value>Ìgbàsílẹ̀ náà ń dúró dè ọ́ láti kà á lórí Ilé.</value></data>
   <data name="Recording_Part_Summary" xml:space="preserve"><value>Àkópọ̀</value></data>
   <data name="Recording_Part_SettingsAndDevices" xml:space="preserve"><value>Ètò àti àwọn ẹ̀rọ</value></data>
   <data name="Recording_Part_Input" xml:space="preserve"><value>Ìtẹ̀wọlé</value></data>
@@ -973,8 +973,8 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Ìmọ́lẹ̀</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Ìmọ́lẹ̀</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Ṣètò àwọ̀ ìpìlẹ̀ lightbar àti ìhùwàsí ohùn lórí ẹ̀rọ ìdarí gidi tí a yàn. Ohun tí eré bá kọ ló máa ń borí. Ètò olùlò máa ṣiṣẹ́ nígbà tí kò sí eré tí ó ń darí lightbar.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Nígbà tí a bá ṣètò rẹ̀ sí Nọ́mbà olùṣeré, pad náà máa fi ìdánimọ̀ olùṣeré ẹ̀rọ ìdarí àfarawé rẹ̀ hàn nígbà tí kò sí nǹkan tí ó ń ṣẹlẹ̀: àwọ̀ olùṣeré Sony lórí lightbar (1 búlúù, 2 pupa, 3 aláwọ̀ ewé, 4 píǹkì) àti àwọn àmì olùṣeré tí ó bá a mu lórí DualSense. Gbogbo ẹ̀rọ tí ó wà lórí ẹ̀rọ ìdarí àfarawé kan náà máa fi nọ́mbà kan náà hàn. Eré kan máa gba àkóso nígbàkígbà tí ó bá kọ ìmọ́lẹ̀. Ipò míràn èyíkéyìí tí a bá ṣètò níbí máa rọ́pò àwọ̀ olùṣeré, Pa sì máa mú ìmọ́lẹ̀ ṣókùnkùn pátápátá.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Ṣètò àwọ̀ ìpìlẹ̀ lightbar àti ìhùwàsí ohùn lórí ẹ̀rọ ìdarí gidi tí a yàn. Ètò olùlò máa ṣiṣẹ́ nígbà tí kò sí eré tí ó ń darí lightbar.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Nígbà tí a bá ṣètò rẹ̀ sí Nọ́mbà olùṣeré, pad náà máa fi ìdánimọ̀ olùṣeré ẹ̀rọ ìdarí àfarawé rẹ̀ hàn nígbà tí kò sí nǹkan tí ó ń ṣẹlẹ̀: àwọ̀ olùṣeré Sony lórí lightbar (1 búlúù, 2 pupa, 3 aláwọ̀ ewé, 4 píǹkì) àti àwọn àmì olùṣeré tí ó bá a mu lórí DualSense. Gbogbo ẹ̀rọ tí ó wà lórí ẹ̀rọ ìdarí àfarawé kan náà máa fi nọ́mbà kan náà hàn. Ipò míràn èyíkéyìí tí a bá ṣètò níbí máa rọ́pò àwọ̀ olùṣeré, Pa sì máa mú ìmọ́lẹ̀ ṣókùnkùn pátápátá.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Ẹ̀rọ ìdarí àfarawé yìí ń tan ìmọ́lẹ̀ ẹ̀rọ náà pẹ̀lú àwọn ipò kan náà tí lightbar DualSense ní, tí a ṣètò níbí fún ẹ̀rọ ìdarí yìí nìkan. Lórí ẹ̀rọ ìdarí àfarawé PlayStation, eré tí ó bá kọ lightbar máa gba àkóso bí ó ṣe ń ṣe lórí DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Darí ìmọ́lẹ̀ ẹ̀rọ yìí</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Ìdarí ìmọ́lẹ̀</value></data>
@@ -1020,7 +1020,7 @@
   <data name="Pad_Lighting_VendorRowExamples_GameSense" xml:space="preserve"><value>àwọn agbekọ́rí</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Àwọn eré máa ń gba àkóso nígbàkígbà tí wọ́n bá kọ ìmọ́lẹ̀.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Pa àwọ̀ eré mọ́</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Bí ẹ̀rọ yìí ṣe máa pa ìmọ́lẹ̀ tí eré ṣètò mọ́ pẹ́ tó, tí a kà láti ìgbà tí eré náà fi ohunkóhun ránṣẹ́ kẹ́yìn, títí kan ìmìtìtì. Lẹ́yìn náà, àwọ̀ olùṣeré máa padà. “Títí a ó fi pa eré dé” máa ń pa á mọ́ títí ètò eré náà yóò fi parí. Tí PadForge kò bá lè mọ ètò tí ó jẹ́ ti eré náà, ó máa ń pa ìmọ́lẹ̀ náà mọ́ fún ìṣẹ́jú-àáyá 15.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Bí ẹ̀rọ yìí ṣe máa pa ìmọ́lẹ̀ tí eré ṣètò mọ́ pẹ́ tó, tí a kà láti ìgbà tí eré náà fi ohunkóhun ránṣẹ́ kẹ́yìn, títí kan ìmìtìtì. Lẹ́yìn náà, àwọ̀ olùṣeré máa padà. “Títí a ó fi pa eré dé” máa ń pa á mọ́ ní gbogbo ìgbà tí ètò eré náà bá ń ṣiṣẹ́, àti fún ìṣẹ́jú-àáyá 15 ó kéré tán lẹ́yìn ìgbà tí eré náà fi ohunkóhun ránṣẹ́ kẹ́yìn. Tí PadForge kò bá lè mọ ètò tí ó jẹ́ ti eré náà, ìmọ́lẹ̀ náà máa wà fún ìṣẹ́jú-àáyá 15 yẹn.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Títí a ó fi pa eré dé</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Tẹ àwọ̀ hex oní nọ́mbà mẹ́fà (RRGGBB tàbí #RRGGBB) kí o sì tẹ Enter tàbí tẹ ibòmíràn láti lò ó.</value></data>
@@ -1552,7 +1552,7 @@
   <data name="Macro_PickOnScreen_Countdown_Format" xml:space="preserve"><value>Gbígbà ní {0}…</value></data>
   <data name="Macro_PickOnScreen_Tooltip" xml:space="preserve"><value>Tẹ̀ ẹ́, lẹ́yìn náà gbé kọ́sọ̀ lọ sórí àfojúsùn. A ó gba ipò rẹ̀ lẹ́yìn ìkàsẹ́yìn kúkúrú.</value></data>
   <data name="Macro_CursorClampMode_Label" xml:space="preserve"><value>Ipò</value></data>
-  <data name="Macro_CursorWrite_Caveat" xml:space="preserve"><value>Nígbà tí èyí bá ń ṣiṣẹ́, PadForge máa ń kọ ipò kọ́sọ̀ ní gbogbo fírémù. Àwọn eré tí wọ́n ń gbé kọ́sọ̀ fúnra wọn lè dí i lọ́wọ́.</value></data>
+  <data name="Macro_CursorWrite_Caveat" xml:space="preserve"><value>Nígbà tí èyí bá ń ṣiṣẹ́, PadForge máa ń kọ ipò kọ́sọ̀ ní gbogbo férémù. Àwọn eré tí wọ́n ń gbé kọ́sọ̀ fúnra wọn lè dí i lọ́wọ́.</value></data>
   <data name="Macro_RumbleHold_Label" xml:space="preserve"><value>Dì mú</value></data>
   <data name="Macro_RumbleStrengthLeft_Label" xml:space="preserve"><value>Mọ́tò òsì</value></data>
   <data name="Macro_RumbleStrengthRight_Label" xml:space="preserve"><value>Mọ́tò ọ̀tún</value></data>
@@ -2478,7 +2478,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Pad_Audio_Packages_Header" xml:space="preserve"><value>Àwọn àpò ohùn</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Macro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Macro tí sẹ́ẹ̀lì yìí ń bẹ̀rẹ̀. Ipò ìbẹ̀rẹ̀ macro náà fúnra rẹ̀ ló ń ṣiṣẹ́ nígbà tí sẹ́ẹ̀lì náà bá ń ṣiṣẹ́.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Àkójọ àṣàyàn tí sẹ́ẹ̀lì yìí ń ṣí. Àkójọ àṣàyàn yìí máa pa dé, èyí tí a yàn yóò sì ṣí bí ẹni pé a ti tẹ Ṣí pẹ̀lú rẹ̀. Àkójọ àṣàyàn tí a yàn máa ń pa dé gẹ́gẹ́ bí ètò tirẹ̀. Nígbà tí ìpele rẹ̀ kò bá ṣiṣẹ́, sẹ́ẹ̀lì náà kò ní ṣe ohunkóhun.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Àkójọ àṣàyàn tí sẹ́ẹ̀lì yìí ń ṣí. Àkójọ àṣàyàn yìí máa pa dé, èyí tí a yàn yóò sì ṣí bí ẹni pé a ti tẹ Ṣí pẹ̀lú rẹ̀. Àkójọ àṣàyàn tí a yàn máa ń pa dé gẹ́gẹ́ bí ètò tirẹ̀. Nígbà tí ìpele rẹ̀ kò bá ṣiṣẹ́, sẹ́ẹ̀lì náà kò ní ṣe ohunkóhun. Radial Ring, Touch Grid tàbí Hotbar máa ń ṣí kìkì nígbà tí ẹ̀rọ kan tí a yàn sí àyè yìí bá lè darí rẹ̀.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Yan àmì sẹ́ẹ̀lì yìí: emoji kan, ohun kan láti inú àpò àmì, tàbí fáìlì àwòrán kan.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Kò sí àmì</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Yan àmì kan</value></data>
@@ -3061,7 +3061,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Mapping_VoicePhraseNamed" xml:space="preserve"><value>Gbólóhùn ohùn: {0}</value></data>
   <data name="Nfc_WaitingController" xml:space="preserve"><value>Fi táàgì kan kan ẹ̀rọ ìdarí Switch rẹ…</value></data>
   <data name="Settings_GyroCalibrateFailed" xml:space="preserve"><value>A kò lè ṣe ìwọ̀ntúnwọ̀nsì. Gbé ẹ̀rọ ìdarí sílẹ̀ kí o sì gbìyànjú lẹ́ẹ̀kan sí i.</value></data>
-  <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Ṣé kí a yọ ìpele “{0}” tí ó ṣẹ́kù kúrò? A kò ní fọwọ́ kan àwọn ìsopọ̀ àti macro Base rẹ.</value></data>
+  <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Ṣé kí a yọ ìpele “{0}” tí ó ṣẹ́kù kúrò? A kò ní fọwọ́ kan àwọn ìsopọ̀ àti macro Ìpìlẹ̀ rẹ.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Pa mọ́</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Ìfọ̀mọ́ awakọ̀ àtijọ́</value></data>
   <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge ń lo HIDMaestro, kò sì nílò àwọn awakọ̀ àtijọ́ wọ̀nyí mọ́: {0}.
@@ -3288,10 +3288,10 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   </data>
   <data name="Pad_Mapping_Scope_Tooltip" xml:space="preserve"><value>Dín tábìlì kù sí àwọn ìlà pátákó ìtẹ̀wé tàbí àwọn ìlà máòsì.</value></data>
   <data name="Menu_Layer" xml:space="preserve"><value>Ìpele</value></data>
-  <data name="Menu_Layer_Tip" xml:space="preserve"><value>Yan ìpele tí ó gba mẹ́nù yìí láàyè. Ìpele èyíkéyìí àti Base méjèèjì ń gbà á láàyè lábẹ́ àwọn ìpele mìíràn tí ń ṣiṣẹ́. Ìpele tí a dárúkọ gbọ́dọ̀ bá ìpele tí ń ṣiṣẹ́ lọ́wọ́lọ́wọ́ mu.</value></data>
+  <data name="Menu_Layer_Tip" xml:space="preserve"><value>Yan ìpele tí ó gba mẹ́nù yìí láàyè. Ìpele èyíkéyìí àti Ìpìlẹ̀ méjèèjì ń gbà á láàyè lábẹ́ àwọn ìpele mìíràn tí ń ṣiṣẹ́. Ìpele tí a dárúkọ gbọ́dọ̀ bá ìpele tí ń ṣiṣẹ́ lọ́wọ́lọ́wọ́ mu.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (kò sí lórí àyè yìí)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Ìpele ń jẹ́ kí mẹ́nù wà ní ṣíṣí</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Jẹ́ kí mẹ́nù yìí wà ní ṣíṣí nígbà tí ìpele tí a dárúkọ rẹ̀ bá ń ṣiṣẹ́. Ìtẹ̀wọlé gidi tí a yàn ń darí àmì ìfihàn. Ìpele èyíkéyìí àti Base ń ṣí mẹ́nù bí àwọn ìlà Opens rẹ̀ ṣe ṣètò.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Jẹ́ kí mẹ́nù yìí wà ní ṣíṣí nígbà tí ìpele tí a dárúkọ rẹ̀ bá ń ṣiṣẹ́. Ìtẹ̀wọlé gidi tí a yàn ń darí àmì ìfihàn. Ìpele èyíkéyìí àti Ìpìlẹ̀ ń ṣí mẹ́nù bí àwọn ìlà Opens rẹ̀ ṣe ṣètò.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Darí pẹ̀lú</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Ìtẹ̀wọlé gidi tí ń darí àpótí tí a ṣàmì sí nígbà tí ìpele ń jẹ́ kí mẹ́nù yìí wà ní ṣíṣí.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>A kà á láti ara àwọn ẹ̀rọ ìdarí gidi tí a yàn sí àyè yìí. Ìpele ń ṣí mẹ́nù, ìtẹ̀wọlé yìí sì ń darí rẹ̀. Àwọn àpótí rẹ̀ ń sọ ohun tí ó ń gbé jáde.</value></data>
@@ -3374,9 +3374,9 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Status_VcRedistUnsigned" xml:space="preserve"><value>Microsoft kò fọwọ́ sí ìgbàsílẹ̀ Visual C++ Redistributable.</value></data>
   <data name="Status_MidiRuntimeHashMismatch" xml:space="preserve"><value>Runtime MIDI tí a gbà sílẹ̀ kò bá SHA-256 tí a tẹ̀ jáde mu.</value></data>
   <data name="Status_NoMidiRuntimeToRemove" xml:space="preserve"><value>Kò sí runtime Windows MIDI Services tí a fi sórí ẹ̀rọ.</value></data>
-  <data name="Status_VcRuntimeHeld" xml:space="preserve"><value>Ètò kan di runtime Visual C++ àtijọ́ mú ní ṣíṣí, nítorí náà Windows kò lè rọ́pò rẹ̀. Pa àwọn ètò mìíràn dé kí o sì yan Install lẹ́ẹ̀kan sí i.</value></data>
+  <data name="Status_VcRuntimeHeld" xml:space="preserve"><value>Ètò kan di runtime Visual C++ àtijọ́ mú ní ṣíṣí, nítorí náà Windows kò lè rọ́pò rẹ̀. Pa àwọn ètò mìíràn dé kí o sì yan Fi sórí ẹ̀rọ lẹ́ẹ̀kan sí i.</value></data>
   <data name="Status_VcRuntimeStillOld_Format" xml:space="preserve"><value>Runtime Visual C++ ṣì ti gbó ju {0} lọ lẹ́yìn tí ètò ìfisórí rẹ̀ ṣiṣẹ́.</value></data>
-  <data name="Status_VcRedistStillRunning" xml:space="preserve"><value>Ètò ìfisórí Visual C++ Redistributable ṣì ń ṣiṣẹ́. Yan Install lẹ́ẹ̀kan sí i nígbà tí ó bá parí.</value></data>
+  <data name="Status_VcRedistStillRunning" xml:space="preserve"><value>Ètò ìfisórí Visual C++ Redistributable ṣì ń ṣiṣẹ́. Yan Fi sórí ẹ̀rọ lẹ́ẹ̀kan sí i nígbà tí ó bá parí.</value></data>
   <data name="Status_NoOwnedSteamVRToRemove" xml:space="preserve"><value>PadForge kò ní ìfisórí SteamVR tirẹ̀ láti yọ kúrò.</value></data>
   <data name="Status_SteamVRFolderIsDriveRoot_Format" xml:space="preserve"><value>Fódà SteamVR tí a kọ sílẹ̀ {0} jẹ́ gbòǹgbò drive, nítorí náà PadForge kò ní pa á rẹ́.</value></data>
   <data name="Status_SteamVRNotRemoved_Format" xml:space="preserve"><value>A kò yọ SteamVR kúrò pátápátá: {0} ṣì wà. Pa ohunkóhun tí ń lo SteamVR dé kí o sì gbìyànjú lẹ́ẹ̀kan sí i.</value></data>
@@ -3546,7 +3546,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>yan PadForge lórí ìbòjú V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>lórí ìbòjú V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>a kò rí ìbòjú kankan</value></data>
-  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, ń dúró de àwọ̀ lightbar</value></data>
+  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, kò sí àwọ̀ lightbar</value></data>
   <data name="KeyboardScreens_Status_NoPicture_Format" xml:space="preserve"><value>{0}, a kò tíì yan àwòrán</value></data>
   <data name="KeyboardScreens_LgsShared_Format" xml:space="preserve"><value>Nígbà tí Logitech Gaming Software bá ń ṣiṣẹ́, gbogbo ìbòjú irú yìí ni yóò fi àwòrán tí a ṣètò fún {0} hàn.</value></data>
   <data name="DeviceType_KeyboardScreenKeys" xml:space="preserve"><value>Ìbòjú pátákó ìtẹ̀wé</value></data>
@@ -3596,7 +3596,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="MacroAction_Type_PanKeyboardScreen" xml:space="preserve"><value>Sún àwòrán ìbòjú pátákó ìtẹ̀wé</value></data>
   <data name="MacroAction_PanKeyboardScreen_Tooltip" xml:space="preserve"><value>Ó ń sún fèrèsé ìbòjú pátákó ìtẹ̀wé kọ̀ọ̀kan tí ó so mọ́ àyè yìí kọjá lórí àwòrán tí ó tóbi ju ìbòjú lọ, fún máàpù. Screen Overlay ń sún lọ́nà kan náà nígbà tí zoom rẹ̀ bá ju 100 nínú ọgọ́rùn-ún lọ.</value></data>
   <data name="MacroAction_PanKeyboardScreen_Format" xml:space="preserve"><value>Sún àwọn àwòrán ní {0}, {1} px</value></data>
-  <data name="MacroAction_PanKeyboardScreen_Hint" xml:space="preserve"><value>Ó ń sún ìbòjú kọ̀ọ̀kan tí ó so mọ́ àyè yìí tí ó ń fi àwòrán tí a yàn tí ó tóbi jù ú lọ hàn. Fèrèsé náà ń dúró ní etí àwòrán náà. Screen Overlay ń sún nígbà tí zoom rẹ̀ bá ju 100 nínú ọgọ́rùn-ún lọ, láìka àyè tí ó ń ṣe macro náà sí. Macro tí ó dárúkọ ìbòrí kan ń sún ìbòrí yẹn nìkan.</value></data>
+  <data name="MacroAction_PanKeyboardScreen_Hint" xml:space="preserve"><value>Ó ń sún ìbòjú kọ̀ọ̀kan tí ó so mọ́ àyè yìí tí ó ń fi àwòrán tí a yàn tí ó tóbi jù ú lọ hàn. Fèrèsé náà ń dúró ní etí àwòrán náà. Screen Overlay ń sún nígbà tí zoom rẹ̀ bá ju 100 nínú ọgọ́rùn-ún lọ, láìka àyè tí ó ń ṣe macro náà sí. Macro tí ó dárúkọ overlay kan ń sún overlay yẹn nìkan.</value></data>
   <data name="Macro_KeyboardScreen_Kind" xml:space="preserve"><value>Ìbòjú</value></data>
   <data name="Macro_Stopwatch_Action" xml:space="preserve"><value>Ìṣe</value></data>
   <data name="Macro_Pan_Direction" xml:space="preserve"><value>Ìtọ́sọ́nà</value></data>
@@ -3823,7 +3823,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Fún àkókò kan pàtó</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Títí a ó fi dá a dúró</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Àkókò</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Ó ń ṣiṣẹ́ lórí gbogbo DualSense, DualSense Edge àti Flydigi Apex lórí àyè yìí. Ipa tírígà ti eré fúnra rẹ̀ àti ti mod eré ló máa kọ́kọ́ ṣiṣẹ́, ètò káàdì Àwọn tírígà adaptive sì máa padà nígbà tí ipa náà bá parí. Àwọn agbègbè ń lọ láti 0 nígbà ìsinmi dé 9 nígbà tí a bá fà á dé òpin. Bow, Galloping àti Machine kì í ṣe àwọn ipa DualSense tí a fọwọ́ sí, ìmúdójúìwọ̀n firmware sì lè yọ wọ́n kúrò. Àwọn ẹ̀rọ ìdarí Xbox tí Túmọ̀ ìmìtìtì adaptive trigger wà ní títàn lórí wọn máa ń ní ìmọ̀lára àwọn ipa ìmìtìtì gẹ́gẹ́ bí ìmìtìtì tírígà.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Ó ń ṣiṣẹ́ lórí gbogbo DualSense, DualSense Edge àti Flydigi Apex lórí àyè yìí. Ipa tírígà ti eré fúnra rẹ̀ àti ti mod eré ló máa kọ́kọ́ ṣiṣẹ́, ètò káàdì Àwọn tírígà adaptive sì máa padà nígbà tí ipa náà bá parí. Àwọn agbègbè ń lọ láti 0 nígbà ìsinmi dé 9 nígbà tí a bá fà á dé òpin. Ọrun, Ìsáré ẹṣin àti Ẹ̀rọ kì í ṣe àwọn ipa DualSense tí a fọwọ́ sí, ìmúdójúìwọ̀n firmware sì lè yọ wọ́n kúrò. Àwọn ẹ̀rọ ìdarí Xbox tí Túmọ̀ ìmìtìtì adaptive trigger wà ní títàn lórí wọn máa ń ní ìmọ̀lára àwọn ipa ìmìtìtì gẹ́gẹ́ bí ìmìtìtì tírígà.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} lórí {1} fún {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} lórí {1} nígbà tí a bá dì í mú</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} lórí {1} títí a ó fi dá a dúró</value></data>
@@ -3857,14 +3857,14 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Pad_Lighting_KeyColors_LightOrder_Format" xml:space="preserve"><value>{0}, nọ́mbà {1}</value></data>
   <data name="Dashboard_ScreenOverlayDescription" xml:space="preserve"><value>Àwòrán kan, aago ìkàsẹ́yìn, aago tàbí àwọ̀ lightbar kan lókè àwọn fèrèsé míràn, láìnílò ìbòjú pátákó ìtẹ̀wé.</value></data>
   <data name="Dashboard_ScreenOverlayChoose" xml:space="preserve"><value>Yan Ohun tí ó ń fihàn…</value></data>
-  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Kò sí ohun tí a lè fihàn síbẹ̀. Yan ohun tí ó ń fihàn lórí ojú ìwé Screen Overlay, lábẹ́ Extras.</value></data>
-  <data name="KeyboardScreen_Hint_Off_Overlay" xml:space="preserve"><value>Ìbòrí náà kò fi nǹkankan hàn.</value></data>
-  <data name="KeyboardScreen_Hint_ProfileName_Overlay" xml:space="preserve"><value>Ìbòrí náà ń fi orúkọ profaili tó ń ṣiṣẹ́ hàn, ó sì ń yípadà nígbàkúùgbà tí profaili bá yípadà.</value></data>
-  <data name="KeyboardScreen_Hint_ProfileNumber_Overlay" xml:space="preserve"><value>Ìbòrí náà ń fi ipò profaili tó ń ṣiṣẹ́ hàn nínú àkójọ profaili. Profaili Àìyípadà ni 0.</value></data>
-  <data name="KeyboardScreen_Hint_ProfilePicture_Overlay" xml:space="preserve"><value>Ìbòrí náà ń fi àwòrán profaili tó ń ṣiṣẹ́ hàn, tàbí orúkọ rẹ̀ tí kò bá ní àwòrán. Profaili kọ̀ọ̀kan ní àwòrán tirẹ̀.</value></data>
-  <data name="KeyboardScreen_Hint_Clock_Overlay" xml:space="preserve"><value>Ìbòrí náà ń fi aago hàn.</value></data>
-  <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>Ìbòrí náà ń fi wákàtí àti ìṣẹ́jú tí ó ti kọjá láti ìgbà tí profaili tó ń ṣiṣẹ́ ti bẹ̀rẹ̀ hàn. Profaili tí a so mọ́ ìṣàfilọ́lẹ̀ eré kan máa ń bẹ̀rẹ̀ nígbà tí eré náà bá bẹ̀rẹ̀, nítorí náà ìkàsí náà jẹ́ ti ìgbà eré yẹn. Lábẹ́ profaili Àìyípadà, ó ń kà láti ìgbà tí ẹ́ńjìnnì ti bẹ̀rẹ̀.</value></data>
-  <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>Ìbòrí náà ń fi àwọ̀ lightbar lórí DualShock 4 tàbí DualSense hàn nínú àyè tí o yàn níbí, tàbí nínú àyè tí ó kéré jù tí ó ní àwọ̀. Títí àwọ̀ kan yóò fi dé lightbar kan, kò ní fi nǹkankan hàn.</value></data>
+  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Kò sí ohun tí a lè fihàn síbẹ̀. Yan ohun tí ó ń fihàn lórí ojú ìwé Screen Overlay, lábẹ́ Àwọn àfikún.</value></data>
+  <data name="KeyboardScreen_Hint_Off_Overlay" xml:space="preserve"><value>Overlay náà kò fi nǹkankan hàn.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileName_Overlay" xml:space="preserve"><value>Overlay náà ń fi orúkọ profaili tó ń ṣiṣẹ́ hàn, ó sì ń yípadà nígbàkúùgbà tí profaili bá yípadà.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileNumber_Overlay" xml:space="preserve"><value>Overlay náà ń fi ipò profaili tó ń ṣiṣẹ́ hàn nínú àkójọ profaili. Profaili Àìyípadà ni 0.</value></data>
+  <data name="KeyboardScreen_Hint_ProfilePicture_Overlay" xml:space="preserve"><value>Overlay náà ń fi àwòrán profaili tó ń ṣiṣẹ́ hàn, tàbí orúkọ rẹ̀ tí kò bá ní àwòrán. Profaili kọ̀ọ̀kan ní àwòrán tirẹ̀.</value></data>
+  <data name="KeyboardScreen_Hint_Clock_Overlay" xml:space="preserve"><value>Overlay náà ń fi aago hàn.</value></data>
+  <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>Overlay náà ń fi wákàtí àti ìṣẹ́jú tí ó ti kọjá láti ìgbà tí profaili tó ń ṣiṣẹ́ ti bẹ̀rẹ̀ hàn. Profaili tí a so mọ́ ìṣàfilọ́lẹ̀ eré kan máa ń bẹ̀rẹ̀ nígbà tí eré náà bá bẹ̀rẹ̀, nítorí náà ìkàsí náà jẹ́ ti ìgbà eré yẹn. Lábẹ́ profaili Àìyípadà, ó ń kà láti ìgbà tí ẹ́ńjìnnì ti bẹ̀rẹ̀.</value></data>
+  <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>Overlay náà ń fi àwọ̀ lightbar lórí DualShock 4 tàbí DualSense hàn nínú àyè tí o yàn níbí, tàbí nínú àyè tí ó kéré jù tí ó ní àwọ̀. Títí àwọ̀ kan yóò fi dé lightbar kan, kò ní fi nǹkankan hàn.</value></data>
   <data name="Extras_Title" xml:space="preserve"><value>Àwọn àfikún</value></data>
   <data name="Extras_Subtitle" xml:space="preserve"><value>Àwọn ẹ̀yà àṣàyàn. Ọ̀kọ̀ọ̀kan kò ní dí ọ lọ́wọ́ títí tí o fi tàn án.</value></data>
   <data name="Extras_Group_Play" xml:space="preserve"><value>Àwọn ọ̀nà míràn láti ṣeré</value></data>
@@ -4225,7 +4225,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Battery_FullTitle" xml:space="preserve"><value>Bátìrì ẹ̀rọ ìdarí ti kún</value></data>
   <data name="Battery_FullText_Format" xml:space="preserve"><value>{0}: bátìrì ti kún</value></data>
   <data name="Settings_AssignOffer" xml:space="preserve"><value>Àwọn ìfilọ̀ ìyànsí</value></data>
-  <data name="Settings_AssignOfferDesc" xml:space="preserve"><value>Nígbà tí ẹ̀rọ kan bá sopọ̀ nígbà tí ojú ewé ẹ̀rọ ìdarí àfarawé kan ṣí sílẹ̀, PadForge lè fúnni láti yàn án síbẹ̀, Home sì lè fún ẹ̀rọ tuntun ní ẹ̀rọ ìdarí àfarawé tirẹ̀. A kò yan nǹkan kan títí o fi gba ìfilọ̀ kan. A kì í fún pátákó ìtẹ̀wé, máòsì, pátákó ìfọwọ́kàn àti kọ́kọ́rọ́ mídíà ní ìfilọ̀ rárá.</value></data>
+  <data name="Settings_AssignOfferDesc" xml:space="preserve"><value>Nígbà tí ẹ̀rọ kan bá sopọ̀ nígbà tí ojú ewé ẹ̀rọ ìdarí àfarawé kan ṣí sílẹ̀, PadForge lè fúnni láti yàn án síbẹ̀, Ilé sì lè fún ẹ̀rọ tuntun ní ẹ̀rọ ìdarí àfarawé tirẹ̀. A kò yan nǹkan kan títí o fi gba ìfilọ̀ kan. A kì í fún pátákó ìtẹ̀wé, máòsì, pátákó ìfọwọ́kàn àti kọ́kọ́rọ́ mídíà ní ìfilọ̀ rárá.</value></data>
   <data name="Settings_AssignOfferNew" xml:space="preserve"><value>Fi àwọn ẹ̀rọ tuntun lọ ẹ̀rọ ìdarí àfarawé tí ó ṣí</value></data>
   <data name="Settings_AssignOfferNew_Tooltip" xml:space="preserve"><value>Àwọn ẹ̀rọ tí PadForge kò rí rí nìkan. Àwọn ẹ̀rọ tí ó ti mọ̀ ń sopọ̀ láìsí ìbéèrè.</value></data>
   <data name="Settings_AssignOfferEmpty" xml:space="preserve"><value>Fi ẹ̀rọ èyíkéyìí tí ń sopọ̀ lọ nígbà tí ẹ̀rọ ìdarí àfarawé tí ó ṣí kò ní ẹ̀rọ kankan</value></data>
@@ -4325,11 +4325,11 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Profiles_InFront_Match_Format" xml:space="preserve"><value>Níwájú báyìí: {0}, tí ó ń mú {1} ṣiṣẹ́</value></data>
   <data name="Profiles_InFront_NoGames_Format" xml:space="preserve"><value>Níwájú báyìí: {0}, kò sì sí profaili tí ó ní eré tí a ṣètò síbẹ̀</value></data>
   <data name="Profiles_ExternalControlTitle" xml:space="preserve"><value>Ìdarí láti òde</value></data>
-  <data name="Profiles_ExternalControlDescription" xml:space="preserve"><value>Launcher tàbí ìwé àṣẹ kan lè yí profaili padà nípasẹ̀ Automation. Profaili tí a yí padà lọ́nà yìí máa wà títí ìṣàfilọ́lẹ̀ náà yóò fi fi í sílẹ̀ tàbí tí ìwọ fúnra rẹ yóò fi yí profaili padà.</value></data>
-  <data name="Profiles_Automation_Commands" xml:space="preserve"><value>Automation ti tàn: àwọn ìṣàfilọ́lẹ̀ lè yí profaili padà</value></data>
-  <data name="Profiles_Automation_Read" xml:space="preserve"><value>Automation ti tàn: àwọn ìṣàfilọ́lẹ̀ lè yí profaili padà kí wọ́n sì ka àwọn ẹ̀rọ àti ètò</value></data>
-  <data name="Profiles_Automation_SendInputs" xml:space="preserve"><value>Automation ti tàn: àwọn ìṣàfilọ́lẹ̀ lè yí profaili padà, ka àwọn ẹ̀rọ àti ètò, kí wọ́n sì fi ìgbéwọlé ránṣẹ́</value></data>
-  <data name="Profiles_Automation_ChangeSettings" xml:space="preserve"><value>Automation ti tàn: àwọn ìṣàfilọ́lẹ̀ lè yí profaili padà, fi ìgbéwọlé ránṣẹ́ kí wọ́n sì yí ètò padà</value></data>
+  <data name="Profiles_ExternalControlDescription" xml:space="preserve"><value>Launcher tàbí ìwé àṣẹ kan lè yí profaili padà nípasẹ̀ Ìṣiṣẹ́ aládàáṣe. Profaili tí a yí padà lọ́nà yìí máa wà títí ìṣàfilọ́lẹ̀ náà yóò fi fi í sílẹ̀ tàbí tí ìwọ fúnra rẹ yóò fi yí profaili padà.</value></data>
+  <data name="Profiles_Automation_Commands" xml:space="preserve"><value>Ìṣiṣẹ́ aládàáṣe ti tàn: àwọn ìṣàfilọ́lẹ̀ lè yí profaili padà</value></data>
+  <data name="Profiles_Automation_Read" xml:space="preserve"><value>Ìṣiṣẹ́ aládàáṣe ti tàn: àwọn ìṣàfilọ́lẹ̀ lè yí profaili padà kí wọ́n sì ka àwọn ẹ̀rọ àti ètò</value></data>
+  <data name="Profiles_Automation_SendInputs" xml:space="preserve"><value>Ìṣiṣẹ́ aládàáṣe ti tàn: àwọn ìṣàfilọ́lẹ̀ lè yí profaili padà, ka àwọn ẹ̀rọ àti ètò, kí wọ́n sì fi ìgbéwọlé ránṣẹ́</value></data>
+  <data name="Profiles_Automation_ChangeSettings" xml:space="preserve"><value>Ìṣiṣẹ́ aládàáṣe ti tàn: àwọn ìṣàfilọ́lẹ̀ lè yí profaili padà, fi ìgbéwọlé ránṣẹ́ kí wọ́n sì yí ètò padà</value></data>
   <data name="Extras_OnCount_Format" xml:space="preserve"><value>{0} nínú {1} ló tàn</value></data>
   <data name="Common_MoreCount_Format" xml:space="preserve"><value>+{0}</value></data>
   <data name="Home_Device_Sending" xml:space="preserve"><value>Ń fi ìtẹ̀wọlé ránṣẹ́ báyìí</value></data>
@@ -4763,7 +4763,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions àti DependencyInjection.Abstractions, tí a kọ́ MCP C# SDK lé lórí, láti ọwọ́ Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Àwọn ìtọ́kasí Remote Play</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Bí Remote Play ṣe ń fi àwòrán àti ohùn ránṣẹ́, bí ó ṣe ń gba ìtẹ̀wọlé àti bí ó ṣe ń sopọ̀, tí a kà láti Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) àti nICEr rẹ̀ (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) àti ZeroTier (MPL-2.0). Ìwé àlàyé nìkan, kò sí kóòdù tí a fi sínú rẹ̀.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Bí Remote Play ṣe ń fi àwòrán àti ohùn ránṣẹ́, bí ó ṣe ń gba ìtẹ̀wọlé àti bí ó ṣe ń sopọ̀, tí a kà láti Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) àti nICEr rẹ̀ (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) àti ZeroTier (MPL-2.0). Ìwé àlàyé nìkan, kò sí kóòdù tí a fi sínú rẹ̀.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Àwọn ìtọ́kasí RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Àwọn overlay tí a ń fihàn nípasẹ̀ RivaTuner Statistics Server, tí a kọ ní ìlànà ìtò RTSSSharedMemory.h ti RivaTuner SDK (kò sí ìwé ìyọ̀nda tí a tẹ̀ jáde) bí CapFrameX (MIT) àti RTSSSharedMemoryNET (LGPL-3.0) ṣe ń kọ ọ́, àti bí Handheld Companion àti steam-deck-tools (CC BY-NC-SA 4.0) ṣe ń lò ó. Ìwé àlàyé nìkan, kò sí kóòdù tí a fi sínú rẹ̀.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Àwọn ìtọ́kasí olùbuwọ́lù ètò</value></data>
@@ -4817,7 +4817,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Settings_AppVersion" xml:space="preserve"><value>Ẹ̀yà ìṣàfilọ́lẹ̀</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>Ẹ̀yà SDL</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Ojú ìbòjú náà ń ṣe àkójọ àwọn ẹ̀rọ tí a so pọ̀ tí kò sopọ̀, pẹ̀lú orúkọ tí ojú ìwé Àwọn ẹ̀rọ ń fi hàn, ó sì ń sọ Gbogbo wọn ti sopọ̀ nígbà tí kò sí èyí tí ó sọnù.</value></data>
-  <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Ìbòrí náà ń ṣe àkójọ àwọn ẹ̀rọ tí a so pọ̀ tí kò sopọ̀, pẹ̀lú orúkọ tí ojú ìwé Àwọn ẹ̀rọ ń fi hàn, ó sì ń sọ Gbogbo wọn ti sopọ̀ nígbà tí kò sí èyí tí ó sọnù.</value></data>
+  <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Overlay náà ń ṣe àkójọ àwọn ẹ̀rọ tí a so pọ̀ tí kò sopọ̀, pẹ̀lú orúkọ tí ojú ìwé Àwọn ẹ̀rọ ń fi hàn, ó sì ń sọ Gbogbo wọn ti sopọ̀ nígbà tí kò sí èyí tí ó sọnù.</value></data>
   <data name="ScreenOverlay_Blank_NoPicture" xml:space="preserve"><value>Kò sí àwòrán tí a yàn.</value></data>
   <data name="ScreenOverlay_Blank_NoLightbar" xml:space="preserve"><value>Kò sí àwọ̀ lightbar DualShock 4 tàbí DualSense láti fihàn.</value></data>
   <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Ó ń tan Ẹ̀rọ ìdarí ìfọwọ́kàn tàbí pa á nínú profaili tí ó ń ṣiṣẹ́. Ṣètò rẹ̀ lórí ojú ìwé Ẹ̀rọ ìdarí ìfọwọ́kàn.</value></data>
@@ -4872,9 +4872,9 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Automation_Allowed_ConnectedNow" xml:space="preserve"><value>Ó ti sopọ̀ báyìí.</value></data>
   <data name="Automation_Allowed_LastUsed_Format" xml:space="preserve"><value>Ìlò tó kẹ́yìn: {0}.</value></data>
   <data name="Automation_Allowed_NeverUsed" xml:space="preserve"><value>A kò tíì lò ó.</value></data>
-  <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Ti sopọ̀: {0}. Tẹ̀ láti ṣí Automation.</value></data>
-  <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Lórí PC yìí: {0}. Láti wẹ́ẹ̀bù: {1}. Tẹ̀ láti ṣí Automation.</value></data>
-  <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Ti sopọ̀ láti wẹ́ẹ̀bù: {0}. Tẹ̀ láti ṣí Automation.</value></data>
+  <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Ti sopọ̀: {0}. Tẹ̀ láti ṣí Ìṣiṣẹ́ aládàáṣe.</value></data>
+  <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Lórí PC yìí: {0}. Láti wẹ́ẹ̀bù: {1}. Tẹ̀ láti ṣí Ìṣiṣẹ́ aládàáṣe.</value></data>
+  <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Ti sopọ̀ láti wẹ́ẹ̀bù: {0}. Tẹ̀ láti ṣí Ìṣiṣẹ́ aládàáṣe.</value></data>
   <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Àwọn tí ń wo PC yìí: {0}. Tẹ̀ láti ṣí Remote Play.</value></data>
   <data name="Main_Watched_Format" xml:space="preserve"><value>Àwọn tí ń wo PC yìí: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Ìsopọ̀ SDL</value></data>
@@ -4970,7 +4970,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="SdlMappingDialog_NoController_Format" xml:space="preserve"><value>Èyí ń yí bí a ṣe ń ka {0} padà. Kò sí lórí ẹ̀rọ ìdarí kankan, nítorí náà kò sí ìlà tí ó yípadà.</value></data>
   <data name="SdlMappingDialog_Shortcuts_Format" xml:space="preserve"><value>Àwọn ọ̀nà àbùjá profaili tí ń ka {0} ń pa àwọn ìgbéwọlé tí a ṣètò wọn sí mọ́.</value></data>
   <data name="SdlMappingDialog_Note" xml:space="preserve"><value>A pa ìlà náà mọ́ bí tìrẹ nínú PadForge.xml, ó sì borí gbogbo orísun míràn fún ẹ̀rọ yìí. Yọ tèmi kúrò ń dá ìlà àtijọ́ àti àwọn ìlà àtijọ́ padà.</value></data>
-  <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>A pa àwọn ìlà náà mọ́ bí tìrẹ nínú PadForge.xml, wọ́n sì borí gbogbo orísun míràn fún àwọn ẹ̀rọ wọn. Clear, lábẹ́ Síi ìlà Ibi ìpamọ́ ẹ̀rọ ìdarí, ń yọ wọ́n kúrò.</value></data>
+  <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>A pa àwọn ìlà náà mọ́ bí tìrẹ nínú PadForge.xml, wọ́n sì borí gbogbo orísun míràn fún àwọn ẹ̀rọ wọn. Pa rẹ́, lábẹ́ Síi ìlà Ibi ìpamọ́ ẹ̀rọ ìdarí, ń yọ wọ́n kúrò.</value></data>
   <data name="SdlMappingDialog_AddWindows_Format" xml:space="preserve"><value>Ìlà {0:N0} fún Windows.</value></data>
   <data name="SdlMappingDialog_AddWindows_One_Format" xml:space="preserve"><value>Ìlà {0:N0} fún Windows.</value></data>
   <data name="SdlMappingDialog_AddAll_Format" xml:space="preserve"><value>A ó fi gbogbo {0:N0} kún un. PadForge ń pa tó ìlà {1:N0} tìrẹ mọ́.</value></data>
@@ -5060,12 +5060,12 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Web_SignIn_Code" xml:space="preserve"><value>Lórí kọ̀ǹpútà rẹ, káàdì ìbéèrè PadForge ń béèrè nípa ìwọlé yìí. Gbà á láàyè níbẹ̀ kìkì bí káàdì náà bá fi kóòdù yìí hàn:</value></data>
   <data name="Web_SignIn_Moves" xml:space="preserve"><value>Ojú ìwé yìí máa tẹ̀síwájú fúnra rẹ̀ nígbà tí o bá dáhùn lórí kọ̀ǹpútà.</value></data>
   <data name="Web_SignIn_LocalWarning" xml:space="preserve"><value>Ìwọlé yìí ń padà sí ìṣàfilọ́lẹ̀ kan lórí kọ̀ǹpútà rẹ, ìṣàfilọ́lẹ̀ èyíkéyìí níbẹ̀ sì lè gba àdírẹ́sì yẹn.</value></data>
-  <data name="Web_SignIn_NotAccepting" xml:space="preserve"><value>PadForge kò gba olùrànlọ́wọ́ wẹ́ẹ̀bù tuntun báyìí. Lórí kọ̀ǹpútà rẹ, ṣí PadForge, lọ sí Àwọn àfikún, Automation, kí o sì tẹ Bẹ̀rẹ̀ sí í gbà lábẹ́ Àwọn olùrànlọ́wọ́ lórí wẹ́ẹ̀bù. Lẹ́yìn náà, tún wọlé.</value></data>
+  <data name="Web_SignIn_NotAccepting" xml:space="preserve"><value>PadForge kò gba olùrànlọ́wọ́ wẹ́ẹ̀bù tuntun báyìí. Lórí kọ̀ǹpútà rẹ, ṣí PadForge, lọ sí Àwọn àfikún, Ìṣiṣẹ́ aládàáṣe, kí o sì tẹ Bẹ̀rẹ̀ sí í gbà lábẹ́ Àwọn olùrànlọ́wọ́ lórí wẹ́ẹ̀bù. Lẹ́yìn náà, tún wọlé.</value></data>
   <data name="Web_SignIn_CannotGoOn" xml:space="preserve"><value>Ìwọlé yìí kò lè tẹ̀síwájú. Tún fi àdírẹ́sì PadForge kún un nínú olùrànlọ́wọ́ náà kí o sì wọlé.</value></data>
   <data name="Web_SignIn_Expired" xml:space="preserve"><value>Ìwọlé yìí ti parí. Tún wọlé láti inú olùrànlọ́wọ́ náà.</value></data>
   <data name="Web_Helper_Why_NotStarted" xml:space="preserve"><value>Windows kò bẹ̀rẹ̀ rẹ̀</value></data>
   <data name="Web_Helper_Why_Ended_Format" xml:space="preserve"><value>ó parí pẹ̀lú kóòdù {0}</value></data>
-  <data name="Web_Helper_AutomationOff" xml:space="preserve"><value>Automation wà ní pípa, nítorí náà kò sí olùrànlọ́wọ́ wẹ́ẹ̀bù tí ó lè dé PadForge. Ìrànṣẹ́ wẹ́ẹ̀bù náà máa bẹ̀rẹ̀ nígbà tí Automation bá tàn.</value></data>
+  <data name="Web_Helper_AutomationOff" xml:space="preserve"><value>Ìṣiṣẹ́ aládàáṣe wà ní pípa, nítorí náà kò sí olùrànlọ́wọ́ wẹ́ẹ̀bù tí ó lè dé PadForge. Ìrànṣẹ́ wẹ́ẹ̀bù náà máa bẹ̀rẹ̀ nígbà tí Ìṣiṣẹ́ aládàáṣe bá tàn.</value></data>
   <data name="Extras_Automation_Scripts_Checking" xml:space="preserve"><value>Ó ń ṣàyẹ̀wò…</value></data>
   <data name="Extras_Automation_Scripts_Installing" xml:space="preserve"><value>Ó ń fi sórí ẹ̀rọ…</value></data>
   <data name="Extras_Automation_Scripts_CheckFailed_Format" xml:space="preserve"><value>PadForge kò lè ṣàyẹ̀wò rẹ̀: {0}</value></data>
@@ -5108,7 +5108,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Net_Port_NoReservation_Format" xml:space="preserve"><value>Windows kò ní ìfipamọ́ kankan fún ìrànṣẹ́ PadForge lórí pọ́ọ̀tì {0}. Pa èyí kí o tún tàn án, PadForge yóò sì tún un ṣe.</value></data>
   <data name="Net_Port_Failed_Format" xml:space="preserve"><value>Ìrànṣẹ́ PadForge kò lè tẹ́tí sí pọ́ọ̀tì {0}. Yí pọ́ọ̀tì náà padà, tàbí pa èyí kí o tún tàn án.</value></data>
   <data name="Net_Helper_Retrying_Format" xml:space="preserve"><value>Ìrànṣẹ́ PadForge dúró ({0}). PadForge ń gbìyànjú láti bẹ̀rẹ̀ rẹ̀ ṣáá.</value></data>
-  <data name="Net_Helper_AutomationOff" xml:space="preserve"><value>Automation wà ní pípa, nítorí náà kò sí olùrànlọ́wọ́ lórí nẹ́tíwọ̀kì yìí tí ó lè dé PadForge. Ìrànṣẹ́ náà máa bẹ̀rẹ̀ nígbà tí Automation bá tàn.</value></data>
+  <data name="Net_Helper_AutomationOff" xml:space="preserve"><value>Ìṣiṣẹ́ aládàáṣe wà ní pípa, nítorí náà kò sí olùrànlọ́wọ́ lórí nẹ́tíwọ̀kì yìí tí ó lè dé PadForge. Ìrànṣẹ́ náà máa bẹ̀rẹ̀ nígbà tí Ìṣiṣẹ́ aládàáṣe bá tàn.</value></data>
   <data name="Net_NoAddress" xml:space="preserve"><value>PC yìí kò ní àdírẹ́sì lórí nẹ́tíwọ̀kì àdáni báyìí.</value></data>
   <data name="Net_Keys_Label" xml:space="preserve"><value>Àwọn olùrànlọ́wọ́ lórí nẹ́tíwọ̀kì yìí</value></data>
   <data name="Net_Key_Line_Format" xml:space="preserve"><value>{0}. A ṣe kọ́kọ́rọ́ rẹ̀ ní {1}, ìlò tó kẹ́yìn ní {2}.</value></data>
@@ -5124,9 +5124,9 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Net_Add_Level" xml:space="preserve"><value>Ìpele</value></data>
   <data name="Net_Add_Make" xml:space="preserve"><value>Ṣe kọ́kọ́rọ́</value></data>
   <data name="Net_Add_NoName" xml:space="preserve"><value>Fún un ní orúkọ.</value></data>
-  <data name="Net_Add_Full_Format" xml:space="preserve"><value>PadForge ń pa kọ́kọ́rọ́ nẹ́tíwọ́ọ̀kì {0} mọ́ ní pupọ̀ jù. Kọ́kọ́ fagilé ọ̀kan.</value></data>
+  <data name="Net_Add_Full_Format" xml:space="preserve"><value>PadForge ń pa kọ́kọ́rọ́ nẹ́tíwọ́ọ̀kì {0} mọ́ ní pupọ̀ jù. Kọ́kọ́ gba àyè ọ̀kan padà.</value></data>
   <data name="Net_Key_Title_Format" xml:space="preserve"><value>Kọ́kọ́rọ́ fún {0}</value></data>
-  <data name="Net_Key_Subtitle" xml:space="preserve"><value>Ó ń fi èyí hàn lẹ́ẹ̀kan. PadForge ń pa hash rẹ̀ nìkan mọ́, nítorí náà ṣàdàkọ rẹ̀ báyìí. Fagilé lábẹ́ Àwọn olùrànlọ́wọ́ lórí nẹ́tíwọ̀kì yìí ń fòpin sí i.</value></data>
+  <data name="Net_Key_Subtitle" xml:space="preserve"><value>Ó ń fi èyí hàn lẹ́ẹ̀kan. PadForge ń pa hash rẹ̀ nìkan mọ́, nítorí náà ṣàdàkọ rẹ̀ báyìí. Gba àyè padà lábẹ́ Àwọn olùrànlọ́wọ́ lórí nẹ́tíwọ̀kì yìí ń fòpin sí i.</value></data>
   <data name="Net_Key_Label" xml:space="preserve"><value>Kọ́kọ́rọ́</value></data>
   <data name="Net_Key_For" xml:space="preserve"><value>Fún</value></data>
   <data name="Net_Key_Line_Label" xml:space="preserve"><value>Ohun tí o máa lẹ̀</value></data>
@@ -5143,7 +5143,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Reach_Line_Own" xml:space="preserve"><value>Ó ń darí àwọn ẹ̀rọ tirẹ̀ nìkan. Ó ṣì ń ka gbogbo ẹ̀rọ.</value></data>
   <data name="Reach_LocalCommands" xml:space="preserve"><value>Àwọn àṣẹ láti ìlà àṣẹ ṣì ń dé PadForge, bí wọ́n ṣe ń ṣe fún gbogbo ìṣàfilọ́lẹ̀.</value></data>
   <data name="Automation_Consent_OwnDevices" xml:space="preserve"><value>Ó ń béèrè láti darí àwọn ẹ̀rọ tirẹ̀ nìkan.</value></data>
-  <data name="Automation_Consent_AsksOnceReach" xml:space="preserve"><value>Ó ń béèrè lẹ́ẹ̀kan. O lè yọ ọ́ kúrò tàbí yí ààlà rẹ̀ padà lórí ojú ìwé Automation.</value></data>
+  <data name="Automation_Consent_AsksOnceReach" xml:space="preserve"><value>Ó ń béèrè lẹ́ẹ̀kan. O lè yọ ọ́ kúrò tàbí yí ààlà rẹ̀ padà lórí ojú ìwé Ìṣiṣẹ́ aládàáṣe.</value></data>
   <data name="Reach_Pick_Title" xml:space="preserve"><value>Yan àwọn ẹ̀rọ</value></data>
   <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} lè darí àwọn ẹ̀rọ tirẹ̀ àti èyí tí o sàmì sí. Ó ṣì ń ka gbogbo ẹ̀rọ.</value></data>
   <data name="Reach_Pick_None" xml:space="preserve"><value>Kò sí ẹ̀rọ kankan lórí ojú ìwé Àwọn ẹ̀rọ.</value></data>
@@ -5179,7 +5179,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Answer_Pair_NotHidden" xml:space="preserve"><value>Windows kò fi fèrèsé yìí pamọ́ fún gbígba ìbòjú sílẹ̀, nítorí náà kò fi kóòdù kankan hàn.</value></data>
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>A ti ti kóòdù tí a tẹ̀ lẹ́yìn ìgbìyànjú àṣìṣe márùn ún. Kóòdù QR náà ṣì ń ṣiṣẹ́ títí di {0}.</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>Àkókò kóòdù náà ti tán. So ẹ̀rọ kan pọ̀ ń ṣe tuntun.</value></data>
-  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge ń pa kọ́kọ́rọ́ nẹ́tíwọ́ọ̀kì {0} mọ́ ní pupọ̀ jù. Kọ́kọ́ fagilé e.</value></data>
+  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge ń pa kọ́kọ́rọ́ nẹ́tíwọ́ọ̀kì {0} mọ́ ní pupọ̀ jù. Kọ́kọ́ gba àyè rẹ̀ padà.</value></data>
   <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Ìpamọ́ agbára</value></data>
   <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Fúyẹ́</value></data>
   <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Dọ́gba</value></data>
@@ -5334,11 +5334,12 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>PadForge kò rí Python kankan: kò sí èyí tí a forúkọ rẹ̀ sílẹ̀, tí a fi sórí ẹ̀rọ láti Microsoft Store, tí py launcher kan ṣe àkójọ rẹ̀, tàbí tí ó wà lórí PATH rẹ.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Kò sí Python tí PadForge rí tí ó dáhùn láàrín àáyá {0}.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Ìṣiṣẹ́ náà kò fúnni ní ìdí kankan tí PadForge mọ̀.</value></data>
-  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Kò sí pad tí a yàn. Yan ọ̀kan lábẹ́ Pads, tàbí ṣe ọ̀kan pẹ̀lú Pad tuntun.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Kò sí pad tí a yàn. Yan ọ̀kan lábẹ́ Àwọn pádì, tàbí ṣe ọ̀kan pẹ̀lú Pad tuntun.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Pádì tí a yàn kò sí mọ́. Yan òmíràn lábẹ́ Àwọn pádì.</value></data>
   <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Ẹ́ńjìnnì ti dúró. Pádì náà yóò hàn nígbà tí ó bá bẹ̀rẹ̀.</value></data>
   <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>ìbòjú àkọ́kọ́</value></data>
   <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>ìbòjú {0}</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Àwọn pádì</value></data>
   <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Kò tíì sí pad kankan. Pad tuntun ń ṣe ọ̀kan láti inú àpẹẹrẹ ìbẹ̀rẹ̀ kan, ó sì ń ṣí Arrange lórí ìbòjú.</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Pad tuntun</value></data>
   <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Pad tí a ń fihàn</value></data>
@@ -5453,7 +5454,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Mapping_Stage_Format" xml:space="preserve"><value>{0}: {1}, {2}, {3} ms</value></data>
   <data name="Mapping_StageNoWait_Format" xml:space="preserve"><value>{0}: {1}, {2}</value></data>
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Ó ń bẹ̀rẹ̀ ìṣàfilọ́lẹ̀ yìí nígbà tí ó bá ṣí: {0}.</value></data>
-  <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD fi ẹ̀rọ ìdarí yìí pamọ́ fún àwọn eré. Tan Hide from Games fún un lórí ojú ìwé Àwọn ẹ̀rọ.</value></data>
+  <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD fi ẹ̀rọ ìdarí yìí pamọ́ fún àwọn eré. Tan Fi pamọ́ fún àwọn eré fún un lórí ojú ìwé Àwọn ẹ̀rọ.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge kò ní irú ètò bẹ́ẹ̀: {0}</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Ẹ̀rọ ìdarí àfarawé Xbox kò ní ìṣípòpadà. Yan irú ẹ̀rọ ìdarí PlayStation tàbí Nintendo láti fi ìṣípòpadà ránṣẹ́.</value></data>
   <data name="Osk_Style_Wheel" xml:space="preserve"><value>Kẹ̀kẹ́</value></data>
@@ -5481,6 +5482,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Èyí tó kàn</value></data>
   <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Ó ń yan sẹ́ẹ̀lì tó wà ní apá ọ̀tún, ó sì ń fo àwọn sẹ́ẹ̀lì tí a kò ṣètò nǹkankan sí.</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Ṣí fún àpótí ọ̀rọ̀</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Nínú àwọn ìṣàfilọ́lẹ̀ Windows àti àwọn aṣàwákiri, láìsí bọ́tìnnì kankan. Àwọn eré máa ń ya àpótí ọ̀rọ̀ tiwọn, èyí tí kì í ṣí pátákó ìtẹ̀wé.</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Àwọn bọ́tìnnì iwájú</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Àwọn ìdarí pátákó ìtẹ̀wé</value></data>
   <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Gbogbo ìdarí pátákó ìtẹ̀wé ni a ti gbà sílẹ̀.</value></data>
@@ -5545,8 +5547,10 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Ó ń jẹ́ kí àwọn ìgbéwọlé tí o ti so pọ̀ nìkan má ṣe dé ọ̀dọ̀ àwọn ìṣàfilọ́lẹ̀ míràn. Gbogbo ìyókù ń kọjá lọ.</value></data>
   <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Dí {0}</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Ṣí àkójọ àṣàyàn: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Ó ń ṣí ọ̀kan nínú àwọn àkójọ àṣàyàn àyè yìí bí ẹni pé a ti tẹ Ṣí pẹ̀lú rẹ̀. Àkójọ àṣàyàn tí ó wà ní ṣíṣí lórí àyè yìí máa pa dé, tuntun náà yóò sì pa dé gẹ́gẹ́ bí ètò tirẹ̀. Nígbà tí ìpele rẹ̀ kò bá ṣiṣẹ́, ohunkóhun kò ní ṣẹlẹ̀.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Àwọn àkójọ àṣàyàn abẹ́ rẹ̀ ti di àkójọ àṣàyàn tí ó dá dúró. Ọ̀kọ̀ọ̀kan máa ń ṣí nígbà tí o bá fi ọ̀pá sílẹ̀ lórí àyè rẹ̀.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Ó ń ṣí ọ̀kan nínú àwọn àkójọ àṣàyàn àyè yìí bí ẹni pé a ti tẹ Ṣí pẹ̀lú rẹ̀. Àkójọ àṣàyàn tí ó wà ní ṣíṣí lórí àyè yìí máa pa dé, tuntun náà yóò sì pa dé gẹ́gẹ́ bí ètò tirẹ̀. Nígbà tí ìpele rẹ̀ kò bá ṣiṣẹ́, ohunkóhun kò ní ṣẹlẹ̀. Radial Ring, Touch Grid tàbí Hotbar máa ń ṣí kìkì nígbà tí ẹ̀rọ kan tí a yàn sí àyè yìí bá lè darí rẹ̀.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Àwọn àkójọ àṣàyàn abẹ́ rẹ̀ ti di àkójọ àṣàyàn tí ó dá dúró. Ọ̀kọ̀ọ̀kan máa ń ṣí nígbà tí o bá fi ìdarí sílẹ̀ lórí àyè rẹ̀.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Ó máa ń mú ohun tí a yàn ṣiṣẹ́ nígbà tí o bá fi ìdarí sílẹ̀ tàbí nígbà tí ìpele náà bá parí. A kò lo bọ́tìnnì Apply ti reWASD.</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Ìgbéwọlé èyíkéyìí lórí ẹ̀rọ tí a yàn sí àyè yìí, títí kan ìfarajúwe touchpad tàbí sẹ́ẹ̀lì àkójọ àṣàyàn, tàbí méjì tí a dì mú papọ̀. Opens On ló ń pinnu bí títẹ̀ rẹ̀ ṣe ń ṣí àkójọ àṣàyàn tí ó sì ń pa á dé, nígbà náà Darí pẹ̀lú kàn ń gbé àmì ìfihàn kiri ni. Nígbà tí Ṣí pẹ̀lú bá ṣófo, ìlà ọ̀rọ̀ tí ó wà nísàlẹ̀ rẹ̀ ń sọ ohun tí ó ń ṣí àkójọ àṣàyàn.</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Ṣí pẹ̀lú</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Ìgbéwọlé èyíkéyìí lórí ẹ̀rọ tí a yàn sí àyè yìí, títí kan ìfarajúwe touchpad tàbí sẹ́ẹ̀lì àkójọ àṣàyàn, tàbí méjì tí a dì mú papọ̀. Ìgbéwọlé kan náà ló ń pa pátákó ìtẹ̀wé dé, àyàfi tí ìdarí pátákó ìtẹ̀wé kan bá ń lò ó pẹ̀lú. Tí ó bá ṣófo, pátákó ìtẹ̀wé kò ní ìgbéwọlé tirẹ̀ tí ó ń ṣí i.</value></data>
 </root>

@@ -1006,7 +1006,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>ಮತ್ತು {0} ಇನ್ನಷ್ಟು</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{1} ರಲ್ಲಿ {0}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>{0} ರಲ್ಲಿ ಉತ್ತರ ಬರದಿದ್ದರೆ ಅದನ್ನು ಬೇಡ ಎಂದು ಪರಿಗಣಿಸಲಾಗುತ್ತದೆ.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>OpenTrack ಜೊತೆಗೆ ಮತ್ತು ತನ್ನ UDP ಔಟ್‌ಪುಟ್ ಕಳುಹಿಸುವ ಅಥವಾ FreeTrack 2.0 ಹಂಚಿದ ಮೆಮೊರಿಗೆ ಬರೆಯುವ ಯಾವುದೇ ಟ್ರ್ಯಾಕರ್ ಜೊತೆಗೆ, ಮತ್ತು ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಸೆಷನ್ ಚಲಾಯಿಸಬಲ್ಲ ಈ ಯಂತ್ರದ OpenXR ರನ್‌ಟೈಮ್ ಜೊತೆಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>OpenTrack ಜೊತೆಗೆ ಮತ್ತು OpenTrack-ನ UDP ಔಟ್‌ಪುಟ್ ಕಳುಹಿಸುವ ಅಥವಾ FreeTrack 2.0 ಹಂಚಿದ ಮೆಮೊರಿಗೆ ಬರೆಯುವ ಯಾವುದೇ ಟ್ರ್ಯಾಕರ್ ಜೊತೆಗೆ, ಮತ್ತು ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಸೆಷನ್ ಚಲಾಯಿಸಬಲ್ಲ ಈ ಯಂತ್ರದ OpenXR ರನ್‌ಟೈಮ್ ಜೊತೆಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Logitech G-ಕೀಗಳನ್ನು ಓದಿ</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Logitech G-key SDK ಮೂಲಕ G-ಕೀಗಳನ್ನು ಓದುತ್ತದೆ. Logitech Gaming Software 8.55 ಅಥವಾ ಹೊಸದು ಚಾಲನೆಯಲ್ಲಿರಬೇಕು. ಆ ಸಾಫ್ಟ್‌ವೇರ್‌ನಲ್ಲಿ, PadForge ಪ್ರೊಫೈಲ್‌ನ ಪ್ರತಿ ಕೀಗೆ G-key command ಅನ್ನು ಎಳೆದು ಬಿಡಿ. ಆ ಪ್ರೊಫೈಲ್ ಅನ್ನು ಶಾಶ್ವತಗೊಳಿಸಿ, ಇಲ್ಲದಿದ್ದರೆ ಅದರ ವಿಂಡೋ ಮುಂದಿರುವಾಗ ಮಾತ್ರ ಕೀಗಳು PadForge ಅನ್ನು ತಲುಪುತ್ತವೆ. G600 ಅಥವಾ G300 ಮೌಸ್ ಸಹ ಆನ್-ಬೋರ್ಡ್ ಮೆಮೊರಿ ಮೋಡ್‌ನಿಂದ ಹೊರಗಿರಬೇಕು.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>ಈ ಯಂತ್ರದಲ್ಲಿ Logitech G-key SDK ಇಲ್ಲ. ಇದು Logitech Gaming Software 8.55 ಅಥವಾ ಹೊಸದರೊಂದಿಗೆ ಸ್ಥಾಪನೆಯಾಗುತ್ತದೆ.</value></data>
@@ -1118,7 +1118,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>ನೀವು ಮುಚ್ಚು ಕ್ಲಿಕ್ ಮಾಡಿದಾಗ ಅಥವಾ Alt+F4 ಒತ್ತಿದಾಗ PadForge ಚಾಲನೆಯಲ್ಲಿರಲಿ. ನಿರ್ಗಮಿಸಲು ಸಿಸ್ಟಮ್ ಟ್ರೇ ಮೆನುವಿನಲ್ಲಿ ನಿರ್ಗಮಿಸು ಬಳಸಿ.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>ನೀವು ವಿಂಡೋವನ್ನು ಮಿನಿಮೈಸ್ ಮಾಡಿದಾಗ PadForge ಅನ್ನು ಟಾಸ್ಕ್‌ಬಾರ್‌ನಲ್ಲಿ ಅಲ್ಲ, ಅಧಿಸೂಚನಾ ಪ್ರದೇಶದಲ್ಲಿ ಇರಿಸಿ.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge ಅನ್ನು ಸಿಸ್ಟಮ್ ಟ್ರೇಯಲ್ಲಿ ಪ್ರಾರಂಭಿಸಿ, ಅಥವಾ ಸಿಸ್ಟಮ್ ಟ್ರೇಗೆ ಮಿನಿಮೈಸ್ ಮಾಡಿ ಆಫ್ ಇದ್ದಾಗ ಟಾಸ್ಕ್‌ಬಾರ್‌ನಲ್ಲಿ ಮಿನಿಮೈಸ್ ಮಾಡಿ ಪ್ರಾರಂಭಿಸಿ. ಅದು ಎಂದಿನಂತೆ ಚಲಿಸುತ್ತದೆ ಮತ್ತು ಮ್ಯಾಪ್ ಮಾಡುತ್ತದೆ.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>ನೀವು Windows ಗೆ ಸೈನ್ ಇನ್ ಆದಾಗ PadForge ತಾನಾಗಿ ಪ್ರಾರಂಭವಾಗಲಿ. ಇದು ಆನ್ ಇರುವಾಗ, ಶಾರ್ಟ್‌ಕಟ್, ಸ್ಕ್ರಿಪ್ಟ್ ಅಥವಾ ಇನ್ನೊಂದು ಪ್ರೋಗ್ರಾಂನಿಂದಲೂ PadForge Windows ನ ಪ್ರಾಂಪ್ಟ್ ಇಲ್ಲದೆ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>ನೀವು Windows ಗೆ ಸೈನ್ ಇನ್ ಆದಾಗ PadForge ತಾನಾಗಿ ಪ್ರಾರಂಭವಾಗಲಿ.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge {0} ನಿಂದ ಚಲಿಸುತ್ತಿದೆ.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge ಒಂದೇ ಪ್ರತಿ ಚಲಿಸುವಂತೆ ಮಾಡುವ ಲಾಕ್ ಅನ್ನು ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಅದು ಪ್ರಾರಂಭವಾಗಲಿಲ್ಲ.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>ಯಾವಾಗಲೂ ಸಿಸ್ಟಮ್ ಟ್ರೇನಲ್ಲಿ ತೋರಿಸಿ</value></data>
@@ -1935,8 +1935,8 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>ಬೆಳಕು</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>ಬೆಳಕು</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>ನಿಯೋಜಿಸಲಾದ ಭೌತಿಕ ಕಂಟ್ರೋಲರ್‌ನಲ್ಲಿ ಲೈಟ್ ಬಾರ್‌ನ ಮೂಲ ಬಣ್ಣ ಮತ್ತು ಆಡಿಯೊ ವರ್ತನೆಯನ್ನು ಹೊಂದಿಸಿ. ಆಟವು ಬರೆದಿದ್ದರೆ ಅದೇ ಅನ್ವಯಿಸುತ್ತದೆ. ಯಾವುದೇ ಆಟ ಲೈಟ್ ಬಾರ್ ನಡೆಸದಿರುವಾಗ ಬಳಕೆದಾರ ಸೆಟ್ಟಿಂಗ್ಸ್ ಅನ್ವಯಿಸುತ್ತವೆ.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>ಪ್ಲೇಯರ್ ಸಂಖ್ಯೆಗೆ ಹೊಂದಿಸಿದಾಗ, ಪ್ಯಾಡ್ ನಿಷ್ಕ್ರಿಯವಾಗಿರುವಾಗ ತನ್ನ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ನ ಪ್ಲೇಯರ್ ಗುರುತನ್ನು ತೋರಿಸುತ್ತದೆ: ಲೈಟ್ ಬಾರ್‌ನಲ್ಲಿ Sony ಪ್ಲೇಯರ್ ಬಣ್ಣ (1 ನೀಲಿ, 2 ಕೆಂಪು, 3 ಹಸಿರು, 4 ಗುಲಾಬಿ) ಮತ್ತು DualSense ನಲ್ಲಿ ಹೊಂದುವ ಪ್ಲೇಯರ್ ಸೂಚಕ ದೀಪಗಳು. ಒಂದೇ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ನ ಪ್ರತಿ ಸಾಧನವೂ ಅದೇ ಸಂಖ್ಯೆಯನ್ನು ತೋರಿಸುತ್ತದೆ. ಆಟವು ಬೆಳಕನ್ನು ಬರೆದಾಗಲೆಲ್ಲಾ ನಿಯಂತ್ರಣ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ. ಇಲ್ಲಿ ಹೊಂದಿಸಿದ ಬೇರೆ ಯಾವುದೇ ಮೋಡ್ ಪ್ಲೇಯರ್ ಬಣ್ಣವನ್ನು ಬದಲಾಯಿಸುತ್ತದೆ, ಮತ್ತು ಆಫ್ ಬೆಳಕನ್ನು ಸಂಪೂರ್ಣ ಕತ್ತಲಾಗಿಸುತ್ತದೆ.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>ನಿಯೋಜಿಸಲಾದ ಭೌತಿಕ ಕಂಟ್ರೋಲರ್‌ನಲ್ಲಿ ಲೈಟ್ ಬಾರ್‌ನ ಮೂಲ ಬಣ್ಣ ಮತ್ತು ಆಡಿಯೊ ವರ್ತನೆಯನ್ನು ಹೊಂದಿಸಿ. ಯಾವುದೇ ಆಟ ಲೈಟ್ ಬಾರ್ ನಡೆಸದಿರುವಾಗ ಬಳಕೆದಾರ ಸೆಟ್ಟಿಂಗ್ಸ್ ಅನ್ವಯಿಸುತ್ತವೆ.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>ಪ್ಲೇಯರ್ ಸಂಖ್ಯೆಗೆ ಹೊಂದಿಸಿದಾಗ, ಪ್ಯಾಡ್ ನಿಷ್ಕ್ರಿಯವಾಗಿರುವಾಗ ತನ್ನ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ನ ಪ್ಲೇಯರ್ ಗುರುತನ್ನು ತೋರಿಸುತ್ತದೆ: ಲೈಟ್ ಬಾರ್‌ನಲ್ಲಿ Sony ಪ್ಲೇಯರ್ ಬಣ್ಣ (1 ನೀಲಿ, 2 ಕೆಂಪು, 3 ಹಸಿರು, 4 ಗುಲಾಬಿ) ಮತ್ತು DualSense ನಲ್ಲಿ ಹೊಂದುವ ಪ್ಲೇಯರ್ ಸೂಚಕ ದೀಪಗಳು. ಒಂದೇ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ನ ಪ್ರತಿ ಸಾಧನವೂ ಅದೇ ಸಂಖ್ಯೆಯನ್ನು ತೋರಿಸುತ್ತದೆ. ಇಲ್ಲಿ ಹೊಂದಿಸಿದ ಬೇರೆ ಯಾವುದೇ ಮೋಡ್ ಪ್ಲೇಯರ್ ಬಣ್ಣವನ್ನು ಬದಲಾಯಿಸುತ್ತದೆ, ಮತ್ತು ಆಫ್ ಬೆಳಕನ್ನು ಸಂಪೂರ್ಣ ಕತ್ತಲಾಗಿಸುತ್ತದೆ.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>ಈ ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್ DualSense ಲೈಟ್ ಬಾರ್ ಹೊಂದಿರುವ ಅದೇ ಮೋಡ್‌ಗಳಲ್ಲಿ ಸಾಧನವನ್ನು ಬೆಳಗಿಸುತ್ತದೆ, ಈ ಕಂಟ್ರೋಲರ್‌ಗೆ ಮಾತ್ರ ಇಲ್ಲಿ ಹೊಂದಿಸಲಾಗುತ್ತದೆ. PlayStation ವರ್ಚುವಲ್ ಕಂಟ್ರೋಲರ್‌ನಲ್ಲಿ, ಲೈಟ್ ಬಾರ್ ಬರೆಯುವ ಆಟವು DualSense ನಲ್ಲಿ ಮಾಡುವಂತೆಯೇ ನಿಯಂತ್ರಣ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>ಈ ಸಾಧನದ ಬೆಳಕನ್ನು ನಿಯಂತ್ರಿಸಿ</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>ಬೆಳಕಿನ ನಿಯಂತ್ರಣ</value></data>
@@ -1989,7 +1989,7 @@
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>ಮೌಸ್‌ಪ್ಯಾಡ್‌ಗಳು, ಹೆಡ್‌ಸೆಟ್‌ಗಳು ಮತ್ತು ಹೆಡ್‌ಸೆಟ್ ಸ್ಟ್ಯಾಂಡ್‌ಗಳು</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>ಆಟಗಳು ಬೆಳಕನ್ನು ಬರೆದಾಗಲೆಲ್ಲಾ ನಿಯಂತ್ರಣ ತೆಗೆದುಕೊಳ್ಳುತ್ತವೆ.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>ಆಟದ ಬಣ್ಣವನ್ನು ಉಳಿಸಿಕೊಳ್ಳಿ</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>ಆಟವು ಹೊಂದಿಸಿದ ಬೆಳಕನ್ನು ಈ ಸಾಧನ ಎಷ್ಟು ಹೊತ್ತು ಉಳಿಸಿಕೊಳ್ಳುತ್ತದೆ ಎಂಬುದು. ರಂಬಲ್ ಸೇರಿದಂತೆ ಆಟದ ಯಾವುದೇ ಬಗೆಯ ಕೊನೆಯ ಔಟ್‌ಪುಟ್‌ನಿಂದ ಇದನ್ನು ಎಣಿಸಲಾಗುತ್ತದೆ. ನಂತರ ಪ್ಲೇಯರ್ ಬಣ್ಣ ಮರಳುತ್ತದೆ. "ಆಟ ಮುಚ್ಚುವವರೆಗೆ" ಆಯ್ಕೆಯು ಆಟದ ಪ್ರೋಗ್ರಾಂ ಕೊನೆಗೊಳ್ಳುವವರೆಗೆ ಅದನ್ನು ಉಳಿಸುತ್ತದೆ. ಅದು ಯಾವ ಪ್ರೋಗ್ರಾಂ ಎಂದು PadForge ಗುರುತಿಸದಿದ್ದರೆ, ಬೆಳಕನ್ನು 15 ಸೆಕೆಂಡುಗಳ ಕಾಲ ಉಳಿಸಿಕೊಳ್ಳಲಾಗುತ್ತದೆ.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>ಆಟವು ಹೊಂದಿಸಿದ ಬೆಳಕನ್ನು ಈ ಸಾಧನ ಎಷ್ಟು ಹೊತ್ತು ಉಳಿಸಿಕೊಳ್ಳುತ್ತದೆ ಎಂಬುದು. ರಂಬಲ್ ಸೇರಿದಂತೆ ಆಟದ ಯಾವುದೇ ಬಗೆಯ ಕೊನೆಯ ಔಟ್‌ಪುಟ್‌ನಿಂದ ಇದನ್ನು ಎಣಿಸಲಾಗುತ್ತದೆ. ನಂತರ ಪ್ಲೇಯರ್ ಬಣ್ಣ ಮರಳುತ್ತದೆ. "ಆಟ ಮುಚ್ಚುವವರೆಗೆ" ಆಯ್ಕೆಯು ಆಟದ ಪ್ರೋಗ್ರಾಂ ಚಾಲನೆಯಲ್ಲಿರುವವರೆಗೆ ಅದನ್ನು ಉಳಿಸುತ್ತದೆ, ಮತ್ತು ಆಟದ ಕೊನೆಯ ಔಟ್‌ಪುಟ್ ನಂತರ ಕನಿಷ್ಠ 15 ಸೆಕೆಂಡುಗಳ ಕಾಲ ಉಳಿಸುತ್ತದೆ. ಅದು ಯಾವ ಪ್ರೋಗ್ರಾಂ ಎಂದು PadForge ಗುರುತಿಸದಿದ್ದರೆ, ಬೆಳಕು ಆ 15 ಸೆಕೆಂಡುಗಳ ಕಾಲ ಉಳಿಯುತ್ತದೆ.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>ಆಟ ಮುಚ್ಚುವವರೆಗೆ</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>ಹೆಕ್ಸ್</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>ಆರು-ಅಂಕಿಯ ಹೆಕ್ಸ್ ಬಣ್ಣ (RRGGBB ಅಥವಾ #RRGGBB) ನಮೂದಿಸಿ, ಅನ್ವಯಿಸಲು Enter ಒತ್ತಿ ಅಥವಾ ಹೊರಗೆ ಕ್ಲಿಕ್ ಮಾಡಿ.</value></data>
@@ -2270,14 +2270,14 @@
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>ಕಸ್ಟಮ್ Y ಮರುಹೊಂದಿಸಿ</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>ಕ್ಲಿಕ್ ಮರುಹೊಂದಿಸಿ</value></data>
   <data name="Menu_Reset_HostHalf" xml:space="preserve"><value>ಪ್ಯಾಡ್ ಅರ್ಧವನ್ನು ಮರುಹೊಂದಿಸಿ</value></data>
-  <data name="Menu_Reset_FireMode" xml:space="preserve"><value>ಫೈರ್ ಮೋಡ್ ಮರುಹೊಂದಿಸಿ</value></data>
+  <data name="Menu_Reset_FireMode" xml:space="preserve"><value>ನಡೆಸುವ ಮೋಡ್ ಮರುಹೊಂದಿಸಿ</value></data>
   <data name="Menu_Reset_Deadzone" xml:space="preserve"><value>ತೊಡಗಿಸುವ ಡೆಡ್ ಜೋನ್ ಮರುಹೊಂದಿಸಿ</value></data>
   <data name="Menu_Reset_Geometry" xml:space="preserve"><value>ಮೆನು ಜ್ಯಾಮಿತಿಯನ್ನು ಮರುಹೊಂದಿಸಿ</value></data>
   <data name="Menu_Reset_Cell" xml:space="preserve"><value>ಸೆಲ್ ಮರುಹೊಂದಿಸಿ</value></data>
   <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>ಸಂವೇದನಾಶೀಲತೆಯನ್ನು ಮರುಹೊಂದಿಸಿ</value></data>
   <data name="Common_Reset_DeadZone" xml:space="preserve"><value>ಡೆಡ್ ಜೋನ್ ಮರುಹೊಂದಿಸಿ</value></data>
   <data name="Macro_Reset_HoldTime" xml:space="preserve"><value>ಹಿಡಿತದ ಸಮಯವನ್ನು ಮರುಹೊಂದಿಸಿ</value></data>
-  <data name="Macro_Reset_PressWindow" xml:space="preserve"><value>ಒತ್ತುವ ವಿಂಡೋ ಮರುಹೊಂದಿಸಿ</value></data>
+  <data name="Macro_Reset_PressWindow" xml:space="preserve"><value>ಒತ್ತುವಿಕೆ ಅವಧಿಯನ್ನು ಮರುಹೊಂದಿಸಿ</value></data>
   <data name="Macro_Reset_Interval" xml:space="preserve"><value>ಅಂತರವನ್ನು ಮರುಹೊಂದಿಸಿ</value></data>
   <data name="Macro_Reset_SlowInterval" xml:space="preserve"><value>ನಿಧಾನ ಅಂತರವನ್ನು ಮರುಹೊಂದಿಸಿ</value></data>
   <data name="Macro_Reset_InsetX" xml:space="preserve"><value>ಇನ್‌ಸೆಟ್ X ಮರುಹೊಂದಿಸಿ</value></data>
@@ -3127,9 +3127,9 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>ವೇಗವರ್ಧನೆ</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>ದರ-ಆಧಾರಿತ ಗಳಿಕೆ. 0 = ಆಫ್ (ರೇಖೀಯ ಅಳತೆ). ಹೆಚ್ಚಿನ ಮೌಲ್ಯಗಳು ನಿಧಾನ ಚಲನೆಗಳನ್ನು ಹಾಗೆಯೇ ಹಾದುಹೋಗಲು ಬಿಟ್ಟು ವೇಗದ ಚಲನೆಗಳನ್ನು ವರ್ಧಿಸುತ್ತವೆ. ನಿಖರ ಗುರಿ ಮತ್ತು ತ್ವರಿತ ತಿರುವುಗಳನ್ನು ಸಂಯೋಜಿಸಲು ಉಪಯುಕ್ತ.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>ಫಲಿತಾಂಶ ವಕ್ರರೇಖೆ</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>ಪ್ರತಿಕ್ರಿಯೆಯ ಆಕಾರವನ್ನು ಬದಲಿಸುತ್ತದೆ. ರೇಖೀಯ = ಹಾಗೆಯೇ ಹಾದುಹೋಗುವುದು. ತೀವ್ರ = x² (ನಿಧಾನ ನಿಧಾನವಾಗಿಯೇ ಉಳಿಯುತ್ತದೆ, ವೇಗ ವರ್ಧಿಸುತ್ತದೆ). ಸಡಿಲ = √x (ನಿಧಾನ ವರ್ಧಿಸುತ್ತದೆ, ವೇಗ ಸ್ಯಾಚುರೇಟ್ ಆಗುತ್ತದೆ). ವಿಶಾಲ / ExtraWide ತೀವ್ರ ಮತ್ತು ಸ್ಯಾಚುರೇಟೆಡ್ ನಡುವೆ ಇರುತ್ತವೆ. ವೇಗವರ್ಧನೆಯೊಂದಿಗೆ ಸಂಯೋಜನೆಯಾಗುತ್ತದೆ.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>ಪ್ರತಿಕ್ರಿಯೆಯ ಆಕಾರವನ್ನು ಬದಲಿಸುತ್ತದೆ. ರೇಖೀಯ = ಹಾಗೆಯೇ ಹಾದುಹೋಗುವುದು. ತೀವ್ರ = x² (ನಿಧಾನ ನಿಧಾನವಾಗಿಯೇ ಉಳಿಯುತ್ತದೆ, ವೇಗ ವರ್ಧಿಸುತ್ತದೆ). ಸಡಿಲ = √x (ನಿಧಾನ ವರ್ಧಿಸುತ್ತದೆ, ವೇಗ ಸ್ಯಾಚುರೇಟ್ ಆಗುತ್ತದೆ). ವಿಶಾಲ / ಅತಿ ವಿಶಾಲ ತೀವ್ರ ಮತ್ತು ಸ್ಯಾಚುರೇಟೆಡ್ ನಡುವೆ ಇರುತ್ತವೆ. ವೇಗವರ್ಧನೆಯೊಂದಿಗೆ ಸಂಯೋಜನೆಯಾಗುತ್ತದೆ.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>ಘಟಕಗಳು</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>ಸಂವೇದನಾಶೀಲತೆ ಘಟಕದ ಪ್ರದರ್ಶನ. ಗುಣಕ ಎಂದರೆ ಆಂತರಿಕ × ಅಳತೆ (1 = ಮೂಲ). DegPerScreenTurn Steam ಶೈಲಿಯದು: ಒಂದು ಪೂರ್ಣ ಪರದೆ ತಿರುವಿಗೆ ಕಂಟ್ರೋಲರ್ ಭೌತಿಕವಾಗಿ ತಿರುಗುವ ಡಿಗ್ರಿಗಳು.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>ಸಂವೇದನಾಶೀಲತೆ ಘಟಕದ ಪ್ರದರ್ಶನ. ಗುಣಕ ಎಂದರೆ ಆಂತರಿಕ × ಅಳತೆ (1 = ಮೂಲ). “ಪರದೆ ತಿರುವಿಗೆ ಡಿಗ್ರಿಗಳು” Steam ಶೈಲಿಯದು: ಒಂದು ಪೂರ್ಣ ಪರದೆ ತಿರುವಿಗೆ ಕಂಟ್ರೋಲರ್ ಭೌತಿಕವಾಗಿ ತಿರುಗುವ ಡಿಗ್ರಿಗಳು.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>ಸುಲಭ ಗುರಿ ಮಿತಿ</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>ಇದಕ್ಕಿಂತ ಕಡಿಮೆ ತೊಡಗಿಸುವ ಸ್ಟಿಕ್ ವಿಚಲನೆಯಲ್ಲಿ (0–100%) ಜೈರೋ ಫಲಿತಾಂಶ ಸೊನ್ನೆಯಾಗುತ್ತದೆ. 0 = ಯಾವಾಗಲೂ ಆನ್. Steam ನ “ಗುರಿ ಹಿಡಿಯುವಾಗ ಜೈರೋ ತೊಡಗುತ್ತದೆ” ಅನುಭವ. ಬಳಕೆದಾರರು ಆ ಸ್ಟಿಕ್ ಅನ್ನು ಮಿತಿಯ ಆಚೆಗೆ ತಳ್ಳಿದಾಗ ಮಾತ್ರ ಜೈರೋ ಕೆಲಸ ಮಾಡುತ್ತದೆ.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>ಜೈರೋ</value></data>
@@ -3340,7 +3340,7 @@
   <data name="Mapping_MouseTravelReturnTime" xml:space="preserve"><value>ಮರಳುವ ಸಮಯ</value></data>
   <data name="Mapping_MouseTravelReturnTime_Tooltip" xml:space="preserve"><value>ಸ್ಪ್ರಿಂಗ್ ವೀಲ್ ಅನ್ನು 95% ಹಿಂದಕ್ಕೆ ತರಲು ತೆಗೆದುಕೊಳ್ಳುವ ಸಮಯ. 0 ಅದನ್ನು ಒಡನೆ ಮಧ್ಯಕ್ಕೆ ತರುತ್ತದೆ. ಟೆಲಿಮೆಟ್ರಿಯಿಂದ ಒಣ ರಸ್ತೆಯಲ್ಲಿ 100 km/h ವೇಗದಲ್ಲಿ ಮಧ್ಯದ ಬಳಿಯಿಂದ ಇಷ್ಟು ಸಮಯ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ.</value></data>
   <data name="Mapping_MouseTravelSteer" xml:space="preserve"><value>ಸ್ಟೀರ್</value></data>
-  <data name="Mapping_MouseTravelSteer_Tooltip" xml:space="preserve"><value>ಯಾವಾಗಲೂ ಮೌಸ್ ಎಲ್ಲ ಸಮಯದಲ್ಲೂ ಸ್ಟೀರ್ ಮಾಡಲು ಬಿಡುತ್ತದೆ. ಹಿಡಿದಿರುವಾಗ ಮತ್ತು ಮಧ್ಯಕ್ಕೆ ಸ್ಟೀರ್ ಇನ್‌ಪುಟ್ ಹಿಡಿದಿರುವಾಗ ಮಾತ್ರ ಸ್ಟೀರ್ ಮಾಡಲು ಬಿಡುತ್ತದೆ, ನಂತರ ಅದನ್ನು ಮಧ್ಯಕ್ಕೆ ತರುತ್ತದೆ, ಮಧ್ಯಕ್ಕೆ ತರುವ ಸೆಟ್ಟಿಂಗ್ ಇರುವ ಮೂಲಕ್ಕೆ ಅದರಂತೆ, ಇಲ್ಲದ ಮೂಲಕ್ಕೆ ಒಡನೆ. ಹಿಡಿದಿರುವಾಗ ಮತ್ತು ಇದ್ದಲ್ಲೇ ಇನ್‌ಪುಟ್ ಹಿಡಿದಿರುವಾಗ ಮಾತ್ರ ಸ್ಟೀರ್ ಮಾಡಲು ಬಿಟ್ಟು, ಬಿಟ್ಟ ಸ್ಥಳದಲ್ಲೇ ಇರಿಸುತ್ತದೆ. ಟಾಗಲ್ ಸ್ಟೀರ್ ಇನ್‌ಪುಟ್ ಒತ್ತಿದಾಗಲೆಲ್ಲ ಸ್ಟೀರಿಂಗ್ ಅನ್ನು ಆನ್ ಅಥವಾ ಆಫ್ ಮಾಡುತ್ತದೆ. ಹೀಗೆ ಒಂದೇ ಮೌಸ್‌ನಿಂದ ಸ್ಟೀರ್ ಮಾಡಲೂ ಸುತ್ತ ನೋಡಲೂ ಸಾಧ್ಯ.</value></data>
+  <data name="Mapping_MouseTravelSteer_Tooltip" xml:space="preserve"><value>ಯಾವಾಗಲೂ ಮೌಸ್ ಎಲ್ಲ ಸಮಯದಲ್ಲೂ ಸ್ಟೀರ್ ಮಾಡಲು ಬಿಡುತ್ತದೆ. ಹಿಡಿದಿರುವಾಗ ಮತ್ತು ಮಧ್ಯಕ್ಕೆ ಸ್ಟೀರ್ ಇನ್‌ಪುಟ್ ಹಿಡಿದಿರುವಾಗ ಮಾತ್ರ ಸ್ಟೀರ್ ಮಾಡಲು ಬಿಡುತ್ತದೆ, ನಂತರ ಅದನ್ನು ಮಧ್ಯಕ್ಕೆ ತರುತ್ತದೆ, ಕೇಂದ್ರೀಕರಣ ಸೆಟ್ಟಿಂಗ್ ಇರುವ ಮೂಲಕ್ಕೆ ಅದರಂತೆ, ಇಲ್ಲದ ಮೂಲಕ್ಕೆ ಒಡನೆ. ಹಿಡಿದಿರುವಾಗ ಮತ್ತು ಇದ್ದಲ್ಲೇ ಇನ್‌ಪುಟ್ ಹಿಡಿದಿರುವಾಗ ಮಾತ್ರ ಸ್ಟೀರ್ ಮಾಡಲು ಬಿಟ್ಟು, ಬಿಟ್ಟ ಸ್ಥಳದಲ್ಲೇ ಇರಿಸುತ್ತದೆ. ಟಾಗಲ್ ಸ್ಟೀರ್ ಇನ್‌ಪುಟ್ ಒತ್ತಿದಾಗಲೆಲ್ಲ ಸ್ಟೀರಿಂಗ್ ಅನ್ನು ಆನ್ ಅಥವಾ ಆಫ್ ಮಾಡುತ್ತದೆ. ಹೀಗೆ ಒಂದೇ ಮೌಸ್‌ನಿಂದ ಸ್ಟೀರ್ ಮಾಡಲೂ ಸುತ್ತ ನೋಡಲೂ ಸಾಧ್ಯ.</value></data>
   <data name="Mapping_MouseTravelSteer_Always" xml:space="preserve"><value>ಯಾವಾಗಲೂ</value></data>
   <data name="Mapping_MouseTravelSteer_Held" xml:space="preserve"><value>ಹಿಡಿದಿರುವಾಗ ಮತ್ತು ಮಧ್ಯಕ್ಕೆ</value></data>
   <data name="Mapping_MouseTravelSteer_Toggle" xml:space="preserve"><value>ಟಾಗಲ್</value></data>
@@ -3366,7 +3366,7 @@
   <data name="Mapping_MousePositionAnchor" xml:space="preserve"><value>ಸ್ಟೀರಿಂಗ್ ಪ್ರಾರಂಭವಾದಲ್ಲಿಂದ ಆರಂಭಿಸಿ</value></data>
   <data name="Mapping_MousePositionAnchor_Tooltip" xml:space="preserve"><value>ಸ್ಟೀರ್ ಇನ್‌ಪುಟ್ ಇದ್ದರೆ, ಫೋನ್ ಪರದೆಯ ಸ್ಟಿಕ್ ಬೆರಳು ಇಳಿದಲ್ಲಿಂದ ಪ್ರಾರಂಭವಾಗುವಂತೆ, ಸ್ಟಿಕ್ ಸ್ಟೀರಿಂಗ್ ಪ್ರಾರಂಭವಾದಾಗ ಪಾಯಿಂಟರ್ ಇದ್ದ ಸ್ಥಳದಿಂದ ಅಳೆಯುತ್ತದೆ. ಆಫ್ ಆಗಿದ್ದರೆ, ಪಾಯಿಂಟರ್‌ನ ಮಾನಿಟರ್‌ನ ಮಧ್ಯದಿಂದ ಅಳೆಯುತ್ತದೆ.</value></data>
   <data name="Mapping_AxisRelative" xml:space="preserve"><value>ಈ ಅಕ್ಷ ಸಾಪೇಕ್ಷವಾಗಿ ಚಲಿಸುತ್ತದೆ</value></data>
-  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>ಎಷ್ಟು ತಿರುಗಿತು ಎಂದು ವರದಿ ಮಾಡುವ ಟ್ರ್ಯಾಕ್‌ಬಾಲ್ ಅಥವಾ ಸ್ಪಿನ್ನರ್‌ಗಾಗಿ. ಆನ್ ಆದರೆ, ಅಕ್ಷ ಮೌಸ್ ಸಂಚಾರ ನಂತೆ ಸ್ಥಾನವನ್ನು ಹಿಡಿದಿಡುತ್ತದೆ ಮತ್ತು ಸಂಚಾರ ಸೆಟ್ಟಿಂಗ್ಸ್ ಅನ್ನು ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ. SDL ಜೆನೆರಿಕ್ ಕಂಟ್ರೋಲರ್ ಅನ್ನು DirectInput ಮೂಲಕ ಓದುತ್ತದೆ, ಅದು ಪ್ರತಿ ಅಕ್ಷವನ್ನೂ ಸ್ಥಾನ ಎಂದು ಓದುತ್ತದೆ, ಆದ್ದರಿಂದ ಯಾವ ಅಕ್ಷಗಳು ಹೀಗೆ ಚಲಿಸುತ್ತವೆ ಎಂದು ಈ ಸ್ವಿಚ್ ಹೇಳುತ್ತದೆ.</value></data>
+  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>ಎಷ್ಟು ತಿರುಗಿತು ಎಂದು ವರದಿ ಮಾಡುವ ಟ್ರ್ಯಾಕ್‌ಬಾಲ್ ಅಥವಾ ಸ್ಪಿನ್ನರ್‌ಗಾಗಿ. ಆನ್ ಆದರೆ, ಅಕ್ಷ ಮೌಸ್ ಸಂಚಾರದಂತೆ ಸ್ಥಾನವನ್ನು ಹಿಡಿದಿಡುತ್ತದೆ ಮತ್ತು ಸಂಚಾರ ಸೆಟ್ಟಿಂಗ್ಸ್ ಅನ್ನು ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ. SDL ಜೆನೆರಿಕ್ ಕಂಟ್ರೋಲರ್ ಅನ್ನು DirectInput ಮೂಲಕ ಓದುತ್ತದೆ, ಅದು ಪ್ರತಿ ಅಕ್ಷವನ್ನೂ ಸ್ಥಾನ ಎಂದು ಓದುತ್ತದೆ, ಆದ್ದರಿಂದ ಯಾವ ಅಕ್ಷಗಳು ಹೀಗೆ ಚಲಿಸುತ್ತವೆ ಎಂದು ಈ ಸ್ವಿಚ್ ಹೇಳುತ್ತದೆ.</value></data>
   <data name="Mapping_MouseTravelCounts_Centimeters" xml:space="preserve"><value>{0}, {1} ಸೆಂಟಿಮೀಟರ್</value></data>
   <data name="Mapping_Preview" xml:space="preserve"><value>ಪೂರ್ವವೀಕ್ಷಣೆ</value></data>
   <data name="Mapping_Preview_Tooltip" xml:space="preserve"><value>ಈ ಕುಟುಂಬ ನಿಮ್ಮ ಸ್ವಂತ ಮೌಸ್ ಅನ್ನು ಹೇಗೆ ಅನುಸರಿಸುತ್ತದೆ ಎಂದು ತೋರಿಸುತ್ತದೆ. ನೀವು ಆರಿಸುವವರೆಗೆ ಏನೂ ಮ್ಯಾಪ್ ಆಗುವುದಿಲ್ಲ.</value></data>
@@ -3381,7 +3381,7 @@
   <data name="Mapping_Preview_Waits_Format" xml:space="preserve"><value>{0} ಹಿಡಿದಿರುವಾಗ ಚಲಿಸುತ್ತದೆ.</value></data>
   <data name="Devices_MouseDpi" xml:space="preserve"><value>ಮೌಸ್ DPI</value></data>
   <data name="Devices_MouseDpi_Tooltip" xml:space="preserve"><value>ಮೌಸ್ ಪ್ರತಿ ಇಂಚು ಚಲಿಸಿದಾಗ ವರದಿ ಮಾಡುವ ಕೌಂಟ್‌ಗಳು, ಅದರ ತಯಾರಕರ ಸಾಫ್ಟ್‌ವೇರ್ ಹೊಂದಿಸಿದಂತೆ.</value></data>
-  <data name="Devices_MouseDpi_Note" xml:space="preserve"><value>DPI ಹೊಂದಿಸಿದರೆ, Mouse Travel ತನ್ನ ಸಂಚಾರವನ್ನು ಸೆಂಟಿಮೀಟರ್‌ಗಳಲ್ಲಿಯೂ ತೋರಿಸುತ್ತದೆ. 0 ಎಂದರೆ ಹೊಂದಿಸಿಲ್ಲ.</value></data>
+  <data name="Devices_MouseDpi_Note" xml:space="preserve"><value>DPI ಹೊಂದಿಸಿದರೆ, ಮೌಸ್ ಸಂಚಾರ ತನ್ನ ಸಂಚಾರವನ್ನು ಸೆಂಟಿಮೀಟರ್‌ಗಳಲ್ಲಿಯೂ ತೋರಿಸುತ್ತದೆ. 0 ಎಂದರೆ ಹೊಂದಿಸಿಲ್ಲ.</value></data>
   <data name="Mapping_IrPointerX" xml:space="preserve"><value>IR ಪಾಯಿಂಟರ್ X</value></data>
   <data name="Mapping_IrPointerY" xml:space="preserve"><value>IR ಪಾಯಿಂಟರ್ Y</value></data>
   <data name="Mapping_JoyConIrBrightness" xml:space="preserve"><value>IR ಪ್ರಕಾಶಮಾನತೆ</value></data>
@@ -3669,11 +3669,11 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <!-- ═══ Pad: Lighting reset tooltips ═══ -->
   <data name="Pad_ResetLightbarMode" xml:space="preserve"><value>ಲೈಟ್ ಬಾರ್ ಮೋಡ್ ಅನ್ನು ಮರುಹೊಂದಿಸು</value></data>
   <data name="Pad_ResetLedBrightness" xml:space="preserve"><value>LED ಪ್ರಕಾಶಮಾನತೆಯನ್ನು ಮರುಹೊಂದಿಸು</value></data>
-  <data name="Pad_ResetPlayerPattern" xml:space="preserve"><value>ಪ್ಲೇಯರ್ ಮಾದರಿಯನ್ನು ಮರುಹೊಂದಿಸು</value></data>
+  <data name="Pad_ResetPlayerPattern" xml:space="preserve"><value>ಪ್ಲೇಯರ್ ವಿನ್ಯಾಸವನ್ನು ಮರುಹೊಂದಿಸು</value></data>
   <data name="Pad_ResetMuteLedMode" xml:space="preserve"><value>ಮ್ಯೂಟ್ LED ಮೋಡ್ ಅನ್ನು ಮರುಹೊಂದಿಸು</value></data>
   <data name="Pad_ResetLightbarPeriod" xml:space="preserve"><value>ಅವಧಿಯನ್ನು ಮರುಹೊಂದಿಸು</value></data>
   <data name="Pad_ResetLightbarRainbowBrightness" xml:space="preserve"><value>ಪ್ರಕಾಶಮಾನತೆಯನ್ನು ಮರುಹೊಂದಿಸು</value></data>
-  <data name="Pad_ResetLightbarInputHold" xml:space="preserve"><value>ಪಲ್ಸ್ ಹೋಲ್ಡ್ ಅನ್ನು ಮರುಹೊಂದಿಸು</value></data>
+  <data name="Pad_ResetLightbarInputHold" xml:space="preserve"><value>ಪಲ್ಸ್ ಹಿಡಿತವನ್ನು ಮರುಹೊಂದಿಸು</value></data>
   <data name="Pad_ResetLightbarInputDecay" xml:space="preserve"><value>ಪಲ್ಸ್ ಕ್ಷೀಣತೆಯನ್ನು ಮರುಹೊಂದಿಸು</value></data>
   <data name="Pad_ResetAudioLightbarSensitivity" xml:space="preserve"><value>ಸಂವೇದನಾಶೀಲತೆಯನ್ನು ಮರುಹೊಂದಿಸು</value></data>
   <data name="Pad_ResetAudioLowToMidPercent" xml:space="preserve"><value>ಕಡಿಮೆ-ಮಧ್ಯಮ ಗಡಿಯನ್ನು ಮರುಹೊಂದಿಸು</value></data>
@@ -3707,9 +3707,9 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="Pad_Mapping_Accel_Tooltip" xml:space="preserve"><value>ಈ ಇನ್‌ಪುಟ್‌ನಲ್ಲಿನ ವೇಗದ ಚಲನೆಯನ್ನು ವರ್ಧಿಸಲಾಗುತ್ತದೆ, ನಿಧಾನ ಚಲನೆ ಬದಲಾಗದೆ ಹಾದುಹೋಗುತ್ತದೆ. 0 ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಸಮತಟ್ಟಾಗಿ ಇಡುತ್ತದೆ. ಸ್ಟಿಕ್‌ನಲ್ಲಿರುವ ಸಾಲುಗಳಲ್ಲಿ, ಆಮದುಗಳು Steam ನ ಮೌಸ್ ವೇಗವರ್ಧನೆಯನ್ನು ಇಲ್ಲಿ ಒಯ್ಯುತ್ತವೆ.</value></data>
   <data name="Pad_InvertOutput_Tooltip" xml:space="preserve"><value>ಈ ಇನ್‌ಪುಟ್‌ನ ಫಲಿತಾಂಶವನ್ನು ಹಿಮ್ಮುಖಗೊಳಿಸುತ್ತದೆ. ಅರ್ಧ-ಅಕ್ಷದ ಮೂಲದಲ್ಲಿ, ವಿಲೋಮ ಪೆಟ್ಟಿಗೆಯು ಅಕ್ಷದ ಯಾವ ಅರ್ಧವನ್ನು ಓದಬೇಕೆಂದು ಆಯ್ಕೆ ಮಾಡುತ್ತದೆ, ಆದ್ದರಿಂದ ಔಟ್‌ಪುಟ್ ದಿಕ್ಕನ್ನು ತಿರುಗಿಸುವ ನಿಯಂತ್ರಣ ಇದೇ.</value></data>
   <data name="Pad_Either_Tooltip" xml:space="preserve"><value>ಹಾಫ್ ಆನ್ ಆಗಿದ್ದಾಗ, ಕೇಂದ್ರದಿಂದ ಯಾವುದೇ ದಿಕ್ಕಿನಲ್ಲಿ ಡೆಡ್ ಜೋನ್ ಮೀರಿದ ವಿಚಲನೆಯಲ್ಲಿ ಪ್ರಚೋದಿಸುತ್ತದೆ (ವಿಲೋಮಕ್ಕೆ ಪರಿಣಾಮವಿಲ್ಲ).</value></data>
-  <data name="Macro_SysVolumeHint" xml:space="preserve"><value>ಆಯ್ಕೆ ಮಾಡಿದ ಅಕ್ಷವನ್ನು (0–100%) Windows ಸಿಸ್ಟಮ್ ವಾಲ್ಯೂಮ್‌ಗೆ ನಿರಂತರವಾಗಿ ಮ್ಯಾಪ್ ಮಾಡುತ್ತದೆ, ವಾಲ್ಯೂಮ್ ಮಿತಿಗೆ ಅನುಗುಣವಾಗಿ ಮಾಪಿಸಲಾಗುತ್ತದೆ. "ಯಾವಾಗಲೂ" ಟ್ರಿಗರ್‌ನೊಂದಿಗೆ ಬಳಸಿ, ಅಥವಾ "ಹಿಡಿದಿರುವಾಗ" + "ಬಿಡುಗಡೆಯವರೆಗೆ" ಜೊತೆ ಬಟನ್/ಅಕ್ಷ ಟ್ರಿಗರ್‌ನೊಂದಿಗೆ ಬಳಸಿ.</value></data>
-  <data name="Macro_AppVolumeHint" xml:space="preserve"><value>Windows ವಾಲ್ಯೂಮ್ ಮಿಕ್ಸರ್‌ನಲ್ಲಿ ಒಂದು ನಿರ್ದಿಷ್ಟ ಅಪ್ಲಿಕೇಶನ್‌ನ ವಾಲ್ಯೂಮ್ ಅನ್ನು ನಿಯಂತ್ರಿಸುತ್ತದೆ, ವಾಲ್ಯೂಮ್ ಮಿತಿಗೆ ಅನುಗುಣವಾಗಿ ಮಾಪಿಸಲಾಗುತ್ತದೆ. ಪ್ರಕ್ರಿಯೆಯ ಹೆಸರನ್ನು ನಮೂದಿಸಿ (ಟಾಸ್ಕ್ ಮ್ಯಾನೇಜರ್‌ನಲ್ಲಿ ಕಾಣುತ್ತದೆ). "ಯಾವಾಗಲೂ" ಟ್ರಿಗರ್‌ನೊಂದಿಗೆ ಬಳಸಿ, ಅಥವಾ "ಹಿಡಿದಿರುವಾಗ" + "ಬಿಡುಗಡೆಯವರೆಗೆ" ಜೊತೆ ಬಟನ್/ಅಕ್ಷ ಟ್ರಿಗರ್‌ನೊಂದಿಗೆ ಬಳಸಿ.</value></data>
-  <data name="Macro_MouseMoveHint" xml:space="preserve"><value>ಆಯ್ಕೆ ಮಾಡಿದ ಅಕ್ಷವನ್ನು ಮೌಸ್ ಚಲನೆಗೆ (ಅಥವಾ ಸ್ಕ್ರಾಲ್‌ಗೆ) ನಿರಂತರವಾಗಿ ಮ್ಯಾಪ್ ಮಾಡುತ್ತದೆ. "ಯಾವಾಗಲೂ" ಟ್ರಿಗರ್‌ನೊಂದಿಗೆ ಬಳಸಿ, ಅಥವಾ "ಹಿಡಿದಿರುವಾಗ" + "ಬಿಡುಗಡೆಯವರೆಗೆ" ಜೊತೆ ಬಟನ್/ಅಕ್ಷ ಟ್ರಿಗರ್‌ನೊಂದಿಗೆ ಬಳಸಿ. ಸ್ಟಿಕ್‌ನಿಂದ ಮೌಸ್‌ಗೆ, ಎರಡು ಕ್ರಿಯೆಗಳನ್ನು ರಚಿಸಿ: ಒಂದು X ಅಕ್ಷಕ್ಕೆ, ಒಂದು Y ಅಕ್ಷಕ್ಕೆ.</value></data>
+  <data name="Macro_SysVolumeHint" xml:space="preserve"><value>ಆಯ್ಕೆ ಮಾಡಿದ ಅಕ್ಷವನ್ನು (0–100%) Windows ಸಿಸ್ಟಮ್ ವಾಲ್ಯೂಮ್‌ಗೆ ನಿರಂತರವಾಗಿ ಮ್ಯಾಪ್ ಮಾಡುತ್ತದೆ, ವಾಲ್ಯೂಮ್ ಮಿತಿಗೆ ಅನುಗುಣವಾಗಿ ಮಾಪಿಸಲಾಗುತ್ತದೆ. "ಯಾವಾಗಲೂ" ಟ್ರಿಗರ್‌ನೊಂದಿಗೆ ಬಳಸಿ, ಅಥವಾ "ಒತ್ತಿ ಹಿಡಿದಿರುವಾಗ" + "ಬಿಡುಗಡೆಯವರೆಗೆ" ಜೊತೆ ಬಟನ್/ಅಕ್ಷ ಟ್ರಿಗರ್‌ನೊಂದಿಗೆ ಬಳಸಿ.</value></data>
+  <data name="Macro_AppVolumeHint" xml:space="preserve"><value>Windows ವಾಲ್ಯೂಮ್ ಮಿಕ್ಸರ್‌ನಲ್ಲಿ ಒಂದು ನಿರ್ದಿಷ್ಟ ಅಪ್ಲಿಕೇಶನ್‌ನ ವಾಲ್ಯೂಮ್ ಅನ್ನು ನಿಯಂತ್ರಿಸುತ್ತದೆ, ವಾಲ್ಯೂಮ್ ಮಿತಿಗೆ ಅನುಗುಣವಾಗಿ ಮಾಪಿಸಲಾಗುತ್ತದೆ. ಪ್ರಕ್ರಿಯೆಯ ಹೆಸರನ್ನು ನಮೂದಿಸಿ (ಟಾಸ್ಕ್ ಮ್ಯಾನೇಜರ್‌ನಲ್ಲಿ ಕಾಣುತ್ತದೆ). "ಯಾವಾಗಲೂ" ಟ್ರಿಗರ್‌ನೊಂದಿಗೆ ಬಳಸಿ, ಅಥವಾ "ಒತ್ತಿ ಹಿಡಿದಿರುವಾಗ" + "ಬಿಡುಗಡೆಯವರೆಗೆ" ಜೊತೆ ಬಟನ್/ಅಕ್ಷ ಟ್ರಿಗರ್‌ನೊಂದಿಗೆ ಬಳಸಿ.</value></data>
+  <data name="Macro_MouseMoveHint" xml:space="preserve"><value>ಆಯ್ಕೆ ಮಾಡಿದ ಅಕ್ಷವನ್ನು ಮೌಸ್ ಚಲನೆಗೆ (ಅಥವಾ ಸ್ಕ್ರಾಲ್‌ಗೆ) ನಿರಂತರವಾಗಿ ಮ್ಯಾಪ್ ಮಾಡುತ್ತದೆ. "ಯಾವಾಗಲೂ" ಟ್ರಿಗರ್‌ನೊಂದಿಗೆ ಬಳಸಿ, ಅಥವಾ "ಒತ್ತಿ ಹಿಡಿದಿರುವಾಗ" + "ಬಿಡುಗಡೆಯವರೆಗೆ" ಜೊತೆ ಬಟನ್/ಅಕ್ಷ ಟ್ರಿಗರ್‌ನೊಂದಿಗೆ ಬಳಸಿ. ಸ್ಟಿಕ್‌ನಿಂದ ಮೌಸ್‌ಗೆ, ಎರಡು ಕ್ರಿಯೆಗಳನ್ನು ರಚಿಸಿ: ಒಂದು X ಅಕ್ಷಕ್ಕೆ, ಒಂದು Y ಅಕ್ಷಕ್ಕೆ.</value></data>
   <data name="Macro_InvertAxis" xml:space="preserve"><value>ಅಕ್ಷವನ್ನು ವಿಲೋಮಗೊಳಿಸು</value></data>
   <data name="Macro_ShowVolumeOsd" xml:space="preserve"><value>ವಾಲ್ಯೂಮ್ ಸೂಚಕ ತೋರಿಸು</value></data>
   <data name="Macro_AxisDirection" xml:space="preserve"><value>ದಿಕ್ಕು</value></data>
@@ -4274,7 +4274,7 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="Macro_Sound_Preview" xml:space="preserve"><value>ಪೂರ್ವವೀಕ್ಷಣೆ</value></data>
   <data name="Macro_Sound_Volume_Label" xml:space="preserve"><value>ವಾಲ್ಯೂಮ್</value></data>
   <data name="Macro_Sound_Loop" xml:space="preserve"><value>ನಿಲ್ಲಿಸುವವರೆಗೆ ಲೂಪ್ ಮಾಡಿ</value></data>
-  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>ಧ್ವನಿಗಳನ್ನು ನಿಲ್ಲಿಸಿ ಕ್ರಿಯೆ ನಡೆಯುವವರೆಗೆ ಧ್ವನಿಯನ್ನು ಪುನರಾವರ್ತಿಸಿ. ಹಿಡಿದಿರುವಾಗ ಅಥವಾ ಬಿಡುವವರೆಗೆ ಮ್ಯಾಕ್ರೋಗಳಲ್ಲಿ, ಟ್ರಿಗರ್ ಬಿಡುವವರೆಗೆ ಪುನರಾವರ್ತಿಸಿ</value></data>
+  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>ಧ್ವನಿಗಳನ್ನು ನಿಲ್ಲಿಸಿ ಕ್ರಿಯೆ ನಡೆಯುವವರೆಗೆ ಧ್ವನಿಯನ್ನು ಪುನರಾವರ್ತಿಸಿ. "ಒತ್ತಿ ಹಿಡಿದಿರುವಾಗ" / "ಬಿಡುಗಡೆಯವರೆಗೆ" ಮ್ಯಾಕ್ರೋಗಳಲ್ಲಿ, ಟ್ರಿಗರ್ ಬಿಡುವವರೆಗೆ ಪುನರಾವರ್ತಿಸಿ</value></data>
   <data name="Pad_Audio_Mirror" xml:space="preserve"><value>ಸಿಸ್ಟಮ್ ಆಡಿಯೊವನ್ನು ಕಂಟ್ರೋಲರ್ ಸ್ಪೀಕರ್‌ಗೆ ಪ್ರತಿಬಿಂಬಿಸಿ</value></data>
   <data name="Pad_Audio_Engage_Label" xml:space="preserve"><value>ಪ್ರತಿಬಿಂಬಿತ ಆಡಿಯೊ ಪ್ಲೇ ಮಾಡಿ</value></data>
   <data name="Pad_ResetMirrorEngageMode" xml:space="preserve"><value>ತೊಡಗುವ ಮೋಡ್ ಮರುಹೊಂದಿಸು</value></data>
@@ -4325,7 +4325,7 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>ಪ್ಯಾಕೇಜ್‌ಗಾಗಿ ಧ್ವನಿ ಫೈಲ್‌ಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>ಮ್ಯಾಕ್ರೋ</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>ಈ ಸೆಲ್ ಪ್ರಚೋದಿಸುವ ಮ್ಯಾಕ್ರೋ. ಸೆಲ್ ಕಾರ್ಯಗತವಾದಾಗ ಮ್ಯಾಕ್ರೋದ ಸ್ವಂತ ಟ್ರಿಗರ್ ಮೋಡ್ ಅನ್ವಯವಾಗುತ್ತದೆ.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>ಈ ಕೋಶ ತೆರೆಯುವ ಮೆನು. ಈ ಮೆನು ಮುಚ್ಚುತ್ತದೆ, ಮತ್ತು ಆರಿಸಿದ ಮೆನು ಅದರ "ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ" ಒತ್ತಿದಂತೆ ತೆರೆಯುತ್ತದೆ. ಆರಿಸಿದ ಮೆನು ತನ್ನದೇ ಸೆಟ್ಟಿಂಗ್‌ಗಳ ಪ್ರಕಾರ ಮುಚ್ಚುತ್ತದೆ. ಅದರ ಲೇಯರ್ ಸಕ್ರಿಯವಾಗಿಲ್ಲದಿರುವಾಗ, ಕೋಶವು ಏನೂ ಮಾಡುವುದಿಲ್ಲ.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>ಈ ಕೋಶ ತೆರೆಯುವ ಮೆನು. ಈ ಮೆನು ಮುಚ್ಚುತ್ತದೆ, ಮತ್ತು ಆರಿಸಿದ ಮೆನು ಅದರ "ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ" ಒತ್ತಿದಂತೆ ತೆರೆಯುತ್ತದೆ. ಆರಿಸಿದ ಮೆನು ತನ್ನದೇ ಸೆಟ್ಟಿಂಗ್‌ಗಳ ಪ್ರಕಾರ ಮುಚ್ಚುತ್ತದೆ. ಅದರ ಲೇಯರ್ ಸಕ್ರಿಯವಾಗಿಲ್ಲದಿರುವಾಗ, ಕೋಶವು ಏನೂ ಮಾಡುವುದಿಲ್ಲ. ರೇಡಿಯಲ್ ರಿಂಗ್, ಟಚ್ ಗ್ರಿಡ್ ಅಥವಾ ಹಾಟ್‌ಬಾರ್ ಮೆನು, ಈ ಸ್ಲಾಟ್‌ಗೆ ನಿಯೋಜಿಸಿದ ಸಾಧನವೊಂದು ಅದನ್ನು ನಿರ್ದೇಶಿಸಬಲ್ಲದಾದರೆ ಮಾತ್ರ ತೆರೆಯುತ್ತದೆ.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>ಈ ಸೆಲ್‌ನ ಐಕಾನ್ ಆಯ್ಕೆಮಾಡಿ: ಎಮೋಜಿ, ಐಕಾನ್ ಪ್ಯಾಕೇಜ್‌ನ ಒಂದು ನಮೂದು, ಅಥವಾ ಚಿತ್ರ ಫೈಲ್.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>ಐಕಾನ್ ಇಲ್ಲ</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>ಐಕಾನ್ ಆಯ್ಕೆಮಾಡಿ</value></data>
@@ -4422,7 +4422,7 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
     <value>ಈ ಗುರುತನ್ನು ಅನ್‌ಲಾಕ್ ಮಾಡಲು ನಿಮ್ಮ ರಿಮೋಟ್ ಲಿಂಕ್ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.</value>
   </data>
   <data name="RemoteLink_StatusWrongMachine" xml:space="preserve">
-    <value>ರಿಮೋಟ್ ಲಿಂಕ್ ಗುರುತು ಬೇರೊಂದು PC ಗೆ ಸುರಕ್ಷಿತವಾಗಿದೆ. ಅದನ್ನು ಸರಿಸಲು ಮೂಲ PC-ಯಲ್ಲಿ ಪೋರ್ಟಬಲ್ ಮೋಡ್‌ಗೆ ಬದಲಿಸಿ.</value>
+    <value>ರಿಮೋಟ್ ಲಿಂಕ್ ಗುರುತು ಬೇರೊಂದು PC ಗೆ ಲಾಕ್ ಆಗಿದೆ. ಅದನ್ನು ಸರಿಸಲು ಮೂಲ PC-ಯಲ್ಲಿ ಪೋರ್ಟಬಲ್ ಮೋಡ್‌ಗೆ ಬದಲಿಸಿ.</value>
   </data>
   <data name="RemoteLink_StatusWrongPassword" xml:space="preserve">
     <value>ರಿಮೋಟ್ ಲಿಂಕ್ ಪಾಸ್‌ವರ್ಡ್ ತಪ್ಪಾಗಿದೆ.</value>
@@ -4506,7 +4506,7 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ಮತ್ತು DependencyInjection.Abstractions, ಇವುಗಳ ಮೇಲೆ MCP C# SDK ನಿರ್ಮಿತವಾಗಿದೆ, Microsoft ಅವರಿಂದ.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>ರಿಮೋಟ್ ಪ್ಲೇ ಉಲ್ಲೇಖಗಳು</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>ರಿಮೋಟ್ ಪ್ಲೇ ಚಿತ್ರ ಮತ್ತು ಧ್ವನಿಯನ್ನು ಹೇಗೆ ಕಳುಹಿಸುತ್ತದೆ, ಇನ್‌ಪುಟ್ ಹೇಗೆ ಪಡೆಯುತ್ತದೆ ಮತ್ತು ಹೇಗೆ ಸಂಪರ್ಕಿಸುತ್ತದೆ ಎಂಬುದನ್ನು Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ಮತ್ತು ಅದರ nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) ಮತ್ತು ZeroTier (MPL-2.0) ನಿಂದ ಓದಲಾಗಿದೆ. ದಾಖಲೆಗಾಗಿ ಮಾತ್ರ, ಯಾವುದೇ ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>ರಿಮೋಟ್ ಪ್ಲೇ ಚಿತ್ರ ಮತ್ತು ಧ್ವನಿಯನ್ನು ಹೇಗೆ ಕಳುಹಿಸುತ್ತದೆ, ಇನ್‌ಪುಟ್ ಹೇಗೆ ಪಡೆಯುತ್ತದೆ ಮತ್ತು ಹೇಗೆ ಸಂಪರ್ಕಿಸುತ್ತದೆ ಎಂಬುದನ್ನು Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ಮತ್ತು ಅದರ nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) ಮತ್ತು ZeroTier (MPL-2.0) ನಿಂದ ಓದಲಾಗಿದೆ. ದಾಖಲೆಗಾಗಿ ಮಾತ್ರ, ಯಾವುದೇ ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner ಉಲ್ಲೇಖಗಳು</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server ಮೂಲಕ ತೋರಿಸುವ ಓವರ್ಲೇಗಳು, RivaTuner SDK ಯ RTSSSharedMemory.h (ಪರವಾನಗಿ ಪ್ರಕಟಿಸಿಲ್ಲ) ವಿನ್ಯಾಸದಲ್ಲಿ ಬರೆಯಲಾಗಿದೆ, CapFrameX (MIT) ಮತ್ತು RTSSSharedMemoryNET (LGPL-3.0) ಅದನ್ನು ಬರೆಯುವಂತೆ, ಮತ್ತು Handheld Companion ಹಾಗೂ steam-deck-tools (CC BY-NC-SA 4.0) ಅದನ್ನು ನಡೆಸುವಂತೆ. ದಾಖಲೆಗಾಗಿ ಮಾತ್ರ, ಯಾವುದೇ ಕೋಡ್ ಸೇರಿಸಲಾಗಿಲ್ಲ.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>ಪ್ರೋಗ್ರಾಮ್ ಸಹಿದಾರರ ಉಲ್ಲೇಖಗಳು</value></data>
@@ -4783,7 +4783,7 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>ಲೇಯರ್ {0} ಗೆ ಬದಲಿಸಿ</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>ಈ ಸ್ಲಾಟ್ ಅನ್ನು ಆರಿಸಿದ ಶಿಫ್ಟ್ ಲೇಯರ್‌ಗೆ ಜಿಗಿಸುತ್ತದೆ. ಇನ್ನೊಂದು ಬದಲಾವಣೆ, ಲ್ಯಾಚ್ ಅಥವಾ ಸೈಕಲ್ ಸಕ್ರಿಯಕಾರಕ, ಅಥವಾ ಪ್ರೊಫೈಲ್ ಬದಲಾವಣೆಯವರೆಗೆ ಲೇಯರ್ ಸಕ್ರಿಯವಾಗಿರುತ್ತದೆ. ಬೇಸ್ ಮೂಲ ಲೇಯರ್‌ಗೆ ಹಿಂತಿರುಗಿಸುತ್ತದೆ. ಒಂದೇ ಬಟನ್ ಪ್ರತಿ ಲೇಯರ್‌ನಲ್ಲಿ ಬೇರೆ ಬೇರೆ ಜಿಗಿಯುವಂತೆ ಮಾಡಲು ಈ ಮ್ಯಾಕ್ರೋವನ್ನು ಮೇಲಿನ ಲೇಯರ್‌ಗೆ ಸೀಮಿತಗೊಳಿಸಿ.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>ಮೆನು ತೆರೆಯಿರಿ: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>ಈ ಸ್ಲಾಟ್‌ನ ಮೆನುಗಳಲ್ಲಿ ಒಂದನ್ನು ಅದರ "ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ" ಒತ್ತಿದಂತೆ ತೆರೆಯುತ್ತದೆ. ಈ ಸ್ಲಾಟ್‌ನಲ್ಲಿ ತೆರೆದಿದ್ದ ಮೆನು ಮುಚ್ಚುತ್ತದೆ, ಮತ್ತು ಹೊಸದು ತನ್ನದೇ ಸೆಟ್ಟಿಂಗ್‌ಗಳ ಪ್ರಕಾರ ಮುಚ್ಚುತ್ತದೆ. ಅದರ ಲೇಯರ್ ಸಕ್ರಿಯವಾಗಿಲ್ಲದಿರುವಾಗ, ಏನೂ ಆಗುವುದಿಲ್ಲ.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>ಈ ಸ್ಲಾಟ್‌ನ ಮೆನುಗಳಲ್ಲಿ ಒಂದನ್ನು ಅದರ "ಇದರಿಂದ ತೆರೆಯುತ್ತದೆ" ಒತ್ತಿದಂತೆ ತೆರೆಯುತ್ತದೆ. ಈ ಸ್ಲಾಟ್‌ನಲ್ಲಿ ತೆರೆದಿದ್ದ ಮೆನು ಮುಚ್ಚುತ್ತದೆ, ಮತ್ತು ಹೊಸದು ತನ್ನದೇ ಸೆಟ್ಟಿಂಗ್‌ಗಳ ಪ್ರಕಾರ ಮುಚ್ಚುತ್ತದೆ. ಅದರ ಲೇಯರ್ ಸಕ್ರಿಯವಾಗಿಲ್ಲದಿರುವಾಗ, ಏನೂ ಆಗುವುದಿಲ್ಲ. ರೇಡಿಯಲ್ ರಿಂಗ್, ಟಚ್ ಗ್ರಿಡ್ ಅಥವಾ ಹಾಟ್‌ಬಾರ್ ಮೆನು, ಈ ಸ್ಲಾಟ್‌ಗೆ ನಿಯೋಜಿಸಿದ ಸಾಧನವೊಂದು ಅದನ್ನು ನಿರ್ದೇಶಿಸಬಲ್ಲದಾದರೆ ಮಾತ್ರ ತೆರೆಯುತ್ತದೆ.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>ಗೈಡ್ ಬಟನ್ LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>ಗೈಡ್ ಅಥವಾ ಹೋಮ್ ಬಟನ್‌ನ ಹೊಳಪು</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>ಬೆಳಗುವ ಗೈಡ್ ಅಥವಾ ಹೋಮ್ ಬಟನ್‌ನ ಪ್ರಕಾಶಮಾನತೆ. Xbox One ಮತ್ತು ನಂತರದ ಕಂಟ್ರೋಲರ್‌ಗಳು ಇದನ್ನು USB ಮೂಲಕ ಸ್ವೀಕರಿಸುತ್ತವೆ. 2015 Steam Controller ಇದನ್ನು ಯಾವುದೇ ಸಂಪರ್ಕದಲ್ಲಿ ಸ್ವೀಕರಿಸುತ್ತದೆ, ಮತ್ತು ಎಲ್ಲಾ Steam Controller ಗಳು ಒಂದೇ ಪ್ರಕಾಶಮಾನತೆ ಹಂಚಿಕೊಳ್ಳುತ್ತವೆ. Switch Pro Controller ಗಳು ಮತ್ತು ಬಲ Joy-Con ಗಳು (ಒಂಟಿಯಾಗಿ, ಜೋಡಿಯಾಗಿ, ಅಥವಾ ಚಾರ್ಜಿಂಗ್ ಗ್ರಿಪ್‌ನಲ್ಲಿ) ಇದನ್ನು ಯಾವುದೇ ಸಂಪರ್ಕದಲ್ಲಿ ಸ್ವೀಕರಿಸುತ್ತವೆ.</value></data>
@@ -4864,7 +4864,7 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="Settings_WhatIsSent" xml:space="preserve"><value>ಏನು ಕಳುಹಿಸಲಾಗುತ್ತದೆ</value></data>
   <data name="Settings_EnableCommunityConfigs" xml:space="preserve"><value>ಸಮುದಾಯ ಕಾನ್ಫಿಗ್‌ಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ</value></data>
   <data name="Settings_ShowLegacyConfigs" xml:space="preserve"><value>ಹಳೆಯ Workshop ಕಾನ್ಫಿಗ್‌ಗಳನ್ನು ತೋರಿಸಿ</value></data>
-  <data name="Settings_ShowLegacyConfigsTooltip" xml:space="preserve"><value>ಕೆಲವು ಹಳೆಯ ಕಾನ್ಫಿಗ್‌ಗಳಿಗೆ Steam ನ CDN ನಲ್ಲಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಬಹುದಾದ ಫೈಲ್ ಇಲ್ಲ. PadForge ಅವನ್ನು ಲೆಗಸಿ ಬ್ಯಾಡ್ಜ್‌ನೊಂದಿಗೆ ಪಟ್ಟಿ ಮಾಡುತ್ತದೆ ಮತ್ತು ನೀವು ಚಂದಾದಾರರಾದ ನಂತರ Steam ಇಟ್ಟುಕೊಳ್ಳುವ ಪ್ರತಿಯನ್ನು ಓದುತ್ತದೆ. ಅಲ್ಲಿಯವರೆಗೆ, ಕಾನ್ಫಿಗ್ ಅನ್ನು Steam Workshop ನಲ್ಲಿ ತೆರೆಯಲು ಸೂಚಿಸುತ್ತದೆ.</value></data>
+  <data name="Settings_ShowLegacyConfigsTooltip" xml:space="preserve"><value>ಕೆಲವು ಹಳೆಯ ಕಾನ್ಫಿಗ್‌ಗಳಿಗೆ Steam ನ CDN ನಲ್ಲಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಬಹುದಾದ ಫೈಲ್ ಇಲ್ಲ. PadForge ಅವನ್ನು “ಹಳೆಯದು” ಬ್ಯಾಡ್ಜ್‌ನೊಂದಿಗೆ ಪಟ್ಟಿ ಮಾಡುತ್ತದೆ ಮತ್ತು ನೀವು ಚಂದಾದಾರರಾದ ನಂತರ Steam ಇಟ್ಟುಕೊಳ್ಳುವ ಪ್ರತಿಯನ್ನು ಓದುತ್ತದೆ. ಅಲ್ಲಿಯವರೆಗೆ, ಕಾನ್ಫಿಗ್ ಅನ್ನು Steam Workshop ನಲ್ಲಿ ತೆರೆಯಲು ಸೂಚಿಸುತ್ತದೆ.</value></data>
   <data name="Settings_ClearWorkshopCache" xml:space="preserve"><value>ಕ್ಯಾಶ್ ಮಾಡಿದ ಕಾನ್ಫಿಗ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ</value></data>
   <data name="Settings_CheckWorkshopUpdates" xml:space="preserve"><value>ಆಮದು ಮಾಡಿದ ಪ್ರೊಫೈಲ್‌ಗಳ ನವೀಕರಣಗಳನ್ನು ಪರಿಶೀಲಿಸಿ</value></data>
   <data name="Status_WorkshopCacheCleared" xml:space="preserve"><value>Workshop ಕ್ಯಾಶ್ ತೆರವುಗೊಳಿಸಲಾಗಿದೆ</value></data>
@@ -5071,7 +5071,7 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="MacroAction_Type_ToggleKey" xml:space="preserve"><value>ಕೀ ಟಾಗಲ್ ಮಾಡಿ</value></data>
   <data name="MacroAction_ToggleKey_Tooltip" xml:space="preserve"><value>ಪ್ರತಿ ಬಾರಿ ನಡೆದಾಗ ಕೀಯನ್ನು ಲ್ಯಾಚ್ ಅಥವಾ ಅನ್‌ಲ್ಯಾಚ್ ಮಾಡುತ್ತದೆ. ಲ್ಯಾಚ್ ಆದ ಕೀ ಮುಂದಿನ ಬಾರಿಯವರೆಗೆ ಅಥವಾ ಮ್ಯಾಕ್ರೋವನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸುವವರೆಗೆ ಒತ್ತಿದ ಸ್ಥಿತಿಯಲ್ಲಿರುತ್ತದೆ.</value></data>
   <data name="MacroAction_Type_AxisHold" xml:space="preserve"><value>ಅಕ್ಷ ಹಿಡಿದಿಡಿ</value></data>
-  <data name="MacroAction_AxisHold_Tooltip" xml:space="preserve"><value>ಅವಧಿಯ ತನಕ ಪ್ರತಿ ಫ್ರೇಮ್‌ನಲ್ಲಿ ಅಕ್ಷದ ಮೌಲ್ಯವನ್ನು ಬರೆಯುತ್ತದೆ. ಬಿಡುವವರೆಗೆ ಪುನರಾವರ್ತಿಸಿ ಆರಿಸಿದರೆ, ಟ್ರಿಗರ್ ಬಿಡುವವರೆಗೆ ಅಕ್ಷ ಮೌಲ್ಯ ಉಳಿಯುತ್ತದೆ.</value></data>
+  <data name="MacroAction_AxisHold_Tooltip" xml:space="preserve"><value>ಅವಧಿಯ ತನಕ ಪ್ರತಿ ಫ್ರೇಮ್‌ನಲ್ಲಿ ಅಕ್ಷದ ಮೌಲ್ಯವನ್ನು ಬರೆಯುತ್ತದೆ. ಬಿಡುಗಡೆಯವರೆಗೆ ಪುನರಾವರ್ತಿಸಿ ಆರಿಸಿದರೆ, ಟ್ರಿಗರ್ ಬಿಡುವವರೆಗೆ ಅಕ್ಷ ಮೌಲ್ಯ ಉಳಿಯುತ್ತದೆ.</value></data>
   <data name="MacroAction_HoldAxis_Format" xml:space="preserve"><value>{0} = {1} ಹಿಡಿದಿಡಿ ({2} ms)</value></data>
   <data name="MacroAction_Type_MouseWheelTap" xml:space="preserve"><value>ಮೌಸ್ ಚಕ್ರ ಟಿಕ್</value></data>
   <data name="MacroAction_MouseWheelTap_Tooltip" xml:space="preserve"><value>ಪ್ರತಿ ಬಾರಿ ನಡೆದಾಗ ಒಂದು ಪ್ರತ್ಯೇಕ ಮೌಸ್ ಚಕ್ರ ಡೆಟೆಂಟ್ ಕಳುಹಿಸುತ್ತದೆ. ಮೌಲ್ಯವು ಚಿಹ್ನೆಯುಳ್ಳ ಟಿಕ್ ಎಣಿಕೆ (ಧನಾತ್ಮಕ ಎಂದರೆ ಮೇಲೆ ಅಥವಾ ಬಲಕ್ಕೆ ಸ್ಕ್ರಾಲ್).</value></data>
@@ -5163,7 +5163,7 @@ PadForge ವಿವರಗಳನ್ನು PadForge.exe ಬಳಿಯ crash.log ಗ�
   <data name="Menu_Binding_None" xml:space="preserve"><value>ಯಾವುದೂ ಇಲ್ಲ</value></data>
   <data name="Menu_Binding_Key" xml:space="preserve"><value>ಕೀಬೋರ್ಡ್ ಕೀ</value></data>
   <data name="Menu_Binding_Button" xml:space="preserve"><value>ಕಂಟ್ರೋಲರ್ ಬಟನ್</value></data>
-  <data name="Menu_Style_Tip" xml:space="preserve"><value>ರೇಡಿಯಲ್ ರಿಂಗ್ ದಿಕ್ಕಿನಿಂದ ಕೋಶವನ್ನು ಆರಿಸುತ್ತದೆ, ಆಯುಧ ಚಕ್ರದಂತೆ. ಟಚ್ ಗ್ರಿಡ್ ಸ್ಥಾನದಿಂದ ಕೋಶವನ್ನು ಆರಿಸುತ್ತದೆ: ಪ್ಯಾಡ್ ಮೇಲೆ ಬೆರಳು ಎಲ್ಲಿದೆ, ಅಥವಾ ಸ್ಟಿಕ್ ಎತ್ತ ತೋರುತ್ತದೆ.</value></data>
+  <data name="Menu_Style_Tip" xml:space="preserve"><value>ರೇಡಿಯಲ್ ರಿಂಗ್ ದಿಕ್ಕಿನಿಂದ ಕೋಶವನ್ನು ಆರಿಸುತ್ತದೆ, ಆಯುಧ ಚಕ್ರದಂತೆ. ಟಚ್ ಗ್ರಿಡ್ ಸ್ಥಾನದಿಂದ ಕೋಶವನ್ನು ಆರಿಸುತ್ತದೆ: ಪ್ಯಾಡ್ ಮೇಲೆ ಬೆರಳು ಎಲ್ಲಿದೆ, ಅಥವಾ ಸ್ಟಿಕ್ ಎತ್ತ ತೋರುತ್ತದೆ. ಹಾಟ್‌ಬಾರ್ ಕೋಶಗಳ ಸಾಲನ್ನು ತೋರಿಸುತ್ತದೆ, ಅದರ ಉದ್ದಕ್ಕೂ ಸಾಗುತ್ತದೆ ಮತ್ತು ಆಯ್ದ ಕೋಶವನ್ನು ನಡೆಸುತ್ತದೆ, ಪ್ರತಿಯೊಂದಕ್ಕೂ ತನ್ನದೇ ನಿಯಂತ್ರಣವಿದೆ.</value></data>
   <data name="Menu_HostInput_Tip" xml:space="preserve"><value>ಈ ಬಾರ್‌ನ ಖಾಲಿ ನಿಯಂತ್ರಣಗಳನ್ನು ತುಂಬುವ ನಾಲ್ಕು ದಿಕ್ಕುಗಳ ಇನ್ಪುಟ್, ಸ್ಲಾಟ್‌ಗೆ ನಿಯೋಜಿಸಿದ ಭೌತಿಕ ಕಂಟ್ರೋಲರ್‌ಗಳಿಂದ ಓದಲಾಗುತ್ತದೆ. ಕೆಳಗೆ ಬಾರ್ ಅನ್ನು ತೋರಿಸುತ್ತದೆ ಅಥವಾ ಮರೆಮಾಡುತ್ತದೆ, ಎಡ ಮತ್ತು ಬಲ ಅದರ ಉದ್ದಕ್ಕೂ ಸಾಗಿಸುತ್ತವೆ, ಮೇಲೆ ಆಯ್ದ ಕೋಶವನ್ನು ಫೈರ್ ಮಾಡುತ್ತದೆ. ಸ್ಟಿಕ್ ಅಥವಾ ಟಚ್‌ಪ್ಯಾಡ್‌ನ ಬೆರಳು ತೊಡಗುವ ಡೆಡ್ ಜೋನ್ ದಾಟಿದಾಗ ಲೆಕ್ಕಕ್ಕೆ ಬರುತ್ತದೆ, ಟಚ್‌ಪ್ಯಾಡ್ ಕ್ಲಿಕ್ ಆಗಿರುವಾಗ ಮಾತ್ರ. ಕಸ್ಟಮ್ ಅಕ್ಷಗಳು ಯಾವುದನ್ನೂ ತುಂಬುವುದಿಲ್ಲ.</value></data>
   <data name="Menu_HostHalf_Tip" xml:space="preserve"><value>ಈ ಮೆನುವನ್ನು ಟ್ರ್ಯಾಕ್‌ಪ್ಯಾಡ್‌ನ ಒಂದು ಅರ್ಧಕ್ಕೆ ಸೀಮಿತಗೊಳಿಸಿ, ಇದರಿಂದ ಎರಡು ಮೆನುಗಳು ಪ್ಯಾಡ್ ಹಂಚಿಕೊಳ್ಳಬಹುದು.</value></data>
   <data name="Menu_FireMode_Tip" xml:space="preserve"><value>ಹೈಲೈಟ್ ಮಾಡಿದ ಕೋಶ ತನ್ನ ಬೈಂಡಿಂಗ್ ಅನ್ನು ಯಾವಾಗ ನಡೆಸುತ್ತದೆ. ಪ್ರತಿ ಆಯ್ಕೆಯನ್ನು ಕೆಳಗೆ ವಿವರಿಸಲಾಗಿದೆ.</value></data>
@@ -5607,10 +5607,10 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
     <value>ಟೇಬಲ್ ಅನ್ನು ಕೀಬೋರ್ಡ್ ಸಾಲುಗಳು ಅಥವಾ ಮೌಸ್ ಸಾಲುಗಳಿಗೆ ಸೀಮಿತಗೊಳಿಸಿ.</value>
   </data>
   <data name="Menu_Layer" xml:space="preserve"><value>ಲೇಯರ್</value></data>
-  <data name="Menu_Layer_Tip" xml:space="preserve"><value>ಈ ಮೆನುವನ್ನು ಅನುಮತಿಸುವ ಲೇಯರ್ ಆರಿಸಿ. ಯಾವುದೇ ಲೇಯರ್ ಮತ್ತು ಬೇಸ್ ಎರಡೂ ಇತರ ಸಕ್ರಿಯ ಲೇಯರ್‌ಗಳಲ್ಲೂ ಇದನ್ನು ಅನುಮತಿಸುತ್ತವೆ. ಹೆಸರಿಸಿದ ಲೇಯರ್ ಪ್ರಸ್ತುತ ಸಕ್ರಿಯ ಲೇಯರ್‌ಗೆ ಹೊಂದಬೇಕು.</value></data>
+  <data name="Menu_Layer_Tip" xml:space="preserve"><value>ಈ ಮೆನುವನ್ನು ಅನುಮತಿಸುವ ಲೇಯರ್ ಆರಿಸಿ. “ಯಾವುದೇ ಲೇಯರ್” ಮತ್ತು “ಮೂಲ” ಎರಡೂ ಇತರ ಸಕ್ರಿಯ ಲೇಯರ್‌ಗಳಲ್ಲೂ ಇದನ್ನು ಅನುಮತಿಸುತ್ತವೆ. ಹೆಸರಿಸಿದ ಲೇಯರ್ ಪ್ರಸ್ತುತ ಸಕ್ರಿಯ ಲೇಯರ್‌ಗೆ ಹೊಂದಬೇಕು.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (ಈ ಸ್ಲಾಟ್‌ನಲ್ಲಿ ಪಟ್ಟಿಯಾಗಿಲ್ಲ)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>ಲೇಯರ್ ಮೆನುವನ್ನು ತೆರೆದಿಡುತ್ತದೆ</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>ಹೆಸರಿಸಿದ ಲೇಯರ್ ಸಕ್ರಿಯವಾಗಿರುವವರೆಗೆ ಈ ಮೆನುವನ್ನು ತೆರೆದಿಡಿ. ಆಯ್ದ ಭೌತಿಕ ಇನ್‌ಪುಟ್ ಹೈಲೈಟ್ ಅನ್ನು ನಿರ್ದೇಶಿಸುತ್ತದೆ. ಯಾವುದೇ ಲೇಯರ್ ಮತ್ತು ಬೇಸ್ ಮೆನುವನ್ನು ಅದರ ತೆರೆಯುವಿಕೆ ಸಾಲುಗಳು ಹೊಂದಿಸಿದಂತೆ ತೆರೆಯುತ್ತವೆ.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>ಹೆಸರಿಸಿದ ಲೇಯರ್ ಸಕ್ರಿಯವಾಗಿರುವವರೆಗೆ ಈ ಮೆನುವನ್ನು ತೆರೆದಿಡಿ. ಆಯ್ದ ಭೌತಿಕ ಇನ್‌ಪುಟ್ ಹೈಲೈಟ್ ಅನ್ನು ನಿರ್ದೇಶಿಸುತ್ತದೆ. “ಯಾವುದೇ ಲೇಯರ್” ಮತ್ತು “ಮೂಲ” ಮೆನುವನ್ನು ಅದರ ತೆರೆಯುವಿಕೆ ಸಾಲುಗಳು ಹೊಂದಿಸಿದಂತೆ ತೆರೆಯುತ್ತವೆ.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>ಇದರಿಂದ ನಿರ್ದೇಶಿಸಿ</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>ಲೇಯರ್ ಈ ಮೆನುವನ್ನು ತೆರೆದಿಟ್ಟಿರುವಾಗ ಹೈಲೈಟ್ ಆದ ಕೋಶವನ್ನು ನಿರ್ದೇಶಿಸುವ ಭೌತಿಕ ಇನ್‌ಪುಟ್.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>ಈ ಸ್ಲಾಟ್‌ಗೆ ನಿಯೋಜಿಸಿದ ಭೌತಿಕ ಕಂಟ್ರೋಲರ್‌ಗಳಿಂದ ಓದಲಾಗುತ್ತದೆ. ಲೇಯರ್ ಮೆನುವನ್ನು ತೆರೆಯುತ್ತದೆ ಮತ್ತು ಈ ಇನ್‌ಪುಟ್ ಅದನ್ನು ನಿರ್ದೇಶಿಸುತ್ತದೆ. ಅದು ಏನನ್ನು ಔಟ್‌ಪುಟ್ ಮಾಡುತ್ತದೆ ಎಂಬುದನ್ನು ಅದರ ಕೋಶಗಳು ಹೇಳುತ್ತವೆ.</value></data>
@@ -5621,7 +5621,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Menu_Fire_ClickRelease_LayerHold_Desc" xml:space="preserve"><value>ಕ್ಲಿಕ್ ಇನ್‌ಪುಟ್ ಬಿಟ್ಟಾಗ ಒಮ್ಮೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ. ಮೇಲ್ಮೈ ಅದೇ ಕ್ಷಣದಲ್ಲಿ ಬಿಟ್ಟರೆ, ಹಿಂದಿನ ಆಯ್ಕೆಯನ್ನು ಕಾರ್ಯಗೊಳಿಸುತ್ತದೆ.</value></data>
   <data name="Menu_Fire_TouchRelease_LayerHold_Desc" xml:space="preserve"><value>ಮೆನು ತೆರೆದಿರುವಾಗ ನೀವು ಬೆರಳು ಎತ್ತಿದಾಗ ಅಥವಾ ಸ್ಟಿಕ್ ಅನ್ನು ತೊಡಗಿಸುವ ಡೆಡ್ ಜೋನ್ ಒಳಗೆ ಹಿಂತಿರುಗಿಸಿದಾಗ ಒಮ್ಮೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ. ಲೇಯರ್ ಬಿಟ್ಟರೂ ಇನ್ನೂ ನಿರ್ದೇಶಿಸುತ್ತಿರುವ ಆಯ್ಕೆಯನ್ನು ದೃಢೀಕರಿಸುತ್ತದೆ.</value></data>
   <data name="Menu_Fire_Always_LayerHold_Desc" xml:space="preserve"><value>ಕೋಶ ಹೈಲೈಟ್ ಆಗಿರುವಾಗ ಬೈಂಡಿಂಗ್ ಅನ್ನು ಹಿಡಿದಿಡುತ್ತದೆ. ಲೇಯರ್ ತೆರೆದ ತಕ್ಷಣ ರೇಡಿಯಲ್ ಕೇಂದ್ರ ಕಾರ್ಯನಿರ್ವಹಿಸಬಹುದು.</value></data>
-  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>ದಿಕ್ಕಿನ ಒತ್ತುವಿಕೆಗಳು ಕೋಶಗಳ ಮೂಲಕ ಹೆಜ್ಜೆ ಹಾಕುತ್ತವೆ ಮತ್ತು ಹೊಸದಾಗಿ ಆಯ್ದ ಪ್ರತಿ ಕೋಶವನ್ನು ಕಾರ್ಯಗೊಳಿಸುತ್ತವೆ. ಈ ಹಾಟ್‌ಬಾರ್ ವರ್ತನೆ ಫೈರ್ ಮೋಡ್ ಅಥವಾ ಕ್ಲಿಕ್ ಇನ್‌ಪುಟ್ ಬಳಸುವುದಿಲ್ಲ.</value></data>
+  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>ದಿಕ್ಕಿನ ಒತ್ತುವಿಕೆಗಳು ಕೋಶಗಳ ಮೂಲಕ ಹೆಜ್ಜೆ ಹಾಕುತ್ತವೆ ಮತ್ತು ಹೊಸದಾಗಿ ಆಯ್ದ ಪ್ರತಿ ಕೋಶವನ್ನು ನಡೆಸುತ್ತವೆ, ನಡೆಸುವ ಮೋಡ್ ಅಥವಾ ಕ್ಲಿಕ್ ಇನ್ಪುಟ್ ಇಲ್ಲದೆ. ಹಾಟ್‌ಬಾರ್ ಶೈಲಿ ನಡೆಸದೆ ಹೆಜ್ಜೆ ಹಾಕುತ್ತದೆ ಮತ್ತು ತನ್ನದೇ ನಡೆಸಿ ನಿಯಂತ್ರಣದಿಂದ ನಡೆಸುತ್ತದೆ.</value></data>
   <data name="Settings_FlydigiEnhanced" xml:space="preserve"><value>Flydigi ವರ್ಧಿತ ಪ್ರೋಟೋಕಾಲ್</value></data>
   <data name="Settings_FlydigiEnhancedTooltip" xml:space="preserve"><value>ಬೆಂಬಲಿತ Flydigi ಕಂಟ್ರೋಲರ್‌ಗಳಲ್ಲಿ ಹೆಚ್ಚುವರಿ ಬಟನ್‌ಗಳು ಮತ್ತು ಚಲನೆ ಸೆನ್ಸರ್‌ಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸುತ್ತದೆ.</value></data>
   <data name="Flydigi_ServiceWarning_Format" xml:space="preserve"><value>Flydigi ಸಾಫ್ಟ್‌ವೇರ್ ಚಾಲನೆಯಲ್ಲಿದೆ: {0}. ಅದು PadForge ಬಳಸುವ ಇಂಟರ್ಫೇಸ್ ಮೂಲಕ ಕಂಟ್ರೋಲರ್‌ನೊಂದಿಗೆ ಮಾತನಾಡುತ್ತದೆ. ಈ ಕಂಟ್ರೋಲರ್ ಕಡಿದು ಮರುಸಂಪರ್ಕಗೊಂಡರೆ, PadForge ಬಳಸುವಾಗ ಆ ಸಾಫ್ಟ್‌ವೇರ್ ಅನ್ನು ನಿಲ್ಲಿಸಿ.</value></data>
@@ -5937,7 +5937,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>V.E.N.O.M. ಪರದೆಯಲ್ಲಿ PadForge ಆರಿಸಿ</value></data>
   <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>V.E.N.O.M. ಪರದೆಯಲ್ಲಿ</value></data>
   <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>ಯಾವುದೇ ಪರದೆ ಕಂಡುಬಂದಿಲ್ಲ</value></data>
-  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, ಲೈಟ್ ಬಾರ್ ಬಣ್ಣಕ್ಕಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ</value></data>
+  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, ಲೈಟ್ ಬಾರ್ ಬಣ್ಣವಿಲ್ಲ</value></data>
   <data name="KeyboardScreens_Status_NoPicture_Format" xml:space="preserve"><value>{0}, ಯಾವುದೇ ಚಿತ್ರ ಆರಿಸಿಲ್ಲ</value></data>
   <data name="KeyboardScreens_LgsShared_Format" xml:space="preserve"><value>Logitech Gaming Software ಚಾಲನೆಯಲ್ಲಿರುವಾಗ, ಈ ಬಗೆಯ ಪ್ರತಿ ಪರದೆಯೂ {0} ಗಾಗಿ ಹೊಂದಿಸಿದ ಚಿತ್ರವನ್ನು ತೋರಿಸುತ್ತದೆ.</value></data>
   <data name="DeviceType_KeyboardScreenKeys" xml:space="preserve"><value>ಕೀಬೋರ್ಡ್ ಪರದೆ</value></data>
@@ -6126,7 +6126,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="TwitchChat_Status_NoChat_Format" xml:space="preserve"><value>{0} ಗೆ Twitch ನಲ್ಲಿ ಚಾಟ್ ಇಲ್ಲ. ಚಾನಲ್‌ನ ಹೆಸರನ್ನು ಪರಿಶೀಲಿಸಿ.</value></data>
   <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>ವಿರಾಮಗೊಳಿಸಲಾಗಿದೆ.</value></data>
   <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>ಈ ವಿಳಾಸವನ್ನು OBS ಗೆ ಬ್ರೌಸರ್ ಸೋರ್ಸ್ ಆಗಿ ಸೇರಿಸಿ.</value></data>
-  <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>ಚಿತ್ರಕ್ಕೆ ವೆಬ್ ಕಂಟ್ರೋಲರ್ ಮತ್ತು ಅದರ ಸರಳ HTTP ವಿಳಾಸ ಬೇಕು. ಇನ್ನಷ್ಟು ಅಡಿಯಲ್ಲಿರುವ ವೆಬ್ ಕಂಟ್ರೋಲರ್ ಪುಟದಲ್ಲಿ ಸರಳ HTTP ಸಹ ಒದಗಿಸಿ ಆನ್ ಮಾಡಿ. ಈ PC ಯಲ್ಲಿರುವ OBS ಗೆ ಈ PC ಮಾತ್ರ ಸಾಕು.</value></data>
+  <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>ಚಿತ್ರಕ್ಕೆ ವೆಬ್ ಕಂಟ್ರೋಲರ್ ಮತ್ತು ಅದರ ಸರಳ HTTP ವಿಳಾಸ ಬೇಕು. ವೆಬ್ ಕಂಟ್ರೋಲರ್ ಪುಟದಲ್ಲಿ, ಇನ್ನಷ್ಟು ಅಡಿಯಲ್ಲಿ, ಸರಳ HTTP ಸಹ ಒದಗಿಸಿ ಆನ್ ಮಾಡಿ. ಈ PC ಯಲ್ಲಿರುವ OBS ಗೆ ಈ PC ಮಾತ್ರ ಸಾಕು.</value></data>
   <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>ವೀಕ್ಷಕರು !claim ಮೂಲಕ ಸರದಿಯಂತೆ ಆಡುತ್ತಾರೆ ಮತ್ತು !skip ಮೂಲಕ ಕಮಾಂಡ್ ಬಿಟ್ಟುಬಿಡುತ್ತಾರೆ. ಹೊಸ 20 ಕಮಾಂಡ್‌ಗಳು ಸರದಿಯಲ್ಲಿ ಕಾಯುತ್ತವೆ, ಮತ್ತು ಒಂದು ಕಮಾಂಡ್ ಗರಿಷ್ಠ 10 ಸೆಕೆಂಡ್ ಆಡುತ್ತದೆ.</value></data>
   <data name="TwitchChat_ManageButton" xml:space="preserve"><value>ಚಾಟ್ ಆಜ್ಞೆಗಳನ್ನು ನಿರ್ವಹಿಸಿ</value></data>
   <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>ಚಾಟ್ ಆಜ್ಞೆಗಳು</value></data>
@@ -6369,19 +6369,19 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD ತನ್ನ ಕ್ರಾಸ್‌ಹೇರ್‌ಗಳನ್ನು ಕಾನ್ಫಿಗ್‌ನಲ್ಲಿ ಅಲ್ಲ, ತನ್ನದೇ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಇಟ್ಟುಕೊಳ್ಳುತ್ತದೆ. ನಿಮ್ಮದನ್ನು ಕ್ರಾಸ್‌ಹೇರ್ ಪುಟದಲ್ಲಿ ಹೊಂದಿಸಿ.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>ಸ್ಟಿಕ್ ಜಿಟರ್ ಮತ್ತು ಶೇಕಿಂಗ್ ಬರಲಿಲ್ಲ.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>ಅನಲಾಗ್ ಕೀ ಪ್ರಚೋದನಾ ಬಿಂದುಗಳು ಬರಲಿಲ್ಲ.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD ಈ ಕಂಟ್ರೋಲರ್ ಅನ್ನು ಅಡಾಪ್ಟರ್ ಮೂಲಕ ಮತ್ತೊಂದು ಸಾಧನಕ್ಕೆ ಕಳುಹಿಸಿತು. PadForge ಅದನ್ನು ಈ PC ಯಲ್ಲಿ ಪ್ಲೇ ಮಾಡುತ್ತದೆ, ಮತ್ತು ರಿಮೋಟ್ ಲಿಂಕ್ ಅದನ್ನು PadForge ಚಾಲನೆಯಲ್ಲಿರುವ ಮತ್ತೊಂದು PC ಗೆ ಕಳುಹಿಸುತ್ತದೆ.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD ಈ ಕಂಟ್ರೋಲರ್ ಅನ್ನು ಅಡಾಪ್ಟರ್ ಮೂಲಕ ಮತ್ತೊಂದು ಸಾಧನಕ್ಕೆ ಕಳುಹಿಸಿತು. PadForge ಅದನ್ನು ಈ PC ಯಲ್ಲಿ ಬಳಸುತ್ತದೆ, ಮತ್ತು ರಿಮೋಟ್ ಲಿಂಕ್ ಅದನ್ನು PadForge ಚಾಲನೆಯಲ್ಲಿರುವ ಮತ್ತೊಂದು PC ಗೆ ಕಳುಹಿಸುತ್ತದೆ.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge ಎರಡು ಸ್ಟಿಕ್‌ಗಳನ್ನು ಓದುತ್ತದೆ, ಆದರೆ ಇದು ಮೂರನೆಯದನ್ನು ಹೆಸರಿಸುತ್ತದೆ.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>ಸ್ಟೀರಿಂಗ್ ವೀಲ್ ಎಮ್ಯುಲೇಶನ್ ಬರಲಿಲ್ಲ. ವೀಲ್ ಅನ್ನು ಮ್ಯಾಪಿಂಗ್‌ಗಳ ಅಡಿಯಲ್ಲಿ ಮ್ಯಾಪ್ ಮಾಡಿ.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>ಈ ಪ್ರೊಫೈಲ್ ತನ್ನ Profiles ಫೋಲ್ಡರ್ ಪಕ್ಕದ Actions.xml ನಲ್ಲಿ ಇಲ್ಲದ ವಿಶೇಷ ಕ್ರಿಯೆಯನ್ನು ಹೆಸರಿಸುತ್ತದೆ: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>ಈ ಸೆಟ್ಟಿಂಗ್ ಬರಲಿಲ್ಲ: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD ಈ ಇನ್‌ಪುಟ್‌ಗಳು Windows ಗೆ ತಲುಪುವುದನ್ನು ನಿಲ್ಲಿಸಿತು. ಸಾಧನಗಳ ಪುಟದಲ್ಲಿ {0} ಗೆ ಮ್ಯಾಪ್ ಮಾಡಿದ ಇನ್‌ಪುಟ್‌ಗಳನ್ನು ಬಳಸಿಬಿಡಿ ಆನ್ ಮಾಡಿ, ಅದು ಈ ಪ್ರೊಫೈಲ್ ಮ್ಯಾಪ್ ಮಾಡುವವನ್ನು ನಿಲ್ಲಿಸುತ್ತದೆ.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD ನಲ್ಲಿ, ಫೈಲ್ {0} ಅನ್ನು ಅನ್‌ಮ್ಯಾಪ್ ಇಲ್ಲದೆ ಮ್ಯಾಪ್ ಮಾಡುವ ಕಾರಣ ಅದು ಇನ್ನೂ Windows ಗೆ ತಲುಪುತ್ತದೆ. ಮ್ಯಾಪ್ ಮಾಡಿದ ಇನ್‌ಪುಟ್‌ಗಳನ್ನು ಬಳಸಿಬಿಡಿ ಆನ್ ಇರುವಾಗ PadForge ಅದನ್ನು ತಡೆಹಿಡಿಯುತ್ತದೆ.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>ಅದರ ಉಪ ಮೆನುಗಳು ಪ್ರತ್ಯೇಕ ಮೆನುಗಳಾದವು. ಪ್ರತಿಯೊಂದರ ಸ್ಲಾಟ್‌ನಲ್ಲಿ ನೀವು ಸ್ಟಿಕ್ ಅನ್ನು ಬಿಟ್ಟಾಗ ಅದು ತೆರೆಯುತ್ತದೆ.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>ಸ್ಟಿಕ್ ಮತ್ತೆ ಕೇಂದ್ರಕ್ಕೆ ಬಂದಾಗ ಅಥವಾ ಲೇಯರ್ ಕೊನೆಗೊಂಡಾಗ ದೃಢೀಕರಿಸುತ್ತದೆ. reWASD ಯ ಅನ್ವಯಿಸು ಬಟನ್ ಬಳಸುವುದಿಲ್ಲ.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>ಅದರ ಉಪ ಮೆನುಗಳು ಪ್ರತ್ಯೇಕ ಮೆನುಗಳಾದವು. ಪ್ರತಿಯೊಂದರ ಸ್ಲಾಟ್‌ನಲ್ಲಿ ನೀವು ಬಿಟ್ಟಾಗ ಅದು ತೆರೆಯುತ್ತದೆ.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>ನೀವು ಬಿಟ್ಟಾಗ ಅಥವಾ ಲೇಯರ್ ಕೊನೆಗೊಂಡಾಗ ದೃಢೀಕರಿಸುತ್ತದೆ. reWASD ಯ ಅನ್ವಯಿಸು ಬಟನ್ ಬಳಸುವುದಿಲ್ಲ.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>ಈ ಫೈಲ್ ಎರಡು ಕಂಟ್ರೋಲರ್‌ಗಳನ್ನು ಬೇರೆಬೇರೆಯಾಗಿ ಇಡುತ್ತದೆ. PadForge ನಲ್ಲಿ, ಸ್ಲಾಟ್‌ನ ಯಾವುದೇ ಕಂಟ್ರೋಲರ್ ಈ ಮ್ಯಾಪಿಂಗ್‌ಗಳನ್ನು ಪ್ರಚೋದಿಸುತ್ತದೆ.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>ಚಲನೆಯ ವೇಗ ಅಥವಾ ಫ್ಲಿಕ್ ಬರಲಿಲ್ಲ.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>ಇವು ಬರಲಿಲ್ಲ. ಅವನ್ನು ಚಲನೆ ಮತ್ತು ಸ್ಪರ್ಶ ಅಡಿಯಲ್ಲಿ ಹೊಂದಿಸಿ.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>ಈ ಫೈಲ್‌ನಲ್ಲಿ ಯಾವುದೂ ಈ ಲೇಯರ್ ಅನ್ನು ತೆರೆಯುವುದಿಲ್ಲ. ಮ್ಯಾಪಿಂಗ್‌ಗಳ ಅಡಿಯಲ್ಲಿ ಲೇಯರ್ ಮೇಲೆ ರೈಟ್ ಕ್ಲಿಕ್ ಮಾಡಿ ಮತ್ತು Configure Activator ಆರಿಸಿ.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>ಈ ಫೈಲ್‌ನಲ್ಲಿ ಯಾವುದೂ ಈ ಲೇಯರ್ ಅನ್ನು ತೆರೆಯುವುದಿಲ್ಲ. ಮ್ಯಾಪಿಂಗ್‌ಗಳ ಅಡಿಯಲ್ಲಿ ಲೇಯರ್ ಮೇಲೆ ರೈಟ್ ಕ್ಲಿಕ್ ಮಾಡಿ ಮತ್ತು ಸಕ್ರಿಯಕಾರಕವನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡಿ ಆರಿಸಿ.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge ಜೈರೋ ಎಡ ಮತ್ತು ಬಲವನ್ನು ರೋಲ್‌ನಿಂದ ಮತ್ತು ವಾಲುವಿಕೆಯನ್ನು ಯಾದಿಂದ ಓದುತ್ತದೆ, ಇದು reWASD ಯ ಡೀಫಾಲ್ಟ್. reWASD ಯ ಆದ್ಯತೆಗಳು ಇವೆರಡನ್ನು ಅದಲುಬದಲು ಮಾಡಬಹುದು, ಮತ್ತು ಈ ಫೈಲ್ ಅದನ್ನು ಮಾಡಲಾಗಿತ್ತೇ ಎಂದು ಹೇಳುವುದಿಲ್ಲ.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>ಟಿಲ್ಟ್ ಮೋಡ್‌ನಲ್ಲಿ, reWASD ಯ ವಾಲುವಿಕೆ ಲಂಬ ಅಕ್ಷದ ಸುತ್ತ ತಿರುಗುವಿಕೆ, ಮತ್ತು ಮೋಷನ್ ಸೆನ್ಸರ್ ಆ ತಿರುಗುವಿಕೆಗೆ ಕೋನ ನೀಡುವುದಿಲ್ಲ.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge ಟಚ್‌ಪ್ಯಾಡ್ ಕರ್ಣವನ್ನು ಒಮ್ಮೆಲೇ ಎರಡು ದಿಕ್ಕುಗಳಾಗಿ ಓದುತ್ತದೆ, ಚಲನೆ ಮತ್ತು ಸ್ಪರ್ಶ ಅಡಿಯಲ್ಲಿ ಅದರ ಡಿ-ಪ್ಯಾಡ್ ಮೋಡ್ 8-Way ಆಗಿದ್ದಾಗ ಮಾತ್ರ ಟಚ್‌ಪ್ಯಾಡ್ ಇದನ್ನು ವರದಿ ಮಾಡುತ್ತದೆ.</value></data>
@@ -6389,8 +6389,8 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>DS4Windows ಸ್ಟಿಕ್ ತೋರಿಸುವ ಸ್ಥಳದಲ್ಲಿ ಪಾಯಿಂಟರ್ ಇಡುತ್ತಿತ್ತು. PadForge ನಲ್ಲಿ ಬದಲಿಗೆ ಸ್ಟಿಕ್ ಪಾಯಿಂಟರ್ ಅನ್ನು ಚಲಿಸುತ್ತದೆ.</value></data>
   <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>{0} ಸ್ಟಿಕ್ ಅನ್ನು ಅದರ ತಿರುಗುವಿಕೆಯ ಮೊದಲು ಓದುತ್ತದೆ. DS4Windows ನಂತರ ಓದುತ್ತಿತ್ತು.</value></data>
   <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>{0} ಸ್ಟಿಕ್‌ನ ಕೋನವನ್ನು ಅದರ ವಲಯಗಳು ಮತ್ತು ವಕ್ರರೇಖೆಯ ಮೊದಲು ಓದುತ್ತದೆ. DS4Windows ನಂತರ ಓದುತ್ತಿತ್ತು.</value></data>
-  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows ರೇಡಿಯಲ್ ಸ್ಟಿಕ್‌ನ {0} ಅನ್ನು ತಳ್ಳುವಿಕೆಯ ಕೋನದಿಂದ ರೂಪಿಸುತ್ತದೆ. PadForge ನ ಸ್ಟಿಕ್ ಕಾರ್ಡ್ ನೇರ ತಳ್ಳುವಿಕೆಯನ್ನು ಒಂದೇ ರೀತಿ ಮತ್ತು ಕರ್ಣ ತಳ್ಳುವಿಕೆಯನ್ನು ಬೇರೆ ರೀತಿ ಪ್ಲೇ ಮಾಡುತ್ತದೆ.</value></data>
-  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows ಪ್ರತಿ ಅಕ್ಷದ ಜೈರೋ ಡೆಡ್ ಜೋನ್ ಅನ್ನು ಚಲನೆಯ ಕೋನದಿಂದ ಮಾಪಿಸುತ್ತದೆ. PadForge ಪ್ರತಿ ಅಕ್ಷದಿಂದ ಸಂಪೂರ್ಣ ಡೆಡ್ ಜೋನ್ ಅನ್ನು ತೆಗೆಯುತ್ತದೆ, ಆದ್ದರಿಂದ ನೇರ ಚಲನೆ ಒಂದೇ ರೀತಿ ಪ್ಲೇ ಆಗುತ್ತದೆ ಮತ್ತು ನಿಧಾನ ಕರ್ಣ ಚಲನೆ ತಡವಾಗಿ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows ರೇಡಿಯಲ್ ಸ್ಟಿಕ್‌ನ {0} ಅನ್ನು ತಳ್ಳುವಿಕೆಯ ಕೋನದಿಂದ ರೂಪಿಸುತ್ತದೆ. PadForge ನ ಸ್ಟಿಕ್ ಕಾರ್ಡ್ ನೇರ ತಳ್ಳುವಿಕೆಯನ್ನು ಒಂದೇ ರೀತಿ ಮತ್ತು ಕರ್ಣ ತಳ್ಳುವಿಕೆಯನ್ನು ಬೇರೆ ರೀತಿ ನಿರ್ವಹಿಸುತ್ತದೆ.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows ಪ್ರತಿ ಅಕ್ಷದ ಜೈರೋ ಡೆಡ್ ಜೋನ್ ಅನ್ನು ಚಲನೆಯ ಕೋನದಿಂದ ಮಾಪಿಸುತ್ತದೆ. PadForge ಪ್ರತಿ ಅಕ್ಷದಿಂದ ಸಂಪೂರ್ಣ ಡೆಡ್ ಜೋನ್ ಅನ್ನು ತೆಗೆಯುತ್ತದೆ, ಆದ್ದರಿಂದ ನೇರ ಚಲನೆ ಒಂದೇ ರೀತಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ ಮತ್ತು ನಿಧಾನ ಕರ್ಣ ಚಲನೆ ತಡವಾಗಿ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>ಲೇಯರ್‌ಗಳು {0} ಅನ್ನು ಬೇರೆಬೇರೆಯಾಗಿ ಟ್ಯೂನ್ ಮಾಡುತ್ತವೆ, ಆದ್ದರಿಂದ ಪ್ರತಿಯೊಂದೂ ತನ್ನದೇ ಟ್ಯೂನಿಂಗ್ ಉಳಿಸಿಕೊಳ್ಳುತ್ತದೆ, ಮತ್ತು ವಕ್ರರೇಖೆ ಹತ್ತಿರದ ಪವರ್ ಕರ್ವ್ ಆಗಿ ಬರುತ್ತದೆ.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX ಇದನ್ನು {0} ಎಂದು ಸಂಗ್ರಹಿಸುತ್ತದೆ ಮತ್ತು ಅದರ ಸಂಖ್ಯೆಗಳು ಏನನ್ನು ಸೂಚಿಸುತ್ತವೆ ಎಂದು ಪ್ರಕಟಿಸುವುದಿಲ್ಲ.</value></data>
   <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX ಇದಕ್ಕೆ ಯಾವುದೇ ಏಕಮಾನ ನೀಡುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ PadForge ತನ್ನದನ್ನು ಬಳಸುತ್ತದೆ.</value></data>
@@ -6626,7 +6626,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>ಈ ಸ್ಲಾಟ್‌ಗೆ ನಿಯೋಜಿಸಿದ ಸಾಧನದ ಯಾವುದೇ ಇನ್‌ಪುಟ್, ಟಚ್‌ಪ್ಯಾಡ್ ಗೆಸ್ಚರ್ ಅಥವಾ ಮೆನು ಕೋಶವೂ ಸೇರಿ, ಅಥವಾ ಒಟ್ಟಿಗೆ ಹಿಡಿದ ಎರಡು. ಕೀಬೋರ್ಡ್‌ನ ಯಾವುದೇ ನಿಯಂತ್ರಣ ಅದನ್ನೂ ಬಳಸದಿದ್ದರೆ, ಅದೇ ಇನ್‌ಪುಟ್ ಕೀಬೋರ್ಡ್ ಅನ್ನು ಮುಚ್ಚುತ್ತದೆ. ಖಾಲಿ ಎಂದರೆ ಅದರದೇ ಆದ ಯಾವ ಇನ್‌ಪುಟ್ ಕೂಡ ಅದನ್ನು ತೆರೆಯುವುದಿಲ್ಲ.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>ತೆರೆಯುವ ವಿಧಾನವನ್ನು ಮರುಹೊಂದಿಸಿ</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>ಪಠ್ಯ ಪೆಟ್ಟಿಗೆಗಳಿಗೆ ತೆರೆಯಿರಿ</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ಮತ್ತು ಬ್ರೌಸರ್‌ಗಳಲ್ಲಿ, ಬಟನ್ ಇಲ್ಲದೆ. ಆಟಗಳು ತಮ್ಮದೇ ಪಠ್ಯ ಪೆಟ್ಟಿಗೆಗಳನ್ನು ಬರೆಯುತ್ತವೆ, ಹಾಗಾಗಿ ಆಟದಲ್ಲಿ ಅದು ಮೇಲಿನ ಇನ್‌ಪುಟ್‌ನಿಂದ ತೆರೆಯುತ್ತದೆ, ಅಥವಾ ಲೇಯರ್ ಮೆನುವನ್ನು ತೆರೆದಿಡುತ್ತದೆ ಆನ್ ಇದ್ದರೆ ಅದರ ಲೇಯರ್‌ನಿಂದ.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ಮತ್ತು ಬ್ರೌಸರ್‌ಗಳಲ್ಲಿ, ಬಟನ್ ಇಲ್ಲದೆ. ಆಟಗಳು ತಮ್ಮದೇ ಪಠ್ಯ ಪೆಟ್ಟಿಗೆಗಳನ್ನು ಬರೆಯುತ್ತವೆ, ಅವು ಕೀಬೋರ್ಡ್ ಅನ್ನು ತೆರೆಯುವುದಿಲ್ಲ.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>ಡಿ-ಪ್ಯಾಡ್</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>ಮುಖ ಬಟನ್‌ಗಳು</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>ಕೀಬೋರ್ಡ್ ನಿಯಂತ್ರಣಗಳು</value></data>
@@ -6990,7 +6990,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Net_Reach_Label" xml:space="preserve"><value>ಈ ನೆಟ್‌ವರ್ಕ್‌ನಿಂದ PadForge ಅನ್ನು ತಲುಪಿ</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>ಈ ನೆಟ್‌ವರ್ಕ್‌ನ ಮತ್ತೊಂದು PC ಯಲ್ಲಿರುವ ಸಹಾಯಕ, ಟನಲ್ ಪ್ರೋಗ್ರಾಂ ಅಥವಾ ಹೊರಗಿನ ಖಾತೆ ಇಲ್ಲದೆ, ನೀವು ಇಲ್ಲಿ ಮಾಡುವ ಕೀಯೊಂದಿಗೆ PadForge ತಲುಪುತ್ತದೆ. ಇದನ್ನು ಆನ್ ಮಾಡಿದಾಗ ಮೊದಲು ನಿಮ್ಮನ್ನು ಕೇಳುತ್ತದೆ.</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>ಈ ನೆಟ್‌ವರ್ಕ್‌ನಿಂದ PadForge ತಲುಪಬೇಕೇ?</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>PadForge ನ ಸಹಾಯಕ PadForge ನ ಅದೇ ಹಕ್ಕುಗಳೊಂದಿಗೆ ಚಲಿಸುತ್ತದೆ ಮತ್ತು ಈ PC ಯ ನೆಟ್‌ವರ್ಕ್ ವಿಳಾಸಗಳಲ್ಲಿ ಆಲಿಸುತ್ತದೆ. PadForge ತನ್ನ ಪೋರ್ಟ್ ಅನ್ನು ಖಾಸಗಿ ನೆಟ್‌ವರ್ಕ್‌ಗಳಲ್ಲಿ ಮಾತ್ರ ಒಳಗೆ ಬಿಡುತ್ತದೆ. ಮತ್ತೊಂದು PC ಯಲ್ಲಿನ ಸಹಾಯಕ ನೀವು ಇಲ್ಲಿ ಮಾಡುವ ಕೀಯೊಂದಿಗೆ ಮಾತ್ರ ಒಳಗೆ ಬರುತ್ತದೆ. ಕರೆಗಳು ಮತ್ತು ಅವುಗಳ ಕೀ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗದೆ ಹಾದುಹೋಗುತ್ತವೆ.</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>PadForge ನ ಹೆಲ್ಪರ್ PadForge ನ ಅದೇ ಹಕ್ಕುಗಳೊಂದಿಗೆ ಚಲಿಸುತ್ತದೆ ಮತ್ತು ಈ PC ಯ ನೆಟ್‌ವರ್ಕ್ ವಿಳಾಸಗಳಲ್ಲಿ ಆಲಿಸುತ್ತದೆ. PadForge ತನ್ನ ಪೋರ್ಟ್ ಅನ್ನು ಖಾಸಗಿ ನೆಟ್‌ವರ್ಕ್‌ಗಳಲ್ಲಿ ಮಾತ್ರ ಒಳಗೆ ಬಿಡುತ್ತದೆ. ಮತ್ತೊಂದು PC ಯಲ್ಲಿನ ಸಹಾಯಕ ನೀವು ಇಲ್ಲಿ ಮಾಡುವ ಕೀಯೊಂದಿಗೆ ಮಾತ್ರ ಒಳಗೆ ಬರುತ್ತದೆ. ಕರೆಗಳು ಮತ್ತು ಅವುಗಳ ಕೀ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗದೆ ಹಾದುಹೋಗುತ್ತವೆ.</value></data>
   <data name="Plugins_Trust_Note_Format" xml:space="preserve"><value>{0} ರ ಅದೇ ಪ್ರಮಾಣಪತ್ರ ಕೀಯಿಂದ ಸಹಿ ಮಾಡಿದ ಹೊಸ ಆವೃತ್ತಿ ಅನುಮೋದಿಸಿ ಮತ್ತು ಮರುಪ್ರಾರಂಭಿಸಿ ಇಲ್ಲದೆ ಮರುಪ್ರಾರಂಭವಾಗುತ್ತದೆ. ಬೇರೆ ಯಾವುದೇ ಬದಲಾವಣೆಗೆ ಮೊದಲು ನಿಮ್ಮನ್ನು ಕೇಳುತ್ತದೆ.</value></data>
   <data name="Plugins_Log_TrustedVersion" xml:space="preserve"><value>ಅದೇ ಪ್ರಮಾಣಪತ್ರ ಕೀಯಿಂದ ಸಹಿ ಮಾಡಿದ ಹೊಸ ಆವೃತ್ತಿಯನ್ನು ಸ್ವೀಕರಿಸಿತು</value></data>
   <data name="ControllerDatabase_DownloadFromBox" xml:space="preserve"><value>ವಿಳಾಸ</value></data>
@@ -6998,7 +6998,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Web_Reach_Label" xml:space="preserve"><value>PadForge ಅನ್ನು ವೆಬ್‌ನಿಂದ ತಲುಪಿ</value></data>
   <data name="Web_Reach_Hint" xml:space="preserve"><value>ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಚಲಿಸುವ ಸಹಾಯಕ ಈ PC ಯಲ್ಲಿನ ಟನಲ್ ಪ್ರೋಗ್ರಾಂ ಮೂಲಕ PadForge ತಲುಪುತ್ತದೆ. ಇದನ್ನು ಆನ್ ಮಾಡಿದಾಗ ಮೊದಲು ನಿಮ್ಮನ್ನು ಕೇಳುತ್ತದೆ.</value></data>
   <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>ವೆಬ್‌ನಿಂದ PadForge ತಲುಪಬೇಕೇ?</value></data>
-  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge ಅದೇ ಹಕ್ಕುಗಳೊಂದಿಗೆ ಚಲಿಸುವ ಮತ್ತು ಈ PC ಯಲ್ಲಿ ಮಾತ್ರ ಆಲಿಸುವ ಸಹಾಯಕವನ್ನು ಪ್ರಾರಂಭಿಸುತ್ತದೆ, ಮತ್ತು ನೀವು ಆರಿಸುವ ಟನಲ್ ಪ್ರೋಗ್ರಾಂ ಅದಕ್ಕೆ ಸಾರ್ವಜನಿಕ ವಿಳಾಸ ನೀಡುತ್ತದೆ. PadForge ನ ಪ್ರಶ್ನೆ ಕಾರ್ಡ್‌ನಲ್ಲಿ ಅದರ ಸೈನ್ ಇನ್ ಅನ್ನು ನೀವು ಅನುಮತಿಸಿದ ನಂತರವೇ ವೆಬ್ ಸಹಾಯಕ ಒಳಗೆ ಬರುತ್ತದೆ, ಮತ್ತು ಅದು ಮೇಲಿನ ಹಂತದಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ.</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge ಅದೇ ಹಕ್ಕುಗಳೊಂದಿಗೆ ಚಲಿಸುವ ಮತ್ತು ಈ PC ಯಲ್ಲಿ ಮಾತ್ರ ಆಲಿಸುವ ಹೆಲ್ಪರ್ ಅನ್ನು ಪ್ರಾರಂಭಿಸುತ್ತದೆ, ಮತ್ತು ನೀವು ಆರಿಸುವ ಟನಲ್ ಪ್ರೋಗ್ರಾಂ ಅದಕ್ಕೆ ಸಾರ್ವಜನಿಕ ವಿಳಾಸ ನೀಡುತ್ತದೆ. PadForge ನ ಪ್ರಶ್ನೆ ಕಾರ್ಡ್‌ನಲ್ಲಿ ಅದರ ಸೈನ್ ಇನ್ ಅನ್ನು ನೀವು ಅನುಮತಿಸಿದ ನಂತರವೇ ವೆಬ್ ಸಹಾಯಕ ಒಳಗೆ ಬರುತ್ತದೆ, ಮತ್ತು ಅದು ಮೇಲಿನ ಹಂತದಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>ಪೋರ್ಟ್</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>ಬದಲಾಯಿಸಿ…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>ಕರೆಗಳು ಮತ್ತು ಅವುಗಳ ಕೀ ಈ ನೆಟ್‌ವರ್ಕ್ ಮೂಲಕ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗದೆ ಹಾದುಹೋಗುತ್ತವೆ. ಈ ಪೋರ್ಟ್‌ಗಾಗಿ PadForge ರಚಿಸುವ Windows ಫೈರ್‌ವಾಲ್ ನಿಯಮ ಖಾಸಗಿ ನೆಟ್‌ವರ್ಕ್‌ಗಳನ್ನು ಮಾತ್ರ ಹೆಸರಿಸುತ್ತದೆ.</value></data>
@@ -7022,9 +7022,9 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Net_Add_Level" xml:space="preserve"><value>ಮಟ್ಟ</value></data>
   <data name="Net_Add_Make" xml:space="preserve"><value>ಕೀ ಮಾಡಿ</value></data>
   <data name="Net_Add_NoName" xml:space="preserve"><value>ಅದಕ್ಕೆ ಒಂದು ಹೆಸರು ನೀಡಿ.</value></data>
-  <data name="Net_Add_Full_Format" xml:space="preserve"><value>PadForge ಗರಿಷ್ಠ {0} ನೆಟ್‌ವರ್ಕ್ ಕೀಗಳನ್ನು ಇಟ್ಟುಕೊಳ್ಳುತ್ತದೆ. ಮೊದಲು ಒಂದನ್ನು ರದ್ದುಪಡಿಸಿ.</value></data>
+  <data name="Net_Add_Full_Format" xml:space="preserve"><value>PadForge ಗರಿಷ್ಠ {0} ನೆಟ್‌ವರ್ಕ್ ಕೀಗಳನ್ನು ಇಟ್ಟುಕೊಳ್ಳುತ್ತದೆ. ಮೊದಲು ಒಂದನ್ನು ಹಿಂಪಡೆಯಿರಿ.</value></data>
   <data name="Net_Key_Title_Format" xml:space="preserve"><value>{0} ಗಾಗಿ ಕೀ</value></data>
-  <data name="Net_Key_Subtitle" xml:space="preserve"><value>ಇದು ಒಮ್ಮೆ ಮಾತ್ರ ತೋರಿಸುತ್ತದೆ. PadForge ಅದರ ಹ್ಯಾಶ್ ಮಾತ್ರ ಇಟ್ಟುಕೊಳ್ಳುತ್ತದೆ, ಆದ್ದರಿಂದ ಈಗಲೇ ನಕಲಿಸಿ. ಈ ನೆಟ್‌ವರ್ಕ್‌ನ ಸಹಾಯಕಗಳು ಅಡಿಯಲ್ಲಿ ರದ್ದುಪಡಿಸು ಅದನ್ನು ಕೊನೆಗೊಳಿಸುತ್ತದೆ.</value></data>
+  <data name="Net_Key_Subtitle" xml:space="preserve"><value>ಇದು ಒಮ್ಮೆ ಮಾತ್ರ ತೋರಿಸುತ್ತದೆ. PadForge ಅದರ ಹ್ಯಾಶ್ ಮಾತ್ರ ಇಟ್ಟುಕೊಳ್ಳುತ್ತದೆ, ಆದ್ದರಿಂದ ಈಗಲೇ ನಕಲಿಸಿ. ಈ ನೆಟ್‌ವರ್ಕ್‌ನ ಸಹಾಯಕಗಳು ಅಡಿಯಲ್ಲಿ ಹಿಂಪಡೆಯಿರಿ ಅದನ್ನು ಕೊನೆಗೊಳಿಸುತ್ತದೆ.</value></data>
   <data name="Net_Key_Label" xml:space="preserve"><value>ಕೀ</value></data>
   <data name="Net_Key_For" xml:space="preserve"><value>ಇದಕ್ಕಾಗಿ</value></data>
   <data name="Net_Key_Other" xml:space="preserve"><value>ಯಾವುದೇ ಇತರ ಹೋಸ್ಟ್</value></data>
@@ -7062,8 +7062,8 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Web_ChatGpt_Then" xml:space="preserve"><value>ನಂತರ ಈ ಟನಲ್ ಅನ್ನು ChatGPT ಯಲ್ಲಿ ಸೇರಿಸಿ.</value></data>
   <data name="Web_ChatGpt_Open" xml:space="preserve"><value>ChatGPT ತೆರೆಯಿರಿ</value></data>
   <data name="Web_ChatGpt_Footnote" xml:space="preserve"><value>PadForge ಕೀಯನ್ನು ನಿಮಗೆ ಮಾತ್ರ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿ ಇರಿಸುತ್ತದೆ. ಖಾಲಿ ಬಾಕ್ಸ್ ಅದನ್ನು ಮರೆಯುತ್ತದೆ. ChatGPT ಮೇಲಿನ ಹಂತದಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ.</value></data>
-  <data name="Web_ChatGpt_KeyNotKept" xml:space="preserve"><value>ಕೀ ಉಳಿಸಲಾಗಿಲ್ಲ: PadForge ನ ವೆಬ್ ಸಹಾಯಕ ಚಾಲನೆಯಲ್ಲಿಲ್ಲ, ಮತ್ತು ನಿಮಗಾಗಿ ಕೀಯನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಲು ಅದಕ್ಕೆ ಮಾತ್ರ ಸಾಧ್ಯ.</value></data>
-  <data name="Web_ChatGpt_KeyHelperEnded" xml:space="preserve"><value>ಕೀ ಉಳಿಸಲಾಗಿಲ್ಲ: PadForge ನ ವೆಬ್ ಸಹಾಯಕ ಕೀಯನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡುವ ಮೊದಲೇ ಕೊನೆಗೊಂಡಿತು. ಅದನ್ನು ಮತ್ತೆ ಅಂಟಿಸಿ.</value></data>
+  <data name="Web_ChatGpt_KeyNotKept" xml:space="preserve"><value>ಕೀ ಉಳಿಸಲಾಗಿಲ್ಲ: PadForge ನ ವೆಬ್ ಹೆಲ್ಪರ್ ಚಾಲನೆಯಲ್ಲಿಲ್ಲ, ಮತ್ತು ನಿಮಗಾಗಿ ಕೀಯನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಲು ಅದಕ್ಕೆ ಮಾತ್ರ ಸಾಧ್ಯ.</value></data>
+  <data name="Web_ChatGpt_KeyHelperEnded" xml:space="preserve"><value>ಕೀ ಉಳಿಸಲಾಗಿಲ್ಲ: PadForge ನ ವೆಬ್ ಹೆಲ್ಪರ್ ಕೀಯನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡುವ ಮೊದಲೇ ಕೊನೆಗೊಂಡಿತು. ಅದನ್ನು ಮತ್ತೆ ಅಂಟಿಸಿ.</value></data>
   <data name="Web_ChatGpt_KeyNotEncrypted" xml:space="preserve"><value>ಕೀ ಉಳಿಸಲಾಗಿಲ್ಲ: Windows ಗೆ ನಿಮಗಾಗಿ ಅದನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಲಾಗಲಿಲ್ಲ. ಅದನ್ನು ಮತ್ತೆ ಅಂಟಿಸಿ.</value></data>
   <data name="Answer_Label" xml:space="preserve"><value>ಬೇರೆ ಸಾಧನದಿಂದ ಉತ್ತರಿಸಿ</value></data>
   <data name="Answer_Hint" xml:space="preserve"><value>ನೀವು ಇದರಿಂದ ದೂರವಿರುವಾಗ ಫೋನ್ ಅಥವಾ ಮತ್ತೊಂದು PC ಯಿಂದ PadForge ನ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ.</value></data>
@@ -7086,7 +7086,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Answer_Pair_NotHidden" xml:space="preserve"><value>Windows ಈ ವಿಂಡೋವನ್ನು ಸ್ಕ್ರೀನ್ ಕ್ಯಾಪ್ಚರ್‌ನಿಂದ ಅಡಗಿಸಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಇದು ಯಾವುದೇ ಕೋಡ್ ತೋರಿಸುವುದಿಲ್ಲ.</value></data>
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>ಟೈಪ್ ಮಾಡಿದ ಕೋಡ್ ಐದು ತಪ್ಪು ಪ್ರಯತ್ನಗಳ ನಂತರ ಮುಚ್ಚಲ್ಪಡುತ್ತದೆ. QR ಕೋಡ್ {0} ವರೆಗೆ ಇನ್ನೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ.</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>ಕೋಡ್ ಅವಧಿ ಮುಗಿಯಿತು. ಸಾಧನ ಜೋಡಿಸಿ ಹೊಸದನ್ನು ಮಾಡುತ್ತದೆ.</value></data>
-  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge ಗರಿಷ್ಠ {0} ನೆಟ್‌ವರ್ಕ್ ಕೀಯನ್ನು ಇಟ್ಟುಕೊಳ್ಳುತ್ತದೆ. ಮೊದಲು ಅದನ್ನು ರದ್ದುಪಡಿಸಿ.</value></data>
+  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge ಗರಿಷ್ಠ {0} ನೆಟ್‌ವರ್ಕ್ ಕೀಯನ್ನು ಇಟ್ಟುಕೊಳ್ಳುತ್ತದೆ. ಮೊದಲು ಅದನ್ನು ಹಿಂಪಡೆಯಿರಿ.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge ಪ್ಲಗಿನ್ ಕಿಟ್ ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge ಚಟುವಟಿಕೆ {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>ಧ್ವನಿಗಳು{0}</value></data>
@@ -7239,7 +7239,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
   <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>ತೆಗೆದ ಪ್ಯಾಡ್</value></data>
   <data name="Extras_TouchController_PadName" xml:space="preserve"><value>ಪ್ಯಾಡ್ ಹೆಸರು</value></data>
-  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>ಸ್ಥಾನ ಹೊಂದಿಸಿ</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>ಜೋಡಿಸಿ</value></data>
   <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} ನಕಲು</value></data>
   <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>ಪ್ಯಾಡ್ ತೆಗೆದುಹಾಕಿ</value></data>
   <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>“{0}” ಅನ್ನು ತೆಗೆದುಹಾಕಬೇಕೆ? ಈ ಪ್ರೊಫೈಲ್‌ಗಳು ಇದನ್ನು ತೋರಿಸುತ್ತವೆ: {1}. ನಂತರ ಅವು ಯಾವುದೇ ಪ್ಯಾಡ್ ತೋರಿಸುವುದಿಲ್ಲ.</value></data>

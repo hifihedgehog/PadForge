@@ -103,6 +103,40 @@ namespace PadForge.Tests
             Assert.Contains(name, body);
         }
 
+        private static readonly Lazy<Dictionary<string, string>> s_english = new(() => LocaleFiles.Read("Strings.resx"));
+
+        /// <summary>
+        /// Opens With is one name under two keys: a hotbar's row shows
+        /// Menu_HostInput and every other menu's row shows
+        /// Menu_Keyboard_OpensWith. Both read the same in a language, and
+        /// every sentence that names the row in English names it by those
+        /// words. A reset may bend them to its grammar, and never says the
+        /// English words where the row has others.
+        ///
+        /// <para>Reads the .resx source, as the check of escape sequences
+        /// below does. A string a partial file leaves out shows in English,
+        /// and so does the row's own.</para>
+        /// </summary>
+        [Theory]
+        [MemberData(nameof(LocaleCases))]
+        public void OpensWith_HasOneNameInALanguage(string locale)
+        {
+            const string English = "Opens With";
+            Assert.Equal((English, English), (s_english.Value["Menu_HostInput"], s_english.Value["Menu_Keyboard_OpensWith"]));
+            var naming = s_english.Value.Where(e => e.Value.Contains(English, StringComparison.Ordinal)).Select(e => e.Key).ToList();
+            Assert.True(naming.Count > 20, "only " + naming.Count + " texts name the row");
+
+            var own = LocaleFiles.Read(LocaleFiles.FileOfTag(locale));
+            string name = own.GetValueOrDefault("Menu_HostInput", English);
+            Assert.Equal(name, own.GetValueOrDefault("Menu_Keyboard_OpensWith", English));
+
+            var wrong = naming.Where(key => own.TryGetValue(key, out string text)
+                && (key.StartsWith("Menu_Reset_", StringComparison.Ordinal)
+                    ? name != English && text.Contains(English, StringComparison.Ordinal)
+                    : !text.Contains(name, StringComparison.OrdinalIgnoreCase))).ToList();
+            Assert.True(wrong.Count == 0, $"{locale} calls the row {name}, and these name it otherwise: {string.Join(", ", wrong)}");
+        }
+
         [Theory]
         [MemberData(nameof(LocaleCases))]
         public void Locale_DefinesNoKeyOutsideBase(string locale)

@@ -591,7 +591,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>und {0} weitere</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} von {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Keine Antwort in {0} gilt als Nein.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Funktioniert mit OpenTrack und jedem Tracker, der seine UDP-Ausgabe sendet oder den gemeinsamen FreeTrack-2.0-Speicher beschreibt, sowie mit einer auf diesem Rechner installierten OpenXR-Laufzeit, die eine Sitzung im Hintergrund ausführen kann.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Funktioniert mit OpenTrack und jedem Tracker, der die UDP-Ausgabe von OpenTrack sendet oder den gemeinsamen FreeTrack-2.0-Speicher beschreibt, sowie mit einer auf diesem Rechner installierten OpenXR-Laufzeit, die eine Sitzung im Hintergrund ausführen kann.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Logitech G-Tasten lesen</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Liest G-Tasten über das Logitech G-key SDK. Erfordert eine laufende Logitech Gaming Software 8.55 oder neuer. Ziehen Sie dort im PadForge-Profil den Befehl „G-key“ auf jede Taste. Machen Sie dieses Profil dauerhaft, sonst erreichen die Tasten PadForge nur, während dessen Fenster im Vordergrund ist. Eine G600- oder G300-Maus darf außerdem nicht im Onboard-Modus sein.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>Kein Logitech G-key SDK auf diesem PC. Es wird mit Logitech Gaming Software 8.55 oder neuer installiert.</value></data>
@@ -712,7 +712,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge läuft weiter, wenn Sie auf Schließen klicken oder Alt+F4 drücken. Wählen Sie Beenden im Infobereich-Menü, um das Programm zu beenden.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Behalten Sie PadForge im Infobereich, wenn Sie das Fenster minimieren, statt in der Taskleiste.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Startet PadForge im Infobereich oder minimiert in der Taskleiste, wenn In den Infobereich minimieren ausgeschaltet ist. Es läuft und mappt wie gewohnt.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Starten Sie PadForge automatisch, wenn Sie sich bei Windows anmelden. Solange dies eingeschaltet ist, startet PadForge auch ohne die Windows-Abfrage von einer Verknüpfung, einem Skript oder einem anderen Programm aus.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Starten Sie PadForge automatisch, wenn Sie sich bei Windows anmelden.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge läuft aus {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge konnte die Sperre nicht anlegen, die nur eine laufende Kopie zulässt, und wurde deshalb nicht gestartet.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Immer im Infobereich anzeigen</value></data>
@@ -1222,7 +1222,7 @@ Eine Kopie der vorherigen Version liegt in diesem Ordner: {1}</value></data>
   <data name="ManageProfiles_Delete" xml:space="preserve"><value>Löschen</value></data>
   <data name="ManageProfiles_ExportTitle" xml:space="preserve"><value>Preset-JSON exportieren</value></data>
   <data name="ManageProfiles_DeleteTitle" xml:space="preserve"><value>Preset löschen?</value></data>
-  <data name="ManageProfiles_DeleteConfirm_Format" xml:space="preserve"><value>Jeder Controller, der {0} verwendet, geht zurück auf den Eintrag Custom. Das kann nicht rückgängig gemacht werden.</value></data>
+  <data name="ManageProfiles_DeleteConfirm_Format" xml:space="preserve"><value>Jeder Controller, der {0} verwendet, geht zurück auf den Eintrag „Benutzerdefiniert“. Das kann nicht rückgängig gemacht werden.</value></data>
   <data name="ManageProfiles_StatusExported_Format" xml:space="preserve"><value>Exportiert nach {0}</value></data>
   <data name="ManageProfiles_StatusExportFailed_Format" xml:space="preserve"><value>Export fehlgeschlagen: {0}</value></data>
   <data name="ManageProfiles_StatusDeleted_Format" xml:space="preserve"><value>„{0}" gelöscht.</value></data>
@@ -1441,7 +1441,7 @@ Eine Kopie der vorherigen Version liegt in diesem Ordner: {1}</value></data>
   <data name="Pad_Formula_Preset_BothPressed_Tooltip" xml:space="preserve"><value>Nur auslösen, wenn A und B beide gedrückt werden</value></data>
   <data name="Pad_Formula_Preset_StrongerWins_Name" xml:space="preserve"><value>Stärkerer gewinnt</value></data>
   <data name="Pad_Formula_Preset_StrongerWins_Tooltip" xml:space="preserve"><value>Welche von A oder B stärker gedrückt wird, mit Vorzeichen</value></data>
-  <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Wähle die Quelle aus einem dieser Steckplatz zugewiesenen Gerät.</value></data>
+  <data name="Pad_Mapping_ExtraSourcePickerTooltip" xml:space="preserve"><value>Wählen Sie die Quelle aus einem Gerät, das diesem Slot zugewiesen ist.</value></data>
   <data name="Pad_Mapping_AddOppositeDir" xml:space="preserve"><value>+ Gegenrichtung</value></data>
   <data name="Pad_Mapping_AddOppositeDir_Tooltip" xml:space="preserve"><value>Nur die positive (+) Richtung dieser Stick-Achse ist gemappt. Klicken, um eine invertierte zweite Quelle für die negative (−) Richtung hinzuzufügen.</value></data>
   <data name="Pad_Formula_Var_PositionA" xml:space="preserve"><value>Erste Quelle</value></data>
@@ -1640,18 +1640,18 @@ Eine Kopie der vorherigen Version liegt in diesem Ordner: {1}</value></data>
   <data name="Macro_LightbarPalette_Label" xml:space="preserve"><value>Palette</value></data>
   <data name="Macro_LightbarPalette_Empty" xml:space="preserve"><value>Eine leere Palette verwendet die Palette auf der Beleuchtungskarte des Slots.</value></data>
   <data name="Macro_LightbarTargetMode_Label" xml:space="preserve"><value>Modus</value></data>
-  <data name="Macro_LightbarCycleModes_Hint" xml:space="preserve"><value>Wähle aus, durch welche Lightbar-Modi das Makro wechseln soll. Jede Auslösung springt zum nächsten markierten Modus.</value></data>
+  <data name="Macro_LightbarCycleModes_Hint" xml:space="preserve"><value>Wählen Sie aus, durch welche Lightbar-Modi das Makro wechseln soll. Jede Auslösung springt zum nächsten markierten Modus.</value></data>
 
   <!-- ═══ Macro action: Rumble ═══ -->
   <data name="MacroAction_Type_Rumble" xml:space="preserve"><value>Vibration</value></data>
-  <data name="MacroAction_Rumble_Tooltip" xml:space="preserve"><value>Steuert die Vibration des physischen Geräts des Slots aus einem Makro. Reactive läuft im Haltefenster mit voller Stärke und blendet dann linear auf null aus. Sticky hält die volle Stärke, bis eine Vibration-stoppen-Aktion ausgeführt wird. Wird per max() über die spielgesteuerte Vibration gelegt, sodass benutzergesteuertes Feedback immer spürbar bleibt.</value></data>
+  <data name="MacroAction_Rumble_Tooltip" xml:space="preserve"><value>Steuert die Vibration des physischen Geräts des Slots aus einem Makro. Reaktiv läuft im Haltefenster mit voller Stärke und blendet dann linear auf null aus. Permanent hält die volle Stärke, bis eine Vibration-stoppen-Aktion ausgeführt wird. Wird per max() über die spielgesteuerte Vibration gelegt, sodass benutzergesteuertes Feedback immer spürbar bleibt.</value></data>
   <data name="MacroAction_Rumble_Reactive_Format" xml:space="preserve"><value>Vibration {0} ({1} ms)</value></data>
   <data name="MacroAction_Rumble_Sticky_Format" xml:space="preserve"><value>Vibration {0} bis zum Löschen halten</value></data>
   <data name="MacroAction_Rumble_Motors_Format" xml:space="preserve"><value>links {0}%, rechts {1}%</value></data>
   <data name="MacroAction_Rumble_Triggers_Format" xml:space="preserve"><value>linker Trigger {0}%, rechter Trigger {1}%</value></data>
   <data name="MacroAction_Type_RumbleStop" xml:space="preserve"><value>Vibration stoppen</value></data>
   <data name="MacroAction_RumbleStop" xml:space="preserve"><value>Vibration stoppen</value></data>
-  <data name="MacroAction_RumbleStop_Tooltip" xml:space="preserve"><value>Hebt eine aktive Vibrations-Überschreibung auf dem zugewiesenen Slot auf. Mit einer Sticky-Vibrations-Aktion kombinieren, um das Halten per Makro aufzuheben.</value></data>
+  <data name="MacroAction_RumbleStop_Tooltip" xml:space="preserve"><value>Hebt eine aktive Vibrations-Überschreibung auf dem zugewiesenen Slot auf. Mit einer permanenten Vibrations-Aktion kombinieren, um das Halten per Makro aufzuheben.</value></data>
   <data name="MacroAction_Type_RumbleTrigger" xml:space="preserve"><value>Trigger-Vibration überschreiben</value></data>
   <data name="MacroAction_RumbleTrigger_Tooltip" xml:space="preserve"><value>Steuert die Trigger-Vibration des Slots per Makro. Gleiche Haltemodi wie bei der Vibrationsüberschreibung, aber die Stärke speist den Trigger-Kanal (Xbox-Impulstrigger und DualSense Adaptive-Trigger-Vibration) statt der Griffmotoren. Wird per Maximum mit der Trigger-Weiterleitung kombiniert.</value></data>
   <data name="MacroAction_Type_RumbleTriggerStop" xml:space="preserve"><value>Trigger-Vibration stoppen</value></data>
@@ -1843,7 +1843,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_TriggerRumbleFold_Tooltip" xml:space="preserve"><value>Dieser Controller hat keine Trigger-Motoren, daher wären Spiele mit Xbox-Impulstriggern nicht spürbar. Stattdessen wird jeder Trigger-Kanal in den Hauptmotor derselben Seite eingemischt.</value></data>
   <data name="Pad_TestRumble" xml:space="preserve"><value>Vibration testen</value></data>
   <data name="Pad_MotorActivity" xml:space="preserve"><value>Motoraktivität</value></data>
-  <data name="Pad_ConstantForce_Description" xml:space="preserve"><value>Wendet eine kontinuierliche Kraft auf dieses Gerät an, bis du sie ausschaltest. Spielgesteuerte Kraft hat während ihrer Aktivität Vorrang und wird fortgesetzt, sobald das Spiel stoppt.</value></data>
+  <data name="Pad_ConstantForce_Description" xml:space="preserve"><value>Wendet eine kontinuierliche Kraft auf dieses Gerät an, bis Sie sie ausschalten. Spielgesteuerte Kraft hat während ihrer Aktivität Vorrang und wird fortgesetzt, sobald das Spiel stoppt.</value></data>
   <data name="Pad_ConstantForce_Toggle" xml:space="preserve"><value>Konstante Kraft anwenden</value></data>
   <data name="Pad_ConstantForce_Position" xml:space="preserve"><value>Im Raster ziehen, um Richtung und Stärke festzulegen.</value></data>
   <data name="Pad_ConstantForce_X" xml:space="preserve"><value>X</value></data>
@@ -1856,7 +1856,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_Sticks_Boundary_Sweeping" xml:space="preserve"><value>Rand umkreisen… noch {0}</value></data>
   <data name="Pad_Sticks_Boundary_SecondLap" xml:space="preserve"><value>Abgedeckt. Noch eine Runde zur Feinabstimmung…</value></data>
   <data name="Pad_Sticks_Boundary_Circularity" xml:space="preserve"><value>Rundheit {0:F0}%</value></data>
-  <data name="Pad_Sticks_Boundary_Tooltip" xml:space="preserve"><value>Umkreise den Rand mit dem Stick, um die erreichbare Begrenzung zu erfassen, und forme sie zu einem vollen Kreis.</value></data>
+  <data name="Pad_Sticks_Boundary_Tooltip" xml:space="preserve"><value>Umkreisen Sie den Rand mit dem Stick, um die erreichbare Begrenzung zu erfassen, und formen Sie sie zu einem vollen Kreis.</value></data>
   <data name="Pad_ResetStickBoundary" xml:space="preserve"><value>Begrenzungskalibrierung zurücksetzen</value></data>
   <data name="Pad_ResetCenterOffsetY" xml:space="preserve"><value>Mittenversatz Y zurücksetzen</value></data>
   <data name="Pad_ResetDeadZoneX" xml:space="preserve"><value>Deadzone X zurücksetzen</value></data>
@@ -1890,11 +1890,11 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_InvertOutput" xml:space="preserve"><value>Ausgabe umkehren</value></data>
   <data name="Pad_Mapping_Accel" xml:space="preserve"><value>Beschleunigung</value></data>
   <data name="Pad_Mapping_Accel_Tooltip" xml:space="preserve"><value>Schnelle Bewegung dieses Eingangs wird verstärkt, langsame bleibt unverändert. 0 hält die Reaktion konstant. Importe legen Steams Mausbeschleunigung bei Stick-Zeilen hier ab.</value></data>
-  <data name="Pad_InvertOutput_Tooltip" xml:space="preserve"><value>Kehrt das Ergebnis dieses Eingangs um. Bei einer Halbachsen-Quelle wählt das Umkehren-Kästchen die gelesene Achsenhälfte, daher kippt dieses Steuerelement die Ausgaberichtung.</value></data>
+  <data name="Pad_InvertOutput_Tooltip" xml:space="preserve"><value>Kehrt das Ergebnis dieses Eingangs um. Bei einer Halbachsen-Quelle wählt das Invertieren-Kästchen die gelesene Achsenhälfte, daher kippt dieses Steuerelement die Ausgaberichtung.</value></data>
   <data name="Pad_Either_Tooltip" xml:space="preserve"><value>Wenn „halbe Achse" aktiv ist, wird ausgelöst, sobald die Achse in beliebiger Richtung vom Mittelpunkt die Totzone überschreitet. „Invertiert" hat dann keine Wirkung.</value></data>
-  <data name="Macro_SysVolumeHint" xml:space="preserve"><value>Ordnet die gewählte Achse (0–100 %) kontinuierlich der Windows-Systemlautstärke zu, skaliert auf das Lautstärkelimit. Mit „Immer"-Auslöser oder Tasten-/Achsenauslöser mit „Während gehalten" + „Bis Loslassen" verwenden.</value></data>
-  <data name="Macro_AppVolumeHint" xml:space="preserve"><value>Steuert die Lautstärke einer bestimmten Anwendung im Windows-Lautstärkemixer, skaliert auf das Lautstärkelimit. Prozessnamen eingeben (sichtbar im Task-Manager). Mit „Immer"-Auslöser oder Tasten-/Achsenauslöser mit „Während gehalten" + „Bis Loslassen" verwenden.</value></data>
-  <data name="Macro_MouseMoveHint" xml:space="preserve"><value>Ordnet die gewählte Achse kontinuierlich der Mausbewegung (oder dem Scrollen) zu. Mit „Immer"-Auslöser oder Tasten-/Achsenauslöser mit „Während gehalten" + „Bis Loslassen" verwenden. Für Stick-zu-Maus zwei Aktionen erstellen: eine für X-Achse, eine für Y-Achse.</value></data>
+  <data name="Macro_SysVolumeHint" xml:space="preserve"><value>Ordnet die gewählte Achse (0–100 %) kontinuierlich der Windows-Systemlautstärke zu, skaliert auf das Lautstärkelimit. Mit „Immer“-Auslöser oder Tasten-/Achsenauslöser mit „Während gehalten“ + „Bis zum Loslassen“ verwenden.</value></data>
+  <data name="Macro_AppVolumeHint" xml:space="preserve"><value>Steuert die Lautstärke einer bestimmten Anwendung im Windows-Lautstärkemixer, skaliert auf das Lautstärkelimit. Prozessnamen eingeben (sichtbar im Task-Manager). Mit „Immer“-Auslöser oder Tasten-/Achsenauslöser mit „Während gehalten“ + „Bis zum Loslassen“ verwenden.</value></data>
+  <data name="Macro_MouseMoveHint" xml:space="preserve"><value>Ordnet die gewählte Achse kontinuierlich der Mausbewegung (oder dem Scrollen) zu. Mit „Immer“-Auslöser oder Tasten-/Achsenauslöser mit „Während gehalten“ + „Bis zum Loslassen“ verwenden. Für Stick-zu-Maus zwei Aktionen erstellen: eine für X-Achse, eine für Y-Achse.</value></data>
   <data name="Macro_InvertAxis" xml:space="preserve"><value>Achse invertieren</value></data>
   <data name="Macro_ShowVolumeOsd" xml:space="preserve"><value>Lautstärkeanzeige einblenden</value></data>
   <data name="Macro_AxisDirection" xml:space="preserve"><value>Richtung</value></data>
@@ -2209,7 +2209,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Mapping_CapSenseLeftGripTouch" xml:space="preserve"><value>Berührung linker Griff</value></data>
   <data name="Mapping_CapSenseRightGripTouch" xml:space="preserve"><value>Berührung rechter Griff</value></data>
   <data name="Settings_GyroCalibrate_Button" xml:space="preserve"><value>Gyro kalibrieren</value></data>
-  <data name="Settings_GyroCalibrate_Tooltip" xml:space="preserve"><value>Lege den Controller auf eine ebene Fläche und klicke auf „Gyro kalibrieren", um den Ruhewert ca. 1.5 Sekunden lang abzutasten. Wird von Rohwerten abgezogen, damit Gyro-Mappings die Maus / den Stick nicht driften, wenn der Controller stillsteht.</value></data>
+  <data name="Settings_GyroCalibrate_Tooltip" xml:space="preserve"><value>Legen Sie den Controller auf eine ebene Fläche und klicken Sie auf „Gyro kalibrieren“, um den Ruhewert ca. 1.5 Sekunden lang abzutasten. Wird von Rohwerten abgezogen, damit Gyro-Mappings die Maus / den Stick nicht driften, wenn der Controller stillsteht.</value></data>
   <data name="Settings_GyroLastCalibrated_Format" xml:space="preserve"><value>Zuletzt kalibriert: {0:yyyy-MM-dd HH:mm}</value></data>
   <data name="Settings_GyroNeverCalibrated" xml:space="preserve"><value>Nie kalibriert</value></data>
   <data name="Settings_GyroCalibrating" xml:space="preserve"><value>Kalibrierung… ruhig halten</value></data>
@@ -2222,7 +2222,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_Gyro_Space_World" xml:space="preserve"><value>Welt</value></data>
   <data name="Pad_Gyro_Grip_Pointing" xml:space="preserve"><value>Zeigend</value></data>
   <data name="Pad_Gyro_Grip_Sideways" xml:space="preserve"><value>Seitlich, Vorderseite oben</value></data>
-  <data name="Pad_Gyro_Grip_WiiWheel" xml:space="preserve"><value>Wii Wheel, Vorderseite zu dir</value></data>
+  <data name="Pad_Gyro_Grip_WiiWheel" xml:space="preserve"><value>Wii Wheel, Vorderseite zu Ihnen</value></data>
   <data name="Pad_Gyro_Grip_Upright" xml:space="preserve"><value>Aufrecht</value></data>
   <data name="Pad_Gyro_Grip_Header" xml:space="preserve"><value>Haltung</value></data>
   <data name="Pad_Gyro_Grip_Subtitle" xml:space="preserve"><value>Wie der Controller gehalten wird. Dreht Gyroskop, Beschleunigungssensor und Schwerkraft gemeinsam, für Zuordnungen und für die Bewegung, die der virtuelle Controller meldet. Das Steuerkreuz folgt demselben Bezugssystem, Oben ist also oben in der Haltung.</value></data>
@@ -2290,14 +2290,14 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Beschleunigung</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Geschwindigkeitsabhängige Verstärkung. 0 = aus (lineare Skalierung). Höhere Werte lassen langsame Bewegungen unverändert und verstärken schnelle Bewegungen. Gut für präzises Zielen kombiniert mit schnellen Drehungen.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Ausgabekurve</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Formt die Antwort. Linear = Durchgang. Aggressive = x² (langsam bleibt langsam). Relaxed = √x (langsam verstärkt, schnell sättigt). Wide / ExtraWide liegen zwischen aggressive und gesättigt. Kombinierbar mit Beschleunigung.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Formt die Antwort. Linear = Durchgang. Aggressiv = x² (langsam bleibt langsam). Sanft = √x (langsam verstärkt, schnell sättigt). Breit / Extra breit liegen zwischen aggressiv und gesättigt. Kombinierbar mit Beschleunigung.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Einheiten</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Anzeigeeinheit für die Empfindlichkeit. Multiplier ist die interne ×-Skala (1 = Baseline). DegPerScreenTurn ist Steam-Stil: Grad physischer Controllerdrehung pro voller Bildschirmdrehung.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Anzeigeeinheit für die Empfindlichkeit. „Multiplikator“ ist die interne ×-Skala (1 = Baseline). „Grad pro Bildschirmdrehung“ ist Steam-Stil: Grad physischer Controllerdrehung pro voller Bildschirmdrehung.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Easy-Aim-Schwelle</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Auslenkung des Aktivierungs-Sticks (0–100%), unterhalb derer die Gyro-Ausgabe auf null gesetzt wird. 0 = immer an. Steam-Modus: Gyro aktiviert nur, wenn dieser Stick über die Schwelle bewegt wird.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Gyro</value></data>
   <data name="Pad_Gyro_Header" xml:space="preserve"><value>Gyro</value></data>
-  <data name="Pad_Gyro_Subtitle" xml:space="preserve"><value>Steuere, wie der Bewegungssensor dieses Pads Maus- und Stick-Ausgaben antreibt. Zuerst auf ebener Fläche kalibrieren, um die Ruhedrift auszugleichen, dann Empfindlichkeit, Glättung und Aktivierungsregeln nach Geschmack einstellen.</value></data>
+  <data name="Pad_Gyro_Subtitle" xml:space="preserve"><value>Steuern Sie, wie der Bewegungssensor dieses Pads Maus- und Stick-Ausgaben antreibt. Zuerst auf ebener Fläche kalibrieren, um die Ruhedrift auszugleichen, dann Empfindlichkeit, Glättung und Aktivierungsregeln nach Geschmack einstellen.</value></data>
   <data name="Pad_Gyro_Calibration_Header" xml:space="preserve"><value>Kalibrierung</value></data>
   <data name="Pad_More_GyroSensitivity" xml:space="preserve"><value>Einheiten, Achsen invertieren, Reale Kalibrierung</value></data>
   <data name="Pad_Gyro_DegPerTurn_Format" xml:space="preserve"><value>≈ {0}° pro Umdrehung</value></data>
@@ -2306,9 +2306,9 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_Gyro_Space_Header" xml:space="preserve"><value>Bezugssystem</value></data>
   <data name="Pad_GyroSpace_FoldHint" xml:space="preserve"><value>Lokal, Spieler oder Welt</value></data>
   <data name="Settings_GyroSpace" xml:space="preserve"><value>Bezugssystem</value></data>
-  <data name="Settings_GyroSpace_Tooltip" xml:space="preserve"><value>Local = unveränderte Controller-Achsen. Player = Yaw wird auf die reale Vertikale (Schwerkraft) projiziert, Pitch bleibt lokal. Jibb Smarts empfohlener Standard für natürliches Gefühl bei jeder Neigung. World = Yaw und Pitch werden beide auf Weltachsen projiziert.</value></data>
+  <data name="Settings_GyroSpace_Tooltip" xml:space="preserve"><value>Lokal = unveränderte Controller-Achsen. Spieler = Yaw wird auf die reale Vertikale (Schwerkraft) projiziert, Pitch bleibt lokal. Jibb Smarts empfohlener Standard für natürliches Gefühl bei jeder Neigung. Welt = Yaw und Pitch werden beide auf Weltachsen projiziert.</value></data>
   <data name="Settings_MotionGrip" xml:space="preserve"><value>Gehalten als</value></data>
-  <data name="Settings_MotionGrip_Tooltip" xml:space="preserve"><value>Wie der Controller gehalten wird. Zeigend behält das Bezugssystem des Treibers bei, eine auf den Bildschirm gerichtete Wii-Fernbedienung. Seitlich ist die flach gedrehte Fernbedienung mit der Oberkante nach links und der Vorderseite weiterhin oben, die NES-Haltung. Wii Wheel ist die Oberkante nach links mit der Vorderseite zu dir gedreht, die Haltung der Lenkradschale. Aufrecht ist die zur Decke gerichtete Fernbedienung. Jede Haltung dreht Gyroskop, Beschleunigungssensor und Schwerkraft gemeinsam, für Zuordnungen und für die Bewegung, die der virtuelle Controller meldet. Das Steuerkreuz folgt demselben Bezugssystem, Oben ist also oben in der Haltung.</value></data>
+  <data name="Settings_MotionGrip_Tooltip" xml:space="preserve"><value>Wie der Controller gehalten wird. Zeigend behält das Bezugssystem des Treibers bei, eine auf den Bildschirm gerichtete Wii-Fernbedienung. Seitlich ist die flach gedrehte Fernbedienung mit der Oberkante nach links und der Vorderseite weiterhin oben, die NES-Haltung. Wii Wheel ist die Oberkante nach links mit der Vorderseite zu Ihnen gedreht, die Haltung der Lenkradschale. Aufrecht ist die zur Decke gerichtete Fernbedienung. Jede Haltung dreht Gyroskop, Beschleunigungssensor und Schwerkraft gemeinsam, für Zuordnungen und für die Bewegung, die der virtuelle Controller meldet. Das Steuerkreuz folgt demselben Bezugssystem, Oben ist also oben in der Haltung.</value></data>
   <data name="Settings_GyroInvertPitch" xml:space="preserve"><value>Pitch (Y) invertieren</value></data>
   <data name="Settings_GyroInvertPitch_Tooltip" xml:space="preserve"><value>Globale Pitch-Inversion. Wird nach der Player/World-Projektion angewendet, unabhängig von den Invert-Flags pro Quelle in der Zuordnungstabelle.</value></data>
   <data name="Settings_GyroInvertYaw" xml:space="preserve"><value>Yaw (X) invertieren</value></data>
@@ -2399,7 +2399,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_GyroTilt_Deadzone_Tooltip" xml:space="preserve"><value>Grad Neigung um die Ruhelage, die ignoriert werden; vor der Skalierung abgezogen, damit es keinen Sprung an der Kante gibt.</value></data>
   <data name="Pad_GyroTilt_Reset_Range" xml:space="preserve"><value>Kippwinkelbereich zurücksetzen</value></data>
   <data name="Pad_GyroTilt_Reset_Deadzone" xml:space="preserve"><value>Neigungs-Totzone zurücksetzen</value></data>
-  <data name="Pad_GyroTilt_Reset_All" xml:space="preserve"><value>Gyro-Neigung zurücksetzen</value></data>
+  <data name="Pad_GyroTilt_Reset_All" xml:space="preserve"><value>Gyro-Kippwinkel zurücksetzen</value></data>
   <data name="Pad_CombineChip_Tooltip" xml:space="preserve"><value>Wie die Quellen dieser Zeile zusammengeführt werden, wenn mehrere aktiv sind. Zeile öffnen, um es unter Kombinieren zu ändern.</value></data>
   <data name="Pad_StickMomentum" xml:space="preserve"><value>Schwung</value></data>
   <data name="Pad_StickMomentum_Tooltip" xml:space="preserve"><value>Trackball-Modus: Stick schnippen und loslassen, und der Cursor gleitet weiter, bis er ausrollt. Erneutes Bewegen des Sticks fängt ihn ab.</value></data>
@@ -2540,7 +2540,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>Trigger</value></data>
   <data name="Pad_Triggers_Subtitle" xml:space="preserve"><value>Pro Trigger: Deadzones, Anti-Deadzones, Skalierung des Maximalbereichs und Sensitivitätskurven. Jede Trigger-Karte betrifft eine Trigger-Achse der aktiven Ausgabe. Erweiterte Profile können bis zu acht Achsen freigeben, die sich Sticks und Trigger teilen.</value></data>
   <data name="Pad_ForceFeedback_Header" xml:space="preserve"><value>Force Feedback</value></data>
-  <data name="Pad_ForceFeedback_Subtitle" xml:space="preserve"><value>Stellt ein, wie PadForge Force-Feedback-Ereignisse aus dem Spiel skaliert und an die Rumble-Motoren oder haptischen Aktoren des Controllers leitet. Audio-Rumble fügt eine zusätzliche, vom Systemton gesteuerte Schicht hinzu.</value></data>
+  <data name="Pad_ForceFeedback_Subtitle" xml:space="preserve"><value>Stellt ein, wie PadForge Force-Feedback-Ereignisse aus dem Spiel skaliert und an die Rumble-Motoren oder haptischen Aktoren des Controllers leitet. Audio-Vibration fügt eine zusätzliche, vom Systemton gesteuerte Schicht hinzu.</value></data>
   <data name="Pad_Scope_Device" xml:space="preserve"><value>Dieses Gerät</value></data>
   <data name="Pad_Scope_Controller" xml:space="preserve"><value>Ganzer Controller</value></data>
   <data name="Pad_BothSticks_Header" xml:space="preserve"><value>Beide Sticks</value></data>
@@ -2576,8 +2576,8 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_AT_MultiPosVibration_Tooltip" xml:space="preserve"><value>Stotternde Vibration. Kurze Brummstöße verteilt über den Bereich von Start bis Ende. Beim Ziehen fühlt es sich an, als würde man eigenständige Vibrationszonen kreuzen, nicht ein durchgehendes Brummen.</value></data>
   <data name="Pad_Lighting" xml:space="preserve"><value>Beleuchtung</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Beleuchtung</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Legt die Grundfarbe der Lightbar und das Audioverhalten am zugewiesenen physischen Controller fest. Spielschreibvorgänge gewinnen immer. Benutzereinstellungen greifen, wenn kein Spiel die Lightbar ansteuert.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Solange Spielernummer gewählt ist, zeigt das Pad im Leerlauf die Spieler-Identität seines virtuellen Controllers: die Sony-Spielerfarbe auf der Lightbar (1 Blau, 2 Rot, 3 Grün, 4 Pink) und beim DualSense die passenden Spieler-LEDs. Alle Geräte am selben virtuellen Controller zeigen dieselbe Nummer. Ein Spiel übernimmt, sobald es Beleuchtung schreibt. Jeder andere hier eingestellte Modus ersetzt die Spielerfarbe, und Aus macht das jeweilige Licht vollständig dunkel.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Legt die Grundfarbe der Lightbar und das Audioverhalten am zugewiesenen physischen Controller fest. Benutzereinstellungen greifen, wenn kein Spiel die Lightbar ansteuert.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Solange Spielernummer gewählt ist, zeigt das Pad im Leerlauf die Spieler-Identität seines virtuellen Controllers: die Sony-Spielerfarbe auf der Lightbar (1 Blau, 2 Rot, 3 Grün, 4 Pink) und beim DualSense die passenden Spieler-LEDs. Alle Geräte am selben virtuellen Controller zeigen dieselbe Nummer. Jeder andere hier eingestellte Modus ersetzt die Spielerfarbe, und Aus macht das jeweilige Licht vollständig dunkel.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Dieser virtuelle Controller beleuchtet das Gerät mit denselben Modi wie die Lightbar eines DualSense, hier nur für diesen Controller eingestellt. Auf einem virtuellen PlayStation-Controller übernimmt ein Spiel, das die Lightbar setzt, so wie bei einem DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Beleuchtung dieses Geräts steuern</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Beleuchtungssteuerung</value></data>
@@ -2630,7 +2630,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>Mauspads, Headsets und Headset-Ständer</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Spiele übernehmen, sobald sie Beleuchtung schreiben.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Farbe des Spiels behalten</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Wie lange dieses Gerät die vom Spiel gesetzte Beleuchtung behält, gerechnet ab der letzten Ausgabe des Spiels jeder Art, auch Vibration. Danach kehrt die Spielerfarbe zurück. „Bis das Spiel beendet wird“ behält sie, bis das Programm des Spiels endet. Kann PadForge nicht erkennen, welches Programm das ist, bleibt sie 15 Sekunden lang erhalten.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Wie lange dieses Gerät die vom Spiel gesetzte Beleuchtung behält, gerechnet ab der letzten Ausgabe des Spiels jeder Art, auch Vibration. Danach kehrt die Spielerfarbe zurück. „Bis das Spiel beendet wird“ behält sie, solange das Programm des Spiels läuft, und mindestens 15 Sekunden lang nach der letzten Ausgabe des Spiels. Kann PadForge nicht erkennen, welches Programm das ist, bleibt die Beleuchtung für diese 15 Sekunden erhalten.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Bis das Spiel beendet wird</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Sechsstelligen Hex-Farbwert eingeben (RRGGBB oder #RRGGBB) und Eingabe drücken oder den Bereich verlassen, um zu übernehmen.</value></data>
@@ -2668,8 +2668,8 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_Lighting_AudioLightbar_LowColor" xml:space="preserve"><value>Leise Farbe</value></data>
   <data name="Pad_Lighting_AudioLightbar_MidColor" xml:space="preserve"><value>Mittlere Farbe</value></data>
   <data name="Pad_Lighting_AudioLightbar_HighColor" xml:space="preserve"><value>Laute Farbe</value></data>
-  <data name="Pad_Lighting_AudioLightbar_LowToMid" xml:space="preserve"><value>Grenze Tief zu Mittel</value></data>
-  <data name="Pad_Lighting_AudioLightbar_MidToHigh" xml:space="preserve"><value>Grenze Mittel zu Hoch</value></data>
+  <data name="Pad_Lighting_AudioLightbar_LowToMid" xml:space="preserve"><value>Grenze Leise zu Mittel</value></data>
+  <data name="Pad_Lighting_AudioLightbar_MidToHigh" xml:space="preserve"><value>Grenze Mittel zu Laut</value></data>
   <data name="Pad_Lighting_Mode" xml:space="preserve"><value>Modus</value></data>
   <data name="Pad_Lighting_Mode_Off" xml:space="preserve"><value>Aus</value></data>
   <data name="Pad_Lighting_Mode_PlayerNumber" xml:space="preserve"><value>Spielernummer (Standard)</value></data>
@@ -2799,8 +2799,8 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_ResetLightbarInputHold" xml:space="preserve"><value>Pulshalten zurücksetzen</value></data>
   <data name="Pad_ResetLightbarInputDecay" xml:space="preserve"><value>Pulsabklingen zurücksetzen</value></data>
   <data name="Pad_ResetAudioLightbarSensitivity" xml:space="preserve"><value>Empfindlichkeit zurücksetzen</value></data>
-  <data name="Pad_ResetAudioLowToMidPercent" xml:space="preserve"><value>Schwelle Leise→Mittel zurücksetzen</value></data>
-  <data name="Pad_ResetAudioMidToHighPercent" xml:space="preserve"><value>Schwelle Mittel→Laut zurücksetzen</value></data>
+  <data name="Pad_ResetAudioLowToMidPercent" xml:space="preserve"><value>Grenze Leise zu Mittel zurücksetzen</value></data>
+  <data name="Pad_ResetAudioMidToHighPercent" xml:space="preserve"><value>Grenze Mittel zu Laut zurücksetzen</value></data>
   <data name="Pad_ResetAudioCrossFadePercent" xml:space="preserve"><value>Crossfade-Breite zurücksetzen</value></data>
   <data name="Pad_ResetLightbarRed" xml:space="preserve"><value>Rot zurücksetzen</value></data>
   <data name="Pad_ResetLightbarGreen" xml:space="preserve"><value>Grün zurücksetzen</value></data>
@@ -2813,7 +2813,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_ResetAudioMidB" xml:space="preserve"><value>Mittel Blau zurücksetzen</value></data>
   <data name="Pad_ResetAudioHighR" xml:space="preserve"><value>Laut Rot zurücksetzen</value></data>
   <data name="Pad_ResetAudioHighG" xml:space="preserve"><value>Laut Grün zurücksetzen</value></data>
-  <data name="Pad_ResetAudioHighB" xml:space="preserve"><value>Laut Blau zurücksetzen</value></data>  <data name="Pad_Lighting_InputReactive" xml:space="preserve"><value>Eingabereaktiv</value></data>  <data name="Pad_Lighting_InputReactive_Off" xml:space="preserve"><value>Aus</value></data>  <data name="Pad_Lighting_InputReactive_Random" xml:space="preserve"><value>Zufallsfarbe pro Druck</value></data>  <data name="Pad_Lighting_InputReactive_Cycle" xml:space="preserve"><value>Palette durchlaufen</value></data>  <data name="Pad_Lighting_InputReactive_Fixed" xml:space="preserve"><value>Einzelfarbe pro Druck</value></data>  <data name="Pad_ResetInputReactive" xml:space="preserve"><value>Eingabereaktiv zurücksetzen</value></data>  <data name="Pad_Lighting_InputReactive_FixedColor" xml:space="preserve"><value>Blinkfarbe pro Druck</value></data>  <data name="Settings_KeepCloaksBetweenLaunchesTooltip" xml:space="preserve"><value>HidHide-Tarnungen über PadForge-Sitzungen hinweg beibehalten. Nützlich, wenn eine andere Anwendung (z. B. Steam) nach Controllern sucht, während PadForge geschlossen ist, und die physischen Geräte weiterhin als getarnt erscheinen sollen. Standardmäßig deaktiviert. Wird der Hauptschalter oben mitten in der Sitzung deaktiviert, werden die Geräte sofort wieder sichtbar.</value></data>  <data name="Settings_KeepCloaksBetweenLaunches" xml:space="preserve"><value>Gerätetarnung zwischen Starts beibehalten</value></data>  <data name="Pad_AT_LoadGameCubePreset_Tooltip" xml:space="preserve"><value>Setzt Bereich und Stärke auf Werte, die dem physischen Klick-Charakter eines echten GameCube-Triggers entsprechen (Start ~56 %, Ende ~63 %, maximale Kraft). Du kannst die Schieberegler danach anpassen, falls dir ein anderes Gefühl besser gefällt.</value></data>
+  <data name="Pad_ResetAudioHighB" xml:space="preserve"><value>Laut Blau zurücksetzen</value></data>  <data name="Pad_Lighting_InputReactive" xml:space="preserve"><value>Eingabereaktiv</value></data>  <data name="Pad_Lighting_InputReactive_Off" xml:space="preserve"><value>Aus</value></data>  <data name="Pad_Lighting_InputReactive_Random" xml:space="preserve"><value>Zufallsfarbe pro Druck</value></data>  <data name="Pad_Lighting_InputReactive_Cycle" xml:space="preserve"><value>Palette durchlaufen</value></data>  <data name="Pad_Lighting_InputReactive_Fixed" xml:space="preserve"><value>Einzelfarbe pro Druck</value></data>  <data name="Pad_ResetInputReactive" xml:space="preserve"><value>Eingabereaktiv zurücksetzen</value></data>  <data name="Pad_Lighting_InputReactive_FixedColor" xml:space="preserve"><value>Blinkfarbe pro Druck</value></data>  <data name="Settings_KeepCloaksBetweenLaunchesTooltip" xml:space="preserve"><value>HidHide-Tarnungen über PadForge-Sitzungen hinweg beibehalten. Nützlich, wenn eine andere Anwendung (z. B. Steam) nach Controllern sucht, während PadForge geschlossen ist, und die physischen Geräte weiterhin als getarnt erscheinen sollen. Standardmäßig deaktiviert. Wird der Hauptschalter oben mitten in der Sitzung deaktiviert, werden die Geräte sofort wieder sichtbar.</value></data>  <data name="Settings_KeepCloaksBetweenLaunches" xml:space="preserve"><value>Gerätetarnung zwischen Starts beibehalten</value></data>  <data name="Pad_AT_LoadGameCubePreset_Tooltip" xml:space="preserve"><value>Setzt Bereich und Stärke auf Werte, die dem physischen Klick-Charakter eines echten GameCube-Triggers entsprechen (Start ~56 %, Ende ~63 %, maximale Kraft). Sie können die Schieberegler danach anpassen, falls Ihnen ein anderes Gefühl besser gefällt.</value></data>
 
 
 
@@ -2829,8 +2829,8 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_Shift_BaseTabLabel" xml:space="preserve"><value>Basis</value></data>
   <data name="Pad_Shift_DialogTitle" xml:space="preserve"><value>Shift-Ebene</value></data>
   <data name="Pad_Shift_BaseConfigTitle" xml:space="preserve"><value>Basis konfigurieren</value></data>
-  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Name, Symbol und Farbe der Basis-Ebene im Shift-Ebenen-Flyout und in der Ebenenreihe.</value></data>
-  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Name, Symbol und Farbe der Basis-Ebene im Shift-Ebenen-Flyout und in der Ebenenreihe und wie lange das Flyout sie zeigt.</value></data>
+  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Name, Symbol und Farbe der Basis-Ebene im Umschaltebenen-Flyout und in der Ebenenreihe.</value></data>
+  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Name, Symbol und Farbe der Basis-Ebene im Umschaltebenen-Flyout und in der Ebenenreihe und wie lange das Flyout sie zeigt.</value></data>
   <data name="Pad_Shift_LayerName" xml:space="preserve"><value>Ebenenname</value></data>
   <data name="Pad_Shift_NameLabel" xml:space="preserve"><value>Name</value></data>
   <data name="Pad_Shift_HeldWith" xml:space="preserve"><value>Gehalten mit</value></data>
@@ -2858,7 +2858,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_Shift_Rename" xml:space="preserve"><value>Ebene umbenennen…</value></data>
   <data name="Pad_Shift_Color" xml:space="preserve"><value>Ebenenfarbe</value></data>
   <data name="Pad_ResetLayerColor" xml:space="preserve"><value>Ebenenfarbe zurücksetzen</value></data>
-  <data name="Pad_Shift_Icon_Tooltip" xml:space="preserve"><value>Wähle ein Emoji oder ein Bild, das im Flyout erscheint, wenn diese Ebene aktiv ist.</value></data>
+  <data name="Pad_Shift_Icon_Tooltip" xml:space="preserve"><value>Wählen Sie ein Emoji oder ein Bild, das im Flyout erscheint, wenn diese Ebene aktiv ist.</value></data>
   <data name="Pad_Shift_Icon_Reset" xml:space="preserve"><value>Zurücksetzen (⇧)</value></data>
   <data name="Pad_Shift_Copy" xml:space="preserve"><value>Ebenenzeilen kopieren</value></data>
   <data name="Pad_Shift_Paste" xml:space="preserve"><value>Zeilen in Ebene einfügen</value></data>
@@ -2887,7 +2887,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>Drücken, um diese Ebene einzurasten und zu halten. Erneut drücken, um zur Basis zurückzukehren. Eine andere Einrast-Taste wechselt zu ihrer eigenen Ebene.</value></data>
   <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>Jeder Druck rückt durch eine geordnete Ebenenliste. Springt zurück zu Basis.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>Einmal tippen zum Aktivieren. Der nächste zugewiesene Tastendruck feuert auf der Ebene, dann automatisches Lösen.</value></data>
-  <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Keine eigene Taste. Fügen Sie sie der Warteschlange einer Zyklus-Steuerung hinzu, dann wird sie vom Zyklus erreicht.</value></data>
+  <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>Keine eigene Taste. Fügen Sie die Ebene der Warteschlange einer Steuerung im Modus Durchlaufen hinzu, dann wird sie beim Durchlaufen erreicht.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>Beim Loslassen auslösen</value></data>
   <data name="Pad_Shift_FireOnRelease_Tooltip" xml:space="preserve"><value>Wartet, bis die Taste losgelassen wird, bevor dieser Aktivator auslöst. Ist eine Halteverzögerung gesetzt, muss der Druck so lange dauern, damit das Loslassen zählt.</value></data>
   <data name="Pad_Shift_PostponeMapping" xml:space="preserve"><value>Auch eigenes Mapping des Auslösers feuern</value></data>
@@ -2943,7 +2943,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_ResetTriggerRouteMode" xml:space="preserve"><value>Modus zurücksetzen</value></data>
   <data name="Pad_ResetTriggerRouteScale" xml:space="preserve"><value>Skalierung zurücksetzen</value></data>
   <data name="Pad_ResetTriggerRouteActivatorMode" xml:space="preserve"><value>Aktivierungsmodus zurücksetzen</value></data>
-  <data name="Pad_ConstantTriggerForce_Description" xml:space="preserve"><value>Wendet eine kontinuierliche Kraft auf jeden Trigger-Motor an, bis du sie ausschaltest. Spielgesteuerte Trigger-Kraft hat während ihrer Aktivität Vorrang und wird fortgesetzt, sobald das Spiel stoppt.</value></data>
+  <data name="Pad_ConstantTriggerForce_Description" xml:space="preserve"><value>Wendet eine kontinuierliche Kraft auf jeden Trigger-Motor an, bis Sie sie ausschalten. Spielgesteuerte Trigger-Kraft hat während ihrer Aktivität Vorrang und wird fortgesetzt, sobald das Spiel stoppt.</value></data>
   <data name="Pad_ConstantTriggerForce_Toggle" xml:space="preserve"><value>Konstante Trigger-Kraft anwenden</value></data>
   <data name="Pad_ConstantTriggerForce_Left" xml:space="preserve"><value>Linker Trigger</value></data>
   <data name="Pad_ConstantTriggerForce_Right" xml:space="preserve"><value>Rechter Trigger</value></data>
@@ -3040,10 +3040,10 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_Touchpad_SwipeDistanceThreshold" xml:space="preserve"><value>Wischdistanz (0..1)</value></data>
   <data name="Pad_Touchpad_SwipeTimeWindow" xml:space="preserve"><value>Wisch-Zeitfenster</value></data>
   <data name="Pad_Touchpad_RadialZones" xml:space="preserve"><value>Radialzonen (Waffenrad-Stil)</value></data>
-  <data name="Pad_Touchpad_RadialZones_Tooltip" xml:space="preserve"><value>Streiche vom Auflagepunkt deines Fingers nach außen in einen Sektor. Zone 0 ist oben verankert, die Zonen steigen im Uhrzeigersinn. Jeder Eintrag im Picker zeigt die Richtung in Klammern als Grad gegenüber oben: (0°) ist oben, (90°) ist rechts, (180°) ist unten, (270°) ist links. Es ist immer nur eine Zone aktiv. Das Hineinstreichen in eine andere löst die vorherige, sodass du in einer einzigen Bewegung durch die Zonen zyklen kannst.</value></data>
+  <data name="Pad_Touchpad_RadialZones_Tooltip" xml:space="preserve"><value>Streichen Sie vom Auflagepunkt Ihres Fingers nach außen in einen Sektor. Zone 0 ist oben verankert, die Zonen steigen im Uhrzeigersinn. Jeder Eintrag im Picker zeigt die Richtung in Klammern als Grad gegenüber oben: (0°) ist oben, (90°) ist rechts, (180°) ist unten, (270°) ist links. Es ist immer nur eine Zone aktiv. Das Hineinstreichen in eine andere löst die vorherige, sodass Sie in einer einzigen Bewegung durch die Zonen wechseln können.</value></data>
   <data name="Pad_Touchpad_TouchSpots" xml:space="preserve"><value>Berührungszonen (links / rechts / oben / Multitouch)</value></data>
   <data name="Pad_Touchpad_TouchSpots_Tooltip" xml:space="preserve"><value>Gehaltene Tasten je nach Berührungsort des Touchpads. Ein Finger fällt in Links, Rechts oder Oben (das obere Viertel). Zwei oder mehr Finger halten Multitouch. Die Links/Rechts-Grenze liegt wie in DS4Windows bei zwei Fünfteln der Breite, und es ist immer genau eine Zone aktiv.</value></data>
-  <data name="Pad_Touchpad_SectionGated_Hint" xml:space="preserve"><value>Inaktiv, bis aktiviert: schalte „Gesten auf diesem Touchpad aktivieren“ unter Gestenerkennung ein (und stelle Erkennen so ein, dass dieser Katalog enthalten ist). Erst dann erscheinen diese in den Mapping- und Makrolisten.</value></data>
+  <data name="Pad_Touchpad_SectionGated_Hint" xml:space="preserve"><value>Inaktiv, bis aktiviert: schalten Sie „Gesten auf diesem Touchpad aktivieren“ unter Gestenerkennung ein (und stellen Sie Erkennen so ein, dass dieser Katalog enthalten ist). Erst dann erscheinen diese in den Mapping- und Makrolisten.</value></data>
   <data name="Pad_Touchpad_RadialZoneCount" xml:space="preserve"><value>Anzahl Zonen</value></data>
   <data name="Pad_Touchpad_RadialCenterDeadzone" xml:space="preserve"><value>Mittelpunkt-Deadzone (0..1)</value></data>
   <data name="Pad_Touchpad_Taps" xml:space="preserve"><value>Tippen / Doppeltippen / Dreifachtippen</value></data>
@@ -3062,7 +3062,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_Touchpad_Custom_Header" xml:space="preserve"><value>Benutzerdefinierte Gesten</value></data>
   <data name="Pad_CustomGestures_FoldHint" xml:space="preserve"><value>Eigene aufnehmen</value></data>
   <data name="Pad_Touchpad_RecordNew" xml:space="preserve"><value>+ Neue Geste aufnehmen</value></data>
-  <data name="Pad_Touchpad_Custom_Empty" xml:space="preserve"><value>Für dieses Profil sind keine benutzerdefinierten Gesten aufgenommen. Klicke auf Neue Geste aufnehmen, um eine zu erfassen.</value></data>
+  <data name="Pad_Touchpad_Custom_Empty" xml:space="preserve"><value>Für dieses Profil sind keine benutzerdefinierten Gesten aufgenommen. Klicken Sie auf Neue Geste aufnehmen, um eine zu erfassen.</value></data>
   <data name="Pad_Touchpad_CustomGesture_OneFinger" xml:space="preserve"><value>1 Finger</value></data>
   <data name="Pad_Touchpad_CustomGesture_NFingers_Format" xml:space="preserve"><value>{0} Finger</value></data>
   <data name="Pad_Touchpad_Mouse_Header" xml:space="preserve"><value>Mausausgabe</value></data>
@@ -3079,7 +3079,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_Touchpad_MouseInvertY_Tooltip" xml:space="preserve"><value>Vertikale Bewegung umkehren. Finger nach unten bewegt den Cursor nach oben.</value></data>
   <data name="Pad_Touchpad_Stick_Header" xml:space="preserve"><value>Stick- / Steuerkreuz-Ausgabe</value></data>
   <data name="Pad_TouchpadStick_FoldHint" xml:space="preserve"><value>Touchpad als Stick oder Steuerkreuz nutzen</value></data>
-  <data name="Pad_Touchpad_Stick_Subtitle" xml:space="preserve"><value>Verwandle das Touchpad in einen virtuellen Analogstick oder ein Steuerkreuz. Die Ausgabe ankert dort, wo dein Finger zuerst aufsetzt. Die aktuelle Position relativ zu diesem Anker steuert den Stickwert und (optional) gehaltene Steuerkreuz-Richtungs-Bits.</value></data>
+  <data name="Pad_Touchpad_Stick_Subtitle" xml:space="preserve"><value>Verwandeln Sie das Touchpad in einen virtuellen Analogstick oder ein Steuerkreuz. Die Ausgabe ankert dort, wo Ihr Finger zuerst aufsetzt. Die aktuelle Position relativ zu diesem Anker steuert den Stickwert und (optional) gehaltene Steuerkreuz-Richtungs-Bits.</value></data>
   <data name="Pad_Touchpad_StickEnabled" xml:space="preserve"><value>Stick- / Steuerkreuz-Ausgabe aktivieren</value></data>
   <data name="Pad_Touchpad_StickEnabled_Tooltip" xml:space="preserve"><value>Macht Touchpad-Stick-X, -Stick-Y und Steuerkreuz-Deskriptoren im Mapping-Picker verfügbar. Funktioniert zusätzlich zu den bestehenden Touchpad-Finger- und Touchpad-Gesten-Quellen, nicht statt ihnen.</value></data>
   <data name="Pad_Touchpad_StickMaxRadius" xml:space="preserve"><value>Maximaler Radius</value></data>
@@ -3154,12 +3154,12 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Recorder_Title" xml:space="preserve"><value>Geste aufnehmen</value></data>
   <data name="Recorder_Subtitle" xml:space="preserve"><value>Die Form auf dem Touchpad des Controllers zeichnen. Sie wird zu einer Eingabe, die Sie zuordnen können.</value></data>
   <data name="Recorder_Waiting" xml:space="preserve"><value>Die Geste hier zeichnen.</value></data>
-  <data name="Recorder_Waiting_Device" xml:space="preserve"><value>Zeichne auf dem Touchpad. Die Fläche spiegelt es live.</value></data>
+  <data name="Recorder_Waiting_Device" xml:space="preserve"><value>Zeichnen Sie auf dem Touchpad. Die Fläche spiegelt es live.</value></data>
   <data name="Recorder_TargetDevice_Format" xml:space="preserve"><value>Aufnahme von {0}, Touchpad {1}</value></data>
   <data name="Recorder_TargetDevice_UnknownName" xml:space="preserve"><value>dieses Touchpad</value></data>
   <data name="Recorder_TargetDevice_None" xml:space="preserve"><value>Touchpad nicht verfügbar. Hier mit der Maus, einem Stift oder einem Finger zeichnen.</value></data>
   <data name="Recorder_Drawing" xml:space="preserve"><value>Zeichnet…</value></data>
-  <data name="Recorder_Complete" xml:space="preserve"><value>Alle Samples erfasst. Benenne die Geste und klicke auf Speichern.</value></data>
+  <data name="Recorder_Complete" xml:space="preserve"><value>Alle Samples erfasst. Benennen Sie die Geste und klicken Sie auf Speichern.</value></data>
   <data name="Recorder_NextSample_Format" xml:space="preserve"><value>Sample {0} von {1}</value></data>
   <data name="Recorder_Samples_Format" xml:space="preserve"><value>{0} / {1} Samples</value></data>
   <data name="Recorder_Samples_One_Format" xml:space="preserve"><value>{0} / {1} Sample</value></data>
@@ -3172,8 +3172,8 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Recorder_Error_NameTooLong" xml:space="preserve"><value>Name zu lang (max. 64 Zeichen)</value></data>
   <data name="Recorder_Error_NameInvalidChar" xml:space="preserve"><value>Name enthält ungültige Zeichen</value></data>
   <data name="Recorder_Error_FingerCountMismatch" xml:space="preserve"><value>Fingeranzahl geändert. Samples zurückgesetzt.</value></data>
-  <data name="Recorder_Error_NoEngine" xml:space="preserve"><value>Engine läuft nicht. Starte die Engine vor der Aufnahme.</value></data>
-  <data name="Recorder_Error_BadSample" xml:space="preserve"><value>Kein gültiges Sample erfasst. Versuche die Geste erneut zu zeichnen.</value></data>
+  <data name="Recorder_Error_NoEngine" xml:space="preserve"><value>Engine läuft nicht. Starten Sie die Engine vor der Aufnahme.</value></data>
+  <data name="Recorder_Error_BadSample" xml:space="preserve"><value>Kein gültiges Sample erfasst. Versuchen Sie, die Geste erneut zu zeichnen.</value></data>
   <data name="Pad_Wheel_RotationRange" xml:space="preserve"><value>Lenkbereich</value></data>
   <data name="Pad_Wheel_SetRotationRange" xml:space="preserve"><value>Lenkbereich festlegen</value></data>
   <data name="Pad_Wheel_SetRotationRangeTooltip" xml:space="preserve"><value>Deaktivieren, um den Lenkbereich dem Lenkrad und seiner eigenen Software zu überlassen. PadForge sendet dem Lenkrad dann keinen Lenkbereich.</value></data>
@@ -3217,7 +3217,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_MotionSteer_Reset_All" xml:space="preserve"><value>Bewegungslenkung zurücksetzen</value></data>
   <data name="Pad_Steering_LockFeedback" xml:space="preserve"><value>Lenkanschlag-Feedback</value></data>
   <data name="Pad_LockFeedback_FoldHint" xml:space="preserve"><value>Signal, wenn die Lenkung den Vollanschlag erreicht</value></data>
-  <data name="Pad_Steering_LockFeedback_Subtitle" xml:space="preserve"><value>Wenn ein Stick in einem Lenkmodus, eine Motion-Lean-Eingabe oder eine Mausweg-Eingabe den Vollanschlag erreicht, wird ein Signal (Vibration, Trigger oder Lightbar) ausgelöst, damit der Anschlag spürbar ist. Standardmäßig alles aus.</value></data>
+  <data name="Pad_Steering_LockFeedback_Subtitle" xml:space="preserve"><value>Wenn ein Stick in einem Lenkmodus, eine Eingabe „Bewegungsneigung“ oder eine Mausweg-Eingabe den Vollanschlag erreicht, wird ein Signal (Vibration, Trigger oder Lightbar) ausgelöst, damit der Anschlag spürbar ist. Standardmäßig alles aus.</value></data>
   <data name="Pad_Steering_Lock_Rumble" xml:space="preserve"><value>Vibrationspuls am Anschlag</value></data>
   <data name="Pad_Steering_Lock_TriggerVib" xml:space="preserve"><value>Trigger-Vibration am Anschlag</value></data>
   <data name="Pad_Steering_Lock_Lightbar" xml:space="preserve"><value>Lightbar-Puls am Anschlag</value></data>
@@ -3367,7 +3367,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_Audio_Macros_Header" xml:space="preserve"><value>Sound-Makros</value></data>
   <data name="Pad_Audio_Macros_Desc" xml:space="preserve"><value>Sounds werden von Makros abgespielt: ein Auslöser (Taste drücken, loslassen, halten oder Formel) plus eine "Sound abspielen"-Aktion. Erstellen Sie sie hier oder unter Makros &amp; Menüs. Verzögerungen, Wiederholungen und Umschalter funktionieren alle.</value></data>
   <data name="Pad_Audio_NewSoundMacro" xml:space="preserve"><value>Neues Sound-Makro</value></data>
-  <data name="Pad_Audio_NoSoundMacros" xml:space="preserve"><value>Noch keine Sound-Makros. Erstelle eines und wähle Sounddatei und Auslöser.</value></data>
+  <data name="Pad_Audio_NoSoundMacros" xml:space="preserve"><value>Noch keine Sound-Makros. Erstellen Sie eines und wählen Sie Sounddatei und Auslöser.</value></data>
   <data name="Pad_Audio_OpenMacro_Tooltip" xml:space="preserve"><value>Dieses Makro unter Makros &amp; Menüs öffnen</value></data>
   <data name="Pad_Audio_SoundMacroName_Format" xml:space="preserve"><value>Sound-Makro {0}</value></data>
   <data name="MacroAction_Type_PlaySound" xml:space="preserve"><value>Sound abspielen</value></data>
@@ -3381,7 +3381,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Macro_Sound_Preview" xml:space="preserve"><value>Vorschau</value></data>
   <data name="Macro_Sound_Volume_Label" xml:space="preserve"><value>Lautstärke</value></data>
   <data name="Macro_Sound_Loop" xml:space="preserve"><value>Loopen bis gestoppt</value></data>
-  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>Sound wiederholen, bis eine "Sounds stoppen"-Aktion läuft, oder bei Halten/Loslassen-Makros bis der Auslöser losgelassen wird</value></data>
+  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>Sound wiederholen, bis eine „Sounds stoppen“-Aktion läuft, oder bei Makros mit „Während gehalten“ / „Bis zum Loslassen“, bis der Auslöser losgelassen wird</value></data>
   <data name="Pad_Audio_Mirror" xml:space="preserve"><value>Systemaudio auf den Controller-Lautsprecher spiegeln</value></data>
   <data name="Pad_Audio_Engage_Label" xml:space="preserve"><value>Gespiegeltes Audio abspielen</value></data>
   <data name="Pad_ResetMirrorEngageMode" xml:space="preserve"><value>Aktivierungsmodus zurücksetzen</value></data>
@@ -3438,7 +3438,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Sounddateien für das Paket auswählen</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Das Makro, das diese Zelle auslöst. Der Auslösemodus des Makros gilt, solange die Zelle aktiv ist.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Das Menü, das diese Zelle öffnet. Dieses Menü schließt sich, und das gewählte Menü öffnet sich, als wäre sein „Öffnet mit“ gedrückt worden. Das gewählte Menü schließt sich nach seinen eigenen Einstellungen. Solange seine Ebene nicht aktiv ist, bewirkt die Zelle nichts.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Das Menü, das diese Zelle öffnet. Dieses Menü schließt sich, und das gewählte Menü öffnet sich, als wäre sein „Öffnet mit“ gedrückt worden. Das gewählte Menü schließt sich nach seinen eigenen Einstellungen. Solange seine Ebene nicht aktiv ist, bewirkt die Zelle nichts. Ein Menü im Stil Radialring, Touch-Raster oder Hotbar öffnet sich nur, wenn ein diesem Slot zugewiesenes Gerät es steuern kann.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Symbol dieser Zelle wählen: ein Emoji, ein Eintrag aus einem Symbolpaket oder eine Bilddatei.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Kein Symbol</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Symbol auswählen</value></data>
@@ -3565,7 +3565,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
     <value>Koppeln / Verbinden</value>
   </data>
   <data name="Dashboard_RemoteLinkDescription" xml:space="preserve">
-    <value>Teile die virtuellen Controller mit einem anderen PC. Nach einer einmaligen Kopplung verbindet sich ein vertrauenswürdiger PC automatisch erneut.</value>
+    <value>Steuern Sie die virtuellen Controller auf einem anderen PC. Nach einer einmaligen Kopplung verbindet sich ein vertrauenswürdiger PC automatisch erneut.</value>
   </data>
   <data name="Dashboard_RemoteLinkFooter" xml:space="preserve">
     <value>Ein gekoppelter PC kann die Gamepad-Ausgabe dieses PCs steuern und, sofern Sie es nicht einschränken, auch dessen Tastatur, Maus und Makros.</value>
@@ -4063,7 +4063,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Dashboard_Slot" xml:space="preserve"><value>Slot</value></data>
   <data name="Dashboard_StatusCold" xml:space="preserve"><value>Kalt</value></data>
   <data name="Devices_EmptyHint" xml:space="preserve"><value>Wählen Sie ein Gerät aus, um seine Einstellungen zu sehen und seine Eingaben zu testen.</value></data>
-  <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Kein Bluetooth-Adapter verfügbar. Aktiviere Bluetooth und versuche es erneut. Die Kopplung wird nur für den kabellosen Betrieb benötigt. Per Kabel funktioniert der Controller auch so.</value></data>
+  <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Kein Bluetooth-Adapter verfügbar. Aktivieren Sie Bluetooth und versuchen Sie es erneut. Die Kopplung wird nur für den kabellosen Betrieb benötigt. Per Kabel funktioniert der Controller auch so.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Die Kopplung wurde nicht abgeschlossen. Der fehlgeschlagene Schritt wird oben angezeigt.</value></data>
   <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows konnte seinen Bluetooth-Treiber nicht neu laden, weil ein entferntes Bluetooth-Gerät weiterhin geöffnet gehalten wird von: {0}. Beenden oder starten Sie jedes davon neu und versuchen Sie es dann erneut.</value></data>
   <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows konnte seinen Bluetooth-Treiber nicht neu laden, weil ein Programm weiterhin ein entferntes Bluetooth-Gerät geöffnet hält. Beenden Sie Programme, die Ton wiedergeben oder Bluetooth verwenden, und versuchen Sie es dann erneut.</value></data>
@@ -4579,7 +4579,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_ExtendedClone_NoDevice" xml:space="preserve"><value>Wählen Sie ein Gerät in diesem Slot aus, um es zu klonen.</value></data>
   <data name="Pad_ExtendedClone_NoInputs" xml:space="preserve"><value>Das ausgewählte Gerät stellt keine Achsen, Tasten oder POV-Schalter zum Klonen bereit.</value></data>
   <data name="Pad_ExtendedClone_Confirm_Format" xml:space="preserve"><value>{0} als 1:1-Durchleitung auf diesen Slot klonen? Das Layout wird zu {1}, {2} und {3}, und die Zeilen dieses Geräts im Slot werden durch seine eigenen Eingaben ersetzt.</value></data>
-  <data name="Pad_ExtendedClone_Overflow_Format" xml:space="preserve"><value>Dieses Gerät hat mehr Eingaben, als ein Extended-Controller aufnehmen kann. {0} von {1}, {2} von {3} und {4} von {5} wurden zugeordnet. Der Rest blieb unzugeordnet.</value></data>
+  <data name="Pad_ExtendedClone_Overflow_Format" xml:space="preserve"><value>Dieses Gerät hat mehr Eingaben, als ein Erweitert-Controller aufnehmen kann. {0} von {1}, {2} von {3} und {4} von {5} wurden zugeordnet. Der Rest blieb unzugeordnet.</value></data>
   <data name="MacroAction_Type_TextBlock" xml:space="preserve"><value>Textblock</value></data>
   <data name="MacroAction_TextBlock_Tooltip" xml:space="preserve"><value>Tippt den Text als Tastenanschläge, wenn das Makro läuft. Alle Zeichen funktionieren, einschließlich Akzente, CJK und Emoji. Zeilenumbrüche drücken die Eingabetaste. Eingefügte Tabulatorzeichen drücken die Tab-Taste (die Tab-Taste selbst wechselt hier zum nächsten Feld). Für Tastenkombinationen dient weiterhin „Taste drücken“.</value></data>
   <data name="MacroAction_TextBlock_Format" xml:space="preserve"><value>„{0}“ tippen</value></data>
@@ -4622,7 +4622,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="MacroAction_Type_PointerModeSet" xml:space="preserve"><value>Zeigermodus festlegen</value></data>
   <data name="MacroAction_PointerModeSet_Format" xml:space="preserve"><value>Zeigermodus festlegen: {0}</value></data>
   <data name="MacroAction_PointerModeSet_Tooltip" xml:space="preserve"><value>Legt den Wii-Zeigermodus für jede IR-fähige Remote im Slot auf den unten gewählten Modus fest.</value></data>
-  <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Wähle den Zeigermodus, den diese Aktion anwendet.</value></data>
+  <data name="Macro_PointerSetMode_Hint" xml:space="preserve"><value>Wählen Sie den Zeigermodus, den diese Aktion anwendet.</value></data>
   <data name="Macro_PointerSetModeName" xml:space="preserve"><value>Zeigermodus</value></data>
   <data name="Macro_SwitchLayerName" xml:space="preserve"><value>Umschaltebene</value></data>
   <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menü</value></data>
@@ -4643,9 +4643,9 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Macro_Dreamcast_Repeat" xml:space="preserve"><value>Durchläufe</value></data>
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} für {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Zu Ebene {0} wechseln</value></data>
-  <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Springt für diesen Slot zur gewählten Shift-Ebene. Die Ebene bleibt aktiv bis zum nächsten Wechsel, einem Latch- oder Cycle-Aktivator oder einem Profilwechsel. Basis kehrt zur Basisebene zurück. Mit einer Ebenen-Eingrenzung oben springt dieselbe Taste je Ebene unterschiedlich.</value></data>
+  <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Springt für diesen Slot zur gewählten Shift-Ebene. Die Ebene bleibt aktiv bis zum nächsten Wechsel, einem Aktivator im Modus Einrasten oder Durchlaufen oder einem Profilwechsel. Basis kehrt zur Basisebene zurück. Mit einer Ebenen-Eingrenzung oben springt dieselbe Taste je Ebene unterschiedlich.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Menü öffnen: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Öffnet eines der Menüs dieses Slots, als wäre sein „Öffnet mit“ gedrückt worden. Das Menü, das für diesen Slot offen war, schließt sich, und das neue schließt sich nach seinen eigenen Einstellungen. Solange seine Ebene nicht aktiv ist, geschieht nichts.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Öffnet eines der Menüs dieses Slots, als wäre sein „Öffnet mit“ gedrückt worden. Das Menü, das für diesen Slot offen war, schließt sich, und das neue schließt sich nach seinen eigenen Einstellungen. Solange seine Ebene nicht aktiv ist, geschieht nichts. Ein Menü im Stil Radialring, Touch-Raster oder Hotbar öffnet sich nur, wenn ein diesem Slot zugewiesenes Gerät es steuern kann.</value></data>
   <data name="Pad_ResetSensorBarPos" xml:space="preserve"><value>Position der Sensorleiste zurücksetzen</value></data>
   <data name="Pad_ResetSensorBarComp" xml:space="preserve"><value>Vertikalen Versatz zurücksetzen</value></data>
   <data name="Pad_ResetIrSmoothing" xml:space="preserve"><value>Glättung zurücksetzen</value></data>
@@ -4653,7 +4653,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="MacroAction_GuideLedBrightness_Format" xml:space="preserve"><value>Guide-LED-Helligkeit: {0}%</value></data>
   <data name="MacroAction_GuideLedBrightness_Tooltip" xml:space="preserve"><value>Legt die Helligkeit der Guide- oder Home-Tasten-LED für jeden fähigen Controller am Slot fest. Xbox-Controller akzeptieren dies nur über USB.</value></data>
   <data name="MacroAction_Type_GuideLedBrightness" xml:space="preserve"><value>Guide-LED-Helligkeit festlegen</value></data>
-  <data name="Macro_GuideLedBrightness_Hint" xml:space="preserve"><value>Gilt für Xbox-Controller über USB, den Steam Controller von 2015 und Switch-Controller mit Home-Tasten-LED. Kombiniere zwei dieser Aktionen, um die LED beim Start eines Makros aufblinken zu lassen und am Ende wiederherzustellen.</value></data>
+  <data name="Macro_GuideLedBrightness_Hint" xml:space="preserve"><value>Gilt für Xbox-Controller über USB, den Steam Controller von 2015 und Switch-Controller mit Home-Tasten-LED. Kombinieren Sie zwei dieser Aktionen, um die LED beim Start eines Makros aufblinken zu lassen und am Ende wiederherzustellen.</value></data>
   <data name="Pad_Combine_StickTrim_Description" xml:space="preserve"><value>Die letzte Quelle der Zeile ist ein Trimm-Stick. Während die anderen Quellen den Trigger halten, erhöht Drücken des Sticks nach oben den gehaltenen Wert und Ziehen nach unten senkt ihn. Gedacht für feines Gas- und Bremsdosieren auf Pads ohne analoge Trigger.</value></data>
   <data name="Pad_Combine_StickTrim_Name" xml:space="preserve"><value>Stick-Trimmung</value></data>
   <data name="Pad_Kbm_Socd_AddPair" xml:space="preserve"><value>Paar hinzufügen</value></data>
@@ -4695,19 +4695,19 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>Empfindlichkeit zurücksetzen</value></data>
   <data name="Common_Reset_DeadZone" xml:space="preserve"><value>Deadzone zurücksetzen</value></data>
   <data name="Macro_Reset_HoldTime" xml:space="preserve"><value>Haltezeit zurücksetzen</value></data>
-  <data name="Macro_Reset_PressWindow" xml:space="preserve"><value>Druckfenster zurücksetzen</value></data>
+  <data name="Macro_Reset_PressWindow" xml:space="preserve"><value>Zeitfenster zurücksetzen</value></data>
   <data name="Macro_Reset_Interval" xml:space="preserve"><value>Intervall zurücksetzen</value></data>
   <data name="Macro_Reset_SlowInterval" xml:space="preserve"><value>Langsames Intervall zurücksetzen</value></data>
-  <data name="Macro_Reset_InsetX" xml:space="preserve"><value>Einzug X zurücksetzen</value></data>
-  <data name="Macro_Reset_InsetY" xml:space="preserve"><value>Einzug Y zurücksetzen</value></data>
-  <data name="Macro_Reset_RampStart" xml:space="preserve"><value>Rampenstart zurücksetzen</value></data>
+  <data name="Macro_Reset_InsetX" xml:space="preserve"><value>Abstand X zurücksetzen</value></data>
+  <data name="Macro_Reset_InsetY" xml:space="preserve"><value>Abstand Y zurücksetzen</value></data>
+  <data name="Macro_Reset_RampStart" xml:space="preserve"><value>Rampenbeginn zurücksetzen</value></data>
   <data name="Macro_Reset_RampEnd" xml:space="preserve"><value>Rampenende zurücksetzen</value></data>
-  <data name="Pad_Reset_AxisToButtonDeadZone" xml:space="preserve"><value>Achse-zu-Taste-Deadzone zurücksetzen</value></data>
+  <data name="Pad_Reset_AxisToButtonDeadZone" xml:space="preserve"><value>Achse-zu-Taste-Totzone zurücksetzen</value></data>
   <data name="Pad_KeepAwake_Reset_Enable" xml:space="preserve"><value>Wach halten zurücksetzen</value></data>
   <data name="Pad_Audio_BufferLength" xml:space="preserve"><value>Audiopuffergröße</value></data>
   <data name="Pad_Audio_BufferLength_Tooltip" xml:space="preserve"><value>Erweitert. Legt den Bluetooth-Audiopuffer fest, den dieser Controller gemeinsam für Lautsprecherton, Haptik und Mikrofonaufnahme nutzt, nicht nur für den Lautsprecher. Kleinere Werte verringern die Verzögerung bei allen dreien und lassen weniger Spielraum für Schwankungen im Bluetooth-Timing, wodurch Aussetzer wahrscheinlicher werden. 48 ist der Standard und entspricht dem, was die Referenzimplementierung ausliefert. Auf einem System gemessen: etwa 223 ms Lautsprecherverzögerung bei 255, 110 ms bei 64 und 70 ms bei 32, mit häufigen Aussetzern ab 16. Etwa 32 bis 64 ist ein brauchbarer Ausgangspunkt, der passende Wert hängt aber von Adapter und Umgebung ab. Wirkt wenige Sekunden nach der Änderung.</value></data>
   <data name="Pad_Audio_Reset_BufferLength" xml:space="preserve"><value>Audiopuffergröße zurücksetzen</value></data>
-  <data name="Pad_KeepAwake_ResetCard_Tooltip" xml:space="preserve"><value>Controller wach halten zurücksetzen</value></data>
+  <data name="Pad_KeepAwake_ResetCard_Tooltip" xml:space="preserve"><value>Controller aktiv halten zurücksetzen</value></data>
   <data name="Pad_Socd_Card_Desc" xml:space="preserve"><value>Löst gleichzeitig gehaltene Tastenpaare auf der virtuellen Controller-Ausgabe dieses Slots auf. Sind beide Tasten eines Paars gedrückt, entscheidet die gewählte Regel, welchen Druck das Spiel sieht.</value></data>
   <data name="Pad_Socd_ResetCard_Tooltip" xml:space="preserve"><value>Gleichzeitige entgegengesetzte Kardinalrichtungen zurücksetzen</value></data>
   <data name="Pad_Socd_Mode_Label" xml:space="preserve"><value>Modus</value></data>
@@ -4762,13 +4762,13 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Pad_Mapping_MotionPresetNote" xml:space="preserve"><value>Der Bericht dieses Presets enthält keine Bewegung. Der Bewegungsserver (DSU) erhält sie für die Slots 1 bis 4 trotzdem.</value></data>
   <data name="Pad_Mapping_MotionPitchRollRateNote" xml:space="preserve"><value>Der Bericht dieses Presets enthält keine Nick- oder Rollrate. Im Modus Geschwindigkeit erreicht diese Zeile das Spiel nur als Neigung, und nur, solange kein Beschleunigungssensor die Zeile Bewegung Beschleunigungssensor speist. Der Bewegungsserver (DSU) erhält sie für die Slots 1 bis 4 trotzdem.</value></data>
   <data name="Pad_Mapping_TrimReset" xml:space="preserve"><value>Beim Loslassen zurücksetzen</value></data>
-  <data name="Pad_Mapping_TrimReset_Tooltip" xml:space="preserve"><value>Wenn aktiviert, springt der gehaltene Wert beim Loslassen des Triggers auf 100% zurück, sodass der nächste Druck voll beginnt. Wenn deaktiviert, bleibt der getrimmte Wert über das Loslassen hinaus erhalten, bis du ihn wieder anpasst.</value></data>
+  <data name="Pad_Mapping_TrimReset_Tooltip" xml:space="preserve"><value>Wenn aktiviert, springt der gehaltene Wert beim Loslassen des Triggers auf 100% zurück, sodass der nächste Druck voll beginnt. Wenn deaktiviert, bleibt der getrimmte Wert über das Loslassen hinaus erhalten, bis Sie ihn wieder anpassen.</value></data>
   <data name="Pad_ResetGuideLed" xml:space="preserve"><value>Guide-Tasten-LED zurücksetzen</value></data>
   <data name="Pad_ResetGuideLedBrightness" xml:space="preserve"><value>Guide-LED-Helligkeit zurücksetzen</value></data>
   <data name="Pad_ResetGuideLedMode" xml:space="preserve"><value>Guide-LED-Modus zurücksetzen</value></data>
   <data name="Pad_ResetShiftAutoCancel" xml:space="preserve"><value>Auto-Abschaltung auf 0 zurücksetzen (die Ebene bleibt an, bis sie ausgeschaltet wird).</value></data>
   <data name="Pad_Shift_AutoCancel" xml:space="preserve"><value>Auto-Abschaltung nach Inaktivität</value></data>
-  <data name="Pad_Shift_AutoCancel_Tooltip" xml:space="preserve"><value>Solange die Ebene eingeschaltet ist, schaltet sie sich nach so vielen Millisekunden ohne aktive eigene zugewiesene Eingaben selbst wieder aus. Der Timer startet beim Aktivieren der Ebene und beginnt bei jeder Ebenen-Eingabe neu. 0 lässt die Ebene an, bis du sie selbst ausschaltest.</value></data>
+  <data name="Pad_Shift_AutoCancel_Tooltip" xml:space="preserve"><value>Solange die Ebene eingeschaltet ist, schaltet sie sich nach so vielen Millisekunden ohne aktive eigene zugewiesene Eingaben selbst wieder aus. Der Timer startet beim Aktivieren der Ebene und beginnt bei jeder Ebenen-Eingabe neu. 0 lässt die Ebene an, bis Sie sie selbst ausschalten.</value></data>
   <data name="Pad_ResetShiftDelay" xml:space="preserve">
     <value>Verzögerung auf 0 zurücksetzen (die Ebene reagiert sofort).</value>
   </data>
@@ -4795,7 +4795,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Settings_WhatIsSent" xml:space="preserve"><value>Was gesendet wird</value></data>
   <data name="Settings_EnableCommunityConfigs" xml:space="preserve"><value>Community-Konfigurationen aktivieren</value></data>
   <data name="Settings_ShowLegacyConfigs" xml:space="preserve"><value>Legacy-Workshop-Konfigurationen anzeigen</value></data>
-  <data name="Settings_ShowLegacyConfigsTooltip" xml:space="preserve"><value>Manche ältere Konfigurationen haben keine herunterladbare Datei auf Steams CDN. PadForge listet sie mit einem Legacy-Abzeichen auf und liest die Kopie, die Steam nach einem Abonnement speichert. Bis dahin bietet es an, die Konfiguration im Steam Workshop zu öffnen.</value></data>
+  <data name="Settings_ShowLegacyConfigsTooltip" xml:space="preserve"><value>Manche ältere Konfigurationen haben keine herunterladbare Datei auf Steams CDN. PadForge listet sie mit dem Abzeichen „Veraltet“ auf und liest die Kopie, die Steam nach einem Abonnement speichert. Bis dahin bietet es an, die Konfiguration im Steam Workshop zu öffnen.</value></data>
   <data name="Settings_ClearWorkshopCache" xml:space="preserve"><value>Zwischengespeicherte Konfigurationen löschen</value></data>
   <data name="Settings_CheckWorkshopUpdates" xml:space="preserve"><value>Importierte Profile auf Updates prüfen</value></data>
   <data name="Status_WorkshopCacheCleared" xml:space="preserve"><value>Workshop-Cache geleert</value></data>
@@ -4965,7 +4965,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions und DependencyInjection.Abstractions, auf denen das MCP C# SDK aufbaut, von Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Referenzen zu Remote Play</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Wie Remote Play Bild und Ton sendet, Eingaben entgegennimmt und die Verbindung herstellt, gelesen aus Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) und dessen nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) und ZeroTier (MPL-2.0). Nur Dokumentation, es wird kein Code ausgeliefert.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Wie Remote Play Bild und Ton sendet, Eingaben entgegennimmt und die Verbindung herstellt, gelesen aus Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) und dessen nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) und ZeroTier (MPL-2.0). Nur Dokumentation, es wird kein Code ausgeliefert.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Referenzen zu RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Die über RivaTuner Statistics Server angezeigten Overlays, geschrieben im Layout der RTSSSharedMemory.h aus dem RivaTuner SDK (keine Lizenz veröffentlicht), so wie CapFrameX (MIT) und RTSSSharedMemoryNET (LGPL-3.0) es schreiben und wie Handheld Companion und steam-deck-tools (CC BY-NC-SA 4.0) es ansteuern. Nur Dokumentation, es wird kein Code ausgeliefert.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Referenzen zu Programmsignierern</value></data>
@@ -5093,7 +5093,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Settings_FlickRotationOffset_Tooltip" xml:space="preserve"><value>Dreht die gesamte Flick-Zuordnung um diese Gradzahl. Positiv ist im Uhrzeigersinn. Das Einrasten erfolgt nach dem Versatz.</value></data>
   <data name="Settings_FlickOnEngage_Tooltip" xml:space="preserve"><value>Wenn die Ebene mit Flick Stick aktiviert wird, während der Stick bereits ausgelenkt ist, wird der Flick sofort ausgelöst. Aus hält die Kamera still und verfolgt die Drehung ab dem aktuellen Stick-Winkel.</value></data>
   <data name="Mapping_MouseGestureCustom" xml:space="preserve"><value>Benutzerdefiniert</value></data>
-  <data name="Pad_MouseGestures_Custom_Tooltip" xml:space="preserve"><value>Aktiviert die Erkennung mit einer aufgezeichneten Eingabe von einem beliebigen Gerät statt einer Maustaste: eine Taste, eine Gamepad-Taste oder eine analoge Eingabe wie ein Pedal. Zeichne die Eingabe unten auf.</value></data>
+  <data name="Pad_MouseGestures_Custom_Tooltip" xml:space="preserve"><value>Aktiviert die Erkennung mit einer aufgezeichneten Eingabe von einem beliebigen Gerät statt einer Maustaste: eine Taste, eine Gamepad-Taste oder eine analoge Eingabe wie ein Pedal. Zeichnen Sie die Eingabe unten auf.</value></data>
   <data name="Pad_MouseGestures_CustomInput" xml:space="preserve"><value>Benutzerdefinierte Aktivierungseingabe</value></data>
   <data name="Pad_MouseGestures_CustomInput_Tooltip" xml:space="preserve"><value>Die Eingabe, die die Benutzerdefiniert-Gestensitzung aktiviert, solange sie gehalten wird, aufgezeichnet von einem beliebigen Gerät an diesem Slot. Tasten und Knöpfe aktivieren, solange sie gedrückt sind. Analoge Eingaben wie ein Pedal aktivieren ab der Hälfte des Wegs.</value></data>
   <data name="Pad_ResetMouseGestureCustomInput" xml:space="preserve"><value>Benutzerdefinierte Aktivierungseingabe zurücksetzen</value></data>
@@ -5138,7 +5138,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="MacroAction_Type_ToggleKey" xml:space="preserve"><value>Taste umschalten</value></data>
   <data name="MacroAction_ToggleKey_Tooltip" xml:space="preserve"><value>Jedes Auslösen hält die Taste gedrückt oder gibt sie frei. Eine gehaltene Taste bleibt gedrückt bis zum nächsten Auslösen oder bis das Makro deaktiviert wird.</value></data>
   <data name="MacroAction_Type_AxisHold" xml:space="preserve"><value>Achse halten</value></data>
-  <data name="MacroAction_AxisHold_Tooltip" xml:space="preserve"><value>Schreibt den Achsenwert in jedem Frame für die Dauer. Mit Wiederholung Bis Loslassen bleibt die Achse ausgelenkt, bis der Auslöser losgelassen wird.</value></data>
+  <data name="MacroAction_AxisHold_Tooltip" xml:space="preserve"><value>Schreibt den Achsenwert in jedem Frame für die Dauer. Mit Wiederholung „Bis zum Loslassen“ bleibt die Achse ausgelenkt, bis der Auslöser losgelassen wird.</value></data>
   <data name="MacroAction_HoldAxis_Format" xml:space="preserve"><value>{0} = {1} halten ({2} ms)</value></data>
   <data name="MacroAction_Type_MouseWheelTap" xml:space="preserve"><value>Mausrad-Raste</value></data>
   <data name="MacroAction_MouseWheelTap_Tooltip" xml:space="preserve"><value>Sendet pro Auslösung eine diskrete Mausrad-Raste. Der Wert ist die vorzeichenbehaftete Rastenzahl (positiv rollt nach oben oder rechts).</value></data>
@@ -5186,7 +5186,7 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Macro_CycleWrap_Label" xml:space="preserve"><value>Umlauf</value></data>
   <data name="MacroAction_ToggleKey_Format" xml:space="preserve"><value>Tasten {0} umschalten</value></data>
   <data name="MacroAction_Type_GyroRecenter" xml:space="preserve"><value>Gyro zentrieren</value></data>
-  <data name="MacroAction_GyroRecenter_Tooltip" xml:space="preserve"><value>Setzt die aufgelaufenen Gyro-Zielreferenzen des Pads beim Drücken auf null. Der Glättungsverlauf wird geleert, der Motion-Lean-Nullpunkt neu erfasst, die Schwerkraftschätzung aus der aktuellen Lage des Controllers neu initialisiert, und die Drehung aus den Zeilen Bewegung Nicken, Gieren und Rollen wird zurückgenommen.</value></data>
+  <data name="MacroAction_GyroRecenter_Tooltip" xml:space="preserve"><value>Setzt die aufgelaufenen Gyro-Zielreferenzen des Pads beim Drücken auf null. Der Glättungsverlauf wird geleert, der Nullpunkt der Bewegungsneigung neu erfasst, die Schwerkraftschätzung aus der aktuellen Lage des Controllers neu initialisiert, und die Drehung aus den Zeilen Bewegung Nicken, Gieren und Rollen wird zurückgenommen.</value></data>
   <data name="MacroAction_Type_CenterMouseSteering" xml:space="preserve"><value>Mauslenkung zentrieren</value></data>
   <data name="MacroAction_CenterMouseSteering_Tooltip" xml:space="preserve"><value>Bringt das Lenkrad jeder Mausweg-Eingabe dieses virtuellen Controllers zurück in die Mitte.</value></data>
   <data name="Pad_Menus" xml:space="preserve"><value>Menüs</value></data>
@@ -5341,9 +5341,9 @@ PadForge konnte die Einzelheiten nicht in crash.log neben PadForge.exe schreiben
   <data name="Mapping_FilterDevices_Header" xml:space="preserve"><value>In der Auswahl sichtbar</value></data>
   <data name="Mapping_AnyVoicePhrase" xml:space="preserve"><value>Beliebige Sprachphrase</value></data>
   <data name="Mapping_VoicePhraseNamed" xml:space="preserve"><value>Sprachphrase: {0}</value></data>
-  <data name="Nfc_WaitingController" xml:space="preserve"><value>Tippe einen Tag auf deinen Switch-Controller…</value></data>
+  <data name="Nfc_WaitingController" xml:space="preserve"><value>Halten Sie ein Tag an Ihren Switch-Controller…</value></data>
   <data name="Settings_GyroCalibrateFailed" xml:space="preserve"><value>Kalibrierung fehlgeschlagen. Controller ablegen und erneut versuchen.</value></data>
-  <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Verbleibenden Layer-Eintrag "{0}" entfernen? Deine Base-Zuordnungen und Makros bleiben unberührt.</value></data>
+  <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Verbleibenden Ebenen-Eintrag "{0}" entfernen? Ihre Basis-Zuordnungen und Makros bleiben unberührt.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Behalten</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Bereinigung alter Treiber</value></data>
   <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge verwendet HIDMaestro und benötigt die folgenden alten Treiber nicht mehr: {0}.
@@ -5504,18 +5504,18 @@ Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann e
   <data name="Macro_SlowInterval_Label" xml:space="preserve"><value>Langsames Intervall</value></data>
   <data name="Macro_SlowInterval_Tooltip" xml:space="preserve"><value>Wiederholperiode bei leichtestem Druck. Das obige Intervall gilt bei vollem Druck.</value></data>
   <data name="Macro_TurboRateCurve_Label" xml:space="preserve"><value>Ratenkurve</value></data>
-  <data name="Macro_PressureTurboHint" xml:space="preserve"><value>Wähle die analoge Quelle, der die Rate folgt: einen Trigger, eine DualShock-3-Druckachse (Achse 6-15) oder den Stick, der dieses Makro auslöst. Ist die Quelle die Achse des Auslösers selbst, folgt der Druck dessen Richtung, sodass ein Stick in der Mitte 0 und bei vollem Ausschlag 1 liest, in beide Richtungen.</value></data>
+  <data name="Macro_PressureTurboHint" xml:space="preserve"><value>Wählen Sie die analoge Quelle, der die Rate folgt: einen Trigger, eine DualShock-3-Druckachse (Achse 6-15) oder den Stick, der dieses Makro auslöst. Ist die Quelle die Achse des Auslösers selbst, folgt der Druck dessen Richtung, sodass ein Stick in der Mitte 0 und bei vollem Ausschlag 1 liest, in beide Richtungen.</value></data>
   <data name="MacroAction_PressureSuffix" xml:space="preserve"><value>(Druck)</value></data>
   <data name="Macro_PressureStart_Label" xml:space="preserve"><value>Rampenbeginn</value></data>
   <data name="Macro_PressureStart_Tooltip" xml:space="preserve"><value>Druck, bei dem die Rampe beginnt. Darunter bleibt die Rate beim langsamen Intervall.</value></data>
   <data name="Macro_PressureEnd_Label" xml:space="preserve"><value>Rampenende</value></data>
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Druck, bei dem die Rampe endet. Ab hier gilt die Rate des Intervalls für vollen Druck.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Verbindung über Code…</value></data>
-  <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Peer nicht direkt erreichbar. Versuchen Sie Verbindung per Adresse über ein VPN.</value></data>
+  <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Peer nicht direkt erreichbar. Versuchen Sie „Per Adresse verbinden“ über ein VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Code dieses PCs</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Tauschen Sie Codes mit der anderen Person: Fügen Sie deren Code unter Mehr in Per Adresse verbinden ein, während sie Ihren einfügt, dann klicken beide auf Koppeln / Verbinden. Das öffnet eine direkte Verbindung über das Internet, ohne VPN. Der Code wird aktualisiert, solange Remote Link läuft.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Dieses Netzwerk erlaubt keine Direktverbindungen (vermutlich ein Mobil-Hotspot oder Carrier-Grade-NAT). Die Verbindung läuft dann über ein Relay, was Verzögerung hinzufügt. Ein VPN wie ZeroTier oder ein Heim-Breitbandanschluss kann das vermeiden.</value></data>
-  <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Die öffentliche Adresse dieses PCs wurde nicht gefunden (das Netzwerk blockiert möglicherweise den nötigen Datenverkehr). Direktverbindungen funktionieren hier nicht. Nutzen Sie ein VPN oder Verbindung per Adresse im selben Netzwerk.</value></data>
+  <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Die öffentliche Adresse dieses PCs wurde nicht gefunden (das Netzwerk blockiert möglicherweise den nötigen Datenverkehr). Direktverbindungen funktionieren hier nicht. Nutzen Sie ein VPN oder „Per Adresse verbinden“ im selben Netzwerk.</value></data>
   <data name="Dashboard_WebPlainTitle" xml:space="preserve"><value>Unverschlüsselte HTTP-Adresse</value></data>
   <data name="Dashboard_WebPlainDescription" xml:space="preserve"><value>Eine zweite Adresse ohne HTTPS, für Browser, die das Zertifikat von PadForge ablehnen, und für einen Tunnel oder Reverse-Proxy mit eigenem Zertifikat. Die Bewegungssensoren des Smartphones brauchen HTTPS und funktionieren hier nur über einen Tunnel oder Proxy, der HTTPS bereitstellt.</value></data>
   <data name="Dashboard_WebPlainEnable" xml:space="preserve"><value>Zusätzlich unverschlüsseltes HTTP bereitstellen</value></data>
@@ -5542,7 +5542,7 @@ Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann e
   <data name="Battery_FullTitle" xml:space="preserve"><value>Controller vollständig geladen</value></data>
   <data name="Battery_FullText_Format" xml:space="preserve"><value>{0}: vollständig geladen</value></data>
   <data name="Settings_AssignOffer" xml:space="preserve"><value>Zuweisungshinweise</value></data>
-  <data name="Settings_AssignOfferDesc" xml:space="preserve"><value>Wenn ein Gerät verbunden wird, während die Seite eines virtuellen Controllers geöffnet ist, kann PadForge anbieten, es dort zuzuweisen, und die Startseite kann einem neuen Gerät einen eigenen virtuellen Controller anbieten. Zugewiesen wird erst, wenn du ein Angebot annimmst. Tastaturen, Mäuse, Touchpads und Medientasten werden nie angeboten.</value></data>
+  <data name="Settings_AssignOfferDesc" xml:space="preserve"><value>Wenn ein Gerät verbunden wird, während die Seite eines virtuellen Controllers geöffnet ist, kann PadForge anbieten, es dort zuzuweisen, und die Startseite kann einem neuen Gerät einen eigenen virtuellen Controller anbieten. Zugewiesen wird erst, wenn Sie ein Angebot annehmen. Tastaturen, Mäuse, Touchpads und Medientasten werden nie angeboten.</value></data>
   <data name="Settings_AssignOfferNew" xml:space="preserve"><value>Neue Geräte dem geöffneten virtuellen Controller anbieten</value></data>
   <data name="Settings_AssignOfferNew_Tooltip" xml:space="preserve"><value>Nur Geräte, die PadForge noch nie gesehen hat. Bereits bekannte Geräte verbinden sich ohne Hinweis.</value></data>
   <data name="Settings_AssignOfferEmpty" xml:space="preserve"><value>Jedes verbundene Gerät anbieten, wenn der geöffnete virtuelle Controller keine Geräte hat</value></data>
@@ -5699,7 +5699,7 @@ Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann e
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Symbolgröße relativ zur normalen Symbolgröße des Menüs, von 25 % bis 200 %. Das Entfernen des Symbols setzt sie auf 100 % zurück.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Hält die Belegung der hervorgehobenen Zelle, solange die Klick-Eingabe gehalten wird. Eine hervorgehobene Radialmitte kann auslösen, während der Stick ruht.</value></data>
   <data name="Menu_Fire_ClickRelease_LayerHold_Desc" xml:space="preserve"><value>Löst einmal aus, wenn die Klick-Eingabe losgelassen wird. Wird die Oberfläche im selben Moment losgelassen, löst die vorherige Auswahl aus.</value></data>
-  <data name="Menu_Fire_TouchRelease_LayerHold_Desc" xml:space="preserve"><value>Löst einmal aus, wenn Sie den Finger heben oder den Stick in die Aktivierungs-Totzone zurückführen, während das Menü offen bleibt. Das Verlassen der Ebene bestätigt ebenfalls eine noch gesteuerte Auswahl.</value></data>
+  <data name="Menu_Fire_TouchRelease_LayerHold_Desc" xml:space="preserve"><value>Löst einmal aus, wenn Sie den Finger heben oder den Stick in die Aktivierungs-Deadzone zurückführen, während das Menü offen bleibt. Das Verlassen der Ebene bestätigt ebenfalls eine noch gesteuerte Auswahl.</value></data>
   <data name="Menu_Fire_Always_LayerHold_Desc" xml:space="preserve"><value>Hält die Belegung, solange ihre Zelle hervorgehoben ist. Eine Radialmitte kann sofort auslösen, wenn die Ebene öffnet.</value></data>
   <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>Richtungstasten schalten durch die Zellen und lösen jede neu gewählte Zelle aus, ohne Auslösemodus oder Klick-Eingabe. Der Stil Hotbar schaltet ohne Auslösen weiter und löst mit seinem eigenen Steuerelement „Auslösen“ aus.</value></data>
   <data name="Settings_FlydigiEnhanced" xml:space="preserve"><value>Erweitertes Flydigi-Protokoll</value></data>
@@ -5726,22 +5726,22 @@ Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann e
     <value>Aktives Profil: {0}</value>
   </data>
   <data name="RemoteLink_AssignmentDenied" xml:space="preserve">
-    <value>Erlaube auf dem anderen PC unter Remote Link &gt; Gekoppelte PCs die Zuweisungsänderungen für diesen PC.</value>
+    <value>Erlauben Sie auf dem anderen PC unter Remote Link &gt; Gekoppelte PCs Zuweisungsänderungen aus der Ferne für diesen PC.</value>
   </data>
   <data name="RemoteLink_AssignmentUnavailable" xml:space="preserve">
-    <value>Das Gerät oder die Verbindung ist nicht verfügbar. Stelle die Verbindung wieder her und öffne dieses Fenster erneut.</value>
+    <value>Das Gerät oder die Verbindung ist nicht verfügbar. Stellen Sie die Verbindung wieder her und öffnen Sie dieses Fenster erneut.</value>
   </data>
   <data name="RemoteLink_AssignmentStale" xml:space="preserve">
-    <value>Die Einstellungen auf dem anderen PC haben sich geändert. Prüfe die Zuweisungen und versuche es erneut.</value>
+    <value>Die Einstellungen auf dem anderen PC haben sich geändert. Prüfen Sie die Zuweisungen und versuchen Sie es erneut.</value>
   </data>
   <data name="RemoteLink_AssignmentTimeout" xml:space="preserve">
-    <value>Der andere PC hat nicht geantwortet. Aktualisiere, um zu prüfen, ob die Änderung angewendet wurde. Beide PCs benötigen eine Version mit Unterstützung für entfernte Zuweisungen.</value>
+    <value>Der andere PC hat nicht geantwortet. Aktualisieren Sie, um zu prüfen, ob die Änderung angewendet wurde. Beide PCs benötigen eine Version mit Unterstützung für Zuweisungen aus der Ferne.</value>
   </data>
   <data name="RemoteLink_AssignmentNoDevices" xml:space="preserve">
-    <value>Es werden keine lokalen Geräte freigegeben. Verbinde einen Controller oder öffne einen Webcontroller und aktualisiere dann.</value>
+    <value>Es werden keine lokalen Geräte freigegeben. Verbinden Sie einen Controller oder öffnen Sie einen Web-Controller und aktualisieren Sie dann.</value>
   </data>
   <data name="RemoteLink_AssignmentNoSlots" xml:space="preserve">
-    <value>Erstelle auf dem anderen PC einen virtuellen Controller und aktualisiere dann.</value>
+    <value>Erstellen Sie auf dem anderen PC einen virtuellen Controller und aktualisieren Sie dann.</value>
   </data>
   <data name="RemoteLink_AssignmentBusy" xml:space="preserve">
     <value>Warten auf den anderen PC…</value>
@@ -6084,7 +6084,7 @@ Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann e
   <data name="MacroAction_Type_ShowKeyboardScreen" xml:space="preserve"><value>Tastatur-Bildschirm anzeigen</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Tooltip" xml:space="preserve"><value>Spielt Bilder auf jedem Tastatur-Bildschirm der gewählten Art ab, der diesen Slot speist, und setzt danach jeden Bildschirm auf seinen eigenen Modus zurück. Das Bildschirm-Overlay übernimmt sie von jedem Slot.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Format" xml:space="preserve"><value>{0}-Bilder zeigen: {1} × {2} ms, Durchläufe {3}</value></data>
-  <data name="MacroAction_ShowKeyboardScreen_Hint" xml:space="preserve"><value>Bilder werden an den Bildschirm angepasst: 160 mal 43 Schwarzweißpixel auf einem einfarbigen Bildschirm, 320 mal 240 auf dem der G19 und 480 mal 320 für Arx Control und die S.T.R.I.K.E. 7. Ein Bildschirm-Overlay behält die eigene Form jedes Bildes, bis zu 800 Pixel auf der längeren Seite. Eine Zehntelsekunde ist die kürzeste Bilddauer. Bei einer Durchläuferzahl von 0 läuft die Anzeige weiter, bis ein weiteres Makro Tastatur-Bildschirm anzeigen oder Tastatur-Bildschirmmodus folgt.</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hint" xml:space="preserve"><value>Bilder werden an den Bildschirm angepasst: 160 mal 43 Schwarzweißpixel auf einem einfarbigen Bildschirm, 320 mal 240 auf dem der G19 und 480 mal 320 für Arx Control und die S.T.R.I.K.E. 7. Ein Bildschirm-Overlay behält die eigene Form jedes Bildes, bis zu 800 Pixel auf der längeren Seite. Eine Zehntelsekunde ist die kürzeste Bilddauer. Bei 0 Durchläufen läuft die Anzeige weiter, bis ein weiteres Makro Tastatur-Bildschirm anzeigen oder Tastatur-Bildschirmmodus folgt.</value></data>
   <data name="MacroAction_Type_KeyboardScreenMode" xml:space="preserve"><value>Tastatur-Bildschirmmodus</value></data>
   <data name="MacroAction_KeyboardScreenMode_Tooltip" xml:space="preserve"><value>Schaltet jeden Tastatur-Bildschirm der gewählten Art, der diesen Slot speist, auf einen anderen Modus um und behält ihn als Einstellung dieses Bildschirms. Das Bildschirm-Overlay übernimmt ihn von jedem Slot.</value></data>
   <data name="MacroAction_KeyboardScreenMode_Format" xml:space="preserve"><value>{0} zeigt {1}</value></data>
@@ -6210,37 +6210,37 @@ Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann e
   <data name="Dashboard_GameTelemetryFooter" xml:space="preserve"><value>Telemetrieausgabe in jedem Spiel einschalten und auf diesen PC und Port richten. F1, die Codemasters-Spiele und EA SPORTS WRC verwenden standardmäßig 20777, Project CARS 2 und Automobilista 2 immer 5606, und das Plugin von MrHokss für die Truck-Simulatoren 49001. Assetto Corsa und ACC brauchen keinen Port.</value></data>
   <data name="TwitchChat_AnyCommand" xml:space="preserve"><value>Beliebiger Befehl</value></data>
   <data name="Dashboard_TwitchChat" xml:space="preserve"><value>Twitch-Chat</value></data>
-  <data name="Dashboard_TwitchChatDescription" xml:space="preserve"><value>Lässt die Zuschauer deines Streams mitspielen, indem sie im Chat tippen. PadForge liest den Chat ohne Anmeldung und schreibt nie hinein.</value></data>
+  <data name="Dashboard_TwitchChatDescription" xml:space="preserve"><value>Lässt die Zuschauer Ihres Streams mitspielen, indem sie im Chat tippen. PadForge liest den Chat ohne Anmeldung und schreibt nie hinein.</value></data>
   <data name="Dashboard_EnableTwitchChat" xml:space="preserve"><value>Twitch-Chat lesen</value></data>
   <data name="Dashboard_TwitchChatChannel" xml:space="preserve"><value>Kanal</value></data>
-  <data name="Dashboard_TwitchChatChannel_Tooltip" xml:space="preserve"><value>Der Name deines Kanals oder seine twitch.tv-Adresse.</value></data>
+  <data name="Dashboard_TwitchChatChannel_Tooltip" xml:space="preserve"><value>Der Name Ihres Kanals oder seine twitch.tv-Adresse.</value></data>
   <data name="Dashboard_TwitchChatClaimApproval" xml:space="preserve"><value>Wer !claim bestätigt</value></data>
   <data name="Dashboard_TwitchChatClaimApproval_Tooltip" xml:space="preserve"><value>Wer einem Zuschauer die alleinige Steuerung geben darf, die er mit !claim anfragt, indem er !accept @name eingibt. Zwei Zuschauer können dieselbe Person mit Zweitkonten sein.</value></data>
-  <data name="TwitchChat_Approval_Streamer" xml:space="preserve"><value>Nur du</value></data>
-  <data name="TwitchChat_Approval_Moderators" xml:space="preserve"><value>Du und deine Moderatoren</value></data>
-  <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>Du, deine Moderatoren oder zwei andere Zuschauer</value></data>
+  <data name="TwitchChat_Approval_Streamer" xml:space="preserve"><value>Nur Sie</value></data>
+  <data name="TwitchChat_Approval_Moderators" xml:space="preserve"><value>Sie und Ihre Moderatoren</value></data>
+  <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>Sie, Ihre Moderatoren oder zwei andere Zuschauer</value></data>
   <data name="TwitchChat_Pause" xml:space="preserve"><value>Pausieren</value></data>
   <data name="TwitchChat_Resume" xml:space="preserve"><value>Fortsetzen</value></data>
-  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Beendet den laufenden Befehl, leert die Warteschlange und ignoriert Chat-Befehle, bis du fortsetzt.</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Beendet den laufenden Befehl, leert die Warteschlange und ignoriert Chat-Befehle, bis Sie fortsetzen.</value></data>
   <data name="TwitchChat_Skip" xml:space="preserve"><value>Überspringen</value></data>
   <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Beendet den laufenden Befehl. Der nächste in der Warteschlange startet.</value></data>
   <data name="TwitchChat_ClearLine" xml:space="preserve"><value>Warteschlange leeren</value></data>
   <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Verwirft die wartenden Befehle. Der laufende wird zu Ende ausgeführt.</value></data>
   <data name="TwitchChat_EndClaim" xml:space="preserve"><value>Übernahme beenden</value></data>
   <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>Beendet die alleinige Steuerung, die ein Zuschauer mit !claim übernommen hat.</value></data>
-  <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>Gib den Namen deines Kanals ein.</value></data>
+  <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>Geben Sie den Namen Ihres Kanals ein.</value></data>
   <data name="TwitchChat_Status_Connecting_Format" xml:space="preserve"><value>Verbindung zum Chat von {0} wird hergestellt…</value></data>
   <data name="TwitchChat_Status_Reading_Format" xml:space="preserve"><value>Der Chat von {0} wird gelesen.</value></data>
   <data name="TwitchChat_Status_Retrying_Format" xml:space="preserve"><value>Der Chat von {0} ist nicht erreichbar. Neuer Versuch folgt.</value></data>
   <data name="TwitchChat_Status_NoChat_Format" xml:space="preserve"><value>Twitch hat keinen Chat für {0}. Prüfen Sie den Namen des Kanals.</value></data>
   <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>Pausiert.</value></data>
-  <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>Füge diese Adresse in OBS als Browserquelle hinzu.</value></data>
-  <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>Das Bild braucht den Web-Controller und seine unverschlüsselte HTTP-Adresse. Aktiviere auf der Seite Web-Controller unter Mehr die Option Zusätzlich unverschlüsseltes HTTP bereitstellen. Nur dieser PC genügt für OBS auf diesem PC.</value></data>
+  <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>Fügen Sie diese Adresse in OBS als Browserquelle hinzu.</value></data>
+  <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>Das Bild braucht den Web-Controller und seine unverschlüsselte HTTP-Adresse. Aktivieren Sie auf der Seite Web-Controller unter Mehr die Option Zusätzlich unverschlüsseltes HTTP bereitstellen. Nur dieser PC genügt für OBS auf diesem PC.</value></data>
   <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Zuschauer kommen mit !claim an die Reihe und überspringen einen Befehl mit !skip. Die neuesten 20 Befehle warten in der Warteschlange, und ein Befehl läuft höchstens 10 Sekunden.</value></data>
   <data name="TwitchChat_ManageButton" xml:space="preserve"><value>Chat-Befehle verwalten</value></data>
   <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>Chat-Befehle</value></data>
   <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>Jedes Wort ist eine Taste in der Zeile Twitch-Chat. Ein Zuschauer tippt es mit einem Ausrufezeichen.</value></data>
-  <data name="TwitchChat_DialogHint" xml:space="preserve"><value>Zuschauer tippen im Chat deines Streams ! und ein Wort, zum Beispiel !jump. Jedes Wort ist eine Taste der Zeile Twitch-Chat und wird wie jede Eingabe zugeordnet. !a500ms hält A 500 ms lang gedrückt, !a+b drückt beide zugleich, und !a b drückt nacheinander.</value></data>
+  <data name="TwitchChat_DialogHint" xml:space="preserve"><value>Zuschauer tippen im Chat Ihres Streams ! und ein Wort, zum Beispiel !jump. Jedes Wort ist eine Taste der Zeile Twitch-Chat und wird wie jede Eingabe zugeordnet. !a500ms hält A 500 ms lang gedrückt, !a+b drückt beide zugleich, und !a b drückt nacheinander.</value></data>
   <data name="TwitchChat_WordLabel" xml:space="preserve"><value>Wort</value></data>
   <data name="TwitchChat_WordPlaceholder" xml:space="preserve"><value>sprung</value></data>
   <data name="TwitchChat_AddButton" xml:space="preserve"><value>Hinzufügen</value></data>
@@ -6481,7 +6481,7 @@ Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann e
   <data name="Import_ImportedCleanly" xml:space="preserve"><value>Sauber importiert</value></data>
   <data name="Import_Detail_Format" xml:space="preserve"><value>{0}. {1}</value></data>
   <data name="Import_NothingToImport" xml:space="preserve"><value>Diese Datei enthält nichts, was PadForge verwenden kann.</value></data>
-  <data name="Import_NoteController" xml:space="preserve"><value>Weise nach dem Laden dieses Profils auf der Geräte-Seite deinen Controller seinen Slots zu.</value></data>
+  <data name="Import_NoteController" xml:space="preserve"><value>Weisen Sie nach dem Laden dieses Profils auf der Geräte-Seite Ihren Controller seinen Slots zu.</value></data>
   <data name="Import_NoteAssignsOne_Format" xml:space="preserve"><value>Beim Laden weist es {0} seinen Slots zu.</value></data>
   <data name="Import_NoteAssignsTwo_Format" xml:space="preserve"><value>Beim Laden weist es {0} und {1} seinen Slots zu.</value></data>
   <data name="Profiles_ImportFilterAll" xml:space="preserve"><value>Profile</value></data>
@@ -6520,16 +6520,16 @@ Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann e
   <data name="Import_Tr_UnknownOutput" xml:space="preserve"><value>PadForge erkennt diese Ausgabe nicht: {0}</value></data>
   <data name="Import_Tr_UnknownCommand" xml:space="preserve"><value>PadForge kennt diesen Befehl nicht: {0}</value></data>
   <data name="Import_Tr_NoSuchPadButton" xml:space="preserve"><value>Der virtuelle Controller hat diese Taste nicht: {0}</value></data>
-  <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD hält seine Fadenkreuze in den eigenen Einstellungen, nicht in der Konfiguration. Richte deine auf der Seite Fadenkreuz ein.</value></data>
+  <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD hält seine Fadenkreuze in den eigenen Einstellungen, nicht in der Konfiguration. Richten Sie Ihr eigenes auf der Seite Fadenkreuz ein.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Stick-Jitter und Shaking wurden nicht übernommen.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Analoge Auslösepunkte von Tasten wurden nicht übernommen.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD hat diesen Controller über einen Adapter an ein anderes Gerät gesendet. PadForge spielt ihn auf diesem PC ab, und Remote Link sendet ihn an einen anderen PC, auf dem PadForge läuft.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD hat diesen Controller über einen Adapter an ein anderes Gerät gesendet. PadForge verwendet ihn auf diesem PC, und Remote Link sendet ihn an einen anderen PC, auf dem PadForge läuft.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge liest zwei Sticks, und hier ist ein dritter genannt.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Die Lenkrademulation wurde nicht übernommen. Ordnen Sie das Lenkrad unter Zuordnungen zu.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Dieses Profil nennt eine Spezialaktion, die in Actions.xml neben seinem Profiles-Ordner fehlt: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Diese Einstellung wurde nicht übernommen: {0}</value></data>
-  <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD hat verhindert, dass diese Eingaben Windows erreichen. Aktiviere auf der Geräte-Seite für {0} die Option Zugeordnete Eingaben verbrauchen, die die in diesem Profil zugeordneten Eingaben abfängt.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Bestätigt, wenn der Stick wieder in die Mitte geht oder die Ebene endet. Die Schaltfläche Apply von reWASD wird nicht verwendet.</value></data>
+  <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD hat verhindert, dass diese Eingaben Windows erreichen. Aktivieren Sie auf der Geräte-Seite für {0} die Option Zugeordnete Eingaben verbrauchen, die die in diesem Profil zugeordneten Eingaben abfängt.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Bestätigt, wenn Sie loslassen oder wenn die Ebene endet. Die Schaltfläche Apply von reWASD wird nicht verwendet.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Diese Datei hält zwei Controller getrennt. In PadForge löst jeder Controller auf dem Slot diese Zuordnungen aus.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Die Bewegungsgeschwindigkeit oder der Flick wurde nicht übernommen.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Diese wurden nicht übernommen. Stellen Sie sie unter Bewegung &amp; Touch ein.</value></data>
@@ -6557,10 +6557,10 @@ Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann e
   <data name="Mapping_Stage_Soft" xml:space="preserve"><value>Leichter Zug</value></data>
   <data name="Mapping_Stage_Full" xml:space="preserve"><value>Voller Zug</value></data>
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Beim Laden startet es dieses Programm: {0}.</value></data>
-  <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD hat diesen Controller vor Spielen verborgen. Aktiviere dafür auf der Geräte-Seite die Option Vor Spielen verbergen.</value></data>
+  <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD hat diesen Controller vor Spielen verborgen. Aktivieren Sie dafür auf der Geräte-Seite die Option Vor Spielen verbergen.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge kennt diese Einstellung nicht: {0}</value></data>
-  <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Ein virtueller Xbox-Controller hat keine Bewegung. Wähle einen PlayStation- oder Nintendo-Controllertyp, um Bewegung zu senden.</value></data>
-  <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows ist mit einer Taste von {0} zu diesem Profil zurückgewechselt. Um das in PadForge zu erreichen, füge auf der Profile-Seite eine Profil-Tastenkombination für dieses Profil hinzu.</value></data>
+  <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Ein virtueller Xbox-Controller hat keine Bewegung. Wählen Sie einen PlayStation- oder Nintendo-Controllertyp, um Bewegung zu senden.</value></data>
+  <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows ist mit einer Taste von {0} zu diesem Profil zurückgewechselt. Um das in PadForge zu erreichen, fügen Sie auf der Profile-Seite eine Profil-Tastenkombination für dieses Profil hinzu.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">
     <value>Raster</value>
   </data>
@@ -6717,7 +6717,7 @@ Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann e
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Jede Eingabe eines Geräts, das diesem Slot zugewiesen ist, auch eine Touchpad-Geste oder eine Menüzelle, oder zwei gleichzeitig gehaltene. Dieselbe Eingabe schließt die Tastatur, es sei denn, ein Tastatursteuerelement verwendet sie ebenfalls. Leer bedeutet, dass keine eigene Eingabe sie öffnet.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Öffnet mit zurücksetzen</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Für Textfelder öffnen</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>In Windows-Apps und Browsern, ohne Taste. Spiele zeichnen ihre eigenen Textfelder, daher öffnet sie sich im Spiel mit der Eingabe oben oder mit ihrer Ebene, wenn „Ebene hält das Menü offen“ eingeschaltet ist.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>In Windows-Apps und Browsern, ohne Taste. Spiele zeichnen ihre eigenen Textfelder, die die Tastatur nicht öffnen.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Steuerkreuz</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Aktionstasten</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Tastatursteuerung</value></data>
@@ -7213,7 +7213,7 @@ Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann e
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Erneut auswählen</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Für diesen PC auswählen</value></data>
   <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge hat {1} eigene Durchläufe auf diesem PC gemessen: je {2} Mikrosekunden, einschließlich des Weckens, auf {0} logischen Prozessoren. Es wählt die schnellste Stufe bis zur Stufe {3}, bei der diese Durchläufe höchstens {4} des gesamten Prozessors beanspruchen.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge hat {1} eigene Durchläufe auf diesem PC gemessen: je {2} Mikrosekunden, einschließlich des Weckens, auf {0} logischen Prozessor. Es wählt die schnellste Stufe bis zur Stufe {3}, bei der diese Durchläufe höchstens {4} des gesamten Prozessors beanspruchen.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge hat {1} eigene Durchläufe auf diesem PC gemessen: je {2} Mikrosekunden, einschließlich des Weckens, auf {0} logischem Prozessor. Es wählt die schnellste Stufe bis zur Stufe {3}, bei der diese Durchläufe höchstens {4} des gesamten Prozessors beanspruchen.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>Rate</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>Prozessor</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>Dieser PC wird gemessen, wenn die Engine startet.</value></data>
@@ -7340,9 +7340,9 @@ Sollen sie jetzt deinstalliert werden? Dies erfordert erhöhte Rechte und kann e
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>jede Richtung gehalten, solange gedrückt (die Analogemulation von Steam pulst sie, je weiter gedrückt, desto länger)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>Leichtdruck-Aktivator auf einer Eingabe ohne Analogwert (Steam löst ihn dort nie aus)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>In reWASD erreicht {0} weiterhin Windows, weil die Datei es ohne Aufheben der Zuordnung zuordnet. Mit aktivierter Option Zugeordnete Eingaben verbrauchen fängt PadForge es ab.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Seine Untermenüs wurden zu eigenen Menüs. Jedes öffnet sich, wenn Sie den Stick auf seinem Slot loslassen.</value></data>
-  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows formt {0} eines radialen Sticks nach dem Winkel des Ausschlags. Die Stick-Karte von PadForge spielt einen geraden Ausschlag gleich ab und einen diagonalen anders.</value></data>
-  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows skaliert die Totzone des Gyros auf jeder Achse nach dem Winkel der Bewegung. PadForge zieht auf jeder Achse die ganze Totzone ab, daher wird eine gerade Bewegung gleich abgespielt und eine langsame diagonale beginnt später.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Seine Untermenüs wurden zu eigenen Menüs. Jedes öffnet sich, wenn Sie auf seinem Slot loslassen.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows formt {0} eines radialen Sticks nach dem Winkel des Ausschlags. Die Stick-Karte von PadForge behandelt einen geraden Ausschlag gleich und einen diagonalen anders.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows skaliert die Totzone des Gyros auf jeder Achse nach dem Winkel der Bewegung. PadForge zieht auf jeder Achse die ganze Totzone ab, daher verhält sich eine gerade Bewegung gleich, und eine langsame diagonale beginnt später.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Die Ebenen stimmen {0} unterschiedlich ab, daher behält jede ihre eigene Abstimmung, und die Kurve wird als nächstliegende Potenzkurve übernommen.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX speichert dies als {0} und veröffentlicht nicht, wofür seine Zahlen stehen.</value></data>
   <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX nennt hierfür keine Einheit, daher verwendet PadForge eine eigene.</value></data>

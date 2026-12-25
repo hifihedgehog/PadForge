@@ -257,6 +257,10 @@ namespace PadForge.Services
         /// <summary>Reads this PC's addresses. A test has its own.</summary>
         internal Func<(string Network, string ZeroTier)> Addresses { get; init; } = PcAddresses.Read;
 
+        /// <summary>How long the page of a Remote Play pad has to close its side
+        /// once it is told the end. A test has its own.</summary>
+        internal TimeSpan PadFarewell { get; init; } = RemotePlay.RemotePlayWeb.Farewell;
+
         /// <summary>Windows says that this PC's addresses changed, several times
         /// for one change. They are read once half a second passed without
         /// another word.</summary>
@@ -1663,6 +1667,7 @@ namespace PadForge.Services
                 {
                     ViaPlain = viaPlain,
                     Page = play != null ? ServedPages.Play : ServedPages.Controls,
+                    Farewell = PadFarewell,
                 };
 
                 // Handle rumble feedback → send to browser.
@@ -1817,7 +1822,7 @@ namespace PadForge.Services
                         if (result.MessageType == WebSocketMessageType.Close)
                             break;
 
-                        if (result.MessageType != WebSocketMessageType.Text || ws.State != WebSocketState.Open)
+                        if (result.MessageType != WebSocketMessageType.Text || session.Ended)
                             continue;
 
                         if (result.EndOfMessage && assembledLen == 0 && !overflowed)
@@ -3094,6 +3099,15 @@ namespace PadForge.Services
             /// serving that page.</summary>
             public ServedPages Page { get; init; }
 
+            /// <summary>How long a page that is told the end has to close its
+            /// side.</summary>
+            public TimeSpan Farewell { get; init; }
+
+            /// <summary>The session is over, and what its page still sends does
+            /// nothing. The socket's own state says so only once the close has gone
+            /// out, and a press can come in before that.</summary>
+            public volatile bool Ended;
+
             /// <summary>A forwarded pad's acknowledged freshness (#402). Null on
             /// every other session.</summary>
             public GamepadFreshness Freshness;
@@ -3127,6 +3141,7 @@ namespace PadForge.Services
             /// use or against the user's word.</summary>
             public void End(string why)
             {
+                Ended = true;
                 if (Page == ServedPages.Play) _ = SayEndAsync(why);
                 else try { CancellationSource.Cancel(); } catch { }
             }
@@ -3135,9 +3150,9 @@ namespace PadForge.Services
             {
                 try
                 {
-                    // The page closes its side at once. One that is gone gets
-                    // two seconds.
-                    CancellationSource.CancelAfter(2000);
+                    // The page closes its side at once. One that is gone is cut
+                    // after this.
+                    CancellationSource.CancelAfter(Farewell);
                     await SendGate.WaitAsync(CancellationSource.Token).ConfigureAwait(false);
                     try { await Socket.CloseOutputAsync(WebSocketCloseStatus.NormalClosure, why, CancellationSource.Token).ConfigureAwait(false); }
                     finally { SendGate.Release(); }

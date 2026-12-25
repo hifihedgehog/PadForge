@@ -572,9 +572,9 @@
   <data name="Extras_RemoteLink_PairHowTo" xml:space="preserve"><value>අනෙක් පරිගණකයේ PadForge තුළ දුරස්ථ සබැඳිය ක්‍රියාත්මක කරන්න. එය මෙහි පෙන්වයි, එවිට ඔබ තිර දෙකෙහිම කෙටි කේතයක් සසඳයි.</value></data>
   <data name="Extras_TouchpadOverlay_LookAndPlace" xml:space="preserve"><value>පෙනුම සහ ස්ථානය</value></data>
   <data name="Extras_TouchpadOverlay_DragHint" xml:space="preserve"><value>එය ගෙන යාමට දකුණු මූසික බොත්තමෙන් හෝ ඇඟිලි තුනකින් අදින්න.</value></data>
-  <data name="Extras_ScreenOverlay_Number_Format" xml:space="preserve"><value>ඕවර්ලේ {0}</value></data>
+  <data name="Extras_ScreenOverlay_Number_Format" xml:space="preserve"><value>උඩැතිරිය {0}</value></data>
   <data name="Extras_ScreenOverlay_Shows" xml:space="preserve"><value>පෙන්වයි</value></data>
-  <data name="Extras_ScreenOverlay_Footer" xml:space="preserve"><value>වෙනත් වැඩසටහනක් ඉදිරියෙන් ඇති විට, ක්ලික් ඕවර්ලේ හරහා යයි. PadForge ඉදිරියෙන් ඇති විට, එය දකුණු මූසික බොත්තමෙන් අදින්න, සහ එහි කෙළවරින් ප්‍රමාණය වෙනස් කරන්න. මැක්‍රෝවකට ඕවර්ලේ එකක් එහි අංකයෙන් පෙන්වීමට හෝ සැඟවීමට හැක.</value></data>
+  <data name="Extras_ScreenOverlay_Footer" xml:space="preserve"><value>වෙනත් වැඩසටහනක් ඉදිරියෙන් ඇති විට, ක්ලික් උඩැතිරිය හරහා යයි. PadForge ඉදිරියෙන් ඇති විට, එය දකුණු මූසික බොත්තමෙන් අදින්න, සහ එහි කෙළවරින් ප්‍රමාණය වෙනස් කරන්න. මැක්‍රෝවකට උඩැතිරියක් එහි අංකයෙන් පෙන්වීමට හෝ සැඟවීමට හැක.</value></data>
   <data name="Extras_Crosshair_Title" xml:space="preserve"><value>ක්‍රොස්හෙයාර්</value></data>
   <data name="Extras_Crosshair_Description" xml:space="preserve"><value>වෙනත් කවුළුවලට ඉහළින්, සංදර්ශකයක මැදට පිහිටි ක්‍රොස්හෙයාර්: හරස් ලකුණක්, කවයක්, තිතක් හෝ ඔබේම පින්තූරයක්.</value></data>
   <data name="Extras_Crosshair_Add" xml:space="preserve"><value>ක්‍රොස්හෙයාර් එකතු කරන්න</value></data>
@@ -1122,7 +1122,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>ඔබ වසන්න ක්ලික් කළ විට හෝ Alt+F4 එබූ විට PadForge ධාවනය වෙමින් තබා ගන්න. ඉවත් වීමට පද්ධති තැටි මෙනුවේ පිටවන්න භාවිත කරන්න.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>ඔබ කවුළුව අවම කළ විට, PadForge කාර්ය තීරුව වෙනුවට දැනුම්දීම් ප්‍රදේශයේ තබා ගන්න.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge පද්ධති තැටියේ ආරම්භ කරන්න, නැතහොත් “පද්ධති තැටියට අවම කරන්න” අක්‍රිය විට කාර්ය තීරුවේ අවම කර ආරම්භ කරන්න. එය සුපුරුදු පරිදි ධාවනය වී සිතියම්ගත කරයි.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>ඔබ Windows වෙත පුරනය වූ විට PadForge ස්වයංක්‍රීයව ආරම්භ කරන්න. මෙය ක්‍රියාත්මක අතරතුර, කෙටිමඟකින්, ස්ක්‍රිප්ටයකින් හෝ වෙනත් වැඩසටහනකින් PadForge Windows හි විමසුමකින් තොරව ද ආරම්භ වේ.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>ඔබ Windows වෙත පුරනය වූ විට PadForge ස්වයංක්‍රීයව ආරම්භ කරන්න.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge ධාවනය වන්නේ {0} සිටය.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>ධාවනය වන පිටපත් එකකට සීමා කරන අගුල සෑදීමට PadForge හට නොහැකි වූ බැවින්, එය ආරම්භ නොවීය.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>සැමවිටම පද්ධති තැටියේ පෙන්වන්න</value></data>
@@ -1941,8 +1941,8 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>ආලෝකකරණය</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>ආලෝකකරණය</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>පවරා ඇති භෞතික පාලකයේ ලයිට්බාර් මූලික වර්ණය සහ ශ්‍රව්‍ය හැසිරීම සකසන්න. ක්‍රීඩාව ලියන දේ සැමවිටම ප්‍රමුඛ වේ. කිසිදු ක්‍රීඩාවක් ලයිට්බාර් එක පාලනය නොකරන විට පරිශීලක සැකසීම් අදාළ වේ.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>ක්‍රීඩක අංකය ලෙස සකසා ඇති අතරතුර, පෑඩය නිෂ්ක්‍රියව සිටින විට එහි අතථ්‍ය පාලකයේ ක්‍රීඩක අනන්‍යතාව පෙන්වයි: ලයිට්බාර් එකේ Sony ක්‍රීඩක වර්ණය (1 නිල්, 2 රතු, 3 කොළ, 4 රෝස) සහ DualSense එකක ගැළපෙන ක්‍රීඩක ලක්ෂ්‍ය. එකම අතථ්‍ය පාලකයේ ඇති සෑම උපාංගයක්ම එකම අංකය පෙන්වයි. ක්‍රීඩාවක් ආලෝකකරණය ලියන සෑම විටම එය පාලනය ලබා ගනී. මෙහි සකසන වෙනත් ඕනෑම ප්‍රකාරයක් ක්‍රීඩක වර්ණය ප්‍රතිස්ථාපනය කරයි, සහ අක්‍රිය මඟින් ආලෝකයක් සම්පූර්ණයෙන්ම අඳුරු කරයි.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>පවරා ඇති භෞතික පාලකයේ ලයිට්බාර් මූලික වර්ණය සහ ශ්‍රව්‍ය හැසිරීම සකසන්න. කිසිදු ක්‍රීඩාවක් ලයිට්බාර් එක පාලනය නොකරන විට පරිශීලක සැකසීම් අදාළ වේ.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>ක්‍රීඩක අංකය ලෙස සකසා ඇති අතරතුර, පෑඩය නිෂ්ක්‍රියව සිටින විට එහි අතථ්‍ය පාලකයේ ක්‍රීඩක අනන්‍යතාව පෙන්වයි: ලයිට්බාර් එකේ Sony ක්‍රීඩක වර්ණය (1 නිල්, 2 රතු, 3 කොළ, 4 රෝස) සහ DualSense එකක ගැළපෙන ක්‍රීඩක ලක්ෂ්‍ය. එකම අතථ්‍ය පාලකයේ ඇති සෑම උපාංගයක්ම එකම අංකය පෙන්වයි. මෙහි සකසන වෙනත් ඕනෑම ප්‍රකාරයක් ක්‍රීඩක වර්ණය ප්‍රතිස්ථාපනය කරයි, සහ අක්‍රිය මඟින් ආලෝකයක් සම්පූර්ණයෙන්ම අඳුරු කරයි.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>මෙම අතථ්‍ය පාලකය DualSense ලයිට්බාර් එකක ඇති ප්‍රකාරම භාවිතයෙන් උපාංගය ආලෝකමත් කරයි. ඒවා මෙහි මෙම පාලකයට පමණක් සකසනු ලැබේ. PlayStation අතථ්‍ය පාලකයක් මත, ලයිට්බාර් එක ලියන ක්‍රීඩාවක් DualSense එකක මෙන්ම පාලනය ලබා ගනී.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>මෙම උපාංගයේ ආලෝකකරණය පාලනය කරන්න</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>ආලෝක පාලනය</value></data>
@@ -1995,7 +1995,7 @@
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>මූසික පෑඩ, හෙඩ්සෙට් සහ හෙඩ්සෙට් රඳවන</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>ක්‍රීඩා ආලෝකකරණය ලියන සෑම විටම පාලනය ලබා ගනී.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>ක්‍රීඩාවේ වර්ණය තබා ගන්න</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>ක්‍රීඩාවක් සැකසූ ආලෝකකරණය මෙම උපාංගය කොපමණ වේලාවක් තබා ගන්නේද යන්න. එය ගණන් කරන්නේ කම්පනය ද ඇතුළුව ක්‍රීඩාවේ ඕනෑම වර්ගයක අවසන් ප්‍රතිදානයේ සිටය. ඉන්පසු ක්‍රීඩක වර්ණය නැවත පැමිණේ. “ක්‍රීඩාව වසන තෙක්” තේරූ විට, ක්‍රීඩාවේ වැඩසටහන අවසන් වන තෙක් එම ආලෝකකරණය තබා ගනී. එම වැඩසටහන කුමක්දැයි PadForge හට හඳුනාගත නොහැකි නම්, එම ආලෝකකරණය තත්පර 15ක් තබා ගනී.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>ක්‍රීඩාවක් සැකසූ ආලෝකකරණය මෙම උපාංගය කොපමණ වේලාවක් තබා ගන්නේද යන්න. එය ගණන් කරන්නේ කම්පනය ද ඇතුළුව ක්‍රීඩාවේ ඕනෑම වර්ගයක අවසන් ප්‍රතිදානයේ සිටය. ඉන්පසු ක්‍රීඩක වර්ණය නැවත පැමිණේ. “ක්‍රීඩාව වසන තෙක්” තේරූ විට, ක්‍රීඩාවේ වැඩසටහන ක්‍රියාත්මක වන තාක් සහ ක්‍රීඩාවේ අවසන් ප්‍රතිදානයෙන් පසු අවම වශයෙන් තත්පර 15ක් එම ආලෝකකරණය තබා ගනී. එම වැඩසටහන කුමක්දැයි PadForge හට හඳුනාගත නොහැකි නම්, එම ආලෝකකරණය පවතින්නේ එම තත්පර 15 පමණි.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>ක්‍රීඩාව වසන තෙක්</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>ඉලක්කම් හයක hex වර්ණයක් (RRGGBB හෝ #RRGGBB) ඇතුළත් කර, යෙදීමට Enter ඔබන්න හෝ වෙනත් තැනක ක්ලික් කරන්න.</value></data>
@@ -2233,7 +2233,7 @@
   <data name="Pad_MidiNoteCount" xml:space="preserve"><value>ස්වර ගණන</value></data>
   <data name="Pad_MidiNoteCountTooltip" xml:space="preserve"><value>ස්වර ප්‍රතිදාන ගණන (උපරිමය ආරම්භක ස්වරය මත රඳා පවතී)</value></data>
   <data name="Pad_MidiStartNote" xml:space="preserve"><value>ආරම්භක ස්වරය</value></data>
-  <data name="Pad_MidiStartNoteTooltip" xml:space="preserve"><value>පළමු MIDI නෝට් අංකය (0-127, 60 = මැද C). ඉහළ අගයන් උපරිම නෝට් ගණන අඩු කරයි.</value></data>
+  <data name="Pad_MidiStartNoteTooltip" xml:space="preserve"><value>පළමු MIDI නෝට් අංකය (0-127, 60 = මැද C). ඉහළ අගයන් උපරිම ස්වර ගණන අඩු කරයි.</value></data>
   <data name="Pad_MidiVelocity" xml:space="preserve"><value>ප්‍රවේගය</value></data>
   <data name="Pad_MidiVelocityTooltip" xml:space="preserve"><value>නෝට්-ඔන් ප්‍රවේගය (1-127). අතථ්‍ය යතුරු කෙතරම් තදින් ඔබන්නේද යන්න.</value></data>
   <data name="Pad_MidiOutputPort" xml:space="preserve"><value>ප්‍රතිදාන තොට</value></data>
@@ -2274,14 +2274,14 @@
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>අභිරුචි X යළි සකසන්න</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>අභිරුචි Y යළි සකසන්න</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>ක්ලික් කිරීම යළි සකසන්න</value></data>
-  <data name="Menu_Reset_HostHalf" xml:space="preserve"><value>පෑඩ් භාගය යළි සකසන්න</value></data>
+  <data name="Menu_Reset_HostHalf" xml:space="preserve"><value>පෑඩ් අර්ධය යළි සකසන්න</value></data>
   <data name="Menu_Reset_FireMode" xml:space="preserve"><value>ක්‍රියාත්මක වීමේ ප්‍රකාරය යළි සකසන්න</value></data>
   <data name="Menu_Reset_Deadzone" xml:space="preserve"><value>සක්‍රිය කිරීමේ ඩෙඩ්සෝන් යළි සකසන්න</value></data>
   <data name="Menu_Reset_Geometry" xml:space="preserve"><value>මෙනු ජ්‍යාමිතිය යළි සකසන්න</value></data>
   <data name="Menu_Reset_Cell" xml:space="preserve"><value>කොටුව යළි සකසන්න</value></data>
   <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>සංවේදීතාව යළි සකසන්න</value></data>
   <data name="Common_Reset_DeadZone" xml:space="preserve"><value>ඩෙඩ්සෝන් යළි සකසන්න</value></data>
-  <data name="Macro_Reset_HoldTime" xml:space="preserve"><value>රඳවා තබන කාලය යළි සකසන්න</value></data>
+  <data name="Macro_Reset_HoldTime" xml:space="preserve"><value>ඔබාගෙන සිටීමේ කාලය යළි සකසන්න</value></data>
   <data name="Macro_Reset_PressWindow" xml:space="preserve"><value>එබීමේ කාල සීමාව යළි සකසන්න</value></data>
   <data name="Macro_Reset_Interval" xml:space="preserve"><value>කාල පරතරය යළි සකසන්න</value></data>
   <data name="Macro_Reset_SlowInterval" xml:space="preserve"><value>මන්දගාමී කාල පරතරය යළි සකසන්න</value></data>
@@ -3132,9 +3132,9 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>ත්වරණය</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>අනුපාතය මත රඳා පවතින වර්ධනය. 0 = අක්‍රිය (රේඛීය පරිමාණය). ඉහළ අගයන් සෙමින් කරන චලන වෙනස් නොකර යවන අතර වේගවත් චලන විශාල කරයි. නිරවද්‍ය ඉලක්ක කිරීම ඉක්මන් හැරීම් සමඟ ඒකාබද්ධ කිරීමට ප්‍රයෝජනවත්.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>ප්‍රතිදාන වක්‍රය</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>ප්‍රතිචාරය නැවත හැඩගස්වයි. රේඛීය = වෙනස් නොකර යැවීම. තීව්‍ර = x² (සෙමින් චලනය සෙමින්ම පවතී, වේගවත් චලනය විශාල වේ). ලිහිල් = √x (සෙමින් චලනය විශාල වේ, වේගවත් චලනය සංතෘප්ත වේ). පුළුල් / ExtraWide තීව්‍ර සහ සංතෘප්ත අතර පිහිටයි. ත්වරණය සමඟ ඒකාබද්ධ වේ.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>ප්‍රතිචාරය නැවත හැඩගස්වයි. රේඛීය = වෙනස් නොකර යැවීම. තීව්‍ර = x² (සෙමින් චලනය සෙමින්ම පවතී, වේගවත් චලනය විශාල වේ). ලිහිල් = √x (සෙමින් චලනය විශාල වේ, වේගවත් චලනය සංතෘප්ත වේ). පුළුල් / අති පුළුල් තීව්‍ර සහ සංතෘප්ත අතර පිහිටයි. ත්වරණය සමඟ ඒකාබද්ධ වේ.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>ඒකක</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>සංවේදීතා ඒකක සංදර්ශකය. ගුණකය යනු අභ්‍යන්තර × පරිමාණයයි (1 = මූලික අගය). DegPerScreenTurn යනු Steam ශෛලියයි: සම්පූර්ණ තිර හැරීමක් සඳහා භෞතික පාලක භ්‍රමණයේ අංශක.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>සංවේදීතා ඒකක සංදර්ශකය. ගුණකය යනු අභ්‍යන්තර × පරිමාණයයි (1 = මූලික අගය). “තිර හැරීමකට අංශක” යනු Steam ශෛලියයි: සම්පූර්ණ තිර හැරීමක් සඳහා භෞතික පාලක භ්‍රමණයේ අංශක.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>පහසු ඉලක්ක සීමා අගය</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>මෙයට අඩු සක්‍රිය කිරීමේ ස්ටික් අපගමනයකදී (0–100%) ගයිරෝ ප්‍රතිදානය ශුන්‍ය කෙරේ. 0 = සැමවිටම සක්‍රිය. Steam හි “ඉලක්ක කරන අතරතුර ගයිරෝ සක්‍රිය” හැඟීම. පරිශීලකයා එම ස්ටික් එක සීමා අගය ඉක්මවා තල්ලු කළ විට පමණක් ගයිරෝ ක්‍රියාත්මක වේ.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>ගයිරෝ</value></data>
@@ -3299,7 +3299,7 @@
   <data name="Mapping_GyroTiltY" xml:space="preserve"><value>ගයිරෝ ඇලවීම Y</value></data>
   <data name="Pad_GyroTilt_Header" xml:space="preserve"><value>ගයිරෝ ඇලවීම</value></data>
   <data name="Pad_GyroTilt_FoldHint" xml:space="preserve"><value>සම්පූර්ණ ඇලවීම් පරාසය, ඇලවීම් ඩෙඩ්සෝන්</value></data>
-  <data name="Pad_GyroTilt_Subtitle" xml:space="preserve"><value>ගයිරෝ ඇලවීම X / ගයිරෝ ඇලවීම Y ආදාන සඳහා ආවරණය: ඇලවීමක් රඳවා තබන විට, Steam හි Joystick Deflection ප්‍රකාරය මෙන් ස්ටික් එක එහි අපගමනය රඳවා තබයි. ඔබ මෙහි සකසන පරාසයේදී සම්පූර්ණ අපගමනය ලැබේ. ගයිරෝ නැවත මධ්‍යගත කිරීම විවේක ග්‍රහණය නැවත ශුන්‍ය කරයි. යෝ (පාලකය සමතලව හැරවීම) ගුරුත්වයට නොපෙනෙන අතර මෙම ආදාන චලනය නොකරයි.</value></data>
+  <data name="Pad_GyroTilt_Subtitle" xml:space="preserve"><value>ගයිරෝ ඇලවීම X / ගයිරෝ ඇලවීම Y ආදාන සඳහා ආවරණය: ඇලවීමක් රඳවා තබන විට, Steam හි Joystick Deflection ප්‍රකාරය මෙන් ස්ටික් එක එහි අපගමනය රඳවා තබයි. ඔබ මෙහි සකසන පරාසයේදී සම්පූර්ණ අපගමනය ලැබේ. ගයිරෝ යළි කේන්ද්‍රගත කිරීම විවේක ග්‍රහණය නැවත ශුන්‍ය කරයි. යෝ (පාලකය සමතලව හැරවීම) ගුරුත්වයට නොපෙනෙන අතර මෙම ආදාන චලනය නොකරයි.</value></data>
   <data name="Pad_GyroTilt_Range" xml:space="preserve"><value>සම්පූර්ණ ඇලවීම් පරාසය</value></data>
   <data name="Pad_GyroTilt_Range_Tooltip" xml:space="preserve"><value>සම්පූර්ණ ස්ටික් අපගමනය ලෙස ගණන් ගන්නා, විවේක ග්‍රහණයේ සිට ඇලවීමේ අංශක. කුඩා = වඩා සංවේදී. Steam වින්‍යාසවල වඩාත් පොදු අගය 25° වේ.</value></data>
   <data name="Pad_GyroTilt_Deadzone" xml:space="preserve"><value>ඇලවීම් ඩෙඩ්සෝන්</value></data>
@@ -3680,8 +3680,8 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="Pad_ResetLightbarInputHold" xml:space="preserve"><value>ස්පන්ද රඳවා ගැනීම යළි සකසන්න</value></data>
   <data name="Pad_ResetLightbarInputDecay" xml:space="preserve"><value>ස්පන්ද ක්ෂය වීම යළි සකසන්න</value></data>
   <data name="Pad_ResetAudioLightbarSensitivity" xml:space="preserve"><value>සංවේදීතාව යළි සකසන්න</value></data>
-  <data name="Pad_ResetAudioLowToMidPercent" xml:space="preserve"><value>පහළ-මැද මායිම යළි සකසන්න</value></data>
-  <data name="Pad_ResetAudioMidToHighPercent" xml:space="preserve"><value>මැද-ඉහළ මායිම යළි සකසන්න</value></data>
+  <data name="Pad_ResetAudioLowToMidPercent" xml:space="preserve"><value>අඩු-මධ්‍යම සීමාව යළි සකසන්න</value></data>
+  <data name="Pad_ResetAudioMidToHighPercent" xml:space="preserve"><value>මධ්‍යම-ඉහළ සීමාව යළි සකසන්න</value></data>
   <data name="Pad_ResetAudioCrossFadePercent" xml:space="preserve"><value>ක්‍රොස්ෆේඩ් පළල යළි සකසන්න</value></data>
   <data name="Pad_ResetLightbarRed" xml:space="preserve"><value>රතු යළි සකසන්න</value></data>
   <data name="Pad_ResetLightbarGreen" xml:space="preserve"><value>කොළ යළි සකසන්න</value></data>
@@ -3711,9 +3711,9 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="Pad_Mapping_Accel_Tooltip" xml:space="preserve"><value>මෙම ආදානයේ වේගවත් චලනය විශාලනය වන අතර, මන්දගාමී චලනය නොවෙනස්ව ගමන් කරයි. 0 ප්‍රතිචාරය සමතලාව තබයි. ආයාත කිරීම් ස්ටික් මත පිහිටි පේළිවල Steam හි මූසික ත්වරණය මෙහි ගෙන එයි.</value></data>
   <data name="Pad_InvertOutput_Tooltip" xml:space="preserve"><value>මෙම ආදානයේ ප්‍රතිඵලය ප්‍රතිවර්ත කරයි. අර්ධ-අක්ෂ ප්‍රභවයක ප්‍රතිලෝම කොටුව අක්ෂයේ කුමන අර්ධය කියවන්නේද යන්න තෝරයි, එබැවින් ප්‍රතිදාන දිශාව පෙරළන්නේ මෙම පාලනයයි.</value></data>
   <data name="Pad_Either_Tooltip" xml:space="preserve"><value>අර්ධ සක්‍රිය විට, මධ්‍යයේ සිට ඕනෑම දිශාවකට ඩෙඩ්සෝන් ඉක්මවා අපගමනය වූ විට ක්‍රියාත්මක වේ (ප්‍රතිලෝම කිරීමට බලපෑමක් නැත).</value></data>
-  <data name="Macro_SysVolumeHint" xml:space="preserve"><value>තෝරාගත් අක්ෂය (0–100%) අඛණ්ඩව Windows පද්ධති හඬ පරිමාවට සිතියම්ගත කරයි, හඬ පරිමා සීමාවට පරිමාණය කර. "සැමවිට" ට්‍රිගරය සමඟ, හෝ "ඔබාගෙන සිටින අතරතුර" + "මුදා හරින තෙක්" සහිත බොත්තම්/අක්ෂ ට්‍රිගරයක් සමඟ භාවිත කරන්න.</value></data>
-  <data name="Macro_AppVolumeHint" xml:space="preserve"><value>Windows හඬ පරිමා මිශ්‍රකයේ නිශ්චිත යෙදුමක හඬ පරිමාව පාලනය කරයි, හඬ පරිමා සීමාවට පරිමාණය කර. ක්‍රියාවලි නාමය ඇතුළත් කරන්න (කාර්ය කළමනාකරු තුළ දිස් වේ). "සැමවිට" ට්‍රිගරය සමඟ, හෝ "ඔබාගෙන සිටින අතරතුර" + "මුදා හරින තෙක්" සහිත බොත්තම්/අක්ෂ ට්‍රිගරයක් සමඟ භාවිත කරන්න.</value></data>
-  <data name="Macro_MouseMoveHint" xml:space="preserve"><value>තෝරාගත් අක්ෂය අඛණ්ඩව මූසික චලනයට (හෝ අනුචලනයට) සිතියම්ගත කරයි. "සැමවිට" ට්‍රිගරය සමඟ, හෝ "ඔබාගෙන සිටින අතරතුර" + "මුදා හරින තෙක්" සහිත බොත්තම්/අක්ෂ ට්‍රිගරයක් සමඟ භාවිත කරන්න. ස්ටික් එක මූසිකයට සිතියම්ගත කිරීමට, ක්‍රියා දෙකක් සාදන්න: එකක් X අක්ෂය සඳහා, එකක් Y අක්ෂය සඳහා.</value></data>
+  <data name="Macro_SysVolumeHint" xml:space="preserve"><value>තෝරාගත් අක්ෂය (0–100%) අඛණ්ඩව Windows පද්ධති හඬ පරිමාවට සිතියම්ගත කරයි, හඬ පරිමා සීමාවට පරිමාණය කර. "සැමවිට" ට්‍රිගරය සමඟ, හෝ "ඔබාගෙන සිටින අතරතුර" + "මුදා හරින තුරු" සහිත බොත්තම්/අක්ෂ ට්‍රිගරයක් සමඟ භාවිත කරන්න.</value></data>
+  <data name="Macro_AppVolumeHint" xml:space="preserve"><value>Windows හඬ පරිමා මිශ්‍රකයේ නිශ්චිත යෙදුමක හඬ පරිමාව පාලනය කරයි, හඬ පරිමා සීමාවට පරිමාණය කර. ක්‍රියාවලි නාමය ඇතුළත් කරන්න (කාර්ය කළමනාකරු තුළ දිස් වේ). "සැමවිට" ට්‍රිගරය සමඟ, හෝ "ඔබාගෙන සිටින අතරතුර" + "මුදා හරින තුරු" සහිත බොත්තම්/අක්ෂ ට්‍රිගරයක් සමඟ භාවිත කරන්න.</value></data>
+  <data name="Macro_MouseMoveHint" xml:space="preserve"><value>තෝරාගත් අක්ෂය අඛණ්ඩව මූසික චලනයට (හෝ අනුචලනයට) සිතියම්ගත කරයි. "සැමවිට" ට්‍රිගරය සමඟ, හෝ "ඔබාගෙන සිටින අතරතුර" + "මුදා හරින තුරු" සහිත බොත්තම්/අක්ෂ ට්‍රිගරයක් සමඟ භාවිත කරන්න. ස්ටික් එක මූසිකයට සිතියම්ගත කිරීමට, ක්‍රියා දෙකක් සාදන්න: එකක් X අක්ෂය සඳහා, එකක් Y අක්ෂය සඳහා.</value></data>
   <data name="Macro_InvertAxis" xml:space="preserve"><value>අක්ෂය ප්‍රතිලෝම කරන්න</value></data>
   <data name="Macro_ShowVolumeOsd" xml:space="preserve"><value>හඬ පරිමා දර්ශකය පෙන්වන්න</value></data>
   <data name="Macro_AxisDirection" xml:space="preserve"><value>දිශාව</value></data>
@@ -4224,7 +4224,7 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="Pad_Pointer_Mode_169" xml:space="preserve"><value>16:9 මායිම</value></data>
   <data name="Pad_Pointer_FpsSpeed" xml:space="preserve"><value>FPS වේගය</value></data>
   <data name="Pad_Pointer_FpsSpeed_Tooltip" xml:space="preserve"><value>සම්පූර්ණ අපගමනයේදී කර්සර වේගය. 35 යනු Touchmote පරම්පරාවේ පෙරනිමි අගයයි.</value></data>
-  <data name="Pad_Pointer_ModeNote" xml:space="preserve"><value>ප්‍රකාර හැඩගස්වන්නේ කර්සරය පමණි. ස්ටික් හෝ බොත්තම්වලට සිතියම්ගත කළ IR පොයින්ටර X/Y දිගටම අමු ඉලක්කය කියවයි.</value></data>
+  <data name="Pad_Pointer_ModeNote" xml:space="preserve"><value>ප්‍රකාර හැඩගස්වන්නේ කර්සරය පමණි. ස්ටික් හෝ බොත්තම්වලට සිතියම්ගත කළ IR දර්ශකය X/Y දිගටම අමු ඉලක්කය කියවයි.</value></data>
   <data name="Pad_ResetPointerMode" xml:space="preserve"><value>පොයින්ටර ප්‍රකාරය යළි සකසන්න</value></data>
   <data name="Pad_ResetPointerFpsSpeed" xml:space="preserve"><value>FPS වේගය යළි සකසන්න</value></data>
   <data name="Mapping_IrOffscreen" xml:space="preserve"><value>IR තිරයෙන් පිටත</value></data>
@@ -4267,7 +4267,7 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="Macro_Sound_Preview" xml:space="preserve"><value>පෙරදසුන</value></data>
   <data name="Macro_Sound_Volume_Label" xml:space="preserve"><value>හඬ පරිමාව</value></data>
   <data name="Macro_Sound_Loop" xml:space="preserve"><value>නවත්වන තෙක් ලූප් කරන්න</value></data>
-  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>"ශබ්ද නවත්වන්න" ක්‍රියාවක් ධාවනය වන තෙක්, හෝ "ඔබාගෙන සිටින අතරතුර" / "මුදා හරින තෙක්" මැක්‍රෝ සඳහා ක්‍රියාරම්භකය මුදා හරින තෙක් ශබ්දය පුනරාවර්තනය කරන්න</value></data>
+  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>"ශබ්ද නවත්වන්න" ක්‍රියාවක් ධාවනය වන තෙක්, හෝ "ඔබාගෙන සිටින අතරතුර" / "මුදා හරින තුරු" මැක්‍රෝ සඳහා ක්‍රියාරම්භකය මුදා හරින තෙක් ශබ්දය පුනරාවර්තනය කරන්න</value></data>
   <data name="Pad_Audio_Mirror" xml:space="preserve"><value>පද්ධති ශ්‍රව්‍ය පාලක ස්පීකරයට පිළිබිඹු කරන්න</value></data>
   <data name="Pad_Audio_Engage_Label" xml:space="preserve"><value>පිළිබිඹු කළ ශ්‍රව්‍ය වාදනය කරන්න</value></data>
   <data name="Pad_ResetMirrorEngageMode" xml:space="preserve"><value>සක්‍රිය කිරීමේ ප්‍රකාරය යළි සකසන්න</value></data>
@@ -4318,7 +4318,7 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>පැකේජය සඳහා ශබ්ද ගොනු තෝරන්න</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>මැක්‍රෝ</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>මෙම කොටුව ක්‍රියාත්මක කරන මැක්‍රෝව. කොටුව ක්‍රියාත්මක වන අතරතුර මැක්‍රෝවේම ක්‍රියාරම්භක ප්‍රකාරය යෙදේ.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>මෙම කොටුව විවෘත කරන මෙනුව. මෙම මෙනුව වැසෙන අතර, තෝරාගත් මෙනුව එහි “විවෘත කරන්නේ” ආදානය එබුවාක් මෙන් විවෘත වේ. තෝරාගත් මෙනුව වැසෙන්නේ එහිම සැකසීම් අනුවය. එහි ස්ථරය සක්‍රිය නොවන අතරතුර, කොටුව කිසිවක් නොකරයි.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>මෙම කොටුව විවෘත කරන මෙනුව. මෙම මෙනුව වැසෙන අතර, තෝරාගත් මෙනුව එහි “විවෘත කරන්නේ” ආදානය එබුවාක් මෙන් විවෘත වේ. තෝරාගත් මෙනුව වැසෙන්නේ එහිම සැකසීම් අනුවය. එහි ස්ථරය සක්‍රිය නොවන අතරතුර, කොටුව කිසිවක් නොකරයි. රේඩියල් වළල්ල, ස්පර්ශ ජාලකය හෝ හොට්බාර් මෙනුවක් විවෘත වන්නේ මෙම ස්ලොට් එකේ උපාංගයකට එය හැසිරවිය හැකි විට පමණි.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>මෙම කොටුවේ අයිකනය තෝරන්න: ඉමොජියක්, අයිකන පැකේජයක ඇතුළත් කිරීමක්, හෝ රූප ගොනුවක්.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>අයිකනයක් නැත</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>අයිකනයක් තෝරන්න</value></data>
@@ -4385,7 +4385,7 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
     <value>ඔබේ අනන්‍යතාව කිසිදු විමසුමකින් තොරව මෙම ඩ්‍රයිව් එක මත ගමන් කරයි. ඩ්‍රයිව් එක අත ඇති ඕනෑම අයෙකුට එය භාවිත කළ හැකි බැවින් එය ආරක්ෂිතව තබා ගන්න.</value>
   </data>
   <data name="RemoteLink_IdentityHintSecure" xml:space="preserve">
-    <value>මෙම පරිගණකයට අගුළු දමා ඇත (එහි ඇති සෑම Windows ගිණුමකටම ක්‍රියා කරයි). වෙනත් පරිගණකයකට ගෙන යා නොහැක.</value>
+    <value>මෙම පරිගණකයට සීමා කර ඇත (එහි ඇති සෑම Windows ගිණුමකටම ක්‍රියා කරයි). වෙනත් පරිගණකයකට ගෙන යා නොහැක.</value>
   </data>
   <data name="RemoteLink_DefaultPeerName" xml:space="preserve">
     <value>යුගල කළ පරිගණකය</value>
@@ -4499,7 +4499,7 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>MCP C# SDK ගොඩනඟා ඇති Microsoft.Extensions.AI.Abstractions, Logging.Abstractions සහ DependencyInjection.Abstractions, Microsoft විසින්.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>දුරස්ථ ක්‍රීඩාව සඳහා මූලාශ්‍ර</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>දුරස්ථ ක්‍රීඩාව රූපය සහ ශබ්දය යවන, ආදානය ලබාගන්නා සහ සම්බන්ධ වන ආකාරය, Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) සහ එහි nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) සහ ZeroTier (MPL-2.0) වෙතින් කියවන ලදී. ලේඛන පමණි, කිසිදු කේතයක් ඇතුළත් නොවේ.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>දුරස්ථ ක්‍රීඩාව රූපය සහ ශබ්දය යවන, ආදානය ලබාගන්නා සහ සම්බන්ධ වන ආකාරය, Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) සහ එහි nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) සහ ZeroTier (MPL-2.0) වෙතින් කියවන ලදී. ලේඛන පමණි, කිසිදු කේතයක් ඇතුළත් නොවේ.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner මූලාශ්‍ර</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server හරහා පෙන්වන උඩැතිරි, CapFrameX (MIT) සහ RTSSSharedMemoryNET (LGPL-3.0) ලියන ආකාරයටත්, Handheld Companion සහ steam-deck-tools (CC BY-NC-SA 4.0) භාවිත කරන ආකාරයටත්, RivaTuner SDK හි RTSSSharedMemory.h (බලපත්‍රයක් ප්‍රකාශ කර නැත) පිරිසැලසුමෙන් ලියා ඇත. ලේඛන පමණි, කිසිදු කේතයක් ඇතුළත් නොවේ.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>වැඩසටහන් අත්සන්කරු මූලාශ්‍ර</value></data>
@@ -4525,7 +4525,7 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="Devices_Pair" xml:space="preserve"><value>පාලකයක් යුගල කරන්න</value></data>
   <data name="WiiPair_Title" xml:space="preserve"><value>Wii Remote එකක් යුගල කරන්න</value></data>
   <data name="WiiPair_Step1" xml:space="preserve"><value>බැටරි ආවරණය විවෘත කර රතු SYNC බොත්තම ඔබන්න.</value></data>
-  <data name="WiiPair_Step2" xml:space="preserve"><value>රිමෝට් එකේ ලයිට් දැල්වෙන අතරතුර එය මෙම පරිගණකය අසල තබා ගන්න.</value></data>
+  <data name="WiiPair_Step2" xml:space="preserve"><value>රිමෝට් එකේ ලයිට් දැල්වෙමින් නිවෙමින් පවතින අතරතුර එය මෙම පරිගණකය අසල තබා ගන්න.</value></data>
   <data name="Ds3Pair_Title" xml:space="preserve"><value>DualShock 3 එකක් යුගල කරන්න</value></data>
   <data name="MovePair_Title" xml:space="preserve"><value>Move හෝ Navigation පාලකයක් යුගල කරන්න</value></data>
   <data name="SerialPair_Title" xml:space="preserve"><value>අනුක්‍රමික පාලකයක් එක් කරන්න</value></data>
@@ -4774,9 +4774,9 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="Macro_Dreamcast_Repeat" xml:space="preserve"><value>පුනරාවර්තන ගණන</value></data>
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0}, {1} ms සඳහා</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>ස්ථරය {0} වෙත මාරු වන්න</value></data>
-  <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>මෙම ස්ලොට් එක තෝරාගත් මාරු ස්ථරයට පනී. වෙනත් මාරුවක්, Latch හෝ Cycle සක්‍රියකාරකයක්, හෝ පැතිකඩ මාරුවක් තෙක් ස්ථරය සක්‍රියව පවතී. Base මූලික ස්ථරයට ආපසු යයි. එකම බොත්තම ස්ථරය අනුව වෙනස් ලෙස පැනීමට, මෙම මැක්‍රෝව ඉහත ස්ථරයකට සීමා කරන්න.</value></data>
+  <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>මෙම ස්ලොට් එක තෝරාගත් මාරු ස්ථරයට පනී. වෙනත් මාරුවක්, ලැච් හෝ චක්‍ර සක්‍රියකාරකයක්, හෝ පැතිකඩ මාරුවක් තෙක් ස්ථරය සක්‍රියව පවතී. “මූලික” මූලික ස්ථරයට ආපසු යයි. එකම බොත්තම ස්ථරය අනුව වෙනස් ලෙස පැනීමට, මෙම මැක්‍රෝව ඉහත ස්ථරයකට සීමා කරන්න.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>මෙනුව විවෘත කරන්න: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>මෙම ස්ලොට් එකේ මෙනුවක් එහි “විවෘත කරන්නේ” ආදානය එබුවාක් මෙන් විවෘත කරයි. මෙම ස්ලොට් එකේ විවෘතව තිබූ මෙනුව වැසෙන අතර, නව මෙනුව වැසෙන්නේ එහිම සැකසීම් අනුවය. එහි ස්ථරය සක්‍රිය නොවන අතරතුර, කිසිවක් සිදු නොවේ.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>මෙම ස්ලොට් එකේ මෙනුවක් එහි “විවෘත කරන්නේ” ආදානය එබුවාක් මෙන් විවෘත කරයි. මෙම ස්ලොට් එකේ විවෘතව තිබූ මෙනුව වැසෙන අතර, නව මෙනුව වැසෙන්නේ එහිම සැකසීම් අනුවය. එහි ස්ථරය සක්‍රිය නොවන අතරතුර, කිසිවක් සිදු නොවේ. රේඩියල් වළල්ල, ස්පර්ශ ජාලකය හෝ හොට්බාර් මෙනුවක් විවෘත වන්නේ මෙම ස්ලොට් එකේ උපාංගයකට එය හැසිරවිය හැකි විට පමණි.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide බොත්තම් LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Guide හෝ Home බොත්තමේ දිලීම</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>දිදුලන Guide හෝ Home බොත්තමේ දීප්තිය. Xbox One සහ පසු පාලක එය USB හරහා පිළිගනී. 2015 Steam Controller ඕනෑම සම්බන්ධතාවයක් මත එය පිළිගන්නා අතර, සියලුම Steam Controller එකම දීප්තියක් බෙදා ගනී. Switch Pro Controller සහ දකුණු Joy-Con (තනිව, යුගලව, හෝ ආරෝපණ ග්‍රිප් එකේ) ඕනෑම සම්බන්ධතාවයක් මත එය පිළිගනී.</value></data>
@@ -5156,7 +5156,7 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="Menu_Binding_None" xml:space="preserve"><value>කිසිවක් නැත</value></data>
   <data name="Menu_Binding_Key" xml:space="preserve"><value>යතුරුපුවරු යතුර</value></data>
   <data name="Menu_Binding_Button" xml:space="preserve"><value>පාලක බොත්තම</value></data>
-  <data name="Menu_Style_Tip" xml:space="preserve"><value>රේඩියල් වළල්ල ආයුධ රෝදයක් මෙන් දිශාව අනුව කොටුවක් තෝරයි. ස්පර්ශ ජාලකය පිහිටීම අනුව කොටුවක් තෝරයි: ඇඟිල්ල පෑඩ් එකේ ඇති තැන, හෝ ස්ටික් එක යොමු කරන තැන.</value></data>
+  <data name="Menu_Style_Tip" xml:space="preserve"><value>රේඩියල් වළල්ල ආයුධ රෝදයක් මෙන් දිශාව අනුව කොටුවක් තෝරයි. ස්පර්ශ ජාලකය පිහිටීම අනුව කොටුවක් තෝරයි: ඇඟිල්ල පෑඩ් එකේ ඇති තැන, හෝ ස්ටික් එක යොමු කරන තැන. හොට්බාර් කොටු පේළියක් පෙන්වයි, එය දිගේ පියවරෙන් පියවර ගමන් කරයි, තෝරාගත් කොටුව ක්‍රියාත්මක කරයි, ඒ සෑම එකකටම තමන්ගේම පාලනයක් ඇත.</value></data>
   <data name="Menu_HostInput_Tip" xml:space="preserve"><value>දිශා හතරෙන් මෙම තීරුවේ හිස් පාලන පුරවන ආදානය, ස්ලොට් එකට පවරා ඇති භෞතික පාලකවලින් කියවයි. පහළ දිශාව තීරුව පෙන්වයි හෝ සඟවයි, වම් සහ දකුණු දිශා එය දිගේ පියවරෙන් පියවර ගමන් කරයි, ඉහළ දිශාව තෝරාගත් කොටුව ක්‍රියාත්මක කරයි. ස්ටික් එකක් හෝ ටච්පෑඩ් ඇඟිල්ලක් ගණන් ගැනෙන්නේ සක්‍රිය කිරීමේ ඩෙඩ්සෝන් පසු කළ පසුවය, ටච්පෑඩ් එක ගණන් ගැනෙන්නේ එය ක්ලික් කර ඇති අතරතුර පමණි. අභිරුචි අක්ෂ කිසිවක් නොපුරවයි.</value></data>
   <data name="Menu_HostHalf_Tip" xml:space="preserve"><value>මෙනු දෙකකට පෑඩ් එක බෙදා ගත හැකි වන පරිදි, මෙම මෙනුව ට්‍රැක්පෑඩ් එකේ අර්ධයකට සීමා කරන්න.</value></data>
   <data name="Menu_FireMode_Tip" xml:space="preserve"><value>උද්දීපනය කළ කොටුව එහි බැඳීම ක්‍රියාත්මක කරන්නේ කවදාද යන්න. සෑම විකල්පයක්ම පහත පැහැදිලි කර ඇත.</value></data>
@@ -5213,7 +5213,7 @@ PadForge හට විස්තර PadForge.exe අසල ඇති crash.log �
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>බාස් ෂේකර්</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>ක්‍රීඩා කම්පනය බාස් ෂේකර් හෝ සබ්වූෆරයක් හරහා අඩු සංඛ්‍යාත නාද ලෙස වාදනය කරයි.</value></data>
   <data name="Pad_More_BassShakers" xml:space="preserve"><value>ප්‍රතිදාන උපාංගය, නාලිකා, ලාභය, අවම ප්‍රතිදානය, ප්‍රතිචාර වක්‍රය, එක් එක් මෝටරයට නාදයක්</value></data>
-  <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Xbox, DualShock 3, DualShock 4 / DualSense, සහ Nintendo Switch Pro අතථ්‍ය පාලක සමඟත්, ධාවන සුක්කානම් වැනි බල ප්‍රතිපෝෂණය සහිත Extended අතථ්‍ය පාලක සමඟත් ක්‍රියා කරයි. එය Steam Deck Controller (Composite), SInput Gamepad සහ Joypad-OS Steam Input Gamepad සමඟද ක්‍රියා කරයි. ක්‍රීඩා ප්‍රතිපෝෂණය සහ කම්පන පරීක්ෂණය ශ්‍රව්‍ය ප්‍රතිදානය හරහා වාදනය වේ. මැක්‍රෝ කම්පනය පාලකය මතම පවතී.</value></data>
+  <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Xbox, DualShock 3, DualShock 4 / DualSense, සහ Nintendo Switch Pro අතථ්‍ය පාලක සමඟත්, ධාවන සුක්කානම් වැනි බල ප්‍රතිපෝෂණය සහිත විස්තෘත අතථ්‍ය පාලක සමඟත් ක්‍රියා කරයි. එය Steam Deck Controller (Composite), SInput Gamepad සහ Joypad-OS Steam Input Gamepad සමඟද ක්‍රියා කරයි. ක්‍රීඩා ප්‍රතිපෝෂණය සහ කම්පන පරීක්ෂණය ශ්‍රව්‍ය ප්‍රතිදානය හරහා වාදනය වේ. මැක්‍රෝ කම්පනය පාලකය මතම පවතී.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>කම්පනය ශ්‍රව්‍යයට යළි සකසන්න</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>කම්පනය ශ්‍රව්‍ය ප්‍රතිදානයකට යොමු කරන්න</value></data>
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>මෙම අතථ්‍ය පාලකයට ලැබෙන ක්‍රීඩා කම්පනය සහ බල ප්‍රතිපෝෂණය තෝරාගත් ශ්‍රව්‍ය ප්‍රතිදානය මත අඩු සංඛ්‍යාත නාද ලෙස වාදනය කරයි. එය අක්‍රිය කළද සෑම සැකසුමක්ම රඳවා ගනී.</value></data>
@@ -5433,11 +5433,11 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Macro_PressureEnd_Label" xml:space="preserve"><value>රෑම්ප් අවසානය</value></data>
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>රෑම්ප් එක උපරිමයට ළඟා වන පීඩනය. මෙහිදී සහ මීට ඉහළින්, වේගය සම්පූර්ණ එබීමේ "පරතරය" වේ.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>කේතය මඟින් සම්බන්ධ වෙමින්…</value></data>
-  <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>අනෙක් පරිගණකයට සෘජුව ළඟා විය නොහැකි විය. VPN එකක් හරහා "ලිපිනය මඟින් සම්බන්ධ වන්න" උත්සාහ කරන්න.</value></data>
+  <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>අනෙක් පරිගණකයට සෘජුව ළඟා විය නොහැකි විය. VPN එකක් හරහා "ලිපිනයෙන් සම්බන්ධ වන්න" උත්සාහ කරන්න.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>මෙම පරිගණකයේ කේතය</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>අනෙක් පුද්ගලයා සමඟ කේත හුවමාරු කරගන්න: ඔවුන් ඔබේ කේතය අලවන අතරතුර ඔබ ඔවුන්ගේ කේතය තවත් යටතේ ඇති "ලිපිනයෙන් සම්බන්ධ වන්න" වෙත අලවන්න, පසුව දෙදෙනාම "යුගල කරන්න / සම්බන්ධ වන්න" ක්ලික් කරන්න. එමඟින් අන්තර්ජාලය හරහා සෘජු මාර්ගයක් විවෘත වේ, VPN අවශ්‍ය නොවේ. දුරස්ථ සබැඳිය ක්‍රියාත්මක වන අතරතුර කේතය යාවත්කාලීන වේ.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>මෙම ජාලයට සෘජු සම්බන්ධතා ඇති කළ නොහැක (එය ජංගම හොට්ස්පොට් එකක් හෝ වාහක මට්ටමේ NAT එකක් ලෙස පෙනේ). එවිට සබැඳිය රිලේ සේවාදායකයක් හරහා ක්‍රියා කරන අතර, එය ප්‍රමාදයක් එක් කරයි. ZeroTier වැනි VPN එකකින් හෝ නිවසේ බ්‍රෝඩ්බෑන්ඩ් සම්බන්ධතාවකින් එය වළක්වා ගත හැක.</value></data>
-  <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>මෙම පරිගණකයේ පොදු ලිපිනය සොයාගත නොහැකි විය (අවශ්‍ය දත්ත ගමනාගමනය ජාලය විසින් අවහිර කරනවා විය හැක). මෙහි සෘජු සම්බන්ධතා ක්‍රියා නොකරයි. VPN එකක් භාවිත කරන්න, නැතහොත් එම ජාලයේම "ලිපිනය මඟින් සම්බන්ධ වන්න" භාවිත කරන්න.</value></data>
+  <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>මෙම පරිගණකයේ පොදු ලිපිනය සොයාගත නොහැකි විය (අවශ්‍ය දත්ත ගමනාගමනය ජාලය විසින් අවහිර කරනවා විය හැක). මෙහි සෘජු සම්බන්ධතා ක්‍රියා නොකරයි. VPN එකක් භාවිත කරන්න, නැතහොත් එම ජාලයේම "ලිපිනයෙන් සම්බන්ධ වන්න" භාවිත කරන්න.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>පාලකයේ බැටරිය අඩුයි</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>පාලකය</value></data>
   <data name="Battery_LowText_Format" xml:space="preserve"><value>{0}: බැටරිය {1}% ඉතිරිව ඇත</value></data>
@@ -5608,9 +5608,9 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>මෙනුවේ සාමාන්‍ය අයිකන ප්‍රමාණයට සාපේක්ෂව අයිකන ප්‍රමාණය, 25% සිට 200% දක්වා. අයිකනය ඉවත් කිරීමෙන් එය 100% වෙත යළි සැකසේ.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>"ක්ලික් ආදානය" ඔබාගෙන සිටින අතරතුර උද්දීපිත කොටුවේ බැඳීම රඳවා තබයි. ස්ටික් එක නිශ්චලව ඇති විට උද්දීපිත රේඩියල් මධ්‍යයක් ක්‍රියාත්මක විය හැක.</value></data>
   <data name="Menu_Fire_ClickRelease_LayerHold_Desc" xml:space="preserve"><value>"ක්ලික් ආදානය" මුදා හරින විට එක් වරක් ක්‍රියාත්මක වේ. මතුපිටද එම මොහොතේම මුදා හැරුණහොත්, පෙර තේරීම ක්‍රියාත්මක කරයි.</value></data>
-  <data name="Menu_Fire_TouchRelease_LayerHold_Desc" xml:space="preserve"><value>මෙනුව විවෘතව පවතින අතරතුර, ඔබ ඇඟිල්ල ඔසවන විට හෝ ස්ටික් එක "සම්බන්ධ කිරීමේ ඩෙඩ්සෝන්" තුළට ආපසු ගෙන එන විට එක් වරක් ක්‍රියාත්මක වේ. ස්ථරයෙන් ඉවත් වීමද තවමත් හසුරුවමින් පවතින තේරීමක් තහවුරු කරයි.</value></data>
+  <data name="Menu_Fire_TouchRelease_LayerHold_Desc" xml:space="preserve"><value>මෙනුව විවෘතව පවතින අතරතුර, ඔබ ඇඟිල්ල ඔසවන විට හෝ ස්ටික් එක "සක්‍රිය කිරීමේ ඩෙඩ්සෝන්" තුළට ආපසු ගෙන එන විට එක් වරක් ක්‍රියාත්මක වේ. ස්ථරයෙන් ඉවත් වීමද තවමත් හසුරුවමින් පවතින තේරීමක් තහවුරු කරයි.</value></data>
   <data name="Menu_Fire_Always_LayerHold_Desc" xml:space="preserve"><value>එහි කොටුව උද්දීපිතව ඇති අතරතුර බැඳීම රඳවා තබයි. ස්ථරය විවෘත වූ විගස රේඩියල් මධ්‍යයක් ක්‍රියාත්මක විය හැක.</value></data>
-  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>දිශා එබීම් කොටු හරහා පියවරෙන් පියවර ගොස් අලුතින් තෝරාගත් සෑම කොටුවක්ම ක්‍රියාත්මක කරයි. මෙම හොට්බාර් හැසිරීම "ක්‍රියාත්මක කිරීමේ මාදිලිය" හෝ "ක්ලික් ආදානය" භාවිත නොකරයි.</value></data>
+  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>දිශා එබීම් කොටු හරහා පියවරෙන් පියවර ගොස් අලුතින් තෝරාගත් සෑම කොටුවක්ම ක්‍රියාත්මක කරයි, “ක්‍රියාත්මක වන ප්‍රකාරය” හෝ “ක්ලික් ආදානය” නොමැතිව. “හොට්බාර්” විලාසය ක්‍රියාත්මක නොකර පියවරෙන් පියවර ගමන් කරන අතර, එහිම “ක්‍රියාත්මක කරන්න” පාලනයෙන් ක්‍රියාත්මක කරයි.</value></data>
   <data name="Settings_FlydigiEnhanced" xml:space="preserve"><value>Flydigi දියුණු කළ ප්‍රොටෝකෝලය</value></data>
   <data name="Settings_FlydigiEnhancedTooltip" xml:space="preserve"><value>සහාය දක්වන Flydigi පාලකවල අමතර බොත්තම් සහ චලන සංවේදක සක්‍රිය කරයි.</value></data>
   <data name="Flydigi_ServiceWarning_Format" xml:space="preserve"><value>Flydigi මෘදුකාංගය ධාවනය වෙමින් පවතී: {0}. එය PadForge භාවිත කරන අතුරුමුහුණත හරහා පාලකය සමඟ සන්නිවේදනය කරයි. මෙම පාලකය විසන්ධි වී නැවත සම්බන්ධ වේ නම්, PadForge භාවිත කරන අතරතුර එම මෘදුකාංගය නවත්වන්න.</value></data>
@@ -5916,7 +5916,7 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>V.E.N.O.M. තිරයේ PadForge තෝරන්න</value></data>
   <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>V.E.N.O.M. තිරය මත</value></data>
   <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>තිරයක් හමු නොවීය</value></data>
-  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, ලයිට්බාර් වර්ණයක් සඳහා රැඳී සිටිමින්</value></data>
+  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, ලයිට්බාර් වර්ණයක් නැත</value></data>
   <data name="KeyboardScreens_Status_NoPicture_Format" xml:space="preserve"><value>{0}, පින්තූරයක් තෝරා නැත</value></data>
   <data name="KeyboardScreens_LgsShared_Format" xml:space="preserve"><value>Logitech Gaming Software ක්‍රියාත්මක වන අතරතුර, මෙම වර්ගයේ සෑම තිරයක්ම {0} සඳහා සකසා ඇති පින්තූරය පෙන්වයි.</value></data>
   <data name="DeviceType_KeyboardScreenKeys" xml:space="preserve"><value>යතුරුපුවරු තිරය</value></data>
@@ -5961,10 +5961,10 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="MacroAction_KeyboardScreenMode_Format" xml:space="preserve"><value>{0} {1} පෙන්වයි</value></data>
   <data name="MacroAction_KeyboardScreenMode_Hint" xml:space="preserve"><value>වෙනත් මැක්‍රෝවක් හෝ තිරයේ සංවාද කොටුව එය වෙනස් කරන තුරු ප්‍රකාරය එලෙසම පවතී.</value></data>
   <data name="MacroAction_Type_Stopwatch" xml:space="preserve"><value>විරාම ඔරලෝසුව</value></data>
-  <data name="MacroAction_Stopwatch_Tooltip" xml:space="preserve"><value>විරාම ඝටිකා ප්‍රකාරයේ ඇති යතුරුපුවරු තිර සහ තිර උඩැතිරි පෙන්වන විරාම ඝටිකාව ආරම්භ කරයි, විරාම කරයි, හෝ යළි සකසයි.</value></data>
+  <data name="MacroAction_Stopwatch_Tooltip" xml:space="preserve"><value>විරාම ඔරලෝසු ප්‍රකාරයේ ඇති යතුරුපුවරු තිර සහ තිර උඩැතිරි පෙන්වන විරාම ඔරලෝසුව ආරම්භ කරයි, විරාම කරයි, හෝ යළි සකසයි.</value></data>
   <data name="MacroAction_Stopwatch_StartPause" xml:space="preserve"><value>විරාම ඔරලෝසුව ආරම්භ හෝ විරාම කරන්න</value></data>
   <data name="MacroAction_Stopwatch_Reset" xml:space="preserve"><value>විරාම ඔරලෝසුව යළි සකසන්න</value></data>
-  <data name="MacroAction_Stopwatch_Hint" xml:space="preserve"><value>“යළි සකසන්න” විරාම ඝටිකාව නවතා එය නැවත ශුන්‍යයට සකසයි. විරාම ඝටිකා ප්‍රකාරයේ ඇති සෑම යතුරුපුවරු තිරයක්ම සහ “තිර උඩැතිරිය” එකම විරාම ඝටිකාව පෙන්වයි.</value></data>
+  <data name="MacroAction_Stopwatch_Hint" xml:space="preserve"><value>“යළි සකසන්න” විරාම ඔරලෝසුව නවතා එය නැවත ශුන්‍යයට සකසයි. විරාම ඔරලෝසු ප්‍රකාරයේ ඇති සෑම යතුරුපුවරු තිරයක්ම සහ “තිර උඩැතිරිය” එකම විරාම ඔරලෝසුව පෙන්වයි.</value></data>
   <data name="MacroAction_Type_PanKeyboardScreen" xml:space="preserve"><value>යතුරුපුවරු තිර පින්තූරය ගෙනයන්න</value></data>
   <data name="MacroAction_PanKeyboardScreen_Tooltip" xml:space="preserve"><value>සිතියමක් සඳහා, මෙම ස්ලොට් එකට ආදානය සපයන සෑම යතුරුපුවරු තිරයකම කවුළුව තිරයට වඩා විශාල පින්තූරයක් මත ගෙන යයි. “තිර උඩැතිරිය” එහි විශාලනය සියයට 100 ඉක්මවූ විට එලෙසම චලනය වේ.</value></data>
   <data name="MacroAction_PanKeyboardScreen_Format" xml:space="preserve"><value>පින්තූර {0} සහ {1} px කින් ගෙනයන්න</value></data>
@@ -6106,7 +6106,7 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>විරාම කර ඇත.</value></data>
   <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>මෙම ලිපිනය OBS වෙත බ්‍රව්සර් මූලාශ්‍රයක් ලෙස එක් කරන්න.</value></data>
   <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>පින්තූරයට “වෙබ් පාලකය” සහ එහි සරල HTTP ලිපිනය අවශ්‍ය වේ. “වෙබ් පාලකය” පිටුවේ, “තවත්” යටතේ, “සරල HTTP ද සපයන්න” සක්‍රිය කරන්න. මෙම පරිගණකයේ ඇති OBS සඳහා “මෙම පරිගණකය පමණි” ප්‍රමාණවත් වේ.</value></data>
-  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>නරඹන්නන් !claim සමඟ වාරයෙන් වාරය ගන්නා අතර !skip සමඟ විධානයක් මඟ හරියි. නවතම විධාන 20 පෝලිමේ රැඳී සිටින අතර, විධානයක් උපරිම තත්පර 10ක් වාදනය වේ.</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>නරඹන්නන් !claim සමඟ වාරයෙන් වාරය ගන්නා අතර !skip සමඟ විධානයක් මඟ හරියි. නවතම විධාන 20 පෝලිමේ රැඳී සිටින අතර, විධානයක් උපරිම තත්පර 10ක් ක්‍රියා කරයි.</value></data>
   <data name="TwitchChat_ManageButton" xml:space="preserve"><value>කතාබහ විධාන කළමනාකරණය කරන්න</value></data>
   <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>කතාබහ විධාන</value></data>
   <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>සෑම වචනයක්ම “Twitch කතාබහ” පේළියේ බොත්තමකි. නරඹන්නෙකු එය විශ්මයාර්ථ ලකුණක් සමඟ ටයිප් කරයි.</value></data>
@@ -6294,7 +6294,7 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="KeyboardScreen_Hint_Clock_Overlay" xml:space="preserve"><value>උඩැතිරිය දවසේ වේලාව පෙන්වයි.</value></data>
   <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>උඩැතිරිය සක්‍රිය පැතිකඩ මාරු වූ දා සිට පැය සහ මිනිත්තු පෙන්වයි. ක්‍රීඩාවක වැඩසටහනකට බැඳි පැතිකඩක් ක්‍රීඩාව ආරම්භ වන විට මාරු වන බැවින්, ගණන එම සැසියයි. පෙරනිමි පැතිකඩ යටතේ එය එන්ජිම ආරම්භයේ සිට ගණන් කරයි.</value></data>
   <data name="KeyboardScreen_Hint_Picture_Overlay" xml:space="preserve"><value>උඩැතිරිය ඔබ තෝරන පින්තූරයක් පෙන්වයි, එහි අනුපාත රැකෙන සේ කවුළුව පිරවීමට පරිමාණය කර. සියයට 100 ඉක්මවූ විශාලනයේදී, සිතියමක් සඳහා, එය පින්තූරයේ කොටසක් පෙන්වයි. “යතුරුපුවරු තිර පින්තූරය ගෙනයන්න” මැක්‍රෝව එම කොටස ගෙන යන අතර, PadForge ඉදිරියෙන් ඇති විට වම් මූසික බොත්තමෙන් ඇදීමද එසේ කරයි.</value></data>
-  <data name="KeyboardScreen_Hint_Stopwatch_Overlay" xml:space="preserve"><value>උඩැතිරිය විරාම ඝටිකාව පෙන්වයි, එය විරාම ඝටිකා මැක්‍රෝව ආරම්භ කරයි, විරාම කරයි, සහ යළි සකසයි. එය සෑම යතුරුපුවරු තිරයක්ම පෙන්වන එකම විරාම ඝටිකාවයි.</value></data>
+  <data name="KeyboardScreen_Hint_Stopwatch_Overlay" xml:space="preserve"><value>උඩැතිරිය විරාම ඔරලෝසුව පෙන්වයි, එය විරාම ඔරලෝසු මැක්‍රෝව ආරම්භ කරයි, විරාම කරයි, සහ යළි සකසයි. එය සෑම යතුරුපුවරු තිරයක්ම පෙන්වන එකම විරාම ඔරලෝසුවයි.</value></data>
   <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>උඩැතිරිය මෙහි ඔබ තෝරන ස්ලොට් එකේ, හෝ වර්ණයක් ඇති පහළම ස්ලොට් එකේ, DualShock 4 හෝ DualSense මත ලයිට්බාර් එකේ වර්ණය පෙන්වයි. වර්ණයක් ලයිට්බාර් එකකට ළඟා වන තෙක්, එය කිසිවක් නොපෙන්වයි.</value></data>
   <data name="Pad_LightingControl_FoldHint" xml:space="preserve"><value>මෙම උපාංගයේ ආලෝකකරණය පාලනය කරන්න, ආලෝකකරණ රඳවා ගැනීම</value></data>
   <data name="Devices_Group_Connected" xml:space="preserve"><value>සම්බන්ධිත</value></data>
@@ -6347,15 +6347,15 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD එහි ක්‍රොස්හෙයාර් වින්‍යාසයේ නොව, එහිම සැකසීම්වල තබා ගනී. ඔබේ ඒවා ක්‍රොස්හෙයාර් පිටුවේ සකසන්න.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>ස්ටික් කම්පනය සහ සෙලවීම ආනයනය නොවීය.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>ඇනලොග් යතුරු ක්‍රියාකාරී ලක්ෂ්‍ය ආනයනය නොවීය.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD මෙම පාලකය ඇඩැප්ටරයක් හරහා වෙනත් උපාංගයකට යැවීය. PadForge එය මෙම පරිගණකයේ වාදනය කරයි, සහ “දුරස්ථ සබැඳිය” එය PadForge ධාවනය වන වෙනත් පරිගණකයකට යවයි.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD මෙම පාලකය ඇඩැප්ටරයක් හරහා වෙනත් උපාංගයකට යැවීය. PadForge එය මෙම පරිගණකයේ භාවිත කරයි, සහ “දුරස්ථ සබැඳිය” එය PadForge ධාවනය වන වෙනත් පරිගණකයකට යවයි.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge ස්ටික් දෙකක් කියවන අතර, මෙය තුන්වැන්නක් නම් කරයි.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>සුක්කානම් අනුකරණය ආනයනය නොවීය. සිතියම්ගත කිරීම් යටතේ සුක්කානම සිතියම්ගත කරන්න.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>මෙම පැතිකඩ, එහි Profiles ෆෝල්ඩරය අසල ඇති Actions.xml හි නැති විශේෂ ක්‍රියාවක් නම් කරයි: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>මෙම සැකසුම ආනයනය නොවීය: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD මෙම ආදාන Windows වෙත ළඟා වීම නැවැත්වීය. උපාංග පිටුවේ {0} සඳහා “සිතියම්ගත ආදාන රඳවා ගන්න” සක්‍රිය කරන්න, එය මෙම පැතිකඩ සිතියම්ගත කරන ඒවා නවත්වයි.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD හි, ගොනුව එය unmap නොමැතිව සිතියම්ගත කරන බැවින් {0} තවමත් Windows වෙත ළඟා වේ. “සිතියම්ගත ආදාන රඳවා ගන්න” සක්‍රිය විට, PadForge එය රඳවා ගනී.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>එහි උප මෙනු වෙන වෙනම මෙනු බවට පත් විය. ඔබ ස්ටික් එක අදාළ ස්ලොට් එක මතදී මුදා හරින විට එම මෙනුව විවෘත වේ.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>ස්ටික් එක නැවත මැදට පැමිණි විට හෝ ස්ථරය අවසන් වූ විට තහවුරු වේ. reWASD හි Apply බොත්තම භාවිතා නොවේ.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>එහි උප මෙනු වෙන වෙනම මෙනු බවට පත් විය. ඔබ අදාළ ස්ලොට් එක මතදී මුදා හරින විට එම මෙනුව විවෘත වේ.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>ඔබ මුදා හරින විට හෝ ස්ථරය අවසන් වූ විට තහවුරු වේ. reWASD හි Apply බොත්තම භාවිතා නොවේ.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>මෙම ගොනුව පාලක දෙකක් වෙන් කර තබයි. PadForge තුළ, ස්ලොට් එකේ ඕනෑම පාලකයක් මෙම සිතියම්ගත කිරීම් ක්‍රියාත්මක කරයි.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>චලන වේගය හෝ ෆ්ලික් ආනයනය නොවීය.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>මේවා ආනයනය නොවීය. ඒවා “චලනය සහ ස්පර්ශය” යටතේ සකසන්න.</value></data>
@@ -6367,8 +6367,8 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>DS4Windows දර්ශකය ස්ටික් එක යොමු කරන තැන තැබීය. PadForge තුළ ඒ වෙනුවට ස්ටික් එක දර්ශකය චලනය කරයි.</value></data>
   <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>{0} ස්ටික් එක එහි භ්‍රමණයට පෙර කියවයි. DS4Windows එය පසුව කියවීය.</value></data>
   <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>{0} ස්ටික් එකේ කෝණය එහි කලාප සහ වක්‍රයට පෙර කියවයි. DS4Windows එය පසුව කියවීය.</value></data>
-  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows අරීය ස්ටික් එකක {0} තල්ලුවේ කෝණය අනුව හැඩගස්වයි. PadForge හි ස්ටික් කාඩ්පත සෘජු තල්ලුවක් එලෙසම සහ විකර්ණ එකක් වෙනස් ලෙස වාදනය කරයි.</value></data>
-  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows සෑම අක්ෂයකම ගයිරෝ ඩෙඩ්සෝන් එක චලනයේ කෝණය අනුව පරිමාණය කරයි. PadForge සම්පූර්ණ ඩෙඩ්සෝන් එක සෑම අක්ෂයකින්ම අඩු කරන බැවින්, සෘජු චලනයක් එලෙසම වාදනය වන අතර සෙමින් කෙරෙන විකර්ණ චලනයක් පසුව ආරම්භ වේ.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows අරීය ස්ටික් එකක {0} තල්ලුවේ කෝණය අනුව හැඩගස්වයි. PadForge හි ස්ටික් කාඩ්පත සෘජු තල්ලුවක් එලෙසම සහ විකර්ණ එකක් වෙනස් ලෙස හසුරුවයි.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows සෑම අක්ෂයකම ගයිරෝ ඩෙඩ්සෝන් එක චලනයේ කෝණය අනුව පරිමාණය කරයි. PadForge සම්පූර්ණ ඩෙඩ්සෝන් එක සෑම අක්ෂයකින්ම අඩු කරන බැවින්, සෘජු චලනයක් එලෙසම ක්‍රියා කරන අතර සෙමින් කෙරෙන විකර්ණ චලනයක් පසුව ආරම්භ වේ.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>ස්ථර {0} වෙනස් ලෙස සුසර කරන බැවින්, සෑම එකක්ම තමන්ගේම සුසර කිරීම තබා ගන්නා අතර, වක්‍රය ආසන්නතම බල වක්‍රය ලෙස ආනයනය වේ.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX මෙය {0} ලෙස ගබඩා කරන අතර එහි අංකවලින් අදහස් කරන්නේ කුමක්දැයි ප්‍රකාශ නොකරයි.</value></data>
   <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX මේ සඳහා ඒකකයක් නොදෙන බැවින්, PadForge තමන්ගේම එකක් භාවිතා කරයි.</value></data>
@@ -6611,7 +6611,7 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>මෙම ස්ලොට් එකට පවරා ඇති උපාංගයක ඕනෑම ආදානයක්, ටච්පෑඩ් ඉංගිතයක් හෝ මෙනු කොටුවක් ද ඇතුළුව, හෝ එකට ඔබාගෙන සිටින ආදාන දෙකක්. යතුරුපුවරු පාලනයක් ද එය භාවිත නොකරන්නේ නම්, එම ආදානයම යතුරුපුවරුව වසයි. හිස් නම් යතුරුපුවරුව විවෘත කිරීමට එයටම වෙන් වූ ආදානයක් නැත.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>විවෘත කරන ආදානය යළි සකසන්න</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>පාඨ පෙට්ටි සඳහා විවෘත කරන්න</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows යෙදුම් සහ බ්‍රවුසරවල, බොත්තමක් නොමැතිව. ක්‍රීඩා තමන්ගේම පාඨ පෙට්ටි අඳින නිසා, ක්‍රීඩාවක් තුළ එය විවෘත වන්නේ ඉහත ආදානයෙන්, හෝ “ස්ථරය මෙනුව විවෘතව තබයි” සක්‍රිය විට එහි ස්ථරයෙනි.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows යෙදුම් සහ බ්‍රවුසරවල, බොත්තමක් නොමැතිව. ක්‍රීඩා තමන්ගේම පාඨ පෙට්ටි අඳින අතර, ඒවා යතුරුපුවරුව විවෘත නොකරයි.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-පෑඩ්</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>මුහුණත බොත්තම්</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>යතුරුපුවරු පාලන</value></data>
@@ -6695,7 +6695,7 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>එබීමේ කාල සීමාව තුළ “විවෘත කරන්නේ” තෙවරක් එබූ විට යතුරුපුවරුව විවෘත කරයි හෝ වසයි.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>“විවෘත කරන්නේ” එක් වරක් එබීමෙන් පසු එබීමේ කාල සීමාව අවසන් වන විට යතුරුපුවරුව විවෘත කරයි හෝ වසයි. කාල සීමාව තුළ දෙවන එබීමක් එය අවලංගු කරයි.</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>මෙම ස්ලොට් එකට පවරා ඇති උපාංගයක ඕනෑම ආදානයක්, ටච්පෑඩ් ඉංගිතයක් හෝ මෙනු කොටුවක් ද ඇතුළුව, හෝ එකට ඔබාගෙන සිටින ආදාන දෙකක්. එහි එබීම මෙනුව විවෘත කරන සහ වසන ආකාරය “විවෘත වන එබීම” තීරණය කරයි, එවිට “හසුරුවන ආදානය” උද්දීපනය පමණක් චලනය කරයි. “විවෘත කරන්නේ” හිස් වූ විට, මෙනුව විවෘත කරන්නේ කුමක්දැයි ඊට යටින් ඇති පේළියේ දැක්වේ.</value></data>
-  <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>ඕවර්ලේ එක සම්බන්ධ නොවූ සිතියම්ගත උපාංග, උපාංග පිටුවේ පෙන්වන නම්වලින් ලැයිස්තුගත කරන අතර, කිසිවක් අඩු නොවන විට “සියල්ල සම්බන්ධයි” යැයි පවසයි.</value></data>
+  <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>උඩැතිරිය සම්බන්ධ නොවූ සිතියම්ගත උපාංග, උපාංග පිටුවේ පෙන්වන නම්වලින් ලැයිස්තුගත කරන අතර, කිසිවක් අඩු නොවන විට “සියල්ල සම්බන්ධයි” යැයි පවසයි.</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>තිර උඩැතිරිය {0}</value></data>
   <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>උඩැතිරියක් එක් කරන්න</value></data>
   <data name="KeyboardScreen_LightbarSlot_Lowest" xml:space="preserve"><value>වර්ණයක් ඇති අඩුම ස්ලොට් එක</value></data>
@@ -7006,9 +7006,9 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Net_Add_Level" xml:space="preserve"><value>මට්ටම</value></data>
   <data name="Net_Add_Make" xml:space="preserve"><value>යතුර සාදන්න</value></data>
   <data name="Net_Add_NoName" xml:space="preserve"><value>එයට නමක් දෙන්න.</value></data>
-  <data name="Net_Add_Full_Format" xml:space="preserve"><value>PadForge තබා ගන්නා උපරිම ජාල යතුරු ගණන: {0}. මුලින්ම එකක් අවලංගු කරන්න.</value></data>
+  <data name="Net_Add_Full_Format" xml:space="preserve"><value>PadForge තබා ගන්නා උපරිම ජාල යතුරු ගණන: {0}. මුලින්ම එකක් අහෝසි කරන්න.</value></data>
   <data name="Net_Key_Title_Format" xml:space="preserve"><value>{0} සඳහා යතුර</value></data>
-  <data name="Net_Key_Subtitle" xml:space="preserve"><value>එය මෙය පෙන්වන්නේ එක් වරක් පමණි. PadForge තබා ගන්නේ එහි හෑෂ් එක පමණක් බැවින්, දැන් එය පිටපත් කරන්න. “මෙම ජාලයේ සහායකයින්” යටතේ අවලංගු කිරීම එය අවසන් කරයි.</value></data>
+  <data name="Net_Key_Subtitle" xml:space="preserve"><value>එය මෙය පෙන්වන්නේ එක් වරක් පමණි. PadForge තබා ගන්නේ එහි හෑෂ් එක පමණක් බැවින්, දැන් එය පිටපත් කරන්න. “මෙම ජාලයේ සහායකයින්” යටතේ “අහෝසි කරන්න” එය අවසන් කරයි.</value></data>
   <data name="Net_Key_Label" xml:space="preserve"><value>යතුර</value></data>
   <data name="Net_Key_For" xml:space="preserve"><value>සඳහා</value></data>
   <data name="Net_Key_Other" xml:space="preserve"><value>වෙනත් ඕනෑම ධාරකයක්</value></data>
@@ -7070,7 +7070,7 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Answer_Pair_NotHidden" xml:space="preserve"><value>Windows මෙම කවුළුව තිර ග්‍රහණයෙන් සැඟවීමට ඉඩ නොදුන් බැවින්, එය කේතයක් නොපෙන්වයි.</value></data>
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>වැරදි උත්සාහ පහකින් පසු ටයිප් කළ කේතය වසා ඇත. QR කේතය {0} තෙක් තවමත් ක්‍රියා කරයි.</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>කේතය කල් ඉකුත් විය. “උපාංගයක් යුගල කරන්න” නව එකක් සාදයි.</value></data>
-  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge තබා ගන්නා උපරිම ජාල යතුරු ගණන: {0}. මුලින්ම එය අවලංගු කරන්න.</value></data>
+  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge තබා ගන්නා උපරිම ජාල යතුරු ගණන: {0}. මුලින්ම එය අහෝසි කරන්න.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge හට ප්ලගින කට්ටලය සුරැකිය නොහැකි විය.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge ක්‍රියාකාරකම් {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>ශබ්ද{0}</value></data>
@@ -7209,8 +7209,8 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Watch_Card_Line" xml:space="preserve"><value>යුගල කළ පරිගණකයක් මෙහි සිට බලමින්, එහි ශබ්දය අසමින් ඔබේම පාලකවලින් එහි ක්‍රීඩා කරන්න.</value></data>
   <data name="Watch_Card_None" xml:space="preserve"><value>PadForge 7 හෝ ඊට පසු අනුවාදයක් ඇති යුගල කළ පරිගණක සම්බන්ධ වී ඇති අතරතුර මෙහි ලැයිස්තුගත වේ. [දුරස්ථ සබැඳිය] පිටුවේ එකක් යුගල කරන්න.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>සුවිශේෂී සම්පූර්ණ තිරයේ ධාවනය වන ක්‍රීඩාවක් {1} මත “{0}” සඟවයි. ක්‍රීඩාව කවුළුගත හෝ මායිම් රහිත ලෙස ධාවනය කරන්න.</value></data>
-  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>කිසිදු පෑඩ් එකක් තෝරා නැත. Pads යටතේ එකක් තෝරන්න, නැතහොත් නව පෑඩ් මගින් එකක් සාදන්න.</value></data>
-  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>තෝරාගත් පෑඩ් එක නැත. “පෑඩ්” යටතේ වෙනත් එකක් තෝරන්න.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>කිසිදු පෑඩ් එකක් තෝරා නැත. “පෑඩ” යටතේ එකක් තෝරන්න, නැතහොත් නව පෑඩ් මගින් එකක් සාදන්න.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>තෝරාගත් පෑඩ් එක නැත. “පෑඩ” යටතේ වෙනත් එකක් තෝරන්න.</value></data>
   <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>එන්ජිම නවතා ඇත. එය ආරම්භ වූ විට පෑඩ් එක පෙන්වයි.</value></data>
   <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>ප්‍රධාන සංදර්ශකය</value></data>
   <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>සංදර්ශකය {0}</value></data>
@@ -7223,7 +7223,7 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
   <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>ඉවත් කළ පෑඩය</value></data>
   <data name="Extras_TouchController_PadName" xml:space="preserve"><value>පෑඩයේ නම</value></data>
-  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>පිළිවෙළට සකසන්න</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>පෙළගස්වන්න</value></data>
   <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} පිටපත</value></data>
   <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>පෑඩ් ඉවත් කරන්න</value></data>
   <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>“{0}” ඉවත් කරන්නද? මෙම පැතිකඩ එය පෙන්වයි: {1}. ඉන්පසු ඒවා කිසිදු පෑඩ් එකක් නොපෙන්වයි.</value></data>

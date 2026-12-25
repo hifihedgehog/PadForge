@@ -77,7 +77,7 @@
   <data name="Common_On" xml:space="preserve"><value>Вклучено</value></data>
   <data name="Common_Off" xml:space="preserve"><value>Исклучено</value></data>
   <data name="Common_More" xml:space="preserve"><value>Повеќе</value></data>
-  <data name="Common_SeeAll" xml:space="preserve"><value>Види сè</value></data>
+  <data name="Common_SeeAll" xml:space="preserve"><value>Види сѐ</value></data>
   <data name="Common_Installed" xml:space="preserve"><value>Инсталирано</value></data>
   <data name="Common_NotInstalled" xml:space="preserve"><value>Не е инсталирано</value></data>
   <data name="Common_NotAvailableOnArm64" xml:space="preserve"><value>Не е достапно на ARM64</value></data>
@@ -475,7 +475,7 @@
   <data name="Extras_Note_GameTelemetry" xml:space="preserve"><value>Вредностите се редот за телеметрија од игра на [Уреди]. Мапирајте ги во делот Мапирања на контролерот или користете ги за активирање макроа.</value></data>
   <data name="Extras_Note_Overlays" xml:space="preserve"><value>Местото, големината и непроѕирноста на менито се поставуваат на самото мени, во делот [Макроа и менија] на контролерот.</value></data>
   <data name="Extras_HeadTracking_Sources" xml:space="preserve"><value>Извори</value></data>
-  <data name="Extras_HeadTracking_UdpHint" xml:space="preserve"><value>OpenTrack и сè што испраќа во неговиот UDP-формат.</value></data>
+  <data name="Extras_HeadTracking_UdpHint" xml:space="preserve"><value>OpenTrack и сѐ што испраќа во неговиот UDP-формат.</value></data>
   <data name="Extras_HeadTracking_Range" xml:space="preserve"><value>Опсег</value></data>
   <data name="Extras_HeadTracking_AxisNote" xml:space="preserve"><value>Опсег по оска. Нулата го следи опсегот погоре.</value></data>
   <data name="Extras_GameTelemetry_UnknownGames" xml:space="preserve"><value>Игри што PadForge не ги познава</value></data>
@@ -658,7 +658,7 @@
   <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>главниот монитор</value></data>
   <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>монитор {0}</value></data>
   <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Падови</value></data>
-  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Сè уште нема падови. Нов пад прави еден од почетен образец и го отвора Распореди на екранот.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Сѐ уште нема падови. Нов пад прави еден од почетен образец и го отвора Распореди на екранот.</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Нов пад</value></data>
   <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Прикажан пад</value></data>
   <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Секој профил го чува својот. Падот направен со Нов пад станува прикажан пад.</value></data>
@@ -714,9 +714,9 @@
   <data name="Extras_Automation_Level_SendInputs" xml:space="preserve"><value>Испраќање влезови</value></data>
   <data name="Extras_Automation_Level_ChangeSettings" xml:space="preserve"><value>Менување поставки</value></data>
   <data name="Extras_Automation_LevelLine_Commands" xml:space="preserve"><value>Програмите можат да менуваат профили и да ги ослободуваат, да го стартуваат и запираат моторот, да ги вклучуваат и исклучуваат виртуелните контролери, да го прикажуваат и кријат прозорецот, да го затвораат PadForge, да прашуваат што работи, да зачуваат дијагностичка снимка и да стартуваат, запираат и обележуваат снимање на проблем.</value></data>
-  <data name="Extras_Automation_LevelLine_Read" xml:space="preserve"><value>Сè од нивото Команди, а програмите можат и да ги гледаат уредите, виртуелните контролери, мапирањата, профилите и поставките, да ги следат влезовите на секој уред во живо и да ви покажат место во PadForge. Програма на ниво Читање го гледа секој притиснат тастер на секој уред, вклучувајќи ги и тастерите внесени во прозорци што работат како администратор.</value></data>
-  <data name="Extras_Automation_LevelLine_SendInputs" xml:space="preserve"><value>Сè од нивото Читање, а програмите можат и да додаваат свои уреди и да управуваат со нив, да држат контрола на кој било уред и да предаваат именувани вредности на активаторите на макра.</value></data>
-  <data name="Extras_Automation_LevelLine_ChangeSettings" xml:space="preserve"><value>Сè од нивото Испраќање влезови, а програмите можат и да го менуваат она што вие можете да го менувате на страниците. Некои промени секогаш прво ве прашуваат на прашалната картичка на PadForge.</value></data>
+  <data name="Extras_Automation_LevelLine_Read" xml:space="preserve"><value>Сѐ од нивото Команди, а програмите можат и да ги гледаат уредите, виртуелните контролери, мапирањата, профилите и поставките, да ги следат влезовите на секој уред во живо и да ви покажат место во PadForge. Програма на ниво Читање го гледа секој притиснат тастер на секој уред, вклучувајќи ги и тастерите внесени во прозорци што работат како администратор.</value></data>
+  <data name="Extras_Automation_LevelLine_SendInputs" xml:space="preserve"><value>Сѐ од нивото Читање, а програмите можат и да додаваат свои уреди и да управуваат со нив, да држат контрола на кој било уред и да предаваат именувани вредности на активаторите на макра.</value></data>
+  <data name="Extras_Automation_LevelLine_ChangeSettings" xml:space="preserve"><value>Сѐ од нивото Испраќање влезови, а програмите можат и да го менуваат она што вие можете да го менувате на страниците. Некои промени секогаш прво ве прашуваат на прашалната картичка на PadForge.</value></data>
   <data name="Extras_Automation_Card_Assistants" xml:space="preserve"><value>Асистенти</value></data>
   <data name="Extras_Automation_AssistantsHint" xml:space="preserve"><value>Копчето Додај го става PadForge, со неговата вештина, во тој асистент. Потоа работи на нивото погоре, а неговите зборови се прикажуваат покрај она на што покажува, под неговото име.</value></data>
   <data name="Extras_Automation_Card_Scripts" xml:space="preserve"><value>Скрипти</value></data>
@@ -850,7 +850,7 @@
   <data name="Plugins_Kit_Note" xml:space="preserve"><value>Водич за секој глагол, настан и вид поставка, скрипта за градење на приклучокот во C# и истиот приклучок за AutoHotkey, Python и PowerShell.</value></data>
   <data name="Plugins_Log" xml:space="preserve"><value>Дневник</value></data>
   <data name="Plugins_Log_Pick" xml:space="preserve"><value>Изберете приклучок за да го видите неговиот дневник.</value></data>
-  <data name="Plugins_Log_Empty" xml:space="preserve"><value>Дневникот на овој приклучок сè уште е празен.</value></data>
+  <data name="Plugins_Log_Empty" xml:space="preserve"><value>Дневникот на овој приклучок сѐ уште е празен.</value></data>
   <data name="Dashboard_MotionServer" xml:space="preserve"><value>Сервер за движење</value></data>
   <data name="Dashboard_DsuDescription" xml:space="preserve"><value>Сервер за протоколот DSU/CemuHook Motion Provider за податоци од жироскоп и акцелерометар.</value></data>
   <data name="Dashboard_EnableDsu" xml:space="preserve"><value>Овозможи DSU сервер за движење (протокол CemuHook Motion Provider)</value></data>
@@ -914,7 +914,7 @@
   <data name="Automation_Result_Declined" xml:space="preserve"><value>Не дозволивте</value></data>
   <data name="Automation_Result_TimedOut" xml:space="preserve"><value>Никој не одговори навреме</value></data>
   <data name="Automation_Result_Waiting" xml:space="preserve"><value>Чека на вашиот одговор</value></data>
-  <data name="Automation_Result_NotAnswered" xml:space="preserve"><value>Сè уште не одговоривте</value></data>
+  <data name="Automation_Result_NotAnswered" xml:space="preserve"><value>Сѐ уште не одговоривте</value></data>
   <data name="Automation_Result_UnknownRequest" xml:space="preserve"><value>Нема такво барање</value></data>
   <data name="Automation_Result_NothingToUndo" xml:space="preserve"><value>Нема што да се врати</value></data>
   <data name="Automation_Result_UsersOwn" xml:space="preserve"><value>Ова можете да го менувате само вие</value></data>
@@ -1070,7 +1070,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>и уште {0}</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} од {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Ако не одговорите за {0}, се смета за не.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Работи со OpenTrack и секој следач што го испраќа својот излез преку UDP или запишува во споделената меморија на FreeTrack 2.0, како и со извршна околина на OpenXR на овој компјутер што може да извршува сесија во заднина.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Работи со OpenTrack и секој следач што го испраќа истиот UDP-излез како OpenTrack или запишува во споделената меморија на FreeTrack 2.0, како и со извршна околина на OpenXR на овој компјутер што може да извршува сесија во заднина.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Читај ги G-тастерите на Logitech</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Ги чита G-тастерите преку Logitech G-key SDK. Потребно е да работи Logitech Gaming Software 8.55 или понов. Во тој софтвер повлечете ја командата G-key на секој тастер во профилот на PadForge. Направете го тој профил постојан, инаку тастерите стигнуваат до PadForge само додека неговиот прозорец е во преден план. Глушецот G600 или G300 исто така мора да биде надвор од режимот на вградена меморија.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>На овој компјутер нема Logitech G-key SDK. Се инсталира со Logitech Gaming Software 8.55 или понов.</value></data>
@@ -1196,7 +1196,7 @@
   <data name="ThemeBuilder_Background" xml:space="preserve"><value>Позадина</value></data>
   <data name="ThemeBuilder_BackgroundTip" xml:space="preserve"><value>Страницата. Прозорецот, страничната лента, картичките и линиите се нијанси од неа.</value></data>
   <data name="ThemeBuilder_Accent" xml:space="preserve"><value>Акцент</value></data>
-  <data name="ThemeBuilder_AccentTip" xml:space="preserve"><value>Сè што е активно: моторот, главното копче, избраната ставка.</value></data>
+  <data name="ThemeBuilder_AccentTip" xml:space="preserve"><value>Сѐ што е активно: моторот, главното копче, избраната ставка.</value></data>
   <data name="ThemeBuilder_Secondary" xml:space="preserve"><value>Споредна</value></data>
   <data name="ThemeBuilder_SecondaryTip" xml:space="preserve"><value>Измерени вредности и ознаки на уреди: фреквенции, нивоа на батерија, сурови влезови.</value></data>
   <data name="ThemeBuilder_Attention" xml:space="preserve"><value>Внимание</value></data>
@@ -1223,7 +1223,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge продолжува да работи кога ќе кликнете „Затвори“ или ќе притиснете Alt+F4. За да излезете, користете „Излез“ во менито во областа за известувања.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>PadForge останува во областа за известувања кога ќе го минимизирате прозорецот, наместо на лентата со задачи.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge се стартува во областа за известувања, или минимизиран на лентата со задачи кога „Минимизирај во областа за известувања“ е исклучено. Програмата работи и мапира како и обично.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>PadForge се стартува автоматски кога ќе се најавите на Windows. Додека ова е вклучено, PadForge се стартува и без прашањето на Windows од кратенка, скрипта или друга програма.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>PadForge се стартува автоматски кога ќе се најавите на Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge работи од {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge не можеше да ја создаде бравата што спречува работа на повеќе од една копија, па не се стартуваше.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Секогаш прикажувај во областа за известувања</value></data>
@@ -1333,12 +1333,12 @@
   <data name="Settings_BthPS3Desc" xml:space="preserve"><value>Овозможува контролерите PlayStation 3, PlayStation Move и контролерот Navigation да се поврзат преку Bluetooth. Вграден е во PadForge и се инсталира при првото спарување на еден од нив.</value></data>
   <data name="Settings_BthPS3Line" xml:space="preserve"><value>Поврзува контролери за PlayStation 3 преку Bluetooth.</value></data>
   <data name="BthPS3Uninstall_Title" xml:space="preserve"><value>Деинсталирај BthPS3</value></data>
-  <data name="BthPS3Uninstall_Message" xml:space="preserve"><value>Ова е она што ќе се отстрани од овој компјутер. Контролерите PlayStation 3, Move и Navigation потоа работат само преку USB, сè додека спарувањето на еден од нив не го инсталира BthPS3 повторно.</value></data>
+  <data name="BthPS3Uninstall_Message" xml:space="preserve"><value>Ова е она што ќе се отстрани од овој компјутер. Контролерите PlayStation 3, Move и Navigation потоа работат само преку USB, сѐ додека спарувањето на еден од нив не го инсталира BthPS3 повторно.</value></data>
   <data name="BthPS3Uninstall_Reading" xml:space="preserve"><value>Се чита што остави BthPS3 на овој компјутер…</value></data>
   <data name="BthPS3Uninstall_Nothing" xml:space="preserve"><value>BthPS3 не остави ништо за отстранување на овој компјутер.</value></data>
   <data name="BthPS3Uninstall_DsHidMini" xml:space="preserve"><value>DsHidMini ги користи овие двигатели, па остануваат додека е инсталиран.</value></data>
-  <data name="BthPS3Uninstall_Connected" xml:space="preserve"><value>Контролер PlayStation е поврзан преку Bluetooth. Исклучи го, па обиди се повторно. Растоварувањето на двигателите додека е поврзан контролер може да предизвика пад на Windows.</value></data>
-  <data name="BthPS3Uninstall_NotChecked" xml:space="preserve"><value>PadForge не можеше да провери дали има контролери PlayStation поврзани преку Bluetooth. Обиди се повторно по малку.</value></data>
+  <data name="BthPS3Uninstall_Connected" xml:space="preserve"><value>Контролер PlayStation е поврзан преку Bluetooth. Исклучете го, па обидете се повторно. Растоварувањето на двигателите додека е поврзан контролер може да предизвика пад на Windows.</value></data>
+  <data name="BthPS3Uninstall_NotChecked" xml:space="preserve"><value>PadForge не можеше да провери дали има контролери PlayStation поврзани преку Bluetooth. Обидете се повторно по малку.</value></data>
   <data name="BthPS3Uninstall_KindSetup" xml:space="preserve"><value>Програма, се отстранува со сопствениот деинсталатор</value></data>
   <data name="BthPS3Uninstall_KindFilter" xml:space="preserve"><value>Регистрација на Bluetooth-филтер</value></data>
   <data name="BthPS3Uninstall_KindService" xml:space="preserve"><value>Услуга на двигателот</value></data>
@@ -1349,8 +1349,8 @@
   <data name="BthPS3Uninstall_KindCertificate" xml:space="preserve"><value>Сертификат за потпишување двигатели на PadForge</value></data>
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>Со него се потпишани другите WinUSB-двигатели на PadForge.</value></data>
-  <data name="BthPS3Uninstall_StillThere" xml:space="preserve"><value>Сè уште е на овој компјутер.</value></data>
-  <data name="BthPS3Uninstall_RadioOff" xml:space="preserve"><value>Bluetooth не се вклучи повторно. Вклучи го во поставките на Windows.</value></data>
+  <data name="BthPS3Uninstall_StillThere" xml:space="preserve"><value>Сѐ уште е на овој компјутер.</value></data>
+  <data name="BthPS3Uninstall_RadioOff" xml:space="preserve"><value>Bluetooth не се вклучи повторно. Вклучете го во поставките на Windows.</value></data>
   <data name="Settings_MidiServices" xml:space="preserve"><value>Windows MIDI Services</value></data>
   <data name="Settings_MidiDesc" xml:space="preserve"><value>Виртуелни MIDI-порти и MIDI-влез. Windows 11 25H2 го вклучува API од ажурирањето од крајот на ноември 2026. Другите компјутери користат извршна околина Windows MIDI Services, која PadForge може да ја инсталира, или застарениот MIDI API.</value></data>
   <data name="Settings_MidiLine" xml:space="preserve"><value>Виртуелни MIDI-порти и MIDI-влез.</value></data>
@@ -1400,7 +1400,7 @@
   <data name="Settings_RecordProblem_FileError_Format" xml:space="preserve"><value>Снимањето не започна. {0}</value></data>
   <data name="Settings_RecordProblem_NoTempFolder" xml:space="preserve"><value>PadForge не најде привремена папка на најавениот корисник во корисничкиот профил, достигната без врска, во која да го запише снимањето.</value></data>
   <data name="Settings_RecordProblem_FolderIsLink" xml:space="preserve"><value>Папката за снимања е врска до друго место, а PadForge не ја следи.</value></data>
-  <data name="Settings_RecordProblem_Busy" xml:space="preserve"><value>Претходното снимање сè уште се довршува.</value></data>
+  <data name="Settings_RecordProblem_Busy" xml:space="preserve"><value>Претходното снимање сѐ уште се довршува.</value></data>
   <data name="Settings_RecordProblem_NothingKept" xml:space="preserve"><value>Чувај ги последните 60 секунди е исклучено, па нема што да се зачува.</value></data>
   <data name="Settings_RecordProblem_LeftOver_Format" xml:space="preserve"><value>Снимање што PadForge не го запрел чека да го прочитате на Почетна: {0}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinute" xml:space="preserve"><value>Чувај ги последните 60 секунди</value></data>
@@ -1452,8 +1452,8 @@
   <data name="Review_ScrubOneValue" xml:space="preserve"><value>1 вредност</value></data>
   <data name="Review_ScrubKinds_Format" xml:space="preserve"><value>приватни видови: {0}</value></data>
   <data name="Review_ScrubOneKind" xml:space="preserve"><value>1 приватен вид</value></data>
-  <data name="Review_Scrub_Found_Format" xml:space="preserve"><value>Проверка на чистењето: вредности на овој компјутер што сè уште се во деловите што ги чувате: {0}. Исклучете ги тие делови или избришете го снимањето. Зачувај останува исклучено дотогаш.</value></data>
-  <data name="Review_Scrub_FoundOne" xml:space="preserve"><value>Проверка на чистењето: една вредност на овој компјутер сè уште е во деловите што ги чувате. Исклучете ги тие делови или избришете го снимањето. Зачувај останува исклучено дотогаш.</value></data>
+  <data name="Review_Scrub_Found_Format" xml:space="preserve"><value>Проверка на чистењето: вредности на овој компјутер што сѐ уште се во деловите што ги чувате: {0}. Исклучете ги тие делови или избришете го снимањето. Зачувај останува исклучено дотогаш.</value></data>
+  <data name="Review_Scrub_FoundOne" xml:space="preserve"><value>Проверка на чистењето: една вредност на овој компјутер сѐ уште е во деловите што ги чувате. Исклучете ги тие делови или избришете го снимањето. Зачувај останува исклучено дотогаш.</value></data>
   <data name="Review_Empty" xml:space="preserve"><value>Ништо од овој дел не се случи додека се снимаше.</value></data>
   <data name="Review_Delete" xml:space="preserve"><value>Избриши</value></data>
   <data name="Review_CopySummary" xml:space="preserve"><value>Копирај резиме</value></data>
@@ -1722,7 +1722,7 @@
   <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Сликата беше испратена, но контролерот не се врати во режимот DInput. Вратете го со неговиот прекинувач.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Контролерот не ја прими командата што го подготвува, па ништо не беше испратено. Проверете дали е поврзан и испратете повторно.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Испраќањето запре поради грешка во PadForge. Подробностите се во датотеката за дневник.</value></data>
-  <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Сликата сè уште оди кон контролерот. Да се запре испраќањето?</value></data>
+  <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Сликата сѐ уште оди кон контролерот. Да се запре испраќањето?</value></data>
   <data name="FlydigiScreen_KeepSending" xml:space="preserve"><value>Продолжи со испраќање</value></data>
   <data name="BlissBoxPak_FileFilter" xml:space="preserve"><value>Датотеки Controller Pak (*.mpk)|*.mpk|Сите датотеки (*.*)|*.*</value></data>
   <data name="BlissBoxPak_DefaultFileName_Format" xml:space="preserve"><value>Controller Pak порта {0}.mpk</value></data>
@@ -2071,8 +2071,8 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Осветлување</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Осветлување</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Поставете ја основната боја на светлосната лента и однесувањето со звук на доделениот физички контролер. Записите од играта секогаш имаат предност. Корисничките поставки важат кога ниту една игра не ја управува светлосната лента.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Кога е поставено на „Број на играч“, контролерот во мирување го прикажува идентитетот на играчот на својот виртуелен контролер: бојата на играчот на Sony на светлосната лента (1 сина, 2 црвена, 3 зелена, 4 розова) и соодветните точки за играч на DualSense. Секој уред на истиот виртуелен контролер го прикажува истиот број. Играта го презема управувањето секогаш кога запишува осветлување. Секој друг режим поставен тука ја заменува бојата на играчот, а „Исклучено“ целосно го гаси светлото.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Поставете ја основната боја на светлосната лента и однесувањето со звук на доделениот физички контролер. Корисничките поставки важат кога ниту една игра не ја управува светлосната лента.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Кога е поставено на „Број на играч“, контролерот во мирување го прикажува идентитетот на играчот на својот виртуелен контролер: бојата на играчот на Sony на светлосната лента (1 сина, 2 црвена, 3 зелена, 4 розова) и соодветните точки за играч на DualSense. Секој уред на истиот виртуелен контролер го прикажува истиот број. Секој друг режим поставен тука ја заменува бојата на играчот, а „Исклучено“ целосно го гаси светлото.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Овој виртуелен контролер го осветлува уредот со истите режими што ги има светлосната лента на DualSense, поставени тука само за овој контролер. На виртуелен контролер PlayStation, играта што ја запишува светлосната лента го презема управувањето исто како на DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Управувај со осветлувањето на овој уред</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Управување со осветлувањето</value></data>
@@ -2125,7 +2125,7 @@
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>подлоги за глушец, слушалки и држачи за слушалки</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Игрите го преземаат управувањето секогаш кога запишуваат осветлување.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Задржи ја бојата од играта</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Колку долго овој уред го задржува осветлувањето што го поставила игра, сметано од последниот излез на играта од кој било вид, вклучувајќи и вибрации. Потоа се враќа бојата на играчот. „Додека не се затвори играта“ го задржува додека не заврши програмата на играта. Ако PadForge не може да утврди која е таа програма, го задржува 15 секунди.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Колку долго овој уред го задржува осветлувањето што го поставила игра, сметано од последниот излез на играта од кој било вид, вклучувајќи и вибрации. Потоа се враќа бојата на играчот. „Додека не се затвори играта“ го задржува додека работи програмата на играта, и најмалку 15 секунди по последниот излез на играта. Ако PadForge не може да утврди која е таа програма, осветлувањето останува тие 15 секунди.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Додека не се затвори играта</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Внесете шестцифрена хексадецимална боја (RRGGBB или #RRGGBB) и притиснете Enter или кликнете надвор за да ја примените.</value></data>
@@ -2857,7 +2857,7 @@
   <data name="Macro_CursorClampMode_Label" xml:space="preserve"><value>Режим</value></data>
   <data name="Macro_CursorClampInsetX_Label" xml:space="preserve"><value>Вовлекување X</value></data>
   <data name="Macro_CursorClampInsetY_Label" xml:space="preserve"><value>Вовлекување Y</value></data>
-  <data name="Macro_CursorWrite_Caveat" xml:space="preserve"><value>Додека ова е активно, PadForge ја запишува позицијата на курсорот во секоја рамка. Игрите што самите го движат курсорот може да пречат.</value></data>
+  <data name="Macro_CursorWrite_Caveat" xml:space="preserve"><value>Додека ова е активно, PadForge ја запишува позицијата на курсорот во секој кадар. Игрите што самите го движат курсорот може да пречат.</value></data>
   <data name="Macro_RumbleHold_Label" xml:space="preserve"><value>Задржување</value></data>
   <data name="Macro_RumbleHold_Reactive" xml:space="preserve"><value>Реактивно (избледување)</value></data>
   <data name="Macro_RumbleHold_Sticky" xml:space="preserve"><value>Лепливо (задржување)</value></data>
@@ -3263,9 +3263,9 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Забрзување</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Засилување зависно од брзината. 0 = исклучено (линеарно скалирање). Повисоките вредности ги пропуштаат бавните движења непроменети, а ги засилуваат брзите. Корисно за комбинирање прецизно нишанење со брзи вртења.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Излезна крива</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Го преобликува одзивот. Линеарна = непроменето. Агресивна = x² (бавното останува бавно, брзото се засилува). Опуштена = √x (бавното се засилува, брзото се заситува). Широка / ExtraWide се помеѓу агресивна и заситена. Се комбинира со „Забрзување“.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Го преобликува одзивот. Линеарна = непроменето. Агресивна = x² (бавното останува бавно, брзото се засилува). Опуштена = √x (бавното се засилува, брзото се заситува). Широка / Екстра широка се помеѓу агресивна и заситена. Се комбинира со „Забрзување“.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Единици</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Приказ на единицата за осетливост. „Множител“ е внатрешната × скала (1 = основа). DegPerScreenTurn е во стилот на Steam: степени на физичка ротација на контролерот за едно целосно вртење на екранот.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Приказ на единицата за осетливост. „Множител“ е внатрешната × скала (1 = основа). „Степени по вртење на екранот“ е во стилот на Steam: степени на физичка ротација на контролерот за едно целосно вртење на екранот.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Праг за лесно нишанење</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Отклон на палката за вклучување (0–100%) под кој излезот на жироскопот е нула. 0 = секогаш вклучено. Чувството „жироскоп вклучен при нишанење“ од Steam. Жироскопот работи само кога корисникот ќе ја турне таа палка над прагот.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Жироскоп</value></data>
@@ -3502,7 +3502,7 @@
   <data name="Mapping_MousePositionAnchor" xml:space="preserve"><value>Почни таму каде што почнало управувањето</value></data>
   <data name="Mapping_MousePositionAnchor_Tooltip" xml:space="preserve"><value>Со Влез за управување, палката мери од местото каде што бил покажувачот кога почнало управувањето, како палка на екран на телефон што почнува таму каде што ќе падне прстот. Исклучено, мери од центарот на мониторот на покажувачот.</value></data>
   <data name="Mapping_AxisRelative" xml:space="preserve"><value>Оваа оска се движи релативно</value></data>
-  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>За трекбол или спинер што пријавува колку се свртел. Вклучено, оската држи положба како што прави Поместување на глушецот и ги зема поставките за поместување. SDL чита генерички контролер преку DirectInput, што секоја оска ја чита како положба, па овој прекинувач кажува кои оски се движат вака.</value></data>
+  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>За трекбол или спинер што пријавува колку се свртел. Кога е вклучено, оската држи положба како што прави Поместување на глушецот и ги зема поставките за поместување. SDL чита генерички контролер преку DirectInput, што секоја оска ја чита како положба, па овој прекинувач кажува кои оски се движат вака.</value></data>
   <data name="Mapping_MouseTravelCounts_Centimeters" xml:space="preserve"><value>{0}, {1} см</value></data>
   <data name="Mapping_Preview" xml:space="preserve"><value>Преглед</value></data>
   <data name="Mapping_Preview_Tooltip" xml:space="preserve"><value>Покажува како ова семејство го следи вашиот глушец. Ништо не е мапирано додека не го изберете.</value></data>
@@ -3622,7 +3622,7 @@
   <data name="Profiles_AutoSwitchTitle" xml:space="preserve"><value>Автоматско префрлање</value></data>
   <data name="Profiles_InFront_None_Format" xml:space="preserve"><value>Сега напред: {0}, за него нема поставен профил</value></data>
   <data name="Profiles_InFront_Match_Format" xml:space="preserve"><value>Сега напред: {0}, што вчитува {1}</value></data>
-  <data name="Profiles_InFront_NoGames_Format" xml:space="preserve"><value>Сега напред: {0}, а ниеден профил сè уште нема поставена игра</value></data>
+  <data name="Profiles_InFront_NoGames_Format" xml:space="preserve"><value>Сега напред: {0}, а ниеден профил сѐ уште нема поставена игра</value></data>
   <data name="Profiles_ExternalControlTitle" xml:space="preserve"><value>Надворешно управување</value></data>
   <data name="Profiles_ExternalControlDescription" xml:space="preserve"><value>Стартер или скрипта може да менува профили преку Автоматизација. Профил префрлен на овој начин останува додека програмата не го пушти или додека вие не смените профил.</value></data>
   <data name="Profiles_Automation_Off" xml:space="preserve"><value>Автоматизацијата е исклучена</value></data>
@@ -4085,8 +4085,8 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Pad_Shift_BaseTabLabel" xml:space="preserve"><value>Основен</value></data>
   <data name="Pad_Shift_DialogTitle" xml:space="preserve"><value>Слој</value></data>
   <data name="Pad_Shift_BaseConfigTitle" xml:space="preserve"><value>Конфигурирај основен слој</value></data>
-  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Името, иконата и бојата на основниот слој во менито за слоеви и во редот со слоеви.</value></data>
-  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Името, иконата и бојата на основниот слој во менито за слоеви и во редот со слоеви, и колку долго скокачкиот прозорец ги прикажува.</value></data>
+  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Името, иконата и бојата на основниот слој во скокачкиот прозорец за слојот и во редот со слоеви.</value></data>
+  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Името, иконата и бојата на основниот слој во скокачкиот прозорец за слојот и во редот со слоеви, и колку долго скокачкиот прозорец ги прикажува.</value></data>
   <data name="Pad_Shift_LayerName" xml:space="preserve"><value>Име на слојот</value></data>
   <data name="Pad_Shift_NameLabel" xml:space="preserve"><value>Име</value></data>
   <data name="Pad_Shift_HeldWith" xml:space="preserve"><value>Се држи со</value></data>
@@ -4312,7 +4312,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Pad_Centering_Status_Stopped" xml:space="preserve"><value>Силата е исклучена затоа што воланот продолжи да се тресе или заминуваше од центарот. Извршете го Тестот на отпуштање.</value></data>
   <data name="Pad_Centering_ReleaseTest" xml:space="preserve"><value>Тест на отпуштање</value></data>
   <data name="Pad_Centering_ReleaseTest_Desc" xml:space="preserve"><value>Го мери овој волан и го поставува придушувањето за да се враќа без замавнување преку центарот</value></data>
-  <data name="Pad_Centering_ReleaseTest_NotRun" xml:space="preserve"><value>Сè уште не е извршен</value></data>
+  <data name="Pad_Centering_ReleaseTest_NotRun" xml:space="preserve"><value>Сѐ уште не е извршен</value></data>
   <data name="Pad_Centering_ReleaseTest_Measured" xml:space="preserve"><value>Измерено</value></data>
   <data name="ReleaseTest_Subtitle_Format" xml:space="preserve"><value>Тргнете ги рацете од воланот. PadForge го врти до {0}°, го пушта и снима како се враќа.</value></data>
   <data name="ReleaseTest_Chart_Name_Format" xml:space="preserve"><value>Аголот на воланот во текот на {0} секунди по секое отпуштање.</value></data>
@@ -4451,7 +4451,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Изберете звучни датотеки за пакетот</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Макро</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Макрото што го активира оваа ќелија. Сопствениот режим на активирање на макрото важи додека ќелијата е активирана.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Менито што го отвора оваа ќелија. Ова мени се затвора, а избраното мени се отвора како да е притиснато неговото „Се отвора со“. Избраното мени се затвора според сопствените поставки. Додека неговиот слој не е активен, ќелијата не прави ништо.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Менито што го отвора оваа ќелија. Ова мени се затвора, а избраното мени се отвора како да е притиснато неговото „Се отвора со“. Избраното мени се затвора според сопствените поставки. Додека неговиот слој не е активен, ќелијата не прави ништо. Мени со стил „Радијален прстен“, „Мрежа на допир“ или „Лента со дејства“ се отвора само кога уред доделен на овој слот може да го управува.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Изберете ја иконата на оваа ќелија: емоџи, запис од пакет икони или датотека со слика.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Без икона</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Изберете икона</value></data>
@@ -4635,7 +4635,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions и DependencyInjection.Abstractions, врз кои е изграден MCP C# SDK, од Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Референци за „Далечинско играње“</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Како „Далечинско играње“ ги испраќа сликата и звукот, прима внес и се поврзува, прочитано од Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) и неговиот nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) и ZeroTier (MPL-2.0). Само документација, не се испорачува код.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Како „Далечинско играње“ ги испраќа сликата и звукот, прима внес и се поврзува, прочитано од Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) и неговиот nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) и ZeroTier (MPL-2.0). Само документација, не се испорачува код.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Референци за RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Преклопите прикажани преку RivaTuner Statistics Server, запишани според распоредот на RTSSSharedMemory.h од RivaTuner SDK (не е објавена лиценца), како што го пишуваат CapFrameX (MIT) и RTSSSharedMemoryNET (LGPL-3.0) и како го користат Handheld Companion и steam-deck-tools (CC BY-NC-SA 4.0). Само документација, не се испорачува код.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Референци за потписници на програми</value></data>
@@ -4717,8 +4717,8 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Ds3Pair_InstallFailed" xml:space="preserve"><value>Bluetooth-двигателот за контролерите PlayStation не можеше да се инсталира.</value></data>
   <data name="Ds3Pair_NoRadio" xml:space="preserve"><value>Нема достапно Bluetooth-радио. Вклучете го Bluetooth и обидете се повторно. Спарувањето е потребно само за безжично играње. Контролер поврзан со кабел работи и без него.</value></data>
   <data name="Ds3Pair_Failed" xml:space="preserve"><value>Спарувањето не заврши. Чекорот што не успеа е прикажан погоре.</value></data>
-  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows не можеше повторно да го вчита својот Bluetooth-двигател, бидејќи отстранет Bluetooth-уред сè уште го држи отворен: {0}. Затворете или рестартирајте го секој од нив, па обидете се повторно.</value></data>
-  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows не можеше повторно да го вчита својот Bluetooth-двигател, бидејќи некоја програма сè уште држи отворен отстранет Bluetooth-уред. Затворете ги програмите што пуштаат звук или користат Bluetooth, па обидете се повторно.</value></data>
+  <data name="Ds3Pair_BluetoothHeld" xml:space="preserve"><value>Windows не можеше повторно да го вчита својот Bluetooth-двигател, бидејќи отстранет Bluetooth-уред сѐ уште го држи отворен: {0}. Затворете или рестартирајте го секој од нив, па обидете се повторно.</value></data>
+  <data name="Ds3Pair_BluetoothHeldUnnamed" xml:space="preserve"><value>Windows не можеше повторно да го вчита својот Bluetooth-двигател, бидејќи некоја програма сѐ уште држи отворен отстранет Bluetooth-уред. Затворете ги програмите што пуштаат звук или користат Bluetooth, па обидете се повторно.</value></data>
   <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows не го рестартираше Bluetooth, па спарувањето не е завршено. Затворете ги другите програми што користат Bluetooth, а потоа повторно кликнете „Спари“.</value></data>
   <data name="Common_Close" xml:space="preserve"><value>Затвори</value></data>
   <data name="Nfc_Title" xml:space="preserve"><value>NFC-ознаки</value></data>
@@ -4912,7 +4912,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Префрли на слојот {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Го префрла овој слот на избраниот слој. Слојот останува вклучен до следното префрлување, до активатор „Заклучување“ или „Циклус“, или до менување на профилот. „Основен“ го враќа во основниот слој. Ограничете го ова макро на слој погоре за истото копче да префрла различно во секој слој.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Отвори мени: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Отвора едно од менијата на овој слот како да е притиснато неговото „Се отвора со“. Менито што било отворено на овој слот се затвора, а новото се затвора според сопствените поставки. Додека неговиот слој не е активен, ништо не се случува.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Отвора едно од менијата на овој слот како да е притиснато неговото „Се отвора со“. Менито што било отворено на овој слот се затвора, а новото се затвора според сопствените поставки. Додека неговиот слој не е активен, ништо не се случува. Мени со стил „Радијален прстен“, „Мрежа на допир“ или „Лента со дејства“ се отвора само кога уред доделен на овој слот може да го управува.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED-диода на копчето Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Сјајот на копчето Guide или Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Осветленост на светлечкото копче Guide или Home. Контролерите Xbox One и поновите ја прифаќаат преку USB. Steam Controller од 2015 ја прифаќа при секое поврзување, а сите Steam Controller делат една осветленост. Switch Pro Controller и десните Joy-Con (сами, спарени или во држачот за полнење) ја прифаќаат при секое поврзување.</value></data>
@@ -5193,7 +5193,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="MacroAction_Type_ToggleKey" xml:space="preserve"><value>Префрли тастер</value></data>
   <data name="MacroAction_ToggleKey_Tooltip" xml:space="preserve"><value>Секое извршување го заклучува или отклучува тастерот. Заклучениот тастер останува притиснат до следното извршување или додека макрото не се оневозможи.</value></data>
   <data name="MacroAction_Type_AxisHold" xml:space="preserve"><value>Задржи оска</value></data>
-  <data name="MacroAction_AxisHold_Tooltip" xml:space="preserve"><value>Ја запишува вредноста на оската во секоја рамка во текот на траењето. Со повторување „До пуштање“ оската останува поставена додека не се пушти активирањето.</value></data>
+  <data name="MacroAction_AxisHold_Tooltip" xml:space="preserve"><value>Ја запишува вредноста на оската во секој кадар во текот на траењето. Со повторување „До пуштање“ оската останува поставена додека не се пушти активирањето.</value></data>
   <data name="MacroAction_HoldAxis_Format" xml:space="preserve"><value>Задржи {0} = {1} ({2} ms)</value></data>
   <data name="MacroAction_Type_MouseWheelTap" xml:space="preserve"><value>Чекор на тркалцето на глушецот</value></data>
   <data name="MacroAction_MouseWheelTap_Tooltip" xml:space="preserve"><value>Испраќа еден чекор на тркалцето на глушецот при секое извршување. Вредноста е бројот на чекори со знак (позитивните лизгаат нагоре или надесно).</value></data>
@@ -5206,7 +5206,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="MacroAction_ToggleMouseButton_Tooltip" xml:space="preserve"><value>Секое извршување го заклучува или отклучува копчето на глушецот. Заклученото копче останува притиснато до следното извршување или додека макрото не се оневозможи.</value></data>
   <data name="MacroAction_ToggleMouseButton_Format" xml:space="preserve"><value>Префрли глушец {0}</value></data>
   <data name="MacroAction_Type_ToggleVcAxis" xml:space="preserve"><value>Префрли оска</value></data>
-  <data name="MacroAction_ToggleVcAxis_Tooltip" xml:space="preserve"><value>Секое извршување ја заклучува или отклучува вредноста на оската. Додека е заклучена, оската се запишува во секоја рамка до следното извршување или додека макрото не се оневозможи.</value></data>
+  <data name="MacroAction_ToggleVcAxis_Tooltip" xml:space="preserve"><value>Секое извршување ја заклучува или отклучува вредноста на оската. Додека е заклучена, оската се запишува во секој кадар до следното извршување или додека макрото не се оневозможи.</value></data>
   <data name="MacroAction_ToggleVcAxis_Format" xml:space="preserve"><value>Префрли {0} = {1}</value></data>
   <data name="MacroAction_Type_RepeatVcAxisWhileHeld" xml:space="preserve"><value>Повторувај оска додека се држи</value></data>
   <data name="MacroAction_RepeatVcAxisWhileHeld_Tooltip" xml:space="preserve"><value>Додека се држи активирањето, ја поставува вредноста на оската во правоаголен бран вклучено/исклучено со поставениот интервал.</value></data>
@@ -5218,7 +5218,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Macro_PulseWhileLatched" xml:space="preserve"><value>Пулсирај додека е заклучено</value></data>
   <data name="Macro_PulseWhileLatched_Tooltip" xml:space="preserve"><value>Додека е заклучено, излезот пулсира вклучено и исклучено на интервалот за повторување наместо постојано да се држи.</value></data>
   <data name="MacroAction_Type_AxisAdd" xml:space="preserve"><value>Додавање на оска (релативно)</value></data>
-  <data name="MacroAction_AxisAdd_Tooltip" xml:space="preserve"><value>Ја додава вредноста со знак врз она што мапирањето веќе го запишало во оската, во секоја рамка во текот на траењето. Негативните вредности одземаат. Кај тригерите се додава на скалата на повлекување (100% = целосно повлечен).</value></data>
+  <data name="MacroAction_AxisAdd_Tooltip" xml:space="preserve"><value>Ја додава вредноста со знак врз она што мапирањето веќе го запишало во оската, во секој кадар во текот на траењето. Негативните вредности одземаат. Кај тригерите се додава на скалата на повлекување (100% = целосно повлечен).</value></data>
   <data name="MacroAction_Type_AxisSetLatched" xml:space="preserve"><value>Постави оска (заклучено)</value></data>
   <data name="MacroAction_AxisSetLatched_Tooltip" xml:space="preserve"><value>Ја држи оската на вредноста додека не се ослободи, и по прекините на комбото. Извршувањето на друг заклучен чекор на истата оска ја заменува вредноста, па чекорите одделени со „Прекин на комбо“ градат скала притисок по притисок. „Ослободи заклучени оски“ ја враќа оската на физичка контрола.</value></data>
   <data name="MacroAction_Type_AxisLatchRelease" xml:space="preserve"><value>Ослободи заклучени оски</value></data>
@@ -6039,7 +6039,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="About_ThemeArtEnterpriseD" xml:space="preserve"><value>Слика на тема: USS Enterprise-D</value></data>
   <data name="About_ThemeArtEnterpriseDDesc" xml:space="preserve"><value>Кадар од Star Trek: Следната генерација: сликата на темата Starfleet од Star Trek. Пронајдена на Memory Alpha.</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Екрани на тастатурата</value></data>
-  <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Црта на екраните вградени во тастатурите GamePanel на Logitech и во Mad Catz S.T.R.I.K.E. 7, како и на телефон преку Logitech Arx Control: профилот, часовник, време на играње, штоперица, слика или бојата на светлосната лента на DualShock 4 или DualSense. Секој екран добива свој ред на страницата Уреди, каде што поставуваш што прикажува. Тастерите покрај екранот се копчиња на неговиот ред.</value></data>
+  <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Црта на екраните вградени во тастатурите GamePanel на Logitech и во Mad Catz S.T.R.I.K.E. 7, како и на телефон преку Logitech Arx Control: профилот, часовник, време на играње, штоперица, слика или бојата на светлосната лента на DualShock 4 или DualSense. Секој екран добива свој ред на страницата Уреди, каде што поставувате што прикажува. Тастерите покрај екранот се копчиња на неговиот ред.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>Управувај со екраните на тастатурата</value></data>
   <data name="Settings_KeyboardScreensTooltip" xml:space="preserve"><value>Црта на екраните на Logitech G15, G15 v2, G510, G13, Z-10, GamePanel и G19, на Arx Control и на Mad Catz S.T.R.I.K.E. 7. Додека работи Logitech Gaming Software, PadForge црта преку него. Без него, PadForge ги запишува монохроматските екрани преку HID и го врзува WinUSB за интерфејсот на екранот на G19. Исклучувањето го враќа екранот на G19 на Windows.</value></data>
   <data name="KeyboardScreens_Configure_Monochrome" xml:space="preserve"><value>Монохроматски екран…</value></data>
@@ -6082,12 +6082,12 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="KeyboardScreens_Status_ArxNotRunning" xml:space="preserve"><value>стартувај го Logitech Gaming Software</value></data>
   <data name="KeyboardScreens_Status_ArxWaiting" xml:space="preserve"><value>чека телефон со Arx Control</value></data>
   <data name="KeyboardScreens_Status_ArxOnPhone" xml:space="preserve"><value>на телефон</value></data>
-  <data name="KeyboardScreens_Status_Strike7NoLibrary" xml:space="preserve"><value>бара Strike7API.dll, затоа преземи ја или избери копија</value></data>
+  <data name="KeyboardScreens_Status_Strike7NoLibrary" xml:space="preserve"><value>бара Strike7API.dll, затоа преземете ја или изберете копија</value></data>
   <data name="KeyboardScreens_Status_Strike7Changed" xml:space="preserve"><value>преземената Strike7API.dll се променила, затоа преземи ја повторно</value></data>
   <data name="KeyboardScreens_Status_Strike7NeedsRuntime" xml:space="preserve"><value>бара извршна околина Microsoft Visual C++ 2008</value></data>
   <data name="KeyboardScreens_Status_Strike7LoadFailed" xml:space="preserve"><value>Strike7API.dll не можеше да се вчита</value></data>
-  <data name="KeyboardScreens_Status_Strike7NotRunning" xml:space="preserve"><value>стартувај го софтверот S.T.R.I.K.E. 7</value></data>
-  <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>избери PadForge на екранот V.E.N.O.M.</value></data>
+  <data name="KeyboardScreens_Status_Strike7NotRunning" xml:space="preserve"><value>стартувајте го софтверот S.T.R.I.K.E. 7</value></data>
+  <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>изберете PadForge на екранот V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>на екранот V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>не е пронајден екран</value></data>
   <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, нема боја на светлосната лента</value></data>
@@ -6110,7 +6110,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="KeyboardScreen_Hint_ProfilePicture" xml:space="preserve"><value>Екранот ја прикажува сопствената слика на активниот профил или неговото име кога нема слика. Секој профил ја чува својата слика.</value></data>
   <data name="KeyboardScreen_Hint_Clock" xml:space="preserve"><value>Екранот го прикажува времето од денот.</value></data>
   <data name="KeyboardScreen_Hint_PlayTime" xml:space="preserve"><value>Екранот ги прикажува часовите и минутите откако се префрли активниот профил. Профилот врзан за програмата на една игра се префрла кога играта ќе се стартува, па бројачот ја мери таа сесија. Под стандардниот профил брои од стартот на механизмот.</value></data>
-  <data name="KeyboardScreen_Hint_Picture" xml:space="preserve"><value>Екранот прикажува слика што ја избираш, во нејзината големина. Слика поголема од екранот прикажува прозорец со големина на екранот, што го поместува макрото Помести ја сликата на екранот на тастатурата. На S.T.R.I.K.E. 7 го поместува и прст влечен по екранот.</value></data>
+  <data name="KeyboardScreen_Hint_Picture" xml:space="preserve"><value>Екранот прикажува слика што ја избирате, во нејзината големина. Слика поголема од екранот прикажува прозорец со големина на екранот, што го поместува макрото Помести ја сликата на екранот на тастатурата. На S.T.R.I.K.E. 7 го поместува и прст влечен по екранот.</value></data>
   <data name="KeyboardScreen_Hint_Stopwatch" xml:space="preserve"><value>Екранот ја прикажува штоперицата, која макрото Штоперица ја стартува, паузира и ресетира. Секој екран ја прикажува истата штоперица.</value></data>
   <data name="KeyboardScreen_Hint_Lightbar" xml:space="preserve"><value>Екранот ја прикажува бојата на светлосната лента на DualShock 4 или DualSense во најнискиот слот што го напојува овој екран, или во најнискиот слот од сите кога не напојува ниеден. Монохроматскиот екран ја прикажува нејзината осветленост како шара од точки. Додека боја не стигне до светлосна лента, PadForge не прикажува ништо.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Екранот ги листа мапираните уреди што не се поврзани, по имињата што ги покажува страницата Уреди, и кажува Сите поврзани кога ниту еден не недостасува.</value></data>
@@ -6125,11 +6125,11 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Status_Strike7LibraryPicked_Format" xml:space="preserve"><value>S.T.R.I.K.E. 7 сега ја вчитува {0}.</value></data>
   <data name="Status_InstallingVc2008" xml:space="preserve"><value>Се презема и инсталира извршната околина Microsoft Visual C++ 2008…</value></data>
   <data name="Status_Strike7SdkHashMismatch" xml:space="preserve"><value>Преземениот SDK за S.T.R.I.K.E. 7 не одговара на познатиот SHA-256, затоа ништо од него не е зачувано.</value></data>
-  <data name="Status_Vc2008RuntimeMissing" xml:space="preserve"><value>Извршната околина Visual C++ 2008 сè уште недостасува откако работеше нејзиниот инсталатор.</value></data>
+  <data name="Status_Vc2008RuntimeMissing" xml:space="preserve"><value>Извршната околина Visual C++ 2008 сѐ уште недостасува откако работеше нејзиниот инсталатор.</value></data>
   <data name="MacroAction_Type_ShowKeyboardScreen" xml:space="preserve"><value>Прикажи на екранот на тастатурата</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Tooltip" xml:space="preserve"><value>Пушта слики на секој екран на тастатурата од избраниот вид што го напојува овој слот, па го враќа секој екран на неговиот режим. Оверлејот на екранот ги зема од кој било слот.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Format" xml:space="preserve"><value>Прикажи слики на {0}: {1} × {2} ms, број на повторувања {3}</value></data>
-  <data name="MacroAction_ShowKeyboardScreen_Hint" xml:space="preserve"><value>Сликите се прилагодуваат на екранот: 160 на 43 црно-бели пиксели на монохроматски екран, 320 на 240 на екранот на G19 и 480 на 320 за Arx Control и S.T.R.I.K.E. 7. Оверлејот на екранот ја задржува формата на секоја слика, до 800 пиксели на подолгата страна. Една десетинка секунда е најкраткото време по слика. Број на повторувања 0 продолжува да игра сè додека не дојде друг макро Прикажи на екранот на тастатурата или Режим на екранот на тастатурата.</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hint" xml:space="preserve"><value>Сликите се прилагодуваат на екранот: 160 на 43 црно-бели пиксели на монохроматски екран, 320 на 240 на екранот на G19 и 480 на 320 за Arx Control и S.T.R.I.K.E. 7. Оверлејот на екранот ја задржува формата на секоја слика, до 800 пиксели на подолгата страна. Една десетинка секунда е најкраткото време по слика. Број на повторувања 0 продолжува да игра сѐ додека не дојде друг макро Прикажи на екранот на тастатурата или Режим на екранот на тастатурата.</value></data>
   <data name="MacroAction_Type_KeyboardScreenMode" xml:space="preserve"><value>Режим на екранот на тастатурата</value></data>
   <data name="MacroAction_KeyboardScreenMode_Tooltip" xml:space="preserve"><value>Го префрла секој екран на тастатурата од избраниот вид што го напојува овој слот на друг режим и го задржува како поставка на тој екран. Оверлејот на екранот го зема од кој било слот.</value></data>
   <data name="MacroAction_KeyboardScreenMode_Format" xml:space="preserve"><value>{0} прикажува {1}</value></data>
@@ -6266,11 +6266,11 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>Вие, вашите модератори или двајца други гледачи</value></data>
   <data name="TwitchChat_Pause" xml:space="preserve"><value>Паузирај</value></data>
   <data name="TwitchChat_Resume" xml:space="preserve"><value>Продолжи</value></data>
-  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Ја запира командата што се игра, ја брише редицата и ги игнорира командите од четот додека не продолжите.</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Ја запира командата што се извршува, ја брише редицата и ги игнорира командите од четот додека не продолжите.</value></data>
   <data name="TwitchChat_Skip" xml:space="preserve"><value>Прескокни</value></data>
-  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Ја запира командата што се игра. Започнува следната во редицата.</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Ја запира командата што се извршува. Започнува следната во редицата.</value></data>
   <data name="TwitchChat_ClearLine" xml:space="preserve"><value>Исчисти ја редицата</value></data>
-  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Ги отфрла командите што чекаат во редицата. Онаа што се игра завршува.</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Ги отфрла командите што чекаат во редицата. Онаа што се извршува завршува.</value></data>
   <data name="TwitchChat_EndClaim" xml:space="preserve"><value>Заврши преземање</value></data>
   <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>Го завршува единственото управување што гледач го презел со !claim.</value></data>
   <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>Внесете го името на вашиот канал.</value></data>
@@ -6281,7 +6281,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>Паузирано.</value></data>
   <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>Додајте ја оваа адреса во OBS како извор на прелистувач.</value></data>
   <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>Сликата бара Веб-контролер и неговата обична HTTP адреса. Вклучете Опслужувај и обичен HTTP на страницата Веб-контролер, под Повеќе. Само овој компјутер е доволно за OBS на овој компјутер.</value></data>
-  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Гледачите се менуваат со !claim, а команда прескокнуваат со !skip. Во редицата чекаат најновите 20 команди, а една команда се игра најмногу 10 секунди.</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Гледачите се менуваат со !claim, а команда прескокнуваат со !skip. Во редицата чекаат најновите 20 команди, а една команда се извршува најмногу 10 секунди.</value></data>
   <data name="TwitchChat_ManageButton" xml:space="preserve"><value>Управувај со команди за чет</value></data>
   <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>Команди за чет</value></data>
   <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>Секој збор е копче во редот Twitch чет. Гледачот го пишува со извичник.</value></data>
@@ -6458,7 +6458,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Dashboard_EnableScreenOverlay" xml:space="preserve"><value>Овозможи оверлеј на екранот</value></data>
   <data name="Dashboard_ScreenOverlayChoose" xml:space="preserve"><value>Избери што прикажува…</value></data>
   <data name="Dashboard_ScreenOverlayWindowTitle" xml:space="preserve"><value>PadForge оверлеј на екранот</value></data>
-  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Сè уште нема што да се прикаже. Изберете што прикажува на страницата Оверлеј на екранот, под Додатоци.</value></data>
+  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Сѐ уште нема што да се прикаже. Изберете што прикажува на страницата Оверлеј на екранот, под Додатоци.</value></data>
   <data name="Macro_EveryCrosshair" xml:space="preserve"><value>Секој нишан</value></data>
   <data name="Macro_Crosshair" xml:space="preserve"><value>Нишан</value></data>
   <data name="MacroAction_ToggleScreenOverlay" xml:space="preserve"><value>Прикажи/скриј оверлеј на екранот</value></data>
@@ -6469,9 +6469,9 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="KeyboardScreen_Hint_ProfilePicture_Overlay" xml:space="preserve"><value>Оверлејот ја прикажува сопствената слика на активниот профил или неговото име кога нема слика. Секој профил ја чува својата слика.</value></data>
   <data name="KeyboardScreen_Hint_Clock_Overlay" xml:space="preserve"><value>Оверлејот го прикажува времето од денот.</value></data>
   <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>Оверлејот ги прикажува часовите и минутите откако се префрли активниот профил. Профилот врзан за програмата на една игра се префрла кога играта ќе се стартува, па бројачот ја мери таа сесија. Под стандардниот профил брои од стартот на механизмот.</value></data>
-  <data name="KeyboardScreen_Hint_Picture_Overlay" xml:space="preserve"><value>Оверлејот прикажува слика што ја избираш, зголемена или намалена за да го исполни својот прозорец, со зачувани пропорции. Над 100 проценти зум прикажува дел од сликата, за карта. Макрото Помести ја сликата на екранот на тастатурата го поместува тој дел, а исто го прави и влечењето со левото копче на глувчето додека PadForge е пред другите прозорци.</value></data>
+  <data name="KeyboardScreen_Hint_Picture_Overlay" xml:space="preserve"><value>Оверлејот прикажува слика што ја избирате, зголемена или намалена за да го исполни својот прозорец, со зачувани пропорции. Над 100 проценти зум прикажува дел од сликата, за карта. Макрото Помести ја сликата на екранот на тастатурата го поместува тој дел, а исто го прави и влечењето со левото копче на глувчето додека PadForge е пред другите прозорци.</value></data>
   <data name="KeyboardScreen_Hint_Stopwatch_Overlay" xml:space="preserve"><value>Оверлејот ја прикажува штоперицата, која макрото Штоперица ја стартува, паузира и ресетира. Тоа е истата штоперица што ја прикажува секој екран на тастатурата.</value></data>
-  <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>Оверлејот ја прикажува бојата на светлосната лента на DualShock 4 или DualSense во слотот што го избираш овде или во најнискиот слот со боја. Додека боја не стигне до светлосна лента, не прикажува ништо.</value></data>
+  <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>Оверлејот ја прикажува бојата на светлосната лента на DualShock 4 или DualSense во слотот што го избирате овде или во најнискиот слот со боја. Додека боја не стигне до светлосна лента, не прикажува ништо.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Оверлејот ги листа мапираните уреди што не се поврзани, по имињата што ги покажува страницата Уреди, и кажува Сите поврзани кога ниту еден не недостасува.</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Оверлеј на екранот {0}</value></data>
   <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Додај оверлеј</value></data>
@@ -6568,13 +6568,13 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD ги чува своите нишани во свои поставки, а не во конфигурацијата. Поставете ги вашите на страницата Нишан.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Треперењето и тресењето на стиковите не се пренесоа.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Точките на активирање на аналогните тастери не се пренесоа.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD го испраќаше овој контролер до друг уред преку адаптер. PadForge го пушта на овој компјутер, а Далечинска врска го испраќа до друг компјутер на кој работи PadForge.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD го испраќаше овој контролер до друг уред преку адаптер. PadForge го користи на овој компјутер, а Далечинска врска го испраќа до друг компјутер на кој работи PadForge.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge чита два стика, а овде се именува трет.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Емулацијата на воланот не се пренесе. Мапирајте го воланот во делот „Мапирања“.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Овој профил именува посебна акција што недостасува во Actions.xml покрај неговата папка Profiles: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Оваа поставка не се пренесе: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD спречуваше овие влезови да стигнат до Windows. Вклучете Блокирај мапирани влезови за {0} на страницата Уреди, што ги запира оние што овој профил ги мапира.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Потврдува кога стикот ќе се врати во центар или кога слојот ќе заврши. Копчето Примени на reWASD не се користи.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Потврдува кога ќе го пуштите управувањето или кога слојот ќе заврши. Копчето Примени на reWASD не се користи.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Оваа датотека одржува два контролера одделно. Во PadForge, секој контролер на слотот ги активира овие мапирања.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Брзината на движење или нагло движење не се пренесоа.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Овие не се пренесоа. Поставете ги во делот „Движење и допир“.</value></data>
@@ -6762,7 +6762,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Кој било влез на уред доделен на овој слот, вклучувајќи гест на допирна табла или ќелија на меню, или два држени заедно. Истиот влез ја затвора тастатурата, освен ако го користи и некоја контрола на тастатурата. Празно значи дека ниту еден нејзин сопствен влез не ја отвора.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Ресетирај „Се отвора со“</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Отвори за текстуални полиња</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Во апликациите и прелистувачите на Windows, без копче. Игрите цртаат свои текстуални полиња, па во игра се отвора со влезот погоре, или со неговиот слој кога е вклучено „Слојот го држи менито отворено“.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Во апликациите и прелистувачите на Windows, без копче. Игрите цртаат свои текстуални полиња, кои не ја отвораат тастатурата.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Предни копчиња</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Контроли на тастатурата</value></data>
@@ -6874,7 +6874,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Extras_Automation_SaveZip" xml:space="preserve"><value>Зачувај ја вештината како ZIP…</value></data>
   <data name="Extras_Automation_OpenSettings" xml:space="preserve"><value>Отвори ја неговата датотека со поставки</value></data>
   <data name="Extras_Automation_ZipSaved_Format" xml:space="preserve"><value>Зачувано. Во {0} додајте {1} под {2}.</value></data>
-  <data name="Extras_Automation_NoSettingsFile_Format" xml:space="preserve"><value>{0} сè уште нема датотека со поставки. Додај создава една.</value></data>
+  <data name="Extras_Automation_NoSettingsFile_Format" xml:space="preserve"><value>{0} сѐ уште нема датотека со поставки. Додај создава една.</value></data>
   <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge не наоѓа асистентска програма на овој компјутер чиј производител документира поставување на Windows. Копирај поставки под Повеќе работи за секој друг.</value></data>
   <data name="Extras_Automation_CheckFailed_Format" xml:space="preserve"><value>PadForge не можеше да ги провери асистентските програми: {0}</value></data>
   <data name="Extras_Automation_State_NotAdded" xml:space="preserve"><value>Не е додаден.</value></data>
@@ -6909,7 +6909,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}. {1}. {2}</value></data>
   <data name="Automation_Allowed_ConnectedNow" xml:space="preserve"><value>Поврзана сега.</value></data>
   <data name="Automation_Allowed_LastUsed_Format" xml:space="preserve"><value>Последно користена {0}.</value></data>
-  <data name="Automation_Allowed_NeverUsed" xml:space="preserve"><value>Сè уште не е користена.</value></data>
+  <data name="Automation_Allowed_NeverUsed" xml:space="preserve"><value>Сѐ уште не е користена.</value></data>
   <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Поврзани: {0}. Кликнете за да ја отворите Автоматизација.</value></data>
   <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>На овој компјутер: {0}. Од веб: {1}. Кликнете за да ја отворите Автоматизација.</value></data>
   <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Поврзани од веб: {0}. Кликнете за да ја отворите Автоматизација.</value></data>
@@ -7036,7 +7036,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="ControllerDatabase_AddRows" xml:space="preserve"><value>Додај редови од датотека или од клипбордот…</value></data>
   <data name="ControllerDatabase_Rows_Format" xml:space="preserve"><value>Редови: {0:N0}, вашите пред секој друг извор.</value></data>
   <data name="ControllerDatabase_Rows_One_Format" xml:space="preserve"><value>{0:N0} ред, вашиот пред секој друг извор.</value></data>
-  <data name="ControllerDatabase_MineNone" xml:space="preserve"><value>Сè уште ниту еден.</value></data>
+  <data name="ControllerDatabase_MineNone" xml:space="preserve"><value>Сѐ уште ниту еден.</value></data>
   <data name="ControllerDatabase_ProfileRows_Format" xml:space="preserve"><value>Вашата променлива SDL_GAMECONTROLLERCONFIG содржи редови што PadForge не ги чува: {0}. Додај редови од датотека или од клипбордот се отвора со нив.</value></data>
   <data name="ControllerDatabase_ProfileRows_One_Format" xml:space="preserve"><value>Вашата променлива SDL_GAMECONTROLLERCONFIG содржи ред што PadForge не го чува: {0}. Додај редови од датотека или од клипбордот се отвора со него.</value></data>
   <data name="ControllerDatabase_InUseAtOnce" xml:space="preserve"><value>Веднаш во употреба.</value></data>
@@ -7072,7 +7072,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Web_Helper_Starting" xml:space="preserve"><value>Се стартува веб помошникот на PadForge.</value></data>
   <data name="Web_Helper_Retrying_Format" xml:space="preserve"><value>Веб помошникот на PadForge запре ({0}). PadForge продолжува да се обидува да го стартува.</value></data>
   <data name="Web_Address_Label" xml:space="preserve"><value>Адреса</value></data>
-  <data name="Web_Address_None" xml:space="preserve"><value>Сè уште нема јавна адреса.</value></data>
+  <data name="Web_Address_None" xml:space="preserve"><value>Сѐ уште нема јавна адреса.</value></data>
   <data name="Web_Address_AddToClaude" xml:space="preserve"><value>Додај во Claude</value></data>
   <data name="Web_Address_Copied" xml:space="preserve"><value>Копирано.</value></data>
   <data name="Web_Accept_Label" xml:space="preserve"><value>Прифати нов веб асистент</value></data>
@@ -7082,11 +7082,11 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Web_Accept_Off" xml:space="preserve"><value>Не прифаќа. Почни да прифаќаш го отвора за пет минути.</value></data>
   <data name="Web_Accept_Hint" xml:space="preserve"><value>Додајте ја адресата во асистентот и најавете се. Секоја најава покажува свој шестцифрен код на својата страница за најава и на прашалната картичка на PadForge. Дозволете ја само кога двата кода се совпаѓаат. Во други моменти најавата се одбива и ништо не ве прашува.</value></data>
   <data name="Web_Allowed_Label" xml:space="preserve"><value>Дозволени на веб</value></data>
-  <data name="Web_Allowed_None" xml:space="preserve"><value>Сè уште ниту еден.</value></data>
+  <data name="Web_Allowed_None" xml:space="preserve"><value>Сѐ уште ниту еден.</value></data>
   <data name="Web_Allowed_ReturnsTo_Format" xml:space="preserve"><value>Неговата најава се вратила на {0}.</value></data>
   <data name="Web_Allowed_CallsItself_Format" xml:space="preserve"><value>Се нарекува {0}.</value></data>
   <data name="Web_Allowed_When_Format" xml:space="preserve"><value>Дозволен {0}, последно користен {1}.</value></data>
-  <data name="Web_Allowed_WhenNew_Format" xml:space="preserve"><value>Дозволен {0}, сè уште не е користен.</value></data>
+  <data name="Web_Allowed_WhenNew_Format" xml:space="preserve"><value>Дозволен {0}, сѐ уште не е користен.</value></data>
   <data name="Web_Allowed_Revoke" xml:space="preserve"><value>Повлечи</value></data>
   <data name="Web_Footnote" xml:space="preserve"><value>PadForge презема програма за тунел само за ChatGPT Secure MCP Tunnel. Веб асистент работи на нивото погоре.</value></data>
   <data name="Web_Ask_Title_Format" xml:space="preserve"><value>Да се дозволи {0} да работи со PadForge од веб?</value></data>
@@ -7114,7 +7114,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Extras_Automation_Scripts_Hint" xml:space="preserve"><value>Инсталирај ја става библиотеката на PadForge таму каде што ја наоѓа тој јазик. Скрипта што ја вчитува ги чита уредите и управува со мапирањата на нивото погоре.</value></data>
   <data name="Extras_More_Scripts" xml:space="preserve"><value>Зачувај библиотека каде било</value></data>
   <data name="Extras_Automation_Scripts_Installed" xml:space="preserve"><value>Инсталирани копии</value></data>
-  <data name="Extras_Automation_Scripts_RemoveAll" xml:space="preserve"><value>Отстрани сè</value></data>
+  <data name="Extras_Automation_Scripts_RemoveAll" xml:space="preserve"><value>Отстрани сѐ</value></data>
   <data name="Extras_Automation_Scripts_Removed" xml:space="preserve"><value>Отстрането.</value></data>
   <data name="Extras_Automation_Scripts_State_Current_Format" xml:space="preserve"><value>Библиотеката на PadForge е инсталирана за {0} и е ажурна. Секоја скрипта почнува со {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_Older_Format" xml:space="preserve"><value>Библиотеката на PadForge за {0} се разликува од копијата во овој PadForge.</value></data>
@@ -7157,7 +7157,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Net_NoAddress" xml:space="preserve"><value>Овој компјутер сега нема адреса на приватна мрежа.</value></data>
   <data name="Net_Keys_Label" xml:space="preserve"><value>Асистенти на оваа мрежа</value></data>
   <data name="Net_Key_Line_Format" xml:space="preserve"><value>{0}. Неговиот клуч е направен {1}, последно користен {2}.</value></data>
-  <data name="Net_Key_LineNew_Format" xml:space="preserve"><value>{0}. Неговиот клуч е направен {1}, сè уште не е користен.</value></data>
+  <data name="Net_Key_LineNew_Format" xml:space="preserve"><value>{0}. Неговиот клуч е направен {1}, сѐ уште не е користен.</value></data>
   <data name="Net_When_Today_Format" xml:space="preserve"><value>денес во {0}</value></data>
   <data name="Net_When_Day_Format" xml:space="preserve"><value>на {0} во {1}</value></data>
   <data name="Net_When_Time_Format" xml:space="preserve"><value>во {0}</value></data>
@@ -7188,20 +7188,20 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Reach_All" xml:space="preserve"><value>Целиот PadForge</value></data>
   <data name="Reach_Own" xml:space="preserve"><value>Само неговите уреди и избраните</value></data>
   <data name="Reach_Pick" xml:space="preserve"><value>Избери уреди…</value></data>
-  <data name="Reach_Line_Format" xml:space="preserve"><value>Управува со своите уреди и {0}. Сè уште ги чита сите уреди.</value></data>
-  <data name="Reach_Line_Own" xml:space="preserve"><value>Управува само со своите уреди. Сè уште ги чита сите уреди.</value></data>
-  <data name="Reach_LocalCommands" xml:space="preserve"><value>Командите од командната линија сè уште стигнуваат до PadForge, како за секоја програма.</value></data>
+  <data name="Reach_Line_Format" xml:space="preserve"><value>Управува со своите уреди и {0}. Сѐ уште ги чита сите уреди.</value></data>
+  <data name="Reach_Line_Own" xml:space="preserve"><value>Управува само со своите уреди. Сѐ уште ги чита сите уреди.</value></data>
+  <data name="Reach_LocalCommands" xml:space="preserve"><value>Командите од командната линија сѐ уште стигнуваат до PadForge, како за секоја програма.</value></data>
   <data name="Automation_Consent_OwnDevices" xml:space="preserve"><value>Бара да управува само со своите уреди.</value></data>
   <data name="Automation_Consent_AsksOnceReach" xml:space="preserve"><value>Прашува само еднаш. Можете да го отстраните или да го смените неговиот досег на страницата Автоматизација.</value></data>
   <data name="Reach_Pick_Title" xml:space="preserve"><value>Избор на уреди</value></data>
-  <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} смее да управува со своите уреди и со оние што ќе ги штиклирате. Сè уште ги чита сите уреди.</value></data>
+  <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} смее да управува со своите уреди и со оние што ќе ги штиклирате. Сѐ уште ги чита сите уреди.</value></data>
   <data name="Reach_Pick_None" xml:space="preserve"><value>Нема уреди на страницата Уреди.</value></data>
   <data name="Web_ChatGpt_ReadyReported" xml:space="preserve"><value>Работи, а tunnel-client јавува дека е подготвен. Се стартува повторно со PadForge.</value></data>
   <data name="Web_ChatGpt_NotReadyYet" xml:space="preserve"><value>Работи. tunnel-client сега не јавува дека е подготвен.</value></data>
   <data name="Web_ChatGpt_Downloading" xml:space="preserve"><value>Се презема tunnel-client на OpenAI и се проверува според SHA-256 збировите на неговото издание.</value></data>
   <data name="Web_ChatGpt_DownloadFailed_Format" xml:space="preserve"><value>tunnel-client не може да се преземе: {0}. Изберете го тунелот повторно за да пробате пак.</value></data>
   <data name="Web_ChatGpt_Needs" xml:space="preserve"><value>Залепете подолу клуч за извршување и ID на тунел и тунелот се стартува.</value></data>
-  <data name="Web_ChatGpt_Missing" xml:space="preserve"><value>tunnel-client на OpenAI сè уште не е на овој компјутер. Изберете го тунелот повторно за да го преземете.</value></data>
+  <data name="Web_ChatGpt_Missing" xml:space="preserve"><value>tunnel-client на OpenAI сѐ уште не е на овој компјутер. Изберете го тунелот повторно за да го преземете.</value></data>
   <data name="Web_ChatGpt_KeyLabel" xml:space="preserve"><value>Клуч за извршување</value></data>
   <data name="Web_ChatGpt_KeyHint" xml:space="preserve"><value>Ограничен, со Tunnels Read and Use.</value></data>
   <data name="Web_ChatGpt_MakeOne" xml:space="preserve"><value>Направи</value></data>
@@ -7226,12 +7226,12 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Answer_Pair_Qr" xml:space="preserve"><value>Код за скенирање со камерата на уредот</value></data>
   <data name="Answer_Pair_Hidden" xml:space="preserve"><value>Скриен од снимање на екранот, па само вие можете да го скенирате.</value></data>
   <data name="Answer_Pair_Open_Format" xml:space="preserve"><value>Или отворете {0} на уредот и впишете го овој код:</value></data>
-  <data name="Answer_Pair_Until_Format" xml:space="preserve"><value>Кодот важи еднаш, до {0}. Пет погрешни обиди го затвораат, а QR кодот сè уште работи.</value></data>
+  <data name="Answer_Pair_Until_Format" xml:space="preserve"><value>Кодот важи еднаш, до {0}. Пет погрешни обиди го затвораат, а QR кодот сѐ уште работи.</value></data>
   <data name="Answer_Pair_Starting" xml:space="preserve"><value>Се стартува адресата на веб контролерот…</value></data>
   <data name="Answer_Pair_NoPage_Format" xml:space="preserve"><value>Страницата не може да се отвори: {0}.</value></data>
   <data name="Answer_NoPrivateAddress" xml:space="preserve"><value>Овој компјутер нема адреса на приватна мрежа.</value></data>
   <data name="Answer_Pair_NotHidden" xml:space="preserve"><value>Windows не сакаше да го скрие овој прозорец од снимање на екранот, па не прикажува код.</value></data>
-  <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>Впишаниот код е затворен по пет погрешни обиди. QR кодот сè уште работи до {0}.</value></data>
+  <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>Впишаниот код е затворен по пет погрешни обиди. QR кодот сѐ уште работи до {0}.</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>Кодот истече. Спари уред прави нов.</value></data>
   <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge чува најмногу {0} мрежен клуч. Прво повлечете го.</value></data>
   <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Заштеда на енергија</value></data>
@@ -7384,10 +7384,10 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Workshop_Tr_OutputJoystickUnrouted" xml:space="preserve"><value>output_joystick {0} го праќа парот оски ни кон палката ни кон глушецот, па ништо не се мапира</value></data>
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>секоја насока се држи додека е притисната (аналогната емулација на Steam ја вклучува и исклучува во пулсови, подолги колку што е притисната подалеку)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>активатор за благ притисок на влез без аналогно читање (Steam никогаш не го активира)</value></data>
-  <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Во reWASD, {0} сè уште стигнува до Windows бидејќи датотеката го мапира без отмапирање. Кога е вклучено Блокирај мапирани влезови, PadForge го запира.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Неговите подменија станаа посебни менија. Секое се отвора кога ќе ја пуштите палката на неговиот слот.</value></data>
-  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows ги обликува {0} на радијалниот стик според аголот на притисокот. Картичката на стикот во PadForge го игра правиот притисок исто, а дијагоналниот поинаку.</value></data>
-  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows ја намалува мртвата зона на жироскопот на секоја оска според аголот на движењето. PadForge ја одзема целата мртва зона од секоја оска, па правото движење се игра исто, а бавното дијагонално почнува подоцна.</value></data>
+  <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Во reWASD, {0} сѐ уште стигнува до Windows бидејќи датотеката го мапира без отмапирање. Кога е вклучено Блокирај мапирани влезови, PadForge го запира.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Неговите подменија станаа посебни менија. Секое се отвора кога ќе го пуштите управувањето на неговиот слот.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows ги обликува {0} на радијалниот стик според аголот на притисокот. Картичката на стикот во PadForge го обработува правиот притисок исто, а дијагоналниот поинаку.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows ја намалува мртвата зона на жироскопот на секоја оска според аголот на движењето. PadForge ја одзема целата мртва зона од секоја оска, па правото движење се однесува исто, а бавното дијагонално почнува подоцна.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Слоевите го подесуваат {0} различно, па секој го задржува своето подесување, а кривата се пренесува како најблиската експоненцијална крива.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX го складира ова како {0} и не објавува што значат неговите броеви.</value></data>
   <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX не дава единица за ова, па PadForge користи своја.</value></data>

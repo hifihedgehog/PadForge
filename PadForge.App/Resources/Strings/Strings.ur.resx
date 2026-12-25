@@ -534,7 +534,7 @@
   <data name="Extras_RemotePlay_Step1_ZeroTier" xml:space="preserve"><value>آلے کو اسی ZeroTier نیٹ ورک میں شامل کریں جس میں یہ PC ہے۔</value></data>
   <data name="Extras_RemotePlay_Step2" xml:space="preserve"><value>اس کے کیمرے سے کوڈ اسکین کریں، یا اس کے براؤزر میں پتہ کھولیں۔</value></data>
   <data name="Extras_RemotePlay_Step2_Warning" xml:space="preserve"><value>براؤزر خبردار کرتا ہے کہ وہ PadForge کا سرٹیفکیٹ نہیں پہچانتا۔ انتباہ کی تفصیلات کھولیں اور صفحے پر آگے بڑھیں۔</value></data>
-  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>جب یہ PC پوچھے تو اس پر اجازت دیں دبائیں۔</value></data>
+  <data name="Extras_RemotePlay_Step3" xml:space="preserve"><value>جب یہ PC پوچھے تو اس پر "اجازت دیں" دبائیں۔</value></data>
   <data name="Extras_RemotePlay_NoHttps" xml:space="preserve"><value>HTTPS سیٹ اپ نہیں ہو سکا، اس لیے PadForge کسی آلے کو پہچان نہیں سکتا اور ہر بار اس کے بارے میں پوچھتا ہے۔</value></data>
   <data name="Extras_RemotePlay_Card_Devices" xml:space="preserve"><value>آلات</value></data>
   <data name="Extras_RemotePlay_Ask_Title_Format" xml:space="preserve"><value>“{0}” کو یہ PC دیکھنے دیں؟</value></data>
@@ -658,7 +658,7 @@
   <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>مرکزی ڈسپلے</value></data>
   <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>ڈسپلے {0}</value></data>
   <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>پیڈز</value></data>
-  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>ابھی کوئی پیڈ نہیں۔ نیا پیڈ ایک اسٹارٹر سے پیڈ بناتا ہے اور اسکرین پر ترتیب دیں کھول دیتا ہے۔</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>ابھی کوئی پیڈ نہیں۔ "نیا پیڈ" ایک اسٹارٹر سے پیڈ بناتا ہے اور اسکرین پر "ترتیب دیں" کھول دیتا ہے۔</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>نیا پیڈ</value></data>
   <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>دکھایا گیا پیڈ</value></data>
   <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>ہر پروفائل اپنا الگ رکھتا ہے۔ نیا پیڈ سے بنایا گیا پیڈ دکھایا گیا پیڈ بن جاتا ہے۔</value></data>
@@ -690,7 +690,7 @@
   <data name="Extras_TouchController_DPad" xml:space="preserve"><value>ڈی پیڈ</value></data>
   <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>آٹھ سمتیں</value></data>
   <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>چار سمتیں</value></data>
-  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>نیا پیڈ اور ترتیب دیں نئی اسٹکس اور ڈی پیڈز کو یہ دیتے ہیں۔ رکھا ہوا کنٹرول اپنا الگ رکھتا ہے، جسے ترتیب دیں بدلتا ہے۔</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>"نیا پیڈ" اور "ترتیب دیں" نئی اسٹکس اور ڈی پیڈز کو یہ دیتے ہیں۔ رکھا ہوا کنٹرول اپنا الگ رکھتا ہے، جسے "ترتیب دیں" بدلتا ہے۔</value></data>
   <data name="Extras_TouchController_Slide" xml:space="preserve"><value>بٹنوں کے درمیان سلائیڈ</value></data>
   <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>جو انگوٹھا ایک بٹن سے پھسل کر دوسرے پر جاتا ہے وہ پہلے کو چھوڑ دیتا ہے اور دوسرے کو دباتا ہے۔</value></data>
   <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>دبانے کی آواز</value></data>
@@ -703,7 +703,7 @@
   <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>ٹچ سیٹنگز کھولیں</value></data>
   <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Windows کے تین اور چار انگلیوں والے اشارے ہر ونڈو پر چلتے ہیں، پیڈ پر بھی۔ انہیں Windows کی ٹچ سیٹنگز میں بند کریں۔ اسٹارٹرز کنٹرولز کو اسکرین کے بائیں اور دائیں کناروں سے دور رکھتے ہیں، جہاں Windows کنارے کے سوائپ لیتا ہے۔</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>پیڈ [آلات] پر ٹچ کنٹرولر کی قطار ہے، جسے کسی بھی کنٹرولر کی طرح میپ کیا جاتا ہے۔</value></data>
-  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>ٹچ کنٹرولر ٹوگل کریں، ٹچ کنٹرولر پیڈ دکھائیں اور ٹچ کنٹرولر (دبائے رکھنے کے دوران) کنٹرولر کے [میکروز اور مینوز] میں مراحل ہیں۔</value></data>
+  <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>"ٹچ کنٹرولر ٹوگل کریں"، "ٹچ کنٹرولر پیڈ دکھائیں" اور "ٹچ کنٹرولر (دبائے رکھنے کے دوران)" کنٹرولر کے [میکروز اور مینوز] میں مراحل ہیں۔</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>پیڈ ونڈو والے اور بارڈر لیس گیمز پر دکھائی دیتا ہے۔ خصوصی فل اسکرین میں چلنے والا گیم اسے چھپا دیتا ہے، اس لیے اسے ونڈو یا بارڈر لیس میں چلائیں۔</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>آٹومیشن</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>بیرونی پروگراموں کو اجازت دیں</value></data>
@@ -714,11 +714,11 @@
   <data name="Extras_Automation_Level_SendInputs" xml:space="preserve"><value>ان پٹ بھیجیں</value></data>
   <data name="Extras_Automation_Level_ChangeSettings" xml:space="preserve"><value>ترتیبات بدلیں</value></data>
   <data name="Extras_Automation_LevelLine_Commands" xml:space="preserve"><value>پروگرام پروفائل بدل سکتے اور چھوڑ سکتے ہیں، انجن شروع اور بند کر سکتے ہیں، ورچوئل کنٹرولرز آن اور آف کر سکتے ہیں، ونڈو دکھا اور چھپا سکتے ہیں، PadForge بند کر سکتے ہیں، پوچھ سکتے ہیں کہ کیا چل رہا ہے، تشخیصی اسنیپ شاٹ محفوظ کر سکتے ہیں، اور مسئلے کی ریکارڈنگ شروع، بند اور نشان زد کر سکتے ہیں۔</value></data>
-  <data name="Extras_Automation_LevelLine_Read" xml:space="preserve"><value>کمانڈز کی سطح کی ہر چیز، اور پروگرام آلات، ورچوئل کنٹرولرز، میپنگز، پروفائلز اور ترتیبات دیکھ سکتے ہیں، ہر آلے کے ان پٹ ہوتے ہی دیکھ سکتے ہیں، اور آپ کو PadForge میں کوئی جگہ دکھا سکتے ہیں۔ پڑھیں کی سطح پر موجود پروگرام ہر آلے پر دبائی گئی ہر کلید دیکھتا ہے، ان ونڈوز میں ٹائپ کی گئی کلیدیں بھی جو منتظم کے طور پر چل رہی ہوں۔</value></data>
+  <data name="Extras_Automation_LevelLine_Read" xml:space="preserve"><value>کمانڈز کی سطح کی ہر چیز، اور پروگرام آلات، ورچوئل کنٹرولرز، میپنگز، پروفائلز اور ترتیبات دیکھ سکتے ہیں، ہر آلے کے ان پٹ ہوتے ہی دیکھ سکتے ہیں، اور آپ کو PadForge میں کوئی جگہ دکھا سکتے ہیں۔ "پڑھیں" کی سطح پر موجود پروگرام ہر آلے پر دبائی گئی ہر کلید دیکھتا ہے، ان ونڈوز میں ٹائپ کی گئی کلیدیں بھی جو منتظم کے طور پر چل رہی ہوں۔</value></data>
   <data name="Extras_Automation_LevelLine_SendInputs" xml:space="preserve"><value>پڑھیں کی سطح کی ہر چیز، اور پروگرام اپنے آلات شامل کر کے انہیں چلا سکتے ہیں، کسی بھی آلے کا کوئی کنٹرول تھامے رکھ سکتے ہیں اور میکرو ٹرگرز کو نام والی قدریں دے سکتے ہیں۔</value></data>
-  <data name="Extras_Automation_LevelLine_ChangeSettings" xml:space="preserve"><value>ان پٹ بھیجیں کی سطح کی ہر چیز، اور پروگرام وہ سب بدل سکتے ہیں جو آپ صفحات پر بدل سکتے ہیں۔ کچھ تبدیلیاں ہمیشہ پہلے PadForge کے سوالیہ کارڈ پر آپ سے پوچھتی ہیں۔</value></data>
+  <data name="Extras_Automation_LevelLine_ChangeSettings" xml:space="preserve"><value>"ان پٹ بھیجیں" کی سطح کی ہر چیز، اور پروگرام وہ سب بدل سکتے ہیں جو آپ صفحات پر بدل سکتے ہیں۔ کچھ تبدیلیاں ہمیشہ پہلے PadForge کے سوالیہ کارڈ پر آپ سے پوچھتی ہیں۔</value></data>
   <data name="Extras_Automation_Card_Assistants" xml:space="preserve"><value>اسسٹنٹس</value></data>
-  <data name="Extras_Automation_AssistantsHint" xml:space="preserve"><value>شامل کریں PadForge کو اس کی اسکل کے ساتھ اس اسسٹنٹ میں رکھ دیتا ہے۔ پھر یہ اوپر والی سطح پر کام کرتا ہے، اور اس کے الفاظ اس کے نام کے نیچے، اس چیز کے ساتھ دکھائی دیتے ہیں جس کی طرف وہ اشارہ کرتا ہے۔</value></data>
+  <data name="Extras_Automation_AssistantsHint" xml:space="preserve"><value>"شامل کریں" PadForge کو اس کی اسکل کے ساتھ اس اسسٹنٹ میں رکھ دیتا ہے۔ پھر یہ اوپر والی سطح پر کام کرتا ہے، اور اس کے الفاظ اس کے نام کے نیچے، اس چیز کے ساتھ دکھائی دیتے ہیں جس کی طرف وہ اشارہ کرتا ہے۔</value></data>
   <data name="Extras_Automation_Card_Scripts" xml:space="preserve"><value>اسکرپٹس</value></data>
   <data name="Extras_Automation_Library" xml:space="preserve"><value>اسکرپٹ لائبریری</value></data>
   <data name="Extras_Automation_SaveLibrary" xml:space="preserve"><value>لائبریری محفوظ کریں…</value></data>
@@ -731,7 +731,7 @@
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge سرگرمی {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>ساؤنڈز{0}</value></data>
   <data name="Pad_Menus_IconPackages_DefaultFileName_Format" xml:space="preserve"><value>آئیکنز{0}</value></data>
-  <data name="Extras_Automation_Note" xml:space="preserve"><value>جب تک پڑھیں یا اس سے اوپر کی سطح کا کوئی پروگرام منسلک ہے، وہ ہر آلے پر دبائی گئی چیز دیکھتا ہے، کی بورڈز سمیت۔</value></data>
+  <data name="Extras_Automation_Note" xml:space="preserve"><value>جب تک "پڑھیں" یا اس سے اوپر کی سطح کا کوئی پروگرام منسلک ہے، وہ ہر آلے پر دبائی گئی چیز دیکھتا ہے، کی بورڈز سمیت۔</value></data>
   <data name="Extras_Plugins_Title" xml:space="preserve"><value>پلگ اِنز</value></data>
   <data name="Extras_Plugins_Switch" xml:space="preserve"><value>پلگ اِنز چلائیں</value></data>
   <data name="Extras_Plugins_Status_None" xml:space="preserve"><value>کوئی پلگ اِن نہیں چل رہا۔</value></data>
@@ -760,7 +760,7 @@
   <data name="Plugins_Approve" xml:space="preserve"><value>منظور کریں اور ری اسٹارٹ کریں…</value></data>
   <data name="Plugins_ShowInFolder" xml:space="preserve"><value>فولڈر میں دکھائیں</value></data>
   <data name="Plugins_Trust" xml:space="preserve"><value>اس دستخط کنندہ کے نئے ورژنز پر بھروسا کریں</value></data>
-  <data name="Plugins_Trust_Note_Format" xml:space="preserve"><value>{0} کی اسی سرٹیفکیٹ کلید سے دستخط شدہ نیا ورژن منظور کریں اور ری اسٹارٹ کریں کے بغیر دوبارہ شروع ہو جاتا ہے۔ کوئی بھی اور تبدیلی پہلے آپ سے پوچھتی ہے۔</value></data>
+  <data name="Plugins_Trust_Note_Format" xml:space="preserve"><value>{0} کی اسی سرٹیفکیٹ کلید سے دستخط شدہ نیا ورژن "منظور کریں اور ری اسٹارٹ کریں" کے بغیر دوبارہ شروع ہو جاتا ہے۔ کوئی بھی اور تبدیلی پہلے آپ سے پوچھتی ہے۔</value></data>
   <data name="Plugins_Log_TrustedVersion" xml:space="preserve"><value>اسی سرٹیفکیٹ کلید سے دستخط شدہ نیا ورژن قبول کیا</value></data>
   <data name="Plugins_State_Waiting" xml:space="preserve"><value>انجن کے ساتھ شروع ہوتا ہے</value></data>
   <data name="Plugins_State_Checking" xml:space="preserve"><value>شروع ہونے سے پہلے فائل جانچی جا رہی ہے</value></data>
@@ -956,8 +956,8 @@
   <data name="Automation_Asked_Set_Format" xml:space="preserve"><value>آلہ {0} کے کنٹرولز مقرر کریں</value></data>
   <data name="Automation_Asked_Gone_Format" xml:space="preserve"><value>آلہ {0} ہٹائیں</value></data>
   <data name="Automation_Asked_Rest_Format" xml:space="preserve"><value>آلہ {0} کے ہر کنٹرول کو آرام کی حالت میں رکھیں</value></data>
-  <data name="Automation_Asked_Held_Format" xml:space="preserve"><value>اس کی بھیجی ہوئی کی اور ماؤس آؤٹ پٹ {0} سے روک لی جاتی ہے، جو ایڈمنسٹریٹر کے طور پر چلتا ہے</value></data>
-  <data name="Automation_Asked_Held" xml:space="preserve"><value>اس کی بھیجی ہوئی کی اور ماؤس آؤٹ پٹ اس ونڈو سے روک لی جاتی ہے جو ایڈمنسٹریٹر کے طور پر چلتی ہے</value></data>
+  <data name="Automation_Asked_Held_Format" xml:space="preserve"><value>اس کی بھیجی ہوئی کی بورڈ اور ماؤس آؤٹ پٹ {0} سے روک لی جاتی ہے، جو ایڈمنسٹریٹر کے طور پر چلتا ہے</value></data>
+  <data name="Automation_Asked_Held" xml:space="preserve"><value>اس کی بھیجی ہوئی کی بورڈ اور ماؤس آؤٹ پٹ اس ونڈو سے روک لی جاتی ہے جو ایڈمنسٹریٹر کے طور پر چلتی ہے</value></data>
   <data name="Automation_Ask_RunsProgram" xml:space="preserve"><value>PadForge سے کوئی پروگرام چلواتا ہے۔</value></data>
   <data name="Automation_Ask_OpensPlace" xml:space="preserve"><value>کوئی فائل، فولڈر یا ویب صفحہ کھولتا ہے۔</value></data>
   <data name="Automation_Ask_SendsInput" xml:space="preserve"><value>PadForge سے Windows کو کیز یا ماؤس ان پٹ بھجواتا ہے۔</value></data>
@@ -1039,7 +1039,7 @@
   <data name="Automation_Ask_ProfileTurnsOn_Format" xml:space="preserve"><value>پروفائل “{0}” {1} آن کرتا ہے</value></data>
   <data name="Automation_Ask_Drivers" xml:space="preserve"><value>ڈرائیور یا HidHide بدلتا ہے، جن پر دوسرے پروگرام اور گیمز انحصار کرتے ہیں۔</value></data>
   <data name="Automation_Ask_File_Format" xml:space="preserve"><value>فائل: {0}</value></data>
-  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>یہ بدلتا ہے کہ کون سے پروگرام آلے کو پڑھ سکتے ہیں، صرف PadForge میں استعمال کریں کے ذریعے۔</value></data>
+  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>یہ بدلتا ہے کہ کون سے پروگرام آلے کو پڑھ سکتے ہیں، "صرف PadForge میں استعمال کریں" کے ذریعے۔</value></data>
   <data name="Automation_Prompt_SetUp_Title" xml:space="preserve"><value>کنٹرولر سیٹ اپ کریں</value></data>
   <data name="Automation_Prompt_SetUp_Description" xml:space="preserve"><value>آلہ تلاش کریں، اس کے لیے ورچوئل کنٹرولر بنائیں، اسے تفویض کریں اور وہ میپ کریں جو گیم کو چاہیے۔</value></data>
   <data name="Automation_Prompt_NotSeen_Title" xml:space="preserve"><value>گیم میرا کنٹرولر کیوں نہیں دیکھتی</value></data>
@@ -1070,7 +1070,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>اور {0} مزید</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{1} میں سے {0}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>{0} میں جواب نہ ملنا انکار شمار ہوتا ہے۔</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>OpenTrack اور ہر اس ٹریکر کے ساتھ کام کرتا ہے جو اپنا UDP آؤٹ پٹ بھیجتا ہو یا FreeTrack 2.0 شیئرڈ میموری میں لکھتا ہو، اور اس مشین پر موجود ایسے OpenXR رن ٹائم کے ساتھ بھی جو پس منظر میں سیشن چلا سکتا ہو۔</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>OpenTrack اور ہر اس ٹریکر کے ساتھ کام کرتا ہے جو وہی UDP آؤٹ پٹ بھیجتا ہو یا FreeTrack 2.0 شیئرڈ میموری میں لکھتا ہو، اور اس مشین پر موجود ایسے OpenXR رن ٹائم کے ساتھ بھی جو پس منظر میں سیشن چلا سکتا ہو۔</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Logitech G-keys پڑھیں</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Logitech G-key SDK کے ذریعے G-keys پڑھتا ہے۔ اس کے لیے Logitech Gaming Software 8.55 یا اس کے بعد کا ورژن چلتا ہونا چاہیے۔ اس سافٹ ویئر میں PadForge پروفائل کی ہر کلید پر G-key کمانڈ گھسیٹ کر رکھیں۔ اس پروفائل کو مستقل (persistent) بنائیں، ورنہ کلیدیں صرف اسی وقت PadForge تک پہنچیں گی جب اس کی ونڈو سامنے ہو۔ G600 یا G300 ماؤس کا آن بورڈ میموری موڈ سے باہر ہونا بھی ضروری ہے۔</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>اس مشین پر Logitech G-key SDK موجود نہیں ہے۔ یہ Logitech Gaming Software 8.55 یا اس کے بعد کے ورژن کے ساتھ انسٹال ہوتا ہے۔</value></data>
@@ -1223,13 +1223,13 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>جب آپ "بند کریں" پر کلک کریں یا Alt+F4 دبائیں تو PadForge کو چلتا رہنے دیں۔ بند کرنے کے لیے سسٹم ٹرے مینو میں "باہر نکلیں" استعمال کریں۔</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>ونڈو چھوٹی کرنے پر PadForge کو ٹاسک بار کے بجائے اطلاعاتی علاقے میں رکھیں۔</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge کو سسٹم ٹرے میں شروع کرتا ہے، یا جب "چھوٹا کرنے پر سسٹم ٹرے میں بھیجیں" بند ہو تو ٹاسک بار میں چھوٹا کر کے شروع کرتا ہے۔ یہ معمول کے مطابق چلتا اور میپ کرتا ہے۔</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows میں سائن ان کرنے پر PadForge خودکار طور پر شروع کریں۔ یہ آن ہونے کے دوران PadForge شارٹ کٹ، اسکرپٹ یا کسی دوسرے پروگرام سے Windows کے پرامپٹ کے بغیر بھی شروع ہوتا ہے۔</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows میں سائن ان کرنے پر PadForge خودکار طور پر شروع کریں۔</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge {0} سے چل رہا ہے۔</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge وہ لاک نہیں بنا سکا جو اسے ایک ہی چلتی کاپی تک محدود رکھتا ہے، اس لیے شروع نہیں ہوا۔</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>ہمیشہ سسٹم ٹرے میں دکھائیں</value></data>
   <data name="Settings_AlwaysShowTrayIconTip" xml:space="preserve"><value>ونڈو کھلی ہونے پر بھی ٹرے آئیکن نظر آتا رہے، تاکہ اس کے مینو میں "باہر نکلیں" ہمیشہ ایک کلک کی دوری پر ہو۔</value></data>
   <data name="Settings_Updates" xml:space="preserve"><value>اپ ڈیٹس</value></data>
-  <data name="Settings_UpdatesDesc" xml:space="preserve"><value>GitHub پر PadForge کے نئے ورژن چیک کریں اور انہیں یہیں سے انسٹال کریں، اور کنٹرولر ڈیٹا بیس اپ ڈیٹ کریں۔ PadForge صرف GitHub (api.github.com، github.com اور اس کے ڈاؤن لوڈ سرورز، اور کنٹرولر ڈیٹا بیس کے لیے raw.githubusercontent.com) سے رابطہ کرتا ہے، اور اس پتے سے جو آپ کنٹرولر ڈیٹا بیس کی قطار کے یہاں سے ڈاؤن لوڈ کریں کے تحت طے کریں۔ جو ڈیٹا یہ بھیجتا ہے وہ اس کا اپنا ورژن نمبر ہے اور، کنٹرولر ڈیٹا بیس کے لیے، وہ ٹیگ جو سرور نے آخری ڈاؤن لوڈ کو دیا تھا۔</value></data>
+  <data name="Settings_UpdatesDesc" xml:space="preserve"><value>GitHub پر PadForge کے نئے ورژن چیک کریں اور انہیں یہیں سے انسٹال کریں، اور کنٹرولر ڈیٹا بیس اپ ڈیٹ کریں۔ PadForge صرف GitHub (api.github.com، github.com اور اس کے ڈاؤن لوڈ سرورز، اور کنٹرولر ڈیٹا بیس کے لیے raw.githubusercontent.com) سے رابطہ کرتا ہے، اور اس پتے سے جو آپ کنٹرولر ڈیٹا بیس کی قطار کے "یہاں سے ڈاؤن لوڈ کریں" کے تحت طے کریں۔ جو ڈیٹا یہ بھیجتا ہے وہ اس کا اپنا ورژن نمبر ہے اور، کنٹرولر ڈیٹا بیس کے لیے، وہ ٹیگ جو سرور نے آخری ڈاؤن لوڈ کو دیا تھا۔</value></data>
   <data name="Settings_CheckForUpdates" xml:space="preserve"><value>اپ ڈیٹس خودکار طور پر چیک کریں</value></data>
   <data name="Settings_CheckForUpdatesTip" xml:space="preserve"><value>PadForge شروع ہونے پر اور اس کے بعد ہر 12 گھنٹے بعد چیک کرتا ہے۔</value></data>
   <data name="Settings_InstallUpdatesAutomatically" xml:space="preserve"><value>اپ ڈیٹس خودکار طور پر انسٹال کریں</value></data>
@@ -1240,7 +1240,7 @@
   <data name="Settings_InstallAndRestart" xml:space="preserve"><value>انسٹال کر کے دوبارہ شروع کریں</value></data>
   <data name="Settings_ReleaseNotes" xml:space="preserve"><value>ریلیز نوٹس</value></data>
   <data name="Settings_ControllerDatabase" xml:space="preserve"><value>کنٹرولر ڈیٹا بیس</value></data>
-  <data name="Settings_ControllerDatabaseDesc" xml:space="preserve"><value>ابھی اپ ڈیٹ کریں GitHub سے، یا مزید کے تحت طے کیے گئے پتے سے، کمیونٹی کنٹرولر ڈیٹا بیس (SDL_GameControllerDB) ڈاؤن لوڈ کرتا ہے اور ترتیبات کی فائل میں وہ میپنگز رکھتا ہے جو PadForge کے اس ورژن میں نہیں ہیں۔ وہ فوراً استعمال میں آ جاتی ہیں۔ کسی اور پتے سے یہ صرف نئی میپنگز رکھتا ہے۔ نئی میپنگ پہلے صرف ایسے کنٹرولر کے لیے استعمال ہوتی ہے جسے SDL گیم پیڈ کے طور پر یا کسی خاص قسم کے بغیر بتاتا ہے، جسے کوئی اور گیم پیڈ کے طور پر نہیں پڑھتا، جو تفویض نہیں ہے اور جو خام جوائے اسٹک موڈ لازمی کریں (گیم پیڈ ری میپنگ کو بائی پاس کریں) میں نہیں ہے۔ ایک بار استعمال میں آنے کے بعد وہ کنٹرولر کے تفویض ہونے کے بعد بھی استعمال میں رہتی ہے۔ ری سیٹ ڈاؤن لوڈ کی گئی میپنگز ہٹا دیتا ہے اور یہاں سے ڈاؤن لوڈ کریں کو کمیونٹی کی فائل پر واپس کر دیتا ہے، جسے اگلا ابھی اپ ڈیٹ کریں ڈاؤن لوڈ کرتا ہے۔ مزید کے تحت آپ کی اپنی قطاریں رہتی ہیں۔</value></data>
+  <data name="Settings_ControllerDatabaseDesc" xml:space="preserve"><value>"ابھی اپ ڈیٹ کریں" GitHub سے، یا مزید کے تحت طے کیے گئے پتے سے، کمیونٹی کنٹرولر ڈیٹا بیس (SDL_GameControllerDB) ڈاؤن لوڈ کرتا ہے اور ترتیبات کی فائل میں وہ میپنگز رکھتا ہے جو PadForge کے اس ورژن میں نہیں ہیں۔ وہ فوراً استعمال میں آ جاتی ہیں۔ کسی اور پتے سے یہ صرف نئی میپنگز رکھتا ہے۔ نئی میپنگ پہلے صرف ایسے کنٹرولر کے لیے استعمال ہوتی ہے جسے SDL گیم پیڈ کے طور پر یا کسی خاص قسم کے بغیر بتاتا ہے، جسے کوئی اور گیم پیڈ کے طور پر نہیں پڑھتا، جو تفویض نہیں ہے اور جو "خام جوائے اسٹک موڈ لازمی کریں (گیم پیڈ ری میپنگ کو بائی پاس کریں)" میں نہیں ہے۔ ایک بار استعمال میں آنے کے بعد وہ کنٹرولر کے تفویض ہونے کے بعد بھی استعمال میں رہتی ہے۔ ری سیٹ ڈاؤن لوڈ کی گئی میپنگز ہٹا دیتا ہے اور "یہاں سے ڈاؤن لوڈ کریں" کو کمیونٹی کی فائل پر واپس کر دیتا ہے، جسے اگلا "ابھی اپ ڈیٹ کریں" ڈاؤن لوڈ کرتا ہے۔ مزید کے تحت آپ کی اپنی قطاریں رہتی ہیں۔</value></data>
   <data name="Settings_ControllerDatabaseUpdateNow" xml:space="preserve"><value>ابھی اپ ڈیٹ کریں</value></data>
   <data name="Settings_ControllerDatabaseUpdating" xml:space="preserve"><value>اپ ڈیٹ ہو رہا ہے…</value></data>
   <data name="Update_Checking" xml:space="preserve"><value>اپ ڈیٹس چیک کی جا رہی ہیں…</value></data>
@@ -1297,7 +1297,7 @@
   <data name="HIDMaestroUninstall_IncludeUsbipDesc" xml:space="preserve"><value>پرانے PadForge ورژنز نے usbip-win2 کو usbip-win2 کے انسٹالر سے سیٹ اَپ کیا تھا۔ یہ اس سیٹ اَپ کو بھی ہٹاتا ہے، اس کا USB روٹ ہب فلٹر بھی شامل، الا یہ کہ کوئی دوسرا پروگرام usbip-win2 استعمال کرتا ہو۔ فلٹر ہٹانے سے ہر USB 3 روٹ ہب ری اسٹارٹ ہو جاتا ہے، اس لیے USB آلات لمحہ بھر کے لیے منقطع ہو جاتے ہیں۔</value></data>
   <data name="HIDMaestroUninstall_Reading" xml:space="preserve"><value>دیکھا جا رہا ہے کہ HIDMaestro نے اس PC پر کیا چھوڑا ہے…</value></data>
   <data name="HIDMaestroUninstall_Nothing" xml:space="preserve"><value>HIDMaestro نے اس PC پر ہٹانے کے لیے کچھ نہیں چھوڑا۔</value></data>
-  <data name="HIDMaestroUninstall_Blocked" xml:space="preserve"><value>یہ پروگرام HIDMaestro استعمال کرتے ہیں۔ انہیں بند کریں، پھر تازہ کریں منتخب کریں۔</value></data>
+  <data name="HIDMaestroUninstall_Blocked" xml:space="preserve"><value>یہ پروگرام HIDMaestro استعمال کرتے ہیں۔ انہیں بند کریں، پھر "تازہ کریں" منتخب کریں۔</value></data>
   <data name="HIDMaestroUninstall_Process_Format" xml:space="preserve"><value>پروسیس {0}</value></data>
   <data name="HIDMaestroUninstall_Stays_Format" xml:space="preserve"><value>رہتا ہے: {0}</value></data>
   <data name="HIDMaestroUninstall_CannotRead_Format" xml:space="preserve"><value>پڑھا نہیں جا سکا: {0}</value></data>
@@ -1384,7 +1384,7 @@
   <data name="Settings_Diagnostics" xml:space="preserve"><value>تشخیصات</value></data>
   <data name="Settings_DiagnosticsDesc" xml:space="preserve"><value>ورژن کی معلومات، اور مسائل کے حل کے لیے انجن ایونٹس کی لاگنگ۔</value></data>
   <data name="Settings_DiagnosticsLogging" xml:space="preserve"><value>تشخیصی لاگ رکھیں</value></data>
-  <data name="Settings_DiagnosticsLoggingTooltip" xml:space="preserve"><value>انجن کے ایونٹس لاگ فولڈر میں diagnostics.log میں مسلسل لکھتا ہے، جسے لاگ فولڈر کھولیں کا بٹن کھولتا ہے۔ دوبارہ شروع کرنے کے بعد بھی فعال رہتا ہے۔ فائل 8 MB تک پہنچنے پر diagnostics.log.old میں منتقل ہو جاتی ہے۔</value></data>
+  <data name="Settings_DiagnosticsLoggingTooltip" xml:space="preserve"><value>انجن کے ایونٹس لاگ فولڈر میں diagnostics.log میں مسلسل لکھتا ہے، جسے "لاگ فولڈر کھولیں" کا بٹن کھولتا ہے۔ دوبارہ شروع کرنے کے بعد بھی فعال رہتا ہے۔ فائل 8 MB تک پہنچنے پر diagnostics.log.old میں منتقل ہو جاتی ہے۔</value></data>
   <data name="Settings_DiagnosticsSnapshot" xml:space="preserve"><value>اسنیپ شاٹ محفوظ کریں…</value></data>
   <data name="Settings_DiagnosticsSnapshotTooltip" xml:space="preserve"><value>ایپ، Windows، آپ کے آلات اور ترتیبات جیسے وہ ابھی ہیں، انجن کے تازہ ترین ایونٹس کے ساتھ لیتا ہے، اور انہیں کھولتا ہے تاکہ آپ محفوظ کرنے سے پہلے پڑھ لیں۔ تشخیصی لاگ آف ہو تب بھی کام کرتا ہے۔</value></data>
   <data name="Settings_DiagnosticsOpenFolder" xml:space="preserve"><value>لاگ فولڈر کھولیں</value></data>
@@ -1392,7 +1392,7 @@
   <data name="Settings_RecordProblem_Start" xml:space="preserve"><value>ریکارڈنگ شروع کریں</value></data>
   <data name="Settings_RecordProblem_Stop_Format" xml:space="preserve"><value>ریکارڈنگ روکیں ({0})</value></data>
   <data name="Settings_RecordProblem_Elapsed_Format" xml:space="preserve"><value>{0}، {1}</value></data>
-  <data name="Settings_RecordProblem_Tooltip" xml:space="preserve"><value>ریکارڈنگ روکیں دبانے، 30 منٹ یا 20 MB کی zip تک ریکارڈ کرتا ہے، پھر ریکارڈنگ کھولتا ہے تاکہ آپ محفوظ کرنے سے پہلے اسے پڑھ لیں۔</value></data>
+  <data name="Settings_RecordProblem_Tooltip" xml:space="preserve"><value>"ریکارڈنگ روکیں" دبانے، 30 منٹ یا 20 MB کی zip تک ریکارڈ کرتا ہے، پھر ریکارڈنگ کھولتا ہے تاکہ آپ محفوظ کرنے سے پہلے اسے پڑھ لیں۔</value></data>
   <data name="Settings_RecordProblem_Hint" xml:space="preserve"><value>شروع کریں، مسئلہ ہونے دیں، پھر روکیں۔ پھر جو کچھ اس میں ہے حصہ حصہ پڑھیں، اور جہاں چاہیں محفوظ کریں۔ ریکارڈنگ کے دوران ہر آلے پر دبائی گئی ہر کلید اس میں ہوتی ہے، کی بورڈز اور ماؤس سمیت۔ کچھ بھی لکھے جانے سے پہلے صارف کے نام، سیریل نمبر، پتے اور ٹائپ کیے گئے نام بدل دیے جاتے ہیں۔</value></data>
   <data name="Settings_RecordProblem_Finishing" xml:space="preserve"><value>خلاصہ لکھا جا رہا ہے…</value></data>
   <data name="Settings_RecordProblem_Saved_Format" xml:space="preserve"><value>محفوظ ہوا {0}</value></data>
@@ -1404,7 +1404,7 @@
   <data name="Settings_RecordProblem_NothingKept" xml:space="preserve"><value>آخری 60 سیکنڈ رکھیں بند ہے، اس لیے محفوظ کرنے کو کچھ نہیں۔</value></data>
   <data name="Settings_RecordProblem_LeftOver_Format" xml:space="preserve"><value>PadForge نے جو ریکارڈنگ روکی نہیں تھی وہ ہوم پر آپ کے پڑھنے کی منتظر ہے: {0}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinute" xml:space="preserve"><value>آخری 60 سیکنڈ رکھیں</value></data>
-  <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>انجن چلنے کے دوران ریکارڈنگ کا آخری ایک منٹ میموری میں رکھتا ہے، ایسے مسئلے کے لیے جو شام میں ایک بار آتا ہے۔ آخری 60 سیکنڈ محفوظ کریں اسے کھولتا ہے تاکہ آپ محفوظ کرنے سے پہلے پڑھ لیں۔</value></data>
+  <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>انجن چلنے کے دوران ریکارڈنگ کا آخری ایک منٹ میموری میں رکھتا ہے، ایسے مسئلے کے لیے جو شام میں ایک بار آتا ہے۔ "آخری 60 سیکنڈ محفوظ کریں" اسے کھولتا ہے تاکہ آپ محفوظ کرنے سے پہلے پڑھ لیں۔</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>آخری 60 سیکنڈ محفوظ کریں</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>ٹائپ کیے گئے حروف اور اعداد ایک کلید کے طور پر لکھیں</value></data>
   <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>ریکارڈنگ حروف اور اعداد کی وہ کلیدیں جنہیں کوئی میپنگ یا میکرو نہیں پڑھتا ایک کلید کے طور پر لکھتی ہے، ہر دباؤ اپنے وقت پر۔ باقی ہر کلید، اور ہر وہ کلید جسے کوئی میپنگ یا میکرو پڑھتا ہے، جیسی دبائی گئی ویسی لکھی جاتی ہے۔</value></data>
@@ -1460,7 +1460,7 @@
   <data name="Review_Copied" xml:space="preserve"><value>کاپی ہو گیا</value></data>
   <data name="Review_Save" xml:space="preserve"><value>محفوظ کریں…</value></data>
   <data name="Review_SaveAndPost" xml:space="preserve"><value>محفوظ کریں اور پوسٹ کریں</value></data>
-  <data name="Review_SaveAndPost_Line" xml:space="preserve"><value>محفوظ کریں اور پوسٹ کریں زپ فائل محفوظ کرتا ہے، خلاصہ کاپی کرتا ہے، فائل کو Explorer میں دکھاتا ہے اور PadForge کا وہ صفحہ کھولتا ہے جہاں رپورٹیں جاتی ہیں۔ خلاصہ وہاں پیسٹ کریں اور فائل اس پر ڈراپ کریں۔</value></data>
+  <data name="Review_SaveAndPost_Line" xml:space="preserve"><value>"محفوظ کریں اور پوسٹ کریں" زپ فائل محفوظ کرتا ہے، خلاصہ کاپی کرتا ہے، فائل کو Explorer میں دکھاتا ہے اور PadForge کا وہ صفحہ کھولتا ہے جہاں رپورٹیں جاتی ہیں۔ خلاصہ وہاں پیسٹ کریں اور فائل اس پر ڈراپ کریں۔</value></data>
   <data name="Review_SaveTitle" xml:space="preserve"><value>ریکارڈنگ محفوظ کریں</value></data>
   <data name="Review_SaveFilter" xml:space="preserve"><value>Zip فائلیں</value></data>
   <data name="Review_SaveFailed_Format" xml:space="preserve"><value>محفوظ نہیں ہوا۔ {0}</value></data>
@@ -1900,7 +1900,7 @@
   <data name="Status_TouchpadKeepExpired_Format" xml:space="preserve"><value>{0} واپس Windows کے پاس ہے کیونکہ منتقلی برقرار نہیں رکھی گئی۔</value></data>
   <data name="Status_TouchpadReadFailed_Format" xml:space="preserve"><value>PadForge {0} کو پڑھ نہیں سکا، اس لیے وہ Windows کو واپس مل گیا ہے۔</value></data>
   <data name="Status_TouchpadNeedsHidHide" xml:space="preserve"><value>ٹچ پیڈ کو صرف PadForge میں استعمال کرنے کے لیے HidHide انسٹال کریں۔</value></data>
-  <data name="Status_TouchpadNeedsInputHiding" xml:space="preserve"><value>ٹچ پیڈ کو صرف PadForge میں استعمال کرنے کے لیے ترتیبات میں آلات کو گیمز سے چھپائیں آن کریں۔</value></data>
+  <data name="Status_TouchpadNeedsInputHiding" xml:space="preserve"><value>ٹچ پیڈ کو صرف PadForge میں استعمال کرنے کے لیے ترتیبات میں "آلات کو گیمز سے چھپائیں" آن کریں۔</value></data>
   <data name="Status_TouchpadNeedsEngine" xml:space="preserve"><value>ٹچ پیڈ کو صرف PadForge میں استعمال کرنے کے لیے انجن شروع کریں۔</value></data>
   <data name="Devices_RemoveTooltip" xml:space="preserve"><value>یہ آلہ اور اس کی ترتیبات ہٹائیں</value></data>
   <data name="Devices_RemoveConfirmTitle" xml:space="preserve"><value>آلہ ہٹائیں</value></data>
@@ -1968,7 +1968,7 @@
   <data name="Pad_ImpulseTriggers_AtTranslate" xml:space="preserve"><value>ایڈاپٹو ٹرگر وائبریشنز تبدیل کریں</value></data>
   <data name="Pad_ImpulseTriggers_AtTranslate_Tooltip" xml:space="preserve"><value>جب کوئی گیم اس سلاٹ کو ورچوئل DualSense کے طور پر چلاتی ہے، کوئی گیم موڈ ٹرگر ایفیکٹس بھیجتا ہے، یا کوئی میکرو ایڈاپٹو ٹرگر ایفیکٹ چلاتا ہے، تو وائبریشن طرز کے ایڈاپٹو ٹرگر ایفیکٹس اس کنٹرولر کی امپلس ٹرگر موٹروں پر چلتے ہیں۔ مزاحمت طرز کے ایفیکٹس کا کوئی وائبریشن متبادل نہیں، اس لیے انہیں نظر انداز کر دیا جاتا ہے۔</value></data>
   <data name="Pad_GameModTriggers_Format" xml:space="preserve"><value>{0} ان ٹرگرز کو سیٹ کر رہا ہے۔ اس کے رکنے پر یہاں کی ترتیبات واپس آ جاتی ہیں۔</value></data>
-  <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} ٹرگر ایفیکٹس بھیج رہا ہے۔ جب ایڈاپٹو ٹرگر وائبریشنز تبدیل کریں آن ہو تو ان کی وائبریشنز یہاں چلتی ہیں۔</value></data>
+  <data name="Pad_GameModImpulse_Format" xml:space="preserve"><value>{0} ٹرگر ایفیکٹس بھیج رہا ہے۔ جب "ایڈاپٹو ٹرگر وائبریشنز تبدیل کریں" آن ہو تو ان کی وائبریشنز یہاں چلتی ہیں۔</value></data>
   <data name="Pad_GameModLights_Format" xml:space="preserve"><value>{0} ان لائٹس کو سیٹ کر رہا ہے۔ اس کے رکنے پر یہاں کی ترتیبات واپس آ جاتی ہیں۔</value></data>
   <data name="Pad_ImpulseTriggers_TestLeftTrigger" xml:space="preserve"><value>بایاں ٹرگر ٹیسٹ کریں</value></data>
   <data name="Pad_ImpulseTriggers_TestRightTrigger" xml:space="preserve"><value>دایاں ٹرگر ٹیسٹ کریں</value></data>
@@ -2071,8 +2071,8 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>لائٹنگ</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>لائٹنگ</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>تفویض کردہ فزیکل کنٹرولر پر لائٹ بار کا بنیادی رنگ اور آڈیو کا طرز عمل سیٹ کریں۔ گیم کی لکھی ہوئی قدریں ہمیشہ مقدم رہتی ہیں۔ صارف کی ترتیبات اس وقت لاگو ہوتی ہیں جب کوئی گیم لائٹ بار نہ چلا رہی ہو۔</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>جب "پلیئر نمبر" پر سیٹ ہو تو پیڈ فارغ حالت میں اپنے ورچوئل کنٹرولر کی پلیئر شناخت دکھاتا ہے: لائٹ بار پر Sony کا پلیئر رنگ (1 نیلا، 2 سرخ، 3 سبز، 4 گلابی) اور DualSense پر اسی کے مطابق پلیئر نقطے۔ ایک ہی ورچوئل کنٹرولر کا ہر آلہ ایک ہی نمبر دکھاتا ہے۔ گیم جب بھی لائٹنگ لکھے تو کنٹرول سنبھال لیتی ہے۔ یہاں سیٹ کیا گیا کوئی بھی دوسرا موڈ پلیئر رنگ کی جگہ لے لیتا ہے، اور "آف" روشنی کو بالکل بجھا دیتا ہے۔</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>تفویض کردہ فزیکل کنٹرولر پر لائٹ بار کا بنیادی رنگ اور آڈیو کا طرز عمل سیٹ کریں۔ صارف کی ترتیبات اس وقت لاگو ہوتی ہیں جب کوئی گیم لائٹ بار نہ چلا رہی ہو۔</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>جب "پلیئر نمبر" پر سیٹ ہو تو پیڈ فارغ حالت میں اپنے ورچوئل کنٹرولر کی پلیئر شناخت دکھاتا ہے: لائٹ بار پر Sony کا پلیئر رنگ (1 نیلا، 2 سرخ، 3 سبز، 4 گلابی) اور DualSense پر اسی کے مطابق پلیئر نقطے۔ ایک ہی ورچوئل کنٹرولر کا ہر آلہ ایک ہی نمبر دکھاتا ہے۔ یہاں سیٹ کیا گیا کوئی بھی دوسرا موڈ پلیئر رنگ کی جگہ لے لیتا ہے، اور "آف" روشنی کو بالکل بجھا دیتا ہے۔</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>یہ ورچوئل کنٹرولر آلے کو انہی موڈز سے روشن کرتا ہے جو DualSense لائٹ بار میں ہوتے ہیں، اور یہ یہاں صرف اسی کنٹرولر کے لیے سیٹ ہوتے ہیں۔ PlayStation ورچوئل کنٹرولر پر جو گیم لائٹ بار لکھتی ہے وہ اسی طرح کنٹرول سنبھال لیتی ہے جیسے DualSense پر۔</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>اس آلے کی لائٹنگ کنٹرول کریں</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>لائٹنگ کنٹرول</value></data>
@@ -2125,7 +2125,7 @@
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>ماؤس پیڈ، ہیڈسیٹ اور ہیڈسیٹ اسٹینڈ</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>گیمز جب بھی لائٹنگ لکھیں تو کنٹرول سنبھال لیتی ہیں۔</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>گیم کا رنگ برقرار رکھیں</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>یہ آلہ گیم کی سیٹ کی ہوئی لائٹنگ کتنی دیر برقرار رکھتا ہے، جو گیم کی کسی بھی قسم کی آخری آؤٹ پٹ سے گنی جاتی ہے، رمبل بھی شامل۔ اس کے بعد پلیئر کا رنگ واپس آ جاتا ہے۔ "گیم بند ہونے تک" اسے گیم کا پروگرام ختم ہونے تک برقرار رکھتا ہے۔ اگر PadForge یہ نہ جان سکے کہ وہ کون سا پروگرام ہے تو وہ لائٹنگ کو 15 سیکنڈ تک برقرار رکھتا ہے۔</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>یہ آلہ گیم کی سیٹ کی ہوئی لائٹنگ کتنی دیر برقرار رکھتا ہے، جو گیم کی کسی بھی قسم کی آخری آؤٹ پٹ سے گنی جاتی ہے، رمبل بھی شامل۔ اس کے بعد پلیئر کا رنگ واپس آ جاتا ہے۔ "گیم بند ہونے تک" اسے تب تک برقرار رکھتا ہے جب تک گیم کا پروگرام چلتا ہے، اور گیم کی آخری آؤٹ پٹ کے بعد کم از کم 15 سیکنڈ تک۔ اگر PadForge یہ نہ جان سکے کہ وہ کون سا پروگرام ہے تو لائٹنگ انہی 15 سیکنڈ تک برقرار رہتی ہے۔</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>گیم بند ہونے تک</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>ہیکس</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>چھ ہندسوں کا ہیکس رنگ (RRGGBB یا #RRGGBB) درج کریں اور لاگو کرنے کے لیے Enter دبائیں یا کہیں اور کلک کریں۔</value></data>
@@ -3263,9 +3263,9 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>ایکسیلریشن</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>شرح پر منحصر گین۔ 0 = آف (لکیری اسکیلنگ)۔ زیادہ قدریں سست حرکتوں کو بغیر تبدیلی کے گزرنے دیتی ہیں اور تیز حرکتوں کو بڑھا دیتی ہیں۔ باریک نشانے کو تیز موڑوں کے ساتھ ملانے کے لیے مفید۔</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>آؤٹ پٹ خم</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>ردعمل کی شکل بدلتا ہے۔ لکیری = بغیر تبدیلی۔ جارحانہ = x² (سست سست رہتا ہے، تیز بڑھ جاتا ہے)۔ نرم = √x (سست بڑھ جاتا ہے، تیز حد پر رک جاتا ہے)۔ چوڑا / بہت چوڑا (Wide / ExtraWide) جارحانہ اور حد پر رکے ہوئے کے درمیان ہیں۔ ایکسیلریشن کے ساتھ مل کر کام کرتا ہے۔</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>ردعمل کی شکل بدلتا ہے۔ لکیری = بغیر تبدیلی۔ جارحانہ = x² (سست سست رہتا ہے، تیز بڑھ جاتا ہے)۔ نرم = √x (سست بڑھ جاتا ہے، تیز حد پر رک جاتا ہے)۔ چوڑا / بہت چوڑا جارحانہ اور حد پر رکے ہوئے کے درمیان ہیں۔ ایکسیلریشن کے ساتھ مل کر کام کرتا ہے۔</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>اکائیاں</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>حساسیت کی اکائی کا ڈسپلے۔ "ضارب" اندرونی × اسکیل ہے (1 = بنیادی سطح)۔ DegPerScreenTurn، Steam کا انداز ہے: اسکرین کے ایک پورے چکر کے لیے کنٹرولر کی فزیکل گردش کی ڈگریاں۔</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>حساسیت کی اکائی کا ڈسپلے۔ "ضارب" اندرونی × اسکیل ہے (1 = بنیادی سطح)۔ “فی اسکرین چکر ڈگریاں”، Steam کا انداز ہے: اسکرین کے ایک پورے چکر کے لیے کنٹرولر کی فزیکل گردش کی ڈگریاں۔</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>آسان نشانے کا تھریشولڈ</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>فعال کرنے والی اسٹک کا وہ انحراف (0–100%) جس سے نیچے جائرو آؤٹ پٹ صفر کر دیا جاتا ہے۔ 0 = ہمیشہ آن۔ Steam کے "نشانہ لیتے وقت جائرو فعال" جیسا احساس۔ جائرو صرف اسی وقت چلتا ہے جب صارف اس اسٹک کو تھریشولڈ سے آگے دھکیلے۔</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>جائرو</value></data>
@@ -3337,7 +3337,7 @@
   <data name="Settings_GyroEngageStickDirection_YNeg" xml:space="preserve"><value>نیچے (Y-)</value></data>
   <data name="Settings_GyroEngageStickDirection_YPos" xml:space="preserve"><value>اوپر (Y+)</value></data>
   <data name="Pad_Gyro_Engage_Header" xml:space="preserve"><value>فعال ہونا</value></data>
-  <data name="Pad_GyroEngage_FoldHint" xml:space="preserve"><value>فعال کرنے والی اسٹک، فعال کرنے کی سمت، جائرو آن، مرکز بحالی، آسان نشانے کا تھریشولڈ</value></data>
+  <data name="Pad_GyroEngage_FoldHint" xml:space="preserve"><value>نشانہ فعال کرنے کا بٹن، فعال ہونے کا موڈ، جائرو آن، مرکز بحالی، آسان نشانے کا تھریشولڈ</value></data>
   <data name="Pad_Gyro_Engage_Subtitle" xml:space="preserve"><value>اختیاری شرطیں جو محدود کرتی ہیں کہ جائرو کب فعال ہو۔ فعال کرنے والی اسٹک کا انحراف اور نشانہ فعال کرنے کا بٹن، دونوں الگ الگ ترتیب دیے جا سکتے ہیں۔ جائرو صرف اسی وقت چلتا ہے جب ہر ترتیب دی گئی شرط فعال ہو۔</value></data>
   <data name="Pad_Gyro_Space_Local" xml:space="preserve"><value>مقامی</value></data>
   <data name="Pad_Gyro_Space_Player" xml:space="preserve"><value>پلیئر</value></data>
@@ -3476,7 +3476,7 @@
   <data name="Mapping_MouseTravelReturnTime" xml:space="preserve"><value>واپسی کا وقت</value></data>
   <data name="Mapping_MouseTravelReturnTime_Tooltip" xml:space="preserve"><value>اسپرنگ وہیل کو 95% واپس لانے میں کتنا وقت لیتا ہے۔ 0 اسے فوراً مرکز پر لے آتا ہے۔ ٹیلی میٹری سے خشک سڑک پر 100 km/h پر مرکز کے قریب سے اتنا وقت لیتا ہے۔</value></data>
   <data name="Mapping_MouseTravelSteer" xml:space="preserve"><value>اسٹیئر کریں</value></data>
-  <data name="Mapping_MouseTravelSteer_Tooltip" xml:space="preserve"><value>ہمیشہ ماؤس کو ہر وقت اسٹیئر کرنے دیتا ہے۔ دبائے رکھنے کے دوران اور مرکز پر اسے صرف اسی وقت اسٹیئر کرنے دیتا ہے جب اسٹیئر ان پٹ دبا ہو، پھر اسے مرکز پر واپس لاتا ہے، جہاں ماخذ میں مرکزیت ہو وہاں اس کے ذریعے اور جہاں نہ ہو وہاں فوراً۔ دبائے رکھنے کے دوران اور وہیں رکیں اسے صرف ان پٹ دبا ہونے تک اسٹیئر کرنے دیتا ہے اور چھوڑنے پر جہاں تھا وہیں رہنے دیتا ہے۔ ٹوگل اسٹیئر ان پٹ کے ہر دباؤ پر اسٹیئرنگ آن یا آف کرتا ہے۔ اس طرح ایک ماؤس اسٹیئر بھی کر سکتا ہے اور اردگرد بھی دیکھ سکتا ہے۔</value></data>
+  <data name="Mapping_MouseTravelSteer_Tooltip" xml:space="preserve"><value>"ہمیشہ" ماؤس کو ہر وقت اسٹیئر کرنے دیتا ہے۔ "دبائے رکھنے کے دوران اور مرکز پر" اسے صرف اسی وقت اسٹیئر کرنے دیتا ہے جب اسٹیئر ان پٹ دبا ہو، پھر اسے مرکز پر واپس لاتا ہے، جہاں ماخذ میں مرکزیت ہو وہاں اس کے ذریعے اور جہاں نہ ہو وہاں فوراً۔ "دبائے رکھنے کے دوران اور وہیں رکیں" اسے صرف ان پٹ دبا ہونے تک اسٹیئر کرنے دیتا ہے اور چھوڑنے پر جہاں تھا وہیں رہنے دیتا ہے۔ "ٹوگل" اسٹیئر ان پٹ کے ہر دباؤ پر اسٹیئرنگ آن یا آف کرتا ہے۔ اس طرح ایک ماؤس اسٹیئر بھی کر سکتا ہے اور اردگرد بھی دیکھ سکتا ہے۔</value></data>
   <data name="Mapping_MouseTravelSteer_Always" xml:space="preserve"><value>ہمیشہ</value></data>
   <data name="Mapping_MouseTravelSteer_Held" xml:space="preserve"><value>دبائے رکھنے کے دوران اور مرکز پر</value></data>
   <data name="Mapping_MouseTravelSteer_Toggle" xml:space="preserve"><value>ٹوگل</value></data>
@@ -3674,7 +3674,7 @@
   <data name="Profile_GameLook_Tip" xml:space="preserve"><value>اس پروفائل کے فعال رہنے تک PadForge گیم کی تصویر اور رنگ دکھاتا ہے۔ کوئی اور پروفائل فعال ہونے پر آپ کی تھیم واپس آ جاتی ہے۔</value></data>
   <data name="Profile_GameLook_NoPicture" xml:space="preserve"><value>گیم کی تصویر اس PC پر موجود نہیں ہے۔</value></data>
   <data name="Profile_GameLook_GetPicture" xml:space="preserve"><value>تصویر حاصل کریں</value></data>
-  <data name="Profile_GameLook_LookupOff" xml:space="preserve"><value>Steam سے گیم کی تصویر حاصل کرنے کے لیے سیٹنگز میں کمیونٹی کنفیگز آن کریں۔</value></data>
+  <data name="Profile_GameLook_LookupOff" xml:space="preserve"><value>Steam سے گیم کی تصویر حاصل کرنے کے لیے ترتیبات میں کمیونٹی کنفیگز آن کریں۔</value></data>
 
   <!-- ═══ CopyFrom Dialog ═══ -->
   <data name="CopyFrom_Title" xml:space="preserve"><value>یہاں سے کاپی کریں</value></data>
@@ -4152,7 +4152,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Pad_Shift_FireOnRelease_Tooltip" xml:space="preserve"><value>یہ ایکٹیویٹر بٹن چھوڑے جانے تک نہیں چلتا۔ اگر دبائے رکھنے کی تاخیر سیٹ ہو تو چھوڑنے کے شمار ہونے کے لیے بٹن کا اتنی دیر دبا رہنا ضروری ہے۔</value></data>
   <data name="Pad_Shift_PostponeMapping" xml:space="preserve"><value>ایکٹیویٹر کی اپنی میپنگ بھی چلائیں</value></data>
   <data name="Pad_Shift_PostponeMapping_Tooltip" xml:space="preserve"><value>نشان زد ہونے پر ایکٹیویٹر بٹن ان قطاروں کو بھی چلاتا ہے جو اسے بطور ماخذ استعمال کرتی ہیں۔ ایک ہی بار دبانے سے لیئر بھی بدلتی ہے اور بٹن کی اپنی میپنگ بھی چلتی ہے۔ نشان زد نہ ہونے پر (ڈیفالٹ) ایکٹیویٹر کا دبانا صرف لیئر بدلنے میں صرف ہوتا ہے۔</value></data>
-  <data name="Pad_Shift_InheritUnmapped_Tooltip" xml:space="preserve"><value>بیس پر لوٹ جائیں کے ساتھ، جن کنٹرولز کو یہ لیئر میپ نہیں کرتی وہ اپنی بیس میپنگز برقرار رکھتے ہیں۔ کچھ نہ کریں کے ساتھ، لیئر بیس کی جگہ پوری طرح لے لیتی ہے اور وہ کنٹرولز آف رہتے ہیں۔</value></data>
+  <data name="Pad_Shift_InheritUnmapped_Tooltip" xml:space="preserve"><value>"بیس پر لوٹ جائیں" کے ساتھ، جن کنٹرولز کو یہ لیئر میپ نہیں کرتی وہ اپنی بیس میپنگز برقرار رکھتے ہیں۔ "کچھ نہ کریں" کے ساتھ، لیئر بیس کی جگہ پوری طرح لے لیتی ہے اور وہ کنٹرولز آف رہتے ہیں۔</value></data>
   <data name="Pad_Shift_Flyout" xml:space="preserve"><value>فلائی آؤٹ</value></data>
   <data name="Pad_Shift_Flyout_Stay" xml:space="preserve"><value>لیئر آن ہونے کے دوران</value></data>
   <data name="Pad_Shift_Flyout_Brief" xml:space="preserve"><value>2 سیکنڈ کے لیے</value></data>
@@ -4451,7 +4451,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>پیکیج کے لیے آواز کی فائلیں منتخب کریں</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>میکرو</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>وہ میکرو جسے یہ خانہ چلاتا ہے۔ خانہ چلنے کے دوران میکرو کا اپنا محرک موڈ لاگو ہوتا ہے۔</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>وہ مینو جسے یہ خانہ کھولتا ہے۔ یہ مینو بند ہو جاتا ہے، اور منتخب مینو ایسے کھلتا ہے جیسے اس کا "اس سے کھلتا ہے" دبایا گیا ہو۔ منتخب مینو اپنی سیٹنگز کے مطابق بند ہوتا ہے۔ جب تک اس کی لیئر فعال نہ ہو، خانہ کچھ نہیں کرتا۔</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>وہ مینو جسے یہ خانہ کھولتا ہے۔ یہ مینو بند ہو جاتا ہے، اور منتخب مینو ایسے کھلتا ہے جیسے اس کا "اس سے کھلتا ہے" دبایا گیا ہو۔ منتخب مینو اپنی سیٹنگز کے مطابق بند ہوتا ہے۔ جب تک اس کی لیئر فعال نہ ہو، خانہ کچھ نہیں کرتا۔ ریڈیل حلقہ، ٹچ گرڈ یا ہاٹ بار صرف تب کھلتا ہے جب اس سلاٹ کو دیا گیا کوئی آلہ اسے چلا سکے۔</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>اس خانے کا آئیکن منتخب کریں: کوئی ایموجی، آئیکن پیکیج کا کوئی اندراج، یا کوئی تصویری فائل۔</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>کوئی آئیکن نہیں</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>آئیکن منتخب کریں</value></data>
@@ -4635,7 +4635,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions، Logging.Abstractions اور DependencyInjection.Abstractions، جن پر MCP C# SDK بنا ہے، Microsoft کی طرف سے۔</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>ریموٹ پلے کے حوالے</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>ریموٹ پلے تصویر اور آواز کیسے بھیجتا ہے، ان پٹ کیسے لیتا ہے اور کیسے منسلک ہوتا ہے، یہ Android (Apache-2.0)، BoringSSL (Apache-2.0)، Chromium (BSD-3-Clause)، displayrecorder (MIT)، FFmpeg (LGPL-2.1-or-later)، Firefox (MPL-2.0) اور اس کے nICEr (BSD-3-Clause)، libdatachannel (MPL-2.0)، libinput (MIT)، libjuice (MPL-2.0)، libpeer (MIT)، libsrtp (BSD-3-Clause)، libwebrtc (BSD-3-Clause)، Moonlight (GPL-3.0)، noVNC (MPL-2.0)، OBS Studio (GPL-2.0-or-later)، Pion Interceptor (MIT)، QEMU (GPL-2.0)، Selkies (MPL-2.0)، SharpSRTP (MIT)، spice-gtk (LGPL-2.1-or-later)، Sunshine (GPL-3.0)، WebKit (BSD-2-Clause) اور ZeroTier (MPL-2.0) سے پڑھا گیا۔ صرف دستاویزات، کوئی کوڈ شامل نہیں۔</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>ریموٹ پلے تصویر اور آواز کیسے بھیجتا ہے، ان پٹ کیسے لیتا ہے اور کیسے منسلک ہوتا ہے، یہ Android (Apache-2.0)، BoringSSL (Apache-2.0)، Chromium (BSD-3-Clause)، displayrecorder (MIT)، FFmpeg (LGPL-2.1-or-later)، Firefox (MPL-2.0) اور اس کے nICEr (BSD-3-Clause)، Intel Media Driver (MIT)، libdatachannel (MPL-2.0)، libinput (MIT)، libjuice (MPL-2.0)، libpeer (MIT)، libsrtp (BSD-3-Clause)، libwebrtc (BSD-3-Clause)، Mesa (MIT)، Moonlight (GPL-3.0)، noVNC (MPL-2.0)، OBS Studio (GPL-2.0-or-later)، Pion Interceptor (MIT)، QEMU (GPL-2.0)، Selkies (MPL-2.0)، SharpSRTP (MIT)، spice-gtk (LGPL-2.1-or-later)، Sunshine (GPL-3.0)، WebKit (BSD-2-Clause) اور ZeroTier (MPL-2.0) سے پڑھا گیا۔ صرف دستاویزات، کوئی کوڈ شامل نہیں۔</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner کے حوالے</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server کے ذریعے دکھائے جانے والے اوورلیز، جو RivaTuner SDK کی RTSSSharedMemory.h (کوئی لائسنس شائع نہیں) کی ترتیب میں اس طرح لکھے گئے ہیں جیسے CapFrameX (MIT) اور RTSSSharedMemoryNET (LGPL-3.0) لکھتے ہیں، اور جیسے Handheld Companion اور steam-deck-tools (CC BY-NC-SA 4.0) انہیں چلاتے ہیں۔ صرف دستاویزات، کوئی کوڈ شامل نہیں۔</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>پروگرام پر دستخط کرنے والوں کے حوالے</value></data>
@@ -4808,7 +4808,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Handheld_PhasePress" xml:space="preserve"><value>اب بٹن کو دبائے رکھیں۔</value></data>
   <data name="Handheld_PhaseRelease" xml:space="preserve"><value>بٹن چھوڑ دیں۔</value></data>
   <data name="Handheld_Step_Format" xml:space="preserve"><value>مرحلہ {0} از {1}</value></data>
-  <data name="Handheld_NothingFound" xml:space="preserve"><value>کوئی تبدیلی نظر نہیں آئی۔ دوبارہ شروع کریں کو منتخب کریں، پھر پوچھے جانے پر بٹن دبائے رکھیں۔</value></data>
+  <data name="Handheld_NothingFound" xml:space="preserve"><value>کوئی تبدیلی نظر نہیں آئی۔ "دوبارہ شروع کریں" کو منتخب کریں، پھر پوچھے جانے پر بٹن دبائے رکھیں۔</value></data>
   <data name="Handheld_NothingFoundDetail_Format" xml:space="preserve"><value>دیکھے گئے وینڈر رپورٹس: {0}۔ دیکھی گئی ایونٹ کلاسز: {1}۔ دبانے کے دوران رپورٹس: {2}۔ دبانے کے دوران ایونٹس: {3}۔</value></data>
   <data name="Handheld_Captured" xml:space="preserve"><value>بٹن کیپچر ہو گیا۔ نام درج کریں اور "رجسٹر کریں" پر کلک کریں۔</value></data>
   <data name="Handheld_SourceLabel" xml:space="preserve"><value>ماخذ</value></data>
@@ -4818,7 +4818,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Handheld_StartOver" xml:space="preserve"><value>دوبارہ شروع کریں</value></data>
   <data name="Handheld_NoneLearned" xml:space="preserve"><value>ابھی کوئی بٹن نہیں سیکھا گیا۔</value></data>
   <data name="Handheld_LearnedOn_Format" xml:space="preserve"><value>{0} پر سیکھا گیا</value></data>
-  <data name="Handheld_RegisteredFormat" xml:space="preserve"><value>"{0}" رجسٹر ہو گیا۔ ایک اور سیکھنے کے لیے دوبارہ شروع کریں کو منتخب کریں۔</value></data>
+  <data name="Handheld_RegisteredFormat" xml:space="preserve"><value>"{0}" رجسٹر ہو گیا۔ ایک اور سیکھنے کے لیے "دوبارہ شروع کریں" کو منتخب کریں۔</value></data>
   <data name="Handheld_ChordFormat" xml:space="preserve"><value>کلیدیں: {0}</value></data>
   <data name="Handheld_NoDevice" xml:space="preserve"><value>پوشیدہ بٹن آف ہیں۔ پہلے ترتیبات میں "ہینڈ ہیلڈ PC کے بٹن" فعال کریں۔</value></data>
   <data name="Handheld_DaemonWarning_Format" xml:space="preserve"><value>{0} چل رہا ہے۔ جب تک آپ اسے نہ روکیں، یہ ان بٹنوں پر ردعمل دیتا رہے گا۔</value></data>
@@ -4829,7 +4829,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="MapKeyLights_DeviceLabel" xml:space="preserve"><value>آلہ:</value></data>
   <data name="MapKeyLights_Progress_Format" xml:space="preserve"><value>نام والی کیز: {0} از {1}</value></data>
   <data name="MapKeyLights_NoLights" xml:space="preserve"><value>اس آلے میں کوئی کی لائٹ نہیں جس کے نام PadForge سیکھ سکے۔</value></data>
-  <data name="MapKeyLights_Ready" xml:space="preserve"><value>شروع کریں بغیر نام والی پہلی کی لائٹ کو روشن کرتا ہے۔</value></data>
+  <data name="MapKeyLights_Ready" xml:space="preserve"><value>"شروع کریں" بغیر نام والی پہلی کی لائٹ کو روشن کرتا ہے۔</value></data>
   <data name="MapKeyLights_Ask_Format" xml:space="preserve"><value>لائٹ {0} روشن ہے۔ اس کے نیچے والی کی دبائیں۔</value></data>
   <data name="MapKeyLights_AskNamed_Format" xml:space="preserve"><value>لائٹ {0} روشن ہے اور اس کا نام {1} ہے۔ دوبارہ نام دینے کے لیے اس کے نیچے والی کی دبائیں۔</value></data>
   <data name="MapKeyLights_Start" xml:space="preserve"><value>شروع کریں</value></data>
@@ -4912,7 +4912,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>لیئر {0} پر جائیں</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>اس سلاٹ کو منتخب شفٹ لیئر پر لے جاتا ہے۔ لیئر اس وقت تک فعال رہتی ہے جب تک دوسری تبدیلی، کوئی لیچ یا سائیکل ایکٹیویٹر، یا پروفائل کی تبدیلی نہ ہو۔ "بنیادی" بنیادی لیئر پر واپس لے جاتا ہے۔ اوپر اس میکرو کو کسی لیئر تک محدود کریں تاکہ ایک ہی بٹن ہر لیئر میں الگ جگہ لے جائے۔</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>مینو کھولیں: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>اس سلاٹ کے مینوز میں سے ایک کو ایسے کھولتا ہے جیسے اس کا "اس سے کھلتا ہے" دبایا گیا ہو۔ اس سلاٹ پر جو مینو کھلا تھا وہ بند ہو جاتا ہے، اور نیا مینو اپنی سیٹنگز کے مطابق بند ہوتا ہے۔ جب تک اس کی لیئر فعال نہ ہو، کچھ نہیں ہوتا۔</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>اس سلاٹ کے مینوز میں سے ایک کو ایسے کھولتا ہے جیسے اس کا "اس سے کھلتا ہے" دبایا گیا ہو۔ اس سلاٹ پر جو مینو کھلا تھا وہ بند ہو جاتا ہے، اور نیا مینو اپنی سیٹنگز کے مطابق بند ہوتا ہے۔ جب تک اس کی لیئر فعال نہ ہو، کچھ نہیں ہوتا۔ ریڈیل حلقہ، ٹچ گرڈ یا ہاٹ بار صرف تب کھلتا ہے جب اس سلاٹ کو دیا گیا کوئی آلہ اسے چلا سکے۔</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>گائیڈ بٹن LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>گائیڈ یا ہوم بٹن کی روشنی</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>روشن گائیڈ یا ہوم بٹن کی چمک۔ Xbox One اور اس کے بعد کے کنٹرولرز اسے USB پر قبول کرتے ہیں۔ 2015 کا Steam Controller اسے ہر کنکشن پر قبول کرتا ہے، اور تمام Steam Controllers کی چمک ایک ہی ہوتی ہے۔ Switch Pro Controller اور دائیں Joy-Con (اکیلا، جوڑے میں، یا چارجنگ گرپ میں) اسے ہر کنکشن پر قبول کرتے ہیں۔</value></data>
@@ -5568,7 +5568,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>کوڈ کے ذریعے منسلک ہو رہا ہے…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>پیئر تک براہ راست رسائی نہیں ہو سکی۔ VPN پر "پتے کے ذریعے منسلک کریں" آزمائیں۔</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>اس PC کا کوڈ</value></data>
-  <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>دوسرے شخص کے ساتھ کوڈ کا تبادلہ کریں: ان کا کوڈ مزید کے تحت پتے کے ذریعے منسلک کریں میں پیسٹ کریں جبکہ وہ آپ کا پیسٹ کریں، پھر آپ دونوں جوڑا بنائیں / منسلک کریں پر کلک کریں۔ اس سے انٹرنیٹ پر براہ راست راستہ کھل جاتا ہے، VPN کی ضرورت نہیں۔ ریموٹ لنک چلنے کے دوران کوڈ تازہ ہوتا رہتا ہے۔</value></data>
+  <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>دوسرے شخص کے ساتھ کوڈ کا تبادلہ کریں: ان کا کوڈ مزید کے تحت "پتے کے ذریعے منسلک کریں" میں پیسٹ کریں جبکہ وہ آپ کا پیسٹ کریں، پھر آپ دونوں "جوڑا بنائیں / منسلک کریں" پر کلک کریں۔ اس سے انٹرنیٹ پر براہ راست راستہ کھل جاتا ہے، VPN کی ضرورت نہیں۔ ریموٹ لنک چلنے کے دوران کوڈ تازہ ہوتا رہتا ہے۔</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>یہ نیٹ ورک براہ راست کنکشن نہیں بنا سکتا (یہ موبائل ہاٹ اسپاٹ یا کیریئر گریڈ NAT لگتا ہے)۔ ایسی صورت میں لنک ایک ریلے کے ذریعے چلتا ہے، جس سے تاخیر بڑھتی ہے۔ ZeroTier جیسا VPN، یا گھر کا براڈ بینڈ، اس سے بچا سکتا ہے۔</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>اس PC کا پبلک پتہ نہیں مل سکا (ہو سکتا ہے نیٹ ورک ضروری ٹریفک روک رہا ہو)۔ یہاں براہ راست کنکشن کام نہیں کریں گے۔ VPN استعمال کریں، یا اسی نیٹ ورک پر "پتے کے ذریعے منسلک کریں" استعمال کریں۔</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>کنٹرولر کی بیٹری کم ہے</value></data>
@@ -5593,7 +5593,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Settings_AssignOfferEmpty" xml:space="preserve"><value>جب کھلے ورچوئل کنٹرولر میں کوئی آلہ نہ ہو تو منسلک ہونے والا ہر آلہ پیش کریں</value></data>
   <data name="Settings_AssignOfferEmpty_Tooltip" xml:space="preserve"><value>نیا ہو یا پہلے سے معلوم۔ جب ورچوئل کنٹرولر کو کوئی آلہ تفویض ہو جائے تو یہ پیشکش مزید نظر نہیں آتی۔</value></data>
   <data name="Settings_AssignOfferHome" xml:space="preserve"><value>ہوم پر نئے آلات پیش کریں</value></data>
-  <data name="Settings_AssignOfferHome_Tooltip" xml:space="preserve"><value>ہوم ہر اس نئے آلے کے بارے میں ایک بار پوچھتا ہے جسے کوئی ورچوئل کنٹرولر استعمال نہیں کر رہا۔ استعمال کریں اس کے لیے ایک ورچوئل کنٹرولر بناتا ہے، اور ابھی نہیں اس آلے کی پیشکش ختم کر دیتا ہے۔</value></data>
+  <data name="Settings_AssignOfferHome_Tooltip" xml:space="preserve"><value>ہوم ہر اس نئے آلے کے بارے میں ایک بار پوچھتا ہے جسے کوئی ورچوئل کنٹرولر استعمال نہیں کر رہا۔ "استعمال کریں" اس کے لیے ایک ورچوئل کنٹرولر بناتا ہے، اور "ابھی نہیں" اس آلے کی پیشکش ختم کر دیتا ہے۔</value></data>
   <data name="Pad_AssignOffer_Format" xml:space="preserve"><value>{0} ابھی منسلک ہوا ہے۔ اسے اس ورچوئل کنٹرولر کو تفویض کریں؟</value></data>
   <data name="Pad_AssignOffer_Assign" xml:space="preserve"><value>تفویض کریں</value></data>
   <data name="Pad_AssignOffer_Dismiss" xml:space="preserve"><value>ابھی نہیں</value></data>
@@ -6110,7 +6110,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="KeyboardScreen_Hint_ProfilePicture" xml:space="preserve"><value>اسکرین فعال پروفائل کی اپنی تصویر دکھاتی ہے، یا تصویر نہ ہو تو اس کا نام۔ ہر پروفائل کی اپنی الگ تصویر ہوتی ہے۔</value></data>
   <data name="KeyboardScreen_Hint_Clock" xml:space="preserve"><value>اسکرین دن کا وقت دکھاتی ہے۔</value></data>
   <data name="KeyboardScreen_Hint_PlayTime" xml:space="preserve"><value>اسکرین فعال پروفائل کے لاگو ہونے کے بعد سے گزرے گھنٹے اور منٹ دکھاتی ہے۔ کسی گیم کے پروگرام سے جڑا پروفائل گیم شروع ہونے پر لاگو ہوتا ہے، اس لیے گنتی اسی سیشن کی ہوتی ہے۔ ڈیفالٹ پروفائل میں گنتی انجن کے شروع ہونے سے ہوتی ہے۔</value></data>
-  <data name="KeyboardScreen_Hint_Picture" xml:space="preserve"><value>اسکرین آپ کی منتخب کردہ تصویر اس کے اپنے سائز میں دکھاتی ہے۔ اسکرین سے بڑی تصویر ہو تو اسکرین کے سائز کی ایک کھڑکی دکھائی جاتی ہے، جسے کی بورڈ اسکرین کی تصویر پین کریں میکرو حرکت دیتا ہے۔ S.T.R.I.K.E. 7 پر اسکرین پر انگلی گھسیٹنے سے بھی یہ حرکت کرتی ہے۔</value></data>
+  <data name="KeyboardScreen_Hint_Picture" xml:space="preserve"><value>اسکرین آپ کی منتخب کردہ تصویر اس کے اپنے سائز میں دکھاتی ہے۔ اسکرین سے بڑی تصویر ہو تو اسکرین کے سائز کی ایک کھڑکی دکھائی جاتی ہے، جسے "کی بورڈ اسکرین کی تصویر پین کریں" میکرو حرکت دیتا ہے۔ S.T.R.I.K.E. 7 پر اسکرین پر انگلی گھسیٹنے سے بھی یہ حرکت کرتی ہے۔</value></data>
   <data name="KeyboardScreen_Hint_Stopwatch" xml:space="preserve"><value>اسکرین اسٹاپ واچ دکھاتی ہے، جسے اسٹاپ واچ میکرو شروع کرتا ہے، موقوف کرتا ہے اور ری سیٹ کرتا ہے۔ ہر اسکرین ایک ہی اسٹاپ واچ دکھاتی ہے۔</value></data>
   <data name="KeyboardScreen_Hint_Lightbar" xml:space="preserve"><value>اسکرین اس سب سے کم نمبر والے سلاٹ میں موجود DualShock 4 یا DualSense کے لائٹ بار کا رنگ دکھاتی ہے جسے یہ اسکرین ان پٹ دیتی ہے، اور اگر وہ کسی کو ان پٹ نہ دے تو تمام سلاٹس میں سب سے کم نمبر والے سلاٹ کا۔ مونوکروم اسکرین اس کی چمک ڈاٹ پیٹرن کی صورت میں دکھاتی ہے۔ جب تک کسی لائٹ بار تک رنگ نہ پہنچے، PadForge کچھ نہیں دکھاتا۔</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>اسکرین ان میپ شدہ آلات کی فہرست دکھاتی ہے جو منسلک نہیں ہیں، انہی ناموں سے جو آلات صفحہ دکھاتا ہے، اور کوئی غیر حاضر نہ ہو تو سب منسلک لکھتی ہے۔</value></data>
@@ -6129,7 +6129,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="MacroAction_Type_ShowKeyboardScreen" xml:space="preserve"><value>کی بورڈ اسکرین دکھائیں</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Tooltip" xml:space="preserve"><value>منتخب قسم کی ہر اس کی بورڈ اسکرین پر تصاویر چلاتا ہے جو اس سلاٹ کو ان پٹ دیتی ہو، پھر ہر اسکرین کو اس کے اپنے موڈ پر واپس لے آتا ہے۔ اسکرین اوورلے انہیں کسی بھی سلاٹ سے لیتا ہے۔</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Format" xml:space="preserve"><value>{0} تصاویر دکھائیں: {1} × {2} ملی سیکنڈ، تکرار کی تعداد {3}</value></data>
-  <data name="MacroAction_ShowKeyboardScreen_Hint" xml:space="preserve"><value>تصاویر اسکرین کے مطابق ڈھالی جاتی ہیں: مونوکروم اسکرین پر 160 بائی 43 سیاہ و سفید پکسل، G19 کی اسکرین پر 320 بائی 240، اور Arx Control اور S.T.R.I.K.E. 7 کے لیے 480 بائی 320۔ اسکرین اوورلے ہر تصویر کی اپنی شکل برقرار رکھتا ہے، اس کے لمبے رخ پر زیادہ سے زیادہ 800 پکسل تک۔ فریم کا کم از کم وقت ایک سیکنڈ کا دسواں حصہ ہے۔ تکرار کی تعداد 0 ہو تو یہ اس وقت تک چلتا رہتا ہے جب تک کوئی دوسرا کی بورڈ اسکرین دکھائیں یا کی بورڈ اسکرین موڈ میکرو نہ چلے۔</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hint" xml:space="preserve"><value>تصاویر اسکرین کے مطابق ڈھالی جاتی ہیں: مونوکروم اسکرین پر 160 بائی 43 سیاہ و سفید پکسل، G19 کی اسکرین پر 320 بائی 240، اور Arx Control اور S.T.R.I.K.E. 7 کے لیے 480 بائی 320۔ اسکرین اوورلے ہر تصویر کی اپنی شکل برقرار رکھتا ہے، اس کے لمبے رخ پر زیادہ سے زیادہ 800 پکسل تک۔ فریم کا کم از کم وقت ایک سیکنڈ کا دسواں حصہ ہے۔ تکرار کی تعداد 0 ہو تو یہ اس وقت تک چلتا رہتا ہے جب تک کوئی دوسرا "کی بورڈ اسکرین دکھائیں" یا "کی بورڈ اسکرین موڈ" میکرو نہ چلے۔</value></data>
   <data name="MacroAction_Type_KeyboardScreenMode" xml:space="preserve"><value>کی بورڈ اسکرین موڈ</value></data>
   <data name="MacroAction_KeyboardScreenMode_Tooltip" xml:space="preserve"><value>منتخب قسم کی ہر اس کی بورڈ اسکرین کو جو اس سلاٹ کو ان پٹ دیتی ہو دوسرے موڈ پر بدلتا ہے، اور اسے اس اسکرین کی ترتیب کے طور پر رکھتا ہے۔ اسکرین اوورلے اسے کسی بھی سلاٹ سے لیتا ہے۔</value></data>
   <data name="MacroAction_KeyboardScreenMode_Format" xml:space="preserve"><value>{0} پر {1} دکھائیں</value></data>
@@ -6175,7 +6175,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Falcon_Status_InUse" xml:space="preserve"><value>ایک Falcon کسی دوسرے پروگرام میں کھلا ہے، جیسے FalconJoyForce یا Force Dimension کے اپنے ٹولز۔ اسے وہاں بند کریں۔</value></data>
   <data name="Falcon_Status_OtherDriver_Format" xml:space="preserve"><value>Falcon کسی دوسرے ڈرائیور ({0}) پر ہے، اس لیے Force Dimension کی لائبریری اسے کھول نہیں سکتی۔ ڈیوائس مینیجر میں Falcon کا ڈرائیور Force Dimension کے SDK فولڈر کے drivers\usb فولڈر سے اپ ڈیٹ کریں۔</value></data>
   <data name="Falcon_Status_OwnDriverNotOpen_Format" xml:space="preserve"><value>Falcon، Force Dimension کے ڈرائیور پر ہے، اور Force Dimension کی لائبریری اسے کھول نہ سکی: {0}۔ اس کی پاور اور USB کیبل چیک کریں۔</value></data>
-  <data name="Falcon_Status_NoDriver" xml:space="preserve"><value>ایک Falcon لگا ہوا ہے مگر اس کا کوئی ڈرائیور نہیں ہے۔ Falcon ڈرائیور انسٹال کریں اسے Force Dimension کا ڈرائیور دیتا ہے۔</value></data>
+  <data name="Falcon_Status_NoDriver" xml:space="preserve"><value>ایک Falcon لگا ہوا ہے مگر اس کا کوئی ڈرائیور نہیں ہے۔ "Falcon ڈرائیور انسٹال کریں" اسے Force Dimension کا ڈرائیور دیتا ہے۔</value></data>
   <data name="Falcon_Status_NoDriverNoPackage" xml:space="preserve"><value>ایک Falcon لگا ہوا ہے مگر اس کا کوئی ڈرائیور نہیں ہے، اور SDK فولڈر میں دینے کے لیے ڈرائیور پیکیج بھی نہیں ہے۔ Force Dimension کا SDK دوبارہ انسٹال کریں۔</value></data>
   <data name="Falcon_Status_NotFound" xml:space="preserve"><value>کوئی Falcon نہیں ملا۔ اس کی پاور اور USB کیبل لگائیں۔</value></data>
   <data name="Falcon_PickLibrary" xml:space="preserve"><value>dhd64.dll منتخب کریں…</value></data>
@@ -6187,7 +6187,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Falcon_OpenDownload" xml:space="preserve"><value>Force Dimension کا SDK حاصل کریں</value></data>
   <data name="Falcon_OpenDownload_Tooltip" xml:space="preserve"><value>Force Dimension کے SDK کا ڈاؤن لوڈ صفحہ آپ کے براؤزر میں کھولتا ہے۔ PadForge وہ SDK لوڈ کرتا ہے جو آپ انسٹال کرتے ہیں، اور اس کا کوئی حصہ ساتھ نہیں دیتا۔</value></data>
   <data name="Falcon_Reach_Format" xml:space="preserve"><value>رینج: بائیں اور دائیں {0:0} mm، اوپر اور نیچے {1:0} mm، اندر اور باہر {2:0} mm۔</value></data>
-  <data name="Falcon_Calibrate_NotOpen" xml:space="preserve"><value>کیلیبریٹ کرنے کے لیے اس Falcon کا کھلا ہونا ضروری ہے۔ ترتیبات میں Novint Falcon چلائیں آن کریں اور Falcon لگائیں۔</value></data>
+  <data name="Falcon_Calibrate_NotOpen" xml:space="preserve"><value>کیلیبریٹ کرنے کے لیے اس Falcon کا کھلا ہونا ضروری ہے۔ ترتیبات میں "Novint Falcon چلائیں" آن کریں اور Falcon لگائیں۔</value></data>
   <data name="Falcon_Calibrate_Running" xml:space="preserve"><value>ہینڈل کو اس کی رینج کے ہر کنارے تک لے جائیں…</value></data>
   <data name="Falcon_Calibrate_Done_Format" xml:space="preserve"><value>کیلیبریشن مکمل ہوئی۔ {0}</value></data>
   <data name="Falcon_Calibrate_Partial_Format" xml:space="preserve"><value>کچھ محور کافی دور تک نہیں گئے اور اپنی پرانی رینج پر ہی رہیں گے۔ {0}</value></data>
@@ -6280,7 +6280,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="TwitchChat_Status_NoChat_Format" xml:space="preserve"><value>Twitch پر {0} کی کوئی چیٹ نہیں ہے۔ چینل کا نام جانچیں۔</value></data>
   <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>روکا گیا ہے۔</value></data>
   <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>یہ پتہ OBS میں براؤزر سورس کے طور پر شامل کریں۔</value></data>
-  <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>تصویر کو ویب کنٹرولر اور اس کا سادہ HTTP پتہ درکار ہے۔ ویب کنٹرولر کے صفحے پر مزید کے تحت سادہ HTTP بھی فراہم کریں آن کریں۔ اس PC پر OBS کے لیے صرف یہ PC کافی ہے۔</value></data>
+  <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>تصویر کو ویب کنٹرولر اور اس کا سادہ HTTP پتہ درکار ہے۔ ویب کنٹرولر کے صفحے پر مزید کے تحت "سادہ HTTP بھی فراہم کریں" آن کریں۔ اس PC پر OBS کے لیے "صرف یہ PC" کافی ہے۔</value></data>
   <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>ناظرین !claim سے باری لیتے ہیں اور !skip سے کمانڈ چھوڑ دیتے ہیں۔ قطار میں صرف تازہ ترین 20 کمانڈز انتظار کرتی ہیں، اور ایک کمانڈ زیادہ سے زیادہ 10 سیکنڈ چلتی ہے۔</value></data>
   <data name="TwitchChat_ManageButton" xml:space="preserve"><value>چیٹ کمانڈز کا انتظام کریں</value></data>
   <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>چیٹ کمانڈز</value></data>
@@ -6415,7 +6415,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>مقررہ وقت کے لیے</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>روکے جانے تک</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>وقت</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>اس سلاٹ کے ہر DualSense، DualSense Edge اور Flydigi Apex پر چلتا ہے۔ گیم کا اپنا ٹرگر ایفیکٹ اور گیم موڈ کا ایفیکٹ پہلے آتے ہیں، اور ایفیکٹ ختم ہونے پر ایڈاپٹو ٹرگرز کارڈ کی ترتیب واپس آ جاتی ہے۔ زون آرام کی حالت میں 0 سے مکمل دباؤ پر 9 تک چلتے ہیں۔ کمان، سرپٹ دوڑ اور مشین DualSense کے سرکاری ایفیکٹس نہیں ہیں، اور فرم ویئر اپڈیٹ انہیں ہٹا سکتی ہے۔ جن Xbox کنٹرولرز میں ایڈاپٹو ٹرگر وائبریشنز تبدیل کریں آن ہو، وہ وائبریٹ کرنے والے ایفیکٹس کو ٹرگر رمبل کی طرح محسوس کرتے ہیں۔</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>اس سلاٹ کے ہر DualSense، DualSense Edge اور Flydigi Apex پر چلتا ہے۔ گیم کا اپنا ٹرگر ایفیکٹ اور گیم موڈ کا ایفیکٹ پہلے آتے ہیں، اور ایفیکٹ ختم ہونے پر ایڈاپٹو ٹرگرز کارڈ کی ترتیب واپس آ جاتی ہے۔ زون آرام کی حالت میں 0 سے مکمل دباؤ پر 9 تک چلتے ہیں۔ کمان، سرپٹ دوڑ اور مشین DualSense کے سرکاری ایفیکٹس نہیں ہیں، اور فرم ویئر اپڈیٹ انہیں ہٹا سکتی ہے۔ جن Xbox کنٹرولرز میں "ایڈاپٹو ٹرگر وائبریشنز تبدیل کریں" آن ہو، وہ وائبریٹ کرنے والے ایفیکٹس کو ٹرگر رمبل کی طرح محسوس کرتے ہیں۔</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{1} پر {0}، {2} ms کے لیے</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{1} پر {0}، دبائے رکھنے تک</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{1} پر {0}، روکے جانے تک</value></data>
@@ -6423,7 +6423,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="MacroAction_Type_SetKeyColors" xml:space="preserve"><value>کیز کے رنگ سیٹ کریں</value></data>
   <data name="MacroAction_Type_ClearKeyColors" xml:space="preserve"><value>کیز کے رنگ صاف کریں</value></data>
   <data name="MacroAction_SetKeyColors_Tooltip" xml:space="preserve"><value>اس ورچوئل کنٹرولر کی روشن کردہ کی بورڈز اور دیگر آلات پر کیز کو رنگ سے روشن کرتا ہے: یکساں، مدھم ہوتا ہوا، یا ایک وقت میں ایک کی کر کے الٹی گنتی کے ساتھ۔</value></data>
-  <data name="MacroAction_ClearKeyColors_Tooltip" xml:space="preserve"><value>اس ورچوئل کنٹرولر پر چلنے والے وہ کیز کے رنگ سیٹ کریں ایکشنز ختم کرتا ہے جو یہاں منتخب کی گئی کیز میں سے کسی کو روشن کرتے ہیں، یا کوئی بھی منتخب نہ ہو تو سب کو ختم کرتا ہے۔</value></data>
+  <data name="MacroAction_ClearKeyColors_Tooltip" xml:space="preserve"><value>اس ورچوئل کنٹرولر پر چلنے والے وہ "کیز کے رنگ سیٹ کریں" ایکشنز ختم کرتا ہے جو یہاں منتخب کی گئی کیز میں سے کسی کو روشن کرتے ہیں، یا کوئی بھی منتخب نہ ہو تو سب کو ختم کرتا ہے۔</value></data>
   <data name="MacroAction_ClearKeyColors_All" xml:space="preserve"><value>تمام کیز کے رنگ صاف کریں</value></data>
   <data name="MacroAction_ClearKeyColors_Format" xml:space="preserve"><value>{0} لائٹس پر کیز کے رنگ صاف کریں</value></data>
   <data name="MacroAction_ClearKeyColors_One_Format" xml:space="preserve"><value>{0} لائٹ پر کیز کے رنگ صاف کریں</value></data>
@@ -6450,7 +6450,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="MacroAction_KeyColors_HoldCleared" xml:space="preserve"><value>صاف کیے جانے تک</value></data>
   <data name="MacroAction_KeyColors_Duration" xml:space="preserve"><value>وقت</value></data>
   <data name="MacroAction_KeyColors_RestKeep" xml:space="preserve"><value>ان کے رنگ برقرار رکھیں</value></data>
-  <data name="MacroAction_SetKeyColors_Hint" xml:space="preserve"><value>یہ ایکشن اس ورچوئل کنٹرولر کے روشن کردہ ہر کی بورڈ پر ایک ہی کیز کو روشن کرتا ہے، ان رنگوں کے اوپر جو یہ "لائٹس اور آواز" میں ان کے لیے سیٹ کرتا ہے۔ نمبر منتخب کرنے کی ترتیب دکھاتے ہیں۔ الٹی گنتی کیز کو ایک وقت میں ایک بند کرتی ہے، آخری منتخب کی پہلے، اس لیے نمبر قطار پر کول ڈاؤن کے لیے 1 سے 0 منتخب کریں۔ کی بورڈ یا ماؤس صرف تب روشن ہوتا ہے جب اس کی اس آلے کی لائٹنگ کنٹرول کریں آن ہو۔</value></data>
+  <data name="MacroAction_SetKeyColors_Hint" xml:space="preserve"><value>یہ ایکشن اس ورچوئل کنٹرولر کے روشن کردہ ہر کی بورڈ پر ایک ہی کیز کو روشن کرتا ہے، ان رنگوں کے اوپر جو یہ "لائٹس اور آواز" میں ان کے لیے سیٹ کرتا ہے۔ نمبر منتخب کرنے کی ترتیب دکھاتے ہیں۔ الٹی گنتی کیز کو ایک وقت میں ایک بند کرتی ہے، آخری منتخب کی پہلے، اس لیے نمبر قطار پر کول ڈاؤن کے لیے 1 سے 0 منتخب کریں۔ کی بورڈ یا ماؤس صرف تب روشن ہوتا ہے جب اس کی "اس آلے کی لائٹنگ کنٹرول کریں" آن ہو۔</value></data>
   <data name="Pad_Lighting_KeyColors_OtherGroup" xml:space="preserve"><value>دیگر</value></data>
   <data name="Pad_Lighting_KeyColors_LightOrder_Format" xml:space="preserve"><value>{0}، نمبر {1}</value></data>
   <data name="Dashboard_ScreenOverlay" xml:space="preserve"><value>اسکرین اوورلے</value></data>
@@ -6469,7 +6469,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="KeyboardScreen_Hint_ProfilePicture_Overlay" xml:space="preserve"><value>اوورلے فعال پروفائل کی اپنی تصویر دکھاتا ہے، یا تصویر نہ ہو تو اس کا نام۔ ہر پروفائل کی اپنی الگ تصویر ہوتی ہے۔</value></data>
   <data name="KeyboardScreen_Hint_Clock_Overlay" xml:space="preserve"><value>اوورلے دن کا وقت دکھاتا ہے۔</value></data>
   <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>اوورلے فعال پروفائل کے لاگو ہونے کے بعد سے گزرے گھنٹے اور منٹ دکھاتا ہے۔ کسی گیم کے پروگرام سے جڑا پروفائل گیم شروع ہونے پر لاگو ہوتا ہے، اس لیے گنتی اسی سیشن کی ہوتی ہے۔ ڈیفالٹ پروفائل میں گنتی انجن کے شروع ہونے سے ہوتی ہے۔</value></data>
-  <data name="KeyboardScreen_Hint_Picture_Overlay" xml:space="preserve"><value>اوورلے آپ کی منتخب کردہ تصویر دکھاتا ہے، جو اپنے تناسب کو برقرار رکھتے ہوئے اس کی ونڈو کو بھرنے کے لیے پھیلائی جاتی ہے۔ 100 فیصد سے اوپر زوم پر یہ تصویر کا ایک حصہ دکھاتا ہے، مثلاً نقشے کے لیے۔ اس حصے کو کی بورڈ اسکرین کی تصویر پین کریں میکرو حرکت دیتا ہے، اور PadForge سامنے ہونے پر ماؤس کے بائیں بٹن سے گھسیٹنا بھی۔</value></data>
+  <data name="KeyboardScreen_Hint_Picture_Overlay" xml:space="preserve"><value>اوورلے آپ کی منتخب کردہ تصویر دکھاتا ہے، جو اپنے تناسب کو برقرار رکھتے ہوئے اس کی ونڈو کو بھرنے کے لیے پھیلائی جاتی ہے۔ 100 فیصد سے اوپر زوم پر یہ تصویر کا ایک حصہ دکھاتا ہے، مثلاً نقشے کے لیے۔ اس حصے کو "کی بورڈ اسکرین کی تصویر پین کریں" میکرو حرکت دیتا ہے، اور PadForge سامنے ہونے پر ماؤس کے بائیں بٹن سے گھسیٹنا بھی۔</value></data>
   <data name="KeyboardScreen_Hint_Stopwatch_Overlay" xml:space="preserve"><value>اوورلے اسٹاپ واچ دکھاتا ہے، جسے اسٹاپ واچ میکرو شروع کرتا ہے، موقوف کرتا ہے اور ری سیٹ کرتا ہے۔ یہ وہی اسٹاپ واچ ہے جو ہر کی بورڈ اسکرین دکھاتی ہے۔</value></data>
   <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>اوورلے یہاں آپ کے منتخب کردہ سلاٹ میں، یا رنگ والے سب سے کم نمبر کے سلاٹ میں، موجود DualShock 4 یا DualSense کے لائٹ بار کا رنگ دکھاتا ہے۔ جب تک کسی لائٹ بار تک رنگ نہ پہنچے، یہ کچھ نہیں دکھاتا۔</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>اوورلے ان میپ شدہ آلات کی فہرست دکھاتا ہے جو منسلک نہیں ہیں، انہی ناموں سے جو آلات صفحہ دکھاتا ہے، اور کوئی غیر حاضر نہ ہو تو سب منسلک لکھتا ہے۔</value></data>
@@ -6574,7 +6574,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>یہ پروفائل ایک ایسے خصوصی ایکشن کا ذکر کرتا ہے جو اس کے Profiles فولڈر کے ساتھ موجود Actions.xml میں نہیں ہے: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>یہ سیٹنگ منتقل نہیں ہوئی: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD ان ان پٹس کو Windows تک پہنچنے سے روکتا تھا۔ آلات کے صفحے پر {0} کے لیے میپ شدہ ان پٹ روک لیں آن کریں، جو اس پروفائل میں میپ کیے گئے ان پٹس کو روکتی ہے۔</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>جب اسٹک دوبارہ مرکز پر آتی ہے یا لیئر ختم ہوتی ہے تو انتخاب طے ہو جاتا ہے۔ reWASD کا لاگو کریں بٹن استعمال نہیں ہوتا۔</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>جب آپ چھوڑتے ہیں یا لیئر ختم ہوتی ہے تو انتخاب طے ہو جاتا ہے۔ reWASD کا "لاگو کریں" بٹن استعمال نہیں ہوتا۔</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>یہ فائل دو کنٹرولرز کو الگ رکھتی ہے۔ PadForge میں سلاٹ پر موجود کوئی بھی کنٹرولر ان میپنگز کو فائر کرتا ہے۔</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>حرکت کی رفتار یا جھٹکا منتقل نہیں ہوا۔</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>یہ منتقل نہیں ہوئے۔ انہیں "موشن اور ٹچ" میں سیٹ کریں۔</value></data>
@@ -6602,7 +6602,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Mapping_Stage_Soft" xml:space="preserve"><value>ہلکا دباؤ</value></data>
   <data name="Mapping_Stage_Full" xml:space="preserve"><value>مکمل دباؤ</value></data>
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>یہ لوڈ ہونے پر یہ پروگرام شروع کرتی ہے: {0}۔</value></data>
-  <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD نے اس کنٹرولر کو گیمز سے چھپایا تھا۔ آلات کے صفحے پر اس کے لیے گیمز سے چھپائیں آن کریں۔</value></data>
+  <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD نے اس کنٹرولر کو گیمز سے چھپایا تھا۔ آلات کے صفحے پر اس کے لیے "گیمز سے چھپائیں" آن کریں۔</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge میں ایسی کوئی سیٹنگ نہیں: {0}</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Xbox ورچوئل کنٹرولر میں موشن نہیں ہوتا۔ موشن بھیجنے کے لیے PlayStation یا Nintendo کنٹرولر کی قسم چنیں۔</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows ایک بٹن دبانے پر {0} سے اس پروفائل پر واپس آتا تھا۔ PadForge میں ایسا کرنے کے لیے پروفائلز کے صفحے پر اس پروفائل کے لیے پروفائل شارٹ کٹ شامل کریں۔</value></data>
@@ -6762,7 +6762,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>اس سلاٹ کو دیے گئے کسی بھی آلے کا کوئی بھی ان پٹ، ٹچ پیڈ کا اشارہ یا مینو کا خانہ بھی شامل، یا دو ان پٹ ایک ساتھ دبائے ہوئے۔ وہی ان پٹ کی بورڈ کو بند بھی کرتا ہے، جب تک کوئی کی بورڈ کنٹرول بھی اسے استعمال نہ کرے۔ خالی کا مطلب ہے کہ اس کا اپنا کوئی ان پٹ اسے نہیں کھولتا۔</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>"اس سے کھلتا ہے" ری سیٹ کریں</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>ٹیکسٹ باکس کے لیے کھولیں</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows ایپس اور براؤزرز میں، بغیر کسی بٹن کے۔ گیمز اپنے ٹیکسٹ باکس خود بناتی ہیں، اس لیے گیم میں یہ اوپر والے ان پٹ سے کھلتا ہے، یا اس کی لیئر سے جب "لیئر مینو کو کھلا رکھتی ہے" آن ہو۔</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows ایپس اور براؤزرز میں، بغیر کسی بٹن کے۔ گیمز اپنے ٹیکسٹ باکس خود بناتی ہیں، جن سے کی بورڈ نہیں کھلتا۔</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>ڈی پیڈ</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>فیس بٹن</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>کی بورڈ کنٹرولز</value></data>
@@ -6874,8 +6874,8 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Extras_Automation_SaveZip" xml:space="preserve"><value>اسکل کو ZIP کے طور پر محفوظ کریں…</value></data>
   <data name="Extras_Automation_OpenSettings" xml:space="preserve"><value>اس کی ترتیبات کی فائل کھولیں</value></data>
   <data name="Extras_Automation_ZipSaved_Format" xml:space="preserve"><value>محفوظ ہو گیا۔ {0} میں {2} کے تحت {1} شامل کریں۔</value></data>
-  <data name="Extras_Automation_NoSettingsFile_Format" xml:space="preserve"><value>{0} کی ترتیبات کی فائل ابھی موجود نہیں۔ شامل کریں بنا دیتا ہے۔</value></data>
-  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge کو اس PC پر کوئی اسسٹنٹ پروگرام نہیں ملتا جس کا بنانے والا Windows پر سیٹ اپ بیان کرتا ہو۔ باقی کسی کے لیے مزید کے تحت ترتیبات کاپی کریں کام کرتا ہے۔</value></data>
+  <data name="Extras_Automation_NoSettingsFile_Format" xml:space="preserve"><value>{0} کی ترتیبات کی فائل ابھی موجود نہیں۔ "شامل کریں" بنا دیتا ہے۔</value></data>
+  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge کو اس PC پر کوئی اسسٹنٹ پروگرام نہیں ملتا جس کا بنانے والا Windows پر سیٹ اپ بیان کرتا ہو۔ باقی کسی کے لیے مزید کے تحت "ترتیبات کاپی کریں" کام کرتا ہے۔</value></data>
   <data name="Extras_Automation_CheckFailed_Format" xml:space="preserve"><value>PadForge اسسٹنٹ پروگراموں کی جانچ نہیں کر سکا: {0}</value></data>
   <data name="Extras_Automation_State_NotAdded" xml:space="preserve"><value>شامل نہیں۔</value></data>
   <data name="Extras_Automation_State_Added" xml:space="preserve"><value>شامل۔</value></data>
@@ -6897,7 +6897,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Extras_Automation_State_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge {0} میں ترتیبات پڑھ نہیں سکتا، اس لیے اسے معلوم نہیں کہ PadForge شامل ہے یا نہیں۔</value></data>
   <data name="Extras_Automation_State_SkillUnreadable" xml:space="preserve"><value>شامل۔ PadForge اس کا اسکل فولڈر پڑھ نہیں سکا۔</value></data>
   <data name="Extras_Automation_OtherAssistants" xml:space="preserve"><value>دوسرے اسسٹنٹس</value></data>
-  <data name="Extras_Automation_OtherAssistantsHint" xml:space="preserve"><value>اوپر درج نہ ہونے والے اسسٹنٹ کے لیے: ترتیبات کاپی کریں اس کی MCP ترتیبات کے لیے اندراج دیتا ہے، اور پیغام کاپی کریں کسی بھی چیٹ کے لیے مختصر متن دیتا ہے جو بتاتا ہے کہ کیسے جڑنا ہے اور پہلے کیا پوچھنا ہے۔</value></data>
+  <data name="Extras_Automation_OtherAssistantsHint" xml:space="preserve"><value>اوپر درج نہ ہونے والے اسسٹنٹ کے لیے: "ترتیبات کاپی کریں" اس کی MCP ترتیبات کے لیے اندراج دیتا ہے، اور "پیغام کاپی کریں" کسی بھی چیٹ کے لیے مختصر متن دیتا ہے جو بتاتا ہے کہ کیسے جڑنا ہے اور پہلے کیا پوچھنا ہے۔</value></data>
   <data name="Extras_Automation_CopySettings" xml:space="preserve"><value>ترتیبات کاپی کریں</value></data>
   <data name="Extras_Automation_CopyMessage" xml:space="preserve"><value>پیغام کاپی کریں</value></data>
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>کاپی ہو گیا۔</value></data>
@@ -6905,7 +6905,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Extras_Automation_Message_Format" xml:space="preserve"><value>PadForge سے جڑیں، جو میرے PC پر کنٹرولر میپر ہے۔ یہ ایک مقامی MCP سرور ہے جو stdio پر چلتا ہے: کمانڈ {0} ہے، آرگومنٹ --mcp کے ساتھ۔ JSON ترتیبات کے طور پر: {1} جڑنے کے بعد پہلے اس کا status ٹول کال کریں، پھر مجھ سے پوچھیں کہ میں کیا سیٹ اپ کرنا چاہتا ہوں، مثلاً: “مجھے دکھائیں کہ اپنے کنٹرولر کے ٹرگرز کہاں میپ کروں۔”</value></data>
   <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>PadForge کا آٹومیشن ابھی آف ہے: پہلے PadForge میں ایکسٹراز، آٹومیشن کے تحت اسے آن کریں۔</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>اجازت یافتہ پروگرام</value></data>
-  <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>جو پروگرام پڑھیں یا اس سے اوپر کی سطح چاہتا ہے وہ پہلی بار جڑتے وقت ایک بار پوچھتا ہے، اور اوپر والی سطح تک، جو سطح مانگے وہ پاتا ہے۔ آپ نے اوپر جو اسسٹنٹ شامل کیا ہو اسے اسی سے اجازت مل جاتی ہے۔</value></data>
+  <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>جو پروگرام "پڑھیں" یا اس سے اوپر کی سطح چاہتا ہے وہ پہلی بار جڑتے وقت ایک بار پوچھتا ہے، اور اوپر والی سطح تک، جو سطح مانگے وہ پاتا ہے۔ آپ نے اوپر جو اسسٹنٹ شامل کیا ہو اسے اسی سے اجازت مل جاتی ہے۔</value></data>
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}۔ {1}۔ {2}</value></data>
   <data name="Automation_Allowed_ConnectedNow" xml:space="preserve"><value>ابھی منسلک ہے۔</value></data>
   <data name="Automation_Allowed_LastUsed_Format" xml:space="preserve"><value>آخری استعمال {0}۔</value></data>
@@ -6941,7 +6941,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="SdlMapping_Guess" xml:space="preserve"><value>لے آؤٹ کا اندازہ لگائیں</value></data>
   <data name="SdlMapping_GuessTip" xml:space="preserve"><value>آلے کے محوروں، بٹنوں اور ہیٹس سے گیم پیڈ لے آؤٹ کا اندازہ لگاتا ہے، ایسے آلے کے لیے جسے کوئی ڈیٹا بیس نہیں جانتا۔ اسے ٹیسٹ ان پٹس میں جانچیں۔</value></data>
   <data name="SdlMapping_RemoveMine" xml:space="preserve"><value>میری ہٹائیں</value></data>
-  <data name="SdlMapping_RemoveMineNote" xml:space="preserve"><value>میری ہٹائیں پہلے کی قطار اور کنٹرولر کی قطاریں واپس لے آتا ہے۔</value></data>
+  <data name="SdlMapping_RemoveMineNote" xml:space="preserve"><value>"میری ہٹائیں" پہلے کی قطار اور کنٹرولر کی قطاریں واپس لے آتا ہے۔</value></data>
   <data name="SdlMapping_MapAgain" xml:space="preserve"><value>دوبارہ میپ کریں</value></data>
   <data name="SdlMapping_MapAgainTip" xml:space="preserve"><value>آلے کی قطاریں ہر اس کنٹرولر پر جس پر وہ ہے، SDL کے لے آؤٹ سے دوبارہ بناتا ہے، جیسے اسے تفویض کرنے پر ہوتا ہے۔</value></data>
   <data name="SdlMapping_CommunityLink" xml:space="preserve"><value>کمیونٹی ڈیٹا بیس کا صفحہ</value></data>
@@ -6988,7 +6988,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="SdlMappingDialog_Search" xml:space="preserve"><value>نام، ID یا VID:PID سے تلاش کریں</value></data>
   <data name="SdlMappingDialog_FindList" xml:space="preserve"><value>PadForge کی رکھی ہوئی قطاریں</value></data>
   <data name="SdlMappingDialog_FindNone" xml:space="preserve"><value>کوئی قطار مطابقت نہیں رکھتی۔</value></data>
-  <data name="SdlMappingDialog_FindNote_Format" xml:space="preserve"><value>منتخب قطار {0} پر اس کی اپنی ID کے تحت لاگو ہوتی ہے، اسی جانچ اور اسی انتخاب سے جو چسپاں کریں کا ہے۔</value></data>
+  <data name="SdlMappingDialog_FindNote_Format" xml:space="preserve"><value>منتخب قطار {0} پر اس کی اپنی ID کے تحت لاگو ہوتی ہے، اسی جانچ اور اسی انتخاب سے جو "چسپاں کریں" کا ہے۔</value></data>
   <data name="SdlMappingDialog_FindStopped" xml:space="preserve"><value>انجن رکا ہوا ہے، اس لیے فہرست میں وہ قطاریں شامل نہیں جو SDL کے پاس ہیں، یعنی اس کی اپنی اور اس میں بلٹ اِن کمیونٹی کاپی۔ انجن چلنے پر وہ درج ہو جاتی ہیں۔</value></data>
   <data name="SdlMappingDialog_FindNoAnswer" xml:space="preserve"><value>SDL نے بروقت جواب نہیں دیا، اس لیے فہرست میں وہ قطاریں شامل نہیں جو اس کے پاس ہیں، یعنی اس کی اپنی اور اس میں بلٹ اِن کمیونٹی کاپی۔</value></data>
   <data name="SdlMappingDialog_RowBox" xml:space="preserve"><value>SDL میپنگ کی قطار</value></data>
@@ -7008,7 +7008,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="SdlMappingDialog_Remaps_Format" xml:space="preserve"><value>اس سے {0} کے پڑھے جانے کا طریقہ بدلتا ہے۔ {1} میں اس کی قطاریں نئے لے آؤٹ سے دوبارہ میپ ہوتی ہیں۔</value></data>
   <data name="SdlMappingDialog_NoController_Format" xml:space="preserve"><value>اس سے {0} کے پڑھے جانے کا طریقہ بدلتا ہے۔ یہ کسی کنٹرولر پر نہیں ہے، اس لیے کوئی قطار نہیں بدلتی۔</value></data>
   <data name="SdlMappingDialog_Shortcuts_Format" xml:space="preserve"><value>جو پروفائل شارٹ کٹس {0} کو پڑھتے ہیں وہ اپنے مقرر کردہ ان پٹس رکھتے ہیں۔</value></data>
-  <data name="SdlMappingDialog_Note" xml:space="preserve"><value>قطار PadForge.xml میں آپ کی اپنی کے طور پر رکھی جاتی ہے اور اس آلے کے لیے ہر دوسرے ماخذ پر غالب رہتی ہے۔ میری ہٹائیں پرانی قطار اور پرانی قطاریں واپس لے آتا ہے۔</value></data>
+  <data name="SdlMappingDialog_Note" xml:space="preserve"><value>قطار PadForge.xml میں آپ کی اپنی کے طور پر رکھی جاتی ہے اور اس آلے کے لیے ہر دوسرے ماخذ پر غالب رہتی ہے۔ "میری ہٹائیں" پرانی قطار اور پرانی قطاریں واپس لے آتا ہے۔</value></data>
   <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>قطاریں PadForge.xml میں آپ کی اپنی کے طور پر رکھی جاتی ہیں اور اپنے آلات کے لیے ہر دوسرے ماخذ پر غالب رہتی ہیں۔ کنٹرولر ڈیٹا بیس قطار کے مزید کے تحت صاف کریں انہیں ہٹا دیتا ہے۔</value></data>
   <data name="SdlMappingDialog_AddWindows_Format" xml:space="preserve"><value>Windows کے لیے قطاریں: {0:N0}۔</value></data>
   <data name="SdlMappingDialog_AddWindows_One_Format" xml:space="preserve"><value>Windows کے لیے {0:N0} قطار۔</value></data>
@@ -7037,8 +7037,8 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="ControllerDatabase_Rows_Format" xml:space="preserve"><value>قطاریں: {0:N0}۔ آپ کی قطاریں ہر دوسرے ماخذ پر مقدم ہیں۔</value></data>
   <data name="ControllerDatabase_Rows_One_Format" xml:space="preserve"><value>{0:N0} قطار۔ آپ کی قطار ہر دوسرے ماخذ پر مقدم ہے۔</value></data>
   <data name="ControllerDatabase_MineNone" xml:space="preserve"><value>ابھی کوئی نہیں۔</value></data>
-  <data name="ControllerDatabase_ProfileRows_Format" xml:space="preserve"><value>آپ کے SDL_GAMECONTROLLERCONFIG متغیر میں {0} قطاریں ہیں جنہیں PadForge نہیں رکھتا۔ فائل یا کلپ بورڈ سے قطاریں شامل کریں ان کے ساتھ کھلتا ہے۔</value></data>
-  <data name="ControllerDatabase_ProfileRows_One_Format" xml:space="preserve"><value>آپ کے SDL_GAMECONTROLLERCONFIG متغیر میں {0} قطار ہے جسے PadForge نہیں رکھتا۔ فائل یا کلپ بورڈ سے قطاریں شامل کریں اس کے ساتھ کھلتا ہے۔</value></data>
+  <data name="ControllerDatabase_ProfileRows_Format" xml:space="preserve"><value>آپ کے SDL_GAMECONTROLLERCONFIG متغیر میں {0} قطاریں ہیں جنہیں PadForge نہیں رکھتا۔ "فائل یا کلپ بورڈ سے قطاریں شامل کریں" ان کے ساتھ کھلتا ہے۔</value></data>
+  <data name="ControllerDatabase_ProfileRows_One_Format" xml:space="preserve"><value>آپ کے SDL_GAMECONTROLLERCONFIG متغیر میں {0} قطار ہے جسے PadForge نہیں رکھتا۔ "فائل یا کلپ بورڈ سے قطاریں شامل کریں" اس کے ساتھ کھلتا ہے۔</value></data>
   <data name="ControllerDatabase_InUseAtOnce" xml:space="preserve"><value>فوراً استعمال میں۔</value></data>
   <data name="ControllerDatabase_DownloadFrom" xml:space="preserve"><value>یہاں سے ڈاؤن لوڈ کریں</value></data>
   <data name="ControllerDatabase_DownloadFromNote" xml:space="preserve"><value>صرف HTTPS۔ کمیونٹی کے علاوہ کسی اور پتے سے PadForge صرف نئی قطاریں لیتا ہے۔</value></data>
@@ -7079,7 +7079,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Web_Accept_Start" xml:space="preserve"><value>قبول کرنا شروع کریں</value></data>
   <data name="Web_Accept_Stop" xml:space="preserve"><value>قبول کرنا بند کریں</value></data>
   <data name="Web_Accept_Until_Format" xml:space="preserve"><value>{0} تک قبول کر رہا ہے۔</value></data>
-  <data name="Web_Accept_Off" xml:space="preserve"><value>قبول نہیں کر رہا۔ قبول کرنا شروع کریں اسے پانچ منٹ کے لیے کھولتا ہے۔</value></data>
+  <data name="Web_Accept_Off" xml:space="preserve"><value>قبول نہیں کر رہا۔ "قبول کرنا شروع کریں" اسے پانچ منٹ کے لیے کھولتا ہے۔</value></data>
   <data name="Web_Accept_Hint" xml:space="preserve"><value>اسسٹنٹ میں پتہ شامل کریں اور سائن اِن کریں۔ ہر سائن اِن اپنے سائن اِن صفحے پر اور PadForge کے سوالیہ کارڈ پر اپنا چھ ہندسوں کا کوڈ دکھاتا ہے۔ اجازت تبھی دیں جب دونوں کوڈ ملتے ہوں۔ دوسرے اوقات میں سائن اِن مسترد ہو جاتا ہے اور کوئی آپ سے نہیں پوچھتا۔</value></data>
   <data name="Web_Allowed_Label" xml:space="preserve"><value>ویب پر اجازت یافتہ</value></data>
   <data name="Web_Allowed_None" xml:space="preserve"><value>ابھی کوئی نہیں۔</value></data>
@@ -7102,7 +7102,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Web_SignIn_Code" xml:space="preserve"><value>آپ کے PC پر PadForge کا سوالیہ کارڈ اس سائن اِن کے بارے میں پوچھتا ہے۔ وہاں اجازت صرف تب دیں جب کارڈ یہ کوڈ دکھائے:</value></data>
   <data name="Web_SignIn_Moves" xml:space="preserve"><value>جب آپ PC پر جواب دیں گے تو یہ صفحہ خود آگے بڑھ جائے گا۔</value></data>
   <data name="Web_SignIn_LocalWarning" xml:space="preserve"><value>یہ سائن اِن آپ کے PC پر ایک پروگرام کو لوٹتا ہے، اور وہاں کوئی بھی پروگرام وہ پتہ لے سکتا ہے۔</value></data>
-  <data name="Web_SignIn_NotAccepting" xml:space="preserve"><value>PadForge ابھی نیا ویب اسسٹنٹ قبول نہیں کر رہا۔ اپنے PC پر PadForge کھولیں، ایکسٹراز، آٹومیشن میں جائیں، اور ویب پر اسسٹنٹس کے تحت قبول کرنا شروع کریں دبائیں۔ پھر دوبارہ سائن اِن کریں۔</value></data>
+  <data name="Web_SignIn_NotAccepting" xml:space="preserve"><value>PadForge ابھی نیا ویب اسسٹنٹ قبول نہیں کر رہا۔ اپنے PC پر PadForge کھولیں، ایکسٹراز، آٹومیشن میں جائیں، اور ویب پر اسسٹنٹس کے تحت "قبول کرنا شروع کریں" دبائیں۔ پھر دوبارہ سائن اِن کریں۔</value></data>
   <data name="Web_SignIn_CannotGoOn" xml:space="preserve"><value>یہ سائن اِن آگے نہیں بڑھ سکتا۔ اسسٹنٹ میں PadForge کا پتہ دوبارہ شامل کریں اور سائن اِن کریں۔</value></data>
   <data name="Web_SignIn_Expired" xml:space="preserve"><value>یہ سائن اِن ختم ہو چکا ہے۔ اسسٹنٹ سے دوبارہ سائن اِن کریں۔</value></data>
   <data name="Web_Helper_Why_NotStarted" xml:space="preserve"><value>Windows نے اسے شروع نہیں کیا</value></data>
@@ -7111,7 +7111,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Extras_Automation_Scripts_Checking" xml:space="preserve"><value>جانچ ہو رہی ہے…</value></data>
   <data name="Extras_Automation_Scripts_Installing" xml:space="preserve"><value>انسٹال ہو رہا ہے…</value></data>
   <data name="Extras_Automation_Scripts_CheckFailed_Format" xml:space="preserve"><value>PadForge اسے جانچ نہیں سکا: {0}</value></data>
-  <data name="Extras_Automation_Scripts_Hint" xml:space="preserve"><value>انسٹال کریں PadForge کی لائبریری وہاں رکھتا ہے جہاں اس زبان کو ملتی ہے۔ جو اسکرپٹ اسے لوڈ کرتا ہے وہ اوپر والی سطح پر آلات پڑھتا اور میپنگز چلاتا ہے۔</value></data>
+  <data name="Extras_Automation_Scripts_Hint" xml:space="preserve"><value>"انسٹال کریں" PadForge کی لائبریری وہاں رکھتا ہے جہاں اس زبان کو ملتی ہے۔ جو اسکرپٹ اسے لوڈ کرتا ہے وہ اوپر والی سطح پر آلات پڑھتا اور میپنگز چلاتا ہے۔</value></data>
   <data name="Extras_More_Scripts" xml:space="preserve"><value>لائبریری کہیں بھی محفوظ کریں</value></data>
   <data name="Extras_Automation_Scripts_Installed" xml:space="preserve"><value>انسٹال شدہ کاپیاں</value></data>
   <data name="Extras_Automation_Scripts_RemoveAll" xml:space="preserve"><value>سب ہٹائیں</value></data>
@@ -7266,7 +7266,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Pad_UnassignTooltip" xml:space="preserve"><value>اس کنٹرولر سے تفویض ختم کریں</value></data>
   <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>آلے کی تفویض ختم کریں</value></data>
   <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} اب {1} کو ان پٹ نہیں دے گا، اور اس کے ان پٹس اس کنٹرولر کی میپنگز سے ہٹا دیے جائیں گے۔</value></data>
-  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>یہ کسی اور کنٹرولر کو ان پٹ نہیں دیتا، اس لیے اس کے لیے گیمز سے چھپائیں (HidHide) اور میپ شدہ ان پٹ روک لیں (ہکس) بند ہو جائیں گے۔</value></data>
+  <data name="Pad_UnassignConfirmLast" xml:space="preserve"><value>یہ کسی اور کنٹرولر کو ان پٹ نہیں دیتا، اس لیے اس کے لیے "گیمز سے چھپائیں (HidHide)" اور "میپ شدہ ان پٹ روک لیں (ہکس)" بند ہو جائیں گے۔</value></data>
   <data name="Common_Unassign" xml:space="preserve"><value>تفویض ختم کریں</value></data>
   <data name="Devices_SelectedCount_Format" xml:space="preserve"><value>منتخب آلات: {0}</value></data>
   <data name="Devices_SelectedMore_Format" xml:space="preserve"><value>اور مزید: {0}</value></data>
@@ -7291,7 +7291,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Watch_NoPath_Title" xml:space="preserve"><value>کوئی براہ راست کنکشن نہیں</value></data>
   <data name="Watch_NoPath_Line_Format" xml:space="preserve"><value>تصویر کے لیے {0} سے براہ راست کنکشن درکار ہے، اور ابھی ایسا کوئی کنکشن نہیں۔ PadForge تلاش جاری رکھتا ہے۔ ایسا VPN جس پر دونوں PC ہوں، جیسے ZeroTier، انہیں یہ کنکشن دیتا ہے۔</value></data>
   <data name="Watch_Waiting_Title_Format" xml:space="preserve"><value>{0} پر اجازت دیں</value></data>
-  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>{0} پر ایک پیغام پوچھ رہا ہے کہ کیا اس کی اسکرین یہاں دکھائی جائے۔ وہاں اجازت دیں دبائیں۔</value></data>
+  <data name="Watch_Waiting_Line_Format" xml:space="preserve"><value>{0} پر ایک پیغام پوچھ رہا ہے کہ کیا اس کی اسکرین یہاں دکھائی جائے۔ وہاں "اجازت دیں" دبائیں۔</value></data>
   <data name="Watch_Waiting_Left_Format" xml:space="preserve"><value>یہ {0} تک انتظار کرے گا۔</value></data>
   <data name="Watch_Starting" xml:space="preserve"><value>تصویر شروع ہو رہی ہے</value></data>
   <data name="Watch_Held_Title" xml:space="preserve"><value>Windows کا انتظار ہے</value></data>
@@ -7300,7 +7300,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>{0} سے رابطہ ٹوٹ گیا۔</value></data>
   <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge مزید {0} تک کوشش کرتا رہے گا۔</value></data>
   <data name="Watch_Refused_Title" xml:space="preserve"><value>اجازت نہیں ملی</value></data>
-  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>{0} پر جواب اجازت نہ دیں تھا۔</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>{0} پر جواب "اجازت نہ دیں" تھا۔</value></data>
   <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>{0} کی اسکرین اس PC کو نہیں دکھائی جاتی۔ وہاں کا ریموٹ پلے صفحہ اسے بدل سکتا ہے۔</value></data>
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>کوئی جواب نہیں</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>{0} پر موجود پیغام کا کسی نے جواب نہیں دیا۔</value></data>
@@ -7330,7 +7330,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Watch_Note_Click_Format" xml:space="preserve"><value>اپنا کی بورڈ اور ماؤس {0} پر استعمال کرنے کے لیے تصویر پر کلک کریں۔</value></data>
   <data name="Watch_Note_NotTaken" xml:space="preserve"><value>Windows نے آپ کا کی بورڈ اور ماؤس اسی PC پر رکھا۔ تصویر پر دوبارہ کلک کریں۔</value></data>
   <data name="Watch_Note_Captured_Format" xml:space="preserve"><value>اپنا کی بورڈ اور ماؤس {0} سے واپس لینے کے لیے Ctrl+Alt+Shift+Z دبائیں۔</value></data>
-  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>یہاں اپنا کی بورڈ اور ماؤس استعمال کرنے کے لیے {0} پر PadForge کے ریموٹ پلے صفحے پر اس PC کو کنٹرول کریں آن کریں۔</value></data>
+  <data name="Watch_Note_NotAllowed_Format" xml:space="preserve"><value>یہاں اپنا کی بورڈ اور ماؤس استعمال کرنے کے لیے {0} پر PadForge کے ریموٹ پلے صفحے پر "اس PC کو کنٹرول کریں" آن کریں۔</value></data>
   <data name="Watch_Display_Primary" xml:space="preserve"><value>مرکزی ڈسپلے</value></data>
   <data name="Watch_Display_Format" xml:space="preserve"><value>ڈسپلے {0} ({1} x {2})</value></data>
   <data name="Watch_Sound" xml:space="preserve"><value>آواز</value></data>
@@ -7385,7 +7385,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>ہر سمت دبانے کے دوران برقرار رہتی ہے (Steam کا اینالاگ ایمولیشن اسے بار بار آن آف کرتا ہے، جتنا زیادہ دبائیں اتنا لمبا)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>اینالاگ ریڈنگ کے بغیر ان پٹ پر ہلکا دبانے والا ایکٹیویٹر (Steam اسے کبھی نہیں چلاتا)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD میں {0} پھر بھی Windows تک پہنچتی ہے کیونکہ فائل اسے بغیر ان میپ کے میپ کرتی ہے۔ میپ شدہ ان پٹ روک لیں آن ہو تو PadForge اسے روک لیتا ہے۔</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>اس کے ذیلی مینیو الگ مینوز بن گئے۔ ہر ایک تب کھلتا ہے جب آپ اس کے سلاٹ پر اسٹک کو چھوڑتے ہیں۔</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>اس کے ذیلی مینیو الگ مینوز بن گئے۔ ہر ایک تب کھلتا ہے جب آپ اس کے سلاٹ پر چھوڑتے ہیں۔</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows ریڈیل اسٹک کی {0} کو دھکیلنے کے زاویے کے مطابق ڈھالتا ہے۔ PadForge کا اسٹک کارڈ سیدھے دھکے کو ایک جیسا اور وتری دھکے کو مختلف طور پر چلاتا ہے۔</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows ہر محور پر جائرو کے ڈیڈ زون کو حرکت کے زاویے کے مطابق گھٹاتا بڑھاتا ہے۔ PadForge ہر محور سے پورا ڈیڈ زون ہٹا دیتا ہے، اس لیے سیدھی حرکت ایک جیسی چلتی ہے اور آہستہ وتری حرکت دیر سے شروع ہوتی ہے۔</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>لیئرز {0} کو مختلف طور پر ٹیون کرتے ہیں، اس لیے ہر ایک کی اپنی ٹیوننگ برقرار رہتی ہے، اور کروو قریب ترین پاور کروو کے طور پر منتقل ہوتا ہے۔</value></data>

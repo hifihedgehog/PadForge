@@ -13,18 +13,18 @@ namespace PadForge.Tests
     /// slot, re-assign it, and it never picks up the slot's identity
     /// color. Only restarting PadForge brought it back.</para>
     ///
-    /// <para>Two latches survived the unassign. The per-slot external-write
-    /// record is static, keyed by pad index, and deliberately never reset so
-    /// a game's lightbar write survives virtual-controller recreates on the
-    /// slot (#191). That makes <c>LightbarEverExternal</c> true for the life
-    /// of the process once anything writes the bar, and the identity floor is
-    /// <c>playerNumber &gt; 0 &amp;&amp; !LightbarEverExternal</c>, so it could
-    /// never re-arm. The ownership seed set kept the device's GUID too, since
+    /// <para>Two latches outlive an unassign unless the slot clears them. The
+    /// per-slot record of a game's light is static and keyed by pad index, and
+    /// it stands for as long as the game's color is held (#629). That keeps
+    /// <c>LightbarEverExternal</c> true, and the identity floor is
+    /// <c>playerNumber &gt; 0 &amp;&amp; !LightbarEverExternal</c>, so it
+    /// cannot re-arm. The ownership seed set keeps the device's GUID too, since
     /// an unassigned device is skipped by the GUID filter rather than removed,
-    /// so the re-add returned false and silently skipped the seed block.</para>
+    /// so the re-add returns false and silently skips the seed block.</para>
     ///
-    /// <para>Surviving a VC recreate is correct. Surviving the device leaving
-    /// the slot is not: the next assignment is a fresh identity claim.</para>
+    /// <para>The record ends with the hold and with the slot's virtual
+    /// controller. It has to end when the device leaves the slot as well: the
+    /// next assignment is a fresh identity claim.</para>
     /// </summary>
     public class SlotReassignIdentityTests
     {

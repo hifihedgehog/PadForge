@@ -456,8 +456,6 @@ namespace PadForge.Tests
         {
             var exempt = new Dictionary<string, string>
             {
-                // The VC destroy path zeroes the slot's state.
-                ["Common/Input/InputManager.Step5.VirtualDevices.cs|var vib = VibrationStates[padIndex];"] = "writer",
                 // A reorder moves the state with its controller.
                 ["Common/Input/InputManager.Step5.VirtualDevices.cs|stateVibration[V] = VibrationStates[oldPad];"] = "mover",
                 // Test rumble and the steering pulse write into the state.

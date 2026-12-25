@@ -24,7 +24,8 @@ namespace PadForge.Services.RemotePlay.Picture
         public const int Places = 6;
 
         /// <summary>An encoder that takes nothing or gives nothing for so long
-        /// hangs. The slowest of 48,000 pictures took 7.5 ms.</summary>
+        /// hangs. The slowest of 48,000 pictures in H.264 took 7.5 ms, and the
+        /// slowest of 600 in HEVC 5.8 ms.</summary>
         private const long Patience = 500 * MediaClock.Millisecond;
 
         private readonly Func<FedPicture, bool> _into;

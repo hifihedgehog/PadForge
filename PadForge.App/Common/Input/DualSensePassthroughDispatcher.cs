@@ -108,8 +108,8 @@ namespace PadForge.Common.Input
         /// (IsHoldingState) without a reference to the instance.</summary>
         private static readonly System.Collections.Concurrent.ConcurrentDictionary<int, DualSensePassthroughDispatcher> _bySlot = new();
 
-        /// <summary>True while this slot's pass-through has written game
-        /// state it has not yet released. The identity writer suppresses
+        /// <summary>True while the slot's pads hold game state that this
+        /// pass-through has not yet released. The identity writer suppresses
         /// its 30 Hz lightbar assert for this WHOLE window, not just the
         /// mirror's 1.5 s grace: the pass-through re-asserts the game's
         /// bytes for up to the idle window after the last packet, and two
@@ -151,9 +151,15 @@ namespace PadForge.Common.Input
             }
         }
 
-        public DualSensePassthroughDispatcher(int padIndex)
+        /// <param name="triggersAt">When the slot's game last wrote, if the
+        /// pads take a trigger effect of it that this lane does not forward,
+        /// as they do after a reorder. The lane ends that effect the way it
+        /// ends one it has forwarded. 0 for none.</param>
+        public DualSensePassthroughDispatcher(int padIndex, long triggersAt = 0)
         {
             _padIndex = padIndex;
+            _lastSourcePacketTicks = triggersAt;
+            _drivingState = triggersAt != 0;
             _bySlot[padIndex] = this;
             _channel = Channel.CreateBounded<Ds5Effect>(new BoundedChannelOptions(ChannelCapacity)
             {
@@ -309,10 +315,11 @@ namespace PadForge.Common.Input
         /// Written by producer threads, read by the worker.</summary>
         private long _lastSourcePacketTicks;
 
-        /// <summary>Whether a game payload has been forwarded since the last
-        /// release. Without it an idle lane would re-release forever, and a
-        /// session where the game never wrote would release something it never
-        /// took. Worker-only.</summary>
+        /// <summary>Whether the pads hold what a game has set since the last
+        /// release: a payload of it was forwarded, or a trigger effect of it
+        /// came along in a reorder. Without it an idle lane would re-release
+        /// forever, and a session where the game never wrote would release
+        /// something it never took. The worker's alone while it runs.</summary>
         private volatile bool _drivingState;
 
         /// <summary>TickCount64 of the last forwarded payload that asserted
@@ -1028,9 +1035,10 @@ namespace PadForge.Common.Input
         }
 
         /// <summary>Hands the adaptive triggers back once the game's stream has
-        /// been silent long enough to call it gone. Runs on the worker, which
-        /// wakes at least once a second even with nothing arriving, so an idle
-        /// lane still reaches this.</summary>
+        /// been silent long enough to call it gone. A DualSense on another PC
+        /// is not this lane's to write, so the slot's dispatcher does it there.
+        /// Runs on the worker, which wakes at least once a second even with
+        /// nothing arriving, so an idle lane still reaches this.</summary>
         private void ReleaseIfSourceIdle()
         {
             if (_disposed) return;
@@ -1060,6 +1068,7 @@ namespace PadForge.Common.Input
             SdlDiagLog.WriteLine(
                 "DS5EFFECT slot=" + _padIndex + " RELEASE triggers (source idle "
                 + SourceIdleReleaseMs + "ms)");
+            UserEffectsDispatcher.ReleaseRemoteTriggers(_padIndex);
         }
 
         private void DispatchOne(in Ds5Effect effect)
@@ -1137,7 +1146,7 @@ namespace PadForge.Common.Input
                             try
                             {
                                 WriteEffectReport(t, replay, StandardPayloadSize,
-                                    RumbleClaimForWrite(t.DeviceGuid, Environment.TickCount64), out _);
+                                    RumbleClaimForWrite(t.DeviceGuid, Environment.TickCount64));
                             }
                             catch { }
                         }
@@ -1229,14 +1238,7 @@ namespace PadForge.Common.Input
                     // PadForge's rumble on this pad goes into a frame that does
                     // not select rumble itself (see RumbleClaimFreshMs).
                     long claim = RumbleClaimForWrite(target.DeviceGuid, Environment.TickCount64);
-                    bool written = WriteEffectReport(target, buf, forwardLen, claim, out var report);
-                    // Logged after the physical write with its result, as the
-                    // pad received it.
-                    if (report != null)
-                    {
-                        int start = target.IsBt ? 3 : 1;
-                        Ds5WriteTrace.Log(written ? "lane" : "lane-fail", report, start, report.Length - start);
-                    }
+                    WriteEffectReport(target, buf, forwardLen, claim);
                 }
                 catch
                 {
@@ -1255,15 +1257,51 @@ namespace PadForge.Common.Input
         /// after a held-open Bluetooth handle made rumble discontinuous on
         /// hardware. <paramref name="rumbleClaim"/> is PadForge's rumble on
         /// the pad (<see cref="CurrentRumbleClaim"/>), written into the
-        /// report's copy of the payload and never into the caller's.</summary>
-        private static bool WriteEffectReport(in DualSenseTarget target, byte[] payload, int length,
-            long rumbleClaim, out byte[] report)
+        /// report's copy of the payload and never into the caller's.
+        ///
+        /// <para>The slot's pads are read once for a frame and written one after
+        /// the other, so a pad can leave the slot before its turn. The pass that
+        /// finds it gone stops its motors (<see cref="UserEffectsDispatcher"/>),
+        /// and this frame lands behind that stop. So a frame that runs a motor
+        /// is followed by a look whether the pad is still the slot's, and by a
+        /// stop when it is not.</para></summary>
+        private void WriteEffectReport(in DualSenseTarget target, byte[] payload, int length, long rumbleClaim)
         {
-            report = null;
-            if (string.IsNullOrEmpty(target.DevicePath) || payload == null) return false;
+            if (string.IsNullOrEmpty(target.DevicePath) || payload == null) return;
             if (length > payload.Length) length = payload.Length;
-            report = BuildEffectReport(target.IsBt, payload.AsSpan(0, length), rumbleClaim);
-            return RawHidOutput.WriteOnce(target.DevicePath, report, LaneWriteTimeoutMs);
+            byte[] report = BuildEffectReport(target.IsBt, payload.AsSpan(0, length), rumbleClaim);
+            SendReport(target, report);
+            if (!RunsAMotor(report.AsSpan(PayloadStart(target.IsBt)))) return;
+            if (IsPassthroughTarget(_padIndex, target.DeviceGuid)) return;
+            var stop = new byte[StandardPayloadSize];
+            stop[0] = 0x03;
+            stop[38] = 0x04;
+            SendReport(target, BuildEffectReport(target.IsBt, stop));
+        }
+
+        /// <summary>Whether a payload selects rumble, by one of the bits
+        /// <see cref="RumbleClaimFor"/> names, with a motor on.</summary>
+        private static bool RunsAMotor(ReadOnlySpan<byte> payload)
+            => ((payload[0] & 0x03) != 0 || (payload[38] & 0x04) != 0) && (payload[2] | payload[3]) != 0;
+
+        /// <summary>Where the payload starts in a report that
+        /// <see cref="BuildEffectReport"/> framed.</summary>
+        private static int PayloadStart(bool bluetooth) => bluetooth ? 3 : 1;
+
+        /// <summary>Test seam: stands in for the write of a report. Null in
+        /// production.</summary>
+        internal static Func<string, byte[], bool> ReportSeam;
+
+        /// <summary>Writes one framed report and logs it after the physical
+        /// write with its result, as the pad received it.</summary>
+        private static void SendReport(in DualSenseTarget target, byte[] report)
+        {
+            var seam = ReportSeam;
+            bool written = seam != null
+                ? seam(target.DevicePath, report)
+                : RawHidOutput.WriteOnce(target.DevicePath, report, LaneWriteTimeoutMs);
+            int start = PayloadStart(target.IsBt);
+            Ds5WriteTrace.Log(written ? "lane" : "lane-fail", report, start, report.Length - start);
         }
 
         /// <summary>How long one physical write may wait for its completion.

@@ -475,7 +475,7 @@
   <data name="Extras_Note_GameTelemetry" xml:space="preserve"><value>Değerler, [Cihazlar] sayfasındaki Oyun telemetrisi satırıdır. Bunları bir kontrolcünün Eşlemeler bölümünde eşleyin veya makroları tetiklemek için kullanın.</value></data>
   <data name="Extras_Note_Overlays" xml:space="preserve"><value>Bir menünün yeri, boyutu ve opaklığı menünün kendisinde, bir kontrolcünün [Makrolar ve Menüler] bölümünde ayarlanır.</value></data>
   <data name="Extras_HeadTracking_Sources" xml:space="preserve"><value>Kaynaklar</value></data>
-  <data name="Extras_HeadTracking_UdpHint" xml:space="preserve"><value>OpenTrack ve UDP biçimini gönderen her şey.</value></data>
+  <data name="Extras_HeadTracking_UdpHint" xml:space="preserve"><value>OpenTrack ve OpenTrack'in UDP biçimini gönderen her şey.</value></data>
   <data name="Extras_HeadTracking_Range" xml:space="preserve"><value>Aralık</value></data>
   <data name="Extras_HeadTracking_AxisNote" xml:space="preserve"><value>Eksen başına aralık. Sıfır, yukarıdaki aralığı izler.</value></data>
   <data name="Extras_GameTelemetry_UnknownGames" xml:space="preserve"><value>PadForge'un tanımadığı oyunlar</value></data>
@@ -1223,7 +1223,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Kapat'a tıkladığınızda veya Alt+F4'e bastığınızda PadForge çalışmaya devam eder. Çıkmak için sistem tepsisi menüsündeki Çıkış'ı kullanın.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Pencereyi simge durumuna küçülttüğünüzde PadForge görev çubuğu yerine bildirim alanında durur.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge'u sistem tepsisinde başlatır, Sistem tepsisine küçült kapalıysa görev çubuğunda küçültülmüş başlatır. Program her zamanki gibi çalışır ve eşleme yapar.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows'ta oturum açtığınızda PadForge'u otomatik olarak başlatır. Bu açıkken PadForge, bir kısayoldan, bir betikten ya da başka bir programdan da Windows'un istemi olmadan başlar.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows'ta oturum açtığınızda PadForge'u otomatik olarak başlatır.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge şuradan çalışıyor: {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge'un yalnızca tek kopyanın çalışmasını sağlayan kilidi oluşturamadı, bu yüzden başlamadı.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Sistem tepsisinde her zaman göster</value></data>
@@ -2071,8 +2071,8 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Aydınlatma</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Aydınlatma</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Atanmış fiziksel kontrolcüdeki ışık çubuğunun temel rengini ve ses davranışını ayarlayın. Oyunun yazdığı değerler her zaman önceliklidir. Kullanıcı ayarları, ışık çubuğunu hiçbir oyun yönetmediğinde uygulanır.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Oyuncu numarası seçiliyken kumanda, boştayken sanal kontrolcüsünün oyuncu kimliğini gösterir: ışık çubuğunda Sony oyuncu rengi (1 mavi, 2 kırmızı, 3 yeşil, 4 pembe) ve DualSense'te buna karşılık gelen oyuncu ışıkları. Aynı sanal kontrolcüdeki her cihaz aynı numarayı gösterir. Bir oyun aydınlatmaya yazdığı anda denetimi devralır. Burada seçilen diğer her mod oyuncu rengini değiştirir ve Kapalı seçeneği ışığı tamamen söndürür.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Atanmış fiziksel kontrolcüdeki ışık çubuğunun temel rengini ve ses davranışını ayarlayın. Kullanıcı ayarları, ışık çubuğunu hiçbir oyun yönetmediğinde uygulanır.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Oyuncu numarası seçiliyken kumanda, boştayken sanal kontrolcüsünün oyuncu kimliğini gösterir: ışık çubuğunda Sony oyuncu rengi (1 mavi, 2 kırmızı, 3 yeşil, 4 pembe) ve DualSense'te buna karşılık gelen oyuncu ışıkları. Aynı sanal kontrolcüdeki her cihaz aynı numarayı gösterir. Burada seçilen diğer her mod oyuncu rengini değiştirir ve Kapalı seçeneği ışığı tamamen söndürür.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Bu sanal kontrolcü, cihazı bir DualSense ışık çubuğundaki modların aynısıyla aydınlatır ve bu modlar burada yalnızca bu kontrolcü için ayarlanır. PlayStation sanal kontrolcüsünde, ışık çubuğuna yazan bir oyun tıpkı DualSense'te olduğu gibi denetimi devralır.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Bu cihazın aydınlatmasını denetle</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Aydınlatma denetimi</value></data>
@@ -2125,7 +2125,7 @@
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>fare altlıkları, kulaklıklar ve kulaklık standları</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Oyunlar aydınlatmaya yazdıklarında denetimi devralır.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Oyunun rengini koru</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Bu cihazın, oyunun ayarladığı aydınlatmayı ne kadar süre koruyacağı. Süre, titreşim dahil oyunun gönderdiği her türden son çıktıdan itibaren sayılır. Ardından oyuncu rengi geri döner. “Oyun kapanana kadar” seçeneği, aydınlatmayı oyunun programı sona erene kadar korur. PadForge bunun hangi program olduğunu anlayamazsa aydınlatmayı 15 saniye korur.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Bu cihazın, oyunun ayarladığı aydınlatmayı ne kadar süre koruyacağı. Süre, titreşim dahil oyunun gönderdiği her türden son çıktıdan itibaren sayılır. Ardından oyuncu rengi geri döner. “Oyun kapanana kadar” seçeneği, aydınlatmayı oyunun programı çalıştığı sürece ve oyunun son çıktısından sonra en az 15 saniye korur. PadForge bunun hangi program olduğunu anlayamazsa aydınlatma bu 15 saniye boyunca kalır.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Oyun kapanana kadar</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Onaltılık</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Altı haneli bir onaltılık renk (RRGGBB veya #RRGGBB) girin ve uygulamak için Enter'a basın ya da başka bir yere tıklayın.</value></data>
@@ -3263,9 +3263,9 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>İvme</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Hıza bağlı kazanç. 0 = kapalı (doğrusal ölçekleme). Daha yüksek değerler yavaş hareketleri değiştirmeden geçirirken hızlı hareketleri güçlendirir. Hassas nişanı hızlı dönüşlerle birleştirmek için kullanışlıdır.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Çıkış eğrisi</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Tepkiyi yeniden şekillendirir. Doğrusal = değişmeden geçer. Agresif = x² (yavaş yavaş kalır, hızlı güçlenir). Rahat = √x (yavaş güçlenir, hızlı doyuma ulaşır). Geniş / Çok geniş (ExtraWide), agresif ile doymuş arasında yer alır. İvme ile birlikte uygulanır.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Tepkiyi yeniden şekillendirir. Doğrusal = değişmeden geçer. Agresif = x² (yavaş yavaş kalır, hızlı güçlenir). Rahat = √x (yavaş güçlenir, hızlı doyuma ulaşır). Geniş / Çok geniş, agresif ile doymuş arasında yer alır. İvme ile birlikte uygulanır.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Birimler</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Hassasiyet birimi gösterimi. Çarpan, dahili × ölçeğidir (1 = temel değer). DegPerScreenTurn Steam tarzıdır: bir tam ekran dönüşü başına fiziksel kontrolcü dönüşünün derece cinsinden değeri.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Hassasiyet birimi gösterimi. Çarpan, dahili × ölçeğidir (1 = temel değer). Ekran dönüşü başına derece, Steam tarzıdır: bir tam ekran dönüşü başına fiziksel kontrolcü dönüşünün derece cinsinden değeri.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Kolay nişan eşiği</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Altında jiroskop çıkışının sıfırlandığı Devreye alma çubuğu itme miktarı (%0–100). 0 = her zaman açık. Steam'in "nişan alırken jiroskop devrede" hissi. Jiroskop yalnızca kullanıcı o çubuğu eşiğin ötesine ittiğinde çalışır.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Jiroskop</value></data>
@@ -3517,7 +3517,7 @@
   <data name="Mapping_Preview_Waits_Format" xml:space="preserve"><value>{0} basılıyken hareket eder.</value></data>
   <data name="Devices_MouseDpi" xml:space="preserve"><value>Fare DPI</value></data>
   <data name="Devices_MouseDpi_Tooltip" xml:space="preserve"><value>Üreticisinin yazılımının ayarladığı şekilde, bu farenin hareket ettiği her inç için bildirdiği sayım.</value></data>
-  <data name="Devices_MouseDpi_Note" xml:space="preserve"><value>DPI ayarlıysa Mouse Travel yolunu santimetre olarak da gösterir. 0, ayarlanmadı demektir.</value></data>
+  <data name="Devices_MouseDpi_Note" xml:space="preserve"><value>DPI ayarlıysa “Fare yolu” yolunu santimetre olarak da gösterir. 0, ayarlanmadı demektir.</value></data>
   <data name="Mapping_IrPointerX" xml:space="preserve"><value>IR işaretçi X</value></data>
   <data name="Mapping_IrPointerY" xml:space="preserve"><value>IR işaretçi Y</value></data>
   <data name="Mapping_JoyConIrBrightness" xml:space="preserve"><value>IR parlaklığı</value></data>
@@ -4451,7 +4451,7 @@ PadForge ayrıntıları PadForge.exe'nin yanındaki crash.log dosyasına yazamad
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Paket için ses dosyalarını seçin</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Bu hücrenin tetiklediği makro. Hücre tetiklendiği sürece makronun kendi tetikleme modu uygulanır.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Bu hücrenin açtığı menü. Bu menü kapanır ve seçilen menü, Açan giriş basılmış gibi açılır. Seçilen menü kendi ayarlarına göre kapanır. Katmanı etkin değilken hücre hiçbir şey yapmaz.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Bu hücrenin açtığı menü. Bu menü kapanır ve seçilen menü, Açan giriş basılmış gibi açılır. Seçilen menü kendi ayarlarına göre kapanır. Katmanı etkin değilken hücre hiçbir şey yapmaz. Dairesel halka, Dokunma ızgarası veya Kısayol çubuğu yalnızca bu yuvaya atanmış bir cihaz onu yönlendirebiliyorsa açılır.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Bu hücrenin simgesini seçin: bir emoji, bir simge paketinden bir öğe veya bir resim dosyası.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Simge yok</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Simge seçin</value></data>
@@ -4635,7 +4635,7 @@ PadForge ayrıntıları PadForge.exe'nin yanındaki crash.log dosyasına yazamad
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>MCP C# SDK kitaplığının dayandığı Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ve DependencyInjection.Abstractions, Microsoft tarafından.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Uzaktan Oynama referansları</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Uzaktan Oynama'nın görüntüyü ve sesi nasıl gönderdiği, girişi nasıl aldığı ve nasıl bağlandığı, Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ve onun nICEr kitaplığı (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) ve ZeroTier (MPL-2.0) kaynaklarından okundu. Yalnızca belge, hiçbir kod dağıtılmıyor.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Uzaktan Oynama'nın görüntüyü ve sesi nasıl gönderdiği, girişi nasıl aldığı ve nasıl bağlandığı, Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ve onun nICEr kitaplığı (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) ve ZeroTier (MPL-2.0) kaynaklarından okundu. Yalnızca belge, hiçbir kod dağıtılmıyor.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner referansları</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server üzerinden gösterilen kaplamalar, RivaTuner SDK'sının RTSSSharedMemory.h dosyasının (lisans yayımlanmamış) düzeninde, CapFrameX (MIT) ve RTSSSharedMemoryNET (LGPL-3.0) projelerinin yazdığı gibi, Handheld Companion ve steam-deck-tools (CC BY-NC-SA 4.0) projelerinin sürdüğü gibi yazılır. Yalnızca belge, hiçbir kod dağıtılmıyor.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Program imzalayan referansları</value></data>
@@ -4912,7 +4912,7 @@ PadForge ayrıntıları PadForge.exe'nin yanındaki crash.log dosyasına yazamad
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Şu katmana geç: {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Bu yuvayı seçilen shift katmanına geçirir. Katman, başka bir geçişe, bir Kilit veya Döngü etkinleştiricisine ya da profil değişikliğine kadar devrede kalır. Temel, temel katmana döndürür. Aynı düğmenin katmana göre farklı yere geçmesi için bu makroyu yukarıdaki bir katmanla sınırlayın.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Menü aç: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Bu yuvanın menülerinden birini, Açan giriş basılmış gibi açar. Bu yuvada açık olan menü kapanır ve yenisi kendi ayarlarına göre kapanır. Katmanı etkin değilken hiçbir şey olmaz.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Bu yuvanın menülerinden birini, Açan giriş basılmış gibi açar. Bu yuvada açık olan menü kapanır ve yenisi kendi ayarlarına göre kapanır. Katmanı etkin değilken hiçbir şey olmaz. Dairesel halka, Dokunma ızgarası veya Kısayol çubuğu yalnızca bu yuvaya atanmış bir cihaz onu yönlendirebiliyorsa açılır.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide düğmesi LED'i</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Guide veya Home düğmesinin ışığı</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Işıklı Guide veya Home düğmesinin parlaklığı. Xbox One ve sonraki kontrolcüler bunu USB üzerinden kabul eder. 2015 Steam Controller her bağlantıda kabul eder ve tüm Steam Controller'lar tek bir parlaklığı paylaşır. Switch Pro Controller'lar ve sağ Joy-Con'lar (tek başına, eşli veya şarj tutamağında) her bağlantıda kabul eder.</value></data>
@@ -6266,11 +6266,11 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>Siz, moderatörleriniz veya diğer iki izleyici</value></data>
   <data name="TwitchChat_Pause" xml:space="preserve"><value>Duraklat</value></data>
   <data name="TwitchChat_Resume" xml:space="preserve"><value>Sürdür</value></data>
-  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Oynayan komutu durdurur, sırayı temizler ve siz sürdürene kadar sohbet komutlarını yok sayar.</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Çalışan komutu durdurur, sırayı temizler ve siz sürdürene kadar sohbet komutlarını yok sayar.</value></data>
   <data name="TwitchChat_Skip" xml:space="preserve"><value>Atla</value></data>
-  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Oynayan komutu durdurur. Sıradaki başlar.</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Çalışan komutu durdurur. Sıradaki başlar.</value></data>
   <data name="TwitchChat_ClearLine" xml:space="preserve"><value>Sırayı temizle</value></data>
-  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Sırada bekleyen komutları siler. Oynayan komut sona erer.</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Sırada bekleyen komutları siler. Çalışan komut sona erer.</value></data>
   <data name="TwitchChat_EndClaim" xml:space="preserve"><value>Kontrolü bitir</value></data>
   <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>Bir izleyicinin !claim ile aldığı tek kişilik kontrolü sonlandırır.</value></data>
   <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>Kanalınızın adını girin.</value></data>
@@ -6281,7 +6281,7 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>Duraklatıldı.</value></data>
   <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>Bu adresi OBS'ye tarayıcı kaynağı olarak ekleyin.</value></data>
   <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>Görüntü, Web kontrolcüsü ve düz HTTP adresi gerektirir. Web kontrolcüsü sayfasında Daha fazla altındaki Düz HTTP de sun seçeneğini açın. Bu bilgisayardaki OBS için Yalnızca bu bilgisayar yeterlidir.</value></data>
-  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>İzleyiciler !claim ile sırayla kontrolü alır ve bir komutu !skip ile atlar. Sırada en yeni 20 komut bekler ve bir komut en çok 10 saniye oynar.</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>İzleyiciler !claim ile sırayla kontrolü alır ve bir komutu !skip ile atlar. Sırada en yeni 20 komut bekler ve bir komut en çok 10 saniye sürer.</value></data>
   <data name="TwitchChat_ManageButton" xml:space="preserve"><value>Sohbet komutlarını yönet</value></data>
   <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>Sohbet komutları</value></data>
   <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>Her sözcük, Twitch sohbeti satırında bir düğmedir. İzleyici bunu ünlem işaretiyle yazar.</value></data>
@@ -6568,13 +6568,13 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD nişangahlarını yapılandırmada değil, kendi ayarlarında tutar. Kendi nişangahınızı Nişangah sayfasında ayarlayın.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Çubuk titremesi ve sallanması aktarılmadı.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Analog tuş etkinleşme noktaları aktarılmadı.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD bu denetleyiciyi bir adaptör aracılığıyla başka bir cihaza gönderdi. PadForge onu bu bilgisayarda çalar, Uzak Bağlantı ise PadForge çalıştıran başka bir bilgisayara gönderir.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD bu kontrolcüyü bir adaptör aracılığıyla başka bir cihaza gönderdi. PadForge onu bu bilgisayarda kullanır, Uzak Bağlantı ise PadForge çalıştıran başka bir bilgisayara gönderir.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge iki çubuk okur, bu ise üçüncüsünü adlandırıyor.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Direksiyon emülasyonu aktarılmadı. Direksiyonu Eşlemeler bölümünde eşleyin.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Bu profil, Profiles klasörünün yanındaki Actions.xml dosyasında bulunmayan bir özel eylemi adlandırıyor: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Bu ayar aktarılmadı: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD bu girişlerin Windows'a ulaşmasını engelledi. Cihazlar sayfasında {0} için Eşlenmiş girişleri tüket ayarını açın, bu ayar bu profilin eşlediği girişleri engeller.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Çubuk merkeze döndüğünde veya katman bittiğinde onaylanır. reWASD'in Uygula düğmesi kullanılmaz.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Bıraktığınızda veya katman bittiğinde onaylanır. reWASD'in Uygula düğmesi kullanılmaz.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Bu dosya iki denetleyiciyi birbirinden ayrı tutuyor. PadForge'da yuvadaki herhangi bir denetleyici bu eşlemeleri tetikler.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Hareket hızı veya hızlı çevirme aktarılmadı.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Bunlar aktarılmadı. Bunları Hareket ve Dokunma bölümünde ayarlayın.</value></data>
@@ -6762,7 +6762,7 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Bu yuvaya atanmış bir cihazdaki herhangi bir giriş (dokunmatik yüzey hareketi veya menü hücresi dahil) ya da birlikte basılı tutulan iki giriş. Aynı giriş klavyeyi kapatır, ancak bir klavye denetimi de onu kullanıyorsa kapatmaz. Boş olması, klavyeyi açan kendine ait bir giriş olmadığı anlamına gelir.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Açan girişi sıfırla</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Metin kutularında aç</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows uygulamalarında ve tarayıcılarda, düğmeye basmadan açılır. Oyunlar metin kutularını kendileri çizdiği için oyunda klavye yukarıdaki girişle açılır, Katman menüyü açık tutar açıksa katmanıyla açılır.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows uygulamalarında ve tarayıcılarda, düğmeye basmadan açılır. Oyunlar metin kutularını kendileri çizdiği için bu kutular klavyeyi açmaz.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Yön tuşları</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Yüz düğmeleri</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Klavye denetimleri</value></data>
@@ -7145,7 +7145,7 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="Net_Reach_Label" xml:space="preserve"><value>PadForge'a bu ağdan ulaş</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>Bu ağdaki başka bir bilgisayarda çalışan asistan, burada oluşturduğunuz bir anahtarla, tünel programı ya da dış hesap olmadan PadForge'a ulaşır. Bunu açmak önce size sorar.</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>PadForge'a bu ağdan ulaşılsın mı?</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>PadForge'un yardımcısı, PadForge ile aynı haklarla çalışır ve bu bilgisayarın ağ adreslerini dinler. PadForge yalnızca özel ağlarda bağlantı noktasına izin verir. Başka bir bilgisayardaki asistan, ancak burada oluşturduğunuz bir anahtarla içeri girer. Çağrılar ve anahtarı ağdan şifresiz geçer.</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>PadForge'un yardımcısı, PadForge ile aynı haklarla çalışır ve bu bilgisayarın ağ adreslerini dinler. PadForge yalnızca özel ağlarda bağlantı noktasına izin verir. Başka bir bilgisayardaki asistan, ancak burada oluşturduğunuz bir anahtarla içeri girer. Çağrılar ve anahtarları ağdan şifresiz geçer.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Bağlantı noktası</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Değiştir…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>Çağrılar ve anahtarları bu ağdan şifrelenmeden geçer. PadForge'un bu bağlantı noktası için oluşturduğu Windows Güvenlik Duvarı kuralı yalnızca özel ağları kapsar.</value></data>
@@ -7385,9 +7385,9 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>her yön, basılı olduğu sürece basılı tutulur (Steam'in analog öykünmesi yönü darbeler halinde açıp kapatır, ne kadar uzağa itilirse darbeler o kadar uzar)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>analog okuması olmayan bir girişte hafif basış etkinleştiricisi (Steam bunu hiçbir zaman tetiklemez)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD'de {0}, dosya onu eşlemeyi kaldırmadan eşlediği için yine de Windows'a ulaşır. Eşlenmiş girişleri tüket açıkken PadForge onu engeller.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Alt menüleri ayrı menüler oldu. Her biri, çubuğu kendi yuvasının üzerinde bıraktığınızda açılır.</value></data>
-  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows radyal bir çubuğun {0} ayarını itmenin açısına göre şekillendirir. PadForge'un çubuk ayarları düz bir itmeyi aynı, çapraz bir itmeyi farklı oynatır.</value></data>
-  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows jiroskop ölü bölgesini her eksende hareketin açısına göre ölçekler. PadForge ölü bölgenin tamamını her eksenden düşer, bu yüzden düz bir hareket aynı oynar, yavaş çapraz bir hareket ise daha geç başlar.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Alt menüleri ayrı menüler oldu. Her biri, kendi yuvasının üzerinde bıraktığınızda açılır.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows radyal bir çubuğun {0} ayarını itmenin açısına göre şekillendirir. PadForge'un çubuk ayarları düz bir itmeyi aynı, çapraz bir itmeyi farklı işler.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows jiroskop ölü bölgesini her eksende hareketin açısına göre ölçekler. PadForge ölü bölgenin tamamını her eksenden düşer, bu yüzden düz bir hareket aynı şekilde işler, yavaş çapraz bir hareket ise daha geç başlar.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Katmanlar {0} ayarını farklı yapıyor, bu yüzden her biri kendi ayarını korur ve eğri en yakın üstel eğri olarak aktarılır.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX bunu {0} olarak saklar ve sayıların neyi ifade ettiğini yayımlamaz.</value></data>
   <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX bunun için birim vermez, bu yüzden PadForge kendi birimini kullanır.</value></data>

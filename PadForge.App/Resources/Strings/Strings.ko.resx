@@ -591,7 +591,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>외 {0}개</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} / {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>{0} 안에 답하지 않으면 거부로 처리됩니다.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>OpenTrack와 UDP 출력을 보내거나 FreeTrack 2.0 공유 메모리에 쓰는 모든 트래커, 그리고 이 컴퓨터에 설치된, 백그라운드에서 세션을 실행할 수 있는 OpenXR 런타임과 함께 작동합니다.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>OpenTrack 및 OpenTrack의 UDP 출력을 보내거나 FreeTrack 2.0 공유 메모리에 쓰는 모든 트래커, 그리고 이 컴퓨터에 설치된, 백그라운드에서 세션을 실행할 수 있는 OpenXR 런타임과 함께 작동합니다.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Logitech G 키 읽기</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Logitech G-key SDK로 G 키를 읽습니다. Logitech Gaming Software 8.55 이상이 실행 중이어야 합니다. 해당 소프트웨어에서 PadForge 프로필의 각 키에 G-key 명령을 끌어다 놓으세요. 그 프로필을 상시 프로필로 지정하지 않으면 PadForge 창이 앞에 있을 때만 키가 전달됩니다. 또한 G600 또는 G300 마우스는 온보드 모드가 아니어야 합니다.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>이 PC에 Logitech G-key SDK가 없습니다. Logitech Gaming Software 8.55 이상과 함께 설치됩니다.</value></data>
@@ -712,7 +712,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>닫기 버튼을 클릭하거나 Alt+F4를 눌러도 PadForge는 계속 실행됩니다. 프로그램을 끝내려면 시스템 트레이 메뉴에서 종료를 선택하세요.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>창을 최소화할 때 작업 표시줄 대신 알림 영역에 PadForge를 두세요.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge를 시스템 트레이에서 시작하거나, 시스템 트레이로 최소화가 꺼져 있으면 작업 표시줄에 최소화된 상태로 시작합니다. 평소처럼 실행되고 매핑합니다.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows에 로그인할 때 PadForge를 자동으로 시작합니다. 이 설정이 켜져 있는 동안에는 바로 가기, 스크립트 또는 다른 프로그램에서 시작해도 PadForge가 Windows의 확인 창 없이 시작됩니다.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows에 로그인할 때 PadForge를 자동으로 시작합니다.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge는 {0}에서 실행됩니다.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge가 한 번에 하나만 실행되게 하는 잠금을 만들지 못해 시작하지 않았습니다.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>항상 시스템 트레이에 표시</value></data>
@@ -1222,7 +1222,7 @@
   <data name="ManageProfiles_Delete" xml:space="preserve"><value>삭제</value></data>
   <data name="ManageProfiles_ExportTitle" xml:space="preserve"><value>프리셋 JSON 내보내기</value></data>
   <data name="ManageProfiles_DeleteTitle" xml:space="preserve"><value>프리셋을 삭제할까요?</value></data>
-  <data name="ManageProfiles_DeleteConfirm_Format" xml:space="preserve"><value>{0}을(를) 사용하는 모든 컨트롤러는 Custom 항목으로 돌아갑니다. 이 작업은 취소할 수 없습니다.</value></data>
+  <data name="ManageProfiles_DeleteConfirm_Format" xml:space="preserve"><value>{0}을(를) 사용하는 모든 컨트롤러는 사용자 정의 항목으로 돌아갑니다. 이 작업은 취소할 수 없습니다.</value></data>
   <data name="ManageProfiles_StatusExported_Format" xml:space="preserve"><value>{0}(으)로 내보냈습니다</value></data>
   <data name="ManageProfiles_StatusExportFailed_Format" xml:space="preserve"><value>내보내기 실패: {0}</value></data>
   <data name="ManageProfiles_StatusDeleted_Format" xml:space="preserve"><value>"{0}"을(를) 삭제했습니다.</value></data>
@@ -1525,7 +1525,7 @@
   <data name="Macro_ConsumeTrigger" xml:space="preserve"><value>트리거 버튼 소비 (게임에서 숨기기)</value></data>
   <data name="Macro_ConsumeTrigger_Tooltip" xml:space="preserve"><value>트리거 입력을 소비하여 게임이 보지 못하게 합니다. 가상 컨트롤러 버튼, 장치 버튼, 터치패드·자이로 계열 입력에 적용됩니다. 축 임계값·POV·제스처 트리거는 소비되지 않습니다.</value></data>
   <data name="Macro_Layer" xml:space="preserve"><value>레이어</value></data>
-  <data name="Macro_Layer_Tooltip" xml:space="preserve"><value>이 매크로가 속한 시프트 레이어입니다. ‘모든 레이어’는 활성 레이어와 무관하게 발동합니다. 베이스와 이름 있는 레이어는 매핑 행과 동일하게 해당 레이어가 활성인 동안에만 발동합니다.</value></data>
+  <data name="Macro_Layer_Tooltip" xml:space="preserve"><value>이 매크로가 속한 시프트 레이어입니다. ‘모든 레이어’는 활성 레이어와 무관하게 발동합니다. ‘기본’과 이름 있는 레이어는 매핑 행과 동일하게 해당 레이어가 활성인 동안에만 발동합니다.</value></data>
   <data name="Macro_Layer_Any" xml:space="preserve"><value>모든 레이어</value></data>
   <data name="Macro_AlwaysDesc" xml:space="preserve"><value>이 가상 컨트롤러가 활성 상태인 동안 계속 실행됩니다. 트리거 버튼이 필요하지 않습니다.</value></data>
   <data name="Macro_Do_Header" xml:space="preserve"><value>동작</value></data>
@@ -1644,14 +1644,14 @@
 
   <!-- ═══ Macro action: Rumble ═══ -->
   <data name="MacroAction_Type_Rumble" xml:space="preserve"><value>진동</value></data>
-  <data name="MacroAction_Rumble_Tooltip" xml:space="preserve"><value>매크로에서 슬롯의 물리 기기 진동을 구동합니다. Reactive는 유지 시간 동안 최대 강도로 작동한 다음 페이드 구간 동안 선형으로 0까지 감소합니다. Sticky는 진동 정지 액션이 실행될 때까지 최대 강도를 유지합니다. 게임 구동 진동 위에 max()로 겹쳐지므로 사용자 피드백은 항상 느껴집니다.</value></data>
+  <data name="MacroAction_Rumble_Tooltip" xml:space="preserve"><value>매크로에서 슬롯의 물리 기기 진동을 구동합니다. 반응형은 유지 시간 동안 최대 강도로 작동한 다음 페이드 구간 동안 선형으로 0까지 감소합니다. 고정형은 진동 정지 액션이 실행될 때까지 최대 강도를 유지합니다. 게임 구동 진동 위에 max()로 겹쳐지므로 사용자 피드백은 항상 느껴집니다.</value></data>
   <data name="MacroAction_Rumble_Reactive_Format" xml:space="preserve"><value>진동 {0} ({1} ms)</value></data>
   <data name="MacroAction_Rumble_Sticky_Format" xml:space="preserve"><value>진동 {0} 해제까지 유지</value></data>
   <data name="MacroAction_Rumble_Motors_Format" xml:space="preserve"><value>왼쪽 {0}%, 오른쪽 {1}%</value></data>
   <data name="MacroAction_Rumble_Triggers_Format" xml:space="preserve"><value>왼쪽 트리거 {0}%, 오른쪽 트리거 {1}%</value></data>
   <data name="MacroAction_Type_RumbleStop" xml:space="preserve"><value>진동 정지</value></data>
   <data name="MacroAction_RumbleStop" xml:space="preserve"><value>진동 정지</value></data>
-  <data name="MacroAction_RumbleStop_Tooltip" xml:space="preserve"><value>할당된 슬롯에서 활성 상태인 진동 오버라이드를 해제합니다. Sticky 진동 액션과 짝지어 다른 매크로에서 유지를 해제하세요.</value></data>
+  <data name="MacroAction_RumbleStop_Tooltip" xml:space="preserve"><value>할당된 슬롯에서 활성 상태인 진동 오버라이드를 해제합니다. 고정형 진동 액션과 짝지어 다른 매크로에서 유지를 해제하세요.</value></data>
   <data name="MacroAction_Type_RumbleTrigger" xml:space="preserve"><value>트리거 진동 재정의</value></data>
   <data name="MacroAction_RumbleTrigger_Tooltip" xml:space="preserve"><value>매크로에서 슬롯의 트리거 진동을 구동합니다. 진동 재정의와 동일한 유지 모드이지만, 강도가 그립 모터 대신 트리거 채널(Xbox 임펄스 트리거 및 DualSense 적응형 트리거 진동)로 전달됩니다. 트리거 라우팅과 최댓값으로 결합됩니다.</value></data>
   <data name="MacroAction_Type_RumbleTriggerStop" xml:space="preserve"><value>트리거 진동 정지</value></data>
@@ -1892,9 +1892,9 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Pad_Mapping_Accel_Tooltip" xml:space="preserve"><value>이 입력의 빠른 움직임은 증폭되고 느린 움직임은 그대로 통과합니다. 0이면 반응이 일정합니다. 가져오기시 스틱 행의 Steam 마우스 가속이 여기에 담깁니다.</value></data>
   <data name="Pad_InvertOutput_Tooltip" xml:space="preserve"><value>이 입력의 결과를 반전합니다. 반쪽 축 소스에서는 반전 체크가 읽을 축의 절반을 고르므로, 출력 방향을 뒤집는 것은 이 컨트롤입니다.</value></data>
   <data name="Pad_Either_Tooltip" xml:space="preserve"><value>절반 축이 켜져 있을 때, 중립에서 어느 방향으로든 데드존을 초과하면 실행됩니다(반전은 적용되지 않음).</value></data>
-  <data name="Macro_SysVolumeHint" xml:space="preserve"><value>선택한 축(0–100%)을 Windows 시스템 볼륨에 지속적으로 매핑하며 볼륨 한도에 맞게 조정됩니다. "항상" 트리거, 또는 "누르는 동안" + "놓을 때까지"와 함께 버튼/축 트리거를 사용하세요.</value></data>
-  <data name="Macro_AppVolumeHint" xml:space="preserve"><value>Windows 볼륨 믹서에서 특정 앱의 볼륨을 한도에 맞게 조정합니다. 프로세스 이름을 입력하세요 (작업 관리자에서 확인). "항상" 트리거, 또는 "누르는 동안" + "놓을 때까지"와 함께 버튼/축 트리거를 사용하세요.</value></data>
-  <data name="Macro_MouseMoveHint" xml:space="preserve"><value>선택한 축을 마우스 이동(또는 스크롤)에 지속적으로 매핑합니다. "항상" 트리거, 또는 "누르는 동안" + "놓을 때까지"와 함께 버튼/축 트리거를 사용하세요. 스틱→마우스의 경우 X축과 Y축에 각각 하나씩 두 개의 액션을 만드세요.</value></data>
+  <data name="Macro_SysVolumeHint" xml:space="preserve"><value>선택한 축(0–100%)을 Windows 시스템 볼륨에 지속적으로 매핑하며 볼륨 한도에 맞게 조정됩니다. "항상" 트리거, 또는 "누르고 있는 동안" + "놓을 때까지"와 함께 버튼/축 트리거를 사용하세요.</value></data>
+  <data name="Macro_AppVolumeHint" xml:space="preserve"><value>Windows 볼륨 믹서에서 특정 앱의 볼륨을 한도에 맞게 조정합니다. 프로세스 이름을 입력하세요 (작업 관리자에서 확인). "항상" 트리거, 또는 "누르고 있는 동안" + "놓을 때까지"와 함께 버튼/축 트리거를 사용하세요.</value></data>
+  <data name="Macro_MouseMoveHint" xml:space="preserve"><value>선택한 축을 마우스 이동(또는 스크롤)에 지속적으로 매핑합니다. "항상" 트리거, 또는 "누르고 있는 동안" + "놓을 때까지"와 함께 버튼/축 트리거를 사용하세요. 스틱→마우스의 경우 X축과 Y축에 각각 하나씩 두 개의 액션을 만드세요.</value></data>
   <data name="Macro_InvertAxis" xml:space="preserve"><value>축 반전</value></data>
   <data name="Macro_ShowVolumeOsd" xml:space="preserve"><value>볼륨 표시기 표시</value></data>
   <data name="Macro_AxisDirection" xml:space="preserve"><value>방향</value></data>
@@ -2225,9 +2225,9 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>가속</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>속도 의존 게인. 0 = 꺼짐(선형 스케일링). 값이 높을수록 느린 움직임은 그대로 통과시키고 빠른 움직임을 증폭합니다. 정밀 조준과 빠른 시점 전환을 함께 쓸 때 유용합니다.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>출력 커브</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>응답을 형성합니다. Linear = 통과. Aggressive = x²(느림은 느림 유지). Relaxed = √x(느림은 증폭, 빠름은 포화). Wide / ExtraWide는 그 사이. 가속과 함께 적용 가능.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>응답을 형성합니다. 선형 = 통과. 공격적 = x²(느림은 느림 유지). 완만 = √x(느림은 증폭, 빠름은 포화). 넓게 / 매우 넓게는 그 사이. 가속과 함께 적용 가능.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>단위</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>감도 표시 단위. Multiplier는 내부 × 배율(1 = 기본). DegPerScreenTurn은 Steam 방식: 화면을 한 바퀴 돌리는 데 필요한 컨트롤러의 물리적 회전 각도(도)입니다.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>감도 표시 단위. “배율”은 내부 × 배율(1 = 기본). “화면 1회전당 각도”는 Steam 방식: 화면을 한 바퀴 돌리는 데 필요한 컨트롤러의 물리적 회전 각도(도)입니다.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Easy Aim 임계값</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>활성화 스틱 편향(0–100%)이 이 값 미만이면 자이로 출력을 0으로 만듭니다. 0 = 항상 켜짐. Steam의 “조준할 때만 자이로” 느낌. 해당 스틱을 임계값 넘게 밀었을 때만 자이로가 작동합니다.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>자이로</value></data>
@@ -2241,7 +2241,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Pad_Gyro_Space_Header" xml:space="preserve"><value>기준 좌표계</value></data>
   <data name="Pad_GyroSpace_FoldHint" xml:space="preserve"><value>로컬, 플레이어 또는 월드</value></data>
   <data name="Settings_GyroSpace" xml:space="preserve"><value>좌표계</value></data>
-  <data name="Settings_GyroSpace_Tooltip" xml:space="preserve"><value>Local = 컨트롤러 로컬 축. Player = 요(yaw)를 실제 수직축(중력)에 투영, 피치는 로컬 유지. Jibb Smart 권장 기본값. 어떤 기울기에서도 자연스러움. World = 요와 피치 모두 월드 축에 투영.</value></data>
+  <data name="Settings_GyroSpace_Tooltip" xml:space="preserve"><value>로컬 = 컨트롤러 로컬 축. 플레이어 = 요(yaw)를 실제 수직축(중력)에 투영, 피치는 로컬 유지. Jibb Smart 권장 기본값. 어떤 기울기에서도 자연스러움. 월드 = 요와 피치 모두 월드 축에 투영.</value></data>
   <data name="Settings_MotionGrip" xml:space="preserve"><value>잡는 방법</value></data>
   <data name="Settings_MotionGrip_Tooltip" xml:space="preserve"><value>컨트롤러를 잡는 방법. 포인팅은 드라이버가 전달하는 좌표계를 그대로 유지하며, 화면을 향한 Wii 리모컨입니다. 가로는 윗면을 왼쪽으로 두고 앞면은 여전히 위를 향하게 평평하게 돌린 NES 방식 그립입니다. Wii 휠은 윗면을 왼쪽으로 두고 앞면을 나를 향해 돌린 휠 셸 그립입니다. 세로는 천장을 향한 리모컨입니다. 각각 자이로, 가속도계, 중력을 함께 회전해 매핑과 가상 컨트롤러가 보고하는 모션 모두에 적용합니다. 십자 버튼도 같은 좌표계를 따르므로, 위는 잡은 상태에서의 위입니다.</value></data>
   <data name="Settings_GyroInvertPitch" xml:space="preserve"><value>피치(Y) 반전</value></data>
@@ -2262,7 +2262,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Pad_Gyro_Simulation_Description" xml:space="preserve"><value>이 컨트롤러의 자이로는 좌우 회전만 감지합니다. 시뮬레이션을 켜면 PadForge가 가속도계에서 피치와 롤을 구해 자이로의 요와 함께 매핑과 가상 컨트롤러의 모션으로 보냅니다. 가속도계는 미는 동작과 기울임을 구분하지 못하므로, 회전하지 않고 컨트롤러를 옆이나 앞으로 움직이면 잠깐의 회전으로 읽힙니다.</value></data>
   <data name="Settings_GyroSimulation" xml:space="preserve"><value>피치 및 롤 시뮬레이션 사용</value></data>
   <data name="Settings_GyroSimulation_Tooltip" xml:space="preserve"><value>가속도계에서 구한 속도로 피치와 롤을 채웁니다. 요는 자이로 자체 값을 그대로 사용합니다. 기본값은 꺼짐입니다.</value></data>
-  <data name="Pad_ResetGyroSimulation" xml:space="preserve"><value>시뮬레이션 사용 재설정</value></data>
+  <data name="Pad_ResetGyroSimulation" xml:space="preserve"><value>피치 및 롤 시뮬레이션 사용 재설정</value></data>
   <data name="Settings_GyroSimulationSmoothing" xml:space="preserve"><value>시뮬레이션 스무딩</value></data>
   <data name="Settings_GyroSimulationSmoothing_Tooltip" xml:space="preserve"><value>피치와 롤을 구하기 전에 가속도계를 평균하는 시간입니다. 길수록 안정적이지만 컨트롤러를 느리게 따라갑니다. 짧을수록 빠르게 따라가지만 가속도계의 거친 단계가 더 많이 보입니다. 기본값 100 ms.</value></data>
   <data name="Pad_ResetGyroSimulationSmoothing" xml:space="preserve"><value>시뮬레이션 스무딩 재설정</value></data>
@@ -2321,7 +2321,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Pad_Gyro_ResetResponse_All_Tooltip" xml:space="preserve"><value>응답 형성 재설정</value></data>
   <data name="Pad_Gyro_ResetEngage_All_Tooltip" xml:space="preserve"><value>활성화 재설정</value></data>
   <data name="Pad_ResetGyroSpace" xml:space="preserve"><value>좌표계 재설정</value></data>
-  <data name="Pad_ResetMotionGrip" xml:space="preserve"><value>잡는 방법 재설정</value></data>
+  <data name="Pad_ResetMotionGrip" xml:space="preserve"><value>그립 재설정</value></data>
   <data name="Pad_ResetGyroSensitivityH" xml:space="preserve"><value>수평 감도 재설정</value></data>
   <data name="Pad_ResetGyroSensitivityV" xml:space="preserve"><value>수직 감도 재설정</value></data>
   <data name="Pad_ResetGyroSensitivityUnits" xml:space="preserve"><value>단위 재설정</value></data>
@@ -2392,14 +2392,14 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Mapping_GyroTiltY" xml:space="preserve"><value>자이로 경사 Y</value></data>
   <data name="Pad_GyroTilt_Header" xml:space="preserve"><value>자이로 경사</value></data>
   <data name="Pad_GyroTilt_FoldHint" xml:space="preserve"><value>최대 편향 각도, 경사 데드존</value></data>
-  <data name="Pad_GyroTilt_Subtitle" xml:space="preserve"><value>자이로 경사 X / Y 입력의 엔벨로프: 기울인 상태를 유지하면 스틱도 편향을 유지합니다(Steam의 조이스틱 편향 모드와 같음). 여기서 설정한 범위에서 최대 편향이 됩니다. 자이로 재정렬이 휴지 자세를 초기화합니다. 요(평평한 회전)는 중력에 보이지 않아 이 입력을 움직이지 않습니다.</value></data>
+  <data name="Pad_GyroTilt_Subtitle" xml:space="preserve"><value>자이로 경사 X / Y 입력의 엔벨로프: 기울인 상태를 유지하면 스틱도 편향을 유지합니다(Steam의 조이스틱 편향 모드와 같음). 여기서 설정한 범위에서 최대 편향이 됩니다. 자이로 재중심이 휴지 자세를 초기화합니다. 요(평평한 회전)는 중력에 보이지 않아 이 입력을 움직이지 않습니다.</value></data>
   <data name="Pad_GyroTilt_Range" xml:space="preserve"><value>최대 편향 각도</value></data>
   <data name="Pad_GyroTilt_Range_Tooltip" xml:space="preserve"><value>휴지 자세에서 몇 도의 기울기로 최대 편향이 되는지입니다. 작을수록 민감합니다. 25°는 Steam 설정에서 가장 흔한 값입니다.</value></data>
   <data name="Pad_GyroTilt_Deadzone" xml:space="preserve"><value>경사 데드존</value></data>
   <data name="Pad_GyroTilt_Deadzone_Tooltip" xml:space="preserve"><value>휴지 자세 주변에서 무시할 기울기 각도입니다. 스케일링 전에 빼서 경계에서 값이 튀지 않습니다.</value></data>
   <data name="Pad_GyroTilt_Reset_Range" xml:space="preserve"><value>최대 편향 각도 재설정</value></data>
   <data name="Pad_GyroTilt_Reset_Deadzone" xml:space="preserve"><value>경사 데드존 재설정</value></data>
-  <data name="Pad_GyroTilt_Reset_All" xml:space="preserve"><value>자이로 기울기 초기화</value></data>
+  <data name="Pad_GyroTilt_Reset_All" xml:space="preserve"><value>자이로 경사 초기화</value></data>
   <data name="Pad_CombineChip_Tooltip" xml:space="preserve"><value>이 행의 소스가 둘 이상 활성일 때 합성되는 방식입니다. 행을 열면 결합 항목에서 변경할 수 있습니다.</value></data>
   <data name="Pad_StickMomentum" xml:space="preserve"><value>모멘텀</value></data>
   <data name="Pad_StickMomentum_Tooltip" xml:space="preserve"><value>트랙볼 모드: 스틱을 흙기고 놓으면 커서가 계속 이동하다가 서서히 멈춥니다. 스틱을 다시 움직이면 멈춥니다.</value></data>
@@ -2576,8 +2576,8 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Pad_AT_MultiPosVibration_Tooltip" xml:space="preserve"><value>끊어지는 진동. 시작에서 종료 범위에 걸쳐 짧은 진동 버스트가 배치됩니다. 트리거를 당기면 연속 진동이 아닌 개별 진동 구역을 가로지르는 느낌입니다.</value></data>
   <data name="Pad_Lighting" xml:space="preserve"><value>조명</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>조명</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>할당된 물리 컨트롤러의 라이트바 기본 색상과 오디오 동작을 설정합니다. 게임 쓰기가 항상 우선합니다. 사용자 설정은 게임이 라이트바를 구동하지 않을 때 적용됩니다.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>플레이어 번호가 선택된 동안 패드는 대기 상태에서 가상 컨트롤러의 플레이어 식별을 표시합니다. 라이트바에는 소니 플레이어 색상(1 파랑, 2 빨강, 3 초록, 4 분홍)이, DualSense에서는 해당 플레이어 LED가 켜집니다. 같은 가상 컨트롤러의 모든 장치가 같은 번호를 표시합니다. 게임이 조명을 쓰면 게임이 우선합니다. 여기서 선택한 다른 모드는 플레이어 색상을 대체하며, 끔을 선택하면 해당 조명이 완전히 꺼집니다.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>할당된 물리 컨트롤러의 라이트바 기본 색상과 오디오 동작을 설정합니다. 사용자 설정은 게임이 라이트바를 구동하지 않을 때 적용됩니다.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>플레이어 번호가 선택된 동안 패드는 대기 상태에서 가상 컨트롤러의 플레이어 식별을 표시합니다. 라이트바에는 소니 플레이어 색상(1 파랑, 2 빨강, 3 초록, 4 분홍)이, DualSense에서는 해당 플레이어 LED가 켜집니다. 같은 가상 컨트롤러의 모든 장치가 같은 번호를 표시합니다. 여기서 선택한 다른 모드는 플레이어 색상을 대체하며, 끔을 선택하면 해당 조명이 완전히 꺼집니다.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>이 가상 컨트롤러는 DualSense 라이트바와 같은 모드로 장치를 켜며, 여기서 정한 설정은 이 컨트롤러에만 적용됩니다. PlayStation 가상 컨트롤러에서는 게임이 라이트바를 쓰면 DualSense에서처럼 게임이 우선합니다.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>이 장치의 조명 제어</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>조명 제어</value></data>
@@ -2630,7 +2630,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>마우스패드, 헤드셋, 헤드셋 스탠드</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>게임이 조명을 쓰면 게임이 우선합니다.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>게임 색상 유지</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>게임이 설정한 조명을 이 장치가 유지하는 시간입니다. 진동을 포함해 게임이 마지막으로 보낸 모든 출력부터 계산합니다. 그 후에는 플레이어 색상으로 돌아갑니다. "게임을 닫을 때까지"를 선택하면 게임 프로그램이 종료될 때까지 조명을 유지합니다. PadForge가 그 프로그램이 어느 것인지 알 수 없으면 조명을 15초 동안 유지합니다.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>게임이 설정한 조명을 이 장치가 유지하는 시간입니다. 진동을 포함해 게임이 마지막으로 보낸 모든 출력부터 계산합니다. 그 후에는 플레이어 색상으로 돌아갑니다. "게임을 닫을 때까지"를 선택하면 게임 프로그램이 실행되는 동안 조명을 유지하며, 게임의 마지막 출력 후 최소 15초 동안은 유지합니다. PadForge가 그 프로그램이 어느 것인지 알 수 없으면 조명은 그 15초 동안 유지됩니다.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>게임을 닫을 때까지</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>16진수</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>여섯 자리 16진수 색상(RRGGBB 또는 #RRGGBB)을 입력하고 Enter 키를 누르거나 다른 곳을 클릭하면 적용됩니다.</value></data>
@@ -2668,8 +2668,8 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Pad_Lighting_AudioLightbar_LowColor" xml:space="preserve"><value>저음량 색상</value></data>
   <data name="Pad_Lighting_AudioLightbar_MidColor" xml:space="preserve"><value>중음량 색상</value></data>
   <data name="Pad_Lighting_AudioLightbar_HighColor" xml:space="preserve"><value>고음량 색상</value></data>
-  <data name="Pad_Lighting_AudioLightbar_LowToMid" xml:space="preserve"><value>저음에서 중음 경계</value></data>
-  <data name="Pad_Lighting_AudioLightbar_MidToHigh" xml:space="preserve"><value>중음에서 고음 경계</value></data>
+  <data name="Pad_Lighting_AudioLightbar_LowToMid" xml:space="preserve"><value>저음량에서 중음량 경계</value></data>
+  <data name="Pad_Lighting_AudioLightbar_MidToHigh" xml:space="preserve"><value>중음량에서 고음량 경계</value></data>
   <data name="Pad_Lighting_Mode" xml:space="preserve"><value>모드</value></data>
   <data name="Pad_Lighting_Mode_Off" xml:space="preserve"><value>끔</value></data>
   <data name="Pad_Lighting_Mode_PlayerNumber" xml:space="preserve"><value>플레이어 번호 (기본값)</value></data>
@@ -2799,21 +2799,21 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Pad_ResetLightbarInputHold" xml:space="preserve"><value>펄스 유지 초기화</value></data>
   <data name="Pad_ResetLightbarInputDecay" xml:space="preserve"><value>펄스 감쇠 초기화</value></data>
   <data name="Pad_ResetAudioLightbarSensitivity" xml:space="preserve"><value>감도 초기화</value></data>
-  <data name="Pad_ResetAudioLowToMidPercent" xml:space="preserve"><value>저→중 전환 초기화</value></data>
-  <data name="Pad_ResetAudioMidToHighPercent" xml:space="preserve"><value>중→고 전환 초기화</value></data>
+  <data name="Pad_ResetAudioLowToMidPercent" xml:space="preserve"><value>저음량에서 중음량 경계 초기화</value></data>
+  <data name="Pad_ResetAudioMidToHighPercent" xml:space="preserve"><value>중음량에서 고음량 경계 초기화</value></data>
   <data name="Pad_ResetAudioCrossFadePercent" xml:space="preserve"><value>크로스페이드 폭 초기화</value></data>
   <data name="Pad_ResetLightbarRed" xml:space="preserve"><value>빨강 초기화</value></data>
   <data name="Pad_ResetLightbarGreen" xml:space="preserve"><value>초록 초기화</value></data>
   <data name="Pad_ResetLightbarBlue" xml:space="preserve"><value>파랑 초기화</value></data>
-  <data name="Pad_ResetAudioLowR" xml:space="preserve"><value>저음 밴드 빨강 초기화</value></data>
-  <data name="Pad_ResetAudioLowG" xml:space="preserve"><value>저음 밴드 초록 초기화</value></data>
-  <data name="Pad_ResetAudioLowB" xml:space="preserve"><value>저음 밴드 파랑 초기화</value></data>
-  <data name="Pad_ResetAudioMidR" xml:space="preserve"><value>중음 밴드 빨강 초기화</value></data>
-  <data name="Pad_ResetAudioMidG" xml:space="preserve"><value>중음 밴드 초록 초기화</value></data>
-  <data name="Pad_ResetAudioMidB" xml:space="preserve"><value>중음 밴드 파랑 초기화</value></data>
-  <data name="Pad_ResetAudioHighR" xml:space="preserve"><value>고음 밴드 빨강 초기화</value></data>
-  <data name="Pad_ResetAudioHighG" xml:space="preserve"><value>고음 밴드 초록 초기화</value></data>
-  <data name="Pad_ResetAudioHighB" xml:space="preserve"><value>고음 밴드 파랑 초기화</value></data>  <data name="Pad_Lighting_InputReactive" xml:space="preserve"><value>입력 반응</value></data>  <data name="Pad_Lighting_InputReactive_Off" xml:space="preserve"><value>끔</value></data>  <data name="Pad_Lighting_InputReactive_Random" xml:space="preserve"><value>누를 때마다 랜덤 색상</value></data>  <data name="Pad_Lighting_InputReactive_Cycle" xml:space="preserve"><value>팔레트 순회</value></data>  <data name="Pad_Lighting_InputReactive_Fixed" xml:space="preserve"><value>누름마다 단일 색상</value></data>  <data name="Pad_ResetInputReactive" xml:space="preserve"><value>입력 반응 초기화</value></data>  <data name="Pad_Lighting_InputReactive_FixedColor" xml:space="preserve"><value>누름당 플래시 색상</value></data>  <data name="Settings_KeepCloaksBetweenLaunchesTooltip" xml:space="preserve"><value>PadForge 세션 사이에도 HidHide 숨김을 유지합니다. PadForge가 닫혀 있는 동안 다른 앱(예: Steam)이 컨트롤러를 검색해도 물리 장치를 계속 숨김 상태로 보여주려는 경우에 유용합니다. 기본값은 끄기. 세션 중 위의 마스터 스위치를 끄면 장치가 즉시 다시 표시됩니다.</value></data>  <data name="Settings_KeepCloaksBetweenLaunches" xml:space="preserve"><value>실행 간 장치 숨김 유지</value></data>  <data name="Pad_AT_LoadGameCubePreset_Tooltip" xml:space="preserve"><value>범위와 강도를 실제 게임큐브 트리거의 물리적 클릭감과 일치하는 값으로 설정합니다(시작 ~56%, 끝 ~63%, 최대 강도). 다른 느낌을 원하면 이후에 슬라이더를 조정하세요.</value></data>
+  <data name="Pad_ResetAudioLowR" xml:space="preserve"><value>저음량 밴드 빨강 초기화</value></data>
+  <data name="Pad_ResetAudioLowG" xml:space="preserve"><value>저음량 밴드 초록 초기화</value></data>
+  <data name="Pad_ResetAudioLowB" xml:space="preserve"><value>저음량 밴드 파랑 초기화</value></data>
+  <data name="Pad_ResetAudioMidR" xml:space="preserve"><value>중음량 밴드 빨강 초기화</value></data>
+  <data name="Pad_ResetAudioMidG" xml:space="preserve"><value>중음량 밴드 초록 초기화</value></data>
+  <data name="Pad_ResetAudioMidB" xml:space="preserve"><value>중음량 밴드 파랑 초기화</value></data>
+  <data name="Pad_ResetAudioHighR" xml:space="preserve"><value>고음량 밴드 빨강 초기화</value></data>
+  <data name="Pad_ResetAudioHighG" xml:space="preserve"><value>고음량 밴드 초록 초기화</value></data>
+  <data name="Pad_ResetAudioHighB" xml:space="preserve"><value>고음량 밴드 파랑 초기화</value></data>  <data name="Pad_Lighting_InputReactive" xml:space="preserve"><value>입력 반응</value></data>  <data name="Pad_Lighting_InputReactive_Off" xml:space="preserve"><value>끔</value></data>  <data name="Pad_Lighting_InputReactive_Random" xml:space="preserve"><value>누를 때마다 랜덤 색상</value></data>  <data name="Pad_Lighting_InputReactive_Cycle" xml:space="preserve"><value>팔레트 순회</value></data>  <data name="Pad_Lighting_InputReactive_Fixed" xml:space="preserve"><value>누름마다 단일 색상</value></data>  <data name="Pad_ResetInputReactive" xml:space="preserve"><value>입력 반응 초기화</value></data>  <data name="Pad_Lighting_InputReactive_FixedColor" xml:space="preserve"><value>누름당 플래시 색상</value></data>  <data name="Settings_KeepCloaksBetweenLaunchesTooltip" xml:space="preserve"><value>PadForge 세션 사이에도 HidHide 숨김을 유지합니다. PadForge가 닫혀 있는 동안 다른 앱(예: Steam)이 컨트롤러를 검색해도 물리 장치를 계속 숨김 상태로 보여주려는 경우에 유용합니다. 기본값은 끄기. 세션 중 위의 마스터 스위치를 끄면 장치가 즉시 다시 표시됩니다.</value></data>  <data name="Settings_KeepCloaksBetweenLaunches" xml:space="preserve"><value>실행 간 장치 숨김 유지</value></data>  <data name="Pad_AT_LoadGameCubePreset_Tooltip" xml:space="preserve"><value>범위와 강도를 실제 게임큐브 트리거의 물리적 클릭감과 일치하는 값으로 설정합니다(시작 ~56%, 끝 ~63%, 최대 강도). 다른 느낌을 원하면 이후에 슬라이더를 조정하세요.</value></data>
 
 
 
@@ -2829,8 +2829,8 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Pad_Shift_BaseTabLabel" xml:space="preserve"><value>기본</value></data>
   <data name="Pad_Shift_DialogTitle" xml:space="preserve"><value>Shift 레이어</value></data>
   <data name="Pad_Shift_BaseConfigTitle" xml:space="preserve"><value>베이스 구성</value></data>
-  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Shift 레이어 플라이아웃과 레이어 행에 표시되는 베이스 레이어의 이름, 아이콘, 색상입니다.</value></data>
-  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Shift 레이어 플라이아웃과 레이어 행에 표시되는 베이스 레이어의 이름, 아이콘, 색상, 그리고 플라이아웃이 이를 표시하는 시간입니다.</value></data>
+  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>시프트 레이어 플라이아웃과 레이어 행에 표시되는 베이스 레이어의 이름, 아이콘, 색상입니다.</value></data>
+  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>시프트 레이어 플라이아웃과 레이어 행에 표시되는 베이스 레이어의 이름, 아이콘, 색상, 그리고 플라이아웃이 이를 표시하는 시간입니다.</value></data>
   <data name="Pad_Shift_LayerName" xml:space="preserve"><value>레이어 이름</value></data>
   <data name="Pad_Shift_NameLabel" xml:space="preserve"><value>이름</value></data>
   <data name="Pad_Shift_HeldWith" xml:space="preserve"><value>누르고 있는 입력</value></data>
@@ -2887,7 +2887,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Pad_Shift_ModeCustom_Subtitle" xml:space="preserve"><value>누르면 이 레이어를 고정하여 유지합니다. 다시 누르면 베이스로 돌아갑니다. 다른 고정 버튼은 자신의 레이어로 전환합니다.</value></data>
   <data name="Pad_Shift_ModeCycle_Subtitle" xml:space="preserve"><value>각 누름은 정렬된 레이어 목록을 진행합니다. 기본으로 돌아갑니다.</value></data>
   <data name="Pad_Shift_ModeSticky_Subtitle" xml:space="preserve"><value>한 번 탭하여 활성화. 다음 매핑된 버튼 누름이 레이어에서 실행되고 자동 해제됩니다.</value></data>
-  <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>자체 버튼이 없습니다. 사이클 컨트롤의 대기열에 추가하면 사이클이 이 레이어에 도달합니다.</value></data>
+  <data name="Pad_Shift_ModePassive_Subtitle" xml:space="preserve"><value>자체 버튼이 없습니다. 순환 컨트롤의 대기열에 추가하면 순환이 이 레이어에 도달합니다.</value></data>
   <data name="Pad_Shift_FireOnRelease" xml:space="preserve"><value>떤 때 발동</value></data>
   <data name="Pad_Shift_FireOnRelease_Tooltip" xml:space="preserve"><value>버튼에서 손을 떤 때까지 이 활성기는 발동하지 않습니다. 홈드 지연이 설정된 경우 그 시간 이상 눌러야 떤 때 발동합니다.</value></data>
   <data name="Pad_Shift_PostponeMapping" xml:space="preserve"><value>활성화 버튼의 자체 매핑도 실행</value></data>
@@ -3217,7 +3217,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Pad_MotionSteer_Reset_All" xml:space="preserve"><value>모션 조향 초기화</value></data>
   <data name="Pad_Steering_LockFeedback" xml:space="preserve"><value>조향 끝점 피드백</value></data>
   <data name="Pad_LockFeedback_FoldHint" xml:space="preserve"><value>조향이 끝점에 닿을 때의 신호</value></data>
-  <data name="Pad_Steering_LockFeedback_Subtitle" xml:space="preserve"><value>조향 모드의 스틱, Motion Lean 입력 또는 마우스 이동량 입력이 끝까지 꺾이면 신호(진동, 트리거, 라이트바)를 주어 한계를 느끼게 합니다. 모두 기본적으로 꺼져 있습니다.</value></data>
+  <data name="Pad_Steering_LockFeedback_Subtitle" xml:space="preserve"><value>조향 모드의 스틱, 모션 기울임 입력 또는 마우스 이동량 입력이 끝까지 꺾이면 신호(진동, 트리거, 라이트바)를 주어 한계를 느끼게 합니다. 모두 기본적으로 꺼져 있습니다.</value></data>
   <data name="Pad_Steering_Lock_Rumble" xml:space="preserve"><value>끝점에서 진동 펄스</value></data>
   <data name="Pad_Steering_Lock_TriggerVib" xml:space="preserve"><value>끝점에서 트리거 진동</value></data>
   <data name="Pad_Steering_Lock_Lightbar" xml:space="preserve"><value>끝점에서 라이트바 펄스</value></data>
@@ -3381,7 +3381,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Macro_Sound_Preview" xml:space="preserve"><value>미리 듣기</value></data>
   <data name="Macro_Sound_Volume_Label" xml:space="preserve"><value>볼륨</value></data>
   <data name="Macro_Sound_Loop" xml:space="preserve"><value>중지할 때까지 루프</value></data>
-  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>"사운드 중지" 동작이 실행될 때까지 반복합니다. 유지/뎆 매크로에서는 트리거를 놓으면 중지됩니다</value></data>
+  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>"사운드 중지" 동작이 실행될 때까지 반복합니다. 누르고 있는 동안/놓을 때까지 매크로에서는 트리거를 놓으면 중지됩니다</value></data>
   <data name="Pad_Audio_Mirror" xml:space="preserve"><value>시스템 오디오를 컨트롤러 스피커로 미러링</value></data>
   <data name="Pad_Audio_Engage_Label" xml:space="preserve"><value>미러 오디오 재생</value></data>
   <data name="Pad_ResetMirrorEngageMode" xml:space="preserve"><value>활성화 모드 재설정</value></data>
@@ -3438,7 +3438,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>패키지에 넣을 사운드 파일 선택</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>매크로</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>이 셀이 실행하는 매크로입니다. 셀이 작동하는 동안 매크로 자체의 트리거 모드가 적용됩니다.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>이 셀이 여는 메뉴입니다. 이 메뉴는 닫히고, 선택한 메뉴가 그 메뉴의 여는 입력을 누른 것처럼 열립니다. 선택한 메뉴는 자체 설정에 따라 닫힙니다. 선택한 메뉴의 레이어가 활성화되어 있지 않으면 셀은 아무 동작도 하지 않습니다.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>이 셀이 여는 메뉴입니다. 이 메뉴는 닫히고, 선택한 메뉴가 그 메뉴의 여는 입력을 누른 것처럼 열립니다. 선택한 메뉴는 자체 설정에 따라 닫힙니다. 선택한 메뉴의 레이어가 활성화되어 있지 않으면 셀은 아무 동작도 하지 않습니다. 방사형 링, 터치 그리드, 핫바는 이 슬롯에 할당된 장치로 조작할 수 있을 때만 열립니다.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>이 셀의 아이콘을 선택합니다. 이모지, 아이콘 팩 항목 또는 이미지 파일을 지정할 수 있습니다.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>아이콘 없음</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>아이콘 선택</value></data>
@@ -4643,9 +4643,9 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Macro_Dreamcast_Repeat" xml:space="preserve"><value>반복 횟수</value></data>
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0}, {1}ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>레이어 {0}(으)로 전환</value></data>
-  <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>이 슬롯을 선택한 시프트 레이어로 전환합니다. 레이어는 다음 전환, Latch/Cycle 활성화기 또는 프로필 전환까지 유지됩니다. Base는 기본 레이어로 돌아갑니다. 위의 레이어 범위와 결합하면 같은 버튼이 레이어마다 다르게 점프합니다.</value></data>
+  <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>이 슬롯을 선택한 시프트 레이어로 전환합니다. 레이어는 다음 전환, “고정” 또는 “순환” 활성화기 또는 프로필 전환까지 유지됩니다. “기본”은 기본 레이어로 돌아갑니다. 위의 레이어 범위와 결합하면 같은 버튼이 레이어마다 다르게 점프합니다.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>메뉴 열기: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>이 슬롯의 메뉴 하나를 그 메뉴의 여는 입력을 누른 것처럼 엽니다. 이 슬롯에 열려 있던 메뉴는 닫히고, 새 메뉴는 자체 설정에 따라 닫힙니다. 새 메뉴의 레이어가 활성화되어 있지 않으면 아무 일도 일어나지 않습니다.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>이 슬롯의 메뉴 하나를 그 메뉴의 여는 입력을 누른 것처럼 엽니다. 이 슬롯에 열려 있던 메뉴는 닫히고, 새 메뉴는 자체 설정에 따라 닫힙니다. 새 메뉴의 레이어가 활성화되어 있지 않으면 아무 일도 일어나지 않습니다. 방사형 링, 터치 그리드, 핫바는 이 슬롯에 할당된 장치로 조작할 수 있을 때만 열립니다.</value></data>
   <data name="Pad_ResetSensorBarPos" xml:space="preserve"><value>센서 바 위치 재설정</value></data>
   <data name="Pad_ResetSensorBarComp" xml:space="preserve"><value>수직 오프셋 재설정</value></data>
   <data name="Pad_ResetIrSmoothing" xml:space="preserve"><value>부드럽게 재설정</value></data>
@@ -4679,7 +4679,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Pad_KeepAwake_Motion" xml:space="preserve"><value>움직임 추가</value></data>
   <data name="Pad_KeepAwake_Motion_Tooltip" xml:space="preserve"><value>일부 게임은 스틱이 움직이는 동안에만 진동을 보내며, 기울인 채로 유지할 때는 보내지 않습니다. 이 옵션은 유지 값을 고정하지 않고 완만하게 흔들어 그런 게임에서도 진동이 계속되게 합니다. 그 외에는 꺼 두세요. 고정해서 유지하는 쪽이 더 눈에 띄지 않습니다.</value></data>
   <data name="Pad_KeepAwake_Reset_Axis" xml:space="preserve"><value>유지 축 초기화</value></data>
-  <data name="Pad_KeepAwake_Reset_Deflection" xml:space="preserve"><value>기울기량 초기화</value></data>
+  <data name="Pad_KeepAwake_Reset_Deflection" xml:space="preserve"><value>유지량 초기화</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>움직임 추가 초기화</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>스타일 초기화</value></data>
   <data name="Menu_Reset_HostInput" xml:space="preserve"><value>여는 입력 초기화</value></data>
@@ -4689,13 +4689,13 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Menu_Reset_Click" xml:space="preserve"><value>클릭 초기화</value></data>
   <data name="Menu_Reset_HostHalf" xml:space="preserve"><value>패드 절반 초기화</value></data>
   <data name="Menu_Reset_FireMode" xml:space="preserve"><value>실행 모드 초기화</value></data>
-  <data name="Menu_Reset_Deadzone" xml:space="preserve"><value>작동 데드존 초기화</value></data>
+  <data name="Menu_Reset_Deadzone" xml:space="preserve"><value>활성화 데드존 초기화</value></data>
   <data name="Menu_Reset_Geometry" xml:space="preserve"><value>메뉴 배치 초기화</value></data>
   <data name="Menu_Reset_Cell" xml:space="preserve"><value>셀 초기화</value></data>
   <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>감도 초기화</value></data>
   <data name="Common_Reset_DeadZone" xml:space="preserve"><value>데드존 초기화</value></data>
-  <data name="Macro_Reset_HoldTime" xml:space="preserve"><value>누름 시간 초기화</value></data>
-  <data name="Macro_Reset_PressWindow" xml:space="preserve"><value>입력 인식 시간 초기화</value></data>
+  <data name="Macro_Reset_HoldTime" xml:space="preserve"><value>유지 시간 초기화</value></data>
+  <data name="Macro_Reset_PressWindow" xml:space="preserve"><value>연속 누르기 시간 초기화</value></data>
   <data name="Macro_Reset_Interval" xml:space="preserve"><value>간격 초기화</value></data>
   <data name="Macro_Reset_SlowInterval" xml:space="preserve"><value>느린 간격 초기화</value></data>
   <data name="Macro_Reset_InsetX" xml:space="preserve"><value>안쪽 여백 X 초기화</value></data>
@@ -4707,7 +4707,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Pad_Audio_BufferLength" xml:space="preserve"><value>오디오 버퍼 길이</value></data>
   <data name="Pad_Audio_BufferLength_Tooltip" xml:space="preserve"><value>고급. 이 컨트롤러가 스피커 소리, 햅틱, 마이크 입력에 함께 사용하는 블루투스 오디오 버퍼를 설정합니다. 스피커만의 설정이 아닙니다. 값이 작을수록 세 가지 모두의 지연이 줄지만 블루투스 타이밍 변동에 대한 여유도 줄어 끊김이 생기기 쉬워집니다. 기본값은 48이며, 참조 구현이 사용하는 값과 같습니다. 한 환경에서 측정한 결과 스피커 지연이 255에서 약 223밀리초, 64에서 110밀리초, 32에서 70밀리초였고 16에서는 끊김이 자주 발생했습니다. 대략 32에서 64 사이가 현실적인 출발점이지만 적절한 값은 어댑터와 주변 환경에 따라 다릅니다. 변경 후 몇 초 안에 적용됩니다.</value></data>
   <data name="Pad_Audio_Reset_BufferLength" xml:space="preserve"><value>오디오 버퍼 길이 초기화</value></data>
-  <data name="Pad_KeepAwake_ResetCard_Tooltip" xml:space="preserve"><value>컨트롤러 깨어 있게 유지 초기화</value></data>
+  <data name="Pad_KeepAwake_ResetCard_Tooltip" xml:space="preserve"><value>컨트롤러 활성 유지 초기화</value></data>
   <data name="Pad_Socd_Card_Desc" xml:space="preserve"><value>이 슬롯의 가상 컨트롤러 출력에서 동시에 눌린 버튼 쌍을 해결합니다. 쌍의 두 버튼이 모두 눌려 있으면 선택한 규칙이 게임에 보일 입력을 결정합니다.</value></data>
   <data name="Pad_Socd_ResetCard_Tooltip" xml:space="preserve"><value>동시 반대 방향 입력 재설정</value></data>
   <data name="Pad_Socd_Mode_Label" xml:space="preserve"><value>모드</value></data>
@@ -4965,7 +4965,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>MCP C# SDK의 기반이 되는 Microsoft.Extensions.AI.Abstractions, Logging.Abstractions, DependencyInjection.Abstractions이며, Microsoft에서 제공합니다.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>리모트 플레이 참조</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>리모트 플레이가 화면과 소리를 보내고 입력을 받고 연결하는 방식은 Android(Apache-2.0), BoringSSL(Apache-2.0), Chromium(BSD-3-Clause), displayrecorder(MIT), FFmpeg(LGPL-2.1-or-later), Firefox(MPL-2.0)와 그 안의 nICEr(BSD-3-Clause), libdatachannel(MPL-2.0), libinput(MIT), libjuice(MPL-2.0), libpeer(MIT), libsrtp(BSD-3-Clause), libwebrtc(BSD-3-Clause), Moonlight(GPL-3.0), noVNC(MPL-2.0), OBS Studio(GPL-2.0-or-later), Pion Interceptor(MIT), QEMU(GPL-2.0), Selkies(MPL-2.0), SharpSRTP(MIT), spice-gtk(LGPL-2.1-or-later), Sunshine(GPL-3.0), WebKit(BSD-2-Clause), ZeroTier(MPL-2.0)에서 읽었습니다. 문서만 참고했으며 코드는 포함하지 않습니다.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>리모트 플레이가 화면과 소리를 보내고 입력을 받고 연결하는 방식은 Android(Apache-2.0), BoringSSL(Apache-2.0), Chromium(BSD-3-Clause), displayrecorder(MIT), FFmpeg(LGPL-2.1-or-later), Firefox(MPL-2.0)와 그 안의 nICEr(BSD-3-Clause), Intel Media Driver(MIT), libdatachannel(MPL-2.0), libinput(MIT), libjuice(MPL-2.0), libpeer(MIT), libsrtp(BSD-3-Clause), libwebrtc(BSD-3-Clause), Mesa(MIT), Moonlight(GPL-3.0), noVNC(MPL-2.0), OBS Studio(GPL-2.0-or-later), Pion Interceptor(MIT), QEMU(GPL-2.0), Selkies(MPL-2.0), SharpSRTP(MIT), spice-gtk(LGPL-2.1-or-later), Sunshine(GPL-3.0), WebKit(BSD-2-Clause), ZeroTier(MPL-2.0)에서 읽었습니다. 문서만 참고했으며 코드는 포함하지 않습니다.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner 참조</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server로 표시되는 오버레이는 RivaTuner SDK의 RTSSSharedMemory.h(라이선스 미공개) 레이아웃으로 기록하며, CapFrameX(MIT)와 RTSSSharedMemoryNET(LGPL-3.0)이 기록하는 방식과 Handheld Companion 및 steam-deck-tools(CC BY-NC-SA 4.0)가 구동하는 방식을 따릅니다. 문서만 참고했으며 코드는 포함하지 않습니다.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>프로그램 서명자 참조</value></data>
@@ -5067,7 +5067,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Pad_FlickStick_Header" xml:space="preserve"><value>Flick Stick</value></data>
   <data name="Pad_FlickStick_FoldHint" xml:space="preserve"><value>Flick Stick 입력 조정</value></data>
   <data name="Pad_FlickStick_Subtitle" xml:space="preserve"><value>Flick Stick 입력의 설정입니다. 스틱을 기울이면 카메라가 그 방향으로 회전하고, 가장자리를 따라 돌리면 미세 조정됩니다. 키 및 마우스 섹션에서 "Flick Stick (오른쪽 스틱)"을 마우스 X에 매핑하세요. 어느 레이어에서도 됩니다.</value></data>
-  <data name="Pad_FlickStick_Reset_All" xml:space="preserve"><value>플릭 스틱 초기화</value></data>
+  <data name="Pad_FlickStick_Reset_All" xml:space="preserve"><value>Flick Stick 초기화</value></data>
   <data name="Settings_FlickCountsPer360" xml:space="preserve"><value>360°당 카운트</value></data>
   <data name="Settings_FlickCountsPer360_Tooltip" xml:space="preserve"><value>카메라를 360° 한 바퀴 돌리는 데 필요한 마우스 카운트입니다. 게임의 마우스 감도에 따라 다릅니다. 플릭 회전이 부족하면 높이고, 과하면 낮추세요.</value></data>
   <data name="Settings_FlickTime" xml:space="preserve"><value>플릭 시간</value></data>
@@ -5186,7 +5186,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Macro_CycleWrap_Label" xml:space="preserve"><value>순환</value></data>
   <data name="MacroAction_ToggleKey_Format" xml:space="preserve"><value>키 {0} 토글</value></data>
   <data name="MacroAction_Type_GyroRecenter" xml:space="preserve"><value>자이로 재중심</value></data>
-  <data name="MacroAction_GyroRecenter_Tooltip" xml:space="preserve"><value>누르면 패드에 누적된 자이로 조준 기준을 0으로 되돌립니다. 스무딩 기록이 지워지고, Motion Lean 중립점이 다시 캡처되며, 중력 추정치가 컨트롤러의 현재 자세에서 다시 초기화되고, 모션 피치, 요, 롤 행이 만든 회전이 취소됩니다.</value></data>
+  <data name="MacroAction_GyroRecenter_Tooltip" xml:space="preserve"><value>누르면 패드에 누적된 자이로 조준 기준을 0으로 되돌립니다. 스무딩 기록이 지워지고, 모션 기울임 중립점이 다시 캡처되며, 중력 추정치가 컨트롤러의 현재 자세에서 다시 초기화되고, 모션 피치, 요, 롤 행이 만든 회전이 취소됩니다.</value></data>
   <data name="MacroAction_Type_CenterMouseSteering" xml:space="preserve"><value>마우스 조향 중앙 맞춤</value></data>
   <data name="MacroAction_CenterMouseSteering_Tooltip" xml:space="preserve"><value>이 가상 컨트롤러에 있는 모든 마우스 이동량 입력의 휠을 중앙으로 되돌립니다.</value></data>
   <data name="Pad_Menus" xml:space="preserve"><value>메뉴</value></data>
@@ -5237,7 +5237,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Menu_Fire_ClickRelease_Desc" xml:space="preserve"><value>클릭을 놓는 순간 한 번 실행됩니다. 셀을 가리키고 스틱이나 트랙패드를 눌렀다가 클릭을 놓으세요.</value></data>
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>손을 떼는 순간 한 번 실행됩니다. 셀이 강조된 상태에서 패드에서 손가락을 떼거나 스틱을 중앙으로 되돌리세요.</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>셀이 강조되어 있는 동안 내내 할당이 유지됩니다. 클릭이 필요 없습니다.</value></data>
-  <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>중앙 셀을 추가합니다. 스틱이나 손가락이 작동 데드존 안에 있는 동안 중앙 셀이 선택됩니다.</value></data>
+  <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>중앙 셀을 추가합니다. 스틱이나 손가락이 활성화 데드존 안에 있는 동안 중앙 셀이 선택됩니다.</value></data>
   <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>스틱의 경우 링 셀이 강조되기까지, 그리고 기울여서 메뉴를 여는 경우에는 메뉴가 열리기까지 얼마나 기울여야 하는지를 정합니다. 방사형 메뉴에서는 스틱과 터치패드 모두의 중앙 영역이기도 합니다. 그 안에서는 중앙 셀이 있으면 선택됩니다.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>화면 오버레이에 각 셀의 라벨을 표시합니다.</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>웹 컨트롤러에 표시</value></data>
@@ -5343,7 +5343,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Mapping_VoicePhraseNamed" xml:space="preserve"><value>음성 문구: {0}</value></data>
   <data name="Nfc_WaitingController" xml:space="preserve"><value>Switch 컨트롤러에 태그를 갖다 대세요…</value></data>
   <data name="Settings_GyroCalibrateFailed" xml:space="preserve"><value>보정에 실패했습니다. 컨트롤러를 내려놓고 다시 시도하세요.</value></data>
-  <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>남아 있는 레이어 항목 "{0}"을(를) 제거할까요? Base 매핑과 매크로는 그대로 유지됩니다.</value></data>
+  <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>남아 있는 레이어 항목 "{0}"을(를) 제거할까요? 기본 레이어의 매핑과 매크로는 그대로 유지됩니다.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>유지</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>이전 드라이버 정리</value></data>
   <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge는 HIDMaestro를 사용하므로 다음 이전 드라이버는 더 이상 필요하지 않습니다: {0}.
@@ -5687,10 +5687,10 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
     <value>표를 키보드 행 또는 마우스 행으로 좁힙니다.</value>
   </data>
   <data name="Menu_Layer" xml:space="preserve"><value>레이어</value></data>
-  <data name="Menu_Layer_Tip" xml:space="preserve"><value>이 메뉴를 허용할 레이어를 선택합니다. ‘모든 레이어’와 ‘베이스’는 다른 레이어가 활성화된 상태에서도 허용합니다. 이름 있는 레이어는 현재 활성 레이어와 일치해야 합니다.</value></data>
+  <data name="Menu_Layer_Tip" xml:space="preserve"><value>이 메뉴를 허용할 레이어를 선택합니다. ‘모든 레이어’와 ‘기본’은 다른 레이어가 활성화된 상태에서도 허용합니다. 이름 있는 레이어는 현재 활성 레이어와 일치해야 합니다.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (이 슬롯에 없음)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>레이어가 메뉴를 열어 둠</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>이름 있는 레이어가 활성화된 동안 이 메뉴를 열어 둡니다. 선택한 물리 입력이 강조 표시를 조작합니다. ‘모든 레이어’와 ‘베이스’는 열기 항목에 설정된 방식대로 메뉴를 엽니다.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>이름 있는 레이어가 활성화된 동안 이 메뉴를 열어 둡니다. 선택한 물리 입력이 강조 표시를 조작합니다. ‘모든 레이어’와 ‘기본’은 열기 항목에 설정된 방식대로 메뉴를 엽니다.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>조작 입력</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>레이어가 메뉴를 열어 두는 동안 강조된 셀을 조작하는 물리 입력입니다.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>이 슬롯에 할당된 물리 컨트롤러에서 읽습니다. 레이어가 메뉴를 열고 이 입력이 조작합니다. 출력은 메뉴의 셀이 결정합니다.</value></data>
@@ -5699,7 +5699,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>메뉴 기본 아이콘 크기에 대한 비율로, 25%에서 200%까지. 아이콘을 지우면 100%로 되돌아갑니다.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>클릭 입력을 누르고 있는 동안 강조된 셀의 바인딩을 유지합니다. 스틱이 중앙에 있을 때 강조된 원형 중심도 발동할 수 있습니다.</value></data>
   <data name="Menu_Fire_ClickRelease_LayerHold_Desc" xml:space="preserve"><value>클릭 입력을 놓을 때 한 번 발동합니다. 같은 순간에 표면도 놓으면 이전 선택을 발동합니다.</value></data>
-  <data name="Menu_Fire_TouchRelease_LayerHold_Desc" xml:space="preserve"><value>메뉴가 열린 상태에서 손가락을 떼거나 스틱을 활성 데드존 안으로 되돌릴 때 한 번 발동합니다. 레이어를 벗어나도 조작 중인 선택이 확정됩니다.</value></data>
+  <data name="Menu_Fire_TouchRelease_LayerHold_Desc" xml:space="preserve"><value>메뉴가 열린 상태에서 손가락을 떼거나 스틱을 활성화 데드존 안으로 되돌릴 때 한 번 발동합니다. 레이어를 벗어나도 조작 중인 선택이 확정됩니다.</value></data>
   <data name="Menu_Fire_Always_LayerHold_Desc" xml:space="preserve"><value>해당 셀이 강조된 동안 바인딩을 유지합니다. 레이어가 열리면 원형 중심이 즉시 발동할 수 있습니다.</value></data>
   <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>방향 입력으로 셀을 차례로 이동하며 새로 선택된 셀을 실행합니다. 실행 모드나 클릭 입력은 사용하지 않습니다. 핫바 스타일은 실행하지 않고 이동만 하며, 전용 실행 컨트롤로 실행합니다.</value></data>
   <data name="Settings_FlydigiEnhanced" xml:space="preserve"><value>Flydigi 확장 프로토콜</value></data>
@@ -5735,13 +5735,13 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
     <value>다른 PC의 설정이 변경되었습니다. 할당을 확인하고 다시 시도하세요.</value>
   </data>
   <data name="RemoteLink_AssignmentTimeout" xml:space="preserve">
-    <value>다른 PC가 응답하지 않았습니다. 새로 고침하여 변경 적용 여부를 확인하세요. 두 PC 모두 원격 할당을 지원하는 버전이 필요합니다.</value>
+    <value>다른 PC가 응답하지 않았습니다. 새로고침하여 변경 적용 여부를 확인하세요. 두 PC 모두 원격 할당을 지원하는 버전이 필요합니다.</value>
   </data>
   <data name="RemoteLink_AssignmentNoDevices" xml:space="preserve">
-    <value>공유 중인 로컬 장치가 없습니다. 컨트롤러를 연결하거나 웹 컨트롤러를 연 다음 새로 고침하세요.</value>
+    <value>공유 중인 로컬 장치가 없습니다. 컨트롤러를 연결하거나 웹 컨트롤러를 연 다음 새로고침하세요.</value>
   </data>
   <data name="RemoteLink_AssignmentNoSlots" xml:space="preserve">
-    <value>다른 PC에서 가상 컨트롤러를 만든 다음 새로 고침하세요.</value>
+    <value>다른 PC에서 가상 컨트롤러를 만든 다음 새로고침하세요.</value>
   </data>
   <data name="RemoteLink_AssignmentBusy" xml:space="preserve">
     <value>다른 PC를 기다리는 중…</value>
@@ -5775,7 +5775,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Pad_SteeringAngleRumble_Deadzone" xml:space="preserve"><value>중앙 데드존</value></data>
   <data name="Pad_SteeringAngleRumble_ResetStrength" xml:space="preserve"><value>강도 초기화 (50%)</value></data>
   <data name="Pad_SteeringAngleRumble_ResetDeadzone" xml:space="preserve"><value>중앙 데드존 초기화 (2%)</value></data>
-  <data name="Pad_SteeringAngleRumble_ResetEnable" xml:space="preserve"><value>'조향각 진동 사용' 재설정</value></data>
+  <data name="Pad_SteeringAngleRumble_ResetEnable" xml:space="preserve"><value>'조향 각도 진동 사용' 재설정</value></data>
   <data name="ResetLabel_Profile" xml:space="preserve"><value>프로필</value></data>
   <data name="ResetLabel_InputSurfaces" xml:space="preserve"><value>입력 표면</value></data>
   <data name="ResetLabel_OutputChannel" xml:space="preserve"><value>출력 채널</value></data>
@@ -6529,7 +6529,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>이 프로필이 지정한 특수 동작이 Profiles 폴더 옆의 Actions.xml에 없습니다: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>이 설정은 가져오지 못했습니다: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD가 이 입력들이 Windows에 전달되지 않게 막았습니다. 장치 페이지에서 {0}의 매핑된 입력 소비를 켜면 이 프로필이 매핑한 입력이 차단됩니다.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>스틱이 중앙으로 돌아오거나 레이어가 끝나면 확정됩니다. reWASD의 적용 버튼은 사용하지 않습니다.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>손을 떼거나 레이어가 끝나면 확정됩니다. reWASD의 적용 버튼은 사용하지 않습니다.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>이 파일은 컨트롤러 두 개를 따로 취급합니다. PadForge에서는 슬롯에 연결된 어떤 컨트롤러든 이 매핑을 실행합니다.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>이동 속도와 플릭은 가져오지 못했습니다.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>이 항목은 가져오지 못했습니다. 모션 및 터치 섹션에서 설정하세요.</value></data>
@@ -6717,7 +6717,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>이 슬롯에 할당된 장치의 입력 하나(터치패드 제스처나 메뉴 셀 포함) 또는 동시에 누른 입력 두 개입니다. 키보드 컨트롤이 같은 입력을 쓰지 않는 한 같은 입력으로 키보드를 닫습니다. 비워 두면 키보드를 여는 전용 입력이 없습니다.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>여는 입력 초기화</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>텍스트 상자에서 열기</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows 앱과 브라우저에서는 버튼 없이 열립니다. 게임은 텍스트 상자를 직접 그리므로 게임에서는 위의 입력으로 열리며, 레이어가 메뉴를 열어 둠이 켜져 있으면 해당 레이어로 열립니다.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows 앱과 브라우저에서는 버튼 없이 열립니다. 게임은 텍스트 상자를 직접 그리며, 이런 상자는 키보드를 열지 않습니다.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>페이스 버튼</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>키보드 컨트롤</value></data>
@@ -7340,7 +7340,7 @@ PadForge가 PadForge.exe 옆의 crash.log에 자세한 내용을 기록하지 �
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>각 방향을 누르는 동안 계속 유지함(Steam의 아날로그 에뮬레이션은 방향을 껐다 켰다 반복하며, 멀리 밀수록 길어짐)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>아날로그 값이 없는 입력에 설정된 살짝 누르기 활성화 방식(Steam에서는 작동하지 않음)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD에서는 파일이 {0}을(를) 매핑 해제 없이 매핑하므로 이 키가 여전히 Windows에 전달됩니다. 매핑된 입력 소비를 켜면 PadForge가 이를 차단합니다.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>하위 메뉴는 각각 별도의 메뉴가 되었습니다. 각 메뉴는 해당 슬롯에서 스틱을 놓으면 열립니다.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>하위 메뉴는 각각 별도의 메뉴가 되었습니다. 각 메뉴는 해당 슬롯에서 손을 떼면 열립니다.</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows는 방사형 스틱의 {0}을(를) 미는 각도에 따라 다르게 적용합니다. PadForge의 스틱 카드는 직선으로 미는 입력은 똑같이, 대각선으로 미는 입력은 다르게 처리합니다.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows는 자이로 데드존을 움직임의 각도에 따라 각 축에 나누어 적용합니다. PadForge는 각 축에서 데드존 전체를 제외하므로, 직선 움직임은 똑같이 동작하고 느린 대각선 움직임은 더 늦게 시작됩니다.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>레이어마다 {0}의 조정이 달라 각 레이어가 자체 조정을 유지하며, 곡선은 가장 가까운 거듭제곱 곡선으로 가져옵니다.</value></data>

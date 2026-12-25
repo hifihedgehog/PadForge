@@ -84,7 +84,7 @@ var PlayPicture = function (video, on) {
             var came = now.framesReceived - was.framesReceived, shown = now.framesDecoded - was.framesDecoded;
             var lost = now.nackCount !== was.nackCount || now.packetsLost !== was.packetsLost;
             blind = shown ? 0 : came ? blind + 1 : blind;
-            if (blind === 3 && on.recode()) { blind = 0; slow = -3; return; }
+            if (blind === 3 && on.recode()) { slow = -3; return; }
             slow = came > 20 && shown < 0.95 * came && !lost ? slow + 1 : 0;
             if (slow < 3) return;
             slow = -3;
@@ -183,12 +183,22 @@ PlayPicture.most = function () {
     });
     if (!navigator.mediaCapabilities) return soon;
     // Whether the graphics card decodes such pictures. The answer can be wrong: Chromium on Android says yes to HEVC for
-    // the phone's processor too, and Safari says yes to all. look() sees how it goes.
+    // the phone's processor too, and Safari says yes to every size. look() sees how it goes.
     function easy(type, size, rate) {
         return soon.then(function () {
             return navigator.mediaCapabilities.decodingInfo({ type: "webrtc", video: {
                 contentType: type, width: size.width, height: size.height, framerate: rate, bitrate: 2e7 } });
         }).then(function (can) { return can.smooth && can.powerEfficient; }, function () { return false; });
+    }
+    // HEVC where that size is easy sideways. The PC sends an upright display upright, and a decoder may take a size
+    // sideways and not upright. Chromium asks the driver about both. asIs tells the PC, which then sends no picture that
+    // is higher than that size.
+    function hevcAt(size) {
+        return Promise.all([easy("video/H265", size, 60), easy("video/H265", { width: size.height, height: size.width }, 60)]).then(function (can) {
+            var hevc = can[0] ? codec("hevc", size) : null;
+            if (hevc && !can[1]) hevc.asIs = true;
+            return hevc;
+        });
     }
     function upTo(width, height) { return { width: Math.min(most.width, width), height: Math.min(most.height, height) }; }
     // Many cards end at 4096 by 2160 in HEVC, and some phones at 1920 by 1088, which is less than their screen has.
@@ -196,9 +206,9 @@ PlayPicture.most = function () {
     var fast = PlayPicture.refresh.then(function (hz) {
         return hz >= 100 && easy("video/H264;level-asymmetry-allowed=1;packetization-mode=1;profile-level-id=42e01f", upTo(1920, 1080), 120);
     });
-    return Promise.all([fast].concat(sizes.map(function (size) { return easy("video/H265", size, 60); }))).then(function (can) {
-        var hevc = sizes.filter(function (size, i) { return can[i + 1]; })[0];
-        if (hevc) most.codecs.unshift(codec("hevc", hevc));
+    return Promise.all([fast].concat(sizes.map(hevcAt))).then(function (can) {
+        var hevc = can.slice(1).filter(Boolean)[0];
+        if (hevc) most.codecs.unshift(hevc);
         if (can[0]) most.rate = 120;
         return most;
     });

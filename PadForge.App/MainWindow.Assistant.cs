@@ -875,8 +875,10 @@ namespace PadForge
                 var data = ReadMacro(json) ?? throw new AssistantRefusal("bad-argument", "The macro is not in PadForge's JSON form. get_mappings with macros gives a macro's data to start from.");
                 if (index != null && (index < 0 || index >= pad.Macros.Count))
                     throw new AssistantRefusal("unknown-macro", "Controller " + number + " has no macro " + index + ". get_mappings with macros gives them.");
-                // The paste's own steps (OnPasteMacro): the load, the slot,
-                // and the layer scope kept only where this slot declares it.
+                // The paste's own steps (MacrosFromClipboard): the load, the
+                // slot, and the layer scope kept only where this slot declares
+                // it. An Open Menu step names a menu of this controller already,
+                // so its number stays.
                 var macro = SettingsService.LoadMacroFromData(data, pad.OutputType, pad.ExtendedConfig?.ButtonCount, pad.ProfileId);
                 macro.PadIndex = pad.PadIndex;
                 if (!DestinationDeclaresLayer(pad, macro.LayerMask)) macro.LayerMask = string.Empty;

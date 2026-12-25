@@ -739,7 +739,7 @@
   <data name="Plugins_TestController" xml:space="preserve"><value>کنترلر آزمایشی</value></data>
   <data name="Plugins_TestController_Note" xml:space="preserve"><value>کنترلری که خودش حرکت می‌کند تا بتوان نگاشتی را بدون داشتن سخت‌افزار آزمود. استیک‌ها، ماشه‌ها یا هر دو با هم حرکت می‌کنند و سپس می‌ایستند، در حالی که دکمه‌هایی که فشار می‌دهد نوبتی هستند.</value></data>
   <data name="Plugins_Replay" xml:space="preserve"><value>پخش مجدد</value></data>
-  <data name="Plugins_Replay_Note" xml:space="preserve"><value>ضبط یک مشکل را با همان دستگاه‌هایی که آن را ساخته‌اند و با همان زمان‌بندی دوباره پخش می‌کند. این‌ها دستگاه‌های تازه‌ای روی این رایانه‌اند و همان‌گونه که شما یا یک پروفایل نگاشت می‌کنید نگاشت می‌شوند.</value></data>
+  <data name="Plugins_Replay_Note" xml:space="preserve"><value>ضبط یک مشکل را به‌صورت همان دستگاه‌هایی که آن را ساخته‌اند و با همان زمان‌بندی دوباره پخش می‌کند. این‌ها دستگاه‌های تازه‌ای روی این رایانه‌اند و همان‌گونه که شما یا یک پروفایل نگاشت می‌کنید نگاشت می‌شوند.</value></data>
   <data name="Plugins_Replay_Recording" xml:space="preserve"><value>ضبط</value></data>
   <data name="Plugins_Replay_Open" xml:space="preserve"><value>باز کردن یک ضبط…</value></data>
   <data name="Plugins_Replay_None" xml:space="preserve"><value>هیچ ضبطی باز نیست.</value></data>
@@ -1120,7 +1120,7 @@
   <data name="RemoteLink_Identity" xml:space="preserve"><value>هویت</value></data>
   <data name="RemoteLink_ConsentWarning" xml:space="preserve"><value>رایانه جفت‌شده می‌تواند خروجی گیم‌پد این رایانه را کنترل کند و، اگر محدودش نکنید، صفحه‌کلید، ماوس و ماکروهای آن را هم.</value></data>
   <data name="RemoteLink_PairedPeers" xml:space="preserve"><value>رایانه‌های جفت‌شده</value></data>
-  <data name="RemoteLink_PairedPeersDescription" xml:space="preserve"><value>رایانه‌هایی که برای پیوند از راه دور با آن‌ها جفت شده‌اید. برای اینکه رایانه‌ای دیگر وصل نشود، آن را باطل کنید. پس از آن باید دوباره جفت شود.</value></data>
+  <data name="RemoteLink_PairedPeersDescription" xml:space="preserve"><value>رایانه‌هایی که برای پیوند از راه دور با آن‌ها جفت شده‌اید. برای اینکه یکی از آن‌ها دیگر وصل نشود، آن را باطل کنید. پس از آن باید دوباره جفت شود.</value></data>
   <data name="RemoteLink_Revoke" xml:space="preserve"><value>ابطال</value></data>
   <data name="RemoteLink_RevokeAll" xml:space="preserve"><value>ابطال همه</value></data>
   <data name="Dashboard_TouchpadOverlay" xml:space="preserve"><value>اورلی تاچ‌پد</value></data>
@@ -1223,7 +1223,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>وقتی روی «بستن» کلیک می‌کنید یا Alt+F4 را فشار می‌دهید، PadForge در حال اجرا می‌ماند. برای خروج، از «خروج» در منوی ناحیه اعلان استفاده کنید.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>وقتی پنجره را کوچک می‌کنید، PadForge به‌جای نوار وظیفه در ناحیه اعلان می‌ماند.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge را در ناحیه اعلان شروع می‌کند، یا وقتی «کوچک‌سازی به ناحیه اعلان» خاموش است، کوچک‌شده در نوار وظیفه. برنامه مثل همیشه اجرا می‌شود و نگاشت می‌کند.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>وقتی وارد Windows می‌شوید، PadForge به‌طور خودکار اجرا می‌شود. تا وقتی این گزینه روشن است، PadForge از یک میان‌بر، یک اسکریپت یا برنامه‌ای دیگر هم بدون پرسش Windows شروع می‌شود.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>وقتی وارد Windows می‌شوید، PadForge به‌طور خودکار اجرا می‌شود.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge از {0} اجرا می‌شود.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge نتوانست قفلی را بسازد که اجرا را به یک نسخه محدود می‌کند، پس شروع نشد.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>نمایش همیشگی در ناحیه اعلان</value></data>
@@ -2071,8 +2071,8 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>نورپردازی</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>نورپردازی</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>رنگ پایه نوار نوری و رفتار صوتی آن را روی کنترلر فیزیکی اختصاص‌یافته تنظیم کنید. نوشتن‌های بازی همیشه اولویت دارند. تنظیمات کاربر وقتی اعمال می‌شود که هیچ بازی‌ای نوار نوری را کنترل نکند.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>تا وقتی روی «شماره بازیکن» تنظیم است، گیم‌پد در حالت بیکاری هویت بازیکن کنترلر مجازی‌اش را نشان می‌دهد: رنگ بازیکن Sony روی نوار نوری (1 آبی، 2 قرمز، 3 سبز، 4 صورتی) و نقطه‌های بازیکن متناظر روی DualSense. همه دستگاه‌های یک کنترلر مجازی همان شماره را نشان می‌دهند. هر وقت بازی نورپردازی را بنویسد کنترل را به دست می‌گیرد. هر حالت دیگری که اینجا تنظیم کنید رنگ بازیکن را جایگزین می‌کند و «خاموش» چراغ را کاملاً تاریک می‌کند.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>رنگ پایه نوار نوری و رفتار صوتی آن را روی کنترلر فیزیکی اختصاص‌یافته تنظیم کنید. تنظیمات کاربر وقتی اعمال می‌شود که هیچ بازی‌ای نوار نوری را کنترل نکند.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>تا وقتی روی «شماره بازیکن» تنظیم است، گیم‌پد در حالت بیکاری هویت بازیکن کنترلر مجازی‌اش را نشان می‌دهد: رنگ بازیکن Sony روی نوار نوری (1 آبی، 2 قرمز، 3 سبز، 4 صورتی) و نقطه‌های بازیکن متناظر روی DualSense. همه دستگاه‌های یک کنترلر مجازی همان شماره را نشان می‌دهند. هر حالت دیگری که اینجا تنظیم کنید رنگ بازیکن را جایگزین می‌کند و «خاموش» چراغ را کاملاً تاریک می‌کند.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>این کنترلر مجازی دستگاه را با همان حالت‌هایی روشن می‌کند که نوار نوری DualSense دارد و اینجا فقط برای همین کنترلر تنظیم می‌شود. در کنترلر مجازی PlayStation، بازی‌ای که نوار نوری را می‌نویسد، مانند DualSense کنترل را به دست می‌گیرد.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>کنترل نورپردازی این دستگاه</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>کنترل نورپردازی</value></data>
@@ -2125,7 +2125,7 @@
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>ماوس‌پدها، هدست‌ها و پایه‌های هدست</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>هر وقت بازی‌ها نورپردازی را بنویسند کنترل را به دست می‌گیرند.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>حفظ رنگ بازی</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>مدتی که این دستگاه نورپردازی تنظیم‌شده توسط بازی را نگه می‌دارد. این مدت از آخرین خروجی بازی از هر نوع، از جمله لرزش، شمرده می‌شود. سپس رنگ بازیکن برمی‌گردد. «تا بسته شدن بازی» آن را تا پایان یافتن برنامه بازی نگه می‌دارد. اگر PadForge نتواند تشخیص دهد آن برنامه کدام است، نورپردازی را 15 ثانیه نگه می‌دارد.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>مدتی که این دستگاه نورپردازی تنظیم‌شده توسط بازی را نگه می‌دارد. این مدت از آخرین خروجی بازی از هر نوع، از جمله لرزش، شمرده می‌شود. سپس رنگ بازیکن برمی‌گردد. «تا بسته شدن بازی» آن را تا وقتی برنامه بازی در حال اجراست نگه می‌دارد، و دست‌کم تا 15 ثانیه پس از آخرین خروجی بازی. اگر PadForge نتواند تشخیص دهد آن برنامه کدام است، نورپردازی همان 15 ثانیه باقی می‌ماند.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>تا بسته شدن بازی</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>هگز</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>یک رنگ هگز شش‌رقمی (RRGGBB یا #RRGGBB) وارد کنید و برای اعمال، Enter را فشار دهید یا بیرون از کادر کلیک کنید.</value></data>
@@ -3263,9 +3263,9 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>شتاب</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>بهره وابسته به نرخ. 0 = خاموش (مقیاس‌بندی خطی). مقادیر بالاتر حرکت‌های آهسته را بدون تغییر عبور می‌دهند و حرکت‌های سریع را تقویت می‌کنند. برای ترکیب نشانه‌گیری دقیق با چرخش‌های سریع مفید است.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>منحنی خروجی</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>شکل پاسخ را تغییر می‌دهد. خطی = بدون تغییر. تهاجمی = x² (آهسته آهسته می‌ماند، سریع تقویت می‌شود). آرام = √x (آهسته تقویت می‌شود، سریع اشباع می‌شود). «پهن» و «خیلی پهن» (ExtraWide) میان تهاجمی و اشباع قرار می‌گیرند. با «شتاب» ترکیب می‌شود.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>شکل پاسخ را تغییر می‌دهد. خطی = بدون تغییر. تهاجمی = x² (آهسته آهسته می‌ماند، سریع تقویت می‌شود). آرام = √x (آهسته تقویت می‌شود، سریع اشباع می‌شود). «پهن» و «خیلی پهن» میان تهاجمی و اشباع قرار می‌گیرند. با «شتاب» ترکیب می‌شود.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>واحدها</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>نحوه نمایش واحد حساسیت. «ضریب» همان مقیاس × داخلی است (1 = مبنا). «درجه در هر دور صفحه» (DegPerScreenTurn) به سبک Steam است: درجه چرخش فیزیکی کنترلر برای یک دور کامل صفحه.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>نحوه نمایش واحد حساسیت. «ضریب» همان مقیاس × داخلی است (1 = مبنا). «درجه در هر دور صفحه» به سبک Steam است: درجه چرخش فیزیکی کنترلر برای یک دور کامل صفحه.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>آستانه نشانه‌گیری آسان</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>میزان انحراف استیک فعال‌سازی (0–100%) که پایین‌تر از آن خروجی ژیروسکوپ صفر می‌شود. 0 = همیشه روشن. همان حس «ژیروسکوپ هنگام نشانه‌گیری فعال است» در Steam. ژیروسکوپ فقط وقتی فعال می‌شود که کاربر آن استیک را از آستانه فراتر ببرد.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>ژیروسکوپ</value></data>
@@ -3799,8 +3799,8 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Pad_ResetLightbarInputHold" xml:space="preserve"><value>بازنشانی ماندگاری تپش</value></data>
   <data name="Pad_ResetLightbarInputDecay" xml:space="preserve"><value>بازنشانی میرایی تپش</value></data>
   <data name="Pad_ResetAudioLightbarSensitivity" xml:space="preserve"><value>بازنشانی حساسیت</value></data>
-  <data name="Pad_ResetAudioLowToMidPercent" xml:space="preserve"><value>بازنشانی مرز پایین به میانی</value></data>
-  <data name="Pad_ResetAudioMidToHighPercent" xml:space="preserve"><value>بازنشانی مرز میانی به بالا</value></data>
+  <data name="Pad_ResetAudioLowToMidPercent" xml:space="preserve"><value>بازنشانی مرز آرام به متوسط</value></data>
+  <data name="Pad_ResetAudioMidToHighPercent" xml:space="preserve"><value>بازنشانی مرز متوسط به بلند</value></data>
   <data name="Pad_ResetAudioCrossFadePercent" xml:space="preserve"><value>بازنشانی پهنای گذار تدریجی</value></data>
   <data name="Pad_ResetLightbarRed" xml:space="preserve"><value>بازنشانی قرمز</value></data>
   <data name="Pad_ResetLightbarGreen" xml:space="preserve"><value>بازنشانی سبز</value></data>
@@ -4451,7 +4451,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>انتخاب فایل‌های صدا برای بسته</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>ماکرو</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>ماکرویی که این خانه راه‌اندازی می‌کند. تا وقتی خانه فعال است، حالت راه‌انداز خود ماکرو اعمال می‌شود.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>منویی که این خانه باز می‌کند. این منو بسته می‌شود و منوی انتخاب‌شده طوری باز می‌شود که گویی «باز شدن با» آن فشار داده شده است. منوی انتخاب‌شده طبق تنظیمات خودش بسته می‌شود. تا وقتی لایه آن فعال نباشد، خانه کاری انجام نمی‌دهد.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>منویی که این خانه باز می‌کند. این منو بسته می‌شود و منوی انتخاب‌شده طوری باز می‌شود که گویی «باز شدن با» آن فشار داده شده است. منوی انتخاب‌شده طبق تنظیمات خودش بسته می‌شود. تا وقتی لایه آن فعال نباشد، خانه کاری انجام نمی‌دهد. منوی «حلقه شعاعی»، «شبکه لمسی» یا «نوار میانبر» فقط وقتی باز می‌شود که دستگاهی روی این اسلات بتواند آن را هدایت کند.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>نماد این خانه را انتخاب کنید: یک ایموجی، یکی از موارد یک بسته نماد یا یک فایل تصویر.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>بدون نماد</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>انتخاب نماد</value></data>
@@ -4635,7 +4635,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions، Logging.Abstractions و DependencyInjection.Abstractions که MCP C# SDK بر آن‌ها ساخته شده، از Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>مراجع بازی از راه دور</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>روشی که بازی از راه دور تصویر و صدا را می‌فرستد، ورودی را دریافت می‌کند و متصل می‌شود، خوانده‌شده از Android (Apache-2.0)، BoringSSL (Apache-2.0)، Chromium (BSD-3-Clause)، displayrecorder (MIT)، FFmpeg (LGPL-2.1-or-later)، Firefox (MPL-2.0) و nICEr آن (BSD-3-Clause)، libdatachannel (MPL-2.0)، libinput (MIT)، libjuice (MPL-2.0)، libpeer (MIT)، libsrtp (BSD-3-Clause)، libwebrtc (BSD-3-Clause)، Moonlight (GPL-3.0)، noVNC (MPL-2.0)، OBS Studio (GPL-2.0-or-later)، Pion Interceptor (MIT)، QEMU (GPL-2.0)، Selkies (MPL-2.0)، SharpSRTP (MIT)، spice-gtk (LGPL-2.1-or-later)، Sunshine (GPL-3.0)، WebKit (BSD-2-Clause) و ZeroTier (MPL-2.0). فقط مستندات، هیچ کدی عرضه نمی‌شود.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>روشی که بازی از راه دور تصویر و صدا را می‌فرستد، ورودی را دریافت می‌کند و متصل می‌شود، خوانده‌شده از Android (Apache-2.0)، BoringSSL (Apache-2.0)، Chromium (BSD-3-Clause)، displayrecorder (MIT)، FFmpeg (LGPL-2.1-or-later)، Firefox (MPL-2.0) و nICEr آن (BSD-3-Clause)، Intel Media Driver (MIT)، libdatachannel (MPL-2.0)، libinput (MIT)، libjuice (MPL-2.0)، libpeer (MIT)، libsrtp (BSD-3-Clause)، libwebrtc (BSD-3-Clause)، Mesa (MIT)، Moonlight (GPL-3.0)، noVNC (MPL-2.0)، OBS Studio (GPL-2.0-or-later)، Pion Interceptor (MIT)، QEMU (GPL-2.0)، Selkies (MPL-2.0)، SharpSRTP (MIT)، spice-gtk (LGPL-2.1-or-later)، Sunshine (GPL-3.0)، WebKit (BSD-2-Clause) و ZeroTier (MPL-2.0). فقط مستندات، هیچ کدی عرضه نمی‌شود.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>مراجع RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>پوشش‌هایی که از طریق RivaTuner Statistics Server نمایش داده می‌شوند، با چیدمان فایل RTSSSharedMemory.h از RivaTuner SDK (بدون مجوز منتشرشده) نوشته شده‌اند، همان‌طور که CapFrameX (MIT) و RTSSSharedMemoryNET (LGPL-3.0) آن را می‌نویسند و همان‌طور که Handheld Companion و steam-deck-tools (CC BY-NC-SA 4.0) آن را به کار می‌برند. فقط مستندات، هیچ کدی عرضه نمی‌شود.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>مراجع امضاکننده برنامه</value></data>
@@ -4912,7 +4912,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>تعویض به لایه {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>این اسلات را به لایه شیفت انتخاب‌شده می‌برد. لایه تا تعویض بعدی، یک فعال‌ساز «قفل» یا «چرخه»، یا تعویض پروفایل فعال می‌ماند. «پایه» به لایه پایه برمی‌گرداند. این ماکرو را در بالا به یک لایه محدود کنید تا همان دکمه در هر لایه به جای متفاوتی بپرد.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>باز کردن منو: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>یکی از منوهای این اسلات را طوری باز می‌کند که گویی «باز شدن با» آن فشار داده شده است. منویی که روی این اسلات باز بود بسته می‌شود و منوی تازه طبق تنظیمات خودش بسته می‌شود. تا وقتی لایه آن فعال نباشد، هیچ اتفاقی نمی‌افتد.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>یکی از منوهای این اسلات را طوری باز می‌کند که گویی «باز شدن با» آن فشار داده شده است. منویی که روی این اسلات باز بود بسته می‌شود و منوی تازه طبق تنظیمات خودش بسته می‌شود. تا وقتی لایه آن فعال نباشد، هیچ اتفاقی نمی‌افتد. منوی «حلقه شعاعی»، «شبکه لمسی» یا «نوار میانبر» فقط وقتی باز می‌شود که دستگاهی روی این اسلات بتواند آن را هدایت کند.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED دکمه Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>درخشش دکمه Guide یا Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>روشنایی دکمه نورانی Guide یا Home. کنترلرهای Xbox One و جدیدتر آن را از طریق USB می‌پذیرند. Steam Controller مدل 2015 آن را در هر نوع اتصال می‌پذیرد و همه Steam Controllerها یک روشنایی مشترک دارند. Switch Pro Controller و Joy-Con راست (تنها، جفت‌شده یا در دسته شارژ) آن را در هر نوع اتصال می‌پذیرند.</value></data>
@@ -6574,7 +6574,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>این پروفایل یک کنش ویژه را نام می‌برد که در Actions.xml کنار پوشه Profiles آن وجود ندارد: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>این تنظیم منتقل نشد: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD جلوی رسیدن این ورودی‌ها به ویندوز را می‌گرفت. مصرف ورودی‌های نگاشت‌شده را برای {0} در صفحه دستگاه‌ها روشن کنید تا ورودی‌هایی که این پروفایل نگاشت می‌کند مسدود شوند.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>وقتی استیک به مرکز برمی‌گردد یا لایه تمام می‌شود، انتخاب را ثبت می‌کند. دکمه اعمال در reWASD استفاده نمی‌شود.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>وقتی رها کنید یا وقتی لایه تمام می‌شود، انتخاب را ثبت می‌کند. دکمه اعمال در reWASD استفاده نمی‌شود.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>این فایل دو کنترلر را از هم جدا نگه می‌دارد. در PadForge، هر کنترلری روی اسلات، این نگاشت‌ها را اجرا می‌کند.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>سرعت حرکت یا فلیک منتقل نشد.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>این موارد منتقل نشدند. آن‌ها را در بخش «حرکت و لمس» تنظیم کنید.</value></data>
@@ -6762,7 +6762,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>هر ورودی روی دستگاهی که به این اسلات اختصاص دارد، از جمله ژست تاچ‌پد یا خانه منو، یا دو ورودی که با هم نگه داشته شوند. همان ورودی صفحه‌کلید را می‌بندد، مگر اینکه یکی از کنترل‌های صفحه‌کلید هم از آن استفاده کند. خالی یعنی هیچ ورودی مخصوص به خودش آن را باز نمی‌کند.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>بازنشانی «باز شدن با»</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>باز شدن برای کادرهای متن</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>در برنامه‌ها و مرورگرهای Windows، بدون نیاز به دکمه. بازی‌ها کادر متن خودشان را می‌کشند، پس در بازی صفحه‌کلید با ورودی بالا باز می‌شود، یا با لایه‌اش وقتی «لایه منو را باز نگه می‌دارد» روشن باشد.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>در برنامه‌ها و مرورگرهای Windows، بدون نیاز به دکمه. بازی‌ها کادر متن خودشان را می‌کشند، که صفحه‌کلید را باز نمی‌کند.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>دکمه‌های جهتی</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>دکمه‌های اصلی</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>کنترل‌های صفحه‌کلید</value></data>
@@ -7111,7 +7111,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Extras_Automation_Scripts_Checking" xml:space="preserve"><value>در حال بررسی…</value></data>
   <data name="Extras_Automation_Scripts_Installing" xml:space="preserve"><value>در حال نصب…</value></data>
   <data name="Extras_Automation_Scripts_CheckFailed_Format" xml:space="preserve"><value>PadForge نتوانست آن را بررسی کند: {0}</value></data>
-  <data name="Extras_Automation_Scripts_Hint" xml:space="preserve"><value>«نصب» کتابخانه PadForge را جایی می‌گذارد که آن زبان پیدایش می‌کند. اسکریپتی که آن را بارگذاری کند در سطح بالا دستگاه‌ها را می‌خواند و نگاشت‌ها را هدایت می‌کند.</value></data>
+  <data name="Extras_Automation_Scripts_Hint" xml:space="preserve"><value>«نصب» کتابخانه PadForge را جایی می‌گذارد که آن زبان پیدایش می‌کند. اسکریپتی که آن را بارگذاری کند در سطح انتخاب‌شده در بالا دستگاه‌ها را می‌خواند و نگاشت‌ها را هدایت می‌کند.</value></data>
   <data name="Extras_More_Scripts" xml:space="preserve"><value>ذخیره یک کتابخانه در هر جا</value></data>
   <data name="Extras_Automation_Scripts_Installed" xml:space="preserve"><value>نسخه‌های نصب‌شده</value></data>
   <data name="Extras_Automation_Scripts_RemoveAll" xml:space="preserve"><value>برداشتن همه</value></data>
@@ -7164,7 +7164,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Net_Keys_Hint" xml:space="preserve"><value>هر دستیار کلید خودش را با یک نام و یک سطح تا سطح بالا می‌گیرد. کلید فقط یک بار نشان داده می‌شود. ساختن آن در اینجا موافقت شماست، پس نخستین درخواستش چیزی از شما نمی‌پرسد.</value></data>
   <data name="Net_Add" xml:space="preserve"><value>افزودن دستیار شبکه…</value></data>
   <data name="Net_Add_Title" xml:space="preserve"><value>افزودن دستیار شبکه</value></data>
-  <data name="Net_Add_Subtitle" xml:space="preserve"><value>رایانه دیگر یا دستیار آن را نام ببرید و انتخاب کنید چه کاری می‌تواند بکند. PadForge سپس کلید آن را می‌سازد.</value></data>
+  <data name="Net_Add_Subtitle" xml:space="preserve"><value>به رایانه دیگر یا دستیار آن نامی بدهید و انتخاب کنید چه کاری می‌تواند بکند. PadForge سپس کلید آن را می‌سازد.</value></data>
   <data name="Net_Add_Name" xml:space="preserve"><value>نام</value></data>
   <data name="Net_Add_Level" xml:space="preserve"><value>سطح</value></data>
   <data name="Net_Add_Make" xml:space="preserve"><value>ساخت کلید</value></data>
@@ -7385,7 +7385,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>هر جهت تا زمانی که فشار داده می‌شود روشن نگه داشته می‌شود (شبیه‌سازی آنالوگ Steam آن را به‌صورت پالس روشن و خاموش می‌کند و هرچه بیشتر فشار داده شود پالس‌ها طولانی‌تر می‌شوند)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>فعال‌ساز فشار نرم روی ورودی بدون خوانش آنالوگ (Steam هرگز آن را اجرا نمی‌کند)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>در reWASD، {0} همچنان به Windows می‌رسد، چون فایل آن را بدون لغو نگاشت نگاشت کرده است. وقتی مصرف ورودی‌های نگاشت‌شده روشن باشد، PadForge جلوی آن را می‌گیرد.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>زیرمنوهای آن به منوهای مستقلی تبدیل شدند. هر کدام وقتی استیک را روی اسلات آن رها کنید باز می‌شود.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>زیرمنوهای آن به منوهای مستقلی تبدیل شدند. هر کدام وقتی روی اسلات آن رها کنید باز می‌شود.</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows {0} استیک شعاعی را بر اساس زاویه فشار شکل می‌دهد. کارت استیک در PadForge فشار مستقیم را یکسان و فشار مورب را متفاوت اجرا می‌کند.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows ناحیه مرده ژیروسکوپ را در هر محور بر اساس زاویه حرکت کم می‌کند. PadForge کل ناحیه مرده را از هر محور کم می‌کند، بنابراین حرکت مستقیم یکسان اجرا می‌شود و حرکت مورب آهسته دیرتر شروع می‌شود.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>لایه‌ها {0} را متفاوت تنظیم می‌کنند، بنابراین هر لایه تنظیم خودش را نگه می‌دارد و منحنی به نزدیک‌ترین منحنی توانی منتقل می‌شود.</value></data>

@@ -46,7 +46,7 @@ namespace PadForge.Tests
         [Fact]
         public void AWish_KnowsWhatTheViewerDecodes()
         {
-            LinkCodec hevc = new(PictureCodec.Hevc, 4096, 2176), h264 = new(PictureCodec.H264, 1920, 1088), any = default(LinkStreamWish).Codecs[0];
+            LinkCodec hevc = new(PictureCodec.Hevc, 4096, 2176) { AsIs = true }, h264 = new(PictureCodec.H264, 1920, 1088), any = default(LinkStreamWish).Codecs[0];
             static (LinkCodec? Hevc, LinkCodec? H264) Of(bool carried, params LinkCodec[] codecs)
             {
                 var wish = StreamWish.Of(new RemotePlayView(), new LinkStreamWish(0, 1920, 1080, 60) { Codecs = codecs }, carried);
@@ -89,6 +89,37 @@ namespace PadForge.Tests
         public void ThePicture_FitsTheViewersDecoder(PictureCodec codec, int longest, int shortest, int width, int height, int right, int down)
             => Assert.Equal((right, down), PictureSize.Fit(width, height, new StreamWish(RemotePlayQuality.Best, 7680, 4320, 60, 1), int.MaxValue, new LinkCodec(codec, longest, shortest)));
 
+        /// <summary>A decoder may take its largest picture as it is and not turned. A
+        /// wide display keeps its full size on it, and the picture of one that stands
+        /// upright is no higher than that.</summary>
+        [Theory]
+        [InlineData(PictureCodec.Hevc, 4096, 2304, 2560, 1440, 2560, 1440)]
+        [InlineData(PictureCodec.Hevc, 4096, 2304, 7680, 4320, 4096, 2304)]
+        [InlineData(PictureCodec.Hevc, 4096, 2304, 1080, 1920, 1080, 1920)]
+        [InlineData(PictureCodec.Hevc, 4096, 2304, 1440, 2560, 1296, 2304)]
+        [InlineData(PictureCodec.Hevc, 2560, 1440, 1440, 2560, 810, 1440)]
+        [InlineData(PictureCodec.Hevc, 1080, 1920, 1080, 1920, 1080, 1920)]
+        [InlineData(PictureCodec.Hevc, 1080, 1920, 1920, 1080, 1080, 606)]
+        [InlineData(PictureCodec.H264, 8192, 8192, 4320, 7680, 2304, 4096)]
+        public void ADecoderThatTurnsNothing_GetsWhatItTakes(PictureCodec codec, int across, int down, int width, int height, int right, int bottom)
+            => Assert.Equal((right, bottom), PictureSize.Fit(width, height, new StreamWish(RemotePlayQuality.Best, 7680, 4320, 60, 1), int.MaxValue, new LinkCodec(codec, across, down) { AsIs = true }));
+
+        /// <summary>AMD's newest encoders take HEVC from 384 pixels across on. A
+        /// display that stands upright, or is square, gets that in a small window
+        /// and on a thin line too. A display that is narrower keeps its size, and
+        /// H.264 has no such limit.</summary>
+        [Theory]
+        [InlineData(PictureCodec.Hevc, 1080, 1920, 640, 360, 1080, 384, 682)]
+        [InlineData(PictureCodec.Hevc, 1080, 1920, 2532, 1170, 360, 384, 682)]
+        [InlineData(PictureCodec.Hevc, 1080, 1920, 2532, 1170, 540, 540, 960)]
+        [InlineData(PictureCodec.Hevc, 1920, 1920, 2532, 1170, 360, 384, 384)]
+        [InlineData(PictureCodec.Hevc, 1920, 1080, 2532, 1170, 360, 640, 360)]
+        [InlineData(PictureCodec.Hevc, 320, 1480, 2532, 1170, 180, 320, 1480)]
+        [InlineData(PictureCodec.H264, 1080, 1920, 640, 360, 1080, 360, 640)]
+        [InlineData(PictureCodec.H264, 1080, 1920, 2532, 1170, 360, 360, 640)]
+        public void AnUprightPictureInHevc_IsWideEnoughForEveryEncoder(PictureCodec codec, int width, int height, int longer, int shorter, int lines, int right, int down)
+            => Assert.Equal((right, down), PictureSize.Fit(width, height, new StreamWish(RemotePlayQuality.Best, longer, shorter, 60, 1), lines, new LinkCodec(codec, 8192, 4352)));
+
         /// <summary>For a card whose HEVC encoder refused the picture of a large
         /// display, it is no larger than HEVC's levels 5 to 5.2 allow. Every
         /// encoder takes that. The picture of a smaller display stays as it
@@ -107,6 +138,15 @@ namespace PadForge.Tests
             Assert.False(PictureSize.MayBeRefused(Plan(right, down)));
             Assert.Equal((right, down) != (width, height), PictureSize.MayBeRefused(Plan(width, height)));
         }
+
+        /// <summary>For such a card the size of a decoder that turns nothing is cut as
+        /// well, and it is not turned.</summary>
+        [Theory]
+        [InlineData(8192, 4352, 4096, 2176)]
+        [InlineData(4096, 2304, 4096, 2176)]
+        [InlineData(1088, 1920, 1088, 1920)]
+        public void ForAnOlderCard_ADecodersSizeIsCutAndNotTurned(int width, int height, int across, int down)
+            => Assert.Equal(new LinkCodec(PictureCodec.Hevc, across, down) { AsIs = true }, PictureSize.Sure(new LinkCodec(PictureCodec.Hevc, width, height) { AsIs = true }));
 
         /// <summary>A quality's rate is for the largest pictures it gives.
         /// Smaller ones get fewer bits, which a slow device has to take as
@@ -600,15 +640,61 @@ namespace PadForge.Tests
         {
             using var gpu = Card.Renderer();
             foreach (var codec in Enum.GetValues<PictureCodec>()) Assert.Equal(0, MediaFoundation.FindHardwareEncoder(gpu.Luid, codec));
-            Assert.Equal((0, 0), HevcDecoder.Most(gpu));
+            Assert.Equal(default, HevcDecoder.Most(gpu));
             nint decoder = MediaFoundation.OwnDecoder();
             Assert.Throws<InvalidOperationException>(() => MediaFoundation.UseCard(decoder, gpu));
             Marshal.Release(decoder);
         }
 
+        /// <summary>What a driver is known to get wrong goes by the card's maker, its
+        /// model and the driver's version. Windows' software renderer has the same
+        /// two numbers on every PC. Windows packs a version into one
+        /// number.</summary>
+        [Fact]
+        public void ACard_SaysWhatItIs()
+        {
+            const uint Microsoft = 0x1414, SoftwareRenderer = 0x8C;
+            using var gpu = Card.Renderer();
+            using var same = gpu.Share();
+            Assert.Equal((Microsoft, SoftwareRenderer), (gpu.Card.Maker, gpu.Card.Model));
+            Assert.Equal((gpu.Luid, gpu.Card), (same.Luid, same.Card));
+            Assert.Equal(new Version(32, 0, 101, 5762), StreamGpu.VersionOf(0x0020_0000_0065_1682));
+        }
+
+        /// <summary>Whoever lets go of a device learns whether its own work ended it:
+        /// it hung the card, or the driver failed at it. A driver that was updated
+        /// and a card that another program hung are no fault of it, and one that
+        /// works has none.</summary>
+        [Theory]
+        [InlineData(0x887A0006u, true)]  // DXGI_ERROR_DEVICE_HUNG
+        [InlineData(0x887A0020u, true)]  // DXGI_ERROR_DRIVER_INTERNAL_ERROR
+        [InlineData(0x887A0005u, false)] // DXGI_ERROR_DEVICE_REMOVED
+        [InlineData(0x887A0007u, false)] // DXGI_ERROR_DEVICE_RESET
+        [InlineData(0u, false)]
+        public void ADevice_SaysWhetherItHungTheCard(uint reason, bool hung)
+        {
+            using var gpu = Card.Renderer();
+            using var device = new LostCard(gpu) { By = unchecked((int)reason), Lost = true };
+            Assert.False(device.Gpu.Hung);
+            device.Gpu.Dispose();
+            Assert.Equal((hung, 0), (device.Gpu.Hung, device.Held));
+        }
+
         // ─────────────────────────────────────────────
         //  The drawing
         // ─────────────────────────────────────────────
+
+        /// <summary>A decoder's surface is larger than the picture on it, which may
+        /// begin some pixels inside. Only the picture is copied.</summary>
+        [Fact]
+        public void APartOfATexture_IsCopied()
+        {
+            const int Across = 16, Down = 8, X = 6, Y = 4, Width = 4, Height = 2;
+            using var card = new Card();
+            nint from = card.Texture(Across, Down, Enumerable.Range(0, Across * Down).Select(i => (uint)i).ToArray()), to = card.Texture(Width, Height);
+            card.Gpu.Copy(from, 0, X, Y, Width, Height, to);
+            Assert.Equal(Enumerable.Range(0, Width * Height).Select(i => (uint)((Y + i / Width) * Across + X + i % Width)), card.Read(to, Width, Height));
+        }
 
         /// <summary>A turned display comes out upright, and at its own size
         /// every pixel is what it was.</summary>
@@ -840,36 +926,50 @@ namespace PadForge.Tests
             }
         }
 
-        /// <summary>A device on the same graphics card as another, whose driver
-        /// ends it when the test says so. It is a COM object with nothing in it
-        /// but ID3D11Device::GetDeviceRemovedReason.</summary>
+        /// <summary>A device whose driver ends it when the test says so. It is on
+        /// the same graphics card as another one, or on the card of that number. It
+        /// is a COM object with nothing in it but the count of its holders and
+        /// ID3D11Device::GetDeviceRemovedReason.</summary>
         internal sealed class LostCard : IDisposable
         {
             private const int Slot = 39;
 
             private delegate int Reason(nint device);
+            private delegate uint Counts(nint device);
 
             private readonly nint _device = Marshal.AllocHGlobal((Slot + 2) * nint.Size);
             private readonly Reason _reason;
+            private readonly Counts _more, _less;
 
             public readonly StreamGpu Gpu = (StreamGpu)RuntimeHelpers.GetUninitializedObject(typeof(StreamGpu));
+            /// <summary>How many hold it. The test itself is one.</summary>
+            public int Held = 1;
             public bool Lost;
             /// <summary>Why, once it is lost. DXGI_ERROR_DEVICE_REMOVED is the
             /// reason when the driver is updated.</summary>
             public int By = unchecked((int)0x887A0005);
+            /// <summary>What its graphics card is.</summary>
+            public (uint Maker, uint Model, Version Driver) Card { set => Make(Gpu, value); }
 
-            public LostCard(StreamGpu beside)
+            public LostCard(StreamGpu beside, long? luid = null)
             {
                 _reason = _ => Lost ? By : 0;
+                _more = _ => (uint)++Held;
+                _less = _ => (uint)--Held;
                 Marshal.WriteIntPtr(_device, _device + nint.Size);
-                Marshal.WriteIntPtr(_device + (Slot + 1) * nint.Size, Marshal.GetFunctionPointerForDelegate(_reason));
+                foreach (var (slot, call) in new (int, Delegate)[] { (1, _more), (2, _less), (Slot, _reason) })
+                    Marshal.WriteIntPtr(_device + (slot + 1) * nint.Size, Marshal.GetFunctionPointerForDelegate(call));
                 foreach (var field in typeof(StreamGpu).GetFields(BindingFlags.Instance | BindingFlags.NonPublic))
                     if (field.Name == "_device") field.SetValue(Gpu, _device);
-                    else if (field.Name.Contains(nameof(StreamGpu.Luid))) field.SetValue(Gpu, beside.Luid);
+                    else if (field.Name.Contains(nameof(StreamGpu.Luid))) field.SetValue(Gpu, luid ?? beside.Luid);
             }
 
             public void Dispose() => Marshal.FreeHGlobal(_device);
         }
+
+        /// <summary>Has a device say that it is on such a card.</summary>
+        internal static void Make(StreamGpu gpu, (uint Maker, uint Model, Version Driver) card)
+            => typeof(StreamGpu).GetField("<Card>k__BackingField", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(gpu, card);
 
         /// <summary>The drawing on Windows' software renderer, and its textures
         /// read back.</summary>

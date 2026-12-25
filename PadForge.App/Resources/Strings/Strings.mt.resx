@@ -444,7 +444,7 @@
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Ma' programmi oħra</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Uża telefown jew tablet bħala kontrollur.</value></data>
   <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Ilgħab il-logħob ta' dan il-PC fuq telefon, tablet jew PC ieħor.</value></data>
-  <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Dur madwar b'apparat tat-traċċar tar-ras jew headset tal-VR.</value></data>
+  <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Ħares madwarek b'apparat tat-traċċar tar-ras jew headset tal-VR.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Mappja l-veloċità, il-pedali u l-ingranaġġi minn logħob tas-sewqan.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Ħalli lill-ispettaturi jagħfsu buttuni billi jittajpjaw fiċ-chat.</value></data>
   <data name="Extras_Tile_RemoteLink" xml:space="preserve"><value>Ikkontrolla l-kontrolluri virtwali fuq PC ieħor.</value></data>
@@ -464,7 +464,7 @@
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Port, sostitut ta' DSX.exe</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Ports, Veloċità Sħiħa, Formati Personalizzati</value></data>
   <data name="Extras_More_Automation" xml:space="preserve"><value>Assistenti oħra, assistenti fuq il-web u fuq dan in-netwerk</value></data>
-  <data name="Extras_PageLine_HeadTracking" xml:space="preserve"><value>Dawwar madwarek b'head tracker jew headset VR waqt li ż-żewġ swaba' l-kbar jibqgħu fuq il-buttuni.</value></data>
+  <data name="Extras_PageLine_HeadTracking" xml:space="preserve"><value>Ħares madwarek b'head tracker jew headset VR waqt li ż-żewġ swaba' l-kbar jibqgħu fuq il-buttuni.</value></data>
   <data name="Extras_PageLine_GameTelemetry" xml:space="preserve"><value>Mappja l-veloċità, il-pedali u l-gears li logħba tas-sewqan tibgħat, bħal kull input.</value></data>
   <data name="Extras_PageLine_MotionServer" xml:space="preserve"><value>Ibgħat il-moviment tal-kontrollur lil emulaturi li jaqraw sors tal-moviment DSU.</value></data>
   <data name="Extras_PageLine_GameMods" xml:space="preserve"><value>Ħu effetti tal-adaptive triggers u tad-dawl minn mods tal-logħob miktubin għal DSX.</value></data>
@@ -512,7 +512,7 @@
   <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Ara u isma' dan il-PC fuq apparat ieħor u ilgħab minn hemm. M'hemm xejn x'tinstalla fuqu.</value></data>
   <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Attiva Remote Play</value></data>
   <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Mitfi. L-ebda apparat ma jista' jara dan il-PC.</value></data>
-  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>L-engine waqaf. L-apparati jistgħu jaraw meta jibda.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Il-magna waqfet. L-apparati jistgħu jaraw meta jibda.</value></data>
   <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Qed jibda…</value></data>
   <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Fi pawża sa {0}.</value></data>
   <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Qed jaraw bħalissa: {0}.</value></data>
@@ -659,8 +659,8 @@
   <data name="Extras_Automation_Level_Read" xml:space="preserve"><value>Aqra</value></data>
   <data name="Extras_Automation_Level_SendInputs" xml:space="preserve"><value>Ibgħat inputs</value></data>
   <data name="Extras_Automation_Level_ChangeSettings" xml:space="preserve"><value>Biddel is-settings</value></data>
-  <data name="Extras_Automation_LevelLine_Commands" xml:space="preserve"><value>Il-programmi jistgħu jibdlu l-profili u jneħħuhom, ibdew u jwaqqfu l-engine, jixgħelu u jitfgħu l-kontrolluri virtwali, juru u jaħbu t-tieqa, jagħlqu PadForge, jistaqsu x'qed jaħdem, isalvaw snapshot tad-dijanjostika, u jibdew, iwaqqfu u jimmarkaw reġistrazzjoni ta' problema.</value></data>
-  <data name="Extras_Automation_LevelLine_Read" xml:space="preserve"><value>Dak kollu fil-livell Kmandi, u l-programmi jistgħu jaraw l-apparati, il-kontrolluri virtwali, l-immappjar, il-profili u s-settings, isegwu l-inputs ta' kull apparat hekk kif iseħħu, u juruk post f'PadForge. Programm fil-livell Aqra jara kull ċavetta mgħaffġa fuq kull apparat, inklużi ċ-ċwievet ittajpjati f'twieqi li jaħdmu bħala amministratur.</value></data>
+  <data name="Extras_Automation_LevelLine_Commands" xml:space="preserve"><value>Il-programmi jistgħu jibdlu l-profili u jħalluhom, jibdew u jwaqqfu l-engine, jixgħelu u jitfgħu l-kontrolluri virtwali, juru u jaħbu t-tieqa, jagħlqu PadForge, jistaqsu x'qed jaħdem, isalvaw snapshot tad-dijanjostika, u jibdew, iwaqqfu u jimmarkaw reġistrazzjoni ta' problema.</value></data>
+  <data name="Extras_Automation_LevelLine_Read" xml:space="preserve"><value>Dak kollu fil-livell Kmandi, u l-programmi jistgħu jaraw l-apparati, il-kontrolluri virtwali, l-immappjar, il-profili u s-settings, isegwu l-inputs ta' kull apparat hekk kif iseħħu, u juruk post f'PadForge. Programm fil-livell Aqra jara kull tast magħfus fuq kull apparat, inklużi t-tasti ttajpjati f'twieqi li jaħdmu bħala amministratur.</value></data>
   <data name="Extras_Automation_LevelLine_SendInputs" xml:space="preserve"><value>Dak kollu fil-livell Aqra, u l-programmi jistgħu jżidu apparati tagħhom stess u jmexxuhom, iżommu kontroll ta' kwalunkwe apparat u jgħaddu valuri bi isem lil triggers tal-makros.</value></data>
   <data name="Extras_Automation_LevelLine_ChangeSettings" xml:space="preserve"><value>Dak kollu fil-livell Ibgħat inputs, u l-programmi jistgħu jbiddlu dak li tista' tbiddel int fuq il-paġni. Xi bidliet dejjem jistaqsuk l-ewwel fuq il-card tal-mistoqsijiet ta' PadForge.</value></data>
   <data name="Extras_Automation_Card_Assistants" xml:space="preserve"><value>Assistenti</value></data>
@@ -681,7 +681,7 @@
   <data name="Plugins_TestController" xml:space="preserve"><value>Kontrollur tat-test</value></data>
   <data name="Plugins_TestController_Note" xml:space="preserve"><value>Kontrollur li jiċċaqlaq waħdu, biex immappjar jista' jiġi pprovat mingħajr hardware f'idejk. Il-bastuni jew il-grilli tiegħu, jew it-tnejn, jiċċaqilqu flimkien u mbagħad jistrieħu, filwaqt li l-buttuni li jagħfas jieħdu t-turn.</value></data>
   <data name="Plugins_Replay" xml:space="preserve"><value>Replay</value></data>
-  <data name="Plugins_Replay_Note" xml:space="preserve"><value>Jerġa' jdoqq reġistrazzjoni ta' problema bħala l-apparati li għamluha, bit-timing li kellhom. Huma apparati ġodda fuq dan il-PC, immappjati kif immappjahom int jew profil.</value></data>
+  <data name="Plugins_Replay_Note" xml:space="preserve"><value>Jerġa' jdoqq reġistrazzjoni ta' problema bħala l-apparati li għamluha, bit-timing li kellhom. Huma apparati ġodda fuq dan il-PC, immappjati kif timmappjahom int jew profil.</value></data>
   <data name="Plugins_Replay_Recording" xml:space="preserve"><value>Reġistrazzjoni</value></data>
   <data name="Plugins_Replay_Open" xml:space="preserve"><value>Iftaħ reġistrazzjoni…</value></data>
   <data name="Plugins_Replay_None" xml:space="preserve"><value>Ebda reġistrazzjoni mhi miftuħa.</value></data>
@@ -900,7 +900,7 @@
   <data name="Automation_Asked_Held" xml:space="preserve"><value>L-output tat-tastiera u tal-maws li jagħti huwa miżmum lura minn tieqa li taħdem bħala amministratur</value></data>
   <data name="Automation_Ask_RunsProgram" xml:space="preserve"><value>Iġiegħel lil PadForge iħaddem programm.</value></data>
   <data name="Automation_Ask_OpensPlace" xml:space="preserve"><value>Jiftaħ fajl, folder jew paġna tal-web.</value></data>
-  <data name="Automation_Ask_SendsInput" xml:space="preserve"><value>Iġiegħel lil PadForge jibgħat ċwievet jew input tal-maws lill-Windows.</value></data>
+  <data name="Automation_Ask_SendsInput" xml:space="preserve"><value>Iġiegħel lil PadForge jibgħat tasti jew input tal-maws lill-Windows.</value></data>
   <data name="Automation_Ask_ImportsProfile" xml:space="preserve"><value>Jimporta profil minn barra PadForge.</value></data>
   <data name="Automation_Ask_Always" xml:space="preserve"><value>PadForge jistaqsik qabel ma programm jagħmel dan.</value></data>
   <data name="Search_Group_Dialogs" xml:space="preserve"><value>Dijalogi</value></data>
@@ -950,7 +950,7 @@
   <data name="Automation_Tool_Unknown_Format" xml:space="preserve"><value>Ċempel għodda li PadForge m'għandux: {0}</value></data>
   <data name="Automation_Ask_Import_Format" xml:space="preserve"><value>Importa l-profil “{0}”</value></data>
   <data name="Automation_Ask_KeyboardMouse" xml:space="preserve"><value>Ibgħat input tat-tastiera u tal-maws lil Windows</value></data>
-  <data name="Automation_Ask_KeyboardMouseLine" xml:space="preserve"><value>Kontrollur tat-tastiera u tal-maws jagħfas ċwievet u jċaqlaq il-pointer f'kull programm.</value></data>
+  <data name="Automation_Ask_KeyboardMouseLine" xml:space="preserve"><value>Kontrollur tat-tastiera u tal-maws jagħfas tasti u jċaqlaq il-pointer f'kull programm.</value></data>
   <data name="Automation_Ask_KeyRow_Format" xml:space="preserve"><value>{0} minn {1}</value></data>
   <data name="Automation_Ask_Macro" xml:space="preserve"><value>Salva makro li taġixxi barra minn PadForge</value></data>
   <data name="Automation_Ask_Runs_Format" xml:space="preserve"><value>Iħaddem {0}</value></data>
@@ -968,13 +968,13 @@
   <data name="Automation_Consent_Started_Format" xml:space="preserve"><value>Beda minn {0}</value></data>
   <data name="Automation_Consent_Signed_Format" xml:space="preserve"><value>Iffirmat minn {0}.</value></data>
   <data name="Automation_Consent_NotSigned" xml:space="preserve"><value>Mhux iffirmat.</value></data>
-  <data name="Automation_Consent_ReadsKeys" xml:space="preserve"><value>Fil-livell Aqra jew ogħla jara kull ċavetta li tinqafel fuq kull apparat, inklużi t-tastieri.</value></data>
+  <data name="Automation_Consent_ReadsKeys" xml:space="preserve"><value>Fil-livell Aqra jew ogħla jara kull tast magħfus fuq kull apparat, inklużi t-tastieri.</value></data>
   <data name="Automation_Consent_AsksOnce" xml:space="preserve"><value>Jistaqsi darba biss. Tista' tneħħih fuq il-paġna Awtomazzjoni.</value></data>
   <data name="Automation_Consent_StartedByUnknown" xml:space="preserve"><value>Beda minn programm li PadForge ma setax jidentifika.</value></data>
   <data name="Automation_Consent_AsksEachTime" xml:space="preserve"><value>PadForge ma jistax jaqsam dan il-programm minn ieħor, għalhekk jistaqsi mill-ġdid fil-konnessjoni li jmiss tiegħu.</value></data>
   <data name="Automation_Consent_CommandLine" xml:space="preserve"><value>il-linja tal-kmand ta' PadForge</value></data>
   <data name="Automation_Ask_SetsTo_Format" xml:space="preserve"><value>Jissettja {0} għal {1}</value></data>
-  <data name="Automation_Ask_Network" xml:space="preserve"><value>Jisma' fuq in-network, biex apparati oħra jilħqu dan il-PC.</value></data>
+  <data name="Automation_Ask_Network" xml:space="preserve"><value>Jisma' fuq in-netwerk, biex apparati oħra jilħqu dan il-PC.</value></data>
   <data name="Automation_Ask_HeadTrackingUdp" xml:space="preserve"><value>l-input UDP tat-Traċċar tar-ras</value></data>
   <data name="Automation_Ask_ProfileTurnsOn_Format" xml:space="preserve"><value>Il-profil “{0}” jixgħel {1}</value></data>
   <data name="Automation_Ask_Drivers" xml:space="preserve"><value>Ibiddel driver jew HidHide, li programmi u logħob oħra jiddependu minnhom.</value></data>
@@ -1010,7 +1010,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>u {0} oħra</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} minn {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Nuqqas ta' tweġiba fi {0} jgħodd bħala le.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Jaħdem ma' OpenTrack u ma' kull tracker li jibgħat l-output UDP tiegħu jew jikteb fil-memorja kondiviża FreeTrack 2.0, u ma' runtime OpenXR fuq din il-magna li jista' jħaddem sessjoni fl-isfond.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Jaħdem ma' OpenTrack u ma' kull tracker li jibgħat l-output UDP ta' OpenTrack jew jikteb fil-memorja kondiviża FreeTrack 2.0, u ma' runtime OpenXR fuq din il-magna li jista' jħaddem sessjoni fl-isfond.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Aqra l-G-keys ta' Logitech</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Jaqra l-G-keys permezz tas-SDK G-key ta' Logitech. Jeħtieġ Logitech Gaming Software 8.55 jew aktar recenti jaħdem. F'dak is-software, kaxkar il-kmand G-key fuq kull tast fil-profil ta' PadForge. Agħmel dak il-profil persistenti, inkella t-tasti jaslu f'PadForge biss waqt li t-tieqa tiegħu tkun quddiem. Maws G600 jew G300 irid ukoll ikun barra mill-modalità tal-memorja interna.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>Ma hemm l-ebda SDK G-key ta' Logitech fuq din il-magna. Jiġi installat ma' Logitech Gaming Software 8.55 jew aktar recenti.</value></data>
@@ -1044,7 +1044,7 @@
   <data name="Dashboard_WebNewAccessCode" xml:space="preserve"><value>Kodiċi ġdid</value></data>
   <data name="Devices_IdentifyTooltip" xml:space="preserve"><value>Jagħmel ir-rumble f'dan l-apparat biex tkun tista' tgħid liema wieħed huwa.</value></data>
   <data name="Dashboard_RemoteLink" xml:space="preserve"><value>Remote Link</value></data>
-  <data name="Dashboard_RemoteLinkDescription" xml:space="preserve"><value>Ikkontrolla l-kontrolluri virtwali fuq PC ieħor. Wara ippearjar darba, PC fdat jerġa' jgħaqqad awtomatikament.</value></data>
+  <data name="Dashboard_RemoteLinkDescription" xml:space="preserve"><value>Ikkontrolla l-kontrolluri virtwali fuq PC ieħor. Wara ppearjar darba, PC fdat jerġa' jgħaqqad awtomatikament.</value></data>
   <data name="Dashboard_EnableRemoteLink" xml:space="preserve"><value>Attiva s-server ta' Remote Link</value></data>
   <data name="Dashboard_RemoteLinkFooter" xml:space="preserve"><value>PC ippearjat jista' jikkontrolla l-output tal-gamepad ta' dan il-PC, u sakemm ma tillimitahx, anke t-tastiera, il-maws u l-makros tiegħu.</value></data>
   <data name="Dashboard_RemoteLinkConnect" xml:space="preserve"><value>Qabbad bl-indirizz</value></data>
@@ -1059,8 +1059,8 @@
   <data name="RemoteLink_GamepadOnly" xml:space="preserve"><value>Gamepad biss</value></data>
   <data name="RemoteLink_Identity" xml:space="preserve"><value>Identità</value></data>
   <data name="RemoteLink_ConsentWarning" xml:space="preserve"><value>PC ippearjat jista' jikkontrolla l-output tal-gamepad ta' dan il-PC, u sakemm ma tillimitahx, anke t-tastiera, il-maws u l-makros tiegħu.</value></data>
-  <data name="RemoteLink_PairedPeers" xml:space="preserve"><value>PCs ippearati</value></data>
-  <data name="RemoteLink_PairedPeersDescription" xml:space="preserve"><value>PCs ippearjati ma' dan il-PC għal Remote Link. Irrevoka wieħed biex ma jibqax jgħaqqad. Ikollu jerġa' jiġi ippearjat.</value></data>
+  <data name="RemoteLink_PairedPeers" xml:space="preserve"><value>PCs ippearjati</value></data>
+  <data name="RemoteLink_PairedPeersDescription" xml:space="preserve"><value>PCs ippearjati ma' dan il-PC għal Remote Link. Irrevoka wieħed biex ma jibqax jgħaqqad. Ikollu jerġa' jiġi ppearjat.</value></data>
   <data name="RemoteLink_Revoke" xml:space="preserve"><value>Irrevoka</value></data>
   <data name="RemoteLink_RevokeAll" xml:space="preserve"><value>Irrevoka kollox</value></data>
   <data name="Dashboard_TouchpadOverlay" xml:space="preserve"><value>Overlay tat-touchpad</value></data>
@@ -1122,7 +1122,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Żomm PadForge għaddej meta tikklikkja Agħlaq jew tagħfas Alt+F4. Uża Oħroġ fil-menu tat-tray tas-sistema biex toħroġ.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Żomm PadForge fiż-żona tan-notifiki meta timinimizza t-tieqa, minflok fuq it-taskbar.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge jibda fis-system tray, jew minimizzat fuq it-taskbar meta Minimizza fis-system tray ikun mitfi. Jaħdem u jagħmel il-mappjar bħas-soltu.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Ibda PadForge awtomatikament meta tidħol f'Windows. Sakemm din tkun mixgħula, PadForge jibda wkoll mingħajr il-prompt ta' Windows minn shortcut, script jew programm ieħor.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Ibda PadForge awtomatikament meta tidħol f'Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge jaħdem minn {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge ma setax joħloq il-lock li jżommu f'kopja waħda li taħdem, għalhekk ma bediex.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Dejjem uri fis-system tray</value></data>
@@ -1292,7 +1292,7 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="Settings_RecordProblem_Stop_Format" xml:space="preserve"><value>Waqqaf ir-reġistrazzjoni ({0})</value></data>
   <data name="Settings_RecordProblem_Elapsed_Format" xml:space="preserve"><value>{0}, {1}</value></data>
   <data name="Settings_RecordProblem_Tooltip" xml:space="preserve"><value>Jirreġistra sakemm Waqqaf ir-reġistrazzjoni, 30 minuta jew zip ta' 20 MB, imbagħad jiftaħ ir-reġistrazzjoni biex taqraha qabel ma tissalva.</value></data>
-  <data name="Settings_RecordProblem_Hint" xml:space="preserve"><value>Ibda, ħalli l-problema sseħħ, imbagħad waqqaf. Imbagħad aqra dak li fiha, parti parti, u salvaha fejn togħġbok. Kull ċavetta mgħaffġa fuq kull apparat waqt ir-reġistrazzjoni tkun fiha, inklużi t-tastieri u l-maws. L-ismijiet tal-utent, in-numri tas-serje, l-indirizzi u l-ismijiet ittajpjati jiġu mibdula qabel ma jinkiteb xejn.</value></data>
+  <data name="Settings_RecordProblem_Hint" xml:space="preserve"><value>Ibda, ħalli l-problema sseħħ, imbagħad waqqaf. Imbagħad aqra dak li fiha, parti parti, u salvaha fejn togħġbok. Kull tast magħfus fuq kull apparat waqt ir-reġistrazzjoni jkun fiha, inklużi t-tastieri u l-maws. L-ismijiet tal-utent, in-numri tas-serje, l-indirizzi u l-ismijiet ittajpjati jiġu mibdula qabel ma jinkiteb xejn.</value></data>
   <data name="Settings_RecordProblem_Finishing" xml:space="preserve"><value>Qed jinkiteb is-sommarju…</value></data>
   <data name="Settings_RecordProblem_Saved_Format" xml:space="preserve"><value>Salvat {0}</value></data>
   <data name="Settings_RecordProblem_Refused" xml:space="preserve"><value>Ir-reġistrazzjoni ma bdietx. Kontroll sab valur privat ta' dan il-PC li ma jinżammx barra mill-fajl.</value></data>
@@ -1305,8 +1305,8 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinute" xml:space="preserve"><value>Żomm l-aħħar 60 sekonda</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Waqt li jaħdem l-engine, iżomm fil-memorja l-aħħar minuta ta' dak li fiha reġistrazzjoni, għal problema li tiġi darba filgħaxija. Salva l-aħħar 60 sekonda jiftaħha biex taqraha qabel ma tissalva.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Salva l-aħħar 60 sekonda</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Ikteb l-ittri u n-numri ttajpjati bħala ċavetta waħda</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Reġistrazzjoni tikteb iċ-ċwievet tal-ittri u tan-numri li l-ebda immappjar jew makro ma jaqra bħala ċavetta waħda, kull għafsa fil-ħin tagħha. Kull ċavetta oħra, u kull ċavetta li immappjar jew makro jaqra, tinkiteb kif tkun ġiet mgħaffġa.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Ikteb l-ittri u n-numri ttajpjati bħala tast wieħed</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Reġistrazzjoni tikteb it-tasti tal-ittri u tan-numri li l-ebda immappjar jew makro ma jaqra bħala tast wieħed, kull għafsa fil-ħin tagħha. Kull tast ieħor, u kull tast li immappjar jew makro jaqra, jinkiteb kif ikun ġie magħfus.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>X'jiġi rreġistrat, l-aħħar 60 sekonda, ittri ttajpjati</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Salva snapshot</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, l-apparati u s-settings tiegħek kif inhuma issa, bl-istess rieżami.</value></data>
@@ -1609,10 +1609,10 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Il-port tal-iskrin ma nfetaħx. Agħlaq Flydigi Space Station u ibgħat mill-ġdid.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>L-iskrin waqaf iwieġeb. Itfi u ixgħel il-kontrollur bl-iswiċċ tiegħu u ibgħat mill-ġdid.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>L-iskrin irrifjuta l-istampa. Ibgħat mill-ġdid.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Il-kontrollur ma reġax deher bħala kontrollur Xbox 360, għalhekk ma nbagħat xejn. Irġġa' ibdlu għall-modalità DInput bl-iswiċċ tiegħu u ibgħat mill-ġdid.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Il-kontrollur ma reġax deher bħala kontrollur Xbox 360, għalhekk ma nbagħat xejn. Erġa' ibdlu għall-modalità DInput bl-iswiċċ tiegħu u ibgħat mill-ġdid.</value></data>
   <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Aqla' kull kontrollur ieħor Xbox 360 u ibgħat mill-ġdid. Il-bidla tad-driver tmexxihom ukoll. Kontrollur li jibqa' fil-modalità Xbox jerġa' għall-modalità DInput bl-iswiċċ tiegħu.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Il-kontrollur fil-modalità Xbox ma wieġebx bħala Apex 4, għalhekk ma nbagħat xejn u Windows reġa' ħadu. Irġġa' ibdlu għall-modalità DInput bl-iswiċċ tiegħu.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows ma mexxiex il-kontrollur għal WinUSB, għalhekk ma nbagħat xejn. Irġġa' ibdlu għall-modalità DInput bl-iswiċċ tiegħu.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Il-kontrollur fil-modalità Xbox ma wieġebx bħala Apex 4, għalhekk ma nbagħat xejn u Windows reġa' ħadu. Erġa' ibdlu għall-modalità DInput bl-iswiċċ tiegħu.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows ma mexxiex il-kontrollur għal WinUSB, għalhekk ma nbagħat xejn. Erġa' ibdlu għall-modalità DInput bl-iswiċċ tiegħu.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Twaqqaf. Itfi u ixgħel il-kontrollur bl-iswiċċ tiegħu qabel ma tibgħat mill-ġdid.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Il-port tal-iskrin ma nfetaħx, allura ma ntbagħat xejn. Itfi u ixgħel il-kontrollur bl-iswiċċ tiegħu u ibgħat mill-ġdid.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>L-istampa fiha aktar frejms milli jesa' l-iskrin ta' dan il-kontrollur.</value></data>
@@ -1846,7 +1846,7 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="Pad_ImpulseTriggers_MotorActivity" xml:space="preserve"><value>Attività tal-muturi tat-triggers</value></data>
   <data name="Pad_RawAxisValue" xml:space="preserve"><value>Valur mhux ipproċessat tal-assi</value></data>
   <data name="Pad_ResetImpulseTriggers" xml:space="preserve"><value>Irrisettja l-Impulse Triggers</value></data>
-  <data name="Pad_ResetImpulseOverallGain" xml:space="preserve"><value>Irrisettja l-intensità ġenerali</value></data>
+  <data name="Pad_ResetImpulseOverallGain" xml:space="preserve"><value>Irrisettja l-qawwa ġenerali</value></data>
   <data name="Pad_ResetImpulseLeft" xml:space="preserve"><value>Irrisettja t-trigger tax-xellug</value></data>
   <data name="Pad_ResetImpulseRight" xml:space="preserve"><value>Irrisettja t-trigger tal-lemin</value></data>
   <data name="Pad_TriggerRouting_Header" xml:space="preserve"><value>Rotta tat-triggers</value></data>
@@ -1900,9 +1900,9 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>Ikkonfigura l-effetti ta' feedback tat-triggers fuq it-triggers tal-forza ta' dan il-kontrollur. L-effetti tat-triggers minn logħba fuq DualSense virtwali jew minn mod ta' logħba jindaqqu awtomatikament. Is-settings hawn iżidu saff ikkonfigurat mill-utent li jaħdem meta l-ebda wieħed minnhom ma jkun qed jikteb.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>Ikkonfigura l-effetti ta' feedback tat-triggers fuq dan il-kontrollur. It-triggers tiegħu jivvibraw u ma joffrux reżistenza, għalhekk kull effett jindaqq bħala vibrazzjoni li ssegwi dak li jagħmel l-effett: ksur f'daqqa fejn trigger jinkiser, tisħiħ gradwali u rilaxx għal qaws. L-effetti tat-triggers minn logħba fuq DualSense virtwali jew minn mod ta' logħba jindaqqu awtomatikament. Is-settings hawn iżidu saff ikkonfigurat mill-utent li jaħdem meta l-ebda wieħed minnhom ma jkun qed jikteb.</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>Sticks</value></data>
-  <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>Żoni mejta, anti-żoni mejta, kurvi tas-sensittività u kalibrazzjoni tal-offset taċ-ċentru għal kull stick. Kull taqsima hawn taħt hija għal stick analogu wieħed fuq l-output attiv. Il-profili Extended jista' jkollhom sa erba' sticks. Il-gamepads standard għandhom tnejn.</value></data>
+  <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>Żoni mejta, anti-żoni mejta, kurvi tas-sensittività u kalibrazzjoni tal-offset taċ-ċentru għal kull stick. Kull taqsima hawn taħt hija għal stick analogu wieħed fuq l-output attiv. Il-profili “Estiż” jista' jkollhom sa erba' sticks. Il-gamepads standard għandhom tnejn.</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>Triggers</value></data>
-  <data name="Pad_Triggers_Subtitle" xml:space="preserve"><value>Żoni mejta, anti-żoni mejta, skalar tal-firxa massima u kurvi tas-sensittività għal kull trigger. Kull karta ta' trigger hija għal assi wieħed ta' trigger fuq l-output attiv. Il-profili Extended jistgħu juru sa tmien assijiet, maqsuma bejn l-isticks u t-triggers.</value></data>
+  <data name="Pad_Triggers_Subtitle" xml:space="preserve"><value>Żoni mejta, anti-żoni mejta, skalar tal-firxa massima u kurvi tas-sensittività għal kull trigger. Kull karta ta' trigger hija għal assi wieħed ta' trigger fuq l-output attiv. Il-profili “Estiż” jistgħu juru sa tmien assijiet, maqsuma bejn l-isticks u t-triggers.</value></data>
   <data name="Pad_ForceFeedback_Header" xml:space="preserve"><value>Force feedback</value></data>
   <data name="Pad_ForceFeedback_Subtitle" xml:space="preserve"><value>Jirregola kif PadForge jiskala l-avvenimenti tal-force feedback mil-logħba u kif jibgħathom lill-muturi tar-rumble jew lill-attwaturi tal-haptics tal-kontrollur fiżiku. Ir-rumble tal-awdjo jżid saff immexxi mill-awdjo tas-sistema fuqhom.</value></data>
   <data name="Pad_Scope_Device" xml:space="preserve"><value>Dan l-apparat</value></data>
@@ -1942,8 +1942,8 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Dawl</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Dawl</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Issettja l-kulur bażi tal-lightbar u l-imġiba mal-awdjo fuq il-kontrollur fiżiku assenjat. Dak li tikteb il-logħba dejjem għandu l-prijorità. Is-settings tal-utent japplikaw meta l-ebda logħba ma tkun qed tħaddem il-lightbar.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Meta jkun issettjat fuq Numru tal-plejer, il-pad juri l-identità tal-plejer tal-kontrollur virtwali tiegħu waqt li jkun inattiv: il-kulur tal-plejer ta' Sony fuq il-lightbar (1 blu, 2 aħmar, 3 aħdar, 4 roża) u d-dwal tal-plejer korrispondenti fuq DualSense. Kull apparat fuq l-istess kontrollur virtwali juri l-istess numru. Logħba tieħu l-kontroll kull meta tikteb dawl. Kwalunkwe modalità oħra issettjata hawn tissostitwixxi l-kulur tal-plejer, u Mitfi jitfi d-dawl għalkollox.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Issettja l-kulur bażi tal-lightbar u l-imġiba mal-awdjo fuq il-kontrollur fiżiku assenjat. Is-settings tal-utent japplikaw meta l-ebda logħba ma tkun qed tħaddem il-lightbar.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Meta jkun issettjat fuq Numru tal-plejer, il-pad juri l-identità tal-plejer tal-kontrollur virtwali tiegħu waqt li jkun inattiv: il-kulur tal-plejer ta' Sony fuq il-lightbar (1 blu, 2 aħmar, 3 aħdar, 4 roża) u d-dwal tal-plejer korrispondenti fuq DualSense. Kull apparat fuq l-istess kontrollur virtwali juri l-istess numru. Kwalunkwe modalità oħra issettjata hawn tissostitwixxi l-kulur tal-plejer, u Mitfi jitfi d-dawl għalkollox.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Dan il-kontrollur virtwali jdawwal l-apparat bl-istess modalitajiet li għandu l-lightbar tad-DualSense, issettjati hawn għal dan il-kontrollur biss. Fuq kontrollur virtwali tal-PlayStation, logħba li tikteb il-lightbar tieħu l-kontroll bħalma tagħmel fuq DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Ikkontrolla d-dawl ta' dan l-apparat</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Kontroll tad-dawl</value></data>
@@ -1996,7 +1996,7 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>mousepads, headsets u stands tal-headsets</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Il-logħob jieħdu l-kontroll kull meta jiktbu d-dawl.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Żomm il-kulur tal-logħba</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Kemm idum dan l-apparat iżomm id-dawl li ssettjat logħba, meqjus mill-aħħar output tal-logħba ta' kwalunkwe tip, inkluż ir-rumble. Imbagħad jerġa' lura l-kulur tal-plejer. “Sakemm tingħalaq il-logħba” jżomm dak id-dawl sakemm jintemm il-programm tal-logħba. Jekk PadForge ma jistax jagħraf liema programm hu dak, iżomm id-dawl għal 15-il sekonda.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Kemm idum dan l-apparat iżomm id-dawl li ssettjat logħba, meqjus mill-aħħar output tal-logħba ta' kwalunkwe tip, inkluż ir-rumble. Imbagħad jerġa' lura l-kulur tal-plejer. “Sakemm tingħalaq il-logħba” jżomm dak id-dawl sakemm il-programm tal-logħba jibqa' għaddej, u għal mill-inqas 15-il sekonda wara l-aħħar output tal-logħba. Jekk PadForge ma jistax jagħraf liema programm hu dak, id-dawl jibqa' għal dawk il-15-il sekonda.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Sakemm tingħalaq il-logħba</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Daħħal kulur hex ta' sitt ċifri (RRGGBB jew #RRGGBB) u agħfas Enter jew ikklikkja barra biex tapplikah.</value></data>
@@ -2174,7 +2174,7 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="Pad_ExtendedClone_NoDevice" xml:space="preserve"><value>Agħżel apparat fuq dan is-slot biex tikklonah.</value></data>
   <data name="Pad_ExtendedClone_NoInputs" xml:space="preserve"><value>L-apparat magħżul m'għandu l-ebda assi, buttuna jew hat biex jiġi kklonat.</value></data>
   <data name="Pad_ExtendedClone_Confirm_Format" xml:space="preserve"><value>Tikklona {0} fuq dan is-slot bħala passthrough 1:1? It-tqassim isir {1}, {2} u {3}, u r-ringieli ta' dan l-apparat fuq is-slot jiġu sostitwiti bl-inputs tiegħu stess.</value></data>
-  <data name="Pad_ExtendedClone_Overflow_Format" xml:space="preserve"><value>Dan l-apparat għandu aktar inputs milli jista' jġorr kontrollur Extended. Ġew immappjati {0} minn {1}, {2} minn {3} u {4} minn {5}. Il-bqija tħallew mhux immappjati.</value></data>
+  <data name="Pad_ExtendedClone_Overflow_Format" xml:space="preserve"><value>Dan l-apparat għandu aktar inputs milli jista' jġorr kontrollur “Estiż”. Ġew immappjati {0} minn {1}, {2} minn {3} u {4} minn {5}. Il-bqija tħallew mhux immappjati.</value></data>
   <data name="ManageProfiles_Title" xml:space="preserve"><value>Presets tal-kontrollur</value></data>
   <data name="ManageProfiles_Description" xml:space="preserve"><value>Żid preset għal kontrollur li PadForge ma jinkludix, minn fajl jew mill-kontrollur innifsu.</value></data>
   <data name="ManageProfiles_Imported" xml:space="preserve"><value>Importati</value></data>
@@ -2183,7 +2183,7 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="ManageProfiles_Delete" xml:space="preserve"><value>Ħassar</value></data>
   <data name="ManageProfiles_ExportTitle" xml:space="preserve"><value>Esporta l-JSON tal-preset</value></data>
   <data name="ManageProfiles_DeleteTitle" xml:space="preserve"><value>Tħassar il-preset?</value></data>
-  <data name="ManageProfiles_DeleteConfirm_Format" xml:space="preserve"><value>Kull kontrollur li juża {0} jerġa' lura għall-entrata Custom. Dan ma jistax jiġi mreġġa' lura.</value></data>
+  <data name="ManageProfiles_DeleteConfirm_Format" xml:space="preserve"><value>Kull kontrollur li juża {0} jerġa' lura għall-entrata “Personalizzat”. Dan ma jistax jiġi mreġġa' lura.</value></data>
   <data name="ManageProfiles_StatusExported_Format" xml:space="preserve"><value>Esportat f'{0}</value></data>
   <data name="ManageProfiles_StatusExportFailed_Format" xml:space="preserve"><value>L-esportazzjoni falliet: {0}</value></data>
   <data name="ManageProfiles_StatusDeleted_Format" xml:space="preserve"><value>Imħassar "{0}".</value></data>
@@ -2272,14 +2272,14 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Irrisettja Y personalizzat</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Irrisettja l-klikk</value></data>
   <data name="Menu_Reset_HostHalf" xml:space="preserve"><value>Irrisettja n-nofs tal-pad</value></data>
-  <data name="Menu_Reset_FireMode" xml:space="preserve"><value>Irrisettja l-modalità tal-isparar</value></data>
+  <data name="Menu_Reset_FireMode" xml:space="preserve"><value>Irrisettja l-modalità tal-attivazzjoni</value></data>
   <data name="Menu_Reset_Deadzone" xml:space="preserve"><value>Irrisettja ż-żona mejta tal-attivazzjoni</value></data>
   <data name="Menu_Reset_Geometry" xml:space="preserve"><value>Irrisettja l-ġeometrija tal-menu</value></data>
   <data name="Menu_Reset_Cell" xml:space="preserve"><value>Irrisettja ċ-ċellola</value></data>
   <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>Irrisettja s-sensittività</value></data>
   <data name="Common_Reset_DeadZone" xml:space="preserve"><value>Irrisettja ż-żona mejta</value></data>
   <data name="Macro_Reset_HoldTime" xml:space="preserve"><value>Irrisettja l-ħin taż-żamma</value></data>
-  <data name="Macro_Reset_PressWindow" xml:space="preserve"><value>Irrisettja t-tieqa tal-għafsa</value></data>
+  <data name="Macro_Reset_PressWindow" xml:space="preserve"><value>Irrisettja l-perjodu tal-għafsa</value></data>
   <data name="Macro_Reset_Interval" xml:space="preserve"><value>Irrisettja l-intervall</value></data>
   <data name="Macro_Reset_SlowInterval" xml:space="preserve"><value>Irrisettja l-intervall bil-mod</value></data>
   <data name="Macro_Reset_InsetX" xml:space="preserve"><value>Irrisettja d-daħla X</value></data>
@@ -3129,9 +3129,9 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Aċċelerazzjoni</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Gwadann li jiddependi mir-rata. 0 = mitfi (skala lineari). Valuri ogħla jħallu movimenti bil-mod jgħaddu bla bidla filwaqt li jamplifikaw movimenti mgħaġġla. Utli biex tgħaqqad immirar preċiż ma' dawriet mgħaġġla.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Kurva tal-output</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Jifforma mill-ġdid ir-rispons. Lineari = jgħaddi kif inhu. Aggressiva = x² (bil-mod jibqa' bil-mod, mgħaġġel jiġi amplifikat). Rilassata = √x (bil-mod jiġi amplifikat, mgħaġġel jissatura). Wiesgħa / ExtraWide jinsabu bejn aggressiva u saturata. Taħdem flimkien mal-Aċċelerazzjoni.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Jifforma mill-ġdid ir-rispons. Lineari = jgħaddi kif inhu. Aggressiva = x² (bil-mod jibqa' bil-mod, mgħaġġel jiġi amplifikat). Rilassata = √x (bil-mod jiġi amplifikat, mgħaġġel jissatura). Wiesgħa / Wiesgħa ħafna jinsabu bejn aggressiva u saturata. Taħdem flimkien mal-Aċċelerazzjoni.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Unitajiet</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Il-wiri tal-unità tas-sensittività. Multiplikatur huwa l-iskala interna × (1 = linja bażi). DegPerScreenTurn huwa fl-istil ta' Steam: gradi ta' rotazzjoni fiżika tal-kontrollur għal kull dawra sħiħa tal-iskrin.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Il-wiri tal-unità tas-sensittività. Multiplikatur huwa l-iskala interna × (1 = linja bażi). “Gradi għal kull dawra tal-iskrin” huwa fl-istil ta' Steam: gradi ta' rotazzjoni fiżika tal-kontrollur għal kull dawra sħiħa tal-iskrin.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Limitu tal-immirar faċli</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Devjazzjoni tal-Istick tal-attivazzjoni (0–100%) li taħtha l-output tal-ġiroskopju jsir żero. 0 = dejjem mixgħul. Is-sens “ġiroskopju attiv waqt l-immirar” ta' Steam. Il-ġiroskopju jaħdem biss meta l-utent jimbotta dak l-istick lil hinn mil-limitu.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Ġiroskopju</value></data>
@@ -3316,7 +3316,7 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="Pad_ResetTouchpadMomentumMinLift" xml:space="preserve"><value>Irrisettja l-limitu tat-tfigħ</value></data>
   <data name="Pad_Touchpad_MomentumMaxSpeed" xml:space="preserve"><value>Veloċità massima tat-tfigħ</value></data>
   <data name="Pad_Touchpad_MomentumMaxSpeed_Tooltip" xml:space="preserve"><value>Jillimita l-veloċità li biha tista' titlaq xeħta, f'wisgħat tal-pad kull sekonda. 0 jneħħi l-limitu.</value></data>
-  <data name="Pad_ResetTouchpadMomentumMaxSpeed" xml:space="preserve"><value>Irrisettja l-veloċità massima tax-xeħta</value></data>
+  <data name="Pad_ResetTouchpadMomentumMaxSpeed" xml:space="preserve"><value>Irrisettja l-veloċità massima tat-tfigħ</value></data>
   <data name="Pad_Touchpad_MomentumStacking" xml:space="preserve"><value>Akkumula x-xeħtiet</value></data>
   <data name="Pad_Touchpad_MomentumStacking_Tooltip" xml:space="preserve"><value>Kull swipe ġdid iżid mal-momentum li diġà għaddej minflok jieħu postu. Tap jew rfigħ bla moviment iwaqqaf kollox. Il-veloċità hija limitata mill-veloċità massima tax-xeħta, jew minn limitu integrat meta l-limitu jkun mitfi.</value></data>
   <data name="Pad_ResetTouchpadMomentumStacking" xml:space="preserve"><value>Irrisettja l-akkumulazzjoni tax-xeħtiet</value></data>
@@ -3368,7 +3368,7 @@ Kopja tal-verżjoni ta' qabel tinsab f'dan il-folder: {1}</value></data>
   <data name="Mapping_MousePositionAnchor" xml:space="preserve"><value>Ibda minn fejn beda s-sewqan</value></data>
   <data name="Mapping_MousePositionAnchor_Tooltip" xml:space="preserve"><value>Bl-Input tas-sewqan, l-istick jitkejjel minn fejn kien il-pointer meta beda s-sewqan, bħal stick fuq skrin tat-telefon li jibda fejn jinżel is-saba'. Mitfi, jitkejjel miċ-ċentru tal-monitor tal-pointer.</value></data>
   <data name="Mapping_AxisRelative" xml:space="preserve"><value>Dan l-assi jiċċaqlaq relattivament</value></data>
-  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>Għal trackball jew spinner li jirrapporta kemm dar. Mixgħul, l-assi jżomm pożizzjoni bħalma jagħmel Vjaġġ tal-maws u jieħu s-settings tal-vjaġġ. SDL jaqra kontrollur ġeneriku permezz ta' DirectInput, li jaqra kull assi bħala pożizzjoni, għalhekk dan l-iswiċċ jgħid liema assi jiċċaqilqu hekk.</value></data>
+  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>Għal trackball jew spinner li jirrapporta kemm dar. Meta jkun mixgħul, l-assi jżomm pożizzjoni bħalma jagħmel Vjaġġ tal-maws u jieħu s-settings tal-vjaġġ. SDL jaqra kontrollur ġeneriku permezz ta' DirectInput, li jaqra kull assi bħala pożizzjoni, għalhekk dan l-iswiċċ jgħid liema assi jiċċaqilqu hekk.</value></data>
   <data name="Mapping_MouseTravelCounts_Centimeters" xml:space="preserve"><value>{0}, {1} ċm</value></data>
   <data name="Mapping_Preview" xml:space="preserve"><value>Previżjoni</value></data>
   <data name="Mapping_Preview_Tooltip" xml:space="preserve"><value>Juri kif din il-familja ssegwi l-maws tiegħek stess. Xejn ma jiġi mmappjat sakemm ma tagħżlux.</value></data>
@@ -3664,16 +3664,16 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <!-- ═══ Pad: Lighting reset tooltips ═══ -->
   <data name="Pad_ResetLightbarMode" xml:space="preserve"><value>Irrisettja l-modalità tal-lightbar</value></data>
   <data name="Pad_ResetLedBrightness" xml:space="preserve"><value>Irrisettja l-luminożità tal-LED</value></data>
-  <data name="Pad_ResetPlayerPattern" xml:space="preserve"><value>Irrisettja l-mudell tal-plejer</value></data>
+  <data name="Pad_ResetPlayerPattern" xml:space="preserve"><value>Irrisettja d-disinn tal-plejer</value></data>
   <data name="Pad_ResetMuteLedMode" xml:space="preserve"><value>Irrisettja l-modalità tal-LED tal-mute</value></data>
   <data name="Pad_ResetLightbarPeriod" xml:space="preserve"><value>Irrisettja l-perjodu</value></data>
   <data name="Pad_ResetLightbarRainbowBrightness" xml:space="preserve"><value>Irrisettja l-luminożità</value></data>
-  <data name="Pad_ResetLightbarInputHold" xml:space="preserve"><value>Irrisettja ż-żamma tal-polz</value></data>
-  <data name="Pad_ResetLightbarInputDecay" xml:space="preserve"><value>Irrisettja t-tnaqqis tal-polz</value></data>
+  <data name="Pad_ResetLightbarInputHold" xml:space="preserve"><value>Irrisettja ż-żamma tal-impuls</value></data>
+  <data name="Pad_ResetLightbarInputDecay" xml:space="preserve"><value>Irrisettja t-tnaqqis tal-impuls</value></data>
   <data name="Pad_ResetAudioLightbarSensitivity" xml:space="preserve"><value>Irrisettja s-sensittività</value></data>
   <data name="Pad_ResetAudioLowToMidPercent" xml:space="preserve"><value>Irrisettja l-konfini bejn baxx u medju</value></data>
   <data name="Pad_ResetAudioMidToHighPercent" xml:space="preserve"><value>Irrisettja l-konfini bejn medju u għoli</value></data>
-  <data name="Pad_ResetAudioCrossFadePercent" xml:space="preserve"><value>Irrisettja l-wisa' tal-crossfade</value></data>
+  <data name="Pad_ResetAudioCrossFadePercent" xml:space="preserve"><value>Irrisettja l-wisa' tat-transizzjoni</value></data>
   <data name="Pad_ResetLightbarRed" xml:space="preserve"><value>Irrisettja l-aħmar</value></data>
   <data name="Pad_ResetLightbarGreen" xml:space="preserve"><value>Irrisettja l-aħdar</value></data>
   <data name="Pad_ResetLightbarBlue" xml:space="preserve"><value>Irrisettja l-blu</value></data>
@@ -3702,9 +3702,9 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Pad_Mapping_Accel_Tooltip" xml:space="preserve"><value>Moviment mgħaġġel fuq dan l-input jiġi amplifikat, moviment bil-mod jgħaddi kif inhu. 0 iżomm ir-rispons ċatt. L-importazzjonijiet iġibu hawn l-aċċelerazzjoni tal-maws ta' Steam fuq ir-ringieli marbuta ma' stick.</value></data>
   <data name="Pad_InvertOutput_Tooltip" xml:space="preserve"><value>Jaqleb ir-riżultat ta' dan l-input. F'sors ta' nofs assi, il-kaxxa tal-inverżjoni tagħżel liema nofs tal-assi jinqara, għalhekk dan huwa l-kontroll li jaqleb id-direzzjoni tal-output.</value></data>
   <data name="Pad_Either_Tooltip" xml:space="preserve"><value>Meta n-nofs assi jkun mixgħul, jattiva meta l-assi jiċċaqlaq lil hinn miż-żona mejta f'kull direzzjoni miċ-ċentru (l-inverżjoni ma jkollha l-ebda effett).</value></data>
-  <data name="Macro_SysVolumeHint" xml:space="preserve"><value>Jorbot kontinwament l-assi magħżul (0–100%) mal-volum tas-sistema tal-Windows, skalat skont il-limitu tal-volum. Użah ma' attivazzjoni “Dejjem”, jew ma' attivazzjoni b'buttuna/assi b'“Waqt li tinżamm” + “Sa ma tinħall.”</value></data>
-  <data name="Macro_AppVolumeHint" xml:space="preserve"><value>Jikkontrolla l-volum ta' applikazzjoni speċifika fil-mixer tal-volum tal-Windows, skalat skont il-limitu tal-volum. Daħħal l-isem tal-proċess (jidher fit-Task Manager). Użah ma' attivazzjoni “Dejjem”, jew ma' attivazzjoni b'buttuna/assi b'“Waqt li tinżamm” + “Sa ma tinħall.”</value></data>
-  <data name="Macro_MouseMoveHint" xml:space="preserve"><value>Jorbot kontinwament l-assi magħżul mal-moviment tal-maws (jew mal-iscroll). Użah ma' attivazzjoni “Dejjem”, jew ma' attivazzjoni b'buttuna/assi b'“Waqt li tinżamm” + “Sa ma tinħall.” Għal stick-għal-maws, oħloq żewġ azzjonijiet: waħda għall-assi X, u waħda għall-assi Y.</value></data>
+  <data name="Macro_SysVolumeHint" xml:space="preserve"><value>Jorbot kontinwament l-assi magħżul (0–100%) mal-volum tas-sistema tal-Windows, skalat skont il-limitu tal-volum. Użah ma' attivazzjoni “Dejjem”, jew ma' attivazzjoni b'buttuna/assi b'“Waqt iż-żamma” + “Sakemm tħalli.”</value></data>
+  <data name="Macro_AppVolumeHint" xml:space="preserve"><value>Jikkontrolla l-volum ta' applikazzjoni speċifika fil-mixer tal-volum tal-Windows, skalat skont il-limitu tal-volum. Daħħal l-isem tal-proċess (jidher fit-Task Manager). Użah ma' attivazzjoni “Dejjem”, jew ma' attivazzjoni b'buttuna/assi b'“Waqt iż-żamma” + “Sakemm tħalli.”</value></data>
+  <data name="Macro_MouseMoveHint" xml:space="preserve"><value>Jorbot kontinwament l-assi magħżul mal-moviment tal-maws (jew mal-iscroll). Użah ma' attivazzjoni “Dejjem”, jew ma' attivazzjoni b'buttuna/assi b'“Waqt iż-żamma” + “Sakemm tħalli.” Għal stick-għal-maws, oħloq żewġ azzjonijiet: waħda għall-assi X, u waħda għall-assi Y.</value></data>
   <data name="Macro_InvertAxis" xml:space="preserve"><value>Ibdel id-direzzjoni tal-assi</value></data>
   <data name="Macro_ShowVolumeOsd" xml:space="preserve"><value>Uri l-indikatur tal-volum</value></data>
   <data name="Macro_AxisDirection" xml:space="preserve"><value>Direzzjoni</value></data>
@@ -3939,8 +3939,8 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Pad_Shift_BaseTabLabel" xml:space="preserve"><value>Bażi</value></data>
   <data name="Pad_Shift_DialogTitle" xml:space="preserve"><value>Saff shift</value></data>
   <data name="Pad_Shift_BaseConfigTitle" xml:space="preserve"><value>Ikkonfigura l-bażi</value></data>
-  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>L-isem, l-ikona u l-kulur tas-saff tal-Bażi fuq il-flyout tas-Saff u fil-ringiela tas-saffi.</value></data>
-  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>L-isem, l-ikona u l-kulur tas-saff tal-Bażi fuq il-flyout tas-Saff u fil-ringiela tas-saffi, u kemm iddum turihom il-flyout.</value></data>
+  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>L-isem, l-ikona u l-kulur tas-saff tal-Bażi fuq l-avviż tas-saff tax-shift u fil-ringiela tas-saffi.</value></data>
+  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>L-isem, l-ikona u l-kulur tas-saff tal-Bażi fuq l-avviż tas-saff tax-shift u fil-ringiela tas-saffi, u kemm idum jurihom l-avviż.</value></data>
   <data name="Pad_Shift_LayerName" xml:space="preserve"><value>Isem tas-saff</value></data>
   <data name="Pad_Shift_NameLabel" xml:space="preserve"><value>Isem</value></data>
   <data name="Pad_Shift_HeldWith" xml:space="preserve"><value>Miżmum permezz</value></data>
@@ -4053,7 +4053,7 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Pad_MotionSteer_Header" xml:space="preserve"><value>Sewqan bil-moviment</value></data>
   <data name="Pad_DegreeRange_Format" xml:space="preserve"><value>{0}° sa {1}°</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Żoni mejta tal-inklinazzjoni, Orjentazzjoni tal-kontrollur</value></data>
-  <data name="Pad_MotionSteer_Subtitle" xml:space="preserve"><value>Settings għall-input Inklinazzjoni bil-moviment: inklina l-kontrollur bħal rota tas-sewqan. Immappja “Inklinazzjoni bil-moviment” fuq assi ta' stick fit-taqsima Mappjar.</value></data>
+  <data name="Pad_MotionSteer_Subtitle" xml:space="preserve"><value>Settings għall-input Mejla tal-moviment: inklina l-kontrollur bħal rota tas-sewqan. Immappja “Mejla tal-moviment” fuq assi ta' stick fit-taqsima Mappjar.</value></data>
   <data name="Pad_MotionSteer_Reset_All" xml:space="preserve"><value>Irrisettja s-sewqan bil-moviment</value></data>
   <data name="Mapping_FlickStickRight" xml:space="preserve"><value>Flick stick (stick tal-lemin)</value></data>
   <data name="Mapping_FlickStickLeft" xml:space="preserve"><value>Flick stick (stick tax-xellug)</value></data>
@@ -4090,7 +4090,7 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Settings_FlickOnEngage_Tooltip" xml:space="preserve"><value>Meta s-saff li fih hemm il-flick stick jattiva bl-istick diġà mbiegħed miċ-ċentru, il-flick isir minnufih. Mitfi jżomm il-kamera wieqfa u jsegwi r-rotazzjoni mill-angolu attwali tal-istick.</value></data>
   <data name="Pad_Steering_LockFeedback" xml:space="preserve"><value>Feedback fil-limitu tas-sewqan</value></data>
   <data name="Pad_LockFeedback_FoldHint" xml:space="preserve"><value>Sinjal meta s-sewqan jilħaq il-limitu sħiħ</value></data>
-  <data name="Pad_Steering_LockFeedback_Subtitle" xml:space="preserve"><value>Meta stick f'modalità tas-sewqan, input ta' Tmil tal-moviment jew input ta' Vjaġġ tal-maws jilħaq il-limitu sħiħ, agħti sinjal (rumble, trigger jew lightbar) biex tħoss il-limitu. Kollha mitfija b'default.</value></data>
+  <data name="Pad_Steering_LockFeedback_Subtitle" xml:space="preserve"><value>Meta stick f'modalità tas-sewqan, input ta' Mejla tal-moviment jew input ta' Vjaġġ tal-maws jilħaq il-limitu sħiħ, agħti sinjal (rumble, trigger jew lightbar) biex tħoss il-limitu. Kollha mitfija b'default.</value></data>
   <data name="Pad_Steering_Lock_Rumble" xml:space="preserve"><value>Polz ta' rumble fil-limitu</value></data>
   <data name="Pad_Steering_Lock_TriggerVib" xml:space="preserve"><value>Vibrazzjoni tat-trigger fil-limitu</value></data>
   <data name="Pad_Steering_Lock_Lightbar" xml:space="preserve"><value>Polz tal-lightbar fil-limitu</value></data>
@@ -4211,7 +4211,7 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Pad_Pointer_Mode_169" xml:space="preserve"><value>Bordura 16:9</value></data>
   <data name="Pad_Pointer_FpsSpeed" xml:space="preserve"><value>Veloċità FPS</value></data>
   <data name="Pad_Pointer_FpsSpeed_Tooltip" xml:space="preserve"><value>Veloċità tal-kursur f'devjazzjoni sħiħa. 35 jaqbel mad-default tal-familja ta' Touchmote.</value></data>
-  <data name="Pad_Pointer_ModeNote" xml:space="preserve"><value>Il-modalitajiet jaffettwaw il-kursur biss. X/Y tal-Pointer IR immappjati fuq sticks jew buttuni jibqgħu jaqraw l-immirar mhux ipproċessat.</value></data>
+  <data name="Pad_Pointer_ModeNote" xml:space="preserve"><value>Il-modalitajiet jaffettwaw il-kursur biss. Puntatur IR X/Y immappjati fuq sticks jew buttuni jibqgħu jaqraw l-immirar mhux ipproċessat.</value></data>
   <data name="Pad_ResetPointerMode" xml:space="preserve"><value>Irrisettja l-modalità tal-pointer</value></data>
   <data name="Pad_ResetPointerFpsSpeed" xml:space="preserve"><value>Irrisettja l-veloċità FPS</value></data>
   <data name="Mapping_IrOffscreen" xml:space="preserve"><value>IR barra mill-iskrin</value></data>
@@ -4254,7 +4254,7 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Macro_Sound_Preview" xml:space="preserve"><value>Isma'</value></data>
   <data name="Macro_Sound_Volume_Label" xml:space="preserve"><value>Volum</value></data>
   <data name="Macro_Sound_Loop" xml:space="preserve"><value>Irrepeti sakemm jitwaqqaf</value></data>
-  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>Irrepeti l-ħoss sakemm tibda azzjoni Waqqaf il-ħsejjes, jew, għal makros Waqt li jinżamm / Sakemm jitħalla, sakemm titħalla l-buttuna tal-attivazzjoni</value></data>
+  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>Irrepeti l-ħoss sakemm tibda azzjoni Waqqaf il-ħsejjes, jew, għal makros Waqt iż-żamma / Sakemm tħalli, sakemm titħalla l-buttuna tal-attivazzjoni</value></data>
   <data name="Pad_Audio_Mirror" xml:space="preserve"><value>Ikkopja l-awdjo tas-sistema fl-ispeaker tal-kontrollur</value></data>
   <data name="Pad_Audio_Engage_Label" xml:space="preserve"><value>Doqq l-awdjo kkopjat</value></data>
   <data name="Pad_ResetMirrorEngageMode" xml:space="preserve"><value>Irrisettja l-modalità tal-attivazzjoni</value></data>
@@ -4305,7 +4305,7 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Agħżel fajls tal-ħoss għall-pakkett</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Il-makro li din iċ-ċellola tattiva. Il-modalità ta' attivazzjoni tal-makro nnifsu tapplika waqt li ċ-ċellola tkun attivata.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Il-menu li tiftaħ din iċ-ċellola. Dan il-menu jingħalaq, u l-menu magħżul jinfetaħ bħallikieku Jinfetaħ b' tiegħu ġie magħfus. Il-menu magħżul jingħalaq skont is-settings tiegħu stess. Waqt li s-saff tiegħu ma jkunx attiv, iċ-ċellola ma tagħmel xejn.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Il-menu li tiftaħ din iċ-ċellola. Dan il-menu jingħalaq, u l-menu magħżul jinfetaħ bħallikieku Jinfetaħ b' tiegħu ġie magħfus. Il-menu magħżul jingħalaq skont is-settings tiegħu stess. Waqt li s-saff tiegħu ma jkunx attiv, iċ-ċellola ma tagħmel xejn. Menu ta' tip Ċirku radjali, Grilja tal-mess jew Hotbar jinfetaħ biss meta apparat fuq dan is-slot ikun jista' jmexxih.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Agħżel l-ikona ta' din iċ-ċellola: emoji, element minn pakkett tal-ikoni, jew fajl tal-immaġni.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Ebda ikona</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Agħżel ikona</value></data>
@@ -4486,7 +4486,7 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions u DependencyInjection.Abstractions, li fuqhom hu mibni l-MCP C# SDK, minn Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Referenzi tar-Remote Play</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Kif ir-Remote Play jibgħat l-istampa u l-ħoss, jirċievi l-input u jikkonnettja, moqri minn Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) u n-nICEr tiegħu (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) u ZeroTier (MPL-2.0). Dokumentazzjoni biss, l-ebda kodiċi ma jiġi inkluż.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Kif ir-Remote Play jibgħat l-istampa u l-ħoss, jirċievi l-input u jikkonnettja, moqri minn Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) u n-nICEr tiegħu (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) u ZeroTier (MPL-2.0). Dokumentazzjoni biss, l-ebda kodiċi ma jiġi inkluż.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Referenzi ta' RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>L-overlays murija permezz ta' RivaTuner Statistics Server, miktuba fl-istruttura ta' RTSSSharedMemory.h tar-RivaTuner SDK (l-ebda liċenzja ppubblikata) kif jiktbuha CapFrameX (MIT) u RTSSSharedMemoryNET (LGPL-3.0), u kif jużawha Handheld Companion u steam-deck-tools (CC BY-NC-SA 4.0). Dokumentazzjoni biss, l-ebda kodiċi ma jiġi inkluż.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Referenzi tas-sinjaturi tal-programmi</value></data>
@@ -4749,7 +4749,7 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Iftaħ menu</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Issettja l-kulur Chroma</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Iżebgħa l-apparati Razer assenjati lil dan il-kontrollur virtwali, u kull apparat Razer ieħor tal-istess tip, b'kulur wieħed waqt li l-azzjoni tkun għaddejja.</value></data>
-  <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Għat-tul ta' żmien ta' hawn fuq, iżebgħa dan il-kulur fuq l-apparati Razer assenjati lil dan il-kontrollur virtwali u fuq kull apparat Razer ieħor tal-istess tip, jew fuq kull apparat Razer meta r-ringiela Razer Chroma tkun assenjata. Jieħu preċedenza fuq id-dawl li jissettja kwalunkwe kontrollur virtwali fit-taqsima Dawl u Awdjo, imbagħad jagħti d-dawl lura. Biex iżżomm il-kulur sakemm l-attivatur jinżamm, uża “Waqt li jinżamm” ma' “Sa ma tħalli”. Meta żewġ makros iżebgħu fl-istess ħin, jirbaħ dak l-iktar 'l isfel fil-lista, għalhekk poġġi makro ta' għafsa sħiħa taħt it-tewmi tagħha ta' għafsa ħafifa. Meta makros fuq żewġ kontrolluri virtwali jżebgħu l-istess tip ta' apparat Razer, jirbaħ l-iżgħar numru tal-plejer. Jeħtieġ li Razer Synapse ikun għaddej.</value></data>
+  <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Għat-tul ta' żmien ta' hawn fuq, iżebgħa dan il-kulur fuq l-apparati Razer assenjati lil dan il-kontrollur virtwali u fuq kull apparat Razer ieħor tal-istess tip, jew fuq kull apparat Razer meta r-ringiela Razer Chroma tkun assenjata. Jieħu preċedenza fuq id-dawl li jissettja kwalunkwe kontrollur virtwali fit-taqsima Dawl u Awdjo, imbagħad jagħti d-dawl lura. Biex iżżomm il-kulur sakemm l-attivatur jinżamm, uża “Waqt iż-żamma” ma' “Sakemm tħalli”. Meta żewġ makros iżebgħu fl-istess ħin, jirbaħ dak l-iktar 'l isfel fil-lista, għalhekk poġġi makro ta' għafsa sħiħa taħt it-tewmi tagħha ta' għafsa ħafifa. Meta makros fuq żewġ kontrolluri virtwali jżebgħu l-istess tip ta' apparat Razer, jirbaħ l-iżgħar numru tal-plejer. Jeħtieġ li Razer Synapse ikun għaddej.</value></data>
   <data name="MacroAction_Type_ShowDreamcastScreen" xml:space="preserve"><value>Uri l-iskrin tad-Dreamcast</value></data>
   <data name="MacroAction_ShowDreamcastScreen_Tooltip" xml:space="preserve"><value>Juri stampi fuq il-VMU ta' kull pad tad-Dreamcast f'port tal-Bliss-Box li jitma' dan is-slot, imbagħad jerġa' jagħti lil kull port l-issettjar tal-iskrin tiegħu.</value></data>
   <data name="MacroAction_ShowDreamcastScreen_Format" xml:space="preserve"><value>Uri stampi tad-Dreamcast: {0} × {1} ms, għadd ta' ripetizzjonijiet {2}</value></data>
@@ -4761,9 +4761,9 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Macro_Dreamcast_Repeat" xml:space="preserve"><value>Għadd ta' ripetizzjonijiet</value></data>
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} għal {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Aqleb għas-saff {0}</value></data>
-  <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Jaqbeż dan is-slot għas-saff tax-shift magħżul. Is-saff jibqa' attiv sal-qlib li jmiss, attivatur Latch jew Cycle, jew bidla tal-profil. Base jerġa' lura għas-saff bażi. Illimita din il-makro għal saff ta' hawn fuq biex l-istess buttuna taqbeż b'mod differenti f'kull saff.</value></data>
+  <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Jaqbeż dan is-slot għas-saff tax-shift magħżul. Is-saff jibqa' attiv sal-qlib li jmiss, attivatur Iffissa jew Ċiklu, jew bidla tal-profil. Bażi jerġa' lura għas-saff bażi. Illimita din il-makro għal saff ta' hawn fuq biex l-istess buttuna taqbeż b'mod differenti f'kull saff.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Iftaħ menu: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Jiftaħ wieħed mill-menus ta' dan is-slot bħallikieku Jinfetaħ b' tiegħu ġie magħfus. Il-menu li kien miftuħ fuq dan is-slot jingħalaq, u l-ġdid jingħalaq skont is-settings tiegħu stess. Waqt li s-saff tiegħu ma jkunx attiv, ma jiġri xejn.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Jiftaħ wieħed mill-menus ta' dan is-slot bħallikieku Jinfetaħ b' tiegħu ġie magħfus. Il-menu li kien miftuħ fuq dan is-slot jingħalaq, u l-ġdid jingħalaq skont is-settings tiegħu stess. Waqt li s-saff tiegħu ma jkunx attiv, ma jiġri xejn. Menu ta' tip Ċirku radjali, Grilja tal-mess jew Hotbar jinfetaħ biss meta apparat fuq dan is-slot ikun jista' jmexxih.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED tal-buttuna Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Id-dija tal-buttuna Guide jew Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Il-luminożità tal-buttuna Guide jew Home li tixgħel. Il-kontrolluri Xbox One u aktar ġodda jaċċettawha permezz ta' USB. Is-Steam Controller tal-2015 jaċċettaha fuq kwalunkwe konnessjoni, u l-Steam Controllers kollha jaqsmu luminożità waħda. Is-Switch Pro Controllers u l-Joy-Cons tal-lemin (waħedhom, f'par, jew fil-charging grip) jaċċettawha fuq kwalunkwe konnessjoni.</value></data>
@@ -4782,7 +4782,7 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Macro_GuideLedBrightness_Hint" xml:space="preserve"><value>Tapplika għall-kontrolluri Xbox permezz ta' USB, għas-Steam Controller tal-2015, u għall-kontrolluri Switch b'LED fil-buttuna Home. Uża żewġ azzjonijiet bħal dawn biex tteptep il-LED meta tibda makro u terġa' tpoġġih kif kien meta tispiċċa.</value></data>
   <data name="Pad_ResetSensorBarPos" xml:space="preserve"><value>Irrisettja l-pożizzjoni tas-sensor bar</value></data>
   <data name="Pad_ResetSensorBarComp" xml:space="preserve"><value>Irrisettja l-offset vertikali</value></data>
-  <data name="Pad_ResetIrSmoothing" xml:space="preserve"><value>Irrisettja l-illixxar</value></data>
+  <data name="Pad_ResetIrSmoothing" xml:space="preserve"><value>Irrisettja t-twittija</value></data>
   <data name="Pad_ResetAudioMirror" xml:space="preserve"><value>Irrisettja l-mera tal-awdjo</value></data>
   <data name="Pad_Combine_StickTrim_Name" xml:space="preserve">
     <value>Trim tal-istick</value>
@@ -4844,7 +4844,7 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Settings_WhatIsSent" xml:space="preserve"><value>X'jintbagħat</value></data>
   <data name="Settings_EnableCommunityConfigs" xml:space="preserve"><value>Attiva l-konfigurazzjonijiet tal-komunità</value></data>
   <data name="Settings_ShowLegacyConfigs" xml:space="preserve"><value>Uri l-konfigurazzjonijiet antiki tal-Workshop</value></data>
-  <data name="Settings_ShowLegacyConfigsTooltip" xml:space="preserve"><value>Xi konfigurazzjonijiet antiki m'għandhomx fajl li jista' jitniżżel fuq is-CDN ta' Steam. PadForge jelenkahom b'tikketta Legacy u jaqra l-kopja li Steam iżomm ladarba tabbona. Sa dak iż-żmien, joffri li jiftaħ il-konfigurazzjoni fuq Steam Workshop.</value></data>
+  <data name="Settings_ShowLegacyConfigsTooltip" xml:space="preserve"><value>Xi konfigurazzjonijiet antiki m'għandhomx fajl li jista' jitniżżel fuq is-CDN ta' Steam. PadForge jelenkahom b'tikketta “Antik” u jaqra l-kopja li Steam iżomm ladarba tabbona. Sa dak iż-żmien, joffri li jiftaħ il-konfigurazzjoni fuq Steam Workshop.</value></data>
   <data name="Settings_ClearWorkshopCache" xml:space="preserve"><value>Neħħi l-konfigurazzjonijiet fil-cache</value></data>
   <data name="Settings_CheckWorkshopUpdates" xml:space="preserve"><value>Iċċekkja l-profili importati għal aġġornamenti</value></data>
   <data name="Status_WorkshopCacheCleared" xml:space="preserve"><value>Il-cache tal-Workshop tneħħiet</value></data>
@@ -5032,7 +5032,7 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Macro_DoublePress" xml:space="preserve"><value>Fuq għafsa doppja</value></data>
   <data name="Macro_DoublePress_Tooltip" xml:space="preserve"><value>Jiskatta meta l-attivatur jingħafas darbtejn fi ħdan il-perjodu tal-għafsa. Jekk jinżamm fit-tieni għafsa, jibqa' attiv sakemm jitħalla.</value></data>
   <data name="Macro_SinglePress" xml:space="preserve"><value>Fuq għafsa waħda</value></data>
-  <data name="Macro_SinglePress_Tooltip" xml:space="preserve"><value>Jiskatta meta għafsa ma tkunx segwita minn għafsa oħra fi ħdan il-perjodu tal-għafsa, għalhekk jista' jaqsam buttuna ma' għafsa doppja jew tripla. Fuq għafsa jiskatta minnufih minflok.</value></data>
+  <data name="Macro_SinglePress_Tooltip" xml:space="preserve"><value>Jiskatta meta għafsa ma tkunx segwita minn għafsa oħra fi ħdan il-perjodu tal-għafsa, għalhekk jista' jaqsam buttuna ma' għafsa doppja jew tripla. “Meta tagħfas” jiskatta minnufih minflok.</value></data>
   <data name="Macro_TriplePress" xml:space="preserve"><value>Fuq għafsa tripla</value></data>
   <data name="Macro_TriplePress_Tooltip" xml:space="preserve"><value>Jiskatta meta l-attivatur jingħafas tliet darbiet fi ħdan il-perjodu tal-għafsa. Jekk jinżamm fit-tielet għafsa, jibqa' attiv sakemm jitħalla.</value></data>
   <data name="Macro_Toggle" xml:space="preserve"><value>Ibdel</value></data>
@@ -5051,7 +5051,7 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="MacroAction_Type_ToggleKey" xml:space="preserve"><value>Ibdel it-tast</value></data>
   <data name="MacroAction_ToggleKey_Tooltip" xml:space="preserve"><value>Kull attivazzjoni żżomm jew tħalli t-tast. Tast miżmum jibqa' magħfus sal-attivazzjoni li jmiss jew sakemm il-makro tiġi diżattivata.</value></data>
   <data name="MacroAction_Type_AxisHold" xml:space="preserve"><value>Żomm l-assi</value></data>
-  <data name="MacroAction_AxisHold_Tooltip" xml:space="preserve"><value>Jikteb il-valur tal-assi f'kull frejm għat-tul ta' żmien. Bir-ripetizzjoni “Sa ma tħalli” l-assi jibqa' attiv sakemm l-attivatur jitħalla.</value></data>
+  <data name="MacroAction_AxisHold_Tooltip" xml:space="preserve"><value>Jikteb il-valur tal-assi f'kull frejm għat-tul ta' żmien. Bir-ripetizzjoni “Sakemm tħalli” l-assi jibqa' attiv sakemm l-attivatur jitħalla.</value></data>
   <data name="MacroAction_HoldAxis_Format" xml:space="preserve"><value>Żomm {0} = {1} ({2} ms)</value></data>
   <data name="MacroAction_Type_MouseWheelTap" xml:space="preserve"><value>Pass tar-rota tal-maws</value></data>
   <data name="MacroAction_MouseWheelTap_Tooltip" xml:space="preserve"><value>Jibgħat pass wieħed tar-rota tal-maws għal kull attivazzjoni. Il-valur huwa l-għadd ta' passi bis-sinjal (pożittiv jiskrollja 'l fuq jew lejn il-lemin).</value></data>
@@ -5143,7 +5143,7 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Menu_Binding_None" xml:space="preserve"><value>Xejn</value></data>
   <data name="Menu_Binding_Key" xml:space="preserve"><value>Tast tat-tastiera</value></data>
   <data name="Menu_Binding_Button" xml:space="preserve"><value>Buttuna tal-kontrollur</value></data>
-  <data name="Menu_Style_Tip" xml:space="preserve"><value>Ċirku radjali jagħżel ċellola skont id-direzzjoni, bħal rota tal-armi. Grilja tal-mess tagħżel ċellola skont il-pożizzjoni: fejn qiegħed is-saba' fuq il-pad, jew fejn qed jipponta l-istick.</value></data>
+  <data name="Menu_Style_Tip" xml:space="preserve"><value>Ċirku radjali jagħżel ċellola skont id-direzzjoni, bħal rota tal-armi. Grilja tal-mess tagħżel ċellola skont il-pożizzjoni: fejn qiegħed is-saba' fuq il-pad, jew fejn qed jipponta l-istick. Hotbar juri ringiela ta' ċelloli, jimxi tulha u jattiva ċ-ċellola magħżula, kull wieħed bil-kontroll tiegħu stess.</value></data>
   <data name="Menu_HostInput_Tip" xml:space="preserve"><value>L-input li erba' direzzjonijiet tiegħu jimlew il-kontrolli vojta ta' din il-bar, moqri mill-kontrolluri fiżiċi assenjati lis-slot. 'L isfel juri jew jaħbi l-bar, ix-xellug u l-lemin jimxu tul il-bar, u 'l fuq iwettaq iċ-ċellula magħżula. Stick jew subgħa fuq touchpad jgħodd malli jgħaddi miż-Żona mejta tal-attivazzjoni, it-touchpad biss waqt li jkun ikklikkjat. Assi personalizzati ma jimlew xejn.</value></data>
   <data name="Menu_HostHalf_Tip" xml:space="preserve"><value>Illimita dan il-menu għal nofs wieħed tat-trackpad, biex żewġ menus ikunu jistgħu jaqsmu l-pad.</value></data>
   <data name="Menu_FireMode_Tip" xml:space="preserve"><value>Meta ċ-ċellola enfasizzata tattiva r-rabta tagħha. Kull għażla hija spjegata hawn taħt.</value></data>
@@ -5200,7 +5200,7 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Bass shakers</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Idoqq ir-rumble tal-logħba bħala toni baxxi permezz ta' bass shakers jew subwoofer.</value></data>
   <data name="Pad_More_BassShakers" xml:space="preserve"><value>Apparat tal-output, kanali, gain, output minimu, kurva ta' rispons, ton għal kull mutur</value></data>
-  <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Jaħdem mal-kontrolluri virtwali Xbox, DualShock 3, DualShock 4 / DualSense u Nintendo Switch Pro, kif ukoll mal-kontrolluri virtwali Extended b'force feedback, bħal roti tas-sewqan. Jaħdem ukoll mas-Steam Deck Controller (Composite), mas-SInput Gamepad u mal-Joypad-OS Steam Input Gamepad. Il-feedback tal-logħba u Ittestja r-rumble jindaqqu permezz tal-output tal-awdjo. Ir-rumble tal-makros jibqa' fuq il-kontrollur.</value></data>
+  <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Jaħdem mal-kontrolluri virtwali Xbox, DualShock 3, DualShock 4 / DualSense u Nintendo Switch Pro, kif ukoll mal-kontrolluri virtwali “Estiż” b'force feedback, bħal roti tas-sewqan. Jaħdem ukoll mas-Steam Deck Controller (Composite), mas-SInput Gamepad u mal-Joypad-OS Steam Input Gamepad. Il-feedback tal-logħba u Ittestja r-rumble jindaqqu permezz tal-output tal-awdjo. Ir-rumble tal-makros jibqa' fuq il-kontrollur.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Irrisettja Rumble għall-awdjo</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Ibgħat ir-rumble lejn output tal-awdjo</value></data>
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>Idoqq ir-rumble u l-force feedback tal-logħba li jirċievi dan il-kontrollur virtwali bħala toni ta' frekwenza baxxa fuq l-output tal-awdjo magħżul. Meta jintefa, l-issettjar kollu jinżamm.</value></data>
@@ -5257,7 +5257,7 @@ PadForge ma setax jikteb id-dettalji f'crash.log ħdejn PadForge.exe. Biex tirra
   <data name="Mapping_VoicePhraseNamed" xml:space="preserve"><value>Frażi bil-vuċi: {0}</value></data>
   <data name="Nfc_WaitingController" xml:space="preserve"><value>Ressaq tag lejn il-kontrollur Switch tiegħek…</value></data>
   <data name="Settings_GyroCalibrateFailed" xml:space="preserve"><value>Il-kalibrazzjoni ma rnexxietx. Poġġi l-kontrollur fuq wiċċ ċatt u erġa' pprova.</value></data>
-  <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Tneħħi l-entrata tas-saff "{0}" li fadal? Il-mappjar u l-makros tal-Base tiegħek mhux se jintmissu.</value></data>
+  <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Tneħħi l-entrata tas-saff "{0}" li fadal? Il-mappjar u l-makros tal-Bażi tiegħek mhux se jintmissu.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Żommhom</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Tneħħija tad-drivers qodma</value></data>
   <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge juża HIDMaestro u m'għadux jeħtieġ id-driver(s) qodma: {0}.
@@ -5599,7 +5599,7 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Menu_Fire_ClickRelease_LayerHold_Desc" xml:space="preserve"><value>Jattiva darba meta l-input tal-klikk jinħeles. Jekk il-wiċċ jinħeles fl-istess mument, jattiva l-għażla ta' qabel.</value></data>
   <data name="Menu_Fire_TouchRelease_LayerHold_Desc" xml:space="preserve"><value>Jattiva darba meta tneħħi subgħajk jew tirritorna l-istick ġewwa ż-żona mejta tal-ingaġġ, waqt li l-menu jibqa' miftuħ. Meta titlaq mis-saff, tiġi kkonfermata wkoll għażla li tkun għadha qed titmexxa.</value></data>
   <data name="Menu_Fire_Always_LayerHold_Desc" xml:space="preserve"><value>Iżomm ir-rabta waqt li ċ-ċellula tagħha tkun enfasizzata. Ċentru radjali jista' jattiva minnufih meta s-saff jiftaħ.</value></data>
-  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>L-għafsiet tad-direzzjoni jgħaddu minn ċellula għal oħra u jattivaw kull ċellula li tkun għadha kemm intgħażlet. Din l-imġiba tal-hotbar ma tużax il-modalità tal-attivazzjoni jew l-input tal-klikk.</value></data>
+  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>L-għafsiet tad-direzzjoni jgħaddu minn ċellula għal oħra u jattivaw kull ċellula li tkun għadha kemm intgħażlet, mingħajr Modalità tal-attivazzjoni jew Input tal-klikk. L-istil Hotbar jimxi mingħajr ma jattiva, u jattiva bil-kontroll Attiva tiegħu stess.</value></data>
   <data name="Settings_FlydigiEnhanced" xml:space="preserve"><value>Protokoll imtejjeb ta' Flydigi</value></data>
   <data name="Settings_FlydigiEnhancedTooltip" xml:space="preserve"><value>Jattiva buttuni addizzjonali u sensuri tal-moviment fuq il-kontrolluri Flydigi appoġġjati.</value></data>
   <data name="Flydigi_ServiceWarning_Format" xml:space="preserve"><value>Is-softwer ta' Flydigi qed jaħdem: {0}. Jitkellem mal-kontrollur permezz tal-interface li juża PadForge. Jekk dan il-kontrollur jaqa' u jerġa' jikkonnettja, waqqaf dak is-softwer waqt li tuża PadForge.</value></data>
@@ -5624,7 +5624,7 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
     <value>Profil attiv: {0}</value>
   </data>
   <data name="RemoteLink_AssignmentDenied" xml:space="preserve">
-    <value>Fuq il-PC l-ieħor, ippermetti bidliet remoti fl-assenjazzjonijiet għal dan il-PC taħt Remote Link &gt; PCs imqabbda.</value>
+    <value>Fuq il-PC l-ieħor, ippermetti bidliet remoti fl-assenjazzjonijiet għal dan il-PC taħt Remote Link &gt; PCs ippearjati.</value>
   </data>
   <data name="RemoteLink_AssignmentUnavailable" xml:space="preserve">
     <value>L-apparat jew il-konnessjoni mhumiex disponibbli. Erġa' kkonnettja u erġa' iftaħ din it-tieqa.</value>
@@ -5850,7 +5850,7 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="About_TwitchChatRefs" xml:space="preserve"><value>Referenzi tal-chat ta' Twitch</value></data>
   <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>Il-qari taċ-chat mingħajr sign-in u r-regola tal-kmand !, moqrija minn tmi.js u ComfyJS, u ż-żamma tal-aħħar 20 kmand biss, mit-template TwitchPlays ta' DougDoug. Dokumentazzjoni biss, l-ebda kodiċi ma jiġi inkluż.</value></data>
   <data name="About_KeyboardScreenRefs" xml:space="preserve"><value>Referenzi tal-iskrins tat-tastiera</value></data>
-  <data name="About_KeyboardScreenRefsDesc" xml:space="preserve"><value>Il-libreriji, il-frames u ċ-ċwievet wara l-iskrins tat-tastiera, moqrija mill-SDKs LCD u Arx Control ta' Logitech u mill-SDK S.T.R.I.K.E. 7 ta' Mad Catz, ivverifikati kontra logitech-lcd (MIT jew Apache-2.0), dcspy (MIT), foo_logitech_lcd (LGPL-2.1), LogitechStuff u ArxWidgetManager (l-ebda liċenzja ma ġiet ippubblikata), id-driver hid-lg-g15 ta' Linux (GPL-2.0-or-later), libg15, G15Interface u lcdproc (GPL-2.0), gnome15 (GPL-3.0) u G19USB (Apache-2.0). PadForge jgħabbi l-libreriji tal-Logitech Gaming Software u l-Strike7API.dll li tniżżel jew tagħżel, u ma jinkludi l-ebda kodiċi minnhom.</value></data>
+  <data name="About_KeyboardScreenRefsDesc" xml:space="preserve"><value>Il-libreriji, il-frames u t-tasti wara l-iskrins tat-tastiera, moqrija mill-SDKs LCD u Arx Control ta' Logitech u mill-SDK S.T.R.I.K.E. 7 ta' Mad Catz, ivverifikati kontra logitech-lcd (MIT jew Apache-2.0), dcspy (MIT), foo_logitech_lcd (LGPL-2.1), LogitechStuff u ArxWidgetManager (l-ebda liċenzja ma ġiet ippubblikata), id-driver hid-lg-g15 ta' Linux (GPL-2.0-or-later), libg15, G15Interface u lcdproc (GPL-2.0), gnome15 (GPL-3.0) u G19USB (Apache-2.0). PadForge jgħabbi l-libreriji tal-Logitech Gaming Software u l-Strike7API.dll li tniżżel jew tagħżel, u ma jinkludi l-ebda kodiċi minnhom.</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Skrins tat-tastiera</value></data>
   <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Ipinġi fuq l-iskrins mibnija fit-tastieri GamePanel ta' Logitech u fil-Mad Catz S.T.R.I.K.E. 7, u fuq telefon permezz ta' Logitech Arx Control: il-profil, arloġġ, il-ħin tal-logħob, kronometru, stampa, jew il-kulur tal-lightbar ta' DualShock 4 jew DualSense. Kull skrin għandu r-ringiela tiegħu fil-paġna Apparati, fejn tagħżel x'juri. It-tasti ħdejn skrin huma l-buttuni tar-ringiela tiegħu.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>Ħaddem l-iskrins tat-tastiera</value></data>
@@ -5903,7 +5903,7 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>agħżel PadForge fuq l-iskrin V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>fuq l-iskrin V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>ebda skrin ma nstab</value></data>
-  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, qed jistenna kulur tal-lightbar</value></data>
+  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, ebda kulur tal-lightbar</value></data>
   <data name="KeyboardScreens_Status_NoPicture_Format" xml:space="preserve"><value>{0}, ebda stampa magħżula</value></data>
   <data name="KeyboardScreens_LgsShared_Format" xml:space="preserve"><value>Waqt li Logitech Gaming Software ikun qed jaħdem, kull skrin ta' dan it-tip juri l-istampa magħżula għal {0}.</value></data>
   <data name="DeviceType_KeyboardScreenKeys" xml:space="preserve"><value>Skrin tat-tastiera</value></data>
@@ -5948,10 +5948,10 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="MacroAction_KeyboardScreenMode_Format" xml:space="preserve"><value>{0} juri {1}</value></data>
   <data name="MacroAction_KeyboardScreenMode_Hint" xml:space="preserve"><value>Il-mod jibqa' sakemm makro ieħor jew id-djalogu tal-iskrin ibiddlu.</value></data>
   <data name="MacroAction_Type_Stopwatch" xml:space="preserve"><value>Kronometru</value></data>
-  <data name="MacroAction_Stopwatch_Tooltip" xml:space="preserve"><value>Jibda jew iwaqqaf temporanjament, jew jerġa' jissettja, l-istopwatch li juru l-iskrins tat-tastiera u l-Overlays tal-iskrin fil-modalità Stopwatch.</value></data>
+  <data name="MacroAction_Stopwatch_Tooltip" xml:space="preserve"><value>Jibda jew iwaqqaf temporanjament, jew jerġa' jissettja, il-kronometru li juru l-iskrins tat-tastiera u l-Overlays tal-iskrin fil-modalità Kronometru.</value></data>
   <data name="MacroAction_Stopwatch_StartPause" xml:space="preserve"><value>Ibda jew agħmel pawsa lill-kronometru</value></data>
   <data name="MacroAction_Stopwatch_Reset" xml:space="preserve"><value>Irrisettja l-kronometru</value></data>
-  <data name="MacroAction_Stopwatch_Hint" xml:space="preserve"><value>Irrisettja jwaqqaf l-istopwatch u jerġa' jpoġġih fuq żero. Kull skrin tat-tastiera u Overlay tal-iskrin fil-modalità Stopwatch juri l-istess stopwatch.</value></data>
+  <data name="MacroAction_Stopwatch_Hint" xml:space="preserve"><value>Irrisettja jwaqqaf il-kronometru u jerġa' jpoġġih fuq żero. Kull skrin tat-tastiera u Overlay tal-iskrin fil-modalità Kronometru juri l-istess kronometru.</value></data>
   <data name="MacroAction_Type_PanKeyboardScreen" xml:space="preserve"><value>Ċaqlaq l-istampa tal-iskrin tat-tastiera</value></data>
   <data name="MacroAction_PanKeyboardScreen_Tooltip" xml:space="preserve"><value>Iċaqlaq it-tieqa ta' kull skrin tat-tastiera li jitma' dan is-slot fuq stampa akbar mill-iskrin, għal mappa. Overlay tal-iskrin jiċċaqlaq bl-istess mod meta ż-zoom tiegħu jkun 'il fuq minn 100 fil-mija.</value></data>
   <data name="MacroAction_PanKeyboardScreen_Format" xml:space="preserve"><value>Ċaqlaq l-istampi b'{0} u {1} px</value></data>
@@ -6279,7 +6279,7 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="KeyboardScreen_Hint_Clock_Overlay" xml:space="preserve"><value>L-overlay juri l-ħin tal-ġurnata.</value></data>
   <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>L-overlay juri s-sigħat u l-minuti minn meta l-profil attiv beda. Profil marbut mal-programm ta' logħba jibda meta tibda l-logħba, għalhekk l-għadd huwa dik is-sessjoni. Taħt il-profil Default jgħodd mill-bidu tal-engine.</value></data>
   <data name="KeyboardScreen_Hint_Picture_Overlay" xml:space="preserve"><value>L-overlay juri stampa li tagħżel, skalata biex timla t-tieqa tagħha bil-proporzjonijiet maħfuża. 'Il fuq minn 100 fil-mija zoom juri parti mill-istampa, għal mappa. Il-makro Ċaqlaq l-istampa tal-iskrin tat-tastiera iċaqlaq dik il-parti, u hekk jagħmel it-tkaxkir bil-buttuna tax-xellug tal-maws waqt li PadForge jkun quddiem.</value></data>
-  <data name="KeyboardScreen_Hint_Stopwatch_Overlay" xml:space="preserve"><value>L-overlay juri l-istopwatch, li l-makro Stopwatch jibda, iwaqqaf temporanjament u jirrisettja. Huwa l-istess stopwatch li juri kull skrin tat-tastiera.</value></data>
+  <data name="KeyboardScreen_Hint_Stopwatch_Overlay" xml:space="preserve"><value>L-overlay juri l-kronometru, li l-makro Kronometru jibda, iwaqqaf temporanjament u jirrisettja. Huwa l-istess kronometru li juri kull skrin tat-tastiera.</value></data>
   <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>L-overlay juri l-kulur tal-lightbar fuq id-DualShock 4 jew id-DualSense fis-slot li tagħżel hawn, jew fl-inqas slot b'kulur. Sakemm kulur jilħaq lightbar, ma juri xejn.</value></data>
   <data name="Pad_LightingControl_FoldHint" xml:space="preserve"><value>Ikkontrolla d-dawl ta' dan l-apparat, Żamma tad-dawl</value></data>
   <data name="Devices_Group_Connected" xml:space="preserve"><value>Imqabbdin</value></data>
@@ -6329,18 +6329,18 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Import_Tr_UnknownCommand" xml:space="preserve"><value>PadForge m'għandu l-ebda kmand bħal dan: {0}</value></data>
   <data name="Import_Tr_NoSuchPadButton" xml:space="preserve"><value>Il-kontrollur virtwali m'għandux buttuna bħal din: {0}</value></data>
   <data name="Import_Tr_MacroCannotPress" xml:space="preserve"><value>Makro ma jistax jagħfas {0}. Ringiela taħt Mappjar tista'.</value></data>
-  <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD iżomm il-crosshairs tiegħu fis-settings tiegħu stess, mhux fil-konfigurazzjoni. Issettja tiegħek fuq il-paġna Crosshair.</value></data>
+  <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD iżomm il-crosshairs tiegħu fis-settings tiegħu stess, mhux fil-konfigurazzjoni. Issettja tiegħek fuq il-paġna Mira.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>It-tregħid u l-irtogħid tal-istick ma ġewx importati.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Il-punti tal-attivazzjoni tat-tasti analogi ma ġewx importati.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD bagħat dan il-kontrollur lejn apparat ieħor permezz ta' adapter. PadForge jilgħbu fuq dan il-PC, u Remote Link jibgħatu lejn PC ieħor li jħaddem PadForge.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD bagħat dan il-kontrollur lejn apparat ieħor permezz ta' adapter. PadForge jużah fuq dan il-PC, u Remote Link jibgħatu lejn PC ieħor li jħaddem PadForge.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge jaqra żewġ sticks, u dan isemmi tielet wieħed.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>L-emulazzjoni tar-rota tas-sewqan ma ġietx importata. Mappja r-rota taħt Mappjar.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Dan il-profil isemmi azzjoni speċjali nieqsa minn Actions.xml ħdejn il-folder Profiles tiegħu: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Dan l-issettjar ma ġiex importat: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD waqqaf dawn l-inputs milli jilħqu Windows. Attiva Ikkonsma l-inputs mappjati għal {0} fuq il-paġna Apparati, li twaqqaf dawk li dan il-profil jimmappja.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>F'reWASD, {0} xorta jilħaq Windows għax il-fajl jimmappjah mingħajr unmap. Bi Ikkonsma l-inputs mappjati mixgħul, PadForge iżommu lura.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Is-submenus tiegħu saru menus separati. Kull wieħed jinfetaħ meta titlaq l-istick fuq is-slot tiegħu.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Jikkonferma meta l-istick jerġa' jiċċentra jew is-saff jispiċċa. Il-buttuna Apply ta' reWASD ma tintużax.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Is-submenus tiegħu saru menus separati. Kull wieħed jinfetaħ meta terħi fuq is-slot tiegħu.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Jikkonferma meta terħi jew meta s-saff jispiċċa. Il-buttuna Apply ta' reWASD ma tintużax.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Dan il-fajl iżomm żewġ kontrolluri separati. F'PadForge, kwalunkwe kontrollur fuq is-slot jattiva dawn il-mappjar.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Il-veloċità tal-moviment jew il-flick ma ġewx importati.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Dawn ma ġewx importati. Issettjahom taħt Moviment u Mess.</value></data>
@@ -6352,8 +6352,8 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>DS4Windows poġġa l-pointer fejn jindika l-istick. F'PadForge l-istick iċaqlaq il-pointer minflok.</value></data>
   <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>{0} jaqra l-istick qabel id-dawra tiegħu. DS4Windows kien jaqrah wara.</value></data>
   <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>{0} jaqra l-angolu tal-istick qabel iż-żoni u l-kurva tiegħu. DS4Windows kien jaqrah wara.</value></data>
-  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows jifforma {0} ta' stick radjali skont l-angolu tal-bidla. Il-karta tal-istick ta' PadForge tilgħab bidla dritta l-istess u waħda dijagonali b'mod differenti.</value></data>
-  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows jiskala ż-żona mejta tal-ġiroskopju fuq kull assi skont l-angolu tal-moviment. PadForge jieħu ż-żona mejta kollha minn kull assi, għalhekk moviment dritt jilgħab l-istess u wieħed dijagonali bil-mod jibda aktar tard.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows jifforma {0} ta' stick radjali skont l-angolu tal-imbuttatura. Il-karta tal-istick ta' PadForge tittratta imbuttatura dritta l-istess u waħda dijagonali b'mod differenti.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows jiskala ż-żona mejta tal-ġiroskopju fuq kull assi skont l-angolu tal-moviment. PadForge jieħu ż-żona mejta kollha minn kull assi, għalhekk moviment dritt jaħdem l-istess u wieħed dijagonali bil-mod jibda aktar tard.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Is-saffi jaġġustaw {0} b'mod differenti, għalhekk kull wieħed iżomm l-aġġustament tiegħu stess, u l-kurva tiġi bħala l-eqreb kurva tal-qawwa.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX jaħżen dan bħala {0} u ma jippubblikax x'jirrappreżentaw in-numri tiegħu.</value></data>
   <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX ma jagħti l-ebda unità għal dan, għalhekk PadForge juża tiegħu stess.</value></data>
@@ -6588,7 +6588,7 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Kwalunkwe input fuq apparat assenjat lil dan is-slot, inkluż ġest tat-touchpad jew ċellola tal-menu, jew tnejn miżmuma flimkien. L-istess input jagħlaq it-tastiera, sakemm kontroll tat-tastiera ma jużahx ukoll. Vojt ifisser li ebda input tagħha stess ma jiftaħha.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Irrisettja l-input tal-ftuħ</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Iftaħ għal kaxxi tat-test</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Fl-applikazzjonijiet u fil-brawżers ta' Windows, mingħajr buttuna. Il-logħob jifasslu l-kaxxi tat-test tagħhom stess, għalhekk f'logħba tinfetaħ bl-input ta' hawn fuq, jew bis-saff tagħha meta Is-saff iżomm il-menu miftuħ ikun mixgħul.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Fl-applikazzjonijiet u fil-brawżers ta' Windows, mingħajr buttuna. Il-logħob jifasslu l-kaxxi tat-test tagħhom stess, li ma jiftħux it-tastiera.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Buttuni tal-wiċċ</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Kontrolli tat-tastiera</value></data>
@@ -6939,14 +6939,14 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Extras_Automation_Scripts_State_CurrentOlderMissing_Format" xml:space="preserve"><value>Il-librerija ta' PadForge hija aġġornata għal {0}. Il-kopja għal {1} hija differenti minn dik ta' dan PadForge, u mhix installata għal {2}.</value></data>
   <data name="Devices_ScriptId" xml:space="preserve"><value>ID tal-iskript</value></data>
   <data name="Devices_ScriptNames_Format" xml:space="preserve"><value>L-iskripts isemmu l-kontrolli tiegħu {0}.</value></data>
-  <data name="Devices_ScriptKeys" xml:space="preserve"><value>L-iskripts isemmu ċwievet tiegħu KeyA, KeySpace, KeyLeftShift u bħalhom, u kull ċavetta bil-kodiċi tagħha, Vk0 sa Vk255.</value></data>
+  <data name="Devices_ScriptKeys" xml:space="preserve"><value>L-iskripts isemmu t-tasti tiegħu KeyA, KeySpace, KeyLeftShift u bħalhom, u kull tast bil-kodiċi tiegħu, Vk0 sa Vk255.</value></data>
   <data name="Net_Caller_Format" xml:space="preserve"><value>{0} fuq dan in-netwerk minn {1}</value></data>
   <data name="Net_Asks_Today_Format" xml:space="preserve"><value>{0} jistaqsi, fuq dan in-netwerk minn {1}, bil-ċavetta li għamilt illum.</value></data>
   <data name="Net_Asks_Format" xml:space="preserve"><value>{0} jistaqsi, fuq dan in-netwerk minn {1}, bil-ċavetta li għamilt f'{2}.</value></data>
   <data name="Net_Reach_Label" xml:space="preserve"><value>Aċċessa PadForge minn dan in-netwerk</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>Assistent fuq PC ieħor fuq dan in-netwerk jilħaq PadForge b'ċavetta li tagħmel hawn, mingħajr programm tat-tunnel jew kont barrani. Meta tattiva dan, jistaqsik l-ewwel.</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Tilħaq PadForge minn dan in-netwerk?</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Il-helper ta' PadForge jaħdem bl-istess drittijiet bħal PadForge u jisma' fuq l-indirizzi tan-netwerk ta' dan il-PC. PadForge iħalli l-port tiegħu jidħol fuq netwerks privati biss. Assistent fuq PC ieħor jidħol biss b'ċavetta li tagħmel hawn. Is-sejħiet u ċ-ċavetta tagħhom jaqsmu n-netwerk mhux encrypted.</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Il-helper ta' PadForge jaħdem bl-istess drittijiet bħal PadForge u jisma' fuq l-indirizzi tan-netwerk ta' dan il-PC. PadForge iħalli l-port tiegħu jidħol fuq netwerks privati biss. Assistent fuq PC ieħor jidħol biss b'ċavetta li tagħmel hawn. Is-sejħiet u ċ-ċavetta tagħhom jaqsmu n-netwerk mingħajr kriptaġġ.</value></data>
   <data name="Plugins_Trust_Note_Format" xml:space="preserve"><value>Verżjoni ġdida ffirmata bl-istess ċavetta taċ-ċertifikat ta' {0} terġa' tibda mingħajr Approva u erġa' ibda. Kwalunkwe bidla oħra tistaqsik l-ewwel.</value></data>
   <data name="Plugins_Log_TrustedVersion" xml:space="preserve"><value>Ħa verżjoni ġdida ffirmata bl-istess ċavetta taċ-ċertifikat</value></data>
   <data name="ControllerDatabase_DownloadFromBox" xml:space="preserve"><value>Indirizz</value></data>
@@ -7183,7 +7183,7 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Logħba fi skrin sħiħ esklussiv taħbi “{0}” fuq {1}. Ħaddem il-logħba b'tieqa jew bla fruntiera.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Ebda pad ma ntgħażel. Agħżel wieħed taħt Pads, jew ibni wieħed b'Pad ġdid.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Il-pad magħżul m'għadux hemm. Agħżel ieħor taħt Pads.</value></data>
-  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>L-engine waqaf. Il-pad jidher meta jibda.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Il-magna waqfet. Il-pad jidher meta jibda.</value></data>
   <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>l-iskrin primarju</value></data>
   <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>skrin {0}</value></data>
   <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Pads</value></data>

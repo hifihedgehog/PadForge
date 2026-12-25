@@ -229,5 +229,9 @@ namespace PadForge.Common.Input
     /// <param name="GameRan">Whether the game was known to run in the silence
     /// before it.</param>
     /// <param name="At">When it came, or 0 for now.</param>
-    internal readonly record struct GameFrame(GameOutput Whose, bool GameRan, long At);
+    /// <param name="Source">The light of the controller it came to, which
+    /// tells the slot that controller has now
+    /// (<see cref="Peripherals.GameLightbarCapture.SlotOf"/>), or null when it
+    /// is not known.</param>
+    internal readonly record struct GameFrame(GameOutput Whose, bool GameRan, long At, Peripherals.GameLightbar Source = null);
 }

@@ -124,8 +124,8 @@ namespace PadForge.Tests
     /// The test process leaves the PC it runs on as it found it: its desktop,
     /// its clipboard, its devices, its radio, its drivers, its certificate
     /// stores, its logon task, its sound, the programs other vendors run on
-    /// it, and the network beyond it. Thirty-seven fences hold that
-    /// (TestHostFences.cs), beside the ones MachineOffLimitsTests,
+    /// it, and the network beyond it. The fences in TestHostFences.cs hold
+    /// that, beside the ones MachineOffLimitsTests,
     /// HidHideOffLimitsTests and their neighbors pin. The listener gate's
     /// tests are in TestHostListenerTests.cs, and the workshop library's own
     /// test project sets and tests the Steam flag for its process. One more
@@ -241,6 +241,7 @@ namespace PadForge.Tests
         private const string RawInputListenerFile = "PadForge.Engine/Common/RawInputListener.cs";
         private const string AudioServiceWatchFile = Input + "AudioServiceWatch.cs";
         private const string VendorStateNoticeFile = Input + "Peripherals/VendorStateNotice.cs";
+        private const string GameProgramWatchFile = Input + "GameProgramWatch.cs";
 
         private const string RefusesHost = "if (PadForge.Engine.Common.OutboundNetworkGate.RefusesHost(host))";
         private const string VendorRefuses = "if (PadForge.Engine.Common.VendorProgramGate.Refuses";
@@ -303,6 +304,7 @@ namespace PadForge.Tests
             (RawInputListenerFile, "RawInputListener"),
             (AudioServiceWatchFile, "AudioServiceWatch"),
             (VendorStateNoticeFile, "VendorStateNotice"),
+            (GameProgramWatchFile, "GameProgramWatch"),
         };
 
         private const string Flag = "OffLimitsForTest";
@@ -374,6 +376,7 @@ namespace PadForge.Tests
             Assert.True(PadForge.Engine.RawInputListener.OffLimitsForTest);
             Assert.True(AudioServiceWatch.OffLimitsForTest);
             Assert.True(VendorStateNotice.OffLimitsForTest);
+            Assert.True(GameProgramWatch.OffLimitsForTest);
         }
 
         /// <summary>Each flag is a plain field that starts false, and no
@@ -443,6 +446,10 @@ namespace PadForge.Tests
             new object[] { NativeCrashFile, "internal static IReadOnlyList<NativeCrash> Records()", "if (OffLimitsForTest && RecordsSeam == null) return Array.Empty<NativeCrash>();" },
             // What a game reads back through XInput, read while recording.
             new object[] { ReadBackFile, "internal static XInputRead Read(int place)", "if (OffLimitsForTest && ReadSeam == null) return default;" },
+            // The program in front on the desktop, asked while a game drives
+            // a virtual controller (#629). The one found is opened and waited
+            // on until it ends.
+            new object[] { GameProgramWatchFile, "private static uint Front()", "if (OffLimitsForTest) return 0;" },
             // The web door (#600 item 11): a tunnel program is started only
             // through a test's own seam, a client's metadata document is
             // fetched from no host beyond this PC, and the helper's listener

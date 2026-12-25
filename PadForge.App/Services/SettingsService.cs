@@ -6205,18 +6205,56 @@ namespace PadForge.Services
             public string Type { get; set; }
             public int Version { get; set; }
             public MacroData[] Macros { get; set; }
+
+            /// <summary>The menus the macros' Open Menu steps open, as the
+            /// controller they were copied from has them (#630), so a Paste on
+            /// another controller finds each by its name. A menu that was gone
+            /// there is not among them. Left out when no step names a menu, and
+            /// a clipboard without it leaves the steps' numbers as they
+            /// are.</summary>
+            [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+            public MacroClipboardMenu[] Menus { get; set; }
+
+            /// <summary><see cref="Menus"/> in the form a slot holds its own,
+            /// or null.</summary>
+            internal List<PadForge.Engine.Menus.MenuDefinitionEntry> SourceMenus()
+                => Menus?.Where(m => m != null).Select(m => new PadForge.Engine.Menus.MenuDefinitionEntry
+                {
+                    MenuId = m.MenuId,
+                    Kind = m.Kind,
+                    Name = m.Name,
+                }).ToList();
+        }
+
+        /// <summary>A menu as the macro clipboard names it (#630).</summary>
+        public sealed class MacroClipboardMenu
+        {
+            public int MenuId { get; set; }
+            public PadForge.Engine.Menus.MenuKind Kind { get; set; }
+            public string Name { get; set; }
         }
 
         private const string MacroClipboardType = "PadForgeMacro";
 
-        /// <summary>Serializes macros into the clipboard envelope JSON (#112).</summary>
-        public static string SerializeMacrosToClipboard(MacroData[] macros)
-            => System.Text.Json.JsonSerializer.Serialize(new MacroClipboardEnvelope
+        /// <summary>Serializes macros into the clipboard envelope JSON (#112).
+        /// <paramref name="menus"/> is the menus of the controller they are
+        /// copied from, of which the text names those the macros open
+        /// (#630).</summary>
+        public static string SerializeMacrosToClipboard(MacroData[] macros,
+            IReadOnlyList<PadForge.Engine.Menus.MenuDefinitionEntry> menus = null)
+        {
+            var opened = macros.SelectMany(m => m?.Actions ?? Array.Empty<ActionData>())
+                .Where(a => a != null && a.OpenMenuId > 0).Select(a => a.OpenMenuId).ToHashSet();
+            return System.Text.Json.JsonSerializer.Serialize(new MacroClipboardEnvelope
             {
                 Type = MacroClipboardType,
                 Version = 1,
                 Macros = macros,
+                Menus = menus == null || opened.Count == 0 ? null
+                    : menus.Where(m => m != null && opened.Contains(m.MenuId))
+                        .Select(m => new MacroClipboardMenu { MenuId = m.MenuId, Kind = m.Kind, Name = m.Name }).ToArray(),
             });
+        }
 
         /// <summary>Parses a clipboard string into a macro envelope, or null when the
         /// text is not a PadForge macro envelope (#112). Never throws.</summary>

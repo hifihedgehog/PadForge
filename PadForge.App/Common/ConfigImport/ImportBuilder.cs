@@ -421,9 +421,9 @@ namespace PadForge.Common.ConfigImport
         /// movement.</summary>
         public bool ConsumesTrigger;
 
-        /// <summary>True for a macro that opens a menu: every slot of the
-        /// file has the menus and opens its own, so every slot has the
-        /// macro.</summary>
+        /// <summary>True for a macro that opens a menu or switches the layer:
+        /// every slot of the file has the menus and the layers, and a macro
+        /// reaches its own slot's alone, so every slot has the macro.</summary>
         public bool OnEverySlot;
 
         /// <summary>True for a macro the file keeps but triggers from nothing

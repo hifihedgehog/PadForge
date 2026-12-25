@@ -1070,7 +1070,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>ఇంకా {0}</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{1} లో {0}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>{0} లో సమాధానం లేకపోతే కాదు అని లెక్క.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>OpenTrack తోనూ, UDP అవుట్పుట్ పంపే లేదా FreeTrack 2.0 షేర్డ్ మెమరీకి రాసే ఏ ట్రాకర్‌తోనూ, బ్యాక్‌గ్రౌండ్‌లో సెషన్ నడపగల ఈ మెషీన్‌లోని OpenXR రన్టైమ్‌తోనూ పనిచేస్తుంది.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>OpenTrack తోనూ, OpenTrack యొక్క UDP అవుట్పుట్ పంపే లేదా FreeTrack 2.0 షేర్డ్ మెమరీకి రాసే ఏ ట్రాకర్‌తోనూ, బ్యాక్‌గ్రౌండ్‌లో సెషన్ నడపగల ఈ మెషీన్‌లోని OpenXR రన్టైమ్‌తోనూ పనిచేస్తుంది.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Logitech G-key లను చదువు</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Logitech G-key SDK ద్వారా G-key లను చదువుతుంది. Logitech Gaming Software 8.55 లేదా ఆ తరువాతిది నడుస్తూ ఉండాలి. ఆ సాఫ్ట్‌వేర్‌లో PadForge ప్రొఫైల్‌లోని ప్రతి కీపైకి G-key కమాండ్‌ను లాగండి. ఆ ప్రొఫైల్‌ను శాశ్వతంగా చేయండి, లేకపోతే PadForge విండో ముందు ఉన్నప్పుడు మాత్రమే కీలు PadForgeకు చేరతాయి. G600 లేదా G300 మౌస్ ఆన్-బోర్డ్ మెమరీ మోడ్ నుండి కూడా బయట ఉండాలి.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>ఈ మెషీన్‌లో Logitech G-key SDK లేదు. ఇది Logitech Gaming Software 8.55 లేదా ఆ తరువాతిదితో పాటు ఇన్స్టాల్ అవుతుంది.</value></data>
@@ -1223,7 +1223,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>మీరు మూసివేయి క్లిక్ చేసినప్పుడు లేదా Alt+F4 నొక్కినప్పుడు PadForgeను నడుస్తూ ఉంచండి. నిష్క్రమించడానికి సిస్టమ్ ట్రే మెనూలోని నిష్క్రమించు ఉపయోగించండి.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>విండోను మినిమైజ్ చేసినప్పుడు PadForgeను టాస్క్‌బార్‌లో కాకుండా నోటిఫికేషన్ ప్రాంతంలో ఉంచండి.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge ప్రారంభమైనప్పుడు విండో సిస్టమ్ ట్రేలో ఉంటుంది, సిస్టమ్ ట్రేకి మినిమైజ్ చేయి ఆఫ్ చేసి ఉంటే టాస్క్బార్లో మినిమైజ్ అయి ఉంటుంది. ఇది యథావిధిగా నడుస్తుంది, మ్యాప్ చేస్తుంది.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>మీరు Windows లోకి సైన్ ఇన్ అయినప్పుడు PadForge ను ఆటోమేటిక్‌గా ప్రారంభించండి. ఇది ఆన్‌లో ఉన్నంతసేపు, షార్ట్‌కట్, స్క్రిప్ట్ లేదా మరొక ప్రోగ్రామ్ నుండి కూడా PadForge Windows ప్రాంప్ట్ లేకుండా ప్రారంభమవుతుంది.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>మీరు Windows లోకి సైన్ ఇన్ అయినప్పుడు PadForge ను ఆటోమేటిక్‌గా ప్రారంభించండి.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge {0} నుండి నడుస్తోంది.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge ఒక్క కాపీ మాత్రమే నడిచేలా చేసే లాక్‌ను సృష్టించలేకపోయింది, కాబట్టి ప్రారంభం కాలేదు.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>ఎల్లప్పుడూ సిస్టమ్ ట్రేలో చూపించు</value></data>
@@ -1618,7 +1618,7 @@
   <data name="MacroAction_RunProgram_WorkingDir" xml:space="preserve"><value>వర్కింగ్ డైరెక్టరీ</value></data>
   <data name="MacroAction_RunProgram_WorkingDir_Tooltip" xml:space="preserve"><value>ఐచ్ఛికం. ప్రోగ్రామ్ తన ప్రస్తుత డైరెక్టరీగా ఉపయోగించే ఫోల్డర్. ప్రోగ్రామ్ ఫైల్ ఉన్న ఫోల్డర్ కాదు. డిఫాల్ట్ కోసం ఖాళీగా వదలండి.</value></data>
   <data name="MacroAction_Type_TextBlock" xml:space="preserve"><value>టెక్స్ట్ బ్లాక్</value></data>
-  <data name="MacroAction_TextBlock_Tooltip" xml:space="preserve"><value>మాక్రో నడిచినప్పుడు వచనాన్ని కీస్ట్రోక్లుగా టైప్ చేస్తుంది. ఉచ్చారణ చిహ్నాలు, CJK, ఎమోజీలతో సహా ఏ అక్షరాలైనా పని చేస్తాయి. కొత్త పంక్తులు Enter నొక్కుతాయి. అతికించిన ట్యాబ్ అక్షరాలు Tab నొక్కుతాయి (ఇక్కడ Tab టైప్ చేస్తే తదుపరి ఫీల్డ్కు వెళ్తుంది). కీ కలయికలకు కీ ప్రెస్ ఉపయోగించండి.</value></data>
+  <data name="MacroAction_TextBlock_Tooltip" xml:space="preserve"><value>మాక్రో నడిచినప్పుడు వచనాన్ని కీస్ట్రోక్లుగా టైప్ చేస్తుంది. ఉచ్చారణ చిహ్నాలు, CJK, ఎమోజీలతో సహా ఏ అక్షరాలైనా పని చేస్తాయి. కొత్త పంక్తులు Enter నొక్కుతాయి. అతికించిన ట్యాబ్ అక్షరాలు Tab నొక్కుతాయి (ఇక్కడ Tab టైప్ చేస్తే తదుపరి ఫీల్డ్కు వెళ్తుంది). కీ కలయికలకు కీ నొక్కు ఉపయోగించండి.</value></data>
   <data name="MacroAction_TextBlock_Format" xml:space="preserve"><value>"{0}" టైప్ చేయి</value></data>
   <data name="MacroAction_TextBlock_NoText" xml:space="preserve"><value>(వచనం లేదు)</value></data>
   <data name="MacroAction_TextBlock_Text" xml:space="preserve"><value>వచనం</value></data>
@@ -2029,9 +2029,9 @@
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>ఈ కంట్రోలర్ ఫోర్స్ ట్రిగ్గర్లపై ట్రిగ్గర్ ఫీడ్‌బ్యాక్ ప్రభావాలను కాన్ఫిగర్ చేయండి. వర్చువల్ DualSenseపై గేమ్ నుండి లేదా గేమ్ మోడ్ నుండి వచ్చే ట్రిగ్గర్ ప్రభావాలు ఆటోమేటిక్‌గా ప్లే అవుతాయి. ఇక్కడి సెట్టింగులు ఈ రెండూ రాయనప్పుడు నడిచే వినియోగదారు కాన్ఫిగర్ చేసిన పొరను జోడిస్తాయి.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>ఈ కంట్రోలర్‌పై ట్రిగ్గర్ ఫీడ్‌బ్యాక్ ప్రభావాలను కాన్ఫిగర్ చేయండి. దీని ట్రిగ్గర్లు వైబ్రేట్ అవుతాయి, ప్రతిఘటించవు, కాబట్టి ప్రతి ప్రభావం దాని పనిని అనుసరించే వైబ్రేషన్‌గా ప్లే అవుతుంది: ట్రిగ్గర్ విరిగే చోట ఒక ఉప్పెన, విల్లుకు పెరుగుదల మరియు విడుదల. వర్చువల్ DualSenseపై గేమ్ నుండి లేదా గేమ్ మోడ్ నుండి వచ్చే ట్రిగ్గర్ ప్రభావాలు ఆటోమేటిక్‌గా ప్లే అవుతాయి. ఇక్కడి సెట్టింగులు ఈ రెండూ రాయనప్పుడు నడిచే వినియోగదారు కాన్ఫిగర్ చేసిన పొరను జోడిస్తాయి.</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>స్టిక్లు</value></data>
-  <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>ప్రతి స్టిక్కు డెడ్ జోన్లు, యాంటీ-డెడ్ జోన్లు, సున్నితత్వ వక్రరేఖలు, మధ్య ఆఫ్సెట్ క్రమాంకనం. కింది ప్రతి విభాగం చురుకైన అవుట్పుట్పై ఒక అనలాగ్ స్టిక్ను లక్ష్యంగా చేసుకుంటుంది. ఎక్స్టెండెడ్ ప్రొఫైల్లకు నాలుగు స్టిక్ల వరకు ఉండవచ్చు. ప్రామాణిక గేమ్ప్యాడ్లకు రెండు ఉంటాయి.</value></data>
+  <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>ప్రతి స్టిక్కు డెడ్ జోన్లు, యాంటీ-డెడ్ జోన్లు, సున్నితత్వ వక్రరేఖలు, మధ్య ఆఫ్సెట్ క్రమాంకనం. కింది ప్రతి విభాగం చురుకైన అవుట్పుట్పై ఒక అనలాగ్ స్టిక్ను లక్ష్యంగా చేసుకుంటుంది. విస్తృత ప్రొఫైల్లకు నాలుగు స్టిక్ల వరకు ఉండవచ్చు. ప్రామాణిక గేమ్ప్యాడ్లకు రెండు ఉంటాయి.</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>ట్రిగ్గర్లు</value></data>
-  <data name="Pad_Triggers_Subtitle" xml:space="preserve"><value>ప్రతి ట్రిగ్గర్కు డెడ్ జోన్లు, యాంటీ-డెడ్ జోన్లు, గరిష్ఠ పరిధి స్కేలింగ్, సున్నితత్వ వక్రరేఖలు. ప్రతి ట్రిగ్గర్ కార్డ్ చురుకైన అవుట్పుట్పై ఒక ట్రిగ్గర్ అక్షాన్ని లక్ష్యంగా చేసుకుంటుంది. ఎక్స్టెండెడ్ ప్రొఫైల్లు స్టిక్లు, ట్రిగ్గర్ల మధ్య పంచుకునే ఎనిమిది అక్షాల వరకు చూపగలవు.</value></data>
+  <data name="Pad_Triggers_Subtitle" xml:space="preserve"><value>ప్రతి ట్రిగ్గర్కు డెడ్ జోన్లు, యాంటీ-డెడ్ జోన్లు, గరిష్ఠ పరిధి స్కేలింగ్, సున్నితత్వ వక్రరేఖలు. ప్రతి ట్రిగ్గర్ కార్డ్ చురుకైన అవుట్పుట్పై ఒక ట్రిగ్గర్ అక్షాన్ని లక్ష్యంగా చేసుకుంటుంది. విస్తృత ప్రొఫైల్లు స్టిక్లు, ట్రిగ్గర్ల మధ్య పంచుకునే ఎనిమిది అక్షాల వరకు చూపగలవు.</value></data>
   <data name="Pad_ForceFeedback_Header" xml:space="preserve"><value>ఫోర్స్ ఫీడ్బ్యాక్</value></data>
   <data name="Pad_ForceFeedback_Subtitle" xml:space="preserve"><value>గేమ్ నుండి వచ్చే ఫోర్స్ ఫీడ్బ్యాక్ ఈవెంట్లను PadForge ఎలా స్కేల్ చేస్తుందో, వాటిని భౌతిక కంట్రోలర్ రంబుల్ మోటార్లకు లేదా హాప్టిక్ యాక్చువేటర్లకు ఎలా పంపుతుందో సర్దుబాటు చేస్తుంది. ఆడియో రంబుల్ దానిపై సిస్టమ్ ఆడియోతో నడిచే పొరను జోడిస్తుంది.</value></data>
   <data name="Pad_Scope_Device" xml:space="preserve"><value>ఈ పరికరం</value></data>
@@ -2071,13 +2071,13 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>లైటింగ్</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>లైటింగ్</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>కేటాయించిన భౌతిక కంట్రోలర్పై లైట్ బార్ బేస్ రంగు మరియు ఆడియో ప్రవర్తనను సెట్ చేయండి. గేమ్ రాతలు ఎల్లప్పుడూ గెలుస్తాయి. లైట్ బార్ను ఏ గేమ్ నడపనప్పుడు వినియోగదారు సెట్టింగులు వర్తిస్తాయి.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>ప్లేయర్ సంఖ్యకు సెట్ చేసినప్పుడు, ప్యాడ్ నిష్క్రియంగా దాని వర్చువల్ కంట్రోలర్ ప్లేయర్ గుర్తింపును చూపుతుంది: లైట్ బార్పై Sony ప్లేయర్ రంగు (1 నీలం, 2 ఎరుపు, 3 ఆకుపచ్చ, 4 గులాబీ) మరియు DualSenseపై సరిపోలే ప్లేయర్ పిప్స్. ఒకే వర్చువల్ కంట్రోలర్లోని ప్రతి పరికరం ఒకే సంఖ్యను చూపుతుంది. ఒక గేమ్ లైటింగ్ రాసినప్పుడల్లా అది స్వాధీనం చేసుకుంటుంది. ఇక్కడ సెట్ చేసిన ఇతర ఏ మోడ్ అయినా ప్లేయర్ రంగును భర్తీ చేస్తుంది, ఆఫ్ లైట్ను పూర్తిగా చీకటి చేస్తుంది.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>కేటాయించిన భౌతిక కంట్రోలర్పై లైట్ బార్ బేస్ రంగు మరియు ఆడియో ప్రవర్తనను సెట్ చేయండి. లైట్ బార్ను ఏ గేమ్ నడపనప్పుడు వినియోగదారు సెట్టింగులు వర్తిస్తాయి.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>ప్లేయర్ సంఖ్యకు సెట్ చేసినప్పుడు, ప్యాడ్ నిష్క్రియంగా దాని వర్చువల్ కంట్రోలర్ ప్లేయర్ గుర్తింపును చూపుతుంది: లైట్ బార్పై Sony ప్లేయర్ రంగు (1 నీలం, 2 ఎరుపు, 3 ఆకుపచ్చ, 4 గులాబీ) మరియు DualSenseపై సరిపోలే ప్లేయర్ పిప్స్. ఒకే వర్చువల్ కంట్రోలర్లోని ప్రతి పరికరం ఒకే సంఖ్యను చూపుతుంది. ఇక్కడ సెట్ చేసిన ఇతర ఏ మోడ్ అయినా ప్లేయర్ రంగును భర్తీ చేస్తుంది, ఆఫ్ లైట్ను పూర్తిగా చీకటి చేస్తుంది.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>ఈ వర్చువల్ కంట్రోలర్ DualSense లైట్ బార్కు ఉండే అవే మోడ్లతో పరికరాన్ని వెలిగిస్తుంది, ఈ కంట్రోలర్కు మాత్రమే ఇక్కడ సెట్ చేయబడతాయి. PlayStation వర్చువల్ కంట్రోలర్పై, లైట్ బార్ను రాసే గేమ్ DualSenseపై చేసినట్లే స్వాధీనం చేసుకుంటుంది.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>ఈ పరికర లైటింగ్ను నియంత్రించు</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>లైటింగ్ నియంత్రణ</value></data>
   <data name="Pad_LightingControl_FoldHint" xml:space="preserve"><value>ఈ పరికర లైటింగ్ నియంత్రణ, లైటింగ్ పట్టు</value></data>
-  <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>ఆఫ్ చేస్తే ఈ వర్చువల్ కంట్రోలర్ పరికరాన్ని వెలిగించదు. విక్రేత వరుస, లేదా అదే సాఫ్ట్వేర్ ద్వారా వెలిగే అదే రకమైన మరో పరికరం, ఇంకా దాని రంగును సెట్ చేయవచ్చు. ఈ వర్చువల్ కంట్రోలర్పై Set Chroma Color మాక్రో ఇంకా Razer పరికరానికి రంగు వేస్తుంది.</value></data>
+  <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>ఆఫ్ చేస్తే ఈ వర్చువల్ కంట్రోలర్ పరికరాన్ని వెలిగించదు. విక్రేత వరుస, లేదా అదే సాఫ్ట్వేర్ ద్వారా వెలిగే అదే రకమైన మరో పరికరం, ఇంకా దాని రంగును సెట్ చేయవచ్చు. ఈ వర్చువల్ కంట్రోలర్పై క్రోమా రంగు సెట్ చేయి మాక్రో ఇంకా Razer పరికరానికి రంగు వేస్తుంది.</value></data>
   <data name="Pad_Lighting_ClaimLevel" xml:space="preserve"><value>లైటింగ్ పట్టు</value></data>
   <data name="Pad_Lighting_ClaimLevel_Colors" xml:space="preserve"><value>రంగులు మాత్రమే</value></data>
   <data name="Pad_Lighting_ClaimLevel_Power" xml:space="preserve"><value>రంగులు మరియు లైటింగ్ పవర్</value></data>
@@ -2125,7 +2125,7 @@
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>మౌస్ప్యాడ్లు, హెడ్సెట్లు మరియు హెడ్సెట్ స్టాండ్లు</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>గేమ్లు లైటింగ్ రాసినప్పుడల్లా అవి స్వాధీనం చేసుకుంటాయి.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>గేమ్ రంగును ఉంచు</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>గేమ్ సెట్ చేసిన లైటింగ్‌ను ఈ పరికరం ఎంతసేపు ఉంచుతుందో. రంబుల్‌తో సహా గేమ్ పంపిన ఏ రకమైన చివరి అవుట్‌పుట్ నుండైనా ఇది లెక్కించబడుతుంది. ఆ తర్వాత ప్లేయర్ రంగు తిరిగి వస్తుంది. “గేమ్ మూసే వరకు” ఎంచుకుంటే గేమ్ ప్రోగ్రామ్ ముగిసే వరకు లైటింగ్ అలాగే ఉంటుంది. అది ఏ ప్రోగ్రామో PadForge గుర్తించలేకపోతే, లైటింగ్‌ను 15 సెకన్ల పాటు ఉంచుతుంది.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>గేమ్ సెట్ చేసిన లైటింగ్‌ను ఈ పరికరం ఎంతసేపు ఉంచుతుందో. రంబుల్‌తో సహా గేమ్ పంపిన ఏ రకమైన చివరి అవుట్‌పుట్ నుండైనా ఇది లెక్కించబడుతుంది. ఆ తర్వాత ప్లేయర్ రంగు తిరిగి వస్తుంది. “గేమ్ మూసే వరకు” ఎంచుకుంటే గేమ్ ప్రోగ్రామ్ నడుస్తున్నంత సేపు లైటింగ్ అలాగే ఉంటుంది, గేమ్ చివరి అవుట్‌పుట్ తర్వాత కనీసం 15 సెకన్ల పాటు కూడా ఉంటుంది. అది ఏ ప్రోగ్రామో PadForge గుర్తించలేకపోతే, లైటింగ్ ఆ 15 సెకన్ల పాటు ఉంటుంది.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>గేమ్ మూసే వరకు</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>హెక్స్</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>ఆరు అంకెల హెక్స్ రంగును (RRGGBB లేదా #RRGGBB) నమోదు చేసి, వర్తింపజేయడానికి Enter నొక్కండి లేదా వెలుపల క్లిక్ చేయండి.</value></data>
@@ -2308,7 +2308,7 @@
   <data name="Pad_ExtendedClone_NoDevice" xml:space="preserve"><value>క్లోన్ చేయడానికి ఈ స్లాట్లో ఒక పరికరాన్ని ఎంచుకోండి.</value></data>
   <data name="Pad_ExtendedClone_NoInputs" xml:space="preserve"><value>ఎంచుకున్న పరికరం క్లోన్ చేయడానికి అక్షాలు, బటన్లు లేదా హ్యాట్లను చూపడం లేదు.</value></data>
   <data name="Pad_ExtendedClone_Confirm_Format" xml:space="preserve"><value>{0} ను ఈ స్లాట్పై 1:1 పాస్త్రూగా క్లోన్ చేయాలా? లేఅవుట్ {1}, {2} మరియు {3} అవుతుంది, మరియు ఈ స్లాట్లో ఈ పరికర వరుసలు దాని స్వంత ఇన్పుట్లతో భర్తీ అవుతాయి.</value></data>
-  <data name="Pad_ExtendedClone_Overflow_Format" xml:space="preserve"><value>ఈ పరికరానికి ఎక్స్టెండెడ్ కంట్రోలర్ మోయగలిగిన దానికంటే ఎక్కువ ఇన్పుట్లు ఉన్నాయి. {1} లో {0}, {3} లో {2}, {5} లో {4} మ్యాప్ చేయబడ్డాయి. మిగిలినవి మ్యాప్ చేయకుండా వదిలివేయబడ్డాయి.</value></data>
+  <data name="Pad_ExtendedClone_Overflow_Format" xml:space="preserve"><value>ఈ పరికరానికి విస్తృత కంట్రోలర్ మోయగలిగిన దానికంటే ఎక్కువ ఇన్పుట్లు ఉన్నాయి. {1} లో {0}, {3} లో {2}, {5} లో {4} మ్యాప్ చేయబడ్డాయి. మిగిలినవి మ్యాప్ చేయకుండా వదిలివేయబడ్డాయి.</value></data>
   <data name="ManageProfiles_Title" xml:space="preserve"><value>కంట్రోలర్ ప్రీసెట్లు</value></data>
   <data name="ManageProfiles_Description" xml:space="preserve"><value>PadForge అందించని కంట్రోలర్ కోసం ఫైల్ నుండి లేదా కంట్రోలర్ నుండే ప్రీసెట్ జోడించండి.</value></data>
   <data name="ManageProfiles_Imported" xml:space="preserve"><value>దిగుమతి చేసినవి</value></data>
@@ -2413,9 +2413,9 @@
   <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>సున్నితత్వాన్ని రీసెట్ చేయి</value></data>
   <data name="Common_Reset_DeadZone" xml:space="preserve"><value>డెడ్ జోన్‌ను రీసెట్ చేయి</value></data>
   <data name="Macro_Reset_HoldTime" xml:space="preserve"><value>హోల్డ్ సమయాన్ని రీసెట్ చేయి</value></data>
-  <data name="Macro_Reset_PressWindow" xml:space="preserve"><value>ప్రెస్ విండోను రీసెట్ చేయి</value></data>
+  <data name="Macro_Reset_PressWindow" xml:space="preserve"><value>నొక్కు విండోను రీసెట్ చేయి</value></data>
   <data name="Macro_Reset_Interval" xml:space="preserve"><value>విరామాన్ని రీసెట్ చేయి</value></data>
-  <data name="Macro_Reset_SlowInterval" xml:space="preserve"><value>నెమ్మది విరామాన్ని రీసెట్ చేయి</value></data>
+  <data name="Macro_Reset_SlowInterval" xml:space="preserve"><value>స్లో ఇంటర్వెల్ రీసెట్ చేయి</value></data>
   <data name="Macro_Reset_InsetX" xml:space="preserve"><value>ఇన్‌సెట్ X ను రీసెట్ చేయి</value></data>
   <data name="Macro_Reset_InsetY" xml:space="preserve"><value>ఇన్‌సెట్ Y ను రీసెట్ చేయి</value></data>
   <data name="Macro_Reset_RampStart" xml:space="preserve"><value>ర్యాంప్ ప్రారంభాన్ని రీసెట్ చేయి</value></data>
@@ -3263,9 +3263,9 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>త్వరణం</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>రేటుపై ఆధారపడిన గెయిన్. 0 = ఆఫ్ (రేఖీయ స్కేలింగ్). ఎక్కువ విలువలు నెమ్మది కదలికలను మార్పు లేకుండా పంపుతూ వేగవంతమైన కదలికలను పెంచుతాయి. ఖచ్చితమైన లక్ష్యాన్ని శీఘ్ర మలుపులతో కలపడానికి ఉపయోగపడుతుంది.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>అవుట్‌పుట్ వక్రరేఖ</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>ప్రతిస్పందనను మార్చి రూపొందిస్తుంది. Linear = మార్పు లేకుండా పంపుతుంది. Aggressive = x² (నెమ్మది నెమ్మదిగానే ఉంటుంది, వేగం పెరుగుతుంది). Relaxed = √x (నెమ్మది పెరుగుతుంది, వేగం సంతృప్తమవుతుంది). Wide / ExtraWide, Aggressive మరియు సంతృప్త వక్రరేఖల మధ్య ఉంటాయి. త్వరణంతో కలిసి పనిచేస్తుంది.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>ప్రతిస్పందనను మార్చి రూపొందిస్తుంది. సరళం = మార్పు లేకుండా పంపుతుంది. తీవ్రం = x² (నెమ్మది నెమ్మదిగానే ఉంటుంది, వేగం పెరుగుతుంది). సడలింపు = √x (నెమ్మది పెరుగుతుంది, వేగం సంతృప్తమవుతుంది). వెడల్పు / అదనపు వెడల్పు, తీవ్రం మరియు సంతృప్త వక్రరేఖల మధ్య ఉంటాయి. త్వరణంతో కలిసి పనిచేస్తుంది.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>యూనిట్లు</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>సున్నితత్వ యూనిట్ ప్రదర్శన. Multiplier అంతర్గత × స్కేల్ (1 = ఆధార స్థాయి). DegPerScreenTurn Steam శైలి: ఒక పూర్తి స్క్రీన్ మలుపుకు భౌతిక కంట్రోలర్ భ్రమణ డిగ్రీలు.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>సున్నితత్వ యూనిట్ ప్రదర్శన. “గుణకం” అంతర్గత × స్కేల్ (1 = ఆధార స్థాయి). “స్క్రీన్ తిరుగుడుకు డిగ్రీలు” Steam శైలి: ఒక పూర్తి స్క్రీన్ మలుపుకు భౌతిక కంట్రోలర్ భ్రమణ డిగ్రీలు.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>ఈజీ ఎయిమ్ థ్రెషోల్డ్</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>ఎంగేజ్ స్టిక్ విక్షేపం (0–100%) దీని కంటే తక్కువగా ఉన్నప్పుడు గైరో అవుట్పుట్ సున్నా అవుతుంది. 0 = ఎల్లప్పుడూ ఆన్. Steam యొక్క “లక్ష్యం చేస్తున్నప్పుడు గైరో ఆన్” అనుభూతి. వినియోగదారు ఆ స్టిక్ను థ్రెషోల్డ్ దాటి నెట్టినప్పుడు మాత్రమే గైరో పనిచేస్తుంది.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>గైరో</value></data>
@@ -3279,7 +3279,7 @@
   <data name="Pad_Gyro_Space_Header" xml:space="preserve"><value>రిఫరెన్స్ ఫ్రేమ్</value></data>
   <data name="Pad_GyroSpace_FoldHint" xml:space="preserve"><value>లోకల్, ప్లేయర్ లేదా వరల్డ్</value></data>
   <data name="Settings_GyroSpace" xml:space="preserve"><value>స్పేస్</value></data>
-  <data name="Settings_GyroSpace_Tooltip" xml:space="preserve"><value>గైరో కదలికను ఎలా అర్థం చేసుకోవాలి. Local ముడి కంట్రోలర్ అక్షాలను ఉపయోగిస్తుంది. Player క్షితిజ సమాంతర కదలికను వాస్తవ ప్రపంచపు నిలువు దిశ (గురుత్వాకర్షణ) పైకి ప్రొజెక్ట్ చేస్తుంది, కాబట్టి మీరు ప్యాడ్ను ఎలా పట్టుకున్నా అదే మణికట్టు తిప్పడం ఎల్లప్పుడూ కెమెరాను తిప్పుతుంది. World అదనంగా నిలువు కదలికను ప్రపంచ అక్షాలపైకి మళ్లీ ప్రొజెక్ట్ చేస్తుంది.</value></data>
+  <data name="Settings_GyroSpace_Tooltip" xml:space="preserve"><value>గైరో కదలికను ఎలా అర్థం చేసుకోవాలి. “లోకల్” ముడి కంట్రోలర్ అక్షాలను ఉపయోగిస్తుంది. “ప్లేయర్” క్షితిజ సమాంతర కదలికను వాస్తవ ప్రపంచపు నిలువు దిశ (గురుత్వాకర్షణ) పైకి ప్రొజెక్ట్ చేస్తుంది, కాబట్టి మీరు ప్యాడ్ను ఎలా పట్టుకున్నా అదే మణికట్టు తిప్పడం ఎల్లప్పుడూ కెమెరాను తిప్పుతుంది. “వరల్డ్” అదనంగా నిలువు కదలికను ప్రపంచ అక్షాలపైకి మళ్లీ ప్రొజెక్ట్ చేస్తుంది.</value></data>
   <data name="Settings_MotionGrip" xml:space="preserve"><value>పట్టుకునే విధానం</value></data>
   <data name="Settings_MotionGrip_Tooltip" xml:space="preserve"><value>కంట్రోలర్ను ఎలా పట్టుకుంటారు. Pointing డ్రైవర్ అందించే ఫ్రేమ్ను ఉంచుతుంది: స్క్రీన్ వైపు గురిపెట్టిన Wii Remote. Sideways అంటే రిమోట్ను చదునుగా తిప్పి, దాని పై అంచు ఎడమవైపు, ముఖం పైకే ఉండటం, NES శైలి పట్టు. Wii Wheel అంటే పై అంచు ఎడమవైపు, ముఖం మీ వైపు తిరిగి ఉండటం, వీల్ షెల్ పట్టు. Upright అంటే రిమోట్ పైకప్పు వైపు చూపడం. ప్రతి ఒక్కటి గైరో, యాక్సిలరోమీటర్, గురుత్వాకర్షణలను కలిపి తిప్పుతుంది, మ్యాపింగ్ల కోసం మరియు వర్చువల్ కంట్రోలర్ నివేదించే మోషన్ కోసం. D-ప్యాడ్ కూడా అదే ఫ్రేమ్ను అనుసరిస్తుంది, కాబట్టి ఆ పట్టులో పైకి అంటే పైకే.</value></data>
   <data name="Settings_GyroInvertPitch" xml:space="preserve"><value>పిచ్ విలోమం (Y)</value></data>
@@ -3517,7 +3517,7 @@
   <data name="Mapping_Preview_Waits_Format" xml:space="preserve"><value>{0} నొక్కి ఉన్నప్పుడు కదులుతుంది.</value></data>
   <data name="Devices_MouseDpi" xml:space="preserve"><value>మౌస్ DPI</value></data>
   <data name="Devices_MouseDpi_Tooltip" xml:space="preserve"><value>తయారీదారు సాఫ్ట్‌వేర్ సెట్ చేసినట్లు, ఈ మౌస్ కదిలే ప్రతి అంగుళానికి నివేదించే కౌంట్లు.</value></data>
-  <data name="Devices_MouseDpi_Note" xml:space="preserve"><value>DPI సెట్ చేస్తే, Mouse Travel దాని దూరాన్ని సెంటీమీటర్లలో కూడా చూపుతుంది. 0 అంటే సెట్ చేయలేదు.</value></data>
+  <data name="Devices_MouseDpi_Note" xml:space="preserve"><value>DPI సెట్ చేస్తే, మౌస్ కదలిక దాని దూరాన్ని సెంటీమీటర్లలో కూడా చూపుతుంది. 0 అంటే సెట్ చేయలేదు.</value></data>
   <data name="Mapping_IrPointerX" xml:space="preserve"><value>IR పాయింటర్ X</value></data>
   <data name="Mapping_IrPointerY" xml:space="preserve"><value>IR పాయింటర్ Y</value></data>
   <data name="Mapping_JoyConIrBrightness" xml:space="preserve"><value>IR ప్రకాశం</value></data>
@@ -3796,11 +3796,11 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="Pad_ResetMuteLedMode" xml:space="preserve"><value>మ్యూట్ LED మోడ్ రీసెట్ చేయి</value></data>
   <data name="Pad_ResetLightbarPeriod" xml:space="preserve"><value>వ్యవధి రీసెట్ చేయి</value></data>
   <data name="Pad_ResetLightbarRainbowBrightness" xml:space="preserve"><value>ప్రకాశం రీసెట్ చేయి</value></data>
-  <data name="Pad_ResetLightbarInputHold" xml:space="preserve"><value>పల్స్ హోల్డ్ రీసెట్ చేయి</value></data>
+  <data name="Pad_ResetLightbarInputHold" xml:space="preserve"><value>పల్స్ నిలుపుదలను రీసెట్ చేయి</value></data>
   <data name="Pad_ResetLightbarInputDecay" xml:space="preserve"><value>పల్స్ క్షీణత రీసెట్ చేయి</value></data>
   <data name="Pad_ResetAudioLightbarSensitivity" xml:space="preserve"><value>సున్నితత్వం రీసెట్ చేయి</value></data>
-  <data name="Pad_ResetAudioLowToMidPercent" xml:space="preserve"><value>లో-టు-మిడ్ సరిహద్దు రీసెట్ చేయి</value></data>
-  <data name="Pad_ResetAudioMidToHighPercent" xml:space="preserve"><value>మిడ్-టు-హై సరిహద్దు రీసెట్ చేయి</value></data>
+  <data name="Pad_ResetAudioLowToMidPercent" xml:space="preserve"><value>తక్కువ-మధ్య సరిహద్దు రీసెట్ చేయి</value></data>
+  <data name="Pad_ResetAudioMidToHighPercent" xml:space="preserve"><value>మధ్య-ఎక్కువ సరిహద్దు రీసెట్ చేయి</value></data>
   <data name="Pad_ResetAudioCrossFadePercent" xml:space="preserve"><value>క్రాస్ ఫేడ్ వెడల్పు రీసెట్ చేయి</value></data>
   <data name="Pad_ResetLightbarRed" xml:space="preserve"><value>ఎరుపు రీసెట్ చేయి</value></data>
   <data name="Pad_ResetLightbarGreen" xml:space="preserve"><value>ఆకుపచ్చ రీసెట్ చేయి</value></data>
@@ -3830,9 +3830,9 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="Pad_Mapping_Accel_Tooltip" xml:space="preserve"><value>ఈ ఇన్‌పుట్‌పై వేగవంతమైన కదలిక పెంచబడుతుంది, నెమ్మదైన కదలిక మారకుండా వెళ్తుంది. 0 ప్రతిస్పందనను సమంగా ఉంచుతుంది. దిగుమతులు స్టిక్‌లో ఉన్న అడ్డు వరుసలపై Steam మౌస్ త్వరణాన్ని ఇక్కడికి తెస్తాయి.</value></data>
   <data name="Pad_InvertOutput_Tooltip" xml:space="preserve"><value>ఈ ఇన్‌పుట్ ఫలితాన్ని తిప్పుతుంది. సగం-అక్షం మూలంపై, విలోమ బాక్స్ అక్షంలోని ఏ సగాన్ని చదవాలో ఎంచుకుంటుంది, కాబట్టి అవుట్‌పుట్ దిశను తిప్పేది ఈ నియంత్రణే.</value></data>
   <data name="Pad_Either_Tooltip" xml:space="preserve"><value>సగం ఆన్‌లో ఉన్నప్పుడు, మధ్య నుండి ఏ దిశలోనైనా డెడ్ జోన్ దాటి విక్షేపం చెందితే ఫైర్ అవుతుంది (విలోమానికి ప్రభావం ఉండదు).</value></data>
-  <data name="Macro_SysVolumeHint" xml:space="preserve"><value>ఎంచుకున్న అక్షాన్ని (0–100%) వాల్యూమ్ పరిమితికి స్కేల్ చేసి, Windows సిస్టమ్ వాల్యూమ్‌తో నిరంతరం మ్యాప్ చేస్తుంది. "ఎల్లప్పుడూ" ట్రిగ్గర్‌తో, లేదా "నొక్కి ఉంచినంత సేపు" + "వదిలే వరకు"తో బటన్/అక్షం ట్రిగ్గర్‌తో వాడండి.</value></data>
-  <data name="Macro_AppVolumeHint" xml:space="preserve"><value>Windows వాల్యూమ్ మిక్సర్‌లో ఒక నిర్దిష్ట అప్లికేషన్ వాల్యూమ్‌ను నియంత్రిస్తుంది, వాల్యూమ్ పరిమితికి స్కేల్ చేసి. ప్రాసెస్ పేరు ఇవ్వండి (టాస్క్ మేనేజర్‌లో కనిపిస్తుంది). "ఎల్లప్పుడూ" ట్రిగ్గర్‌తో, లేదా "నొక్కి ఉంచినంత సేపు" + "వదిలే వరకు"తో బటన్/అక్షం ట్రిగ్గర్‌తో వాడండి.</value></data>
-  <data name="Macro_MouseMoveHint" xml:space="preserve"><value>ఎంచుకున్న అక్షాన్ని మౌస్ కదలిక (లేదా స్క్రోల్)తో నిరంతరం మ్యాప్ చేస్తుంది. "ఎల్లప్పుడూ" ట్రిగ్గర్‌తో, లేదా "నొక్కి ఉంచినంత సేపు" + "వదిలే వరకు"తో బటన్/అక్షం ట్రిగ్గర్‌తో వాడండి. స్టిక్ నుండి మౌస్‌కు రెండు చర్యలు సృష్టించండి: ఒకటి X అక్షానికి, ఒకటి Y అక్షానికి.</value></data>
+  <data name="Macro_SysVolumeHint" xml:space="preserve"><value>ఎంచుకున్న అక్షాన్ని (0–100%) వాల్యూమ్ పరిమితికి స్కేల్ చేసి, Windows సిస్టమ్ వాల్యూమ్‌తో నిరంతరం మ్యాప్ చేస్తుంది. "ఎల్లప్పుడూ" ట్రిగ్గర్‌తో, లేదా "నొక్కి ఉన్నంతసేపు" + "విడుదల చేసే వరకు"తో బటన్/అక్షం ట్రిగ్గర్‌తో వాడండి.</value></data>
+  <data name="Macro_AppVolumeHint" xml:space="preserve"><value>Windows వాల్యూమ్ మిక్సర్‌లో ఒక నిర్దిష్ట అప్లికేషన్ వాల్యూమ్‌ను నియంత్రిస్తుంది, వాల్యూమ్ పరిమితికి స్కేల్ చేసి. ప్రాసెస్ పేరు ఇవ్వండి (టాస్క్ మేనేజర్‌లో కనిపిస్తుంది). "ఎల్లప్పుడూ" ట్రిగ్గర్‌తో, లేదా "నొక్కి ఉన్నంతసేపు" + "విడుదల చేసే వరకు"తో బటన్/అక్షం ట్రిగ్గర్‌తో వాడండి.</value></data>
+  <data name="Macro_MouseMoveHint" xml:space="preserve"><value>ఎంచుకున్న అక్షాన్ని మౌస్ కదలిక (లేదా స్క్రోల్)తో నిరంతరం మ్యాప్ చేస్తుంది. "ఎల్లప్పుడూ" ట్రిగ్గర్‌తో, లేదా "నొక్కి ఉన్నంతసేపు" + "విడుదల చేసే వరకు"తో బటన్/అక్షం ట్రిగ్గర్‌తో వాడండి. స్టిక్ నుండి మౌస్‌కు రెండు చర్యలు సృష్టించండి: ఒకటి X అక్షానికి, ఒకటి Y అక్షానికి.</value></data>
   <data name="Macro_InvertAxis" xml:space="preserve"><value>అక్షం విలోమం చేయి</value></data>
   <data name="Macro_ShowVolumeOsd" xml:space="preserve"><value>వాల్యూమ్ సూచిక చూపించు</value></data>
   <data name="Macro_AxisDirection" xml:space="preserve"><value>దిశ</value></data>
@@ -4085,8 +4085,8 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="Pad_Shift_BaseTabLabel" xml:space="preserve"><value>బేస్</value></data>
   <data name="Pad_Shift_DialogTitle" xml:space="preserve"><value>షిఫ్ట్ లేయర్</value></data>
   <data name="Pad_Shift_BaseConfigTitle" xml:space="preserve"><value>బేస్ కాన్ఫిగర్ చేయి</value></data>
-  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>షిఫ్ట్ లేయర్ ఫ్లైఔట్‌లో, లేయర్ల వరుసలో కనిపించే బేస్ లేయర్ పేరు, ఐకాన్, రంగు.</value></data>
-  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>షిఫ్ట్ లేయర్ ఫ్లైఔట్‌లో, లేయర్ల వరుసలో కనిపించే బేస్ లేయర్ పేరు, ఐకాన్, రంగు, అలాగే ఫ్లైఅవుట్ వాటిని ఎంతసేపు చూపుతుందో.</value></data>
+  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>షిఫ్ట్ లేయర్ ఫ్లైఅవుట్‌లో, లేయర్ల వరుసలో కనిపించే బేస్ లేయర్ పేరు, ఐకాన్, రంగు.</value></data>
+  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>షిఫ్ట్ లేయర్ ఫ్లైఅవుట్‌లో, లేయర్ల వరుసలో కనిపించే బేస్ లేయర్ పేరు, ఐకాన్, రంగు, అలాగే ఫ్లైఅవుట్ వాటిని ఎంతసేపు చూపుతుందో.</value></data>
   <data name="Pad_Shift_LayerName" xml:space="preserve"><value>లేయర్ పేరు</value></data>
   <data name="Pad_Shift_NameLabel" xml:space="preserve"><value>పేరు</value></data>
   <data name="Pad_Shift_HeldWith" xml:space="preserve"><value>దీనితో పట్టుకోవాలి</value></data>
@@ -4114,7 +4114,7 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="Pad_Shift_Rename" xml:space="preserve"><value>లేయర్ పేరు మార్చండి…</value></data>
   <data name="Pad_Shift_Color" xml:space="preserve"><value>లేయర్ రంగు</value></data>
   <data name="Pad_ResetLayerColor" xml:space="preserve"><value>లేయర్ రంగు రీసెట్ చేయి</value></data>
-  <data name="Pad_Shift_Icon_Tooltip" xml:space="preserve"><value>ఈ లేయర్ క్రియాశీలంగా ఉన్నప్పుడు ఫ్లైఔట్లో చూపడానికి ఎమోజీ లేదా చిత్రాన్ని ఎంచుకోండి.</value></data>
+  <data name="Pad_Shift_Icon_Tooltip" xml:space="preserve"><value>ఈ లేయర్ క్రియాశీలంగా ఉన్నప్పుడు ఫ్లైఅవుట్లో చూపడానికి ఎమోజీ లేదా చిత్రాన్ని ఎంచుకోండి.</value></data>
   <data name="Pad_Shift_Icon_Reset" xml:space="preserve"><value>డిఫాల్ట్కు రీసెట్ చేయి (⇧)</value></data>
   <data name="Pad_Shift_Copy" xml:space="preserve"><value>లేయర్ వరుసలను కాపీ చేయి</value></data>
   <data name="Pad_Shift_Paste" xml:space="preserve"><value>వరుసలను లేయర్లో అతికించు</value></data>
@@ -4400,7 +4400,7 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="Macro_Sound_Preview" xml:space="preserve"><value>ప్రివ్యూ</value></data>
   <data name="Macro_Sound_Volume_Label" xml:space="preserve"><value>వాల్యూమ్</value></data>
   <data name="Macro_Sound_Loop" xml:space="preserve"><value>ఆపే వరకు లూప్ చేయి</value></data>
-  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>శబ్దాలను ఆపు చర్య నడిచే వరకు శబ్దాన్ని పునరావృతం చేయండి. "నొక్కి ఉంచినంత సేపు" లేదా "వదిలే వరకు" మాక్రోలలో అయితే ట్రిగ్గర్ను వదిలే వరకు.</value></data>
+  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>శబ్దాలను ఆపు చర్య నడిచే వరకు శబ్దాన్ని పునరావృతం చేయండి. "నొక్కి ఉన్నంతసేపు" లేదా "విడుదల చేసే వరకు" మాక్రోలలో అయితే ట్రిగ్గర్ను వదిలే వరకు.</value></data>
   <data name="Pad_Audio_Mirror" xml:space="preserve"><value>సిస్టమ్ ఆడియోను కంట్రోలర్ స్పీకర్కు ప్రతిబింబించు</value></data>
   <data name="Pad_Audio_Engage_Label" xml:space="preserve"><value>ప్రతిబింబించిన ఆడియోను ప్లే చేయి</value></data>
   <data name="Pad_ResetMirrorEngageMode" xml:space="preserve"><value>ఎంగేజ్ మోడ్ రీసెట్ చేయి</value></data>
@@ -4451,7 +4451,7 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>ప్యాకేజీ కోసం సౌండ్ ఫైల్లను ఎంచుకోండి</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>మాక్రో</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>ఈ సెల్ ట్రిగ్గర్ చేసే మాక్రో. సెల్ ఫైర్ అయ్యేటప్పుడు మాక్రో సొంత ట్రిగ్గర్ మోడ్ వర్తిస్తుంది.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>ఈ సెల్ తెరిచే మెనూ. ఈ మెనూ మూసుకుంటుంది, ఎంచుకున్న మెనూ దాని దీనితో తెరుచుకుంటుంది నొక్కినట్లుగా తెరుచుకుంటుంది. ఎంచుకున్న మెనూ దాని సొంత సెట్టింగ్‌ల ప్రకారం మూసుకుంటుంది. దాని లేయర్ యాక్టివ్‌గా లేనప్పుడు, సెల్ ఏమీ చేయదు.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>ఈ సెల్ తెరిచే మెనూ. ఈ మెనూ మూసుకుంటుంది, ఎంచుకున్న మెనూ దాని దీనితో తెరుచుకుంటుంది నొక్కినట్లుగా తెరుచుకుంటుంది. ఎంచుకున్న మెనూ దాని సొంత సెట్టింగ్‌ల ప్రకారం మూసుకుంటుంది. దాని లేయర్ యాక్టివ్‌గా లేనప్పుడు, సెల్ ఏమీ చేయదు. ఈ స్లాట్‌కు కేటాయించిన పరికరం నడిపించగలిగినప్పుడు మాత్రమే రేడియల్ రింగ్, టచ్ గ్రిడ్ లేదా హాట్ బార్ మెనూ తెరుచుకుంటుంది.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>ఈ సెల్ చిహ్నాన్ని ఎంచుకోండి: ఎమోజీ, ఐకాన్ ప్యాకేజీలోని ఒక ఎంట్రీ లేదా ఇమేజ్ ఫైల్.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>చిహ్నం లేదు</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>ఒక చిహ్నాన్ని ఎంచుకోండి</value></data>
@@ -4551,7 +4551,7 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
     <value>ఈ గుర్తింపును అన్లాక్ చేయడానికి మీ రిమోట్ లింక్ పాస్వర్డ్ నమోదు చేయండి.</value>
   </data>
   <data name="RemoteLink_StatusWrongMachine" xml:space="preserve">
-    <value>రిమోట్ లింక్ గుర్తింపు మరొక PC కి భద్రపరచబడింది. దానిని తరలించడానికి అసలు PC లో పోర్టబుల్ మోడ్కు మారండి.</value>
+    <value>రిమోట్ లింక్ గుర్తింపు మరొక PC కి లాక్ చేయబడింది. దానిని తరలించడానికి అసలు PC లో పోర్టబుల్ మోడ్కు మారండి.</value>
   </data>
   <data name="RemoteLink_StatusWrongPassword" xml:space="preserve">
     <value>రిమోట్ లింక్ పాస్వర్డ్ తప్పు.</value>
@@ -4635,7 +4635,7 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions, DependencyInjection.Abstractions, వీటిపై MCP C# SDK నిర్మించబడింది, రచన Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>రిమోట్ ప్లే సూచనలు</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>రిమోట్ ప్లే చిత్రాన్ని, శబ్దాన్ని ఎలా పంపుతుంది, ఇన్‌పుట్‌ను ఎలా స్వీకరిస్తుంది, ఎలా కనెక్ట్ అవుతుంది అనేది Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) మరియు దాని nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) మరియు ZeroTier (MPL-2.0) నుండి చదవబడింది. డాక్యుమెంటేషన్ మాత్రమే, కోడ్ ఏదీ పంపిణీ చేయబడదు.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>రిమోట్ ప్లే చిత్రాన్ని, శబ్దాన్ని ఎలా పంపుతుంది, ఇన్‌పుట్‌ను ఎలా స్వీకరిస్తుంది, ఎలా కనెక్ట్ అవుతుంది అనేది Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) మరియు దాని nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) మరియు ZeroTier (MPL-2.0) నుండి చదవబడింది. డాక్యుమెంటేషన్ మాత్రమే, కోడ్ ఏదీ పంపిణీ చేయబడదు.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner సూచనలు</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server ద్వారా చూపే ఓవర్‌లేలు, RivaTuner SDK యొక్క RTSSSharedMemory.h (లైసెన్స్ ప్రచురించబడలేదు) లేఅవుట్‌లో, CapFrameX (MIT) మరియు RTSSSharedMemoryNET (LGPL-3.0) రాసే విధంగా, Handheld Companion మరియు steam-deck-tools (CC BY-NC-SA 4.0) నడిపే విధంగా రాయబడ్డాయి. డాక్యుమెంటేషన్ మాత్రమే, కోడ్ ఏదీ పంపిణీ చేయబడదు.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>ప్రోగ్రామ్ సంతకందారు సూచనలు</value></data>
@@ -4898,7 +4898,7 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>మెనూ తెరువు</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>క్రోమా రంగు సెట్ చేయి</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>ఈ వర్చువల్ కంట్రోలర్కు కేటాయించిన Razer పరికరాలను, వాటి రకాలకు చెందిన ఇతర అన్ని Razer పరికరాలను, చర్య నడిచేంత సేపు ఒకే రంగులో వెలిగిస్తుంది.</value></data>
-  <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>పైన ఉన్న వ్యవధి కోసం, ఈ వర్చువల్ కంట్రోలర్కు కేటాయించిన Razer పరికరాలపై, వాటి రకాలకు చెందిన ఇతర అన్ని Razer పరికరాలపై, లేదా Razer Chroma వరుసను కేటాయిస్తే ప్రతి Razer పరికరంపై ఈ రంగును వెలిగిస్తుంది. ఏ వర్చువల్ కంట్రోలర్ అయినా లైటింగ్ &amp; ఆడియో విభాగంలో సెట్ చేసే లైటింగ్ను ఇది మించిపోతుంది, ఆ తర్వాత లైటింగ్ను తిరిగి ఇస్తుంది. ట్రిగ్గర్ పట్టుకున్నంత సేపు రంగును ఉంచడానికి, నొక్కి ఉంచినంత సేపు, విడిచే వరకు ఎంపికతో కలిపి ఉపయోగించండి. రెండు మాక్రోలు ఒకేసారి రంగు వేస్తే, జాబితాలో కింద ఉన్నది నెగ్గుతుంది, కాబట్టి పూర్తి నొక్కు మాక్రోను దాని సాఫ్ట్ నొక్కు జోడీ కింద ఉంచండి. రెండు వర్చువల్ కంట్రోలర్లపై మాక్రోలు ఒకే రకం Razer పరికరానికి రంగు వేస్తే, చిన్న ప్లేయర్ సంఖ్య నెగ్గుతుంది. Razer Synapse నడుస్తూ ఉండాలి.</value></data>
+  <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>పైన ఉన్న వ్యవధి కోసం, ఈ వర్చువల్ కంట్రోలర్కు కేటాయించిన Razer పరికరాలపై, వాటి రకాలకు చెందిన ఇతర అన్ని Razer పరికరాలపై, లేదా Razer Chroma వరుసను కేటాయిస్తే ప్రతి Razer పరికరంపై ఈ రంగును వెలిగిస్తుంది. ఏ వర్చువల్ కంట్రోలర్ అయినా లైటింగ్ &amp; ఆడియో విభాగంలో సెట్ చేసే లైటింగ్ను ఇది మించిపోతుంది, ఆ తర్వాత లైటింగ్ను తిరిగి ఇస్తుంది. ట్రిగ్గర్ పట్టుకున్నంత సేపు రంగును ఉంచడానికి, నొక్కి ఉన్నంతసేపు, విడుదల చేసే వరకు ఎంపికతో కలిపి ఉపయోగించండి. రెండు మాక్రోలు ఒకేసారి రంగు వేస్తే, జాబితాలో కింద ఉన్నది నెగ్గుతుంది, కాబట్టి పూర్తి నొక్కు మాక్రోను దాని సాఫ్ట్ నొక్కు జోడీ కింద ఉంచండి. రెండు వర్చువల్ కంట్రోలర్లపై మాక్రోలు ఒకే రకం Razer పరికరానికి రంగు వేస్తే, చిన్న ప్లేయర్ సంఖ్య నెగ్గుతుంది. Razer Synapse నడుస్తూ ఉండాలి.</value></data>
   <data name="MacroAction_Type_ShowDreamcastScreen" xml:space="preserve"><value>Dreamcast స్క్రీన్ చూపు</value></data>
   <data name="MacroAction_ShowDreamcastScreen_Tooltip" xml:space="preserve"><value>ఈ స్లాట్కు ఇన్పుట్ ఇచ్చే Bliss-Box పోర్ట్లోని ప్రతి Dreamcast ప్యాడ్ VMU లో చిత్రాలను ప్లే చేస్తుంది, ఆ తర్వాత ప్రతి పోర్ట్ను దాని సొంత స్క్రీన్ సెట్టింగ్కు తిరిగి ఇస్తుంది.</value></data>
   <data name="MacroAction_ShowDreamcastScreen_Format" xml:space="preserve"><value>Dreamcast చిత్రాలు చూపు: {0} × {1} ms, పునరావృత సంఖ్య {2}</value></data>
@@ -4912,7 +4912,7 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>లేయర్ {0} కు మారు</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>ఈ స్లాట్ను ఎంచుకున్న షిఫ్ట్ లేయర్కు మారుస్తుంది. మరొక మార్పు, లాచ్ లేదా సైకిల్ యాక్టివేటర్, లేదా ప్రొఫైల్ మార్పు వచ్చే వరకు లేయర్ అలాగే ఉంటుంది. “బేస్” ఎంపిక బేస్ లేయర్కు తిరిగి వస్తుంది. ప్రతి లేయర్లో ఒకే బటన్ వేర్వేరుగా మారేలా చేయడానికి ఈ మాక్రోను పైన ఉన్న లేయర్కు పరిమితం చేయండి.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>మెనూ తెరువు: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>ఈ స్లాట్ మెనూలలో ఒకదాన్ని, దాని దీనితో తెరుచుకుంటుంది నొక్కినట్లుగా తెరుస్తుంది. ఈ స్లాట్‌లో తెరిచి ఉన్న మెనూ మూసుకుంటుంది, కొత్తది దాని సొంత సెట్టింగ్‌ల ప్రకారం మూసుకుంటుంది. దాని లేయర్ యాక్టివ్‌గా లేనప్పుడు, ఏమీ జరగదు.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>ఈ స్లాట్ మెనూలలో ఒకదాన్ని, దాని దీనితో తెరుచుకుంటుంది నొక్కినట్లుగా తెరుస్తుంది. ఈ స్లాట్‌లో తెరిచి ఉన్న మెనూ మూసుకుంటుంది, కొత్తది దాని సొంత సెట్టింగ్‌ల ప్రకారం మూసుకుంటుంది. దాని లేయర్ యాక్టివ్‌గా లేనప్పుడు, ఏమీ జరగదు. ఈ స్లాట్‌కు కేటాయించిన పరికరం నడిపించగలిగినప్పుడు మాత్రమే రేడియల్ రింగ్, టచ్ గ్రిడ్ లేదా హాట్ బార్ మెనూ తెరుచుకుంటుంది.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>గైడ్ బటన్ LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>గైడ్ లేదా హోమ్ బటన్ వెలుగు</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>వెలిగే గైడ్ లేదా హోమ్ బటన్ ప్రకాశం. Xbox One, ఆ తర్వాతి కంట్రోలర్లు దీన్ని USB ద్వారా అంగీకరిస్తాయి. 2015 Steam Controller ఏ కనెక్షన్లోనైనా అంగీకరిస్తుంది, అన్ని Steam Controller లు ఒకే ప్రకాశాన్ని పంచుకుంటాయి. Switch Pro Controller లు, కుడి Joy-Con లు (ఒంటరిగా, జతగా, లేదా ఛార్జింగ్ గ్రిప్లో) ఏ కనెక్షన్లోనైనా అంగీకరిస్తాయి.</value></data>
@@ -4993,7 +4993,7 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="Settings_WhatIsSent" xml:space="preserve"><value>ఏమి పంపబడుతుంది</value></data>
   <data name="Settings_EnableCommunityConfigs" xml:space="preserve"><value>కమ్యూనిటీ కాన్ఫిగరేషన్లను ఎనేబుల్ చేయి</value></data>
   <data name="Settings_ShowLegacyConfigs" xml:space="preserve"><value>లెగసీ Workshop కాన్ఫిగరేషన్లను చూపు</value></data>
-  <data name="Settings_ShowLegacyConfigsTooltip" xml:space="preserve"><value>కొన్ని పాత కాన్ఫిగరేషన్లకు Steam CDN లో డౌన్లోడ్ చేయదగిన ఫైల్ ఉండదు. PadForge వాటిని Legacy బ్యాడ్జ్తో చూపిస్తుంది, మీరు సబ్స్క్రైబ్ చేసినప్పుడు Steam ఉంచే కాపీని చదువుతుంది. అప్పటి వరకు, Steam Workshop లో కాన్ఫిగరేషన్ను తెరవమని సూచిస్తుంది.</value></data>
+  <data name="Settings_ShowLegacyConfigsTooltip" xml:space="preserve"><value>కొన్ని పాత కాన్ఫిగరేషన్లకు Steam CDN లో డౌన్లోడ్ చేయదగిన ఫైల్ ఉండదు. PadForge వాటిని పాత బ్యాడ్జ్తో చూపిస్తుంది, మీరు సబ్స్క్రైబ్ చేసినప్పుడు Steam ఉంచే కాపీని చదువుతుంది. అప్పటి వరకు, Steam Workshop లో కాన్ఫిగరేషన్ను తెరవమని సూచిస్తుంది.</value></data>
   <data name="Settings_ClearWorkshopCache" xml:space="preserve"><value>కాష్ చేసిన కాన్ఫిగరేషన్లను తీసివేయి</value></data>
   <data name="Settings_CheckWorkshopUpdates" xml:space="preserve"><value>దిగుమతి చేసిన ప్రొఫైల్ల నవీకరణలను తనిఖీ చేయి</value></data>
   <data name="Status_WorkshopCacheCleared" xml:space="preserve"><value>Workshop కాష్ తీసివేయబడింది</value></data>
@@ -5193,7 +5193,7 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="MacroAction_Type_ToggleKey" xml:space="preserve"><value>కీ టోగుల్</value></data>
   <data name="MacroAction_ToggleKey_Tooltip" xml:space="preserve"><value>ప్రతి అమలు కీని లాచ్ లేదా అన్లాచ్ చేస్తుంది. లాచ్ అయిన కీ తదుపరి అమలు వరకు లేదా మాక్రో డిసేబుల్ అయ్యే వరకు నొక్కి ఉంటుంది.</value></data>
   <data name="MacroAction_Type_AxisHold" xml:space="preserve"><value>అక్షం హోల్డ్</value></data>
-  <data name="MacroAction_AxisHold_Tooltip" xml:space="preserve"><value>వ్యవధి అంతా ప్రతి ఫ్రేమ్లో అక్షం విలువను రాస్తుంది. విడిచే వరకు పునరావృతంతో, ట్రిగ్గర్ విడిచే వరకు అక్షం అమలులో ఉంటుంది.</value></data>
+  <data name="MacroAction_AxisHold_Tooltip" xml:space="preserve"><value>వ్యవధి అంతా ప్రతి ఫ్రేమ్లో అక్షం విలువను రాస్తుంది. విడుదల చేసే వరకు పునరావృతంతో, ట్రిగ్గర్ విడిచే వరకు అక్షం అమలులో ఉంటుంది.</value></data>
   <data name="MacroAction_HoldAxis_Format" xml:space="preserve"><value>{0} = {1} హోల్డ్ ({2} ms)</value></data>
   <data name="MacroAction_Type_MouseWheelTap" xml:space="preserve"><value>మౌస్ వీల్ టిక్</value></data>
   <data name="MacroAction_MouseWheelTap_Tooltip" xml:space="preserve"><value>ప్రతి అమలుకు ఒక మౌస్ వీల్ క్లిక్ను పంపుతుంది. విలువ చిహ్నంతో కూడిన టిక్ సంఖ్య (ధనాత్మకం పైకి లేదా కుడికి స్క్రోల్ చేస్తుంది).</value></data>
@@ -5342,7 +5342,7 @@ PadForge వివరాలను PadForge.exe పక్కన crash.log లో 
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>బాస్ షేకర్లు</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>గేమ్ రంబుల్ను బాస్ షేకర్లు లేదా సబ్వూఫర్ ద్వారా తక్కువ ఫ్రీక్వెన్సీ టోన్లుగా వినిపిస్తుంది.</value></data>
   <data name="Pad_More_BassShakers" xml:space="preserve"><value>అవుట్పుట్ పరికరం, ఛానెల్‌లు, గెయిన్, కనీస అవుట్‌పుట్, ప్రతిస్పందన వక్రరేఖ, ప్రతి మోటార్‌కు ఒక స్వరం</value></data>
-  <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Xbox, DualShock 3, DualShock 4 / DualSense, Nintendo Switch Pro వర్చువల్ కంట్రోలర్లతో, అలాగే రేసింగ్ వీల్స్ వంటి ఫోర్స్ ఫీడ్బ్యాక్ ఉన్న ఎక్స్టెండెడ్ వర్చువల్ కంట్రోలర్లతో పనిచేస్తుంది. అలాగే Steam Deck Controller (Composite), SInput Gamepad, Joypad-OS Steam Input Gamepad లతో కూడా పనిచేస్తుంది. గేమ్ ఫీడ్బ్యాక్, టెస్ట్ రంబుల్ ఆడియో అవుట్పుట్ ద్వారా వినిపిస్తాయి. మాక్రో రంబుల్ కంట్రోలర్లోనే ఉంటుంది.</value></data>
+  <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Xbox, DualShock 3, DualShock 4 / DualSense, Nintendo Switch Pro వర్చువల్ కంట్రోలర్లతో, అలాగే రేసింగ్ వీల్స్ వంటి ఫోర్స్ ఫీడ్బ్యాక్ ఉన్న విస్తృత వర్చువల్ కంట్రోలర్లతో పనిచేస్తుంది. అలాగే Steam Deck Controller (Composite), SInput Gamepad, Joypad-OS Steam Input Gamepad లతో కూడా పనిచేస్తుంది. గేమ్ ఫీడ్బ్యాక్, రంబుల్ పరీక్ష ఆడియో అవుట్పుట్ ద్వారా వినిపిస్తాయి. మాక్రో రంబుల్ కంట్రోలర్లోనే ఉంటుంది.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>ఆడియోకు రంబుల్ రీసెట్ చేయి</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>రంబుల్ను ఆడియో అవుట్పుట్కు పంపు</value></data>
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>ఈ వర్చువల్ కంట్రోలర్ అందుకునే గేమ్ రంబుల్, ఫోర్స్ ఫీడ్బ్యాక్ను ఎంచుకున్న ఆడియో అవుట్పుట్లో తక్కువ ఫ్రీక్వెన్సీ టోన్లుగా వినిపిస్తుంది. ఆఫ్ చేసినా ప్రతి సెట్టింగ్ అలాగే ఉంటుంది.</value></data>
@@ -5555,22 +5555,22 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="About_MouseArt" xml:space="preserve"><value>Zergatul.Obs.InputOverlay</value></data>
   <data name="About_MouseArtDesc" xml:space="preserve"><value>కీబోర్డ్ + మౌస్ విజువలైజేషన్లోని మౌస్ ఆర్ట్వర్క్, Igor Budzhak ద్వారా.</value></data>
   <data name="Macro_PressureScaledRate" xml:space="preserve"><value>ఒత్తిడి ఆధారిత రేటు</value></data>
-  <data name="Macro_PressureScaledRate_Tooltip" xml:space="preserve"><value>పునరావృత రేటు ఎంచుకున్న అనలాగ్ మూలాన్ని ఎంత గట్టిగా నొక్కారో దాన్ని అనుసరిస్తుంది. తేలికగా నొక్కితే స్లో ఇంటర్వెల్ వద్ద, పూర్తిగా నొక్కితే పైన ఉన్న ఇంటర్వెల్ వద్ద పునరావృతమవుతుంది, మధ్యలో ఉన్నవన్నీ సజావుగా కలుస్తాయి.</value></data>
+  <data name="Macro_PressureScaledRate_Tooltip" xml:space="preserve"><value>పునరావృత రేటు ఎంచుకున్న అనలాగ్ మూలాన్ని ఎంత గట్టిగా నొక్కారో దాన్ని అనుసరిస్తుంది. తేలికగా నొక్కితే స్లో ఇంటర్వెల్ వద్ద, పూర్తిగా నొక్కితే పైన ఉన్న విరామం వద్ద పునరావృతమవుతుంది, మధ్యలో ఉన్నవన్నీ సజావుగా కలుస్తాయి.</value></data>
   <data name="Macro_SlowInterval_Label" xml:space="preserve"><value>స్లో ఇంటర్వెల్</value></data>
-  <data name="Macro_SlowInterval_Tooltip" xml:space="preserve"><value>తేలికైన నొక్కుడు వద్ద పునరావృత వ్యవధి. పైన ఉన్న ఇంటర్వెల్ వరుస పూర్తి నొక్కుడు వ్యవధి.</value></data>
+  <data name="Macro_SlowInterval_Tooltip" xml:space="preserve"><value>తేలికైన నొక్కుడు వద్ద పునరావృత వ్యవధి. పైన ఉన్న విరామం వరుస పూర్తి నొక్కుడు వ్యవధి.</value></data>
   <data name="Macro_TurboRateCurve_Label" xml:space="preserve"><value>రేటు వక్రరేఖ</value></data>
   <data name="Macro_PressureTurboHint" xml:space="preserve"><value>రేటు అనుసరించే అనలాగ్ మూలాన్ని ఎంచుకోండి: ఒక ట్రిగ్గర్, DualShock 3 ఒత్తిడి అక్షం (Axis 6-15), లేదా ఈ మాక్రో ఏ స్టిక్పై ట్రిగ్గర్ అవుతుందో ఆ స్టిక్. మూలం ట్రిగ్గర్ యొక్క సొంత అక్షం అయినప్పుడు, ఒత్తిడి ట్రిగ్గర్ దిశను అనుసరిస్తుంది, కాబట్టి స్టిక్ ఏ వైపైనా మధ్యలో 0, పూర్తిగా నెట్టినప్పుడు 1 చూపుతుంది.</value></data>
   <data name="MacroAction_PressureSuffix" xml:space="preserve"><value>(ఒత్తిడి)</value></data>
   <data name="Macro_PressureStart_Label" xml:space="preserve"><value>రాంప్ ప్రారంభం</value></data>
   <data name="Macro_PressureStart_Tooltip" xml:space="preserve"><value>రాంప్ మొదలయ్యే ఒత్తిడి. దీని కింద రేటు స్లో ఇంటర్వెల్ వద్దే ఉంటుంది.</value></data>
   <data name="Macro_PressureEnd_Label" xml:space="preserve"><value>రాంప్ ముగింపు</value></data>
-  <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>రాంప్ గరిష్ఠానికి చేరే ఒత్తిడి. దీని వద్ద మరియు దీని పైన, రేటు పూర్తి నొక్కుడు ఇంటర్వెల్ అవుతుంది.</value></data>
+  <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>రాంప్ గరిష్ఠానికి చేరే ఒత్తిడి. దీని వద్ద మరియు దీని పైన, రేటు పూర్తి నొక్కుడు విరామం అవుతుంది.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>కోడ్ ద్వారా కనెక్ట్ అవుతోంది…</value></data>
-  <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>పీర్ను నేరుగా చేరుకోలేకపోయాం. VPN ద్వారా చిరునామాతో కనెక్ట్ చేయడం ప్రయత్నించండి.</value></data>
+  <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>పీర్ను నేరుగా చేరుకోలేకపోయాం. VPN మీదుగా చిరునామా ద్వారా కనెక్ట్ చేయడం ప్రయత్నించండి.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>ఈ PC కోడ్</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>అవతలి వ్యక్తితో కోడ్లు మార్చుకోండి: వారి కోడ్‌ను మరిన్ని కింద ఉన్న చిరునామా ద్వారా కనెక్ట్‌లో అతికించండి, వారు మీ కోడ్‌ను అతికిస్తారు, ఆపై ఇద్దరూ జత చేయి / కనెక్ట్ చేయి క్లిక్ చేయండి. ఇది ఇంటర్నెట్ అంతటా ప్రత్యక్ష మార్గాన్ని తెరుస్తుంది, VPN అవసరం లేదు. రిమోట్ లింక్ నడుస్తున్నంతసేపు కోడ్ రిఫ్రెష్ అవుతుంది.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>ఈ నెట్వర్క్ ప్రత్యక్ష కనెక్షన్లు చేయలేదు (ఇది మొబైల్ హాట్స్పాట్ లేదా క్యారియర్-గ్రేడ్ NAT లాగా ఉంది). అప్పుడు లింక్ ఒక రిలే ద్వారా నడుస్తుంది, దానివల్ల ఆలస్యం పెరుగుతుంది. ZeroTier వంటి VPN, లేదా ఇంటి బ్రాడ్బ్యాండ్, దీన్ని నివారించగలవు.</value></data>
-  <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>ఈ PC యొక్క పబ్లిక్ చిరునామా కనుగొనలేకపోయాం (అవసరమైన ట్రాఫిక్ను నెట్వర్క్ నిరోధిస్తుండవచ్చు). ఇక్కడ ప్రత్యక్ష కనెక్షన్లు పనిచేయవు. VPN వాడండి, లేదా అదే నెట్వర్క్లో చిరునామాతో కనెక్ట్ చేయండి.</value></data>
+  <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>ఈ PC యొక్క పబ్లిక్ చిరునామా కనుగొనలేకపోయాం (అవసరమైన ట్రాఫిక్ను నెట్వర్క్ నిరోధిస్తుండవచ్చు). ఇక్కడ ప్రత్యక్ష కనెక్షన్లు పనిచేయవు. VPN వాడండి, లేదా అదే నెట్వర్క్లో చిరునామా ద్వారా కనెక్ట్ చేయండి.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>కంట్రోలర్ బ్యాటరీ తక్కువగా ఉంది</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>కంట్రోలర్</value></data>
   <data name="Battery_LowText_Format" xml:space="preserve"><value>{0}: బ్యాటరీ {1}% మిగిలి ఉంది</value></data>
@@ -6241,7 +6241,7 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="DeviceType_TwitchChat" xml:space="preserve"><value>Twitch చాట్</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>ప్రోగ్రామ్</value></data>
   <data name="Dashboard_GameTelemetry" xml:space="preserve"><value>గేమ్ టెలిమెట్రీ</value></data>
-  <data name="Dashboard_GameTelemetryDescription" xml:space="preserve"><value>డ్రైవింగ్ గేమ్‌లు పంపే టెలిమెట్రీని, అలాగే Assetto Corsa షేర్డ్ మెమరీని, పరికరాల పేజీలోని గేమ్ టెలిమెట్రీ వరుసలో ఉంచుతుంది.</value></data>
+  <data name="Dashboard_GameTelemetryDescription" xml:space="preserve"><value>డ్రైవింగ్ గేమ్‌లు పంపే టెలిమెట్రీని, అలాగే Assetto Corsa షేర్డ్ మెమరీని, పరికరాల పేజీలోని గేమ్ టెలిమెట్రీ వరుసలో ఉంచుతుంది. దాని వేగం, పెడల్స్, గేర్లను ఏ ఇతర ఇన్‌పుట్‌లాగే మ్యాప్ చేయండి, వాటితో మాక్రోలను ప్రేరేపించండి, లేదా కస్టమ్ ఎక్స్‌ప్రెషన్‌లో వాటిని పరీక్షించండి. ఇది వింటున్నంత సేపు, వీల్ RPM షిఫ్ట్ LEDలు కూడా గేమ్‌ను ఇక్కడి నుండే చదువుతాయి.</value></data>
   <data name="Dashboard_EnableGameTelemetry" xml:space="preserve"><value>గేమ్ టెలిమెట్రీ కోసం వినండి</value></data>
   <data name="Dashboard_GameTelemetryGame" xml:space="preserve"><value>గేమ్</value></data>
   <data name="Dashboard_GameTelemetryGame_Tooltip" xml:space="preserve"><value>ఆటో-డిటెక్ట్ ప్యాకెట్ల ఆధారంగా గేమ్ ఏదో గుర్తిస్తుంది. Project CARS 2 మరియు Automobilista 2, లేదా ట్రక్ సిమ్యులేటర్లను ఎంచుకుంటే, ఆ గేమ్లు ఎల్లప్పుడూ పంపే పోర్ట్ కూడా సెట్ అవుతుంది.</value></data>
@@ -6568,13 +6568,13 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD తన క్రాస్‌హెయిర్‌లను కాన్ఫిగ్‌లో కాక తన స్వంత సెట్టింగ్‌లలో ఉంచుతుంది. మీది క్రాస్‌హెయిర్ పేజీలో సెట్ చేసుకోండి.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>స్టిక్ జిట్టర్, షేకింగ్ రాలేదు.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>అనలాగ్ కీ యాక్చుయేషన్ పాయింట్లు రాలేదు.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD ఈ కంట్రోలర్‌ను అడాప్టర్ ద్వారా మరో పరికరానికి పంపింది. PadForge దాన్ని ఈ PCలో ప్లే చేస్తుంది, మరియు రిమోట్ లింక్ దాన్ని PadForge నడుస్తున్న మరో PCకి పంపుతుంది.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD ఈ కంట్రోలర్‌ను అడాప్టర్ ద్వారా మరో పరికరానికి పంపింది. PadForge దాన్ని ఈ PCలో ఉపయోగిస్తుంది, మరియు రిమోట్ లింక్ దాన్ని PadForge నడుస్తున్న మరో PCకి పంపుతుంది.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge రెండు స్టిక్‌లను చదువుతుంది, ఇది మూడోదాన్ని పేర్కొంటోంది.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>స్టీరింగ్ వీల్ ఎమ్యులేషన్ రాలేదు. వీల్‌ను మ్యాపింగ్లు విభాగంలో మ్యాప్ చేయండి.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>ఈ ప్రొఫైల్ దాని Profiles ఫోల్డర్ పక్కన ఉన్న Actions.xml లో లేని ప్రత్యేక చర్యను పేర్కొంటోంది: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>ఈ సెట్టింగ్ రాలేదు: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD ఈ ఇన్‌పుట్‌లు Windowsకు చేరకుండా ఆపింది. పరికరాలు పేజీలో {0} కోసం మ్యాప్ చేసిన ఇన్పుట్లను వినియోగించు ను ఆన్ చేయండి, ఇది ఈ ప్రొఫైల్ మ్యాప్ చేసిన వాటిని ఆపుతుంది.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>స్టిక్ మళ్లీ మధ్యకు వచ్చినప్పుడు లేదా లేయర్ ముగిసినప్పుడు ఖరారవుతుంది. reWASD యొక్క వర్తింపజేయి బటన్ ఉపయోగించబడదు.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>మీరు వదిలినప్పుడు లేదా లేయర్ ముగిసినప్పుడు ఖరారవుతుంది. reWASD యొక్క వర్తింపజేయి బటన్ ఉపయోగించబడదు.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>ఈ ఫైల్ రెండు కంట్రోలర్‌లను వేరుగా ఉంచుతుంది. PadForgeలో, ఆ స్లాట్‌లోని ఏ కంట్రోలర్ అయినా ఈ మ్యాపింగ్‌లను అమలు చేస్తుంది.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>కదలిక వేగం లేదా ఫ్లిక్ రాలేదు.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>ఇవి రాలేదు. వాటిని మోషన్ &amp; టచ్ విభాగంలో సెట్ చేయండి.</value></data>
@@ -6762,7 +6762,7 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>ఈ స్లాట్‌కు కేటాయించిన పరికరంలోని ఏదైనా ఇన్పుట్, టచ్ ప్యాడ్ సంజ్ఞ లేదా మెనూ సెల్ కూడా సహా, లేదా రెండు కలిపి పట్టుకున్నవి. కీబోర్డ్ నియంత్రణ కూడా అదే ఇన్పుట్ వాడితే తప్ప, అదే ఇన్పుట్ కీబోర్డ్‌ను మూసివేస్తుంది. ఖాళీగా ఉంటే దీనికంటూ సొంతమైన ఏ ఇన్పుట్ దీన్ని తెరవదు.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>దీనితో తెరుచుకోవడాన్ని రీసెట్ చేయి</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>టెక్స్ట్ బాక్సుల కోసం తెరువు</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows యాప్‌లలో మరియు బ్రౌజర్‌లలో, బటన్ లేకుండా. గేమ్‌లు తమ సొంత టెక్స్ట్ బాక్స్‌లను గీస్తాయి, కాబట్టి గేమ్‌లో ఇది పైన ఉన్న ఇన్పుట్‌తో తెరుచుకుంటుంది, లేదా లేయర్ మెనును తెరిచి ఉంచుతుంది ఆన్‌లో ఉంటే దాని లేయర్‌తో.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows యాప్‌లలో మరియు బ్రౌజర్‌లలో, బటన్ లేకుండా. గేమ్‌లు తమ సొంత టెక్స్ట్ బాక్స్‌లను గీస్తాయి, అవి కీబోర్డ్‌ను తెరవవు.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-ప్యాడ్</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>ఫేస్ బటన్లు</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>కీబోర్డ్ నియంత్రణలు</value></data>
@@ -7257,12 +7257,12 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>ఎలా ఎంచుకున్నారో దాచు</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>మళ్లీ ఎంచు</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>ఈ PC కోసం ఎంచు</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge ఈ PCలో తన స్వంత {1} పాస్‌లను కొలిచింది: మేల్కొలుపుతో సహా ఒక్కో పాస్‌కు {2} మైక్రోసెకన్లు, {0} లాజికల్ ప్రాసెసర్లపై. ఈ పాస్‌లు మొత్తం ప్రాసెసర్‌లో గరిష్టంగా {4} మాత్రమే తీసుకునే వేగవంతమైన స్థాయిని, {3} స్థాయి వరకు ఉన్న వాటిలో నుండి ఎంచుకుంటుంది.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge ఈ PCలో తన స్వంత {1} పాస్‌లను కొలిచింది: మేల్కొలుపుతో సహా ఒక్కో పాస్‌కు {2} మైక్రోసెకన్లు, {0} లాజికల్ ప్రాసెసర్‌పై. ఈ పాస్‌లు మొత్తం ప్రాసెసర్‌లో గరిష్టంగా {4} మాత్రమే తీసుకునే వేగవంతమైన స్థాయిని, {3} స్థాయి వరకు ఉన్న వాటిలో నుండి ఎంచుకుంటుంది.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge ఈ PCలో తన స్వంత {1} పాస్‌లను కొలిచింది: మేల్కొలుపుతో సహా ఒక్కో పాస్‌కు {2} మైక్రోసెకన్లు, {0} లాజికల్ ప్రాసెసర్లపై. ఈ పాస్‌లు మొత్తం ప్రాసెసర్‌లో గరిష్టంగా {4} మాత్రమే తీసుకునే అత్యంత వేగవంతమైన స్థాయిని, {3} స్థాయి వరకు ఉన్న వాటిలో నుండి ఎంచుకుంటుంది.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge ఈ PCలో తన స్వంత {1} పాస్‌లను కొలిచింది: మేల్కొలుపుతో సహా ఒక్కో పాస్‌కు {2} మైక్రోసెకన్లు, {0} లాజికల్ ప్రాసెసర్‌పై. ఈ పాస్‌లు మొత్తం ప్రాసెసర్‌లో గరిష్టంగా {4} మాత్రమే తీసుకునే అత్యంత వేగవంతమైన స్థాయిని, {3} స్థాయి వరకు ఉన్న వాటిలో నుండి ఎంచుకుంటుంది.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>రేటు</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>ప్రాసెసర్</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>ఇంజిన్ ప్రారంభమైనప్పుడు ఈ PC సమయాన్ని కొలుస్తారు.</value></data>
-  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>నెమ్మదైన స్థాయి కూడా ఈ PCలో ఎక్కువ తీసుకుంటుంది, కాబట్టి PadForge నెమ్మదైన స్థాయినే ఎంచుకుంటుంది.</value></data>
+  <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>అత్యంత నెమ్మదైన స్థాయి కూడా ఈ PCలో ఎక్కువ తీసుకుంటుంది, కాబట్టి PadForge అత్యంత నెమ్మదైన స్థాయినే ఎంచుకుంటుంది.</value></data>
   <data name="Pad_UnassignTooltip" xml:space="preserve"><value>ఈ కంట్రోలర్ నుండి కేటాయింపు తీసివేయి</value></data>
   <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>పరికర కేటాయింపు తీసివేయి</value></data>
   <data name="Pad_UnassignConfirm_Format" xml:space="preserve"><value>{0} ఇకపై {1} ను నడపదు, మరియు దాని ఇన్పుట్‌లు ఈ కంట్రోలర్ మ్యాపింగ్‌ల నుండి తీసివేయబడతాయి.</value></data>
@@ -7385,8 +7385,8 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>ప్రతి దిశ నొక్కి ఉంచినంతసేపు ఆన్‌లో ఉంటుంది (Steam అనలాగ్ ఎమ్యులేషన్ దాన్ని పల్స్ చేస్తుంది, ఎంత ఎక్కువ నొక్కితే అంత ఎక్కువసేపు)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>అనలాగ్ రీడింగ్ లేని ఇన్పుట్‌పై సాఫ్ట్-ప్రెస్ యాక్టివేటర్ (Steam దీన్ని ఎప్పుడూ ప్రేరేపించదు)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD-లో {0} ఇంకా Windows-కు చేరుతుంది, ఎందుకంటే ఫైల్ దాన్ని మ్యాప్ తొలగింపు లేకుండా మ్యాప్ చేస్తుంది. మ్యాప్ చేసిన ఇన్పుట్లను వినియోగించు ఆన్ చేసినప్పుడు, PadForge దాన్ని ఆపుతుంది.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>దీని ఉప-మెనూలు వాటి సొంత మెనూలుగా మారాయి. స్టిక్‌ను దాని స్లాట్‌పై వదిలినప్పుడు ప్రతి ఒక్కటి తెరుచుకుంటుంది.</value></data>
-  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows రేడియల్ స్టిక్ {0} ను నెట్టిన కోణాన్ని బట్టి ఆకృతి చేస్తుంది. PadForge-లో స్టిక్ కార్డ్ నేరుగా నెట్టడాన్ని ఒకేలా, వికర్ణ నెట్టడాన్ని వేరుగా ప్లే చేస్తుంది.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>దీని ఉప-మెనూలు వాటి సొంత మెనూలుగా మారాయి. దాని స్లాట్‌పై వదిలినప్పుడు ప్రతి ఒక్కటి తెరుచుకుంటుంది.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows రేడియల్ స్టిక్ {0} ను నెట్టిన కోణాన్ని బట్టి ఆకృతి చేస్తుంది. PadForge-లో స్టిక్ కార్డ్ నేరుగా నెట్టడాన్ని ఒకేలా, వికర్ణ నెట్టడాన్ని వేరుగా నిర్వహిస్తుంది.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows ప్రతి అక్షంపై గైరో డెడ్ జోన్ ను కదలిక కోణాన్ని బట్టి తీసివేస్తుంది. PadForge-లో ప్రతి అక్షంపై పూర్తి డెడ్ జోన్ తీసివేయబడుతుంది, కాబట్టి నేరుగా కదలిక ఒకేలా పనిచేస్తుంది, నెమ్మదైన వికర్ణ కదలిక ఆలస్యంగా మొదలవుతుంది.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>లేయర్‌లు {0} ను వేర్వేరుగా ట్యూన్ చేస్తాయి, కాబట్టి ప్రతి లేయర్ తన సొంత ట్యూనింగ్‌ను ఉంచుకుంటుంది, వక్రరేఖ అత్యంత దగ్గరి పవర్ వక్రరేఖగా వస్తుంది.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX దీనిని {0} గా నిల్వ చేస్తుంది, ఆ సంఖ్యలు దేనిని సూచిస్తాయో ప్రచురించదు.</value></data>

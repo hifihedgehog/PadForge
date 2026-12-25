@@ -1753,12 +1753,12 @@ namespace PadForge.Tests
             Assert.Equal(144, LinkStreamWish.Read(screen.Asks[1]).Value.Rate);
         }
 
-        /// <summary>What the program decodes goes with each request and each "view". A PC that decodes H.264 alone says nothing about it, as every
-        /// PadForge before HEVC did.</summary>
+        /// <summary>What the program decodes goes with each request and each "view", and with it that a decoder takes its size as it is, where that is so.
+        /// A PC that decodes H.264 alone says nothing about it, as every PadForge before HEVC did.</summary>
         [Fact]
         public void TheCodecs_GoWithEachRequest()
         {
-            LinkCodec hevc = new(PictureCodec.Hevc, 4096, 2176), h264 = new(PictureCodec.H264, 1920, 1088);
+            LinkCodec hevc = new(PictureCodec.Hevc, 4096, 2176) { AsIs = true }, h264 = new(PictureCodec.H264, 1920, 1088);
             var wire = new Wire();
             var screen = new Screen(wire, wire.B);
             var watcher = new Watcher(wire, wire.A, linked: false);
@@ -1769,6 +1769,8 @@ namespace PadForge.Tests
             wire.Turn(1);
             Assert.Equal(["ask"], screen.Heard.Select(Type));          // it was set before there was anybody to tell, so the request says it all
             Assert.Equal([hevc, h264], LinkStreamWish.Read(screen.Asks[0]).Value.Codecs);
+            Assert.Equal(["codec width height asIs", "codec width height"], screen.Asks[0].GetProperty("stream").GetProperty("codecs").EnumerateArray()
+                .Select(c => string.Join(' ', c.EnumerateObject().Select(p => p.Name))));
             watcher.Watch.Resize(800, 600, 60);
             wire.Turn(1);
             var view = LinkStreamWish.Read(JsonDocument.Parse(screen.Heard[1]).RootElement).Value;
@@ -1779,15 +1781,19 @@ namespace PadForge.Tests
             Assert.Equal([hevc, h264], LinkStreamWish.Read(screen.Asks[1]).Value.Codecs);
         }
 
-        /// <summary>The decoder for one codec failed. The other PC hears of what is left at once, also while a new size settles, and once.</summary>
+        /// <summary>The decoder for one codec failed. The other PC hears of what is left at once, also while a new size settles, and once. It hears as well
+        /// when the next graphics card takes the same size turned.</summary>
         [Fact]
         public void OtherCodecs_AreSaidAtOnce()
         {
             LinkCodec hevc = new(PictureCodec.Hevc, 4096, 2176), h264 = new(PictureCodec.H264, 1920, 1088);
             var (wire, watcher, screen) = Both();
-            watcher.Watch.Codecs = [hevc, h264];
+            watcher.Watch.Codecs = [hevc with { AsIs = true }, h264];
             wire.Turn(1);
             int before = screen.Heard.Count;
+            watcher.Watch.Codecs = [hevc, h264];
+            wire.Turn(1);
+            Assert.Equal(++before, screen.Heard.Count);
             watcher.Watch.Codecs = [hevc, h264];                       // no news
             wire.Turn(1);
             Assert.Equal(before, screen.Heard.Count);

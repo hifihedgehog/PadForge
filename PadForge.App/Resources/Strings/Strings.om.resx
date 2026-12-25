@@ -805,6 +805,8 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Ibsaa</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Ibsaa</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Halluu bu'uuraa lightbar fi haala inni sagalee hordofu kontirolaa qaamaa ramadame irratti qindeessi. Qindaa'inni fayyadamaa yeroo taphni kamiyyuu lightbar hin to'anne hojjeta.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Yeroo Lakkoofsa taphataa irratti qindaa'e, kontirolaan yeroo taphni ibsaa isaa hin to'anne eenyummaa taphataa kontirolaa fakkeessaa isaa agarsiisa: halluu taphataa Sony lightbar irratti (1 cuquliisa, 2 diimaa, 3 magariisa, 4 roozii) fi ibsaalee taphataa xixiqqoo isaan wal simatan DualSense irratti. Meeshaan kontirolaa fakkeessaa tokko irra jiru hundi lakkoofsa wal fakkaataa agarsiisa. Haalli biraa asitti qindaa'e kamiyyuu halluu taphataa bakka bu'a, Cufaa immoo ibsaa guutummaatti dhaamsa.</value></data>
   <data name="Pad_Lighting_RouteDirect" xml:space="preserve"><value>Halluuleen kallattiin gara {0} darbu.</value></data>
   <data name="Pad_Lighting_RouteRefused" xml:space="preserve"><value>Meeshaan kun wal qunnameera, garuu halluulee PadForge hin fudhanne. PadForge daqiiqaa hundaa irra deebi'ee yaala.</value></data>
   <data name="Pad_Lighting_RouteHeldByProgram" xml:space="preserve"><value>Sagantaan biraa meeshaa kana baneera, kanaaf PadForge ibsuu hin danda'u. PadForge yeroo sagantaan sun cufamu ni ibsa.</value></data>
@@ -816,7 +818,7 @@
   <data name="Pad_Lighting_RouteWaiting" xml:space="preserve"><value>{0} eeggachaa jira. Halluuleen yeroo inni hojjetu ni mul'atu.</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Taphoonni yeroo ibsaa barreessan hunda to'annoo fudhatu.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Halluu taphaa tursiisi</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Meeshaan kun ibsaa taphni qindeesse hammam akka tursiisu. Yeroon kun ergaa dhumaa taphni erge kamirraayyuu, raafama dabalatee, lakkaa'ama. Sana booda halluun taphataa ni deebi'a. “Hanga taphni cufamutti” hanga sagantaan taphichaa dhaabbatutti ibsaa sana tursiisa. Yoo PadForge sagantaan taphichaa kam akka ta'e adda baasuu hin dandeenye, ibsaa sana sekondii 15f tursiisa.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Meeshaan kun ibsaa taphni qindeesse hammam akka tursiisu. Yeroon kun ergaa dhumaa taphni erge kamirraayyuu, raafama dabalatee, lakkaa'ama. Sana booda halluun taphataa ni deebi'a. “Hanga taphni cufamutti” hamma sagantaan taphichaa hojjetutti, akkasumas ergaa dhumaa taphichaa booda yoo xiqqaate sekondii 15f, ibsaa sana tursiisa. Yoo PadForge sagantaan taphichaa kam akka ta'e adda baasuu hin dandeenye, ibsaan sun sekondii 15 sanaaf tura.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Hanga taphni cufamutti</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_MicLed_Off" xml:space="preserve"><value>Cufaa</value></data>
@@ -1724,7 +1726,7 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <!-- ═══ Pad: Adaptive Triggers reset tooltips ═══ -->
   <data name="Pad_ResetLeftTrigger" xml:space="preserve"><value>Tiriigarii bitaa deebisi</value></data>
   <data name="Pad_ResetRightTrigger" xml:space="preserve"><value>Tiriigarii mirgaa deebisi</value></data>
-  <data name="Pad_ResetStrength" xml:space="preserve"><value>Humna deebisi</value></data>
+  <data name="Pad_ResetStrength" xml:space="preserve"><value>Cimina deebisi</value></data>
   <data name="Pad_ResetFrequency" xml:space="preserve"><value>Irra deddeebii deebisi</value></data>
 
   <!-- ═══ Pad: Lighting reset tooltips ═══ -->
@@ -2101,7 +2103,7 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="RemoteLink_PeerPairedSuffix" xml:space="preserve">
     <value>(walqabsiifameera)</value>
   </data>
-  <data name="RemoteLink_PasswordSetPrompt" xml:space="preserve"><value>Jechi iccitii eenyummaa walqabsiisaa PC kanaa ni eega.</value></data>
+  <data name="RemoteLink_PasswordSetPrompt" xml:space="preserve"><value>Jechi icciitii eenyummaa walqabsiisaa PC kanaa ni eega.</value></data>
   <data name="RemoteLink_StatusIdentityUpdated" xml:space="preserve">
     <value>Eegumsi eenyummaa haaromfameera.</value>
   </data>
@@ -2533,7 +2535,7 @@ PadForge bal'ina isaa crash.log kan PadForge.exe cinaa jiru keessatti barreessuu
   <data name="Mapping_VoicePhraseNamed" xml:space="preserve"><value>Gaalee sagalee: {0}</value></data>
   <data name="Nfc_WaitingController" xml:space="preserve"><value>Taagii tokko kontirolaa Switch kee irratti tuqi…</value></data>
   <data name="Settings_GyroCalibrateFailed" xml:space="preserve"><value>Kaalibireeshiniin hin milkoofne. Kontirolaa lafa kaa'iitii irra deebi'ii yaali.</value></data>
-  <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Galmee sadarkaa “{0}” hafe haquu barbaaddaa? Walqabsiisawwanii fi maakroolee Base kee hin tuqaman.</value></data>
+  <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Galmee sadarkaa “{0}” hafe haquu barbaaddaa? Walqabsiisawwanii fi maakroolee bu'uuraa kee hin tuqaman.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Eegi</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Qulqulleessa draayivarii durii</value></data>
   <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge HIDMaestro fayyadama, draayivarii durii kana immoo hin barbaachisu: {0}.
@@ -2689,10 +2691,10 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   </data>
   <data name="Pad_Mapping_Scope_Tooltip" xml:space="preserve"><value>Gabatee gara sararoota kiiboordii ykn sararoota maawusiitti dhiphisi.</value></data>
   <data name="Menu_Layer" xml:space="preserve"><value>Sadarkaa</value></data>
-  <data name="Menu_Layer_Tip" xml:space="preserve"><value>Sadarkaa baafata kana hayyamu filadhu. Sadarkaa kamiyyuu fi Base lamaanuu sadarkaawwan biroo hojii irra jiran jalatti ni hayyamu. Sadarkaan maqaa qabu sadarkaa amma hojii irra jiru waliin wal simuu qaba.</value></data>
+  <data name="Menu_Layer_Tip" xml:space="preserve"><value>Sadarkaa baafata kana hayyamu filadhu. Sadarkaa kamiyyuu fi Bu'uura lamaanuu sadarkaawwan biroo hojii irra jiran jalatti ni hayyamu. Sadarkaan maqaa qabu sadarkaa amma hojii irra jiru waliin wal simuu qaba.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (iddoo kana irratti hin tarreeffamne)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Sadarkaan baafata banaa tursiisa</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Yeroo sadarkaan maqaa isaa hojii irra jiru baafata kana banaa tursiisi. Galteen qaamaa filatame calaqqee ni oofa. Sadarkaa kamiyyuu fi Base baafata akka sararoota Opens isaa qindeessanitti banu.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Yeroo sadarkaan maqaa isaa hojii irra jiru baafata kana banaa tursiisi. Galteen qaamaa filatame calaqqee ni oofa. Sadarkaa kamiyyuu fi Bu'uura baafata akka sararoota Banuu isaa qindeessanitti banu.</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Galtee qaamaa yeroo sadarkaan baafata kana banaa tursiisu seelii calaqqifame oofu.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Kontirolaawwan qaamaa iddoo kanaaf ramadaman irraa dubbifama. Sadarkaan baafaticha bana, galteen kun immoo ni oofa. Seeliiwwan isaa waan inni baasu ni himu.</value></data>
   <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Galtee baafata kana oofu, kontirolaawwan qaamaa iddoo kanaaf ramadaman irraa dubbifama. Yeroo sararri Opens With jala jiru akkas jedhu, baafaticha ni banas: sitikiin yeroo Engage Deadzone darbee dhiibamu, taachpaadiin yeroo tuqamu.</value></data>
@@ -2767,7 +2769,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Status_InstallerTimedOut" xml:space="preserve"><value>Fe'aan daqiiqaa sadii booda illee hojjechaa ture.</value></data>
   <data name="Status_InstallerNotTracked" xml:space="preserve"><value>Windows fe'aa kan jalqabe PadForge akka hordofu osoo hin hayyamin. Kaardiin erga fe'iinsi xumuramee booda bu'aa agarsiisa.</value></data>
   <data name="Status_VcRedistUnsigned" xml:space="preserve"><value>Visual C++ Redistributable buufame Microsoft irraa mallattoo hin qabu.</value></data>
-  <data name="Status_VcRedistStillRunning" xml:space="preserve"><value>Fe'aan Visual C++ Redistributable ammallee hojjechaa jira. Erga xumuree booda Install irra deebi'ii filadhu.</value></data>
+  <data name="Status_VcRedistStillRunning" xml:space="preserve"><value>Fe'aan Visual C++ Redistributable ammallee hojjechaa jira. Erga xumuree booda Fe'i irra deebi'ii filadhu.</value></data>
   <data name="Status_NoOwnedSteamVRToRemove" xml:space="preserve"><value>PadForge fe'iinsa SteamVR kan mataa isaa kan haqamu hin qabu.</value></data>
   <data name="Status_SteamVRFolderIsDriveRoot_Format" xml:space="preserve"><value>Kuusaan SteamVR galmaa'e {0} hundee draayivii waan ta'eef, PadForge hin haqu.</value></data>
   <data name="Status_SteamVRNotRemoved_Format" xml:space="preserve"><value>SteamVR guutummaatti hin haqamne: {0} ammallee jira. Waan SteamVR fayyadamu hunda cufiitii irra deebi'ii yaali.</value></data>
@@ -2903,7 +2905,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>iskiriinii V.E.N.O.M. irratti PadForge filadhu</value></data>
   <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>iskiriinii V.E.N.O.M. irratti</value></data>
   <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>iskiriiniin hin argamne</value></data>
-  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, halluu lightbar eeggachaa jira</value></data>
+  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, halluun lightbar hin jiru</value></data>
   <data name="KeyboardScreens_Status_NoPicture_Format" xml:space="preserve"><value>{0}, suuraan hin filatamne</value></data>
   <data name="KeyboardScreens_LgsShared_Format" xml:space="preserve"><value>Yeroo Logitech Gaming Software hojjetu, iskiriiniin gosa kanaa hundi suuraa {0} irratti qindaa'e agarsiisa.</value></data>
   <data name="DeviceType_KeyboardScreenKeys" xml:space="preserve"><value>Iskiriinii kiiboordii</value></data>
@@ -2917,7 +2919,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="KeyboardScreenKey_G19Menu" xml:space="preserve"><value>Iskiriinii baafata</value></data>
   <data name="KeyboardScreenKey_G19Settings" xml:space="preserve"><value>Iskiriinii qindaa'ina</value></data>
   <data name="KeyboardScreen_Hint_ProfileName" xml:space="preserve"><value>Iskiriiniin maqaa piroofaayilii hojii irra jiruu agarsiisa, jijjiirraa piroofaayilii hundas hordofa.</value></data>
-  <data name="KeyboardScreen_Hint_ProfileNumber" xml:space="preserve"><value>Iskiriiniin bakka piroofaayilii hojii irra jiru tarree piroofaayilii keessatti agarsiisa. Piroofaayiliin Default 0 dha.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileNumber" xml:space="preserve"><value>Iskiriiniin bakka piroofaayilii hojii irra jiru tarree piroofaayilii keessatti agarsiisa. Piroofaayiliin Durtii 0 dha.</value></data>
   <data name="KeyboardScreen_Hint_ProfilePicture" xml:space="preserve"><value>Iskiriiniin suuraa piroofaayilii hojii irra jiruu agarsiisa, yoo suuraa hin qabaanne immoo maqaa isaa. Piroofaayiliin tokkoon tokkoon suuraa mataa isaa qaba.</value></data>
   <data name="KeyboardScreen_Hint_Clock" xml:space="preserve"><value>Iskiriiniin yeroo guyyaa agarsiisa.</value></data>
   <data name="KeyboardScreen_Hint_Lightbar" xml:space="preserve"><value>Iskiriiniin kun halluu lightbar DualShock 4 ykn DualSense kan iddoo lakkoofsa xiqqaa qabu, iddoowwan iskiriiniin kun galtee kennuuf keessaa, agarsiisa. Yoo iddoo tokkoofuu galtee hin kennine, iddoowwan hunda keessaa kan lakkoofsa xiqqaa qabu fudhata. Iskiriiniin halluu tokkoo ifa halluu sanaa akka bifa tuqaalee agarsiisa. Hanga halluun tokko lightbar bira ga'utti, PadForge homaa hin agarsiisu.</value></data>
@@ -3379,7 +3381,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Battery_FullTitle" xml:space="preserve"><value>Kontirolaan guutummaatti chaarjii ta'eera</value></data>
   <data name="Battery_FullText_Format" xml:space="preserve"><value>{0}: guutummaatti chaarjii ta'eera</value></data>
   <data name="Settings_AssignOffer" xml:space="preserve"><value>Gaaffii ramaddii</value></data>
-  <data name="Settings_AssignOfferDesc" xml:space="preserve"><value>Yeroo fuulli kontirolaa fakkeessaa banaa ta'ee meeshaan tokko walqunnamu, PadForge achitti ramaduuf si gaafachuu danda'a, Home immoo meeshaa haaraaf kontirolaa fakkeessaa mataa isaa dhiyeessuu danda'a. Hanga ati gaaffii tokko fudhattutti wanti ramadamu hin jiru. Kiiboordiiwwan, maawusiiwwan, taachpaadiiwwanii fi furtuuwwan miidiyaa gonkumaa hin dhiyaatan.</value></data>
+  <data name="Settings_AssignOfferDesc" xml:space="preserve"><value>Yeroo fuulli kontirolaa fakkeessaa banaa ta'ee meeshaan tokko walqunnamu, PadForge achitti ramaduuf si gaafachuu danda'a, Fuula jalqabaa immoo meeshaa haaraaf kontirolaa fakkeessaa mataa isaa dhiyeessuu danda'a. Hanga ati gaaffii tokko fudhattutti wanti ramadamu hin jiru. Kiiboordiiwwan, maawusiiwwan, taachpaadiiwwanii fi furtuuwwan miidiyaa gonkumaa hin dhiyaatan.</value></data>
   <data name="Settings_AssignOfferNew" xml:space="preserve"><value>Meeshaalee haaraa Kontirolaa fakkeessaa banaaf dhiyeessi</value></data>
   <data name="Settings_AssignOfferNew_Tooltip" xml:space="preserve"><value>Meeshaalee PadForge kanaan dura argee hin beekne qofa. Meeshaaleen inni duraan beeku gaaffii malee walqunnamu.</value></data>
   <data name="Settings_AssignOfferEmpty" xml:space="preserve"><value>Yeroo Kontirolaa fakkeessaa banaan meeshaa hin qabne, meeshaa walqunnamu kamiyyuu dhiyeessi</value></data>
@@ -3441,7 +3443,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Voice_HeardFired_Format" xml:space="preserve"><value>{0} karaa {1} dhagahame</value></data>
   <data name="Voice_HeardIgnored_Format" xml:space="preserve"><value>{0} karaa {1} dhagahame. Daangaa amanamummaa gadi ture, ykn furtuun haasaa hin qabamne.</value></data>
   <data name="RemoteLink_PasswordSetTitle" xml:space="preserve"><value>Jecha icciitii kaa'i</value></data>
-  <data name="RemoteLink_PasswordUnlockTitle" xml:space="preserve"><value>Remote Link bani</value></data>
+  <data name="RemoteLink_PasswordUnlockTitle" xml:space="preserve"><value>Walqunnamtii fagoo bani</value></data>
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Jecha icciitii</value></data>
   <data name="ManageProfiles_Imported" xml:space="preserve"><value>Galfaman</value></data>
   <data name="ManageProfiles_ImportFromDevice" xml:space="preserve"><value>Meeshaa wal qunname irraa galchi</value></data>
@@ -3722,7 +3724,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Automation_Result_Refused" xml:space="preserve"><value>PadForge wal qunnamtii sagantaa kanaa hin fudhanne</value></data>
   <data name="Automation_Result_UnnamedProgram" xml:space="preserve"><value>PadForge meeshaa tokkollee hin uumne, sababni isaas Windows maqaa faayilii sagantaa sanaa hin kennine</value></data>
   <data name="Automation_Result_TooSoon" xml:space="preserve"><value>Dafee irra deebi'ee gaafate</value></data>
-  <data name="Automation_Result_TooManyWaiting" xml:space="preserve"><value>Kanneen akkasii kan sagantaaleen akka ati Home irratti ilaaltuuf eegsisan baay'ataniiru</value></data>
+  <data name="Automation_Result_TooManyWaiting" xml:space="preserve"><value>Kanneen akkasii kan sagantaaleen akka ati Fuula jalqabaa irratti ilaaltuuf eegsisan baay'ataniiru</value></data>
   <data name="Automation_Result_UnknownTool" xml:space="preserve"><value>PadForge meeshaa hojii akkasii hin qabu</value></data>
   <data name="Automation_Result_Stale" xml:space="preserve"><value>Sagantaan haala durii dubbise</value></data>
   <data name="Automation_Result_UnknownSetting" xml:space="preserve"><value>Wanti ID sana qabu hin jiru</value></data>
@@ -3970,7 +3972,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions fi DependencyInjection.Abstractions, kanneen MCP C# SDK irratti ijaarame, kan Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Wabiiwwan Tapha fagoo</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Akkaataa Taphni fagoo suuraa fi sagalee itti ergu, galtee itti fudhatuu fi itti walqunnamu, kanneen kana irraa dubbifame: Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) fi nICEr isaa (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) fi ZeroTier (MPL-2.0). Sanada qofa ta'ee dubbifame, koodiin tokkollee hin ergamu.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Akkaataa Taphni fagoo suuraa fi sagalee itti ergu, galtee itti fudhatuu fi itti walqunnamu, kanneen kana irraa dubbifame: Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) fi nICEr isaa (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) fi ZeroTier (MPL-2.0). Sanada qofa ta'ee dubbifame, koodiin tokkollee hin ergamu.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Wabiilee RivaTuner</value></data>
   <data name="Macro_ScriptValue" xml:space="preserve"><value>Gatii iskiriptii</value></data>
   <data name="Macro_DeviceConnection" xml:space="preserve"><value>Walqunnamtii meeshaa</value></data>
@@ -4241,10 +4243,10 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Web_SignIn_Expired" xml:space="preserve"><value>Seensi kun xumurameera. Gargaaraa irraa irra deebi'ii seeni.</value></data>
   <data name="Web_Helper_Why_NotStarted" xml:space="preserve"><value>Windows isa hin jalqabne</value></data>
   <data name="Web_Helper_Why_Ended_Format" xml:space="preserve"><value>koodii {0} wajjin xumurame</value></data>
-  <data name="Web_Helper_AutomationOff" xml:space="preserve"><value>Automation is off, kanaaf gargaaraan weebii kamiyyuu PadForge hin ga'u. Deeggaraan weebii yeroo Automation banaa ta'u jalqaba.</value></data>
+  <data name="Web_Helper_AutomationOff" xml:space="preserve"><value>Automation cufaa dha, kanaaf gargaaraan weebii kamiyyuu PadForge hin ga'u. Deeggaraan weebii yeroo Automation banaa ta'u jalqaba.</value></data>
   <data name="Extras_Automation_Scripts_Checking" xml:space="preserve"><value>Sakatta'aa jira…</value></data>
   <data name="Extras_Automation_Scripts_CheckFailed_Format" xml:space="preserve"><value>PadForge isa sakatta'uu hin dandeenye: {0}</value></data>
-  <data name="Extras_Automation_Scripts_Hint" xml:space="preserve"><value>Install mana kitaabaa PadForge bakka afaan sun itti argatu kaa'a. Iskiriptiin isa fe'u meeshaalee dubbisa, walqabsiisa immoo sadarkaa olii irratti oofa.</value></data>
+  <data name="Extras_Automation_Scripts_Hint" xml:space="preserve"><value>Fe'i mana kitaabaa PadForge bakka afaan sun itti argatu kaa'a. Iskiriptiin isa fe'u meeshaalee dubbisa, walqabsiisa immoo sadarkaa olii irratti oofa.</value></data>
   <data name="Extras_More_Scripts" xml:space="preserve"><value>Mana kitaabaa bakka kamittuu olkaa'i</value></data>
   <data name="Extras_Automation_Scripts_Installed" xml:space="preserve"><value>Garagalchawwan galfaman</value></data>
   <data name="Extras_Automation_Scripts_RemoveAll" xml:space="preserve"><value>Hunda balleessi</value></data>
@@ -4257,7 +4259,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Devices_ScriptKeys" xml:space="preserve"><value>Iskiriptoonni furtuuwwan isaa KeyA, KeySpace, KeyLeftShift fi kan akkasii jedhanii waamu, furtuu hunda immoo koodii isaatiin, Vk0 hanga Vk255.</value></data>
   <data name="Net_Caller_Format" xml:space="preserve"><value>{0} networkii kana irratti {1} irraa</value></data>
   <data name="Plugins_ShowInFolder" xml:space="preserve"><value>Foolderii keessatti agarsiisi</value></data>
-  <data name="Plugins_Trust_Note_Format" xml:space="preserve"><value>Veershiniin haaraan furtuu sartifikeetii {0} wal fakkaatuun mallatteeffame osoo Approve and Restart hin barbaachisin irra deebi'ee jalqaba. Jijjiirraan biraa kamiyyuu dura si gaafata.</value></data>
+  <data name="Plugins_Trust_Note_Format" xml:space="preserve"><value>Veershiniin haaraan furtuu sartifikeetii {0} wal fakkaatuun mallatteeffame osoo “Mirkaneessiitii irra deebi'ii jalqabi” hin barbaachisin irra deebi'ee jalqaba. Jijjiirraan biraa kamiyyuu dura si gaafata.</value></data>
   <data name="Plugins_Problem_NeverConnected_Format" xml:space="preserve"><value>{0} jalqabe, garuu gonkumaa PadForge waliin wal hin qunnamne.</value></data>
   <data name="Plugins_Setting_Changed" xml:space="preserve"><value>Jijjiirameera</value></data>
   <data name="Plugins_Missing_Refused_Format" xml:space="preserve"><value>PadForge qindaa'ina isaa dubbisuu hin dandeenye: {0}.</value></data>
@@ -4272,7 +4274,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Net_Port_NoReservation_Format" xml:space="preserve"><value>Windows deeggaraa PadForge'f poortii {0} irratti qabsiisa tokkollee hin qabu. Kana cufiitii bani, PadForge immoo irra deebi'ee isa uuma.</value></data>
   <data name="Net_Port_Failed_Format" xml:space="preserve"><value>Deeggaraan PadForge poortii {0} irratti dhaggeeffachuu hin dandeenye. Poortii jijjiiri, ykn kana cufiitii bani.</value></data>
   <data name="Net_Helper_Retrying_Format" xml:space="preserve"><value>Deeggaraan PadForge dhaabbate ({0}). PadForge isa jalqabsiisuuf yaaluu itti fufa.</value></data>
-  <data name="Net_Helper_AutomationOff" xml:space="preserve"><value>Automation is off, kanaaf gargaaraan networkii kana irratti kamiyyuu PadForge hin ga'u. Deeggaraan yeroo Automation banaa ta'u jalqaba.</value></data>
+  <data name="Net_Helper_AutomationOff" xml:space="preserve"><value>Automation cufaa dha, kanaaf gargaaraan networkii kana irratti kamiyyuu PadForge hin ga'u. Deeggaraan yeroo Automation banaa ta'u jalqaba.</value></data>
   <data name="Net_NoAddress" xml:space="preserve"><value>PC kun amma networkii dhuunfaa irratti teessoo hin qabu.</value></data>
   <data name="Net_Keys_Label" xml:space="preserve"><value>Gargaartota networkii kana irratti</value></data>
   <data name="Net_Key_Line_Format" xml:space="preserve"><value>{0}. Furtuun isaa {1} uumame, yeroo dhumaaf {2} itti fayyadame.</value></data>
@@ -4364,8 +4366,9 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Paadiin tokkollee hin filatamne. Pads keessaa tokko filadhu, ykn Paadii haaraa fayyadamuun tokko uumi.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Paadiin filatame hin jiru. Pads jalatti kan biraa filadhu.</value></data>
   <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Injiniin dhaabbateera. Paadiin yeroo inni jalqabu ni mul'ata.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>iskiriinii ijoo</value></data>
   <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>iskiriinii {0}</value></data>
-  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Hanga ammaatti paadiin hin jiru. Paadii haaraa jalqabsiisaa tokko irraa paadii uumee iskiriinii irratti Arrange bana.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Hanga ammaatti paadiin hin jiru. Paadii haaraa jalqabsiisaa tokko irraa paadii uumee iskiriinii irratti Qindeessi bana.</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Paadii haaraa</value></data>
   <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Paadii mul'atu</value></data>
   <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Piroofaayiliin hundi kan mataa isaa qaba. Paadiin Paadii haaraa fayyadamuun uumame paadii mul'atu ta'a.</value></data>
@@ -4373,6 +4376,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
   <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Paadii balleeffame</value></data>
   <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Maqaa paadii</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Qindeessi</value></data>
   <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>Garagalcha {0}</value></data>
   <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Paadii balleessi</value></data>
   <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>“{0}” balleessitaa? Piroofaayiliiwwan kun isa agarsiisu: {1}. Achii booda paadii tokkollee hin agarsiisan.</value></data>
@@ -4381,7 +4385,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Extras_TouchController_Labels_None" xml:space="preserve"><value>Hin jiru</value></data>
   <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Sitikii haaraa</value></data>
   <data name="Extras_TouchController_Stick_Fixed" xml:space="preserve"><value>Dhaabbataa</value></data>
-  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Paadii haaraa fi Arrange sitikii fi D-pad haaraaf kanneen kennu. To'annoon kaa'ame kan mataa isaa qabata, Arrange immoo ni jijjiira.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Paadii haaraa fi Qindeessi sitikii fi D-pad haaraaf kanneen kennu. To'annoon kaa'ame kan mataa isaa qabata, Qindeessi immoo ni jijjiira.</value></data>
   <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Iskiriinii</value></data>
   <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Waraabbii irraa dhoksi</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>Paadiin tarree Touch Controller kan [Meeshaalee] irra jiruudha, akkuma kontirolaa kamiyyuu ramadama.</value></data>
@@ -4508,7 +4512,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Galtee kamiyyuu meeshaa iddoo kanaaf ramadame irratti, mallattoo taachpaadii ykn seelii baafataa dabalatee, ykn lama walfaana qabaman. Galteen sun kiiboordii ni cufa, yoo to'annoon kiiboordii tokko isa fayyadamaa jiraate malee. Duwwaan jechuun kiiboordiin galtee mataa isaa kan isa banu hin qabu jechuu dha.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Opens With deebisi</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Saanduqoota barruuf bani</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Appiliikeeshinii Windows fi biraawuzaroota keessatti, qabduu malee. Taphoonni saanduqa barruu mataa isaanii kaasu, kanaaf tapha keessatti galtee armaan oliitiin, ykn yeroo Sadarkaan baafata banaa tursiisa banaa ta'e sadarkaa isaatiin banama.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Appiliikeeshinii Windows fi biraawuzaroota keessatti, qabduu malee. Taphoonni saanduqa barruu mataa isaanii kaasu, saanduqoonni sun immoo kiiboordii hin banan.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>To'annoowwan kiiboordii</value></data>
   <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Qindoomina {0}, to'annoo {1}</value></data>
@@ -4685,11 +4689,12 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Galteewwan ati walqabsiifte qofa sagantaalee biroo irraa dhowwa. Wanti biraa hundi ni darba.</value></data>
   <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Yoo galteewwan sirna to'achuuf murteessoo ta'an (fakkeenyaaf, cuqaasa bitaa/mirgaa, sochii X/Y) walqabsiifte, dandeettii sirna kee to'achuu dhabuu dandeessa. Yoo meeshaa galtee biraa qabaatte qofa itti fufi. Taphni maawusii kallattiin dubbisu ammas galtee isaa argata. Maawusiin USB {0} fayyadamuun Windows irraa fudhatamuu danda'a.</value></data>
   <data name="Import_BlockMacro_Format" xml:space="preserve"><value>{0} dhowwi</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Baafata seeliin kun banu. Baafanni kun ni cufama, baafanni filatame immoo akka waan Opens With isaa tuqameetti banama. Baafanni filatame akkaataa qindaa'ina isaatti cufama. Yeroo sadarkaan isaa hojii irra hin jirretti, seelichi homaa hin hojjetu.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Baafata seeliin kun banu. Baafanni kun ni cufama, baafanni filatame immoo akka waan Opens With isaa tuqameetti banama. Baafanni filatame akkaataa qindaa'ina isaatti cufama. Yeroo sadarkaan isaa hojii irra hin jirretti, seelichi homaa hin hojjetu. Radial Ring, Touch Grid ykn Hotbar kan banamu yeroo meeshaan iddoo kana irra jiru isa oofuu danda'u qofa.</value></data>
   <data name="Macro_OpenMenuName" xml:space="preserve"><value>Baafata</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Baafata bani: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Baafata iddoo kanaa keessaa tokko akka waan Opens With isaa tuqameetti bana. Baafanni iddoo kana irratti banamee ture ni cufama, inni haaraan immoo akkaataa qindaa'ina isaatti cufama. Yeroo sadarkaan isaa hojii irra hin jirretti, wanti ta'u hin jiru.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Baafatawwan isa keessa turan baafatawwan ofiin dhaabbatan ta'aniiru. Tokkoon tokkoon isaanii yeroo ati sitikii iddoo isaa irratti gadhiiftu banama.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Baafata iddoo kanaa keessaa tokko akka waan Opens With isaa tuqameetti bana. Baafanni iddoo kana irratti banamee ture ni cufama, inni haaraan immoo akkaataa qindaa'ina isaatti cufama. Yeroo sadarkaan isaa hojii irra hin jirretti, wanti ta'u hin jiru. Radial Ring, Touch Grid ykn Hotbar kan banamu yeroo meeshaan iddoo kana irra jiru isa oofuu danda'u qofa.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Baafatawwan isa keessa turan baafatawwan ofiin dhaabbatan ta'aniiru. Tokkoon tokkoon isaanii yeroo ati iddoo isaa irratti gadhiiftu banama.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Filannoon yeroo ati gadhiiftu ykn yeroo sadarkaan xumuramu hojii irra oola. Qabduun Apply kan reWASD hin fayyadamu.</value></data>
   <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Waan seeliin kun yeroo kaafamu hojjetu: “Furtuu kiiboordii” furtuu kiiboordii tuqa, “Qabduu kontirolaa” qabduu kontirolaa fakkeessaa iddoo kanaa irra jiru tuqa, “Maakroo” maakroowwan iddoo kanaa keessaa tokko kaasa, “Baafata bani” immoo baafata kana cufee kan biraa bana. Seeliin “Homaa” irratti qindaa'e ammas akka madda baafataatti walqabsiisaa fi maakroo kaasuuf ni tajaajila.</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Galtee kamiyyuu meeshaa iddoo kanaaf ramadame irratti, mallattoo taachpaadii ykn seelii baafataa dabalatee, ykn lama walfaana qabaman. Yeroo banamu tuqiinsi isaa akkamitti akka baafata banu fi cufu murteessa, Steer With immoo sana booda calaqqee qofa sochoosa. Yeroo Opens With duwwaa ta'etti, sararri barruu isa jala jiru waan baafata banu ni hima.</value></data>
   <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Baafata oofuuf aksisii lama kamiyyuu galmeessi, tokkoon tokkoon isaanii Engage Deadzone darbee dhiibamee. Yeroo sararri Opens With jala jiru akkas jedhu, dhiibbaan sun baafaticha ni banas. Joystick, geengoon konkolaataa fi meeshaaleen gamepad hin taane biroon karaa kanaan baafata banu.</value></data>

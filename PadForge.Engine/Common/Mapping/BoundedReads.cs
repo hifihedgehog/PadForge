@@ -1469,7 +1469,9 @@ namespace PadForge.Engine.Common.Mapping
         /// engaged, clicked when the gate asks for it, and the position's
         /// angle inside the direction's span. A direction that pressed keeps
         /// the margin past each edge, one that did not loses it, and the
-        /// angle off the direction folds to (-270, 90] as Steam folds it.</summary>
+        /// angle off the direction folds to (-270, 90] as Steam folds it. The
+        /// engage trigger's hold can outlast a jump to rest, where there is no
+        /// angle, so each direction stays as it was until the hold ends.</summary>
         private static bool ReadWedge(CustomInputState state, BoundedRead read, string descriptor, int slotIndex, string deviceGuid)
         {
             var (x, y) = Position(state, read, slotIndex, deviceGuid);
@@ -1479,12 +1481,16 @@ namespace PadForge.Engine.Common.Mapping
             bool on = false;
             if (engaged && (read.Gate != BoundedGate.Click || SourceCoercion.IsPairClicked(state, read.Inner, slotIndex, deviceGuid)))
             {
-                double angle = Math.Atan2(-y, x) * 180.0 / Math.PI;
-                if (angle < 0) angle += 360.0;
-                double off = angle - read.Center;
-                if (off > 90.0) off -= 360.0;
-                double edge = was ? read.HalfWidth + read.Margin : read.HalfWidth - read.Margin;
-                on = off > -edge && off < edge;
+                if (x == 0 && y == 0) on = was;
+                else
+                {
+                    double angle = Math.Atan2(-y, x) * 180.0 / Math.PI;
+                    if (angle < 0) angle += 360.0;
+                    double off = angle - read.Center;
+                    if (off > 90.0) off -= 360.0;
+                    double edge = was ? read.HalfWidth + read.Margin : read.HalfWidth - read.Margin;
+                    on = off > -edge && off < edge;
+                }
             }
             Set(latch, on, poll);
             return on;

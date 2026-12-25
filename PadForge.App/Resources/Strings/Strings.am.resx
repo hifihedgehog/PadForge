@@ -224,11 +224,11 @@
   <data name="Status_UninstallingMidi" xml:space="preserve"><value>የWindows MIDI Services ራንታይምን በማራገፍ ላይ…</value></data>
   <data name="Status_MidiNotRunning_Format" xml:space="preserve"><value>MIDI እየሄደ ስላልሆነ {0} መጀመር አልቻለም። በቅንብሮች ውስጥ በአሽከርካሪዎች ስር Windows MIDI Servicesን ይመልከቱ።</value></data>
   <data name="Status_MidiCreateFailed_Format" xml:space="preserve"><value>Windows MIDI Services ወደቡን ስላልፈጠረ {0} መጀመር አልቻለም።</value></data>
-  <data name="Status_MidiPortNotPicked_Format" xml:space="preserve"><value>{0} የውጽዓት ወደብ የለውም። በገጹ ላይ አንዱን ይምረጡ።</value></data>
-  <data name="Status_MidiPortNotConnected_Format" xml:space="preserve"><value>የ{0} የውጽዓት ወደብ «{1}» አልተገናኘም። ወደቡ ሲመለስ ቦታው ይጀምራል።</value></data>
-  <data name="Status_MidiPortInUse_Format" xml:space="preserve"><value>የ{0} የውጽዓት ወደብ «{1}» አስቀድሞ በጥቅም ላይ ነው።</value></data>
-  <data name="Status_MidiPortShared_Format" xml:space="preserve"><value>{0} እና {2} ወደ አንድ የውጽዓት ወደብ «{1}» ተቀናብረዋል። ለአንዳቸው ሌላ ወደብ ይምረጡ።</value></data>
-  <data name="Status_MidiPortDidNotOpen_Format" xml:space="preserve"><value>የ{0} የውጽዓት ወደብ «{1}» አልተከፈተም።</value></data>
+  <data name="Status_MidiPortNotPicked_Format" xml:space="preserve"><value>{0} የውጤት ወደብ የለውም። በገጹ ላይ አንዱን ይምረጡ።</value></data>
+  <data name="Status_MidiPortNotConnected_Format" xml:space="preserve"><value>የ{0} የውጤት ወደብ «{1}» አልተገናኘም። ወደቡ ሲመለስ ቦታው ይጀምራል።</value></data>
+  <data name="Status_MidiPortInUse_Format" xml:space="preserve"><value>የ{0} የውጤት ወደብ «{1}» አስቀድሞ በጥቅም ላይ ነው።</value></data>
+  <data name="Status_MidiPortShared_Format" xml:space="preserve"><value>{0} እና {2} ወደ አንድ የውጤት ወደብ «{1}» ተቀናብረዋል። ለአንዳቸው ሌላ ወደብ ይምረጡ።</value></data>
+  <data name="Status_MidiPortDidNotOpen_Format" xml:space="preserve"><value>የ{0} የውጤት ወደብ «{1}» አልተከፈተም።</value></data>
   <data name="Status_MidiReleaseTimedOut" xml:space="preserve"><value>የWindows MIDI አገልግሎት ምላሽ ስላልሰጠ ራንታይሙ አልተራገፈም። ከትንሽ ጊዜ በኋላ እንደገና «አራግፍ»ን ይምረጡ።</value></data>
   <data name="Status_MidiReleaseTimedOutDriver" xml:space="preserve"><value>አንድ የMIDI አሽከርካሪ ምላሽ ስላልሰጠ ራንታይሙ አልተራገፈም። MIDI ሲሄድ እንደገና «አራግፍ»ን ይምረጡ።</value></data>
   <data name="Status_DownloadingInstallingMidi" xml:space="preserve"><value>የWindows MIDI Services ራንታይምን፣ እና ይህ ፒሲ ካስፈለገው መጀመሪያ የMicrosoft Visual C++ Redistributableን በማውረድና በመጫን ላይ…</value></data>
@@ -1010,7 +1010,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>እና ሌሎች {0}</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} ከ{1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>በ{0} ውስጥ መልስ ካልተሰጠ እንደ አይሆንም ይቆጠራል።</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>ከOpenTrack እና የUDP ውጽዓቱን ከሚልክ ወይም የFreeTrack 2.0 የጋራ ማህደረ ትውስታ ከሚጽፍ ማንኛውም መከታተያ ጋር ይሠራል፣ እንዲሁም በዚህ ኮምፒውተር ላይ ክፍለ ጊዜን ከበስተጀርባ ማስኬድ ከሚችል የOpenXR ራንታይም ጋር ይሠራል።</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>ከOpenTrack እና ተመሳሳዩን የUDP ውጽዓት ከሚልክ ወይም የFreeTrack 2.0 የጋራ ማህደረ ትውስታ ከሚጽፍ ማንኛውም መከታተያ ጋር ይሠራል፣ እንዲሁም በዚህ ኮምፒውተር ላይ ክፍለ ጊዜን ከበስተጀርባ ማስኬድ ከሚችል የOpenXR ራንታይም ጋር ይሠራል።</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>የLogitech G ቁልፎችን አንብብ</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>የG-key ቁልፎችን በLogitech G-key SDK በኩል ያነባል። Logitech Gaming Software 8.55 ወይም ከዚያ በኋላ ያለው እየሄደ መሆን አለበት። በዚያ ሶፍትዌር ውስጥ የG-key ትዕዛዙን በPadForge መገለጫ ውስጥ ባለው በእያንዳንዱ ቁልፍ ላይ ይጎትቱ። ያንን መገለጫ ቋሚ ያድርጉት፣ አለበለዚያ ቁልፎቹ PadForge የሚደርሱት መስኮቱ ፊት ለፊት ሲሆን ብቻ ነው። G600 ወይም G300 መዳፊት ደግሞ ከውስጠ-መሣሪያ ማህደረ ትውስታ ሁነታ መውጣት አለበት።</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>በዚህ ኮምፒውተር ላይ Logitech G-key SDK የለም። ከLogitech Gaming Software 8.55 ወይም ከዚያ በኋላ ካለው ጋር አብሮ ይጫናል።</value></data>
@@ -1109,7 +1109,7 @@
   <data name="Settings_AutoStart" xml:space="preserve"><value>ሲከፈት ሞተሩን በራስ-ሰር አስጀምር</value></data>
   <data name="Settings_BackgroundPolling" xml:space="preserve"><value>መስኮቱ ትኩረት ሲያጣ ንባቡን ቀጥል</value></data>
   <data name="Settings_PollingRate" xml:space="preserve"><value>የንባብ ድግግሞሽ (መገለጫ ካልሻረው በስተቀር)</value></data>
-  <data name="Settings_PollingRateTooltip_Format" xml:space="preserve"><value>ሞተሩ እያንዳንዱን መሣሪያ ያነባል እና ምናባዊ መቆጣጠሪያዎቹን በሰከንድ ይህን ያህል ጊዜ ያዘምናል፣ ከ60 እስከ 10000። ከፍ ያለ ድግግሞሽ ተጨማሪ የፕሮሰሰር ጊዜ ይወስዳል። በዚህ ኮምፒውተር ላይ Windows ሞተሩን በሰከንድ ቢበዛ {0} ጊዜ ይቀሰቅሳል፣ ስለዚህ ከዚያ በላይ ያለ ድግግሞሽ በእያንዳንዱ መቀስቀስ ብዙ ዙሮችን ያካሂዳል። የራሱ የንባብ ፍጥነት ያለው መገለጫ ንቁ ሲሆን፣ በምትኩ ያ ፍጥነት ይሠራል። መገለጫው ሲቦዝን ይህ እሴት ይመለሳል።</value></data>
+  <data name="Settings_PollingRateTooltip_Format" xml:space="preserve"><value>ሞተሩ እያንዳንዱን መሣሪያ ያነባል እና ምናባዊ መቆጣጠሪያዎቹን በሰከንድ ይህን ያህል ጊዜ ያዘምናል፣ ከ60 እስከ 10000። ከፍ ያለ ድግግሞሽ ተጨማሪ የፕሮሰሰር ጊዜ ይወስዳል። በዚህ ኮምፒውተር ላይ Windows ሞተሩን በሰከንድ ቢበዛ {0} ጊዜ ይቀሰቅሳል፣ ስለዚህ ከዚያ በላይ ያለ ድግግሞሽ በእያንዳንዱ መቀስቀስ ብዙ ዙሮችን ያካሂዳል። የራሱ የንባብ ድግግሞሽ ያለው መገለጫ ንቁ ሲሆን፣ በምትኩ ያ ድግግሞሽ ይሠራል። መገለጫው ሲቦዝን ይህ እሴት ይመለሳል።</value></data>
   <data name="Settings_HideDevices" xml:space="preserve"><value>መሣሪያዎችን ከጨዋታዎች ደብቅ</value></data>
   <data name="Settings_HideDevicesTooltip" xml:space="preserve"><value>ለHidHide የመሣሪያ መደበቂያ እና ለዝቅተኛ ደረጃ የግብዓት መንጠቆዎች ዋና ማብሪያ። ሲጠፋ፣ የእያንዳንዱ መሣሪያ ቅንብር ምንም ይሁን ምን ምንም መሣሪያ አይደበቅም።</value></data>
   <data name="Settings_KeepCloaksBetweenLaunches" xml:space="preserve"><value>መሣሪያዎችን በማስጀመሪያዎች መካከል እንደተደበቁ አቆይ</value></data>
@@ -1121,7 +1121,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>«ዝጋ»ን ጠቅ ሲያደርጉ ወይም Alt+F4ን ሲጫኑ PadForge እየሄደ ይቆያል። ለመውጣት በስርዓት መሣቢያ ምናሌው ውስጥ «ውጣ»ን ይጠቀሙ።</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>መስኮቱን ሲያሳንሱ PadForge በተግባር አሞሌው ላይ ሳይሆን በማሳወቂያ ቦታው ውስጥ ይቆያል።</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge በስርዓት መሣቢያው ውስጥ ይጀምራል፣ ወይም «ወደ ስርዓት መሣቢያ አሳንስ» ሲጠፋ በተግባር አሞሌው ላይ ተሳንሶ ይጀምራል። እንደተለመደው ይሠራል እና ያዛምዳል።</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>ወደ Windows ሲገቡ PadForge በራስ-ሰር ይጀምራል። ይህ በርቶ ሳለ PadForge ከአቋራጭ፣ ከስክሪፕት ወይም ከሌላ ፕሮግራም ሲጀመርም ያለ Windows ጥያቄ ይጀምራል።</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>ወደ Windows ሲገቡ PadForge በራስ-ሰር ይጀምራል።</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge የሚሄደው ከ{0} ነው።</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge አንድ ቅጂ ብቻ እንዲሄድ የሚያደርገውን መቆለፊያ መፍጠር ስላልቻለ አልጀመረም።</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>ሁልጊዜ በስርዓት መሣቢያ ውስጥ አሳይ</value></data>
@@ -1941,8 +1941,8 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>መብራት</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>መብራት</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>በተመደበው አካላዊ መቆጣጠሪያ ላይ የብርሃን አሞሌውን መሠረታዊ ቀለም እና የድምጽ ባህሪ አዘጋጅ። ጨዋታ የሚጽፈው ሁልጊዜ ቅድሚያ ያገኛል። የተጠቃሚ ቅንብሮች የሚተገበሩት ምንም ጨዋታ የብርሃን አሞሌውን በማይቆጣጠርበት ጊዜ ነው።</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>«የተጫዋች ቁጥር» ሲመረጥ፣ ፓዱ ሥራ ፈት ሆኖ ሳለ የምናባዊ መቆጣጠሪያውን የተጫዋች ማንነት ያሳያል: በብርሃን አሞሌው ላይ የSony ተጫዋች ቀለም (1 ሰማያዊ፣ 2 ቀይ፣ 3 አረንጓዴ፣ 4 ሮዝ) እና በDualSense ላይ ተዛማጅ የተጫዋች ነጥቦችን። በአንድ ምናባዊ መቆጣጠሪያ ላይ ያለ እያንዳንዱ መሣሪያ አንድ አይነት ቁጥር ያሳያል። ጨዋታ መብራት በጻፈ ቁጥር ይቆጣጠራል። እዚህ የምታዘጋጀው ማንኛውም ሌላ ሁነታ የተጫዋች ቀለሙን ይተካል፣ «ጠፍቷል» ደግሞ መብራቱን ሙሉ በሙሉ ያጨልማል።</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>በተመደበው አካላዊ መቆጣጠሪያ ላይ የብርሃን አሞሌውን መሠረታዊ ቀለም እና የድምጽ ባህሪ አዘጋጅ። የተጠቃሚ ቅንብሮች የሚተገበሩት ምንም ጨዋታ የብርሃን አሞሌውን በማይቆጣጠርበት ጊዜ ነው።</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>«የተጫዋች ቁጥር» ሲመረጥ፣ ፓዱ ሥራ ፈት ሆኖ ሳለ የምናባዊ መቆጣጠሪያውን የተጫዋች ማንነት ያሳያል: በብርሃን አሞሌው ላይ የSony ተጫዋች ቀለም (1 ሰማያዊ፣ 2 ቀይ፣ 3 አረንጓዴ፣ 4 ሮዝ) እና በDualSense ላይ ተዛማጅ የተጫዋች ነጥቦችን። በአንድ ምናባዊ መቆጣጠሪያ ላይ ያለ እያንዳንዱ መሣሪያ አንድ አይነት ቁጥር ያሳያል። እዚህ የምታዘጋጀው ማንኛውም ሌላ ሁነታ የተጫዋች ቀለሙን ይተካል፣ «ጠፍቷል» ደግሞ መብራቱን ሙሉ በሙሉ ያጨልማል።</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>ይህ ምናባዊ መቆጣጠሪያ መሣሪያውን የDualSense የብርሃን አሞሌ ባሉት ተመሳሳይ ሁነታዎች ያበራዋል፣ ለዚህ መቆጣጠሪያ ብቻ እዚህ ይዘጋጃሉ። በPlayStation ምናባዊ መቆጣጠሪያ ላይ፣ የብርሃን አሞሌውን የሚጽፍ ጨዋታ በDualSense ላይ እንደሚያደርገው ይቆጣጠራል።</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>የዚህን መሣሪያ መብራት ተቆጣጠር</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>የመብራት ቁጥጥር</value></data>
@@ -1995,7 +1995,7 @@
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>የመዳፊት ምንጣፎች፣ ሄድሴቶች እና የሄድሴት መቆሚያዎች</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>ጨዋታዎች መብራት በጻፉ ቁጥር ይቆጣጠራሉ።</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>የጨዋታውን ቀለም አቆይ</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>ይህ መሣሪያ ጨዋታ ያዘጋጀውን መብራት ለምን ያህል ጊዜ እንደሚያቆይ፣ ንዝረትን ጨምሮ ጨዋታው ማንኛውንም ዓይነት ውፅዓት ለመጨረሻ ጊዜ ከላከበት ጊዜ ጀምሮ ይቆጠራል። ከዚያ የተጫዋቹ ቀለም ይመለሳል። «ጨዋታው እስኪዘጋ ድረስ» የጨዋታው ፕሮግራም እስኪያበቃ ድረስ መብራቱን ያቆያል። PadForge ያ ፕሮግራም የትኛው እንደሆነ ማወቅ ካልቻለ መብራቱን ለ15 ሰከንዶች ያቆያል።</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>ይህ መሣሪያ ጨዋታ ያዘጋጀውን መብራት ለምን ያህል ጊዜ እንደሚያቆይ፣ ንዝረትን ጨምሮ ጨዋታው ማንኛውንም ዓይነት ውፅዓት ለመጨረሻ ጊዜ ከላከበት ጊዜ ጀምሮ ይቆጠራል። ከዚያ የተጫዋቹ ቀለም ይመለሳል። «ጨዋታው እስኪዘጋ ድረስ» የጨዋታው ፕሮግራም እየሠራ እስካለ ድረስ፣ እንዲሁም ከጨዋታው የመጨረሻ ውፅዓት በኋላ ቢያንስ ለ15 ሰከንዶች መብራቱን ያቆያል። PadForge ያ ፕሮግራም የትኛው እንደሆነ ማወቅ ካልቻለ መብራቱ ለእነዚያ 15 ሰከንዶች ይቆያል።</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>ጨዋታው እስኪዘጋ ድረስ</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>ሄክስ</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>ባለ ስድስት አሃዝ hex ቀለም (RRGGBB ወይም #RRGGBB) አስገባና ለመተግበር Enter ተጫን ወይም ሌላ ቦታ ጠቅ አድርግ።</value></data>
@@ -2273,8 +2273,8 @@
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>ብጁ Y ዳግም አስጀምር</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>ጠቅታን ዳግም አስጀምር</value></data>
   <data name="Menu_Reset_HostHalf" xml:space="preserve"><value>የፓድ ግማሽን ዳግም አስጀምር</value></data>
-  <data name="Menu_Reset_FireMode" xml:space="preserve"><value>የተኩስ ሁነታን ዳግም አስጀምር</value></data>
-  <data name="Menu_Reset_Deadzone" xml:space="preserve"><value>የማንቂያ የሞተ ቀጠናን ዳግም አስጀምር</value></data>
+  <data name="Menu_Reset_FireMode" xml:space="preserve"><value>የመፈጸሚያ ሁነታን ዳግም አስጀምር</value></data>
+  <data name="Menu_Reset_Deadzone" xml:space="preserve"><value>የመክፈቻ የሞተ ቀጠናን ዳግም አስጀምር</value></data>
   <data name="Menu_Reset_Geometry" xml:space="preserve"><value>የምናሌ ጂኦሜትሪን ዳግም አስጀምር</value></data>
   <data name="Menu_Reset_Cell" xml:space="preserve"><value>ሕዋስን ዳግም አስጀምር</value></data>
   <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>ትብነትን ዳግም አስጀምር</value></data>
@@ -2285,8 +2285,8 @@
   <data name="Macro_Reset_SlowInterval" xml:space="preserve"><value>ቀርፋፋ ክፍተትን ዳግም አስጀምር</value></data>
   <data name="Macro_Reset_InsetX" xml:space="preserve"><value>የውስጥ ርቀት X ዳግም አስጀምር</value></data>
   <data name="Macro_Reset_InsetY" xml:space="preserve"><value>የውስጥ ርቀት Y ዳግም አስጀምር</value></data>
-  <data name="Macro_Reset_RampStart" xml:space="preserve"><value>የማሳደጊያ መጀመሪያን ዳግም አስጀምር</value></data>
-  <data name="Macro_Reset_RampEnd" xml:space="preserve"><value>የማሳደጊያ መጨረሻን ዳግም አስጀምር</value></data>
+  <data name="Macro_Reset_RampStart" xml:space="preserve"><value>የመወጣጫ መጀመሪያን ዳግም አስጀምር</value></data>
+  <data name="Macro_Reset_RampEnd" xml:space="preserve"><value>የመወጣጫ መጨረሻን ዳግም አስጀምር</value></data>
   <data name="Pad_Reset_AxisToButtonDeadZone" xml:space="preserve"><value>የዘንግ-ወደ-አዝራር የሞተ ቀጠናን ዳግም አስጀምር</value></data>
   <data name="Pad_KeepAwake_Reset_Enable" xml:space="preserve"><value>ንቁ አቆይን ዳግም አስጀምር</value></data>
   <data name="Pad_Audio_BufferLength" xml:space="preserve"><value>የድምጽ ቋት ርዝመት</value></data>
@@ -3130,9 +3130,9 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>ማፋጠን</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>በፍጥነት ላይ የተመሠረተ ማጉያ። 0 = ጠፍቷል (ቀጥተኛ ማመዛዘን)። ከፍተኛ እሴቶች ዝግተኛ እንቅስቃሴዎችን ሳይለውጡ እያሳለፉ ፈጣን እንቅስቃሴዎችን ያጎላሉ። ትክክለኛ አላማን ከፈጣን መዞር ጋር ለማጣመር ይጠቅማል።</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>የውጤት ኩርባ</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>ምላሹን ይቀይራል። ቀጥተኛ = ሳይለወጥ ማሳለፍ። ጠንካራ = x² (ዝግተኛው ዝግተኛ ይቆያል፣ ፈጣኑ ይጎላል)። ለስላሳ = √x (ዝግተኛው ይጎላል፣ ፈጣኑ ይሞላል)። ሰፊ / ExtraWide በጠንካራ እና በሙሌት መካከል ይገኛሉ። ከማፋጠን ጋር ይጣመራል።</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>ምላሹን ይቀይራል። ቀጥተኛ = ሳይለወጥ ማሳለፍ። ጠንካራ = x² (ዝግተኛው ዝግተኛ ይቆያል፣ ፈጣኑ ይጎላል)። ለስላሳ = √x (ዝግተኛው ይጎላል፣ ፈጣኑ ይሞላል)። ሰፊ / በጣም ሰፊ በጠንካራ እና በሙሌት መካከል ይገኛሉ። ከማፋጠን ጋር ይጣመራል።</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>አሃዶች</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>የትብነት አሃድ ማሳያ። ማባዣ ውስጣዊው × መለኪያ ነው (1 = መነሻ)። DegPerScreenTurn የ Steam ዓይነት ነው፦ ለአንድ ሙሉ የማያ ገጽ ዙር የአካላዊ መቆጣጠሪያ ማሽከርከር ዲግሪዎች።</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>የትብነት አሃድ ማሳያ። ማባዣ ውስጣዊው × መለኪያ ነው (1 = መነሻ)። «ዲግሪ በማያ ገጽ ዙር» የ Steam ዓይነት ነው፦ ለአንድ ሙሉ የማያ ገጽ ዙር የአካላዊ መቆጣጠሪያ ማሽከርከር ዲግሪዎች።</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>የቀላል አላማ ገደብ</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>ከዚህ በታች የጋይሮ ውጤት ዜሮ የሚደረግበት የማንቂያ ስቲክ ማፈንገጥ (0–100%)። 0 = ሁልጊዜ በርቷል። Steam ላይ ያለው «ሲያነጣጥሩ ጋይሮ ይነቃል» ስሜት። ተጠቃሚው ያንን ስቲክ ከገደቡ በላይ ሲገፋ ብቻ ጋይሮ ይሠራል።</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>ጋይሮ</value></data>
@@ -3679,7 +3679,7 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Pad_ResetAudioLightbarSensitivity" xml:space="preserve"><value>ትብነትን ዳግም አስጀምር</value></data>
   <data name="Pad_ResetAudioLowToMidPercent" xml:space="preserve"><value>የዝቅተኛ-ወደ-መካከለኛ ወሰንን ዳግም አስጀምር</value></data>
   <data name="Pad_ResetAudioMidToHighPercent" xml:space="preserve"><value>የመካከለኛ-ወደ-ከፍተኛ ወሰንን ዳግም አስጀምር</value></data>
-  <data name="Pad_ResetAudioCrossFadePercent" xml:space="preserve"><value>የመሸጋገሪያ ስፋትን ዳግም አስጀምር</value></data>
+  <data name="Pad_ResetAudioCrossFadePercent" xml:space="preserve"><value>የመደባለቅ ስፋትን ዳግም አስጀምር</value></data>
   <data name="Pad_ResetLightbarRed" xml:space="preserve"><value>ቀይን ዳግም አስጀምር</value></data>
   <data name="Pad_ResetLightbarGreen" xml:space="preserve"><value>አረንጓዴን ዳግም አስጀምር</value></data>
   <data name="Pad_ResetLightbarBlue" xml:space="preserve"><value>ሰማያዊን ዳግም አስጀምር</value></data>
@@ -3708,9 +3708,9 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Pad_Mapping_Accel_Tooltip" xml:space="preserve"><value>በዚህ ግብዓት ላይ ፈጣን እንቅስቃሴ ይጎላል፣ ቀርፋፋ እንቅስቃሴ ሳይለወጥ ያልፋል። 0 ምላሹን እንዳለ ያቆየዋል። ማስመጣቶች የSteam የመዳፊት ማፋጠንን በስቲክ ላይ በተመሰረቱ ረድፎች እዚህ ያመጣሉ።</value></data>
   <data name="Pad_InvertOutput_Tooltip" xml:space="preserve"><value>የዚህን ግብዓት ውጤት ይገለብጣል። በግማሽ-ዘንግ ምንጭ ላይ የ«ገልብጥ» ሳጥን የትኛው የዘንጉ ግማሽ እንደሚነበብ ይመርጣል፣ ስለዚህ የውጤቱን አቅጣጫ የሚገለብጠው ይህ አማራጭ ነው።</value></data>
   <data name="Pad_Either_Tooltip" xml:space="preserve"><value>«ግማሽ» ሲበራ፣ ከመሃል በየትኛውም አቅጣጫ ከሞተ ቀጠናው አልፎ ሲያፈነግጥ ይነሳል («ገልብጥ» ምንም ውጤት የለውም)።</value></data>
-  <data name="Macro_SysVolumeHint" xml:space="preserve"><value>የተመረጠውን ዘንግ (0–100%) ከWindows የስርዓት የድምጽ መጠን ጋር ያለማቋረጥ ያዛምዳል፣ በድምጽ ገደቡ ተመጥኖ። ከ«ሁልጊዜ» አንቂ ጋር፣ ወይም «ተጭኖ ሳለ» + «እስኪለቀቅ ድረስ» ካለው የአዝራር/ዘንግ አንቂ ጋር ተጠቀም።</value></data>
-  <data name="Macro_AppVolumeHint" xml:space="preserve"><value>በWindows የድምጽ መቀላቀያ ውስጥ የአንድ የተወሰነ መተግበሪያን የድምጽ መጠን ይቆጣጠራል፣ በድምጽ ገደቡ ተመጥኖ። የሂደቱን ስም አስገባ (በተግባር አስተዳዳሪ ውስጥ ይታያል)። ከ«ሁልጊዜ» አንቂ ጋር፣ ወይም «ተጭኖ ሳለ» + «እስኪለቀቅ ድረስ» ካለው የአዝራር/ዘንግ አንቂ ጋር ተጠቀም።</value></data>
-  <data name="Macro_MouseMoveHint" xml:space="preserve"><value>የተመረጠውን ዘንግ ከመዳፊት እንቅስቃሴ (ወይም ማሸብለል) ጋር ያለማቋረጥ ያዛምዳል። ከ«ሁልጊዜ» አንቂ ጋር፣ ወይም «ተጭኖ ሳለ» + «እስኪለቀቅ ድረስ» ካለው የአዝራር/ዘንግ አንቂ ጋር ተጠቀም። ለስቲክ-ወደ-መዳፊት ሁለት እርምጃዎችን ፍጠር: አንዱን ለX ዘንግ፣ አንዱን ለY ዘንግ።</value></data>
+  <data name="Macro_SysVolumeHint" xml:space="preserve"><value>የተመረጠውን ዘንግ (0–100%) ከWindows የስርዓት የድምጽ መጠን ጋር ያለማቋረጥ ያዛምዳል፣ በድምጽ ገደቡ ተመጥኖ። ከ«ሁልጊዜ» አንቂ ጋር፣ ወይም «ተይዞ ሳለ» + «እስኪለቀቅ ድረስ» ካለው የአዝራር/ዘንግ አንቂ ጋር ተጠቀም።</value></data>
+  <data name="Macro_AppVolumeHint" xml:space="preserve"><value>በWindows የድምጽ መቀላቀያ ውስጥ የአንድ የተወሰነ መተግበሪያን የድምጽ መጠን ይቆጣጠራል፣ በድምጽ ገደቡ ተመጥኖ። የሂደቱን ስም አስገባ (በተግባር አስተዳዳሪ ውስጥ ይታያል)። ከ«ሁልጊዜ» አንቂ ጋር፣ ወይም «ተይዞ ሳለ» + «እስኪለቀቅ ድረስ» ካለው የአዝራር/ዘንግ አንቂ ጋር ተጠቀም።</value></data>
+  <data name="Macro_MouseMoveHint" xml:space="preserve"><value>የተመረጠውን ዘንግ ከመዳፊት እንቅስቃሴ (ወይም ማሸብለል) ጋር ያለማቋረጥ ያዛምዳል። ከ«ሁልጊዜ» አንቂ ጋር፣ ወይም «ተይዞ ሳለ» + «እስኪለቀቅ ድረስ» ካለው የአዝራር/ዘንግ አንቂ ጋር ተጠቀም። ለስቲክ-ወደ-መዳፊት ሁለት እርምጃዎችን ፍጠር: አንዱን ለX ዘንግ፣ አንዱን ለY ዘንግ።</value></data>
   <data name="Macro_InvertAxis" xml:space="preserve"><value>ዘንግ ገልብጥ</value></data>
   <data name="Macro_ShowVolumeOsd" xml:space="preserve"><value>የድምጽ መጠን አመልካች አሳይ</value></data>
   <data name="Macro_AxisDirection" xml:space="preserve"><value>አቅጣጫ</value></data>
@@ -4259,7 +4259,7 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Macro_Sound_Preview" xml:space="preserve"><value>ቅድመ እይታ</value></data>
   <data name="Macro_Sound_Volume_Label" xml:space="preserve"><value>የድምጽ መጠን</value></data>
   <data name="Macro_Sound_Loop" xml:space="preserve"><value>እስኪቆም ድረስ ደጋግም</value></data>
-  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>«ድምጾችን አቁም» እርምጃ እስኪሠራ ድረስ፣ ወይም ተጭኖ እስካለ ወይም እስኪለቀቅ ድረስ በሚሠሩ ማክሮዎች ውስጥ ማስነሻው እስኪለቀቅ ድረስ ድምጹን ይድገሙት</value></data>
+  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>«ድምጾችን አቁም» እርምጃ እስኪሠራ ድረስ፣ ወይም «ተይዞ ሳለ» ወይም «እስኪለቀቅ ድረስ» በሚሠሩ ማክሮዎች ውስጥ ማስነሻው እስኪለቀቅ ድረስ ድምጹን ይድገሙት</value></data>
   <data name="Pad_Audio_Mirror" xml:space="preserve"><value>የስርዓት ድምጽን ወደ መቆጣጠሪያው ድምጽ ማጉያ አንጸባርቅ</value></data>
   <data name="Pad_Audio_Engage_Label" xml:space="preserve"><value>የተንጸባረቀ ድምጽ አጫውት</value></data>
   <data name="Pad_ResetMirrorEngageMode" xml:space="preserve"><value>የማንቂያ ሁነታን ዳግም አስጀምር</value></data>
@@ -4310,7 +4310,7 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>ለጥቅሉ የድምጽ ፋይሎችን ይምረጡ</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>ማክሮ</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>ይህ ሕዋስ የሚያስነሳው ማክሮ። ሕዋሱ በሚሠራበት ጊዜ የማክሮው የራሱ የማስነሻ ሁነታ ይተገበራል።</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>ይህ ሕዋስ የሚከፍተው ምናሌ። ይህ ምናሌ ይዘጋል፣ የተመረጠው ምናሌም የራሱ «የሚከፈተው በ» እንደተጫነ ሆኖ ይከፈታል። የተመረጠው ምናሌ በራሱ ቅንብሮች መሠረት ይዘጋል። ንብርብሩ ንቁ ካልሆነ ሕዋሱ ምንም አያደርግም።</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>ይህ ሕዋስ የሚከፍተው ምናሌ። ይህ ምናሌ ይዘጋል፣ የተመረጠው ምናሌም የራሱ «የሚከፈተው በ» እንደተጫነ ሆኖ ይከፈታል። የተመረጠው ምናሌ በራሱ ቅንብሮች መሠረት ይዘጋል። ንብርብሩ ንቁ ካልሆነ ሕዋሱ ምንም አያደርግም። ክብ ቀለበት፣ የመንካት ፍርግርግ ወይም ሆትባር የሚከፈተው በዚህ ቦታ ላይ ያለ መሣሪያ ሊመራው ሲችል ብቻ ነው።</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>የዚህን ሕዋስ አዶ ይምረጡ፦ ኢሞጂ፣ ከአዶ ጥቅል የሆነ ንጥል ወይም የምስል ፋይል።</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>አዶ የለም</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>አዶ ይምረጡ</value></data>
@@ -4491,7 +4491,7 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>MCP C# SDK የተገነባባቸው Microsoft.Extensions.AI.Abstractions፣ Logging.Abstractions እና DependencyInjection.Abstractions፣ በMicrosoft የተሰሩ።</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>የርቀት ጨዋታ ማጣቀሻዎች</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>የርቀት ጨዋታ ምስሉን እና ድምጹን የሚልክበት፣ ግቤትን የሚቀበልበት እና የሚገናኝበት መንገድ፣ ከAndroid (Apache-2.0)፣ BoringSSL (Apache-2.0)፣ Chromium (BSD-3-Clause)፣ displayrecorder (MIT)፣ FFmpeg (LGPL-2.1-or-later)፣ Firefox (MPL-2.0) እና የእሱ nICEr (BSD-3-Clause)፣ libdatachannel (MPL-2.0)፣ libinput (MIT)፣ libjuice (MPL-2.0)፣ libpeer (MIT)፣ libsrtp (BSD-3-Clause)፣ libwebrtc (BSD-3-Clause)፣ Moonlight (GPL-3.0)፣ noVNC (MPL-2.0)፣ OBS Studio (GPL-2.0-or-later)፣ Pion Interceptor (MIT)፣ QEMU (GPL-2.0)፣ Selkies (MPL-2.0)፣ SharpSRTP (MIT)፣ spice-gtk (LGPL-2.1-or-later)፣ Sunshine (GPL-3.0)፣ WebKit (BSD-2-Clause) እና ZeroTier (MPL-2.0) የተነበበ። ሰነድ ብቻ፣ ምንም ኮድ አይካተትም።</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>የርቀት ጨዋታ ምስሉን እና ድምጹን የሚልክበት፣ ግቤትን የሚቀበልበት እና የሚገናኝበት መንገድ፣ ከAndroid (Apache-2.0)፣ BoringSSL (Apache-2.0)፣ Chromium (BSD-3-Clause)፣ displayrecorder (MIT)፣ FFmpeg (LGPL-2.1-or-later)፣ Firefox (MPL-2.0) እና የእሱ nICEr (BSD-3-Clause)፣ Intel Media Driver (MIT)፣ libdatachannel (MPL-2.0)፣ libinput (MIT)፣ libjuice (MPL-2.0)፣ libpeer (MIT)፣ libsrtp (BSD-3-Clause)፣ libwebrtc (BSD-3-Clause)፣ Mesa (MIT)፣ Moonlight (GPL-3.0)፣ noVNC (MPL-2.0)፣ OBS Studio (GPL-2.0-or-later)፣ Pion Interceptor (MIT)፣ QEMU (GPL-2.0)፣ Selkies (MPL-2.0)፣ SharpSRTP (MIT)፣ spice-gtk (LGPL-2.1-or-later)፣ Sunshine (GPL-3.0)፣ WebKit (BSD-2-Clause) እና ZeroTier (MPL-2.0) የተነበበ። ሰነድ ብቻ፣ ምንም ኮድ አይካተትም።</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>የRivaTuner ማጣቀሻዎች</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>በRivaTuner Statistics Server በኩል የሚታዩት ተደራቢዎች፣ በRivaTuner SDK RTSSSharedMemory.h (ምንም ፈቃድ አልታተመም) አቀማመጥ የተጻፉ፣ CapFrameX (MIT) እና RTSSSharedMemoryNET (LGPL-3.0) እንደሚጽፉት፣ እንዲሁም Handheld Companion እና steam-deck-tools (CC BY-NC-SA 4.0) እንደሚጠቀሙበት። ሰነድ ብቻ፣ ምንም ኮድ አይካተትም።</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>የፕሮግራም ፈራሚ ማጣቀሻዎች</value></data>
@@ -4616,7 +4616,7 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="VrCtl_Secondary" xml:space="preserve"><value>ሁለተኛ አዝራር</value></data>
   <data name="VrCtl_Menu" xml:space="preserve"><value>የምናሌ አዝራር</value></data>
   <data name="Dashboard_HeadTracking" xml:space="preserve"><value>የራስ መከታተያ</value></data>
-  <data name="Dashboard_HeadTrackingDesc" xml:space="preserve"><value>የራስ አቀማመጥን ከOpenTrack የUDP ውፅዓት፣ ከFreeTrack 2.0 የጋራ ማህደረ ትውስታ ወይም ከVR ሄድሴት በOpenXR ራንታይም በኩል ያነባል፣ በየራስ መከታተያ መሣሪያ ላይም እንደ ስድስት ዘንጎች ያቀርበዋል፦ ያው፣ ፒች፣ ሮል እና ሦስቱ ሽግግሮች። ሁለቱም አውራ ጣቶች በአዝራሮቹ ላይ እያሉ ዙሪያውን ለማየት የራስ ያውን ከስቲክ ዘንግ ጋር ያዛምዱ።</value></data>
+  <data name="Dashboard_HeadTrackingDesc" xml:space="preserve"><value>የራስ አቀማመጥን ከOpenTrack የUDP ውፅዓት፣ ከFreeTrack 2.0 የጋራ ማህደረ ትውስታ ወይም ከVR ሄድሴት በOpenXR ራንታይም በኩል ያነባል፣ በራስ መከታተያ መሣሪያ ላይም እንደ ስድስት ዘንጎች ያቀርበዋል፦ ያው፣ ፒች፣ ሮል እና ሦስቱ ሽግግሮች። ሁለቱም አውራ ጣቶች በአዝራሮቹ ላይ እያሉ ዙሪያውን ለማየት የራስ ያውን ከስቲክ ዘንግ ጋር ያዛምዱ።</value></data>
   <data name="Dashboard_HeadTrackingEnable" xml:space="preserve"><value>የUDP መከታተያ ግብዓትን አንቃ</value></data>
   <data name="Dashboard_HeadTrackingEnable_Tooltip" xml:space="preserve"><value>የራስ መከታተያ መረጃን በUDP ይቀበሉ። የFreeTrack ግብዓት ለብቻው ሊነቃ ይችላል።</value></data>
   <data name="Dashboard_HeadTrackingFreeTrack" xml:space="preserve"><value>የFreeTrack 2.0 የጋራ ማህደረ ትውስታ ግብዓትን አንቃ</value></data>
@@ -4766,9 +4766,9 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Macro_Dreamcast_Repeat" xml:space="preserve"><value>የድግግሞሽ ብዛት</value></data>
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} ለ{1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>ወደ ንብርብር {0} ቀይር</value></data>
-  <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>ይህን ቦታ ወደተመረጠው የሺፍት ንብርብር ያሸጋግራል። ንብርብሩ ሌላ መቀየር፣ የመቆለፊያ ወይም የዙር አንቂ፣ ወይም የመገለጫ መቀየር እስኪመጣ ድረስ ንቁ ሆኖ ይቆያል። «መሠረት» ወደ መሠረታዊው ንብርብር ይመልሳል። ተመሳሳዩ አዝራር በየንብርብሩ በተለያየ መንገድ እንዲቀይር ይህን ማክሮ ከላይ ላለ ንብርብር ይገድቡት።</value></data>
+  <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>ይህን ቦታ ወደተመረጠው የሺፍት ንብርብር ያሸጋግራል። ንብርብሩ ሌላ መቀየር፣ የ«መቆለፍ» ወይም የ«ዑደት» አንቂ፣ ወይም የመገለጫ መቀየር እስኪመጣ ድረስ ንቁ ሆኖ ይቆያል። «መሠረት» ወደ መሠረታዊው ንብርብር ይመልሳል። ተመሳሳዩ አዝራር በየንብርብሩ በተለያየ መንገድ እንዲቀይር ይህን ማክሮ ከላይ ላለ ንብርብር ይገድቡት።</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>ምናሌ ክፈት፦ {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>ከዚህ ቦታ ምናሌዎች አንዱን የራሱ «የሚከፈተው በ» እንደተጫነ አድርጎ ይከፍታል። በዚህ ቦታ ላይ ተከፍቶ የነበረው ምናሌ ይዘጋል፣ አዲሱም በራሱ ቅንብሮች መሠረት ይዘጋል። ንብርብሩ ንቁ ካልሆነ ምንም አይከሰትም።</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>ከዚህ ቦታ ምናሌዎች አንዱን የራሱ «የሚከፈተው በ» እንደተጫነ አድርጎ ይከፍታል። በዚህ ቦታ ላይ ተከፍቶ የነበረው ምናሌ ይዘጋል፣ አዲሱም በራሱ ቅንብሮች መሠረት ይዘጋል። ንብርብሩ ንቁ ካልሆነ ምንም አይከሰትም። ክብ ቀለበት፣ የመንካት ፍርግርግ ወይም ሆትባር የሚከፈተው በዚህ ቦታ ላይ ያለ መሣሪያ ሊመራው ሲችል ብቻ ነው።</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>የGuide አዝራር LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>የGuide ወይም Home አዝራር ብርሃን</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>የሚያበራው የGuide ወይም Home አዝራር ብሩህነት። Xbox One እና ከዚያ በኋላ ያሉ መቆጣጠሪያዎች በUSB ይቀበሉታል። የ2015 Steam Controller በማንኛውም ግንኙነት ይቀበለዋል፣ ሁሉም Steam Controllers አንድ ብሩህነት ይጋራሉ። Switch Pro Controllers እና የቀኝ Joy-Cons (ለብቻቸው፣ ተጣምረው ወይም በኃይል መሙያ መያዣው ውስጥ) በማንኛውም ግንኙነት ይቀበሉታል።</value></data>
@@ -4786,7 +4786,7 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="MacroAction_GuideLedBrightness_Tooltip" xml:space="preserve"><value>በቦታው ላይ ላለ እያንዳንዱ ተስማሚ መቆጣጠሪያ የGuide ወይም Home አዝራር LED ብሩህነትን ያዘጋጃል። የXbox መቆጣጠሪያዎች በUSB ብቻ ይቀበሉታል።</value></data>
   <data name="Macro_GuideLedBrightness_Hint" xml:space="preserve"><value>በUSB ለተገናኙ የXbox መቆጣጠሪያዎች፣ ለ2015 Steam Controller እና የHome አዝራር LED ላላቸው የSwitch መቆጣጠሪያዎች ይሠራል። ማክሮ ሲጀምር LEDውን ለማብለጭለጭና ሲያልቅ ለመመለስ ከእነዚህ ተግባራት ሁለቱን አብረው ይጠቀሙ።</value></data>
   <data name="Pad_ResetSensorBarPos" xml:space="preserve"><value>የሴንሰር አሞሌ አቀማመጥን ዳግም አስጀምር</value></data>
-  <data name="Pad_ResetSensorBarComp" xml:space="preserve"><value>አቀባዊ ማካካሻን ዳግም አስጀምር</value></data>
+  <data name="Pad_ResetSensorBarComp" xml:space="preserve"><value>ቁመታዊ ማካካሻን ዳግም አስጀምር</value></data>
   <data name="Pad_ResetIrSmoothing" xml:space="preserve"><value>ማለስለስን ዳግም አስጀምር</value></data>
   <data name="Pad_ResetAudioMirror" xml:space="preserve"><value>የድምጽ መስታወትን ዳግም አስጀምር</value></data>
   <data name="Pad_Combine_StickTrim_Name" xml:space="preserve">
@@ -5037,7 +5037,7 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Macro_DoublePress" xml:space="preserve"><value>በድርብ መጫን</value></data>
   <data name="Macro_DoublePress_Tooltip" xml:space="preserve"><value>ማስጀመሪያው በመጫኛ መስኮቱ ውስጥ ሁለት ጊዜ ሲጫን ይፈጸማል። በሁለተኛው መጫን ላይ ከተያዘ እስኪለቀቅ ድረስ ንቁ ሆኖ ይቆያል።</value></data>
   <data name="Macro_SinglePress" xml:space="preserve"><value>በነጠላ መጫን</value></data>
-  <data name="Macro_SinglePress_Tooltip" xml:space="preserve"><value>መጫን በመጫኛ መስኮቱ ውስጥ በሁለተኛ መጫን ካልተከተለ ይፈጸማል፣ ስለዚህ ከድርብ ወይም ከሦስቴ መጫን ጋር አዝራር ሊጋራ ይችላል። «በመጫን» ግን ወዲያውኑ ይፈጸማል።</value></data>
+  <data name="Macro_SinglePress_Tooltip" xml:space="preserve"><value>መጫን በመጫኛ መስኮቱ ውስጥ በሁለተኛ መጫን ካልተከተለ ይፈጸማል፣ ስለዚህ ከድርብ ወይም ከሦስቴ መጫን ጋር አዝራር ሊጋራ ይችላል። «ሲጫን» ግን ወዲያውኑ ይፈጸማል።</value></data>
   <data name="Macro_TriplePress" xml:space="preserve"><value>በሦስቴ መጫን</value></data>
   <data name="Macro_TriplePress_Tooltip" xml:space="preserve"><value>ማስጀመሪያው በመጫኛ መስኮቱ ውስጥ ሦስት ጊዜ ሲጫን ይፈጸማል። በሦስተኛው መጫን ላይ ከተያዘ እስኪለቀቅ ድረስ ንቁ ሆኖ ይቆያል።</value></data>
   <data name="Macro_Toggle" xml:space="preserve"><value>ቀያይር</value></data>
@@ -5148,7 +5148,7 @@ PadForge ዝርዝሮቹን ከPadForge.exe አጠገብ ወዳለው crash.log 
   <data name="Menu_Binding_None" xml:space="preserve"><value>ምንም</value></data>
   <data name="Menu_Binding_Key" xml:space="preserve"><value>የቁልፍ ሰሌዳ ቁልፍ</value></data>
   <data name="Menu_Binding_Button" xml:space="preserve"><value>የመቆጣጠሪያ አዝራር</value></data>
-  <data name="Menu_Style_Tip" xml:space="preserve"><value>ክብ ቀለበት ሕዋስን በአቅጣጫ ይመርጣል፣ እንደ የጦር መሣሪያ ጎማ። የመንካት ፍርግርግ ሕዋስን በአቀማመጥ ይመርጣል፦ ጣቱ በፓዱ ላይ ባለበት፣ ወይም ስቲኩ በሚያመለክትበት።</value></data>
+  <data name="Menu_Style_Tip" xml:space="preserve"><value>ክብ ቀለበት ሕዋስን በአቅጣጫ ይመርጣል፣ እንደ የጦር መሣሪያ ጎማ። የመንካት ፍርግርግ ሕዋስን በአቀማመጥ ይመርጣል፦ ጣቱ በፓዱ ላይ ባለበት፣ ወይም ስቲኩ በሚያመለክትበት። ሆትባር የሕዋሶችን ረድፍ ያሳያል፣ በረድፉ ላይ ይራመዳል እና የተመረጠውን ሕዋስ ይፈጽማል፣ እያንዳንዱም የራሱ መቆጣጠሪያ አለው።</value></data>
   <data name="Menu_HostInput_Tip" xml:space="preserve"><value>አራቱ አቅጣጫዎቹ የዚህን አሞሌ ባዶ መቆጣጠሪያዎች የሚሞሉት ግብዓት፣ ለቦታው ከተመደቡ አካላዊ መቆጣጠሪያዎች የሚነበብ። ወደ ታች አሞሌውን ያሳያል ወይም ይደብቃል፣ ወደ ግራና ወደ ቀኝ በአሞሌው ላይ ይራመዳሉ፣ ወደ ላይ ደግሞ የተመረጠውን ሕዋስ ያስጀምራል። ስቲክ ወይም በመዳሰሻ ሰሌዳ ላይ ያለ ጣት የሚቆጠረው ከመክፈቻ የሞተ ቀጠናው ካለፈ በኋላ ነው፣ የመዳሰሻ ሰሌዳው ግን ሲጫን ብቻ። ብጁ ዘንጎች ምንም አይሞሉም።</value></data>
   <data name="Menu_HostHalf_Tip" xml:space="preserve"><value>ሁለት ምናሌዎች ሰሌዳውን እንዲጋሩ ይህን ምናሌ በመዳሰሻ ሰሌዳው አንድ ግማሽ ላይ ይገድቡት።</value></data>
   <data name="Menu_FireMode_Tip" xml:space="preserve"><value>የደመቀው ሕዋስ ማሰሪያውን የሚፈጽምበት ጊዜ። እያንዳንዱ ምርጫ ከታች ተብራርቷል።</value></data>
@@ -5429,11 +5429,11 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Macro_PressureEnd_Label" xml:space="preserve"><value>የመወጣጫ መጨረሻ</value></data>
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>መወጣጫው ጫፍ የሚደርስበት ግፊት። በዚህና ከዚህ በላይ ፍጥነቱ የሙሉ መጫን «ክፍተት» ነው።</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>በኮድ በመገናኘት ላይ…</value></data>
-  <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>አቻውን በቀጥታ መድረስ አልተቻለም። በVPN ላይ «በአድራሻ ተገናኝ» ይሞክሩ።</value></data>
+  <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>አቻውን በቀጥታ መድረስ አልተቻለም። በVPN ላይ «በአድራሻ አገናኝ» ይሞክሩ።</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>የዚህ ኮምፒውተር ኮድ</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>ከሌላው ሰው ጋር ኮዶችን ይለዋወጡ: እነሱ የእርስዎን ሲለጥፉ እርስዎ የእነሱን በተጨማሪ ስር ባለው «በአድራሻ አገናኝ» ውስጥ ይለጥፉ፣ ከዚያ ሁለታችሁም «አጣምር / አገናኝ» ጠቅ ያድርጉ። ይህ በኢንተርኔት ላይ ቀጥተኛ መንገድ ይከፍታል፣ VPN አያስፈልግም። የርቀት ትስስር እየሠራ ሳለ ኮዱ ይታደሳል።</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>ይህ አውታረ መረብ ቀጥተኛ ግንኙነቶችን መፍጠር አይችልም (የሞባይል ሆትስፖት ወይም የአገልግሎት አቅራቢ ደረጃ NAT ይመስላል)። ስለዚህ ግንኙነቱ በሪሌይ በኩል ያልፋል፣ ይህም መዘግየትን ይጨምራል። እንደ ZeroTier ያለ VPN ወይም የቤት ብሮድባንድ ይህን ሊያስቀር ይችላል።</value></data>
-  <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>የዚህን ኮምፒውተር ይፋዊ አድራሻ ማግኘት አልተቻለም (አውታረ መረቡ አስፈላጊውን ትራፊክ ሊያግድ ይችላል)። ቀጥተኛ ግንኙነቶች እዚህ አይሠሩም። VPN ይጠቀሙ፣ ወይም በተመሳሳይ አውታረ መረብ ላይ «በአድራሻ ተገናኝ» ይጠቀሙ።</value></data>
+  <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>የዚህን ኮምፒውተር ይፋዊ አድራሻ ማግኘት አልተቻለም (አውታረ መረቡ አስፈላጊውን ትራፊክ ሊያግድ ይችላል)። ቀጥተኛ ግንኙነቶች እዚህ አይሠሩም። VPN ይጠቀሙ፣ ወይም በተመሳሳይ አውታረ መረብ ላይ «በአድራሻ አገናኝ» ይጠቀሙ።</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>የመቆጣጠሪያ ባትሪ ዝቅተኛ ነው</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>መቆጣጠሪያ</value></data>
   <data name="Battery_LowText_Format" xml:space="preserve"><value>{0}: {1}% ባትሪ ቀርቷል</value></data>
@@ -5605,7 +5605,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Menu_Fire_ClickRelease_LayerHold_Desc" xml:space="preserve"><value>«የጠቅታ ግብዓት» ሲለቀቅ አንድ ጊዜ ይነሳል። ገጹ በዚያው ቅጽበት ከተለቀቀ የቀደመውን ምርጫ ያስነሳል።</value></data>
   <data name="Menu_Fire_TouchRelease_LayerHold_Desc" xml:space="preserve"><value>ጣትዎን ሲያነሱ ወይም ስቲኩን ወደ «የመሳተፊያ የሞተ ቀጠና» ውስጥ ሲመልሱ አንድ ጊዜ ይነሳል፣ ምናሌው ክፍት ሆኖ ይቆያል። ከንብርብሩ መውጣትም አሁንም እየተመራ ያለውን ምርጫ ያጸድቃል።</value></data>
   <data name="Menu_Fire_Always_LayerHold_Desc" xml:space="preserve"><value>ሕዋሱ ደምቆ እስካለ ድረስ ማያያዣውን ይይዛል። ንብርብሩ ሲከፈት የክብ ምናሌ መሃል ወዲያውኑ ሊነሳ ይችላል።</value></data>
-  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>የአቅጣጫ መጫኖች በሕዋሶቹ ውስጥ ይራመዳሉ እና አዲስ የተመረጠውን እያንዳንዱን ሕዋስ ያስነሳሉ። ይህ የሆትባር ባህሪ «የማስነሻ ሁነታ» ወይም «የጠቅታ ግብዓት» አይጠቀምም።</value></data>
+  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>የአቅጣጫ መጫኖች በሕዋሶቹ ውስጥ ይራመዳሉ እና አዲስ የተመረጠውን እያንዳንዱን ሕዋስ ይፈጽማሉ፣ ያለ «የመፈጸሚያ ሁነታ» ወይም «የጠቅታ ግብዓት»። የ«ሆትባር» ቅጥ ሳይፈጽም ይራመዳል እና በራሱ «ፈጽም» መቆጣጠሪያ ይፈጽማል።</value></data>
   <data name="Settings_FlydigiEnhanced" xml:space="preserve"><value>Flydigi የተሻሻለ ፕሮቶኮል</value></data>
   <data name="Settings_FlydigiEnhancedTooltip" xml:space="preserve"><value>በሚደገፉ Flydigi መቆጣጠሪያዎች ላይ ተጨማሪ አዝራሮችን እና የእንቅስቃሴ ዳሳሾችን ያነቃል።</value></data>
   <data name="Flydigi_ServiceWarning_Format" xml:space="preserve"><value>የFlydigi ሶፍትዌር እየሠራ ነው: {0}። PadForge በሚጠቀምበት በይነገጽ በኩል ከመቆጣጠሪያው ጋር ይገናኛል። ይህ መቆጣጠሪያ ተቋርጦ እንደገና ከተገናኘ፣ PadForge በሚጠቀሙበት ጊዜ ያንን ሶፍትዌር ያቁሙ።</value></data>
@@ -5630,7 +5630,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
     <value>ንቁ መገለጫ: {0}</value>
   </data>
   <data name="RemoteLink_AssignmentDenied" xml:space="preserve">
-    <value>በሌላው ኮምፒውተር ላይ፣ በ«የርቀት ትስስር &gt; የተጣመሩ ኮምፒውተሮች» ስር ለዚህ ኮምፒውተር የርቀት የመመደብ ለውጦችን ይፍቀዱ።</value>
+    <value>በሌላው ኮምፒውተር ላይ፣ በ«የርቀት ትስስር &gt; የተጣመሩ ፒሲዎች» ስር ለዚህ ኮምፒውተር የርቀት የመመደብ ለውጦችን ይፍቀዱ።</value>
   </data>
   <data name="RemoteLink_AssignmentUnavailable" xml:space="preserve">
     <value>መሣሪያው ወይም ግንኙነቱ አይገኝም። እንደገና ያገናኙ እና ይህን መስኮት እንደገና ይክፈቱ።</value>
@@ -5927,7 +5927,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>በV.E.N.O.M. ማያ ገጽ ላይ PadForge ምረጥ</value></data>
   <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>በV.E.N.O.M. ማያ ገጽ ላይ</value></data>
   <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>ምንም ማያ ገጽ አልተገኘም</value></data>
-  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}፣ የብርሃን አሞሌ ቀለም በመጠበቅ ላይ</value></data>
+  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}፣ የብርሃን አሞሌ ቀለም የለም</value></data>
   <data name="KeyboardScreens_Status_NoPicture_Format" xml:space="preserve"><value>{0}፣ ምንም ምስል አልተመረጠም</value></data>
   <data name="KeyboardScreens_LgsShared_Format" xml:space="preserve"><value>Logitech Gaming Software እየሠራ እያለ፣ የዚህ ዓይነት ሁሉም ማያ ገጾች ለ{0} የተዘጋጀውን ምስል ያሳያሉ።</value></data>
   <data name="DeviceType_KeyboardScreenKeys" xml:space="preserve"><value>የቁልፍ ሰሌዳ ማያ ገጽ</value></data>
@@ -6356,19 +6356,19 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD ማነጣጠሪያዎቹን በውቅሩ ውስጥ ሳይሆን በራሱ ቅንብሮች ውስጥ ያቆያል። የእርስዎን በ«ማነጣጠሪያ» ገጽ ላይ ያዘጋጁ።</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>የስቲክ ጂተር እና መንቀጥቀጥ አልገቡም።</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>የአናሎግ ቁልፍ መንቂያ ነጥቦች አልገቡም።</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD ይህን መቆጣጠሪያ በአስማሚ በኩል ወደ ሌላ መሣሪያ ልኮታል። PadForge በዚህ ፒሲ ላይ ያጫውተዋል፣ «የርቀት ትስስር» ደግሞ PadForge ወደሚያሄድ ሌላ ፒሲ ይልከዋል።</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD ይህን መቆጣጠሪያ በአስማሚ በኩል ወደ ሌላ መሣሪያ ልኮታል። PadForge በዚህ ፒሲ ላይ ይጠቀምበታል፣ «የርቀት ትስስር» ደግሞ PadForge ወደሚያሄድ ሌላ ፒሲ ይልከዋል።</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge ሁለት ስቲኮችን ያነባል፣ ይህ ደግሞ ሦስተኛን ይጠቅሳል።</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>የመሪ ማስመሰል አልገባም። መሪውን በ«ማዛመጃዎች» ስር ያዛምዱ።</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>ይህ መገለጫ ከProfiles አቃፊው አጠገብ ካለው Actions.xml ውስጥ የሌለ ልዩ ተግባር ይጠቅሳል፦ {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>ይህ ቅንብር አልገባም፦ {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD እነዚህ ግብዓቶች Windows ላይ እንዳይደርሱ አግዷል። በመሣሪያዎች ገጽ ላይ ለ{0} «የተዛመዱ ግብዓቶችን ዋጥ»ን ያብሩ፣ ይህም ይህ መገለጫ የሚያዛምዳቸውን ያግዳል።</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>በreWASD ውስጥ ፋይሉ {0}ን ያለ ማስወገጃ ስለሚያዛምደው አሁንም Windows ላይ ይደርሳል። «የተዛመዱ ግብዓቶችን ዋጥ» ሲበራ PadForge ይይዘዋል።</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>ንዑስ ምናሌዎቹ ራሳቸውን የቻሉ ምናሌዎች ሆነዋል። እያንዳንዱ የሚከፈተው ስቲኩን በቦታው ላይ ሲለቁት ነው።</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>ስቲኩ ወደ መሃል ሲመለስ ወይም ንብርብሩ ሲያበቃ ይፈጸማል። የreWASD Apply አዝራር ጥቅም ላይ አይውልም።</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>ንዑስ ምናሌዎቹ ራሳቸውን የቻሉ ምናሌዎች ሆነዋል። እያንዳንዱ የሚከፈተው በቦታው ላይ ሲለቁ ነው።</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>ሲለቁ ወይም ንብርብሩ ሲያበቃ ይፈጸማል። የreWASD Apply አዝራር ጥቅም ላይ አይውልም።</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>ይህ ፋይል ሁለት መቆጣጠሪያዎችን ለያይቶ ያስቀምጣል። በPadForge ውስጥ በቦታው ላይ ያለ ማንኛውም መቆጣጠሪያ እነዚህን ማዛመጃዎች ያስነሳል።</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>የእንቅስቃሴ ፍጥነቱ ወይም ፍሊኩ አልገባም።</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>እነዚህ አልገቡም። በ«እንቅስቃሴ እና ንክኪ» ስር ያዘጋጇቸው።</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>በዚህ ፋይል ውስጥ ይህን ንብርብር የሚከፍት ምንም ነገር የለም። በ«ማዛመጃዎች» ስር ንብርብሩን በቀኝ ጠቅ ያድርጉ እና «አንቂ አዋቅር»ን ይምረጡ።</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>በዚህ ፋይል ውስጥ ይህን ንብርብር የሚከፍት ምንም ነገር የለም። በ«ማዛመጃዎች» ስር ንብርብሩን በቀኝ ጠቅ ያድርጉ እና «አንቂን አዋቅር»ን ይምረጡ።</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>በTilt ሁነታ የreWASD Lean በቋሚው ዘንግ ዙሪያ መዞር ነው፣ የእንቅስቃሴ ዳሳሽ ደግሞ ለዚያ መዞር ምንም ማዕዘን አይሰጥም።</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge የመዳሰሻ ሰሌዳ ሰያፍን በአንድ ጊዜ እንደ ሁለት አቅጣጫዎች ያነበዋል፣ ይህንንም የመዳሰሻ ሰሌዳው የሚዘግበው በ«እንቅስቃሴ እና ንክኪ» ስር ያለው «የአቅጣጫ ቁልፍ ሁነታ» 8 አቅጣጫ ሲሆን ብቻ ነው።</value></data>
   <data name="Import_Tr_GyroZone" xml:space="preserve"><value>PadForge የጋይሮውን አቅጣጫ ከአንድ ገደብ ባለፈ ጊዜ ያነባል፣ reWASD ደግሞ ለጋይሮ ዞን ጠርዝ ምንም አሃድ አይሰጥም።</value></data>
@@ -6598,7 +6598,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>ለዚህ ቦታ በተመደበ መሣሪያ ላይ ያለ ማንኛውም ግብዓት፣ የመዳሰሻ ሰሌዳ ምልክት ወይም የምናሌ ሕዋስ ጨምሮ፣ ወይም አንድ ላይ የተያዙ ሁለት ግብዓቶች። የቁልፍ ሰሌዳ መቆጣጠሪያ ካልተጠቀመበት በስተቀር ያው ግብዓት የቁልፍ ሰሌዳውን ይዘጋል። ባዶ ከሆነ የቁልፍ ሰሌዳው የሚከፍተው የራሱ ግብዓት የለውም።</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>የመክፈቻ ግብዓትን ዳግም አስጀምር</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>ለጽሑፍ ሳጥኖች ክፈት</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>በWindows መተግበሪያዎችና በአሳሾች ውስጥ፣ ያለ አዝራር። ጨዋታዎች የራሳቸውን የጽሑፍ ሳጥኖች ይስላሉ፣ ስለዚህ በጨዋታ ውስጥ ከላይ ባለው ግብዓት ይከፈታል፣ ወይም «ንብርብሩ ምናሌውን ክፍት ያቆያል» ሲበራ በንብርብሩ ይከፈታል።</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>በWindows መተግበሪያዎችና በአሳሾች ውስጥ፣ ያለ አዝራር። ጨዋታዎች የራሳቸውን የጽሑፍ ሳጥኖች ይስላሉ፣ እነዚህም የቁልፍ ሰሌዳውን አይከፍቱም።</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>ዲ-ፓድ</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>የፊት አዝራሮች</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>የቁልፍ ሰሌዳ መቆጣጠሪያዎች</value></data>

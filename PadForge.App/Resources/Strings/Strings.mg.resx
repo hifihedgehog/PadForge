@@ -145,7 +145,7 @@
   <data name="Main_PlayStation_Max_Format" xml:space="preserve"><value>PlayStation (farafahabetsany {0})</value></data>
   <data name="Main_Nintendo_Max_Format" xml:space="preserve"><value>Nintendo (farafahabetsany {0})</value></data>
   <data name="Main_KBM_Max_Format" xml:space="preserve"><value>Fitendry + Totozy (farafahabetsany {0})</value></data>
-  <data name="Main_MIDI_NotRunning" xml:space="preserve"><value>MIDI (tsy mandeha, jereo ny Windows MIDI Services ao amin'ny Fikirakirana, ao amin'ny Drivers)</value></data>
+  <data name="Main_MIDI_NotRunning" xml:space="preserve"><value>MIDI (tsy mandeha, jereo ny Windows MIDI Services ao amin'ny Fikirakirana, ao amin'ny Pilote)</value></data>
   <data name="Main_MIDI_Max_Format" xml:space="preserve"><value>MIDI (farafahabetsany {0})</value></data>
   <data name="Main_VR_RequiresSteamVR" xml:space="preserve"><value>VR (mila SteamVR)</value></data>
   <data name="Main_VR_Max_Format" xml:space="preserve"><value>VR (farafahabetsany {0})</value></data>
@@ -154,7 +154,7 @@
   <data name="Status_HidHideRefusedPadForge" xml:space="preserve"><value>Nosakanan'ny HidHide ny PadForge tsy hahazo fitaovana iray nafenin'i PadForge, ka tsy nanafina fitaovana intsony i PadForge.</value></data>
   <data name="Status_HidHideInverse" xml:space="preserve"><value>Mandeha ny Inverse application cloak an'ny HidHide, ka tsy manafina fitaovana i PadForge.</value></data>
   <data name="Status_UninstallingMidi" xml:space="preserve"><value>Manala ny runtime Windows MIDI Services…</value></data>
-  <data name="Status_MidiNotRunning_Format" xml:space="preserve"><value>Tsy afaka nanomboka ny {0} satria tsy mandeha ny MIDI. Jereo ny Windows MIDI Services ao amin'ny Fikirakirana, ao amin'ny Drivers.</value></data>
+  <data name="Status_MidiNotRunning_Format" xml:space="preserve"><value>Tsy afaka nanomboka ny {0} satria tsy mandeha ny MIDI. Jereo ny Windows MIDI Services ao amin'ny Fikirakirana, ao amin'ny Pilote.</value></data>
   <data name="Status_MidiCreateFailed_Format" xml:space="preserve"><value>Tsy afaka nanomboka ny {0} satria tsy namorona port ho azy ny Windows MIDI Services.</value></data>
   <data name="Status_MidiPortNotPicked_Format" xml:space="preserve"><value>Tsy manana Port fivoahana ny {0}. Misafidiana iray ao amin'ny pejiny.</value></data>
   <data name="Status_MidiPortNotConnected_Format" xml:space="preserve"><value>Tsy mifandray ny Port fivoahana «{1}» an'ny {0}. Manomboka ny toerana rehefa miverina ny port.</value></data>
@@ -502,7 +502,7 @@ Ao amin'ity lahatahiry ity ny dika mitovy amin'ny version teo aloha: {1}</value>
   <data name="Settings_RecordProblem_FolderIsLink" xml:space="preserve"><value>Rohy mankany amin'ny toerana hafa ny lahatahiry firaketana, izay tsy arahin'i PadForge.</value></data>
   <data name="Settings_RecordProblem_Busy" xml:space="preserve"><value>Mbola vitaina ny firaketana farany.</value></data>
   <data name="Settings_RecordProblem_NothingKept" xml:space="preserve"><value>Tsy mandeha ny Tazony ny 60 segondra farany, koa tsy misy azo tehirizina.</value></data>
-  <data name="Settings_RecordProblem_LeftOver_Format" xml:space="preserve"><value>Firaketana tsy najanon'i PadForge no miandry anao hamaky azy ao amin'ny Home: {0}</value></data>
+  <data name="Settings_RecordProblem_LeftOver_Format" xml:space="preserve"><value>Firaketana tsy najanon'i PadForge no miandry anao hamaky azy ao amin'ny Fandraisana: {0}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinute" xml:space="preserve"><value>Tazony ny 60 segondra farany</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Tehirizo ny 60 segondra farany</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Soraty ho bokotra iray ny litera sy isa voasoratra</value></data>
@@ -511,7 +511,7 @@ Ao amin'ity lahatahiry ity ny dika mitovy amin'ny version teo aloha: {1}</value>
   <data name="Settings_DiagnosticsLogging_Hint" xml:space="preserve"><value>diagnostics.log eo akaikin'ny PadForge.exe, izay azonao vakiana any.</value></data>
   <data name="Settings_RecordProblem_WhatToRecord" xml:space="preserve"><value>Izay horaketina</value></data>
   <data name="Settings_RecordProblem_KeepLastMinute_Hint" xml:space="preserve"><value>Ho an'ny olana tonga indray mandeha isan-kariva.</value></data>
-  <data name="Settings_RecordProblem_Waiting" xml:space="preserve"><value>Miandry anao hamaky azy ao amin'ny Home ny firaketana.</value></data>
+  <data name="Settings_RecordProblem_Waiting" xml:space="preserve"><value>Miandry anao hamaky azy ao amin'ny Fandraisana ny firaketana.</value></data>
   <data name="Recording_Part_Summary" xml:space="preserve"><value>Famintinana</value></data>
   <data name="Recording_Part_SettingsAndDevices" xml:space="preserve"><value>Fikirakirana sy fitaovana</value></data>
   <data name="Recording_Part_Input" xml:space="preserve"><value>Fampidirana</value></data>
@@ -1008,8 +1008,8 @@ Ao amin'ity lahatahiry ity ny dika mitovy amin'ny version teo aloha: {1}</value>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Jiro</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Jiro</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Apetraho ny loko fototry ny lightbar sy ny fihetsiny amin'ny feo eo amin'ny contrôleur ara-batana voatendry. Ny fanoratan'ny lalao no manjaka foana. Mihatra ny fikirakiran'ny mpampiasa rehefa tsy misy lalao mitondra ny lightbar.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Rehefa apetraka ho Laharan'ny mpilalao, dia mampiseho ny maha-mpilalao azy amin'ny contrôleur virtoaly ny pad rehefa tsy miasa: ny lokon'ny mpilalao Sony eo amin'ny lightbar (1 manga, 2 mena, 3 maitso, 4 mavokely) ary ireo teboka mpilalao mifanaraka aminy eo amin'ny DualSense. Mampiseho laharana mitovy avokoa ny fitaovana rehetra eo amin'ny contrôleur virtoaly iray. Raisin'ny lalao ny fifehezana isaky ny manoratra jiro izy. Ny fomba hafa rehetra apetraka eto dia manolo ny lokon'ny mpilalao, ary ny Tsy mirehitra dia mamono tanteraka ny jiro.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Apetraho ny loko fototry ny lightbar sy ny fihetsiny amin'ny feo eo amin'ny contrôleur ara-batana voatendry. Mihatra ny fikirakiran'ny mpampiasa rehefa tsy misy lalao mitondra ny lightbar.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Rehefa apetraka ho Laharan'ny mpilalao, dia mampiseho ny maha-mpilalao azy amin'ny contrôleur virtoaly ny pad rehefa tsy miasa: ny lokon'ny mpilalao Sony eo amin'ny lightbar (1 manga, 2 mena, 3 maitso, 4 mavokely) ary ireo teboka mpilalao mifanaraka aminy eo amin'ny DualSense. Mampiseho laharana mitovy avokoa ny fitaovana rehetra eo amin'ny contrôleur virtoaly iray. Ny fomba hafa rehetra apetraka eto dia manolo ny lokon'ny mpilalao, ary ny Tsy miasa dia mamono tanteraka ny jiro.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Mampirehitra ny fitaovana amin'ny fomba mitovy amin'ny an'ny lightbar DualSense ity contrôleur virtoaly ity, apetraka eto ho an'ity contrôleur ity irery. Amin'ny contrôleur virtoaly PlayStation, ny lalao manoratra ny lightbar dia mandray ny fifehezana toy ny ataony amin'ny DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Fehezo ny jiron'ity fitaovana ity</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Fitantanana jiro</value></data>
@@ -1056,7 +1056,7 @@ Ao amin'ity lahatahiry ity ny dika mitovy amin'ny version teo aloha: {1}</value>
   <data name="Pad_Lighting_VendorRowExamples_LedSdk" xml:space="preserve"><value>headset, tapy totozy, ary fanamafisam-peo</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Ny lalao no mifehy isaky ny manoratra jiro izy.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Tazony ny lokon'ny lalao</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Ny faharetan'ny fitazonan'ity fitaovana ity ny jiro napetraky ny lalao, isaina manomboka amin'ny zavatra farany nalefan'ny lalao na inona na inona karazany, anisan'izany ny vibration. Miverina ny lokon'ny mpilalao avy eo. Ny “Mandra-pikaton'ny lalao” dia mitazona azy mandra-pijanon'ny programan'ny lalao. Raha tsy fantatry ny PadForge hoe iza io programa io, dia tazoniny mandritra ny 15 segondra ny jiro.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Ny faharetan'ny fitazonan'ity fitaovana ity ny jiro napetraky ny lalao, isaina manomboka amin'ny zavatra farany nalefan'ny lalao na inona na inona karazany, anisan'izany ny vibration. Miverina ny lokon'ny mpilalao avy eo. Ny “Mandra-pikaton'ny lalao” dia mitazona ny jiro napetraky ny lalao raha mbola mandeha ny programan'ny lalao, ary mandritra ny 15 segondra farafahakeliny aorian'ny zavatra farany nalefan'ny lalao. Raha tsy fantatry ny PadForge hoe iza io programa io, dia mijanona mandritra ireo 15 segondra ireo ny jiro.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Mandra-pikaton'ny lalao</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Ampidiro loko hex misy isa enina (RRGGBB na #RRGGBB) ary tsindrio Enter na tsindrio any ivelany raha hampihatra azy.</value></data>
@@ -1317,13 +1317,13 @@ Ao amin'ity lahatahiry ity ny dika mitovy amin'ny version teo aloha: {1}</value>
   <data name="Pad_KeepAwake_Reset_Deflection" xml:space="preserve"><value>Averina ny deflection</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Averina ny "Ampio fihetsehana"</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Averina ny endrika</value></data>
-  <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Averina ny Opens With</value></data>
+  <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Averina ny “Sokafana amin'ny”</value></data>
   <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Averina ny Steer With</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Averina ny X manokana</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Averina ny Y manokana</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Averina ny kitika</value></data>
   <data name="Menu_Reset_HostHalf" xml:space="preserve"><value>Averina ny antsasaky ny pad</value></data>
-  <data name="Menu_Reset_FireMode" xml:space="preserve"><value>Averina ny fomba fitifirana</value></data>
+  <data name="Menu_Reset_FireMode" xml:space="preserve"><value>Averina ny mode fandefasana</value></data>
   <data name="Menu_Reset_Deadzone" xml:space="preserve"><value>Averina ny deadzone fanombohana</value></data>
   <data name="Menu_Reset_Geometry" xml:space="preserve"><value>Averina ny refin'ny menu</value></data>
   <data name="Menu_Reset_Cell" xml:space="preserve"><value>Averina ny sela</value></data>
@@ -1335,8 +1335,8 @@ Ao amin'ity lahatahiry ity ny dika mitovy amin'ny version teo aloha: {1}</value>
   <data name="Macro_Reset_SlowInterval" xml:space="preserve"><value>Averina ny elanelam-potoana miadana</value></data>
   <data name="Macro_Reset_InsetX" xml:space="preserve"><value>Averina ny halaviran'ny sisiny X</value></data>
   <data name="Macro_Reset_InsetY" xml:space="preserve"><value>Averina ny halaviran'ny sisiny Y</value></data>
-  <data name="Macro_Reset_RampStart" xml:space="preserve"><value>Averina ny fanombohan'ny ramp</value></data>
-  <data name="Macro_Reset_RampEnd" xml:space="preserve"><value>Averina ny faran'ny ramp</value></data>
+  <data name="Macro_Reset_RampStart" xml:space="preserve"><value>Averina ny fanombohan'ny fiakarana</value></data>
+  <data name="Macro_Reset_RampEnd" xml:space="preserve"><value>Averina ny fiafaran'ny fiakarana</value></data>
   <data name="Pad_Reset_AxisToButtonDeadZone" xml:space="preserve"><value>Averina ny deadzone axe mankany amin'ny bokotra</value></data>
   <data name="Pad_KeepAwake_Reset_Enable" xml:space="preserve"><value>Averina ny "Tazomy mifoha"</value></data>
   <data name="Pad_Audio_BufferLength" xml:space="preserve"><value>Halavan'ny buffer feo</value></data>
@@ -1584,7 +1584,7 @@ Ao amin'ity lahatahiry ity ny dika mitovy amin'ny version teo aloha: {1}</value>
   <data name="Macro_Threshold" xml:space="preserve"><value>Seuil</value></data>
   <data name="Macro_ConsumeTrigger" xml:space="preserve"><value>Sakano ny bokotra mpanentana (afeno amin'ny lalao)</value></data>
   <data name="Macro_ConsumeTrigger_Tooltip" xml:space="preserve"><value>Atelina ny fampidirana mpanentana mba tsy ho hitan'ny lalao mihitsy. Miasa amin'ny bokotra contrôleur virtoaly, bokotra fitaovana manta, ary fampidirana karazana touchpad na gyro. Tsy sakanana ny mpanentana axe-threshold, POV, ary gesture.</value></data>
-  <data name="Macro_Layer_Tooltip" xml:space="preserve"><value>Ny layer shift misy ity macro ity. Ny Any dia mandeha na inona na inona layer mandeha. Ny Base sy ny layer misy anarana dia mandeha raha mandeha io layer io ihany, toy ny andalana mapping.</value></data>
+  <data name="Macro_Layer_Tooltip" xml:space="preserve"><value>Ny layer shift misy ity macro ity. Ny Layer rehetra dia mandeha na inona na inona layer mandeha. Ny Fototra sy ny layer misy anarana dia mandeha raha mandeha io layer io ihany, toy ny andalana mapping.</value></data>
   <data name="Macro_Layer_Any" xml:space="preserve"><value>Layer rehetra</value></data>
   <data name="Macro_AlwaysDesc" xml:space="preserve"><value>Mandeha tsy tapaka raha mbola mavitrika ity contrôleur virtoaly ity. Tsy mila bokotra mpanetsika.</value></data>
   <data name="Macro_Do_Header" xml:space="preserve"><value>Ataovy</value></data>
@@ -1735,7 +1735,7 @@ Ao amin'ity lahatahiry ity ny dika mitovy amin'ny version teo aloha: {1}</value>
   <data name="MacroAction_MouseLimitRegion_Tooltip" xml:space="preserve"><value>Mametra na manafaka ny faritry ny curseur isaky ny tsindry. Tsindrio indray mandeha mba hitazonana ny curseur ao anatin'ny faritra, tsindrio indray mba hamotsorana azy.</value></data>
   <data name="MacroAction_MouseLimitRegion_Format" xml:space="preserve"><value>Fetero ny faritry ny totozy: {0}</value></data>
   <data name="MacroAction_Type_MoveMouseToScreenPosition" xml:space="preserve"><value>Afindrao any amin'ny toerana iray ny totozy</value></data>
-  <data name="MacroAction_MoveMouseToScreenPosition_Tooltip" xml:space="preserve"><value>Afindra amin'ny toerana raikitra eo amin'ny efijery ny tondro rehefa tsindriana. Ampiasao ny Pick on screen raha haka toerana amin'ny tondro.</value></data>
+  <data name="MacroAction_MoveMouseToScreenPosition_Tooltip" xml:space="preserve"><value>Afindra amin'ny toerana raikitra eo amin'ny efijery ny tondro rehefa tsindriana. Ampiasao ny “Fidio eo amin'ny efijery” raha haka toerana amin'ny tondro.</value></data>
   <data name="MacroAction_MoveMouseToScreenPosition_Format" xml:space="preserve"><value>Afindrao any amin'ny {0}, {1} ny totozy</value></data>
   <data name="MacroAction_Type_RepeatKeyWhileHeld" xml:space="preserve"><value>Avereno ny bokotra fitendry raha mbola tazomina</value></data>
   <data name="MacroAction_RepeatKeyWhileHeld_Tooltip" xml:space="preserve"><value>Mandefa ny bokotra fitendry isaky ny elanelam-potoana raikitra raha mbola tazomina ny mpanetsika (autofire / turbo).</value></data>
@@ -1872,7 +1872,7 @@ Ao amin'ity lahatahiry ity ny dika mitovy amin'ny version teo aloha: {1}</value>
   <data name="Pad_Touchpad_Mode_InBoxOnly" xml:space="preserve"><value>Ireo efa ao ihany</value></data>
   <data name="Pad_Touchpad_Mode_CustomOnly" xml:space="preserve"><value>Manokana ihany</value></data>
   <data name="Pad_Touchpad_Mode_Both" xml:space="preserve"><value>Izy roa</value></data>
-  <data name="Pad_Touchpad_Mode_Tooltip" xml:space="preserve"><value>Ny katalaogin'ny gesture ampitahain'ny motera amin'ny lalan'ny rantsantanana mivantana. “Both” no sanda am-boalohany.</value></data>
+  <data name="Pad_Touchpad_Mode_Tooltip" xml:space="preserve"><value>Ny katalaogin'ny gesture ampitahain'ny motera amin'ny lalan'ny rantsantanana mivantana. “Izy roa” no sanda am-boalohany.</value></data>
   <data name="Pad_Touchpad_CooldownMs_Label" xml:space="preserve"><value>Fiatoana</value></data>
   <data name="Pad_Touchpad_CooldownMs_Tooltip" xml:space="preserve"><value>Rehefa mandeha ny gesture iray, dia tsy raharahina ny gesture vaovao amin'ity touchpad ity mandritra ireo milisegondra ireo. Manakana ny fandehanana indroa noho ny hetsika haingana mandroso sy miverina.</value></data>
   <data name="Pad_Touchpad_InBox_Header" xml:space="preserve"><value>Gesture efa ao</value></data>
@@ -2309,7 +2309,7 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="Pad_ResetConstantForceY" xml:space="preserve"><value>Avereno ny hery tsy miova Y</value></data>
 
   <!-- ═══ Pad: Reset Tooltips ═══ -->
-  <data name="Pad_ResetCenterOffsetX" xml:space="preserve"><value>Averina ny center offset X</value></data>
+  <data name="Pad_ResetCenterOffsetX" xml:space="preserve"><value>Averina ny fifindran'ny afovoany X</value></data>
   <data name="Pad_Sticks_Boundary_Calibrate" xml:space="preserve"><value>Ataovy calibrage ny sisiny</value></data>
   <data name="Pad_Sticks_Boundary_Recalibrate" xml:space="preserve"><value>Ataovy indray ny calibrage ny sisiny</value></data>
   <data name="Pad_Sticks_Boundary_Sweeping" xml:space="preserve"><value>Ahodino amin'ny sisiny ny stick… {0} sisa</value></data>
@@ -2317,7 +2317,7 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="Pad_Sticks_Boundary_Circularity" xml:space="preserve"><value>Boribory: {0:F0}%</value></data>
   <data name="Pad_Sticks_Boundary_Tooltip" xml:space="preserve"><value>Ahodino manodidina ny sisiny ny stick mba hamaritana ny faritra azony tratrarina, avy eo avadika ho boribory feno izany.</value></data>
   <data name="Pad_ResetStickBoundary" xml:space="preserve"><value>Avereno ny calibrage ny sisiny</value></data>
-  <data name="Pad_ResetCenterOffsetY" xml:space="preserve"><value>Averina ny center offset Y</value></data>
+  <data name="Pad_ResetCenterOffsetY" xml:space="preserve"><value>Averina ny fifindran'ny afovoany Y</value></data>
   <data name="Pad_ResetDeadZoneX" xml:space="preserve"><value>Averina ny deadzone X</value></data>
   <data name="Pad_ResetDeadZoneY" xml:space="preserve"><value>Averina ny deadzone Y</value></data>
   <data name="Pad_ResetAntiDeadZoneX" xml:space="preserve"><value>Averina ny anti-deadzone X</value></data>
@@ -2380,8 +2380,8 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="Pad_InvertOutput" xml:space="preserve"><value>Avadiho ny fivoahana</value></data>
   <data name="Pad_Mapping_Accel" xml:space="preserve"><value>Fanafainganana</value></data>
   <data name="Pad_Mapping_Accel_Tooltip" xml:space="preserve"><value>Amafisina ny hetsika haingana amin'ity fidirana ity, ary mandalo tsy miova ny hetsika miadana. Ny 0 dia mitazona ny valiny tsy miova. Ny fanafarana dia mampiditra eto ny fanafainganana totozy an'ny Steam amin'ny andalana miorina amin'ny stick.</value></data>
-  <data name="Pad_InvertOutput_Tooltip" xml:space="preserve"><value>Avadika ny vokatr'ity fidirana ity. Amin'ny loharano antsasaky ny axe, ny boatin'ny Invert no misafidy izay antsasaky ny axe vakiana, koa ity no fanaraha mamadika ny lalan'ny fivoahana.</value></data>
-  <data name="Pad_Either_Tooltip" xml:space="preserve"><value>Rehefa mandeha ny Half, dia mandefa rehefa mihoatra ny deadzone ny fiolahana amin'ny lafiny rehetra avy eo afovoany (tsy misy vokany ny Invert).</value></data>
+  <data name="Pad_InvertOutput_Tooltip" xml:space="preserve"><value>Avadika ny vokatr'ity fidirana ity. Amin'ny loharano antsasaky ny axe, ny boatin'ny Avadika no misafidy izay antsasaky ny axe vakiana, koa ity no fanaraha mamadika ny lalan'ny fivoahana.</value></data>
+  <data name="Pad_Either_Tooltip" xml:space="preserve"><value>Rehefa mandeha ny Antsasany, dia mandefa rehefa mihoatra ny deadzone ny fiolahana amin'ny lafiny rehetra avy eo afovoany (tsy misy vokany ny Avadika).</value></data>
   <data name="Macro_SysVolumeHint" xml:space="preserve"><value>Mampifandray tsy tapaka ny axe voafidy (0 hatramin'ny 100%) amin'ny hamafin'ny feon'ny rafitra Windows, araka ny fetran'ny hamafin'ny feo. Ampiasao miaraka amin'ny trigger “Mandrakariva”, na trigger bokotra na axe miaraka amin'ny “Raha mbola tazomina” + “Mandra-pandefasana.”</value></data>
   <data name="Macro_AppVolumeHint" xml:space="preserve"><value>Mifehy ny hamafin'ny feon'ny rindranasa iray manokana ao amin'ny mixer feo Windows, araka ny fetran'ny hamafin'ny feo. Ampidiro ny anaran'ny process (hita ao amin'ny Task Manager). Ampiasao miaraka amin'ny trigger “Mandrakariva”, na trigger bokotra na axe miaraka amin'ny “Raha mbola tazomina” + “Mandra-pandefasana.”</value></data>
   <data name="Macro_MouseMoveHint" xml:space="preserve"><value>Mampifandray tsy tapaka ny axe voafidy amin'ny fihetsiky ny totozy (na scroll). Ampiasao miaraka amin'ny trigger “Mandrakariva”, na trigger bokotra na axe miaraka amin'ny “Raha mbola tazomina” + “Mandra-pandefasana”. Ho an'ny stick ho totozy, mamorona dingana roa: iray ho an'ny axe X, iray ho an'ny axe Y.</value></data>
@@ -2891,7 +2891,7 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Safidio ny rakitra feo ho an'ny fonosana</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Macro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Ny macro alefan'ity sela ity. Mihatra ny fomba trigger an'ilay macro raha mbola alefa ny sela.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Ny menu sokafan'ity sela ity. Mikatona ity menu ity, ary misokatra ny menu voafidy toy ny hoe notsindriana ny “Sokafana amin'ny” azy. Mikatona araka ny fikirakirana azy manokana ny menu voafidy. Raha mbola tsy mavitrika ny layer misy azy, dia tsy manao na inona na inona ny sela.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Ny menu sokafan'ity sela ity. Mikatona ity menu ity, ary misokatra ny menu voafidy toy ny hoe notsindriana ny “Sokafana amin'ny” azy. Mikatona araka ny fikirakirana azy manokana ny menu voafidy. Raha mbola tsy mavitrika ny layer misy azy, dia tsy manao na inona na inona ny sela. Ny Peratra radial, Grille tactile na Hotbar dia tsy misokatra raha tsy misy fitaovana nomena an'ity slot ity afaka mitarika azy.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Safidio ny kisarin'ity sela ity: emoji, singa avy amin'ny fonosana kisary, na rakitra sary.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Tsy misy kisary</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Misafidiana kisary</value></data>
@@ -2944,7 +2944,7 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="RemoteLink_IdentityHintPortablePassword" xml:space="preserve"><value>Mandeha amin'ity fitahirizana ity ny famantaranao ary misokatra amin'ny tenimiafinao amin'ny PC rehetra. Tsy misy ilana azy ny fitahirizana very raha tsy misy izany.</value></data>
   <data name="RemoteLink_IdentityHintPortableOpen" xml:space="preserve"><value>Mandeha amin'ity fitahirizana ity ny famantaranao tsy misy fangatahana. Afaka mampiasa azy izay mitazona ilay fitahirizana, koa tehirizo tsara izy.</value></data>
   <data name="RemoteLink_IdentityHintSecure" xml:space="preserve"><value>Mihidy amin'ity PC ity (mandeha amin'ny kaonty Windows rehetra ao aminy). Tsy azo afindra any amin'ny milina hafa.</value></data>
-  <data name="RemoteLink_DefaultPeerName" xml:space="preserve"><value>PC mifandray</value></data>
+  <data name="RemoteLink_DefaultPeerName" xml:space="preserve"><value>PC nampifandraisina</value></data>
   <data name="RemoteLink_Offline" xml:space="preserve">
     <value>Tsy mifandray</value>
   </data>
@@ -2952,7 +2952,7 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="RemoteLink_PeerConnectedSuffix" xml:space="preserve">
     <value>(mifandray)</value>
   </data>
-  <data name="RemoteLink_PeerPairedSuffix" xml:space="preserve"><value>(mifandray)</value></data>
+  <data name="RemoteLink_PeerPairedSuffix" xml:space="preserve"><value>(nampifandraisina)</value></data>
   <data name="RemoteLink_StatusUnlockBeforeChange" xml:space="preserve"><value>Sokafy ny famantarana ankehitriny alohan'ny hanovana ny fiarovana azy.</value></data>
   <data name="RemoteLink_PasswordSetPrompt" xml:space="preserve"><value>Miaro ny famantarana fampifandraisan'ity PC ity ny tenimiafina.</value></data>
   <data name="RemoteLink_StatusIdentityUpdated" xml:space="preserve"><value>Voavao ny fiarovana ny famantarana.</value></data>
@@ -3241,7 +3241,7 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="MacroAction_GuideLedBrightness_Format" xml:space="preserve"><value>Hazavan'ny LED Guide: {0}%</value></data>
   <data name="MacroAction_GuideLedBrightness_Tooltip" xml:space="preserve"><value>Mametraka ny hazavan'ny LED an'ny bokotra Guide na Home ho an'ny contrôleur rehetra mahavita izany ao amin'ny slot. Amin'ny USB ihany no ekena izany amin'ny contrôleur Xbox.</value></data>
   <data name="Pad_ResetSensorBarPos" xml:space="preserve"><value>Averina ny toeran'ny sensor bar</value></data>
-  <data name="Pad_ResetIrSmoothing" xml:space="preserve"><value>Averina ny smoothing</value></data>
+  <data name="Pad_ResetIrSmoothing" xml:space="preserve"><value>Averina ny fanalamana</value></data>
   <data name="Pad_Mapping_MotionMode" xml:space="preserve"><value>Mode fihetsehana</value></data>
   <data name="Pad_Mapping_MotionMode_Tooltip" xml:space="preserve"><value>Ny fomba ampihetsehan'ny deflection ny contrôleur virtoaly. Ny Hafainganana dia manodina azy, ny Zoro dia mampitongilana azy.</value></data>
   <data name="Pad_Mapping_MotionSpeed_Name" xml:space="preserve"><value>Hafainganana</value></data>
@@ -3376,7 +3376,7 @@ Tsy afaka nanoratra ny antsipiriany tao amin'ny crash.log eo akaikin'ny PadForge
   <data name="MacroAction_CycleTapList_Format" xml:space="preserve"><value>Cycle tap list (dingana: {0})</value></data>
   <data name="Macro_CycleSteps_Label" xml:space="preserve"><value>Dingana</value></data>
   <data name="MacroAction_ToggleKey_Format" xml:space="preserve"><value>Toggle bokotra fitendry {0}</value></data>
-  <data name="MacroAction_CenterMouseSteering_Tooltip" xml:space="preserve"><value>Mamerina eo afovoany ny familiana an'ny fidirana Mouse Travel rehetra amin'ity controller virtoaly ity.</value></data>
+  <data name="MacroAction_CenterMouseSteering_Tooltip" xml:space="preserve"><value>Mamerina eo afovoany ny familiana an'ny fidirana Dian'ny totozy rehetra amin'ity controller virtoaly ity.</value></data>
   <data name="Mapping_AnyDevice" xml:space="preserve"><value>(Fitaovana rehetra)</value></data>
   <data name="Pad_Menus" xml:space="preserve"><value>Menu</value></data>
   <data name="Menu_NewNameFormat" xml:space="preserve"><value>Menu {0}</value></data>
@@ -3540,7 +3540,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Pad_Audio_EqImport_Empty" xml:space="preserve"><value>Tsy misy hampidirina. Tsy niova ny EQ ankehitriny.</value></data>
   <data name="Pad_Audio_EqImport_ReadFailed_Format" xml:space="preserve"><value>Tsy afaka namaky io rakitra io: {0}</value></data>
   <data name="Pad_Audio_EqImport_ClipboardLabel" xml:space="preserve"><value>ny presse-papiers</value></data>
-  <data name="Pad_Audio_Reset_Eq" xml:space="preserve"><value>Avereno ny Parametric EQ</value></data>
+  <data name="Pad_Audio_Reset_Eq" xml:space="preserve"><value>Avereno ny EQ paramétrique</value></data>
   <data name="Pad_Audio_Reset_EqPreamp" xml:space="preserve"><value>Avereno ny preamp</value></data>
   <data name="Pad_Audio_Reset_Limiter" xml:space="preserve"><value>Avereno ny limiter</value></data>
   <data name="Pad_Audio_EqCurve_Tooltip" xml:space="preserve"><value>Tariho ny teboka iray hamindrana ny frequency sy ny gain-ny. Ahodino ny kodiarana eo ambonin'ny teboka iray hanitarana na hampihenana ny sakany.</value></data>
@@ -3691,10 +3691,10 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   </data>
   <data name="Pad_Mapping_Scope_Tooltip" xml:space="preserve"><value>Ferano ho andalana fitendry na andalana totozy ihany ny tabilao.</value></data>
   <data name="Menu_Layer" xml:space="preserve"><value>Layer</value></data>
-  <data name="Menu_Layer_Tip" xml:space="preserve"><value>Fidio ny layer mamela ity menu ity. Samy mamela azy eo ambanin'ny layer mavitrika hafa ny Layer rehetra sy ny Base. Tsy maintsy mifanaraka amin'ny layer mavitrika amin'izao fotoana izao ny layer misy anarana.</value></data>
+  <data name="Menu_Layer_Tip" xml:space="preserve"><value>Fidio ny layer mamela ity menu ity. Samy mamela azy eo ambanin'ny layer mavitrika hafa ny Layer rehetra sy ny Fototra. Tsy maintsy mifanaraka amin'ny layer mavitrika amin'izao fotoana izao ny layer misy anarana.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (tsy ao amin'ity slot ity)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Mitazona ny menu ho misokatra ny layer</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Tazony ho misokatra ity menu ity raha mavitrika ny layer misy anarana azy. Ny fampidirana ara-batana voafidy no mitarika ny fanasongadinana. Manokatra ny menu araka ny voafaritry ny andalana Opens azy ny Layer rehetra sy ny Base.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Tazony ho misokatra ity menu ity raha mavitrika ny layer misy anarana azy. Ny fampidirana ara-batana voafidy no mitarika ny fanasongadinana. Manokatra ny menu araka ny voafaritry ny andalana Fanokafana azy ny Layer rehetra sy ny Fototra.</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Ny fampidirana ara-batana mitarika ny sela voasongadina raha mitazona ity menu ity ho misokatra ny layer.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Vakiana avy amin'ireo contrôleur ara-batana nomena an'ity slot ity. Ny layer no manokatra ny menu, ary ity fampidirana ity no mitarika azy. Ny selany no milaza izay avoakany.</value></data>
   <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Ny fampidirana mitarika ity menu ity, vakiana avy amin'ireo contrôleur ara-batana nomena an'ilay slot. Rehefa izany no lazain'ny andalana eo ambanin'ny “Sokafana amin'ny”, izy koa no manokatra ny menu: stick rehefa atosika mihoatra ny Engage Deadzone, touchpad rehefa kasihina.</value></data>
@@ -3942,7 +3942,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>safidio ny PadForge eo amin'ny efijery V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>eo amin'ny efijery V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>tsy nahitana efijery</value></data>
-  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, miandry lokon'ny lightbar</value></data>
+  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, tsy misy lokon'ny lightbar</value></data>
   <data name="KeyboardScreens_Status_NoPicture_Format" xml:space="preserve"><value>{0}, tsy misy sary nofidiana</value></data>
   <data name="KeyboardScreens_LgsShared_Format" xml:space="preserve"><value>Raha mandeha ny Logitech Gaming Software, dia mampiseho ny sary voafaritra ho an'ny {0} ny efijery rehetra amin'ity karazana ity.</value></data>
   <data name="DeviceType_KeyboardScreenKeys" xml:space="preserve"><value>Efijerin'ny fitendry</value></data>
@@ -4156,9 +4156,9 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Telemetry_Formats_KindBinary" xml:space="preserve"><value>Binaire</value></data>
   <data name="Telemetry_Formats_KindJson" xml:space="preserve"><value>JSON</value></data>
   <data name="Telemetry_Formats_Length" xml:space="preserve"><value>Halavana (byte)</value></data>
-  <data name="Telemetry_Formats_Length_Tooltip" xml:space="preserve"><value>Ny paketa misy byte mitovy amin'io isa io ihany no vakiana amin'ity endrika ity. Raha 0, vakiana ny paketa rehetra, ary avelan'ny Auto-Detect ho azy ity endrika ity, koa fidio amin'ny anarany izy.</value></data>
+  <data name="Telemetry_Formats_Length_Tooltip" xml:space="preserve"><value>Ny paketa misy byte mitovy amin'io isa io ihany no vakiana amin'ity endrika ity. Raha 0, vakiana ny paketa rehetra, ary avelan'ny “Famantarana ho azy” ho azy ity endrika ity, koa fidio amin'ny anarany izy.</value></data>
   <data name="Telemetry_Formats_Key" xml:space="preserve"><value>Fanalahidy ilaina</value></data>
-  <data name="Telemetry_Formats_Key_Tooltip" xml:space="preserve"><value>Ny paketa JSON mitondra io fanalahidy io ihany no vakiana amin'ity endrika ity. Raha avela foana, vakiana ny paketa rehetra, ary avelan'ny Auto-Detect ho azy ity endrika ity, koa fidio amin'ny anarany izy.</value></data>
+  <data name="Telemetry_Formats_Key_Tooltip" xml:space="preserve"><value>Ny paketa JSON mitondra io fanalahidy io ihany no vakiana amin'ity endrika ity. Raha avela foana, vakiana ny paketa rehetra, ary avelan'ny “Famantarana ho azy” ho azy ity endrika ity, koa fidio amin'ny anarany izy.</value></data>
   <data name="Telemetry_Formats_ByteOrder_Tooltip" xml:space="preserve"><value>Ny Little-Endian dia mametraka voalohany ny byte kely lanja indrindra amin'ny isa tsirairay, toy ny ataon'ny lalao amin'ny PC saika foana. Ny Big-Endian dia mametraka voalohany ny byte lehibe lanja indrindra.</value></data>
   <data name="Telemetry_Formats_ColType" xml:space="preserve"><value>Karazana</value></data>
   <data name="Telemetry_Formats_ColKey" xml:space="preserve"><value>Fanalahidy JSON</value></data>
@@ -4227,7 +4227,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Mandritra ny fotoana voafaritra</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Mandra-pijanony</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Fotoana</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Mandeha amin'ny DualSense, DualSense Edge ary Flydigi Apex rehetra amin'ity slot ity. Ny effet trigger an'ny lalao sy ny an'ny mod lalao no mialoha, ary miverina ny fikirakirana ao amin'ny karatra Adaptive Triggers rehefa vita ny effet. Manomboka amin'ny 0 rehefa tsy voatsindry ka hatramin'ny 9 rehefa voasintona tanteraka ny faritra. Tsy effet ofisialy an'ny DualSense ny Bow, Galloping ary Machine, ary mety hanala azy ireo ny fanavaozana firmware. Mahatsapa ireo effet mihovitrovitra ho vibration trigger ireo contrôleur Xbox izay mandeha ny Ampiasao ny vibration an'ny adaptive trigger.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Mandeha amin'ny DualSense, DualSense Edge ary Flydigi Apex rehetra amin'ity slot ity. Ny effet trigger an'ny lalao sy ny an'ny mod lalao no mialoha, ary miverina ny fikirakirana ao amin'ny karatra Adaptive Triggers rehefa vita ny effet. Manomboka amin'ny 0 rehefa tsy voatsindry ka hatramin'ny 9 rehefa voasintona tanteraka ny faritra. Tsy effet ofisialy an'ny DualSense ny Bow, Galloping ary Milina, ary mety hanala azy ireo ny fanavaozana firmware. Mahatsapa ireo effet mihovitrovitra ho vibration trigger ireo contrôleur Xbox izay mandeha ny Ampiasao ny vibration an'ny adaptive trigger.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} amin'ny {1} mandritra ny {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} amin'ny {1} raha mbola tazomina</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} amin'ny {1} mandra-pijanony</value></data>
@@ -4261,7 +4261,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Pad_Lighting_KeyColors_LightOrder_Format" xml:space="preserve"><value>{0}, laharana {1}</value></data>
   <data name="Dashboard_ScreenOverlayDescription" xml:space="preserve"><value>Sary, fanisam-potoana, ora na lokon'ny lightbar eo ambonin'ny varavarankely hafa, tsy mila efijerin'ny fitendry.</value></data>
   <data name="Dashboard_ScreenOverlayChoose" xml:space="preserve"><value>Fidio izay asehony…</value></data>
-  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Tsy mbola misy azo asehoina. Fidio izay asehony ao amin'ny pejy Screen Overlay, ao amin'ny Extras.</value></data>
+  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Tsy mbola misy azo asehoina. Fidio izay asehony ao amin'ny pejy Screen Overlay, ao amin'ny Fanampiny.</value></data>
   <data name="KeyboardScreen_Hint_Off_Overlay" xml:space="preserve"><value>Tsy mampiseho na inona na inona ny overlay.</value></data>
   <data name="KeyboardScreen_Hint_ProfileName_Overlay" xml:space="preserve"><value>Mampiseho ny anaran'ny profil mavitrika ny overlay ary manaraka ny fiovan'ny profil tsirairay.</value></data>
   <data name="KeyboardScreen_Hint_ProfileNumber_Overlay" xml:space="preserve"><value>Mampiseho ny laharan'ny profil mavitrika ao amin'ny lisitry ny profil ny overlay. 0 ny profil par défaut.</value></data>
@@ -4269,7 +4269,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="KeyboardScreen_Hint_Clock_Overlay" xml:space="preserve"><value>Mampiseho ny ora ny overlay.</value></data>
   <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>Mampiseho ny ora sy minitra hatramin'ny nidiran'ny profil mavitrika ny overlay. Ny profil mifamatotra amin'ny programan'ny lalao dia miditra rehefa manomboka ny lalao, ka io fotoana io no isaina. Amin'ny profil par défaut, manisa hatramin'ny nanombohan'ny motera izy.</value></data>
   <data name="KeyboardScreen_Hint_Picture_Overlay" xml:space="preserve"><value>Mampiseho sary fidinao ny overlay, ampitomboina na ahena mba hameno ny varavarankeliny sady tazomina ny refiny. Mihoatra ny zoom 100 isan-jato, ampahany amin'ny sary no asehony, ho an'ny sarintany. Ny macro Afindrao ny sary amin'ny efijerin'ny fitendry no mamindra io ampahany io, ary toy izany koa ny fisintonana amin'ny bokotra havia amin'ny totozy raha eo aloha ny PadForge.</value></data>
-  <data name="KeyboardScreen_Hint_Stopwatch_Overlay" xml:space="preserve"><value>Mampiseho ny chronomètre ny overlay, izay atombohana, ajanona vetivety ary averina amin'ny aotra amin'ny macro Stopwatch. Io chronomètre io ihany no asehon'ny efijerin'ny fitendry rehetra.</value></data>
+  <data name="KeyboardScreen_Hint_Stopwatch_Overlay" xml:space="preserve"><value>Mampiseho ny chronomètre ny overlay, izay atombohana, ajanona vetivety ary averina amin'ny aotra amin'ny macro Chronomètre. Io chronomètre io ihany no asehon'ny efijerin'ny fitendry rehetra.</value></data>
   <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>Mampiseho ny lokon'ny lightbar amin'ny DualShock 4 na DualSense ao amin'ny slot fidinao eto ny overlay, na ao amin'ny slot ambany indrindra misy loko. Raha tsy mbola misy loko tonga amin'ny lightbar, dia tsy mampiseho na inona na inona izy.</value></data>
   <data name="Extras_Title" xml:space="preserve"><value>Fanampiny</value></data>
   <data name="Extras_Subtitle" xml:space="preserve"><value>Fahafahana fanampiny. Tsy manelingelina ny tsirairay mandra-pandrehitrao azy.</value></data>
@@ -4310,7 +4310,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Mitazona deflection kely amin'ny stick mba hampisehoan'ny lalao foana ny famantarana contrôleur</value></data>
   <data name="Engine_Forging" xml:space="preserve"><value>Manefy</value></data>
   <data name="Pad_LockFeedback_FoldHint" xml:space="preserve"><value>Famantarana rehefa tonga amin'ny fetrany ny familiana</value></data>
-  <data name="Pad_Steering_LockFeedback_Subtitle" xml:space="preserve"><value>Rehefa tonga amin'ny fetra feno ny stick ao amin'ny fomba familiana, ny fidirana Fitongilanana fihetsehana na ny fidirana Mouse Travel, misy famantarana (vibration, trigger na lightbar) mba hahatsapanao ny fetra. Tsy mandeha avokoa par défaut.</value></data>
+  <data name="Pad_Steering_LockFeedback_Subtitle" xml:space="preserve"><value>Rehefa tonga amin'ny fetra feno ny stick ao amin'ny fomba familiana, ny fidirana Fitongilanana fihetsehana na ny fidirana Dian'ny totozy, misy famantarana (vibration, trigger na lightbar) mba hahatsapanao ny fetra. Tsy mandeha avokoa par défaut.</value></data>
   <data name="Pad_Steering_Lock_Rumble" xml:space="preserve"><value>Pulse vibration amin'ny fetra</value></data>
   <data name="Pad_Steering_Lock_TriggerVib" xml:space="preserve"><value>Vibration an'ny trigger amin'ny fetra</value></data>
   <data name="Pad_Steering_Lock_Lightbar" xml:space="preserve"><value>Pulse lightbar amin'ny fetra</value></data>
@@ -4384,7 +4384,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Home_Stage_On_Format" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="Home_Stage_LeftStick" xml:space="preserve"><value>Stick ankavia</value></data>
   <data name="Home_Stage_RightStick" xml:space="preserve"><value>Stick ankavanana</value></data>
-  <data name="Home_MoreExtras" xml:space="preserve"><value>{0} hafa ao amin'ny [Extras]. Tsy mandeha ny extra mandra-pandrehitrao azy.</value></data>
+  <data name="Home_MoreExtras" xml:space="preserve"><value>{0} hafa ao amin'ny [Fanampiny]. Tsy mandeha ny extra mandra-pandrehitrao azy.</value></data>
   <data name="Home_OpenExtras" xml:space="preserve"><value>Sokafy ny Fanampiny</value></data>
   <data name="Home_ShowQr" xml:space="preserve"><value>Asehoy ny QR</value></data>
   <data name="Home_Offer_Format" xml:space="preserve"><value>Mifandray ary tsy ampiasaina ny {0}.</value></data>
@@ -4426,7 +4426,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Pad_ForceFeedback_RouteGameSenseRefused" xml:space="preserve"><value>Mandeha ny SteelSeries GG ary tsy mamaly an'i PadForge. Milalao ny vibration rehefa mamaly izy.</value></data>
   <data name="Pad_ForceFeedback_RouteSensa" xml:space="preserve"><value>Alefa amin'ny fitaovana Razer Sensa HD anao amin'ny alalan'ny Razer Synapse ny vibration.</value></data>
   <data name="Pad_ForceFeedback_RouteSensaWaiting" xml:space="preserve"><value>Miandry ny Sensa HD Haptics ao amin'ny Razer Synapse 4. Apetraho ho Sensa HD Games ao amin'ny Synapse ny Haptic Source an'ny fitaovana.</value></data>
-  <data name="Pad_GyroSpace_FoldHint" xml:space="preserve"><value>Local, Mpilalao na Tontolo</value></data>
+  <data name="Pad_GyroSpace_FoldHint" xml:space="preserve"><value>Eo an-toerana, Mpilalao na Tontolo</value></data>
   <data name="Settings_GyroSpace" xml:space="preserve"><value>Habaka</value></data>
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_SteamVr_Installed" xml:space="preserve"><value>Voapetraka ny SteamVR</value></data>
@@ -4538,7 +4538,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Manoratra teny toy ny !a ny mpijery iray, ary tsindrian'i PadForge izay mifanaraka amin'ny !a ao amin'ny andalana Twitch Chat amin'ny pejy Fitaovana. Omeo contrôleur io andalana io toy ny fitaovana hafa rehetra.</value></data>
   <data name="Extras_TwitchChat_LiveTitle" xml:space="preserve"><value>Rehefa mivantana ianao</value></data>
   <data name="Extras_TwitchChat_DisplayTitle" xml:space="preserve"><value>Sary ho an'ny fandefasanao</value></data>
-  <data name="Extras_RemoteLink_NoPaired" xml:space="preserve"><value>Tsy misy PC mifandray.</value></data>
+  <data name="Extras_RemoteLink_NoPaired" xml:space="preserve"><value>Tsy misy PC nampifandraisina.</value></data>
   <data name="Extras_RemoteLink_PairAnother" xml:space="preserve"><value>Ampifandraiso PC hafa</value></data>
   <data name="Extras_RemoteLink_NoNearby" xml:space="preserve"><value>Tsy misy PC tsy mbola mifandray eo akaiky.</value></data>
   <data name="Extras_RemoteLink_PairHowTo" xml:space="preserve"><value>Alefaso ny Remote Link ao amin'ny PadForge amin'ilay PC hafa. Hiseho eto izy, ary ampitahainao ny kaody fohy eo amin'ny efijery roa.</value></data>
@@ -4584,7 +4584,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Devices_More_TestInputs" xml:space="preserve"><value>Ny axe, ny bokotra ary ny capteur rehetra</value></data>
   <data name="Devices_More_ScriptNames" xml:space="preserve"><value>Ny fifehezana aminy araka ny anarana ampiasain'ny script</value></data>
   <data name="Devices_Pressed_Format" xml:space="preserve"><value>Voatsindry: {0}</value></data>
-  <data name="Devices_Details_FoldHint" xml:space="preserve"><value>ID, lalana, fahaiza-manao, Force Raw Joystick Mode</value></data>
+  <data name="Devices_Details_FoldHint" xml:space="preserve"><value>ID, lalana, fahaiza-manao, Tereo ho joystick manta</value></data>
   <data name="Devices_Details_FoldHintShort" xml:space="preserve"><value>ID, lalana, fahaiza-manao</value></data>
   <data name="Devices_CopyDetails" xml:space="preserve"><value>Adikao ny antsipiriany</value></data>
   <data name="Devices_Detail_Product" xml:space="preserve"><value>Vokatra</value></data>
@@ -4626,7 +4626,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Battery_FullTitle" xml:space="preserve"><value>Feno ny bateria an'ny contrôleur</value></data>
   <data name="Battery_FullText_Format" xml:space="preserve"><value>{0}: feno ny bateria</value></data>
   <data name="Settings_AssignOffer" xml:space="preserve"><value>Tolotra fanomezana</value></data>
-  <data name="Settings_AssignOfferDesc" xml:space="preserve"><value>Rehefa misy fitaovana mifandray raha misokatra ny pejin'ny contrôleur virtoaly iray, afaka manolotra ny hanome azy eo ny PadForge, ary afaka manolotra contrôleur virtoaly ho azy manokana ho an'ny fitaovana vaovao ny Home. Tsy misy omena raha tsy ekenao ny tolotra iray. Tsy atolotra mihitsy ny fitendry, totozy, touchpad ary bokotra media.</value></data>
+  <data name="Settings_AssignOfferDesc" xml:space="preserve"><value>Rehefa misy fitaovana mifandray raha misokatra ny pejin'ny contrôleur virtoaly iray, afaka manolotra ny hanome azy eo ny PadForge, ary afaka manolotra contrôleur virtoaly ho azy manokana ho an'ny fitaovana vaovao ny Fandraisana. Tsy misy omena raha tsy ekenao ny tolotra iray. Tsy atolotra mihitsy ny fitendry, totozy, touchpad ary bokotra media.</value></data>
   <data name="Settings_AssignOfferNew" xml:space="preserve"><value>Atolory ny Contrôleur virtoaly misokatra ny fitaovana vaovao</value></data>
   <data name="Settings_AssignOfferNew_Tooltip" xml:space="preserve"><value>Ireo fitaovana mbola tsy hitan'ny PadForge mihitsy ihany. Mifandray tsy misy fanontaniana ireo fitaovana efa fantany.</value></data>
   <data name="Settings_AssignOfferEmpty" xml:space="preserve"><value>Atolory ny fitaovana mifandray rehetra rehefa tsy manana fitaovana ny Contrôleur virtoaly misokatra</value></data>
@@ -5024,7 +5024,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Plugins_Replay_DeviceName_Format" xml:space="preserve"><value>{0} (Famerenana)</value></data>
   <data name="Plugins_Replay_Filter" xml:space="preserve"><value>Fandraketana olana|*.zip;*.log|Rakitra rehetra|*.*</value></data>
   <data name="Plugins_Replay_NotARecording_Format" xml:space="preserve"><value>Tsy afaka mamerina ny {0} i PadForge. Tsy firaketana olana azon'i PadForge vakiana izy.</value></data>
-  <data name="Plugins_Replay_TooManyDevices_Format" xml:space="preserve"><value>Tsy afaka mamerina ny {0} i PadForge. Mihoatra ny {1} ny fitaovana ao aminy, ary {1} fara fahabetsany no averin'ny Replay.</value></data>
+  <data name="Plugins_Replay_TooManyDevices_Format" xml:space="preserve"><value>Tsy afaka mamerina ny {0} i PadForge. Mihoatra ny {1} ny fitaovana ao aminy, ary {1} fara fahabetsany no averin'ny Famerenana.</value></data>
   <data name="Plugins_Replay_NoInput_Format" xml:space="preserve"><value>Tsy afaka mamerina ny {0} i PadForge. Tsy misy input fitaovana ao aminy.</value></data>
   <data name="Plugins_Replay_Unreadable_Format" xml:space="preserve"><value>Tsy afaka namaky ny {0} i PadForge.</value></data>
   <data name="Plugins_Card_Yours" xml:space="preserve"><value>Ny plugin anao</value></data>
@@ -5127,7 +5127,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Automation_Result_Refused" xml:space="preserve"><value>Tsy noraisin'ny PadForge ny fifandraisan'ity programa ity</value></data>
   <data name="Automation_Result_UnnamedProgram" xml:space="preserve"><value>Tsy nanao fitaovana ny PadForge, satria tsy nomen'ny Windows anarana ny rakitry ny programa</value></data>
   <data name="Automation_Result_TooSoon" xml:space="preserve"><value>Nangataka indray haingana loatra</value></data>
-  <data name="Automation_Result_TooManyWaiting" xml:space="preserve"><value>Be loatra ireo toy izany nataon'ny programa hiandry ny fandinihanao ao amin'ny Home</value></data>
+  <data name="Automation_Result_TooManyWaiting" xml:space="preserve"><value>Be loatra ireo toy izany nataon'ny programa hiandry ny fandinihanao ao amin'ny Fandraisana</value></data>
   <data name="Automation_Result_UnknownTool" xml:space="preserve"><value>Tsy manana tool toy izany ny PadForge</value></data>
   <data name="Automation_Result_Stale" xml:space="preserve"><value>Toetra efa taloha no novakian'ilay programa</value></data>
   <data name="Automation_Result_UnknownSetting" xml:space="preserve"><value>Tsy misy zavatra manana io ID io</value></data>
@@ -5249,14 +5249,14 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Automation_Consent_Started_Format" xml:space="preserve"><value>Natombok'ny {0}</value></data>
   <data name="Automation_Consent_Signed_Format" xml:space="preserve"><value>Nosoniavina: {0}.</value></data>
   <data name="Automation_Consent_NotSigned" xml:space="preserve"><value>Tsy voasonia.</value></data>
-  <data name="Automation_Consent_ReadsKeys" xml:space="preserve"><value>Amin'ny Read sy ambony dia hitany ny bokotra rehetra tsindriana amin'ny fitaovana rehetra, ao anatin'izany ny fitendry.</value></data>
+  <data name="Automation_Consent_ReadsKeys" xml:space="preserve"><value>Amin'ny Mamaky sy ambony dia hitany ny bokotra rehetra tsindriana amin'ny fitaovana rehetra, ao anatin'izany ny fitendry.</value></data>
   <data name="Automation_Consent_AsksOnce" xml:space="preserve"><value>Indray mandeha ihany izy no manontany. Azonao esorina ao amin'ny pejy Automation izy.</value></data>
   <data name="Automation_Consent_StartedByUnknown" xml:space="preserve"><value>Natomboky ny programa tsy fantatr'i PadForge.</value></data>
   <data name="Automation_Consent_AsksEachTime" xml:space="preserve"><value>Tsy afaka manavaka ity programa ity amin'ny hafa i PadForge, koa manontany indray izy amin'ny fifandraisany manaraka.</value></data>
   <data name="Automation_Consent_CommandLine" xml:space="preserve"><value>Tsipika baikon'ny PadForge</value></data>
   <data name="Automation_Ask_SetsTo_Format" xml:space="preserve"><value>Mametraka {0} ho {1}</value></data>
   <data name="Automation_Ask_Network" xml:space="preserve"><value>Mihaino amin'ny tambajotra, ka afaka mahatratra ity PC ity ny fitaovana hafa.</value></data>
-  <data name="Automation_Ask_HeadTrackingUdp" xml:space="preserve"><value>ny fampidirana UDP an'ny Head Tracking</value></data>
+  <data name="Automation_Ask_HeadTrackingUdp" xml:space="preserve"><value>ny fampidirana UDP an'ny Fanarahana ny loha</value></data>
   <data name="Automation_Ask_ProfileTurnsOn_Format" xml:space="preserve"><value>Mamelona {1} ny profil «{0}»</value></data>
   <data name="Automation_Ask_Drivers" xml:space="preserve"><value>Manova pilote na HidHide, izay ianteheran'ny programa sy lalao hafa.</value></data>
   <data name="Automation_Ask_File_Format" xml:space="preserve"><value>Rakitra: {0}</value></data>
@@ -5290,7 +5290,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>ary {0} hafa</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} amin'ny {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Raha tsy misy valiny ao anatin'ny {0} dia heverina ho tsia.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Mandeha amin'ny OpenTrack sy ny tracker rehetra mandefa ny output UDP na manoratra ny shared memory FreeTrack 2.0, ary amin'ny runtime OpenXR amin'ity milina ity afaka mandefa session ao ambadika.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Mandeha amin'ny OpenTrack sy ny tracker rehetra mandefa ny output UDP an'ny OpenTrack na manoratra ny shared memory FreeTrack 2.0, ary amin'ny runtime OpenXR amin'ity milina ity afaka mandefa session ao ambadika.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Vakio ny G-Keys Logitech</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Mamaky ny G-key amin'ny alalan'ny Logitech G-key SDK. Mila Logitech Gaming Software 8.55 na vaovao kokoa mandeha. Ao amin'io rindrankajy io, sintony ny baiko G-key ho any amin'ny bokotra tsirairay ao amin'ny profil PadForge. Ataovy maharitra io profil io, raha tsy izany dia tonga any amin'i PadForge ihany ny bokotra rehefa eo aloha ny varavarankeliny. Ny totozy G600 na G300 koa dia tsy maintsy ivelan'ny mode on-board memory.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>Tsy misy Logitech G-key SDK amin'ity milina ity. Apetraka miaraka amin'ny Logitech Gaming Software 8.55 na vaovao kokoa izy.</value></data>
@@ -5318,7 +5318,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Dashboard_WebPlainEnable" xml:space="preserve"><value>Manomeza HTTP tsotra koa</value></data>
   <data name="Dashboard_WebPlainPort" xml:space="preserve"><value>Port HTTP tsotra</value></data>
   <data name="Settings_ControllerDatabase" xml:space="preserve"><value>Tahiry contrôleur</value></data>
-  <data name="Settings_ControllerDatabaseDesc" xml:space="preserve"><value>Ny Havaozy izao dia maka ny tahiry contrôleur an'ny fiarahamonina (SDL_GameControllerDB) avy amin'ny GitHub, na avy amin'ny adiresy voafaritra ao amin'ny More, ary mitahiry ao amin'ny rakitra fikirakirana ireo mapping tsy ananan'ity version PadForge ity. Ampiasaina avy hatrany izy ireo. Avy amin'ny adiresy hafa dia mapping vaovao ihany no tahiriziny. Ny mapping vaovao dia ampiasaina voalohany ho an'ny contrôleur ambaran'ny SDL ho gamepad na tsy misy karazany manokana, tsy vakian'ny zavatra hafa ho gamepad, tsy voatendry ary tsy ao amin'ny Force Raw Joystick Mode (Bypass Gamepad Remapping) ihany. Rehefa ampiasaina izy, dia mijanona ampiasaina na dia efa voatendry aza ny contrôleur. Mamafa ny mapping nalaina ny famerenana ary mamerina ny Loharanon'ny fakana amin'ny rakitry ny fiarahamonina, izay alain'ny Havaozy izao manaraka. Mijanona kosa ny andalanao, ao amin'ny More.</value></data>
+  <data name="Settings_ControllerDatabaseDesc" xml:space="preserve"><value>Ny Havaozy izao dia maka ny tahiry contrôleur an'ny fiarahamonina (SDL_GameControllerDB) avy amin'ny GitHub, na avy amin'ny adiresy voafaritra ao amin'ny More, ary mitahiry ao amin'ny rakitra fikirakirana ireo mapping tsy ananan'ity version PadForge ity. Ampiasaina avy hatrany izy ireo. Avy amin'ny adiresy hafa dia mapping vaovao ihany no tahiriziny. Ny mapping vaovao dia ampiasaina voalohany ho an'ny contrôleur ambaran'ny SDL ho gamepad na tsy misy karazany manokana, tsy vakian'ny zavatra hafa ho gamepad, tsy voatendry ary tsy ao amin'ny “Tereo ho joystick manta” (Bypass Gamepad Remapping) ihany. Rehefa ampiasaina izy, dia mijanona ampiasaina na dia efa voatendry aza ny contrôleur. Mamafa ny mapping nalaina ny famerenana ary mamerina ny Loharanon'ny fakana amin'ny rakitry ny fiarahamonina, izay alain'ny Havaozy izao manaraka. Mijanona kosa ny andalanao, ao amin'ny More.</value></data>
   <data name="Settings_ControllerDatabaseUpdateNow" xml:space="preserve"><value>Havaozy izao</value></data>
   <data name="Settings_ControllerDatabaseUpdating" xml:space="preserve"><value>Manavao…</value></data>
   <data name="ControllerDatabase_Refused" xml:space="preserve"><value>Nolavin'ny PadForge ilay rakitra nalaina satria tsy ilay tahiry contrôleur andrasany izy. Tsy nisy niova.</value></data>
@@ -5395,7 +5395,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ary DependencyInjection.Abstractions, izay iorenan'ny MCP C# SDK, nataon'ny Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Loharano momba ny Remote Play</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ny fomba andefasan'ny Remote Play ny sary sy ny feo, andraisany ny fampidirana ary ifandraisany, novakiana avy amin'ny Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) sy ny nICEr ao aminy (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) ary ZeroTier (MPL-2.0). Antontan-taratasy ihany, tsy misy kaody tafiditra.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ny fomba andefasan'ny Remote Play ny sary sy ny feo, andraisany ny fampidirana ary ifandraisany, novakiana avy amin'ny Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) sy ny nICEr ao aminy (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) ary ZeroTier (MPL-2.0). Antontan-taratasy ihany, tsy misy kaody tafiditra.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Loharano momba ny RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Ireo overlay aseho amin'ny alalan'ny RivaTuner Statistics Server, nosoratana araka ny firafitry ny RTSSSharedMemory.h avy amin'ny RivaTuner SDK (tsy misy fahazoan-dalana navoaka) toy ny fanoratan'ny CapFrameX (MIT) sy RTSSSharedMemoryNET (LGPL-3.0) azy, ary toy ny fampiasan'ny Handheld Companion sy steam-deck-tools (CC BY-NC-SA 4.0) azy. Antontan-taratasy ihany, tsy misy kaody tafiditra.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Loharano momba ny mpanao sonia programa</value></data>
@@ -5477,20 +5477,21 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Import_Tr_UnknownOutput" xml:space="preserve"><value>Tsy fantatry ny PadForge ity fivoahana ity: {0}</value></data>
   <data name="Import_Tr_UnknownCommand" xml:space="preserve"><value>Tsy manana baiko toy izany ny PadForge: {0}</value></data>
   <data name="Import_Tr_NoSuchPadButton" xml:space="preserve"><value>Tsy manana bokotra toy izany ny controller virtoaly: {0}</value></data>
-  <data name="Import_Tr_MacroCannotPress" xml:space="preserve"><value>Tsy afaka manindry {0} ny macro. Ny andalana ao amin'ny Mappings dia afaka.</value></data>
+  <data name="Import_Tr_MacroCannotPress" xml:space="preserve"><value>Tsy afaka manindry {0} ny macro. Ny andalana ao amin'ny Mapping dia afaka.</value></data>
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>Ao amin'ny fikirakirany manokana no itahirizan'ny reWASD ny crosshair-ny, fa tsy ao amin'ny config. Amboary ny anao ao amin'ny pejy Crosshair.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>Nalefan'ny reWASD tany amin'ny fitaovana hafa tamin'ny alalan'ny adaptatera ity controller ity. Eto amin'ity PC ity no ampandehanan'ny PadForge azy, ary ny Remote Link no mandefa azy any amin'ny PC hafa mampandeha PadForge.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>Nalefan'ny reWASD tany amin'ny fitaovana hafa tamin'ny alalan'ny adaptatera ity contrôleur ity. Eto amin'ity PC ity no ampandehanan'ny PadForge azy, ary ny Remote Link no mandefa azy any amin'ny PC hafa mampandeha PadForge.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>Stick roa no vakian'ny PadForge, ary ity dia manonona fahatelo.</value></data>
-  <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Tsy tafita ny fakana tahaka ny familiana. Tendreo ao amin'ny Mappings ny familiana.</value></data>
+  <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Tsy tafita ny fakana tahaka ny familiana. Tendreo ao amin'ny Mapping ny familiana.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Manonona hetsika manokana tsy hita ao amin'ny Actions.xml eo anilan'ny lahatahiry Profiles-ny ity profil ity: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Tsy tafita ity fikirakirana ity: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>Nosakanan'ny reWASD tsy hahatratra ny Windows ireo fidirana ireo. Alefaso ny Sakano ny fampidirana voa-mapping ho an'ny {0} ao amin'ny pejy Fitaovana, izay manakana ireo tendren'ity profil ity.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Ao amin'ny reWASD, mbola mahatratra ny Windows ny {0} satria tendren'ny rakitra izy nefa tsy misy unmap. Raha alefa ny Sakano ny fampidirana voa-mapping, tazonin'ny PadForge izy.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Lasa menu mitokana ireo zana-menu-ny. Misokatra ny tsirairay rehefa avelanao eo amin'ny slot misy azy ny stick.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Lasa menu mitokana ireo zana-menu-ny. Misokatra ny tsirairay rehefa avelanao eo amin'ny slot misy azy ny fampidirana.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Mampihatra ny safidy izy rehefa avelanao ny fampidirana na rehefa tapitra ny layer. Tsy ampiasaina ny bokotra Apply an'ny reWASD.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Manasaraka controller roa ity rakitra ity. Ao amin'ny PadForge, ny controller rehetra eo amin'ny slot dia mampandeha ireo fitendrena ireo.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Tsy tafita ny hafainganam-pihetsika na ny flick.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Tsy tafita ireo. Apetraho ao amin'ny Fihetsika sy fikasihana izy ireo.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Tsy misy na inona na inona ao amin'ity rakitra ity manokatra ity layer ity. Ao amin'ny Mappings, tsindrio havanana ny layer ary fidio Configure Activator.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Tsy misy na inona na inona ao amin'ity rakitra ity manokatra ity layer ity. Ao amin'ny Mapping, tsindrio havanana ny layer ary fidio Amboary ny activateur.</value></data>
   <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>Ny DS4Windows dia nametraka ny tondro teo amin'izay itondroan'ny stick. Ao amin'ny PadForge kosa, ny stick no mamindra ny tondro.</value></data>
   <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>Vakian'ny {0} ny stick alohan'ny fihodinany. Taorian'izany no namakian'ny DS4Windows azy.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>Mitahiry izany ho {0} ny DSX ary tsy mamoaka izay dikan'ny isany.</value></data>
@@ -5525,7 +5526,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Macro_UntilNextPress" xml:space="preserve"><value>Hatramin'ny tsindry manaraka</value></data>
   <data name="Mapping_Between_Format" xml:space="preserve"><value>{0}, {1} ka hatramin'ny {2}%</value></data>
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Manomboka ity programa ity izy rehefa mandeha: {0}.</value></data>
-  <data name="Import_Tr_HideController" xml:space="preserve"><value>Nafenin'ny reWASD tamin'ny lalao ity controller ity. Alefaso ny Hide from Games ho azy ao amin'ny pejy Fitaovana.</value></data>
+  <data name="Import_Tr_HideController" xml:space="preserve"><value>Nafenin'ny reWASD tamin'ny lalao ity controller ity. Alefaso ny Afeno amin'ny lalao ho azy ao amin'ny pejy Fitaovana.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>Tsy manana fikirakirana toy izany ny PadForge: {0}</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Tsy manana fihetsika ny controller virtoaly Xbox. Fidio karazana controller PlayStation na Nintendo raha handefa fihetsika.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>Niverina tamin'ity profil ity avy amin'ny {0} tamin'ny bokotra iray ny DS4Windows. Raha hanao izany ao amin'ny PadForge, ampio Profile Shortcut ho an'ity profil ity ao amin'ny pejy Profil.</value></data>
@@ -5571,10 +5572,11 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Samy manana ny fampidirana fitarihana sy ny fampidirana fanoratana azy manokana ny antsasaky ny fitendry tsirairay.</value></data>
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Ny daisy wheel: mifidiana vondrona iray amin'ireo valo, avy eo litera iray amin'ireo efatra ao aminy.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Averina ny layout</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Sokafana amin'ny</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Fampidirana rehetra amin'ny fitaovana nomena an'ity slot ity, anisan'izany ny geste amin'ny touchpad na sela menu, na roa tazomina miaraka. Io fampidirana io ihany no manidy ny fitendry, raha tsy misy bokotra amin'ny fitendry mampiasa azy koa. Raha foana dia tsy manana fampidirana azy manokana manokatra azy ny fitendry.</value></data>
-  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Averina ny Opens With</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Averina ny “Sokafana amin'ny”</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Sokafy ho an'ny boaty soratra</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Ao amin'ny rindrambaiko Windows sy ny navigateur, tsy mila bokotra. Ny lalao dia mamorona ny boaty soratra azy manokana, koa ao anaty lalao dia misokatra amin'ny fampidirana etsy ambony izy, na amin'ny layer-ny rehefa miasa ny Mitazona ny menu ho misokatra ny layer.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Ao amin'ny rindrambaiko Windows sy ny navigateur, tsy mila bokotra. Ny lalao dia mamorona ny boaty soratra azy manokana, ary tsy manokatra ny fitendry ireny boaty ireny.</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Fitantanana ny fitendry</value></data>
   <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Layout {0}, fitantanana {1}</value></data>
   <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>Mandrakitra misesy ny fitantanana rehetra amin'ny layout. Ny andalana sata no milaza ny fitantanana tokony hanindriana fampidirana.</value></data>
@@ -5708,7 +5710,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>Voadika.</value></data>
   <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>Tsy voadika. Tsy navelan'ny Windows hampiasa ny clipboard ny PadForge.</value></data>
   <data name="Extras_Automation_Message_Format" xml:space="preserve"><value>Mifandraisa amin'ny PadForge, ilay programa mitendry controller eto amin'ny PC-ko. Server MCP eto an-toerana mandeha amin'ny stdio izy: {0} ny baiko, miaraka amin'ny argument --mcp. Ho fikirakirana JSON: {1} Rehefa mifandray, antsoy aloha ny fitaovana status-ny, avy eo anontanio aho hoe inona no tiako hamboarina, ohatra: “Asehoy ahy izay hitendrena ny gâchette an'ny controller-ko.”</value></data>
-  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>Ao amin'ny PadForge, Automation is off izao: alefaso aloha ao amin'ny Extras, Automation.</value></data>
+  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>Tsy mandeha izao ny Automation an'ny PadForge: alefaso aloha ao amin'ny PadForge, ao amin'ny Fanampiny, Automation.</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>Programa navela</value></data>
   <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>Ny programa mila Mamaky na mihoatra dia manontany indray mandeha, amin'ny voalohany mifandray izy, ary mahazo ny ambaratonga angatahiny, hatramin'ny ambaratonga etsy ambony. Ny mpanampy ampianao etsy ambony dia navela amin'izany.</value></data>
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}. {1}. {2}</value></data>
@@ -5907,7 +5909,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Extras_Automation_Scripts_Checking" xml:space="preserve"><value>Manamarina…</value></data>
   <data name="Extras_Automation_Scripts_Installing" xml:space="preserve"><value>Mametraka…</value></data>
   <data name="Extras_Automation_Scripts_CheckFailed_Format" xml:space="preserve"><value>Tsy afaka nanamarina azy ny PadForge: {0}</value></data>
-  <data name="Extras_Automation_Scripts_Hint" xml:space="preserve"><value>Ny Install dia mametraka ny tranomboky an'ny PadForge amin'izay toerana itadiavan'io fiteny io azy. Ny script mampiditra azy dia mamaky ny fitaovana sy mitondra ny mapping amin'ny ambaratonga etsy ambony.</value></data>
+  <data name="Extras_Automation_Scripts_Hint" xml:space="preserve"><value>Ny Apetraho dia mametraka ny tranomboky an'ny PadForge amin'izay toerana itadiavan'io fiteny io azy. Ny script mampiditra azy dia mamaky ny fitaovana sy mitondra ny mapping amin'ny ambaratonga etsy ambony.</value></data>
   <data name="Extras_More_Scripts" xml:space="preserve"><value>Tehirizo amin'izay toerana tianao ny tranomboky</value></data>
   <data name="Extras_Automation_Scripts_Installed" xml:space="preserve"><value>Dika voapetraka</value></data>
   <data name="Extras_Automation_Scripts_RemoveAll" xml:space="preserve"><value>Esory daholo</value></data>
@@ -5968,7 +5970,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Net_Add_NoName" xml:space="preserve"><value>Omeo anarana izy.</value></data>
   <data name="Net_Add_Full_Format" xml:space="preserve"><value>Lakile tambajotra {0} farafahabetsany no tazonin'ny PadForge. Foano aloha ny iray.</value></data>
   <data name="Net_Key_Title_Format" xml:space="preserve"><value>Ny lakile ho an'ny {0}</value></data>
-  <data name="Net_Key_Subtitle" xml:space="preserve"><value>Indray mandeha ihany no asehony ity. Ny hash-ny ihany no tazonin'ny PadForge, koa adikao izao. Ny Revoke ao amin'ny Mpanampy amin'ity tambajotra ity no mamarana azy.</value></data>
+  <data name="Net_Key_Subtitle" xml:space="preserve"><value>Indray mandeha ihany no asehony ity. Ny hash-ny ihany no tazonin'ny PadForge, koa adikao izao. Ny Esory ny alalana ao amin'ny Mpanampy amin'ity tambajotra ity no mamarana azy.</value></data>
   <data name="Net_Key_Label" xml:space="preserve"><value>Lakile</value></data>
   <data name="Net_Key_For" xml:space="preserve"><value>Ho an'ny</value></data>
   <data name="Net_Key_Other" xml:space="preserve"><value>Host hafa rehetra</value></data>
@@ -6159,7 +6161,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Plugins_State_NeverConnected_One_Format" xml:space="preserve"><value>Natomboka nefa tsy nifandray tamin'i PadForge mihitsy. Manomboka indray afaka {0} segondra izy.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>Tsy afaka namorona ny hidy mitazona azy ho kopia iray mandeha ihany ny PadForge, ka tsy nanomboka izy.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Asehoy foana ao amin'ny tray</value></data>
-  <data name="Settings_AlwaysShowTrayIconTip" xml:space="preserve"><value>Tazony hita ny sary famantarana ao amin'ny tray raha misokatra ny varavarankely, mba ho tsindry iray monja foana ny Hiala ao amin'ny menu azy.</value></data>
+  <data name="Settings_AlwaysShowTrayIconTip" xml:space="preserve"><value>Tazony hita ny sary famantarana ao amin'ny tray raha misokatra ny varavarankely, mba ho tsindry iray monja foana ny Hivoaka ao amin'ny menu azy.</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Tsy raisina ny andalana {0:N0} ho an'ny rafitra hafa.</value></data>
   <data name="SdlMappingDialog_AddOther_One_Format" xml:space="preserve"><value>Tsy raisina ny andalana {0:N0} ho an'ny rafitra hafa.</value></data>
   <data name="Extras_Automation_Reason_NotStarted" xml:space="preserve"><value>Tsy natombok'ny Windows izy.</value></data>
@@ -6176,11 +6178,11 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Tsy nisy Python hitan'ny PadForge namaly tao anatin'ny {0} segondra.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Tsy nanome antony fantatry ny PadForge ny fandefasana.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Tsy misy pad voafidy. Misafidiana iray ao amin'ny Pads, na mamorona iray amin'ny Pad vaovao.</value></data>
-  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Tsy eo intsony ilay contrôleur nofidina. Misafidiana hafa ao amin'ny Pads.</value></data>
-  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Mijanona ny motera. Miseho ny contrôleur rehefa manomboka izy.</value></data>
-  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>ny efijery fototra</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Tsy eo intsony ilay pad nofidina. Misafidiana hafa ao amin'ny Pads.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Mijanona ny motera. Miseho ny pad rehefa manomboka izy.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>efijery fototra</value></data>
   <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>efijery {0}</value></data>
-  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Mbola tsy misy pad. Ny Pad vaovao dia mamorona iray avy amin'ny pad fanombohana ary manokatra ny Arrange eo amin'ny efijery.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Mbola tsy misy pad. Ny Pad vaovao dia mamorona iray avy amin'ny pad fanombohana ary manokatra ny Alaharo eo amin'ny efijery.</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Pad vaovao</value></data>
   <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Pad aseho</value></data>
   <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Samy manana ny azy ny profil tsirairay. Ny pad noforonina tamin'ny Pad vaovao no lasa pad aseho.</value></data>
@@ -6188,13 +6190,14 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
   <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Pad voaesotra</value></data>
   <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Anaran'ny pad</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Alaharo</value></data>
   <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} dika mitovy</value></data>
   <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Esory ny pad</value></data>
   <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Esorina ve ny “{0}”? Ireto profil ireto no mampiseho azy: {1}. Tsy hampiseho pad intsony izy ireo avy eo.</value></data>
   <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>Endrika</value></data>
   <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Ny hamafin'ny bokotra rehefa tsy kitihina. Mirehitra amin'ny heriny feno ny bokotra voatsindry.</value></data>
   <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Manjavozavo rehefa tsy miasa</value></data>
-  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Manjavona tsikelikely ny contrôleur aorian'io faharetana io taorian'ny kitika farany. Mampiverina azy ny kitika voalohany.</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Manjavona tsikelikely ny pad aorian'io faharetana io taorian'ny kitika farany. Mampiverina azy ny kitika voalohany.</value></data>
   <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Manjavozavo rehefa misy fitaovana hafa milalao</value></data>
   <data name="Extras_TouchController_Size" xml:space="preserve"><value>Habe</value></data>
   <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Marika</value></data>
@@ -6209,19 +6212,19 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Extras_TouchController_DPad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>Lalana valo</value></data>
   <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>Lalana efatra</value></data>
-  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Ny Pad vaovao sy ny Arrange dia manome ireo ho an'ny stick sy D-pad vaovao. Ny singa efa napetraka dia mitazona ny azy, izay ovain'ny Arrange.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>Ny Pad vaovao sy ny Alaharo dia manome ireo ho an'ny stick sy D-pad vaovao. Ny singa efa napetraka dia mitazona ny azy, izay ovain'ny Alaharo.</value></data>
   <data name="Extras_TouchController_Slide" xml:space="preserve"><value>Mitsoraka eo anelanelan'ny bokotra</value></data>
   <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>Ny ankihibe mikisaka miala amin'ny bokotra iray mankany amin'ny iray hafa dia mamela ny voalohany ary manindry ny faharoa.</value></data>
   <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Feo rehefa tsindriana</value></data>
   <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Hovitrovitra rehefa tsindriana</value></data>
   <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Efijery</value></data>
   <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Afeno amin'ny fandraketana</value></data>
-  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Mijanona eo amin'ny efijery ny contrôleur fa tsy hita ao amin'ny capture, firaketana ary stream.</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Mijanona eo amin'ny efijery ny pad fa tsy hita ao amin'ny capture, firaketana ary stream.</value></data>
   <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Fihetsika Windows</value></data>
   <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Sokafy ny fikirakirana fikasihana</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>Ny pad dia ny andalana Touch Controller ao amin'ny [Fitaovana], tendrena toy ny contrôleur rehetra.</value></data>
   <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad ary Touch Controller (While Held) dia dingana ao amin'ny [Macro sy menu] an'ny contrôleur.</value></data>
-  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Miseho eo ambonin'ny lalao windowed sy borderless ny contrôleur. Manafina azy ny lalao amin'ny efijery feno exclusif, koa alefaso amin'ny windowed na borderless izy.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Miseho eo ambonin'ny lalao windowed sy borderless ny pad. Manafina azy ny lalao amin'ny efijery feno exclusif, koa alefaso amin'ny windowed na borderless izy.</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Avelao ny programa ivelany</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Izay azon'ny programa atao</value></data>
   <data name="Extras_Automation_Level" xml:space="preserve"><value>Ambaratonga</value></data>
@@ -6253,7 +6256,7 @@ Tianao ve hesorin'ny PadForge izy ireo izao? Mila zon'ny mpitantana izany ary me
   <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Sakano {0}</value></data>
   <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Sokafy ny menu: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Manokatra ny iray amin'ireo menu an'ity slot ity toy ny hoe notsindriana ny “Sokafana amin'ny” azy. Mikatona ny menu nisokatra teo amin'ity slot ity, ary mikatona araka ny fikirakirana azy manokana ilay vaovao. Raha mbola tsy mavitrika ny layer misy azy, dia tsy misy na inona na inona mitranga.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Manokatra ny iray amin'ireo menu an'ity slot ity toy ny hoe notsindriana ny “Sokafana amin'ny” azy. Mikatona ny menu nisokatra teo amin'ity slot ity, ary mikatona araka ny fikirakirana azy manokana ilay vaovao. Raha mbola tsy mavitrika ny layer misy azy, dia tsy misy na inona na inona mitranga. Ny Peratra radial, Grille tactile na Hotbar dia tsy misokatra raha tsy misy fitaovana nomena an'ity slot ity afaka mitarika azy.</value></data>
   <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Raketo ny axe roa na iza na iza hitarihana ny menu, samy atosika mihoatra ny Engage Deadzone. Rehefa izany no lazain'ny andalana eo ambanin'ny “Sokafana amin'ny”, io fanosehana io koa no manokatra ny menu. Izany no ahafahan'ny joystick, ny familiana ary ny fitaovana hafa tsy gamepad mampiasa menu.</value></data>
   <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Ho an'ny stick, ny halaviran'ny fanosehana azy vao misongadina ny selan'ny peratra, ary vao misokatra ny menu rehefa ny fanosehana no manokatra azy. Amin'ny menu radial, izy io koa no faritra afovoany ho an'ny stick sy ny touchpad: ao anatiny, ny sela afovoany no voafidy raha misy.</value></data>
   <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Fivoahana farany ambany</value></data>

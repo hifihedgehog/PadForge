@@ -177,8 +177,14 @@
 
         var feed = null;          // the last snapshot
         var pageKey = null;       // "slot:menu" of the page on screen
-        var renderedSig = null;   // what the grid was built from, states aside
-        var held = {};            // "slot:menu:cell" -> { release, msg }
+        var renderedSig = null;   // what the grid was built from (pageSig)
+        var tabsSig = null;       // what the tabs were built from
+        // The tiles that are held, "slot:menu:cell" -> { tile, pointer, sig,
+        // msg }: its element, the finger that holds it (null for a key), its
+        // page as it was at the press, and what the PC was told.
+        var held = {};
+        var early = null;         // the last tile pressed, if it opened no page
+        var EARLY_PRESS_MS = 400;   // how long after it that page may still come
         var BUFFER_LIMIT_BYTES = 64 * 1024;   // gamepad_client.js's limit
 
         // Per-tab identity, as every layout keeps it.
@@ -256,11 +262,26 @@
             for (var k in held) { if (held.hasOwnProperty(k)) send(held[k].msg); }
         }
 
-        // Lets go of every held tile, telling the PC unless it already knows.
-        function releaseAll(tell) {
-            for (var k in held) { if (held.hasOwnProperty(k)) held[k].release(tell); }
-            held = {};
+        // Lets go of a held tile, telling the PC unless it already knows.
+        function letGo(key, tell) {
+            var h = held[key];
+            if (!h) return;
+            delete held[key];
+            h.tile.classList.remove('down');
+            if (tell !== false) send({ type: 'cell', slot: h.msg.slot, menu: h.msg.menu, cell: h.msg.cell, down: false });
         }
+
+        function releaseAll(tell) {
+            for (var k in held) { if (held.hasOwnProperty(k)) letGo(k, tell); }
+        }
+
+        // A finger lifted, or the browser took it. The tile it holds may have
+        // left with its page, so this goes by the finger and not by the tile.
+        function lifts(e) {
+            for (var k in held) { if (held.hasOwnProperty(k) && held[k].pointer === e.pointerId) letGo(k, true); }
+        }
+        document.addEventListener('pointerup', lifts);
+        document.addEventListener('pointercancel', lifts);
 
         function gridShape(n) {
             // MenuSelectionMath.GridShape: near-square, wider than tall.
@@ -312,10 +333,16 @@
                 return;
             }
 
+            // A held tile lets go once its page is gone or has other cells, on
+            // screen or not.
+            for (var k in held) {
+                if (!held.hasOwnProperty(k)) continue;
+                var its = pageOf(pages, held[k].msg.slot + ':' + held[k].msg.menu);
+                if (!its || pageSig(its) !== held[k].sig) letGo(k, true);
+            }
+
             // Keep the page on screen when it is still offered.
-            var page = null;
-            for (var i = 0; i < pages.length; i++)
-                if (pages[i].slot + ':' + pages[i].menu === pageKey) { page = pages[i]; break; }
+            var page = pageOf(pages, pageKey);
             if (!page) { page = pages[0]; pageKey = page.slot + ':' + page.menu; }
 
             renderTabs(pages, slots.length > 1);
@@ -323,6 +350,11 @@
             tabsEl.hidden = pages.length < 2;
             gridEl.hidden = false;
             renderGrid(page);
+            turnLate(page);
+        }
+
+        function pageOf(pages, key) {
+            return pages.filter(function (p) { return p.slot + ':' + p.menu === key; })[0];
         }
 
         function renderProfile() {
@@ -366,7 +398,13 @@
             profileBtn.focus();
         });
 
+        // The tabs are rebuilt only when they change, and the focus one of
+        // them had goes to the tab of the page on screen.
         function renderTabs(pages, showSlot) {
+            var sig = JSON.stringify([pageKey, showSlot, pages.map(function (p) { return [p.slot, p.menu, p.name]; })]);
+            if (sig === tabsSig) return;
+            tabsSig = sig;
+            var focused = tabsEl.contains(document.activeElement);
             tabsEl.textContent = '';
             pages.forEach(function (p) {
                 var key = p.slot + ':' + p.menu;
@@ -382,12 +420,19 @@
                 var name = p.name || ('Menu ' + p.menu);
                 t.textContent = showSlot ? ('Slot ' + (p.slot + 1) + ' · ' + name) : name;
                 t.addEventListener('click', function () {
+                    early = null;
                     if (pageKey === key) return;
                     pageKey = key;
                     render();
                 });
                 tabsEl.appendChild(t);
             });
+            if (focused) focusTab();
+        }
+
+        function focusTab() {
+            var tab = tabsEl.querySelector('[aria-selected="true"]');
+            if (tab) tab.focus();
         }
 
         tabsEl.addEventListener('keydown', function (e) {
@@ -406,26 +451,48 @@
         });
 
         // Puts another menu's page on screen from a tile that opens it
-        // (#630). The tile goes with its page, so its focus moves to the new
-        // page's tab.
-        function turnTo(key) {
+        // (#630). A tile whose press turns the page at once lets go with it,
+        // and tileKey names that one. Every other tile a finger holds stays
+        // held until it lifts, since it may be what holds the new page's layer
+        // on. The tiles go with their page, so the focus one of them had moves
+        // to the new page's tab.
+        function turnTo(key, tileKey) {
             var fromTile = gridEl.contains(document.activeElement);
+            letGo(tileKey, true);
+            early = null;
             pageKey = key;
             render();
-            var tab = fromTile && tabsEl.querySelector('[aria-selected="true"]');
-            if (tab) tab.focus();
+            if (fromTile) focusTab();
+        }
+
+        // The PC turns a page's layer on in the instant a tile is pressed, and
+        // this phone hears of the page with the next feed. A tile pressed in
+        // between turns to it now. It may be that layer's switch itself, so it
+        // stays held until its finger lifts.
+        function turnLate(page) {
+            if (!early || performance.now() - early.at > EARLY_PRESS_MS) return;
+            (page.cells || []).forEach(function (c) {
+                if (early && c.open && early.key === page.slot + ':' + page.menu + ':' + c.i)
+                    turnTo(page.slot + ':' + c.open);
+            });
+        }
+
+        // What a page's grid is built from, states aside.
+        function pageSig(page) {
+            return JSON.stringify([page.slot, page.menu, page.count, page.labels,
+                (page.cells || []).map(function (c) { return [c.i, c.label, c.glyph, c.img, c.on != null]; })]);
         }
 
         // The grid is rebuilt only when what it draws changes. A Toggle
         // turning on or off only restyles its tile, and the page a tile opens
         // (#630) is only noted on it, since that page comes and goes with its
-        // layer. So a tile held under a finger keeps its element and its
-        // release.
+        // layer. So a tile held under a finger keeps its element while its page
+        // is on screen, and makeTile shows it held when the page is back. A
+        // tile that a key holds goes with the focus, and lets go.
         function renderGrid(page) {
-            var sig = JSON.stringify([page.slot, page.menu, page.count, page.labels,
-                (page.cells || []).map(function (c) { return [c.i, c.label, c.glyph, c.img, c.on != null]; })]);
+            var sig = pageSig(page);
             if (sig !== renderedSig) {
-                releaseAll(true);
+                for (var k in held) { if (held.hasOwnProperty(k) && held[k].pointer === null) letGo(k, true); }
                 buildGrid(page);
                 renderedSig = sig;
             }
@@ -486,41 +553,47 @@
             tile.setAttribute('aria-label', c.label || ('Cell ' + (c.i + 1)));
 
             var key = page.slot + ':' + page.menu + ':' + c.i;
-            var downMsg = { type: 'cell', slot: page.slot, menu: page.menu, cell: c.i, down: true };
-            var down = false;
-            function press() {
-                if (down) return;
-                down = true;
+            // pointer: the finger's id, or null for a key. A finger on a tile
+            // that is held already holds it from then on.
+            function press(pointer) {
+                if (held[key]) {
+                    if (pointer !== null) held[key].pointer = pointer;
+                    return;
+                }
+                var msg = { type: 'cell', slot: page.slot, menu: page.menu, cell: c.i, down: true };
+                held[key] = { tile: tile, pointer: pointer, sig: renderedSig, msg: msg };
                 tile.classList.add('down');
-                held[key] = { release: release, msg: downMsg };
-                send(downMsg);
+                send(msg);
                 var opens = tile.getAttribute('data-open');
-                if (opens) turnTo(page.slot + ':' + opens);
+                if (opens) turnTo(page.slot + ':' + opens, key);
+                else early = { key: key, at: performance.now() };
             }
-            function release(tell) {
-                if (!down) return;
-                down = false;
-                tile.classList.remove('down');
-                delete held[key];
-                if (tell !== false) send({ type: 'cell', slot: page.slot, menu: page.menu, cell: c.i, down: false });
-            }
+            function keyUp() { if (held[key] && held[key].pointer === null) letGo(key, true); }
             tile.addEventListener('pointerdown', function (e) {
                 if (e.pointerType === 'mouse' && e.button !== 0) return;
                 e.preventDefault();
                 try { tile.setPointerCapture(e.pointerId); } catch (err) { }
-                press();
+                lifts(e);
+                press(e.pointerId);
             });
-            tile.addEventListener('pointerup', function () { release(true); });
-            tile.addEventListener('pointercancel', function () { release(true); });
-            tile.addEventListener('lostpointercapture', function () { release(true); });
+            // A finger that holds a tile whose page has gone lifts on the
+            // document, or on this tile outside of it, by the browser. The tile
+            // loses its capture as it goes, which is no lift.
+            tile.addEventListener('pointerup', lifts);
+            tile.addEventListener('pointercancel', lifts);
+            tile.addEventListener('lostpointercapture', function (e) { if (gridEl.contains(tile)) lifts(e); });
             tile.addEventListener('keydown', function (e) {
-                if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); press(); }
+                if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); press(null); }
             });
             tile.addEventListener('keyup', function (e) {
-                if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); release(true); }
+                if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); keyUp(); }
             });
-            tile.addEventListener('blur', function () { release(true); });
+            tile.addEventListener('blur', keyUp);
             tile.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+            if (held[key]) {
+                held[key].tile = tile;
+                tile.classList.add('down');
+            }
             return tile;
         }
 

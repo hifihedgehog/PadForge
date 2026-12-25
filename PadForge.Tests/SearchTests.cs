@@ -355,6 +355,94 @@ namespace PadForge.Tests
             row.Content = "eins";
             Assert.Equal("eins", SearchLocator.PickedText(rows));
         });
+
+        /// <summary>An editable box is read by the text it shows, which stays
+        /// at the words of the pick when its picked item takes
+        /// others.</summary>
+        [Fact]
+        public void AnEditableBox_IsReadByTheTextItShows() => AutomationHardeningTests.OnSta(() =>
+        {
+            var picked = new Line("one");
+            var box = Box(picked, b => { b.IsEditable = true; b.DisplayMemberPath = nameof(Line.Words); });
+            Assert.Equal("one", SearchLocator.PickedText(box));
+            picked.Words = "eins";
+            Assert.Equal("one", box.Text);
+            Assert.Equal("one", SearchLocator.PickedText(box));
+        });
+
+        /// <summary>A ComboBoxItem that holds a panel is read by the words it
+        /// gives WPF's text search, as an Adaptive Triggers effect does, or
+        /// by the texts its panel shows, as a Crossfeed preset is. Both are
+        /// read as they are now.</summary>
+        [Fact]
+        public void AnItemThatHoldsAPanel_IsReadByItsWords() => AutomationHardeningTests.OnSta(() =>
+        {
+            static ComboBox Picks(ComboBoxItem item)
+            {
+                var box = new ComboBox();
+                box.Items.Add(new ComboBoxItem { Content = "other" });
+                box.Items.Add(item);
+                box.SelectedItem = item;
+                return box;
+            }
+
+            var name = new TextBlock { Text = "one" };
+            var panel = new StackPanel();
+            panel.Children.Add(name);
+            panel.Children.Add(new TextBlock { Text = "  360 Hz" });
+            panel.Children.Add(new TextBlock());
+            var byTexts = Picks(new ComboBoxItem { Content = panel });
+            var searched = new ComboBoxItem { Content = new StackPanel { Children = { new TextBlock { Text = "a card's name" } } } };
+            TextSearch.SetText(searched, "one");
+            var bySearch = Picks(searched);
+            Assert.Equal("one 360 Hz", SearchLocator.PickedText(byTexts));
+            Assert.Equal("one", SearchLocator.PickedText(bySearch));
+
+            name.Text = "eins";
+            TextSearch.SetText(searched, "eins");
+            // The control: WPF's own Text is the item's type for the first,
+            // and the words of the pick for the second.
+            Assert.StartsWith("System.Windows.Controls.", byTexts.Text);
+            Assert.Equal("one", bySearch.Text);
+            Assert.Equal("eins 360 Hz", SearchLocator.PickedText(byTexts));
+            Assert.Equal("eins", SearchLocator.PickedText(bySearch));
+        });
+
+        /// <summary>An entry equal to another by its key alone, as the
+        /// entries of a list that is made again in another language
+        /// are.</summary>
+        private sealed record Entry(string Key, string Words)
+        {
+            public bool Equals(Entry other) => other?.Key == Key;
+            public override int GetHashCode() => Key.GetHashCode();
+            public override string ToString() => Words;
+        }
+
+        /// <summary>WPF finds its pick in a list made again and keeps the
+        /// item of the old list as the picked one. The words are those the
+        /// new list has for it.</summary>
+        [Fact]
+        public void APickInAListMadeAgain_IsReadInTheNewListsWords() => AutomationHardeningTests.OnSta(() =>
+        {
+            var box = new ComboBox { ItemsSource = new[] { new Entry("a", "other"), new Entry("b", "one") }, SelectedIndex = 1 };
+            Assert.Equal("one", SearchLocator.PickedText(box));
+            box.ItemsSource = new[] { new Entry("a", "anderes"), new Entry("b", "eins") };
+            Assert.Equal("one", box.SelectedItem.ToString());
+            Assert.Equal("eins", SearchLocator.PickedText(box));
+        });
+
+        /// <summary>The boxes that draw a name over a line on what it does
+        /// give the name: SOCD's mode on both kinds of virtual controller,
+        /// Combine and a motion row's Mode.</summary>
+        [Fact]
+        public void AnEntryDrawnWithItsDescription_IsReadByItsName() => AutomationHardeningTests.OnSta(() =>
+        {
+            var row = new MappingItem("Gyro", "MotionGyro", MappingCategory.Motion);
+            var entries = new KbmSlotConfig().AvailableSocdModes.Concat(new PadViewModel(0).AvailableSlotSocdModes).Select(o => ((object)o, o.Name))
+                .Concat(row.AvailableCombineModes.Concat(row.MotionResponseOptions).Select(o => ((object)o, o.Name))).ToList();
+            Assert.True(entries.Count > 12, "only " + entries.Count + " entries");
+            Assert.All(entries, e => Assert.Equal(e.Name, SearchLocator.ItemText(new ComboBox(), e.Item1)));
+        });
     }
 
     /// <summary>Search finds a setting on a live page by its words (#574):

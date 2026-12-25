@@ -654,7 +654,7 @@
   <data name="Extras_Automation_Level_Read" xml:space="preserve"><value>Liesen</value></data>
   <data name="Extras_Automation_Level_SendInputs" xml:space="preserve"><value>Agabe schécken</value></data>
   <data name="Extras_Automation_Level_ChangeSettings" xml:space="preserve"><value>Astellungen änneren</value></data>
-  <data name="Extras_Automation_LevelLine_Commands" xml:space="preserve"><value>Programmer kënne Profiler wiesselen an se fräiginn, d'Engine starten a stoppen, virtuell Controller un- an ausschalten, d'Fënster weisen a verstoppen, PadForge zoumaachen, froen, wat leeft, eng Diagnose-Momentopnam späicheren an eng Problemopnam starten, stoppen a markéieren.</value></data>
+  <data name="Extras_Automation_LevelLine_Commands" xml:space="preserve"><value>Programmer kënne Profiler wiesselen a se fräiginn, d'Engine starten a stoppen, virtuell Controller un- an ausschalten, d'Fënster weisen a verstoppen, PadForge zoumaachen, froen, wat leeft, eng Diagnose-Momentopnam späicheren an eng Problemopnam starten, stoppen a markéieren.</value></data>
   <data name="Extras_Automation_LevelLine_Read" xml:space="preserve"><value>Alles vu „Befeeler“, an derbäi gesi Programmer Apparater, virtuell Controller, Zouuerdnungen, Profiler an Astellungen, verfollegen d'Agabe vun all Apparat a Realzäit a kënnen Iech eng Plaz a PadForge weisen. E Programm um Niveau „Liesen“ gesäit all Tast, déi op all Apparat gedréckt gëtt, och Tasten, déi a Fënstere getippt ginn, déi als Administrateur lafen.</value></data>
   <data name="Extras_Automation_LevelLine_SendInputs" xml:space="preserve"><value>Alles vu „Liesen“, an derbäi kënne Programmer eegen Apparater derbäisetzen a steieren, e Bedienelement vun all Apparat halen a benannt Wäerter u Makro-Ausléiser weiderginn.</value></data>
   <data name="Extras_Automation_LevelLine_ChangeSettings" xml:space="preserve"><value>Alles vun „Agabe schécken“, an derbäi kënne Programmer dat änneren, wat Dir op de Säiten ännere kënnt. E puer Ännerunge froen Iech ëmmer virdrun op der Frokaart vu PadForge.</value></data>
@@ -1005,7 +1005,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>an nach {0}</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} vun {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Keng Äntwert bannent {0} gëllt als Nee.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Funktionéiert mat OpenTrack an all Tracker, deen seng UDP-Ausgab schéckt oder an de gemeinsame Späicher vu FreeTrack 2.0 schreift, a mat enger OpenXR-Runtime op dësem Computer, déi eng Sessioun am Hannergrond lafe loosse kann.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Funktionéiert mat OpenTrack an all Tracker, deen d'UDP-Ausgab vun OpenTrack schéckt oder an de gemeinsame Späicher vu FreeTrack 2.0 schreift, a mat enger OpenXR-Runtime op dësem Computer, déi eng Sessioun am Hannergrond lafe loosse kann.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Logitech G-Taste liesen</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Liest G-Tasten iwwer d'Logitech G-key SDK. Brauch eng lafend Logitech Gaming Software 8.55 oder méi nei. Zitt an där Software de Befeel „G-key“ op all Tast am PadForge-Profil. Maacht dëse Profil persistent, soss kommen d'Tasten nëmme bei PadForge un, wann seng Fënster am Virdergrond ass. Eng G600- oder G300-Maus däerf ausserdeem net am Onboard-Späichermodus sinn.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>Kee Logitech G-key SDK op dësem Computer. Et gëtt mat Logitech Gaming Software 8.55 oder méi nei installéiert.</value></data>
@@ -1117,7 +1117,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge leeft weider, wann Dir op Zoumaachen klickt oder Alt+F4 dréckt. Fir d'Programm zouzemaachen, benotzt de Menü am Infoberäich.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>PadForge bleift beim Minimiséieren am Infoberäich amplaz an der Taskleescht.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge start am Infoberäich, oder minimiséiert an der Taskleescht, wann „An den Infoberäich minimiséieren“ aus ass. Et leeft a schafft wéi gewinnt.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>PadForge automatesch starten, wann Dir Iech bei Windows umellt. Soulaang dëst un ass, start PadForge och ouni d'Fro vu Windows, wann et vun enger Verknüpfung, engem Skript oder engem anere Programm gestart gëtt.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>PadForge automatesch starten, wann Dir Iech bei Windows umellt.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge leeft vun {0} aus.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge konnt d'Spär net uleeën, déi et op eng eenzeg lafend Kopie begrenzt, dofir ass et net gestart.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Ëmmer am Infoberäich weisen</value></data>
@@ -1384,7 +1384,7 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="About_GitHub" xml:space="preserve"><value>GitHub</value></data>
   <data name="About_CheckForUpdates" xml:space="preserve"><value>Op Updates kucken</value></data>
   <data name="About_Tagline" xml:space="preserve"><value>E moderne Fork vun x360ce, nei gebaut mat SDL3, WPF a .NET 10</value></data>
-  <data name="About_Description" xml:space="preserve"><value>PadForge léisst all Agab wéi e beléiwege Controller ausgesinn. Gamepads, Joysticks, Steierrieder, Tastaturen, Mais, Touchscreens, MIDI-Apparater an Handyen steieren virtuell Controller, déi d'Spiller wéi richteg Hardware behandelen: Xbox-, PlayStation-, Nintendo- a Steam-Pads, SInput-Pads, VR-Handcontroller, MIDI-Ausgab, eng Tastatur a Maus oder en eegenen Apparat wéi e Flight Stick oder e Steierrad. HIDMaestro erstellt déi virtuell Gamepads, SDL3 liest Controller, Windows Raw Input liest Tastaturen a Mais, HidHide verstoppt en Apparat virun de Spiller, a Windows MIDI Services bréngt MIDI eran an eraus.</value></data>
+  <data name="About_Description" xml:space="preserve"><value>PadForge léisst all Agab wéi e beléiwege Controller ausgesinn. Gamepads, Joysticks, Steierrieder, Tastaturen, Mais, Touchscreens, MIDI-Apparater an Handye steiere virtuell Controller, déi d'Spiller wéi richteg Hardware behandelen: Xbox-, PlayStation-, Nintendo- a Steam-Pads, SInput-Pads, VR-Handcontroller, MIDI-Ausgab, eng Tastatur a Maus oder en eegenen Apparat wéi e Flight Stick oder e Steierrad. HIDMaestro erstellt déi virtuell Gamepads, SDL3 liest Controller, Windows Raw Input liest Tastaturen a Mais, HidHide verstoppt en Apparat virun de Spiller, a Windows MIDI Services bréngt MIDI eran an eraus.</value></data>
   <data name="About_Overview" xml:space="preserve"><value>Iwwersiicht</value></data>
   <data name="About_BuiltWith" xml:space="preserve"><value>Gebaut mat</value></data>
   <data name="About_SearchCredits" xml:space="preserve"><value>Credits sichen</value></data>
@@ -1583,7 +1583,7 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="FlydigiScreen_Cut_Format" xml:space="preserve"><value>De Controller hëlt héchstens {0} Biller, dofir goufen déi lescht {1} ewechgelooss.</value></data>
   <data name="FlydigiScreen_Cut_One_Format" xml:space="preserve"><value>De Controller hëlt héchstens {0} Biller, dofir gouf dat lescht ewechgelooss.</value></data>
   <data name="FlydigiScreen_Note_Serial" xml:space="preserve"><value>Verbannt de Controller mat engem Kabel. En start ongeféier 15 Sekonnen, nodeems d'Bild drop ass, vu selwer nei.</value></data>
-  <data name="FlydigiScreen_Note_Apex4" xml:space="preserve"><value>Verbannt de Controller mat engem Kabel. Fir d'Schécken setzt PadForge en an den Xbox-Modus a wiesselt en vum Xbox-Treiber vu Windows op WinUSB, duerno setzt et béides zréck.</value></data>
+  <data name="FlydigiScreen_Note_Apex4" xml:space="preserve"><value>Verbannt de Controller mat engem Kabel. Fir d'Schécke setzt PadForge en an den Xbox-Modus a wiesselt e vum Xbox-Treiber vu Windows op WinUSB, duerno setzt et béides zréck.</value></data>
   <data name="FlydigiScreen_Apex4Confirm" xml:space="preserve"><value>PadForge setzt de Controller an den Xbox-Modus, wiesselt en fir d'Schécken op WinUSB, gëtt en duerno dem Xbox-Treiber vu Windows zréck a setzt en erëm an den DInput-Modus. Maacht fir d'éischt all aner Xbox 360-Controller of. Elo schécken?</value></data>
   <data name="FlydigiScreen_Step_Starting" xml:space="preserve"><value>Gëtt gestart…</value></data>
   <data name="FlydigiScreen_Step_Switching" xml:space="preserve"><value>Controller gëtt ëmgeschalt…</value></data>
@@ -1604,7 +1604,7 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>De Controller ass net als Xbox 360-Controller zréckkomm, dofir gouf näischt geschéckt. Setzt en mat sengem eegene Schalter erëm an den DInput-Modus a schéckt nach eng Kéier.</value></data>
   <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Maacht all aner Xbox 360-Controller of a schéckt nach eng Kéier. Den Treiberwiessel géif se och ëmsetzen. E Controller, deen am Xbox-Modus bliwwen ass, kënnt mat sengem eegene Schalter erëm an den DInput-Modus.</value></data>
   <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>De Controller am Xbox-Modus huet net als Apex 4 geäntwert, dofir gouf näischt geschéckt a Windows huet en erëm. Setzt en mat sengem eegene Schalter erëm an den DInput-Modus.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows huet de Controller net op WinUSB gewiesselt, dofir gouf näischt geschéckt. Setzt en mat sengem eegene Schalter erëm an den DInput-Modus.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows huet de Controller net op WinUSB gewiesselt, dofir gouf näischt geschéckt. Setzt e mat sengem eegene Schalter erëm an den DInput-Modus.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Gestoppt. Schalt de Controller mat sengem eegene Schalter aus an erëm un, ier Dir nach eng Kéier schéckt.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>De Port vum Écran ass net opgaangen, dofir gouf näischt geschéckt. Schalt de Controller mat sengem eegene Schalter aus an erëm un a schéckt nach eng Kéier.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>D'Bild huet méi Biller wéi den Écran vun dësem Controller faasse kann.</value></data>
@@ -1933,8 +1933,8 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Beliichtung</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Beliichtung</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Setzt d'Basisfaarf vum Liichtbalken an d'Audioverhalen um zougewisene physesche Controller. Wat e Spill schreift, huet ëmmer Virrang. Är Astellunge gëllen, wa kee Spill de Liichtbalken steiert.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Soulaang Spillernummer gewielt ass, weist de Pad am Rouzoustand d'Spilleridentitéit vu sengem virtuelle Controller: d'Sony-Spillerfaarf um Liichtbalken (1 blo, 2 rout, 3 gréng, 4 rosa) an op engem DualSense déi passend Spiller-LEDen. All Apparat um selwechte virtuelle Controller weist déiselwecht Nummer. E Spill iwwerhëlt, soubal et Beliichtung schreift. All anere Modus, deen Dir hei setzt, ersetzt d'Spillerfaarf, an Aus mécht e Liicht ganz donkel.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Setzt d'Basisfaarf vum Liichtbalken an d'Audioverhalen um zougewisene physesche Controller. Är Astellunge gëllen, wa kee Spill de Liichtbalken steiert.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Soulaang Spillernummer gewielt ass, weist de Pad am Rouzoustand d'Spilleridentitéit vu sengem virtuelle Controller: d'Sony-Spillerfaarf um Liichtbalken (1 blo, 2 rout, 3 gréng, 4 rosa) an op engem DualSense déi passend Spiller-LEDen. All Apparat um selwechte virtuelle Controller weist déiselwecht Nummer. All anere Modus, deen Dir hei setzt, ersetzt d'Spillerfaarf, an Aus mécht e Liicht ganz donkel.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Dëse virtuelle Controller beliicht den Apparat mat deene selwechte Modi wéi de Liichtbalken vun engem DualSense, hei nëmme fir dëse Controller agestallt. Op engem virtuelle PlayStation-Controller iwwerhëlt e Spill, dat de Liichtbalken schreift, esou wéi op engem DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Beliichtung vun dësem Apparat steieren</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Beliichtungssteierung</value></data>
@@ -1987,7 +1987,7 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>Mauspads, Headsets an Headset-Halterungen</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Spiller iwwerhuelen, soubal se Beliichtung schreiwen.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Faarf vum Spill behalen</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Wéi laang dësen Apparat d'Beliichtung behält, déi e Spill gesat huet, gezielt vun der leschter Ausgab vum Spill un, egal wéi enger, Vibratioun abegraff. Duerno kënnt d'Spillerfaarf zréck. „Bis d'Spill zougemaach gëtt“ behält d'Beliichtung, bis de Programm vum Spill ophält. Wann PadForge net erkenne kann, wat fir e Programm dat ass, bleift d'Beliichtung 15 Sekonnen erhalen.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Wéi laang dësen Apparat d'Beliichtung behält, déi e Spill gesat huet, gezielt vun der leschter Ausgab vum Spill un, egal wéi enger, Vibratioun abegraff. Duerno kënnt d'Spillerfaarf zréck. „Bis d'Spill zougemaach gëtt“ behält d'Beliichtung, soulaang de Programm vum Spill leeft, an op d'mannst 15 Sekonne laang no der leschter Ausgab vum Spill. Wann PadForge net erkenne kann, wat fir e Programm dat ass, bleift d'Beliichtung dës 15 Sekonnen erhalen.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Bis d'Spill zougemaach gëtt</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Gitt eng sechsstelleg Hex-Faarf an (RRGGBB oder #RRGGBB) an dréckt Enter oder klickt anerwäerts, fir se z'iwwerhuelen.</value></data>
@@ -2025,8 +2025,8 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="Pad_Lighting_AudioLightbar_LowColor" xml:space="preserve"><value>Faarf fir lues</value></data>
   <data name="Pad_Lighting_AudioLightbar_MidColor" xml:space="preserve"><value>Faarf fir mëttel</value></data>
   <data name="Pad_Lighting_AudioLightbar_HighColor" xml:space="preserve"><value>Faarf fir haart</value></data>
-  <data name="Pad_Lighting_AudioLightbar_LowToMid" xml:space="preserve"><value>Grenz tëscht déif a mëttel</value></data>
-  <data name="Pad_Lighting_AudioLightbar_MidToHigh" xml:space="preserve"><value>Grenz tëscht mëttel an héich</value></data>
+  <data name="Pad_Lighting_AudioLightbar_LowToMid" xml:space="preserve"><value>Grenz tëscht lues a mëttel</value></data>
+  <data name="Pad_Lighting_AudioLightbar_MidToHigh" xml:space="preserve"><value>Grenz tëscht mëttel an haart</value></data>
   <data name="Pad_Lighting_Mode" xml:space="preserve"><value>Modus</value></data>
   <data name="Pad_Lighting_Mode_Off" xml:space="preserve"><value>Aus</value></data>
   <data name="Pad_Lighting_Mode_PlayerNumber" xml:space="preserve"><value>Spillernummer (Standard)</value></data>
@@ -2116,7 +2116,7 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="Pad_Lighting_KeyColors_Others" xml:space="preserve"><value>Aner Luuchten</value></data>
   <data name="Pad_Lighting_KeyColors_Others_Tooltip" xml:space="preserve"><value>Wat Luuchten ouni eege Faarf op dëser Schicht weisen.</value></data>
   <data name="Pad_Lighting_KeyColors_Others_BaseLayer_Format" xml:space="preserve"><value>Faarwe vun der Schicht {0}</value></data>
-  <data name="Pad_Lighting_KeyColors_Others_Mode" xml:space="preserve"><value>Wéi d'Lightbar</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Mode" xml:space="preserve"><value>Wéi de Liichtbalken</value></data>
   <data name="Pad_Lighting_KeyColors_Others_Off" xml:space="preserve"><value>Aus</value></data>
   <data name="Pad_Lighting_KeyColors_Others_Color" xml:space="preserve"><value>Eng Faarf</value></data>
   <data name="Pad_Lighting_KeyColors_PickHint" xml:space="preserve"><value>Dréckt Tasten, fir hir Luuchten auszewielen, an dréckt eng gewielt Tast nach eng Kéier, fir se ofzewielen. Ctrl+Tab geet weider.</value></data>
@@ -2170,7 +2170,7 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="Pad_ExtendedClone_NoDevice" xml:space="preserve"><value>Wielt en Apparat an dësem Slot, fir en ze klonen.</value></data>
   <data name="Pad_ExtendedClone_NoInputs" xml:space="preserve"><value>De gewielten Apparat huet keng Achsen, Knäppercher oder POVs, déi ee klone kann.</value></data>
   <data name="Pad_ExtendedClone_Confirm_Format" xml:space="preserve"><value>{0} als 1:1-Passthrough op dëse Slot klonen? De Layout gëtt {1}, {2} an {3}, an d'Zeile vun dësem Apparat am Slot ginn duerch seng eegen Agaben ersat.</value></data>
-  <data name="Pad_ExtendedClone_Overflow_Format" xml:space="preserve"><value>Dësen Apparat huet méi Agaben, wéi en Extended-Controller droe kann. {0} vu {1}, {2} vu {3} an {4} vu {5} goufen zougeuerdnet. De Rescht ass ouni Zouuerdnung bliwwen.</value></data>
+  <data name="Pad_ExtendedClone_Overflow_Format" xml:space="preserve"><value>Dësen Apparat huet méi Agaben, wéi en Erweidert-Controller droe kann. {0} vu {1}, {2} vu {3} an {4} vu {5} goufen zougeuerdnet. De Rescht ass ouni Zouuerdnung bliwwen.</value></data>
   <data name="ManageProfiles_Title" xml:space="preserve"><value>Controller-Virastellungen</value></data>
   <data name="ManageProfiles_Description" xml:space="preserve"><value>Setzt eng Virastellung fir e Controller derbäi, deen PadForge net matbréngt, aus engem Fichier oder vum Controller selwer.</value></data>
   <data name="ManageProfiles_Imported" xml:space="preserve"><value>Importéiert</value></data>
@@ -2179,7 +2179,7 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="ManageProfiles_Delete" xml:space="preserve"><value>Läschen</value></data>
   <data name="ManageProfiles_ExportTitle" xml:space="preserve"><value>Virastellungs-JSON exportéieren</value></data>
   <data name="ManageProfiles_DeleteTitle" xml:space="preserve"><value>Virastellung läschen?</value></data>
-  <data name="ManageProfiles_DeleteConfirm_Format" xml:space="preserve"><value>All Controller, deen {0} benotzt, fält op d'Custom-Entrée zréck. Dat kann net réckgängeg gemaach ginn.</value></data>
+  <data name="ManageProfiles_DeleteConfirm_Format" xml:space="preserve"><value>All Controller, deen {0} benotzt, fält op d'Entrée „Benotzerdefinéiert“ zréck. Dat kann net réckgängeg gemaach ginn.</value></data>
   <data name="ManageProfiles_StatusExported_Format" xml:space="preserve"><value>Exportéiert op {0}</value></data>
   <data name="ManageProfiles_StatusExportFailed_Format" xml:space="preserve"><value>Export feelgeschloen: {0}</value></data>
   <data name="ManageProfiles_StatusDeleted_Format" xml:space="preserve"><value>„{0}“ geläscht.</value></data>
@@ -2226,7 +2226,7 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="Pad_MidiNoteCount" xml:space="preserve"><value>Nouten-Unzuel</value></data>
   <data name="Pad_MidiNoteCountTooltip" xml:space="preserve"><value>Unzuel vun den Nouten-Ausgäng (Maximum hänkt vun der Start-Nout of)</value></data>
   <data name="Pad_MidiStartNote" xml:space="preserve"><value>Start-Nout</value></data>
-  <data name="Pad_MidiStartNoteTooltip" xml:space="preserve"><value>Éischt MIDI-Notennummer (0-127, 60 = mëttlert C). Méi héich Wäerter reduzéieren déi maximal Unzuel vun Noten.</value></data>
+  <data name="Pad_MidiStartNoteTooltip" xml:space="preserve"><value>Éischt MIDI-Noutennummer (0-127, 60 = mëttlert C). Méi héich Wäerter reduzéieren déi maximal Nouten-Unzuel.</value></data>
   <data name="Pad_MidiVelocity" xml:space="preserve"><value>Uschlagstäerkt</value></data>
   <data name="Pad_MidiVelocityTooltip" xml:space="preserve"><value>Note-on-Uschlagstäerkt (1-127). Wéi staark déi virtuell Tasten gedréckt ginn.</value></data>
   <data name="Pad_MidiOutputPort" xml:space="preserve"><value>Ausgab-Port</value></data>
@@ -2262,7 +2262,7 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="Pad_KeepAwake_Reset_Deflection" xml:space="preserve"><value>Ausschlag zrécksetzen</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>„Beweegung derbäisetzen“ zrécksetzen</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Stil zrécksetzen</value></data>
-  <data name="Menu_Reset_HostInput" xml:space="preserve"><value>„Mécht op mat“ zrécksetzen</value></data>
+  <data name="Menu_Reset_HostInput" xml:space="preserve"><value>„Geet op mat“ zrécksetzen</value></data>
   <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>„Steiere mat“ zrécksetzen</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Benotzerdefinéiert X zrécksetzen</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Benotzerdefinéiert Y zrécksetzen</value></data>
@@ -3125,9 +3125,9 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Beschleunegung</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Verstäerkung ofhängeg vun der Rate. 0 = aus (linear Skaléierung). Méi héich Wäerter loossen lues Beweegungen onverännert a verstäerken séier Beweegungen. Nëtzlech, fir präzist Zielen mat séieren Dréiungen ze kombinéieren.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Ausgabkurv</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Ännert d'Form vun der Reaktioun. Linear = onverännert. Aggressiv = x² (lues bleift lues, séier gëtt verstäerkt). Sanft = √x (lues gëtt verstäerkt, séier saturéiert). Breet / ExtraWide leien tëscht Aggressiv a saturéiert. Gëtt mat der Beschleunegung kombinéiert.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Ännert d'Form vun der Reaktioun. Linear = onverännert. Aggressiv = x² (lues bleift lues, séier gëtt verstäerkt). Sanft = √x (lues gëtt verstäerkt, séier saturéiert). Breet / Extra breet leien tëscht Aggressiv a saturéiert. Gëtt mat der Beschleunegung kombinéiert.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Eenheeten</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Eenheet, an där d'Empfindlechkeet ugewise gëtt. Multiplikator ass déi intern ×-Skala (1 = Basis). DegPerScreenTurn ass am Steam-Stil: Grad physesch Dréiung vum Controller pro ganzer Dréiung um Ecran.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Eenheet, an där d'Empfindlechkeet ugewise gëtt. Multiplikator ass déi intern ×-Skala (1 = Basis). „Grad pro Dréiung um Ecran“ ass am Steam-Stil: Grad physesch Dréiung vum Controller pro ganzer Dréiung um Ecran.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Easy-Aim-Schwell</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Ausschlag vum Aktivéierungsstick (0–100%), ënner deem d'Gyro-Ausgab op null gesat gëtt. 0 = ëmmer un. D'Gefill vu Steam „Gyro aktiv beim Zielen“. Gyro reagéiert nëmmen, wann dee Stick iwwer d'Schwell gedréckt gëtt.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Gyro</value></data>
@@ -3268,24 +3268,24 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="Pad_ResetGyroApplyToPassthrough" xml:space="preserve"><value>Passthrough-Astellungen zrécksetzen</value></data>
   <data name="Mapping_GyroSensitivity" xml:space="preserve"><value>Empfindlechkeet</value></data>
   <data name="Mapping_Gate" xml:space="preserve"><value>Nëmme wärend</value></data>
-  <data name="Mapping_Gate_Tooltip" xml:space="preserve"><value>Dës Quell zielt nëmmen, wärend dësen Input um selwechte Controller och als gedréckt gelies gëtt. En Zonentest aus engem Import gëtt als de Stick- oder Ofzuchsberäich gelies, deen en iwwerpréift.</value></data>
+  <data name="Mapping_Gate_Tooltip" xml:space="preserve"><value>Dës Quell zielt nëmmen, wärend dës Agab um selwechte Controller och als gedréckt gelies gëtt. En Zonentest aus engem Import gëtt als de Stick- oder Ofzuchsberäich gelies, deen en iwwerpréift.</value></data>
   <data name="Mapping_Gate2" xml:space="preserve"><value>An wärend</value></data>
-  <data name="Mapping_Gate2_Tooltip" xml:space="preserve"><value>En zweeten Input, op deen dës Quell och waart.</value></data>
-  <data name="Mapping_Gate_Pick" xml:space="preserve"><value>Input änneren</value></data>
-  <data name="Mapping_Gate_Pick_Tooltip" xml:space="preserve"><value>Wielt en aneren Input, op deen gewaart gëtt.</value></data>
+  <data name="Mapping_Gate2_Tooltip" xml:space="preserve"><value>Eng zweet Agab, op déi dës Quell och waart.</value></data>
+  <data name="Mapping_Gate_Pick" xml:space="preserve"><value>Agab änneren</value></data>
+  <data name="Mapping_Gate_Pick_Tooltip" xml:space="preserve"><value>Wielt eng aner Agab, op déi gewaart gëtt.</value></data>
   <data name="Mapping_SourceCurve" xml:space="preserve"><value>Kurv</value></data>
-  <data name="Mapping_SourceCurve_Tooltip" xml:space="preserve"><value>Hieft de Wäert vun dësem Input op dës Potenz, ier en d'Ausgab steiert. 0 an 1 loossen en linear. Iwwer 1 ass et méi lues no beim Zentrum.</value></data>
+  <data name="Mapping_SourceCurve_Tooltip" xml:space="preserve"><value>Hieft de Wäert vun dëser Agab op dës Potenz, ier en d'Ausgab steiert. 0 an 1 loossen en linear. Iwwer 1 ass et méi lues no beim Zentrum.</value></data>
   <data name="Mapping_SourceOuterRange" xml:space="preserve"><value>Baussebereich</value></data>
   <data name="Mapping_SourceOuterRange_Tooltip" xml:space="preserve"><value>D'Ausgab erreecht de vollen Ausschlag bei sou vill vum Wee. 100% ass aus.</value></data>
   <data name="Mapping_SourceAntiDeadzone" xml:space="preserve"><value>Anti-Doudzon</value></data>
-  <data name="Mapping_SourceAntiDeadzone_Tooltip" xml:space="preserve"><value>D'Ausgab fänkt bei sou vill un, soubal den Input sech beweegt. 0 ass aus.</value></data>
+  <data name="Mapping_SourceAntiDeadzone_Tooltip" xml:space="preserve"><value>D'Ausgab fänkt bei sou vill un, soubal d'Agab sech beweegt. 0 ass aus.</value></data>
   <data name="Mapping_SourceDeadZoneShape" xml:space="preserve"><value>Doudzonform</value></data>
   <data name="Mapping_SourceDeadZoneShape_Tooltip" xml:space="preserve"><value>Aus léisst de Wäert, wéi e war. Axial moosst dës Achs eleng. Radial moosst d'Stickpuer zesummen.</value></data>
   <data name="Mapping_SourceDeadZoneShape_Off" xml:space="preserve"><value>Aus</value></data>
   <data name="Mapping_SourceDeadZoneShape_Axial" xml:space="preserve"><value>Axial</value></data>
   <data name="Mapping_SourceDeadZoneShape_Radial" xml:space="preserve"><value>Radial</value></data>
   <data name="Mapping_SourceInnerDeadzone" xml:space="preserve"><value>Bannenzeg Doudzon</value></data>
-  <data name="Mapping_SourceInnerDeadzone_Tooltip" xml:space="preserve"><value>Ënner sou vill vum Wee gëtt den Input als zentréiert gelies.</value></data>
+  <data name="Mapping_SourceInnerDeadzone_Tooltip" xml:space="preserve"><value>Ënner sou vill vum Wee gëtt d'Agab als zentréiert gelies.</value></data>
   <data name="Mapping_GyroSensitivity_Tooltip" xml:space="preserve"><value>Multiplikator fir d'Gyro-Empfindlechkeet pro Quell. 1.0 = Standard vun der Engine (500°/s → vollen Ausschlag). Wäerter iwwer 1.0 si méi empfindlech. Wäerter ënner 1.0 si manner empfindlech.</value></data>
   <data name="Mapping_LeanSensitivity_Tooltip" xml:space="preserve"><value>Multiplikator fir d'Neigungsempfindlechkeet pro Quell. 1.0 = 90° Neigung fir vollen Ausschlag. Wäerter iwwer 1.0 erreechen de vollen Ausschlag mat manner Neigung.</value></data>
   <data name="Mapping_GyroTiltX" xml:space="preserve"><value>Gyro-Kippwénkel X</value></data>
@@ -3314,7 +3314,7 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="Pad_Touchpad_MomentumMaxSpeed_Tooltip" xml:space="preserve"><value>Begrenzt, wéi séier e Schwong ka starten, a Pad-Breeten pro Sekonn. 0 schalt d'Begrenzung aus.</value></data>
   <data name="Pad_ResetTouchpadMomentumMaxSpeed" xml:space="preserve"><value>Maximal Schwongvitess zrécksetzen</value></data>
   <data name="Pad_Touchpad_MomentumStacking" xml:space="preserve"><value>Schwong stapelen</value></data>
-  <data name="Pad_Touchpad_MomentumStacking_Tooltip" xml:space="preserve"><value>All neie Swipe kënnt zum Schwong derbäi, dee schonn leeft, amplaz en z'ersetzen. En Tippen oder e roueg Ophiewen stoppt alles. D'Geschwindegkeet gëtt duerch déi maximal Schwonggeschwindegkeet begrenzt, oder duerch eng agebaute Grenz, wann déi Begrenzung aus ass.</value></data>
+  <data name="Pad_Touchpad_MomentumStacking_Tooltip" xml:space="preserve"><value>All neie Swipe kënnt zum Schwong derbäi, dee schonn leeft, amplaz en z'ersetzen. En Tippen oder e roueg Ophiewen stoppt alles. D'Geschwindegkeet gëtt duerch déi maximal Schwongvitess begrenzt, oder duerch eng agebaute Grenz, wann déi Begrenzung aus ass.</value></data>
   <data name="Pad_ResetTouchpadMomentumStacking" xml:space="preserve"><value>Schwong stapelen zrécksetzen</value></data>
   <data name="Mapping_MouseSpeedX" xml:space="preserve"><value>Mausgeschwindegkeet X</value></data>
   <data name="Mapping_MouseSpeedY" xml:space="preserve"><value>Mausgeschwindegkeet Y</value></data>
@@ -3364,7 +3364,7 @@ Eng Kopie vun der viregter Versioun ass an dësem Dossier: {1}</value></data>
   <data name="Mapping_MousePositionAnchor" xml:space="preserve"><value>Do ufänken, wou d'Steiere ugefaang huet</value></data>
   <data name="Mapping_MousePositionAnchor_Tooltip" xml:space="preserve"><value>Mat enger Steier-Agab moosst de Stick vun do aus, wou den Zeiger war, wéi d'Steieren ugefaang huet, sou wéi e Stick um Écran vun engem Handy do ufänkt, wou de Fanger leit. Aus moosst en vun der Mëtt vum Monitor vum Zeiger aus.</value></data>
   <data name="Mapping_AxisRelative" xml:space="preserve"><value>Dës Achs beweegt sech relativ</value></data>
-  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>Fir en Trackball oder e Spinner, deen mellt, wéi wäit en sech gedréint huet. Un hält d'Achs eng Positioun wéi de Mauswee an hëlt d'Wee-Astellungen. SDL liest e generesche Controller iwwer DirectInput, dat all Achs als Positioun liest, dofir seet dëse Schalter, wéi eng Achsen sech esou beweegen.</value></data>
+  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>Fir en Trackball oder e Spinner, dee mellt, wéi wäit e sech gedréint huet. Wann dëst un ass, hält d'Achs eng Positioun wéi de Mauswee an hëlt d'Wee-Astellungen. SDL liest e generesche Controller iwwer DirectInput, dat all Achs als Positioun liest, dofir seet dëse Schalter, wéi eng Achsen sech esou beweegen.</value></data>
   <data name="Mapping_MouseTravelCounts_Centimeters" xml:space="preserve"><value>{0}, {1} cm</value></data>
   <data name="Mapping_Preview" xml:space="preserve"><value>Virschau</value></data>
   <data name="Mapping_Preview_Tooltip" xml:space="preserve"><value>Weist, wéi dës Famill Ärer eegener Maus follegt. Näischt gëtt zougeuerdnet, bis Dir se wielt.</value></data>
@@ -3662,26 +3662,26 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="Pad_ResetLightbarMode" xml:space="preserve"><value>Liichtbalkenmodus zrécksetzen</value></data>
   <data name="Pad_ResetLedBrightness" xml:space="preserve"><value>LED-Hellegkeet zrécksetzen</value></data>
   <data name="Pad_ResetPlayerPattern" xml:space="preserve"><value>Spillermuster zrécksetzen</value></data>
-  <data name="Pad_ResetMuteLedMode" xml:space="preserve"><value>Modus vun der Mute-LED zrécksetzen</value></data>
+  <data name="Pad_ResetMuteLedMode" xml:space="preserve"><value>Modus vun der Stomm-LED zrécksetzen</value></data>
   <data name="Pad_ResetLightbarPeriod" xml:space="preserve"><value>Period zrécksetzen</value></data>
   <data name="Pad_ResetLightbarRainbowBrightness" xml:space="preserve"><value>Hellegkeet zrécksetzen</value></data>
-  <data name="Pad_ResetLightbarInputHold" xml:space="preserve"><value>Pulsdauer zrécksetzen</value></data>
+  <data name="Pad_ResetLightbarInputHold" xml:space="preserve"><value>„Puls halen“ zrécksetzen</value></data>
   <data name="Pad_ResetAudioLightbarSensitivity" xml:space="preserve"><value>Empfindlechkeet zrécksetzen</value></data>
-  <data name="Pad_ResetAudioLowToMidPercent" xml:space="preserve"><value>Grenz tëscht Niddreg a Mëttel zrécksetzen</value></data>
-  <data name="Pad_ResetAudioMidToHighPercent" xml:space="preserve"><value>Grenz tëscht Mëttel an Héich zrécksetzen</value></data>
+  <data name="Pad_ResetAudioLowToMidPercent" xml:space="preserve"><value>Grenz tëscht lues a mëttel zrécksetzen</value></data>
+  <data name="Pad_ResetAudioMidToHighPercent" xml:space="preserve"><value>Grenz tëscht mëttel an haart zrécksetzen</value></data>
   <data name="Pad_ResetAudioCrossFadePercent" xml:space="preserve"><value>Crossfade-Breet zrécksetzen</value></data>
   <data name="Pad_ResetLightbarRed" xml:space="preserve"><value>Rout zrécksetzen</value></data>
   <data name="Pad_ResetLightbarGreen" xml:space="preserve"><value>Gréng zrécksetzen</value></data>
   <data name="Pad_ResetLightbarBlue" xml:space="preserve"><value>Blo zrécksetzen</value></data>
-  <data name="Pad_ResetAudioLowR" xml:space="preserve"><value>Rout vum déiwe Band zrécksetzen</value></data>
-  <data name="Pad_ResetAudioLowG" xml:space="preserve"><value>Gréng vum déiwe Band zrécksetzen</value></data>
-  <data name="Pad_ResetAudioLowB" xml:space="preserve"><value>Blo vum déiwe Band zrécksetzen</value></data>
+  <data name="Pad_ResetAudioLowR" xml:space="preserve"><value>Rout vum luese Band zrécksetzen</value></data>
+  <data name="Pad_ResetAudioLowG" xml:space="preserve"><value>Gréng vum luese Band zrécksetzen</value></data>
+  <data name="Pad_ResetAudioLowB" xml:space="preserve"><value>Blo vum luese Band zrécksetzen</value></data>
   <data name="Pad_ResetAudioMidR" xml:space="preserve"><value>Rout vum mëttlere Band zrécksetzen</value></data>
   <data name="Pad_ResetAudioMidG" xml:space="preserve"><value>Gréng vum mëttlere Band zrécksetzen</value></data>
   <data name="Pad_ResetAudioMidB" xml:space="preserve"><value>Blo vum mëttlere Band zrécksetzen</value></data>
-  <data name="Pad_ResetAudioHighR" xml:space="preserve"><value>Rout vum héije Band zrécksetzen</value></data>
-  <data name="Pad_ResetAudioHighG" xml:space="preserve"><value>Gréng vum héije Band zrécksetzen</value></data>
-  <data name="Pad_ResetAudioHighB" xml:space="preserve"><value>Blo vum héije Band zrécksetzen</value></data>
+  <data name="Pad_ResetAudioHighR" xml:space="preserve"><value>Rout vum haarde Band zrécksetzen</value></data>
+  <data name="Pad_ResetAudioHighG" xml:space="preserve"><value>Gréng vum haarde Band zrécksetzen</value></data>
+  <data name="Pad_ResetAudioHighB" xml:space="preserve"><value>Blo vum haarde Band zrécksetzen</value></data>
 
   <!-- ═══ Pad: Macro Hints ═══ -->
   <data name="Macro_RecordHint" xml:space="preserve"><value>Dréckt Knäppercher oder beweegt eng Achs/en Trigger, fir opzehuelen. Achse ginn erkannt, wa se iwwer 50% ausgeschloe sinn.</value></data>
@@ -3698,9 +3698,9 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="Pad_Mapping_Accel_Tooltip" xml:space="preserve"><value>Séier Beweegung op dëser Agab gëtt verstäerkt, lues Beweegung geet onverännert duerch. 0 hält d'Reaktioun konstant. Importer leeën d'Mausbeschleunegung vu Steam hei op Zeilen of, déi op engem Stick leien.</value></data>
   <data name="Pad_InvertOutput_Tooltip" xml:space="preserve"><value>Dréit d'Resultat vun dëser Agab ëm. Bei enger Hallefachs-Quell wielt d'Këscht „Invertéieren“, wéi eng Hallschent vun der Achs gelies gëtt, dofir ass dëst d'Element, dat d'Richtung vun der Ausgab ëmdréit.</value></data>
   <data name="Pad_Either_Tooltip" xml:space="preserve"><value>Wann „Hallef“ un ass, gëtt ausgeléist, soubal den Ausschlag a béid Richtunge vun der Mëtt aus iwwer d'Doudzon geet („Invertéieren“ huet keen Effekt).</value></data>
-  <data name="Macro_SysVolumeHint" xml:space="preserve"><value>Ordnet déi gewielten Achs (0–100%) kontinuéierlech der Windows-Systemlautstäerkt zou, skaléiert op d'Lautstäerktlimit. Mam Ausléiser „Ëmmer“ benotzen, oder mat engem Knäppchen-/Achsausléiser mat „Wärend gehal“ + „Bis lassgelooss“.</value></data>
-  <data name="Macro_AppVolumeHint" xml:space="preserve"><value>Steiert d'Lautstäerkt vun enger bestëmmter Applikatioun am Windows-Lautstäerktmixer, skaléiert op d'Lautstäerktlimit. Gitt den Numm vum Prozess an (ze gesinn am Task-Manager). Mam Ausléiser „Ëmmer“ benotzen, oder mat engem Knäppchen-/Achsausléiser mat „Wärend gehal“ + „Bis lassgelooss“.</value></data>
-  <data name="Macro_MouseMoveHint" xml:space="preserve"><value>Ordnet déi gewielten Achs kontinuéierlech der Mausbeweegung (oder dem Scrollen) zou. Mam Ausléiser „Ëmmer“ benotzen, oder mat engem Knäppchen-/Achsausléiser mat „Wärend gehal“ + „Bis lassgelooss“. Fir Stick-op-Maus zwou Aktiounen erstellen: eng fir d'X-Achs, eng fir d'Y-Achs.</value></data>
+  <data name="Macro_SysVolumeHint" xml:space="preserve"><value>Ordnet déi gewielten Achs (0–100%) kontinuéierlech der Windows-Systemlautstäerkt zou, skaléiert op d'Lautstäerktlimit. Mam Ausléiser „Ëmmer“ benotzen, oder mat engem Knäppchen-/Achsausléiser mat „Soulaang gehalen“ + „Bis zum Lassloossen“.</value></data>
+  <data name="Macro_AppVolumeHint" xml:space="preserve"><value>Steiert d'Lautstäerkt vun enger bestëmmter Applikatioun am Windows-Lautstäerktmixer, skaléiert op d'Lautstäerktlimit. Gitt den Numm vum Prozess an (ze gesinn am Task-Manager). Mam Ausléiser „Ëmmer“ benotzen, oder mat engem Knäppchen-/Achsausléiser mat „Soulaang gehalen“ + „Bis zum Lassloossen“.</value></data>
+  <data name="Macro_MouseMoveHint" xml:space="preserve"><value>Ordnet déi gewielten Achs kontinuéierlech der Mausbeweegung (oder dem Scrollen) zou. Mam Ausléiser „Ëmmer“ benotzen, oder mat engem Knäppchen-/Achsausléiser mat „Soulaang gehalen“ + „Bis zum Lassloossen“. Fir Stick-op-Maus zwou Aktiounen erstellen: eng fir d'X-Achs, eng fir d'Y-Achs.</value></data>
   <data name="Macro_InvertAxis" xml:space="preserve"><value>Achs invertéieren</value></data>
   <data name="Macro_ShowVolumeOsd" xml:space="preserve"><value>Lautstäerkt-Uweisung weisen</value></data>
   <data name="Macro_AxisDirection" xml:space="preserve"><value>Richtung</value></data>
@@ -3951,8 +3951,8 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="Pad_Shift_BaseTabLabel" xml:space="preserve"><value>Basis</value></data>
   <data name="Pad_Shift_DialogTitle" xml:space="preserve"><value>Shift-Schicht</value></data>
   <data name="Pad_Shift_BaseConfigTitle" xml:space="preserve"><value>Basis konfiguréieren</value></data>
-  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Den Numm, d'Symbol an d'Faarf vun der Basis-Schicht an der Schicht-Uweisung an an der Rei vun de Schichten.</value></data>
-  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Den Numm, d'Symbol an d'Faarf vun der Basis-Schicht an der Schicht-Uweisung an an der Rei vun de Schichten, a wéi laang de Flyout se weist.</value></data>
+  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Den Numm, d'Symbol an d'Faarf vun der Basis-Schicht am Ëmschaltschicht-Flyout an an der Rei vun de Schichten.</value></data>
+  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Den Numm, d'Symbol an d'Faarf vun der Basis-Schicht am Ëmschaltschicht-Flyout an an der Rei vun de Schichten, a wéi laang de Flyout se weist.</value></data>
   <data name="Pad_Shift_LayerName" xml:space="preserve"><value>Schichtnumm</value></data>
   <data name="Pad_Shift_NameLabel" xml:space="preserve"><value>Numm</value></data>
   <data name="Pad_Shift_HeldWith" xml:space="preserve"><value>Gehale mat</value></data>
@@ -4266,7 +4266,7 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="Macro_Sound_Preview" xml:space="preserve"><value>Virschau</value></data>
   <data name="Macro_Sound_Volume_Label" xml:space="preserve"><value>Lautstäerkt</value></data>
   <data name="Macro_Sound_Loop" xml:space="preserve"><value>An der Schleif bis gestoppt</value></data>
-  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>Den Toun widderhuelen, bis eng Aktioun „Téin stoppen“ leeft, oder bei Makroen, déi beim Halen lafen, bis den Ausléiser lassgelooss gëtt</value></data>
+  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>Den Toun widderhuelen, bis eng Aktioun „Téin stoppen“ leeft, oder bei Makroe mat „Soulaang gehalen“ / „Bis zum Lassloossen“, bis den Ausléiser lassgelooss gëtt</value></data>
   <data name="Pad_Audio_Mirror" xml:space="preserve"><value>System-Audio op de Lautsprecher vum Controller spigelen</value></data>
   <data name="Pad_Audio_Engage_Label" xml:space="preserve"><value>Gespigelten Audio spillen</value></data>
   <data name="Pad_ResetMirrorEngageMode" xml:space="preserve"><value>Aktivéierungsmodus zrécksetzen</value></data>
@@ -4317,7 +4317,7 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Toundateie fir d'Paket wielen</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>De Makro, deen dës Zell ausléist. De Modus vum Makro gëllt, soulaang d'Zell aktiv ass.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>De Menü, deen dës Zell opmécht. Dëse Menü geet zou, an de gewielte Menü geet op, wéi wa säi „Geet op mat“ gedréckt gi wier. De gewielte Menü geet no sengen eegenen Astellungen zou. Soulaang seng Schicht net aktiv ass, mécht d'Zell näischt.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>De Menü, deen dës Zell opmécht. Dëse Menü geet zou, an de gewielte Menü geet op, wéi wa säi „Geet op mat“ gedréckt gi wier. De gewielte Menü geet no sengen eegenen Astellungen zou. Soulaang seng Schicht net aktiv ass, mécht d'Zell näischt. E Radialrank, en Touch-Raster oder eng Hotbar geet nëmmen op, wann en Apparat op dësem Slot de Menü steiere kann.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Symbol vun dëser Zell wielen: en Emoji, en Element aus engem Symbolpaket oder eng Bilddatei.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Kee Symbol</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Symbol wielen</value></data>
@@ -4353,7 +4353,7 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
     <value>Koppelungsidentitéit</value>
   </data>
   <data name="RemoteLink_IdentityDescription" xml:space="preserve">
-    <value>Wéi d'Kopplungsidentitéit vun dësem PC gespäichert gëtt. Wielt e portabele Modus, fir Är Kopplungen op engem USB-Stick tëscht Computeren matzehuelen.</value>
+    <value>Wéi d'Koppelungsidentitéit vun dësem PC gespäichert gëtt. Wielt e portabele Modus, fir Är Koppelungen op engem USB-Stick tëscht Computere matzehuelen.</value>
   </data>
   <data name="Common_Reset" xml:space="preserve">
     <value>Zrécksetzen</value>
@@ -4446,7 +4446,7 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   </data>
   <data name="Macro_Sound_BrowseFiles" xml:space="preserve"><value>Dateien duerchsichen…</value></data>
   <data name="PickSound_Title" xml:space="preserve"><value>Toun wielen</value></data>
-  <data name="PickSound_Subtitle" xml:space="preserve"><value>Den Toun spillt iwwer de Lautsprecher vum Controller, oder iwwer dee vum PC, wann en keen huet.</value></data>
+  <data name="PickSound_Subtitle" xml:space="preserve"><value>Den Toun spillt iwwer de Lautsprecher vum Controller, oder iwwer dee vum PC, wann e keen huet.</value></data>
   <data name="PickSound_Use" xml:space="preserve"><value>Toun benotzen</value></data>
   <data name="PickSound_Play_Format" xml:space="preserve"><value>{0} ofspillen</value></data>
   <data name="About_NAudio" xml:space="preserve"><value>NAudio</value></data>
@@ -4498,7 +4498,7 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions an DependencyInjection.Abstractions, op deenen d'MCP C# SDK opbaut, vu Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Referenze fir Remote Play</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Wéi Remote Play d'Bild an den Toun schéckt, Agaben unhëlt an d'Verbindung opbaut, gelies aus Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) a sengem nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) an ZeroTier (MPL-2.0). Nëmmen Dokumentatioun, et gëtt kee Code matgeliwwert.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Wéi Remote Play d'Bild an den Toun schéckt, Agaben unhëlt an d'Verbindung opbaut, gelies aus Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) a sengem nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) an ZeroTier (MPL-2.0). Nëmmen Dokumentatioun, et gëtt kee Code matgeliwwert.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Referenze fir RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>D'Overlays, déi iwwer RivaTuner Statistics Server gewise ginn, am Layout vun RTSSSharedMemory.h aus dem RivaTuner SDK geschriwwen (keng Lizenz publizéiert), sou wéi CapFrameX (MIT) an RTSSSharedMemoryNET (LGPL-3.0) en schreiwen, a sou wéi Handheld Companion a steam-deck-tools (CC BY-NC-SA 4.0) en undreiwen. Nëmmen Dokumentatioun, et gëtt kee Code matgeliwwert.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Referenze fir d'Signataire vu Programmer</value></data>
@@ -4563,7 +4563,7 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="SerialPair_NoPorts" xml:space="preserve"><value>Et ass kee COM-Port do.</value></data>
   <data name="SerialPair_Full" xml:space="preserve"><value>PadForge liest bis zu 16 serielle Controller. Huelt een ewech, fir en aneren derbäizesetzen.</value></data>
   <data name="DjiPair_Family" xml:space="preserve"><value>DJI RC oder RC 2 (Netzwierk)</value></data>
-  <data name="DjiPair_Instructions" xml:space="preserve"><value>Verbannt d'Fernsteierung an dëse PC mam selwechte Netzwierk, a setzt dann d'IPv4-Adress vun der Fernsteierung derbäi. D'Fernsteierung liwwert hir Sticks um Port 40007 nëmme mat Firmware vu virun der Zäit, wou DJI dee Port zougemaach huet.</value></data>
+  <data name="DjiPair_Instructions" xml:space="preserve"><value>Verbannt d'Fernsteierung an dëse PC mam selwechten Netzwierk, a setzt dann d'IPv4-Adress vun der Fernsteierung derbäi. D'Fernsteierung liwwert hir Sticks um Port 40007 nëmme mat Firmware vu virun der Zäit, wou DJI dee Port zougemaach huet.</value></data>
   <data name="DjiPair_Address" xml:space="preserve"><value>Adress</value></data>
   <data name="DjiPair_Added" xml:space="preserve"><value>Derbäigesat Fernsteierungen</value></data>
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>Fernsteierung op {0} derbäigesat.</value></data>
@@ -4625,7 +4625,7 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="Dashboard_HeadTracking" xml:space="preserve"><value>Head-Tracking</value></data>
   <data name="Dashboard_HeadTrackingDesc" xml:space="preserve"><value>Liest eng Kapphaltung aus der UDP-Ausgab vun OpenTrack, aus dem gedeelte Späicher vu FreeTrack 2.0 oder vun engem VR-Headset iwwer eng OpenXR-Runtime, a stellt se als sechs Achsen op engem Head-Tracker-Apparat zur Verfügung: Yaw, Pitch, Roll an déi dräi Verschiebungen. Ordnet de Kapp-Yaw enger Stick-Achs zou, fir sech ëmzekucken, wärend déi zwee Daumen op de Knäppercher bleiwen.</value></data>
   <data name="Dashboard_HeadTrackingEnable" xml:space="preserve"><value>UDP-Tracking-Agab aktivéieren</value></data>
-  <data name="Dashboard_HeadTrackingEnable_Tooltip" xml:space="preserve"><value>Kappbeweegunge iwwer UDP empfänken. D'FreeTrack-Agab kann separat aktivéiert ginn.</value></data>
+  <data name="Dashboard_HeadTrackingEnable_Tooltip" xml:space="preserve"><value>Kappbeweegungen iwwer UDP empfänken. D'FreeTrack-Agab kann separat aktivéiert ginn.</value></data>
   <data name="Dashboard_HeadTrackingFreeTrack" xml:space="preserve"><value>FreeTrack-2.0-Agab iwwer gedeelte Späicher aktivéieren</value></data>
   <data name="Dashboard_HeadTrackingFreeTrack_Tooltip" xml:space="preserve"><value>FreeTrack 2.0 aus dem gedeelte Späicher liesen, ouni UDP ze brauchen. Béid Agabe kënne gläichzäiteg lafen.</value></data>
   <data name="Dashboard_HeadTrackingOpenXr" xml:space="preserve"><value>OpenXR-Headset-Agab aktivéieren</value></data>
@@ -4761,7 +4761,7 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Menü opmaachen</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Chroma-Faarf setzen</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Fierft d'Razer-Apparater, déi dësem virtuelle Controller zougewise sinn, an all aneren Razer-Apparat vun hirer Aart an enger Faarf, soulaang d'Aktioun leeft.</value></data>
-  <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Fierft fir d'Dauer uewen dës Faarf op d'Razer-Apparater, déi dësem virtuelle Controller zougewise sinn, an op all aneren Razer-Apparat vun hirer Aart, oder op all Razer-Apparat, wann d'Razer-Chroma-Zeil zougewise ass. D'Faarf huet Virrang virun der Beliichtung, déi all virtuelle Controller ënner „Beliichtung an Audio“ setzt, duerno gëtt d'Beliichtung zréckginn. Fir d'Faarf ze halen, soulaang den Ausléiser gehale gëtt, benotzt „Wärend gehalen“ mat „Bis zum Lassloossen“. Wann zwee Makroe gläichzäiteg fierwen, gewënnt deen, deen méi déif an der Lëscht steet, setzt also e Makro fir de vollen Drock ënner säi Pendant fir de liichten Drock. Wa Makroen op zwee virtuelle Controller déiselwecht Aart vu Razer-Apparat fierwen, gewënnt déi méi kleng Spillernummer. Razer Synapse muss lafen.</value></data>
+  <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Fierft fir d'Dauer uewen dës Faarf op d'Razer-Apparater, déi dësem virtuelle Controller zougewise sinn, an op all aneren Razer-Apparat vun hirer Aart, oder op all Razer-Apparat, wann d'Razer-Chroma-Zeil zougewise ass. D'Faarf huet Virrang virun der Beliichtung, déi all virtuelle Controller ënner „Beliichtung an Audio“ setzt, duerno gëtt d'Beliichtung zréckginn. Fir d'Faarf ze halen, soulaang den Ausléiser gehale gëtt, benotzt „Soulaang gehalen“ mat „Bis zum Lassloossen“. Wann zwee Makroe gläichzäiteg fierwen, gewënnt deen, deen méi déif an der Lëscht steet, setzt also e Makro fir de vollen Drock ënner säi Pendant fir de liichten Drock. Wa Makroen op zwee virtuelle Controller déiselwecht Aart vu Razer-Apparat fierwen, gewënnt déi méi kleng Spillernummer. Razer Synapse muss lafen.</value></data>
   <data name="MacroAction_Type_ShowDreamcastScreen" xml:space="preserve"><value>Dreamcast-Bildschierm weisen</value></data>
   <data name="MacroAction_ShowDreamcastScreen_Tooltip" xml:space="preserve"><value>Weist Biller op der VMU vun all Dreamcast-Controller an engem Bliss-Box-Port, deen dëse Slot fiddert, a setzt duerno all Port op seng eege Bildschiermastellung zréck.</value></data>
   <data name="MacroAction_ShowDreamcastScreen_Format" xml:space="preserve"><value>Dreamcast-Biller weisen: {0} × {1} ms, Unzuel Widderhuelungen {2}</value></data>
@@ -4773,9 +4773,9 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="Macro_Dreamcast_Repeat" xml:space="preserve"><value>Unzuel Widderhuelungen</value></data>
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} fir {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Op d'Schicht {0} wiesselen</value></data>
-  <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Setzt dëse Slot op déi gewielt Ëmschaltschicht. D'Schicht bleift aktiv bis zum nächste Wiessel, engem Latch- oder Cycle-Aktivator oder engem Profilwiessel. Basis bréngt zréck op d'Basisschicht. Begrenzt dëse Makro uewen op eng Schicht, fir datt dee selwechte Knäppchen pro Schicht anescht wiesselt.</value></data>
+  <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Setzt dëse Slot op déi gewielt Ëmschaltschicht. D'Schicht bleift aktiv bis zum nächste Wiessel, engem Aktivator am Modus Fixéieren oder Duerchlafen oder engem Profilwiessel. Basis bréngt zréck op d'Basisschicht. Begrenzt dëse Makro uewen op eng Schicht, fir datt dee selwechte Knäppchen pro Schicht anescht wiesselt.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Menü opmaachen: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Mécht ee vun de Menüe vun dësem Slot op, wéi wa säi „Geet op mat“ gedréckt gi wier. De Menü, deen op dësem Slot op war, geet zou, an deen neie geet no sengen eegenen Astellungen zou. Soulaang seng Schicht net aktiv ass, geschitt näischt.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Mécht ee vun de Menüe vun dësem Slot op, wéi wa säi „Geet op mat“ gedréckt gi wier. De Menü, deen op dësem Slot op war, geet zou, an deen neie geet no sengen eegenen Astellungen zou. Soulaang seng Schicht net aktiv ass, geschitt näischt. E Radialrank, en Touch-Raster oder eng Hotbar geet nëmmen op, wann en Apparat op dësem Slot de Menü steiere kann.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide-Knäppchen-LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>D'Liicht vum Guide- oder Home-Knäppchen</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Hellegkeet vum liichtende Guide- oder Home-Knäppchen. Xbox-One-Controller an neier akzeptéieren se iwwer USB. De Steam Controller vun 2015 akzeptéiert se iwwer all Verbindung, an all Steam Controller deelen eng Hellegkeet. Switch-Pro-Controller an déi riets Joy-Cons (eleng, zu zwee oder an der Luedhalterung) akzeptéieren se iwwer all Verbindung.</value></data>
@@ -4793,7 +4793,7 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="MacroAction_GuideLedBrightness_Tooltip" xml:space="preserve"><value>Setzt d'Hellegkeet vun der Guide- oder Home-Knäppchen-LED fir all kompatibele Controller am Slot. Xbox-Controller akzeptéieren dat just iwwer USB.</value></data>
   <data name="Macro_GuideLedBrightness_Hint" xml:space="preserve"><value>Gëllt fir Xbox-Controller iwwer USB, de Steam Controller vun 2015 a Switch-Controller mat enger Home-Knäppchen-LED. Kombinéiert zwou vun dësen Aktiounen, fir d'LED blénken ze loossen, wann e Makro ufänkt, a se erëmhierzestellen, wann e fäerdeg ass.</value></data>
   <data name="Pad_ResetSensorBarPos" xml:space="preserve"><value>Positioun vun der Sensorleescht zrécksetzen</value></data>
-  <data name="Pad_ResetSensorBarComp" xml:space="preserve"><value>Vertikal Verréckelung zrécksetzen</value></data>
+  <data name="Pad_ResetSensorBarComp" xml:space="preserve"><value>Vertikal Verschiebung zrécksetzen</value></data>
   <data name="Pad_ResetAudioMirror" xml:space="preserve"><value>Audio-Spigelung zrécksetzen</value></data>
   <data name="Pad_Combine_StickTrim_Name" xml:space="preserve">
     <value>Stick-Trimmung</value>
@@ -4855,7 +4855,7 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="Settings_WhatIsSent" xml:space="preserve"><value>Wat geschéckt gëtt</value></data>
   <data name="Settings_EnableCommunityConfigs" xml:space="preserve"><value>Community-Konfiguratiounen aktivéieren</value></data>
   <data name="Settings_ShowLegacyConfigs" xml:space="preserve"><value>Legacy-Workshop-Konfiguratiounen weisen</value></data>
-  <data name="Settings_ShowLegacyConfigsTooltip" xml:space="preserve"><value>E puer méi al Konfiguratiounen hu keng Datei zum Eroflueden um CDN vu Steam. PadForge weist se mat engem Legacy-Badge a liest d'Kopie, déi Steam behält, soubal Dir se abonnéiert. Bis dohinner bitt et un, d'Konfiguratioun am Steam Workshop opzemaachen.</value></data>
+  <data name="Settings_ShowLegacyConfigsTooltip" xml:space="preserve"><value>E puer méi al Konfiguratiounen hu keng Datei zum Eroflueden um CDN vu Steam. PadForge weist se mat dem Badge „Veraalt“ a liest d'Kopie, déi Steam behält, soubal Dir se abonnéiert. Bis dohinner bitt et un, d'Konfiguratioun am Steam Workshop opzemaachen.</value></data>
   <data name="Settings_ClearWorkshopCache" xml:space="preserve"><value>Zwëschegespäichert Konfiguratiounen läschen</value></data>
   <data name="Settings_CheckWorkshopUpdates" xml:space="preserve"><value>Importéiert Profiler op Updates iwwerpréiwen</value></data>
   <data name="Status_WorkshopCacheCleared" xml:space="preserve"><value>Workshop-Cache geläscht</value></data>
@@ -5151,7 +5151,7 @@ PadForge konnt d'Detailer net an crash.log nieft PadForge.exe schreiwen. Fir dë
   <data name="Menu_Binding_None" xml:space="preserve"><value>Keng</value></data>
   <data name="Menu_Binding_Key" xml:space="preserve"><value>Tastaturtast</value></data>
   <data name="Menu_Binding_Button" xml:space="preserve"><value>Controller-Knäppchen</value></data>
-  <data name="Menu_Style_Tip" xml:space="preserve"><value>Radialrank wielt eng Zell no der Richtung, wéi e Waffenrad. Touch-Raster wielt eng Zell no der Positioun: wou de Fanger um Pad läit, oder wouhin de Stick weist.</value></data>
+  <data name="Menu_Style_Tip" xml:space="preserve"><value>Radialrank wielt eng Zell no der Richtung, wéi e Waffenrad. Touch-Raster wielt eng Zell no der Positioun: wou de Fanger um Pad läit, oder wouhin de Stick weist. Hotbar weist eng Rei vun Zellen, geet se Zell fir Zell duerch a léist déi gewielten Zell aus, jeeweils mat engem eegene Steierelement.</value></data>
   <data name="Menu_HostInput_Tip" xml:space="preserve"><value>D'Agab, där hir véier Richtungen déi eidel Steierelementer vun dëser Leescht fëllen, gelies vun de physesche Controller, déi dem Slot zougewise sinn. Erof weist oder verstoppt d'Leescht, lénks a riets ginn een Element weider laanscht se, an erop léist déi ausgewielt Zell aus. E Stick oder e Fanger um Touchpad zielt eréischt iwwer d'Aktivéierungs-Doudzon eraus, den Touchpad nëmme wärend en gedréckt ass. Eegen Achsen fëllen der keng.</value></data>
   <data name="Menu_HostHalf_Tip" xml:space="preserve"><value>Begrenzt dëst Menü op eng Halschent vum Trackpad, sou datt zwee Menüen de Pad deele kënnen.</value></data>
   <data name="Menu_FireMode_Tip" xml:space="preserve"><value>Wéini déi markéiert Zell hir Belegung ausléist. All Optioun gëtt ënnen erkläert.</value></data>
@@ -5432,11 +5432,11 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Macro_PressureEnd_Label" xml:space="preserve"><value>Rampenenn</value></data>
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Drock, bei deem d'Ramp hiren Héichpunkt erreecht. Vun do un gëllt d'Intervall fir vollen Drock.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Verbindung iwwer Code…</value></data>
-  <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>De Peer war net direkt z'erreechen. Probéiert „Iwwer Adress verbannen“ iwwer e VPN.</value></data>
+  <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>De Peer war net direkt z'erreechen. Probéiert „Iwwer eng Adress verbannen“ iwwer e VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Code vun dësem PC</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Tauscht Coden mat der anerer Persoun: setzt hire Code ënner Méi an „Iwwer eng Adress verbannen“ an, wärend si Ären asetzt, dann klickt Dir allen zwee op „Koppelen / Verbannen“. Dat mécht en direkte Wee iwwer den Internet op, ouni VPN. De Code gëtt aktualiséiert, soulaang Remote Link leeft.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Dëst Netzwierk kann keng direkt Verbindunge maachen (et gesäit aus wéi e mobillen Hotspot oder Carrier-Grade-NAT). D'Verbindung leeft dann iwwer e Relais, an dat mécht méi Verspéidung. E VPN wéi ZeroTier oder e Breetband-Uschloss doheem kann dat verhënneren.</value></data>
-  <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Déi ëffentlech Adress vun dësem PC gouf net fonnt (d'Netzwierk blockéiert eventuell den néidegen Traffic). Direkt Verbindunge funktionéieren hei net. Benotzt e VPN, oder „Iwwer Adress verbannen“ am selwechten Netzwierk.</value></data>
+  <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Déi ëffentlech Adress vun dësem PC gouf net fonnt (d'Netzwierk blockéiert eventuell den néidegen Traffic). Direkt Verbindunge funktionéieren hei net. Benotzt e VPN, oder „Iwwer eng Adress verbannen“ am selwechten Netzwierk.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Controller-Batterie schwaach</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Controller</value></data>
   <data name="Battery_LowText_Format" xml:space="preserve"><value>{0}: {1} % Batterie iwwreg</value></data>
@@ -5595,10 +5595,10 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
     <value>D'Tabell op Tastatur- oder Mauszeilen aschränken.</value>
   </data>
   <data name="Menu_Layer" xml:space="preserve"><value>Schicht</value></data>
-  <data name="Menu_Layer_Tip" xml:space="preserve"><value>Wielt d'Schicht, déi dëse Menü erlaabt. „Beléiweg Schicht“ a „Basis“ erlaben en och ënner aneren aktive Schichten. Eng benannt Schicht muss mat der aktuell aktiver Schicht iwwereneestëmmen.</value></data>
+  <data name="Menu_Layer_Tip" xml:space="preserve"><value>Wielt d'Schicht, déi dëse Menü erlaabt. „Iergendeng Schicht“ a „Basis“ erlaben en och ënner aneren aktive Schichten. Eng benannt Schicht muss mat der aktuell aktiver Schicht iwwereneestëmmen.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (op dësem Slot net opgelëscht)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Schicht hält de Menü op</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Hält dëse Menü op, soulaang seng benannt Schicht aktiv ass. Déi gewielte physesch Agab steiert d'Markéierung. „Beléiweg Schicht“ a „Basis“ maachen de Menü op, wéi d'Zeilen ënner „Opmaachen“ et festleeën.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Hält dëse Menü op, soulaang seng benannt Schicht aktiv ass. Déi gewielte physesch Agab steiert d'Markéierung. „Iergendeng Schicht“ a „Basis“ maachen de Menü op, wéi d'Zeilen ënner „Opmaachen“ et festleeën.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Steiere mat</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Déi physesch Agab, déi déi markéiert Zell steiert, wärend d'Schicht dëse Menü ophält.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Gëtt vun de physesche Controller gelies, déi dësem Slot zougewise sinn. D'Schicht mécht de Menü op, an dës Agab steiert en. Seng Zelle soen, wat en ausgëtt.</value></data>
@@ -5609,7 +5609,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Menu_Fire_ClickRelease_LayerHold_Desc" xml:space="preserve"><value>Léist eemol aus, wann d'Klick-Agab lassgelooss gëtt. Wann d'Uewerfläch am selwechte Moment lassgelooss gëtt, gëtt déi viregt Auswiel ausgeléist.</value></data>
   <data name="Menu_Fire_TouchRelease_LayerHold_Desc" xml:space="preserve"><value>Léist eemol aus, wann Dir de Fanger ophieft oder de Stick an d'Aktivéierungs-Doudzon zréckféiert, wärend de Menü op bleift. Wann d'Schicht verlooss gëtt, gëtt eng Auswiel, déi nach gesteiert gëtt, och bestätegt.</value></data>
   <data name="Menu_Fire_Always_LayerHold_Desc" xml:space="preserve"><value>Hält d'Beleeung, soulaang hir Zell markéiert ass. Eng radial Mëtt kann direkt ausléisen, wann d'Schicht opgeet.</value></data>
-  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>Richtungsdréck ginn duerch d'Zellen a léisen all nei gewielt Zell aus. Dëst Hotbar-Verhalen benotzt weder Ausléismodus nach Klick-Agab.</value></data>
+  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>Richtungsdréck ginn duerch d'Zellen a léisen all nei gewielt Zell aus, ouni Ausléismodus oder Klick-Agab. De Stil Hotbar geet weider ouni auszeléisen a léist mat sengem eegene Steierelement „Ausléisen“ aus.</value></data>
   <data name="Settings_FlydigiEnhanced" xml:space="preserve"><value>Erweidert Flydigi-Protokoll</value></data>
   <data name="Settings_FlydigiEnhancedTooltip" xml:space="preserve"><value>Aktivéiert zousätzlech Knäppercher a Beweegungssensoren op ënnerstëtzte Flydigi-Controller.</value></data>
   <data name="Flydigi_ServiceWarning_Format" xml:space="preserve"><value>Flydigi-Software leeft: {0}. Si kommunizéiert mam Controller iwwer d'Schnëttstell, déi PadForge benotzt. Wann dëse Controller sech trennt an nei verbënnt, stoppt dës Software, wärend Dir PadForge benotzt.</value></data>
@@ -5626,7 +5626,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
     <value>Apparater, déi mat {0} gedeelt ginn</value>
   </data>
   <data name="RemoteLink_AssignmentDescription" xml:space="preserve">
-    <value>Wielt en Apparat an dann d'Controller op deem PC, déi en steiere soll.</value>
+    <value>Wielt en Apparat an dann d'Controller op deem PC, déi e steiere soll.</value>
   </data>
   <data name="RemoteLink_SharedFromThisPc" xml:space="preserve"><value>Vun dësem PC gedeelt</value></data>
   <data name="RemoteLink_ControllersOn_Format" xml:space="preserve"><value>Controller op {0}</value></data>
@@ -5860,7 +5860,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>Chat liesen ouni sech unzemellen an d'Reegel fir !-Befeeler, gelies aus tmi.js a ComfyJS, an datt nëmmen déi 20 neiste Befeeler behale ginn, aus der TwitchPlays-Virlag vum DougDoug. Nëmmen Dokumentatioun, et gëtt kee Code matgeliwwert.</value></data>
   <data name="About_KeyboardScreenRefs" xml:space="preserve"><value>Referenze fir Tastaturbildschiermer</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Tastatur-Écranen</value></data>
-  <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Weist op den Écranen, déi an d'GamePanel-Tastature vu Logitech an an d'Mad Catz S.T.R.I.K.E. 7 agebaut sinn, an iwwer Logitech Arx Control op engem Handy: d'Profil, eng Auer, d'Spillzäit, eng Stoppauer, e Bild oder d'Faarf vum Liichtbalken vun engem DualShock 4 oder DualSense. All Écran kritt seng eege Zeil op der Säit „Apparater“, wou Dir astellt, wat en weist. D'Tasten nieft engem Écran sinn d'Knäppercher vu senger Zeil.</value></data>
+  <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Weist op den Écranen, déi an d'GamePanel-Tastature vu Logitech an an d'Mad Catz S.T.R.I.K.E. 7 agebaut sinn, an iwwer Logitech Arx Control op engem Handy: d'Profil, eng Auer, d'Spillzäit, eng Stoppauer, e Bild oder d'Faarf vum Liichtbalke vun engem DualShock 4 oder DualSense. All Écran kritt seng eegen Zeil op der Säit „Apparater“, wou Dir astellt, wat e weist. D'Tasten nieft engem Écran sinn d'Knäppercher vu senger Zeil.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>Tastatur-Écranen ustéieren</value></data>
   <data name="Settings_KeyboardScreensTooltip" xml:space="preserve"><value>Weist eppes op den Écrane vun de Logitech G15, G15 v2, G510, G13, Z-10, GamePanel a G19, op Arx Control an op der Mad Catz S.T.R.I.K.E. 7. Wann d'Logitech Gaming Software leeft, mécht PadForge dat doriwwer. Ouni se schreift PadForge d'monochrom Écranen iwwer HID a bënnt WinUSB un d'Écran-Interface vum G19. Wann dëst ausgeschalt gëtt, kritt Windows den Écran vum G19 erëm.</value></data>
   <data name="KeyboardScreens_Configure_Monochrome" xml:space="preserve"><value>Monochrom-Écran…</value></data>
@@ -5911,7 +5911,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>PadForge um V.E.N.O.M.-Écran wielen</value></data>
   <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>um V.E.N.O.M.-Écran</value></data>
   <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>keen Écran fonnt</value></data>
-  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, waart op eng Liichtbalken-Faarf</value></data>
+  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, keng Liichtbalken-Faarf</value></data>
   <data name="KeyboardScreens_Status_NoPicture_Format" xml:space="preserve"><value>{0}, kee Bild gewielt</value></data>
   <data name="KeyboardScreens_LgsShared_Format" xml:space="preserve"><value>Wärend d'Logitech Gaming Software leeft, weist all Écran vun dëser Aart d'Bild, dat fir {0} agestallt ass.</value></data>
   <data name="DeviceType_KeyboardScreenKeys" xml:space="preserve"><value>Tastatur-Écran</value></data>
@@ -6005,7 +6005,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Falcon_InstallDriver" xml:space="preserve"><value>Falcon-Treiber installéieren</value></data>
   <data name="Falcon_InstallDriver_Tooltip" xml:space="preserve"><value>Installéiert den Treiber vu Force Dimension aus dem SDK-Dossier op engem Falcon, deen nach keen huet. Windows freet eventuell virdrun, ob et Force Dimension vertraue soll.</value></data>
   <data name="Falcon_OpenDownload" xml:space="preserve"><value>SDK vu Force Dimension eroflueden</value></data>
-  <data name="Falcon_OpenDownload_Tooltip" xml:space="preserve"><value>Mécht d'Download-Säit vum SDK vu Force Dimension an Ärem Browser op. PadForge luet d'SDK, dat Dir installéiert, a liwwert näischt dovun mat.</value></data>
+  <data name="Falcon_OpenDownload_Tooltip" xml:space="preserve"><value>Mécht d'Download-Säit vum SDK vu Force Dimension an Ärem Browser op. PadForge luet d'SDK, dat Dir installéiert, a liwwert näischt dovu mat.</value></data>
   <data name="Falcon_Reach_Format" xml:space="preserve"><value>Reechwäit: {0:0} mm lénks a riets, {1:0} mm erop an erof, {2:0} mm eran an eraus.</value></data>
   <data name="Falcon_Calibrate_NotOpen" xml:space="preserve"><value>Fir ze kalibréieren, muss dëse Falcon op sinn. Schalt „Novint Falcon ustéieren“ an den Astellungen un a schléisst de Falcon un.</value></data>
   <data name="Falcon_Calibrate_Running" xml:space="preserve"><value>Beweegt de Grëff bis un all Rand vu senger Reechwäit…</value></data>
@@ -6014,7 +6014,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Falcon_Calibrate_TooSmall" xml:space="preserve"><value>De Grëff ass net wäit genuch gaang, dofir bleift d'Reechwäit, wéi se war. Beweegt en bis un all Rand, während d'Messung leeft.</value></data>
   <data name="Falcon_Calibrate_Closed" xml:space="preserve"><value>De Falcon gouf zougemaach, ier d'Messung fäerdeg war.</value></data>
   <data name="Settings_Falcon_Title" xml:space="preserve"><value>Novint Falcon</value></data>
-  <data name="Settings_Falcon_Desc" xml:space="preserve"><value>Spillt Spiller mat engem Novint Falcon iwwer d'SDK vu Force Dimension, dat Dir vu Force Dimension installéiert. De Grëff ass e Stick, déi véier Knäppercher um Grëff sinn Knäppercher, a PadForge setzt d'Vibratioun an d'Effekter vum Spill als Kraaft op de Grëff. D'Kaart Novint Falcon ënner „Vibratioun an Haptik“ vun all Controller leet fest, wéi de Falcon sech ufillt.</value></data>
+  <data name="Settings_Falcon_Desc" xml:space="preserve"><value>Spillt Spiller mat engem Novint Falcon iwwer d'SDK vu Force Dimension, dat Dir vu Force Dimension installéiert. De Grëff ass e Stick, déi véier Knäppercher um Grëff si Knäppercher, a PadForge setzt d'Vibratioun an d'Effekter vum Spill als Kraaft op de Grëff. D'Kaart Novint Falcon ënner „Vibratioun an Haptik“ vun all Controller leet fest, wéi de Falcon sech ufillt.</value></data>
   <data name="Settings_Falcon" xml:space="preserve"><value>Novint Falcon ustéieren</value></data>
   <data name="Settings_FalconTooltip" xml:space="preserve"><value>Mécht all Falcon iwwer d'dhd64.dll vu Force Dimension op. En oppene Falcon gehéiert just PadForge, dofir kënne FalconJoyForce an d'Tools vu Force Dimension en net opmaachen, soulaang dat hei un ass. Wann et aus ass, mécht PadForge all Falcon zou.</value></data>
   <data name="Status_FalconLibraryPicked_Format" xml:space="preserve"><value>Falcon-Bibliothéik op {0} gesat. PadForge luet se bannent e puer Sekonnen, an e Falcon, deen op enger anerer Kopie op ass, gëtt op dëser nei opgemaach.</value></data>
@@ -6059,7 +6059,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="DeviceType_GameTelemetry" xml:space="preserve"><value>Spill-Telemetrie</value></data>
   <data name="DeviceType_TwitchChat" xml:space="preserve"><value>Twitch-Chat</value></data>
   <data name="Dashboard_GameTelemetry" xml:space="preserve"><value>Spill-Telemetrie</value></data>
-  <data name="Dashboard_GameTelemetryDescription" xml:space="preserve"><value>Bréngt d'Telemetrie, déi Rennspiller schécken, an de Shared Memory vun Assetto Corsa op d'Rei „Spill-Telemetrie“ vun der Apparater-Säit. Ordnet hir Vitess, Pedalen a Gäng wéi all aneren Input zou, start Makroen domat oder test se an engem „Benotzerdefinéierten Ausdrock“. Soulaang se lauschtert, kréien d'RPM-Schalt-LEDe vun engem Steierrad d'Spilldaten och vun hei.</value></data>
+  <data name="Dashboard_GameTelemetryDescription" xml:space="preserve"><value>Bréngt d'Telemetrie, déi Rennspiller schécken, an de Shared Memory vun Assetto Corsa op d'Rei „Spill-Telemetrie“ vun der Apparater-Säit. Ordnet hir Vitess, Pedalen a Gäng wéi all aner Agab zou, start Makroen domat oder test se an engem „Benotzerdefinéierten Ausdrock“. Soulaang se lauschtert, kréien d'RPM-Schalt-LEDe vun engem Steierrad d'Spilldaten och vun hei.</value></data>
   <data name="Dashboard_EnableGameTelemetry" xml:space="preserve"><value>Op Spill-Telemetrie lauschteren</value></data>
   <data name="Dashboard_GameTelemetryGame" xml:space="preserve"><value>Spill</value></data>
   <data name="Dashboard_GameTelemetryGame_Tooltip" xml:space="preserve"><value>„Automatesch Erkennung“ erkennt d'Spill un senge Paketen. Wann Dir Project CARS 2 an Automobilista 2 oder d'Camionssimulatoren auswielt, gëtt och de Port gesat, op deen dës Spiller ëmmer schécken.</value></data>
@@ -6070,7 +6070,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Dashboard_GameTelemetryFullSpeed_Tooltip" xml:space="preserve"><value>D'Vitess, bei där d'Achs „Vitess“ voll ausschléit.</value></data>
   <data name="Dashboard_GameTelemetryFormats" xml:space="preserve"><value>Benotzerdefinéiert Formater…</value></data>
   <data name="Dashboard_GameTelemetryFormats_Tooltip" xml:space="preserve"><value>Beschreift d'Pakete vun engem Spill, dat PadForge net kennt, Feld fir Feld.</value></data>
-  <data name="Dashboard_GameTelemetryFooter" xml:space="preserve"><value>Schalt den Telemetrie-Output an all Spill un a riicht en op dëse PC an dëse Port. F1, d'Codemasters-Spiller an EA SPORTS WRC benotzen 20777, wann et net geännert gëtt, Project CARS 2 an Automobilista 2 benotzen ëmmer 5606, an de Plugin vu MrHokss fir d'Camionssimulatoren benotzt 49001. Assetto Corsa an ACC brauche kee Port.</value></data>
+  <data name="Dashboard_GameTelemetryFooter" xml:space="preserve"><value>Schalt d'Telemetrie-Ausgab an all Spill un a riicht se op dëse PC an dëse Port. F1, d'Codemasters-Spiller an EA SPORTS WRC benotzen 20777, wann et net geännert gëtt, Project CARS 2 an Automobilista 2 benotzen ëmmer 5606, an de Plugin vu MrHokss fir d'Camionssimulatore benotzt 49001. Assetto Corsa an ACC brauche kee Port.</value></data>
   <data name="TwitchChat_AnyCommand" xml:space="preserve"><value>All Befeel</value></data>
   <data name="Dashboard_TwitchChat" xml:space="preserve"><value>Twitch-Chat</value></data>
   <data name="Dashboard_TwitchChatDescription" xml:space="preserve"><value>Loosst d'Leit, déi Äre Stream kucken, spillen, andeems se a sengem Chat tippen. PadForge liest de Chat ouni sech unzemellen a schreift ni eppes dran.</value></data>
@@ -6271,11 +6271,11 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Pad_Lighting_KeyColors_OtherGroup" xml:space="preserve"><value>Aner</value></data>
   <data name="Pad_Lighting_KeyColors_LightOrder_Format" xml:space="preserve"><value>{0}, Nummer {1}</value></data>
   <data name="Dashboard_ScreenOverlay" xml:space="preserve"><value>Bildschierm-Overlay</value></data>
-  <data name="Dashboard_ScreenOverlayDescription" xml:space="preserve"><value>E Bild, en Timer, d'Zäit oder d'Faarf vun enger Lightbar iwwer anere Fënsteren, ouni datt en Tastatur-Écran néideg ass.</value></data>
+  <data name="Dashboard_ScreenOverlayDescription" xml:space="preserve"><value>E Bild, en Timer, d'Zäit oder d'Faarf vun engem Liichtbalken iwwer anere Fënsteren, ouni datt en Tastatur-Écran néideg ass.</value></data>
   <data name="Dashboard_EnableScreenOverlay" xml:space="preserve"><value>Bildschierm-Overlay aktivéieren</value></data>
   <data name="Dashboard_ScreenOverlayChoose" xml:space="preserve"><value>Auswielen, Wat se weist…</value></data>
   <data name="Dashboard_ScreenOverlayWindowTitle" xml:space="preserve"><value>PadForge-Bildschierm-Overlay</value></data>
-  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Nach näischt ze weisen. Wielt op der Säit Bildschierm-Overlay ënner Extras aus, wat et weist.</value></data>
+  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Nach näischt ze weisen. Wielt op der Säit Bildschierm-Overlay ënner Extraen aus, wat et weist.</value></data>
   <data name="Macro_EveryCrosshair" xml:space="preserve"><value>All Crosshairs</value></data>
   <data name="Macro_Crosshair" xml:space="preserve"><value>Crosshair</value></data>
   <data name="MacroAction_ToggleScreenOverlay" xml:space="preserve"><value>Bildschierm-Overlay ëmschalten</value></data>
@@ -6288,7 +6288,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>D'Overlay weist d'Stonnen a Minutten, zënter datt den aktive Profil ageschalt gouf. E Profil, deen un de Programm vun engem Spill gebonnen ass, gëtt ageschalt, wann d'Spill start, sou datt d'Zuel déi Sessioun ass. Ënner dem Standardprofil zielt et vum Start vun der Engine un.</value></data>
   <data name="KeyboardScreen_Hint_Picture_Overlay" xml:space="preserve"><value>D'Overlay weist e Bild, dat Dir auswielt, skaléiert, fir seng Fënster ze fëllen, mat behalene Proportiounen. Iwwer 100 Prozent Zoom weist et en Deel vum Bild, fir eng Kaart. De Makro „Bild um Tastatur-Écran verschieben“ beweegt deen Deel, an och Zéie mat der lénker Maustast, soulaang PadForge am Virdergrond ass.</value></data>
   <data name="KeyboardScreen_Hint_Stopwatch_Overlay" xml:space="preserve"><value>D'Overlay weist d'Stoppauer, déi de Makro Stoppauer start, pauséiert an zrécksetzt. Et ass déi selwecht Stoppauer, déi all Tastatur-Écran weist.</value></data>
-  <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>D'Overlay weist d'Faarf vun der Lightbar um DualShock 4 oder DualSense am Slot, deen Dir hei auswielt, oder am niddregste Slot mat enger Faarf. Bis eng Faarf eng Lightbar erreecht, weist et näischt.</value></data>
+  <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>D'Overlay weist d'Faarf vum Liichtbalken um DualShock 4 oder DualSense am Slot, deen Dir hei auswielt, oder am niddregste Slot mat enger Faarf. Bis eng Faarf e Liichtbalken erreecht, weist et näischt.</value></data>
   <data name="Pad_LightingControl_FoldHint" xml:space="preserve"><value>Beliichtung vun dësem Apparat steieren, Beliichtungskontroll</value></data>
   <data name="Devices_Group_Connected" xml:space="preserve"><value>Verbonnen</value></data>
   <data name="Devices_Group_NotConnected" xml:space="preserve"><value>Net verbonnen</value></data>
@@ -6337,22 +6337,22 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Import_Tr_UnknownCommand" xml:space="preserve"><value>PadForge kennt dëse Befeel net: {0}</value></data>
   <data name="Import_Tr_NoSuchPadButton" xml:space="preserve"><value>De virtuelle Controller huet dëse Knäppchen net: {0}</value></data>
   <data name="Import_Tr_MacroCannotPress" xml:space="preserve"><value>E Makro kann {0} net drécken. Eng Zeil ënner Zouuerdnunge kann et.</value></data>
-  <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD späichert seng Crosshairs a sengen eegenen Astellungen, net an der Konfiguratioun. Riicht Är op der Säit Crosshair an.</value></data>
+  <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD späichert seng Crosshairs a sengen eegenen Astellungen, net an der Konfiguratioun. Riicht Är op der Säit Fadekräiz an.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Stick-Jitter an d'Rësele goufen net iwwerholl.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Analog Auslésepunkte vun den Tasten goufen net iwwerholl.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD huet dëse Controller iwwer en Adapter un en aneren Apparat geschéckt. PadForge spillt en op dësem PC, a Remote Link schéckt en un en anere PC, op deem PadForge leeft.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD huet dëse Controller iwwer en Adapter un en aneren Apparat geschéckt. PadForge benotzt en op dësem PC, a Remote Link schéckt en un en anere PC, op deem PadForge leeft.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge liest zwee Sticks, an dëst nennt en drëtten.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>D'Steierrad-Emulatioun gouf net iwwerholl. Ordnet d'Rad ënner Zouuerdnungen zou.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Dëse Profil nennt eng speziell Aktioun, déi an der Actions.xml nieft sengem Profiles-Dossier feelt: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Dës Astellung gouf net iwwerholl: {0}</value></data>
-  <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD huet verhënnert, datt dës Agaben Windows erreechen. Schalt „Consume Mapped Inputs“ fir {0} op der Säit Apparater un. Dat stoppt déi, déi dëse Profil zouuerdnet.</value></data>
-  <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Am reWASD erreecht {0} nach ëmmer Windows, well de Fichier et ouni Unmap zouuerdnet. Mat „Consume Mapped Inputs“ un hält PadForge et zréck.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Seng Ënnermenüe goufen zu eegene Menüen. All eenzele geet op, wann Dir de Stick op sengem Slot lassloosst.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Bestätegt, wann de Stick zréck an d'Mëtt geet oder d'Schicht ophält. Den Apply-Knäppchen vu reWASD gëtt net benotzt.</value></data>
+  <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD huet verhënnert, datt dës Agaben Windows erreechen. Schalt „Zougeuerdnet Agabe blockéieren“ fir {0} op der Säit Apparater un. Dat stoppt déi, déi dëse Profil zouuerdnet.</value></data>
+  <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Am reWASD erreecht {0} nach ëmmer Windows, well de Fichier et ouni Unmap zouuerdnet. Mat „Zougeuerdnet Agabe blockéieren“ un hält PadForge et zréck.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Seng Ënnermenüe goufen zu eegene Menüen. All eenzele geet op, wann Dir op sengem Slot lassloosst.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Bestätegt, wann Dir lassloosst oder wann d'Schicht ophält. Den Apply-Knäppchen vu reWASD gëtt net benotzt.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Dëse Fichier hält zwee Controller auserneen. Am PadForge léist all Controller um Slot dës Zouuerdnungen aus.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>D'Beweegungsgeschwindegkeet oder de Flick goufen net iwwerholl.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Dës goufen net iwwerholl. Stellt se ënner „Beweegung an Touch“ an.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Näischt an dësem Fichier mécht dës Schicht op. Klickt ënner Zouuerdnunge mat der rietser Maustast op d'Schicht a wielt „Configure Activator“.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Näischt an dësem Fichier mécht dës Schicht op. Klickt ënner Zouuerdnunge mat der rietser Maustast op d'Schicht a wielt „Aktivator konfiguréieren“.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge liest Gyro Left and Right aus dem Roll a Lean aus dem Yaw, wéi reWASD et standardméisseg mécht. An de Preferences vu reWASD kann een déi zwee tauschen, an dëse Fichier seet net, ob dat geschitt ass.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Am Tilt-Modus ass de Lean vu reWASD eng Dréiung ëm déi vertikal Achs, an e Beweegungssensor gëtt kee Wénkel fir déi Dréiung.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge liest eng Diagonal um Touchpad als zwou Richtunge gläichzäiteg, déi den Touchpad nëmme mellt, wann säin D-Pad-Modus ënner „Beweegung an Touch“ op 8-Way steet.</value></data>
@@ -6360,8 +6360,8 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>DS4Windows huet de Mauszeiger dohi gesat, wou de Stick hiweist. Am PadForge beweegt de Stick amplaz de Mauszeiger.</value></data>
   <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>{0} liest de Stick viru senger Rotatioun. DS4Windows huet en duerno gelies.</value></data>
   <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>{0} liest de Wénkel vum Stick viru senge Zonen a senger Kurv. DS4Windows huet en duerno gelies.</value></data>
-  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows formt {0} vun engem radiale Stick no dem Wénkel vum Drock. D'Stick-Kaart vu PadForge spillt e riichten Drock gläich an en diagonalen anescht.</value></data>
-  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows skaléiert d'Doudzone vum Gyro op all Achs no dem Wénkel vun der Beweegung. PadForge hëlt déi ganz Doudzone vun all Achs of, sou datt eng riicht Beweegung gläich spillt an eng lues diagonal méi spéit ufänkt.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows formt {0} vun engem radiale Stick no dem Wénkel vum Drock. D'Stick-Kaart vu PadForge behandelt e riichten Drock gläich an en diagonalen anescht.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows skaléiert d'Doudzone vum Gyro op all Achs no dem Wénkel vun der Beweegung. PadForge hëlt déi ganz Doudzone vun all Achs of, sou datt eng riicht Beweegung gläich funktionéiert an eng lues diagonal méi spéit ufänkt.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>D'Schichte stëmmen {0} ënnerschiddlech of, dofir behält all hir eege Astellung, an d'Kurv gëtt als déi nootste Potenzkurv iwwerholl.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX späichert dat als {0} a verëffentlecht net, wat seng Zuele bedeiten.</value></data>
   <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX gëtt keng Eenheet dofir, dofir benotzt PadForge seng eegen.</value></data>
@@ -6545,7 +6545,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Mapping_Stage_Format" xml:space="preserve"><value>{0}: {1}, {2}, {3} ms</value></data>
   <data name="Mapping_StageNoWait_Format" xml:space="preserve"><value>{0}: {1}, {2}</value></data>
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Beim Lueden start en dëse Programm: {0}.</value></data>
-  <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD huet dëse Controller virun de Spiller verstoppt. Schalt fir en op der Säit Apparater „Hide from Games“ un.</value></data>
+  <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD huet dëse Controller virun de Spiller verstoppt. Schalt fir en op der Säit Apparater „Virun Spiller verstoppen“ un.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge kennt dës Astellung net: {0}</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>E virtuellen Xbox-Controller huet keng Beweegung. Wielt e PlayStation- oder Nintendo-Controllertyp, fir Beweegung ze schécken.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows ass vun {0} op e Knäppchen zréck op dëse Profil gaangen. Fir dat am PadForge ze maachen, setzt op der Säit Profiler eng Profil-Ofkierzung fir dëse Profil derbäi.</value></data>
@@ -6610,7 +6610,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>All Agab op engem Apparat, deen dësem Slot zougewise ass, och eng Touchpad-Geste oder eng Menüzell, oder zwou, déi zesumme gehale ginn. Déiselwecht Agab mécht d'Tastatur zou, ausser e Steierelement vun der Tastatur benotzt se och. Eidel heescht, datt keng eegen Agab se opmécht.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>„Geet op mat“ zrécksetzen</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Fir Textfelder opmaachen</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>A Windows-Apps a Browseren, ouni Knäppchen. Spiller molen hir eegen Textfelder, dofir geet se an engem Spill mat der Agab uewendriwwer op, oder mat hirer Schicht, wann „Schicht hält de Menü op“ un ass.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>A Windows-Apps a Browseren, ouni Knäppchen. Spiller molen hir eegen Textfelder, an déi maachen d'Tastatur net op.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Aktiounsknäppercher</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Tastatursteierung</value></data>
@@ -6696,7 +6696,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="KeyboardScreen_LightbarSlot_Lowest" xml:space="preserve"><value>Niddregste Slot mat enger Faarf</value></data>
   <data name="KeyboardScreen_Zoom_Label" xml:space="preserve"><value>Zoom</value></data>
   <data name="ScreenOverlay_Blank_NoPicture" xml:space="preserve"><value>Kee Bild gewielt.</value></data>
-  <data name="ScreenOverlay_Blank_NoLightbar" xml:space="preserve"><value>Keng Lightbar-Faarf vun engem DualShock 4 oder DualSense ze weisen.</value></data>
+  <data name="ScreenOverlay_Blank_NoLightbar" xml:space="preserve"><value>Keng Liichtbalken-Faarf vun engem DualShock 4 oder DualSense ze weisen.</value></data>
   <data name="Macro_KeyboardScreen_Overlay" xml:space="preserve"><value>Overlay</value></data>
   <data name="Macro_KeyboardScreen_EveryOverlay" xml:space="preserve"><value>All Overlays</value></data>
   <data name="MacroAction_ToggleScreenOverlay_Format" xml:space="preserve"><value>Bildschierm-Overlay {0} ëmschalten</value></data>
@@ -6748,7 +6748,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>Kopéiert.</value></data>
   <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>Net kopéiert. Windows huet PadForge d'Tëschenoflag net benotze gelooss.</value></data>
   <data name="Extras_Automation_Message_Format" xml:space="preserve"><value>Verbann dech mat PadForge, dem Controller-Mapper op mengem PC. Et ass e lokale MCP-Server, dee iwwer stdio leeft: de Befeel ass {0}, mam Argument --mcp. Als JSON-Astellungen: {1} Wanns de verbonne bass, ruff als éischt säin Status-Tool op, a fro mech dann, wat ech astelle wëll, zum Beispill: „Weis mer, wou ech d'Trigger vu mengem Controller zouuerdne kann.“</value></data>
-  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>D'Automatiséierung vu PadForge ass elo aus: schalt se fir d'éischt am PadForge ënner Extras, Automatiséierung, un.</value></data>
+  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>D'Automatiséierung vu PadForge ass elo aus: schalt se fir d'éischt am PadForge ënner Extraen, Automatiséierung, un.</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>Erlaabt Programmer</value></data>
   <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>E Programm, deen „Liesen“ oder méi wëll, freet eemol, déi éischte Kéier, wou en sech verbënnt, a kritt den Niveau, no deem en freet, bis zum Niveau uewendriwwer. En Assistent, deen Dir uewen derbäisetzt, ass doduerch erlaabt.</value></data>
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}. {1}. {2}</value></data>
@@ -6969,7 +6969,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Net_Reach_Label" xml:space="preserve"><value>PadForge iwwer dëst Netzwierk erreechen</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>En Assistent op engem anere PC an dësem Netz erreecht PadForge mat engem Schlëssel, deen Dir hei erstellt, ouni Tunnel-Programm oder externe Kont. Wann Dir dat uschalt, gitt Dir als éischt gefrot.</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>PadForge aus dësem Netz erreechen?</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Den Helper vu PadForge leeft mat de selwechte Rechter wéi PadForge a lauschtert op den Netzadresse vun dësem PC. PadForge léisst säi Port nëmmen a private Netzer eran. En Assistent op engem anere PC kënnt nëmme mat engem Schlëssel eran, deen Dir hei erstellt. D'Opriff an hire Schlëssel ginn onverschlësselt iwwer d'Netz.</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Den Hëllefsprogramm vu PadForge leeft mat de selwechte Rechter wéi PadForge a lauschtert op den Netzadresse vun dësem PC. PadForge léisst säi Port nëmmen a private Netzer eran. En Assistent op engem anere PC kënnt nëmme mat engem Schlëssel eran, deen Dir hei erstellt. D'Opriff an hire Schlëssel ginn onverschlësselt iwwer d'Netz.</value></data>
   <data name="Plugins_Trust_Note_Format" xml:space="preserve"><value>Eng nei Versioun, déi mam selwechte Zertifikatsschlëssel vun {0} signéiert ass, start nei ouni „Bestätegen an nei starten“. All aner Ännerung freet Iech virdrun.</value></data>
   <data name="Plugins_Log_TrustedVersion" xml:space="preserve"><value>Eng nei Versioun ugeholl, déi mam selwechte Zertifikatsschlëssel signéiert ass</value></data>
   <data name="ControllerDatabase_DownloadFromBox" xml:space="preserve"><value>Adress</value></data>
@@ -6977,10 +6977,10 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Web_Reach_Label" xml:space="preserve"><value>PadForge iwwer de Web erreechen</value></data>
   <data name="Web_Reach_Hint" xml:space="preserve"><value>En Assistent, deen op enger Websäit leeft, erreecht PadForge iwwer en Tunnel-Programm op dësem PC. Wann Dir dat uschalt, gitt Dir als éischt gefrot.</value></data>
   <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>PadForge vum Web aus erreechen?</value></data>
-  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge start en Helper, dee mat de selwechte Rechter wéi PadForge leeft an nëmmen op dësem PC lauschtert, an den Tunnel-Programm, deen Dir auswielt, gëtt him eng ëffentlech Adress. E Web-Assistent kënnt eréischt eran, nodeems Dir seng Umeldung op der Froekaart vu PadForge erlaabt hutt, an en schafft um Niveau uewen.</value></data>
+  <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge start en Hëllefsprogramm, dee mat de selwechte Rechter wéi PadForge leeft an nëmmen op dësem PC lauschtert, an den Tunnel-Programm, deen Dir auswielt, gëtt him eng ëffentlech Adress. E Web-Assistent kënnt eréischt eran, nodeems Dir seng Umeldung op der Froekaart vu PadForge erlaabt hutt, an en schafft um Niveau uewen.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Port</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Änneren…</value></data>
-  <data name="Net_Note_Rule" xml:space="preserve"><value>Uriff an hire Schlëssel ginn onverschlësselt iwwer dëst Netz. D'Reegel an der Windows-Firewall, déi PadForge fir dëse Port mécht, gëllt nëmme fir privat Netzer.</value></data>
+  <data name="Net_Note_Rule" xml:space="preserve"><value>Opriff an hire Schlëssel ginn onverschlësselt iwwer dëst Netz. D'Reegel an der Windows-Firewall, déi PadForge fir dëse Port mécht, gëllt nëmme fir privat Netzer.</value></data>
   <data name="Net_Port_Taken_Format" xml:space="preserve"><value>De Port {0} gëtt vun engem anere Programm benotzt. Ännert en, fir PadForge vun dësem Netz aus z'erreechen.</value></data>
   <data name="Net_Port_NoReservation_Format" xml:space="preserve"><value>Windows huet keng Reservatioun fir den Hëllefsprogramm vu PadForge um Port {0}. Schalt dëst aus an nees un, da mécht PadForge se nees.</value></data>
   <data name="Net_Port_Failed_Format" xml:space="preserve"><value>Den Hëllefsprogramm vu PadForge konnt net um Port {0} lauschteren. Ännert de Port oder schalt dëst aus an nees un.</value></data>
@@ -7001,15 +7001,15 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Net_Add_Level" xml:space="preserve"><value>Niveau</value></data>
   <data name="Net_Add_Make" xml:space="preserve"><value>Schlëssel maachen</value></data>
   <data name="Net_Add_NoName" xml:space="preserve"><value>Gitt him en Numm.</value></data>
-  <data name="Net_Add_Full_Format" xml:space="preserve"><value>PadForge behält héchstens {0} Netzschlësselen. Widderruft fir d'éischt een.</value></data>
+  <data name="Net_Add_Full_Format" xml:space="preserve"><value>PadForge behält héchstens {0} Netzschlësselen. Zitt fir d'éischt een zréck.</value></data>
   <data name="Net_Key_Title_Format" xml:space="preserve"><value>De Schlëssel fir {0}</value></data>
-  <data name="Net_Key_Subtitle" xml:space="preserve"><value>En gëtt nëmmen eemol ugewisen. PadForge behält nëmmen säin Hash, dofir kopéiert en elo. Widderruffen ënner „Assistenten an dësem Netz“ beent en.</value></data>
+  <data name="Net_Key_Subtitle" xml:space="preserve"><value>En gëtt nëmmen eemol ugewisen. PadForge behält nëmmen säin Hash, dofir kopéiert en elo. Zréckzéien ënner „Assistenten an dësem Netz“ beent en.</value></data>
   <data name="Net_Key_Label" xml:space="preserve"><value>Schlëssel</value></data>
   <data name="Net_Key_For" xml:space="preserve"><value>Fir</value></data>
   <data name="Net_Key_Other" xml:space="preserve"><value>All aneren Host</value></data>
   <data name="Net_Key_ForHint" xml:space="preserve"><value>Oder „All aneren Host“, fir d'Adress an den Header, fir se a seng Astellungen anzefügen.</value></data>
   <data name="Net_Key_Line_Label" xml:space="preserve"><value>Wat anzepechen ass</value></data>
-  <data name="Net_Key_RunHint" xml:space="preserve"><value>Fuert et an engem Terminal um anere PC aus.</value></data>
+  <data name="Net_Key_RunHint" xml:space="preserve"><value>Féiert et an engem Terminal um anere PC aus.</value></data>
   <data name="Net_Key_OtherHint" xml:space="preserve"><value>Setzt an den Astellunge vum Host en MCP-Server iwwer HTTP mat dëser Adress an dësem Header derbäi.</value></data>
   <data name="Net_Key_Header" xml:space="preserve"><value>Header</value></data>
   <data name="Net_Key_Done" xml:space="preserve"><value>Gemaach</value></data>
@@ -7041,8 +7041,8 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Web_ChatGpt_Then" xml:space="preserve"><value>Setzt dann dësen Tunnel a ChatGPT derbäi.</value></data>
   <data name="Web_ChatGpt_Open" xml:space="preserve"><value>ChatGPT opmaachen</value></data>
   <data name="Web_ChatGpt_Footnote" xml:space="preserve"><value>PadForge hält de Schlëssel verschlësselt fir Iech eleng. Eng eidel Këscht vergësst en. ChatGPT schafft um Niveau uewendriwwer.</value></data>
-  <data name="Web_ChatGpt_KeyNotKept" xml:space="preserve"><value>De Schlëssel gouf net behalen: de Web-Helper vu PadForge leeft net, an nëmmen hie kann de Schlëssel fir Iech verschlësselen.</value></data>
-  <data name="Web_ChatGpt_KeyHelperEnded" xml:space="preserve"><value>De Schlëssel gouf net behalen: de Web-Helper vu PadForge ass opgehalen, ier en de Schlëssel verschlësselt huet. Setzt en nach eng Kéier an.</value></data>
+  <data name="Web_ChatGpt_KeyNotKept" xml:space="preserve"><value>De Schlëssel gouf net behalen: de Web-Hëllefsprogramm vu PadForge leeft net, an nëmmen hie kann de Schlëssel fir Iech verschlësselen.</value></data>
+  <data name="Web_ChatGpt_KeyHelperEnded" xml:space="preserve"><value>De Schlëssel gouf net behalen: de Web-Hëllefsprogramm vu PadForge ass opgehalen, ier en de Schlëssel verschlësselt huet. Setzt en nach eng Kéier an.</value></data>
   <data name="Web_ChatGpt_KeyNotEncrypted" xml:space="preserve"><value>De Schlëssel gouf net behalen: Windows konnt en net fir Iech verschlësselen. Setzt en nach eng Kéier an.</value></data>
   <data name="Answer_Label" xml:space="preserve"><value>Vun engem aneren Apparat äntweren</value></data>
   <data name="Answer_Hint" xml:space="preserve"><value>Äntwert op d'Froe vu PadForge vun engem Handy oder engem anere PC aus, wann Dir net bei dësem sidd.</value></data>
@@ -7065,7 +7065,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Answer_Pair_NotHidden" xml:space="preserve"><value>Windows wollt dës Fënster net virun der Bildschiermopnam verstoppen, dofir weist se kee Code.</value></data>
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>Den agetippte Code ass no fënnef falsche Versich zou. De QR-Code funktionéiert nach bis {0}.</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>De Code ass ofgelaf. „En Apparat koppelen“ mécht en neien.</value></data>
-  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge behält héchstens {0} Netzschlëssel. Widderruft en fir d'éischt.</value></data>
+  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge behält héchstens {0} Netzschlëssel. Zitt en fir d'éischt zréck.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge konnt de Plugin-Kit net späicheren.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Aktivitéit {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Téin{0}</value></data>
@@ -7207,6 +7207,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Kee Pad ass ausgewielt. Wielt eent ënner „Pads“ aus, oder maacht eent mat „Neit Pad“.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>De gewielte Pad ass net méi do. Wielt en aneren ënner Pads.</value></data>
   <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>D'Engine ass gestoppt. De Pad gëtt ugewisen, soubal se start.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>dem Haaptbildschierm</value></data>
   <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>Bildschierm {0}</value></data>
   <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Pads</value></data>
   <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Nach keng Pads. „Neit Pad“ mécht eent aus enger Virlag a mécht „Arrangéieren“ um Bildschierm op.</value></data>

@@ -475,7 +475,7 @@
   <data name="Extras_Note_GameTelemetry" xml:space="preserve"><value>Balioak [Gailuak] orriko Jokoaren telemetria errenkada dira. Esleitu itzazu kontrolagailu baten Esleipenak atalean edo erabili makroak abiarazteko.</value></data>
   <data name="Extras_Note_Overlays" xml:space="preserve"><value>Menu baten kokapena, tamaina eta opakutasuna menuan bertan ezartzen dira, kontrolagailu baten [Makroak eta menuak] atalean.</value></data>
   <data name="Extras_HeadTracking_Sources" xml:space="preserve"><value>Iturriak</value></data>
-  <data name="Extras_HeadTracking_UdpHint" xml:space="preserve"><value>OpenTrack eta bere UDP formatua bidaltzen duen edozer.</value></data>
+  <data name="Extras_HeadTracking_UdpHint" xml:space="preserve"><value>OpenTrack eta OpenTrack-en UDP formatua bidaltzen duen edozer.</value></data>
   <data name="Extras_HeadTracking_Range" xml:space="preserve"><value>Heina</value></data>
   <data name="Extras_HeadTracking_AxisNote" xml:space="preserve"><value>Ardatz bakoitzeko heina. Zeroak goiko heina jarraitzen du.</value></data>
   <data name="Extras_GameTelemetry_UnknownGames" xml:space="preserve"><value>PadForge-k ezagutzen ez dituen jokoak</value></data>
@@ -1010,7 +1010,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>eta {0} gehiago</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} / {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>{0} barru erantzunik ez badago, ezetz da.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>OpenTrack-ekin funtzionatzen du, baita UDP irteera bidaltzen duen edo FreeTrack 2.0 memoria partekatuan idazten duen edozein jarraitzailerekin ere, eta ordenagailu honetan saio bat atzeko planoan exekuta dezakeen OpenXR exekuzio-ingurune batekin.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>OpenTrack-ekin funtzionatzen du, baita OpenTrack-en UDP irteera bidaltzen duen edo FreeTrack 2.0 memoria partekatuan idazten duen edozein jarraitzailerekin ere, eta ordenagailu honetan saio bat atzeko planoan exekuta dezakeen OpenXR exekuzio-ingurune batekin.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Irakurri Logitech G teklak</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>G teklak Logitech G-key SDK-aren bidez irakurtzen ditu. Logitech Gaming Software 8.55 edo berriagoa exekutatzen egon behar da. Programa horretan, arrastatu G-key komandoa PadForge profileko tekla bakoitzera. Ezarri profil hori iraunkor gisa. Bestela, teklak PadForge-ra iritsiko dira haren leihoa aurrean dagoen bitartean soilik. Gainera, G600 edo G300 sagu batek barneko memoriaren modutik kanpo egon behar du.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>Ordenagailu honetan ez dago Logitech G-key SDK-rik. Logitech Gaming Software 8.55 edo berriagoarekin instalatzen da.</value></data>
@@ -1071,7 +1071,7 @@
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Egin eskuineko klik eta eutsi arrastatzeko</value></data>
   <data name="Dashboard_TouchController" xml:space="preserve"><value>Ukipen-kontrolagailua</value></data>
   <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Gamepad osoa</value></data>
-  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Lasterketa-padak</value></data>
+  <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Lasterketa-pada</value></data>
   <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Eskuko pada</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Gailurik ez</value></data>
 
@@ -1122,7 +1122,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Mantendu PadForge exekutatzen Itxi botoian klik egitean edo Alt+F4 sakatzean. Programatik irteteko, erabili jakinarazpen-areako menuko Irten aukera.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Mantendu PadForge jakinarazpen-arean leihoa minimizatzean, ataza-barran egon beharrean.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge jakinarazpen-arean abiarazten da, edo minimizatuta zereginen barran Minimizatu jakinarazpen-areara desaktibatuta dagoenean. Ohi bezala exekutatzen eta esleitzen du.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Abiarazi PadForge automatikoki Windows-en saioa hastean. Hau aktibatuta dagoen bitartean, PadForge Windows-en gonbitorik gabe ere abiarazten da lasterbide batetik, script batetik edo beste programa batetik.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Abiarazi PadForge automatikoki Windows-en saioa hastean.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge hemendik exekutatzen da: {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge-k ezin izan du kopia bakar bat exekutatzen uzten duen blokeoa sortu, beraz ez da abiatu.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Erakutsi beti jakinarazpen-arean</value></data>
@@ -1942,8 +1942,8 @@ Aurreko bertsioaren kopia bat karpeta honetan dago: {1}</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Argiztapena</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Argiztapena</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Ezarri argi-barraren oinarrizko kolorea eta audio-portaera esleitutako kontrolagailu fisikoan. Jokoen idazketek beti dute lehentasuna. Erabiltzailearen ezarpenak aplikatzen dira jokorik argi-barra kontrolatzen ari ez denean.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Jokalari-zenbakia ezarrita dagoen bitartean, kontrolagailuak, inaktibo dagoenean, bere kontrolagailu birtualaren jokalari-identitatea erakusten du: Sony-ren jokalari-kolorea argi-barran (1 urdina, 2 gorria, 3 berdea, 4 arrosa) eta dagozkion jokalari-argiak DualSense batean. Kontrolagailu birtual bereko gailu guztiek zenbaki bera erakusten dute. Joko batek kontrola hartzen du argiztapena idazten duen bakoitzean. Hemen ezarritako beste edozein moduk jokalari-kolorea ordezkatzen du, eta Desaktibatuta aukerak argia guztiz itzaltzen du.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Ezarri argi-barraren oinarrizko kolorea eta audio-portaera esleitutako kontrolagailu fisikoan. Erabiltzailearen ezarpenak aplikatzen dira jokorik argi-barra kontrolatzen ari ez denean.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Jokalari-zenbakia ezarrita dagoen bitartean, kontrolagailuak, inaktibo dagoenean, bere kontrolagailu birtualaren jokalari-identitatea erakusten du: Sony-ren jokalari-kolorea argi-barran (1 urdina, 2 gorria, 3 berdea, 4 arrosa) eta dagozkion jokalari-argiak DualSense batean. Kontrolagailu birtual bereko gailu guztiek zenbaki bera erakusten dute. Hemen ezarritako beste edozein moduk jokalari-kolorea ordezkatzen du, eta Desaktibatuta aukerak argia guztiz itzaltzen du.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Kontrolagailu birtual honek DualSense baten argi-barrak dituen modu berberekin argiztatzen du gailua, kontrolagailu honetarako soilik hemen ezarrita. PlayStation kontrolagailu birtual batean, argi-barra idazten duen joko batek kontrola hartzen du, DualSense batean bezala.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Kontrolatu gailu honen argiztapena</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Argiztapenaren kontrola</value></data>
@@ -1996,7 +1996,7 @@ Aurreko bertsioaren kopia bat karpeta honetan dago: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>sagu-alfonbrak, aurikularrak eta aurikular-euskarriak</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Jokoek kontrola hartzen dute argiztapena idazten duten bakoitzean.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Mantendu jokoaren kolorea</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Gailu honek joko batek ezarritako argiztapena zenbat denboraz mantentzen duen, jokoaren edozein motatako azken irteeratik zenbatuta, bibrazioa barne. Gero jokalari-kolorea itzultzen da. «Jokoa itxi arte» aukerak jokoaren programa amaitu arte mantentzen du argiztapena. PadForge-k ezin badu jakin programa hori zein den, argiztapena 15 segundoz mantentzen du.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Gailu honek joko batek ezarritako argiztapena zenbat denboraz mantentzen duen, jokoaren edozein motatako azken irteeratik zenbatuta, bibrazioa barne. Gero jokalari-kolorea itzultzen da. «Jokoa itxi arte» aukerak jokoaren programa martxan dagoen bitartean mantentzen du argiztapena, eta gutxienez 15 segundoz jokoaren azken irteeraren ondoren. PadForge-k ezin badu jakin programa hori zein den, argiztapena 15 segundo horietan mantentzen da.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Jokoa itxi arte</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Idatzi sei digituko kolore hamaseitar bat (RRGGBB edo #RRGGBB) eta sakatu Sartu edo egin klik kanpoan aplikatzeko.</value></data>
@@ -2187,7 +2187,7 @@ Aurreko bertsioaren kopia bat karpeta honetan dago: {1}</value></data>
   <data name="ManageProfiles_Delete" xml:space="preserve"><value>Ezabatu</value></data>
   <data name="ManageProfiles_ExportTitle" xml:space="preserve"><value>Esportatu aurrezarpenaren JSON fitxategia</value></data>
   <data name="ManageProfiles_DeleteTitle" xml:space="preserve"><value>Ezabatu aurrezarpena?</value></data>
-  <data name="ManageProfiles_DeleteConfirm_Format" xml:space="preserve"><value>{0} erabiltzen duen edozein kontrolagailu Custom sarrerara itzuliko da. Ezin da desegin.</value></data>
+  <data name="ManageProfiles_DeleteConfirm_Format" xml:space="preserve"><value>{0} erabiltzen duen edozein kontrolagailu «Pertsonalizatua» sarrerara itzuliko da. Ezin da desegin.</value></data>
   <data name="ManageProfiles_StatusExported_Format" xml:space="preserve"><value>Esportatuta: {0}</value></data>
   <data name="ManageProfiles_StatusExportFailed_Format" xml:space="preserve"><value>Esportazioak huts egin du: {0}</value></data>
   <data name="ManageProfiles_StatusDeleted_Format" xml:space="preserve"><value>«{0}» ezabatu da.</value></data>
@@ -3133,9 +3133,9 @@ Aurreko bertsioaren kopia bat karpeta honetan dago: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Azelerazioa</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Abiaduraren araberako irabazia. 0 = desaktibatuta (eskalatze lineala). Balio altuagoek mugimendu motelak aldaketarik gabe igarotzen uzten dituzte, eta azkarrak handitzen dituzte. Erabilgarria apuntatze zehatza eta biraketa azkarrak konbinatzeko.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Irteera-kurba</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Erantzuna moldatzen du. Lineala = aldaketarik gabe. Oldarkorra = x² (motela motel geratzen da, azkarra handitzen da). Lasaia = √x (motela handitzen da, azkarra saturatzen da). Zabala / ExtraWide aukerak oldarkorraren eta saturatuaren artean daude. Azelerazioarekin konbinatzen da.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Erantzuna moldatzen du. Lineala = aldaketarik gabe. Oldarkorra = x² (motela motel geratzen da, azkarra handitzen da). Lasaia = √x (motela handitzen da, azkarra saturatzen da). Zabala / Oso zabala aukerak oldarkorraren eta saturatuaren artean daude. Azelerazioarekin konbinatzen da.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Unitateak</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Sentikortasunaren unitatea. Biderkatzailea barneko × eskala da (1 = oinarria). DegPerScreenTurn Steam estilokoa da: kontrolagailuaren biraketa fisikoaren graduak pantailako bira oso bakoitzeko.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Sentikortasunaren unitatea. Biderkatzailea barneko × eskala da (1 = oinarria). «Graduak pantailako bira bakoitzeko» Steam estilokoa da: kontrolagailuaren biraketa fisikoaren graduak pantailako bira oso bakoitzeko.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Easy Aim atalasea</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Giroskopioaren irteera zero bihurtzen den Aktibazio-palankaren desbideratzea (%0–100). 0 = beti aktibatuta. Steam-en «giroskopioa aktibatuta apuntatzean» sentsazioa. Giroskopioa erabiltzaileak palanka hori atalasetik harago bultzatzen duenean soilik aktibatzen da.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Giroskopioa</value></data>
@@ -3207,7 +3207,7 @@ Aurreko bertsioaren kopia bat karpeta honetan dago: {1}</value></data>
   <data name="Settings_GyroEngageStickDirection_YNeg" xml:space="preserve"><value>Behera (Y-)</value></data>
   <data name="Settings_GyroEngageStickDirection_YPos" xml:space="preserve"><value>Gora (Y+)</value></data>
   <data name="Pad_Gyro_Engage_Header" xml:space="preserve"><value>Aktibazioa</value></data>
-  <data name="Pad_GyroEngage_FoldHint" xml:space="preserve"><value>Aktibazio-botoia, Aktibazio-modua, Giroskopioa aktibo, Birzentratu, Easy Aim atalasea</value></data>
+  <data name="Pad_GyroEngage_FoldHint" xml:space="preserve"><value>Apuntatzea aktibatzeko botoia, Aktibazio modua, Giroskopioa aktibo, Birzentratu, Easy Aim atalasea</value></data>
   <data name="Pad_Gyro_Engage_Subtitle" xml:space="preserve"><value>Giroskopioa noiz dagoen aktibo mugatzen duten aukerako baldintzak. Aktibazio-palankaren desbideratzea eta apuntatzea aktibatzeko botoia konfigura daitezke, bakoitza bere aldetik. Giroskopioa konfiguratutako baldintza guztiak betetzen diren bitartean soilik aktibatzen da.</value></data>
   <data name="Pad_Gyro_Space_Local" xml:space="preserve"><value>Lokala</value></data>
   <data name="Pad_Gyro_Space_Player" xml:space="preserve"><value>Jokalaria</value></data>
@@ -3247,9 +3247,9 @@ Aurreko bertsioaren kopia bat karpeta honetan dago: {1}</value></data>
   <data name="Pad_GyroActivation_Layer" xml:space="preserve"><value>Geruza</value></data>
   <data name="Pad_GyroActivation_Layer_Tooltip" xml:space="preserve"><value>Azpiko errenkadek erakusten eta aldatzen duten Giroskopioa aktibo ezarpenaren geruza.</value></data>
   <data name="Pad_GyroActivation" xml:space="preserve"><value>Giroskopioa aktibo</value></data>
-  <data name="Pad_GyroActivation_Tooltip" xml:space="preserve"><value>Giroskopioak geruza honetan noiz funtzionatzen duen, aktibazio-botoiaz gain. Base bezala ezarritako aldaketa-geruza batek Base geruzari jarraitzen dio.</value></data>
+  <data name="Pad_GyroActivation_Tooltip" xml:space="preserve"><value>Giroskopioak geruza honetan noiz funtzionatzen duen, aktibazio-botoiaz gain. Oinarria bezala ezarritako aldaketa-geruza batek oinarrizko geruzari jarraitzen dio.</value></data>
   <data name="Pad_GyroActivation_Always" xml:space="preserve"><value>Beti aktibo</value></data>
-  <data name="Pad_GyroActivation_SameAsBase" xml:space="preserve"><value>Base bezala</value></data>
+  <data name="Pad_GyroActivation_SameAsBase" xml:space="preserve"><value>Oinarria bezala</value></data>
   <data name="Pad_GyroActivation_Hold" xml:space="preserve"><value>Sakatuta dagoen bitartean</value></data>
   <data name="Pad_GyroActivation_Release" xml:space="preserve"><value>Sakatuta ez dagoen bitartean</value></data>
   <data name="Pad_GyroActivation_Toggle" xml:space="preserve"><value>Sakatze bakoitzean txandakatu</value></data>
@@ -3964,8 +3964,8 @@ PadForge-k ezin izan ditu xehetasunak crash.log fitxategian idatzi, PadForge.exe
   <data name="Pad_Shift_BaseTabLabel" xml:space="preserve"><value>Oinarria</value></data>
   <data name="Pad_Shift_DialogTitle" xml:space="preserve"><value>Aldaketa-geruza</value></data>
   <data name="Pad_Shift_BaseConfigTitle" xml:space="preserve"><value>Konfiguratu oinarria</value></data>
-  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Oinarri-geruzaren izena, ikonoa eta kolorea Aldaketa-geruzaren gainjartzean eta geruzen errenkadan.</value></data>
-  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Oinarri-geruzaren izena, ikonoa eta kolorea Aldaketa-geruzaren gainjartzean eta geruzen errenkadan, eta oharrak zenbat denbora erakusten dituen.</value></data>
+  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Oinarri-geruzaren izena, ikonoa eta kolorea Aldaketa-geruzaren oharrean eta geruzen errenkadan.</value></data>
+  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Oinarri-geruzaren izena, ikonoa eta kolorea Aldaketa-geruzaren oharrean eta geruzen errenkadan, eta oharrak zenbat denbora erakusten dituen.</value></data>
   <data name="Pad_Shift_LayerName" xml:space="preserve"><value>Geruzaren izena</value></data>
   <data name="Pad_Shift_NameLabel" xml:space="preserve"><value>Izena</value></data>
   <data name="Pad_Shift_HeldWith" xml:space="preserve"><value>Honekin eutsita</value></data>
@@ -4330,7 +4330,7 @@ PadForge-k ezin izan ditu xehetasunak crash.log fitxategian idatzi, PadForge.exe
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Aukeratu paketerako soinu-fitxategiak</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makroa</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Gelaxka honek abiarazten duen makroa. Makroaren beraren abiarazte-modua aplikatzen da gelaxka aktibatuta dagoen bitartean.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Gelaxka honek irekitzen duen menua. Menu hau ixten da, eta aukeratutako menua irekitzen da, haren «Honekin irekitzen da» sarrera sakatu balitz bezala. Aukeratutako menua bere ezarpenen arabera ixten da. Haren geruza aktibo ez dagoen bitartean, gelaxkak ez du ezer egiten.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Gelaxka honek irekitzen duen menua. Menu hau ixten da, eta aukeratutako menua irekitzen da, haren «Honekin irekitzen da» sarrera sakatu balitz bezala. Aukeratutako menua bere ezarpenen arabera ixten da. Haren geruza aktibo ez dagoen bitartean, gelaxkak ez du ezer egiten. Eraztun erradiala, Ukipen-sareta edo Barra azkarra motako menua zirrikitu honetako gailu batek gida dezakeenean soilik irekitzen da.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Aukeratu gelaxka honen ikonoa: emoji bat, ikono-pakete bateko sarrera bat edo irudi-fitxategi bat.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Ikonorik ez</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Aukeratu ikono bat</value></data>
@@ -4511,7 +4511,7 @@ PadForge-k ezin izan ditu xehetasunak crash.log fitxategian idatzi, PadForge.exe
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions eta DependencyInjection.Abstractions, MCP C# SDK-k oinarri dituenak, Microsoft-ek egina.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Urruneko jokoaren erreferentziak</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Urruneko jokoak irudia eta soinua nola bidaltzen dituen, sarrera nola jasotzen duen eta nola konektatzen den, hauetatik irakurria: Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) eta haren nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) eta ZeroTier (MPL-2.0). Dokumentazioa soilik, ez da koderik banatzen.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Urruneko jokoak irudia eta soinua nola bidaltzen dituen, sarrera nola jasotzen duen eta nola konektatzen den, hauetatik irakurria: Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) eta haren nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) eta ZeroTier (MPL-2.0). Dokumentazioa soilik, ez da koderik banatzen.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner erreferentziak</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server bidez erakusten diren gainjarpenak, RivaTuner SDK-ren RTSSSharedMemory.h fitxategiaren diseinuan idatziak (lizentziarik argitaratu gabe), CapFrameX (MIT) eta RTSSSharedMemoryNET (LGPL-3.0) proiektuek idazten duten bezala, eta Handheld Companion eta steam-deck-tools (CC BY-NC-SA 4.0) proiektuek erabiltzen dutenez. Dokumentazioa soilik, ez da koderik banatzen.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Programa-sinatzaileen erreferentziak</value></data>
@@ -4788,7 +4788,7 @@ PadForge-k ezin izan ditu xehetasunak crash.log fitxategian idatzi, PadForge.exe
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Aldatu geruzara: {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Zirrikitu hau aukeratutako aldaketa-geruzara eramaten du. Geruza aktibatuta geratzen da beste aldaketa bat, Finkatu edo Zikloa aktibatzaile bat edo profil-aldaketa bat gertatu arte. Oinarria aukerak oinarri-geruzara itzultzen du. Mugatu makro hau goiko geruza batera, botoi berak geruza bakoitzean jauzi desberdina egin dezan.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Ireki menua: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Zirrikitu honen menuetako bat irekitzen du, haren «Honekin irekitzen da» sarrera sakatu balitz bezala. Zirrikitu honetan irekita zegoen menua ixten da, eta berria bere ezarpenen arabera ixten da. Haren geruza aktibo ez dagoen bitartean, ez da ezer gertatzen.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Zirrikitu honen menuetako bat irekitzen du, haren «Honekin irekitzen da» sarrera sakatu balitz bezala. Zirrikitu honetan irekita zegoen menua ixten da, eta berria bere ezarpenen arabera ixten da. Haren geruza aktibo ez dagoen bitartean, ez da ezer gertatzen. Eraztun erradiala, Ukipen-sareta edo Barra azkarra motako menua zirrikitu honetako gailu batek gida dezakeenean soilik irekitzen da.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Gida botoiaren LED-a</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Gida edo Hasiera botoiaren distira</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Gida edo Home botoi argitsuaren distira. Xbox One eta ondorengo kontrolagailuek USB bidez onartzen dute. 2015eko Steam Controller-ek edozein konexiotan onartzen du, eta Steam Controller guztiek distira bera partekatzen dute. Switch Pro Controller-ek eta eskuineko Joy-Con-ek (bakarrik, parekatuta edo karga-euskarrian) edozein konexiotan onartzen dute.</value></data>
@@ -4869,7 +4869,7 @@ PadForge-k ezin izan ditu xehetasunak crash.log fitxategian idatzi, PadForge.exe
   <data name="Settings_WhatIsSent" xml:space="preserve"><value>Zer bidaltzen den</value></data>
   <data name="Settings_EnableCommunityConfigs" xml:space="preserve"><value>Gaitu komunitatearen konfigurazioak</value></data>
   <data name="Settings_ShowLegacyConfigs" xml:space="preserve"><value>Erakutsi Workshop-eko konfigurazio zaharrak</value></data>
-  <data name="Settings_ShowLegacyConfigsTooltip" xml:space="preserve"><value>Konfigurazio zahar batzuek ez dute fitxategi deskargagarririk Steam-en CDN-an. PadForge-k «Legacy» bereizgarriarekin zerrendatzen ditu, eta Steam-ek gordetzen duen kopia irakurtzen du harpidetzen zarenean. Ordura arte, konfigurazioa Steam Workshop-en irekitzea eskaintzen du.</value></data>
+  <data name="Settings_ShowLegacyConfigsTooltip" xml:space="preserve"><value>Konfigurazio zahar batzuek ez dute fitxategi deskargagarririk Steam-en CDN-an. PadForge-k «Zaharkitua» bereizgarriarekin zerrendatzen ditu, eta Steam-ek gordetzen duen kopia irakurtzen du harpidetzen zarenean. Ordura arte, konfigurazioa Steam Workshop-en irekitzea eskaintzen du.</value></data>
   <data name="Settings_ClearWorkshopCache" xml:space="preserve"><value>Garbitu cachean gordetako konfigurazioak</value></data>
   <data name="Settings_CheckWorkshopUpdates" xml:space="preserve"><value>Bilatu inportatutako profilen eguneratzeak</value></data>
   <data name="Status_WorkshopCacheCleared" xml:space="preserve"><value>Workshop-eko cachea garbitu da</value></data>
@@ -5168,7 +5168,7 @@ PadForge-k ezin izan ditu xehetasunak crash.log fitxategian idatzi, PadForge.exe
   <data name="Menu_Binding_None" xml:space="preserve"><value>Bat ere ez</value></data>
   <data name="Menu_Binding_Key" xml:space="preserve"><value>Teklatuko tekla</value></data>
   <data name="Menu_Binding_Button" xml:space="preserve"><value>Kontrolagailuaren botoia</value></data>
-  <data name="Menu_Style_Tip" xml:space="preserve"><value>Eraztun erradialak norabidearen arabera aukeratzen du gelaxka, arma-gurpil batek bezala. Ukipen-saretak posizioaren arabera aukeratzen du gelaxka: hatza panelean non dagoen, edo palanka nora apuntatzen duen.</value></data>
+  <data name="Menu_Style_Tip" xml:space="preserve"><value>Eraztun erradialak norabidearen arabera aukeratzen du gelaxka, arma-gurpil batek bezala. Ukipen-saretak posizioaren arabera aukeratzen du gelaxka: hatza panelean non dagoen, edo palanka nora apuntatzen duen. Barra azkarrak gelaxka-errenkada bat erakusten du, errenkadan zehar mugitzen da eta hautatutako gelaxka abiarazten du, bakoitza bere kontrolarekin.</value></data>
   <data name="Menu_HostInput_Tip" xml:space="preserve"><value>Barra honen kontrol hutsak bere lau norabideekin betetzen dituen sarrera, zirrikituari esleitutako kontrolagailu fisikoetatik irakurria. Behekoak barra erakutsi edo ezkutatzen du, ezkerrekoak eta eskuinekoak barratik mugitzen dira, eta goikoak hautatutako gelaxka jaurtitzen du. Palanka batek edo ukipen-panelean hatz batek balio du aktibatze-gune hila gainditzen duenean, eta ukipen-panelak klik eginda dagoenean soilik. Ardatz pertsonalizatuak ez du bat ere betetzen.</value></data>
   <data name="Menu_HostHalf_Tip" xml:space="preserve"><value>Mugatu menu hau trackpad-aren erdi batera, bi menuk panela parteka dezaten.</value></data>
   <data name="Menu_FireMode_Tip" xml:space="preserve"><value>Nabarmendutako gelaxkak bere esleipena noiz abiarazten duen. Aukera bakoitza behean azaltzen da.</value></data>
@@ -5626,7 +5626,7 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Menu_Fire_ClickRelease_LayerHold_Desc" xml:space="preserve"><value>Behin aktibatzen da Klik sarrera askatzean. Gainazala une berean askatzen bada, aurreko hautapena aktibatzen da.</value></data>
   <data name="Menu_Fire_TouchRelease_LayerHold_Desc" xml:space="preserve"><value>Behin aktibatzen da hatza altxatzean edo palanka Aktibazio gune hilaren barrura itzultzean, menua irekita jarraitzen duen bitartean. Geruzatik irteteak ere oraindik gidatzen ari den hautapena berresten du.</value></data>
   <data name="Menu_Fire_Always_LayerHold_Desc" xml:space="preserve"><value>Esleipenari eutsi egiten dio bere gelaxka nabarmenduta dagoen bitartean. Zentro erradial bat berehala aktiba daiteke geruza irekitzean.</value></data>
-  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>Norabide-sakatzeek gelaxkak banan-banan zeharkatzen dituzte eta hautatu berri den gelaxka bakoitza aktibatzen dute. Barra azkarreko portaera honek ez du Aktibazio modua ez Klik sarrera erabiltzen.</value></data>
+  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>Norabide-sakatzeek gelaxkak banan-banan zeharkatzen dituzte eta hautatu berri den gelaxka bakoitza abiarazten dute, «Abiarazte-modua» eta «Klik-sarrera» gabe. «Barra azkarra» estiloa abiarazi gabe mugitzen da, eta bere «Abiarazi» kontrolarekin abiarazten du.</value></data>
   <data name="Settings_FlydigiEnhanced" xml:space="preserve"><value>Flydigi protokolo hobetua</value></data>
   <data name="Settings_FlydigiEnhancedTooltip" xml:space="preserve"><value>Flydigi kontrolagailu bateragarrietan botoi gehigarriak eta mugimendu-sentsoreak gaitzen ditu.</value></data>
   <data name="Flydigi_ServiceWarning_Format" xml:space="preserve"><value>Flydigi softwarea exekutatzen ari da: {0}. Kontrolagailuarekin PadForge-k erabiltzen duen interfazearen bidez komunikatzen da. Kontrolagailu honek deskonektatu eta berriro konektatzen badu, gelditu software hori PadForge erabiltzen duzun bitartean.</value></data>
@@ -5651,7 +5651,7 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
     <value>Profil aktiboa: {0}</value>
   </data>
   <data name="RemoteLink_AssignmentDenied" xml:space="preserve">
-    <value>Beste PCan, baimendu urruneko esleipen-aldaketak PC honentzat Urruneko lotura &gt; Parekatutako PCak atalean.</value>
+    <value>Beste PCan, baimendu urruneko esleipen-aldaketak PC honentzat Urruneko lotura &gt; PC parekatuak atalean.</value>
   </data>
   <data name="RemoteLink_AssignmentUnavailable" xml:space="preserve">
     <value>Gailua edo konexioa ez dago eskuragarri. Konektatu berriro eta ireki leiho hau berriro.</value>
@@ -5660,13 +5660,13 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
     <value>Beste PCko ezarpenak aldatu dira. Berrikusi esleipenak eta saiatu berriro.</value>
   </data>
   <data name="RemoteLink_AssignmentTimeout" xml:space="preserve">
-    <value>Beste PCak ez du erantzun. Eguneratu aldaketa aplikatu den egiaztatzeko. Bi PCek urruneko esleipenak onartzen dituen bertsio bat behar dute.</value>
+    <value>Beste PCak ez du erantzun. Freskatu aldaketa aplikatu den egiaztatzeko. Bi PCek urruneko esleipenak onartzen dituen bertsio bat behar dute.</value>
   </data>
   <data name="RemoteLink_AssignmentNoDevices" xml:space="preserve">
-    <value>Ez da gailu lokalik partekatzen. Konektatu kontrolagailu bat edo ireki web-kontrolagailu bat, eta eguneratu.</value>
+    <value>Ez da gailu lokalik partekatzen. Konektatu kontrolagailu bat edo ireki web-kontrolagailu bat, eta freskatu.</value>
   </data>
   <data name="RemoteLink_AssignmentNoSlots" xml:space="preserve">
-    <value>Sortu kontrolagailu birtual bat beste PCan, eta eguneratu.</value>
+    <value>Sortu kontrolagailu birtual bat beste PCan, eta freskatu.</value>
   </data>
   <data name="RemoteLink_AssignmentBusy" xml:space="preserve">
     <value>Beste PCaren zain…</value>
@@ -5932,7 +5932,7 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>aukeratu PadForge V.E.N.O.M. pantailan</value></data>
   <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>V.E.N.O.M. pantailan</value></data>
   <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>ez da pantailarik aurkitu</value></data>
-  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, argi-barraren kolorearen zain</value></data>
+  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, argi-barraren kolorerik ez</value></data>
   <data name="KeyboardScreens_Status_NoPicture_Format" xml:space="preserve"><value>{0}, irudirik aukeratu gabe</value></data>
   <data name="KeyboardScreens_LgsShared_Format" xml:space="preserve"><value>Logitech Gaming Software martxan dagoen bitartean, mota honetako pantaila guztiek {0} errenkadan ezarritako irudia erakusten dute.</value></data>
   <data name="DeviceType_KeyboardScreenKeys" xml:space="preserve"><value>Teklatuko pantaila</value></data>
@@ -6296,7 +6296,7 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Dashboard_EnableScreenOverlay" xml:space="preserve"><value>Gaitu pantaila-gainjartzea</value></data>
   <data name="Dashboard_ScreenOverlayChoose" xml:space="preserve"><value>Aukeratu zer erakusten duen…</value></data>
   <data name="Dashboard_ScreenOverlayWindowTitle" xml:space="preserve"><value>PadForge-ren pantaila-gainjartzea</value></data>
-  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Oraindik ez dago ezer erakusteko. Aukeratu zer erakusten duen Pantaila-gainjartzea orrian, Extras atalean.</value></data>
+  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Oraindik ez dago ezer erakusteko. Aukeratu zer erakusten duen Pantaila-gainjartzea orrian, Gehigarriak atalean.</value></data>
   <data name="MacroAction_ToggleScreenOverlay" xml:space="preserve"><value>Txandakatu pantaila-gainjartzea</value></data>
   <data name="KeyboardScreens_Kind_Overlay" xml:space="preserve"><value>Pantaila-gainjartzea</value></data>
   <data name="KeyboardScreen_Hint_Off_Overlay" xml:space="preserve"><value>Gainjartzeak ez du ezer erakusten.</value></data>
@@ -6356,18 +6356,18 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Import_Tr_UnknownCommand" xml:space="preserve"><value>PadForge-k ez dauka halako komandorik: {0}</value></data>
   <data name="Import_Tr_NoSuchPadButton" xml:space="preserve"><value>Kontrolagailu birtualak ez dauka halako botoirik: {0}</value></data>
   <data name="Import_Tr_MacroCannotPress" xml:space="preserve"><value>Makro batek ezin du {0} sakatu. Esleipenak atalean errenkada batek bai.</value></data>
-  <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD aplikazioak bere gurutze-markak bere ezarpenetan gordetzen ditu, ez konfigurazioan. Ezarri zureak Gurutze-marka orrian.</value></data>
+  <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD aplikazioak bere gurutze-markak bere ezarpenetan gordetzen ditu, ez konfigurazioan. Ezarri zureak Ikusmira orrian.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Palankaren dardara eta astindua ez dira inportatu.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Tekla analogikoen aktibazio-puntuak ez dira inportatu.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD aplikazioak kontrolagailu hau beste gailu batera bidali zuen egokigailu baten bidez. PadForge-k PC honetan jokatzen du, eta Urruneko loturak PadForge exekutatzen duen beste PC batera bidaltzen du.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD aplikazioak kontrolagailu hau beste gailu batera bidali zuen egokigailu baten bidez. PadForge-k PC honetan erabiltzen du, eta Urruneko loturak PadForge exekutatzen duen beste PC batera bidaltzen du.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge-k bi palanka irakurtzen ditu, eta honek hirugarren bat aipatzen du.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Bolantearen emulazioa ez da inportatu. Esleitu bolantea Esleipenak atalean.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Profil honek bere Profiles karpetaren ondoko Actions.xml fitxategian falta den ekintza berezi bat aipatzen du: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Ezarpen hau ez da inportatu: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD aplikazioak sarrera hauek Windowsera iristea eragotzi zuen. Aktibatu Kontsumitu esleitutako sarrerak {0} gailurako Gailuak orrian, profil honek esleitzen dituenak geldiarazten dituena.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD aplikazioan, {0} Windowsera iristen da oraindik, fitxategiak desesleitu gabe esleitzen duelako. Kontsumitu esleitutako sarrerak aktibatuta, PadForge-k atxikitzen du.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Bere azpimenuak menu bereizi bihurtu dira. Bakoitza palanka haren zirrikituan askatzen duzunean irekitzen da.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Palanka berriro zentratzen denean edo geruza amaitzen denean berresten da. reWASD aplikazioaren Aplikatu botoia ez da erabiltzen.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Bere azpimenuak menu bereizi bihurtu dira. Bakoitza haren zirrikituan askatzen duzunean irekitzen da.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Askatzen duzunean edo geruza amaitzen denean berresten da. reWASD aplikazioaren Aplikatu botoia ez da erabiltzen.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Fitxategi honek bi kontrolagailu bereiz mantentzen ditu. PadForge-n, zirrikituko edozein kontrolagailuk abiarazten ditu esleipen hauek.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Mugimendu-abiadura edo flick-a ez da inportatu.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Hauek ez dira inportatu. Ezarri itzazu Mugimendua eta ukipena atalean.</value></data>
@@ -6379,8 +6379,8 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>DS4Windows aplikazioak erakuslea palankak seinalatzen duen lekuan kokatzen zuen. PadForge-n palankak mugitzen du erakuslea horren ordez.</value></data>
   <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>{0}: palanka biraketa baino lehen irakurtzen da. DS4Windows aplikazioak ondoren irakurtzen zuen.</value></data>
   <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>{0}: palankaren angelua bere eremuak eta kurba baino lehen irakurtzen da. DS4Windows aplikazioak ondoren irakurtzen zuen.</value></data>
-  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows aplikazioak palanka erradial baten {0} ezarpena sakatzearen angeluaren arabera moldatzen du. PadForge-ren palanka-txartelak zuzeneko sakatzea berdin jokatzen du eta diagonal bat desberdin.</value></data>
-  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows aplikazioak giroskopioaren gune hila ardatz bakoitzean mugimenduaren angeluaren arabera eskalatzen du. PadForge-k gune hil osoa kentzen dio ardatz bakoitzari, beraz mugimendu zuzen batek berdin jokatzen du eta diagonal geldo batek beranduago hasten da.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows aplikazioak palanka erradial baten {0} ezarpena sakatzearen angeluaren arabera moldatzen du. PadForge-ren palanka-txartelak zuzeneko sakatzea berdin tratatzen du eta diagonal bat desberdin.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows aplikazioak giroskopioaren gune hila ardatz bakoitzean mugimenduaren angeluaren arabera eskalatzen du. PadForge-k gune hil osoa kentzen dio ardatz bakoitzari, beraz mugimendu zuzen batek berdin funtzionatzen du eta diagonal geldo batek beranduago hasten da.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Geruzek {0} desberdin doitzen dute, beraz bakoitzak bere doikuntza mantentzen du, eta kurba hurbilen dagoen potentzia-kurba gisa inportatzen da.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX aplikazioak hau {0} gisa gordetzen du eta ez du argitaratzen bere zenbakiek zer adierazten duten.</value></data>
   <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX aplikazioak ez du unitaterik ematen honetarako, beraz PadForge-k berea erabiltzen du.</value></data>
@@ -6410,8 +6410,8 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Pad bat erakusten du ukipen-kontrolagailuan eta aktibatu egiten du: izen jakin bateko pada, hurrengoa edo aurrekoa.</value></data>
   <data name="MacroAction_ShowTouchControllerPad_Format" xml:space="preserve"><value>Erakutsi ukipen-kontrolagailuaren pada: {0}</value></data>
   <data name="MacroAction_ShowTouchControllerPad_Named" xml:space="preserve"><value>Pada izenez</value></data>
-  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Hurrengo padak</value></data>
-  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Aurreko padak</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Next" xml:space="preserve"><value>Hurrengo pada</value></data>
+  <data name="MacroAction_ShowTouchControllerPad_Previous" xml:space="preserve"><value>Aurreko pada</value></data>
   <data name="MacroAction_Type_TouchControllerWhileHeld" xml:space="preserve"><value>Ukipen-kontrolagailua (eutsita)</value></data>
   <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Ukipen-kontrolagailuaren pada erakusten du makro honi eutsita dagoen bitartean. Ezarri Ukipen-kontrolagailua orrian.</value></data>
   <data name="TouchController_Arrange_Title" xml:space="preserve"><value>Antolatu</value></data>
@@ -6423,7 +6423,7 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Mugitu tresna hauek</value></data>
   <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Koadrikula</value></data>
   <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Doitu automatikoki</value></data>
-  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Pantaila honen bere antolaketa baztertzen du eta panela hemen egokitzen du pantaila eusteko beste moduarentzat egindakotik.</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Pantaila honen bere antolaketa baztertzen du eta pada hemen egokitzen du pantaila eusteko beste moduarentzat egindakotik.</value></data>
   <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Eginda</value></data>
   <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Borobila</value></data>
   <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>Kapsula</value></data>
@@ -6432,8 +6432,8 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Etiketa</value></data>
   <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Pantaila honetara egokitu da. Mugitu kontrol bat hemen antolatzeko.</value></data>
   <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Gehitu lehenik kontrol bat gutxienez.</value></data>
-  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Panel batek gehienez {0} kontrol ditu.</value></data>
-  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Panela ez da gorde.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Pad batek gehienez {0} kontrol ditu.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Pada ez da gorde.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>Erakutsi {0} irudi: {1} × {2} ms, hurrengo erakustaldi edo modu makroa arte</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>Inportatu profila</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}, {1} fitxategia.</value></data>
@@ -6622,7 +6622,7 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Zirrikitu honi esleitutako gailu bateko edozein sarrera, ukipen-panelaren keinu bat edo menuko gelaxka bat barne, edo bi batera sakatuta. Sarrera horrek berak teklatua ixten du, teklatuko kontrol batek ere erabiltzen ez badu. Hutsik badago, ez dago teklatua irekitzen duen berezko sarrerarik.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Berrezarri «Honekin irekitzen da»</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Ireki testu-koadroetarako</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows aplikazioetan eta nabigatzaileetan, botoirik gabe. Jokoek beren testu-koadroak marrazten dituzte, beraz jokoan goiko sarrerarekin irekitzen da, edo bere geruzarekin «Geruzak menua irekita mantentzen du» aktibatuta dagoenean.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows aplikazioetan eta nabigatzaileetan, botoirik gabe. Jokoek beren testu-koadroak marrazten dituzte, eta horiek ez dute teklatua irekitzen.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Teklatuko kontrolak</value></data>
   <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>{0} diseinua, {1} kontrol</value></data>
@@ -6763,7 +6763,7 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>Kopiatuta.</value></data>
   <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>Ez da kopiatu. Windows-ek ez dio PadForge-ri arbela erabiltzen utzi.</value></data>
   <data name="Extras_Automation_Message_Format" xml:space="preserve"><value>Konektatu PadForge-ra, nire PCko kontrolagailu-mapatzailera. MCP zerbitzari lokala da eta stdio bidez exekutatzen da: komandoa {0} da, --mcp argumentuarekin. JSON ezarpen gisa: {1} Konektatu ondoren, deitu lehenik bere status tresnari, eta gero galdetu niri zer ezarri nahi dudan, adibidez: “Erakutsi non mapatu nire kontrolagailuaren abiarazleak.”</value></data>
-  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>PadForge-ren automatizazioa desaktibatuta dago orain: aktibatu lehenik PadForge-n, Extras, Automatizazioa atalean.</value></data>
+  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>PadForge-ren automatizazioa desaktibatuta dago orain: aktibatu lehenik PadForge-n, Gehigarriak, Automatizazioa atalean.</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>Baimendutako programak</value></data>
   <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>Irakurri edo gehiago nahi duen programa batek behin galdetzen du, lehen aldiz konektatzen denean, eta eskatzen duen maila jasotzen du, goiko mailara arte. Goian gehitzen duzun laguntzaile bat horrekin baimenduta dago.</value></data>
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}. {1}. {2}</value></data>
@@ -7015,9 +7015,9 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Net_Add_Level" xml:space="preserve"><value>Maila</value></data>
   <data name="Net_Add_Make" xml:space="preserve"><value>Sortu gakoa</value></data>
   <data name="Net_Add_NoName" xml:space="preserve"><value>Eman izen bat.</value></data>
-  <data name="Net_Add_Full_Format" xml:space="preserve"><value>PadForge-k gehienez {0} sare-gako gordetzen ditu. Baliogabetu bat lehenik.</value></data>
+  <data name="Net_Add_Full_Format" xml:space="preserve"><value>PadForge-k gehienez {0} sare-gako gordetzen ditu. Ezeztatu bat lehenik.</value></data>
   <data name="Net_Key_Title_Format" xml:space="preserve"><value>Gakoa: {0}</value></data>
-  <data name="Net_Key_Subtitle" xml:space="preserve"><value>Behin bakarrik erakusten da. PadForge-k bere hash-a soilik gordetzen du, beraz kopiatu orain. Sare honetako laguntzaileak atalean Baliogabetu aukerak amaitzen du.</value></data>
+  <data name="Net_Key_Subtitle" xml:space="preserve"><value>Behin bakarrik erakusten da. PadForge-k bere hash-a soilik gordetzen du, beraz kopiatu orain. Sare honetako laguntzaileak atalean Ezeztatu aukerak amaitzen du.</value></data>
   <data name="Net_Key_Label" xml:space="preserve"><value>Gakoa</value></data>
   <data name="Net_Key_For" xml:space="preserve"><value>Honentzat</value></data>
   <data name="Net_Key_Other" xml:space="preserve"><value>Beste edozein ostalari</value></data>
@@ -7079,7 +7079,7 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Answer_Pair_NotHidden" xml:space="preserve"><value>Windowsek ez du leiho hau pantaila-kapturatik ezkutatuko, beraz ez du koderik erakusten.</value></data>
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>Idatzitako kodea itxita dago bost saiakera oker egin ondoren. QR kodeak funtzionatzen jarraitzen du {0} arte.</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>Kodea iraungi da. Gailu bat parekatu aukerak berri bat sortzen du.</value></data>
-  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge-k gehienez {0} sare-gako gordetzen du. Baliogabetu lehenik.</value></data>
+  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge-k gehienez {0} sare-gako gordetzen du. Ezeztatu lehenik.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge-k ezin izan du plugin-kita gorde.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Jarduera {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Soinuak{0}</value></data>
@@ -7218,9 +7218,9 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Watch_Card_Line" xml:space="preserve"><value>Ikusi eta entzun PC parekatu bat hemen, eta jokatu bertan zure kontrolagailuekin.</value></data>
   <data name="Watch_Card_None" xml:space="preserve"><value>PadForge 7 edo berriagoa duten PC parekatuak hemen zerrendatzen dira konektatuta dauden bitartean. Parekatu bat [Urruneko lotura] orrian.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Pantaila oso esklusiboko jokoek “{0}” ezkutatzen dute ({1}). Exekutatu jokoa leiho moduan edo ertzik gabe.</value></data>
-  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Ez dago padik hautatuta. Hautatu bat Pads atalean, edo sortu bat Pad berria botoiarekin.</value></data>
-  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Aukeratutako panela ez dago jada. Aukeratu beste bat Panelak atalean.</value></data>
-  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Motorra geldituta dago. Panela abiarazten denean erakusten da.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Ez dago padik hautatuta. Hautatu bat Padak atalean, edo sortu bat Pad berria botoiarekin.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Aukeratutako pada ez dago jada. Aukeratu beste bat Padak atalean.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Motorra geldituta dago. Pada abiarazten denean erakusten da.</value></data>
   <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>pantaila nagusia</value></data>
   <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>{0}. pantaila</value></data>
   <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Padak</value></data>
@@ -7234,15 +7234,15 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Padaren izena</value></data>
   <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Antolatu</value></data>
   <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} kopia</value></data>
-  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Kendu padak</value></data>
+  <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Kendu pada</value></data>
   <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>“{0}” kendu? Profil hauek erakusten dute: {1}. Orduan ez dute padik erakutsiko.</value></data>
   <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>Itxura</value></data>
   <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Opakutasuna</value></data>
   <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Kontrolak zein sendoak diren atsedenean. Sakatutako kontrol bat indar osoz argitzen da.</value></data>
   <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Lausotu inaktibo dagoenean</value></data>
-  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Panela azken ukituaren ondoren denbora honen buruan lausotzen da. Lehen ukituak berriro erakusten du.</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Pada azken ukituaren ondoren denbora honen buruan lausotzen da. Lehen ukituak berriro erakusten du.</value></data>
   <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Lausotu beste gailu bat erabiltzen den bitartean</value></data>
-  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Panela lausotu egiten da kontrolagailu birtual bereko beste gailu batek sarrera bidaltzen duen bitartean, adibidez eskuko PC baten barneko panelak.</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Pada lausotu egiten da kontrolagailu birtual bereko beste gailu batek sarrera bidaltzen duen bitartean, adibidez eskuko PC baten barneko padak.</value></data>
   <data name="Extras_TouchController_Size" xml:space="preserve"><value>Tamaina</value></data>
   <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Etiketak</value></data>
   <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Idatzita bezala</value></data>
@@ -7261,20 +7261,20 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>Botoi batetik beste batera irristatzen den behatz lodiak lehena askatzen du eta bigarrena sakatzen du.</value></data>
   <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Sakatzeko soinua</value></data>
   <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Sakatzeko bibrazioa</value></data>
-  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Pultsu labur bat kontrolagailu birtual bereko bibrazio-gailuetan, adibidez eskuko PC baten barneko panelean.</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Pultsu labur bat kontrolagailu birtual bereko bibrazio-gailuetan, adibidez eskuko PC baten barneko padean.</value></data>
   <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Pantaila</value></data>
   <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Ezkutatu grabaketetan</value></data>
-  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Panela pantailan geratzen da, eta pantaila-argazkietatik, grabaketetatik eta streamingetik kanpo uzten da.</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Pada pantailan geratzen da, eta pantaila-argazkietatik, grabaketetatik eta streamingetik kanpo uzten da.</value></data>
   <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Windows keinuak</value></data>
   <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Ireki ukipen-ezarpenak</value></data>
-  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Windowsen hiru eta lau hatzeko keinuek leiho guztien gainean funtzionatzen dute, baita panelaren gainean ere. Desaktibatu itzazu Windowsen ukipen-ezarpenetan. Hasierako profilek kontrolak pantailaren ezkerreko eta eskuineko ertzetatik kanpo uzten dituzte, Windowsek ertzetako irristatzeak hartzen dituen lekuan.</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Windowsen hiru eta lau hatzeko keinuek leiho guztien gainean funtzionatzen dute, baita padaren gainean ere. Desaktibatu itzazu Windowsen ukipen-ezarpenetan. Hasierako profilek kontrolak pantailaren ezkerreko eta eskuineko ertzetatik kanpo uzten dituzte, Windowsek ertzetako irristatzeak hartzen dituen lekuan.</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>Padak [Gailuak] orriko Ukipen-kontrolagailua errenkada osatzen du, eta edozein kontrolagailuren modura esleitzen da.</value></data>
   <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Erakutsi/ezkutatu ukipen-kontrolagailua, Erakutsi ukipen-kontrolagailuaren pada eta Ukipen-kontrolagailua (eutsita) kontrolagailu baten [Makroak eta menuak] ataleko urratsak dira.</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Padak leiho moduko eta ertzik gabeko jokoen gainean agertzen da. Pantaila oso esklusiboko jokoek ezkutatzen dute, beraz exekutatu leiho moduan edo ertzik gabe.</value></data>
   <data name="TouchController_TouchArea" xml:space="preserve"><value>Ukipen-eremua</value></data>
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Ukitu</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Ezkutatu</value></data>
-  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Aldatu padak</value></data>
+  <data name="TouchController_Grip_SwitchPad" xml:space="preserve"><value>Aldatu pada</value></data>
   <data name="Menu_OpensWith_Empty_Push_Format" xml:space="preserve"><value>{0} bultzatzeak menua irekitzen du</value></data>
   <data name="Menu_OpensWith_Empty_Press_Format" xml:space="preserve"><value>{0} sakatzeak menua irekitzen du</value></data>
   <data name="Menu_OpensWith_Empty_Touch_Format" xml:space="preserve"><value>{0} ukitzeak menua irekitzen du</value></data>

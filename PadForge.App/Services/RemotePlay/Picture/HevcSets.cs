@@ -65,7 +65,7 @@ namespace PadForge.Services.RemotePlay.Picture
         /// <summary>Counts the pictures.</summary>
         public uint Number;
 
-        // Bits of Tools and of Properties that something here reads.
+        // Bits of Tools and of Properties that something here sets or reads by name.
         public const uint ScalingLists = 1, DistantPictures = 1 << 17, OutputFlag = 1 << 21;
         public const uint KeyPicture = 1 << 16, Resets = 1 << 17, UsesNone = 1 << 18;
 
@@ -158,8 +158,9 @@ namespace PadForge.Services.RemotePlay.Picture
             if (bits.Take(1) != 0)
             {
                 // In colors, of which there is one for two pixels each way.
-                int left = 2 * (int)bits.Number(), right = 2 * (int)bits.Number(), top = 2 * (int)bits.Number(), bottom = 2 * (int)bits.Number();
-                Shown = (left, top, Width - left - right, Height - top - bottom);
+                long left = 2L * bits.Number(), right = 2L * bits.Number(), top = 2L * bits.Number(), bottom = 2L * bits.Number();
+                if (left + right >= Width || top + bottom >= Height) throw new InvalidDataException("nothing of the picture is shown");
+                Shown = ((int)left, (int)top, (int)(Width - left - right), (int)(Height - top - bottom));
             }
             uint light = bits.Number(), color = bits.Number(), order = bits.Number();
             OrderBits = 4 + (int)order;
@@ -215,7 +216,9 @@ namespace PadForge.Services.RemotePlay.Picture
             byte beside = 0;
             for (int i = bits.Take(1) != 0 ? 0 : layers; i <= layers; i++)
             {
-                beside = (byte)bits.Number();
+                uint kept = bits.Number();
+                if (kept > HevcParameters.MostKept) throw new InvalidDataException($"{kept} pictures to keep");
+                beside = (byte)kept;
                 int at = bits.At;
                 bits.Number();
                 overtaking.Add((at, bits.At - at));

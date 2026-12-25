@@ -1070,7 +1070,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>och {0} till</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} av {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Uteblivet svar inom {0} räknas som nej.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Fungerar med OpenTrack och alla spårare som skickar sin UDP-utdata eller skriver till delat minne enligt FreeTrack 2.0, och med en OpenXR-körmiljö på den här datorn som kan köra en session i bakgrunden.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Fungerar med OpenTrack och alla spårare som skickar samma UDP-utdata som OpenTrack eller skriver till delat minne enligt FreeTrack 2.0, och med en OpenXR-körmiljö på den här datorn som kan köra en session i bakgrunden.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Läs av Logitech G-tangenter</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Läser av G-tangenter via Logitech G-key SDK. Kräver att Logitech Gaming Software 8.55 eller senare körs. Dra i det programmet kommandot ”G-key” till varje tangent i PadForge-profilen. Gör profilen beständig, annars når tangenterna bara PadForge medan dess fönster ligger överst. En G600- eller G300-mus får dessutom inte vara i läget för inbyggt minne.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>Inget Logitech G-key SDK finns på den här datorn. Det installeras med Logitech Gaming Software 8.55 eller senare.</value></data>
@@ -1223,7 +1223,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Låt PadForge fortsätta köras när du klickar på Stäng eller trycker på Alt+F4. Använd Avsluta i systemfältets meny för att avsluta.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Behåll PadForge i meddelandefältet när du minimerar fönstret, i stället för i aktivitetsfältet.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Starta PadForge i systemfältet, eller minimerat i aktivitetsfältet när Minimera till systemfältet är av. Programmet körs och mappar som vanligt.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Starta PadForge automatiskt när du loggar in i Windows. Medan detta är på startar PadForge också utan Windows uppmaning från en genväg, ett skript eller ett annat program.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Starta PadForge automatiskt när du loggar in i Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge körs från {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge kunde inte skapa låset som håller det till en enda körande kopia, så det startade inte.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Visa alltid i systemfältet</value></data>
@@ -1490,7 +1490,7 @@ En kopia av den föregående versionen finns i den här mappen: {1}</value></dat
   <data name="About_GitHub" xml:space="preserve"><value>GitHub</value></data>
   <data name="About_CheckForUpdates" xml:space="preserve"><value>Sök efter uppdateringar</value></data>
   <data name="About_Tagline" xml:space="preserve"><value>Modern förgrening av x360ce, ombyggd med SDL3, WPF och .NET 10</value></data>
-  <data name="About_Description" xml:space="preserve"><value>PadForge får vilken inmatning som helst att se ut som vilken handkontroll som helst. Spelkontroller, joystickar, rattar, tangentbord, möss, pekskärmar, MIDI-enheter och telefoner styr virtuella handkontroller som spel behandlar som riktig hårdvara: handkontroller för Xbox, PlayStation, Nintendo och Steam, SInput-handkontroller, VR-handkontroller, MIDI-utdata, ett tangentbord och en mus eller en egen enhet som en flygspak eller ett ratt. HIDMaestro skapar de virtuella spelkontrollerna, SDL3 läser handkontroller, Windows Raw Input läser tangentbord och möss, HidHide döljer en enhet för spel och Windows MIDI Services för MIDI in och ut.</value></data>
+  <data name="About_Description" xml:space="preserve"><value>PadForge får vilken inmatning som helst att se ut som vilken handkontroll som helst. Spelkontroller, joystickar, rattar, tangentbord, möss, pekskärmar, MIDI-enheter och telefoner styr virtuella handkontroller som spel behandlar som riktig hårdvara: handkontroller för Xbox, PlayStation, Nintendo och Steam, SInput-handkontroller, VR-handkontroller, MIDI-utdata, ett tangentbord och en mus eller en egen enhet som en flygspak eller en ratt. HIDMaestro skapar de virtuella spelkontrollerna, SDL3 läser handkontroller, Windows Raw Input läser tangentbord och möss, HidHide döljer en enhet för spel och Windows MIDI Services för MIDI in och ut.</value></data>
   <data name="About_Overview" xml:space="preserve"><value>Översikt</value></data>
   <data name="About_BuiltWith" xml:space="preserve"><value>Byggt med</value></data>
   <data name="About_SearchCredits" xml:space="preserve"><value>Sök bland tack</value></data>
@@ -2071,8 +2071,8 @@ En kopia av den föregående versionen finns i den här mappen: {1}</value></dat
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Belysning</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Belysning</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Ange ljusfältets grundfärg och ljudbeteende på den tilldelade fysiska handkontrollen. Det spelet skriver går alltid före. Användarinställningarna gäller när inget spel styr ljusfältet.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>När läget är Spelarnummer visar handkontrollen i vila spelaridentiteten för sin virtuella handkontroll: Sonys spelarfärg på ljusfältet (1 blå, 2 röd, 3 grön, 4 rosa) och motsvarande spelarlampor på en DualSense. Alla enheter på samma virtuella handkontroll visar samma nummer. Ett spel tar över så fort det skriver belysning. Alla andra lägen som ställs in här ersätter spelarfärgen, och Av släcker en lampa helt.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Ange ljusfältets grundfärg och ljudbeteende på den tilldelade fysiska handkontrollen. Användarinställningarna gäller när inget spel styr ljusfältet.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>När läget är Spelarnummer visar handkontrollen i vila spelaridentiteten för sin virtuella handkontroll: Sonys spelarfärg på ljusfältet (1 blå, 2 röd, 3 grön, 4 rosa) och motsvarande spelarlampor på en DualSense. Alla enheter på samma virtuella handkontroll visar samma nummer. Alla andra lägen som ställs in här ersätter spelarfärgen, och Av släcker en lampa helt.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Den här virtuella handkontrollen lyser upp enheten med samma lägen som ljusfältet på en DualSense har, inställda här för enbart den här handkontrollen. På en virtuell PlayStation-handkontroll tar ett spel som skriver till ljusfältet över, på samma sätt som på en DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Styr den här enhetens belysning</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Belysningskontroll</value></data>
@@ -2125,7 +2125,7 @@ En kopia av den föregående versionen finns i den här mappen: {1}</value></dat
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>musmattor, headset och headsetställ</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Spel tar över så fort de skriver belysning.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Behåll spelets färg</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Hur länge den här enheten behåller belysningen som ett spel har ställt in, räknat från spelets senaste utdata av något slag, även vibration. Sedan återkommer spelarfärgen. ”Tills spelet stängs” behåller den tills spelets program avslutas. Om PadForge inte kan avgöra vilket program det är behåller enheten belysningen i 15 sekunder.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Hur länge den här enheten behåller belysningen som ett spel har ställt in, räknat från spelets senaste utdata av något slag, även vibration. Sedan återkommer spelarfärgen. ”Tills spelet stängs” behåller den så länge spelets program körs, och i minst 15 sekunder efter spelets senaste utdata. Om PadForge inte kan avgöra vilket program det är ligger belysningen kvar i de 15 sekunderna.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Tills spelet stängs</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Ange en sexsiffrig hexfärg (RRGGBB eller #RRGGBB) och tryck på Retur eller klicka utanför för att tillämpa.</value></data>
@@ -3263,9 +3263,9 @@ En kopia av den föregående versionen finns i den här mappen: {1}</value></dat
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Acceleration</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Hastighetsberoende förstärkning. 0 = av (linjär skalning). Högre värden släpper igenom långsamma rörelser oförändrade och förstärker snabba rörelser. Användbart för att kombinera precisionssikte med snabba vändningar.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Utdatakurva</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Formar om responsen. Linjär = oförändrad. Aggressiv = x² (långsamt förblir långsamt, snabbt förstärks). Avslappnad = √x (långsamt förstärks, snabbt mättas). Bred / Extra bred (ExtraWide) ligger mellan aggressiv och mättad. Kombineras med Acceleration.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Formar om responsen. Linjär = oförändrad. Aggressiv = x² (långsamt förblir långsamt, snabbt förstärks). Avslappnad = √x (långsamt förstärks, snabbt mättas). Bred / Extra bred ligger mellan aggressiv och mättad. Kombineras med Acceleration.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Måttenhet</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Måttenhet för visning av känslighet. Multiplikator är den interna ×-skalan (1 = grundnivå). Grader per skärmvarv (DegPerScreenTurn) är som i Steam: antal grader fysisk rotation av handkontrollen per helt varv på skärmen.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Måttenhet för visning av känslighet. Multiplikator är den interna ×-skalan (1 = grundnivå). Grader per skärmvarv är som i Steam: antal grader fysisk rotation av handkontrollen per helt varv på skärmen.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Tröskelvärde för enkelt sikte</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Utslag på aktiveringsspaken (0–100 %) under vilket gyroutdata nollställs. 0 = alltid på. Samma känsla som Steams ”gyro aktivt vid siktning”. Gyrot är bara aktivt när användaren för den spaken förbi tröskelvärdet.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Gyro</value></data>
@@ -3502,7 +3502,7 @@ En kopia av den föregående versionen finns i den här mappen: {1}</value></dat
   <data name="Mapping_MousePositionAnchor" xml:space="preserve"><value>Börja där styrningen började</value></data>
   <data name="Mapping_MousePositionAnchor_Tooltip" xml:space="preserve"><value>Med Styrinmatning mäts spaken från där pekaren fanns när styrningen började, som en spak på en telefonskärm börjar där fingret landar. Av mäts den från mitten av pekarens skärm.</value></data>
   <data name="Mapping_AxisRelative" xml:space="preserve"><value>Den här axeln rör sig relativt</value></data>
-  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>För en styrkula eller en snurra som rapporterar hur långt den vreds. På håller axeln en position som Musrörelse gör och tar rörelseinställningarna. SDL läser en generisk handkontroll via DirectInput, som läser varje axel som en position, så den här knappen anger vilka axlar som rör sig så här.</value></data>
+  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>För en styrkula eller en snurra som rapporterar hur långt den vreds. När detta är på håller axeln en position som Musrörelse gör och tar rörelseinställningarna. SDL läser en generisk handkontroll via DirectInput, som läser varje axel som en position, så den här knappen anger vilka axlar som rör sig så här.</value></data>
   <data name="Mapping_MouseTravelCounts_Centimeters" xml:space="preserve"><value>{0}, {1} cm</value></data>
   <data name="Mapping_Preview" xml:space="preserve"><value>Förhandsgranska</value></data>
   <data name="Mapping_Preview_Tooltip" xml:space="preserve"><value>Visar hur den här familjen följer din egen mus. Inget mappas förrän du väljer den.</value></data>
@@ -3517,7 +3517,7 @@ En kopia av den föregående versionen finns i den här mappen: {1}</value></dat
   <data name="Mapping_Preview_Waits_Format" xml:space="preserve"><value>Rör sig medan {0} hålls nedtryckt.</value></data>
   <data name="Devices_MouseDpi" xml:space="preserve"><value>Mus-DPI</value></data>
   <data name="Devices_MouseDpi_Tooltip" xml:space="preserve"><value>De steg musen rapporterar för varje tum den rör sig, som tillverkarens program ställer in dem.</value></data>
-  <data name="Devices_MouseDpi_Note" xml:space="preserve"><value>När DPI är inställt visar Mouse Travel också sin rörelse i centimeter. 0 betyder inte inställt.</value></data>
+  <data name="Devices_MouseDpi_Note" xml:space="preserve"><value>När DPI är inställt visar Musrörelse också sin rörelse i centimeter. 0 betyder inte inställt.</value></data>
   <data name="Mapping_IrPointerX" xml:space="preserve"><value>IR-pekare X</value></data>
   <data name="Mapping_IrPointerY" xml:space="preserve"><value>IR-pekare Y</value></data>
   <data name="Mapping_JoyConIrBrightness" xml:space="preserve"><value>IR-ljusstyrka</value></data>
@@ -4451,7 +4451,7 @@ PadForge kunde inte skriva detaljerna till crash.log bredvid PadForge.exe. För 
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Välj ljudfiler till paketet</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Det makro som den här cellen utlöser. Makrots eget utlösarläge gäller medan cellen är utlöst.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Den meny som den här cellen öppnar. Den här menyn stängs och den valda menyn öppnas som om dess Öppnas med hade tryckts. Den valda menyn stängs enligt sina egna inställningar. Medan dess lager inte är aktivt gör cellen ingenting.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Den meny som den här cellen öppnar. Den här menyn stängs och den valda menyn öppnas som om dess Öppnas med hade tryckts. Den valda menyn stängs enligt sina egna inställningar. Medan dess lager inte är aktivt gör cellen ingenting. En meny av typen Radiell ring, Pekrutnät eller Snabbfält öppnas bara när en enhet på den här platsen kan styra den.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Välj cellens ikon: en emoji, en post från ett ikonpaket eller en bildfil.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Ingen ikon</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Välj en ikon</value></data>
@@ -4635,7 +4635,7 @@ PadForge kunde inte skriva detaljerna till crash.log bredvid PadForge.exe. För 
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions och DependencyInjection.Abstractions, som MCP C# SDK bygger på, av Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Referenser för Fjärrspel</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Hur Fjärrspel skickar bild och ljud, tar emot styrning och ansluter, läst från Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) och dess nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) och ZeroTier (MPL-2.0). Endast dokumentation, ingen kod följer med.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Hur Fjärrspel skickar bild och ljud, tar emot styrning och ansluter, läst från Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) och dess nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) och ZeroTier (MPL-2.0). Endast dokumentation, ingen kod följer med.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Referenser för RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Överläggen som visas via RivaTuner Statistics Server, skrivna i layouten för RivaTuner SDK:s RTSSSharedMemory.h (ingen licens publicerad) så som CapFrameX (MIT) och RTSSSharedMemoryNET (LGPL-3.0) skriver dem, och så som Handheld Companion och steam-deck-tools (CC BY-NC-SA 4.0) styr dem. Endast dokumentation, ingen kod följer med.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Referenser för programsignerare</value></data>
@@ -4912,7 +4912,7 @@ PadForge kunde inte skriva detaljerna till crash.log bredvid PadForge.exe. För 
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Byt till lager {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Flyttar den här platsen till det valda skiftlagret. Lagret förblir aktivt tills ett nytt byte, en aktiverare av typen Lås eller Bläddra, eller ett profilbyte. Bas återgår till baslagret. Begränsa makrot till ett lager ovan för att låta samma knapp hoppa olika per lager.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Öppna meny: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Öppnar en av den här platsens menyer som om dess Öppnas med hade tryckts. Menyn som var öppen på den här platsen stängs, och den nya stängs enligt sina egna inställningar. Medan dess lager inte är aktivt händer ingenting.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Öppnar en av den här platsens menyer som om dess Öppnas med hade tryckts. Menyn som var öppen på den här platsen stängs, och den nya stängs enligt sina egna inställningar. Medan dess lager inte är aktivt händer ingenting. En meny av typen Radiell ring, Pekrutnät eller Snabbfält öppnas bara när en enhet på den här platsen kan styra den.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED i Guide-knappen</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Ljuset i Guide- eller Home-knappen</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Ljusstyrkan för den lysande Guide- eller Home-knappen. Handkontroller från Xbox One och senare tar emot den via USB. Steam Controller från 2015 tar emot den oavsett anslutning, och alla Steam Controller-handkontroller delar en och samma ljusstyrka. Switch Pro Controller och högra Joy-Con (ensam, parkopplad eller i laddningsgreppet) tar emot den oavsett anslutning.</value></data>
@@ -6568,13 +6568,13 @@ Vill du att PadForge avinstallerar dem nu? Detta kräver förhöjd behörighet o
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD lagrar sina hårkors i sina egna inställningar, inte i konfigurationen. Ställ in dina på sidan Hårkors.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Darrning och skakning hos spakar fördes inte över.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Analoga aktiveringspunkter för tangenter fördes inte över.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD skickade den här handkontrollen till en annan enhet via en adapter. PadForge spelar upp den på den här datorn, och Fjärrlänk skickar den till en annan dator som kör PadForge.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD skickade den här handkontrollen till en annan enhet via en adapter. PadForge använder den på den här datorn, och Fjärrlänk skickar den till en annan dator som kör PadForge.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge läser två spakar, och här nämns en tredje.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Emulering av ratt fördes inte över. Mappa ratten under Mappningar.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Profilen nämner en särskild åtgärd som saknas i Actions.xml bredvid mappen Profiles: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Den här inställningen fördes inte över: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD hindrade de här insignalerna från att nå Windows. Aktivera Fånga upp mappade inmatningar för {0} på sidan Enheter, vilket stoppar dem som profilen mappar.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Bekräftas när spaken centreras igen eller lagret slutar. reWASD:s knapp Tillämpa används inte.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Bekräftas när du släpper eller när lagret slutar. reWASD:s knapp Tillämpa används inte.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Filen håller två handkontroller isär. I PadForge utlöser vilken handkontroll som helst på platsen de här mappningarna.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Rörelsehastigheten eller snärten fördes inte över.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Dessa fördes inte över. Ställ in dem under Rörelse och touch.</value></data>
@@ -6762,7 +6762,7 @@ Vill du att PadForge avinstallerar dem nu? Detta kräver förhöjd behörighet o
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Valfri inmatning på en enhet som är tilldelad den här platsen, inklusive en gest på styrplattan eller en menycell, eller två som hålls ned samtidigt. Samma inmatning stänger tangentbordet, om inte en tangentbordskontroll också använder den. Tomt betyder att ingen egen inmatning öppnar det.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Återställ Öppnas med</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Öppna för textrutor</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>I Windows-appar och webbläsare, utan knapp. Spel ritar sina egna textrutor, så i ett spel öppnas det med inmatningen ovan, eller med sitt lager när Lagret håller menyn öppen är på.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>I Windows-appar och webbläsare, utan knapp. Spel ritar sina egna textrutor, som inte öppnar tangentbordet.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Styrkors</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Frontknappar</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Tangentbordskontroller</value></data>
@@ -7178,7 +7178,7 @@ Vill du att PadForge avinstallerar dem nu? Detta kräver förhöjd behörighet o
   <data name="Net_Key_ForHint" xml:space="preserve"><value>Eller Valfri annan värd, för adressen och rubriken att klistra in i dess inställningar.</value></data>
   <data name="Net_Key_Line_Label" xml:space="preserve"><value>Det som ska klistras in</value></data>
   <data name="Net_Key_RunHint" xml:space="preserve"><value>Kör den i en terminal på den andra datorn.</value></data>
-  <data name="Net_Key_OtherHint" xml:space="preserve"><value>Lägg till en MCP server över HTTP i värdens inställningar med den här adressen och den här rubriken.</value></data>
+  <data name="Net_Key_OtherHint" xml:space="preserve"><value>Lägg till en MCP-server över HTTP i värdens inställningar med den här adressen och den här rubriken.</value></data>
   <data name="Net_Key_Header" xml:space="preserve"><value>Rubrik</value></data>
   <data name="Net_Key_Done" xml:space="preserve"><value>Klart</value></data>
   <data name="Net_Port_Title" xml:space="preserve"><value>Ändra porten</value></data>
@@ -7385,9 +7385,9 @@ Vill du att PadForge avinstallerar dem nu? Detta kräver förhöjd behörighet o
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>varje riktning hålls så länge den trycks åt (analog emulering i Steam pulserar den, med längre pulser ju längre den trycks)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>aktiverare för mjukt tryck på en inmatning utan analog avläsning (Steam utlöser den aldrig)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>I reWASD når {0} fortfarande Windows eftersom filen mappar den utan att avmappa den. Med Fånga upp mappade inmatningar aktiverat håller PadForge tillbaka den.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Dess undermenyer blev egna menyer. Var och en öppnas när du släpper spaken på dess plats.</value></data>
-  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows formar en radiell spaks {0} efter tryckets vinkel. Spakkortet i PadForge spelar upp ett rakt tryck likadant och ett diagonalt på ett annat sätt.</value></data>
-  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows formar gyrots dödzon på varje axel efter rörelsens vinkel. PadForge tar bort hela dödzonen på varje axel, så en rak rörelse spelas upp likadant och en långsam diagonal börjar senare.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Dess undermenyer blev egna menyer. Var och en öppnas när du släpper på dess plats.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows formar en radiell spaks {0} efter tryckets vinkel. Spakkortet i PadForge hanterar ett rakt tryck likadant och ett diagonalt på ett annat sätt.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows formar gyrots dödzon på varje axel efter rörelsens vinkel. PadForge tar bort hela dödzonen på varje axel, så en rak rörelse fungerar likadant och en långsam diagonal börjar senare.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Lagren justerar {0} olika, så varje lager behåller sin egen justering, och kurvan förs över som den närmaste potenskurvan.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX lagrar detta som {0} och publicerar inte vad siffrorna står för.</value></data>
   <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX anger ingen enhet för detta, så PadForge använder sin egen.</value></data>

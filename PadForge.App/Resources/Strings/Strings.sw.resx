@@ -568,9 +568,9 @@
   <data name="Extras_RemoteLink_PairHowTo" xml:space="preserve"><value>Washa Remote Link kwenye PadForge ya PC nyingine. Inaonekana hapa, kisha mnalinganisha msimbo mfupi kwenye skrini zote mbili.</value></data>
   <data name="Extras_TouchpadOverlay_LookAndPlace" xml:space="preserve"><value>Mwonekano na Mahali</value></data>
   <data name="Extras_TouchpadOverlay_DragHint" xml:space="preserve"><value>Iburute kwa kitufe cha kulia cha kipanya au vidole vitatu ili kuisogeza.</value></data>
-  <data name="Extras_ScreenOverlay_Number_Format" xml:space="preserve"><value>Overlay {0}</value></data>
+  <data name="Extras_ScreenOverlay_Number_Format" xml:space="preserve"><value>Kifuniko {0}</value></data>
   <data name="Extras_ScreenOverlay_Shows" xml:space="preserve"><value>Huonyesha</value></data>
-  <data name="Extras_ScreenOverlay_Footer" xml:space="preserve"><value>Programu nyingine ikiwa mbele, mibofyo hupita kwenye overlay. PadForge ikiwa mbele, iburute kwa kitufe cha kulia cha kipanya na ubadilishe ukubwa kutoka kona yake. Makro inaweza kuonyesha au kuficha overlay kwa nambari yake.</value></data>
+  <data name="Extras_ScreenOverlay_Footer" xml:space="preserve"><value>Programu nyingine ikiwa mbele, mibofyo hupita kwenye kifuniko. PadForge ikiwa mbele, kiburute kwa kitufe cha kulia cha kipanya na ubadilishe ukubwa kutoka kona yake. Makro inaweza kuonyesha au kuficha kifuniko kwa nambari yake.</value></data>
   <data name="Extras_Crosshair_Title" xml:space="preserve"><value>Shabaha</value></data>
   <data name="Extras_Crosshair_Description" xml:space="preserve"><value>Shabaha juu ya madirisha mengine, katikati ya skrini: msalaba, duara, nukta au picha yako mwenyewe.</value></data>
   <data name="Extras_Crosshair_Add" xml:space="preserve"><value>Ongeza Shabaha</value></data>
@@ -1006,7 +1006,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>na zaidi {0}</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} kati ya {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Kutojibu ndani ya {0} kunahesabiwa kama hapana.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Inafanya kazi na OpenTrack na kifuatiliaji chochote kinachotuma towe lake la UDP au kuandika kumbukumbu ya pamoja ya FreeTrack 2.0, na pia na runtime ya OpenXR kwenye kompyuta hii inayoweza kuendesha kipindi chinichini.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Inafanya kazi na OpenTrack na kifuatiliaji chochote kinachotuma towe la UDP la OpenTrack au kuandika kumbukumbu ya pamoja ya FreeTrack 2.0, na pia na runtime ya OpenXR kwenye kompyuta hii inayoweza kuendesha kipindi chinichini.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Soma vitufe vya G vya Logitech</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Husoma vitufe vya G kupitia Logitech G-key SDK. Inahitaji Logitech Gaming Software 8.55 au mpya zaidi iwe inaendesha. Kwenye programu hiyo, buruta amri ya G-key hadi kila kitufe kwenye wasifu wa PadForge. Fanya wasifu huo uwe wa kudumu, la sivyo vitufe vinafika PadForge tu wakati dirisha lake liko mbele. Kipanya cha G600 au G300 pia lazima kiwe nje ya hali ya kumbukumbu ya ndani.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>Hakuna Logitech G-key SDK kwenye kompyuta hii. Husakinishwa pamoja na Logitech Gaming Software 8.55 au mpya zaidi.</value></data>
@@ -1068,7 +1068,7 @@
   <data name="Dashboard_TouchController" xml:space="preserve"><value>Kidhibiti cha Mguso</value></data>
   <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Gamepad Kamili</value></data>
   <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Padi ya Mbio</value></data>
-  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Pedi ya Mkononi</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Padi ya Mkononi</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Hakuna kifaa</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -1118,7 +1118,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Endelea kuendesha PadForge unapobofya Funga au kubonyeza Alt+F4. Tumia Toka kwenye menyu ya trei ya mfumo ili kufunga.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Weka PadForge kwenye eneo la arifa unapopunguza dirisha, badala ya upau wa kazi.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Anzisha PadForge kwenye trei ya mfumo, au ikiwa imepunguzwa kwenye upau wa kazi wakati Punguza hadi trei ya mfumo imezimwa. Inaendesha na kupanga ramani kama kawaida.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Anzisha PadForge kiotomatiki unapoingia kwenye Windows. Hii ikiwa imewashwa, PadForge pia huanza bila ombi la Windows kutoka kwenye njia ya mkato, hati au programu nyingine.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Anzisha PadForge kiotomatiki unapoingia kwenye Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge inaendesha kutoka {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge haikuweza kuunda kufuli inayoiwezesha kuendesha nakala moja tu, kwa hiyo haikuanza.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Onyesha kila wakati kwenye trei ya mfumo</value></data>
@@ -1184,7 +1184,7 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="Settings_WhitelistDesc" xml:space="preserve"><value>Programu hizi bado zinaweza kuona vifaa vilivyofichwa. PadForge huruhusiwa kila wakati kiotomatiki.</value></data>
   <data name="Settings_AddDots" xml:space="preserve"><value>Ongeza…</value></data>
   <data name="Settings_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
-  <data name="Settings_HIDMaestroDesc" xml:space="preserve"><value>PadForge husakinisha kiendeshi hiki pamoja na kidhibiti pepe cha kwanza unachounda. Uninstall huorodhesha kile HIDMaestro iliacha kwenye PC hii kabla ya kukiondoa.</value></data>
+  <data name="Settings_HIDMaestroDesc" xml:space="preserve"><value>PadForge husakinisha kiendeshi hiki pamoja na kidhibiti pepe cha kwanza unachounda. Ondoa usakinishaji huorodhesha kile HIDMaestro iliacha kwenye PC hii kabla ya kukiondoa.</value></data>
   <data name="Settings_HIDMaestroLine" xml:space="preserve"><value>Huunda vidhibiti pepe.</value></data>
   <data name="HIDMaestroUninstall_Title" xml:space="preserve"><value>Ondoa usakinishaji wa HIDMaestro</value></data>
   <data name="HIDMaestroUninstall_Message" xml:space="preserve"><value>Hiki ndicho kitakachoondolewa kwenye PC hii. PadForge husakinisha HIDMaestro tena na kidhibiti pepe chake kijacho.</value></data>
@@ -1649,7 +1649,7 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="Devices_GunWindowCalibrated" xml:space="preserve"><value>Masafa yaliyosawazishwa ya kulenga: X {0} hadi {1}, Y {2} hadi {3}</value></data>
   <data name="Devices_GunCalibration" xml:space="preserve"><value>Usawazishaji wa Bunduki</value></data>
   <data name="Devices_GunCalibrate" xml:space="preserve"><value>Sawazisha</value></data>
-  <data name="Devices_GunCalibrateTooltip" xml:space="preserve"><value>Hufanya kila skrini kuwa nyeupe na kuonyesha shabaha nne moja baada ya nyingine. Lenga bunduki kila shabaha kwenye CRT yake kisha vuta kichochezi. Bunduki lazima iwe imeunganishwa kwenye Kompyuta hii.</value></data>
+  <data name="Devices_GunCalibrateTooltip" xml:space="preserve"><value>Hufanya kila skrini kuwa nyeupe na kuonyesha shabaha nne moja baada ya nyingine. Lenga bunduki kwenye kila shabaha kwenye CRT yake kisha vuta kichochezi. Bunduki lazima iwe imeunganishwa kwenye Kompyuta hii.</value></data>
   <data name="Devices_WiiAimDefault" xml:space="preserve"><value>Haijasawazishwa. Wii Remote hulenga kwa masafa yake chaguomsingi.</value></data>
   <data name="Devices_WiiAimCalibrated" xml:space="preserve"><value>Imesawazishwa kwa skrini hii.</value></data>
   <data name="Devices_WiiCalibrateTooltip" xml:space="preserve"><value>Huonyesha shabaha nne moja baada ya nyingine. Ukiwa mahali unapocheza, elekeza Wii Remote kwa kila shabaha kisha bonyeza B. Wii Remote lazima iwe imeunganishwa kwenye Kompyuta hii.</value></data>
@@ -1842,7 +1842,7 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="Pad_ImpulseTriggers_MotorActivity" xml:space="preserve"><value>Shughuli ya Motor ya Kichochezi</value></data>
   <data name="Pad_RawAxisValue" xml:space="preserve"><value>Thamani ghafi ya mhimili</value></data>
   <data name="Pad_ResetImpulseTriggers" xml:space="preserve"><value>Weka Upya Vichochezi vya Impulse</value></data>
-  <data name="Pad_ResetImpulseOverallGain" xml:space="preserve"><value>Weka Upya Ongezeko la Jumla</value></data>
+  <data name="Pad_ResetImpulseOverallGain" xml:space="preserve"><value>Weka Upya Ukuzaji wa Jumla</value></data>
   <data name="Pad_ResetImpulseLeft" xml:space="preserve"><value>Weka Upya Kichochezi cha Kushoto</value></data>
   <data name="Pad_ResetImpulseRight" xml:space="preserve"><value>Weka Upya Kichochezi cha Kulia</value></data>
   <data name="Pad_TriggerRouting_Header" xml:space="preserve"><value>Uelekezaji wa Kichochezi</value></data>
@@ -1938,8 +1938,8 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Taa</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Taa</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Weka rangi ya msingi ya lightbar na tabia ya sauti kwenye kidhibiti halisi kilichogawiwa. Maandishi ya mchezo daima hushinda. Mipangilio ya mtumiaji hutumika wakati hakuna mchezo unaoendesha lightbar.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Ikiwa imewekwa kuwa Nambari ya Mchezaji, pedi hubaki ikionyesha utambulisho wa mchezaji wa kidhibiti chake pepe: rangi ya mchezaji ya Sony kwenye lightbar (1 bluu, 2 nyekundu, 3 kijani, 4 waridi) na viashiria vya mchezaji vinavyolingana kwenye DualSense. Kila kifaa kwenye kidhibiti pepe kimoja huonyesha nambari ileile. Mchezo huchukua udhibiti wakati wowote unapoandika taa. Hali nyingine yoyote unayoweka hapa hubadilisha rangi ya mchezaji, na Imezimwa huzima taa kabisa.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Weka rangi ya msingi ya lightbar na tabia ya sauti kwenye kidhibiti halisi kilichogawiwa. Mipangilio ya mtumiaji hutumika wakati hakuna mchezo unaoendesha lightbar.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Ikiwa imewekwa kuwa Nambari ya Mchezaji, pedi hubaki ikionyesha utambulisho wa mchezaji wa kidhibiti chake pepe: rangi ya mchezaji ya Sony kwenye lightbar (1 bluu, 2 nyekundu, 3 kijani, 4 waridi) na viashiria vya mchezaji vinavyolingana kwenye DualSense. Kila kifaa kwenye kidhibiti pepe kimoja huonyesha nambari ileile. Hali nyingine yoyote unayoweka hapa hubadilisha rangi ya mchezaji, na Imezimwa huzima taa kabisa.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Kidhibiti pepe hiki huwasha kifaa kwa hali zilezile ambazo lightbar ya DualSense ina, zilizowekwa hapa kwa kidhibiti hiki peke yake. Kwenye kidhibiti pepe cha PlayStation, mchezo unaoandika lightbar huchukua udhibiti kama unavyofanya kwenye DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Dhibiti Taa za Kifaa Hiki</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Udhibiti wa Taa</value></data>
@@ -1992,7 +1992,7 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>mikeka ya kipanya, headset, na stendi za headset</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Michezo huchukua udhibiti wakati wowote inapoandika taa.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Dumisha Rangi ya Mchezo</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Muda ambao kifaa hiki hudumisha taa zilizowekwa na mchezo, unaohesabiwa kuanzia towe la mwisho la mchezo la aina yoyote, ikiwemo mtetemo. Kisha rangi ya mchezaji hurudi. "Hadi Mchezo Ufungwe" huzidumisha hadi programu ya mchezo iishe. Ikiwa PadForge haiwezi kutambua ni programu ipi hiyo, huzidumisha kwa sekunde 15.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Muda ambao kifaa hiki hudumisha taa zilizowekwa na mchezo, unaohesabiwa kuanzia towe la mwisho la mchezo la aina yoyote, ikiwemo mtetemo. Kisha rangi ya mchezaji hurudi. "Hadi Mchezo Ufungwe" huzidumisha kwa muda wote programu ya mchezo inapoendelea kufanya kazi, na kwa angalau sekunde 15 baada ya towe la mwisho la mchezo. Ikiwa PadForge haiwezi kutambua ni programu ipi hiyo, taa hubaki kwa sekunde hizo 15.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Hadi Mchezo Ufungwe</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Ingiza rangi ya hex ya tarakimu sita (RRGGBB au #RRGGBB) kisha bonyeza Enter au bofya mahali pengine ili kutumia.</value></data>
@@ -2173,7 +2173,7 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="Pad_ExtendedClone_NoDevice" xml:space="preserve"><value>Chagua kifaa kwenye nafasi hii ili kunakili.</value></data>
   <data name="Pad_ExtendedClone_NoInputs" xml:space="preserve"><value>Kifaa kilichochaguliwa hakionyeshi mihimili, vitufe, wala hat za kunakili.</value></data>
   <data name="Pad_ExtendedClone_Confirm_Format" xml:space="preserve"><value>Nakili {0} kwenye nafasi hii kama upitishaji wa 1:1? Mpangilio utakuwa {1}, {2}, na {3}, na mistari ya kifaa hiki kwenye nafasi hubadilishwa na ingizo zake zenyewe.</value></data>
-  <data name="Pad_ExtendedClone_Overflow_Format" xml:space="preserve"><value>Kifaa hiki kina ingizo nyingi kuliko kidhibiti cha Extended kinavyoweza kubeba. Zimewekwa ramani {0} kati ya {1}, {2} kati ya {3}, na {4} kati ya {5}. Zilizobaki ziliachwa bila ramani.</value></data>
+  <data name="Pad_ExtendedClone_Overflow_Format" xml:space="preserve"><value>Kifaa hiki kina ingizo nyingi kuliko kidhibiti cha Iliyopanuliwa kinavyoweza kubeba. Zimewekwa ramani {0} kati ya {1}, {2} kati ya {3}, na {4} kati ya {5}. Zilizobaki ziliachwa bila ramani.</value></data>
   <data name="ManageProfiles_Title" xml:space="preserve"><value>Mipangilio ya Awali ya Kidhibiti</value></data>
   <data name="ManageProfiles_Description" xml:space="preserve"><value>Ongeza mpangilio wa awali wa kidhibiti ambacho PadForge haikisafirishi, kutoka faili au kutoka kwa kidhibiti chenyewe.</value></data>
   <data name="ManageProfiles_Imported" xml:space="preserve"><value>Vilivyoingizwa</value></data>
@@ -2182,7 +2182,7 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="ManageProfiles_Delete" xml:space="preserve"><value>Futa</value></data>
   <data name="ManageProfiles_ExportTitle" xml:space="preserve"><value>Hamisha JSON ya Mpangilio wa Awali</value></data>
   <data name="ManageProfiles_DeleteTitle" xml:space="preserve"><value>Futa Mpangilio wa Awali?</value></data>
-  <data name="ManageProfiles_DeleteConfirm_Format" xml:space="preserve"><value>Kidhibiti chochote kinachotumia {0} hurudi kwenye kipengee cha Custom. Hili haliwezi kutenduliwa.</value></data>
+  <data name="ManageProfiles_DeleteConfirm_Format" xml:space="preserve"><value>Kidhibiti chochote kinachotumia {0} hurudi kwenye kipengee cha Maalum. Hili haliwezi kutenduliwa.</value></data>
   <data name="ManageProfiles_StatusExported_Format" xml:space="preserve"><value>Imehamishwa hadi {0}</value></data>
   <data name="ManageProfiles_StatusExportFailed_Format" xml:space="preserve"><value>Kuhamisha kumeshindwa: {0}</value></data>
   <data name="ManageProfiles_StatusDeleted_Format" xml:space="preserve"><value>Imefutwa "{0}".</value></data>
@@ -2265,14 +2265,14 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="Pad_KeepAwake_Reset_Deflection" xml:space="preserve"><value>Weka Upya Mkengeuko</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Weka Upya Ongeza Mwendo</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Weka Upya Mtindo</value></data>
-  <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Weka Upya Hufunguka Kwa</value></data>
+  <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Weka Upya Hufunguliwa Kwa</value></data>
   <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Weka Upya Elekeza Kwa</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Weka Upya X Maalum</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Weka Upya Y Maalum</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Weka Upya Mbofyo</value></data>
-  <data name="Menu_Reset_HostHalf" xml:space="preserve"><value>Weka Upya Nusu ya Kidhibiti</value></data>
-  <data name="Menu_Reset_FireMode" xml:space="preserve"><value>Weka Upya Hali ya Kufyatua</value></data>
-  <data name="Menu_Reset_Deadzone" xml:space="preserve"><value>Weka Upya Deadzone ya Kuwasha</value></data>
+  <data name="Menu_Reset_HostHalf" xml:space="preserve"><value>Weka Upya Nusu ya Touchpad</value></data>
+  <data name="Menu_Reset_FireMode" xml:space="preserve"><value>Weka Upya Hali ya Kutekeleza</value></data>
+  <data name="Menu_Reset_Deadzone" xml:space="preserve"><value>Weka Upya Deadzone ya Kuanza</value></data>
   <data name="Menu_Reset_Geometry" xml:space="preserve"><value>Weka Upya Jiometri ya Menyu</value></data>
   <data name="Menu_Reset_Cell" xml:space="preserve"><value>Weka Upya Seli</value></data>
   <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>Weka Upya Unyeti</value></data>
@@ -3128,9 +3128,9 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Mchapuko</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Faida inayotegemea kasi. 0 = imezimwa (upimaji wa mstari). Thamani za juu huacha mienendo ya polepole ipite bila mabadiliko huku ikikuza ya haraka. Inafaa kuchanganya lengo sahihi na kugeuka haraka.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Mkunjo wa pato</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Hubadilisha umbo la mwitikio. Mstari = hupitisha kama ilivyo. Kali = x² (polepole hubaki polepole, haraka hukuzwa). Laini = √x (polepole hukuzwa, haraka hujaa). Pana / ExtraWide ziko kati ya kali na iliyojaa. Huchanganyika na Mchapuko.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Hubadilisha umbo la mwitikio. Mstari = hupitisha kama ilivyo. Kali = x² (polepole hubaki polepole, haraka hukuzwa). Laini = √x (polepole hukuzwa, haraka hujaa). Pana / Pana zaidi ziko kati ya kali na iliyojaa. Huchanganyika na Mchapuko.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Vizio</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Onyesho la kipimo cha unyeti. Kizidishi ni kipimo cha ndani × (1 = msingi). DegPerScreenTurn ni mtindo wa Steam: digrii za mzunguko halisi wa kidhibiti kwa kila zamu moja kamili ya skrini.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Onyesho la kipimo cha unyeti. Kizidishi ni kipimo cha ndani × (1 = msingi). “Digrii kwa zamu ya skrini” ni mtindo wa Steam: digrii za mzunguko halisi wa kidhibiti kwa kila zamu moja kamili ya skrini.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Kizingiti cha lengo rahisi</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Mkengeuko wa Kijiti cha kuwasha (0–100%) ambao chini yake pato la gyro hufanywa sifuri. 0 = daima imewashwa. Hisia ya "gyro inatumika wakati wa kulenga" ya Steam. Gyro huanzishwa tu mtumiaji anaposukuma kijiti hicho kupita kizingiti.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Gyro</value></data>
@@ -3315,7 +3315,7 @@ Nakala ya toleo la awali iko kwenye folda hii: {1}</value></data>
   <data name="Pad_ResetTouchpadMomentumMinLift" xml:space="preserve"><value>Weka upya kizingiti cha msukumo</value></data>
   <data name="Pad_Touchpad_MomentumMaxSpeed" xml:space="preserve"><value>Kasi ya juu ya msukumo</value></data>
   <data name="Pad_Touchpad_MomentumMaxSpeed_Tooltip" xml:space="preserve"><value>Huweka kikomo cha kasi ya kurusha, kwa upana wa pedi kwa sekunde. 0 huzima kikomo.</value></data>
-  <data name="Pad_ResetTouchpadMomentumMaxSpeed" xml:space="preserve"><value>Weka upya kasi ya juu ya kurusha</value></data>
+  <data name="Pad_ResetTouchpadMomentumMaxSpeed" xml:space="preserve"><value>Weka upya kasi ya juu ya msukumo</value></data>
   <data name="Pad_Touchpad_MomentumStacking" xml:space="preserve"><value>Rundika kurusha</value></data>
   <data name="Pad_Touchpad_MomentumStacking_Tooltip" xml:space="preserve"><value>Kila kutelezesha mpya huongeza kwenye mwendo unaoendelea badala ya kuubadilisha. Kugusa au kuinua kidole kikiwa tuli husimamisha yote. Kasi huwekewa kikomo na kasi ya juu ya kurusha, au kiwango cha juu kilichojengwa ndani wakati kikomo kimezimwa.</value></data>
   <data name="Pad_ResetTouchpadMomentumStacking" xml:space="preserve"><value>Weka upya kurundika kurusha</value></data>
@@ -3670,16 +3670,16 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <!-- ═══ Pad: Lighting reset tooltips ═══ -->
   <data name="Pad_ResetLightbarMode" xml:space="preserve"><value>Weka upya hali ya lightbar</value></data>
   <data name="Pad_ResetLedBrightness" xml:space="preserve"><value>Weka upya mwangaza wa LED</value></data>
-  <data name="Pad_ResetPlayerPattern" xml:space="preserve"><value>Weka upya mchoro wa mchezaji</value></data>
+  <data name="Pad_ResetPlayerPattern" xml:space="preserve"><value>Weka upya muundo wa mchezaji</value></data>
   <data name="Pad_ResetMuteLedMode" xml:space="preserve"><value>Weka upya hali ya LED ya kunyamazisha</value></data>
   <data name="Pad_ResetLightbarPeriod" xml:space="preserve"><value>Weka upya kipindi</value></data>
   <data name="Pad_ResetLightbarRainbowBrightness" xml:space="preserve"><value>Weka upya mwangaza</value></data>
   <data name="Pad_ResetLightbarInputHold" xml:space="preserve"><value>Weka upya ushikiliaji wa mpigo</value></data>
-  <data name="Pad_ResetLightbarInputDecay" xml:space="preserve"><value>Weka upya kupungua kwa mpigo</value></data>
+  <data name="Pad_ResetLightbarInputDecay" xml:space="preserve"><value>Weka upya kufifia kwa mpigo</value></data>
   <data name="Pad_ResetAudioLightbarSensitivity" xml:space="preserve"><value>Weka upya unyeti</value></data>
   <data name="Pad_ResetAudioLowToMidPercent" xml:space="preserve"><value>Weka upya mpaka wa chini hadi kati</value></data>
   <data name="Pad_ResetAudioMidToHighPercent" xml:space="preserve"><value>Weka upya mpaka wa kati hadi juu</value></data>
-  <data name="Pad_ResetAudioCrossFadePercent" xml:space="preserve"><value>Weka upya upana wa crossfade</value></data>
+  <data name="Pad_ResetAudioCrossFadePercent" xml:space="preserve"><value>Weka upya upana wa mpito laini</value></data>
   <data name="Pad_ResetLightbarRed" xml:space="preserve"><value>Weka upya nyekundu</value></data>
   <data name="Pad_ResetLightbarGreen" xml:space="preserve"><value>Weka upya kijani</value></data>
   <data name="Pad_ResetLightbarBlue" xml:space="preserve"><value>Weka upya buluu</value></data>
@@ -3708,9 +3708,9 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="Pad_Mapping_Accel_Tooltip" xml:space="preserve"><value>Mwendo wa haraka kwenye ingizo hili hukuzwa, mwendo wa polepole hupita bila kubadilika. 0 huweka mwitikio sawa. Uingizaji wa mipangilio huleta mwongezeko wa kasi ya kipanya wa Steam hapa kwenye safu zinazoshikiliwa na kijiti.</value></data>
   <data name="Pad_InvertOutput_Tooltip" xml:space="preserve"><value>Hugeuza matokeo ya ingizo hili. Kwenye chanzo cha nusu mhimili, kisanduku cha Geuza huchagua nusu ipi ya mhimili inasomwa, kwa hivyo hiki ndicho kidhibiti kinachogeuza mwelekeo wa matokeo.</value></data>
   <data name="Pad_Either_Tooltip" xml:space="preserve"><value>Nusu inapowashwa, fyatua kwa mkengeuko kupita deadzone upande wowote kutoka katikati (Geuza haina athari).</value></data>
-  <data name="Macro_SysVolumeHint" xml:space="preserve"><value>Huweka ramani ya mhimili uliochaguliwa (0–100%) kwenye sauti ya mfumo wa Windows mfululizo, ikipimwa kwa kikomo cha sauti. Tumia na kichochezi cha "Daima", au kichochezi cha kitufe/mhimili chenye "Wakati Imeshikiliwa" + "Hadi Kuachilia."</value></data>
-  <data name="Macro_AppVolumeHint" xml:space="preserve"><value>Hudhibiti sauti ya programu mahususi kwenye kichanganyaji sauti cha Windows, ikipimwa kwa kikomo cha sauti. Weka jina la mchakato (linaloonekana kwenye Task Manager). Tumia na kichochezi cha "Daima", au kichochezi cha kitufe/mhimili chenye "Wakati Imeshikiliwa" + "Hadi Kuachilia."</value></data>
-  <data name="Macro_MouseMoveHint" xml:space="preserve"><value>Huweka ramani ya mhimili uliochaguliwa kwenye mwendo wa kipanya (au kusogeza) mfululizo. Tumia na kichochezi cha "Daima", au kichochezi cha kitufe/mhimili chenye "Wakati Imeshikiliwa" + "Hadi Kuachilia." Kwa kijiti-hadi-kipanya, unda vitendo viwili: kimoja cha mhimili wa X, kimoja cha mhimili wa Y.</value></data>
+  <data name="Macro_SysVolumeHint" xml:space="preserve"><value>Huweka ramani ya mhimili uliochaguliwa (0–100%) kwenye sauti ya mfumo wa Windows mfululizo, ikipimwa kwa kikomo cha sauti. Tumia na kichochezi cha "Daima", au kichochezi cha kitufe/mhimili chenye "Wakati wa Kushikilia" + "Hadi Kuachilia."</value></data>
+  <data name="Macro_AppVolumeHint" xml:space="preserve"><value>Hudhibiti sauti ya programu mahususi kwenye kichanganyaji sauti cha Windows, ikipimwa kwa kikomo cha sauti. Weka jina la mchakato (linaloonekana kwenye Task Manager). Tumia na kichochezi cha "Daima", au kichochezi cha kitufe/mhimili chenye "Wakati wa Kushikilia" + "Hadi Kuachilia."</value></data>
+  <data name="Macro_MouseMoveHint" xml:space="preserve"><value>Huweka ramani ya mhimili uliochaguliwa kwenye mwendo wa kipanya (au kusogeza) mfululizo. Tumia na kichochezi cha "Daima", au kichochezi cha kitufe/mhimili chenye "Wakati wa Kushikilia" + "Hadi Kuachilia." Kwa kijiti-hadi-kipanya, unda vitendo viwili: kimoja cha mhimili wa X, kimoja cha mhimili wa Y.</value></data>
   <data name="Macro_InvertAxis" xml:space="preserve"><value>Geuza Mhimili</value></data>
   <data name="Macro_ShowVolumeOsd" xml:space="preserve"><value>Onyesha Kiashiria cha Sauti</value></data>
   <data name="Macro_AxisDirection" xml:space="preserve"><value>Mwelekeo</value></data>
@@ -4008,7 +4008,7 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="Pad_Shift_CycleLayers" xml:space="preserve"><value>Zungusha Katika Matabaka</value></data>
   <data name="Pad_Shift_HostLayer" xml:space="preserve"><value>Ndani ya Tabaka Pekee</value></data>
   <data name="Pad_Shift_HostLayerAny" xml:space="preserve"><value>Tabaka Lolote</value></data>
-  <data name="Pad_Shift_HostLayer_Tooltip" xml:space="preserve"><value>Ingizo huhesabiwa tu wakati tabaka lililochaguliwa liko amilifu. Ukaguzi hufanyika ingizo linaposhuka na hudumu kwa kubonyeza kote. Tabaka Lolote humaanisha ingizo huhesabiwa kila wakati. Weka njia za kutoka za kila tabaka kwenye tabaka hilo, kwa kianzishi kingine au makro ya Badilisha Tabaka.</value></data>
+  <data name="Pad_Shift_HostLayer_Tooltip" xml:space="preserve"><value>Ingizo huhesabiwa tu wakati tabaka lililochaguliwa liko amilifu. Ukaguzi hufanyika ingizo linaposhuka na hudumu kwa kubonyeza kote. Tabaka Lolote humaanisha ingizo huhesabiwa kila wakati. Weka njia za kutoka za kila tabaka kwenye tabaka hilo, kwa kianzishi kingine au makro ya Hamia Tabaka.</value></data>
   <data name="Pad_Shift_CycleWrap" xml:space="preserve"><value>Rudi Mwanzo</value></data>
   <data name="Pad_Shift_CycleWrap_Tooltip" xml:space="preserve"><value>Ikiwashwa, kupita tabaka la mwisho hurudi kwenye la kwanza, na kupita la kwanza hurudi kwenye la mwisho. Ikizimwa, kielekezi husimama kwenye ncha.</value></data>
   <data name="Pad_Shift_CycleIncludeBase" xml:space="preserve"><value>Jumuisha Msingi</value></data>
@@ -4278,7 +4278,7 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="Macro_Sound_Preview" xml:space="preserve"><value>Hakiki</value></data>
   <data name="Macro_Sound_Volume_Label" xml:space="preserve"><value>Kiwango cha Sauti</value></data>
   <data name="Macro_Sound_Loop" xml:space="preserve"><value>Rudia Hadi Isimamishwe</value></data>
-  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>Rudia sauti hadi kitendo cha Simamisha Sauti kitekelezwe, au kwa makro za Wakati Imeshikiliwa / Hadi Iachiliwe, hadi kichochezi kiachiliwe</value></data>
+  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>Rudia sauti hadi kitendo cha Simamisha Sauti kitekelezwe, au kwa makro za Wakati wa Kushikilia / Hadi Kuachilia, hadi kichochezi kiachiliwe</value></data>
   <data name="Pad_Audio_Mirror" xml:space="preserve"><value>Akisi Sauti ya Mfumo kwenye Spika ya Kidhibiti</value></data>
   <data name="Pad_Audio_Engage_Label" xml:space="preserve"><value>Cheza Sauti Iliyoakisiwa</value></data>
   <data name="Pad_ResetMirrorEngageMode" xml:space="preserve"><value>Weka Upya Hali ya Kuwasha</value></data>
@@ -4329,7 +4329,7 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Chagua Faili za Sauti za Kifurushi</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Makro ambayo kisanduku hiki huanzisha. Hali ya kichochezi ya makro yenyewe hutumika kisanduku kinapotekelezwa.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menyu ambayo seli hii hufungua. Menyu hii hufungwa, na menyu iliyochaguliwa hufunguka kana kwamba Hufunguliwa Kwa yake imebonyezwa. Menyu iliyochaguliwa hufungwa kwa mipangilio yake yenyewe. Tabaka lake likiwa halitumiki, seli haifanyi chochote.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menyu ambayo seli hii hufungua. Menyu hii hufungwa, na menyu iliyochaguliwa hufunguka kana kwamba Hufunguliwa Kwa yake imebonyezwa. Menyu iliyochaguliwa hufungwa kwa mipangilio yake yenyewe. Tabaka lake likiwa halitumiki, seli haifanyi chochote. Pete ya Mviringo, Gridi ya Mguso au Hotbar hufunguka tu wakati kifaa kwenye nafasi hii kinaweza kuielekeza.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Chagua aikoni ya kisanduku hiki: emoji, kipengee kutoka kifurushi cha aikoni, au faili ya picha.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Bila Aikoni</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Chagua Aikoni</value></data>
@@ -4510,7 +4510,7 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions na DependencyInjection.Abstractions, ambazo MCP C# SDK imejengwa juu yake, na Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Rejeo za Remote Play</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Jinsi Remote Play inavyotuma picha na sauti, inavyopokea ingizo na inavyounganisha, ilisomwa kutoka Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) na nICEr yake (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) na ZeroTier (MPL-2.0). Nyaraka pekee, hakuna msimbo unaosafirishwa.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Jinsi Remote Play inavyotuma picha na sauti, inavyopokea ingizo na inavyounganisha, ilisomwa kutoka Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) na nICEr yake (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) na ZeroTier (MPL-2.0). Nyaraka pekee, hakuna msimbo unaosafirishwa.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Marejeo ya RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Viwekeleo vinavyoonyeshwa kupitia RivaTuner Statistics Server, vilivyoandikwa katika muundo wa RTSSSharedMemory.h ya RivaTuner SDK (hakuna leseni iliyochapishwa) kama CapFrameX (MIT) na RTSSSharedMemoryNET (LGPL-3.0) wanavyoviandika, na kama Handheld Companion na steam-deck-tools (CC BY-NC-SA 4.0) wanavyoviendesha. Nyaraka pekee, hakuna msimbo unaosafirishwa.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Marejeo ya watia saini wa programu</value></data>
@@ -4785,9 +4785,9 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="Macro_Dreamcast_Repeat" xml:space="preserve"><value>Idadi ya Marudio</value></data>
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} kwa {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Hamia kwenye tabaka {0}</value></data>
-  <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Huhamisha nafasi hii hadi tabaka la shift lililochaguliwa. Tabaka hubaki likiwa limewashwa hadi kuhamia lingine, kianzishi cha Latch au Cycle, au kubadilisha wasifu. Base hurudi kwenye tabaka la msingi. Elekeza makro hii kwenye tabaka lililo hapo juu ili kitufe kile kile kihamie tofauti kwa kila tabaka.</value></data>
+  <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Huhamisha nafasi hii hadi tabaka la shift lililochaguliwa. Tabaka hubaki likiwa limewashwa hadi kuhamia lingine, kianzishi cha Funga au Zungusha, au kubadilisha wasifu. Msingi hurudi kwenye tabaka la msingi. Elekeza makro hii kwenye tabaka lililo hapo juu ili kitufe kile kile kihamie tofauti kwa kila tabaka.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Fungua Menyu: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Hufungua mojawapo ya menyu za nafasi hii kana kwamba Hufunguliwa Kwa yake imebonyezwa. Menyu iliyokuwa wazi kwenye nafasi hii hufungwa, na menyu mpya hufungwa kwa mipangilio yake yenyewe. Tabaka lake likiwa halitumiki, hakuna kinachotokea.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Hufungua mojawapo ya menyu za nafasi hii kana kwamba Hufunguliwa Kwa yake imebonyezwa. Menyu iliyokuwa wazi kwenye nafasi hii hufungwa, na menyu mpya hufungwa kwa mipangilio yake yenyewe. Tabaka lake likiwa halitumiki, hakuna kinachotokea. Pete ya Mviringo, Gridi ya Mguso au Hotbar hufunguka tu wakati kifaa kwenye nafasi hii kinaweza kuielekeza.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED ya Kitufe cha Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Mwanga wa kitufe cha Guide au Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Mwangaza wa kitufe cha Guide au Home kinachong'aa. Vidhibiti vya Xbox One na vya baadaye huukubali kupitia USB. Steam Controller ya 2015 huukubali kwenye muunganisho wowote, na Steam Controller zote hushiriki mwangaza mmoja. Switch Pro Controller na Joy-Con za kulia (peke yake, zilizooanishwa, au kwenye grip ya kuchaji) huukubali kwenye muunganisho wowote.</value></data>
@@ -4868,7 +4868,7 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="Settings_WhatIsSent" xml:space="preserve"><value>Kinachotumwa</value></data>
   <data name="Settings_EnableCommunityConfigs" xml:space="preserve"><value>Washa Usanidi wa Jumuiya</value></data>
   <data name="Settings_ShowLegacyConfigs" xml:space="preserve"><value>Onyesha Usanidi wa Zamani wa Workshop</value></data>
-  <data name="Settings_ShowLegacyConfigsTooltip" xml:space="preserve"><value>Baadhi ya usanidi wa zamani hauna faili inayoweza kupakuliwa kwenye CDN ya Steam. PadForge huuorodhesha ukiwa na beji ya Legacy na husoma nakala ambayo Steam huhifadhi ukishajiandikisha. Hadi hapo, hutoa kuufungua usanidi kwenye Steam Workshop.</value></data>
+  <data name="Settings_ShowLegacyConfigsTooltip" xml:space="preserve"><value>Baadhi ya usanidi wa zamani hauna faili inayoweza kupakuliwa kwenye CDN ya Steam. PadForge huuorodhesha ukiwa na beji ya “Ya zamani” na husoma nakala ambayo Steam huhifadhi ukishajiandikisha. Hadi hapo, hutoa kuufungua usanidi kwenye Steam Workshop.</value></data>
   <data name="Settings_ClearWorkshopCache" xml:space="preserve"><value>Futa Usanidi wa Kache</value></data>
   <data name="Settings_CheckWorkshopUpdates" xml:space="preserve"><value>Kagua Wasifu Uliouletwa kwa Masasisho</value></data>
   <data name="Status_WorkshopCacheCleared" xml:space="preserve"><value>Kache ya Workshop imefutwa</value></data>
@@ -5056,7 +5056,7 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="Macro_DoublePress" xml:space="preserve"><value>Kwa Mbonyezo Maradufu</value></data>
   <data name="Macro_DoublePress_Tooltip" xml:space="preserve"><value>Hutekelezwa kichochezi kikibonyezwa mara mbili ndani ya dirisha la mbonyezo. Ikishikiliwa kwenye mbonyezo wa pili, hubaki hai hadi kuachilia.</value></data>
   <data name="Macro_SinglePress" xml:space="preserve"><value>Kwa Mbonyezo Mmoja</value></data>
-  <data name="Macro_SinglePress_Tooltip" xml:space="preserve"><value>Hutekelezwa mbonyezo usipofuatiwa na wa pili ndani ya dirisha la mbonyezo, kwa hivyo unaweza kushiriki kitufe na Mbonyezo Maradufu au wa Mara Tatu. Kwa Mbonyezo hutekelezwa mara moja badala yake.</value></data>
+  <data name="Macro_SinglePress_Tooltip" xml:space="preserve"><value>Hutekelezwa mbonyezo usipofuatiwa na wa pili ndani ya dirisha la mbonyezo, kwa hivyo unaweza kushiriki kitufe na Mbonyezo Maradufu au wa Mara Tatu. “Wakati wa Kubonyeza” hutekelezwa mara moja badala yake.</value></data>
   <data name="Macro_TriplePress" xml:space="preserve"><value>Kwa Mbonyezo wa Mara Tatu</value></data>
   <data name="Macro_TriplePress_Tooltip" xml:space="preserve"><value>Hutekelezwa kichochezi kikibonyezwa mara tatu ndani ya dirisha la mbonyezo. Ikishikiliwa kwenye mbonyezo wa tatu, hubaki hai hadi kuachilia.</value></data>
   <data name="Macro_Toggle" xml:space="preserve"><value>Badilisha</value></data>
@@ -5167,7 +5167,7 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="Menu_Binding_None" xml:space="preserve"><value>Hakuna</value></data>
   <data name="Menu_Binding_Key" xml:space="preserve"><value>Kitufe cha Kibodi</value></data>
   <data name="Menu_Binding_Button" xml:space="preserve"><value>Kitufe cha Kidhibiti</value></data>
-  <data name="Menu_Style_Tip" xml:space="preserve"><value>Pete ya Mviringo huchagua seli kwa mwelekeo, kama gurudumu la silaha. Gridi ya Mguso huchagua seli kwa nafasi: mahali kidole kilipo kwenye touchpad, au mahali kijiti kinapoelekeza.</value></data>
+  <data name="Menu_Style_Tip" xml:space="preserve"><value>Pete ya Mviringo huchagua seli kwa mwelekeo, kama gurudumu la silaha. Gridi ya Mguso huchagua seli kwa nafasi: mahali kidole kilipo kwenye touchpad, au mahali kijiti kinapoelekeza. Hotbar huonyesha safu ya seli, husogea kando yake na hutekeleza seli iliyochaguliwa, kila kitendo kwa kidhibiti chake.</value></data>
   <data name="Menu_HostInput_Tip" xml:space="preserve"><value>Ingizo ambalo pande zake nne hujaza vidhibiti tupu vya upau huu, linalosomwa kutoka vidhibiti halisi vilivyokabidhiwa nafasi. Chini huonyesha au kuficha upau, kushoto na kulia husogea kando yake, na juu hurusha seli iliyochaguliwa. Kijiti au kidole kwenye touchpad huhesabiwa kikipita Deadzone ya Kuanza, na touchpad tu inapobonyezwa. Mihimili Maalum haijazi chochote.</value></data>
   <data name="Menu_HostHalf_Tip" xml:space="preserve"><value>Punguza menyu hii kwa nusu moja ya touchpad, ili menyu mbili ziweze kushiriki touchpad moja.</value></data>
   <data name="Menu_FireMode_Tip" xml:space="preserve"><value>Wakati seli iliyoangaziwa inatekeleza ramani yake. Kila chaguo limeelezwa hapa chini.</value></data>
@@ -5224,7 +5224,7 @@ PadForge haikuweza kuandika maelezo kwenye crash.log kando ya PadForge.exe. Ili 
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Bass Shakers</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Hucheza mtetemo wa mchezo kama toni za chini kupitia bass shakers au subwoofer.</value></data>
   <data name="Pad_More_BassShakers" xml:space="preserve"><value>Kifaa cha towe, chaneli, gain, towe la chini zaidi, mkunjo wa mwitikio, toni kwa kila motor</value></data>
-  <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Hufanya kazi na vidhibiti pepe vya Xbox, DualShock 3, DualShock 4 / DualSense, na Nintendo Switch Pro, pamoja na vidhibiti pepe vya Extended vyenye force feedback, kama usukani wa mbio. Pia hufanya kazi na Steam Deck Controller (Composite), SInput Gamepad na Joypad-OS Steam Input Gamepad. Maoni ya mchezo na Jaribu Mtetemo hucheza kupitia towe la sauti. Mtetemo wa makro hubaki kwenye kidhibiti.</value></data>
+  <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Hufanya kazi na vidhibiti pepe vya Xbox, DualShock 3, DualShock 4 / DualSense, na Nintendo Switch Pro, pamoja na vidhibiti pepe vya Iliyopanuliwa vyenye force feedback, kama usukani wa mbio. Pia hufanya kazi na Steam Deck Controller (Composite), SInput Gamepad na Joypad-OS Steam Input Gamepad. Maoni ya mchezo na Jaribu Mtetemo hucheza kupitia towe la sauti. Mtetemo wa makro hubaki kwenye kidhibiti.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Weka Upya Mtetemo hadi Sauti</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Elekeza Mtetemo kwenye Towe la Sauti</value></data>
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>Hucheza mtetemo wa mchezo na force feedback ambayo kidhibiti pepe hiki hupokea kama toni za masafa ya chini kwenye towe la sauti lililochaguliwa. Kuzima huhifadhi kila mpangilio.</value></data>
@@ -5624,7 +5624,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Menu_Fire_ClickRelease_LayerHold_Desc" xml:space="preserve"><value>Huwaka mara moja Ingizo la Mbofyo linapoachiliwa. Uso ukiachiliwa papo hapo, huwasha uteuzi uliotangulia.</value></data>
   <data name="Menu_Fire_TouchRelease_LayerHold_Desc" xml:space="preserve"><value>Huwaka mara moja unapoinua kidole au kurudisha kijiti ndani ya Deadzone ya Kuanza, menyu ikibaki wazi. Kuondoka kwenye tabaka pia huthibitisha uteuzi unaoelekezwa bado.</value></data>
   <data name="Menu_Fire_Always_LayerHold_Desc" xml:space="preserve"><value>Hushikilia kiambatisho kisanduku chake kinapoangaziwa. Kituo cha radial kinaweza kuwaka mara moja tabaka linapofunguka.</value></data>
-  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>Mibofyo ya mwelekeo hupitia visanduku na kuwasha kila kisanduku kipya kilichochaguliwa. Tabia hii ya hotbar haitumii Hali ya Kutekeleza wala Ingizo la Mbofyo.</value></data>
+  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>Mibofyo ya mwelekeo hupitia seli na kutekeleza kila seli mpya iliyochaguliwa, bila Hali ya Kutekeleza wala Ingizo la Mbofyo. Mtindo wa Hotbar hupita bila kutekeleza na hutekeleza kwa kidhibiti chake cha Tekeleza.</value></data>
   <data name="Settings_FlydigiEnhanced" xml:space="preserve"><value>Itifaki Iliyoboreshwa ya Flydigi</value></data>
   <data name="Settings_FlydigiEnhancedTooltip" xml:space="preserve"><value>Huwasha vitufe vya ziada na vihisi mwendo kwenye vidhibiti vya Flydigi vinavyotumika.</value></data>
   <data name="Flydigi_ServiceWarning_Format" xml:space="preserve"><value>Programu ya Flydigi inaendesha: {0}. Inawasiliana na kidhibiti kupitia kiolesura ambacho PadForge hutumia. Kidhibiti hiki kikikatika na kuunganishwa tena, simamisha programu hiyo unapotumia PadForge.</value></data>
@@ -5926,7 +5926,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>chagua PadForge kwenye skrini ya V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>kwenye skrini ya V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>hakuna skrini iliyopatikana</value></data>
-  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, inasubiri rangi ya lightbar</value></data>
+  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, hakuna rangi ya lightbar</value></data>
   <data name="KeyboardScreens_Status_NoPicture_Format" xml:space="preserve"><value>{0}, hakuna picha iliyochaguliwa</value></data>
   <data name="KeyboardScreens_LgsShared_Format" xml:space="preserve"><value>Wakati Logitech Gaming Software inaendeshwa, kila skrini ya aina hii huonyesha picha iliyowekwa kwa {0}.</value></data>
   <data name="DeviceType_KeyboardScreenKeys" xml:space="preserve"><value>Skrini ya Kibodi</value></data>
@@ -6116,7 +6116,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>Imesimamishwa.</value></data>
   <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>Ongeza anwani hii kwenye OBS kama chanzo cha kivinjari.</value></data>
   <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>Picha inahitaji Kidhibiti cha wavuti na anwani yake ya HTTP ya kawaida. Washa Hudumia HTTP ya kawaida pia kwenye ukurasa wa Kidhibiti cha wavuti, chini ya Zaidi. Kompyuta hii pekee inatosha kwa OBS kwenye PC hii.</value></data>
-  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Watazamaji hupeana zamu kwa !claim na kuruka amri kwa !skip. Amri 20 mpya zaidi husubiri kwenye foleni, na amri huchezwa kwa sekunde 10 zaidi.</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Watazamaji hupeana zamu kwa !claim na kuruka amri kwa !skip. Amri 20 mpya zaidi husubiri kwenye foleni, na amri hufanya kazi kwa sekunde zisizozidi 10.</value></data>
   <data name="TwitchChat_ManageButton" xml:space="preserve"><value>Simamia Amri za Gumzo</value></data>
   <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>Amri za Gumzo</value></data>
   <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>Kila neno ni kitufe kwenye safu ya Gumzo la Twitch. Mtazamaji huliandika na alama ya mshangao.</value></data>
@@ -6293,8 +6293,8 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Dashboard_EnableScreenOverlay" xml:space="preserve"><value>Washa Kifuniko cha Skrini</value></data>
   <data name="Dashboard_ScreenOverlayChoose" xml:space="preserve"><value>Chagua Kinachoonyeshwa…</value></data>
   <data name="Dashboard_ScreenOverlayWindowTitle" xml:space="preserve"><value>Kifuniko cha Skrini cha PadForge</value></data>
-  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Hakuna cha kuonyesha bado. Chagua kinachoonyeshwa kwenye ukurasa wa Kifuniko cha Skrini, chini ya Ziada.</value></data>
-  <data name="Macro_EveryCrosshair" xml:space="preserve"><value>Kila Crosshair</value></data>
+  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Hakuna cha kuonyesha bado. Chagua kinachoonyeshwa kwenye ukurasa wa Kifuniko cha Skrini, chini ya Vipengele vya ziada.</value></data>
+  <data name="Macro_EveryCrosshair" xml:space="preserve"><value>Kila Shabaha</value></data>
   <data name="MacroAction_ToggleScreenOverlay" xml:space="preserve"><value>Badilisha Kifuniko cha Skrini</value></data>
   <data name="KeyboardScreens_Kind_Overlay" xml:space="preserve"><value>Kifuniko cha Skrini</value></data>
   <data name="KeyboardScreen_Hint_Off_Overlay" xml:space="preserve"><value>Kifuniko hakionyeshi chochote.</value></data>
@@ -6354,18 +6354,18 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Import_Tr_UnknownCommand" xml:space="preserve"><value>PadForge haina amri kama hiyo: {0}</value></data>
   <data name="Import_Tr_NoSuchPadButton" xml:space="preserve"><value>Kidhibiti pepe hakina kitufe kama hicho: {0}</value></data>
   <data name="Import_Tr_MacroCannotPress" xml:space="preserve"><value>Makro haiwezi kubonyeza {0}. Safu chini ya Ramani inaweza.</value></data>
-  <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD huweka crosshair zake kwenye mipangilio yake yenyewe, si kwenye config. Weka yako kwenye ukurasa wa Crosshair.</value></data>
+  <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD huweka crosshair zake kwenye mipangilio yake yenyewe, si kwenye config. Weka yako kwenye ukurasa wa Shabaha.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Kutetemeka na kutikisika kwa kijiti hakukuhamishwa.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Pointi za uwezeshaji wa vitufe vya analogi hazikuhamishwa.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD ilituma kidhibiti hiki kwa kifaa kingine kupitia adapta. PadForge hukicheza kwenye PC hii, na Remote Link hukituma kwa PC nyingine inayoendesha PadForge.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD ilituma kidhibiti hiki kwa kifaa kingine kupitia adapta. PadForge hukitumia kwenye PC hii, na Remote Link hukituma kwa PC nyingine inayoendesha PadForge.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge husoma vijiti viwili, na hii inataja cha tatu.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Uigaji wa usukani haukuhamishwa. Ramanisha usukani chini ya Ramani.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Wasifu huu unataja kitendo maalum kinachokosekana kwenye Actions.xml kando ya folda yake ya Profiles: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Mpangilio huu haukuhamishwa: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD ilizuia ingizo hizi kufika Windows. Washa Tumia Ingizo Zilizoramanishwa kwa {0} kwenye ukurasa wa Vifaa, ambao huzuia zile ambazo wasifu huu huramanisha.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Katika reWASD, {0} bado inafika Windows kwa sababu faili inairamanisha bila kuondoa ramani. Tumia Ingizo Zilizoramanishwa ikiwa imewashwa, PadForge huizuia.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Menyu zake ndogo zikawa menyu zinazojitegemea. Kila moja hufunguka unapoachia kijiti kwenye nafasi yake.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Huthibitisha kijiti kinaporudi katikati au tabaka linapoisha. Kitufe cha Apply cha reWASD hakitumiki.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Menyu zake ndogo zikawa menyu zinazojitegemea. Kila moja hufunguka unapoachia kwenye nafasi yake.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Huthibitisha unapoachia au tabaka linapoisha. Kitufe cha Apply cha reWASD hakitumiki.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Faili hii hutenganisha vidhibiti viwili. Katika PadForge, kidhibiti chochote kwenye nafasi hufyatua ramani hizi.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Kasi ya mwendo au flick haikuhamishwa.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Hivi havikuhamishwa. Viweke chini ya Mwendo na Mguso.</value></data>
@@ -6377,8 +6377,8 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>DS4Windows iliweka kielekezi mahali ambapo kijiti kinaelekeza. Katika PadForge kijiti husogeza kielekezi badala yake.</value></data>
   <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>{0} inasoma kijiti kabla ya mzunguko wake. DS4Windows ilikisoma baada yake.</value></data>
   <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>{0} inasoma pembe ya kijiti kabla ya kanda na mkunjo wake. DS4Windows ilisoma baada yake.</value></data>
-  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows huumba {0} ya kijiti cha mviringo kwa pembe ya msukumo. Kadi ya kijiti ya PadForge hucheza msukumo ulionyooka vilevile na wa mshazari tofauti.</value></data>
-  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows hupima dead zone ya gyro kwa kila mhimili kwa pembe ya harakati. PadForge huondoa dead zone nzima kwa kila mhimili, kwa hivyo harakati iliyonyooka hucheza vilevile na ya mshazari polepole huanza baadaye.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows huumba {0} ya kijiti cha mviringo kwa pembe ya msukumo. Kadi ya kijiti ya PadForge hushughulikia msukumo ulionyooka vilevile na wa mshazari tofauti.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows hupima dead zone ya gyro kwa kila mhimili kwa pembe ya harakati. PadForge huondoa dead zone nzima kwa kila mhimili, kwa hivyo harakati iliyonyooka hufanya kazi vilevile na ya mshazari polepole huanza baadaye.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Tabaka hurekebisha {0} tofauti, kwa hivyo kila moja huweka urekebishaji wake, na mkunjo huhamishwa kama mkunjo wa nguvu wa karibu zaidi.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX huhifadhi hii kama {0} na haitangazi namba zake zinamaanisha nini.</value></data>
   <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX haitoi kipimo cha hii, kwa hivyo PadForge hutumia chake.</value></data>
@@ -6618,7 +6618,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Ingizo lolote kwenye kifaa kilichokabidhiwa nafasi hii, ikiwemo ishara ya touchpad au seli ya menyu, au mawili yanayoshikiliwa pamoja. Ingizo hilo hilo hufunga kibodi, isipokuwa kidhibiti cha kibodi kitumie pia. Tupu humaanisha hakuna ingizo lake lenyewe linaloifungua.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Weka Upya Hufunguliwa Kwa</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Fungua kwa Visanduku vya Maandishi</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Kwenye programu na vivinjari vya Windows, bila kitufe. Michezo huchora visanduku vyake vya maandishi, kwa hivyo kwenye mchezo hufunguka kwa ingizo lililo juu, au kwa tabaka lake Tabaka Hushikilia Menyu Wazi ikiwa imewashwa.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Kwenye programu na vivinjari vya Windows, bila kitufe. Michezo huchora visanduku vyake vya maandishi, ambavyo havifungui kibodi.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Vitufe vya Mbele</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Vidhibiti vya Kibodi</value></data>
@@ -6710,8 +6710,8 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Macro_KeyboardScreen_Overlay" xml:space="preserve"><value>Kifuniko</value></data>
   <data name="Macro_KeyboardScreen_EveryOverlay" xml:space="preserve"><value>Kila Kifuniko</value></data>
   <data name="MacroAction_ToggleScreenOverlay_Format" xml:space="preserve"><value>Badilisha Kifuniko cha Skrini {0}</value></data>
-  <data name="MacroAction_ToggleCrosshair" xml:space="preserve"><value>Badilisha Crosshair</value></data>
-  <data name="MacroAction_ToggleCrosshair_Format" xml:space="preserve"><value>Badilisha Crosshair {0}</value></data>
+  <data name="MacroAction_ToggleCrosshair" xml:space="preserve"><value>Badilisha Shabaha</value></data>
+  <data name="MacroAction_ToggleCrosshair_Format" xml:space="preserve"><value>Badilisha Shabaha {0}</value></data>
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Badilisha Kikuzaji</value></data>
   <data name="Automation_Status_Off" xml:space="preserve"><value>Imezimwa. Hakuna programu inayoweza kufikia PadForge.</value></data>
   <data name="Automation_Names_Two_Format" xml:space="preserve"><value>{0} na {1}</value></data>
@@ -6758,7 +6758,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>Imenakiliwa.</value></data>
   <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>Haijanakiliwa. Windows haikuiruhusu PadForge kutumia ubao wa kunakili.</value></data>
   <data name="Extras_Automation_Message_Format" xml:space="preserve"><value>Unganisha kwenye PadForge, kidhibiti cha ramani kwenye PC yangu. Ni seva ya MCP ya ndani inayoendeshwa kupitia stdio: amri ni {0}, na hoja --mcp. Kama mipangilio ya JSON: {1} Ukiunganishwa, ita zana yake ya status kwanza, kisha uniulize ninachotaka kusanidi, kwa mfano: “Nionyeshe mahali pa kuramanisha vichochezi vya kidhibiti changu.”</value></data>
-  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>PadForge: Uendeshaji otomatiki umezimwa sasa. Uwashe kwenye PadForge chini ya Ziada, Uendeshaji otomatiki, kwanza.</value></data>
+  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>PadForge: Uendeshaji otomatiki umezimwa sasa. Uwashe kwenye PadForge chini ya Vipengele vya ziada, Uendeshaji otomatiki, kwanza.</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>Programu Zilizoruhusiwa</value></data>
   <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>Programu inayotaka Kusoma au zaidi huuliza mara moja, inapounganisha mara ya kwanza, na hupata kiwango inachoomba, hadi kiwango kilicho juu. Msaidizi unayemwongeza hapo juu huruhusiwa kwa hilo.</value></data>
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}. {1}. {2}</value></data>
@@ -6978,7 +6978,7 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Net_Reach_Label" xml:space="preserve"><value>Fikia PadForge Kutoka Mtandao Huu</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>Msaidizi kwenye PC nyingine kwenye mtandao huu hufikia PadForge kwa ufunguo unaoutengeneza hapa, bila programu ya tunnel wala akaunti ya nje. Kuwasha hili kunakuuliza kwanza.</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Kufikia PadForge kutoka mtandao huu?</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Kisaidizi cha PadForge huendeshwa kwa haki zilezile kama PadForge na husikiliza kwenye anwani za mtandao za PC hii. PadForge huruhusu mlango wake kwenye mitandao ya kibinafsi pekee. Msaidizi kwenye PC nyingine huingia tu kwa ufunguo unaoutengeneza hapa. Simu na ufunguo wake husafiri kwenye mtandao bila usimbaji fiche.</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Kisaidizi cha PadForge huendeshwa kwa haki zilezile kama PadForge na husikiliza kwenye anwani za mtandao za PC hii. PadForge huruhusu mlango wake kwenye mitandao ya kibinafsi pekee. Msaidizi kwenye PC nyingine huingia tu kwa ufunguo unaoutengeneza hapa. Miito na ufunguo wake husafiri kwenye mtandao bila usimbaji fiche.</value></data>
   <data name="Plugins_Trust_Note_Format" xml:space="preserve"><value>Toleo jipya lililosainiwa kwa ufunguo uleule wa cheti cha {0} huanza upya bila Idhinisha na Anzisha Upya. Badiliko lolote lingine hukuuliza kwanza.</value></data>
   <data name="Plugins_Log_TrustedVersion" xml:space="preserve"><value>Ilipokea toleo jipya lililosainiwa kwa ufunguo uleule wa cheti</value></data>
   <data name="ControllerDatabase_DownloadFromBox" xml:space="preserve"><value>Anwani</value></data>
@@ -7213,20 +7213,20 @@ Ungependa PadForge iviondoe sasa? Hii inahitaji ruhusa za msimamizi na inaweza k
   <data name="Watch_Card_Line" xml:space="preserve"><value>Ona na usikie PC iliyooanishwa hapa, na ucheze kwenye PC hiyo kwa vidhibiti vyako mwenyewe.</value></data>
   <data name="Watch_Card_None" xml:space="preserve"><value>Kompyuta zilizooanishwa zenye PadForge 7 au mpya zaidi huorodheshwa hapa zikiwa zimeunganishwa. Oanisha moja kwenye ukurasa wa [Remote Link].</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Mchezo wa skrini nzima ya kipekee huficha “{0}” kwenye {1}. Endesha mchezo kwa dirisha au bila mipaka.</value></data>
-  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Hakuna padi iliyochaguliwa. Chagua moja chini ya Pedi, au tengeneza moja kwa Padi Mpya.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Hakuna padi iliyochaguliwa. Chagua moja chini ya Padi, au tengeneza moja kwa Padi Mpya.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Padi iliyochaguliwa haipo tena. Chagua nyingine chini ya Padi.</value></data>
   <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Injini imesimamishwa. Padi huonekana injini inapoanza.</value></data>
   <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>skrini kuu</value></data>
   <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>skrini {0}</value></data>
-  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Pedi</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Padi</value></data>
   <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Hakuna padi bado. Padi Mpya hutengeneza moja kutoka kwa kianzio na kufungua Panga kwenye skrini.</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Padi Mpya</value></data>
-  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Pedi Inayoonyeshwa</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Padi Inayoonyeshwa</value></data>
   <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Kila wasifu hutunza yake. Padi iliyotengenezwa kwa Padi Mpya huwa padi inayoonyeshwa.</value></data>
   <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Hakuna</value></data>
   <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
-  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Pedi Iliyoondolewa</value></data>
-  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Jina la Pedi</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Padi Iliyoondolewa</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Jina la Padi</value></data>
   <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Panga</value></data>
   <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>Nakala ya {0}</value></data>
   <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Ondoa Padi</value></data>

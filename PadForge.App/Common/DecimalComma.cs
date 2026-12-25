@@ -7,6 +7,7 @@ using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
+using PadForge.Converters;
 
 namespace PadForge.Common
 {
@@ -21,7 +22,9 @@ namespace PadForge.Common
     /// on their keyboards.</para>
     ///
     /// <para>A box takes part when its Text is bound to a double, a float or
-    /// a decimal. Text, names and whole numbers keep their commas. Two kinds
+    /// a decimal, or shows a byte as a percent
+    /// (<see cref="BytePercentConverter"/>), which is typed as a decimal
+    /// too. Text, names and whole numbers keep their commas. Two kinds
     /// of number box stay out because they read the notation Windows is set
     /// to: Travel to Full Lock's counts, which are bound as text
     /// (MouseTravelLine.ParseCounts), and WPF-UI's NumberBox, which binds its
@@ -81,11 +84,13 @@ namespace PadForge.Common
         }
 
         /// <summary>True when what is typed into the box goes to a double, a
-        /// float or a decimal, nullable or not.</summary>
+        /// float or a decimal, nullable or not, or is a percent that
+        /// <see cref="BytePercentConverter"/> reads as a double.</summary>
         internal static bool ReadsADecimal(TextBox box)
         {
             BindingExpression binding = box.GetBindingExpression(TextBox.TextProperty);
             if (binding?.ResolvedSource is not object source || binding.ResolvedSourcePropertyName is not string name) return false;
+            if (binding.ParentBinding.Converter is BytePercentConverter) return true;
             Type type = TypeDescriptor.GetProperties(source)[name]?.PropertyType;
             if (type == null) return false;
             type = Nullable.GetUnderlyingType(type) ?? type;

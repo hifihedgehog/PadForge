@@ -34,10 +34,12 @@ namespace PadForge.Common.Input
         /// <summary>Adds every guid <paramref name="root"/> holds to
         /// <paramref name="into"/>.</summary>
         internal static void Collect(object root, HashSet<Guid> into)
-        {
-            var seen = new HashSet<object>(ReferenceEqualityComparer.Instance);
-            Walk(root, into, seen);
-        }
+            => Walk(root, text => Scan(text, into), into, new HashSet<object>(ReferenceEqualityComparer.Instance));
+
+        /// <summary>Hands every text <paramref name="root"/> holds to
+        /// <paramref name="read"/>, by the same walk.</summary>
+        internal static void EachText(object root, Action<string> read)
+            => Walk(root, read, null, new HashSet<object>(ReferenceEqualityComparer.Instance));
 
         /// <summary>Whether the walk reads the members of an object of type
         /// <paramref name="type"/>: the engine's types (mapping sets, rows,
@@ -115,17 +117,17 @@ namespace PadForge.Common.Input
             return false;
         }
 
-        private static void Walk(object value, HashSet<Guid> into, HashSet<object> seen)
+        private static void Walk(object value, Action<string> read, HashSet<Guid> into, HashSet<object> seen)
         {
             switch (value)
             {
                 case null:
                     return;
                 case string text:
-                    Scan(text, into);
+                    read(text);
                     return;
                 case Guid guid:
-                    if (guid != Guid.Empty) into.Add(guid);
+                    if (guid != Guid.Empty) into?.Add(guid);
                     return;
             }
             var type = value.GetType();
@@ -135,19 +137,19 @@ namespace PadForge.Common.Input
             {
                 foreach (DictionaryEntry entry in map)
                 {
-                    Walk(entry.Key, into, seen);
-                    Walk(entry.Value, into, seen);
+                    Walk(entry.Key, read, into, seen);
+                    Walk(entry.Value, read, into, seen);
                 }
                 return;
             }
             if (value is IEnumerable items)
             {
-                foreach (var item in items) Walk(item, into, seen);
+                foreach (var item in items) Walk(item, read, into, seen);
                 return;
             }
             if (!Walks(type)) return;
             foreach (var get in s_getters.GetOrAdd(type, Build))
-                Walk(get(value), into, seen);
+                Walk(get(value), read, into, seen);
         }
 
         private static void Scan(string text, HashSet<Guid> into)

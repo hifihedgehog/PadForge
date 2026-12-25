@@ -330,7 +330,7 @@
   <data name="Automation_Asked_Held" xml:space="preserve"><value>Maitenngel ti output ti key ken mouse nga itedna manipud iti window nga agtartaray a kas administrator</value></data>
   <data name="Automation_Ask_RunsProgram" xml:space="preserve"><value>Ipatarayna iti PadForge ti maysa a programa.</value></data>
   <data name="Automation_Ask_OpensPlace" xml:space="preserve"><value>Aglukat iti file, folder wenno web page.</value></data>
-  <data name="Automation_Ask_SendsInput" xml:space="preserve"><value>Ipatulodna iti PadForge dagiti key wenno input ti mouse iti Windows.</value></data>
+  <data name="Automation_Ask_SendsInput" xml:space="preserve"><value>Ipatulod ti PadForge dagiti key wenno input ti mouse iti Windows.</value></data>
   <data name="Automation_Ask_ImportsProfile" xml:space="preserve"><value>Mangiserrek iti profile manipud iti ruar ti PadForge.</value></data>
   <data name="Automation_Ask_Always" xml:space="preserve"><value>Agdamag kenka ti PadForge sakbay nga aramiden daytoy ti maysa a programa.</value></data>
   <data name="Search_Group_Dialogs" xml:space="preserve"><value>Dagiti dialog</value></data>
@@ -402,7 +402,7 @@
   <data name="Automation_Consent_CommandLine" xml:space="preserve"><value>Command line ti PadForge</value></data>
   <data name="Automation_Ask_SetsTo_Format" xml:space="preserve"><value>Ikeddengna ti {0} iti {1}</value></data>
   <data name="Automation_Ask_Network" xml:space="preserve"><value>Dumngeg iti network, tapno makadanon dagiti sabali a device iti daytoy a PC.</value></data>
-  <data name="Automation_Ask_HeadTrackingUdp" xml:space="preserve"><value>UDP input ti Head Tracking</value></data>
+  <data name="Automation_Ask_HeadTrackingUdp" xml:space="preserve"><value>UDP input ti Panag-track ti ulo</value></data>
   <data name="Automation_Ask_ProfileTurnsOn_Format" xml:space="preserve"><value>Isindi ti profile “{0}” ti {1}</value></data>
   <data name="Automation_Ask_Drivers" xml:space="preserve"><value>Baliwanna ti driver wenno HidHide, a pagtalkan dagiti sabali a programa ken game.</value></data>
   <data name="Automation_Ask_File_Format" xml:space="preserve"><value>File: {0}</value></data>
@@ -969,8 +969,8 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Lighting</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Lighting</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Ikabil ti batayan a kolor ti lightbar ken ti ugali ti audio iti naka-assign a pisikal a controller. Kanayon nga umuna ti isurat ti ay-ayam. Agandar dagiti settings ti user no awan ti ay-ayam a mangpatpataray iti lightbar.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>No naikabil iti Numero ti agay-ayam, ipakita ti pad bayat ti panaginanana ti identidad ti agay-ayam ti virtual controller-na: ti kolor ti agay-ayam ti Sony iti lightbar (1 asul, 2 nalabaga, 3 berde, 4 rosas) ken dagiti maitunos a player pip iti DualSense. Agpada a numero ti ipakita ti tunggal device iti isu met laeng a virtual controller. Alaen ti ay-ayam ti kontrol no mangisurat daytoy iti lighting. Ti aniaman a sabali a mode a naikabil ditoy ket mangsukat iti kolor ti agay-ayam, ket ti Naiddep ket mangpasipnget a naan-anay iti silaw.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Ikabil ti batayan a kolor ti lightbar ken ti ugali ti audio iti naka-assign a pisikal a controller. Agandar dagiti settings ti user no awan ti ay-ayam a mangpatpataray iti lightbar.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>No naikabil iti Numero ti agay-ayam, ipakita ti pad bayat ti panaginanana ti identidad ti agay-ayam ti virtual controller-na: ti kolor ti agay-ayam ti Sony iti lightbar (1 asul, 2 nalabaga, 3 berde, 4 rosas) ken dagiti maitunos a player pip iti DualSense. Agpada a numero ti ipakita ti tunggal device iti isu met laeng a virtual controller. Ti aniaman a sabali a mode a naikabil ditoy ket mangsukat iti kolor ti agay-ayam, ket ti Naiddep ket mangpasipnget a naan-anay iti silaw.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Silawan daytoy a virtual controller ti device babaen dagiti isu met laeng a mode nga adda iti lightbar ti DualSense, a naikabil ditoy para iti daytoy laeng a controller. Iti PlayStation a virtual controller, ti ay-ayam a mangisurat iti lightbar ket mangala iti kontrol a kas iti DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Kontrolen ti lighting daytoy a device</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Kontrol ti silaw</value></data>
@@ -1102,7 +1102,7 @@
   <data name="Pad_ResetScreenColorTop" xml:space="preserve"><value>I-reset ti ngato a pingir</value></data>
   <data name="Pad_ResetScreenColorWidth" xml:space="preserve"><value>I-reset ti kalawa</value></data>
   <data name="Pad_ResetScreenColorHeight" xml:space="preserve"><value>I-reset ti kangato</value></data>
-  <data name="Pad_ResetScreenColorMethod" xml:space="preserve"><value>I-reset ti maris</value></data>
+  <data name="Pad_ResetScreenColorMethod" xml:space="preserve"><value>I-reset ti kolor</value></data>
   <data name="Pad_ResetScreenColorSaturation" xml:space="preserve"><value>I-reset ti saturation</value></data>
   <data name="Pad_ResetScreenColorSmoothing" xml:space="preserve"><value>I-reset ti smoothing</value></data>
   <data name="Pad_Lighting_PaletteHeader" xml:space="preserve"><value>Palette</value></data>
@@ -1162,7 +1162,7 @@
   <data name="ManageProfiles_Delete" xml:space="preserve"><value>Ikkaten</value></data>
   <data name="ManageProfiles_ExportTitle" xml:space="preserve"><value>I-export ti preset a JSON</value></data>
   <data name="ManageProfiles_DeleteTitle" xml:space="preserve"><value>Ikkaten ti preset?</value></data>
-  <data name="ManageProfiles_DeleteConfirm_Format" xml:space="preserve"><value>Ti aniaman a controller a mangus-usar iti {0} ket agsubli iti Custom a entry. Saan a maisubli daytoy.</value></data>
+  <data name="ManageProfiles_DeleteConfirm_Format" xml:space="preserve"><value>Ti aniaman a controller a mangus-usar iti {0} ket agsubli iti Bukod a entry. Saan a maisubli daytoy.</value></data>
   <data name="ManageProfiles_StatusExported_Format" xml:space="preserve"><value>Na-export iti {0}</value></data>
   <data name="ManageProfiles_StatusExportFailed_Format" xml:space="preserve"><value>Napaay ti export: {0}</value></data>
   <data name="ManageProfiles_StatusDeleted_Format" xml:space="preserve"><value>Naikkat ti “{0}.”</value></data>
@@ -1251,7 +1251,7 @@
   <data name="Macro_Reset_InsetY" xml:space="preserve"><value>I-reset ti inset Y</value></data>
   <data name="Macro_Reset_RampStart" xml:space="preserve"><value>I-reset ti rugi ti ramp</value></data>
   <data name="Macro_Reset_RampEnd" xml:space="preserve"><value>I-reset ti gibus ti ramp</value></data>
-  <data name="Pad_Reset_AxisToButtonDeadZone" xml:space="preserve"><value>I-reset ti deadzone ti axis-to-button</value></data>
+  <data name="Pad_Reset_AxisToButtonDeadZone" xml:space="preserve"><value>I-reset ti deadzone ti axis agturong iti butones</value></data>
   <data name="Pad_KeepAwake_Reset_Enable" xml:space="preserve"><value>I-reset ti Taginayonen a nakariing</value></data>
   <data name="Pad_Audio_BufferLength" xml:space="preserve"><value>Kaatiddog ti audio buffer</value></data>
   <data name="Pad_Audio_Reset_BufferLength" xml:space="preserve"><value>I-reset ti kaatiddog ti audio buffer</value></data>
@@ -1851,7 +1851,7 @@
   <data name="Pad_ResetTouchpadSwipeTimeWindow" xml:space="preserve"><value>I-reset ti oras ti swipe</value></data>
   <data name="Pad_ResetTouchpadRadialZones" xml:space="preserve"><value>I-reset dagiti radial a zone</value></data>
   <data name="Pad_ResetTouchpadTouchSpots" xml:space="preserve"><value>I-reset dagiti spot ti sagid</value></data>
-  <data name="Pad_ResetTouchpadRadialZoneCount" xml:space="preserve"><value>I-reset ti bilang ti zone</value></data>
+  <data name="Pad_ResetTouchpadRadialZoneCount" xml:space="preserve"><value>I-reset ti bilang dagiti sona</value></data>
   <data name="Pad_ResetTouchpadRadialCenterDeadzone" xml:space="preserve"><value>I-reset ti deadzone ti tengnga</value></data>
 
   <!-- Mouse Output card -->
@@ -1962,7 +1962,7 @@
   <data name="Pad_Gyro" xml:space="preserve"><value>Gyro</value></data>
   <data name="Pad_Gyro_Header" xml:space="preserve"><value>Gyro</value></data>
   <data name="Pad_Gyro_Calibration_Header" xml:space="preserve"><value>Kalibrasion</value></data>
-  <data name="Pad_More_GyroSensitivity" xml:space="preserve"><value>Yunit, ibaliktad ti axis, Real-World Calibration</value></data>
+  <data name="Pad_More_GyroSensitivity" xml:space="preserve"><value>Yunit, ibaliktad ti axis, Kalibrasion ti pudno a lubong</value></data>
   <data name="Pad_Gyro_DegPerTurn_Format" xml:space="preserve"><value>≈ {0}° iti tunggal nga ikot</value></data>
   <data name="Settings_GyroAimEngageMode_Hold" xml:space="preserve"><value>Iggaman</value></data>
   <data name="Settings_GyroAimEngageMode_Toggle" xml:space="preserve"><value>Toggle</value></data>
@@ -2173,15 +2173,15 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
 
   <!-- ═══ Pad: Lighting reset tooltips ═══ -->
   <data name="Pad_ResetLedBrightness" xml:space="preserve"><value>I-reset ti lawag ti LED</value></data>
-  <data name="Pad_ResetPlayerPattern" xml:space="preserve"><value>I-reset ti pattern ti player</value></data>
+  <data name="Pad_ResetPlayerPattern" xml:space="preserve"><value>I-reset ti pattern ti agay-ayam</value></data>
   <data name="Pad_ResetMuteLedMode" xml:space="preserve"><value>I-reset ti mode ti LED ti mute</value></data>
   <data name="Pad_ResetLightbarPeriod" xml:space="preserve"><value>I-reset ti period</value></data>
   <data name="Pad_ResetLightbarRainbowBrightness" xml:space="preserve"><value>I-reset ti lawag</value></data>
   <data name="Pad_ResetLightbarInputHold" xml:space="preserve"><value>I-reset ti hold ti pulse</value></data>
   <data name="Pad_ResetLightbarInputDecay" xml:space="preserve"><value>I-reset ti decay ti pulse</value></data>
   <data name="Pad_ResetAudioLightbarSensitivity" xml:space="preserve"><value>I-reset ti sensitivity</value></data>
-  <data name="Pad_ResetAudioLowToMidPercent" xml:space="preserve"><value>I-reset ti beddeng ti nababa ken tengnga</value></data>
-  <data name="Pad_ResetAudioMidToHighPercent" xml:space="preserve"><value>I-reset ti beddeng ti tengnga ken nangato</value></data>
+  <data name="Pad_ResetAudioLowToMidPercent" xml:space="preserve"><value>I-reset ti beddeng ti nababa agingga iti katengngaan</value></data>
+  <data name="Pad_ResetAudioMidToHighPercent" xml:space="preserve"><value>I-reset ti beddeng ti katengngaan agingga iti nangato</value></data>
   <data name="Pad_ResetAudioCrossFadePercent" xml:space="preserve"><value>I-reset ti kaakaba ti crossfade</value></data>
   <data name="Pad_ResetLightbarRed" xml:space="preserve"><value>I-reset ti nalabaga</value></data>
   <data name="Pad_ResetLightbarGreen" xml:space="preserve"><value>I-reset ti berde</value></data>
@@ -2207,11 +2207,11 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Pad_InvertOutput" xml:space="preserve"><value>Baliktaden ti output</value></data>
   <data name="Pad_Mapping_Accel" xml:space="preserve"><value>Panagpardas</value></data>
   <data name="Pad_Mapping_Accel_Tooltip" xml:space="preserve"><value>Mapadakkel ti napardas a garaw iti daytoy nga input, ket saan a mabaliwan ti nabannayat a garaw. Ti 0 ket mangtalinaed a patag ti sungbat. Kadagiti row a naibatay iti stick, ditoy nga iyeg dagiti import ti mouse acceleration ti Steam.</value></data>
-  <data name="Pad_InvertOutput_Tooltip" xml:space="preserve"><value>Baliktadenna ti resulta daytoy nga input. Iti gubuayan a kagudua nga axis, ti kahon ti Invert ti mangpili no ania a kagudua ti axis ti mabasa, isu a daytoy ti kontrol a mangbaliktad iti turong ti output.</value></data>
-  <data name="Pad_Either_Tooltip" xml:space="preserve"><value>No nakasindi ti Half, agandar no naigaraw a nalabes iti deadzone iti aniaman a turong manipud iti tengnga (awan ti epekto ti Invert).</value></data>
-  <data name="Macro_SysVolumeHint" xml:space="preserve"><value>Agtultuloy nga ikabitna ti napili nga axis (0 agingga iti 100%) iti volume ti sistema ti Windows, a naiyannatop iti limit ti volume. Usaren a kadua ti trigger nga “Always”, wenno trigger ti butones/axis nga addaan “Bayat a maiggaman” + “Agingga a mabulos.”</value></data>
-  <data name="Macro_AppVolumeHint" xml:space="preserve"><value>Kontrolenna ti volume ti maysa nga aplikasion iti volume mixer ti Windows, a naiyannatop iti limit ti volume. Isurat ti nagan ti process (makita iti Task Manager). Usaren a kadua ti trigger nga “Always”, wenno trigger ti butones/axis nga addaan “Bayat a maiggaman” + “Agingga a mabulos.”</value></data>
-  <data name="Macro_MouseMoveHint" xml:space="preserve"><value>Agtultuloy nga ikabitna ti napili nga axis iti garaw ti mouse (wenno scroll). Usaren a kadua ti trigger nga “Always”, wenno trigger ti butones/axis nga addaan “Bayat a maiggaman” + “Agingga a mabulos.” Para iti stick-to-mouse, agaramid iti dua nga action: maysa para iti axis X, maysa para iti axis Y.</value></data>
+  <data name="Pad_InvertOutput_Tooltip" xml:space="preserve"><value>Baliktadenna ti resulta daytoy nga input. Iti gubuayan a kagudua nga axis, ti kahon ti Baliktaden ti mangpili no ania a kagudua ti axis ti mabasa, isu a daytoy ti kontrol a mangbaliktad iti turong ti output.</value></data>
+  <data name="Pad_Either_Tooltip" xml:space="preserve"><value>No nakasindi ti Kagudua, agandar no naigaraw a nalabes iti deadzone iti aniaman a turong manipud iti tengnga (awan ti epekto ti Baliktaden).</value></data>
+  <data name="Macro_SysVolumeHint" xml:space="preserve"><value>Agtultuloy nga ikabitna ti napili nga axis (0 agingga iti 100%) iti volume ti sistema ti Windows, a naiyannatop iti limit ti volume. Usaren a kadua ti trigger nga “Kanayon”, wenno trigger ti butones/axis nga addaan “Bayat a maiggaman” + “Agingga a mabulos.”</value></data>
+  <data name="Macro_AppVolumeHint" xml:space="preserve"><value>Kontrolenna ti volume ti maysa nga aplikasion iti volume mixer ti Windows, a naiyannatop iti limit ti volume. Isurat ti nagan ti process (makita iti Task Manager). Usaren a kadua ti trigger nga “Kanayon”, wenno trigger ti butones/axis nga addaan “Bayat a maiggaman” + “Agingga a mabulos.”</value></data>
+  <data name="Macro_MouseMoveHint" xml:space="preserve"><value>Agtultuloy nga ikabitna ti napili nga axis iti garaw ti mouse (wenno scroll). Usaren a kadua ti trigger nga “Kanayon”, wenno trigger ti butones/axis nga addaan “Bayat a maiggaman” + “Agingga a mabulos.” Para iti stick-to-mouse, agaramid iti dua nga action: maysa para iti axis X, maysa para iti axis Y.</value></data>
   <data name="Macro_InvertAxis" xml:space="preserve"><value>Baliktaden ti axis</value></data>
   <data name="Macro_ShowVolumeOsd" xml:space="preserve"><value>Ipakita ti indicator ti volume</value></data>
   <data name="Macro_AxisDirection" xml:space="preserve"><value>Turong</value></data>
@@ -2573,11 +2573,11 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Macro_Sound_Preview" xml:space="preserve"><value>Denggen</value></data>
   <data name="Macro_Sound_Volume_Label" xml:space="preserve"><value>Kapigsa ti uni</value></data>
   <data name="Macro_Sound_Loop" xml:space="preserve"><value>Ulit-ulitem agingga a maisardeng</value></data>
-  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>Ulit-ulitem ti uni agingga nga agandar ti aksion nga Isardeng dagiti uni, wenno para kadagiti macro a Bayat a maiggaman / Until Released, agingga a maibulos ti trigger</value></data>
+  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>Ulit-ulitem ti uni agingga nga agandar ti aksion nga Isardeng dagiti uni, wenno para kadagiti macro a Bayat a maiggaman / Agingga a mabulos, agingga a maibulos ti trigger</value></data>
   <data name="Pad_Audio_Mirror" xml:space="preserve"><value>Kopiaen ti audio ti sistema iti speaker ti controller</value></data>
   <data name="Pad_Audio_Engage_Label" xml:space="preserve"><value>Itokar ti nakopia nga audio</value></data>
   <data name="Pad_ResetMirrorEngageMode" xml:space="preserve"><value>I-reset ti mode ti panagandar</value></data>
-  <data name="Pad_ResetMirrorSource" xml:space="preserve"><value>I-reset ti taudan ti kopia</value></data>
+  <data name="Pad_ResetMirrorSource" xml:space="preserve"><value>I-reset ti gubuayan ti mirror</value></data>
   <data name="Pad_ResetMirrorEngageInput" xml:space="preserve"><value>I-reset ti input ti panagandar</value></data>
   <data name="Pad_ResetMirrorEngageRelease" xml:space="preserve"><value>I-reset ti pannakaitantan ti panagsardeng</value></data>
   <data name="Pad_Audio_Engage_Tooltip" xml:space="preserve"><value>No kaano nga agtokar ti nakopia nga audio a kas haptic a tono. Ikeddeng daytoy iti input a maig-iggaman wenno iti rumble ti ay-ayam tapno saan nga agvibrate a kanayon ti controller gapu iti musika.</value></data>
@@ -2616,7 +2616,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Pilien dagiti file ti uni para iti package</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Macro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Ti macro nga irugi daytoy a cell. Agandar ti bukod a mode ti trigger ti macro bayat a naandar ti cell.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Ti menu a lukatan daytoy a cell. Agrikep daytoy a menu, ket maluktan ti napili a menu a kasla napindut ti “Malukatan babaen ti” dayta a menu. Agrikep ti napili a menu babaen dagiti bukodna a setting. Bayat a saan nga aktibo ti layer-na, awan ti aramiden ti cell.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Ti menu a lukatan daytoy a cell. Agrikep daytoy a menu, ket maluktan ti napili a menu a kasla napindut ti “Malukatan babaen ti” dayta a menu. Agrikep ti napili a menu babaen dagiti bukodna a setting. Bayat a saan nga aktibo ti layer-na, awan ti aramiden ti cell. Maluktan laeng ti Radial a ring, Grid ti panagsagid wenno Hotbar no adda device iti daytoy a slot a makaiturong iti dayta a menu.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Pilien ti icon daytoy a cell: maysa nga emoji, maysa a banag manipud iti package ti icon, wenno maysa a file ti ladawan.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Awan ti icon</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Agpili iti icon</value></data>
@@ -2900,7 +2900,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Settings_Handheld" xml:space="preserve"><value>Dagiti butones ti handheld PC</value></data>
   <data name="Settings_HandheldDesc" xml:space="preserve"><value>Dagiti handheld gaming PC ken laptop ket addaan kadagiti butones a saan pulos nga ipakita ti operating system a kas controller: dagiti paddle iti likud, dagiti key ti menu, dagiti wheel, dagiti hotkey ti vendor. Isindi daytoy tapno maadal dagitoy iti maminsan babaen ti panangipindut, sa i-map dagitoy a kas iti aniaman a sabali a butones. Inayonna met ti bukod a gyroscope ti makina a kas device ti galaw.</value></data>
   <data name="Settings_HandheldEnable" xml:space="preserve"><value>Isindi dagiti butones ti handheld PC</value></data>
-  <data name="Settings_HandheldEnable_Tooltip" xml:space="preserve"><value>Agnayon iti device a Nailemmeng a butones ken device a Galaw ti sistema iti panid ti Devices. No naiddep, awan ti agandar.</value></data>
+  <data name="Settings_HandheldEnable_Tooltip" xml:space="preserve"><value>Agnayon iti device a Nailemmeng a butones ken device a Galaw ti sistema iti panid a Dagiti device. No naiddep, awan ti agandar.</value></data>
   <data name="DevObj_ConsumerDynamic_Format" xml:space="preserve"><value>Consumer {0}</value></data>
   <data name="Pad_MouseGestures_Header" xml:space="preserve"><value>Dagiti gesture ti mouse</value></data>
   <data name="Pad_MouseGestures_Desc" xml:space="preserve"><value>Iggaman ti butones ti gesture, i-flick, ket maysa nga aksion ti agandar no ibulosmo: kanigid, kannawan, ngato, baba, wenno plain a click iti baba ti distansia ti flick. I-map dagiti lima a gesture iti aniaman nga output wenno usaren dagitoy a kas trigger ti macro.</value></data>
@@ -2960,7 +2960,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="MacroAction_GuideLedBrightness_Tooltip" xml:space="preserve"><value>Ikeddengna ti lawag ti LED ti Guide wenno Home button para iti tunggal makabael a controller iti slot. Dagiti Xbox controller ket umawat iti daytoy babaen ti USB laeng.</value></data>
   <data name="Pad_ResetSensorBarPos" xml:space="preserve"><value>I-reset ti posision ti sensor bar</value></data>
   <data name="Pad_ResetSensorBarComp" xml:space="preserve"><value>I-reset ti bertikal nga offset</value></data>
-  <data name="Pad_ResetIrSmoothing" xml:space="preserve"><value>I-reset ti smoothing</value></data>
+  <data name="Pad_ResetIrSmoothing" xml:space="preserve"><value>I-reset ti panangpalinak</value></data>
   <data name="Pad_ResetAudioMirror" xml:space="preserve"><value>I-reset ti kopia ti audio</value></data>
   <data name="Pad_Mapping_TrimRate" xml:space="preserve"><value>Kapardas ti trim</value></data>
   <data name="Pad_Mapping_MotionMode" xml:space="preserve"><value>Mode ti galaw</value></data>
@@ -3378,9 +3378,9 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="RemoteLink_AssignmentDenied" xml:space="preserve"><value>Iti sabali a PC, ipalubos dagiti remote a panagbaliw ti assignment para iti daytoy a PC iti Remote Link &gt; Dagiti na-pair a PC.</value></data>
   <data name="RemoteLink_AssignmentUnavailable" xml:space="preserve"><value>Saan a magun-od ti device wenno ti koneksion. Ikonekta manen ken lukatan manen daytoy a window.</value></data>
   <data name="RemoteLink_AssignmentStale" xml:space="preserve"><value>Nagbaliw dagiti setting iti sabali a PC. Kitaen dagiti assignment ken padasem manen.</value></data>
-  <data name="RemoteLink_AssignmentTimeout" xml:space="preserve"><value>Saan a simmungbat ti sabali a PC. I-refresh tapno kitaen no naiyaplikar ti panagbaliw. Kasapulan ti dua a PC ti bersion a mangsuporta kadagiti remote nga assignment.</value></data>
-  <data name="RemoteLink_AssignmentNoDevices" xml:space="preserve"><value>Awan ti lokal a device a maibinbinglay. Ikonekta ti controller wenno lukatan ti web controller, sa i-refresh.</value></data>
-  <data name="RemoteLink_AssignmentNoSlots" xml:space="preserve"><value>Agaramid iti virtual controller iti sabali a PC, sa i-refresh.</value></data>
+  <data name="RemoteLink_AssignmentTimeout" xml:space="preserve"><value>Saan a simmungbat ti sabali a PC. Piliem ti Pabaruen tapno kitaen no naiyaplikar ti panagbaliw. Kasapulan ti dua a PC ti bersion a mangsuporta kadagiti remote nga assignment.</value></data>
+  <data name="RemoteLink_AssignmentNoDevices" xml:space="preserve"><value>Awan ti lokal a device a maibinbinglay. Ikonekta ti controller wenno lukatan ti web controller, sa piliem ti Pabaruen.</value></data>
+  <data name="RemoteLink_AssignmentNoSlots" xml:space="preserve"><value>Agaramid iti virtual controller iti sabali a PC, sa piliem ti Pabaruen.</value></data>
   <data name="RemoteLink_AssignmentBusy" xml:space="preserve">
     <value>Agur-uray iti sabali a PC…</value>
   </data>
@@ -3431,9 +3431,9 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Status_VcRedistUnsigned" xml:space="preserve"><value>Saan a pinirmaan ti Microsoft ti download ti Visual C++ Redistributable.</value></data>
   <data name="Status_MidiRuntimeHashMismatch" xml:space="preserve"><value>Saan nga agpada ti na-download a MIDI runtime ken ti naipablaak a SHA-256 daytoy.</value></data>
   <data name="Status_NoMidiRuntimeToRemove" xml:space="preserve"><value>Awan ti naikabil a runtime ti Windows MIDI Services.</value></data>
-  <data name="Status_VcRuntimeHeld" xml:space="preserve"><value>Adda programa a mangiggem a nakalukat iti daan a Visual C++ runtime, isu a saan a nasukatan ti Windows. Irikep dagiti sabali a programa ken pilien manen ti Install.</value></data>
+  <data name="Status_VcRuntimeHeld" xml:space="preserve"><value>Adda programa a mangiggem a nakalukat iti daan a Visual C++ runtime, isu a saan a nasukatan ti Windows. Irikep dagiti sabali a programa ken pilien manen ti Ikabil.</value></data>
   <data name="Status_VcRuntimeStillOld_Format" xml:space="preserve"><value>Daan pay laeng ngem {0} ti Visual C++ runtime kalpasan ti panagandar ti installerna.</value></data>
-  <data name="Status_VcRedistStillRunning" xml:space="preserve"><value>Agandar pay laeng ti installer ti Visual C++ Redistributable. Pilien manen ti Install no malpas.</value></data>
+  <data name="Status_VcRedistStillRunning" xml:space="preserve"><value>Agandar pay laeng ti installer ti Visual C++ Redistributable. Pilien manen ti Ikabil no malpas.</value></data>
   <data name="Status_NoOwnedSteamVRToRemove" xml:space="preserve"><value>Awan ti bukod a naikabil a SteamVR ti PadForge nga ikkaten.</value></data>
   <data name="Status_SteamVRFolderIsDriveRoot_Format" xml:space="preserve"><value>Drive root ti nairekord a folder ti SteamVR a {0}, isu a saan nga ikkaten ti PadForge.</value></data>
   <data name="Status_SteamVRNotRemoved_Format" xml:space="preserve"><value>Saan a naan-anay a naikkat ti SteamVR: adda pay laeng ti {0}. Irikep ti aniaman a mangus-usar iti SteamVR ken padasem manen.</value></data>
@@ -3648,7 +3648,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>pilien ti PadForge iti screen ti V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>iti screen ti V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>awan ti nasarakan a screen</value></data>
-  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, agur-uray iti kolor ti lightbar</value></data>
+  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, awan ti kolor ti lightbar</value></data>
   <data name="KeyboardScreens_Status_NoPicture_Format" xml:space="preserve"><value>{0}, awan ti napili a ladawan</value></data>
   <data name="KeyboardScreens_LgsShared_Format" xml:space="preserve"><value>Bayat nga agandar ti Logitech Gaming Software, ipakpakita ti tunggal screen iti daytoy a kita ti ladawan a naikeddeng para iti {0}.</value></data>
   <data name="DeviceType_KeyboardScreenKeys" xml:space="preserve"><value>Screen ti keyboard</value></data>
@@ -3711,7 +3711,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Falcon_Status_PickNotLoaded" xml:space="preserve"><value>Saan a nai-load ti dhd64.dll a pinilim, isu nga usaren ti PadForge ti kopia iti ngato.</value></data>
   <data name="Falcon_Status_Arm64" xml:space="preserve"><value>Agandar laeng ti library ti Force Dimension iti x64 a build ti PadForge.</value></data>
   <data name="Falcon_Status_LoadFailed" xml:space="preserve"><value>Nasarakan ti dhd64.dll ngem saan a nai-load.</value></data>
-  <data name="Falcon_Status_NotLibrary" xml:space="preserve"><value>Ti dayta a dhd64.dll ket saan a ti library ti Force Dimension a namnamaen ti PadForge.</value></data>
+  <data name="Falcon_Status_NotLibrary" xml:space="preserve"><value>Dayta a dhd64.dll ket saan nga isu ti library ti Force Dimension a namnamaen ti PadForge.</value></data>
   <data name="Falcon_Status_NoSdk" xml:space="preserve"><value>Awan ti Force Dimension SDK iti daytoy a PC. Alaem manipud iti panid ti download ti Force Dimension, wenno pilien ti dhd64.dll daytoy.</value></data>
   <data name="Falcon_Status_Rate_Format" xml:space="preserve"><value>agandar iti {0:0.0} kHz</value></data>
   <data name="Falcon_Status_Open" xml:space="preserve"><value>nakalukat</value></data>
@@ -3729,7 +3729,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Falcon_OpenDownload" xml:space="preserve"><value>Alaen ti SDK ti Force Dimension</value></data>
   <data name="Falcon_OpenDownload_Tooltip" xml:space="preserve"><value>Malukatan ti panid ti download ti SDK ti Force Dimension iti browsermo. I-load ti PadForge ti SDK nga ikabilmo, ken awan ti paset daytoy a naikabil iti PadForge.</value></data>
   <data name="Falcon_Reach_Format" xml:space="preserve"><value>Sakup: {0:0} mm kannigid ken kannawan, {1:0} mm ngato ken baba, {2:0} mm uneg ken ruar.</value></data>
-  <data name="Falcon_Calibrate_NotOpen" xml:space="preserve"><value>Kasapulan ti Calibrate a nakalukat daytoy a Falcon. Isindim ti Usaren ti Novint Falcon iti Settings ken isaksakmo ti Falcon.</value></data>
+  <data name="Falcon_Calibrate_NotOpen" xml:space="preserve"><value>Kasapulan ti I-calibrate a nakalukat daytoy a Falcon. Isindim ti Usaren ti Novint Falcon iti Settings ken isaksakmo ti Falcon.</value></data>
   <data name="Falcon_Calibrate_Running" xml:space="preserve"><value>Iyakarmo ti iggaman iti tunggal igid ti sakupna…</value></data>
   <data name="Falcon_Calibrate_Done_Format" xml:space="preserve"><value>Na-calibrate. {0}</value></data>
   <data name="Falcon_Calibrate_Partial_Format" xml:space="preserve"><value>Adda dagiti axis a saan a nakadanon iti umanay nga adayo ken agtalinaed ti daan a sakupda. {0}</value></data>
@@ -3793,10 +3793,10 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="TwitchChat_Approval_Streamer" xml:space="preserve"><value>Sika laeng</value></data>
   <data name="TwitchChat_Approval_Moderators" xml:space="preserve"><value>Sika ken dagiti moderatormo</value></data>
   <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>Sika, dagiti moderatormo wenno dua a sabali a viewer</value></data>
-  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Isardengna ti command nga agtoktokar, dalusanna ti pila ken saanna nga ikaskaso dagiti command ti chat agingga nga ituloymo.</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Isardengna ti command nga agtartaray, dalusanna ti pila ken saanna nga ikaskaso dagiti command ti chat agingga nga ituloymo.</value></data>
   <data name="TwitchChat_Skip" xml:space="preserve"><value>Labsan</value></data>
-  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Isardengna ti command nga agtoktokar. Mangrugi ti sumaruno iti pila.</value></data>
-  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Ikkatenna dagiti command nga aguray iti pila. Malpas ti agtoktokar.</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Isardengna ti command nga agtartaray. Mangrugi ti sumaruno iti pila.</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Ikkatenna dagiti command nga aguray iti pila. Malpas ti agtartaray.</value></data>
   <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>Ipatinggana ti bukod a kontrol nga innala ti viewer babaen ti !claim.</value></data>
   <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>Ikabil ti nagan ti channelmo.</value></data>
   <data name="TwitchChat_Status_Connecting_Format" xml:space="preserve"><value>Kumkumonekta iti chat ti {0}…</value></data>
@@ -3806,7 +3806,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>Naipasardeng.</value></data>
   <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>Inayon daytoy nga address iti OBS a kas browser source.</value></data>
   <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>Kasapulan ti ladawan ti Web Controller ken ti plain HTTP nga addressna. Isindim ti Mangted met iti plain HTTP iti panid ti Web Controller, iti Ad-adu pay. Umanay ti Daytoy a PC laeng para iti OBS iti daytoy a PC.</value></data>
-  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Agsisinnublat dagiti viewer babaen ti !claim ken lab-asanda ti command babaen ti !skip. Aguray iti pila dagiti 20 a kabaruan a command, ken agtokar ti tunggal command iti 10 a segundo iti kaatiddogna.</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Agsisinnublat dagiti viewer babaen ti !claim ken lab-asanda ti command babaen ti !skip. Aguray iti pila dagiti 20 a kabaruan a command, ken agtaray ti tunggal command iti 10 a segundo iti kaatiddogna.</value></data>
   <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>Tunggal sao ket butones iti linia ti Twitch Chat. I-type ti viewer daytoy buyogen ti exclamation mark.</value></data>
   <data name="TwitchChat_DialogHint" xml:space="preserve"><value>I-type dagiti viewer ti ! ken maysa a sao iti chat ti streammo, kas iti !jump. Tunggal sao ket butones iti linia ti Twitch Chat, a mai-map a kas iti aniaman nga input. Iggaman ti !a500ms ti A iti 500 ms, pinduten ti !a+b ti dua, ken pinduten ti !a b ti maysa kalpasan ti maysa.</value></data>
   <data name="TwitchChat_WordLabel" xml:space="preserve"><value>Sao</value></data>
@@ -3895,7 +3895,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Iti naituding nga oras</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Agingga a maisardeng</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Oras</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Agandar iti tunggal DualSense, DualSense Edge ken Flydigi Apex iti daytoy a slot. Umuna ti bukod a trigger effect ti ay-ayam ken ti trigger effect ti game mod, ket agsubli ti setting ti kard a Dagiti adaptive trigger no malpas ti effect. Manipud 0 dagiti zone no naka-inana agingga iti 9 no naguyod a naan-anay. Saan nga opisial a DualSense effect dagiti Bow, Galloping ken Machine, ket mabalin nga ikkaten dagitoy ti firmware update. Mariknan dagiti Xbox controller a naka-on ti Ipatarus dagiti vibration ti adaptive trigger dagiti agbibbibrar nga effect kas trigger rumble.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Agandar iti tunggal DualSense, DualSense Edge ken Flydigi Apex iti daytoy a slot. Umuna ti bukod a trigger effect ti ay-ayam ken ti trigger effect ti game mod, ket agsubli ti setting ti kard a Dagiti adaptive trigger no malpas ti effect. Manipud 0 dagiti zone no naka-inana agingga iti 9 no naguyod a naan-anay. Saan nga opisial a DualSense effect dagiti Bow, Galloping ken Makina, ket mabalin nga ikkaten dagitoy ti firmware update. Mariknan dagiti Xbox controller a naka-on ti Ipatarus dagiti vibration ti adaptive trigger dagiti agbibbibrar nga effect kas trigger rumble.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} iti {1} iti las-ud ti {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} iti {1} bayat a maiggaman</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} iti {1} agingga a maisardeng</value></data>
@@ -4053,7 +4053,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Patarayen dagiti motor ti trigger manipud iti bass ti audio ti sistema. Umuna ti pigsa ti trigger nga ipatulod ti ay-ayam bayat nga aktibo daytoy.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Patarayen dagiti motor ti trigger manipud iti audio</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Deadzone ti panagkiling, oryentasion ti controller</value></data>
-  <data name="Pad_MotionSteer_Subtitle" xml:space="preserve"><value>Dagiti setting para iti input a Kiling ti galaw: ikiling ti controller a kas iti manibela. I-map ti “Kiling ti galaw” iti axis ti stick iti Mappings.</value></data>
+  <data name="Pad_MotionSteer_Subtitle" xml:space="preserve"><value>Dagiti setting para iti input a Kiling ti galaw: ikiling ti controller a kas iti manibela. I-map ti “Kiling ti galaw” iti axis ti stick iti Dagiti mapping.</value></data>
   <data name="Pad_MotionSteer_Reset_All" xml:space="preserve"><value>I-reset ti panagmaneho babaen ti garaw</value></data>
   <data name="Mapping_FlickStickRight" xml:space="preserve"><value>Flick Stick (Kannawan a stick)</value></data>
   <data name="Mapping_FlickStickLeft" xml:space="preserve"><value>Flick Stick (Kannigid a stick)</value></data>
@@ -4339,7 +4339,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Awan ti napili a pad. Mangpili iti maysa iti Dagiti pad, wenno mangaramid babaen ti Baro a pad.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Awanen ti napili a pad. Mangpili iti sabali iti Dagiti pad.</value></data>
   <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Nakasardeng ti engine. Agparang ti pad inton mangrugi daytoy.</value></data>
-  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>ti kangrunaan a display</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>kangrunaan a display</value></data>
   <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>display {0}</value></data>
   <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Dagiti pad</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Baro a pad</value></data>
@@ -4365,7 +4365,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Devices_More_TestInputs" xml:space="preserve"><value>Tunggal axis, button ken sensor</value></data>
   <data name="Devices_More_ScriptNames" xml:space="preserve"><value>Dagiti kontrolna babaen kadagiti nagan nga us-usaren dagiti script</value></data>
   <data name="Devices_Pressed_Format" xml:space="preserve"><value>Naipindut: {0}</value></data>
-  <data name="Devices_Details_FoldHint" xml:space="preserve"><value>Dagiti ID, dalan, kabaelan, Force Raw Joystick Mode</value></data>
+  <data name="Devices_Details_FoldHint" xml:space="preserve"><value>Dagiti ID, dalan, kabaelan, Piliten ti raw joystick mode</value></data>
   <data name="Devices_Details_FoldHintShort" xml:space="preserve"><value>Dagiti ID, dalan, kabaelan</value></data>
   <data name="Devices_CopyDetails" xml:space="preserve"><value>Kopiaen dagiti detalye</value></data>
   <data name="Devices_Detail_Product" xml:space="preserve"><value>Produkto</value></data>
@@ -4602,7 +4602,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="DreamcastScreen_Subtitle" xml:space="preserve"><value>Awan ti dumanon iti port agingga a idulinmo.</value></data>
   <data name="Devices_Detail_Battery" xml:space="preserve"><value>Baterya</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Live: {0} iti {1}</value></data>
-  <data name="Macro_EmptyHint" xml:space="preserve"><value>Mangpili iti macro iti listaan, wenno ipindot ti + iti abay ti Macros tapno mangaramid iti maysa.</value></data>
+  <data name="Macro_EmptyHint" xml:space="preserve"><value>Mangpili iti macro iti listaan, wenno ipindot ti + iti abay ti Dagiti macro tapno mangaramid iti maysa.</value></data>
   <data name="Profiles_Starters" xml:space="preserve"><value>Dagiti panangrugi a profile</value></data>
   <data name="Profiles_StartersHint" xml:space="preserve"><value>Nakasagana a profile para iti intero a genre. Agpili iti maysa, isaad ti aniaman a controller, ket agay-ayam.</value></data>
   <data name="Profiles_AutoSwitch" xml:space="preserve"><value>Isukat dagiti profile babaen ti ay-ayam</value></data>
@@ -4626,7 +4626,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Home_Stage_On_Format" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="Home_Stage_LeftStick" xml:space="preserve"><value>Kannigid a stick</value></data>
   <data name="Home_Stage_RightStick" xml:space="preserve"><value>Kannawan a stick</value></data>
-  <data name="Home_MoreExtras" xml:space="preserve"><value>{0} pay iti [Extras]. Nakaiddep ti extra agingga nga isindim.</value></data>
+  <data name="Home_MoreExtras" xml:space="preserve"><value>{0} pay iti [Dagiti extra]. Nakaiddep ti extra agingga nga isindim.</value></data>
   <data name="Home_OpenExtras" xml:space="preserve"><value>Lukatan dagiti extra</value></data>
   <data name="Home_ShowQr" xml:space="preserve"><value>Ipakita ti QR</value></data>
   <data name="Home_Offer_Format" xml:space="preserve"><value>Nakakonekta ti {0} ken saan a mausar.</value></data>
@@ -4689,7 +4689,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Pad_Steering_Lock_PaletteEmpty" xml:space="preserve"><value>Agnayon kadagiti maris a lasaten, maysa iti tunggal lock.</value></data>
   <data name="Pad_Steering_Reset_LightbarHold" xml:space="preserve"><value>I-reset ti hold ti lightbar</value></data>
   <data name="Pad_Pointer_Header" xml:space="preserve"><value>Pointer ti IR</value></data>
-  <data name="Pad_Pointer_Subtitle" xml:space="preserve"><value>Iturong daytoy a Wii Remote iti screen babaen ti IR camera-na. Masapul ti sensor bar, wenno dua nga infrared LED, iti ngato wenno baba ti display. I-calibrate daytoy kas light gun iti panid ti Devices tapno maitudo ti eksakto a lugar. Ti na-calibrate a remote ket saanna nga ikaskaso ti Puesto ti sensor bar ken Vertical nga offset.</value></data>
+  <data name="Pad_Pointer_Subtitle" xml:space="preserve"><value>Iturong daytoy a Wii Remote iti screen babaen ti IR camera-na. Masapul ti sensor bar, wenno dua nga infrared LED, iti ngato wenno baba ti display. I-calibrate daytoy kas light gun iti panid a Dagiti device tapno maitudo ti eksakto a lugar. Ti na-calibrate a remote ket saanna nga ikaskaso ti Puesto ti sensor bar ken Vertical nga offset.</value></data>
   <data name="Pad_Pointer_SensorBar" xml:space="preserve"><value>Puesto ti sensor bar</value></data>
   <data name="Pad_Pointer_SensorBar_Centered" xml:space="preserve"><value>Naitengnga</value></data>
   <data name="Mapping_UnknownDevice" xml:space="preserve"><value>Di nailasin a device</value></data>
@@ -4744,13 +4744,13 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Panagrugi ken panangpabassit.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Pabassiten iti system tray</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Irikep iti system tray</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Agtalinaed nga agtartaray ti PadForge no i-click-mo ti Close wenno ipindotmo ti Alt+F4. Usarem ti Exit iti menu ti system tray tapno rumuar.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Agtalinaed nga agtartaray ti PadForge no i-click-mo ti Close wenno ipindotmo ti Alt+F4. Usarem ti Rummuar iti menu ti system tray tapno rumuar.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Agtalinaed ti PadForge iti notification area no pabassitem ti window, imbes nga iti taskbar.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Mangrugi ti PadForge iti system tray, wenno a napabassit iti taskbar no naiddep ti Pabassiten iti system tray. Agtaray ken ag-map a kas kadawyan.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Automatiko nga irugi ti PadForge no sumrekka iti Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>Agtaray ti PadForge manipud iti {0}.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Kanayon nga ipakita iti system tray</value></data>
-  <data name="Settings_AlwaysShowTrayIconTip" xml:space="preserve"><value>Agtalinaed a makita ti tray icon bayat a nakalukat ti window, tapno ti Exit iti menu-na ket kanayon a maysa laeng nga click.</value></data>
+  <data name="Settings_AlwaysShowTrayIconTip" xml:space="preserve"><value>Agtalinaed a makita ti tray icon bayat a nakalukat ti window, tapno ti Rummuar iti menu-na ket kanayon a maysa laeng nga click.</value></data>
   <data name="Settings_Updates" xml:space="preserve"><value>Dagiti update</value></data>
   <data name="Settings_UpdatesDesc" xml:space="preserve"><value>Agsapul iti GitHub kadagiti baro a bersion ti PadForge ken ikabil dagitoy manipud ditoy, ken i-update ti database ti controller. GitHub laeng ti kontaken ti PadForge (api.github.com, github.com ken dagiti download server-na, ken raw.githubusercontent.com para iti database ti controller), ken ti address nga inkeddengmo iti Pagi-downloadan ti linia ti Database ti controller. Ti laeng data nga ipatulodna ket ti bukodna a numero ti bersion ken, para iti database ti controller, ti tag nga inted ti server iti naudi a download.</value></data>
   <data name="Settings_CheckForUpdates" xml:space="preserve"><value>Automatiko nga agsapul kadagiti update</value></data>
@@ -4785,7 +4785,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Main_Nintendo_Max_Format" xml:space="preserve"><value>Nintendo (agingga iti {0})</value></data>
   <data name="Main_Extended_Max_Format" xml:space="preserve"><value>Extended (agingga iti {0})</value></data>
   <data name="Main_KBM_Max_Format" xml:space="preserve"><value>Keyboard + Mouse (agingga iti {0})</value></data>
-  <data name="Main_MIDI_NotRunning" xml:space="preserve"><value>MIDI (saan nga agtartaray, kitaem ti Windows MIDI Services iti Settings, iti baba ti Drivers)</value></data>
+  <data name="Main_MIDI_NotRunning" xml:space="preserve"><value>MIDI (saan nga agtartaray, kitaem ti Windows MIDI Services iti Settings, iti baba ti Dagiti driver)</value></data>
   <data name="Main_MIDI_Max_Format" xml:space="preserve"><value>MIDI (agingga iti {0})</value></data>
   <data name="Main_VR_RequiresSteamVR" xml:space="preserve"><value>VR (kasapulan ti SteamVR)</value></data>
   <data name="Main_VR_Max_Format" xml:space="preserve"><value>VR (agingga iti {0})</value></data>
@@ -4794,7 +4794,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Status_HidHideRefusedPadForge" xml:space="preserve"><value>Linapdan ti HidHide ti PadForge iti maysa a device nga inlemmeng ti PadForge, isu a saanen nga ilemlemmeng ti PadForge dagiti device.</value></data>
   <data name="Status_HidHideInverse" xml:space="preserve"><value>Naka-on ti Inverse application cloak ti HidHide, isu nga awan ti device nga ilemlemmeng ti PadForge.</value></data>
   <data name="Status_UninstallingMidi" xml:space="preserve"><value>Ik-ikkaten ti Windows MIDI Services runtime…</value></data>
-  <data name="Status_MidiNotRunning_Format" xml:space="preserve"><value>Saan a nangrugi ti {0} gapu ta saan nga agtartaray ti MIDI. Kitaem ti Windows MIDI Services iti Settings, iti baba ti Drivers.</value></data>
+  <data name="Status_MidiNotRunning_Format" xml:space="preserve"><value>Saan a nangrugi ti {0} gapu ta saan nga agtartaray ti MIDI. Kitaem ti Windows MIDI Services iti Settings, iti baba ti Dagiti driver.</value></data>
   <data name="Status_MidiCreateFailed_Format" xml:space="preserve"><value>Saan a nangrugi ti {0} gapu ta saan nga inaramid ti Windows MIDI Services ti bukodna a port.</value></data>
   <data name="Status_MidiPortNotPicked_Format" xml:space="preserve"><value>Awan ti Port ti output ti {0}. Mangpili iti maysa iti panidna.</value></data>
   <data name="Status_MidiPortNotConnected_Format" xml:space="preserve"><value>Saan a nakakonekta ti Port ti output “{1}” ti {0}. Mangrugi ti slot no agsubli ti port.</value></data>
@@ -4915,7 +4915,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>ken {0} pay</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} iti {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>No awan ti sungbat iti uneg ti {0}, maibilang a saan.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Mausar iti OpenTrack ken iti aniaman a tracker nga agipatulod iti UDP output-na wenno agsurat iti FreeTrack 2.0 shared memory, ken iti OpenXR runtime iti daytoy a makina a makapataray iti sesion iti likud.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Mausar iti OpenTrack ken iti aniaman a tracker nga agipatulod iti UDP output ti OpenTrack wenno agsurat iti FreeTrack 2.0 shared memory, ken iti OpenXR runtime iti daytoy a makina a makapataray iti sesion iti likud.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Basaen dagiti Logitech G-Key</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Basaenna dagiti G-key babaen ti Logitech G-key SDK. Kasapulan nga agtartaray ti Logitech Gaming Software 8.55 wenno nabarbaro. Iti dayta a software, iguyod ti G-key command iti tunggal key iti PadForge profile. Pagbalinem a persistent dayta a profile, ta no saan, dumanon laeng dagiti key iti PadForge no adda iti sango ti window-na. Ti G600 wenno G300 a mouse ket nasken met a saan nga adda iti on-board memory mode.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>Awan ti Logitech G-key SDK iti daytoy a makina. Maikabil daytoy a kadua ti Logitech Gaming Software 8.55 wenno nabarbaro.</value></data>
@@ -4958,7 +4958,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="RemoteLink_PairTitle" xml:space="preserve"><value>I-pair iti sabali a PC?</value></data>
   <data name="RemoteLink_PairPrompt" xml:space="preserve"><value>Kitaem no agpada ti kodigo a maipakita iti dua a screen.</value></data>
   <data name="RemoteLink_Pair" xml:space="preserve"><value>I-pair</value></data>
-  <data name="Settings_ControllerDatabaseDesc" xml:space="preserve"><value>Ti Update Now ket mangi-download iti database ti controller ti komunidad (SDL_GameControllerDB) manipud iti GitHub, wenno manipud iti address a naikeddeng iti baba ti Ad-adu pay, ken idulinna, iti settings file, dagiti mapping nga awan iti daytoy a bersion ti PadForge. Mausarda a dagus. Manipud iti sabali nga address, baro laeng a mapping ti idulinna. Ti baro a mapping ket umuna a mausar laeng para iti controller nga ipadamag ti SDL a kas gamepad wenno awan ti espesipiko a tipona, nga awan ti sabali a mangbasa a kas gamepad, saan a naitudingan ken saan nga adda iti Force Raw Joystick Mode. No mausaren, agtalinaed a mausar uray kalpasan a maitudingan ti controller. Ikkaten ti reset dagiti na-download a mapping ken isublina ti Pagi-downloadan iti file ti komunidad, nga i-download ti sumaruno nga Update Now. Agtalinaed dagiti bukodmo a linia, iti baba ti Ad-adu pay.</value></data>
+  <data name="Settings_ControllerDatabaseDesc" xml:space="preserve"><value>Ti Update Now ket mangi-download iti database ti controller ti komunidad (SDL_GameControllerDB) manipud iti GitHub, wenno manipud iti address a naikeddeng iti baba ti Ad-adu pay, ken idulinna, iti settings file, dagiti mapping nga awan iti daytoy a bersion ti PadForge. Mausarda a dagus. Manipud iti sabali nga address, baro laeng a mapping ti idulinna. Ti baro a mapping ket umuna a mausar laeng para iti controller nga ipadamag ti SDL a kas gamepad wenno awan ti espesipiko a tipona, nga awan ti sabali a mangbasa a kas gamepad, saan a naitudingan ken saan nga adda iti “Piliten ti raw joystick mode”. No mausaren, agtalinaed a mausar uray kalpasan a maitudingan ti controller. Ikkaten ti reset dagiti na-download a mapping ken isublina ti Pagi-downloadan iti file ti komunidad, nga i-download ti sumaruno nga Update Now. Agtalinaed dagiti bukodmo a linia, iti baba ti Ad-adu pay.</value></data>
   <data name="Settings_ControllerDatabaseUpdating" xml:space="preserve"><value>Ag-update…</value></data>
   <data name="Update_Checking" xml:space="preserve"><value>Agsapsapul kadagiti update…</value></data>
   <data name="Update_UpToDate_Format" xml:space="preserve"><value>Kabaruan ti PadForge {0}.</value></data>
@@ -5007,7 +5007,7 @@ Adda kopia ti napalabas a bersion iti daytoy a folder: {1}</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ken DependencyInjection.Abstractions, a nangibangonan ti MCP C# SDK, babaen ti Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Dagiti reperensia ti Remote Play</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>No kasano nga ipatulod ti Remote Play ti ladawan ken ti uni, umawat iti input ken agkonekta, a nabasa manipud iti Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ken ti nICEr-na (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) ken ZeroTier (MPL-2.0). Dokumentasion laeng, awan ti code a naikabil.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>No kasano nga ipatulod ti Remote Play ti ladawan ken ti uni, umawat iti input ken agkonekta, a nabasa manipud iti Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ken ti nICEr-na (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) ken ZeroTier (MPL-2.0). Dokumentasion laeng, awan ti code a naikabil.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Dagiti reperensia ti RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Dagiti overlay a maipakita babaen ti RivaTuner Statistics Server, a naisurat iti layout ti RTSSSharedMemory.h ti RivaTuner SDK (awan ti naipablaak a lisensia) kas iti panangisurat ti CapFrameX (MIT) ken RTSSSharedMemoryNET (LGPL-3.0), ken kas iti panangpaandar ti Handheld Companion ken steam-deck-tools (CC BY-NC-SA 4.0). Dokumentasion laeng, awan ti code a naikabil.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Dagiti reperensia ti nagpirma iti programa</value></data>
@@ -5119,17 +5119,18 @@ Adda kopia ti napalabas a bersion iti daytoy a folder: {1}</value></data>
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>Idulin ti reWASD dagiti crosshair-na iti bukodna a setting, saan nga iti config. Isaganam ti bukodmo iti panid ti Crosshair.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Saan a nairaman ti jitter ken gungon ti stick.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Saan a nairaman dagiti analog actuation point ti key.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>Impatulod ti reWASD daytoy a controller iti sabali a device babaen ti adapter. Itokar ti PadForge daytoy iti daytoy a PC, ken ipatulod ti Remote Link daytoy iti sabali a PC nga agpaandar iti PadForge.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>Impatulod ti reWASD daytoy a controller iti sabali a device babaen ti adapter. Usaren ti PadForge daytoy iti daytoy a PC, ken ipatulod ti Remote Link daytoy iti sabali a PC nga agpaandar iti PadForge.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>Dua a stick ti basaen ti PadForge, ket mangnagan daytoy iti maikatlo.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Saan a nairaman ti emulation ti manibela. I-map ti manibela iti Dagiti mapping.</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Saan a nairaman daytoy a setting: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>Linapdan ti reWASD dagitoy nga input a dumanon iti Windows. Isindim ti Lapdan dagiti na-map nga input para iti {0} iti panid a Dagiti device, a mangpasardeng kadagiti i-map daytoy a profile.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Iti reWASD, dumanon pay laeng ti {0} iti Windows gapu ta i-map daytoy ti file nga awan ti unmap. No nakasindi ti Lapdan dagiti na-map nga input, lapdan daytoy ti PadForge.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Nagbalin dagiti sub-menu-na a bukod a menu. Maluktan ti tunggal maysa no bay-am ti stick iti slot-na.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Nagbalin dagiti sub-menu-na a bukod a menu. Maluktan ti tunggal maysa no bay-am iti slot-na.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Agandar no bay-am wenno no agpatingga ti layer. Saan a nausar ti butones nga Apply ti reWASD.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Pagsinaen daytoy a file ti dua a controller. Iti PadForge, aniaman a controller iti slot ti mangpaandar kadagitoy a mapping.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Saan a nairaman ti kapardas ti garaw wenno ti flick.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Saan a nairaman dagitoy. Ikeddengmo ida iti Garaw ken sagid.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Awan ti mangluk-at iti daytoy a layer iti daytoy a file. Iti Dagiti mapping, i-right-click ti layer ken pilien ti Configure Activator.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Awan ti mangluk-at iti daytoy a layer iti daytoy a file. Iti Dagiti mapping, i-right-click ti layer ken pilien ti I-configure ti activator.</value></data>
   <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>Inkabil ti DS4Windows ti pointer iti ayan ti itudtudo ti stick. Iti PadForge, iyalis ti stick ti pointer.</value></data>
   <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>Basaen ti {0} ti stick sakbay ti panagpusipusna. Binasa ti DS4Windows daytoy kalpasanna.</value></data>
   <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>Basaen ti {0} ti anggulo ti stick sakbay dagiti zone ken kurbana. Binasa ti DS4Windows daytoy kalpasanna.</value></data>
@@ -5237,8 +5238,9 @@ Adda kopia ti napalabas a bersion iti daytoy a folder: {1}</value></data>
   <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Sumaruno</value></data>
   <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>I-reset ti kontrol</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>I-reset ti layout</value></data>
-  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>I-reset ti Opens With</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>I-reset ti “Malukatan babaen ti”</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Lukatan para kadagiti kahon ti teksto</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Kadagiti Windows app ken browser, nga awan ti mapindut a butones. Aramiden dagiti ay-ayam dagiti bukodda a kahon ti teksto, ket saan a lukatan dagitoy ti keyboard.</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Kontrol ti keyboard</value></data>
   <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Nairekord amin a kontrol ti keyboard.</value></data>
   <data name="Menu_Reset_KeyboardControls" xml:space="preserve"><value>I-reset dagiti kontrol ti keyboard</value></data>
@@ -5522,12 +5524,12 @@ Adda kopia ti napalabas a bersion iti daytoy a folder: {1}</value></data>
   <data name="Web_SignIn_Code" xml:space="preserve"><value>Iti PC-mo, agdamag ti card ti saludsod ti PadForge maipapan iti daytoy a sign-in. Ipalubos laeng sadiay no ipakita ti card daytoy a code:</value></data>
   <data name="Web_SignIn_Moves" xml:space="preserve"><value>Agtuloy a bukodna daytoy a panid no sumungbatka iti PC.</value></data>
   <data name="Web_SignIn_LocalWarning" xml:space="preserve"><value>Agsubli daytoy a sign-in iti programa iti PC-mo, ken aniaman a programa sadiay ket mabalinna a tunten dayta nga address.</value></data>
-  <data name="Web_SignIn_NotAccepting" xml:space="preserve"><value>Saan nga umaw-awat ti PadForge iti baro a web assistant ita. Iti PC-mo, lukatam ti PadForge, mapan iti Dagiti extra, Automation, ken iti baba ti Dagiti assistant iti web, pinduten ti Rugian ti panangawat. Sa ag-sign in manen.</value></data>
+  <data name="Web_SignIn_NotAccepting" xml:space="preserve"><value>Saan nga umaw-awat ti PadForge iti baro a web assistant ita. Iti PC-mo, lukatam ti PadForge, mapan iti Dagiti extra, Automasion, ken iti baba ti Dagiti assistant iti web, pinduten ti Rugian ti panangawat. Sa ag-sign in manen.</value></data>
   <data name="Web_SignIn_CannotGoOn" xml:space="preserve"><value>Saan a makatuloy daytoy a sign-in. Inayon manen ti address ti PadForge iti assistant ken ag-sign in.</value></data>
   <data name="Web_SignIn_Expired" xml:space="preserve"><value>Nalpasen daytoy a sign-in. Ag-sign in manen manipud iti assistant.</value></data>
   <data name="Web_Helper_Why_NotStarted" xml:space="preserve"><value>Saan a rinugian ti Windows</value></data>
   <data name="Web_Helper_Why_Ended_Format" xml:space="preserve"><value>nalpas iti code {0}</value></data>
-  <data name="Web_Helper_AutomationOff" xml:space="preserve"><value>Automation is off, isu nga awan ti web assistant a makadanon iti PadForge. Mangrugi ti web helper no nakasindi ti Automation.</value></data>
+  <data name="Web_Helper_AutomationOff" xml:space="preserve"><value>Nakaiddep ti Automasion, isu nga awan ti web assistant a makadanon iti PadForge. Mangrugi ti web helper no nakasindi ti Automasion.</value></data>
   <data name="Extras_Automation_Scripts_Checking" xml:space="preserve"><value>Mangsuksukimat…</value></data>
   <data name="Extras_Automation_Scripts_Installing" xml:space="preserve"><value>Mangik-ikabil…</value></data>
   <data name="Extras_Automation_Scripts_CheckFailed_Format" xml:space="preserve"><value>Saan a nasukimat ti PadForge daytoy: {0}</value></data>
@@ -5571,7 +5573,7 @@ Adda kopia ti napalabas a bersion iti daytoy a folder: {1}</value></data>
   <data name="Net_Port_NoReservation_Format" xml:space="preserve"><value>Awan ti reserbasion nga iggem ti Windows para iti helper ti PadForge iti port {0}. Iddepem ken isindim manen daytoy, ket aramiden manen ti PadForge dayta.</value></data>
   <data name="Net_Port_Failed_Format" xml:space="preserve"><value>Saan a nakadengngeg ti helper ti PadForge iti port {0}. Baliwam ti port, wenno iddepem ken isindim manen daytoy.</value></data>
   <data name="Net_Helper_Retrying_Format" xml:space="preserve"><value>Nagsardeng ti helper ti PadForge ({0}). Padpadasen latta ti PadForge a rugian daytoy.</value></data>
-  <data name="Net_Helper_AutomationOff" xml:space="preserve"><value>Automation is off, isu nga awan ti assistant iti daytoy a network a makadanon iti PadForge. Mangrugi ti helper no nakasindi ti Automation.</value></data>
+  <data name="Net_Helper_AutomationOff" xml:space="preserve"><value>Nakaiddep ti Automasion, isu nga awan ti assistant iti daytoy a network a makadanon iti PadForge. Mangrugi ti helper no nakasindi ti Automasion.</value></data>
   <data name="Net_NoAddress" xml:space="preserve"><value>Awan ita ti address daytoy a PC iti pribado a network.</value></data>
   <data name="Net_Keys_Label" xml:space="preserve"><value>Dagiti assistant iti daytoy a network</value></data>
   <data name="Net_Key_Line_Format" xml:space="preserve"><value>{0}. Naaramid ti key-na {1}, maudi a nausar {2}.</value></data>
@@ -5831,14 +5833,15 @@ Kayatmo kadi nga i-uninstall ti PadForge dagitoy ita? Kasapulan daytoy ti pammal
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Saan a makaaramid daytoy a network kadagiti direkta a koneksion (kasla mobile hotspot wenno carrier-grade NAT daytoy). Lumasat ngarud ti link iti maysa a relay, a mangnayon iti panaguray. Maliklikan dayta babaen ti VPN a kas iti ZeroTier, wenno ti broadband iti balay.</value></data>
   <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Lapdan ti {0}</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Taginayonen ti kolor ti ay-ayam</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>No kasano kabayag a taginayonen daytoy a device ti silaw nga inkabil ti ay-ayam, a mabilang manipud iti maudi nga output ti ay-ayam iti aniaman a kita, agraman ti rumble. Kalpasanna, agsubli ti kolor ti agay-ayam. Ti “Agingga nga agrikep ti ay-ayam” ket taginayonenna ti silaw agingga nga agsardeng ti programa ti ay-ayam. No saan a maammuan ti PadForge no ania dayta a programa, taginayonenna ti silaw iti 15 a segundo.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>No kasano kabayag a taginayonen daytoy a device ti silaw nga inkabil ti ay-ayam, a mabilang manipud iti maudi nga output ti ay-ayam iti aniaman a kita, agraman ti rumble. Kalpasanna, agsubli ti kolor ti agay-ayam. Ti “Agingga nga agrikep ti ay-ayam” ket taginayonenna ti silaw bayat nga agan-andar ti programa ti ay-ayam, ken iti di nakurkurang ngem 15 a segundo kalpasan ti maudi nga output ti ay-ayam. No saan a maammuan ti PadForge no ania dayta a programa, agtalinaed ti silaw iti dayta a 15 a segundo.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Agingga nga agrikep ti ay-ayam</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Lukatan ti menu: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Lukatanna ti maysa kadagiti menu daytoy a slot a kasla napindut ti “Malukatan babaen ti” dayta a menu. Agrikep ti menu a nakalukat iti daytoy a slot, ken agrikep ti baro babaen dagiti bukodna a setting. Bayat a saan nga aktibo ti layer-na, awan ti mapasamak.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Lukatanna ti maysa kadagiti menu daytoy a slot a kasla napindut ti “Malukatan babaen ti” dayta a menu. Agrikep ti menu a nakalukat iti daytoy a slot, ken agrikep ti baro babaen dagiti bukodna a setting. Bayat a saan nga aktibo ti layer-na, awan ti mapasamak. Maluktan laeng ti Radial a ring, Grid ti panagsagid wenno Hotbar no adda device iti daytoy a slot a makaiturong iti dayta a menu.</value></data>
   <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Maysa a cell ti {0} ti manglukat iti menu</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Aniaman nga input iti device a naituding iti daytoy a slot, agraman ti gesture ti touchpad wenno cell ti menu, wenno dua a sabay a maiggaman. Ti Opens On ti mangikeddeng no kasano a ti pindutna ket manglukat ken mangrikep iti menu, ket ti “Iturong babaen ti” ket iyakarna laengen ti naitampok a cell. No awan ti naikabil iti “Malukatan babaen ti”, ibaga ti linia iti babana no ania ti manglukat iti menu.</value></data>
   <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Mangi-record iti aniaman a dua nga axis tapno maiturong ti menu, a tunggal maysa ket maiduron a lumabes iti Engage Deadzone. No kasta ti ibaga ti linia iti baba ti “Malukatan babaen ti”, dayta a panangiduron ket lukatanna met ti menu. Kastoy ti panangpaandar iti menu dagiti joystick, manibela, ken dadduma pay a device a saan a gamepad.</value></data>
   <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Para kadagiti stick, no kasano kaadayo ti panangiduron sakbay a maitampok dagiti cell ti ring, ken sakbay a malukatan ti menu no ti panangiduron ti manglukat iti daytoy. Kadagiti radial a menu, isu met ti paset iti tengnga para kadagiti stick ken touchpad: iti uneg daytoy, mapili ti cell iti tengnga no adda.</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Malukatan babaen ti</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Aniaman nga input iti device a naituding iti daytoy a slot, agraman ti gesture ti touchpad wenno cell ti menu, wenno dua a sabay a maiggaman. Ti isu met laeng nga input ti mangrikep iti keyboard, malaksid no us-usaren met dayta ti maysa a kontrol ti keyboard. No awan ti naikabil, awan ti bukod nga input ti keyboard a manglukat iti daytoy.</value></data>
   <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Kababaan nga output</value></data>
   <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Mangrugi ti tunggal tono iti daytoy a pigsa apaman nga umawat ti motor-na iti aniaman a rumble. Ingatom agingga a ti nakapsut a rumble ket garawenna ti shaker. Awan ti tono nga agtokar a napigpigsa ngem dagiti gain nga inkabilmo, isu a saan nga agbaliw ti naan-anay a rumble. Naiddep no 0%.</value></data>

@@ -369,9 +369,9 @@ namespace PadForge.Tests
             var page = Decoding("{ smooth: true, powerEfficient: true }").Load().Run("emit(0, 'open')");
             Assert.Equal(("ask", 0), (page.Text("sockets[0].sent[0].type"), page.Number("asked.length")));
             page.Run("advance(400)");
-            Assert.Equal(3, page.Number("asked.length"));
+            Assert.Equal(6, page.Number("asked.length"));
             page.Run("emit(0, 'close'); advance(500); emit(1, 'open')").Run("advance(400)");
-            Assert.Equal(("ask", 3), (page.Text("sockets[1].sent[0].type"), page.Number("asked.length")));
+            Assert.Equal(("ask", 6), (page.Text("sockets[1].sent[0].type"), page.Number("asked.length")));
         }
 
         private const string Allows = """{"type":"allowed","pc":"STUDY","resume":"r1","pad":null,"view":{}}""";
@@ -387,21 +387,27 @@ namespace PadForge.Tests
 
         /// <summary>HEVC comes first where the browser's graphics card decodes it
         /// at the screen's size, or at one of the two sizes at which many cards and
-        /// phones end. Where the processor would do it, or the browser cannot
-        /// answer, it is H.264 alone.</summary>
+        /// phones end. The PC sends an upright display upright, so the page says
+        /// when the card takes that size sideways alone. Where the processor would
+        /// do it, or the browser cannot answer, it is H.264 alone.</summary>
         [Theory]
         [InlineData("{ smooth: true, powerEfficient: true }", 2532, 1170, "hevc 2532x1170, h264 2532x1170")]
         [InlineData("{ smooth: true, powerEfficient: false }", 2532, 1170, "h264 2532x1170")]
         [InlineData("{ smooth: what.video.width <= 4096, powerEfficient: what.video.width <= 4096 }", 5120, 2880, "hevc 4096x2160, h264 5120x2880")]
-        [InlineData("{ smooth: what.video.height <= 2176, powerEfficient: what.video.height <= 2176 }", 3840, 2400, "hevc 3840x2160, h264 3840x2400")]
+        [InlineData("{ smooth: true, powerEfficient: Math.min(what.video.width, what.video.height) <= 2176 }", 3840, 2400, "hevc 3840x2160, h264 3840x2400")]
         [InlineData("{ smooth: true, powerEfficient: true }", 5120, 2880, "hevc 5120x2880, h264 5120x2880")]
         [InlineData("{ smooth: what.video.width <= 1920, powerEfficient: what.video.width <= 1920 }", 2400, 1080, "hevc 1920x1080, h264 2400x1080")]
+        [InlineData("{ smooth: true, powerEfficient: what.video.width <= 4096 && what.video.height <= 2304 }", 2560, 1440, "hevc 2560x1440 as it is, h264 2560x1440")]
+        [InlineData("{ smooth: true, powerEfficient: what.video.width <= 4096 && what.video.height <= 2304 }", 5120, 2880, "hevc 4096x2160 as it is, h264 5120x2880")]
+        [InlineData("{ smooth: true, powerEfficient: what.video.width <= 4096 && what.video.height <= 2304 }", 1920, 1080, "hevc 1920x1080, h264 1920x1080")]
+        [InlineData("{ smooth: true, powerEfficient: what.video.width > what.video.height }", 2532, 1170, "hevc 2532x1170 as it is, h264 2532x1170")]
+        [InlineData("{ smooth: true, powerEfficient: what.video.width < what.video.height }", 2532, 1170, "h264 2532x1170")]
         [InlineData("Promise.reject(new TypeError('webrtc is no type'))", 2532, 1170, "h264 2532x1170")]
         public void WhereTheGraphicsCardDecodesHevc_ItComesFirst(string can, int width, int height, string codecs)
         {
             var page = Decoding("what.type === 'webrtc' && what.video.contentType === 'video/H265' ? " + can + " : {}", (width, height));
             page.Load().Run("emit(0, 'open')").Hear(Allows).Run("advance(400)");
-            Assert.Equal(codecs, page.Text("sockets[0].sent[1].stream.codecs.map(function (c) { return c.codec + ' ' + c.width + 'x' + c.height; }).join(', ')"));
+            Assert.Equal(codecs, page.Text("sockets[0].sent[1].stream.codecs.map(function (c) { return c.codec + ' ' + c.width + 'x' + c.height + (c.asIs ? ' as it is' : ''); }).join(', ')"));
         }
 
         /// <summary>What the PC heard of the picture since the last look.</summary>
@@ -442,7 +448,8 @@ namespace PadForge.Tests
         /// <summary>HEVC whose decoder fails later is left too, after three
         /// seconds in which pictures came and none was shown. A network that loses
         /// something in each of them does not hide that, and neither does a screen
-        /// that stands still in between.</summary>
+        /// that stands still in between. H.264 gets its time to start before it is
+        /// judged.</summary>
         [Theory]
         [InlineData("60 0 0, 60 0 0, 60 0 0")]
         [InlineData("5 0 1, 5 0 3, 5 0 1")]
@@ -455,6 +462,22 @@ namespace PadForge.Tests
             Assert.Equal("[]", page.Json(Rooms));
             page.Second(all[^1].Came, all[^1].Shown, all[^1].Lost);
             Assert.Equal(("""[["view","2532x1170 at 60 in h264"]]""", true), (page.Json(Rooms), page.Is("nodes.qualityNote.hidden")));
+
+            page.Run("coded = 'H264'").Second(60, 50, times: 5);
+            Assert.Equal("[]", page.Json(Rooms));
+            page.Second(60, 50);
+            Assert.Equal("""[["view","1152x720 at 60 in h264"]]""", page.Json(Rooms));
+        }
+
+        /// <summary>A device that has smaller pictures already keeps them small
+        /// when it leaves HEVC, and its menu still says so.</summary>
+        [Fact]
+        public void ASmallPictureThatFailsInHevc_StaysSmall()
+        {
+            var page = PlayingHevc("H264").Second(60, 50, times: 3);
+            Assert.Equal("""[["view","1152x720 at 60 in hevc h264"]]""", page.Json(Rooms));
+            page.Run("coded = 'H265'").Second(5, 0, times: 3);
+            Assert.Equal(("""[["view","1152x720 at 60 in h264"]]""", false), (page.Json(Rooms), page.Is("nodes.qualityNote.hidden")));
         }
 
         /// <summary>A picture that is shown in the second after the one it came
@@ -531,12 +554,16 @@ namespace PadForge.Tests
             Assert.Equal("""[["view",{"quality":"best"}],["view","2532x1170 at 60 in h264"]]""", page.Json(Rooms));
         }
 
-        /// <summary>At more than 60 pictures a second, a device that is too slow
-        /// first gets 60, of the same size.</summary>
+        /// <summary>A device that asked for 120 pictures a second and is too slow
+        /// for them first gets 60, of the same size. It keeps to 60 when the
+        /// pictures become smaller after that.</summary>
         [Fact]
         public void ATooFastStream_GetsSlowerFirst()
         {
-            var page = Playing().Run("nodes.picture.videoWidth = 1152; nodes.picture.videoHeight = 720").Second(110, 90, times: 7);
+            var page = Decoding("/^video\\/H264;/.test(what.video.contentType) ? { smooth: true, powerEfficient: true } : {}").Load()
+                .Run("for (var i = 0; i < 11; i++) { clock += 1000 / 120; frame(); }").Run("emit(0, 'open')").Hear(Allows).Run("advance(400); reply(0, 1); nodes.picture.frame()");
+            Assert.EndsWith("""["offer","2532x1170 at 120 in h264"]]""", page.Json(Rooms));
+            page.Run("nodes.picture.videoWidth = 1152; nodes.picture.videoHeight = 720").Second(110, 90, times: 7);
             Assert.Equal("""[["view","2532x1170 at 60 in h264"]]""", page.Json(Rooms));
             page.Second(60, 50, times: 6);
             Assert.Equal("""[["view","864x540 at 60 in h264"]]""", page.Json(Rooms));

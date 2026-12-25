@@ -51,8 +51,6 @@ namespace PadForge.Services.RemotePlay.Picture
             Interlacing = new("e2724bb8-e676-4806-b4b2-a8d6efb44ccd"),
             Profile = new("ad76a80b-2d5c-4e0b-b375-64e520137036"),
             SequenceHeader = new("3c036de7-3ad0-4c9e-9216-ee6d6ac21cb3"),
-            Primaries = new("dbfbe4d7-0740-4ee0-8192-850ab0e21935"),
-            Transfer = new("5fb0fce9-be5c-4935-a811-ec838f8eed93"),
             YuvMatrix = new("3e23d450-2c75-4d25-a00e-b91670d12327"),
             NominalRange = new("c21b8ee5-b956-4071-8daf-325edf5cab11"),
             DisplayAperture = new("d7388766-18fe-48c6-a177-ee894867c8c4"),
@@ -69,7 +67,7 @@ namespace PadForge.Services.RemotePlay.Picture
         /// <summary>On a picture for an encoder: how coarse it becomes.</summary>
         public static readonly Guid PictureQpHere = new("b2efe478-f979-4c66-b95e-ee2b82c82f36");
 
-        // What an encoder is told, and the second one a decoder too (codecapi.h).
+        // What an encoder is told, and LowLatency a decoder too (codecapi.h).
         public static readonly Guid
             RateControlMode = new("1c0608e9-370c-4710-8a58-cb6181c42423"),
             MeanBitRate = new("f7222374-2144-4815-b550-a37f8e12ee52"),
@@ -186,20 +184,18 @@ namespace PadForge.Services.RemotePlay.Picture
             return type;
         }
 
-        /// <summary>A picture's type for an encoder: its size, its pace and,
-        /// where the encoder takes them, its colors.</summary>
-        public static nint PictureType(Guid format, EncoderPlan plan, bool colors)
+        /// <summary>A picture's type for an encoder: its size and its pace. The
+        /// colors are not in it, because naming them there breaks some encoders and
+        /// none does anything with them (Chromium,
+        /// media_foundation_video_encode_accelerator_win.cc). The stream's own
+        /// header names them (<see cref="H264Headers.Complete"/> and
+        /// <see cref="HevcHeaders.Complete"/>).</summary>
+        public static nint PictureType(Guid format, EncoderPlan plan)
         {
-            const uint Bt709 = 2, Transfer709 = 5, Matrix709 = 1, Limited = 2;
             nint type = TypeOf(format);
             Set(type, FrameSize, plan.Width, plan.Height);
             Set(type, FrameRate, plan.Fps, 1);
             Set(type, PixelAspect, 1, 1);
-            if (!colors) return type;
-            Set(type, Primaries, Bt709);
-            Set(type, Transfer, Transfer709);
-            Set(type, YuvMatrix, Matrix709);
-            Set(type, NominalRange, Limited);
             return type;
         }
 
@@ -209,15 +205,15 @@ namespace PadForge.Services.RemotePlay.Picture
         /// eAVEncH265VProfile.</param>
         /// <param name="rate">0 for none. Some encoders refuse a rate of 0
         /// (Chromium, media_foundation_video_encode_accelerator_win.cc).</param>
-        public static int SetTypes(nint transform, uint output, uint input, EncoderPlan plan, uint profile, int rate, bool colors)
+        public static int SetTypes(nint transform, uint output, uint input, EncoderPlan plan, uint profile, int rate)
         {
-            nint type = PictureType(FormatOf(plan.Codec), plan, colors);
+            nint type = PictureType(FormatOf(plan.Codec), plan);
             if (rate > 0) Set(type, AverageBitrate, (uint)rate);
             Set(type, Profile, profile);
             int hr = ((delegate* unmanaged[Stdcall]<nint, uint, nint, uint, int>)Slot(transform, 16))(transform, output, type, 0);
             Release(ref type);
             if (hr < 0) return hr;
-            type = PictureType(Nv12, plan, colors);
+            type = PictureType(Nv12, plan);
             hr = ((delegate* unmanaged[Stdcall]<nint, uint, nint, uint, int>)Slot(transform, 15))(transform, input, type, 0);
             Release(ref type);
             return hr;

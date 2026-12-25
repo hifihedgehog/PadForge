@@ -17,6 +17,9 @@ namespace PadForge.ViewModels
         // by Equals, and an item equal only to itself made the box write null and drop the pick.
         public override bool Equals(object obj) => obj is SocdModeOption o && string.Equals(o.Value, Value, System.StringComparison.Ordinal);
         public override int GetHashCode() => Value?.GetHashCode(System.StringComparison.Ordinal) ?? 0;
+        /// <summary>The words Search and an assistant read for the entry,
+        /// whose box draws it by a template.</summary>
+        public override string ToString() => Name;
     }
 
     /// <summary>Which half of a Keyboard + Mouse slot a mapping row drives

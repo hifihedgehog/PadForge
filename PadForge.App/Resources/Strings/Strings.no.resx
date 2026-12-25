@@ -475,7 +475,7 @@
   <data name="Extras_Note_GameTelemetry" xml:space="preserve"><value>Verdiene er raden Spilltelemetri under [Enheter]. Tilordne dem i en kontrollers seksjon Tilordninger, eller bruk dem til å utløse makroer.</value></data>
   <data name="Extras_Note_Overlays" xml:space="preserve"><value>Plassering, størrelse og dekkevne for en meny angis på selve menyen, i en kontrollers seksjon [Makroer og menyer].</value></data>
   <data name="Extras_HeadTracking_Sources" xml:space="preserve"><value>Kilder</value></data>
-  <data name="Extras_HeadTracking_UdpHint" xml:space="preserve"><value>OpenTrack og alt som sender formatet for UDP.</value></data>
+  <data name="Extras_HeadTracking_UdpHint" xml:space="preserve"><value>OpenTrack og alt som sender UDP-formatet til OpenTrack.</value></data>
   <data name="Extras_HeadTracking_Range" xml:space="preserve"><value>Område</value></data>
   <data name="Extras_HeadTracking_AxisNote" xml:space="preserve"><value>Område per akse. Null følger området ovenfor.</value></data>
   <data name="Extras_GameTelemetry_UnknownGames" xml:space="preserve"><value>Spill PadForge ikke kjenner</value></data>
@@ -956,11 +956,11 @@
   <data name="Automation_Asked_Set_Format" xml:space="preserve"><value>Sett kontrollene på enhet {0}</value></data>
   <data name="Automation_Asked_Gone_Format" xml:space="preserve"><value>Fjern enheten {0}</value></data>
   <data name="Automation_Asked_Rest_Format" xml:space="preserve"><value>Sett alle kontroller på enhet {0} i hvile</value></data>
-  <data name="Automation_Asked_Held_Format" xml:space="preserve"><value>Tast- og museutdata den mater inn holdes tilbake fra {0}, som kjører som administrator</value></data>
-  <data name="Automation_Asked_Held" xml:space="preserve"><value>Tast- og museutdata den mater inn holdes tilbake fra et vindu som kjører som administrator</value></data>
+  <data name="Automation_Asked_Held_Format" xml:space="preserve"><value>Taste- og museutdata den mater inn holdes tilbake fra {0}, som kjører som administrator</value></data>
+  <data name="Automation_Asked_Held" xml:space="preserve"><value>Taste- og museutdata den mater inn holdes tilbake fra et vindu som kjører som administrator</value></data>
   <data name="Automation_Ask_RunsProgram" xml:space="preserve"><value>Får PadForge til å kjøre et program.</value></data>
   <data name="Automation_Ask_OpensPlace" xml:space="preserve"><value>Åpner en fil, en mappe eller en nettside.</value></data>
-  <data name="Automation_Ask_SendsInput" xml:space="preserve"><value>Får PadForge til å sende taster eller musinndata til Windows.</value></data>
+  <data name="Automation_Ask_SendsInput" xml:space="preserve"><value>Får PadForge til å sende taster eller museinndata til Windows.</value></data>
   <data name="Automation_Ask_ImportsProfile" xml:space="preserve"><value>Importerer en profil fra utenfor PadForge.</value></data>
   <data name="Automation_Ask_Always" xml:space="preserve"><value>PadForge spør deg før et program gjør dette.</value></data>
   <data name="Search_Group_Dialogs" xml:space="preserve"><value>Dialoger</value></data>
@@ -1009,7 +1009,7 @@
   <data name="Automation_Tool_WithDetail_Format" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="Automation_Tool_Unknown_Format" xml:space="preserve"><value>Kall et verktøy PadForge ikke har: {0}</value></data>
   <data name="Automation_Ask_Import_Format" xml:space="preserve"><value>Importer profilen «{0}»</value></data>
-  <data name="Automation_Ask_KeyboardMouse" xml:space="preserve"><value>Send tastatur og musinndata til Windows</value></data>
+  <data name="Automation_Ask_KeyboardMouse" xml:space="preserve"><value>Send tastatur- og museinndata til Windows</value></data>
   <data name="Automation_Ask_KeyboardMouseLine" xml:space="preserve"><value>En tastatur og mus-kontroller trykker taster og flytter pekeren i alle programmer.</value></data>
   <data name="Automation_Ask_KeyRow_Format" xml:space="preserve"><value>{0} fra {1}</value></data>
   <data name="Automation_Ask_Macro" xml:space="preserve"><value>Lagre en makro som virker utenfor PadForge</value></data>
@@ -1070,7 +1070,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>og {0} til</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} av {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Uten svar innen {0} regnes det som nei.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Fungerer med OpenTrack og alle hodesporere som sender UDP-utdata eller skriver til delt minne for FreeTrack 2.0, og med et OpenXR-kjøretidsmiljø på denne maskinen som kan kjøre en økt i bakgrunnen.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Fungerer med OpenTrack og alle hodesporere som sender samme UDP-utdata som OpenTrack eller skriver til delt minne for FreeTrack 2.0, og med et OpenXR-kjøretidsmiljø på denne maskinen som kan kjøre en økt i bakgrunnen.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Les Logitech G-taster</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Leser G-taster gjennom Logitech G-key SDK. Krever at Logitech Gaming Software 8.55 eller nyere kjører. I det programmet drar du G-key-kommandoen til hver tast i PadForge-profilen. Gjør profilen vedvarende, ellers når tastene bare fram til PadForge mens vinduet til PadForge er i forgrunnen. En G600- eller G300-mus må også være ute av modusen for innebygd minne.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>Fant ikke Logitech G-key SDK på denne maskinen. Den installeres med Logitech Gaming Software 8.55 eller nyere.</value></data>
@@ -1223,7 +1223,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>La PadForge fortsette å kjøre når du klikker Lukk eller trykker Alt+F4. Bruk Avslutt i menyen i systemstatusfeltet for å avslutte.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Hold PadForge i systemstatusfeltet når du minimerer vinduet, i stedet for på oppgavelinjen.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge starter i systemstatusfeltet, eller minimert på oppgavelinjen når Minimer til systemstatusfeltet er slått av. Programmet kjører og tilordner som vanlig.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Start PadForge automatisk når du logger på Windows. Mens dette er på, starter PadForge også uten ledeteksten fra Windows fra en snarvei, et skript eller et annet program.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Start PadForge automatisk når du logger på Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge kjører fra {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge kunne ikke opprette låsen som sørger for at bare én kopi kjører, så den startet ikke.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Vis alltid i systemstatusfeltet</value></data>
@@ -1692,8 +1692,8 @@ En kopi av den forrige versjonen ligger i denne mappen: {1}</value></data>
   <data name="FlydigiScreen_Cut_Format" xml:space="preserve"><value>Kontrolleren tar høyst {0} bilder, så de siste {1} ble utelatt.</value></data>
   <data name="FlydigiScreen_Cut_One_Format" xml:space="preserve"><value>Kontrolleren tar høyst {0} bilder, så det siste ble utelatt.</value></data>
   <data name="FlydigiScreen_Note_Serial" xml:space="preserve"><value>Koble kontrolleren til med kabel. Den starter på nytt av seg selv omtrent 15 sekunder etter at bildet er overført.</value></data>
-  <data name="FlydigiScreen_Note_Apex4" xml:space="preserve"><value>Koble kontrolleren til med kabel. Under sendingen setter PadForge den i Xbox modus og flytter den fra Windows sin Xbox driver til WinUSB, og setter begge tilbake etterpå.</value></data>
-  <data name="FlydigiScreen_Apex4Confirm" xml:space="preserve"><value>PadForge setter kontrolleren i Xbox modus, flytter den til WinUSB under sendingen, gir den så tilbake til Windows sin Xbox driver og setter den tilbake i DInput modus. Koble først fra alle andre Xbox 360 kontrollere. Sende nå?</value></data>
+  <data name="FlydigiScreen_Note_Apex4" xml:space="preserve"><value>Koble kontrolleren til med kabel. Under sendingen setter PadForge den i Xbox-modus og flytter den fra Windows sin Xbox-driver til WinUSB, og setter begge tilbake etterpå.</value></data>
+  <data name="FlydigiScreen_Apex4Confirm" xml:space="preserve"><value>PadForge setter kontrolleren i Xbox-modus, flytter den til WinUSB under sendingen, gir den så tilbake til Windows sin Xbox-driver og setter den tilbake i DInput-modus. Koble først fra alle andre Xbox 360-kontrollere. Sende nå?</value></data>
   <data name="FlydigiScreen_Step_Starting" xml:space="preserve"><value>Starter…</value></data>
   <data name="FlydigiScreen_Step_Switching" xml:space="preserve"><value>Bytter modus på kontrolleren…</value></data>
   <data name="FlydigiScreen_Step_WaitingForPort" xml:space="preserve"><value>Venter på skjermens port…</value></data>
@@ -1710,10 +1710,10 @@ En kopi av den forrige versjonen ligger i denne mappen: {1}</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Skjermens port ble ikke åpnet. Lukk Flydigi Space Station og send på nytt.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Skjermen sluttet å svare. Slå kontrolleren av og på med dens egen bryter og send på nytt.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Skjermen avviste bildet. Send på nytt.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Kontrolleren kom ikke tilbake som en Xbox 360 kontroller, så ingenting ble sendt. Sett den tilbake i DInput modus med dens egen bryter og send på nytt.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Koble fra alle andre Xbox 360 kontrollere og send på nytt. Driverbyttet ville flyttet dem også. En kontroller som står igjen i Xbox modus settes tilbake i DInput modus med dens egen bryter.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Kontrolleren i Xbox modus svarte ikke som en Apex 4, så ingenting ble sendt og Windows har den tilbake. Sett den tilbake i DInput modus med dens egen bryter.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows flyttet ikke kontrolleren til WinUSB, så ingenting ble sendt. Sett den tilbake i DInput modus med dens egen bryter.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Kontrolleren kom ikke tilbake som en Xbox 360-kontroller, så ingenting ble sendt. Sett den tilbake i DInput-modus med dens egen bryter og send på nytt.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Koble fra alle andre Xbox 360-kontrollere og send på nytt. Driverbyttet ville flyttet dem også. En kontroller som står igjen i Xbox-modus settes tilbake i DInput-modus med dens egen bryter.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Kontrolleren i Xbox-modus svarte ikke som en Apex 4, så ingenting ble sendt og Windows har den tilbake. Sett den tilbake i DInput-modus med dens egen bryter.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows flyttet ikke kontrolleren til WinUSB, så ingenting ble sendt. Sett den tilbake i DInput-modus med dens egen bryter.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Stoppet. Slå kontrolleren av og på med dens egen bryter før du sender på nytt.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Skjermens port ble ikke åpnet, så ingenting ble sendt. Slå kontrolleren av og på med dens egen bryter og send på nytt.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Bildet har flere ruter enn skjermen på denne kontrolleren rommer.</value></data>
@@ -2071,8 +2071,8 @@ En kopi av den forrige versjonen ligger i denne mappen: {1}</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Belysning</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Belysning</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Angi grunnfargen på lyslisten og lydoppførselen på den tilordnede fysiske kontrolleren. Det spillet skriver, går alltid foran. Brukerinnstillingene gjelder når ingen spill styrer lyslisten.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Når Spillernummer er valgt, viser kontrolleren i hvile spilleridentiteten til den virtuelle kontrolleren: Sonys spillerfarge på lyslisten (1 blå, 2 rød, 3 grønn, 4 rosa) og de tilsvarende spillerlampene på en DualSense. Alle enheter på samme virtuelle kontroller viser samme nummer. Et spill tar over når det skriver belysning. Alle andre moduser som angis her, erstatter spillerfargen, og Av slukker et lys helt.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Angi grunnfargen på lyslisten og lydoppførselen på den tilordnede fysiske kontrolleren. Brukerinnstillingene gjelder når ingen spill styrer lyslisten.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Når Spillernummer er valgt, viser kontrolleren i hvile spilleridentiteten til den virtuelle kontrolleren: Sonys spillerfarge på lyslisten (1 blå, 2 rød, 3 grønn, 4 rosa) og de tilsvarende spillerlampene på en DualSense. Alle enheter på samme virtuelle kontroller viser samme nummer. Alle andre moduser som angis her, erstatter spillerfargen, og Av slukker et lys helt.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Denne virtuelle kontrolleren lyser opp enheten med de samme modusene som lyslisten på en DualSense har, angitt her bare for denne kontrolleren. På en virtuell PlayStation-kontroller tar et spill som skriver til lyslisten, over på samme måte som på en DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Styr belysningen på denne enheten</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Belysningskontroll</value></data>
@@ -2125,7 +2125,7 @@ En kopi av den forrige versjonen ligger i denne mappen: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>musematter, headset og headsetstativer</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Spill tar over når de skriver belysning.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Behold spillets farge</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Hvor lenge denne enheten beholder belysningen et spill har angitt, regnet fra det siste spillet sendte av noe slag, også vibrasjon. Deretter kommer spillerfargen tilbake. «Til spillet lukkes» beholder den til spillets program avsluttes. Hvis PadForge ikke kan avgjøre hvilket program det er, beholdes belysningen i 15 sekunder.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Hvor lenge denne enheten beholder belysningen et spill har angitt, regnet fra det siste spillet sendte av noe slag, også vibrasjon. Deretter kommer spillerfargen tilbake. «Til spillet lukkes» beholder den så lenge spillets program kjører, og i minst 15 sekunder etter det siste spillet sendte. Hvis PadForge ikke kan avgjøre hvilket program det er, beholdes belysningen i disse 15 sekundene.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Til spillet lukkes</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Skriv inn en sekssifret heksfarge (RRGGBB eller #RRGGBB), og trykk Enter eller klikk et annet sted for å bruke den.</value></data>
@@ -3263,9 +3263,9 @@ En kopi av den forrige versjonen ligger i denne mappen: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Akselerasjon</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Forsterkning som avhenger av hastigheten. 0 = av (lineær skalering). Høyere verdier lar langsomme bevegelser passere uendret og forsterker raske bevegelser. Nyttig for å kombinere presis sikting med raske vendinger.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Utgangskurve</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Endrer formen på responsen. Lineær = sendes uendret gjennom. Aggressiv = x² (langsomt forblir langsomt, raskt forsterkes). Avslappet = √x (langsomt forsterkes, raskt mettes). Bred / ExtraWide ligger mellom aggressiv og mettet. Kombineres med Akselerasjon.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Endrer formen på responsen. Lineær = sendes uendret gjennom. Aggressiv = x² (langsomt forblir langsomt, raskt forsterkes). Avslappet = √x (langsomt forsterkes, raskt mettes). Bred / Ekstra bred ligger mellom aggressiv og mettet. Kombineres med Akselerasjon.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Måleenhet</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Hvilken måleenhet følsomheten vises i. Multiplikator er den interne ×-skalaen (1 = utgangspunkt). DegPerScreenTurn er som i Steam: grader med fysisk kontrollerrotasjon per hele skjermomdreining.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Hvilken måleenhet følsomheten vises i. Multiplikator er den interne ×-skalaen (1 = utgangspunkt). «Grader per skjermomdreining» er som i Steam: grader med fysisk kontrollerrotasjon per hele skjermomdreining.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Terskel for enkel sikting</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Utslag på aktiveringsstikken (0–100 %) som gyroutgangen nullstilles under. 0 = alltid på. Som «gyro aktiv mens du sikter» i Steam. Gyroen virker bare når brukeren skyver stikken forbi terskelen.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Gyro</value></data>
@@ -3377,9 +3377,9 @@ En kopi av den forrige versjonen ligger i denne mappen: {1}</value></data>
   <data name="Pad_GyroActivation_Layer" xml:space="preserve"><value>Lag</value></data>
   <data name="Pad_GyroActivation_Layer_Tooltip" xml:space="preserve"><value>Laget som Gyro på-innstillingen i radene under gjelder for og endrer.</value></data>
   <data name="Pad_GyroActivation" xml:space="preserve"><value>Gyro på</value></data>
-  <data name="Pad_GyroActivation_Tooltip" xml:space="preserve"><value>Når gyroen virker på dette laget, i tillegg til aktiveringsknappen. Et skiftlag satt til Samme som Base følger Base.</value></data>
+  <data name="Pad_GyroActivation_Tooltip" xml:space="preserve"><value>Når gyroen virker på dette laget, i tillegg til aktiveringsknappen. Et skiftlag satt til Samme som grunnlaget følger grunnlaget.</value></data>
   <data name="Pad_GyroActivation_Always" xml:space="preserve"><value>Alltid på</value></data>
-  <data name="Pad_GyroActivation_SameAsBase" xml:space="preserve"><value>Samme som Base</value></data>
+  <data name="Pad_GyroActivation_SameAsBase" xml:space="preserve"><value>Samme som grunnlaget</value></data>
   <data name="Pad_GyroActivation_Hold" xml:space="preserve"><value>Mens holdt nede</value></data>
   <data name="Pad_GyroActivation_Release" xml:space="preserve"><value>Mens ikke holdt nede</value></data>
   <data name="Pad_GyroActivation_Toggle" xml:space="preserve"><value>Veksle ved hvert trykk</value></data>
@@ -3502,7 +3502,7 @@ En kopi av den forrige versjonen ligger i denne mappen: {1}</value></data>
   <data name="Mapping_MousePositionAnchor" xml:space="preserve"><value>Start der styringen begynte</value></data>
   <data name="Mapping_MousePositionAnchor_Tooltip" xml:space="preserve"><value>Med en Inndata for styring måler spaken fra der pekeren var da styringen begynte, slik en spak på en telefonskjerm starter der fingeren lander. Av måler den fra midten av pekerens skjerm.</value></data>
   <data name="Mapping_AxisRelative" xml:space="preserve"><value>Denne aksen beveger seg relativt</value></data>
-  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>For en styrekule eller en spinner som melder hvor langt den ble dreid. På holder aksen en posisjon slik Museforflytning gjør, og tar forflytningsinnstillingene. SDL leser en generisk kontroller gjennom DirectInput, som leser hver akse som en posisjon, så denne bryteren sier hvilke akser som beveger seg slik.</value></data>
+  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>For en styrekule eller en spinner som melder hvor langt den ble dreid. Når dette er på, holder aksen en posisjon slik Museforflytning gjør, og tar forflytningsinnstillingene. SDL leser en generisk kontroller gjennom DirectInput, som leser hver akse som en posisjon, så denne bryteren sier hvilke akser som beveger seg slik.</value></data>
   <data name="Mapping_MouseTravelCounts_Centimeters" xml:space="preserve"><value>{0}, {1} cm</value></data>
   <data name="Mapping_Preview" xml:space="preserve"><value>Forhåndsvis</value></data>
   <data name="Mapping_Preview_Tooltip" xml:space="preserve"><value>Viser hvordan denne familien følger din egen mus. Ingenting tilordnes før du velger den.</value></data>
@@ -4085,7 +4085,7 @@ PadForge kunne ikke skrive detaljene til crash.log ved siden av PadForge.exe. Fo
   <data name="Pad_Shift_BaseTabLabel" xml:space="preserve"><value>Grunnlag</value></data>
   <data name="Pad_Shift_DialogTitle" xml:space="preserve"><value>Skiftlag</value></data>
   <data name="Pad_Shift_BaseConfigTitle" xml:space="preserve"><value>Konfigurer grunnlag</value></data>
-  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Navnet, ikonet og fargen til grunnlaget på flyouten for skiftlag og i raden med lag.</value></data>
+  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Navnet, ikonet og fargen til grunnlaget på hurtigpanelet for skiftlag og i raden med lag.</value></data>
   <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Navnet, ikonet og fargen til grunnlaget på hurtigpanelet for skiftlag og i raden med lag, og hvor lenge hurtigpanelet viser dem.</value></data>
   <data name="Pad_Shift_LayerName" xml:space="preserve"><value>Lagnavn</value></data>
   <data name="Pad_Shift_NameLabel" xml:space="preserve"><value>Navn</value></data>
@@ -4451,7 +4451,7 @@ PadForge kunne ikke skrive detaljene til crash.log ved siden av PadForge.exe. Fo
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Velg lydfiler for pakken</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Makroen denne cellen utløser. Makroens egen utløsermodus gjelder mens cellen er utløst.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menyen som denne cellen åpner. Denne menyen lukkes, og den valgte menyen åpnes som om Åpnes med for den hadde blitt trykket. Den valgte menyen lukkes etter sine egne innstillinger. Mens laget dens ikke er aktivt, gjør cellen ingenting.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menyen som denne cellen åpner. Denne menyen lukkes, og den valgte menyen åpnes som om Åpnes med for den hadde blitt trykket. Den valgte menyen lukkes etter sine egne innstillinger. Mens laget dens ikke er aktivt, gjør cellen ingenting. Radiell ring, Berøringsrutenett og Hurtiglinje åpnes bare når en enhet i dette sporet kan styre menyen.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Velg ikonet for denne cellen: en emoji, en oppføring fra en ikonpakke eller en bildefil.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Ikke noe ikon</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Velg et ikon</value></data>
@@ -4619,7 +4619,7 @@ PadForge kunne ikke skrive detaljene til crash.log ved siden av PadForge.exe. Fo
   <data name="About_OpenFlydigi" xml:space="preserve"><value>openflydigi</value></data>
   <data name="About_OpenFlydigiDesc" xml:space="preserve"><value>Protokollnotater for Flydigi Apex 5 og Apex 6, overføringen av lysblokken og den serielle opplastingen til skjermen, av Mikalai Kaliaha.</value></data>
   <data name="About_FlydigiSpaceStationMac" xml:space="preserve"><value>flydigi-space-station-mac</value></data>
-  <data name="About_FlydigiSpaceStationMacDesc" xml:space="preserve"><value>Lysblokk, profilplass og skjermopplasting i Xbox modus for Flydigi Apex 4, av Uilton Lopes og bidragsytere.</value></data>
+  <data name="About_FlydigiSpaceStationMacDesc" xml:space="preserve"><value>Lysblokk, profilplass og skjermopplasting i Xbox-modus for Flydigi Apex 4, av Uilton Lopes og bidragsytere.</value></data>
   <data name="About_FlydigiApex4Linux" xml:space="preserve"><value>flydigi-apex4-linux</value></data>
   <data name="About_FlydigiApex4LinuxDesc" xml:space="preserve"><value>Kommandoer for kraftavtrekkerne på Flydigi Apex 4 og takten målt på kontrolleren, av Jackwmtr.</value></data>
   <data name="About_Hitboxer" xml:space="preserve"><value>hitboxer</value></data>
@@ -4635,7 +4635,7 @@ PadForge kunne ikke skrive detaljene til crash.log ved siden av PadForge.exe. Fo
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions og DependencyInjection.Abstractions, som MCP C# SDK er bygget på, av Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Referanser for Remote Play</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Hvordan Remote Play sender bildet og lyden, tar imot inndata og kobler til, lest fra Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) med sin nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) og ZeroTier (MPL-2.0). Kun dokumentasjon, ingen kode følger med.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Hvordan Remote Play sender bildet og lyden, tar imot inndata og kobler til, lest fra Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) med sin nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) og ZeroTier (MPL-2.0). Kun dokumentasjon, ingen kode følger med.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Referanser for RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Overleggene som vises gjennom RivaTuner Statistics Server, skrevet i oppsettet til RTSSSharedMemory.h fra RivaTuner SDK (ingen lisens publisert), slik CapFrameX (MIT) og RTSSSharedMemoryNET (LGPL-3.0) skriver dem, og slik Handheld Companion og steam-deck-tools (CC BY-NC-SA 4.0) styrer dem. Kun dokumentasjon, ingen kode følger med.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Referanser for programsignerere</value></data>
@@ -4912,7 +4912,7 @@ PadForge kunne ikke skrive detaljene til crash.log ved siden av PadForge.exe. Fo
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Bytt til laget {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Flytter dette sporet til det valgte skiftlaget. Laget forblir aktivt til et nytt bytte, en Lås- eller Syklus-aktivator eller et profilbytte. Grunnlag går tilbake til grunnlaget. Knytt denne makroen til et lag ovenfor for å la den samme knappen hoppe ulikt per lag.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Åpne meny: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Åpner en av menyene i dette sporet som om Åpnes med for den hadde blitt trykket. Menyen som var åpen i dette sporet, lukkes, og den nye lukkes etter sine egne innstillinger. Mens laget dens ikke er aktivt, skjer det ingenting.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Åpner en av menyene i dette sporet som om Åpnes med for den hadde blitt trykket. Menyen som var åpen i dette sporet, lukkes, og den nye lukkes etter sine egne innstillinger. Mens laget dens ikke er aktivt, skjer det ingenting. Radiell ring, Berøringsrutenett og Hurtiglinje åpnes bare når en enhet i dette sporet kan styre menyen.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED i Guide-knappen</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Gløden i Guide- eller Home-knappen</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Lysstyrken på den lysende Guide- eller Home-knappen. Xbox One og nyere kontrollere godtar den over USB. Steam Controller fra 2015 godtar den over alle tilkoblinger, og alle Steam Controller-enheter deler én lysstyrke. Switch Pro Controller og høyre Joy-Con (alene, i par eller i ladegrepet) godtar den over alle tilkoblinger.</value></data>
@@ -6194,7 +6194,7 @@ Vil du at PadForge skal avinstallere dem nå? Dette krever administratorrettighe
   <data name="Falcon_Calibrate_TooSmall" xml:space="preserve"><value>Håndtaket beveget seg ikke langt nok, så rekkevidden forblir som den var. Flytt det til alle ytterkanter mens målingen pågår.</value></data>
   <data name="Falcon_Calibrate_Closed" xml:space="preserve"><value>Falcon ble lukket før målingen var ferdig.</value></data>
   <data name="Settings_Falcon_Title" xml:space="preserve"><value>Novint Falcon</value></data>
-  <data name="Settings_Falcon_Desc" xml:space="preserve"><value>Spiller med en Novint Falcon via Force Dimensions SDK, som du installerer fra Force Dimension. Håndtaket er en stikke, de fire knappene på gripen er knapper, og PadForge legger spillets vibrasjon og effekter på håndtaket som kraft. Kortet Novint Falcon under Vibrasjon og haptikk for hver kontroller bestemmer hvordan Falcon føles.</value></data>
+  <data name="Settings_Falcon_Desc" xml:space="preserve"><value>Spiller med en Novint Falcon via Force Dimensions SDK, som du installerer fra Force Dimension. Håndtaket er en stikke, de fire knappene på grepet er knapper, og PadForge legger spillets vibrasjon og effekter på håndtaket som kraft. Kortet Novint Falcon under Vibrasjon og haptikk for hver kontroller bestemmer hvordan Falcon føles.</value></data>
   <data name="Settings_Falcon" xml:space="preserve"><value>Styr Novint Falcon</value></data>
   <data name="Settings_FalconTooltip" xml:space="preserve"><value>Åpner hver Falcon via Force Dimensions dhd64.dll. En åpen Falcon tilhører bare PadForge, så FalconJoyForce og Force Dimensions verktøy kan ikke åpne den mens dette er på. Når det er av, lukker PadForge alle Falcon-enheter.</value></data>
   <data name="Status_FalconLibraryPicked_Format" xml:space="preserve"><value>Falcon-biblioteket er satt til {0}. PadForge laster det inn i løpet av noen sekunder, og en Falcon som er åpen på en annen kopi, åpnes på nytt på denne.</value></data>
@@ -6568,13 +6568,13 @@ Vil du at PadForge skal avinstallere dem nå? Dette krever administratorrettighe
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD har trådkorsene sine i egne innstillinger, ikke i konfigurasjonen. Sett opp ditt på siden Trådkors.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Stikkens risting og risting med kontrolleren kom ikke med.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Analoge aktiveringspunkter for taster kom ikke med.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD sendte denne kontrolleren til en annen enhet via en adapter. PadForge spiller den av på denne PC-en, og Fjernkobling sender den til en annen PC som kjører PadForge.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD sendte denne kontrolleren til en annen enhet via en adapter. PadForge bruker den på denne PC-en, og Fjernkobling sender den til en annen PC som kjører PadForge.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge leser to stikker, og dette navngir en tredje.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Rattemulering kom ikke med. Tilordne rattet under Tilordninger.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Denne profilen navngir en spesialhandling som mangler i Actions.xml ved siden av Profiles-mappen: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Denne innstillingen kom ikke med: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD hindret disse inndataene i å nå Windows. Slå på Blokker tilordnede inndata for {0} på Enheter-siden, som blokkerer de denne profilen tilordner.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Bekrefter når stikken går tilbake til midten eller laget avsluttes. reWASDs Bruk-knapp brukes ikke.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Bekrefter når du slipper eller når laget avsluttes. reWASDs Bruk-knapp brukes ikke.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Denne filen holder to kontrollere adskilt. I PadForge utløser enhver kontroller på sporet disse tilordningene.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Bevegelseshastigheten eller rykket kom ikke med.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Disse kom ikke med. Sett dem under Bevegelse og berøring.</value></data>
@@ -6762,7 +6762,7 @@ Vil du at PadForge skal avinstallere dem nå? Dette krever administratorrettighe
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Hvilken som helst inndata på en enhet som er tilordnet dette sporet, også en berøringsbevegelse eller en menycelle, eller to holdt samtidig. Den samme inndataen lukker tastaturet, med mindre en tastaturkontroll bruker den også. Tom betyr at ingen egen inndata åpner det.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Tilbakestill Åpnes med</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Åpne for tekstfelt</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>I Windows-apper og nettlesere, uten knapp. Spill tegner sine egne tekstfelt, så i et spill åpnes det med inndataen ovenfor, eller med laget sitt når Laget holder menyen åpen er slått på.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>I Windows-apper og nettlesere, uten knapp. Spill tegner sine egne tekstfelt, som ikke åpner tastaturet.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Frontknapper</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Tastaturkontroller</value></data>
@@ -7385,9 +7385,9 @@ Vil du at PadForge skal avinstallere dem nå? Dette krever administratorrettighe
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>hver retning holdes på så lenge den skyves (analog emulering i Steam pulserer den, med lengre pulser jo lenger den skyves)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>aktivator for lett trykk på en inndatakilde uten analog avlesning (Steam utløser den aldri)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>I reWASD når {0} fortsatt Windows fordi filen tilordner den uten å oppheve den. Med Blokker tilordnede inndata slått på blokkerer PadForge den.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Undermenyene ble til egne menyer. Hver av dem åpnes når du slipper stikken på sporet sitt.</value></data>
-  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows former {0} for en radial stikke etter vinkelen på skyvet. stikkekortet i PadForge spiller et rett skyv likt og et diagonalt skyv annerledes.</value></data>
-  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows skalerer dødsonen til gyroen på hver akse etter vinkelen på bevegelsen. PadForge trekker hele dødsonen fra hver akse, så en rett bevegelse spilles likt og en langsom diagonal en starter senere.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Undermenyene ble til egne menyer. Hver av dem åpnes når du slipper på sporet sitt.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows former {0} for en radial stikke etter vinkelen på skyvet. Stikkekortet i PadForge behandler et rett skyv likt og et diagonalt skyv annerledes.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows skalerer dødsonen til gyroen på hver akse etter vinkelen på bevegelsen. PadForge trekker hele dødsonen fra hver akse, så en rett bevegelse virker likt og en langsom diagonal en starter senere.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Lagene justerer {0} ulikt, så hvert beholder sin egen justering, og kurven kommer med som den nærmeste potenskurven.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX lagrer dette som {0} og oppgir ikke hva tallene står for.</value></data>
   <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX oppgir ingen enhet for dette, så PadForge bruker sin egen.</value></data>

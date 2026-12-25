@@ -290,7 +290,7 @@
   <data name="GameMods_PortInUse_Format" xml:space="preserve"><value>Programme mosusu, lokola DSX, ezali kosalela port {0}. Kanga yango to pona port mosusu.</value></data>
   <data name="GameMods_UnknownSender" xml:space="preserve"><value>Mod moko ya lisano</value></data>
   <data name="Automation_Status_NameTaken_Format" xml:space="preserve"><value>Programme mosusu esimbi nkombo ya pipe {0}. Kanga programme wana.</value></data>
-  <data name="Automation_Status_Failed_Format" xml:space="preserve"><value>Windows eboyi pipe {0}, yango wana ba programme bakoki kokangana te.</value></data>
+  <data name="Automation_Status_Failed_Format" xml:space="preserve"><value>Windows eboyi pipe {0}, yango wana ba programme ekoki kokangana te.</value></data>
   <data name="Automation_Status_NoPrograms" xml:space="preserve"><value>Epeli. Programme moko te ekangani.</value></data>
   <data name="Automation_Status_Connected_Format" xml:space="preserve"><value>Ekangani: {0}</value></data>
   <data name="Automation_Program_Unknown" xml:space="preserve"><value>Programme eyebani te</value></data>
@@ -324,7 +324,7 @@
   <data name="Automation_Result_Refused" xml:space="preserve"><value>PadForge endimaki connexion ya programme oyo te</value></data>
   <data name="Automation_Result_UnnamedProgram" xml:space="preserve"><value>PadForge esalaki appareil moko te, mpo Windows epesaki nkombo ya fichier ya programme te</value></data>
   <data name="Automation_Result_TooSoon" xml:space="preserve"><value>Esengami lisusu noki mingi</value></data>
-  <data name="Automation_Result_TooManyWaiting" xml:space="preserve"><value>Ba programme batiki mingi mingi ya ndenge oyo ezela botali na yo na Home</value></data>
+  <data name="Automation_Result_TooManyWaiting" xml:space="preserve"><value>Ba programme batiki mingi mingi ya ndenge oyo ezela botali na yo na Ebandeli</value></data>
   <data name="Automation_Result_UnknownTool" xml:space="preserve"><value>PadForge ezali na esaleli ya boye te</value></data>
   <data name="Automation_Result_Stale" xml:space="preserve"><value>Programme etangaki état ya kala</value></data>
   <data name="Automation_Result_UnknownSetting" xml:space="preserve"><value>Eloko moko te ezali na ID wana</value></data>
@@ -446,18 +446,18 @@
   <data name="Automation_Consent_Started_Format" xml:space="preserve"><value>Ebandisami na {0}</value></data>
   <data name="Automation_Consent_Signed_Format" xml:space="preserve"><value>Esinyami na {0}.</value></data>
   <data name="Automation_Consent_NotSigned" xml:space="preserve"><value>Signature te.</value></data>
-  <data name="Automation_Consent_ReadsKeys" xml:space="preserve"><value>Na Read mpe likolo, emonaka touche nyonso oyo efinami na appareil nyonso, ata ba clavier.</value></data>
-  <data name="Automation_Consent_AsksOnce" xml:space="preserve"><value>Etunaka mbala moko. Okoki kolongola yango na page Automation.</value></data>
+  <data name="Automation_Consent_ReadsKeys" xml:space="preserve"><value>Na Kotanga mpe likolo, emonaka touche nyonso oyo efinami na appareil nyonso, ata ba clavier.</value></data>
+  <data name="Automation_Consent_AsksOnce" xml:space="preserve"><value>Etunaka mbala moko. Okoki kolongola yango na page Automatisation.</value></data>
   <data name="Automation_Consent_StartedByUnknown" xml:space="preserve"><value>Ebandisami na programme moko oyo PadForge ekokaki koyeba te.</value></data>
   <data name="Automation_Consent_AsksEachTime" xml:space="preserve"><value>PadForge ekoki kokesenisa programme oyo na mosusu te, yango wana ekotuna lisusu na connexion na yango ya nsima.</value></data>
   <data name="Automation_Consent_CommandLine" xml:space="preserve"><value>Ligne ya commande ya PadForge</value></data>
   <data name="Automation_Ask_SetsTo_Format" xml:space="preserve"><value>Etiaka {0} na {1}</value></data>
-  <data name="Automation_Ask_Network" xml:space="preserve"><value>Eyokaka na réseau, yango wana ba appareil mosusu bakoki kokoma na PC oyo.</value></data>
+  <data name="Automation_Ask_Network" xml:space="preserve"><value>Eyokaka na réseau, yango wana ba appareil mosusu ekoki kokoma na PC oyo.</value></data>
   <data name="Automation_Ask_HeadTrackingUdp" xml:space="preserve"><value>Entrée UDP ya Suivi ya motó</value></data>
   <data name="Automation_Ask_ProfileTurnsOn_Format" xml:space="preserve"><value>Profil “{0}” epelisaka {1}</value></data>
   <data name="Automation_Ask_Drivers" xml:space="preserve"><value>Ebongolaka pilote to HidHide, oyo ba programme mosusu mpe ba masano etyelaka motema.</value></data>
   <data name="Automation_Ask_File_Format" xml:space="preserve"><value>Fichier: {0}</value></data>
-  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>Ebongolaka ba programme nini bakoki kotanga appareil, na nzela ya Kosalela kaka na PadForge.</value></data>
+  <data name="Automation_Ask_UseOnly" xml:space="preserve"><value>Ebongolaka ba programme nini ekoki kotanga appareil, na nzela ya Kosalela kaka na PadForge.</value></data>
   <data name="Automation_Prompt_SetUp_Title" xml:space="preserve"><value>Kobongisa manette</value></data>
   <data name="Automation_Prompt_SetUp_Description" xml:space="preserve"><value>Luka appareil, salela yango manette virtuelle, tia yango na assignation mpe tia ba assignation oyo lisano esengeli.</value></data>
   <data name="Automation_Prompt_NotSeen_Title" xml:space="preserve"><value>Mpo na nini lisano emonaka manette na ngai te</value></data>
@@ -593,7 +593,7 @@
   <data name="Settings_RecordProblem_FolderIsLink" xml:space="preserve"><value>Dossier ya ba enregistrement ezali lien na esika mosusu, oyo PadForge elandaka te.</value></data>
   <data name="Settings_RecordProblem_Busy" xml:space="preserve"><value>Enregistrement ya suka ezali naino kosilisama.</value></data>
   <data name="Settings_RecordProblem_NothingKept" xml:space="preserve"><value>Kobatela sekonde 60 ya suka ezimami, yango wana eloko moko te ya kobomba.</value></data>
-  <data name="Settings_RecordProblem_LeftOver_Format" xml:space="preserve"><value>Enregistrement oyo PadForge etelemisaki te ezali kozela yo otanga yango na Home: {0}</value></data>
+  <data name="Settings_RecordProblem_LeftOver_Format" xml:space="preserve"><value>Enregistrement oyo PadForge etelemisaki te ezali kozela yo otanga yango na Ebandeli: {0}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinute" xml:space="preserve"><value>Kobatela sekonde 60 ya suka</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Kobomba sekonde 60 ya suka</value></data>
   <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Koma ba lettre mpe ba nimero oyo ekomami lokola touche moko</value></data>
@@ -602,7 +602,7 @@
   <data name="Settings_DiagnosticsLogging_Hint" xml:space="preserve"><value>diagnostics.log pembeni ya PadForge.exe, oyo okoki kotanga wana.</value></data>
   <data name="Settings_RecordProblem_WhatToRecord_Hint" xml:space="preserve"><value>Eteni nyonso epeli par défaut. Eteni oyo ezimami etikamaka libanda ya enregistrement oyo ekoya, mpe fichier elobaka biteni nini ezali na kati.</value></data>
   <data name="Settings_RecordProblem_KeepLastMinute_Hint" xml:space="preserve"><value>Mpo na mokakatano oyo eyaka mbala moko na mpokwa.</value></data>
-  <data name="Settings_RecordProblem_Waiting" xml:space="preserve"><value>Enregistrement ezali kozela yo otanga yango na Home.</value></data>
+  <data name="Settings_RecordProblem_Waiting" xml:space="preserve"><value>Enregistrement ezali kozela yo otanga yango na Ebandeli.</value></data>
   <data name="Recording_Part_Summary" xml:space="preserve"><value>Résumé</value></data>
   <data name="Recording_Part_SettingsAndDevices" xml:space="preserve"><value>Ba paramètre mpe ba appareil</value></data>
   <data name="Recording_Part_Input" xml:space="preserve"><value>Entrée</value></data>
@@ -1142,8 +1142,8 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Miinda</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Miinda</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Tia langi ya base ya barre lumineuse mpe ndenge na yango na audio na manette ya solo oyo etiami. Oyo lisano ekomaka elongaka ntango nyonso. Ba paramètre na yo esalaka ntango lisano moko te ezali kotambwisa barre lumineuse.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Ntango etiami na Motango ya mosakani, manette elakisaka, ntango ezali kosala eloko te, motango ya mosakani ya manette virtuelle na yango: langi ya mosakani ya Sony na barre lumineuse (1 bule, 2 motane, 3 langi ya matiti, 4 rose) mpe ba point ya mosakani oyo ekokani na DualSense. Appareil nyonso oyo ezali na manette virtuelle moko elakisaka motango moko. Lisano ezwaka bokonzi ntango nyonso ekomaka miinda. Mode mosusu nyonso oyo otie awa ezwaka esika ya langi ya mosakani, mpe Ezimi ezimisaka mwinda mobimba.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Tia langi ya base ya barre lumineuse mpe ndenge na yango na audio na manette ya solo oyo etiami. Ba paramètre na yo esalaka ntango lisano moko te ezali kotambwisa barre lumineuse.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Ntango etiami na Motango ya mosakani, manette elakisaka, ntango ezali kosala eloko te, motango ya mosakani ya manette virtuelle na yango: langi ya mosakani ya Sony na barre lumineuse (1 bule, 2 motane, 3 langi ya matiti, 4 rose) mpe ba point ya mosakani oyo ekokani na DualSense. Appareil nyonso oyo ezali na manette virtuelle moko elakisaka motango moko. Mode mosusu nyonso oyo otie awa ezwaka esika ya langi ya mosakani, mpe Ezimi ezimisaka mwinda mobimba.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Manette virtuelle oyo engengisaka appareil na ba mode moko oyo barre lumineuse ya DualSense ezali na yango, oyo otie awa mpo na manette oyo kaka. Na manette virtuelle PlayStation, lisano oyo ekomaka barre lumineuse ezwaka bokonzi ndenge esalaka na DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Kotambwisa miinda ya appareil oyo</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Kotambwisa miinda</value></data>
@@ -1196,7 +1196,7 @@
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>ba tapis ya souris, ba casque mpe ba support ya casque</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Masano ezwaka bokonzi ntango nyonso ekomaka miinda.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Kobatela langi ya lisano</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Ntango boni appareil oyo ebatelaka miinda oyo lisano etiaki, etangami banda sortie ya nsuka ya lisano, ya lolenge nyonso, ata vibration. Na nsima langi ya mosakani ezongaka. “Tii lisano ekangami” ebatelaka yango tii programme ya lisano esili. Soki PadForge eyebi te programme yango ezali nini, ebatelaka miinda yango na boumeli ya sekonde 15.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Ntango boni appareil oyo ebatelaka miinda oyo lisano etiaki, etangami banda sortie ya nsuka ya lisano, ya lolenge nyonso, ata vibration. Na nsima langi ya mosakani ezongaka. “Tii lisano ekangami” ebatelaka yango ntango nyonso oyo programme ya lisano ezali kosala, mpe na boumeli ya sekonde 15 to koleka nsima ya sortie ya nsuka ya lisano. Soki PadForge eyebi te programme yango ezali nini, miinda etikalaka kaka na boumeli ya sekonde 15 wana.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Tii lisano ekangami</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Koma langi hex ya ba chiffre 6 (RRGGBB to #RRGGBB) mpe fina Enter to fina esika mosusu mpo na kotia yango.</value></data>
@@ -1465,14 +1465,14 @@
   <data name="Pad_KeepAwake_Reset_Axis" xml:space="preserve"><value>Kozongisa axe oyo esimbami</value></data>
   <data name="Pad_KeepAwake_Reset_Deflection" xml:space="preserve"><value>Kozongisa inclinaison</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Kozongisa Kobakisa mouvement</value></data>
-  <data name="Menu_Reset_Style" xml:space="preserve"><value>Kozongisa style</value></data>
-  <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Kozongisa Opens With</value></data>
-  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Kozongisa Steer With</value></data>
+  <data name="Menu_Reset_Style" xml:space="preserve"><value>Kozongisa lolenge</value></data>
+  <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Kozongisa “Efungwamaka na”</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Kozongisa Kokamba na</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Kozongisa X ya personnalisé</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Kozongisa Y ya personnalisé</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Kozongisa clic</value></data>
-  <data name="Menu_Reset_HostHalf" xml:space="preserve"><value>Kozongisa ndambo ya manette</value></data>
-  <data name="Menu_Reset_FireMode" xml:space="preserve"><value>Kozongisa mode ya kobeta</value></data>
+  <data name="Menu_Reset_HostHalf" xml:space="preserve"><value>Kozongisa ndambo ya pavé</value></data>
+  <data name="Menu_Reset_FireMode" xml:space="preserve"><value>Kozongisa mode ya kobandisa</value></data>
   <data name="Menu_Reset_Deadzone" xml:space="preserve"><value>Kozongisa zone morte ya kobanda</value></data>
   <data name="Menu_Reset_Geometry" xml:space="preserve"><value>Kozongisa géométrie ya menu</value></data>
   <data name="Menu_Reset_Cell" xml:space="preserve"><value>Kozongisa case</value></data>
@@ -1539,9 +1539,9 @@
   <data name="Pad_Mapping_Kind_InvertOnHold" xml:space="preserve"><value>Kobalola ntango ezali kosimbama</value></data>
   <data name="Pad_Mapping_Kind_Tooltip" xml:space="preserve"><value>Direct: etangaka descripteur ya source. Basculer: kofina moko esimbaka sortie epeli mpe kofina oyo elandi etikaka yango. Rapid Trigger: sima ya zone morte, komata moke etikaka mpe kokita moke efinaka lisusu. Incrémental: ematisaka accumulateur na ba bouton Up/Down. Kobalola ntango ezali kosimbama: ebalolaka sortie ya ligne ntango bouton ya modificateur esimbami. Rampe: enveloppe ya axe oyo etali ntango (attaque mpe kotika) oyo ba touche ya direction Up/Down etambwisaka.</value></data>
   <data name="Pad_Mapping_Up_IconTooltip" xml:space="preserve"><value>Bouton oyo ematisaka accumulateur ntango esimbami</value></data>
-  <data name="Pad_Mapping_Up_PickerTooltip" xml:space="preserve"><value>Up: bouton oyo ematisaka accumulateur ntango esimbami.</value></data>
+  <data name="Pad_Mapping_Up_PickerTooltip" xml:space="preserve"><value>Likolo: bouton oyo ematisaka accumulateur ntango esimbami.</value></data>
   <data name="Pad_Mapping_Down_IconTooltip" xml:space="preserve"><value>Bouton oyo ekitisaka accumulateur ntango esimbami</value></data>
-  <data name="Pad_Mapping_Down_PickerTooltip" xml:space="preserve"><value>Down: bouton oyo ekitisaka accumulateur ntango esimbami.</value></data>
+  <data name="Pad_Mapping_Down_PickerTooltip" xml:space="preserve"><value>Nse: bouton oyo ekitisaka accumulateur ntango esimbami.</value></data>
   <data name="Pad_Mapping_Rate" xml:space="preserve"><value>Mbangu</value></data>
   <data name="Pad_Mapping_Rate_Tooltip" xml:space="preserve"><value>Mbangu ya koleka na ba unité na seconde. 0.5 = plage mobimba na 2 s. 2 = plage mobimba na 0.5 s.</value></data>
   <data name="Pad_Mapping_Sticky" xml:space="preserve"><value>Ekangamaka</value></data>
@@ -2942,7 +2942,7 @@ PadForge ekokaki kokoma ba détail na crash.log pembeni ya PadForge.exe te. Mpo 
   <data name="Pad_Audio_Packages_Header" xml:space="preserve"><value>Ba package ya son</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Macro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Macro oyo cellule oyo ebandisaka. Mode ya déclencheur ya macro yango moko esalaka tango cellule ebandisami.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menu oyo case oyo efungolaka. Menu ya case oyo ekangamaka, mpe menu oyo oponi efungwamaka lokola nde “Efungwamaka na” na yango efinamaki. Menu oyo oponi ekangamaka na kolanda ba paramètre na yango moko. Ntango couche na yango ezali active te, case esalaka eloko te.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menu oyo case oyo efungolaka. Menu ya case oyo ekangamaka, mpe menu oyo oponi efungwamaka lokola nde “Efungwamaka na” na yango efinamaki. Menu oyo oponi ekangamaka na kolanda ba paramètre na yango moko. Ntango couche na yango ezali active te, case esalaka eloko te. Anneau radial, Grille tactile to Hotbar efungwamaka kaka soki appareil moko oyo etiami na esika oyo ekoki kokamba yango.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Pona icône ya cellule oyo: emoji, eloko moko ya package ya ba icône, to fichier ya elili.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Icône moko te</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Pona icône</value></data>
@@ -3730,7 +3730,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Kokangana na code…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Kokoma epai ya peer na semba elongi te. Meka Kokangana na adresse na nzela ya VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Code ya PC oyo</value></data>
-  <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Bokabolana ba code na moto mosusu: tia ya ye na Kokangana na adresse, na Mingi, ntango ye azali kotia ya yo, sima bino mibale bofina Kokangisa / Kokangana. Yango efungolaka nzela ya semba na internet, VPN esengeli te. Code ebongwanaka ntango Lien ya mosika ezali kotambola.</value></data>
+  <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Bokabolana ba code na moto mosusu: tia ya ye na Kokangana na adresse, na More, ntango ye azali kotia ya yo, sima bino mibale bofina Kokangisa / Kokangana. Yango efungolaka nzela ya semba na internet, VPN esengeli te. Code ebongwanaka ntango Lien ya mosika ezali kotambola.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Réseau oyo ekoki kosala ba connexion ya semba te (emonani lokola hotspot mobile to NAT ya opérateur). Na bongo lien elekaka na relais, oyo ebakisaka retard. VPN lokola ZeroTier, to internet ya ndako, ekoki kopekisa yango.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Adresse publique ya PC oyo emonani te (réseau ekoki kopekisa trafic oyo esengeli). Ba connexion ya semba ekosala awa te. Salela VPN, to Kokangana na adresse na réseau moko.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Batterie ya manette ekiti</value></data>
@@ -3882,9 +3882,9 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="RemoteLink_AssignmentDenied" xml:space="preserve"><value>Na PC mosusu, ndima mbongwana ya assignation uta mosika mpo na PC oyo na Lien ya mosika &gt; Ba PC oyo ekangisami.</value></data>
   <data name="RemoteLink_AssignmentUnavailable" xml:space="preserve"><value>Appareil to connexion ezali te. Kangana lisusu mpe fungola lisusu fenêtre oyo.</value></data>
   <data name="RemoteLink_AssignmentStale" xml:space="preserve"><value>Ba paramètre ebongwani na PC mosusu. Tala lisusu ba assignation mpe meka lisusu.</value></data>
-  <data name="RemoteLink_AssignmentTimeout" xml:space="preserve"><value>PC mosusu eyanoli te. Sala rafraîchir mpo na koyeba soki mbongwana esalemaki. PC nyonso mibale esengeli kozala na version oyo endimaka ba assignation uta mosika.</value></data>
-  <data name="RemoteLink_AssignmentNoDevices" xml:space="preserve"><value>Appareil moko te ya awa ezali kokabolama. Kangisa manette to fungola web controller, sima sala rafraîchir.</value></data>
-  <data name="RemoteLink_AssignmentNoSlots" xml:space="preserve"><value>Sala manette virtuelle na PC mosusu, sima sala rafraîchir.</value></data>
+  <data name="RemoteLink_AssignmentTimeout" xml:space="preserve"><value>PC mosusu eyanoli te. Pona Kozongisa sika mpo na koyeba soki mbongwana esalemaki. PC nyonso mibale esengeli kozala na version oyo endimaka ba assignation uta mosika.</value></data>
+  <data name="RemoteLink_AssignmentNoDevices" xml:space="preserve"><value>Appareil moko te ya awa ezali kokabolama. Kangisa manette to fungola web controller, sima pona Kozongisa sika.</value></data>
+  <data name="RemoteLink_AssignmentNoSlots" xml:space="preserve"><value>Sala manette virtuelle na PC mosusu, sima pona Kozongisa sika.</value></data>
   <data name="RemoteLink_AssignmentBusy" xml:space="preserve">
     <value>Kozela PC mosusu…</value>
   </data>
@@ -3936,7 +3936,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Status_VcRedistUnsigned" xml:space="preserve"><value>Téléchargement ya Visual C++ Redistributable ezali na signature ya Microsoft te.</value></data>
   <data name="Status_MidiRuntimeHashMismatch" xml:space="preserve"><value>Runtime MIDI oyo ekitisami ekokani te na SHA-256 oyo ebimisami mpo na yango.</value></data>
   <data name="Status_NoMidiRuntimeToRemove" xml:space="preserve"><value>Runtime moko ya Windows MIDI Services ezali te.</value></data>
-  <data name="Status_VcRuntimeHeld" xml:space="preserve"><value>Programme moko esimbi runtime ya kala ya Visual C++ efungwami, yango wana Windows ekokaki kobongola yango te. Kanga ba programme mosusu mpe pona Installer lisusu.</value></data>
+  <data name="Status_VcRuntimeHeld" xml:space="preserve"><value>Programme moko esimbi runtime ya kala ya Visual C++ efungwami, yango wana Windows ekokaki kobongola yango te. Kanga ba programme mosusu mpe pona Kotia lisusu.</value></data>
   <data name="Status_VcRuntimeStillOld_Format" xml:space="preserve"><value>Runtime ya Visual C++ ezali naino ya kala koleka {0} nsima ya installateur na yango kosala.</value></data>
   <data name="Status_VcRedistStillRunning" xml:space="preserve"><value>Installateur ya Visual C++ Redistributable ezali naino kosala. Pona Installer lisusu ntango ekosila.</value></data>
   <data name="Status_NoOwnedSteamVRToRemove" xml:space="preserve"><value>PadForge ezali na installation ya SteamVR ya yango moko te mpo na kolongola.</value></data>
@@ -4138,7 +4138,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>pona PadForge na écran V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>na écran V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>écran ezwami te</value></data>
-  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, ezali kozela langi ya barre lumineuse</value></data>
+  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, langi ya barre lumineuse ezali te</value></data>
   <data name="KeyboardScreens_Status_NoPicture_Format" xml:space="preserve"><value>{0}, elili eponami te</value></data>
   <data name="KeyboardScreens_LgsShared_Format" xml:space="preserve"><value>Tango Logitech Gaming Software ezali kosala, écran nyonso ya lolenge oyo ekolakisa elilingi oyo etiamaki mpo na {0}.</value></data>
   <data name="DeviceType_KeyboardScreenKeys" xml:space="preserve"><value>Écran ya clavier</value></data>
@@ -4282,7 +4282,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Dashboard_GameTelemetryDescription" xml:space="preserve"><value>Etiaka télémétrie oyo masano ya motuka etindaka, mpe mémoire partagée ya Assetto Corsa, na molongo Télémétrie ya masano ya lokasa Ba appareil. Salela mbangu, ba pédale mpe ba vitesse na yango na ba assignation lokola input nyonso, bandisa ba macro na yango, to meka yango na Expression personnalisée. Ntango ezali koyoka, ba LED ya shift RPM ya volant etangaka lisano awa mpe.</value></data>
   <data name="Dashboard_EnableGameTelemetry" xml:space="preserve"><value>Koyoka télémétrie ya masano</value></data>
   <data name="Dashboard_GameTelemetryGame" xml:space="preserve"><value>Lisano</value></data>
-  <data name="Dashboard_GameTelemetryGame_Tooltip" xml:space="preserve"><value>Auto-Detect eyebaka lisano uta na ba paquet na yango. Kopona Project CARS 2 mpe Automobilista 2, to ba simulateur ya kamio, etiaka mpe port oyo masano yango etindaka ntango nyonso.</value></data>
+  <data name="Dashboard_GameTelemetryGame_Tooltip" xml:space="preserve"><value>Détection automatique eyebaka lisano uta na ba paquet na yango. Kopona Project CARS 2 mpe Automobilista 2, to ba simulateur ya kamio, etiaka mpe port oyo masano yango etindaka ntango nyonso.</value></data>
   <data name="Dashboard_GameTelemetryPort" xml:space="preserve"><value>Port ya télémétrie ya masano</value></data>
   <data name="Dashboard_GameTelemetryForwardPort" xml:space="preserve"><value>Kotinda na port</value></data>
   <data name="Dashboard_GameTelemetryForwardPort_Tooltip" xml:space="preserve"><value>Ezali kotinda paquet nyonso na port oyo na PC oyo, mpo programme mosusu lokola SimHub ekoba kozwa yango. 0 etindaka eloko te.</value></data>
@@ -4356,9 +4356,9 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Telemetry_Formats_KindBinary" xml:space="preserve"><value>Binaire</value></data>
   <data name="Telemetry_Formats_KindJson" xml:space="preserve"><value>JSON</value></data>
   <data name="Telemetry_Formats_Length" xml:space="preserve"><value>Bolai (ba octet)</value></data>
-  <data name="Telemetry_Formats_Length_Tooltip" xml:space="preserve"><value>Kaka ba paquet oyo ezali na motango oyo mpenza ya ba octet nde etangamaka na format oyo. Na 0, paquet nyonso etangamaka, mpe Auto-Detect esimbaka format te, yango wana pona yango na nkombo.</value></data>
+  <data name="Telemetry_Formats_Length_Tooltip" xml:space="preserve"><value>Kaka ba paquet oyo ezali na motango oyo mpenza ya ba octet nde etangamaka na format oyo. Na 0, paquet nyonso etangamaka, mpe Détection automatique esimbaka format te, yango wana pona yango na nkombo.</value></data>
   <data name="Telemetry_Formats_Key" xml:space="preserve"><value>Clé esengeli</value></data>
-  <data name="Telemetry_Formats_Key_Tooltip" xml:space="preserve"><value>Kaka ba paquet JSON oyo ezali na clé oyo nde etangamaka na format oyo. Soki etikali mpamba, paquet nyonso etangamaka, mpe Auto-Detect esimbaka format te, yango wana pona yango na nkombo.</value></data>
+  <data name="Telemetry_Formats_Key_Tooltip" xml:space="preserve"><value>Kaka ba paquet JSON oyo ezali na clé oyo nde etangamaka na format oyo. Soki etikali mpamba, paquet nyonso etangamaka, mpe Détection automatique esimbaka format te, yango wana pona yango na nkombo.</value></data>
   <data name="Telemetry_Formats_Fields" xml:space="preserve"><value>Ba champ</value></data>
   <data name="Telemetry_Formats_FieldsHint" xml:space="preserve"><value>Champ moko na moko etangaka nimero na offset na yango, to na nse ya clé na yango na JSON (ba point ekotaka na kati ya ba objet oyo ezali na kati ya mosusu), mpe esalaka multiplication na yango na échelle. Nsima ya échelle, mbangu ezali na km/h, ba pédale ekendaka uta 0 tii 1, mpe volant uta -1 na lobɔkɔ ya mwasi mobimba tii 1 na lobɔkɔ ya mobali mobimba. Axe ya variable ekendaka uta Min na yango ntango epemi tii Max na yango ntango ekomi mobimba.</value></data>
   <data name="Telemetry_Formats_ColTarget" xml:space="preserve"><value>Ekomaka na</value></data>
@@ -4506,7 +4506,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Port, mokitani ya DSX.exe</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Ba port, Vitesse mobimba, Ba format personnalisé</value></data>
   <data name="Extras_More_Automation" xml:space="preserve"><value>Ba assistant mosusu, ba assistant na web mpe na réseau oyo</value></data>
-  <data name="Extras_PageLine_HeadTracking" xml:space="preserve"><value>Tala zingazinga na head tracker to casque VR wana manzaka mibale ezali kaka na ba bouton.</value></data>
+  <data name="Extras_PageLine_HeadTracking" xml:space="preserve"><value>Tala zingazinga na head tracker to casque VR wana misapi minene mibale ezali kaka na ba bouton.</value></data>
   <data name="Extras_PageLine_GameTelemetry" xml:space="preserve"><value>Tia vitesse, ba pédale mpe ba vitesse oyo lisano ya motuka etindaka, lokola input nyonso.</value></data>
   <data name="Extras_PageLine_MotionServer" xml:space="preserve"><value>Tinda mouvement ya manette na ba émulateur oyo etangaka source ya mouvement DSU.</value></data>
   <data name="Home_Offer_Format" xml:space="preserve"><value>{0} ekangani mpe ezali kosalelama te.</value></data>
@@ -4515,7 +4515,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Home_FirstRun_Body" xml:space="preserve"><value>PadForge ebongolaka manette oyo na oyo masano na yo elingaka. Pona moko mpo na kobanda. Okoki kobongola yango sima na kofina mbala moko.</value></data>
   <data name="Home_FirstRun_BodyNoDevice" xml:space="preserve"><value>PadForge ebongolaka manette na yo na oyo masano na yo elingaka. Pona moko mpo na kobanda. Okoki kobongola yango sima na kofina mbala moko.</value></data>
   <data name="Home_FirstRun_Kbm_Line" xml:space="preserve"><value>Sakana masano ya clavier mpe souris na manette.</value></data>
-  <data name="Settings_AssignOfferHome_Tooltip" xml:space="preserve"><value>Ndako etunaka mbala moko mpo na appareil moko moko ya sika oyo manette virtuelle moko te ezali kosalela. Kosalela yango esalaka manette virtuelle mpo na yango, mpe Sikoyo te esukisaka motuna mpo na appareil wana.</value></data>
+  <data name="Settings_AssignOfferHome_Tooltip" xml:space="preserve"><value>Ebandeli etunaka mbala moko mpo na appareil moko moko ya sika oyo manette virtuelle moko te ezali kosalela. Kosalela yango esalaka manette virtuelle mpo na yango, mpe Sikoyo te esukisaka motuna mpo na appareil wana.</value></data>
   <data name="Pad_Section_KeysMouse" xml:space="preserve"><value>Ba touche na souris</value></data>
   <data name="Pad_Section_NotesControls" xml:space="preserve"><value>Ba note na ba contrôle</value></data>
   <data name="Pad_Section_Hands" xml:space="preserve"><value>Mabɔkɔ</value></data>
@@ -4814,7 +4814,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Devices_More_TestInputs" xml:space="preserve"><value>Axe nyonso, bouton nyonso mpe capteur nyonso</value></data>
   <data name="Devices_More_ScriptNames" xml:space="preserve"><value>Ba contrôle na yango na ba nkombo oyo ba script basalelaka</value></data>
   <data name="Devices_Pressed_Format" xml:space="preserve"><value>Efinami: {0}</value></data>
-  <data name="Devices_Details_FoldHint" xml:space="preserve"><value>Ba ID, nzela, makoki, Force Raw Joystick Mode</value></data>
+  <data name="Devices_Details_FoldHint" xml:space="preserve"><value>Ba ID, nzela, makoki, Kosalela mode joystick brut</value></data>
   <data name="Devices_Details_FoldHintShort" xml:space="preserve"><value>Ba ID, nzela, makoki</value></data>
   <data name="Devices_CopyDetails" xml:space="preserve"><value>Kokopia ba détail</value></data>
   <data name="Devices_Detail_Product" xml:space="preserve"><value>Produit</value></data>
@@ -4968,7 +4968,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="FileDialog_KeyLightsFilter" xml:space="preserve"><value>Minda ya ba touche ya PadForge (*.json)|*.json</value></data>
   <data name="App_FatalError" xml:space="preserve"><value>PadForge: Libunga makasi</value></data>
   <data name="Voice_MoreHint" xml:space="preserve"><value>Koyoka efungwami to ekangami, mode, elikya</value></data>
-  <data name="Voice_ListeningOff" xml:space="preserve"><value>Koyoka ekangami. Fungola yango na Mingi.</value></data>
+  <data name="Voice_ListeningOff" xml:space="preserve"><value>Koyoka ekangami. Fungola yango na More.</value></data>
   <data name="Voice_HeardFired_Format" xml:space="preserve"><value>Eyoki {0} na {1}</value></data>
   <data name="Voice_HeardIgnored_Format" xml:space="preserve"><value>Eyoki {0} na {1}. Ezalaki na nse ya ndelo ya elikya, to touche ya koloba efinamaki te.</value></data>
   <data name="Handheld_StartOver" xml:space="preserve"><value>Kobanda lisusu</value></data>
@@ -5003,11 +5003,11 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Profiles_InFront_None_Format" xml:space="preserve"><value>Liboso sikoyo: {0}, profil moko te etiami mpo na yango</value></data>
   <data name="Profiles_InFront_Match_Format" xml:space="preserve"><value>Liboso sikoyo: {0}, oyo ebandisaka {1}</value></data>
   <data name="Profiles_InFront_NoGames_Format" xml:space="preserve"><value>Liboso sikoyo: {0}, mpe profil moko te ezali naino na lisano</value></data>
-  <data name="Profiles_ExternalControlDescription" xml:space="preserve"><value>Launcher to script ekoki kobongola ba profil na nzela ya Automation. Profil oyo ebongwani boye etikalaka tii programme ekotika yango to yo moko okobongola profil.</value></data>
-  <data name="Profiles_Automation_Commands" xml:space="preserve"><value>Automation epeli: ba programme ekoki kobongola ba profil</value></data>
-  <data name="Profiles_Automation_Read" xml:space="preserve"><value>Automation epeli: ba programme ekoki kobongola ba profil mpe kotanga ba appareil mpe ba paramètre</value></data>
-  <data name="Profiles_Automation_SendInputs" xml:space="preserve"><value>Automation epeli: ba programme ekoki kobongola ba profil, kotanga ba appareil mpe ba paramètre, mpe kotinda ba entrée</value></data>
-  <data name="Profiles_Automation_ChangeSettings" xml:space="preserve"><value>Automation epeli: ba programme ekoki kobongola ba profil, kotinda ba entrée mpe kobongola ba paramètre</value></data>
+  <data name="Profiles_ExternalControlDescription" xml:space="preserve"><value>Launcher to script ekoki kobongola ba profil na nzela ya Automatisation. Profil oyo ebongwani boye etikalaka tii programme ekotika yango to yo moko okobongola profil.</value></data>
+  <data name="Profiles_Automation_Commands" xml:space="preserve"><value>Automatisation epeli: ba programme ekoki kobongola ba profil</value></data>
+  <data name="Profiles_Automation_Read" xml:space="preserve"><value>Automatisation epeli: ba programme ekoki kobongola ba profil mpe kotanga ba appareil mpe ba paramètre</value></data>
+  <data name="Profiles_Automation_SendInputs" xml:space="preserve"><value>Automatisation epeli: ba programme ekoki kobongola ba profil, kotanga ba appareil mpe ba paramètre, mpe kotinda ba entrée</value></data>
+  <data name="Profiles_Automation_ChangeSettings" xml:space="preserve"><value>Automatisation epeli: ba programme ekoki kobongola ba profil, kotinda ba entrée mpe kobongola ba paramètre</value></data>
   <data name="Extras_OnCount_Format" xml:space="preserve"><value>{0} na {1} efungwami</value></data>
   <data name="Workshop_UpdatesBody" xml:space="preserve"><value>Ba profil oyo ekotisami ezali na ba version ya sika na Steam Workshop. Kotisa yango lisusu uta na Kozwa ba profil mpo na kozwa ba mbongwana.</value></data>
   <data name="Pad_Stick_Speed" xml:space="preserve"><value>Mbangu</value></data>
@@ -5069,7 +5069,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Extras_Magnifier_Follow_Center" xml:space="preserve"><value>Katikati ya écran</value></data>
   <data name="Extras_Magnifier_Follow_Pointer" xml:space="preserve"><value>Pointeur</value></data>
   <data name="Extras_Magnifier_Follow_Crosshair" xml:space="preserve"><value>Viseur</value></data>
-  <data name="Extras_Magnifier_FollowHint" xml:space="preserve"><value>Crosshair elakisi viseur ya liboso oyo epeli, elongo na décalage na yango.</value></data>
+  <data name="Extras_Magnifier_FollowHint" xml:space="preserve"><value>Viseur elakisi viseur ya liboso oyo epeli, elongo na décalage na yango.</value></data>
   <data name="Extras_Magnifier_Zoom" xml:space="preserve"><value>Zoom</value></data>
   <data name="Extras_Magnifier_Shape" xml:space="preserve"><value>Lolenge</value></data>
   <data name="Extras_Magnifier_Shape_Circle" xml:space="preserve"><value>Cercle</value></data>
@@ -5084,7 +5084,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Molili</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows ebandisaki loupe te.</value></data>
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Loupe mpe projecteur emonanaka likolo ya masano na fenêtre mpe sans bordure, mpe ba clic elekaka na kati na yango. Écran mobimba esalaka zoom na bureau mobimba na loupe ya écran mobimba ya Windows. Macro ekoki kolakisa to kobomba loupe, to kolakisa yango kaka ntango efinami.</value></data>
-  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Manette oyo otongi, likolo ya lisano na écran tactile. Ba contrôle na yango ezwaka assignation lokola oyo ya manette nyonso.</value></data>
+  <data name="Extras_TouchController_Description" xml:space="preserve"><value>Pad oyo otongi, likolo ya lisano na écran tactile. Ba contrôle na yango ezwaka assignation lokola oyo ya manette nyonso.</value></data>
   <data name="Extras_TouchController_Show" xml:space="preserve"><value>Komonisa manette tactile</value></data>
   <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>Ezali kolakisa “{0}” na {1}.</value></data>
   <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>“{0}” ebombami na {1}. Kobeta na poignée ezongisaka yango.</value></data>
@@ -5095,7 +5095,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Home_Stage_On_Format" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="Home_Stage_LeftStick" xml:space="preserve"><value>Stick ya loboko ya mwasi</value></data>
   <data name="Home_Stage_RightStick" xml:space="preserve"><value>Stick ya loboko ya mobali</value></data>
-  <data name="Home_MoreExtras" xml:space="preserve"><value>{0} mosusu na [Extras]. Extra ezali kosala te tii okopelisa yango.</value></data>
+  <data name="Home_MoreExtras" xml:space="preserve"><value>{0} mosusu na [Ba extra]. Extra ezali kosala te tii okopelisa yango.</value></data>
   <data name="Home_OpenExtras" xml:space="preserve"><value>Kofungola ba extra</value></data>
   <data name="Home_ShowQr" xml:space="preserve"><value>Komonisa QR</value></data>
   <data name="Pad_Chip_Curve" xml:space="preserve"><value>Courbe</value></data>
@@ -5235,8 +5235,8 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Settings_ThemeRemoveTip" xml:space="preserve"><value>Kolongola na liste. Fichier ekotikala esika ezali.</value></data>
   <data name="Settings_ThemeMissing" xml:space="preserve"><value>Fichier ezwami te</value></data>
   <data name="Settings_ThemeUnreadable" xml:space="preserve"><value>Ekoki kotangama te</value></data>
-  <data name="Settings_ThemeFaultNote_Format" xml:space="preserve"><value>Fichier ya “{0}” ezangi to ekoki kotangama te. PadForge elakisaka Dark tii ekozonga.</value></data>
-  <data name="Settings_ThemeNotAThemeNote_Format" xml:space="preserve"><value>Fichier ya “{0}” ezali na thème ya PadForge te. PadForge elakisaka Dark tii ekozala na yango.</value></data>
+  <data name="Settings_ThemeFaultNote_Format" xml:space="preserve"><value>Fichier ya “{0}” ezangi to ekoki kotangama te. PadForge elakisaka “Ya molili” tii ekozonga.</value></data>
+  <data name="Settings_ThemeNotAThemeNote_Format" xml:space="preserve"><value>Fichier ya “{0}” ezali na thème ya PadForge te. PadForge elakisaka “Ya molili” tii ekozala na yango.</value></data>
   <data name="Settings_ThemeProfileNote_Format" xml:space="preserve"><value>Profil “{0}” ezali na lolenge ya lisano na yango. Thème na yo ezongaka ntango profil mosusu ezali kosala.</value></data>
   <data name="Settings_ThemeFileFilter" xml:space="preserve"><value>Ba thème PadForge (*.pftheme)|*.pftheme</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>Fichier wana ezali thème ya PadForge te.</value></data>
@@ -5325,8 +5325,8 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Extras_Automation_Level_SendInputs" xml:space="preserve"><value>Kotinda ba entrée</value></data>
   <data name="Extras_Automation_Level_ChangeSettings" xml:space="preserve"><value>Kobongola ba paramètre</value></data>
   <data name="Extras_Automation_LevelLine_Commands" xml:space="preserve"><value>Ba programme ekoki kobongola ba profil mpe kotika yango, kobandisa mpe kotelemisa moteur, kopelisa mpe kozimisa ba manette virtuelle, kolakisa mpe kobomba fenêtre, kokanga PadForge, kotuna nini ezali kosala, kobomba capture ya diagnostic, mpe kobandisa, kotelemisa mpe kotia elembo na enregistrement ya mokakatano.</value></data>
-  <data name="Extras_Automation_LevelLine_Read" xml:space="preserve"><value>Nyonso ya Commands, mpe ba programme ekoki komona ba appareil, ba manette virtuelle, ba assignation, ba profil mpe ba paramètre, kolanda ba entrée ya appareil nyonso ntango ezali kosalema, mpe kolakisa yo esika moko na PadForge. Programme na Kotanga emonaka touche nyonso oyo efinami na appareil nyonso, ata ba touche oyo ekomami na ba fenêtre oyo ezali kosala lokola administrateur.</value></data>
-  <data name="Extras_Automation_LevelLine_SendInputs" xml:space="preserve"><value>Nyonso ya Read, mpe ba programme ekoki kobakisa ba appareil na bango moko mpe kotambwisa yango, kofina contrôle ya appareil nyonso mpe kopesa ba valeur na nkombo na ba déclencheur ya macro.</value></data>
+  <data name="Extras_Automation_LevelLine_Read" xml:space="preserve"><value>Nyonso ya Ba commande, mpe ba programme ekoki komona ba appareil, ba manette virtuelle, ba assignation, ba profil mpe ba paramètre, kolanda ba entrée ya appareil nyonso ntango ezali kosalema, mpe kolakisa yo esika moko na PadForge. Programme na Kotanga emonaka touche nyonso oyo efinami na appareil nyonso, ata ba touche oyo ekomami na ba fenêtre oyo ezali kosala lokola administrateur.</value></data>
+  <data name="Extras_Automation_LevelLine_SendInputs" xml:space="preserve"><value>Nyonso ya Kotanga, mpe ba programme ekoki kobakisa ba appareil na bango moko mpe kotambwisa yango, kofina contrôle ya appareil nyonso mpe kopesa ba valeur na nkombo na ba déclencheur ya macro.</value></data>
   <data name="Extras_Automation_LevelLine_ChangeSettings" xml:space="preserve"><value>Nyonso ya Kotinda ba entrée, mpe ba programme ekoki kobongola oyo yo okoki kobongola na ba page. Ba mbongwana mosusu etunaka yo ntango nyonso liboso na carte ya motuna ya PadForge.</value></data>
   <data name="Extras_Automation_Card_Assistants" xml:space="preserve"><value>Ba assistant</value></data>
   <data name="Extras_Automation_AssistantsHint" xml:space="preserve"><value>Kobakisa etiaka PadForge, elongo na skill na yango, na assistant wana. Na sima esalaka na niveau oyo ezali likolo, mpe maloba na yango emonanaka pembeni ya eloko oyo elakisi, na nse ya nkombo na yango.</value></data>
@@ -5342,7 +5342,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Extras_Plugins_Status_None" xml:space="preserve"><value>Plugin moko te ezali kotambola.</value></data>
   <data name="Plugins_TestController" xml:space="preserve"><value>Manette ya komeka</value></data>
   <data name="Plugins_TestController_Note" xml:space="preserve"><value>Manette oyo eningani yango moko, mpo assignation ekoka komekama kozanga matériel na loboko. Ba stick na yango, ba gâchette na yango to nyonso mibale eningani elongo mpe na nsima epemaka, ntango ba bouton oyo efinaka ezali kolandana.</value></data>
-  <data name="Plugins_Replay_Note" xml:space="preserve"><value>Ezongelaka enregistrement ya mokakatano lokola ba appareil oyo esalaki yango, na ntango oyo bazalaki na yango. Ezali ba appareil ya sika na PC oyo, na assignation ndenge yo to profil bopesaka yango.</value></data>
+  <data name="Plugins_Replay_Note" xml:space="preserve"><value>Ezongelaka enregistrement ya mokakatano lokola ba appareil oyo esalaki yango, na ntango oyo ezalaki na yango. Ezali ba appareil ya sika na PC oyo, na assignation ndenge yo to profil bopesaka yango.</value></data>
   <data name="Plugins_Replay_Recording" xml:space="preserve"><value>Enregistrement</value></data>
   <data name="Plugins_Replay_Open" xml:space="preserve"><value>Fungola enregistrement…</value></data>
   <data name="Plugins_Replay_None" xml:space="preserve"><value>Enregistrement moko te efungwami.</value></data>
@@ -5429,7 +5429,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>mpe {0} mosusu</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} na {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Soki eyano te na {0}, ezali te.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Esalaka na OpenTrack mpe na tracker nyonso oyo etindaka sortie na yango ya UDP to ekomaka na mémoire partagée ya FreeTrack 2.0, mpe na runtime OpenXR na masini oyo oyo ekoki kotambwisa session na arrière plan.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Esalaka na OpenTrack mpe na tracker nyonso oyo etindaka sortie UDP ya OpenTrack to ekomaka na mémoire partagée ya FreeTrack 2.0, mpe na runtime OpenXR na masini oyo oyo ekoki kotambwisa session na arrière plan.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Kotanga ba G-Key ya Logitech</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Etangaka ba G-key na nzela ya SDK ya G-key ya Logitech. Esengeli Logitech Gaming Software 8.55 to oyo ya sika koleka ezala kotambola. Na logiciel wana, benda commande ya G-key likolo ya touche moko moko na profil ya PadForge. Sala ete profil wana etikala ntango nyonso, soki te ba touche ekomaka na PadForge kaka tango lininisa na yango ezali liboso. Souris G600 to G300 esengeli mpe ebima na mode ya mémoire embarquée.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>SDK ya G-key ya Logitech ezali te na masini oyo. Etiamaka elongo na Logitech Gaming Software 8.55 to oyo ya sika koleka.</value></data>
@@ -5489,7 +5489,7 @@ Olingi PadForge elongola yango sikoyo? Esengeli na ba droit ya administrateur mp
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Kozongisa esika</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Sala clic droit mpe simba mpo na kobenda</value></data>
   <data name="Dashboard_TouchController" xml:space="preserve"><value>Manette tactile</value></data>
-  <data name="Settings_ControllerDatabaseDesc" xml:space="preserve"><value>Kosala mise à jour sikoyo ekitisaka base ya ba manette ya communauté (SDL_GameControllerDB) uta na GitHub, to uta na adresse oyo etiami na nse ya More, mpe ebombaka, na fichier ya ba paramètre, ba assignation oyo version oyo ya PadForge ezangi. Esalelamaka kaka sika. Uta na adresse mosusu, ebombaka kaka ba assignation ya sika. Assignation ya sika esalelamaka liboso kaka mpo na manette oyo SDL eyebisi lokola gamepad to lokola type moko te ya sikisiki, oyo eloko mosusu te etangaka lokola gamepad, oyo ezali na assignation te mpe oyo ezali na Force Raw Joystick Mode (Bypass Gamepad Remapping) te. Soki ebandi kosalelama, etikalaka kosalelama ata sima manette ezwi assignation. Kozongisa elongolaka ba assignation oyo ekitisami mpe ezongisaka “Kokitisa uta na” na fichier ya communauté, oyo Kosala mise à jour sikoyo oyo ekolanda ekokitisa. Ba ligne na yo moko, na nse ya More, etikalaka.</value></data>
+  <data name="Settings_ControllerDatabaseDesc" xml:space="preserve"><value>Kosala mise à jour sikoyo ekitisaka base ya ba manette ya communauté (SDL_GameControllerDB) uta na GitHub, to uta na adresse oyo etiami na nse ya More, mpe ebombaka, na fichier ya ba paramètre, ba assignation oyo version oyo ya PadForge ezangi. Esalelamaka kaka sika. Uta na adresse mosusu, ebombaka kaka ba assignation ya sika. Assignation ya sika esalelamaka liboso kaka mpo na manette oyo SDL eyebisi lokola gamepad to lokola type moko te ya sikisiki, oyo eloko mosusu te etangaka lokola gamepad, oyo ezali na assignation te mpe oyo ezali na Kosalela mode joystick brut (kozanga assignation ya manette) te. Soki ebandi kosalelama, etikalaka kosalelama ata sima manette ezwi assignation. Kozongisa elongolaka ba assignation oyo ekitisami mpe ezongisaka “Kokitisa uta na” na fichier ya communauté, oyo Kosala mise à jour sikoyo oyo ekolanda ekokitisa. Ba ligne na yo moko, na nse ya More, etikalaka.</value></data>
   <data name="Settings_ControllerDatabaseUpdateNow" xml:space="preserve"><value>Kosala mise à jour sikoyo</value></data>
   <data name="Settings_ControllerDatabaseUpdating" xml:space="preserve"><value>Mise à jour…</value></data>
   <data name="Update_Checking" xml:space="preserve"><value>Koluka ba mise à jour…</value></data>
@@ -5581,7 +5581,7 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="Mapping_Preview_Center" xml:space="preserve"><value>katikati</value></data>
   <data name="Mapping_Preview_Waits_Format" xml:space="preserve"><value>Etambolaka ntango {0} esimbami.</value></data>
   <data name="Devices_MouseDpi" xml:space="preserve"><value>DPI ya souris</value></data>
-  <data name="Devices_MouseDpi_Note" xml:space="preserve"><value>Na DPI etiami, Mouse Travel elakisaka mpe mobembo na yango na ba centimètre. 0 elakisi etiami te.</value></data>
+  <data name="Devices_MouseDpi_Note" xml:space="preserve"><value>Na DPI etiami, Mobembo ya souris elakisaka mpe mobembo na yango na ba centimètre. 0 elakisi etiami te.</value></data>
   <data name="Mapping_IrPointerX" xml:space="preserve"><value>Pointeur IR X</value></data>
   <data name="Mapping_IrPointerY" xml:space="preserve"><value>Pointeur IR Y</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
@@ -5589,7 +5589,7 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions mpe DependencyInjection.Abstractions, oyo MCP C# SDK etongami likolo na yango, na Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Ba référence ya Kosakana na mosika</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ndenge Kosakana na mosika etindaka image mpe son, ezwaka ba commande mpe ekanganaka, etangami uta na Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) mpe nICEr na yango (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) mpe ZeroTier (MPL-2.0). Documentation kaka, code moko te ezali na kati.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ndenge Kosakana na mosika etindaka image mpe son, ezwaka ba commande mpe ekanganaka, etangami uta na Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) mpe nICEr na yango (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) mpe ZeroTier (MPL-2.0). Documentation kaka, code moko te ezali na kati.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Ba référence ya RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Ba overlay oyo emonisamaka na nzela ya RivaTuner Statistics Server, ekomami na disposition ya RTSSSharedMemory.h ya RivaTuner SDK (licence moko te emonisami) ndenge CapFrameX (MIT) mpe RTSSSharedMemoryNET (LGPL-3.0) ekomaka yango, mpe ndenge Handheld Companion mpe steam-deck-tools (CC BY-NC-SA 4.0) etambwisaka yango. Documentation kaka, code moko te ezali na kati.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Ba référence ya basigneur ya ba programme</value></data>
@@ -5688,19 +5688,19 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD ebombaka ba viseur na yango na ba paramètre na yango moko, na config te. Bongisa oyo ya yo na lokasa Viseur.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Jitter mpe koningisa ya stick ekotisamaki te.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Ba point ya actuation analogique ya ba touche ekotisamaki te.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD etindaki manette oyo na appareil mosusu na nzela ya adaptateur. PadForge esakanaka yango na PC oyo, mpe Lien ya mosika etindaka yango na PC mosusu oyo PadForge ezali kotambola.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD etindaki manette oyo na appareil mosusu na nzela ya adaptateur. PadForge esalelaka yango na PC oyo, mpe Lien ya mosika etindaka yango na PC mosusu oyo PadForge ezali kotambola.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge etangaka ba stick mibale, mpe oyo elobeli ya misato.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Émulation ya volant ekotisamaki te. Tia volant na assignation na Ba assignation.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Profil oyo elobeli action spéciale moko oyo ezali te na Actions.xml pembeni ya dossier na yango ya Profiles: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Paramètre oyo ekotisamaki te: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD ezalaki kopekisa ba entrée oyo ekoma na Windows. Pelisa Kopekisa ba input oyo eassignami mpo na {0} na lokasa Ba appareil, oyo epekisaka oyo profil oyo etiaka na assignation.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Na reWASD, {0} ekomaka kaka na Windows mpo fichier etiaka yango na assignation kozanga unmap. Soki Kopekisa ba input oyo eassignami epeli, PadForge esimbaka yango.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Ba sous-menu na yango ekomaki ba menu oyo ekabwani. Moko na moko efungwamaka ntango otiki stick na esika na yango.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Pona esilaka ntango stick ezongi na katikati to couche esili. Bouton Apply ya reWASD esalelamaka te.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Ba sous-menu na yango ekomaki ba menu oyo ekabwani. Moko na moko efungwamaka ntango otiki contrôle na esika na yango.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Pona esilaka ntango otiki contrôle to ntango couche esili. Bouton Apply ya reWASD esalelamaka te.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Fichier oyo ekabolaka ba manette mibale. Na PadForge, manette nyonso na esika yango ebandisaka ba assignation oyo.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Vitesse ya mouvement to flick ekotisamaki te.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Oyo ekotisamaki te. Bongisa yango na nse ya Mouvement na tactile.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Eloko moko te na fichier oyo efungolaka couche oyo. Na Ba assignation, sala clic droit na couche mpe pona Configure Activator.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Eloko moko te na fichier oyo efungolaka couche oyo. Na Ba assignation, sala clic droit na couche mpe pona Kobongisa activateur.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge etangaka Gyro Left mpe Right uta na roll mpe Lean uta na yaw, ndenge reWASD esalaka par défaut. Preferences ya reWASD ekoki kobongola yango mibale, mpe fichier oyo elobi te soki ebongolamaki.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Na mode Tilt, Lean ya reWASD ezali kobaluka zingazinga ya axe ya kotelema, mpe capteur ya mouvement epesaka angle te mpo na kobaluka wana.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge etangaka diagonale ya touchpad lokola ba direction mibale na mbala moko, oyo touchpad elakisaka kaka ntango Mode ya croix directionnelle na yango na nse ya Mouvement na tactile ezali 8-Way.</value></data>
@@ -5752,7 +5752,7 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="Mapping_Stage_Format" xml:space="preserve"><value>{0}: {1}, {2}, {3} ms</value></data>
   <data name="Mapping_StageNoWait_Format" xml:space="preserve"><value>{0}: {1}, {2}</value></data>
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Ebandisaka programme oyo ntango efungwami: {0}.</value></data>
-  <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD ezalaki kobomba manette oyo na masano. Pelisa Hide from Games mpo na yango na lokasa Ba appareil.</value></data>
+  <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD ezalaki kobomba manette oyo na masano. Pelisa Bomba na masano mpo na yango na lokasa Ba appareil.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge ezali na paramètre ya boye te: {0}</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Manette virtuelle Xbox ezali na mouvement te. Pona type ya manette PlayStation to Nintendo mpo na kotinda mouvement.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows ezalaki kozonga na profil oyo uta na {0} na bouton moko. Mpo na kosala yango na PadForge, bakisa Profile Shortcut mpo na profil oyo na lokasa Ba profil.</value></data>
@@ -5791,8 +5791,10 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Oyo elandi</value></data>
   <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Eponaka case ya lobɔkɔ ya mobali, eleki bacase oyo ezali na eloko te.</value></data>
   <data name="Menu_Hotbar_Recenter" xml:space="preserve"><value>Kozonga na katikati mbala nyonso</value></data>
-  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Kozongisa Opens With</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Kozongisa “Efungwamaka na”</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Kofungola mpo na bisika ya kokoma</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>Kotia nyonso</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Na ba application ya Windows mpe na ba navigateur, kozanga kofina bouton. Masano eyemaka bisika na yango moko ya kokoma, oyo efungolaka clavier te.</value></data>
   <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>Kozongisa {0} na {1}</value></data>
   <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Clavier</value></data>
   <data name="Menu_TypesThrough_Slot_Format" xml:space="preserve"><value>Clavier ndenge moko na {0}</value></data>
@@ -5903,9 +5905,9 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="Automation_Allowed_ConnectedNow" xml:space="preserve"><value>Ekangani sikoyo.</value></data>
   <data name="Automation_Allowed_LastUsed_Format" xml:space="preserve"><value>Esalelamaki mbala ya suka {0}.</value></data>
   <data name="Automation_Allowed_NeverUsed" xml:space="preserve"><value>Esalelami naino te.</value></data>
-  <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Ekangani: {0}. Sala clic mpo na kofungola Automation.</value></data>
-  <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Na PC oyo: {0}. Uta na web: {1}. Sala clic mpo na kofungola Automation.</value></data>
-  <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Ekangani uta na web: {0}. Sala clic mpo na kofungola Automation.</value></data>
+  <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Ekangani: {0}. Sala clic mpo na kofungola Automatisation.</value></data>
+  <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Na PC oyo: {0}. Uta na web: {1}. Sala clic mpo na kofungola Automatisation.</value></data>
+  <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Ekangani uta na web: {0}. Sala clic mpo na kofungola Automatisation.</value></data>
   <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Ezali kotala PC oyo: {0}. Fina mpo na kofungola Kosakana na mosika.</value></data>
   <data name="Main_Watched_Format" xml:space="preserve"><value>Ezali kotala PC oyo: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Assignation ya SDL</value></data>
@@ -5924,7 +5926,7 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="SdlMapping_From_Downloaded_Format" xml:space="preserve"><value>Ekitisami {0}</value></data>
   <data name="SdlMapping_From_PadForge" xml:space="preserve"><value>Fichier ya PadForge yango moko</value></data>
   <data name="SdlMapping_From_Yours_Format" xml:space="preserve"><value>Ya yo, ebakisami {0}</value></data>
-  <data name="SdlMapping_Copy" xml:space="preserve"><value>Kokopia SDL Mapping</value></data>
+  <data name="SdlMapping_Copy" xml:space="preserve"><value>Kokopia Assignation ya SDL</value></data>
   <data name="SdlMapping_CopyTip" xml:space="preserve"><value>Etiaka assignation ya appareil na presse-papiers lokola ligne ya base ya communauté, na nse ya ID ya appareil, checksum mpe version etiami na zéro.</value></data>
   <data name="SdlMapping_Paste" xml:space="preserve"><value>Kotia Assignation ya SDL…</value></data>
   <data name="SdlMapping_PasteTip" xml:space="preserve"><value>Ezwaka ligne mpo na appareil oyo, etalaka yango, ebombaka yango lokola ya yo mpe esalelaka yango sikoyo.</value></data>
@@ -5968,8 +5970,8 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="SdlMapping_AppliesAtStart" xml:space="preserve"><value>Ebombami lokola ya yo. Ekosalelama ntango moteur ekotambola mpe appareil ekokangama.</value></data>
   <data name="SdlMapping_SdlRefused" xml:space="preserve"><value>SDL endimi ligne te. Eloko moko te ebongwani mpo na appareil oyo.</value></data>
   <data name="SdlMapping_Full_Format" xml:space="preserve"><value>Ebombami te. PadForge ebombaka kino ligne {0:N0} na yo mpe esili kokokisa motango wana.</value></data>
-  <data name="SdlMappingDialog_Title" xml:space="preserve"><value>Kotia SDL Mapping</value></data>
-  <data name="SdlMappingDialog_PasteTitle_Format" xml:space="preserve"><value>Kotia SDL Mapping mpo na {0}</value></data>
+  <data name="SdlMappingDialog_Title" xml:space="preserve"><value>Kotia Assignation ya SDL</value></data>
+  <data name="SdlMappingDialog_PasteTitle_Format" xml:space="preserve"><value>Kotia Assignation ya SDL mpo na {0}</value></data>
   <data name="SdlMappingDialog_FindTitle_Format" xml:space="preserve"><value>Koluka assignation mpo na {0}</value></data>
   <data name="SdlMappingDialog_GuessTitle_Format" xml:space="preserve"><value>Kokanisa disposition mpo na {0}</value></data>
   <data name="SdlMappingDialog_AddTitle" xml:space="preserve"><value>Kobakisa ba ligne uta na fichier to na presse-papiers</value></data>
@@ -6001,7 +6003,7 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="SdlMappingDialog_NoController_Format" xml:space="preserve"><value>Oyo ebongolaka ndenge {0} etangamaka. Ezali na manette moko te, yango wana ligne moko te ebongwanaka.</value></data>
   <data name="SdlMappingDialog_Shortcuts_Format" xml:space="preserve"><value>Ba raccourci ya profil oyo etangaka {0} ebombaka ba entrée oyo etiamaki na yango.</value></data>
   <data name="SdlMappingDialog_Note" xml:space="preserve"><value>Ligne ebombami lokola ya yo na PadForge.xml mpe elekaka source nyonso mosusu mpo na appareil oyo. Kolongola oyo ya ngai ezongisaka ligne ya kala mpe ba ligne ya kala.</value></data>
-  <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>Ba ligne ebombami lokola ya yo na PadForge.xml mpe elekaka source nyonso mosusu mpo na ba appareil na yango. Clear, na nse ya More ya ligne Base ya ba manette, elongolaka yango.</value></data>
+  <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>Ba ligne ebombami lokola ya yo na PadForge.xml mpe elekaka source nyonso mosusu mpo na ba appareil na yango. Kopangusa, na nse ya More ya ligne Base ya ba manette, elongolaka yango.</value></data>
   <data name="SdlMappingDialog_AddWindows_Format" xml:space="preserve"><value>Ba ligne mpo na Windows: {0:N0}.</value></data>
   <data name="SdlMappingDialog_AddWindows_One_Format" xml:space="preserve"><value>Ligne mpo na Windows: {0:N0}.</value></data>
   <data name="SdlMappingDialog_AddAll_Format" xml:space="preserve"><value>Nyonso {0:N0} ekobakisama. PadForge ebombaka kino ligne {1:N0} na yo.</value></data>
@@ -6092,16 +6094,16 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="Web_SignIn_Code" xml:space="preserve"><value>Na PC na yo, carte ya motuna ya PadForge etuni mpo na kokota oyo. Kondima yango kuna kaka soki carte elakisi code oyo:</value></data>
   <data name="Web_SignIn_Moves" xml:space="preserve"><value>Lokasa oyo ekokoba yango moko soki oyanoli na PC.</value></data>
   <data name="Web_SignIn_LocalWarning" xml:space="preserve"><value>Kokota oyo ezongaka na programme moko na PC na yo, mpe programme nyonso kuna ekoki kozwa adresse wana.</value></data>
-  <data name="Web_SignIn_NotAccepting" xml:space="preserve"><value>PadForge ezali kondima assistant ya sika ya web sikoyo te. Na PC na yo, fungola PadForge, kende na Ba extra, Automation, mpe na nse ya Ba assistant na web fina Kobanda kondima. Sima kota lisusu.</value></data>
+  <data name="Web_SignIn_NotAccepting" xml:space="preserve"><value>PadForge ezali kondima assistant ya sika ya web sikoyo te. Na PC na yo, fungola PadForge, kende na Ba extra, Automatisation, mpe na nse ya Ba assistant na web fina Kobanda kondima. Sima kota lisusu.</value></data>
   <data name="Web_SignIn_CannotGoOn" xml:space="preserve"><value>Kokota oyo ekoki kokoba te. Bakisa lisusu adresse ya PadForge na assistant mpe kota.</value></data>
   <data name="Web_SignIn_Expired" xml:space="preserve"><value>Kokota oyo esili. Kota lisusu uta na assistant.</value></data>
   <data name="Web_Helper_Why_NotStarted" xml:space="preserve"><value>Windows ebandisaki yango te</value></data>
   <data name="Web_Helper_Why_Ended_Format" xml:space="preserve"><value>esilaki na code {0}</value></data>
-  <data name="Web_Helper_AutomationOff" xml:space="preserve"><value>Automation ezimi, yango wana assistant ya web moko te ekomaka na PadForge. Mosalisi ya web ebandaka ntango Automation epeli.</value></data>
+  <data name="Web_Helper_AutomationOff" xml:space="preserve"><value>Automatisation ezimi, yango wana assistant ya web moko te ekomaka na PadForge. Mosalisi ya web ebandaka ntango Automatisation epeli.</value></data>
   <data name="Extras_Automation_Scripts_Checking" xml:space="preserve"><value>Ezali kotala…</value></data>
   <data name="Extras_Automation_Scripts_Installing" xml:space="preserve"><value>Installation…</value></data>
   <data name="Extras_Automation_Scripts_CheckFailed_Format" xml:space="preserve"><value>PadForge ekokaki kotala yango te: {0}</value></data>
-  <data name="Extras_Automation_Scripts_Hint" xml:space="preserve"><value>Install etiaka bibliothèque ya PadForge esika monoko yango ya programmation ezwaka yango. Script oyo efungoli yango etangaka ba appareil mpe etambwisaka ba assignation na niveau oyo ezali likolo.</value></data>
+  <data name="Extras_Automation_Scripts_Hint" xml:space="preserve"><value>Kotia etiaka bibliothèque ya PadForge esika monoko yango ya programmation ezwaka yango. Script oyo efungoli yango etangaka ba appareil mpe etambwisaka ba assignation na niveau oyo ezali likolo.</value></data>
   <data name="Extras_More_Scripts" xml:space="preserve"><value>Kobomba bibliothèque esika nyonso</value></data>
   <data name="Extras_Automation_Scripts_Installed" xml:space="preserve"><value>Ba copie oyo etiami</value></data>
   <data name="Extras_Automation_Scripts_RemoveAll" xml:space="preserve"><value>Kolongola nyonso</value></data>
@@ -6140,7 +6142,7 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="Net_Port_NoReservation_Format" xml:space="preserve"><value>Windows esimbi réservation moko te mpo na mosalisi ya PadForge na port {0}. Zimisa mpe pelisa oyo, mpe PadForge ekosala yango lisusu.</value></data>
   <data name="Net_Port_Failed_Format" xml:space="preserve"><value>Mosalisi ya PadForge ekokaki koyoka na port {0} te. Bongola port, to zimisa mpe pelisa oyo.</value></data>
   <data name="Net_Helper_Retrying_Format" xml:space="preserve"><value>Mosalisi ya PadForge etelemaki ({0}). PadForge ezali kaka komeka kobandisa yango.</value></data>
-  <data name="Net_Helper_AutomationOff" xml:space="preserve"><value>Automation ezimi, yango wana assistant moko te na réseau oyo ekomaka na PadForge. Mosalisi ebandaka ntango Automation epeli.</value></data>
+  <data name="Net_Helper_AutomationOff" xml:space="preserve"><value>Automatisation ezimi, yango wana assistant moko te na réseau oyo ekomaka na PadForge. Mosalisi ebandaka ntango Automatisation epeli.</value></data>
   <data name="Net_NoAddress" xml:space="preserve"><value>PC oyo ezali na adresse te na réseau privé sikoyo.</value></data>
   <data name="Net_Keys_Label" xml:space="preserve"><value>Ba assistant na réseau oyo</value></data>
   <data name="Net_Key_Line_Format" xml:space="preserve"><value>{0}. Clé na yango esalemaki {1}, esalelami mbala ya suka {2}.</value></data>
@@ -6178,7 +6180,7 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="Reach_Line_Own" xml:space="preserve"><value>Etambwisaka kaka ba appareil na yango moko. Kasi etangaka ba appareil nyonso.</value></data>
   <data name="Reach_LocalCommands" xml:space="preserve"><value>Ba commande uta na ligne de commande ekomaka ntango nyonso na PadForge, lokola mpo na ba programme nyonso.</value></data>
   <data name="Automation_Consent_OwnDevices" xml:space="preserve"><value>Esengi kotambwisa kaka ba appareil na yango moko.</value></data>
-  <data name="Automation_Consent_AsksOnceReach" xml:space="preserve"><value>Etunaka mbala moko. Okoki kolongola yango to kobongola ndelo na yango na lokasa Automation.</value></data>
+  <data name="Automation_Consent_AsksOnceReach" xml:space="preserve"><value>Etunaka mbala moko. Okoki kolongola yango to kobongola ndelo na yango na lokasa Automatisation.</value></data>
   <data name="Reach_Pick_Title" xml:space="preserve"><value>Kopona ba appareil</value></data>
   <data name="Reach_Pick_Subtitle_Format" xml:space="preserve"><value>{0} ekoki kotambwisa ba appareil na yango moko mpe oyo oponi. Kasi etangaka ba appareil nyonso.</value></data>
   <data name="Reach_Pick_None" xml:space="preserve"><value>Appareil moko te ezali na lokasa Ba appareil.</value></data>
@@ -6380,8 +6382,8 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Python moko te oyo PadForge emoni eyanolaki na {0} s.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Bosali yango epesaki ntina moko te oyo PadForge eyebi.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Pad moko te eponami. Pona moko na Ba pad, to salá moko na Pad ya sika.</value></data>
-  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Manette oyo oponaki ezali lisusu te. Pona mosusu na Ba pad.</value></data>
-  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Moteur etelemi. Manette ekomonana ntango ekobanda.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Pad oyo oponaki ezali lisusu te. Pona mosusu na Ba pad.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Moteur etelemi. Pad ekomonana ntango ekobanda.</value></data>
   <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>écran principal</value></data>
   <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>écran {0}</value></data>
   <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Ba pad</value></data>
@@ -6399,8 +6401,8 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="Extras_TouchController_Card_Look" xml:space="preserve"><value>Lolenge</value></data>
   <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Opacité</value></data>
   <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Ndenge ba contrôle emonanaka makasi ntango ezali kopema. Contrôle oyo efinami engengaka na makasi nyonso.</value></data>
-  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Manette ezali kolimwa nsima ya ntango oyo uta kosimba ya suka. Kosimba ya liboso ezongisaka yango.</value></data>
-  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Manette ezali kolimwa ntango appareil mosusu na manette virtuelle moko ezali kotinda ba entrée, lokola manette oyo ezali na kati ya console portable.</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Pad ezali kolimwa nsima ya ntango oyo uta kosimba ya suka. Kosimba ya liboso ezongisaka yango.</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Pad ezali kolimwa ntango appareil mosusu na manette virtuelle moko ezali kotinda ba entrée, lokola manette oyo ezali na kati ya console portable.</value></data>
   <data name="Extras_TouchController_Size" xml:space="preserve"><value>Bonene</value></data>
   <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Ba étiquette</value></data>
   <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Ndenge ekomami</value></data>
@@ -6420,12 +6422,12 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Pulsation moke na ba appareil ya vibration oyo epesami na manette virtuelle moko, lokola manette oyo ezali na kati ya console portable.</value></data>
   <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Écran</value></data>
   <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Komonisa te na ba enregistrement</value></data>
-  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Manette etikalaka na écran mpe etikamaka libanda ya ba capture d'écran, ba enregistrement mpe ba stream.</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Pad etikalaka na écran mpe etikamaka libanda ya ba capture d'écran, ba enregistrement mpe ba stream.</value></data>
   <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Ba geste ya Windows</value></data>
   <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Kofungola ba paramètre ya tactile</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>Pad ezali molongo Manette tactile na [Ba appareil], etiami lokola manette nyonso.</value></data>
   <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Toggle Touch Controller, Show Touch Controller Pad mpe Touch Controller (While Held) ezali ba étape na [Ba macro na ba menu] ya manette.</value></data>
-  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Manette emonanaka likolo ya masano na fenêtre mpe sans bordure. Lisano na plein écran exclusif ebombaka yango, yango wana salisa yango na fenêtre to sans bordure.</value></data>
+  <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Pad emonanaka likolo ya masano na fenêtre mpe sans bordure. Lisano na plein écran exclusif ebombaka yango, yango wana salisa yango na fenêtre to sans bordure.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Automatisation</value></data>
   <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Manette mobimba</value></data>
   <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Pad ya mbangu ya mituka</value></data>
@@ -6441,8 +6443,9 @@ Kopi ya version oyo eleki ezali na dossier oyo: {1}</value></data>
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay ya appareil oyo ekangani</value></data>
   <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Kopekisa {0}</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Fungola menu: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Efungolaka menu moko ya esika oyo lokola nde “Efungwamaka na” na yango efinamaki. Menu oyo ezalaki ya kofungwama na esika oyo ekangamaka, mpe oyo ya sika ekangamaka na kolanda ba paramètre na yango moko. Ntango couche na yango ezali active te, eloko moko te esalemaka.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Efungolaka menu moko ya esika oyo lokola nde “Efungwamaka na” na yango efinamaki. Menu oyo ezalaki ya kofungwama na esika oyo ekangamaka, mpe oyo ya sika ekangamaka na kolanda ba paramètre na yango moko. Ntango couche na yango ezali active te, eloko moko te esalemaka. Anneau radial, Grille tactile to Hotbar efungwamaka kaka soki appareil moko oyo etiami na esika oyo ekoki kokamba yango.</value></data>
   <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Case moko ya {0} efungolaka menu</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Entrée nyonso ya appareil oyo etiami na esika oyo, ata geste ya pavé tactile to case ya menu, to mibale oyo esimbami elongo. “Opens On” ekataka ndenge kofina na yango efungolaka mpe ekangaka menu, mpe na ntango wana “Kokamba na” etambwisaka kaka boponi ya case. Ntango “Efungwamaka na” ezali mpamba, ligne ya makomi oyo ezali na nse na yango elobaka nini efungolaka menu.</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Efungwamaka na</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Entrée nyonso ya appareil oyo etiami na esika oyo, ata geste ya pavé tactile to case ya menu, to mibale oyo esimbami elongo. Entrée wana moko ekangaka mpe clavier, longola kaka soki commande moko ya clavier esalelaka yango mpe. Soki ezali mpamba, clavier ezali na entrée na yango moko te oyo efungolaka yango.</value></data>
 </root>

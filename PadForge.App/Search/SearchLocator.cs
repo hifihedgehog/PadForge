@@ -127,17 +127,40 @@ namespace PadForge.Search
         /// <summary>The words of a picker's picked item, read now. WPF words
         /// a ComboBox's Text when an item is picked and leaves it as it is
         /// while a data item words itself again
-        /// (ComboBox.SelectedItemUpdated), so after a change of language the
-        /// Text is still in the old one. The Text stands for an editable box,
-        /// which shows it, and for a ComboBoxItem, whose new words WPF puts
-        /// into it.</summary>
+        /// (ComboBox.SelectedItemUpdated) or a ComboBoxItem's panel does, so
+        /// after a change of language the Text is still in the old one. In a
+        /// list made again WPF keeps the item of the old list as the pick
+        /// (Selector.LocateSelectedItems), so the words are those of the item
+        /// at its place. The Text stands for an editable box, which shows it,
+        /// and for a box with nothing picked.</summary>
         internal static string PickedText(ComboBox combo)
         {
             if (combo == null) return string.Empty;
-            if (combo.IsEditable || combo.SelectedItem is null or DependencyObject) return combo.Text ?? string.Empty;
-            string path = TextSearch.GetTextPath(combo);
-            if (string.IsNullOrEmpty(path)) path = combo.DisplayMemberPath;
-            object words = string.IsNullOrEmpty(path) ? combo.SelectedItem : BindingProbe.Read(combo.SelectedItem, path);
+            if (combo.IsEditable || combo.SelectedItem == null) return combo.Text ?? string.Empty;
+            int at = combo.SelectedIndex;
+            return ItemText(combo, at >= 0 ? combo.Items[at] : combo.SelectedItem);
+        }
+
+        /// <summary>The words of a list's item, read now, the same for Search
+        /// and for an assistant. A part of the page, such as a ComboBoxItem,
+        /// gives the words WPF's text search has for it, else its content: a
+        /// text, or the texts of a panel in their order. A data item gives
+        /// the member its list words the items by, else its own
+        /// text.</summary>
+        internal static string ItemText(ItemsControl list, object item)
+        {
+            if (item is DependencyObject part)
+            {
+                string searched = TextSearch.GetText(part);
+                if (!string.IsNullOrEmpty(searched)) return searched;
+                object content = part is ContentControl holder ? holder.Content : part;
+                if (content is not DependencyObject drawn) return content?.ToString() ?? string.Empty;
+                return string.Join(" ", LogicalDescendants(drawn).Prepend(drawn)
+                    .Select(d => TextOf(d, SearchLabelSource.Text)?.Trim()).Where(t => !string.IsNullOrEmpty(t)));
+            }
+            string path = TextSearch.GetTextPath(list);
+            if (string.IsNullOrEmpty(path)) path = list.DisplayMemberPath;
+            object words = string.IsNullOrEmpty(path) ? item : BindingProbe.Read(item, path);
             return words?.ToString() ?? string.Empty;
         }
 

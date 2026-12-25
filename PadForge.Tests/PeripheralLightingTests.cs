@@ -893,8 +893,8 @@ namespace PadForge.Tests
         /// ArmWatch reads it under, and the refreshes it asks for go out after
         /// that lock is let go, so no other thread arms the watcher from a
         /// half-made pass and the dispatcher is never called under it. The
-        /// refreshes are full passes: the end of a hold is the Sony pads' to
-        /// show as well (#629).</summary>
+        /// refreshes reach the slot's Sony pads too: the end of a hold is
+        /// theirs to show as well (#629).</summary>
         [Fact]
         public void TheWatcherWritesWhatItReported_UnderTheLockArmWatchReadsItUnder()
         {
@@ -920,7 +920,7 @@ namespace PadForge.Tests
             int write = watch.IndexOf("source.Reported = state;", StringComparison.Ordinal);
             Assert.InRange(write, open, close);
             Assert.Equal(1, watch.Split("Reported =").Length - 1);
-            int refresh = watch.IndexOf("UserEffectsDispatcher.RequestFullRefresh(", StringComparison.Ordinal);
+            int refresh = watch.IndexOf("UserEffectsDispatcher.RequestLightRefresh(", StringComparison.Ordinal);
             Assert.True(refresh > close, "the refresh goes out after the lock is let go");
         }
 
@@ -1020,8 +1020,12 @@ namespace PadForge.Tests
             int noted = hm.IndexOf("gameFrame = _gameLightbar.NoteFrame(lbNow, lbValid, IsDualSenseVirtual && (lbFlags & 0x10) != 0);",
                 StringComparison.Ordinal);
             Assert.True(noted > open && noted < capture, "the frame is noted inside the gated block, before its color");
-            Assert.Contains("Peripherals.GameLightbarCapture.Withdraw(oldPadIndex, _gameLightbar);", hm);
-            Assert.Contains("Peripherals.GameLightbarCapture.Publish(newPadIndex, _gameLightbar);", hm);
+            // The slot's record of the game's output takes that same frame, so
+            // both know whose it is and when it came.
+            Assert.True(hm.IndexOf("UserEffectsDispatcher.NotifyExternalSubsystems(idx, effectPayload, gameFrame);", noted,
+                StringComparison.Ordinal) > noted, "the record takes the frame that was noted");
+            // A reorder takes every light to its new slot in one step.
+            Assert.Contains("UserEffectsDispatcher.MoveGameRecords(games);", hm);
             Assert.Contains("Peripherals.GameLightbarCapture.Withdraw(pad, _gameLightbar);", hm);
             Assert.Contains("Peripherals.GameLightbarCapture.WithdrawEverywhere(_gameLightbar);", hm);
             Assert.DoesNotContain("ChromaLightbarService", hm);
@@ -1034,7 +1038,7 @@ namespace PadForge.Tests
 
             string dispatcher = RepoText("PadForge.App", "Common", "Input", "UserEffectsDispatcher.cs");
             int external = dispatcher.IndexOf("s_externalState.Remove(_padIndex);", StringComparison.Ordinal);
-            int forget = dispatcher.IndexOf("if (!firstLook) Common.Input.Peripherals.GameLightbarCapture.Forget(_padIndex);",
+            int forget = dispatcher.IndexOf("if (!firstLook && !moved) Common.Input.Peripherals.GameLightbarCapture.Forget(_padIndex);",
                 StringComparison.Ordinal);
             Assert.True(external > 0 && forget > external && forget - external < 500);
         }
@@ -1187,8 +1191,8 @@ namespace PadForge.Tests
                 dispatcher.ApplyOnce();
                 Assert.False(PeripheralOutputs.IsLit(A));
 
-                // A reorder disposes a slot's dispatcher and registers its
-                // replacement a moment later, so the end of one leaves its
+                // A slot whose controller is made again has its next
+                // dispatcher a moment later, so the end of one leaves its
                 // claims to the link pass, which drops a slot with no live
                 // dispatcher.
                 dispatcher.Dispose();
@@ -1901,6 +1905,33 @@ namespace PadForge.Tests
             GameLightbarCapture.Read(15, Environment.TickCount64, GameColorHold.DefaultSeconds, out int? fresh, out last);
             Assert.Null(fresh);
             Assert.Null(last);
+        }
+
+        /// <summary>A lit mouse keeps a game's color for its own choice (#629).
+        /// Twenty seconds after the game wrote it, a mouse at an hour still
+        /// shows it and one at the default has its player color back.</summary>
+        [Theory]
+        [InlineData(GameColorHold.DefaultSeconds, false)]
+        [InlineData(3600, true)]
+        public void ALitDevice_KeepsTheGamesColorForItsOwnTime(int seconds, bool keeps)
+        {
+            using var slot = new LitSlot();
+            slot.Config.LightbarMode = LightbarMode.PlayerNumber;
+            slot.Config.PeripheralLightingEnabled = true;
+            slot.Config.GameColorHoldSeconds = seconds;
+            var bar = new GameLightbar();
+            GameLightbarCapture.Publish(15, bar);
+            slot.Dispatcher = new UserEffectsDispatcher(15, slot.Config, startTimer: false);
+            slot.Dispatcher.ApplyOnce();
+            Assert.True(PeripheralOutputs.TryResolveColor(slot.Path, out int own));
+
+            long wrote = Environment.TickCount64 - 20_000;
+            bar.NoteFrame(wrote, setsColor: true);
+            Assert.True(bar.Capture(0x12, 0x34, 0x56, wrote));
+            slot.Dispatcher.ApplyOnce();
+            Assert.True(PeripheralOutputs.TryResolveColor(slot.Path, out int shown));
+            Assert.NotEqual(0x123456, own);
+            Assert.Equal(keeps ? 0x123456 : own, shown);
         }
 
         /// <summary>A refresh asked for from outside the slot (the game's

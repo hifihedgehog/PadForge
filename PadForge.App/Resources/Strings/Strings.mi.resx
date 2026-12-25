@@ -326,7 +326,7 @@
   <data name="Automation_Result_Refused" xml:space="preserve"><value>Kāore a PadForge i whakaae ki te hononga o tēnei hōtaka</value></data>
   <data name="Automation_Result_UnnamedProgram" xml:space="preserve"><value>Kāore a PadForge i hanga pūrere, nō te mea kāore a Windows i whakaingoa i te kōnae o te hōtaka</value></data>
   <data name="Automation_Result_TooSoon" xml:space="preserve"><value>I tono anō wawe rawa</value></data>
-  <data name="Automation_Result_TooManyWaiting" xml:space="preserve"><value>He maha rawa ēnei i whakatāria e ngā hōtaka kia arotakehia e koe i Home</value></data>
+  <data name="Automation_Result_TooManyWaiting" xml:space="preserve"><value>He maha rawa ēnei i whakatāria e ngā hōtaka kia arotakehia e koe i Kāinga</value></data>
   <data name="Automation_Result_UnknownTool" xml:space="preserve"><value>Kāore he utauta pērā i a PadForge</value></data>
   <data name="Automation_Result_Stale" xml:space="preserve"><value>I pānui te hōtaka i tētahi tūnga tawhito ake</value></data>
   <data name="Automation_Result_UnknownSetting" xml:space="preserve"><value>Kāore he mea e mau ana i taua ID</value></data>
@@ -524,7 +524,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Kia rere tonu a PadForge ina pāwhiri koe i Kati, ina pēhi rānei i Alt+F4. Whakamahia a Puta i te tahua o te pae pūnaha hei puta.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Kia noho a PadForge ki te wāhi pānui ina whakaiti koe i te matapihi, kaua ki te pae mahi.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Ka tīmata a PadForge ki te pae pūnaha, ka whakaitia rānei ki te pae mahi ina weto a Whakaiti ki te pae pūnaha. Ka rere, ka mahere hoki pērā i te tikanga.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Ka tīmata aunoa a PadForge ina takiuru koe ki Windows. I te wā e kā ana tēnei, ka tīmata hoki a PadForge me te kore pātai a Windows mai i tētahi pokatata, tētahi hōtuhi, tētahi atu hōtaka rānei.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Ka tīmata aunoa a PadForge ina takiuru koe ki Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>Ka rere a PadForge mai i {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>Kāore i taea e PadForge te hanga i te raka e mau ai ia ki tētahi tārua kotahi e rere ana, nō reira kāore ia i tīmata.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Whakaatu i te pae pūnaha i ngā wā katoa</value></data>
@@ -1043,6 +1043,8 @@ Kei tēnei kōpaki tētahi tārua o te putanga o mua: {1}</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Rama</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Rama</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Tautuhia te tae taketake o te lightbar me tana whanonga ki te oro i runga i te controller tinana kua tautapahia. Ka whai mana ngā tautuhinga a te kaiwhakamahi i te wā kāore he kēmu e whakahaere ana i te lightbar.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>I te wā kua tautuhia ki Tau kaitākaro, ka whakaatu te controller kore mahi i te tuakiri kaitākaro o tōna controller mariko: te tae kaitākaro a Sony i te lightbar (1 kahurangi, 2 whero, 3 kākāriki, 4 māwhero) me ngā rama kaitākaro e hāngai ana i runga i te DualSense. He ōrite te tau e whakaaturia ana e ngā pūrere katoa o te controller mariko kotahi. Ka whakakapi ētahi atu aratau ka tautuhia i konei i te tae kaitākaro, ā, mā Weto ka tino weto te rama.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Whakahaere i te rama o tēnei pūrere</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Whakahaere rama</value></data>
   <data name="Pad_Lighting_RouteDirect" xml:space="preserve"><value>Ka haere tika ngā tae ki {0}.</value></data>
@@ -1874,16 +1876,16 @@ Kei tēnei kōpaki tētahi tārua o te putanga o mua: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Whakaterenga</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Te piki e whai ana i te reiti. 0 = weto (whakarahi rārangi). Mā ngā uara teitei ake ka haere tonu ngā nekehanga pōturi, ā, ka whakanuia ngā nekehanga tere. He pai hei hono i te whāinga tōtika me ngā hurihanga tere.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Ānau putanga</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Ka whakaāhua anō i te urupare. Rārangi = ka haere tōtika. Kaha = x² (ka pōturi tonu te pōturi, ka whakanuia te tere). Māhorahora = √x (ka whakanuia te pōturi, ka mōrahi te tere). Kei waenga i a Kaha me te mōrahi a Whānui / ExtraWide. Ka mahi tahi me Whakaterenga.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Ka whakaāhua anō i te urupare. Rārangi = ka haere tōtika. Kaha = x² (ka pōturi tonu te pōturi, ka whakanuia te tere). Māhorahora = √x (ka whakanuia te pōturi, ka mōrahi te tere). Kei waenga i a Kaha me te mōrahi a Whānui / Whānui rawa. Ka mahi tahi me Whakaterenga.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Waeine</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Te whakaatu o te waeine tairongo. Ko Whakarea te tauine × o roto (1 = taketake). He momo Steam a DegPerScreenTurn: ngā putu o te hurihanga controller tūturu mō tētahi hurihanga mata katoa.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Te whakaatu o te waeine tairongo. Ko Whakarea te tauine × o roto (1 = taketake). He momo Steam a Putu mō ia hurihanga mata: ngā putu o te hurihanga controller tūturu mō tētahi hurihanga mata katoa.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Paepae whāinga māmā</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Te pikonga o te Stick whakahohe (0 ki te 100%) ki raro iho ka kore te putanga gyro. 0 = hohe tonu. Ko te rongo “gyro hohe i te wā e whāinga ana” a Steam. Ka rere anake te gyro ina pana te kaiwhakamahi i taua stick i tua atu i te paepae.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Gyro</value></data>
   <data name="Pad_Gyro_Header" xml:space="preserve"><value>Gyro</value></data>
   <data name="Pad_Gyro_Subtitle" xml:space="preserve"><value>Whakaritea te āhua o te pūoko nekehanga o tēnei pad e whakahaere ai i te putanga kiore me te stick. Whakatikahia ki tētahi mata papatahi kia kore ai te paheke okiokinga, kātahi ka whakarite i te tairongo, i te whakamāeneene me ngā ture whakahohe kia pai ki a koe.</value></data>
   <data name="Pad_Gyro_Calibration_Header" xml:space="preserve"><value>Whakatika</value></data>
-  <data name="Pad_More_GyroSensitivity" xml:space="preserve"><value>Waeine, kōaro tuaka, Real-World Calibration</value></data>
+  <data name="Pad_More_GyroSensitivity" xml:space="preserve"><value>Waeine, kōaro tuaka, Whakatika ao tūturu</value></data>
   <data name="Pad_Gyro_DegPerTurn_Format" xml:space="preserve"><value>≈ {0}° mō ia hurihanga</value></data>
   <data name="Pad_Gyro_Response_Header" xml:space="preserve"><value>Whakaāhua urupare</value></data>
   <data name="Pad_Gyro_Compass_Header" xml:space="preserve"><value>Kāpehu</value></data>
@@ -2211,15 +2213,15 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Pad_ResetLightbarRed" xml:space="preserve"><value>Tautuhi anō i te whero</value></data>
   <data name="Pad_ResetLightbarGreen" xml:space="preserve"><value>Tautuhi anō i te kākāriki</value></data>
   <data name="Pad_ResetLightbarBlue" xml:space="preserve"><value>Tautuhi anō i te kahurangi</value></data>
-  <data name="Pad_ResetAudioLowR" xml:space="preserve"><value>Tautuhi anō i te whero o te auau raro</value></data>
-  <data name="Pad_ResetAudioLowG" xml:space="preserve"><value>Tautuhi anō i te kākāriki o te auau raro</value></data>
-  <data name="Pad_ResetAudioLowB" xml:space="preserve"><value>Tautuhi anō i te kahurangi o te auau raro</value></data>
-  <data name="Pad_ResetAudioMidR" xml:space="preserve"><value>Tautuhi anō i te whero o te auau waenga</value></data>
-  <data name="Pad_ResetAudioMidG" xml:space="preserve"><value>Tautuhi anō i te kākāriki o te auau waenga</value></data>
-  <data name="Pad_ResetAudioMidB" xml:space="preserve"><value>Tautuhi anō i te kahurangi o te auau waenga</value></data>
-  <data name="Pad_ResetAudioHighR" xml:space="preserve"><value>Tautuhi anō i te whero o te auau runga</value></data>
-  <data name="Pad_ResetAudioHighG" xml:space="preserve"><value>Tautuhi anō i te kākāriki o te auau runga</value></data>
-  <data name="Pad_ResetAudioHighB" xml:space="preserve"><value>Tautuhi anō i te kahurangi o te auau runga</value></data>
+  <data name="Pad_ResetAudioLowR" xml:space="preserve"><value>Tautuhi anō i te whero o te taumata oro raro</value></data>
+  <data name="Pad_ResetAudioLowG" xml:space="preserve"><value>Tautuhi anō i te kākāriki o te taumata oro raro</value></data>
+  <data name="Pad_ResetAudioLowB" xml:space="preserve"><value>Tautuhi anō i te kahurangi o te taumata oro raro</value></data>
+  <data name="Pad_ResetAudioMidR" xml:space="preserve"><value>Tautuhi anō i te whero o te taumata oro waenga</value></data>
+  <data name="Pad_ResetAudioMidG" xml:space="preserve"><value>Tautuhi anō i te kākāriki o te taumata oro waenga</value></data>
+  <data name="Pad_ResetAudioMidB" xml:space="preserve"><value>Tautuhi anō i te kahurangi o te taumata oro waenga</value></data>
+  <data name="Pad_ResetAudioHighR" xml:space="preserve"><value>Tautuhi anō i te whero o te taumata oro runga</value></data>
+  <data name="Pad_ResetAudioHighG" xml:space="preserve"><value>Tautuhi anō i te kākāriki o te taumata oro runga</value></data>
+  <data name="Pad_ResetAudioHighB" xml:space="preserve"><value>Tautuhi anō i te kahurangi o te taumata oro runga</value></data>
   <data name="Macro_RecordHint" xml:space="preserve"><value>Pēhia ngā pātene, nekehia rānei he tuaka, he trigger rānei hei hopu. Ka kitea ngā tuaka ina nekehia neke atu i te 50%.</value></data>
   <data name="Macro_AddTriggerFromList" xml:space="preserve"><value>Tāpiri mai i te rārangi</value></data>
 
@@ -2232,9 +2234,9 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Pad_Mapping_Accel_Tooltip" xml:space="preserve"><value>Ka whakarahia te nekehanga tere o tēnei tāuru, ka haere tōtika te nekehanga pōturi. Mā te 0 ka noho papatahi te urupare. Ka mauria mai e ngā kawemai te whakatere kiore a Steam ki konei i ngā rārangi stick.</value></data>
   <data name="Pad_InvertOutput_Tooltip" xml:space="preserve"><value>Ka kōaro i te hua o tēnei tāuru. I tētahi puna haurua tuaka, mā te pouaka Kōaro e tīpako te haurua o te tuaka ka pānuitia, nō reira ko tēnei te mana e kōaro ana i te ahunga putanga.</value></data>
   <data name="Pad_Either_Tooltip" xml:space="preserve"><value>Ina kā te Haurua, ka kā ina nekehia neke atu i te deadzone ki tētahi ahunga mai i waenganui (kāore he pānga o te Kōaro).</value></data>
-  <data name="Macro_SysVolumeHint" xml:space="preserve"><value>Ka mahere tonu i te tuaka kua tīpakohia (0 ki te 100%) ki te rōrahi pūnaha Windows, e ai ki te tepe rōrahi. Whakamahia me te trigger “Always”, me tētahi trigger pātene, tuaka rānei me “I te wā e puritia ana” + “Kia tukuna rā anō.”</value></data>
-  <data name="Macro_AppVolumeHint" xml:space="preserve"><value>Ka whakahaere i te rōrahi o tētahi taupānga i te whakaranu rōrahi Windows, e ai ki te tepe rōrahi. Tāurua te ingoa tukanga (ka kitea i Task Manager). Whakamahia me te trigger “Always”, me tētahi trigger pātene, tuaka rānei me “I te wā e puritia ana” + “Kia tukuna rā anō.”</value></data>
-  <data name="Macro_MouseMoveHint" xml:space="preserve"><value>Ka mahere tonu i te tuaka kua tīpakohia ki te nekehanga kiore (ki te panuku rānei). Whakamahia me te trigger “Always”, me tētahi trigger pātene, tuaka rānei me “I te wā e puritia ana” + “Kia tukuna rā anō”. Mō te stick ki te kiore, hangaia kia rua ngā mahi: kotahi mō te tuaka X, kotahi mō te tuaka Y.</value></data>
+  <data name="Macro_SysVolumeHint" xml:space="preserve"><value>Ka mahere tonu i te tuaka kua tīpakohia (0 ki te 100%) ki te rōrahi pūnaha Windows, e ai ki te tepe rōrahi. Whakamahia me te trigger “I ngā wā katoa”, me tētahi trigger pātene, tuaka rānei me “I te wā e puritia ana” + “Kia tukuna rā anō.”</value></data>
+  <data name="Macro_AppVolumeHint" xml:space="preserve"><value>Ka whakahaere i te rōrahi o tētahi taupānga i te whakaranu rōrahi Windows, e ai ki te tepe rōrahi. Tāurua te ingoa tukanga (ka kitea i Task Manager). Whakamahia me te trigger “I ngā wā katoa”, me tētahi trigger pātene, tuaka rānei me “I te wā e puritia ana” + “Kia tukuna rā anō.”</value></data>
+  <data name="Macro_MouseMoveHint" xml:space="preserve"><value>Ka mahere tonu i te tuaka kua tīpakohia ki te nekehanga kiore (ki te panuku rānei). Whakamahia me te trigger “I ngā wā katoa”, me tētahi trigger pātene, tuaka rānei me “I te wā e puritia ana” + “Kia tukuna rā anō”. Mō te stick ki te kiore, hangaia kia rua ngā mahi: kotahi mō te tuaka X, kotahi mō te tuaka Y.</value></data>
   <data name="Macro_InvertAxis" xml:space="preserve"><value>Kōaro tuaka</value></data>
   <data name="Macro_ShowVolumeOsd" xml:space="preserve"><value>Whakaaturia te tohu rōrahi</value></data>
   <data name="Macro_AxisDirection" xml:space="preserve"><value>Ahunga</value></data>
@@ -2642,12 +2644,12 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Pad_Audio_Packages_Header" xml:space="preserve"><value>Ngā mōkī oro</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Mākoro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Te mākoro ka whakaohohia e tēnei pūtau. Ka pā te aratau trigger ake o te mākoro i te wā e kā ana te pūtau.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Te tahua ka huakina e tēnei pūtau. Ka kati tēnei tahua, ā, ka tuwhera te tahua kua kōwhiria pērā i te mea kua pēhia tōna Ka tuwhera mā. Ka kati te tahua kua kōwhiria i runga i ōna ake tautuhinga. I te wā kāore tōna paparanga i te hohe, kāore he mahi a te pūtau.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Te tahua ka huakina e tēnei pūtau. Ka kati tēnei tahua, ā, ka tuwhera te tahua kua kōwhiria pērā i te mea kua pēhia tōna Ka tuwhera mā. Ka kati te tahua kua kōwhiria i runga i ōna ake tautuhinga. I te wā kāore tōna paparanga i te hohe, kāore he mahi a te pūtau. Ka tuwhera a Mōwhiti porowhita, a Tukutuku pā, a Hotbar rānei i te wā anake e taea ana e tētahi pūrere i tēnei slot te urungi i te tahua.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Kōwhiria te tohu o tēnei pūtau: he emoji, he tāurunga mai i tētahi mōkī tohu, he kōnae atahanga rānei.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Kāore he tohu</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Kōwhiria he tohu</value></data>
   <data name="IconPicker_Images" xml:space="preserve"><value>Ngā atahanga</value></data>
-  <data name="IconPicker_NoPackages" xml:space="preserve"><value>Kāore anō he mōkī tohu kua tāpirihia. Whakamahia te Browse Files mō tētahi atahanga, mō tētahi mōkī tohu rānei.</value></data>
+  <data name="IconPicker_NoPackages" xml:space="preserve"><value>Kāore anō he mōkī tohu kua tāpirihia. Whakamahia te Tirotiro kōnae mō tētahi atahanga, mō tētahi mōkī tohu rānei.</value></data>
   <data name="Emoji_Category_Smileys" xml:space="preserve"><value>Ngā kanohi menemene</value></data>
   <data name="Emoji_Category_Hands" xml:space="preserve"><value>Ngā ringa</value></data>
   <data name="Emoji_Category_Animals" xml:space="preserve"><value>Kararehe</value></data>
@@ -3144,7 +3146,7 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>E hono ana mā te waehere…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Kāore i taea te toro tōtika ki te hoa. Whakamātauria a Tūhono mā te wāhitau mā tētahi VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Te waehere o tēnei PC</value></data>
-  <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Whakawhitihia ngā waehere me tērā atu tangata: whakapiria tōna ki Tūhono mā te wāhitau, i raro i te More, i a ia e whakapiri ana i tōu, kātahi ka pāwhiri kōrua i Hono / Tūhono. Ka whakatuwhera tēnei i tētahi ara tōtika puta noa i te ipurangi, kāore he VPN e hiahiatia. Ka whakahou te waehere i te wā e rere ana a Hono mamao.</value></data>
+  <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Whakawhitihia ngā waehere me tērā atu tangata: whakapiria tōna ki Tūhono mā te wāhitau, i raro i Ētahi atu, i a ia e whakapiri ana i tōu, kātahi ka pāwhiri kōrua i Hono / Tūhono. Ka whakatuwhera tēnei i tētahi ara tōtika puta noa i te ipurangi, kāore he VPN e hiahiatia. Ka whakahou te waehere i te wā e rere ana a Hono mamao.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Kāore e taea e tēnei whatunga te hanga hononga tōtika (te āhua nei he hotspot pūkoro, he NAT kaiwhakarato rānei). Nō reira ka haere te hononga mā tētahi tūmau takawaenga, ka whakaroa ake ai. Ka taea tēnā te karo mā tētahi VPN pērā i a ZeroTier, mā te ipurangi whānui rānei o te kāinga.</value></data>
   <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Kāore i kitea te wāhitau tūmatanui o tēnei PC (tērā pea kei te ārai te whatunga i ngā raraunga e hiahiatia ana). Kāore e mahi ngā hononga tōtika i konei. Whakamahia tētahi VPN, Tūhono mā te wāhitau rānei i te whatunga kotahi.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Kua iti te pūhiko o te controller</value></data>
@@ -3240,10 +3242,10 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   </data>
   <data name="Pad_Mapping_Scope_Tooltip" xml:space="preserve"><value>Whakawhāitihia te ripanga ki ngā rārangi papapātuhi, ki ngā rārangi kiore rānei.</value></data>
   <data name="Menu_Layer" xml:space="preserve"><value>Paparanga</value></data>
-  <data name="Menu_Layer_Tip" xml:space="preserve"><value>Kōwhiria te paparanga e whakaae ana ki tēnei tahua. Ka whakaae a Tētahi paparanga me Base i raro i ētahi atu paparanga hohe. Me ōrite tētahi paparanga whai ingoa ki te paparanga e hohe ana ināianei.</value></data>
+  <data name="Menu_Layer_Tip" xml:space="preserve"><value>Kōwhiria te paparanga e whakaae ana ki tēnei tahua. Ka whakaae a Tētahi paparanga me Taketake i raro i ētahi atu paparanga hohe. Me ōrite tētahi paparanga whai ingoa ki te paparanga e hohe ana ināianei.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (kāore i te rārangi o tēnei slot)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Ka puritia e te paparanga te tahua kia tuwhera</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Puritia tēnei tahua kia tuwhera i te wā e hohe ana tōna paparanga whai ingoa. Mā te tāuru tinana kua tīpakohia e urungi te tohu. Ka whakatuwhera a Tētahi paparanga me Base i te tahua pērā i tā ōna rārangi “Ka tuwhera” e tautuhi ai.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Puritia tēnei tahua kia tuwhera i te wā e hohe ana tōna paparanga whai ingoa. Mā te tāuru tinana kua tīpakohia e urungi te tohu. Ka whakatuwhera a Tētahi paparanga me Taketake i te tahua pērā i tā ōna rārangi “Ka tuwhera” e tautuhi ai.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Urungi mā</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Te tāuru tinana e urungi ana i te pūtau kua tohua i te wā e puritia ana e te paparanga tēnei tahua kia tuwhera.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Ka pānuitia mai i ngā controller tinana kua tautapahia ki tēnei slot. Mā te paparanga e whakatuwhera te tahua, ā, mā tēnei tāuru e urungi. Kei ōna pūtau te putanga.</value></data>
@@ -3319,7 +3321,7 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Status_InstallerTimedOut" xml:space="preserve"><value>I te rere tonu te kaitāuta i muri i ngā meneti e toru.</value></data>
   <data name="Status_InstallerNotTracked" xml:space="preserve"><value>I tīmata a Windows i te kaitāuta me te kore e tuku kia whai a PadForge. Ka whakaatu te kāri i te hua ina oti te tāuta.</value></data>
   <data name="Status_VcRedistUnsigned" xml:space="preserve"><value>Kāore te tikiake Visual C++ Redistributable i waitohua e Microsoft.</value></data>
-  <data name="Status_VcRedistStillRunning" xml:space="preserve"><value>E rere tonu ana te kaitāuta Visual C++ Redistributable. Tīpakohia anō a Install ina oti.</value></data>
+  <data name="Status_VcRedistStillRunning" xml:space="preserve"><value>E rere tonu ana te kaitāuta Visual C++ Redistributable. Tīpakohia anō a Tāuta ina oti.</value></data>
   <data name="Status_NoOwnedSteamVRToRemove" xml:space="preserve"><value>Kāore he tāutanga SteamVR ake a PadForge hei tango.</value></data>
   <data name="Status_SteamVRNotRemoved_Format" xml:space="preserve"><value>Kāore a SteamVR i tangohia katoatia: kei reira tonu a {0}. Kātia ngā mea katoa e whakamahi ana i a SteamVR, ka ngana anō.</value></data>
   <data name="Status_SteamVRLocationNotFull" xml:space="preserve"><value>Me ara katoa te wāhi tāuta SteamVR, pērā i C:\SteamVR.</value></data>
@@ -3449,7 +3451,7 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>kōwhiria a PadForge i te mata V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>kei te mata V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>kāore he mata i kitea</value></data>
-  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, e tatari ana ki tētahi tae lightbar</value></data>
+  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, kāore he tae lightbar</value></data>
   <data name="KeyboardScreens_Status_NoPicture_Format" xml:space="preserve"><value>{0}, kāore he pikitia i kōwhiria</value></data>
   <data name="KeyboardScreens_LgsShared_Format" xml:space="preserve"><value>I te wā e rere ana a Logitech Gaming Software, ka whakaatu ia mata o tēnei momo i te pikitia kua tautuhia mō {0}.</value></data>
   <data name="DeviceType_KeyboardScreenKeys" xml:space="preserve"><value>Mata papapātuhi</value></data>
@@ -3726,7 +3728,7 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Ka pūrei i te wiri kēmu hei oro hōhonu mā ngā shaker, mā tētahi subwoofer rānei.</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Ka pupuri i tētahi paku whakanekenga o te rākau kia whakaatu tonu ngā kēmu i ngā tohu controller</value></data>
   <data name="Pad_LockFeedback_FoldHint" xml:space="preserve"><value>He tohu ina tae te urungi ki tōna mutunga</value></data>
-  <data name="Pad_Steering_LockFeedback_Subtitle" xml:space="preserve"><value>Ina tae tētahi stick i tētahi aratau urungi, tētahi tāuru Tītaha nekehanga, tētahi tāuru Mouse Travel rānei ki te raka katoa, ka pūrei he tohu (wiri, trigger, lightbar rānei) kia rongo koe i te tepe. Kua weto katoa hei taunoa.</value></data>
+  <data name="Pad_Steering_LockFeedback_Subtitle" xml:space="preserve"><value>Ina tae tētahi stick i tētahi aratau urungi, tētahi tāuru Tītaha nekehanga, tētahi tāuru Nekenga kiore rānei ki te raka katoa, ka pūrei he tohu (wiri, trigger, lightbar rānei) kia rongo koe i te tepe. Kua weto katoa hei taunoa.</value></data>
   <data name="Pad_Steering_Lock_TriggerVib" xml:space="preserve"><value>Wiri trigger ina raka</value></data>
   <data name="Pad_Steering_Lock_ATResistance" xml:space="preserve"><value>Ātete trigger e tata ana ki te raka</value></data>
   <data name="Pad_Steering_Lock_LightbarColor" xml:space="preserve"><value>Tae lightbar</value></data>
@@ -3883,7 +3885,7 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Pad_Scope_Device" xml:space="preserve"><value>Tēnei pūrere</value></data>
   <data name="Pad_Scope_Controller" xml:space="preserve"><value>Te controller katoa</value></data>
   <data name="Pad_BothSticks_Header" xml:space="preserve"><value>Ngā stick e rua</value></data>
-  <data name="Pad_GyroSpace_FoldHint" xml:space="preserve"><value>Local, Kaitākaro, Ao rānei</value></data>
+  <data name="Pad_GyroSpace_FoldHint" xml:space="preserve"><value>Paetata, Kaitākaro, Ao rānei</value></data>
   <data name="Settings_GyroSpace" xml:space="preserve"><value>Mokowā</value></data>
   <data name="Settings_MotionGrip" xml:space="preserve"><value>Ka puritia hei</value></data>
   <data name="Settings_GyroInvertPitch" xml:space="preserve"><value>Kōaro Pitch (Y)</value></data>
@@ -4503,7 +4505,7 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Dashboard_RemoteLinkConnectButton" xml:space="preserve"><value>Hono / Tūhono</value></data>
   <data name="Dashboard_RemoteLinkPairButton" xml:space="preserve"><value>Hono</value></data>
   <data name="Settings_ControllerDatabase" xml:space="preserve"><value>Pātengi raraunga controller</value></data>
-  <data name="Settings_ControllerDatabaseDesc" xml:space="preserve"><value>Ka tikiake a Whakahōu ināianei i te pātengi raraunga controller a te hapori (SDL_GameControllerDB) mai i GitHub, mai i te wāhitau rānei kua tautuhia i raro i More, ā, ka puritia ki te kōnae tautuhinga ngā mahere kāore i tēnei putanga o PadForge. Ka whakamahia tonutia. Mai i tētahi atu wāhitau, ka puritia ngā mahere hou anake. Ka whakamahia tuatahitia he mahere hou mō tētahi controller anake e pūrongotia ana e SDL hei gamepad, kāore rānei he momo motuhake, e kore e pānuitia hei gamepad e tētahi atu mea, kāore i tautapatia, ā, kāore i te Force Raw Joystick Mode. Ina whakamahia, ka whakamahia tonutia i muri i te tautapatanga o te controller. Ka tangohia e Tautuhi anō ngā mahere i tikiakehia, ā, ka whakahokia a Tikiake mai i ki te kōnae a te hapori, ka tikiakehia e te Whakahōu ināianei e whai ake nei. Ka noho tonu ō ake rārangi, i raro i More.</value></data>
+  <data name="Settings_ControllerDatabaseDesc" xml:space="preserve"><value>Ka tikiake a Whakahōu ināianei i te pātengi raraunga controller a te hapori (SDL_GameControllerDB) mai i GitHub, mai i te wāhitau rānei kua tautuhia i raro i Ētahi atu, ā, ka puritia ki te kōnae tautuhinga ngā mahere kāore i tēnei putanga o PadForge. Ka whakamahia tonutia. Mai i tētahi atu wāhitau, ka puritia ngā mahere hou anake. Ka whakamahia tuatahitia he mahere hou mō tētahi controller anake e pūrongotia ana e SDL hei gamepad, kāore rānei he momo motuhake, e kore e pānuitia hei gamepad e tētahi atu mea, kāore i tautapatia, ā, kāore i te Force Raw Joystick Mode. Ina whakamahia, ka whakamahia tonutia i muri i te tautapatanga o te controller. Ka tangohia e Tautuhi anō ngā mahere i tikiakehia, ā, ka whakahokia a Tikiake mai i ki te kōnae a te hapori, ka tikiakehia e te Whakahōu ināianei e whai ake nei. Ka noho tonu ō ake rārangi, i raro i Ētahi atu.</value></data>
   <data name="Settings_ControllerDatabaseUpdateNow" xml:space="preserve"><value>Whakahōu ināianei</value></data>
   <data name="Settings_ControllerDatabaseUpdating" xml:space="preserve"><value>E whakahōu ana…</value></data>
   <data name="Mapping_MouseTravelX" xml:space="preserve"><value>Nekenga kiore X</value></data>
@@ -4575,7 +4577,7 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions me DependencyInjection.Abstractions, ko ngā mea i hangaia ai te MCP C# SDK, nā Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Ngā tohutoro Pūrei mamao</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Te āhua o tā te Pūrei mamao tuku i te pikitia me te oro, tango i ngā tāuru, me te tūhono, i pānuitia i roto i a Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) me tōna nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) me ZeroTier (MPL-2.0). He tuhinga anake, kāore he waehere e tukuna ana.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Te āhua o tā te Pūrei mamao tuku i te pikitia me te oro, tango i ngā tāuru, me te tūhono, i pānuitia i roto i a Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) me tōna nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) me ZeroTier (MPL-2.0). He tuhinga anake, kāore he waehere e tukuna ana.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Ngā tohutoro RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Ngā whakakikorua e whakaaturia ana mā RivaTuner Statistics Server, i tuhia ki te tahora o RTSSSharedMemory.h o te RivaTuner SDK (kāore he raihana i whakaputaina) pērā i tā CapFrameX (MIT) me RTSSSharedMemoryNET (LGPL-3.0) tuhi, ā, pērā i tā Handheld Companion me steam-deck-tools (CC BY-NC-SA 4.0) whakahaere. He tuhinga anake, kāore he waehere e tukuna ana.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Ngā tohutoro kaiwaitohu hōtaka</value></data>
@@ -4669,9 +4671,10 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Menu_Hotbar_Previous_Tip" xml:space="preserve"><value>Ka tīpako i te pūtau ki te taha mauī, me te peke i ngā pūtau kāore he mea i tautuhia.</value></data>
   <data name="Menu_Hotbar_Next" xml:space="preserve"><value>Panuku</value></data>
   <data name="Menu_Hotbar_Next_Tip" xml:space="preserve"><value>Ka tīpako i te pūtau ki te taha matau, me te peke i ngā pūtau kāore he mea i tautuhia.</value></data>
-  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Huaki mā</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Ka tuwhera mā</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Ko tētahi tāuru o tētahi pūrere kua tautapatia ki tēnei slot, tae atu ki te gesture touchpad me te pūtau tahua, ko ētahi tāuru e rua rānei ka puritia tahitia. Mā taua tāuru anō e kati te papapātuhi, hāunga ina whakamahia hoki taua tāuru e tētahi mana whakahaere o te papapātuhi. Ki te kau tēnei, kāore he tāuru ake o te papapātuhi hei huaki i a ia.</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Huaki mō ngā pouaka kuputuhi</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>I ngā taupānga Windows me ngā pūtirotiro, kāore he pātene e pēhia. Ka tuhia e ngā kēmu ō rātou ake pouaka kuputuhi, ā, kāore ērā e huaki i te papapātuhi.</value></data>
   <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Pēhia te tāuru mō {0} ({1} o {2})</value></data>
   <data name="Menu_Keyboard_Reset_Format" xml:space="preserve"><value>Tautuhi anō i {0} ki {1}</value></data>
   <data name="Menu_Keyboard_Card" xml:space="preserve"><value>Papapātuhi</value></data>
@@ -4750,7 +4753,7 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Extras_Automation_OpenSettings" xml:space="preserve"><value>Huakina tōna kōnae tautuhinga</value></data>
   <data name="Extras_Automation_ZipSaved_Format" xml:space="preserve"><value>Kua tiakina. I {0}, tāpirihia {1} i raro i {2}.</value></data>
   <data name="Extras_Automation_NoSettingsFile_Format" xml:space="preserve"><value>Kāore anō he kōnae tautuhinga a {0}. Ka hangaia tētahi e Tāpiri.</value></data>
-  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>Kāore a PadForge e kite i tētahi hōtaka kaiāwhina i tēnei PC e whakamārama ai tōna kaihanga i tētahi whakaritenga i Windows. Ka mahi a Tāruatia ngā tautuhinga i raro i More mō ētahi atu.</value></data>
+  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>Kāore a PadForge e kite i tētahi hōtaka kaiāwhina i tēnei PC e whakamārama ai tōna kaihanga i tētahi whakaritenga i Windows. Ka mahi a Tāruatia ngā tautuhinga i raro i Ētahi atu mō ētahi atu.</value></data>
   <data name="Extras_Automation_CheckFailed_Format" xml:space="preserve"><value>Kāore i taea e PadForge te tirotiro i ngā hōtaka kaiāwhina: {0}</value></data>
   <data name="Extras_Automation_State_NotAdded" xml:space="preserve"><value>Kāore i tāpiria.</value></data>
   <data name="Extras_Automation_State_Added" xml:space="preserve"><value>Kua tāpiria.</value></data>
@@ -4880,7 +4883,7 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="SdlMappingDialog_NoController_Format" xml:space="preserve"><value>Ka huri tēnei i te pānuitanga o {0}. Kāore ia i tētahi controller, nō reira kāore he rārangi e huri.</value></data>
   <data name="SdlMappingDialog_Shortcuts_Format" xml:space="preserve"><value>Ka pupuri ngā pokatata kōtaha e pānui ana i {0} i ngā tāuru i tautuhia ai rātou.</value></data>
   <data name="SdlMappingDialog_Note" xml:space="preserve"><value>Ka puritia te rārangi hei mea nāu i PadForge.xml, ā, ko ia te mātāmua i ētahi atu puna katoa mō tēnei pūrere. Ka whakahokia e Tangohia tāku te rārangi tawhito me ngā rārangi tawhito.</value></data>
-  <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>Ka puritia ngā rārangi hei mea nāu i PadForge.xml, ā, ko rātou te mātāmua mō ō rātou pūrere i ētahi atu puna katoa. Ka tangohia rātou e Ūkui, i raro i te More o te rārangi Pātengi raraunga controller.</value></data>
+  <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>Ka puritia ngā rārangi hei mea nāu i PadForge.xml, ā, ko rātou te mātāmua mō ō rātou pūrere i ētahi atu puna katoa. Ka tangohia rātou e Ūkui, i raro i te Ētahi atu o te rārangi Pātengi raraunga controller.</value></data>
   <data name="SdlMappingDialog_AddWindows_Format" xml:space="preserve"><value>Ngā rārangi mō Windows: {0:N0}.</value></data>
   <data name="SdlMappingDialog_AddWindows_One_Format" xml:space="preserve"><value>Rārangi mō Windows: {0:N0}.</value></data>
   <data name="SdlMappingDialog_AddAll_Format" xml:space="preserve"><value>Ka tāpirihia ngā {0:N0} katoa. Ka puritia e PadForge kia {1:N0} ō rārangi te nui rawa.</value></data>
@@ -5261,9 +5264,10 @@ Kei te pīrangi koe kia wetetāutahia e PadForge ēnei ināianei? Me whai mana k
   <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Aukati {0}</value></data>
   <data name="MovePair_Instructions" xml:space="preserve"><value>Tūhonoa te PlayStation Move, te Navigation controller rānei ki tētahi taura USB, kātahi ka pāwhiri i Honoa. Ka tuhia e PadForge tēnei PC ki roto i te Controller, ka tiakina te whakatika nekehanga o te Move, ka rēhita ai. I a ia e mahi ana, ka motu te hononga o ngā pūrere Bluetooth mō ētahi hēkona, ā, tērā pea ka mutu te oro mō te wā poto. Ina oti, unuhia te Controller, ka pēhi i tōna pātene PS kia tūhono mā Bluetooth.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Puritia te tae o te kēmu</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Te roa o te pupuri a tēnei pūrere i ngā rama i tautuhia e tētahi kēmu, ka tatauria mai i te putanga whakamutunga a te kēmu, ahakoa te momo, tae atu ki te wiri. Kātahi ka hoki mai te tae kaitākaro. Mā “Kia kati rā anō te kēmu” ka puritia aua rama kia mutu rā anō te hōtaka o te kēmu. Ki te kore e taea e PadForge te tautohu ko tēhea taua hōtaka, ka puritia aua rama mō te 15 hēkona.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Te roa o te pupuri a tēnei pūrere i ngā rama i tautuhia e tētahi kēmu, ka tatauria mai i te putanga whakamutunga a te kēmu, ahakoa te momo, tae atu ki te wiri. Kātahi ka hoki mai te tae kaitākaro. Mā “Kia kati rā anō te kēmu” ka puritia aua rama i te roanga o te wā e rere ana te hōtaka o te kēmu, ā, mō te 15 hēkona neke atu i muri i te putanga whakamutunga a te kēmu. Ki te kore e taea e PadForge te tautohu ko tēhea taua hōtaka, ka puritia aua rama mō taua 15 hēkona.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Kia kati rā anō te kēmu</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Huaki tahua: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Ka huaki i tētahi o ngā tahua o tēnei slot pērā i te mea kua pēhia tōna Ka tuwhera mā. Ka kati te tahua i tuwhera i tēnei slot, ā, ka kati te tahua hou i runga i ōna ake tautuhinga. I te wā kāore tōna paparanga i te hohe, kāore he mea e puta.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Kua noho ōna tahua o roto hei tahua motuhake. Ka tuwhera ia tahua ina tukuna e koe te stick i tōna tūranga.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Ka huaki i tētahi o ngā tahua o tēnei slot pērā i te mea kua pēhia tōna Ka tuwhera mā. Ka kati te tahua i tuwhera i tēnei slot, ā, ka kati te tahua hou i runga i ōna ake tautuhinga. I te wā kāore tōna paparanga i te hohe, kāore he mea e puta. Ka tuwhera a Mōwhiti porowhita, a Tukutuku pā, a Hotbar rānei i te wā anake e taea ana e tētahi pūrere i tēnei slot te urungi i te tahua.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Kua noho ōna tahua o roto hei tahua motuhake. Ka tuwhera ia tahua ina tukuna e koe i tōna tūranga.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Ka whakahohea te kōwhiringa ina tukuna e koe, ina mutu rānei te paparanga. Kāore te pātene Apply a reWASD e whakamahia.</value></data>
 </root>

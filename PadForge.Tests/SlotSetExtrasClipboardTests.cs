@@ -320,8 +320,10 @@ namespace PadForge.Tests
         }
 
         /// <summary>Copy From puts another slot's shaker settings here too, by
-        /// either of its two ways, and used to leave the sound on the old ones
-        /// until the renderer's next 5 s pass.</summary>
+        /// either of its two ways, and the renderer hears of them at once and
+        /// not on its next 5 s pass. A copy from a device of this same slot
+        /// moves none, so the call stands under the condition of the
+        /// two.</summary>
         [Fact]
         public void CopyFrom_KicksTheShakerRendererAfterInstallingTheConfig()
         {
@@ -336,10 +338,12 @@ namespace PadForge.Tests
             int whole = body.IndexOf("InputService.ReplaceSlotMappingSet(padVm.PadIndex", StringComparison.Ordinal);
             int translated = body.IndexOf("InputService.TranslateSlotMappingSet(padVm.PadIndex", StringComparison.Ordinal);
             int reload = body.IndexOf("padVm.ReloadRumbleAudio()", StringComparison.Ordinal);
-            int kick = body.IndexOf("RumbleAudioService.RequestReconcile()", StringComparison.Ordinal);
+            var kick = System.Text.RegularExpressions.Regex.Match(body,
+                @"\bif \(otherSlot\)\s+PadForge\.Common\.Input\.RumbleAudioService\.RequestReconcile\(\);");
             Assert.True(whole > 0 && translated > whole, "the two ways a slot is copied moved");
             Assert.True(reload > translated, "the card reload must follow the copy");
-            Assert.True(kick > reload, "Copy From must kick the shaker renderer after the copy");
+            Assert.True(kick.Success && kick.Index > reload,
+                "Copy From from another controller must kick the shaker renderer after the copy");
         }
 
         // ── malformed input is inert ────────────────────────────────────────

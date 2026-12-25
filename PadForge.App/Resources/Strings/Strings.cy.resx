@@ -660,7 +660,7 @@
   <data name="Extras_Automation_Level_SendInputs" xml:space="preserve"><value>Anfon Mewnbynnau</value></data>
   <data name="Extras_Automation_Level_ChangeSettings" xml:space="preserve"><value>Newid Gosodiadau</value></data>
   <data name="Extras_Automation_LevelLine_Commands" xml:space="preserve"><value>Gall rhaglenni newid proffiliau a'u rhyddhau, cychwyn a stopio'r injan, troi rheolyddion rhithwir ymlaen ac i ffwrdd, dangos a chuddio'r ffenestr, cau PadForge, holi beth sy'n rhedeg, cadw ciplun diagnosteg, a chychwyn, stopio a marcio recordiad problem.</value></data>
-  <data name="Extras_Automation_LevelLine_Read" xml:space="preserve"><value>Popeth ar lefel Gorchmynion, a gall rhaglenni weld dyfeisiau, rheolyddion rhithwir, mapiadau, proffiliau a gosodiadau, dilyn mewnbynnau pob dyfais wrth iddynt ddigwydd, a dangos lle yn PadForge i chi. Mae rhaglen ar lefel Darllen yn gweld pob allwedd a wasgir ar bob dyfais, gan gynnwys allweddi a deipir i ffenestri sy'n rhedeg fel gweinyddwr.</value></data>
+  <data name="Extras_Automation_LevelLine_Read" xml:space="preserve"><value>Popeth ar lefel Gorchmynion, a gall rhaglenni weld dyfeisiau, rheolyddion rhithwir, mapiadau, proffiliau a gosodiadau, dilyn mewnbynnau pob dyfais wrth iddynt ddigwydd, a dangos lle yn PadForge i chi. Mae rhaglen ar lefel Darllen yn gweld pob bysell a wasgir ar bob dyfais, gan gynnwys bysellau a deipir i ffenestri sy'n rhedeg fel gweinyddwr.</value></data>
   <data name="Extras_Automation_LevelLine_SendInputs" xml:space="preserve"><value>Popeth ar lefel Darllen, a gall rhaglenni ychwanegu dyfeisiau eu hunain a'u gyrru, dal rheolydd unrhyw ddyfais a throsglwyddo gwerthoedd wedi'u henwi i sbardunau macro.</value></data>
   <data name="Extras_Automation_LevelLine_ChangeSettings" xml:space="preserve"><value>Popeth ar lefel Anfon Mewnbynnau, a gall rhaglenni newid yr hyn y gallwch ei newid ar y tudalennau. Mae rhai newidiadau bob amser yn gofyn i chi yn gyntaf ar gerdyn cwestiwn PadForge.</value></data>
   <data name="Extras_Automation_Card_Assistants" xml:space="preserve"><value>Cynorthwywyr</value></data>
@@ -950,7 +950,7 @@
   <data name="Automation_Tool_Unknown_Format" xml:space="preserve"><value>Galw offeryn nad oes gan PadForge mohono: {0}</value></data>
   <data name="Automation_Ask_Import_Format" xml:space="preserve"><value>Mewnforio'r proffil “{0}”</value></data>
   <data name="Automation_Ask_KeyboardMouse" xml:space="preserve"><value>Anfon mewnbwn bysellfwrdd a llygoden i Windows</value></data>
-  <data name="Automation_Ask_KeyboardMouseLine" xml:space="preserve"><value>Mae rheolydd bysellfwrdd a llygoden yn gwasgu allweddi ac yn symud y pwyntydd ym mhob rhaglen.</value></data>
+  <data name="Automation_Ask_KeyboardMouseLine" xml:space="preserve"><value>Mae rheolydd bysellfwrdd a llygoden yn gwasgu bysellau ac yn symud y pwyntydd ym mhob rhaglen.</value></data>
   <data name="Automation_Ask_KeyRow_Format" xml:space="preserve"><value>{0} o {1}</value></data>
   <data name="Automation_Ask_Macro" xml:space="preserve"><value>Cadw macro sy'n gweithredu y tu allan i PadForge</value></data>
   <data name="Automation_Ask_Runs_Format" xml:space="preserve"><value>Yn rhedeg {0}</value></data>
@@ -1010,7 +1010,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>a {0} arall</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} o {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Mae peidio ag ateb ymhen {0} yn cyfrif fel na.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Yn gweithio gydag OpenTrack ac unrhyw draciwr sy'n anfon ei allbwn UDP neu'n ysgrifennu cof a rennir FreeTrack 2.0, a chydag amser rhedeg OpenXR ar y peiriant hwn a all redeg sesiwn yn y cefndir.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Yn gweithio gydag OpenTrack ac unrhyw draciwr sy'n anfon allbwn UDP OpenTrack neu'n ysgrifennu cof a rennir FreeTrack 2.0, a chydag amser rhedeg OpenXR ar y peiriant hwn a all redeg sesiwn yn y cefndir.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Darllen Logitech G-Keys</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Yn darllen G-keys drwy Logitech G-key SDK. Mae angen i Logitech Gaming Software 8.55 neu ddiweddarach fod yn rhedeg. Yn y meddalwedd hwnnw, llusgwch y gorchymyn G-key ar bob bysell ym mhroffil PadForge. Gwnewch y proffil hwnnw'n barhaus, neu dim ond pan fydd ei ffenestr o'r blaen y bydd y bysellau'n cyrraedd PadForge. Rhaid i lygoden G600 neu G300 hefyd fod allan o'r modd cof mewnol.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>Dim Logitech G-key SDK ar y peiriant hwn. Mae'n gosod gyda Logitech Gaming Software 8.55 neu ddiweddarach.</value></data>
@@ -1122,7 +1122,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Cadwch PadForge yn rhedeg pan fyddwch yn clicio Cau neu'n pwyso Alt+F4. Defnyddiwch Gadael yn newislen yr hambwrdd system i adael.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Cadwch PadForge yn yr ardal hysbysu pan fyddwch yn lleihau'r ffenestr, yn hytrach nag ar y bar tasgau.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Mae PadForge yn cychwyn yn yr hambwrdd system, neu wedi'i leihau ar y bar tasgau pan fydd Lleihau i'r Hambwrdd System wedi'i ddiffodd. Mae'n rhedeg ac yn mapio fel arfer.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Cychwyn PadForge yn awtomatig pan fyddwch yn mewngofnodi i Windows. Tra bo hwn ymlaen, mae PadForge hefyd yn cychwyn heb anogwr Windows o lwybr byr, sgript neu raglen arall.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Cychwyn PadForge yn awtomatig pan fyddwch yn mewngofnodi i Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>Mae PadForge yn rhedeg o {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>Nid oedd PadForge yn gallu creu'r clo sy'n ei gyfyngu i un copi sy'n rhedeg, felly ni chychwynnodd.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Dangos yn yr Hambwrdd System Bob Amser</value></data>
@@ -1292,7 +1292,7 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <data name="Settings_RecordProblem_Stop_Format" xml:space="preserve"><value>Stopio Recordio ({0})</value></data>
   <data name="Settings_RecordProblem_Elapsed_Format" xml:space="preserve"><value>{0}, {1}</value></data>
   <data name="Settings_RecordProblem_Tooltip" xml:space="preserve"><value>Yn recordio hyd at Stopio Recordio, 30 munud neu zip 20 MB, yna'n agor y recordiad i chi ei ddarllen cyn i chi ei gadw.</value></data>
-  <data name="Settings_RecordProblem_Hint" xml:space="preserve"><value>Dechreuwch, gwnewch i'r broblem ddigwydd, yna stopiwch. Yna darllenwch yr hyn y mae'n ei ddal, rhan wrth ran, a'i gadw lle dymunwch. Mae pob allwedd a wasgwyd ar bob dyfais tra bydd yn recordio ynddo, gan gynnwys bysellfyrddau a llygod. Disodlir enwau defnyddwyr, rhifau cyfresol, cyfeiriadau ac enwau a deipiwyd cyn ysgrifennu dim.</value></data>
+  <data name="Settings_RecordProblem_Hint" xml:space="preserve"><value>Dechreuwch, gwnewch i'r broblem ddigwydd, yna stopiwch. Yna darllenwch yr hyn y mae'n ei ddal, rhan wrth ran, a'i gadw lle dymunwch. Mae pob bysell a wasgwyd ar bob dyfais tra bydd yn recordio ynddo, gan gynnwys bysellfyrddau a llygod. Disodlir enwau defnyddwyr, rhifau cyfresol, cyfeiriadau ac enwau a deipiwyd cyn ysgrifennu dim.</value></data>
   <data name="Settings_RecordProblem_Finishing" xml:space="preserve"><value>Yn ysgrifennu'r crynodeb…</value></data>
   <data name="Settings_RecordProblem_Saved_Format" xml:space="preserve"><value>Cadwyd {0}</value></data>
   <data name="Settings_RecordProblem_Refused" xml:space="preserve"><value>Ni ddechreuodd y recordio. Canfu gwiriad werth preifat o'r PC hwn na fyddai'n cael ei gadw allan o'r ffeil.</value></data>
@@ -1305,8 +1305,8 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinute" xml:space="preserve"><value>Cadw'r 60 Eiliad Diwethaf</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Tra bydd yr injan yn rhedeg, yn dal yn y cof funud ddiwethaf yr hyn y mae recordiad yn ei ddal, ar gyfer problem sy'n dod unwaith gyda'r nos. Mae Cadw'r 60 Eiliad Diwethaf yn ei agor i chi ei ddarllen cyn i chi ei gadw.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Cadw'r 60 Eiliad Diwethaf</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Ysgrifennu Llythrennau a Rhifau a Deipiwyd fel Un Allwedd</value></data>
-  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Mae recordiad yn ysgrifennu'r allweddi llythrennau a rhifau nad oes mapiad na macro yn eu darllen fel un allwedd, pob gwasg ar ei hamser ei hun. Ysgrifennir pob allwedd arall, a phob allwedd y mae mapiad neu facro yn ei darllen, fel y'i gwasgwyd.</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeys" xml:space="preserve"><value>Ysgrifennu Llythrennau a Rhifau a Deipiwyd fel Un Fysell</value></data>
+  <data name="Settings_RecordProblem_HideTypedKeysTooltip" xml:space="preserve"><value>Mae recordiad yn ysgrifennu'r bysellau llythrennau a rhifau nad oes mapiad na macro yn eu darllen fel un fysell, pob gwasg ar ei hamser ei hun. Ysgrifennir pob bysell arall, a phob bysell y mae mapiad neu facro yn ei darllen, fel y'i gwasgwyd.</value></data>
   <data name="Settings_More_Diagnostics" xml:space="preserve"><value>Beth i'w recordio, y 60 eiliad diwethaf, llythrennau a deipiwyd</value></data>
   <data name="Settings_SaveSnapshot" xml:space="preserve"><value>Cadw Ciplun</value></data>
   <data name="Settings_SaveSnapshot_Hint" xml:space="preserve"><value>PadForge, Windows, eich dyfeisiau a'ch gosodiadau fel y maent nawr, drwy'r un adolygiad.</value></data>
@@ -1940,8 +1940,8 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Goleuo</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Goleuo</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Gosodwch liw sylfaen y bar golau ac ymddygiad sain ar y rheolydd ffisegol a neilltuwyd. Mae ysgrifennu gan gêm bob amser yn drech. Mae gosodiadau'r defnyddiwr yn berthnasol pan nad oes gêm yn gyrru'r bar golau.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Tra bo wedi'i osod i Rif Chwaraewr, mae'r pad yn segura gan ddangos hunaniaeth chwaraewr ei reolydd rhithwir: lliw chwaraewr Sony ar y bar golau (1 glas, 2 coch, 3 gwyrdd, 4 pinc) a'r goleuadau chwaraewr cyfatebol ar DualSense. Mae pob dyfais ar yr un rheolydd rhithwir yn dangos yr un rhif. Mae gêm yn cymryd drosodd pryd bynnag yr ysgrifenna oleuo. Mae unrhyw fodd arall a osodir yma yn disodli lliw'r chwaraewr, ac mae I ffwrdd yn troi golau'n dywyll llwyr.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Gosodwch liw sylfaen y bar golau ac ymddygiad sain ar y rheolydd ffisegol a neilltuwyd. Mae gosodiadau'r defnyddiwr yn berthnasol pan nad oes gêm yn gyrru'r bar golau.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Tra bo wedi'i osod i Rif Chwaraewr, mae'r pad yn segura gan ddangos hunaniaeth chwaraewr ei reolydd rhithwir: lliw chwaraewr Sony ar y bar golau (1 glas, 2 coch, 3 gwyrdd, 4 pinc) a'r goleuadau chwaraewr cyfatebol ar DualSense. Mae pob dyfais ar yr un rheolydd rhithwir yn dangos yr un rhif. Mae unrhyw fodd arall a osodir yma yn disodli lliw'r chwaraewr, ac mae I ffwrdd yn troi golau'n dywyll llwyr.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Mae'r rheolydd rhithwir hwn yn goleuo'r ddyfais gyda'r un moddau ag sydd gan far golau DualSense, wedi'u gosod yma ar gyfer y rheolydd hwn yn unig. Ar reolydd rhithwir PlayStation, mae gêm sy'n ysgrifennu'r bar golau yn cymryd drosodd fel y mae ar DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Rheoli Goleuo'r Ddyfais Hon</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Rheoli goleuo</value></data>
@@ -1994,7 +1994,7 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>padiau llygoden, penseti a standiau penseti</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Mae gemau'n cymryd drosodd pryd bynnag yr ysgrifennant oleuo.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Cadw lliw'r gêm</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Pa mor hir y mae'r ddyfais hon yn cadw'r goleuo a osododd gêm, wedi'i gyfrif o allbwn olaf y gêm o unrhyw fath, gan gynnwys dirgryniad. Yna mae lliw'r chwaraewr yn dychwelyd. Mae "Nes i'r gêm gau" yn ei gadw nes bod rhaglen y gêm yn dod i ben. Os na all PadForge ddweud pa raglen yw honno, mae'n ei gadw am 15 eiliad.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Pa mor hir y mae'r ddyfais hon yn cadw'r goleuo a osododd gêm, wedi'i gyfrif o allbwn olaf y gêm o unrhyw fath, gan gynnwys dirgryniad. Yna mae lliw'r chwaraewr yn dychwelyd. Mae "Nes i'r gêm gau" yn ei gadw cyhyd ag y mae rhaglen y gêm yn rhedeg, ac am o leiaf 15 eiliad ar ôl allbwn olaf y gêm. Os na all PadForge ddweud pa raglen yw honno, mae'r goleuo'n aros am y 15 eiliad hynny.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Nes i'r gêm gau</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Rhowch liw hecs chwe digid (RRGGBB neu #RRGGBB) a gwasgwch Enter neu cliciwch i ffwrdd i'w gymhwyso.</value></data>
@@ -2186,7 +2186,7 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <data name="ManageProfiles_Delete" xml:space="preserve"><value>Dileu</value></data>
   <data name="ManageProfiles_ExportTitle" xml:space="preserve"><value>Allforio JSON y Rhagosodiad</value></data>
   <data name="ManageProfiles_DeleteTitle" xml:space="preserve"><value>Dileu'r Rhagosodiad?</value></data>
-  <data name="ManageProfiles_DeleteConfirm_Format" xml:space="preserve"><value>Mae unrhyw reolydd sy'n defnyddio {0} yn mynd yn ôl i'r cofnod Custom. Ni ellir dadwneud hyn.</value></data>
+  <data name="ManageProfiles_DeleteConfirm_Format" xml:space="preserve"><value>Mae unrhyw reolydd sy'n defnyddio {0} yn mynd yn ôl i'r cofnod Personol. Ni ellir dadwneud hyn.</value></data>
   <data name="ManageProfiles_StatusExported_Format" xml:space="preserve"><value>Allforiwyd i {0}</value></data>
   <data name="ManageProfiles_StatusExportFailed_Format" xml:space="preserve"><value>Methodd yr allforio: {0}</value></data>
   <data name="ManageProfiles_StatusDeleted_Format" xml:space="preserve"><value>Dilëwyd "{0}."</value></data>
@@ -2269,7 +2269,7 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <data name="Pad_KeepAwake_Reset_Deflection" xml:space="preserve"><value>Ailosod Gwyriad</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Ailosod Ychwanegu Symudiad</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Ailosod Arddull</value></data>
-  <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Ailosod Agor Gyda</value></data>
+  <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Ailosod Yn agor gyda</value></data>
   <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Ailosod Llywio Gyda</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Ailosod X Personol</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Ailosod Y Personol</value></data>
@@ -2284,7 +2284,7 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <data name="Macro_Reset_HoldTime" xml:space="preserve"><value>Ailosod Amser Dal</value></data>
   <data name="Macro_Reset_PressWindow" xml:space="preserve"><value>Ailosod Ffenestr Wasgu</value></data>
   <data name="Macro_Reset_Interval" xml:space="preserve"><value>Ailosod Cyfwng</value></data>
-  <data name="Macro_Reset_SlowInterval" xml:space="preserve"><value>Ailosod Cyfwng Araf</value></data>
+  <data name="Macro_Reset_SlowInterval" xml:space="preserve"><value>Ailosod Egwyl Araf</value></data>
   <data name="Macro_Reset_InsetX" xml:space="preserve"><value>Ailosod Ymyl Mewnol X</value></data>
   <data name="Macro_Reset_InsetY" xml:space="preserve"><value>Ailosod Ymyl Mewnol Y</value></data>
   <data name="Macro_Reset_RampStart" xml:space="preserve"><value>Ailosod Dechrau'r Ramp</value></data>
@@ -3132,9 +3132,9 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Cyflymiad</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Cynnydd sy'n dibynnu ar y gyfradd. 0 = i ffwrdd (graddio llinol). Mae gwerthoedd uwch yn gadael i symudiadau araf fynd drwodd heb newid wrth chwyddo symudiadau cyflym. Defnyddiol i gyfuno anelu manwl â throadau cyflym.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Cromlin allbwn</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Yn ail-lunio'r ymateb. Llinol = tramwy. Ymosodol = x² (mae araf yn aros yn araf, mae cyflym yn chwyddo). Hamddenol = √x (mae araf yn chwyddo, mae cyflym yn dirlenwi). Mae Llydan / ExtraWide rhwng ymosodol a dirlawn. Yn cyfuno â Chyflymiad.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Yn ail-lunio'r ymateb. Llinol = tramwy. Ymosodol = x² (mae araf yn aros yn araf, mae cyflym yn chwyddo). Hamddenol = √x (mae araf yn chwyddo, mae cyflym yn dirlenwi). Mae Llydan / Llydan iawn rhwng ymosodol a dirlawn. Yn cyfuno â Chyflymiad.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Unedau</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Dangosiad uned sensitifrwydd. Lluosydd yw'r raddfa fewnol × (1 = llinell sylfaen). DegPerScreenTurn yw arddull Steam: graddau cylchdro ffisegol y rheolydd fesul un tro sgrin llawn.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Dangosiad uned sensitifrwydd. Lluosydd yw'r raddfa fewnol × (1 = llinell sylfaen). “Graddau fesul tro sgrin” yw arddull Steam: graddau cylchdro ffisegol y rheolydd fesul un tro sgrin llawn.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Trothwy anelu hawdd</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Gwyriad y ffon ymgysylltu (0–100%) sy'n sero allbwn y gyrosgop pan fydd oddi tano. 0 = bob amser ymlaen. Teimlad “gyrosgop wedi'i ymgysylltu wrth anelu” Steam. Mae'r gyrosgop yn tanio dim ond pan fydd y defnyddiwr yn gwthio'r ffon honno heibio'r trothwy.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Gyrosgop</value></data>
@@ -3371,7 +3371,7 @@ Mae copi o'r fersiwn flaenorol yn y ffolder hon: {1}</value></data>
   <data name="Mapping_MousePositionAnchor" xml:space="preserve"><value>Dechrau Lle Dechreuodd y Llywio</value></data>
   <data name="Mapping_MousePositionAnchor_Tooltip" xml:space="preserve"><value>Gyda Mewnbwn Llywio, mae'r ffon yn mesur o ble roedd y pwyntydd pan ddechreuodd y llywio, fel y mae ffon ar sgrin ffôn yn dechrau lle mae'r bys yn glanio. I ffwrdd, mae'n mesur o ganol monitor y pwyntydd.</value></data>
   <data name="Mapping_AxisRelative" xml:space="preserve"><value>Mae'r echelin hon yn symud yn gymharol</value></data>
-  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>Ar gyfer pelen lwybro neu droellwr sy'n adrodd pa mor bell y troes. Ymlaen, mae'r echelin yn dal safle fel y mae Teithio'r Llygoden yn ei wneud ac yn cymryd y gosodiadau teithio. Mae SDL yn darllen rheolydd generig drwy DirectInput, sy'n darllen pob echelin fel safle, felly mae'r switsh hwn yn dweud pa echelinau sy'n symud fel hyn.</value></data>
+  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>Ar gyfer pelen lwybro neu droellwr sy'n adrodd pa mor bell y troes. Pan fydd ymlaen, mae'r echelin yn dal safle fel y mae Teithio'r Llygoden yn ei wneud ac yn cymryd y gosodiadau teithio. SDL yn darllen rheolydd generig drwy DirectInput, sy'n darllen pob echelin fel safle, felly mae'r switsh hwn yn dweud pa echelinau sy'n symud fel hyn.</value></data>
   <data name="Mapping_MouseTravelCounts_Centimeters" xml:space="preserve"><value>{0}, {1} cm</value></data>
   <data name="Mapping_Preview" xml:space="preserve"><value>Rhagolwg</value></data>
   <data name="Mapping_Preview_Tooltip" xml:space="preserve"><value>Yn dangos sut mae'r teulu hwn yn dilyn eich llygoden eich hun. Nid oes dim wedi'i fapio nes i chi ei ddewis.</value></data>
@@ -3675,11 +3675,11 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="Pad_ResetLightbarMode" xml:space="preserve"><value>Ailosod Modd Bar Golau</value></data>
   <data name="Pad_ResetLedBrightness" xml:space="preserve"><value>Ailosod Disgleirdeb LED</value></data>
   <data name="Pad_ResetPlayerPattern" xml:space="preserve"><value>Ailosod Patrwm Chwaraewr</value></data>
-  <data name="Pad_ResetMuteLedMode" xml:space="preserve"><value>Ailosod Modd LED Mud</value></data>
+  <data name="Pad_ResetMuteLedMode" xml:space="preserve"><value>Ailosod Modd LED Tewi</value></data>
   <data name="Pad_ResetLightbarPeriod" xml:space="preserve"><value>Ailosod Cyfnod</value></data>
   <data name="Pad_ResetLightbarRainbowBrightness" xml:space="preserve"><value>Ailosod Disgleirdeb</value></data>
-  <data name="Pad_ResetLightbarInputHold" xml:space="preserve"><value>Ailosod Dal Curiad</value></data>
-  <data name="Pad_ResetLightbarInputDecay" xml:space="preserve"><value>Ailosod Pylu Curiad</value></data>
+  <data name="Pad_ResetLightbarInputHold" xml:space="preserve"><value>Ailosod Dal y Pwls</value></data>
+  <data name="Pad_ResetLightbarInputDecay" xml:space="preserve"><value>Ailosod Pylu'r Pwls</value></data>
   <data name="Pad_ResetAudioLightbarSensitivity" xml:space="preserve"><value>Ailosod Sensitifrwydd</value></data>
   <data name="Pad_ResetAudioLowToMidPercent" xml:space="preserve"><value>Ailosod Ffin Isel-i-Ganol</value></data>
   <data name="Pad_ResetAudioMidToHighPercent" xml:space="preserve"><value>Ailosod Ffin Canol-i-Uchel</value></data>
@@ -3967,8 +3967,8 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="Pad_Shift_BaseTabLabel" xml:space="preserve"><value>Sylfaen</value></data>
   <data name="Pad_Shift_DialogTitle" xml:space="preserve"><value>Haen Shift</value></data>
   <data name="Pad_Shift_BaseConfigTitle" xml:space="preserve"><value>Ffurfweddu'r Sylfaen</value></data>
-  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Enw, eicon a lliw'r haen Sylfaen ar Naidlen Haen Shift ac yn rhes yr haenau.</value></data>
-  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Enw, eicon a lliw'r haen Sylfaen ar Naidlen Haen Shift ac yn rhes yr haenau, a pha mor hir y mae'r naidlen yn eu dangos.</value></data>
+  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Enw, eicon a lliw'r haen Sylfaen ar Naidlen haen symud ac yn rhes yr haenau.</value></data>
+  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Enw, eicon a lliw'r haen Sylfaen ar Naidlen haen symud ac yn rhes yr haenau, a pha mor hir y mae'r naidlen yn eu dangos.</value></data>
   <data name="Pad_Shift_LayerName" xml:space="preserve"><value>Enw'r Haen</value></data>
   <data name="Pad_Shift_NameLabel" xml:space="preserve"><value>Enw</value></data>
   <data name="Pad_Shift_HeldWith" xml:space="preserve"><value>Dal Gyda</value></data>
@@ -4118,7 +4118,7 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="Settings_FlickOnEngage_Tooltip" xml:space="preserve"><value>Pan fydd yr haen sy'n cynnal Flick stick yn ysgogi â'r ffon eisoes wedi gwyro, tanio'r fflic ar unwaith. Mae i ffwrdd yn cadw'r camera'n llonydd ac yn olrhain cylchdro o ongl bresennol y ffon.</value></data>
   <data name="Pad_Steering_LockFeedback" xml:space="preserve"><value>Adborth clo llywio</value></data>
   <data name="Pad_LockFeedback_FoldHint" xml:space="preserve"><value>Arwydd pan fydd llywio'n cyrraedd y clo llawn</value></data>
-  <data name="Pad_Steering_LockFeedback_Subtitle" xml:space="preserve"><value>Pan fydd ffon mewn modd llywio, mewnbwn Pwyso symudiad neu fewnbwn Teithio'r Llygoden yn cyrraedd y clo llawn, chwaraeir arwydd (dirgryniad, sbardun neu far golau) fel eich bod yn teimlo'r terfyn. Pob un i ffwrdd yn rhagosodedig.</value></data>
+  <data name="Pad_Steering_LockFeedback_Subtitle" xml:space="preserve"><value>Pan fydd ffon mewn modd llywio, mewnbwn Gogwydd symudiad neu fewnbwn Teithio'r Llygoden yn cyrraedd y clo llawn, chwaraeir arwydd (dirgryniad, sbardun neu far golau) fel eich bod yn teimlo'r terfyn. Pob un i ffwrdd yn rhagosodedig.</value></data>
   <data name="Pad_Steering_Lock_Rumble" xml:space="preserve"><value>Pwls dirgryniad wrth glo</value></data>
   <data name="Pad_Steering_Lock_TriggerVib" xml:space="preserve"><value>Dirgrynu'r sbardun wrth glo</value></data>
   <data name="Pad_Steering_Lock_Lightbar" xml:space="preserve"><value>Pwls bar golau wrth glo</value></data>
@@ -4282,7 +4282,7 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="Macro_Sound_Preview" xml:space="preserve"><value>Rhagolwg</value></data>
   <data name="Macro_Sound_Volume_Label" xml:space="preserve"><value>Lefel sain</value></data>
   <data name="Macro_Sound_Loop" xml:space="preserve"><value>Dolennu nes stopio</value></data>
-  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>Ailadrodd y sain nes bod gweithred Stopio synau yn rhedeg, neu ar gyfer macros Tra'n cael ei ddal / Nes ei ryddhau, nes bod y sbardun yn cael ei ryddhau</value></data>
+  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>Ailadrodd y sain nes bod gweithred Stopio synau yn rhedeg, neu ar gyfer macros Tra'n Cael ei Ddal / Hyd Nes Rhyddhau, nes bod y sbardun yn cael ei ryddhau</value></data>
   <data name="Pad_Audio_Mirror" xml:space="preserve"><value>Drychu sain y system i uchelseinydd y rheolydd</value></data>
   <data name="Pad_Audio_Engage_Label" xml:space="preserve"><value>Chwarae sain a ddrychir</value></data>
   <data name="Pad_ResetMirrorEngageMode" xml:space="preserve"><value>Ailosod modd ysgogi</value></data>
@@ -4333,7 +4333,7 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Dewiswch ffeiliau sain ar gyfer y pecyn</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Macro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Y macro y mae'r gell hon yn ei sbarduno. Mae modd sbardun y macro ei hun yn berthnasol pan fydd y gell yn cael ei thanio.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Y ddewislen y mae'r gell hon yn ei hagor. Mae'r ddewislen hon yn cau, ac mae'r ddewislen a ddewiswyd yn agor fel petai ei mewnbwn Yn agor gyda wedi'i wasgu. Mae'r ddewislen a ddewiswyd yn cau yn ôl ei gosodiadau ei hun. Tra nad yw ei haen yn weithredol, nid yw'r gell yn gwneud dim.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Y ddewislen y mae'r gell hon yn ei hagor. Mae'r ddewislen hon yn cau, ac mae'r ddewislen a ddewiswyd yn agor fel petai ei mewnbwn Yn agor gyda wedi'i wasgu. Mae'r ddewislen a ddewiswyd yn cau yn ôl ei gosodiadau ei hun. Tra nad yw ei haen yn weithredol, nid yw'r gell yn gwneud dim. Dim ond pan fydd dyfais ar y slot hwn yn gallu ei llywio y mae Modrwy radial, Grid cyffwrdd neu Hotbar yn agor.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Dewiswch eicon y gell hon: emoji, cofnod o becyn eiconau, neu ffeil delwedd.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Dim eicon</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Dewiswch eicon</value></data>
@@ -4514,7 +4514,7 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions a DependencyInjection.Abstractions, y mae'r MCP C# SDK wedi'i adeiladu arnynt, gan Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Cyfeiriadau Chwarae o Bell</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Sut mae Chwarae o Bell yn anfon y llun a'r sain, yn derbyn mewnbwn ac yn cysylltu, a ddarllenwyd o Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) a'i nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) a ZeroTier (MPL-2.0). Dogfennaeth yn unig, ni ddosberthir cod.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Sut mae Chwarae o Bell yn anfon y llun a'r sain, yn derbyn mewnbwn ac yn cysylltu, a ddarllenwyd o Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) a'i nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) a ZeroTier (MPL-2.0). Dogfennaeth yn unig, ni ddosberthir cod.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Cyfeiriadau RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Y troshaenau a ddangosir drwy RivaTuner Statistics Server, wedi'u hysgrifennu yn nhrefniant RTSSSharedMemory.h o RivaTuner SDK (dim trwydded wedi'i chyhoeddi) fel y mae CapFrameX (MIT) a RTSSSharedMemoryNET (LGPL-3.0) yn ei ysgrifennu, ac fel y mae Handheld Companion a steam-deck-tools (CC BY-NC-SA 4.0) yn ei yrru. Dogfennaeth yn unig, ni ddosberthir cod.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Cyfeiriadau llofnodwyr rhaglenni</value></data>
@@ -4639,7 +4639,7 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="VrCtl_Secondary" xml:space="preserve"><value>Botwm eilaidd</value></data>
   <data name="VrCtl_Menu" xml:space="preserve"><value>Botwm dewislen</value></data>
   <data name="Dashboard_HeadTracking" xml:space="preserve"><value>Tracio pen</value></data>
-  <data name="Dashboard_HeadTrackingDesc" xml:space="preserve"><value>Yn darllen ystum pen o allbwn UDP OpenTrack, o gof a rennir FreeTrack 2.0, neu o benset VR drwy runtime OpenXR, ac yn ei ddatgelu fel chwe echelin ar ddyfais Traciwr pen: gwyro, traw, rholio, a'r tri chyfieithiad. Mapiwch wyro'r pen i echelin ffon i edrych o gwmpas tra bo'r ddau fawd yn aros ar y botymau.</value></data>
+  <data name="Dashboard_HeadTrackingDesc" xml:space="preserve"><value>Yn darllen ystum pen o allbwn UDP OpenTrack, o gof a rennir FreeTrack 2.0, neu o benset VR drwy runtime OpenXR, ac yn ei ddatgelu fel chwe echelin ar ddyfais Traciwr pen: gwyro, traw, rholio, a'r tri thrawsfudiad. Mapiwch wyro'r pen i echelin ffon i edrych o gwmpas tra bo'r ddau fawd yn aros ar y botymau.</value></data>
   <data name="Dashboard_HeadTrackingEnable" xml:space="preserve"><value>Galluogi mewnbwn tracio UDP</value></data>
   <data name="Dashboard_HeadTrackingEnable_Tooltip" xml:space="preserve"><value>Derbyn tracio pen dros UDP. Gellir galluogi mewnbwn FreeTrack ar wahân.</value></data>
   <data name="Dashboard_HeadTrackingFreeTrack" xml:space="preserve"><value>Galluogi mewnbwn cof a rennir FreeTrack 2.0</value></data>
@@ -4789,9 +4789,9 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="Macro_Dreamcast_Repeat" xml:space="preserve"><value>Cyfrif ailadrodd</value></data>
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} am {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Newid i haen {0}</value></data>
-  <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Yn symud y slot hwn i'r haen symud a ddewiswyd. Mae'r haen yn aros ymlaen hyd nes y bydd newid arall, ysgogydd Clicied neu Gylchu, neu newid proffil. Mae Sail yn dychwelyd i'r haen sail. Cyfyngwch y macro hwn i haen uchod i wneud i'r un botwm neidio'n wahanol ar bob haen.</value></data>
+  <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Yn symud y slot hwn i'r haen symud a ddewiswyd. Mae'r haen yn aros ymlaen hyd nes y bydd newid arall, ysgogydd Cloi neu Gylchu, neu newid proffil. Mae Sylfaen yn dychwelyd i'r haen sail. Cyfyngwch y macro hwn i haen uchod i wneud i'r un botwm neidio'n wahanol ar bob haen.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Agor dewislen: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Yn agor un o ddewislenni'r slot hwn fel petai ei mewnbwn Yn agor gyda wedi'i wasgu. Mae'r ddewislen a oedd ar agor ar y slot hwn yn cau, ac mae'r un newydd yn cau yn ôl ei gosodiadau ei hun. Tra nad yw ei haen yn weithredol, does dim yn digwydd.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Yn agor un o ddewislenni'r slot hwn fel petai ei mewnbwn Yn agor gyda wedi'i wasgu. Mae'r ddewislen a oedd ar agor ar y slot hwn yn cau, ac mae'r un newydd yn cau yn ôl ei gosodiadau ei hun. Tra nad yw ei haen yn weithredol, does dim yn digwydd. Dim ond pan fydd dyfais ar y slot hwn yn gallu ei llywio y mae Modrwy radial, Grid cyffwrdd neu Hotbar yn agor.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED y botwm Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Llewyrch y botwm Guide neu Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Disgleirdeb y botwm Guide neu Home sy'n tywynnu. Mae rheolyddion Xbox One a rhai diweddarach yn ei dderbyn dros USB. Mae Rheolydd Steam 2015 yn ei dderbyn ar unrhyw gysylltiad, ac mae pob Rheolydd Steam yn rhannu un disgleirdeb. Mae Rheolyddion Switch Pro a Joy-Con dde (ar eu pen eu hunain, wedi'u paru, neu yn y gafael gwefru) yn ei dderbyn ar unrhyw gysylltiad.</value></data>
@@ -4953,7 +4953,7 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="Workshop_Macro_SetLed_Format" xml:space="preserve"><value>Gosod LED ({0})</value></data>
   <data name="Workshop_Macro_RecenterGyro_Format" xml:space="preserve"><value>Ailganoli gyro ({0})</value></data>
   <data name="Workshop_Macro_NudgeCursor_Format" xml:space="preserve"><value>Procio cyrchwr ({0})</value></data>
-  <data name="Workshop_Macro_ScreenshotKey_Format" xml:space="preserve"><value>Allwedd sgrinlun ({0})</value></data>
+  <data name="Workshop_Macro_ScreenshotKey_Format" xml:space="preserve"><value>Bysell sgrinlun ({0})</value></data>
   <data name="Workshop_Macro_OnScreenKeyboard_Format" xml:space="preserve"><value>Bysellfwrdd ar y sgrin ({0})</value></data>
   <data name="Workshop_Command_SetLed" xml:space="preserve"><value>Gosod lliw golau</value></data>
   <data name="Workshop_Command_CameraReset" xml:space="preserve"><value>Ailganoli camera</value></data>
@@ -4968,7 +4968,7 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="Workshop_Command_ChangePlayerNumber" xml:space="preserve"><value>Newid rhif chwaraewr</value></data>
   <data name="Workshop_Command_Unbound" xml:space="preserve"><value>Heb ei rwymo</value></data>
   <data name="Workshop_Command_ToggleDesktopMode" xml:space="preserve"><value>Toglo modd penbwrdd</value></data>
-  <data name="Workshop_Command_SystemKey" xml:space="preserve"><value>Allwedd system Steam</value></data>
+  <data name="Workshop_Command_SystemKey" xml:space="preserve"><value>Bysell system Steam</value></data>
   <data name="Workshop_Command_ToggleMagnifier" xml:space="preserve"><value>Toglo chwyddwydr</value></data>
   <data name="Workshop_Command_BrightnessUp" xml:space="preserve"><value>Mwy o ddisgleirdeb</value></data>
   <data name="Workshop_Command_BrightnessDown" xml:space="preserve"><value>Llai o ddisgleirdeb</value></data>
@@ -5060,7 +5060,7 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="Macro_DoublePress" xml:space="preserve"><value>Ar wasgiad dwbl</value></data>
   <data name="Macro_DoublePress_Tooltip" xml:space="preserve"><value>Yn tanio pan fydd y sbardun yn cael ei wasgu ddwywaith o fewn ffenestr y wasg. Os caiff ei ddal ar yr ail wasgiad, mae'n aros yn weithredol nes rhyddhau.</value></data>
   <data name="Macro_SinglePress" xml:space="preserve"><value>Ar wasgiad sengl</value></data>
-  <data name="Macro_SinglePress_Tooltip" xml:space="preserve"><value>Yn tanio pan nad yw gwasgiad yn cael ei ddilyn gan ail wasgiad o fewn ffenestr y wasg, felly gall rannu botwm â gwasgiad dwbl neu driphlyg. Mae Ar wasgiad yn tanio ar unwaith yn lle hynny.</value></data>
+  <data name="Macro_SinglePress_Tooltip" xml:space="preserve"><value>Yn tanio pan nad yw gwasgiad yn cael ei ddilyn gan ail wasgiad o fewn ffenestr y wasg, felly gall rannu botwm â gwasgiad dwbl neu driphlyg. Mae Wrth Wasgu yn tanio ar unwaith yn lle hynny.</value></data>
   <data name="Macro_TriplePress" xml:space="preserve"><value>Ar wasgiad triphlyg</value></data>
   <data name="Macro_TriplePress_Tooltip" xml:space="preserve"><value>Yn tanio pan fydd y sbardun yn cael ei wasgu deirgwaith o fewn ffenestr y wasg. Os caiff ei ddal ar y trydydd gwasgiad, mae'n aros yn weithredol nes rhyddhau.</value></data>
   <data name="Macro_Toggle" xml:space="preserve"><value>Toglo</value></data>
@@ -5127,7 +5127,7 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="Macro_CycleWrap_Label" xml:space="preserve"><value>Lapio</value></data>
   <data name="MacroAction_ToggleKey_Format" xml:space="preserve"><value>Toglo bysellau {0}</value></data>
   <data name="MacroAction_Type_GyroRecenter" xml:space="preserve"><value>Ailganoli gyrosgop</value></data>
-  <data name="MacroAction_GyroRecenter_Tooltip" xml:space="preserve"><value>Yn sero cyfeirnodau nod gyrosgop cronedig y pad wrth wasgu. Mae hanes llyfnhau yn clirio, mae niwtral Pwyso symudiad yn ailddal, mae'r amcangyfrif disgyrchiant yn ail-hadu o osgo presennol y rheolydd, ac mae'r tro a adeiladodd y rhesi Traw symudiad, Gwyro symudiad a Rholio symudiad yn cael ei ddadwneud.</value></data>
+  <data name="MacroAction_GyroRecenter_Tooltip" xml:space="preserve"><value>Yn sero cyfeirnodau nod gyrosgop cronedig y pad wrth wasgu. Mae hanes llyfnhau yn clirio, mae niwtral Gogwydd symudiad yn ailddal, mae'r amcangyfrif disgyrchiant yn ail-hadu o osgo presennol y rheolydd, ac mae'r tro a adeiladodd y rhesi Traw symudiad, Gwyro symudiad a Rholio symudiad yn cael ei ddadwneud.</value></data>
   <data name="MacroAction_Type_CenterMouseSteering" xml:space="preserve"><value>Canoli Llywio'r Llygoden</value></data>
   <data name="MacroAction_CenterMouseSteering_Tooltip" xml:space="preserve"><value>Yn rhoi olwyn pob mewnbwn Teithio'r Llygoden ar y rheolydd rhithwir hwn yn ôl yn y canol.</value></data>
   <data name="Mapping_AnyDevice" xml:space="preserve"><value>(Unrhyw ddyfais)</value></data>
@@ -5171,7 +5171,7 @@ Nid oedd PadForge yn gallu ysgrifennu'r manylion i crash.log wrth ymyl PadForge.
   <data name="Menu_Binding_None" xml:space="preserve"><value>Dim</value></data>
   <data name="Menu_Binding_Key" xml:space="preserve"><value>Bysell bysellfwrdd</value></data>
   <data name="Menu_Binding_Button" xml:space="preserve"><value>Botwm rheolydd</value></data>
-  <data name="Menu_Style_Tip" xml:space="preserve"><value>Mae Modrwy radial yn dewis cell yn ôl cyfeiriad, fel olwyn arfau. Mae Grid cyffwrdd yn dewis cell yn ôl safle: lle mae'r bys ar y pad, neu lle mae'r ffon yn pwyntio.</value></data>
+  <data name="Menu_Style_Tip" xml:space="preserve"><value>Mae Modrwy radial yn dewis cell yn ôl cyfeiriad, fel olwyn arfau. Mae Grid cyffwrdd yn dewis cell yn ôl safle: lle mae'r bys ar y pad, neu lle mae'r ffon yn pwyntio. Mae Hotbar yn dangos rhes o gelloedd, yn symud ar hyd y rhes ac yn tanio'r gell a ddewiswyd, pob un â'i reolydd ei hun.</value></data>
   <data name="Menu_HostInput_Tip" xml:space="preserve"><value>Y mewnbwn y mae ei bedwar cyfeiriad yn llenwi rheolyddion gwag y bar hwn, wedi'i ddarllen o reolyddion ffisegol a neilltuwyd i'r slot. Mae i lawr yn dangos neu'n cuddio'r bar, mae chwith a dde yn symud ar hyd y bar, ac mae i fyny yn tanio'r gell a ddewiswyd. Mae ffon neu fys ar bad cyffwrdd yn cyfrif unwaith y bydd heibio'r Parth marw ymgysylltu, a'r pad cyffwrdd dim ond tra bydd yn cael ei glicio. Nid yw Echelinau personol yn llenwi unrhyw un.</value></data>
   <data name="Menu_HostHalf_Tip" xml:space="preserve"><value>Cyfyngu'r ddewislen hon i un hanner o'r pad cyffwrdd, fel y gall dwy ddewislen rannu'r pad.</value></data>
   <data name="Menu_FireMode_Tip" xml:space="preserve"><value>Pryd mae'r gell a amlygwyd yn tanio ei rhwymiad. Eglurir pob dewis isod.</value></data>
@@ -5441,16 +5441,16 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="About_MouseArt" xml:space="preserve"><value>Zergatul.Obs.InputOverlay</value></data>
   <data name="About_MouseArtDesc" xml:space="preserve"><value>Gwaith celf y llygoden yn y delweddiad Bysellfwrdd + Llygoden, gan Igor Budzhak.</value></data>
   <data name="Macro_PressureScaledRate" xml:space="preserve"><value>Cyfradd wedi'i Graddio gan Bwysau</value></data>
-  <data name="Macro_PressureScaledRate_Tooltip" xml:space="preserve"><value>Mae'r gyfradd ailadrodd yn dilyn pa mor galed y caiff y ffynhonnell analog ddewisedig ei phwyso. Mae gwasgiad ysgafn yn ailadrodd ar yr Egwyl Araf, gwasgiad llawn ar yr Egwyl uchod, ac mae popeth rhyngddynt yn cymysgu'n llyfn.</value></data>
+  <data name="Macro_PressureScaledRate_Tooltip" xml:space="preserve"><value>Mae'r gyfradd ailadrodd yn dilyn pa mor galed y caiff y ffynhonnell analog ddewisedig ei phwyso. Mae gwasgiad ysgafn yn ailadrodd ar yr Egwyl Araf, gwasgiad llawn ar y Cyfwng uchod, ac mae popeth rhyngddynt yn cymysgu'n llyfn.</value></data>
   <data name="Macro_SlowInterval_Label" xml:space="preserve"><value>Egwyl Araf</value></data>
-  <data name="Macro_SlowInterval_Tooltip" xml:space="preserve"><value>Cyfnod ailadrodd ar y gwasgiad ysgafnaf. Rhes yr Egwyl uchod yw cyfnod y gwasgiad llawn.</value></data>
+  <data name="Macro_SlowInterval_Tooltip" xml:space="preserve"><value>Cyfnod ailadrodd ar y gwasgiad ysgafnaf. Rhes y Cyfwng uchod yw cyfnod y gwasgiad llawn.</value></data>
   <data name="Macro_TurboRateCurve_Label" xml:space="preserve"><value>Cromlin Cyfradd</value></data>
   <data name="Macro_PressureTurboHint" xml:space="preserve"><value>Dewiswch y ffynhonnell analog y mae'r gyfradd yn ei dilyn: sbardun, echelin pwysau DualShock 3 (Echelin 6-15), neu'r ffon y mae'r macro hwn yn tanio arni. Pan fo'r ffynhonnell yn echelin y sbardun ei hun, mae'r pwysau'n dilyn cyfeiriad y sbardun, felly mae ffon yn darllen 0 yn y canol ac 1 ar wthiad llawn y naill ffordd neu'r llall.</value></data>
   <data name="MacroAction_PressureSuffix" xml:space="preserve"><value>(pwysau)</value></data>
   <data name="Macro_PressureStart_Label" xml:space="preserve"><value>Dechrau'r Ramp</value></data>
   <data name="Macro_PressureStart_Tooltip" xml:space="preserve"><value>Y pwysau lle mae'r ramp yn dechrau. O dan hyn, mae'r gyfradd yn aros ar yr Egwyl Araf.</value></data>
   <data name="Macro_PressureEnd_Label" xml:space="preserve"><value>Diwedd y Ramp</value></data>
-  <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Y pwysau lle mae'r ramp yn cyrraedd ei uchaf. Ar hyn ac uwchlaw, y gyfradd yw Egwyl y gwasgiad llawn.</value></data>
+  <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Y pwysau lle mae'r ramp yn cyrraedd ei uchaf. Ar hyn ac uwchlaw, y gyfradd yw Cyfwng y gwasgiad llawn.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Yn cysylltu drwy god…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Methu cyrraedd y cymar yn uniongyrchol. Rhowch gynnig ar Cysylltu drwy Gyfeiriad dros VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Cod y PC Hwn</value></data>
@@ -5625,7 +5625,7 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="Menu_Fire_ClickRelease_LayerHold_Desc" xml:space="preserve"><value>Yn tanio unwaith pan fydd y Mewnbwn Clic yn rhyddhau. Os bydd yr arwyneb yn rhyddhau yr un eiliad, mae'n tanio'r dewis blaenorol.</value></data>
   <data name="Menu_Fire_TouchRelease_LayerHold_Desc" xml:space="preserve"><value>Yn tanio unwaith pan fyddwch yn codi eich bys neu'n dychwelyd y ffon y tu mewn i'r Parth Marw Ymgysylltu, tra bydd y ddewislen yn aros ar agor. Mae gadael yr haen hefyd yn cadarnhau dewis sy'n dal i gael ei lywio.</value></data>
   <data name="Menu_Fire_Always_LayerHold_Desc" xml:space="preserve"><value>Yn dal y rhwymiad tra bydd ei gell wedi'i hamlygu. Gall canol rheiddiol danio ar unwaith pan fydd yr haen yn agor.</value></data>
-  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>Mae gwasgiadau cyfeiriad yn camu drwy'r celloedd ac yn tanio pob cell a ddewiswyd o'r newydd. Nid yw'r ymddygiad hotbar hwn yn defnyddio Modd Tanio na Mewnbwn Clic.</value></data>
+  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>Mae gwasgiadau cyfeiriad yn camu drwy'r celloedd ac yn tanio pob cell a ddewiswyd o'r newydd, heb ddefnyddio Modd tanio na Mewnbwn clic. Mae arddull Hotbar yn camu heb danio ac yn tanio â'i rheolydd Tanio ei hun.</value></data>
   <data name="Settings_FlydigiEnhanced" xml:space="preserve"><value>Protocol Gwell Flydigi</value></data>
   <data name="Settings_FlydigiEnhancedTooltip" xml:space="preserve"><value>Yn galluogi botymau ychwanegol a synwyryddion symudiad ar reolyddion Flydigi â chymorth.</value></data>
   <data name="Flydigi_ServiceWarning_Format" xml:space="preserve"><value>Mae meddalwedd Flydigi yn rhedeg: {0}. Mae'n siarad â'r rheolydd dros y rhyngwyneb y mae PadForge yn ei ddefnyddio. Os bydd y rheolydd hwn yn gollwng ac yn ailgysylltu, stopiwch y feddalwedd honno tra byddwch yn defnyddio PadForge.</value></data>
@@ -5876,7 +5876,7 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="About_TwitchChatRefs" xml:space="preserve"><value>Cyfeiriadau sgwrs Twitch</value></data>
   <data name="About_TwitchChatRefsDesc" xml:space="preserve"><value>Darllen sgwrs heb fewngofnodi a rheol y gorchymyn !, a ddarllenwyd o tmi.js a ComfyJS, a chadw'r 20 gorchymyn diweddaraf yn unig, o dempled TwitchPlays DougDoug. Dogfennaeth yn unig, ni ddosberthir cod.</value></data>
   <data name="About_KeyboardScreenRefs" xml:space="preserve"><value>Cyfeiriadau sgriniau bysellfwrdd</value></data>
-  <data name="About_KeyboardScreenRefsDesc" xml:space="preserve"><value>Y llyfrgelloedd, fframiau ac allweddi y tu ôl i sgriniau bysellfwrdd, a ddarllenwyd o SDKau LCD ac Arx Control Logitech ac SDK S.T.R.I.K.E. 7 Mad Catz, wedi'u croeswirio yn erbyn logitech-lcd (MIT neu Apache-2.0), dcspy (MIT), foo_logitech_lcd (LGPL-2.1), LogitechStuff ac ArxWidgetManager (dim trwydded wedi'i chyhoeddi), gyrrwr hid-lg-g15 Linux (GPL-2.0-or-later), libg15, G15Interface a lcdproc (GPL-2.0), gnome15 (GPL-3.0) a G19USB (Apache-2.0). Mae PadForge yn llwytho llyfrgelloedd Logitech Gaming Software a'r Strike7API.dll a lawrlwythwch neu a ddewiswch, ac nid yw'n dosbarthu cod gan yr un ohonynt.</value></data>
+  <data name="About_KeyboardScreenRefsDesc" xml:space="preserve"><value>Y llyfrgelloedd, fframiau a bysellau y tu ôl i sgriniau bysellfwrdd, a ddarllenwyd o SDKau LCD ac Arx Control Logitech ac SDK S.T.R.I.K.E. 7 Mad Catz, wedi'u croeswirio yn erbyn logitech-lcd (MIT neu Apache-2.0), dcspy (MIT), foo_logitech_lcd (LGPL-2.1), LogitechStuff ac ArxWidgetManager (dim trwydded wedi'i chyhoeddi), gyrrwr hid-lg-g15 Linux (GPL-2.0-or-later), libg15, G15Interface a lcdproc (GPL-2.0), gnome15 (GPL-3.0) a G19USB (Apache-2.0). Mae PadForge yn llwytho llyfrgelloedd Logitech Gaming Software a'r Strike7API.dll a lawrlwythwch neu a ddewiswch, ac nid yw'n dosbarthu cod gan yr un ohonynt.</value></data>
   <data name="About_LanguageRefs" xml:space="preserve"><value>Cyfeiriadau Klingon a Sindarin</value></data>
   <data name="About_LanguageRefsDesc" xml:space="preserve"><value>Geiriau'r cyfieithiadau Klingon a Sindarin, wedi'u gwirio yn erbyn klingon-assistant-data (Apache-2.0), y geiriadur y tu ôl i boQwI', ac Eldamo (CC BY 4.0), geirfa Elfaidd Paul Strack. Data geiriadur yn unig, ni ddosberthir dim ohono.</value></data>
   <data name="About_FalconRefs" xml:space="preserve"><value>Cyfeiriadau Novint Falcon</value></data>
@@ -5945,7 +5945,7 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>dewiswch PadForge ar sgrin V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>ar sgrin V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>heb ddod o hyd i sgrin</value></data>
-  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, yn aros am liw bar golau</value></data>
+  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, dim lliw bar golau</value></data>
   <data name="KeyboardScreens_Status_NoPicture_Format" xml:space="preserve"><value>{0}, heb ddewis llun</value></data>
   <data name="KeyboardScreens_LgsShared_Format" xml:space="preserve"><value>Tra bydd Logitech Gaming Software yn rhedeg, mae pob sgrin o'r math hwn yn dangos y llun a osodwyd ar gyfer {0}.</value></data>
   <data name="DeviceType_KeyboardScreenKeys" xml:space="preserve"><value>Sgrin Bysellfwrdd</value></data>
@@ -6377,19 +6377,19 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>Mae reWASD yn cadw ei groeswallt yn ei osodiadau ei hun, nid yn y ffurfweddiad. Gosodwch eich un chi ar y dudalen Croeswallt.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Ni ddaeth cryndod ac ysgwyd y ffon drosodd.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Ni ddaeth pwyntiau actio bysellau analog drosodd.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>Anfonodd reWASD y rheolydd hwn i ddyfais arall drwy addasydd. Mae PadForge yn ei chwarae ar y PC hwn, ac mae Dolen Bell yn ei anfon i PC arall sy'n rhedeg PadForge.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>Anfonodd reWASD y rheolydd hwn i ddyfais arall drwy addasydd. Mae PadForge yn ei ddefnyddio ar y PC hwn, ac mae Dolen Bell yn ei anfon i PC arall sy'n rhedeg PadForge.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>Mae PadForge yn darllen dwy ffon, ac mae hwn yn enwi trydedd.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Ni ddaeth efelychiad olwyn lywio drosodd. Mapiwch yr olwyn o dan Mapiadau.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Mae'r proffil hwn yn enwi gweithred arbennig sydd ar goll o Actions.xml wrth ymyl ei ffolder Profiles: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Ni ddaeth y gosodiad hwn drosodd: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>Rhwystrodd reWASD y mewnbynnau hyn rhag cyrraedd Windows. Trowch Defnyddio mewnbynnau wedi'u mapio ymlaen ar gyfer {0} ar y dudalen Dyfeisiau, sy'n atal y rhai y mae'r proffil hwn yn eu mapio.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Yn reWASD, mae {0} yn dal i gyrraedd Windows oherwydd bod y ffeil yn ei fapio heb ddadfapio. Gyda Defnyddio mewnbynnau wedi'u mapio ymlaen, mae PadForge yn ei ddal yn ôl.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Daeth ei dewislenni mewnol yn ddewislenni ar wahân. Mae pob un yn agor pan ollyngwch y ffon ar ei slot.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Yn ymrwymo pan fydd y ffon yn ailganoli neu pan fydd yr haen yn diweddu. Ni ddefnyddir botwm Apply reWASD.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Daeth ei dewislenni mewnol yn ddewislenni ar wahân. Mae pob un yn agor pan ollyngwch ar ei slot.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Yn ymrwymo pan ollyngwch neu pan fydd yr haen yn diweddu. Ni ddefnyddir botwm Apply reWASD.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Mae'r ffeil hon yn cadw dau reolydd ar wahân. Yn PadForge, mae unrhyw reolydd ar y slot yn tanio'r mapiadau hyn.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Ni ddaeth cyflymder y symud neu'r fflic drosodd.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Ni ddaeth y rhain drosodd. Gosodwch nhw o dan Symudiad a Chyffwrdd.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Nid oes dim yn y ffeil hon sy'n agor yr haen hon. O dan Mapiadau, cliciwch â'r botwm dde ar yr haen a dewiswch Ffurfweddu Ysgogydd.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Nid oes dim yn y ffeil hon sy'n agor yr haen hon. O dan Mapiadau, cliciwch â'r botwm dde ar yr haen a dewiswch Ffurfweddu'r ysgogydd.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>Mae PadForge yn darllen Gyro Chwith a Dde o rholio a Phwyso o wyro, rhagosodiad reWASD. Gall Dewisiadau reWASD gyfnewid y ddau, ac nid yw'r ffeil hon yn dweud a gawsant eu cyfnewid.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Yn y modd Gogwyddo, mae Pwyso reWASD yn dro o amgylch yr echelin fertigol, ac nid yw synhwyrydd symudiad yn rhoi unrhyw ongl ar gyfer y tro hwnnw.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>Mae PadForge yn darllen croeslin pad cyffwrdd fel dau gyfeiriad ar unwaith, y mae'r pad cyffwrdd yn ei adrodd dim ond pan fo ei Modd D-pad o dan Symudiad a Chyffwrdd yn 8 Cyfeiriad.</value></data>
@@ -6397,8 +6397,8 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>Gosododd DS4Windows y pwyntydd lle mae'r ffon yn pwyntio. Yn PadForge mae'r ffon yn symud y pwyntydd yn lle hynny.</value></data>
   <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>Mae {0} yn darllen y ffon cyn ei chylchdroi. Roedd DS4Windows yn ei darllen wedyn.</value></data>
   <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>Mae {0} yn darllen ongl y ffon cyn ei pharthau a'i chromlin. Roedd DS4Windows yn ei darllen wedyn.</value></data>
-  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>Mae DS4Windows yn siapio {0} ffon radial yn ôl ongl y gwthio. Mae cerdyn ffon PadForge yn chwarae gwthiad syth yr un fath ac un croeslin yn wahanol.</value></data>
-  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>Mae DS4Windows yn graddio parth marw'r gyro ar bob echelin yn ôl ongl y symudiad. Mae PadForge yn cymryd y parth marw cyfan oddi ar bob echelin, felly mae symudiad syth yn chwarae'r un fath ac mae un croeslin araf yn dechrau'n hwyrach.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>Mae DS4Windows yn siapio {0} ffon radial yn ôl ongl y gwthio. Mae cerdyn ffon PadForge yn trin gwthiad syth yr un fath ac un croeslin yn wahanol.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>Mae DS4Windows yn graddio parth marw'r gyro ar bob echelin yn ôl ongl y symudiad. Mae PadForge yn cymryd y parth marw cyfan oddi ar bob echelin, felly mae symudiad syth yn gweithio'r un fath ac mae un croeslin araf yn dechrau'n hwyrach.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Mae'r haenau'n tiwnio {0} yn wahanol, felly mae pob un yn cadw ei diwnio ei hun, ac mae'r gromlin yn dod drosodd fel y gromlin bŵer agosaf.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>Mae DSX yn storio hwn fel {0} ac nid yw'n cyhoeddi beth mae ei rifau'n ei olygu.</value></data>
   <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>Nid yw DSX yn rhoi uned ar gyfer hwn, felly mae PadForge yn defnyddio ei huned ei hun.</value></data>
@@ -6641,7 +6641,7 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Unrhyw fewnbwn ar ddyfais a neilltuwyd i'r slot hwn, gan gynnwys ystum pad cyffwrdd neu gell dewislen, neu ddau wedi'u dal gyda'i gilydd. Mae'r un mewnbwn yn cau'r bysellfwrdd, oni bai bod rheolydd bysellfwrdd yn ei ddefnyddio hefyd. Mae gwag yn golygu nad oes ganddo fewnbwn ei hun sy'n ei agor.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Ailosod Yn agor gyda</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Agor ar gyfer Blychau Testun</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Mewn apiau Windows a phorwyr, heb fotwm. Mae gemau yn tynnu eu blychau testun eu hunain, felly mewn gêm mae'n agor gyda'r mewnbwn uchod, neu gyda'i haen pan fydd Mae'r Haen yn Cadw'r Ddewislen ar Agor wedi'i droi ymlaen.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Mewn apiau Windows a phorwyr, heb fotwm. Mae gemau yn tynnu eu blychau testun eu hunain, ac nid yw'r rheini'n agor y bysellfwrdd.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Botymau blaen</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Rheolyddion bysellfwrdd</value></data>
@@ -7237,8 +7237,8 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="Watch_Card_Line" xml:space="preserve"><value>Gwelwch a chlywch PC wedi'i baru yma, a chwaraewch arno gyda'ch rheolyddion eich hun.</value></data>
   <data name="Watch_Card_None" xml:space="preserve"><value>Mae PCs wedi'u paru sydd â PadForge 7 neu ddiweddarach yn cael eu rhestru yma tra byddant wedi'u cysylltu. Parwch un ar y dudalen [Dolen Bell].</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Mae gêm sgrin lawn neilltuedig yn cuddio “{0}” ar {1}. Rhedwch y gêm mewn ffenestr neu heb ymyl.</value></data>
-  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Nid oes pad wedi'i ddewis. Dewiswch un o dan Pads, neu gwnewch un gyda Pad Newydd.</value></data>
-  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Mae'r pad a ddewiswyd wedi mynd. Dewiswch un arall o dan Pads.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Nid oes pad wedi'i ddewis. Dewiswch un o dan Padiau, neu gwnewch un gyda Pad Newydd.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Mae'r pad a ddewiswyd wedi mynd. Dewiswch un arall o dan Padiau.</value></data>
   <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Mae'r injan wedi'i stopio. Mae'r pad yn ymddangos pan fydd yn cychwyn.</value></data>
   <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>yr arddangosfa gynradd</value></data>
   <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>arddangosfa {0}</value></data>

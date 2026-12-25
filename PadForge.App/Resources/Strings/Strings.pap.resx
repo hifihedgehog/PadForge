@@ -177,8 +177,8 @@
   <data name="Main_LayerLine_Format" xml:space="preserve"><value>Kapa: {0}</value></data>
   <data name="Main_DeviceDisconnected_Format" xml:space="preserve"><value>{0} a deskonektá</value></data>
   <data name="Main_DeviceDisconnectedLast_Format" xml:space="preserve"><value>{0} a deskonektá. {1} no tin ningun aparato mas.</value></data>
-  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} a konektá. E ta maneha {1}.</value></data>
-  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} a konektá, bateria {1}%. E ta maneha {2}.</value></data>
+  <data name="Main_DeviceConnectedDrives_Format" xml:space="preserve"><value>{0} a konektá. E ta manehá {1}.</value></data>
+  <data name="Main_DeviceConnectedBatteryDrives_Format" xml:space="preserve"><value>{0} a konektá, bateria {1}%. E ta manehá {2}.</value></data>
   <data name="Main_DeviceConnectedUnused_Format" xml:space="preserve"><value>{0} a konektá. Ningun kontrol virtual ta us'é.</value></data>
   <data name="Main_DeviceConnectedBatteryUnused_Format" xml:space="preserve"><value>{0} a konektá, bateria {1}%. Ningun kontrol virtual ta us'é.</value></data>
   <data name="Main_DeviceDrivesNamed_Format" xml:space="preserve"><value>{0} ({1})</value></data>
@@ -210,8 +210,8 @@
   <data name="Status_MidiPortInUse_Format" xml:space="preserve"><value>E pòrt di salida “{1}” di {0} ta na uso kaba.</value></data>
   <data name="Status_MidiPortShared_Format" xml:space="preserve"><value>{0} i {2} tin e mesun pòrt di salida “{1}”. Skohe otro pòrt pa un di nan.</value></data>
   <data name="Status_MidiPortDidNotOpen_Format" xml:space="preserve"><value>E pòrt di salida “{1}” di {0} no a habri.</value></data>
-  <data name="Status_MidiReleaseTimedOut" xml:space="preserve"><value>E servisio MIDI di Windows no a kontestá, p'esei e runtime no a wordu deshinstalá. Selektá Deshinstalá atrobe den un momento.</value></data>
-  <data name="Status_MidiReleaseTimedOutDriver" xml:space="preserve"><value>Un driver MIDI no a kontestá, p'esei e runtime no a wordu deshinstalá. Selektá Deshinstalá atrobe ora MIDI ta kore.</value></data>
+  <data name="Status_MidiReleaseTimedOut" xml:space="preserve"><value>E servisio MIDI di Windows no a kontestá, p'esei e runtime no a wòrdu deshinstalá. Selektá Deshinstalá atrobe den un momento.</value></data>
+  <data name="Status_MidiReleaseTimedOutDriver" xml:space="preserve"><value>Un driver MIDI no a kontestá, p'esei e runtime no a wòrdu deshinstalá. Selektá Deshinstalá atrobe ora MIDI ta kore.</value></data>
   <data name="Status_DownloadingInstallingMidi" xml:space="preserve"><value>Ta deskargá i instalá e runtime di Windows MIDI Services, i promé Visual C++ Redistributable di Microsoft si e PC aki mester e…</value></data>
   <data name="Status_OperationCanceled" xml:space="preserve"><value>Operashon kanselá pa e usuario.</value></data>
   <data name="Status_DownloadingSteamVR" xml:space="preserve"><value>Ta deskargá SteamVR…</value></data>
@@ -237,8 +237,8 @@
   <data name="Status_DirectionDown" xml:space="preserve"><value>(↓ abou)</value></data>
   <data name="Status_DirectionLeft" xml:space="preserve"><value>(← robes)</value></data>
   <data name="Status_DirectionUp" xml:space="preserve"><value>(↑ ariba)</value></data>
-  <data name="Status_SDL3NotFound" xml:space="preserve"><value>SDL3.dll no a wordu hayá</value></data>
-  <data name="Status_SDL3NotFoundDownloadAgain" xml:space="preserve"><value>SDL3.dll no a wordu hayá. Deskargá PadForge atrobe.</value></data>
+  <data name="Status_SDL3NotFound" xml:space="preserve"><value>SDL3.dll no a wòrdu hayá</value></data>
+  <data name="Status_SDL3NotFoundDownloadAgain" xml:space="preserve"><value>SDL3.dll no a wòrdu hayá. Deskargá PadForge atrobe.</value></data>
   <data name="Status_DriverOperationFailed_Format" xml:space="preserve"><value>Operashon di driver a faya: {0}</value></data>
   <data name="Status_SettingsCopied" xml:space="preserve"><value>Konfigurashon kopiá na clipboard.</value></data>
   <data name="Status_DossierCopied" xml:space="preserve"><value>Informashon di aparato kopiá na clipboard.</value></data>
@@ -279,7 +279,7 @@
   <data name="Status_EngineStarted" xml:space="preserve"><value>Motor a kuminsá.</value></data>
   <data name="Status_EngineStopped" xml:space="preserve"><value>Motor a para.</value></data>
   <data name="Status_Error_Format" xml:space="preserve"><value>Eror: {0}</value></data>
-  <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} no por a wordu kreá.</value></data>
+  <data name="Status_SlotCreateFailed_Format" xml:space="preserve"><value>{0} no por a wòrdu kreá.</value></data>
   <data name="Status_DeviceFailed" xml:space="preserve"><value>No por a habri, lesa òf mapeá un aparato. E log di diagnóstiko ta menshoná ki aparato.</value></data>
   <data name="Status_SlotFailed_Format" xml:space="preserve"><value>{0} a haña un eror. E log di diagnóstiko tin e kousa.</value></data>
   <data name="Status_EngineFailed" xml:space="preserve"><value>E motor di input a haña un eror. E log di diagnóstiko tin e kousa.</value></data>
@@ -499,8 +499,8 @@
   <data name="Automation_Asked_Set_Format" xml:space="preserve"><value>Pone e kontrolnan di aparato {0}</value></data>
   <data name="Automation_Asked_Gone_Format" xml:space="preserve"><value>Kita e aparato {0}</value></data>
   <data name="Automation_Asked_Rest_Format" xml:space="preserve"><value>Pone tur kontrol di aparato {0} na sosiego</value></data>
-  <data name="Automation_Asked_Held_Format" xml:space="preserve"><value>E salida di tecla i mouse ku e ta manda ta keda detené for di {0}, ku ta kore komo administradó</value></data>
-  <data name="Automation_Asked_Held" xml:space="preserve"><value>E salida di tecla i mouse ku e ta manda ta keda detené for di un bentana ku ta kore komo administradó</value></data>
+  <data name="Automation_Asked_Held_Format" xml:space="preserve"><value>E salida di tekla i mouse ku e ta manda ta keda detené for di {0}, ku ta kore komo administradó</value></data>
+  <data name="Automation_Asked_Held" xml:space="preserve"><value>E salida di tekla i mouse ku e ta manda ta keda detené for di un bentana ku ta kore komo administradó</value></data>
   <data name="Automation_Ask_RunsProgram" xml:space="preserve"><value>Ta laga PadForge kore un programa.</value></data>
   <data name="Automation_Ask_OpensPlace" xml:space="preserve"><value>Ta habri un archivo, un karpeta òf un página web.</value></data>
   <data name="Automation_Ask_SendsInput" xml:space="preserve"><value>Ta laga PadForge manda tekla òf input di mouse na Windows.</value></data>
@@ -571,14 +571,14 @@
   <data name="Automation_Consent_Started_Format" xml:space="preserve"><value>Kuminsá pa {0}</value></data>
   <data name="Automation_Consent_Signed_Format" xml:space="preserve"><value>Firmá pa {0}.</value></data>
   <data name="Automation_Consent_NotSigned" xml:space="preserve"><value>No firmá.</value></data>
-  <data name="Automation_Consent_ReadsKeys" xml:space="preserve"><value>Na Read i mas haltu e ta mira tur tekla primí riba tur aparato, inkluso teklado.</value></data>
-  <data name="Automation_Consent_AsksOnce" xml:space="preserve"><value>E ta puntra un biaha. Bo por kita e riba e página Automation.</value></data>
+  <data name="Automation_Consent_ReadsKeys" xml:space="preserve"><value>Na Lesa i mas haltu e ta mira tur tekla primí riba tur aparato, inkluso teklado.</value></data>
+  <data name="Automation_Consent_AsksOnce" xml:space="preserve"><value>E ta puntra un biaha. Bo por kita e riba e página Outomatisashon.</value></data>
   <data name="Automation_Consent_StartedByUnknown" xml:space="preserve"><value>Kuminsá pa un programa ku PadForge no por a identifiká.</value></data>
   <data name="Automation_Consent_AsksEachTime" xml:space="preserve"><value>PadForge no por distinguí e programa aki for di otro, p'esei e ta puntra atrobe na su siguiente konekshon.</value></data>
   <data name="Automation_Consent_CommandLine" xml:space="preserve"><value>Liña di komando di PadForge</value></data>
   <data name="Automation_Ask_SetsTo_Format" xml:space="preserve"><value>Ta pone {0} na {1}</value></data>
   <data name="Automation_Ask_Network" xml:space="preserve"><value>Ta skucha riba e red, asina otro aparato por alkansá e PC aki.</value></data>
-  <data name="Automation_Ask_HeadTrackingUdp" xml:space="preserve"><value>e entrada UDP di Head Tracking</value></data>
+  <data name="Automation_Ask_HeadTrackingUdp" xml:space="preserve"><value>e entrada UDP di Seguimentu di kabes</value></data>
   <data name="Automation_Ask_ProfileTurnsOn_Format" xml:space="preserve"><value>E perfil “{0}” ta sende {1}</value></data>
   <data name="Automation_Ask_Drivers" xml:space="preserve"><value>Ta kambia un driver òf HidHide, ku otro programa i wega ta dependé di dje.</value></data>
   <data name="Automation_Ask_File_Format" xml:space="preserve"><value>Archivo: {0}</value></data>
@@ -626,17 +626,21 @@
   <data name="Dashboard_WebNewAccessCode" xml:space="preserve"><value>Kódigo nobo</value></data>
   <data name="Devices_IdentifyTooltip" xml:space="preserve"><value>Ta laga e aparato aki vibrá pa bo sa kua e ta.</value></data>
   <data name="Dashboard_RemoteLink" xml:space="preserve"><value>Remote Link</value></data>
-  <data name="Dashboard_RemoteLinkDescription" xml:space="preserve"><value>Manehá e kontrolnan virtual riba otro PC. Despues di un promé konekshon, un PC konfiabel ta konektá atrobe outomátikamente.</value></data>
+  <data name="Dashboard_RemoteLinkDescription" xml:space="preserve"><value>Manehá e kontrolnan virtual riba otro PC. Despues di un solo pareamentu, un PC konfiabel ta konektá atrobe outomátikamente.</value></data>
   <data name="Dashboard_EnableRemoteLink" xml:space="preserve"><value>Aktivá server di Remote Link</value></data>
-  <data name="Dashboard_RemoteLinkFooter" xml:space="preserve"><value>Un PC konektá por manehá e output di gamepad di e PC aki, i si bo no limitá e, su teklado, mouse i makronan tambe.</value></data>
+  <data name="Dashboard_RemoteLinkFooter" xml:space="preserve"><value>Un PC pareá por manehá e output di gamepad di e PC aki, i si bo no limitá e, su teklado, mouse i makronan tambe.</value></data>
   <data name="Dashboard_RemoteLinkConnect" xml:space="preserve"><value>Konektá via adrès</value></data>
+  <data name="Dashboard_RemoteLinkPairButton" xml:space="preserve"><value>Pareá</value></data>
   <data name="RemoteLink_Connect" xml:space="preserve"><value>Konektá</value></data>
   <data name="RemoteLink_Connected" xml:space="preserve"><value>Konektá</value></data>
   <data name="RemoteLink_PairPrompt" xml:space="preserve"><value>Kontrolá ku tur dos pantaya ta mustra e mesun kódigo.</value></data>
+  <data name="RemoteLink_Pair" xml:space="preserve"><value>Pareá</value></data>
   <data name="RemoteLink_Reject" xml:space="preserve"><value>Rechasá</value></data>
   <data name="RemoteLink_GamepadOnly" xml:space="preserve"><value>Solamente gamepad</value></data>
   <data name="RemoteLink_Identity" xml:space="preserve"><value>Identidat</value></data>
-  <data name="RemoteLink_ConsentWarning" xml:space="preserve"><value>Un PC konektá por manehá e output di gamepad di e PC aki, i si bo no limitá e, su teklado, mouse i makronan tambe.</value></data>
+  <data name="RemoteLink_ConsentWarning" xml:space="preserve"><value>Un PC pareá por manehá e output di gamepad di e PC aki, i si bo no limitá e, su teklado, mouse i makronan tambe.</value></data>
+  <data name="RemoteLink_Revoke" xml:space="preserve"><value>Revoká</value></data>
+  <data name="RemoteLink_RevokeAll" xml:space="preserve"><value>Revoká tur</value></data>
   <data name="Dashboard_TouchpadOverlay" xml:space="preserve"><value>Overlay di touchpad</value></data>
   <data name="Dashboard_TouchpadOverlayDescription" xml:space="preserve"><value>Un superficie di toke riba pantaya pa wega di PlayStation ku touchpad, pa un pantaya di toke.</value></data>
   <data name="Dashboard_EnableTouchpadOverlay" xml:space="preserve"><value>Aktivá overlay di touchpad</value></data>
@@ -677,7 +681,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Tene PadForge kore ora bo klek riba Sera òf primi Alt+F4. Usa Sali den e menu di system tray pa sali.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Tene PadForge den e área di notifikashon ora bo minimisá e bentana, en bes di riba e taskbar.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Kuminsá PadForge den área di notifikashon, òf minimisá riba e barra di tarea ora Minimisá na área di notifikashon ta pagá. E ta kore i asigná manera semper.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Kuminsá PadForge outomátikamente ora bo drenta Windows. Miéntras esaki ta sendé, PadForge ta kuminsá tambe sin e pregunta di Windows for di un ataho, un script òf otro programa.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Kuminsá PadForge outomátikamente ora bo drenta Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge ta kore for di {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge no por a krea e seradura ku ta permití solamente un kopia kore, p'esei e no a kuminsá.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Mustra semper den área di notifikashon</value></data>
@@ -721,7 +725,7 @@ Un kopia di e vershon anterior ta den e map aki: {1}</value></data>
   <data name="Update_DownloadStalled" xml:space="preserve"><value>E deskarga a para di kontestá.</value></data>
   <data name="Update_WaitingForClose_Format" xml:space="preserve"><value>PadForge no a sera despues di dos minüt. E aktualisashon ta instalá apenas e sera. Skohe {0} pa sigui warda, òf {1} pa salta e aktualisashon aki. Kualke manera, PadForge ta kuminsá atrobe ora e a sera.</value></data>
   <data name="Update_PendingFailed_Format" xml:space="preserve"><value>E aktualisashon na PadForge {0} no a kaba di instalá. Instalá e for di Konfigurashon pa purba atrobe.</value></data>
-  <data name="Update_Updated_Format" xml:space="preserve"><value>PadForge a wordu aktualisá na {0}.</value></data>
+  <data name="Update_Updated_Format" xml:space="preserve"><value>PadForge a wòrdu aktualisá na {0}.</value></data>
   <data name="ControllerDatabase_BuiltIn_Format" xml:space="preserve"><value>Integrá: {0} asignashon, kopia di komunidat di {1}.</value></data>
   <data name="ControllerDatabase_BuiltInUpdated_Format" xml:space="preserve"><value>Integrá: {0} asignashon, kopia di komunidat di {1}. Deskargá {2}: {3} fila nobo, {4} kambiá.</value></data>
   <data name="ControllerDatabase_BuiltInUpdatedFrom_Format" xml:space="preserve"><value>Integrá: {1} asignashon, kopia di komunidat di {2}. Deskargá {3} for di {4}: {0} fila nobo.</value></data>
@@ -1191,7 +1195,7 @@ Un kopia di e vershon anterior ta den e map aki: {1}</value></data>
   <data name="Pad_ImpulseTriggers_TestRightTrigger" xml:space="preserve"><value>Purba trigger drechi</value></data>
   <data name="Pad_ImpulseTriggers_MotorActivity" xml:space="preserve"><value>Aktividat di motor di trigger</value></data>
   <data name="Pad_RawAxisValue" xml:space="preserve"><value>Balor raw di eje</value></data>
-  <data name="Pad_ResetImpulseOverallGain" xml:space="preserve"><value>Reset forsa general</value></data>
+  <data name="Pad_ResetImpulseOverallGain" xml:space="preserve"><value>Reset fortalesa general</value></data>
   <data name="Pad_ResetImpulseLeft" xml:space="preserve"><value>Reset trigger robes</value></data>
   <data name="Pad_ResetImpulseRight" xml:space="preserve"><value>Reset trigger drechi</value></data>
   <data name="Pad_TriggerRouting_Header" xml:space="preserve"><value>Ruta di trigger</value></data>
@@ -1259,7 +1263,8 @@ Un kopia di e vershon anterior ta den e map aki: {1}</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Iluminashon</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Iluminashon</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Pone e koló base di lightbar i e komportashon di audio riba e kontrol físiko asigná. Skirbimentu di wega tin semper preferensia. Konfigurashon di usuario ta apliká ora ningun wega no ta manehá e lightbar.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Pone e koló base di lightbar i e komportashon di audio riba e kontrol físiko asigná. Konfigurashon di usuario ta apliká ora ningun wega no ta manehá e lightbar.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Miéntras e ta riba Number di hugadó i ningun wega no ta manehá e lusnan, e kontrol ta mustra e identidat di hugadó di su kontrol virtual: e koló di hugadó di Sony riba e lightbar (1 blou, 2 kòrá, 3 berde, 4 ros) i e lusnan di hugadó korespondiente riba un DualSense. Tur aparato riba e mesun kontrol virtual ta mustra e mesun number. Kualke otro modo skohé aki ta reemplasá e koló di hugadó, i Pagá ta paga un lus kompletamente.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Kontrolá lus di e aparato aki</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Kontrol di lus</value></data>
   <data name="Pad_Lighting_ClaimLevel_Colors" xml:space="preserve"><value>Solamente koló</value></data>
@@ -1271,9 +1276,9 @@ Un kopia di e vershon anterior ta den e map aki: {1}</value></data>
   <data name="Pad_Lighting_RouteDirectHostMode" xml:space="preserve"><value>Kolónan ta bai direkto na {0}. Su modo di memoria on-board ta pagá miéntras e ta prendí.</value></data>
   <data name="Pad_Lighting_RouteDirectChangingThroughLampArray" xml:space="preserve"><value>Kolónan ta bai direkto na {0}. Kolónan ku ta kambia ta pasa dor di su interfas Dynamic Lighting. Si e lusnan no ta kambia, aktivá e interfas ei: algun laptop ta hasi esei den e BIOS, algun den e aplikashon di lus di e fabrikante òf ku un hotkey.</value></data>
   <data name="Pad_Lighting_RouteDirectBesideWindows" xml:space="preserve"><value>Kolónan ta bai direkto na {0}. Windows Dynamic Lighting ta tene su interfas Dynamic Lighting, p'esei kolónan ku ta kambia no ta yega na dje. Desaktivá Windows Dynamic Lighting pa e aparato aki den Windows Settings i PadForge ta manda nan einan.</value></data>
-  <data name="Pad_Lighting_RouteDirectStored" xml:space="preserve"><value>Kolónan ta bai direkto na {0}. E ta warda kada potrèt den su mes memoria, p'esei kolónan ku ta kambia, manera un siklo di kolo òf kolónan ku ta sigui zonido, no ta mustra. Un kolo ku ta keda meskos sí ta mustra.</value></data>
-  <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Kolónan ta bai direkto na {0}. Kolónan ku ta kambia, manera un siklo di kolo òf kolónan ku ta sigui zonido, no ta yega na dje. Un kolo ku ta keda meskos sí ta yega.</value></data>
-  <data name="Pad_Lighting_RouteDirectStoredEffects" xml:space="preserve"><value>Kolónan ta bai direkto na {0}. E ta warda kada potrèt den su mes memoria, p'esei kolónan ku ta kambia, manera un siklo di kolo òf kolónan ku ta sigui zonido, no ta mustra. Un kolo ku ta keda meskos sí ta mustra. E promé potrèt ta skirbi riba e efektonan wardá riba e teklado, i esnan bieu no ta bolbe.</value></data>
+  <data name="Pad_Lighting_RouteDirectStored" xml:space="preserve"><value>Kolónan ta bai direkto na {0}. E ta warda kada potrèt den su mes memoria, p'esei kolónan ku ta kambia, manera un siklo di koló òf kolónan ku ta sigui zonido, no ta mustra. Un koló ku ta keda meskos sí ta mustra.</value></data>
+  <data name="Pad_Lighting_RouteDirectSteadyOnly" xml:space="preserve"><value>Kolónan ta bai direkto na {0}. Kolónan ku ta kambia, manera un siklo di koló òf kolónan ku ta sigui zonido, no ta yega na dje. Un koló ku ta keda meskos sí ta yega.</value></data>
+  <data name="Pad_Lighting_RouteDirectStoredEffects" xml:space="preserve"><value>Kolónan ta bai direkto na {0}. E ta warda kada potrèt den su mes memoria, p'esei kolónan ku ta kambia, manera un siklo di koló òf kolónan ku ta sigui zonido, no ta mustra. Un koló ku ta keda meskos sí ta mustra. E promé potrèt ta skirbi riba e efektonan wardá riba e teklado, i esnan bieu no ta bolbe.</value></data>
   <data name="Peripheral_SerialDeviceOnPort" xml:space="preserve"><value>Aparato serial riba {0}</value></data>
   <data name="Pad_Lighting_RouteRefused" xml:space="preserve"><value>E aparato aki ta konektá i no a aseptá e kolónan di PadForge. PadForge ta purba atrobe kada minüt.</value></data>
   <data name="Pad_Lighting_RouteWindowsHolds" xml:space="preserve"><value>Windows ta tene e aparato aki komo un teklado òf mouse i ta rechasá e raport ku ta pone su kolónan, p'esei PadForge no por iluminá e riba Windows.</value></data>
@@ -1303,7 +1308,7 @@ Un kopia di e vershon anterior ta den e map aki: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_GameSense" xml:space="preserve"><value>headset</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Wega ta tuma kontrol tur ora ku nan skirbi iluminashon.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Tene e koló di e wega</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Kuantu tempu e aparato aki ta tene e iluminashon ku un wega a pone, kontá for di e último output di kualke tipo ku e wega a manda, inkluyendo vibrashon. Despues e koló di hugadó ta bolbe. “Te ora e wega sera” ta tene e iluminashon te ora e programa di e wega terminá. Si PadForge no por haña sa kua programa esei ta, e ta tene e iluminashon pa 15 sekònde.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Kuantu tempu e aparato aki ta tene e iluminashon ku un wega a pone, kontá for di e último output di kualke tipo ku e wega a manda, inkluyendo vibrashon. Despues e koló di hugadó ta bolbe. “Te ora e wega sera” ta tene e iluminashon miéntras e programa di e wega ta kore, i pa por lo ménos 15 sekònde despues di e último output di e wega. Si PadForge no por haña sa kua programa esei ta, e iluminashon ta keda pa e 15 sekòndenan ei.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Te ora e wega sera</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Pone un koló hex di seis sifra (RRGGBB òf #RRGGBB) i primi Enter òf klek pafó pa apliká.</value></data>
@@ -1354,7 +1359,7 @@ Un kopia di e vershon anterior ta den e map aki: {1}</value></data>
 
   <data name="Pad_Lighting_Period" xml:space="preserve"><value>Periodo</value></data>
   <data name="Pad_Lighting_RainbowBrightness" xml:space="preserve"><value>Klaridat</value></data>
-  <data name="Pad_Lighting_Mode_ScreenColor" xml:space="preserve"><value>Kolo di pantaya</value></data>
+  <data name="Pad_Lighting_Mode_ScreenColor" xml:space="preserve"><value>Koló di pantaya</value></data>
   <data name="Pad_Lighting_ScreenHint" xml:space="preserve"><value>Ta sigui e kolónan riba bo pantaya. Miéntras un aparato ta usa e modo aki, PadForge ta lesa e imagen kompletá for di Windows. E no ta warda nada di dje i no ta kambia nada den ningun wega.</value></data>
   <data name="Pad_Lighting_ScreenDisplay" xml:space="preserve"><value>Pantaya</value></data>
   <data name="Pad_Lighting_ScreenDisplayPrimary" xml:space="preserve"><value>Pantaya prinsipal</value></data>
@@ -1376,12 +1381,12 @@ Un kopia di e vershon anterior ta den e map aki: {1}</value></data>
   <data name="Pad_Lighting_ScreenTop" xml:space="preserve"><value>Rant ariba</value></data>
   <data name="Pad_Lighting_ScreenWidth" xml:space="preserve"><value>Hanchura</value></data>
   <data name="Pad_Lighting_ScreenHeight" xml:space="preserve"><value>Altura</value></data>
-  <data name="Pad_Lighting_ScreenMethod" xml:space="preserve"><value>Kolo</value></data>
-  <data name="Pad_Lighting_ScreenMethod_MostCommon" xml:space="preserve"><value>Kolo mas komun</value></data>
-  <data name="Pad_Lighting_ScreenMethod_Average" xml:space="preserve"><value>Kolo promedio</value></data>
+  <data name="Pad_Lighting_ScreenMethod" xml:space="preserve"><value>Koló</value></data>
+  <data name="Pad_Lighting_ScreenMethod_MostCommon" xml:space="preserve"><value>Koló mas komun</value></data>
+  <data name="Pad_Lighting_ScreenMethod_Average" xml:space="preserve"><value>Koló promedio</value></data>
   <data name="Pad_Lighting_ScreenSaturation" xml:space="preserve"><value>Saturashon</value></data>
   <data name="Pad_Lighting_ScreenSpread" xml:space="preserve"><value>Parti e pantaya riba e lusnan di e aparato aki</value></data>
-  <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows ta tene e pantaya pa awor, p'esei e lus ta keda ku su último kolo.</value></data>
+  <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows ta tene e pantaya pa awor, p'esei e lus ta keda ku su último koló.</value></data>
   <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge no por lesa e pantaya riba e PC aki awor aki i ta sigui purba. Save a Snapshot den Konfigurashon ta registrá e motibu.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Reset pantaya</value></data>
   <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Reset área di pantaya</value></data>
@@ -1389,25 +1394,25 @@ Un kopia di e vershon anterior ta den e map aki: {1}</value></data>
   <data name="Pad_ResetScreenColorTop" xml:space="preserve"><value>Reset rant ariba</value></data>
   <data name="Pad_ResetScreenColorWidth" xml:space="preserve"><value>Reset hanchura</value></data>
   <data name="Pad_ResetScreenColorHeight" xml:space="preserve"><value>Reset altura</value></data>
-  <data name="Pad_ResetScreenColorMethod" xml:space="preserve"><value>Reset kolo</value></data>
+  <data name="Pad_ResetScreenColorMethod" xml:space="preserve"><value>Reset koló</value></data>
   <data name="Pad_ResetScreenColorSaturation" xml:space="preserve"><value>Reset saturashon</value></data>
   <data name="Pad_Lighting_PaletteHeader" xml:space="preserve"><value>Paleta</value></data>
   <data name="Pad_Lighting_AddColor" xml:space="preserve"><value>Agregá kolor</value></data>
   <data name="Pad_Lighting_ResetPalette" xml:space="preserve"><value>Reset paleta</value></data>
   <data name="Pad_Lighting_ResetPaletteTooltip" xml:space="preserve"><value>Remplasá e paleta aktual ku e kuater kolornan standard (kòrá, berde, blou, hel).</value></data>
-  <data name="Pad_Lighting_KeyColors" xml:space="preserve"><value>Kolo di tekla</value></data>
-  <data name="Pad_Lighting_LedStrips_Description" xml:space="preserve"><value>Kuantu LED kada header adresabel ta kontrolá. Ku un kantidat, kada LED ta tuma su mes kolo. Na 0, e header ta iluminá sin kantidat.</value></data>
+  <data name="Pad_Lighting_KeyColors" xml:space="preserve"><value>Koló di tekla</value></data>
+  <data name="Pad_Lighting_LedStrips_Description" xml:space="preserve"><value>Kuantu LED kada header adresabel ta kontrolá. Ku un kantidat, kada LED ta tuma su mes koló. Na 0, e header ta iluminá sin kantidat.</value></data>
   <data name="Pad_Lighting_LedStrips_Tooltip" xml:space="preserve"><value>E kantidat di LED riba loke ta konektá na e header aki. Laga e na 0 si bo no sa.</value></data>
   <data name="Pad_Lighting_LedStrips_ResetAll" xml:space="preserve"><value>Reset e kantidat di LED di tur header</value></data>
-  <data name="Pad_Lighting_ZoneColors" xml:space="preserve"><value>Kolo di zona</value></data>
-  <data name="Pad_Lighting_KeyColors_Description" xml:space="preserve"><value>Selekshoná tekla riba e potrèt, òf primi nan riba e teklado, i duna nan un kolo. Kada kapa di shift por tin su mes kolónan, mustrá miéntras e kapa ta aktivá.</value></data>
-  <data name="Pad_Lighting_ZoneColors_Description" xml:space="preserve"><value>Selekshoná zona i duna nan un kolo. Kada kapa di shift por tin su mes kolónan, mustrá miéntras e kapa ta aktivá.</value></data>
+  <data name="Pad_Lighting_ZoneColors" xml:space="preserve"><value>Koló di zona</value></data>
+  <data name="Pad_Lighting_KeyColors_Description" xml:space="preserve"><value>Selekshoná tekla riba e potrèt, òf primi nan riba e teklado, i duna nan un koló. Kada kapa di shift por tin su mes kolónan, mustrá miéntras e kapa ta aktivá.</value></data>
+  <data name="Pad_Lighting_ZoneColors_Description" xml:space="preserve"><value>Selekshoná zona i duna nan un koló. Kada kapa di shift por tin su mes kolónan, mustrá miéntras e kapa ta aktivá.</value></data>
   <data name="Pad_Lighting_KeyColors_ResetAll_Tooltip" xml:space="preserve"><value>Kita e kolónan di tur kapa.</value></data>
   <data name="Pad_Lighting_KeyColors_Others" xml:space="preserve"><value>Otro lusnan</value></data>
-  <data name="Pad_Lighting_KeyColors_Others_Tooltip" xml:space="preserve"><value>Kiko lusnan sin nan mes kolo ta mustra riba e kapa aki.</value></data>
-  <data name="Pad_Lighting_KeyColors_Others_BaseLayer_Format" xml:space="preserve"><value>Kolo di kapa {0}</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Tooltip" xml:space="preserve"><value>Kiko lusnan sin nan mes koló ta mustra riba e kapa aki.</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_BaseLayer_Format" xml:space="preserve"><value>Koló di kapa {0}</value></data>
   <data name="Pad_Lighting_KeyColors_Others_Off" xml:space="preserve"><value>Pagá</value></data>
-  <data name="Pad_Lighting_KeyColors_Others_Color" xml:space="preserve"><value>Un kolo</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Color" xml:space="preserve"><value>Un koló</value></data>
   <data name="Pad_Lighting_KeyColors_PickHint" xml:space="preserve"><value>Primi tekla pa selekshoná nan lusnan, i primi un tekla selekshoná atrobe pa limpia e. Ctrl+Tab ta sigui.</value></data>
   <data name="Pad_Lighting_KeyColors_NoneSelected" xml:space="preserve"><value>Ningun lus selekshoná. Klek òf hala riba e potrèt pa selekshoná lus.</value></data>
   <data name="Pad_Lighting_KeyColors_Selected_Format" xml:space="preserve"><value>Skohí: {0}</value></data>
@@ -1424,12 +1429,12 @@ Un kopia di e vershon anterior ta den e map aki: {1}</value></data>
   <data name="Pad_Lighting_KeyColors_ClearSelection" xml:space="preserve"><value>Kita selekshon</value></data>
   <data name="Pad_Lighting_KeyColors_PickByPressing" xml:space="preserve"><value>Skohe dor di primi tekla</value></data>
   <data name="Pad_Lighting_KeyColors_PickByPressing_Tooltip" xml:space="preserve"><value>Ora e ta aktivá, un tekla primí ku e potrèt den fokus ta selekshoná su lusnan, i primi e atrobe ta limpia nan. Ctrl+Tab ta sali for di e potrèt.</value></data>
-  <data name="Pad_Lighting_KeyColors_ApplyColor" xml:space="preserve"><value>Aplika kolo</value></data>
-  <data name="Pad_Lighting_KeyColors_ApplyColor_Tooltip" xml:space="preserve"><value>Duna e lusnan selekshoná e kolo mas ariba.</value></data>
-  <data name="Pad_Lighting_KeyColors_RemoveColor" xml:space="preserve"><value>Kita kolo</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor" xml:space="preserve"><value>Aplika koló</value></data>
+  <data name="Pad_Lighting_KeyColors_ApplyColor_Tooltip" xml:space="preserve"><value>Duna e lusnan selekshoná e koló mas ariba.</value></data>
+  <data name="Pad_Lighting_KeyColors_RemoveColor" xml:space="preserve"><value>Kita koló</value></data>
   <data name="Pad_Lighting_KeyColors_RemoveColor_Tooltip" xml:space="preserve"><value>Kita e kolónan di e lusnan selekshoná riba e kapa aki, pa nan mustra loke Otro lusnan ta bisa.</value></data>
-  <data name="Pad_Lighting_KeyColors_ClearLayer" xml:space="preserve"><value>Kita tur kolo</value></data>
-  <data name="Pad_Lighting_KeyColors_ClearLayer_Tooltip" xml:space="preserve"><value>Kita tur kolo di e kapa aki i pone Otro lusnan bèk manera e kapa ta kuminsá.</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer" xml:space="preserve"><value>Kita tur koló</value></data>
+  <data name="Pad_Lighting_KeyColors_ClearLayer_Tooltip" xml:space="preserve"><value>Kita tur koló di e kapa aki i pone Otro lusnan bèk manera e kapa ta kuminsá.</value></data>
   <data name="Pad_Lighting_KeyColors_UnnamedKey_Format" xml:space="preserve"><value>Tekla {0}</value></data>
   <data name="Pad_Lighting_KeyColors_Zone_Format" xml:space="preserve"><value>Zona {0}</value></data>
   <data name="Pad_Lighting_KeyColors_Light_Format" xml:space="preserve"><value>Lus {0}</value></data>
@@ -1457,7 +1462,7 @@ Un kopia di e vershon anterior ta den e map aki: {1}</value></data>
   <data name="ManageProfiles_Delete" xml:space="preserve"><value>Eliminá</value></data>
   <data name="ManageProfiles_ExportTitle" xml:space="preserve"><value>Eksportá JSON di preset</value></data>
   <data name="ManageProfiles_DeleteTitle" xml:space="preserve"><value>Eliminá preset?</value></data>
-  <data name="ManageProfiles_DeleteConfirm_Format" xml:space="preserve"><value>Kualke kontrol ku ta usa {0} ta bolbe na e opshon Custom. Esaki no por wòrdu deshasí.</value></data>
+  <data name="ManageProfiles_DeleteConfirm_Format" xml:space="preserve"><value>Kualke kontrol ku ta usa {0} ta bolbe na e opshon Personalisá. Esaki no por wòrdu deshasí.</value></data>
   <data name="ManageProfiles_StatusExported_Format" xml:space="preserve"><value>Eksportá na {0}</value></data>
   <data name="ManageProfiles_StatusExportFailed_Format" xml:space="preserve"><value>Eksportashon a fayá: {0}</value></data>
   <data name="ManageProfiles_StatusDeleted_Format" xml:space="preserve"><value>"{0}" eliminá.</value></data>
@@ -1534,14 +1539,14 @@ Un kopia di e vershon anterior ta den e map aki: {1}</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Reset X personalisá</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Reset Y personalisá</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Reset klek</value></data>
-  <data name="Menu_Reset_FireMode" xml:space="preserve"><value>Reset modo di tiro</value></data>
+  <data name="Menu_Reset_FireMode" xml:space="preserve"><value>Reset modo di dispara</value></data>
   <data name="Menu_Reset_Geometry" xml:space="preserve"><value>Reset geometria di menu</value></data>
   <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>Reset sensibilidat</value></data>
   <data name="Common_Reset_DeadZone" xml:space="preserve"><value>Reset zona morto</value></data>
   <data name="Macro_Reset_HoldTime" xml:space="preserve"><value>Reset tempu di tene</value></data>
   <data name="Macro_Reset_Interval" xml:space="preserve"><value>Reset intervalo</value></data>
-  <data name="Macro_Reset_SlowInterval" xml:space="preserve"><value>Reset intervalo lento</value></data>
-  <data name="Macro_Reset_RampStart" xml:space="preserve"><value>Reset kuminsamentu di rampa</value></data>
+  <data name="Macro_Reset_SlowInterval" xml:space="preserve"><value>Reset intervalo despasio</value></data>
+  <data name="Macro_Reset_RampStart" xml:space="preserve"><value>Reset inisio di rampa</value></data>
   <data name="Macro_Reset_RampEnd" xml:space="preserve"><value>Reset fin di rampa</value></data>
   <data name="Pad_Reset_AxisToButtonDeadZone" xml:space="preserve"><value>Reset zona morto di eje pa botòn</value></data>
   <data name="Pad_KeepAwake_Reset_Enable" xml:space="preserve"><value>Reset mantené aktivo</value></data>
@@ -3024,7 +3029,7 @@ PadForge no por a skirbi e detayenan den crash.log banda di PadForge.exe. Pa rap
   <data name="Pad_Wheel_Subtitle" xml:space="preserve"><value>Rango di direkshon i lusnan di kambio pa stürnan ku force feedback.</value></data>
   <data name="Pad_Centering_Subtitle" xml:space="preserve"><value>Ta trese e stür bèk na sentro, manera un veer simpel òf manera e stür di un outo ta hasi.</value></data>
   <data name="Pad_Centering_Mode" xml:space="preserve"><value>Modo</value></data>
-  <data name="Pad_Centering_Mode_Tooltip" xml:space="preserve"><value>Spring ta hala e stür na sentro ku un forsa. Vehicle ta kalkulá e torke ku e stür di un outo ta duna na su velosidat, for di un modelo di band.</value></data>
+  <data name="Pad_Centering_Mode_Tooltip" xml:space="preserve"><value>Spring ta hala e stür na sentro ku un forsa. Vehíkulo ta kalkulá e torke ku e stür di un outo ta duna na su velosidat, for di un modelo di band.</value></data>
   <data name="Pad_Centering_Mode_Vehicle" xml:space="preserve"><value>Vehíkulo</value></data>
   <data name="Pad_Centering_Vehicle" xml:space="preserve"><value>Vehíkulo</value></data>
   <data name="Pad_Centering_Vehicle_Tooltip" xml:space="preserve"><value>E outo ku e stür ta imitá. Kada un ta un modelo di vehíkulo publiká.</value></data>
@@ -3058,9 +3063,9 @@ PadForge no por a skirbi e detayenan den crash.log banda di PadForge.exe. Pa rap
   <data name="Pad_Centering_Grip_Snow" xml:space="preserve"><value>Sneu</value></data>
   <data name="Pad_Centering_Grip_Ice" xml:space="preserve"><value>Ys</value></data>
   <data name="Pad_Centering_FixedSpeed" xml:space="preserve"><value>Velosidat fiho</value></data>
-  <data name="Pad_Centering_FixedSpeed_Tooltip" xml:space="preserve"><value>E velosidat ku e outo ta wòrdu konsiderá ta kore ora Speed ta Fiho, i miéntras ningun wega no ta manda esei.</value></data>
+  <data name="Pad_Centering_FixedSpeed_Tooltip" xml:space="preserve"><value>E velosidat ku e outo ta wòrdu konsiderá ta kore ora Velosidat ta Fiho, i miéntras ningun wega no ta manda esei.</value></data>
   <data name="Pad_Centering_WheelTorque_Tooltip" xml:space="preserve"><value>E máksimo torke ku e stür aki ta duna. PadForge ta yena esei kaminda e fabrikante di e stür ta publiká e. Un sifra mas haltu ku esun di e stür mes ta hasi tur forsa mas débil.</value></data>
-  <data name="Pad_Centering_Status_TorqueUnset" xml:space="preserve"><value>Wheel Torque no ta pone pa e stür aki, p'esei su forsanan ta wòrdu tené abou. Drenta e bou di More.</value></data>
+  <data name="Pad_Centering_Status_TorqueUnset" xml:space="preserve"><value>Wheel Torque no ta pone pa e stür aki, p'esei su forsanan ta wòrdu tené abou. Drenta e bou di Mas.</value></data>
   <data name="Pad_Centering_Status_HeldBack" xml:space="preserve"><value>E stür a kuminsá bai bin su mes, p'esei e forsa ta wòrdu tené atras. Kore e Release Test.</value></data>
   <data name="Pad_Centering_Status_Stopped" xml:space="preserve"><value>E forsa ta desaktivá pasobra e stür a sigui bai bin òf a kore bai for di sentro. Kore e Release Test.</value></data>
   <data name="Pad_Centering_ReleaseTest_Desc" xml:space="preserve"><value>Ta midi e stür aki i ta ahustá e resistensia pa e bolbe sin pasa e sentro</value></data>
@@ -3193,13 +3198,13 @@ PadForge no por a skirbi e detayenan den crash.log banda di PadForge.exe. Pa rap
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Skohe archivonan di zonido pa e pakete</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>E makro ku e sel aki ta aktivá. E modo di trigger propio di e makro ta apliká miéntras e sel ta aktivo.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>E menu ku e selda aki ta habri. E menu aki ta sera, i e menu skohí ta habri komo si fuera bo a primi su Ta habri ku. E menu skohí ta sera segun su mes konfigurashon. Miéntras su kapa no ta aktivo, e selda no ta hasi nada.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>E menu ku e selda aki ta habri. E menu aki ta sera, i e menu skohí ta habri komo si fuera bo a primi su Ta habri ku. E menu skohí ta sera segun su mes konfigurashon. Miéntras su kapa no ta aktivo, e selda no ta hasi nada. Un Ring radial, Rooster di toke òf Hotbar ta habri solamente ora un aparato riba e slot aki por dirigí e menu.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Skohe e ikono di e sel aki: un emoji, un ikono for di un pakete di ikono, òf un archivo di imágen.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Sin ikono</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Skohe un ikono</value></data>
   <data name="IconPicker_Emoji" xml:space="preserve"><value>Emoji</value></data>
   <data name="IconPicker_Images" xml:space="preserve"><value>Imágen</value></data>
-  <data name="IconPicker_NoPackages" xml:space="preserve"><value>Ainda no tin pakete di ikono agregá. Usa Browse Files pa un imágen òf un pakete di ikono.</value></data>
+  <data name="IconPicker_NoPackages" xml:space="preserve"><value>Ainda no tin pakete di ikono agregá. Usa Buska archivo pa un imágen òf un pakete di ikono.</value></data>
   <data name="Emoji_Category_Smileys" xml:space="preserve"><value>Smileynan</value></data>
   <data name="Emoji_Category_Hands" xml:space="preserve"><value>Man</value></data>
   <data name="Emoji_Category_Animals" xml:space="preserve"><value>Bestia</value></data>
@@ -3315,7 +3320,7 @@ PadForge no por a skirbi e detayenan den crash.log banda di PadForge.exe. Pa rap
   <data name="About_Hitboxer" xml:space="preserve"><value>hitboxer</value></data>
   <data name="About_HitboxerDesc" xml:space="preserve"><value>Semántika di limpiesa SOCD pa e modonan Snap Tap, pa valignatev.</value></data>
   <data name="About_SteamKit2" xml:space="preserve"><value>SteamKit2</value></data>
-  <data name="About_SteamKit2Desc" xml:space="preserve"><value>Kliente di network di Steam ku ta bai buska konfigurashon di kontrol di Steam Workshop den un sesion anónimo, di Ryan Stecker i e SteamRE Team. LGPL-2.1-or-later (license.txt), LGPL-2.1-only (NuGet).</value></data>
+  <data name="About_SteamKit2Desc" xml:space="preserve"><value>Kliente di red di Steam ku ta bai buska konfigurashon di kontrol di Steam Workshop den un sesion anónimo, di Ryan Stecker i e SteamRE Team. LGPL-2.1-or-later (license.txt), LGPL-2.1-only (NuGet).</value></data>
   <data name="About_ProtobufNet" xml:space="preserve"><value>protobuf-net</value></data>
   <data name="About_ProtobufNetDesc" xml:space="preserve"><value>Serializadó di Protocol Buffers ku SteamKit2 ta usa pa e protokòl di komunikashon di Steam, di Marc Gravell.</value></data>
   <data name="About_ZstdSharp" xml:space="preserve"><value>ZstdSharp</value></data>
@@ -3367,12 +3372,12 @@ PadForge no por a skirbi e detayenan den crash.log banda di PadForge.exe. Pa rap
   <data name="SerialPair_NoPorts" xml:space="preserve"><value>No tin niun pòrt COM.</value></data>
   <data name="SerialPair_Full" xml:space="preserve"><value>PadForge ta lesa te 16 kontrol serial. Kita un pa agregá otro.</value></data>
   <data name="DjiPair_Family" xml:space="preserve"><value>DJI RC òf RC 2 (red)</value></data>
-  <data name="DjiPair_Instructions" xml:space="preserve"><value>Pone e kontrol remoto i e PC aki riba e mesun network, despues agregá e adrès IPv4 di e kontrol remoto. E kontrol remoto ta duna su stiknan riba puerto 40007 solamente ku firmware di promé ku DJI a sera e puerto ei.</value></data>
+  <data name="DjiPair_Instructions" xml:space="preserve"><value>Pone e kontrol remoto i e PC aki riba e mesun red, despues agregá e adrès IPv4 di e kontrol remoto. E kontrol remoto ta duna su stiknan riba puerto 40007 solamente ku firmware di promé ku DJI a sera e puerto ei.</value></data>
   <data name="DjiPair_Address" xml:space="preserve"><value>Adrès</value></data>
   <data name="DjiPair_Added" xml:space="preserve"><value>Kontrol remoto agregá</value></data>
   <data name="DjiPair_AddedFormat" xml:space="preserve"><value>A agregá e kontrol remoto na {0}.</value></data>
   <data name="DjiPair_Invalid" xml:space="preserve"><value>Pone un adrès IPv4 manera 192.168.1.20, ku e puerto despues di dos punto ora e no ta 40007.</value></data>
-  <data name="DjiPair_Full" xml:space="preserve"><value>PadForge ta lesa te 8 kontrol remoto via network. Kita un pa agregá otro.</value></data>
+  <data name="DjiPair_Full" xml:space="preserve"><value>PadForge ta lesa te 8 kontrol remoto via red. Kita un pa agregá otro.</value></data>
   <data name="MovePair_Instructions" xml:space="preserve"><value>Konektá e kontrol PlayStation Move òf Navigation ku un kabel USB, despues klek riba Pareá. PadForge ta skirbi e PC aki den e kontrol, ta warda e kalibrashon di movementu di e Move i ta registrá e. Miéntras esaki ta kore, aparatonan di Bluetooth ta deskonektá pa algun sekònde, i zonido por para un momento. Ora e kaba, kita e kabel i primi botòn PS di e kontrol pa konektá via Bluetooth.</value></data>
   <data name="MovePair_NoUsb" xml:space="preserve"><value>No a haña niun kontrol PlayStation Move òf Navigation riba USB. Konekt'é ku un kabel USB i purba atrobe.</value></data>
   <data name="Ds3Pair_Instructions" xml:space="preserve"><value>Konektá e DualShock 3 ku un kabel USB, despues klek riba Pareá. PadForge ta skirbi e PC aki den e kontrol i ta registrá e. Miéntras esaki ta kore, aparatonan di Bluetooth ta deskonektá pa algun sekònde, i zonido por para un momento. Ora e kaba, kita e kabel i primi e botòn PS pa konektá via Bluetooth.</value></data>
@@ -3397,7 +3402,7 @@ PadForge no por a skirbi e detayenan den crash.log banda di PadForge.exe. Pa rap
   <data name="Nfc_RegisteredTagsHeader" xml:space="preserve"><value>Registrá</value></data>
   <data name="Nfc_TagCaptured" xml:space="preserve"><value>Tag kapturá. Pone un nòmber i klek riba Register. Toka otro tag pa remplasá e.</value></data>
   <data name="Nfc_RegisteredFormat" xml:space="preserve"><value>A registrá “{0}”. Toka otro tag pa agregá mas.</value></data>
-  <data name="Nfc_ManageButton" xml:space="preserve"><value>Registrá / maneha etiketanan NFC</value></data>
+  <data name="Nfc_ManageButton" xml:space="preserve"><value>Registrá / manehá etiketanan NFC</value></data>
   <data name="DeviceType_HandheldButtons" xml:space="preserve"><value>Botònnan di handheld</value></data>
   <data name="DeviceType_SystemMotion" xml:space="preserve"><value>Movementu di sistema</value></data>
   <data name="DeviceType_HeadTracker" xml:space="preserve"><value>Head tracker</value></data>
@@ -3467,7 +3472,7 @@ PadForge no por a skirbi e detayenan den crash.log banda di PadForge.exe. Pa rap
   <data name="HeadTracker_StatusPortInUse_Format" xml:space="preserve"><value>Otro programa ta usando pòrt UDP {0}.</value></data>
   <data name="HeadTracker_StatusFreeTrackFailed_Format" xml:space="preserve"><value>Ta warda un tracker riba puerto UDP {0}. No por a habri e memoria kompartí di FreeTrack.</value></data>
   <data name="HeadTracker_StatusFreeTrackAlso" xml:space="preserve"><value>Tampoko no por a habri e memoria kompartí di FreeTrack.</value></data>
-  <data name="Handheld_ManageButton" xml:space="preserve"><value>Siña / maneha botònnan skondí</value></data>
+  <data name="Handheld_ManageButton" xml:space="preserve"><value>Siña / manehá botònnan skondí</value></data>
   <data name="Handheld_Title" xml:space="preserve"><value>Botònnan skondí</value></data>
   <data name="Handheld_Intro" xml:space="preserve"><value>Siña PadForge un botòn ku Windows no ta mustra komo kontrol. Primi e ora e puntra.</value></data>
   <data name="Handheld_PhaseIdle" xml:space="preserve"><value>No mishi ku nada. Ta lesa e estado inaktivo…</value></data>
@@ -3495,7 +3500,7 @@ PadForge no por a skirbi e detayenan den crash.log banda di PadForge.exe. Pa rap
   <data name="MapKeyLights_DeviceLabel" xml:space="preserve"><value>Aparato:</value></data>
   <data name="MapKeyLights_Progress_Format" xml:space="preserve"><value>Teklanan nombrá: {0} di {1}</value></data>
   <data name="MapKeyLights_NoLights" xml:space="preserve"><value>E aparato aki no tin lus di tekla ku PadForge por siña nòmber pa nan.</value></data>
-  <data name="MapKeyLights_Ready" xml:space="preserve"><value>Start ta iluminá e promé lus di tekla sin nòmber.</value></data>
+  <data name="MapKeyLights_Ready" xml:space="preserve"><value>Kuminsá ta iluminá e promé lus di tekla sin nòmber.</value></data>
   <data name="MapKeyLights_Ask_Format" xml:space="preserve"><value>Lus {0} ta sende. Primi e tekla bou di dje.</value></data>
   <data name="MapKeyLights_AskNamed_Format" xml:space="preserve"><value>Lus {0} ta sende i su nòmber ta {1}. Primi e tekla bou di dje pa duna e nòmber atrobe.</value></data>
   <data name="MapKeyLights_Start" xml:space="preserve"><value>Kuminsá</value></data>
@@ -3575,9 +3580,9 @@ PadForge no por a skirbi e detayenan den crash.log banda di PadForge.exe. Pa rap
   <data name="Macro_Dreamcast_Repeat" xml:space="preserve"><value>Kantidat di repetishon</value></data>
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} pa {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Kambia pa kapa {0}</value></data>
-  <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Ta hiba e slot aki na e kapa di shift skohí. E kapa ta keda aktivo te otro kambio, un aktivadó Latch òf Cycle, òf un kambio di perfil. Base ta bolbe na e kapa base. Limitá e makro aki na un kapa ariba pa e mesun botòn salta diferente pa kada kapa.</value></data>
+  <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Ta hiba e slot aki na e kapa di shift skohí. E kapa ta keda aktivo te otro kambio, un aktivadó Fiha òf Siklo, òf un kambio di perfil. Base ta bolbe na e kapa base. Limitá e makro aki na un kapa ariba pa e mesun botòn salta diferente pa kada kapa.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Habri menu: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Ta habri un di e menunan di e slot aki komo si fuera bo a primi su Ta habri ku. E menu ku tabata habrí riba e slot aki ta sera, i esun nobo ta sera segun su mes konfigurashon. Miéntras su kapa no ta aktivo, nada no ta pasa.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Ta habri un di e menunan di e slot aki komo si fuera bo a primi su Ta habri ku. E menu ku tabata habrí riba e slot aki ta sera, i esun nobo ta sera segun su mes konfigurashon. Miéntras su kapa no ta aktivo, nada no ta pasa. Un Ring radial, Rooster di toke òf Hotbar ta habri solamente ora un aparato riba e slot aki por dirigí e menu.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED di botòn Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>E lus di e botòn Guide òf Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Klaridat di e botòn Guide òf Home ku ta bria. Kontrolnan di Xbox One i mas nobo ta aseptá esaki via USB. E Steam Controller di 2015 ta aseptá esaki riba kualke konekshon, i tur Steam Controller ta kompartí un klaridat. Switch Pro Controller i Joy-Con drechi (so, pareá òf den e grip di karga) ta aseptá esaki riba kualke konekshon.</value></data>
@@ -3638,7 +3643,7 @@ PadForge no por a skirbi e detayenan den crash.log banda di PadForge.exe. Pa rap
     <value>Reset e tardansa na 0 (e kapa ta reakshoná mesora).</value>
   </data>
   <data name="Settings_CommunityConfigs" xml:space="preserve"><value>Konfigurashon di komunidat</value></data>
-  <data name="Settings_CommunityConfigsDesc" xml:space="preserve"><value>Buska konfigurashon di kontrol di Steam Input hasí pa e komunidat i tradusí nan na perfilnan di PadForge. PadForge ta manda bo teksto di búsketa, e ID di e weganan, konfigurashonnan i kreadónan involukrá, i su vershon. E login anónimo na Steam tambe ta manda bo vershon di Windows i un ID di mashin hasí di hash di bo ID di instalashon di Windows, adrèsnan di adaptadó di network i serial di disko di boot. No tin ningun servisio di tercero involukrá.</value></data>
+  <data name="Settings_CommunityConfigsDesc" xml:space="preserve"><value>Buska konfigurashon di kontrol di Steam Input hasí pa e komunidat i tradusí nan na perfilnan di PadForge. PadForge ta manda bo teksto di búsketa, e ID di e weganan, konfigurashonnan i kreadónan involukrá, i su vershon. E login anónimo na Steam tambe ta manda bo vershon di Windows i un ID di mashin hasí di hash di bo ID di instalashon di Windows, adrèsnan di adaptadó di red i serial di disko di boot. No tin ningun servisio di tercero involukrá.</value></data>
   <data name="Settings_CommunityConfigs_Line" xml:space="preserve"><value>PadForge ta konektá ku e servidornan di Steam solamente ora bo buska, habri un config, kontrolá configs importá pa aktualisashon òf haña e potrèt di un wega. Sin telemetria, sin kuenta di Steam.</value></data>
   <data name="Settings_EnableCommunityConfigs" xml:space="preserve"><value>Aktivá konfigurashon di komunidat</value></data>
   <data name="Settings_ShowLegacyConfigs" xml:space="preserve"><value>Mustra konfigurashonnan bieu di Workshop</value></data>
@@ -3857,7 +3862,7 @@ PadForge no por a skirbi e detayenan den crash.log banda di PadForge.exe. Pa rap
   <data name="MacroAction_ToggleKey_Format" xml:space="preserve"><value>Aktivá/desaktivá teklanan {0}</value></data>
   <data name="MacroAction_Type_GyroRecenter" xml:space="preserve"><value>Sentrá giroskopio di nobo</value></data>
   <data name="MacroAction_GyroRecenter_Tooltip" xml:space="preserve"><value>Ta pone na sero e referensianan di mira di giroskopio akumulá di e pad ora bo primi. Historia di suavisamentu ta wòrdu limpiá, e neutral di Inklinashon di movementu ta wòrdu kapturá di nobo, e estimashon di gravedat ta kuminsá di nobo for di e posishon aktual di e kontrol, i e bira ku e filanan Pitch di movementu, Yaw i Roll a traha ta wòrdu deshasí.</value></data>
-  <data name="MacroAction_CenterMouseSteering_Tooltip" xml:space="preserve"><value>Ta pone e stür di tur entrada Mouse Travel riba e kontrol virtual aki bèk na sentro.</value></data>
+  <data name="MacroAction_CenterMouseSteering_Tooltip" xml:space="preserve"><value>Ta pone e stür di tur entrada Rekorido di mouse riba e kontrol virtual aki bèk na sentro.</value></data>
   <data name="Mapping_AnyDevice" xml:space="preserve"><value>(Kualke aparato)</value></data>
   <data name="Pad_Menus" xml:space="preserve"><value>Menunan</value></data>
   <data name="Menu_EmptyHint" xml:space="preserve"><value>Menunan ta kambia un stick òf touchpad físiko den un ring òf rooster riba pantaya. Primi + banda di Menunan pa traha un, skohe kiko ta habri e, despues duna kada selda un nòmber i un akshon.</value></data>
@@ -4281,7 +4286,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="RemoteLink_AssignmentTitle_Format" xml:space="preserve">
     <value>Aparatonan kompartí ku {0}</value>
   </data>
-  <data name="RemoteLink_AssignmentDescription" xml:space="preserve"><value>Skohe un aparato, despues e kontrolnan riba e PC ei ku e mester maneha.</value></data>
+  <data name="RemoteLink_AssignmentDescription" xml:space="preserve"><value>Skohe un aparato, despues e kontrolnan riba e PC ei ku e mester manehá.</value></data>
   <data name="RemoteLink_SharedFromThisPc" xml:space="preserve"><value>Kompartí for di e PC aki</value></data>
   <data name="RemoteLink_AssignmentProfile_Format" xml:space="preserve">
     <value>Perfil aktivo: {0}</value>
@@ -4515,7 +4520,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="About_ObsBrowserDesc" xml:space="preserve"><value>E browser di OBS ta kansela un página ku su sertifikado e no ta konfia, p'esei e página di potrèt di kontrol pa un fuente di browser di OBS ta wòrdu sirbí riba e adrès simpel. Lesá solamente komo dokumentashon, ningun kódigo GPL no ta inkluí.</value></data>
   <data name="About_ProfileImportRefs" xml:space="preserve"><value>Referensia di importashon di perfil</value></data>
   <data name="About_ProfileImportRefsDesc" xml:space="preserve"><value>E formato di perfil di reWASD, lesá for di e dump di schema shunt di hcn1z1 (MIT), e dokumentonan reWASD-Powertools di DatMoshu (MIT) i e yudansa di reWASD, e formato di perfil di DS4Windows, lesá for di e fork DS4Windows di Schmaldeo (GPL-3.0-or-later), i e formato di perfil di DSX, lesá for di e perfilnan den DSX-profile-share di winkywong1998, e proyekto DualSense di RAIZ-Zzz (MIT) i e Mod System di DSX pa Paliverse (Apache-2.0). Solamente dokumentashon, ningun kódigo no ta inkluí.</value></data>
-  <data name="About_ScreenColorRefsDesc" xml:space="preserve"><value>E kaptura tras di iluminashon Kolo di pantaya, lesá for di Prismatik (GPL-2.0-or-later), e fork foundation-sunshine di Sunshine pa AlkaidLab (GPL-3.0), ScreenCapture.NET (LGPL-2.1), RazerAmbilight (MIT), OpenRGBEffectsPlugin (GPL-2.0-or-later), Aurora (MIT) i alienfx-tools (MIT). Solamente dokumentashon, ningun kódigo GPL no ta inkluí.</value></data>
+  <data name="About_ScreenColorRefsDesc" xml:space="preserve"><value>E kaptura tras di iluminashon Koló di pantaya, lesá for di Prismatik (GPL-2.0-or-later), e fork foundation-sunshine di Sunshine pa AlkaidLab (GPL-3.0), ScreenCapture.NET (LGPL-2.1), RazerAmbilight (MIT), OpenRGBEffectsPlugin (GPL-2.0-or-later), Aurora (MIT) i alienfx-tools (MIT). Solamente dokumentashon, ningun kódigo GPL no ta inkluí.</value></data>
   <data name="About_ThemeArtVaderHelmetDesc" xml:space="preserve"><value>Un potrèt promoshonal di Lucasfilm pa Revenge of the Sith: e potrèt di e tema di Star Wars Dark Side. Hañá riba Wookieepedia.</value></data>
   <data name="About_ThemeArtLogosDesc" xml:space="preserve"><value>E logonan di Sonic the Hedgehog, The Lord of the Rings, Harry Potter, Star Wars, Star Trek: The Original Series i Star Trek: The Next Generation riba e potrètnan di e temanan di kuminsamentu. Hañá riba Wikimedia Commons, ku ta marka kada un komo un logo di teksto simpel den dominio públiko. Kada un ta e marka registrá di su doño.</value></data>
   <data name="About_ThemeArtHobbiton" xml:space="preserve"><value>Potret di tema: Hobbiton</value></data>
@@ -4588,7 +4593,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>skohe PadForge riba e pantaya V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>riba e pantaya V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>no a haña ningun pantaya</value></data>
-  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, ta warda un koló di lightbar</value></data>
+  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, no tin koló di lightbar</value></data>
   <data name="KeyboardScreens_Status_NoPicture_Format" xml:space="preserve"><value>{0}, no a skohe ningun potrèt</value></data>
   <data name="KeyboardScreens_LgsShared_Format" xml:space="preserve"><value>Miéntras Logitech Gaming Software ta kore, tur pantaya di e tipo aki ta mustra e potrèt konfigurá pa {0}.</value></data>
   <data name="DeviceType_KeyboardScreenKeys" xml:space="preserve"><value>Pantaya di teklado</value></data>
@@ -4737,7 +4742,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Dashboard_GameTelemetryDescription" xml:space="preserve"><value>Ta pone e telemetria ku wega di kore ta manda, i e memoria kompartí di Assetto Corsa, riba e fila di telemetria di wega na e página Aparatonan. Asigná su velosidat, pedalnan i marchanan manera kualke entrada, aktivá makronan kuné, òf purba nan den un Ekspreshon personalisá. Miéntras e ta skucha, e LED-nan di kambio di RPM di un stür ta lesa e wega for di aki tambe.</value></data>
   <data name="Dashboard_EnableGameTelemetry" xml:space="preserve"><value>Skucha telemetria di wega</value></data>
   <data name="Dashboard_GameTelemetryGame" xml:space="preserve"><value>Wega</value></data>
-  <data name="Dashboard_GameTelemetryGame_Tooltip" xml:space="preserve"><value>Detekshon outomátiko ta rekonosé e wega for di su paketenan. Si bo skohe Project CARS 2 i Automobilista 2, òf e simuladónan di trùk, e ta pone tambe e pòrt kaminda e wenganan ei semper ta manda.</value></data>
+  <data name="Dashboard_GameTelemetryGame_Tooltip" xml:space="preserve"><value>Detekshon outomátiko ta rekonosé e wega for di su paketenan. Si bo skohe Project CARS 2 i Automobilista 2, òf e simuladónan di trùk, e ta pone tambe e pòrt kaminda e weganan ei semper ta manda.</value></data>
   <data name="Dashboard_GameTelemetryPort" xml:space="preserve"><value>Pòrt di telemetria di wega</value></data>
   <data name="Dashboard_GameTelemetryForwardPort" xml:space="preserve"><value>Manda pa pòrt</value></data>
   <data name="Dashboard_GameTelemetryForwardPort_Tooltip" xml:space="preserve"><value>Ta kopia kada pakete pa e pòrt aki riba e PC aki, pa otro programa manera SimHub sigui risibí nan. 0 no ta manda nada.</value></data>
@@ -4745,7 +4750,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Dashboard_GameTelemetryFullSpeed_Tooltip" xml:space="preserve"><value>E velosidat ku ta move e eje di velosidat kompletamente.</value></data>
   <data name="Dashboard_GameTelemetryFormats" xml:space="preserve"><value>Formatonan personalisá…</value></data>
   <data name="Dashboard_GameTelemetryFormats_Tooltip" xml:space="preserve"><value>Ta deskribí e paketenan di un wega ku PadForge no konosé, kampo pa kampo.</value></data>
-  <data name="Dashboard_GameTelemetryFooter" xml:space="preserve"><value>Aktivá salida di telemetria den kada wega i pon'é manda na e PC i e pòrt aki. F1, e wenganan di Codemasters i EA SPORTS WRC ta usa 20777 si bo no kambi'é, Project CARS 2 i Automobilista 2 semper ta usa 5606, i e plugin di MrHokss pa e simuladónan di trùk ta usa 49001. Assetto Corsa i ACC no mester di pòrt.</value></data>
+  <data name="Dashboard_GameTelemetryFooter" xml:space="preserve"><value>Aktivá salida di telemetria den kada wega i pon'é manda na e PC i e pòrt aki. F1, e weganan di Codemasters i EA SPORTS WRC ta usa 20777 si bo no kambi'é, Project CARS 2 i Automobilista 2 semper ta usa 5606, i e plugin di MrHokss pa e simuladónan di trùk ta usa 49001. Assetto Corsa i ACC no mester di pòrt.</value></data>
   <data name="TwitchChat_AnyCommand" xml:space="preserve"><value>Kualke komando</value></data>
   <data name="Dashboard_TwitchChat" xml:space="preserve"><value>Chat di Twitch</value></data>
   <data name="Dashboard_TwitchChatDescription" xml:space="preserve"><value>Laga e hendenan ku ta wak bo stream hunga dor di tipiá den su chat. PadForge ta lesa e chat sin login i nunka ta publiká nada den dje.</value></data>
@@ -4770,8 +4775,8 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="TwitchChat_Status_NoChat_Format" xml:space="preserve"><value>Twitch no tin chat pa {0}. Kontrolá e nòmber di e kanal.</value></data>
   <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>Pousá.</value></data>
   <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>Agregá e adrès aki na OBS komo un fuente di browser.</value></data>
-  <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>E potrèt mester e Kontrol web i su adrès HTTP simpel. Aktivá Sirbi tambe HTTP simpel riba e página Kontrol web, bou di More. Solamente e PC aki ta sufisiente pa OBS riba e PC aki.</value></data>
-  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Spektadónan ta tuma turno ku !claim i ta salta un komando ku !skip. E 20 komando mas nobo ta warda den fila, i un komando ta toka máksimo 10 sekònde.</value></data>
+  <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>E potrèt mester e Kontrol web i su adrès HTTP simpel. Aktivá Sirbi tambe HTTP simpel riba e página Kontrol web, bou di Mas. Solamente e PC aki ta sufisiente pa OBS riba e PC aki.</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Spektadónan ta tuma turno ku !claim i ta salta un komando ku !skip. E 20 komando mas nobo ta warda den fila, i un komando ta dura máksimo 10 sekònde.</value></data>
   <data name="TwitchChat_ManageButton" xml:space="preserve"><value>Manehá komandonan di chat</value></data>
   <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>Komandonan di chat</value></data>
   <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>Kada palabra ta un botòn riba e fila Chat di Twitch. Un spektador ta tipiá e ku un signo di eksklamashon.</value></data>
@@ -4850,7 +4855,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Telemetry_Target_Brake" xml:space="preserve"><value>Fren (0 te 1)</value></data>
   <data name="Telemetry_Target_Handbrake" xml:space="preserve"><value>Fren di man (0 te 1)</value></data>
   <data name="Telemetry_Target_Steering" xml:space="preserve"><value>Direkshon (-1 te 1)</value></data>
-  <data name="Telemetry_Target_Driving" xml:space="preserve"><value>Ta maneha (no 0)</value></data>
+  <data name="Telemetry_Target_Driving" xml:space="preserve"><value>Ta manehá (no 0)</value></data>
   <data name="Macro_GameTelemetry" xml:space="preserve"><value>Telemetria di wega</value></data>
   <data name="Macro_ScriptValue" xml:space="preserve"><value>Balor di script</value></data>
   <data name="Macro_DeviceConnection" xml:space="preserve"><value>Konekshon di aparato</value></data>
@@ -4861,7 +4866,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Telemetry_Channel_Brake" xml:space="preserve"><value>Fren (%)</value></data>
   <data name="Telemetry_Channel_Handbrake" xml:space="preserve"><value>Fren di man (%)</value></data>
   <data name="Telemetry_Channel_Steering" xml:space="preserve"><value>Direkshon (-100 robes te 100 drechi)</value></data>
-  <data name="Telemetry_Channel_Driving" xml:space="preserve"><value>Ta maneha (1 òf 0)</value></data>
+  <data name="Telemetry_Channel_Driving" xml:space="preserve"><value>Ta manehá (1 òf 0)</value></data>
   <data name="MacroAction_Type_TriggerEffect" xml:space="preserve"><value>Efekto di trigger adaptivo</value></data>
   <data name="MacroAction_Type_TriggerEffectStop" xml:space="preserve"><value>Stòp efekto di trigger adaptivo</value></data>
   <data name="MacroAction_TriggerEffect_Tooltip" xml:space="preserve"><value>Ta toka un efekto di trigger adaptivo di DualSense riba e triggernan di e slot aki. E efektonan ta esnan ku mods di wega pa DSX ta manda.</value></data>
@@ -4897,14 +4902,14 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Pa un tempu fiho</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Te ora e stòp</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Tempu</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Ta toka riba tur DualSense, DualSense Edge i Flydigi Apex riba e slot aki. E efekto di trigger propio di un wega i esun di un mod di wega tin prioridat, i e konfigurashon di e karchi Trigger adaptivo ta bolbe ora e efekto kaba. Zonanan ta bai for di 0 na sosiego te 9 na hala kompleto. Bow, Galloping i Machine no ta efekto ofisial di DualSense, i un aktualisashon di firmware por kita nan. Kontrolnan di Xbox ku Tradusí vibrashon di trigger adaptivo aktivá ta sinti e efektonan ku ta vibrá komo vibrashon di trigger.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Ta toka riba tur DualSense, DualSense Edge i Flydigi Apex riba e slot aki. E efekto di trigger propio di un wega i esun di un mod di wega tin prioridat, i e konfigurashon di e karchi Trigger adaptivo ta bolbe ora e efekto kaba. Zonanan ta bai for di 0 na sosiego te 9 na hala kompleto. Bow, Galloping i Mashin no ta efekto ofisial di DualSense, i un aktualisashon di firmware por kita nan. Kontrolnan di Xbox ku Tradusí vibrashon di trigger adaptivo aktivá ta sinti e efektonan ku ta vibrá komo vibrashon di trigger.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} riba {1} pa {2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} riba {1} miéntras e ta primí</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} riba {1} te ora e stòp</value></data>
   <data name="MacroAction_TriggerEffectStop_Format" xml:space="preserve"><value>Stòp efekto di trigger riba {0}</value></data>
   <data name="MacroAction_Type_SetKeyColors" xml:space="preserve"><value>Pone kolónan di tekla</value></data>
   <data name="MacroAction_Type_ClearKeyColors" xml:space="preserve"><value>Kita kolónan di tekla</value></data>
-  <data name="MacroAction_SetKeyColors_Tooltip" xml:space="preserve"><value>Ta iluminá tekla ku un kolo riba e teklado i otro aparatonan ku e kontrol virtual aki ta iluminá: fiho, ku ta disparsé, òf ku ta konta bai abou un tekla pa biaha.</value></data>
+  <data name="MacroAction_SetKeyColors_Tooltip" xml:space="preserve"><value>Ta iluminá tekla ku un koló riba e teklado i otro aparatonan ku e kontrol virtual aki ta iluminá: fiho, ku ta disparsé, òf ku ta konta bai abou un tekla pa biaha.</value></data>
   <data name="MacroAction_ClearKeyColors_Tooltip" xml:space="preserve"><value>Ta terminá e akshonnan Pone kolónan di tekla ku ta kore riba e kontrol virtual aki ku ta iluminá un di e teklanan skohé aki, òf tur ora ningun no ta skohé.</value></data>
   <data name="MacroAction_ClearKeyColors_All" xml:space="preserve"><value>Kita tur koló di tekla</value></data>
   <data name="MacroAction_ClearKeyColors_Format" xml:space="preserve"><value>Limpia kolónan di tekla riba {0} lus</value></data>
@@ -4933,22 +4938,22 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Pad_Lighting_KeyColors_OtherGroup" xml:space="preserve"><value>Otro</value></data>
   <data name="Pad_Lighting_KeyColors_LightOrder_Format" xml:space="preserve"><value>{0}, número {1}</value></data>
   <data name="Dashboard_ScreenOverlay" xml:space="preserve"><value>Overlay di pantaya</value></data>
-  <data name="Dashboard_ScreenOverlayDescription" xml:space="preserve"><value>Un potrèt, un timer, e ora òf e kolo di un lightbar riba otro bentananan, sin mester di un pantaya di teklado.</value></data>
+  <data name="Dashboard_ScreenOverlayDescription" xml:space="preserve"><value>Un potrèt, un timer, e ora òf e koló di un lightbar riba otro bentananan, sin mester di un pantaya di teklado.</value></data>
   <data name="Dashboard_EnableScreenOverlay" xml:space="preserve"><value>Aktivá overlay di pantaya</value></data>
   <data name="Dashboard_ScreenOverlayChoose" xml:space="preserve"><value>Skohe Kiko e ta mustra…</value></data>
   <data name="Dashboard_ScreenOverlayWindowTitle" xml:space="preserve"><value>Overlay di pantaya di PadForge</value></data>
-  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Nada pa mustra ainda. Skohe kiko e ta mustra riba e página Overlay di pantaya, bou di Extras.</value></data>
+  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Nada pa mustra ainda. Skohe kiko e ta mustra riba e página Overlay di pantaya, bou di Ekstra.</value></data>
   <data name="MacroAction_ToggleScreenOverlay" xml:space="preserve"><value>Aktivá/desaktivá overlay di pantaya</value></data>
   <data name="KeyboardScreens_Kind_Overlay" xml:space="preserve"><value>Overlay di pantaya</value></data>
   <data name="KeyboardScreen_Hint_Off_Overlay" xml:space="preserve"><value>E overlay no ta mustra nada.</value></data>
   <data name="KeyboardScreen_Hint_ProfileName_Overlay" xml:space="preserve"><value>E overlay ta mustra e nòmber di e perfil aktivo i ta sigui kada kambio di perfil.</value></data>
-  <data name="KeyboardScreen_Hint_ProfileNumber_Overlay" xml:space="preserve"><value>E overlay ta mustra e lugá di e perfil aktivo den e lista di perfil. E perfil Default ta 0.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileNumber_Overlay" xml:space="preserve"><value>E overlay ta mustra e lugá di e perfil aktivo den e lista di perfil. E perfil Standard ta 0.</value></data>
   <data name="KeyboardScreen_Hint_ProfilePicture_Overlay" xml:space="preserve"><value>E overlay ta mustra e potrèt propio di e perfil aktivo, òf su nòmber ora e no tin ningun. Kada perfil ta warda su propio potrèt.</value></data>
   <data name="KeyboardScreen_Hint_Clock_Overlay" xml:space="preserve"><value>E overlay ta mustra e ora di dia.</value></data>
-  <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>E overlay ta mustra e oranan i minütnan desde ku e perfil aktivo a wòrdu aktivá. Un perfil ku ta mará na e programa di un wega ta wòrdu aktivá ora e wega kuminsá, p'esei e kuenta ta di e sesion ei. Bou di e perfil Default e ta konta for di ora e motor a kuminsá.</value></data>
+  <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>E overlay ta mustra e oranan i minütnan desde ku e perfil aktivo a wòrdu aktivá. Un perfil ku ta mará na e programa di un wega ta wòrdu aktivá ora e wega kuminsá, p'esei e kuenta ta di e sesion ei. Bou di e perfil Standard e ta konta for di ora e motor a kuminsá.</value></data>
   <data name="KeyboardScreen_Hint_Picture_Overlay" xml:space="preserve"><value>E overlay ta mustra un potrèt ku bo skohe, adaptá pa yena su bentana ku su proporshonnan wardá. Riba 100 porshento di zoom e ta mustra un parti di e potrèt, pa un mapa. E makro Move potrèt di pantaya di teklado ta move e parti ei, i asina tambe hala ku e boton robes di mouse miéntras PadForge ta na dilanti.</value></data>
-  <data name="KeyboardScreen_Hint_Stopwatch_Overlay" xml:space="preserve"><value>E overlay ta mustra e kronometro, ku e makro Stopwatch ta kuminsá, pausa i resetiá. E ta e mesun kronometro ku tur pantaya di teklado ta mustra.</value></data>
-  <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>E overlay ta mustra e kolo di e lightbar riba e DualShock 4 òf DualSense den e slot ku bo skohe aki, òf den e slot di mas abou ku un kolo. Te ora un kolo yega na un lightbar, e no ta mustra nada.</value></data>
+  <data name="KeyboardScreen_Hint_Stopwatch_Overlay" xml:space="preserve"><value>E overlay ta mustra e kronómetro, ku e makro Kronómetro ta kuminsá, pausa i resetiá. E ta e mesun kronómetro ku tur pantaya di teklado ta mustra.</value></data>
+  <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>E overlay ta mustra e koló di e lightbar riba e DualShock 4 òf DualSense den e slot ku bo skohe aki, òf den e slot di mas abou ku un koló. Te ora un koló yega na un lightbar, e no ta mustra nada.</value></data>
   <data name="Extras_Title" xml:space="preserve"><value>Ekstra</value></data>
   <data name="Extras_Subtitle" xml:space="preserve"><value>Funshonnan opshonal. Kada un ta keda fuera di kaminda te ora bo aktivá e.</value></data>
   <data name="Extras_OnCount_Format" xml:space="preserve"><value>{0} di {1} sendí</value></data>
@@ -4998,7 +5003,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Ta toka vibrashon di wega komo tono abou via bass shaker òf un subwoofer.</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Ta tene e palanka un tiki fo'i sentro pa wega keda mustra indikashon di kontrol</value></data>
   <data name="Pad_LockFeedback_FoldHint" xml:space="preserve"><value>Un señal ora e stür yega su límite</value></data>
-  <data name="Pad_Steering_LockFeedback_Subtitle" xml:space="preserve"><value>Ora un stick den un modo di direkshon, un input Inklinashon di movementu òf un input Mouse Travel yega na límite kompleto, toka un señal (vibrashon, trigger òf lightbar) pa bo sinti e límite. Pa standard tur ta apagá.</value></data>
+  <data name="Pad_Steering_LockFeedback_Subtitle" xml:space="preserve"><value>Ora un stick den un modo di direkshon, un input Inklinashon di movementu òf un input Rekorido di mouse yega na límite kompleto, toka un señal (vibrashon, trigger òf lightbar) pa bo sinti e límite. Pa standard tur ta apagá.</value></data>
   <data name="Pad_Steering_Lock_Rumble" xml:space="preserve"><value>Pulso di vibrashon na límite</value></data>
   <data name="Pad_Steering_Lock_TriggerVib" xml:space="preserve"><value>Vibrashon di trigger na límite</value></data>
   <data name="Pad_Steering_Lock_Lightbar" xml:space="preserve"><value>Pulso di lightbar na límite</value></data>
@@ -5026,7 +5031,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Pad_More_ImpulseTriggers" xml:space="preserve"><value>Fortalesa pa trigger, kambio di motor, vibrashon di trigger adaptivo, Forsa konstante</value></data>
   <data name="Pad_ImpulseTriggers_Subtitle" xml:space="preserve"><value>Ta manda komando di motor pa kada trigger (Xbox Impulse Triggers) for di e kontrol virtual na e kontrol físiko Xbox One, Elite òf Series asigná. Vibrashon di trigger guiá pa e wega ta pasa outomátikamente. E kontrolnan aki bou ta skala e forsa pa kada trigger.</value></data>
   <data name="Pad_ImpulseTriggers_Subtitle_Flydigi" xml:space="preserve"><value>Ta toka komando di motor pa kada trigger (Xbox Impulse Triggers) for di e kontrol virtual komo un vibrashon den e triggernan di e kontrol aki. Vibrashon di trigger guiá pa e wega ta pasa outomátikamente. E kontrolnan aki bou ta skala e forsa pa kada trigger.</value></data>
-  <data name="Pad_More_TouchpadMouse" xml:space="preserve"><value>Invertí, Momento, Respuesta, Akselerashon, lansamentu</value></data>
+  <data name="Pad_More_TouchpadMouse" xml:space="preserve"><value>Invertí, Impulso, Respuesta, Akselerashon, lansamentu</value></data>
   <data name="Menu_NewMenu" xml:space="preserve"><value>Menu nobo</value></data>
   <data name="Menu_AddCell" xml:space="preserve"><value>Agregá selda</value></data>
   <data name="Menu_RemoveLastCell" xml:space="preserve"><value>Kita e último selda</value></data>
@@ -5076,7 +5081,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Extras_Overlays_ProfileHint" xml:space="preserve"><value>E nòmber di e perfil ora e perfil kambia.</value></data>
   <data name="Extras_Overlays_ControllersOverlayHint" xml:space="preserve"><value>Si e kontrolnan virtual a sende òf paga djis awor, for di e atahó òf un makro.</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>E nòmber di un aparato asigná ora e deskonektá.</value></data>
-  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>E nòmber di un aparato asigná i e kontrolnan virtual ku e ta maneha, ora e konektá.</value></data>
+  <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>E nòmber di un aparato asigná i e kontrolnan virtual ku e ta manehá, ora e konektá.</value></data>
   <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>E nòmber di un aparato ora e konektá i ningun kontrol virtual ta us'é.</value></data>
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Tipo di aparato</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Durashon i salida</value></data>
@@ -5209,12 +5214,12 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Profiles_InFront_Match_Format" xml:space="preserve"><value>Na dilanti awor: {0}, ku ta karga {1}</value></data>
   <data name="Profiles_InFront_NoGames_Format" xml:space="preserve"><value>Na dilanti awor: {0}, i ningun perfil no tin un wega pone ainda</value></data>
   <data name="Profiles_ExternalControlTitle" xml:space="preserve"><value>Kontrol eksterno</value></data>
-  <data name="Profiles_ExternalControlDescription" xml:space="preserve"><value>Un launcher òf un script por kambia perfil via Automation. Un perfil kambiá asina ta keda te ora e programa suelta e òf bo mes kambia perfil.</value></data>
+  <data name="Profiles_ExternalControlDescription" xml:space="preserve"><value>Un launcher òf un script por kambia perfil via Outomatisashon. Un perfil kambiá asina ta keda te ora e programa suelta e òf bo mes kambia perfil.</value></data>
   <data name="Profiles_Automation_Off" xml:space="preserve"><value>Outomatisashon ta pagá</value></data>
-  <data name="Profiles_Automation_Commands" xml:space="preserve"><value>Automation ta aktivá: programa por kambia perfil</value></data>
-  <data name="Profiles_Automation_Read" xml:space="preserve"><value>Automation ta aktivá: programa por kambia perfil i lesa aparato i konfigurashon</value></data>
-  <data name="Profiles_Automation_SendInputs" xml:space="preserve"><value>Automation ta aktivá: programa por kambia perfil, lesa aparato i konfigurashon, i manda entrada</value></data>
-  <data name="Profiles_Automation_ChangeSettings" xml:space="preserve"><value>Automation ta aktivá: programa por kambia perfil, manda entrada i kambia konfigurashon</value></data>
+  <data name="Profiles_Automation_Commands" xml:space="preserve"><value>Outomatisashon ta aktivá: programa por kambia perfil</value></data>
+  <data name="Profiles_Automation_Read" xml:space="preserve"><value>Outomatisashon ta aktivá: programa por kambia perfil i lesa aparato i konfigurashon</value></data>
+  <data name="Profiles_Automation_SendInputs" xml:space="preserve"><value>Outomatisashon ta aktivá: programa por kambia perfil, lesa aparato i konfigurashon, i manda entrada</value></data>
+  <data name="Profiles_Automation_ChangeSettings" xml:space="preserve"><value>Outomatisashon ta aktivá: programa por kambia perfil, manda entrada i kambia konfigurashon</value></data>
   <data name="Profiles_OpenAutomation" xml:space="preserve"><value>Habri outomatisashon</value></data>
   <data name="Profiles_Card_LoadsFor_Format" xml:space="preserve"><value>Ta karga pa {0}</value></data>
   <data name="Profiles_Card_SetFor_Format" xml:space="preserve"><value>Poné pa {0}</value></data>
@@ -5243,12 +5248,12 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Battery_FullTitle" xml:space="preserve"><value>Kontrol karga kompletamente</value></data>
   <data name="Battery_FullText_Format" xml:space="preserve"><value>{0}: karga kompletamente</value></data>
   <data name="Settings_AssignOffer" xml:space="preserve"><value>Ofresimentu di asignashon</value></data>
-  <data name="Settings_AssignOfferDesc" xml:space="preserve"><value>Ora un aparato ta konektá miéntras e página di un kontrol virtual ta habrí, PadForge por ofresé pa asign'é aya, i Home por ofresé un aparato nobo su mes kontrol virtual. Nada no ta wòrdu asigná te ora bo aseptá un oferta. Teklado, mouse, touchpad i teklanan di media nunka no ta wòrdu ofresé.</value></data>
+  <data name="Settings_AssignOfferDesc" xml:space="preserve"><value>Ora un aparato ta konektá miéntras e página di un kontrol virtual ta habrí, PadForge por ofresé pa asign'é aya, i Inisio por ofresé un aparato nobo su mes kontrol virtual. Nada no ta wòrdu asigná te ora bo aseptá un oferta. Teklado, mouse, touchpad i teklanan di media nunka no ta wòrdu ofresé.</value></data>
   <data name="Settings_AssignOfferNew" xml:space="preserve"><value>Ofresé aparatonan nobo na e Kontrol virtual habrí</value></data>
   <data name="Settings_AssignOfferNew_Tooltip" xml:space="preserve"><value>Solamente aparatonan ku PadForge nunka no a mira promé. Aparatonan ku e konosé kaba ta konektá sin pregunta.</value></data>
   <data name="Settings_AssignOfferEmpty" xml:space="preserve"><value>Ofresé kualke aparato ku ta konektá ora e Kontrol virtual habrí no tin aparato</value></data>
   <data name="Settings_AssignOfferEmpty_Tooltip" xml:space="preserve"><value>Nobo òf konosí kaba. Una bes ku e kontrol virtual tin un aparato asigná, e pregunta aki no ta aparesé mas.</value></data>
-  <data name="Settings_AssignOfferHome_Tooltip" xml:space="preserve"><value>Home ta puntra un biaha tokante kada aparato nobo ku ningun kontrol virtual no ta usa. Usa e ta krea un kontrol virtual pa dje, i No awor ta terminá e oferta pa e aparato ei.</value></data>
+  <data name="Settings_AssignOfferHome_Tooltip" xml:space="preserve"><value>Inisio ta puntra un biaha tokante kada aparato nobo ku ningun kontrol virtual no ta usa. Usa e ta krea un kontrol virtual pa dje, i No awor ta terminá e oferta pa e aparato ei.</value></data>
   <data name="Pad_AssignOffer_Format" xml:space="preserve"><value>{0} a kaba di konektá. Asign'é na e kontrol virtual aki?</value></data>
   <data name="Settings_HIDMaestroLine" xml:space="preserve"><value>Ta krea e kontrolnan virtual.</value></data>
   <data name="Settings_WhatIsSent" xml:space="preserve"><value>Kiko ta wòrdu mandá</value></data>
@@ -5317,14 +5322,14 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Extras_Crosshair_OwnSize" xml:space="preserve"><value>Tamaño original di e potrèt</value></data>
   <data name="Extras_Crosshair_KeepProportions" xml:space="preserve"><value>Warda proporshon</value></data>
   <data name="Extras_Crosshair_KeepProportionsHint" xml:space="preserve"><value>Ora e ta desaktivá, e potrèt ta stira te na e hanchura i e haltura.</value></data>
-  <data name="Extras_Crosshair_Color" xml:space="preserve"><value>Kolo</value></data>
+  <data name="Extras_Crosshair_Color" xml:space="preserve"><value>Koló</value></data>
   <data name="Extras_Crosshair_Outline" xml:space="preserve"><value>Kontorno</value></data>
   <data name="Extras_Crosshair_OutlineWidth" xml:space="preserve"><value>Hanchura di kontorno</value></data>
-  <data name="Extras_Crosshair_OutlineColor" xml:space="preserve"><value>Kolo di kontorno</value></data>
+  <data name="Extras_Crosshair_OutlineColor" xml:space="preserve"><value>Koló di kontorno</value></data>
   <data name="Extras_Crosshair_Rotation" xml:space="preserve"><value>Rotashon</value></data>
   <data name="Extras_Crosshair_SmoothEdges" xml:space="preserve"><value>Rantnan suave</value></data>
   <data name="Extras_Crosshair_SmoothEdgesHint" xml:space="preserve"><value>Ora e ta desaktivá, kada rant ta kai riba pixel kompleto i ta keda skèrpi.</value></data>
-  <data name="Extras_Crosshair_PickColor" xml:space="preserve"><value>Mustra òf skonde e selektor di kolo</value></data>
+  <data name="Extras_Crosshair_PickColor" xml:space="preserve"><value>Mustra òf skonde e selektor di koló</value></data>
   <data name="Extras_Crosshair_Status_NoPicture" xml:space="preserve"><value>Ningun potrèt pa mustra</value></data>
   <data name="Extras_Crosshair_Status_OffDisplay" xml:space="preserve"><value>Pafó di su pantaya</value></data>
   <data name="Extras_Crosshair_Footer" xml:space="preserve"><value>Crosshair ta mustra riba wega den ventana i sin rant, i kleknan ta pasa dor di nan. Un wega den pantaya kompleto eksklusivo ta skonde nan, p'esei kore e den ventana òf sin rant. Un makro por mustra òf skonde un crosshair segun su number.</value></data>
@@ -5345,7 +5350,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Extras_Magnifier_Height" xml:space="preserve"><value>Altura</value></data>
   <data name="Extras_Magnifier_Border" xml:space="preserve"><value>Rant</value></data>
   <data name="Extras_Magnifier_BorderWidth" xml:space="preserve"><value>Hanchura di rant</value></data>
-  <data name="Extras_Magnifier_BorderColor" xml:space="preserve"><value>Kolo di rant</value></data>
+  <data name="Extras_Magnifier_BorderColor" xml:space="preserve"><value>Koló di rant</value></data>
   <data name="Extras_Magnifier_SpotlightSize" xml:space="preserve"><value>Tamaño di sírkulo</value></data>
   <data name="Extras_Magnifier_SpotlightDim" xml:space="preserve"><value>Skuridat</value></data>
   <data name="Extras_Magnifier_Failed" xml:space="preserve"><value>Windows no a kuminsá e lupa.</value></data>
@@ -5366,9 +5371,9 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="FlydigiScreen_Fit_Stretch" xml:space="preserve"><value>Stira na tamaño di e pantaya</value></data>
   <data name="FlydigiScreen_PictureFilter" xml:space="preserve"><value>Potrèt (*.png, *.jpg, *.bmp, *.gif)|*.png;*.jpg;*.jpeg;*.bmp;*.gif|Tur archivo (*.*)|*.*</value></data>
   <data name="FlydigiScreen_Send" xml:space="preserve"><value>Manda</value></data>
-  <data name="FlydigiScreen_Size_Format" xml:space="preserve"><value>Kuadro: {0}. Pa manda ta dura mas o ménos {1}.</value></data>
-  <data name="FlydigiScreen_Cut_Format" xml:space="preserve"><value>E kontrol ta aseptá máksimo {0} kuadro, pues e último {1} a keda afó.</value></data>
-  <data name="FlydigiScreen_Cut_One_Format" xml:space="preserve"><value>E kontrol ta aseptá máksimo {0} kuadro, pues e último kuadro a keda afó.</value></data>
+  <data name="FlydigiScreen_Size_Format" xml:space="preserve"><value>Frame: {0}. Pa manda ta dura mas o ménos {1}.</value></data>
+  <data name="FlydigiScreen_Cut_Format" xml:space="preserve"><value>E kontrol ta aseptá máksimo {0} frame, pues e último {1} a keda afó.</value></data>
+  <data name="FlydigiScreen_Cut_One_Format" xml:space="preserve"><value>E kontrol ta aseptá máksimo {0} frame, pues e último frame a keda afó.</value></data>
   <data name="FlydigiScreen_Note_Serial" xml:space="preserve"><value>Konektá e kontrol ku kabel. E ta reinisiá su mes mas o ménos 15 sekonde despues ku e potrèt ta aden.</value></data>
   <data name="FlydigiScreen_Note_Apex4" xml:space="preserve"><value>Konektá e kontrol ku kabel. Pa e envio, PadForge ta kambia e kontrol na modo Xbox i ta move e for di e driver Xbox di Windows pa WinUSB, despues e ta pone tur dos bèk.</value></data>
   <data name="FlydigiScreen_Apex4Confirm" xml:space="preserve"><value>PadForge lo kambia e kontrol na modo Xbox, move e pa WinUSB pa e envio, despues duna e bèk na e driver Xbox di Windows i kambia e bèk na modo DInput. Deskonektá tur otro kontrol Xbox 360 promé. Manda awor?</value></data>
@@ -5388,17 +5393,17 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>E pòrt di e pantaya no a habri. Sera Flydigi Space Station i manda atrobe.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>E pantaya a stòp di kontestá. Paga e kontrol i sende e atrobe ku su propio switch i manda atrobe.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>E pantaya a refusá e potrèt. Manda atrobe.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>E kontrol no a bolbe komo un kontrol Xbox 360, pues nada no a wordu mandá. Pone e bèk na modo DInput ku su propio switch i manda atrobe.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>E kontrol no a bolbe komo un kontrol Xbox 360, pues nada no a wòrdu mandá. Pone e bèk na modo DInput ku su propio switch i manda atrobe.</value></data>
   <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Deskonektá tur otro kontrol Xbox 360 i manda atrobe. E kambio di driver lo move nan tambe. Un kontrol ku a keda na modo Xbox ta bai bèk na modo DInput ku su propio switch.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>E kontrol na modo Xbox no a kontestá komo un Apex 4, pues nada no a wordu mandá i Windows tin e bèk. Pone e bèk na modo DInput ku su propio switch.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows no a move e kontrol pa WinUSB, pues nada no a wordu mandá. Pone e bèk na modo DInput ku su propio switch.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>E kontrol na modo Xbox no a kontestá komo un Apex 4, pues nada no a wòrdu mandá i Windows tin e bèk. Pone e bèk na modo DInput ku su propio switch.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows no a move e kontrol pa WinUSB, pues nada no a wòrdu mandá. Pone e bèk na modo DInput ku su propio switch.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>A stòp. Paga e kontrol i sende e atrobe ku su propio switch promé ku bo manda atrobe.</value></data>
-  <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>E pòrt di e pantaya no a habri, p'esei nada no a wordu mandá. Paga e kontrol i sende e atrobe ku su propio switch i manda atrobe.</value></data>
-  <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>E potrèt tin mas kuadro ku e pantaya di e kontrol aki por tene.</value></data>
+  <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>E pòrt di e pantaya no a habri, p'esei nada no a wòrdu mandá. Paga e kontrol i sende e atrobe ku su propio switch i manda atrobe.</value></data>
+  <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>E potrèt tin mas frame ku e pantaya di e kontrol aki por tene.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Un potrèt ta bayendo e kontrol aki kaba. Warda te ora e kaba.</value></data>
-  <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>E pantaya a pidi e potrèt na un adrès kaminda PadForge no ta skirbi, p'esei nada no a wordu mandá. Paga e kontrol i sende e atrobe ku su propio switch i manda atrobe.</value></data>
-  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>E potrèt a wordu mandá, pero e kontrol no a bolbe na modo DInput. Pon'é bèk ku su propio switch.</value></data>
-  <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>E kontrol no a aseptá e komando ku ta prepar'é, p'esei nada no a wordu mandá. Kontrolá ku e ta konektá i manda atrobe.</value></data>
+  <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>E pantaya a pidi e potrèt na un adrès kaminda PadForge no ta skirbi, p'esei nada no a wòrdu mandá. Paga e kontrol i sende e atrobe ku su propio switch i manda atrobe.</value></data>
+  <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>E potrèt a wòrdu mandá, pero e kontrol no a bolbe na modo DInput. Pon'é bèk ku su propio switch.</value></data>
+  <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>E kontrol no a aseptá e komando ku ta prepar'é, p'esei nada no a wòrdu mandá. Kontrolá ku e ta konektá i manda atrobe.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>E manda a stòp pa motibu di un eror den PadForge. E archivo di log tin e detayenan.</value></data>
   <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Ainda un potrèt ta bayendo pa e kontrol. Stòp e envio?</value></data>
   <data name="FlydigiScreen_KeepSending" xml:space="preserve"><value>Sigui manda</value></data>
@@ -5430,8 +5435,8 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Settings_ThemeRemoveTip" xml:space="preserve"><value>Kita for di e lista. E archivo ta keda kaminda e ta.</value></data>
   <data name="Settings_ThemeMissing" xml:space="preserve"><value>No a haña archivo</value></data>
   <data name="Settings_ThemeUnreadable" xml:space="preserve"><value>No por lesa</value></data>
-  <data name="Settings_ThemeFaultNote_Format" xml:space="preserve"><value>E archivo di “{0}” ta falta òf no por wòrdu lesá. PadForge ta mustra Dark te ora e bolbe.</value></data>
-  <data name="Settings_ThemeNotAThemeNote_Format" xml:space="preserve"><value>E archivo di “{0}” no ta kontené ningun tema di PadForge. PadForge ta mustra Dark te ora e kontené un.</value></data>
+  <data name="Settings_ThemeFaultNote_Format" xml:space="preserve"><value>E archivo di “{0}” ta falta òf no por wòrdu lesá. PadForge ta mustra “Skur” te ora e bolbe.</value></data>
+  <data name="Settings_ThemeNotAThemeNote_Format" xml:space="preserve"><value>E archivo di “{0}” no ta kontené ningun tema di PadForge. PadForge ta mustra “Skur” te ora e kontené un.</value></data>
   <data name="Settings_ThemeProfileNote_Format" xml:space="preserve"><value>E perfil “{0}” ta mustra e aparensia di su wega. Bo tema ta bolbe ora otro perfil ta aktivo.</value></data>
   <data name="Settings_ThemeFileFilter" xml:space="preserve"><value>Tema di PadForge (*.pftheme)|*.pftheme</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>E archivo ei no ta un tema di PadForge.</value></data>
@@ -5459,14 +5464,14 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="ThemeBuilder_MatchPicture" xml:space="preserve"><value>Adaptá na e potrèt</value></data>
   <data name="ThemeBuilder_MatchPictureTip" xml:space="preserve"><value>Ta saka e kuater kolónan for di e potrèt.</value></data>
   <data name="ThemeBuilder_Background" xml:space="preserve"><value>Fondo</value></data>
-  <data name="ThemeBuilder_BackgroundTip" xml:space="preserve"><value>E página. E bentana, e bara lateral, e kartanan i e liñanan ta grado mas kla òf mas skur di e kolo aki.</value></data>
+  <data name="ThemeBuilder_BackgroundTip" xml:space="preserve"><value>E página. E bentana, e bara lateral, e kartanan i e liñanan ta grado mas kla òf mas skur di e koló aki.</value></data>
   <data name="ThemeBuilder_Accent" xml:space="preserve"><value>Aksento</value></data>
   <data name="ThemeBuilder_AccentTip" xml:space="preserve"><value>Tur loke ta aktivo: e motor, e boton prinsipal, e elemento skohí.</value></data>
   <data name="ThemeBuilder_Secondary" xml:space="preserve"><value>Sekundario</value></data>
   <data name="ThemeBuilder_SecondaryTip" xml:space="preserve"><value>Balornan midí i markanan di aparato: frekuensianan, nivel di bateria, entradanan kru.</value></data>
   <data name="ThemeBuilder_Attention" xml:space="preserve"><value>Atenshon</value></data>
   <data name="ThemeBuilder_AttentionTip" xml:space="preserve"><value>Estadonan di spera: ta spera aparatonan, bateria abou, kambionan ku no a wòrdu wardá.</value></data>
-  <data name="ThemeBuilder_PickColor" xml:space="preserve"><value>Skohe un kolo</value></data>
+  <data name="ThemeBuilder_PickColor" xml:space="preserve"><value>Skohe un koló</value></data>
   <data name="ThemeBuilder_PictureFilter" xml:space="preserve"><value>Potrètnan (*.png, *.jpg, *.bmp, *.gif, *.webp)|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.webp|Tur archivo (*.*)|*.*</value></data>
   <data name="ThemeBuilder_PictureFailed" xml:space="preserve"><value>PadForge no por lesa e archivo ei komo potrèt.</value></data>
   <data name="ThemeBuilder_GameCredits_Format" xml:space="preserve"><value>Potrèt: arte di biblioteka di Steam pa {0}.</value></data>
@@ -5573,7 +5578,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>i {0} mas</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} di {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Si no tin kontesta den {0}, e ta konta komo no.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Ta traha ku OpenTrack i kualke tracker ku ta manda su output UDP òf ta skirbi memoria kompartí di FreeTrack 2.0, i ku un runtime OpenXR riba e mashin aki ku por kore un sesion den fondo.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Ta traha ku OpenTrack i kualke tracker ku ta manda e salida UDP di OpenTrack òf ta skirbi memoria kompartí di FreeTrack 2.0, i ku un runtime OpenXR riba e mashin aki ku por kore un sesion den fondo.</value></data>
   <data name="Settings_RecordProblem_Start" xml:space="preserve"><value>Kuminsá graba</value></data>
   <data name="Settings_RecordProblem_Stop_Format" xml:space="preserve"><value>Para di graba ({0})</value></data>
   <data name="Settings_RecordProblem_Elapsed_Format" xml:space="preserve"><value>{0}, {1}</value></data>
@@ -5624,7 +5629,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Mapping_MousePositionAnchor" xml:space="preserve"><value>Kuminsá unda e stür a kuminsá</value></data>
   <data name="Mapping_MousePositionAnchor_Tooltip" xml:space="preserve"><value>Ku un Input di stür, e stick ta midi for di unda e puntero tabata ora e stür a kuminsá, manera un stick riba pantaya di un telefòn ta kuminsá unda e dede ta toka. Pagá, e ta midi for di e sentro di e monitor di e puntero.</value></data>
   <data name="Mapping_AxisRelative" xml:space="preserve"><value>E eje aki ta move relativamente</value></data>
-  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>Pa un trackball òf un spinner ku ta reportá kuantu e a dera. Sendé, e eje ta tene un posishon manera Rekorido di mouse ta hasi i ta tuma e konfigurashon di rekorido. SDL ta lesa un kontrol genérico pa medio di DirectInput, ku ta lesa tur eje komo un posishon, p'esei e switch aki ta bisa kua eje ta move asina.</value></data>
+  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>Pa un trackball òf un spinner ku ta reportá kuantu e a bira. Ora esaki ta aktivá, e eje ta tene un posishon manera Rekorido di mouse ta hasi i ta tuma e konfigurashon di rekorido. SDL ta lesa un kontrol genérico pa medio di DirectInput, ku ta lesa tur eje komo un posishon, p'esei e switch aki ta bisa kua eje ta move asina.</value></data>
   <data name="Mapping_MouseTravelCounts_Centimeters" xml:space="preserve"><value>{0}, {1} cm</value></data>
   <data name="Mapping_Preview" xml:space="preserve"><value>Vista previo</value></data>
   <data name="Mapping_Preview_Tooltip" xml:space="preserve"><value>Ta mustra kon e famia aki ta sigui bo mes mouse. Nada no ta asigná te ora bo skoh'é.</value></data>
@@ -5647,7 +5652,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions i DependencyInjection.Abstractions, riba kua e MCP C# SDK ta konstruí, dor di Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Referensia di Remote Play</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Kon Remote Play ta manda e imagen i e zonido, ta risibí input i ta konektá, lesá for di Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) i su nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) i ZeroTier (MPL-2.0). Solamente dokumentashon, ningun kódigo no ta inkluí.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Kon Remote Play ta manda e imagen i e zonido, ta risibí input i ta konektá, lesá for di Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) i su nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) i ZeroTier (MPL-2.0). Solamente dokumentashon, ningun kódigo no ta inkluí.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Referensia di RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>E overlay-nan mustrá via RivaTuner Statistics Server, skirbí den e struktura di RTSSSharedMemory.h di RivaTuner SDK (sin lisensia publiká) manera CapFrameX (MIT) i RTSSSharedMemoryNET (LGPL-3.0) ta skirbi'é, i manera Handheld Companion i steam-deck-tools (CC BY-NC-SA 4.0) ta manehá'é. Solamente dokumentashon, ningun kódigo no ta inkluí.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Referensia di firmante di programa</value></data>
@@ -5671,7 +5676,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Mapping_Stage_Soft" xml:space="preserve"><value>Hala suave</value></data>
   <data name="Mapping_Stage_Full" xml:space="preserve"><value>Hala kompleto</value></data>
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>E ta kuminsá e programa aki ora e karga: {0}.</value></data>
-  <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD a skonde e kontrol aki for di wega. Sende Hide from Games pa e riba e página Aparatonan.</value></data>
+  <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD a skonde e kontrol aki for di wega. Sende Skonde for di wega pa e riba e página Aparatonan.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge no tin un konfigurashon asina: {0}</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Un kontrol virtual di Xbox no tin movementu. Skohe un tipo di kontrol PlayStation òf Nintendo pa manda movementu.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows a bolbe na e perfil aki for di {0} riba un boton. Pa hasi esei den PadForge, agregá un Profile Shortcut pa e perfil aki riba e página Perfilnan.</value></data>
@@ -5728,7 +5733,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Kualke input riba un aparato asigná na e slot aki, inkluyendo un gesto di touchpad òf un selda di menu, òf dos tené huntu. E mesun input ta sera e teklado, ku eksepshon si un kontrol di teklado ta us'é tambe. Bashí ta nifiká ku e teklado no tin un input propio ku ta habri e.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Reset Ta habri ku</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Habri pa kaha di teksto</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Den aplikashonnan di Windows i den webbrowser, sin botòn. Wega ta pinta nan mes kaha di teksto, pesei den un wega e ta habri ku e input ariba, òf ku su kapa ora Kapa ta tene e menu habrí ta aktivá.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Den aplikashonnan di Windows i den webbrowser, sin botòn. Wega ta pinta nan mes kaha di teksto, i esakinan no ta habri e teklado.</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Kontrolnan di teklado</value></data>
   <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Distribushon {0}, kontrolnan: {1}</value></data>
   <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>Lesá for di e kontrolnan físiko asigná na e slot aki. Kada kontrol ta tuma un botòn, un direkshon di eje, un hat, un touchpad, òf dos tené huntu, riba kualke di nan. Un eje ta primi un tekla na su Zona morto di eje pa botòn. Gesto i selda di menu ta para miéntras e teklado ta tene e kontrol keto, pesei ta Ta habri ku so ta tuma nan. Klek riba un botòn di grabashon i primi e input, òf tene un input i primi un di dos pa un kombinashon. Asigná tur ta grabá nan na òrdu.</value></data>
@@ -5753,7 +5758,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Menu_SymbolsPage" xml:space="preserve"><value>Página di símbolo</value></data>
   <data name="Menu_SymbolsPage_Tip" xml:space="preserve"><value>E karakternan riba e página di símbolo di e teklado. Nan ta skirbi komo karakter Unicode.</value></data>
   <data name="Menu_Reset_Symbols" xml:space="preserve"><value>Reset página di símbolo</value></data>
-  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>E filanan ku tur menu tin kaba. Hala e bara di ariba òf e eskina di e teklado, òf tene Move the Keyboard, ta konfigurá nan tambe.</value></data>
+  <data name="Menu_Keyboard_Overlay_Caption" xml:space="preserve"><value>E filanan ku tur menu tin kaba. Hala e bara di ariba òf e eskina di e teklado, òf tene Move e teklado, ta konfigurá nan tambe.</value></data>
   <data name="Osk_Title" xml:space="preserve"><value>Teklado riba pantaya</value></data>
   <data name="Osk_Control_TypeKey" xml:space="preserve"><value>Skirbi tekla</value></data>
   <data name="Osk_Control_Space" xml:space="preserve"><value>Spasio</value></data>
@@ -5841,7 +5846,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Overlay di pantaya {0}</value></data>
   <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Agregá overlay</value></data>
   <data name="ScreenOverlay_Blank_NoPicture" xml:space="preserve"><value>Ningun potrèt skohí.</value></data>
-  <data name="ScreenOverlay_Blank_NoLightbar" xml:space="preserve"><value>No tin kolo di lightbar di DualShock 4 òf DualSense pa mustra.</value></data>
+  <data name="ScreenOverlay_Blank_NoLightbar" xml:space="preserve"><value>No tin koló di lightbar di DualShock 4 òf DualSense pa mustra.</value></data>
   <data name="Macro_KeyboardScreen_Overlay" xml:space="preserve"><value>Overlay</value></data>
   <data name="Macro_KeyboardScreen_EveryOverlay" xml:space="preserve"><value>Tur overlay</value></data>
   <data name="MacroAction_ToggleScreenOverlay_Format" xml:space="preserve"><value>Aktivá/desaktivá overlay di pantaya {0}</value></data>
@@ -5892,16 +5897,16 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>Kopiá.</value></data>
   <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>No kopiá. Windows no a laga PadForge usa e klipbòrt.</value></data>
   <data name="Extras_Automation_Message_Format" xml:space="preserve"><value>Konektá ku PadForge, e programa di asignashon di kontrol riba mi PC. E ta un server MCP lokal ku ta kore riba stdio: e kòmando ta {0}, ku e argumento --mcp. Komo konfigurashon JSON: {1} Ora bo ta konektá, yama su tool di status promé, despues puntra mi kiko mi ke konfigurá, por ehèmpel: “Mustra mi kaminda pa asigná e triggernan di mi kontrol.”</value></data>
-  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>Den PadForge, Outomatisashon ta pagá awor: sende e promé bou di Extras, Outomatisashon.</value></data>
+  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>Den PadForge, Outomatisashon ta pagá awor: sende e promé bou di Ekstra, Outomatisashon.</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>Programanan permití</value></data>
   <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>Un programa ku ke Lesa òf mas ta puntra un biaha, e promé biaha ku e konektá, i ta haña e nivel ku e pidi, te na e nivel ariba. Un asistente ku bo agregá ariba ta permití pa esei.</value></data>
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}. {1}. {2}</value></data>
   <data name="Automation_Allowed_ConnectedNow" xml:space="preserve"><value>Konektá awor.</value></data>
   <data name="Automation_Allowed_LastUsed_Format" xml:space="preserve"><value>Último uso {0}.</value></data>
   <data name="Automation_Allowed_NeverUsed" xml:space="preserve"><value>No usá ainda.</value></data>
-  <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Konektá: {0}. Klek pa habri Automation.</value></data>
-  <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Riba e PC aki: {0}. For di web: {1}. Klek pa habri Automation.</value></data>
-  <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Konektá for di web: {0}. Klek pa habri Automation.</value></data>
+  <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Konektá: {0}. Klek pa habri Outomatisashon.</value></data>
+  <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Riba e PC aki: {0}. For di web: {1}. Klek pa habri Outomatisashon.</value></data>
+  <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Konektá for di web: {0}. Klek pa habri Outomatisashon.</value></data>
   <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Ta wak e PC aki: {0}. Klik pa habri Remote Play.</value></data>
   <data name="Main_Watched_Format" xml:space="preserve"><value>Ta wak e PC aki: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>Asignashon SDL</value></data>
@@ -6082,7 +6087,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Web_SignIn_Code" xml:space="preserve"><value>Riba bo PC, e karchi di pregunta di PadForge ta puntra tokante e drentamentu aki. Permití e einan solamente si e karchi ta mustra e kódigo aki:</value></data>
   <data name="Web_SignIn_Moves" xml:space="preserve"><value>E página aki ta sigui su mes ora bo kontestá riba e PC.</value></data>
   <data name="Web_SignIn_LocalWarning" xml:space="preserve"><value>E drentamentu aki ta bolbe na un programa riba bo PC, i kualke programa einan por reklamá e adrès ei.</value></data>
-  <data name="Web_SignIn_NotAccepting" xml:space="preserve"><value>PadForge no ta aseptá un asistente di web nobo awor. Riba bo PC, habri PadForge, bai na Ekstra, Automation, i bou di Asistentenan riba web primi Kuminsá aseptá. Despues drenta atrobe.</value></data>
+  <data name="Web_SignIn_NotAccepting" xml:space="preserve"><value>PadForge no ta aseptá un asistente di web nobo awor. Riba bo PC, habri PadForge, bai na Ekstra, Outomatisashon, i bou di Asistentenan riba web primi Kuminsá aseptá. Despues drenta atrobe.</value></data>
   <data name="Web_SignIn_CannotGoOn" xml:space="preserve"><value>E drentamentu aki no por sigui. Agregá e adrès di PadForge den e asistente atrobe i drenta.</value></data>
   <data name="Web_SignIn_Expired" xml:space="preserve"><value>E drentamentu aki a terminá. Drenta atrobe for di e asistente.</value></data>
   <data name="Web_Helper_Why_NotStarted" xml:space="preserve"><value>Windows no a kuminsá e</value></data>
@@ -6152,9 +6157,9 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Net_Add_Level" xml:space="preserve"><value>Nivel</value></data>
   <data name="Net_Add_Make" xml:space="preserve"><value>Traha yabi</value></data>
   <data name="Net_Add_NoName" xml:space="preserve"><value>Dun'é un nòmber.</value></data>
-  <data name="Net_Add_Full_Format" xml:space="preserve"><value>PadForge ta warda máksimo {0} klave di red. Anulá un promé.</value></data>
+  <data name="Net_Add_Full_Format" xml:space="preserve"><value>PadForge ta warda máksimo {0} klave di red. Revoká un promé.</value></data>
   <data name="Net_Key_Title_Format" xml:space="preserve"><value>E klave pa {0}</value></data>
-  <data name="Net_Key_Subtitle" xml:space="preserve"><value>E ta mustra esaki un biaha so. PadForge ta warda solamente su hash, p'esei kopia e awor. Anulá bou di Asistentenan riba e red aki ta kab'é.</value></data>
+  <data name="Net_Key_Subtitle" xml:space="preserve"><value>E ta mustra esaki un biaha so. PadForge ta warda solamente su hash, p'esei kopia e awor. Revoká bou di Asistentenan riba e red aki ta kab'é.</value></data>
   <data name="Net_Key_Label" xml:space="preserve"><value>Klave</value></data>
   <data name="Net_Key_For" xml:space="preserve"><value>Pa</value></data>
   <data name="Net_Key_Other" xml:space="preserve"><value>Kualke otro host</value></data>
@@ -6171,8 +6176,8 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Reach_All" xml:space="preserve"><value>Tur PadForge</value></data>
   <data name="Reach_Own" xml:space="preserve"><value>Solamente su mes aparatonan i esakinan</value></data>
   <data name="Reach_Pick" xml:space="preserve"><value>Skohe aparatonan…</value></data>
-  <data name="Reach_Line_Format" xml:space="preserve"><value>Ta maneha su mes aparatonan i {0}. E ta sigui lesa tur aparato.</value></data>
-  <data name="Reach_Line_Own" xml:space="preserve"><value>Ta maneha su mes aparatonan so. E ta sigui lesa tur aparato.</value></data>
+  <data name="Reach_Line_Format" xml:space="preserve"><value>Ta manehá su mes aparatonan i {0}. E ta sigui lesa tur aparato.</value></data>
+  <data name="Reach_Line_Own" xml:space="preserve"><value>Ta manehá su mes aparatonan so. E ta sigui lesa tur aparato.</value></data>
   <data name="Reach_LocalCommands" xml:space="preserve"><value>Komando for di e liña di komando ta sigui alkansá PadForge, manera nan ta hasi pa tur programa.</value></data>
   <data name="Automation_Consent_OwnDevices" xml:space="preserve"><value>E ta pidi pa manehá solamente su mes aparatonan.</value></data>
   <data name="Automation_Consent_AsksOnceReach" xml:space="preserve"><value>E ta puntra un biaha. Bo por kit'é òf kambia su alkanse riba e página Outomatisashon.</value></data>
@@ -6210,7 +6215,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Answer_Pair_NotHidden" xml:space="preserve"><value>Windows no a skonde e bentana aki for di kaptura di pantaya, p'esei e no ta mustra ningun kódigo.</value></data>
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>E kódigo skirbí ta será despues di sinku purba fayá. E kódigo QR ta traha ainda te {0}.</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>E kódigo a vense. Pair a Device ta traha un nobo.</value></data>
-  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge ta warda máksimo {0} klave di red. Anul'é promé.</value></data>
+  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge ta warda máksimo {0} klave di red. Revok'é promé.</value></data>
   <data name="Settings_PollingLevel_PowerSaver" xml:space="preserve"><value>Ahorro di energia</value></data>
   <data name="Settings_PollingLevel_Light" xml:space="preserve"><value>Liviano</value></data>
   <data name="Settings_PollingLevel_Balanced" xml:space="preserve"><value>Balansá</value></data>
@@ -6344,7 +6349,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Settings_RecordProblem_FolderIsLink" xml:space="preserve"><value>E mapa di grabashon ta un link na otro lugá, ku PadForge no ta sigui.</value></data>
   <data name="Settings_RecordProblem_Busy" xml:space="preserve"><value>E último grabashon ainda ta wòrdu kompletá.</value></data>
   <data name="Settings_RecordProblem_NothingKept" xml:space="preserve"><value>Tene e último 60 sekònde ta desaktivá, p'esei no tin nada pa warda.</value></data>
-  <data name="Settings_RecordProblem_LeftOver_Format" xml:space="preserve"><value>Un grabashon ku PadForge no a para ta warda pa bo lesa e riba Home: {0}</value></data>
+  <data name="Settings_RecordProblem_LeftOver_Format" xml:space="preserve"><value>Un grabashon ku PadForge no a para ta warda pa bo lesa e riba Inisio: {0}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinute" xml:space="preserve"><value>Tene e último 60 sekònde</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Miéntras e motor ta kore, e ta tene den memoria e último minüt di loke un grabashon ta kontené, pa un problema ku ta bin un biaha pa anochi. Warda e último 60 sekònde ta habri e pa bo lesa promé ku bo warda e.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Warda e último 60 sekònde</value></data>
@@ -6356,7 +6361,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Settings_RecordProblem_WhatToRecord" xml:space="preserve"><value>Kiko pa graba</value></data>
   <data name="Settings_RecordProblem_WhatToRecord_Hint" xml:space="preserve"><value>Tur parti ta aktivá pa default. Un parti desaktivá ta keda afó di e siguiente grabashon, i e archivo ta bisa kua parti e ta kontené.</value></data>
   <data name="Settings_RecordProblem_KeepLastMinute_Hint" xml:space="preserve"><value>Pa un problema ku ta bin un biaha pa anochi.</value></data>
-  <data name="Settings_RecordProblem_Waiting" xml:space="preserve"><value>E grabashon ta warda pa bo lesa e riba Home.</value></data>
+  <data name="Settings_RecordProblem_Waiting" xml:space="preserve"><value>E grabashon ta warda pa bo lesa e riba Inisio.</value></data>
   <data name="Recording_Part_Summary" xml:space="preserve"><value>Resúmen</value></data>
   <data name="Recording_Part_SettingsAndDevices" xml:space="preserve"><value>Konfigurashon i aparatonan</value></data>
   <data name="Recording_Part_Input" xml:space="preserve"><value>Entrada</value></data>
@@ -6407,7 +6412,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Review_Scrub_Unread" xml:space="preserve"><value>Kontrol di limpiesa: PadForge no por a lesa e partinan ku bo ta tene, p'esei Warda ta keda desaktivá.</value></data>
   <data name="Review_SaveNotWritten" xml:space="preserve"><value>Windows no a laga e archivo wòrdu skirbí einan.</value></data>
   <data name="Review_SaveNotOwn" xml:space="preserve"><value>PadForge no a aseptá e archivo aki komo un grabashon di su mes.</value></data>
-  <data name="Review_Footnote" xml:space="preserve"><value>Wardá komo bo, e promé biaha den bo karpeta Downloads, despues kaminda bo a warda último, i mustrá den Explorer. Un grabashon ku ta para miéntras ningun hende no ta na e página (su límite, un makro, un programa, e herment di asistente òf --record stop) ta warda pa e revishon aki riba Home, i ta wòrdu eliminá despues di 7 dia si e no wòrdu wardá. Un programa ta haña sa ku e ta warda, nunka unda.</value></data>
+  <data name="Review_Footnote" xml:space="preserve"><value>Wardá komo bo, e promé biaha den bo karpeta Downloads, despues kaminda bo a warda último, i mustrá den Explorer. Un grabashon ku ta para miéntras ningun hende no ta na e página (su límite, un makro, un programa, e herment di asistente òf --record stop) ta warda pa e revishon aki riba Inisio, i ta wòrdu eliminá despues di 7 dia si e no wòrdu wardá. Un programa ta haña sa ku e ta warda, nunka unda.</value></data>
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>Un grabashon di problema di {0} ta warda pa bo lesa e.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Revisá</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>{0:N0} fila pa otro sistema ta wòrdu pasá por haltu.</value></data>
@@ -6536,12 +6541,12 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>E konfigurashon aki no a wòrdu importá: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD a impedí e inputnan aki di yega na Windows. Sende Consume Mapped Inputs pa {0} riba e página Aparatonan, loke ta para esnan ku e perfil aki ta asigná.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Den reWASD, {0} ta yega na Windows ainda pasobra e archivo ta asign'é sin un unmap. Ku Consume Mapped Inputs sendé, PadForge ta tene e atras.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Su submenunan a bira menu riba nan mes. Kada un ta habri ora bo empuha e stick na su slot i lag'é bolbe na sentro.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Ta konfirmá ora e stick bolbe na sentro òf e kapa kaba. E boton Apply di reWASD no ta wòrdu usá.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Su submenunan a bira menu riba nan mes. Kada un ta habri ora bo larga na su slot.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Ta konfirmá ora bo larga òf ora e kapa kaba. E boton Apply di reWASD no ta wòrdu usá.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>E archivo aki ta tene dos kontrol separá. Den PadForge, kualke kontrol riba e slot ta aktivá e asignashonnan aki.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>E velosidat di movementu òf e flick no a wòrdu importá.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Esakinan no a wòrdu importá. Konfigurá nan bou di Movementu i toke.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Nada den e archivo aki ta habri e kapa aki. Bou di Asignashonnan, klik drechi riba e kapa i skohe Configure Activator.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Nada den e archivo aki ta habri e kapa aki. Bou di Asignashonnan, klik drechi riba e kapa i skohe Konfigurá aktivadó.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge ta lesa Gyro Left i Right for di roll i Lean for di yaw, e default di reWASD. E Preferences di reWASD por kambia e dos di lugá, i e archivo aki no ta bisa si nan a wòrdu kambiá.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Den modo Tilt, Lean di reWASD ta un bolta rònt di e eje vertikal, i un sensor di movementu no ta duna ningun angulo pa e bolta ei.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge ta lesa un diagonal di touchpad komo dos direkshon na mes momentu, loke e touchpad ta reportá solamente ora su Modo di D-pad bou di Movementu i toke ta 8-Way.</value></data>

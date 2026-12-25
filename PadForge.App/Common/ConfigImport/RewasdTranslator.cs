@@ -99,7 +99,6 @@ namespace PadForge.Common.ConfigImport
         private int _mouseRemaps;
         private readonly List<(JsonElement Pad, int Id)> _virtualPads = new();
         private int _firstVirtualId = 1;
-        private bool _noted;
 
         /// <summary>Per layer, whether the gyro is in Tilt mode (the gyro
         /// entry's "tilt"). A layer with no gyro entry takes Base's.</summary>
@@ -1463,9 +1462,8 @@ namespace PadForge.Common.ConfigImport
         /// come across. Radial menu navigation returns nothing: PadForge's
         /// menus read their host directly. Only Back returns a step, when it
         /// has a sub-menu to leave.</summary>
-        private List<Step> ParseSteps(JsonElement mapping, int shift, string path, IReadOnlyList<ImportInput> inputs, out bool notes)
+        private List<Step> ParseSteps(JsonElement mapping, int shift, string path, IReadOnlyList<ImportInput> inputs)
         {
-            notes = false;
             var steps = new List<Step>();
             foreach (var s in Arr(mapping, "macros"))
             {
@@ -1489,10 +1487,7 @@ namespace PadForge.Common.ConfigImport
                         string dir = Str(m, "direction");
                         o = ImportOutput.MouseMove(dir is "left" or "right", dir is "left" or "up");
                         if (Has(m, "value", out _) || Flag(m, "flick"))
-                        {
                             _b.Partial(ImportReasons.MoveSpeed, path, o.Label, o.Target);
-                            notes = true;
-                        }
                     }
                     else if (Has(m, "wheel", out _))
                     {
@@ -1525,10 +1520,7 @@ namespace PadForge.Common.ConfigImport
                     // The schema's relative stick form carries a compensation
                     // switch no public source gives a meaning, so it is named.
                     if (Flag(g, "compensation"))
-                    {
                         _b.Partial(ImportReasons.ControllerSetting, path, o.Label, o.Target, "compensation");
-                        notes = true;
-                    }
                     steps.Add(new Step { Output = o, Action = Str(g, "action"), Pulse = Flag(g, "pulsation") });
                 }
                 else if (Has(s, "pause", out var p))
@@ -1549,16 +1541,11 @@ namespace PadForge.Common.ConfigImport
                         steps.Add(new Step { Kind = StepKind.Raw, Raw = a });
                     // A rumble step's "macro" switch has no published meaning.
                     if (Flag(r, "macro"))
-                    {
                         _b.Partial(ImportReasons.ControllerSetting, path, "Rumble", "", "macro");
-                        notes = true;
-                    }
                 }
                 else if (Has(s, "command", out var cmd))
                 {
-                    _noted = false;
                     var action = CommandAction(Int(cmd, "id"), shift, path, inputs);
-                    notes |= _noted;
                     if (action != null)
                     {
                         // A Back button is named by what it does, since the
@@ -1620,7 +1607,6 @@ namespace PadForge.Common.ConfigImport
             if (!_commands.TryGetValue(id, out var cmd))
             {
                 _b.Skipped(ImportReasons.UnknownCommand, path, id.ToString(CultureInfo.InvariantCulture), id.ToString(CultureInfo.InvariantCulture));
-                _noted = true;
                 return null;
             }
             int type = Int(cmd, "type");
@@ -1682,7 +1668,6 @@ namespace PadForge.Common.ConfigImport
                     // is the user's to set, since reWASD keeps it in its own
                     // settings and not in the config.
                     _b.Partial(ImportReasons.Crosshair, path, name, "ToggleCrosshair");
-                    _noted = true;
                     return new ActionData
                     {
                         Type = MacroActionType.ToggleCrosshair,
@@ -1692,16 +1677,16 @@ namespace PadForge.Common.ConfigImport
                     // Back leaves a sub-menu for the ring that holds it, which
                     // is the shift's top one: reWASD nests no deeper.
                     return new ActionData { Type = MacroActionType.OpenMenu, OpenMenuId = ring.MenuId };
+                case 133:
+                    // Back in a ring with no sub-menu closes it without a pick,
+                    // and that has no counterpart.
+                    _b.Skipped(ImportReasons.UnknownCommand, path, name, name);
+                    return null;
                 case >= 130 and <= 137:
                     // Radial navigation. PadForge's menu reads its host itself,
-                    // and the first direction names which host that is. Back in
-                    // a ring with no sub-menu closes it without a pick, and
-                    // that has no counterpart.
-                    if (inputs.Count > 0 && _shiftType.TryGetValue(shift, out var st) && st == "radialMenu")
-                    {
-                        if (type is 134 or 135 or 136 or 137) NoteRadialHost(shift, inputs[0]);
-                        _noted = true;
-                    }
+                    // and the four directions name which host that is.
+                    if (type >= 134 && inputs.Count > 0 && _shiftType.TryGetValue(shift, out var st) && st == "radialMenu")
+                        NoteRadialHost(shift, inputs[0]);
                     return null;
                 case >= 1000 and <= 1999:
                 {
@@ -1714,21 +1699,31 @@ namespace PadForge.Common.ConfigImport
                 }
                 default:
                     _b.Skipped(ImportReasons.UnknownCommand, path, name, name);
-                    _noted = true;
                     return null;
             }
         }
 
+        /// <summary>Notes the control a layer's rings are steered with, from an
+        /// input the file maps to one of a menu's four directions. A menu has
+        /// one such control and a file can map several: the left stick comes
+        /// first, then the right stick, then the first of the others.</summary>
         private void NoteRadialHost(int shift, ImportInput input)
         {
             string host = input.Descriptor switch
             {
-                "Gamepad LeftStickX" or "Gamepad LeftStickY" => "Gamepad LeftStick",
-                "Gamepad RightStickX" or "Gamepad RightStickY" => "Gamepad RightStick",
+                // A stick the file turns gives its directions by its ring.
+                "Gamepad LeftStickX" or "Gamepad LeftStickY" or "Gamepad LeftStickRing" => "Gamepad LeftStick",
+                "Gamepad RightStickX" or "Gamepad RightStickY" or "Gamepad RightStickRing" => "Gamepad RightStick",
+                "Gamepad DPadUp" or "Gamepad DPadDown" or "Gamepad DPadLeft" or "Gamepad DPadRight" => "Gamepad DPad",
+                "Gamepad ButtonA" or "Gamepad ButtonB" or "Gamepad ButtonX" or "Gamepad ButtonY" => "Gamepad Diamond",
+                string d when d.StartsWith("Touchpad 0 DPad", StringComparison.Ordinal) => "Touchpad 0",
+                string d when d.StartsWith("Touchpad 1 DPad", StringComparison.Ordinal) => "Touchpad 1",
                 _ => null,
             };
+            if (host == null) return;
+            static int Rank(string h) => h == "Gamepad LeftStick" ? 2 : h == "Gamepad RightStick" ? 1 : 0;
             string layer = LayerOf(shift);
-            if (host != null && (!_radialHost.TryGetValue(layer, out var existing) || existing == "Gamepad RightStick"))
+            if (!_radialHost.TryGetValue(layer, out var noted) || Rank(host) > Rank(noted))
                 _radialHost[layer] = host;
         }
 
@@ -1867,7 +1862,7 @@ namespace PadForge.Common.ConfigImport
         private void LowerMacros(JsonElement mapping, int shift, int maskId, List<ImportInput> inputs,
             string type, string mode, JsonElement activator, string path, string description)
         {
-            var steps = ParseSteps(mapping, shift, path, inputs, out bool notes);
+            var steps = ParseSteps(mapping, shift, path, inputs);
             if (steps.Count == 0) return;
 
             // An expert activator's wait before it fires: a row has nowhere to
@@ -1893,7 +1888,6 @@ namespace PadForge.Common.ConfigImport
             bool zone = type.StartsWith("zone", StringComparison.Ordinal);
 
             var (trigger, holdMs, doubleMs, deferred) = TriggerFor(type, shift, maskId, activator);
-            bool plain = steps.All(s => s.Kind == StepKind.Output && s.Action == null && !s.Pulse);
             bool expertMacro = Has(activator, "params", out var ps) && Flag(ps, "macro");
 
             ImportMacro Macro(MacroTriggerMode m, MacroRepeatMode repeat, IReadOnlyList<ActionData> actions) => new()
@@ -1910,13 +1904,16 @@ namespace PadForge.Common.ConfigImport
                 Actions = actions,
             };
 
+            static bool Waits(Step s) => s.Raw?.Type == MacroActionType.Delay;
+            static bool Breaks(Step s) => s.Raw?.Type == MacroActionType.ComboBreak;
+            static bool ActsOnce(Step s) => s.Raw != null && !Waits(s) && !Breaks(s);
+
             // Back acts once a press, however long the button stays down, and
             // on every slot, since each has the file's menus. What else the
             // mapping does goes on without it.
             int back = steps.FindIndex(s => s.Raw?.Type == MacroActionType.OpenMenu);
             if (back >= 0)
             {
-                static bool Waits(Step s) => s.Raw?.Type == MacroActionType.Delay;
                 var act = Macro(trigger, MacroRepeatMode.Once,
                     steps.Take(back).Where(Waits).Append(steps[back]).Select(s => s.Raw).ToArray());
                 act.OnEverySlot = true;
@@ -1924,12 +1921,44 @@ namespace PadForge.Common.ConfigImport
                 _b.Clean(path, label, "OpenMenu");
                 steps.RemoveAll(s => s.Raw?.Type == MacroActionType.OpenMenu);
                 if (steps.All(Waits)) return;
-                plain = steps.All(s => s.Kind == StepKind.Output && s.Action == null && !s.Pulse);
+            }
+
+            // A held button keeps a key down, but a command or a rumble acts
+            // once a press, however long the button stays down. Those take a
+            // macro of their own, with the waits and the breaks between them,
+            // and the rest of the mapping goes on without them.
+            bool heldMode = mode == "hold_until_release";
+            if (heldMode && steps.Any(ActsOnce))
+            {
+                var acts = steps.Take(steps.FindLastIndex(s => ActsOnce(s) || Breaks(s)) + 1)
+                    .Where(s => s.Raw != null).Select(s => s.Raw).ToList();
+                var once = Macro(trigger, MacroRepeatMode.Once, acts);
+                // A wait counts while the button is down, and letting go in it
+                // leaves the rest out. A menu's item is let go at once, and a
+                // press that is judged late may be over by then, so those run
+                // their waits out.
+                bool letGoStops = !deferred && trigger != MacroTriggerMode.OnRelease
+                    && !inputs[0].Control.StartsWith("menu:", StringComparison.Ordinal);
+                if (letGoStops && acts.Any(a => a.Type == MacroActionType.Delay))
+                {
+                    // The break at the end keeps the run from starting over
+                    // while the button stays down.
+                    once.Repeat = MacroRepeatMode.UntilRelease;
+                    once.RepeatDelayMs = 0;
+                    acts.Add(new ActionData { Type = MacroActionType.ComboBreak });
+                }
+                _b.AddMacro(once);
+                steps.RemoveAll(ActsOnce);
+                if (steps.All(s => Waits(s) || Breaks(s)))
+                {
+                    _b.Clean(path, label, trigger.ToString());
+                    return;
+                }
             }
 
             // Held outputs on an ordinary press are rows, when the mask is a
             // shape a row can read: gates read the same device as the source.
-            bool heldMode = mode == "hold_until_release";
+            bool plain = steps.All(s => s.Kind == StepKind.Output && s.Action == null && !s.Pulse);
             if (heldMode && plain && !deferred && !expertMacro
                 && (type is "single" or "start" || zone) && CanRow(inputs))
             {
@@ -2186,6 +2215,8 @@ namespace PadForge.Common.ConfigImport
                 {
                     new ActionData { Type = MacroActionType.SwitchLayer, SwitchLayerMask = target },
                 },
+                // Every slot has the file's layers and switches its own.
+                OnEverySlot = true,
             });
             _b.Clean(path, label, "SwitchLayer");
         }
@@ -2254,7 +2285,7 @@ namespace PadForge.Common.ConfigImport
         /// before the sub-menus under it. A Back button names one by its
         /// number (#630), so this runs before the mappings are read, and
         /// <see cref="ReadRadialMenus"/> after them, since their directions
-        /// say which stick steers.</summary>
+        /// say which control steers.</summary>
         private void FindRadialMenus()
         {
             var circles = Arr(_root, "radialMenuCircles").ToList();
@@ -2274,7 +2305,9 @@ namespace PadForge.Common.ConfigImport
             foreach (var circle in circles.Where(c => !Has(c, "parentSectorId", out _)))
             {
                 // A file can point a sector at its own circle, and a recursion
-                // nothing bounds would take the process with it.
+                // nothing bounds would take the process with it. Such a sector,
+                // and one whose circle has no sectors, is a slot without a
+                // sub-menu.
                 var visited = new HashSet<int> { Int(circle, "id") };
                 RadialRing RingOf(JsonElement c, int depth)
                 {
@@ -2286,11 +2319,10 @@ namespace PadForge.Common.ConfigImport
                         if (_sectors.TryGetValue(sectorId, out var sector) && Has(sector, "childCircleId", out _))
                         {
                             int child = Int(sector, "childCircleId");
-                            if (circleById.TryGetValue(child, out var childCircle))
+                            if (circleById.TryGetValue(child, out var childCircle) && depth < 8 && visited.Add(child))
                             {
-                                if (depth >= 8 || !visited.Add(child)) continue;
                                 sub = RingOf(childCircle, depth + 1);
-                                if (sub.Slots.Count == 0) continue;
+                                if (sub.Slots.Count == 0) sub = null;
                             }
                         }
                         ring.Slots.Add((sectorId, sub));
@@ -2327,7 +2359,7 @@ namespace PadForge.Common.ConfigImport
                         Kind = MenuKind.Radial,
                         HostDescriptor = _radialHost.TryGetValue(layer, out var host) ? host : "Gamepad RightStick",
                         LayerMask = layer,
-                        // Touch Release commits when the stick re-centers and when
+                        // Touch Release commits when the control is let go and when
                         // the hosting layer ends, reWASD's "leave the Shift".
                         FireType = MenuFireType.TouchRelease,
                         CellCount = ring.Slots.Count,
@@ -2441,8 +2473,13 @@ namespace PadForge.Common.ConfigImport
                     Has(m, "activator", out var a);
                     var inputs = new List<ImportInput> { input };
                     string path = PathOf(shift, input.Label);
-                    LowerMacros(mapping, 0, mask, inputs, Str(a, "type") ?? "single",
-                        Str(a, "mode") ?? "hold_until_release", a, path, Str(mapping, "description"));
+                    string type = Str(a, "type") ?? "single", description = Str(mapping, "description");
+                    // A sector that jumps to a layer jumps once: an item's fire
+                    // is over at once, so it can hold no layer.
+                    if (Has(mapping, "jumpToLayer", out var jump))
+                        LowerJump(jump, 0, mask, inputs, type, "onetime", a, path, description);
+                    LowerMacros(mapping, 0, mask, inputs, type,
+                        Str(a, "mode") ?? "hold_until_release", a, path, description);
                 }
             }
         }

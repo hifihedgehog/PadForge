@@ -1,6 +1,7 @@
 using System;
 using System.Globalization;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
@@ -9,6 +10,7 @@ using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
 using PadForge.Common;
+using PadForge.Converters;
 using PadForge.ViewModels;
 using PadForge.Views;
 using Xunit;
@@ -35,6 +37,7 @@ namespace PadForge.Tests
             public decimal Price { get; set; } = 9;
             public double? Rate { get; set; } = 9;
             public int Count { get; set; } = 9;
+            public byte Strength { get; set; } = 9;
             public string Name { get; set; } = "9";
             public Numbers Inner { get; set; }
         }
@@ -184,6 +187,64 @@ namespace PadForge.Tests
             TypeIn(box, "0,5");
             Leave(box);
             Assert.Equal(0.5, slider.Value);
+        });
+
+        /// <summary>An adaptive trigger's range and strength are bytes typed
+        /// as a percent (BytePercentConverter), so their bound property is no
+        /// decimal and their box is one. The converter reads "12,5" as no
+        /// number, which would leave the setting as it was.</summary>
+        [Fact]
+        public void APercentOfAByte_TakesTheComma() => RunSta(() =>
+        {
+            foreach (Action<TextBox, string> enter in new Action<TextBox, string>[] { TypeIn, Paste })
+            {
+                var numbers = new Numbers();
+                TextBox box = Box(numbers, nameof(Numbers.Strength), new BytePercentConverter());
+                enter(box, "12,5");
+                Assert.Equal("12.5", box.Text);
+                Leave(box);
+                Assert.Equal(32, numbers.Strength);
+                Assert.Equal("13", box.Text);
+            }
+        });
+
+        /// <summary>A clipboard that has text and fails to give it: another
+        /// program took it away, or there is no memory for it.</summary>
+        private sealed class FailingClipboard(Exception failure) : IDataObject
+        {
+            public int Asked;
+            private object Fail() { Asked++; throw failure; }
+            public object GetData(string format) => Fail();
+            public object GetData(Type format) => Fail();
+            public object GetData(string format, bool autoConvert) => Fail();
+            public bool GetDataPresent(string format) => true;
+            public bool GetDataPresent(Type format) => true;
+            public bool GetDataPresent(string format, bool autoConvert) => true;
+            public string[] GetFormats() => new[] { DataFormats.UnicodeText };
+            public string[] GetFormats(bool autoConvert) => GetFormats();
+            public void SetData(object data) { }
+            public void SetData(string format, object data) { }
+            public void SetData(Type format, object data) { }
+            public void SetData(string format, object data, bool autoConvert) { }
+        }
+
+        /// <summary>A paste whose text cannot be read stays as it is, and WPF
+        /// then pastes nothing, by the same two exceptions (dotnet/wpf
+        /// TextEditorCopyPaste.GetPasteData). It does not end in the crash
+        /// handler.</summary>
+        [Theory]
+        [InlineData(typeof(COMException))]
+        [InlineData(typeof(OutOfMemoryException))]
+        public void APasteWhoseTextCannotBeRead_StaysAsItIs(Type failure) => RunSta(() =>
+        {
+            TextBox box = Box(new Numbers(), nameof(Numbers.Curve));
+            var clipboard = new FailingClipboard((Exception)Activator.CreateInstance(failure));
+            var e = new DataObjectPastingEventArgs(clipboard, false, DataFormats.UnicodeText);
+            box.RaiseEvent(e);
+            Assert.Equal(1, clipboard.Asked);
+            Assert.Same(clipboard, e.DataObject);
+            Assert.False(e.CommandCancelled);
+            Assert.Equal("9", box.Text);
         });
 
         /// <summary>Text, a whole number, a box with no binding and WPF-UI's

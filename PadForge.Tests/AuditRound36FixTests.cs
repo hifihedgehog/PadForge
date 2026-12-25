@@ -133,7 +133,7 @@ namespace PadForge.Tests
             })
             {
                 Assert.True(
-                    Regex.Matches(src, @"_testPulseMotorGeneration\[padIndex,\s*" + field + @"\]").Count >= 2,
+                    Regex.Matches(src, @"motorGen\[" + field + @"\]").Count >= 2,
                     $"{field} must be both stamped at pulse time and compared at clear time.");
             }
 
@@ -147,7 +147,7 @@ namespace PadForge.Tests
             })
             {
                 var clear = Regex.Match(src,
-                    @"_testPulseMotorGeneration\[padIndex,\s*PulseField\w+\]\s*==\s*my\w+Gen\)\s*\r?\n\s*vib\."
+                    @"motorGen\[PulseField\w+\]\s*==\s*my\w+Gen\)\s*\r?\n\s*vib\."
                     + motor + @"\s*=\s*0;");
                 Assert.True(clear.Success,
                     $"vib.{motor} = 0 must be gated on its own per-field generation, "

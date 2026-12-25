@@ -1122,7 +1122,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>बंद करा क्लिक केल्यावर किंवा Alt+F4 दाबल्यावर PadForge चालू ठेवा. बाहेर पडण्यासाठी सिस्टम ट्रे मेनूमधील बाहेर पडा वापरा.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>विंडो मिनिमाइझ करता तेव्हा PadForge टास्कबारऐवजी सूचना क्षेत्रात ठेवा.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge सिस्टम ट्रेमध्ये सुरू होते, किंवा “सिस्टम ट्रेमध्ये मिनिमाइझ करा” बंद असल्यास टास्कबारवर मिनिमाइझ होऊन सुरू होते. ते नेहमीप्रमाणे चालते आणि मॅप करते.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>तुम्ही Windows मध्ये साइन इन करता तेव्हा PadForge आपोआप सुरू करा. हे चालू असताना PadForge शॉर्टकट, स्क्रिप्ट किंवा दुसऱ्या प्रोग्रामकडून Windows च्या प्रॉम्प्टशिवायही सुरू होते.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>तुम्ही Windows मध्ये साइन इन करता तेव्हा PadForge आपोआप सुरू करा.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge {0} मधून चालते.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge एकावेळी एकच प्रत चालू ठेवणारे लॉक तयार करू शकले नाही, म्हणून ते सुरू झाले नाही.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>नेहमी सिस्टम ट्रेमध्ये दाखवा</value></data>
@@ -1514,7 +1514,7 @@
   <data name="MacroAction_RunProgram_WorkingDir" xml:space="preserve"><value>कार्यरत डिरेक्टरी</value></data>
   <data name="MacroAction_RunProgram_WorkingDir_Tooltip" xml:space="preserve"><value>पर्यायी. प्रोग्राम ज्याला त्याची सध्याची डिरेक्टरी म्हणून वापरतो ते फोल्डर. प्रोग्राम फाइल ज्या फोल्डरमध्ये आहे ते नाही. डिफॉल्टसाठी रिकामे सोडा.</value></data>
   <data name="MacroAction_Type_TextBlock" xml:space="preserve"><value>टेक्स्ट ब्लॉक</value></data>
-  <data name="MacroAction_TextBlock_Tooltip" xml:space="preserve"><value>मॅक्रो चालू असताना मजकूर कीस्ट्रोक म्हणून टाइप करतो. उच्चारचिन्हे, CJK आणि इमोजीसह कोणतीही अक्षरे चालतात. नवीन ओळ म्हणजे Enter दाबणे. पेस्ट केलेले टॅब कॅरेक्टर Tab दाबतात (येथे Tab टाइप केल्यास पुढच्या फील्डवर जाते). की कॉम्बिनेशनसाठी की प्रेस वापरा.</value></data>
+  <data name="MacroAction_TextBlock_Tooltip" xml:space="preserve"><value>मॅक्रो चालू असताना मजकूर कीस्ट्रोक म्हणून टाइप करतो. उच्चारचिन्हे, CJK आणि इमोजीसह कोणतीही अक्षरे चालतात. नवीन ओळ म्हणजे Enter दाबणे. पेस्ट केलेले टॅब कॅरेक्टर Tab दाबतात (येथे Tab टाइप केल्यास पुढच्या फील्डवर जाते). की कॉम्बिनेशनसाठी “की दाब” वापरा.</value></data>
   <data name="MacroAction_TextBlock_Format" xml:space="preserve"><value>टाइप करा "{0}"</value></data>
   <data name="MacroAction_TextBlock_NoText" xml:space="preserve"><value>(मजकूर नाही)</value></data>
   <data name="MacroAction_TextBlock_Text" xml:space="preserve"><value>मजकूर</value></data>
@@ -1897,7 +1897,7 @@
   <data name="Pad_AdaptiveTriggers_Subtitle_Flydigi" xml:space="preserve"><value>या कंट्रोलरच्या फोर्स ट्रिगरवर ट्रिगर फीडबॅक प्रभाव कॉन्फिगर करा. व्हर्च्युअल DualSense वरील गेमचे किंवा गेम मॉडचे ट्रिगर प्रभाव आपोआप वाजतात. येथील सेटिंग्ज वापरकर्त्याने ठरवलेला एक स्तर जोडतात, जो दोघांपैकी कोणीही लिहीत नसताना चालतो.</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle_FlydigiVibration" xml:space="preserve"><value>या कंट्रोलरवर ट्रिगर फीडबॅक प्रभाव कॉन्फिगर करा. त्याचे ट्रिगर कंपन करतात, विरोध करत नाहीत, म्हणून प्रत्येक प्रभाव त्या प्रभावाच्या कृतीला अनुसरून कंपन म्हणून वाजतो: ट्रिगर तुटतो तिथे एक झटका, धनुष्यासाठी ताण वाढणे आणि सुटणे. व्हर्च्युअल DualSense वरील गेमचे किंवा गेम मॉडचे ट्रिगर प्रभाव आपोआप वाजतात. येथील सेटिंग्ज वापरकर्त्याने ठरवलेला एक स्तर जोडतात, जो दोघांपैकी कोणीही लिहीत नसताना चालतो.</value></data>
   <data name="Pad_Sticks_Header" xml:space="preserve"><value>स्टिक</value></data>
-  <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>प्रत्येक स्टिकसाठी डेडझोन, अँटी-डेडझोन, संवेदनशीलता वक्र आणि केंद्र ऑफसेट कॅलिब्रेशन. खालील प्रत्येक विभाग सक्रिय आउटपुटवरील एका ॲनालॉग स्टिकसाठी आहे. एक्स्टेंडेड प्रोफाइलमध्ये चार स्टिक असू शकतात. मानक गेमपॅडमध्ये दोन असतात.</value></data>
+  <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>प्रत्येक स्टिकसाठी डेडझोन, अँटी-डेडझोन, संवेदनशीलता वक्र आणि केंद्र ऑफसेट कॅलिब्रेशन. खालील प्रत्येक विभाग सक्रिय आउटपुटवरील एका ॲनालॉग स्टिकसाठी आहे. विस्तारित प्रोफाइलमध्ये चार स्टिक असू शकतात. मानक गेमपॅडमध्ये दोन असतात.</value></data>
   <data name="Pad_Triggers_Header" xml:space="preserve"><value>ट्रिगर</value></data>
   <data name="Pad_Triggers_Subtitle" xml:space="preserve"><value>प्रत्येक ट्रिगरसाठी डेडझोन, अँटी-डेडझोन, कमाल श्रेणी स्केलिंग आणि संवेदनशीलता वक्र. प्रत्येक ट्रिगर कार्ड सक्रिय आउटपुटवरील एका ट्रिगर अक्षासाठी आहे. विस्तारित प्रोफाइल आठ अक्षांपर्यंत दाखवू शकतात, जे स्टिक आणि ट्रिगरमध्ये शेअर होतात.</value></data>
   <data name="Pad_ForceFeedback_Header" xml:space="preserve"><value>फोर्स फीडबॅक</value></data>
@@ -1939,8 +1939,8 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>लायटिंग</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>लायटिंग</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>नेमलेल्या भौतिक कंट्रोलरवर लाइटबारचा मूळ रंग आणि ऑडिओ वर्तन सेट करा. गेमचे लेखन नेहमी प्राधान्य घेते. कोणताही गेम लाइटबार चालवत नसताना वापरकर्त्याची सेटिंग्ज लागू होतात.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>खेळाडू क्रमांकावर सेट असताना, पॅड निष्क्रिय स्थितीत त्याच्या व्हर्च्युअल कंट्रोलरची खेळाडू ओळख दाखवतो: लाइटबारवर Sony चा खेळाडू रंग (1 निळा, 2 लाल, 3 हिरवा, 4 गुलाबी) आणि DualSense वर जुळणारे खेळाडू पिप. एकाच व्हर्च्युअल कंट्रोलरवरील प्रत्येक डिव्हाइस तोच क्रमांक दाखवते. गेम लायटिंग लिहितो तेव्हा तो ताबा घेतो. येथे सेट केलेला इतर कोणताही मोड खेळाडू रंगाच्या जागी येतो, आणि बंद केल्यास दिवा पूर्णपणे काळोखा होतो.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>नेमलेल्या भौतिक कंट्रोलरवर लाइटबारचा मूळ रंग आणि ऑडिओ वर्तन सेट करा. कोणताही गेम लाइटबार चालवत नसताना वापरकर्त्याची सेटिंग्ज लागू होतात.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>खेळाडू क्रमांकावर सेट असताना, पॅड निष्क्रिय स्थितीत त्याच्या व्हर्च्युअल कंट्रोलरची खेळाडू ओळख दाखवतो: लाइटबारवर Sony चा खेळाडू रंग (1 निळा, 2 लाल, 3 हिरवा, 4 गुलाबी) आणि DualSense वर जुळणारे खेळाडू पिप. एकाच व्हर्च्युअल कंट्रोलरवरील प्रत्येक डिव्हाइस तोच क्रमांक दाखवते. येथे सेट केलेला इतर कोणताही मोड खेळाडू रंगाच्या जागी येतो, आणि बंद केल्यास दिवा पूर्णपणे काळोखा होतो.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>हा व्हर्च्युअल कंट्रोलर डिव्हाइसला DualSense लाइटबारसारख्याच मोडनी उजळतो, जे येथे फक्त या कंट्रोलरसाठी सेट केले जातात. PlayStation व्हर्च्युअल कंट्रोलरवर, लाइटबार लिहिणारा गेम DualSense वर करतो तसाच ताबा घेतो.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>या डिव्हाइसचे लायटिंग नियंत्रित करा</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>लायटिंग नियंत्रण</value></data>
@@ -1993,7 +1993,7 @@
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>माउसपॅड, हेडसेट आणि हेडसेट स्टँड</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>गेम लायटिंग लिहितो तेव्हा तो ताबा घेतो.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>गेमचा रंग कायम ठेवा</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>गेमने सेट केलेले लायटिंग हे डिव्हाइस किती वेळ कायम ठेवते. हा वेळ गेमच्या कोणत्याही प्रकारच्या शेवटच्या आउटपुटपासून मोजला जातो, कंपनासह. त्यानंतर खेळाडूचा रंग परत येतो. “गेम बंद होईपर्यंत” निवडल्यास गेमचा प्रोग्राम संपेपर्यंत ते लायटिंग कायम राहते. तो प्रोग्राम कोणता आहे हे PadForge ला ओळखता आले नाही, तर ते लायटिंग 15 सेकंद कायम ठेवले जाते.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>गेमने सेट केलेले लायटिंग हे डिव्हाइस किती वेळ कायम ठेवते. हा वेळ गेमच्या कोणत्याही प्रकारच्या शेवटच्या आउटपुटपासून मोजला जातो, कंपनासह. त्यानंतर खेळाडूचा रंग परत येतो. “गेम बंद होईपर्यंत” निवडल्यास गेमचा प्रोग्राम चालू असेपर्यंत, आणि गेमच्या शेवटच्या आउटपुटनंतर किमान 15 सेकंद, ते लायटिंग कायम राहते. तो प्रोग्राम कोणता आहे हे PadForge ला ओळखता आले नाही, तर ते लायटिंग त्या 15 सेकंदांपुरते कायम राहते.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>गेम बंद होईपर्यंत</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>हेक्स</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>सहा अंकी हेक्स रंग (RRGGBB किंवा #RRGGBB) लिहा आणि लागू करण्यासाठी Enter दाबा किंवा बाहेर क्लिक करा.</value></data>
@@ -2176,7 +2176,7 @@
   <data name="Pad_ExtendedClone_NoDevice" xml:space="preserve"><value>क्लोन करण्यासाठी या स्लॉटवरील डिव्हाइस निवडा.</value></data>
   <data name="Pad_ExtendedClone_NoInputs" xml:space="preserve"><value>निवडलेले डिव्हाइस क्लोन करण्यासाठी कोणताही अक्ष, बटण किंवा हॅट दाखवत नाही.</value></data>
   <data name="Pad_ExtendedClone_Confirm_Format" xml:space="preserve"><value>{0} या स्लॉटवर 1:1 पासथ्रू म्हणून क्लोन करायचे? मांडणी {1}, {2} आणि {3} होते, आणि स्लॉटवरील या डिव्हाइसच्या रांगा त्याच्या स्वतःच्या इनपुटने बदलल्या जातात.</value></data>
-  <data name="Pad_ExtendedClone_Overflow_Format" xml:space="preserve"><value>या डिव्हाइसमध्ये एक्स्टेंडेड कंट्रोलर वाहून नेऊ शकतो त्यापेक्षा जास्त इनपुट आहेत. {1} पैकी {0}, {3} पैकी {2} आणि {5} पैकी {4} मॅप केले. बाकीचे मॅप न करता सोडले.</value></data>
+  <data name="Pad_ExtendedClone_Overflow_Format" xml:space="preserve"><value>या डिव्हाइसमध्ये विस्तारित कंट्रोलर वाहून नेऊ शकतो त्यापेक्षा जास्त इनपुट आहेत. {1} पैकी {0}, {3} पैकी {2} आणि {5} पैकी {4} मॅप केले. बाकीचे मॅप न करता सोडले.</value></data>
   <data name="ManageProfiles_Title" xml:space="preserve"><value>कंट्रोलर प्रीसेट</value></data>
   <data name="ManageProfiles_Description" xml:space="preserve"><value>PadForge सोबत न येणाऱ्या कंट्रोलरसाठी, फाइलमधून किंवा कंट्रोलरमधूनच प्रीसेट जोडा.</value></data>
   <data name="ManageProfiles_Imported" xml:space="preserve"><value>आयात केलेली</value></data>
@@ -2185,7 +2185,7 @@
   <data name="ManageProfiles_Delete" xml:space="preserve"><value>हटवा</value></data>
   <data name="ManageProfiles_ExportTitle" xml:space="preserve"><value>प्रीसेट JSON एक्सपोर्ट करा</value></data>
   <data name="ManageProfiles_DeleteTitle" xml:space="preserve"><value>प्रीसेट हटवायचा?</value></data>
-  <data name="ManageProfiles_DeleteConfirm_Format" xml:space="preserve"><value>{0} वापरणारा कोणताही कंट्रोलर Custom नोंदीवर परत जातो. हे पूर्ववत करता येत नाही.</value></data>
+  <data name="ManageProfiles_DeleteConfirm_Format" xml:space="preserve"><value>{0} वापरणारा कोणताही कंट्रोलर कस्टम नोंदीवर परत जातो. हे पूर्ववत करता येत नाही.</value></data>
   <data name="ManageProfiles_StatusExported_Format" xml:space="preserve"><value>{0} येथे एक्सपोर्ट केले</value></data>
   <data name="ManageProfiles_StatusExportFailed_Format" xml:space="preserve"><value>एक्सपोर्ट अयशस्वी: {0}</value></data>
   <data name="ManageProfiles_StatusDeleted_Format" xml:space="preserve"><value>"{0}" हटवले.</value></data>
@@ -2268,22 +2268,22 @@
   <data name="Pad_KeepAwake_Reset_Deflection" xml:space="preserve"><value>विचलन रीसेट करा</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>मोशन जोडा रीसेट करा</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>शैली रीसेट करा</value></data>
-  <data name="Menu_Reset_HostInput" xml:space="preserve"><value>'यासह उघडते' रीसेट करा</value></data>
+  <data name="Menu_Reset_HostInput" xml:space="preserve"><value>'यासह उघडतो' रीसेट करा</value></data>
   <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>'यावरून चालवा' रीसेट करा</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>कस्टम X रीसेट करा</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>कस्टम Y रीसेट करा</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>क्लिक रीसेट करा</value></data>
   <data name="Menu_Reset_HostHalf" xml:space="preserve"><value>पॅड अर्धा रीसेट करा</value></data>
   <data name="Menu_Reset_FireMode" xml:space="preserve"><value>फायर मोड रीसेट करा</value></data>
-  <data name="Menu_Reset_Deadzone" xml:space="preserve"><value>एंगेज डेडझोन रीसेट करा</value></data>
+  <data name="Menu_Reset_Deadzone" xml:space="preserve"><value>सक्रिय होण्याचा डेडझोन रीसेट करा</value></data>
   <data name="Menu_Reset_Geometry" xml:space="preserve"><value>मेनू भूमिती रीसेट करा</value></data>
   <data name="Menu_Reset_Cell" xml:space="preserve"><value>सेल रीसेट करा</value></data>
   <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>संवेदनशीलता रीसेट करा</value></data>
   <data name="Common_Reset_DeadZone" xml:space="preserve"><value>डेडझोन रीसेट करा</value></data>
-  <data name="Macro_Reset_HoldTime" xml:space="preserve"><value>दाबून ठेवण्याचा वेळ रीसेट करा</value></data>
-  <data name="Macro_Reset_PressWindow" xml:space="preserve"><value>दाब विंडो रीसेट करा</value></data>
+  <data name="Macro_Reset_HoldTime" xml:space="preserve"><value>होल्ड वेळ रीसेट करा</value></data>
+  <data name="Macro_Reset_PressWindow" xml:space="preserve"><value>प्रेस विंडो रीसेट करा</value></data>
   <data name="Macro_Reset_Interval" xml:space="preserve"><value>अंतराल रीसेट करा</value></data>
-  <data name="Macro_Reset_SlowInterval" xml:space="preserve"><value>संथ अंतराल रीसेट करा</value></data>
+  <data name="Macro_Reset_SlowInterval" xml:space="preserve"><value>स्लो इंटरव्हल रीसेट करा</value></data>
   <data name="Macro_Reset_InsetX" xml:space="preserve"><value>इनसेट X रीसेट करा</value></data>
   <data name="Macro_Reset_InsetY" xml:space="preserve"><value>इनसेट Y रीसेट करा</value></data>
   <data name="Macro_Reset_RampStart" xml:space="preserve"><value>रॅम्प सुरुवात रीसेट करा</value></data>
@@ -3131,9 +3131,9 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>प्रवेग</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>दरावर अवलंबून गेन. 0 = बंद (रेषीय प्रमाण). जास्त मूल्ये हळू हालचाली तशाच ठेवतात आणि वेगवान हालचाली वाढवतात. अचूक लक्ष्य आणि जलद वळणे एकत्र हवी असतील तेव्हा उपयुक्त.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>आउटपुट वक्र</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>प्रतिसादाला आकार देते. Linear = जसेच्या तसे. Aggressive = x² (हळू हळूच राहते, वेगवान वाढते). Relaxed = √x (हळू वाढते, वेगवान संपृक्त होते). Wide / ExtraWide aggressive आणि संपृक्त यांच्या मधले आहेत. प्रवेगासोबत एकत्र कार्य करते.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>प्रतिसादाला आकार देते. रेषीय = जसेच्या तसे. आक्रमक = x² (हळू हळूच राहते, वेगवान वाढते). सौम्य = √x (हळू वाढते, वेगवान संपृक्त होते). रुंद / अतिरुंद आक्रमक आणि संपृक्त यांच्या मधले आहेत. प्रवेगासोबत एकत्र कार्य करते.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>एकके</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>संवेदनशीलता एकक प्रदर्शन. Multiplier हा अंतर्गत × प्रमाण आहे (1 = पायाभूत). DegPerScreenTurn Steam पद्धतीचे आहे: एका पूर्ण स्क्रीन वळणासाठी प्रत्यक्ष कंट्रोलर फिरवण्याचे अंश.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>संवेदनशीलता एकक प्रदर्शन. “गुणक” हा अंतर्गत × प्रमाण आहे (1 = पायाभूत). “प्रति स्क्रीन वळण अंश” Steam पद्धतीचे आहे: एका पूर्ण स्क्रीन वळणासाठी प्रत्यक्ष कंट्रोलर फिरवण्याचे अंश.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>इझी एम थ्रेशोल्ड</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>एंगेज स्टिकचे विचलन (0–100%) ज्याखाली जायरो आउटपुट शून्य केले जाते. 0 = नेहमी चालू. Steam चा “लक्ष्य साधताना जायरो सक्रिय” अनुभव. वापरकर्त्याने ती स्टिक थ्रेशोल्डपलीकडे ढकलली तरच जायरो सक्रिय होतो.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>जायरो</value></data>
@@ -3147,7 +3147,7 @@
   <data name="Pad_Gyro_Space_Header" xml:space="preserve"><value>संदर्भ चौकट</value></data>
   <data name="Pad_GyroSpace_FoldHint" xml:space="preserve"><value>स्थानिक, खेळाडू किंवा जग</value></data>
   <data name="Settings_GyroSpace" xml:space="preserve"><value>स्पेस</value></data>
-  <data name="Settings_GyroSpace_Tooltip" xml:space="preserve"><value>जायरो हालचालीचा अर्थ कसा लावला जातो. Local मूळ कंट्रोलर अक्ष वापरतो. Player आडवी हालचाल वास्तव जगातील उभ्या दिशेवर (गुरुत्वाकर्षण) प्रक्षेपित करतो, त्यामुळे तुम्ही पॅड कसेही धरले तरी तोच मनगटाचा पीळ नेहमी कॅमेरा फिरवतो. World याशिवाय उभी हालचाल जागतिक अक्षांवर पुन्हा प्रक्षेपित करतो.</value></data>
+  <data name="Settings_GyroSpace_Tooltip" xml:space="preserve"><value>जायरो हालचालीचा अर्थ कसा लावला जातो. “स्थानिक” मूळ कंट्रोलर अक्ष वापरतो. “खेळाडू” आडवी हालचाल वास्तव जगातील उभ्या दिशेवर (गुरुत्वाकर्षण) प्रक्षेपित करतो, त्यामुळे तुम्ही पॅड कसेही धरले तरी तोच मनगटाचा पीळ नेहमी कॅमेरा फिरवतो. “जग” याशिवाय उभी हालचाल जागतिक अक्षांवर पुन्हा प्रक्षेपित करतो.</value></data>
   <data name="Settings_MotionGrip" xml:space="preserve"><value>धरण्याची पद्धत</value></data>
   <data name="Settings_MotionGrip_Tooltip" xml:space="preserve"><value>कंट्रोलर कसा धरला आहे. Pointing ड्रायव्हर देतो ती चौकट तशीच ठेवते, म्हणजे स्क्रीनकडे रोखलेला Wii Remote. Sideways म्हणजे रिमोट सपाट करून त्याची वरची कडा डावीकडे आणि पृष्ठभाग अजूनही वर, NES पद्धतीची पकड. Wii Wheel म्हणजे वरची कडा डावीकडे आणि पृष्ठभाग तुमच्याकडे वळलेला, व्हील शेलची पकड. Upright म्हणजे रिमोट छताकडे रोखलेला. प्रत्येक पद्धत जायरो, ॲक्सेलेरोमीटर आणि गुरुत्वाकर्षण एकत्र फिरवते, मॅपिंगसाठी आणि व्हर्च्युअल कंट्रोलर कळवत असलेल्या मोशनसाठी. डी-पॅड तीच चौकट पाळतो, त्यामुळे पकडीत वर म्हणजे वरच.</value></data>
   <data name="Settings_GyroInvertPitch" xml:space="preserve"><value>पिच उलट करा (Y)</value></data>
@@ -3205,7 +3205,7 @@
   <data name="Settings_GyroEngageStickDirection_YNeg" xml:space="preserve"><value>खाली (Y-)</value></data>
   <data name="Settings_GyroEngageStickDirection_YPos" xml:space="preserve"><value>वर (Y+)</value></data>
   <data name="Pad_Gyro_Engage_Header" xml:space="preserve"><value>एंगेज</value></data>
-  <data name="Pad_GyroEngage_FoldHint" xml:space="preserve"><value>एंगेज बटण, एंगेज दिशा, जायरो चालू, रीसेंटर, इझी एम थ्रेशोल्ड</value></data>
+  <data name="Pad_GyroEngage_FoldHint" xml:space="preserve"><value>एंगेज बटण, एंगेज मोड, जायरो चालू, रीसेंटर, इझी एम थ्रेशोल्ड</value></data>
   <data name="Pad_Gyro_Engage_Subtitle" xml:space="preserve"><value>जायरो कधी सक्रिय असेल ते मर्यादित करणारे पर्यायी गेट. एंगेज स्टिकचे विचलन आणि लक्ष्य एंगेज बटण प्रत्येकी कॉन्फिगर करता येते. कॉन्फिगर केलेले प्रत्येक गेट सक्रिय असतानाच जायरो सक्रिय होतो.</value></data>
   <data name="Pad_Gyro_Space_Local" xml:space="preserve"><value>स्थानिक</value></data>
   <data name="Pad_Gyro_Space_Player" xml:space="preserve"><value>खेळाडू</value></data>
@@ -3385,7 +3385,7 @@
   <data name="Mapping_Preview_Waits_Format" xml:space="preserve"><value>{0} दाबून धरेपर्यंत हलते.</value></data>
   <data name="Devices_MouseDpi" xml:space="preserve"><value>माउस DPI</value></data>
   <data name="Devices_MouseDpi_Tooltip" xml:space="preserve"><value>या माउसच्या निर्मात्याच्या सॉफ्टवेअरने सेट केल्याप्रमाणे, तो प्रत्येक इंच हलताना कळवत असलेले काउंट.</value></data>
-  <data name="Devices_MouseDpi_Note" xml:space="preserve"><value>DPI सेट केले असल्यास Mouse Travel त्याचा प्रवास सेंटिमीटरमध्येही दाखवते. 0 म्हणजे सेट नाही.</value></data>
+  <data name="Devices_MouseDpi_Note" xml:space="preserve"><value>DPI सेट केले असल्यास माउस प्रवास त्याचा प्रवास सेंटिमीटरमध्येही दाखवते. 0 म्हणजे सेट नाही.</value></data>
   <data name="Mapping_IrPointerX" xml:space="preserve"><value>IR पॉइंटर X</value></data>
   <data name="Mapping_IrPointerY" xml:space="preserve"><value>IR पॉइंटर Y</value></data>
   <data name="Mapping_JoyConIrBrightness" xml:space="preserve"><value>IR चमक</value></data>
@@ -3667,21 +3667,21 @@ PadForge ला तपशील PadForge.exe च्या शेजारील 
   <!-- ═══ Pad: Adaptive Triggers reset tooltips ═══ -->
   <data name="Pad_ResetLeftTrigger" xml:space="preserve"><value>डावा ट्रिगर रीसेट करा</value></data>
   <data name="Pad_ResetRightTrigger" xml:space="preserve"><value>उजवा ट्रिगर रीसेट करा</value></data>
-  <data name="Pad_ResetStrength" xml:space="preserve"><value>ताकद रीसेट करा</value></data>
+  <data name="Pad_ResetStrength" xml:space="preserve"><value>तीव्रता रीसेट करा</value></data>
   <data name="Pad_ResetFrequency" xml:space="preserve"><value>फ्रिक्वेन्सी रीसेट करा</value></data>
 
   <!-- ═══ Pad: Lighting reset tooltips ═══ -->
   <data name="Pad_ResetLightbarMode" xml:space="preserve"><value>लाइटबार मोड रीसेट करा</value></data>
   <data name="Pad_ResetLedBrightness" xml:space="preserve"><value>LED चमक रीसेट करा</value></data>
-  <data name="Pad_ResetPlayerPattern" xml:space="preserve"><value>प्लेअर पॅटर्न रीसेट करा</value></data>
+  <data name="Pad_ResetPlayerPattern" xml:space="preserve"><value>खेळाडू नमुना रीसेट करा</value></data>
   <data name="Pad_ResetMuteLedMode" xml:space="preserve"><value>म्यूट LED मोड रीसेट करा</value></data>
   <data name="Pad_ResetLightbarPeriod" xml:space="preserve"><value>कालावधी रीसेट करा</value></data>
   <data name="Pad_ResetLightbarRainbowBrightness" xml:space="preserve"><value>चमक रीसेट करा</value></data>
-  <data name="Pad_ResetLightbarInputHold" xml:space="preserve"><value>पल्स होल्ड रीसेट करा</value></data>
-  <data name="Pad_ResetLightbarInputDecay" xml:space="preserve"><value>पल्स डिके रीसेट करा</value></data>
+  <data name="Pad_ResetLightbarInputHold" xml:space="preserve"><value>पल्स टिकाव रीसेट करा</value></data>
+  <data name="Pad_ResetLightbarInputDecay" xml:space="preserve"><value>पल्स ओसरणे रीसेट करा</value></data>
   <data name="Pad_ResetAudioLightbarSensitivity" xml:space="preserve"><value>संवेदनशीलता रीसेट करा</value></data>
-  <data name="Pad_ResetAudioLowToMidPercent" xml:space="preserve"><value>लो-ते-मिड सीमा रीसेट करा</value></data>
-  <data name="Pad_ResetAudioMidToHighPercent" xml:space="preserve"><value>मिड-ते-हाय सीमा रीसेट करा</value></data>
+  <data name="Pad_ResetAudioLowToMidPercent" xml:space="preserve"><value>कमी-ते-मध्यम सीमा रीसेट करा</value></data>
+  <data name="Pad_ResetAudioMidToHighPercent" xml:space="preserve"><value>मध्यम-ते-उच्च सीमा रीसेट करा</value></data>
   <data name="Pad_ResetAudioCrossFadePercent" xml:space="preserve"><value>क्रॉसफेड रुंदी रीसेट करा</value></data>
   <data name="Pad_ResetLightbarRed" xml:space="preserve"><value>लाल रीसेट करा</value></data>
   <data name="Pad_ResetLightbarGreen" xml:space="preserve"><value>हिरवा रीसेट करा</value></data>
@@ -3711,9 +3711,9 @@ PadForge ला तपशील PadForge.exe च्या शेजारील 
   <data name="Pad_Mapping_Accel_Tooltip" xml:space="preserve"><value>या इनपुटवरील वेगवान हालचाल वाढवली जाते, मंद हालचाल बदलत नाही. 0 म्हणजे प्रतिसाद सपाट राहतो. स्टिकवर आधारित ओळींमध्ये आयात केलेल्या प्रोफाइलमधील Steam चे माउस प्रवेग येथे येते.</value></data>
   <data name="Pad_InvertOutput_Tooltip" xml:space="preserve"><value>या इनपुटचा निकाल उलट करतो. अर्ध-अक्ष स्रोतावर उलट करा बॉक्स अक्षाचा कोणता अर्धा भाग वाचायचा ते ठरवतो, त्यामुळे आउटपुटची दिशा उलट करणारे हेच नियंत्रण आहे.</value></data>
   <data name="Pad_Either_Tooltip" xml:space="preserve"><value>अर्धा चालू असताना, मध्यापासून कोणत्याही दिशेने डेडझोन ओलांडल्यावर फायर करा (उलट करा चा काही परिणाम होत नाही).</value></data>
-  <data name="Macro_SysVolumeHint" xml:space="preserve"><value>निवडलेला अक्ष (0–100%) Windows सिस्टम आवाजाशी सतत मॅप करतो, आवाज मर्यादेनुसार प्रमाणित करून. “नेहमी” ट्रिगरसह वापरा, किंवा “दाबून ठेवेपर्यंत” + “सोडेपर्यंत” असलेल्या बटण/अक्ष ट्रिगरसह वापरा.</value></data>
-  <data name="Macro_AppVolumeHint" xml:space="preserve"><value>Windows व्हॉल्यूम मिक्सरमधील विशिष्ट अनुप्रयोगाचा आवाज नियंत्रित करतो, आवाज मर्यादेनुसार प्रमाणित करून. प्रोसेसचे नाव टाका (Task Manager मध्ये दिसते). “नेहमी” ट्रिगरसह वापरा, किंवा “दाबून ठेवेपर्यंत” + “सोडेपर्यंत” असलेल्या बटण/अक्ष ट्रिगरसह वापरा.</value></data>
-  <data name="Macro_MouseMoveHint" xml:space="preserve"><value>निवडलेला अक्ष माउसच्या हालचालीशी (किंवा स्क्रोलशी) सतत मॅप करतो. “नेहमी” ट्रिगरसह वापरा, किंवा “दाबून ठेवेपर्यंत” + “सोडेपर्यंत” असलेल्या बटण/अक्ष ट्रिगरसह वापरा. स्टिकवरून माउससाठी दोन क्रिया तयार करा: एक X अक्षासाठी, एक Y अक्षासाठी.</value></data>
+  <data name="Macro_SysVolumeHint" xml:space="preserve"><value>निवडलेला अक्ष (0–100%) Windows सिस्टम आवाजाशी सतत मॅप करतो, आवाज मर्यादेनुसार प्रमाणित करून. “नेहमी” ट्रिगरसह वापरा, किंवा “दाबून ठेवताना” + “सोडेपर्यंत” असलेल्या बटण/अक्ष ट्रिगरसह वापरा.</value></data>
+  <data name="Macro_AppVolumeHint" xml:space="preserve"><value>Windows व्हॉल्यूम मिक्सरमधील विशिष्ट अनुप्रयोगाचा आवाज नियंत्रित करतो, आवाज मर्यादेनुसार प्रमाणित करून. प्रोसेसचे नाव टाका (Task Manager मध्ये दिसते). “नेहमी” ट्रिगरसह वापरा, किंवा “दाबून ठेवताना” + “सोडेपर्यंत” असलेल्या बटण/अक्ष ट्रिगरसह वापरा.</value></data>
+  <data name="Macro_MouseMoveHint" xml:space="preserve"><value>निवडलेला अक्ष माउसच्या हालचालीशी (किंवा स्क्रोलशी) सतत मॅप करतो. “नेहमी” ट्रिगरसह वापरा, किंवा “दाबून ठेवताना” + “सोडेपर्यंत” असलेल्या बटण/अक्ष ट्रिगरसह वापरा. स्टिकवरून माउससाठी दोन क्रिया तयार करा: एक X अक्षासाठी, एक Y अक्षासाठी.</value></data>
   <data name="Macro_InvertAxis" xml:space="preserve"><value>अक्ष उलट करा</value></data>
   <data name="Macro_ShowVolumeOsd" xml:space="preserve"><value>आवाज निर्देशक दाखवा</value></data>
   <data name="Macro_AxisDirection" xml:space="preserve"><value>दिशा</value></data>
@@ -4223,7 +4223,7 @@ PadForge ला तपशील PadForge.exe च्या शेजारील 
   <data name="Pad_Steering_Reset_LightbarHold" xml:space="preserve"><value>लाइटबार होल्ड रीसेट करा</value></data>
   <data name="Pad_Audio" xml:space="preserve"><value>ऑडिओ</value></data>
   <data name="Pad_Pointer_Header" xml:space="preserve"><value>IR पॉइंटर</value></data>
-  <data name="Pad_Pointer_Subtitle" xml:space="preserve"><value>हा Wii Remote त्याच्या IR कॅमेऱ्याने स्क्रीनकडे रोखा. डिस्प्लेच्या वर किंवा खाली सेन्सर बार, किंवा दोन इन्फ्रारेड LED लागतात. अचूक ठिकाणी लक्ष्य साधण्यासाठी Devices पेजवर त्याला लाइट गन म्हणून कॅलिब्रेट करा. कॅलिब्रेट केलेला रिमोट सेन्सर बार स्थान आणि उभा ऑफसेट दुर्लक्षित करतो.</value></data>
+  <data name="Pad_Pointer_Subtitle" xml:space="preserve"><value>हा Wii Remote त्याच्या IR कॅमेऱ्याने स्क्रीनकडे रोखा. डिस्प्लेच्या वर किंवा खाली सेन्सर बार, किंवा दोन इन्फ्रारेड LED लागतात. अचूक ठिकाणी लक्ष्य साधण्यासाठी डिव्हाइस पेजवर त्याला लाइट गन म्हणून कॅलिब्रेट करा. कॅलिब्रेट केलेला रिमोट सेन्सर बार स्थान आणि उभा ऑफसेट दुर्लक्षित करतो.</value></data>
   <data name="Pad_Pointer_SensorBar" xml:space="preserve"><value>सेन्सर बार स्थान</value></data>
   <data name="Pad_Pointer_SensorBar_Centered" xml:space="preserve"><value>मध्यभागी</value></data>
   <data name="Pad_Pointer_SensorBar_Above" xml:space="preserve"><value>स्क्रीनच्या वर</value></data>
@@ -4281,7 +4281,7 @@ PadForge ला तपशील PadForge.exe च्या शेजारील 
   <data name="Macro_Sound_Preview" xml:space="preserve"><value>पूर्वावलोकन</value></data>
   <data name="Macro_Sound_Volume_Label" xml:space="preserve"><value>आवाज</value></data>
   <data name="Macro_Sound_Loop" xml:space="preserve"><value>थांबवेपर्यंत लूप करा</value></data>
-  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>ध्वनी थांबवा कृती चालेपर्यंत ध्वनीची पुनरावृत्ती करा, किंवा दाबून ठेवेपर्यंत / सोडेपर्यंत मॅक्रोसाठी ट्रिगर सोडला जाईपर्यंत</value></data>
+  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>ध्वनी थांबवा कृती चालेपर्यंत ध्वनीची पुनरावृत्ती करा, किंवा “दाबून ठेवताना” / “सोडेपर्यंत” मॅक्रोसाठी ट्रिगर सोडला जाईपर्यंत</value></data>
   <data name="Pad_Audio_Mirror" xml:space="preserve"><value>सिस्टम ऑडिओ कंट्रोलर स्पीकरवर मिरर करा</value></data>
   <data name="Pad_Audio_Engage_Label" xml:space="preserve"><value>मिरर केलेला ऑडिओ वाजवा</value></data>
   <data name="Pad_ResetMirrorEngageMode" xml:space="preserve"><value>एंगेज मोड रीसेट करा</value></data>
@@ -4332,7 +4332,7 @@ PadForge ला तपशील PadForge.exe च्या शेजारील 
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>पॅकेजसाठी ध्वनी फाइल निवडा</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>मॅक्रो</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>हा सेल कोणता मॅक्रो चालवतो. सेल कार्यान्वित असताना मॅक्रोचा स्वतःचा ट्रिगर मोड लागू होतो.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>हा सेल जो मेनू उघडतो तो. हा मेनू बंद होतो, आणि निवडलेला मेनू त्याचे यासह उघडतो दाबल्याप्रमाणे उघडतो. निवडलेला मेनू त्याच्या स्वतःच्या सेटिंग्जनुसार बंद होतो. त्याचा लेयर सक्रिय नसताना हा सेल काहीही करत नाही.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>हा सेल जो मेनू उघडतो तो. हा मेनू बंद होतो, आणि निवडलेला मेनू त्याचे यासह उघडतो दाबल्याप्रमाणे उघडतो. निवडलेला मेनू त्याच्या स्वतःच्या सेटिंग्जनुसार बंद होतो. त्याचा लेयर सक्रिय नसताना हा सेल काहीही करत नाही. रेडियल रिंग, टच ग्रिड किंवा हॉटबार तेव्हाच उघडतो, जेव्हा या स्लॉटला नेमलेले एखादे डिव्हाइस तो चालवू शकते.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>या सेलचा आयकॉन निवडा: इमोजी, आयकॉन पॅकेजमधील एखादी नोंद, किंवा प्रतिमा फाइल.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>आयकॉन नाही</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>आयकॉन निवडा</value></data>
@@ -4368,7 +4368,7 @@ PadForge ला तपशील PadForge.exe च्या शेजारील 
     <value>पेअरिंग ओळख</value>
   </data>
   <data name="RemoteLink_IdentityDescription" xml:space="preserve">
-    <value>या PC ची पेअरिंग ओळख कशी साठवली जाते. मशीनमध्ये तुमची पेअरिंग पेन ड्राइव्हवर घेऊन जाण्यासाठी पोर्टेबल मोड निवडा.</value>
+    <value>या PC ची पेअरिंग ओळख कशी साठवली जाते. पेन ड्राइव्हवर तुमची पेअरिंग एका मशीनवरून दुसऱ्या मशीनवर घेऊन जाण्यासाठी पोर्टेबल मोड निवडा.</value>
   </data>
   <data name="Common_Reset" xml:space="preserve">
     <value>रीसेट</value>
@@ -4513,7 +4513,7 @@ PadForge ला तपशील PadForge.exe च्या शेजारील 
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions आणि DependencyInjection.Abstractions, ज्यावर MCP C# SDK बनलेले आहे, Microsoft कडून.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>रिमोट प्ले संदर्भ</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>रिमोट प्ले चित्र आणि आवाज कसे पाठवते, इनपुट कसे घेते आणि कसे कनेक्ट होते, हे Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) आणि त्याचे nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) आणि ZeroTier (MPL-2.0) मधून वाचले. फक्त दस्तऐवजीकरण, कोणताही कोड समाविष्ट नाही.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>रिमोट प्ले चित्र आणि आवाज कसे पाठवते, इनपुट कसे घेते आणि कसे कनेक्ट होते, हे Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) आणि त्याचे nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) आणि ZeroTier (MPL-2.0) मधून वाचले. फक्त दस्तऐवजीकरण, कोणताही कोड समाविष्ट नाही.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner संदर्भ</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server द्वारे दाखवलेले ओव्हरले, CapFrameX (MIT) आणि RTSSSharedMemoryNET (LGPL-3.0) जसे लिहितात आणि Handheld Companion व steam-deck-tools (CC BY-NC-SA 4.0) जसे चालवतात तसे, RivaTuner SDK च्या RTSSSharedMemory.h (परवाना प्रकाशित नाही) च्या मांडणीत लिहिलेले. फक्त दस्तऐवजीकरण, कोणताही कोड समाविष्ट नाही.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>प्रोग्राम स्वाक्षरीकर्ता संदर्भ</value></data>
@@ -4788,9 +4788,9 @@ PadForge ला तपशील PadForge.exe च्या शेजारील 
   <data name="Macro_Dreamcast_Repeat" xml:space="preserve"><value>पुनरावृत्ती संख्या</value></data>
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>क्रोमा {0}, {1} ms साठी</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>लेयर {0} वर जा</value></data>
-  <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>हा स्लॉट निवडलेल्या शिफ्ट लेयरवर नेतो. दुसरा स्विच, Latch किंवा Cycle ॲक्टिव्हेटर, किंवा प्रोफाइल बदल होईपर्यंत लेयर सक्रिय राहतो. Base बेस लेयरवर परत नेते. प्रत्येक लेयरवर एकच बटण वेगळे चालवण्यासाठी हा मॅक्रो वरील लेयरपुरता मर्यादित करा.</value></data>
+  <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>हा स्लॉट निवडलेल्या शिफ्ट लेयरवर नेतो. दुसरा स्विच, लॅच किंवा सायकल ॲक्टिव्हेटर, किंवा प्रोफाइल बदल होईपर्यंत लेयर सक्रिय राहतो. “बेस” बेस लेयरवर परत नेते. प्रत्येक लेयरवर एकच बटण वेगळे चालवण्यासाठी हा मॅक्रो वरील लेयरपुरता मर्यादित करा.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>मेनू उघडा: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>या स्लॉटच्या मेनूपैकी एक मेनू त्याचे यासह उघडतो दाबल्याप्रमाणे उघडते. या स्लॉटवर उघडा असलेला मेनू बंद होतो, आणि नवीन मेनू त्याच्या स्वतःच्या सेटिंग्जनुसार बंद होतो. त्याचा लेयर सक्रिय नसताना काहीही होत नाही.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>या स्लॉटच्या मेनूपैकी एक मेनू त्याचे यासह उघडतो दाबल्याप्रमाणे उघडते. या स्लॉटवर उघडा असलेला मेनू बंद होतो, आणि नवीन मेनू त्याच्या स्वतःच्या सेटिंग्जनुसार बंद होतो. त्याचा लेयर सक्रिय नसताना काहीही होत नाही. रेडियल रिंग, टच ग्रिड किंवा हॉटबार तेव्हाच उघडतो, जेव्हा या स्लॉटला नेमलेले एखादे डिव्हाइस तो चालवू शकते.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>गाइड बटण LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Guide किंवा Home बटणाची चमक</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>चमकणाऱ्या Guide किंवा Home बटणाची चमक. Xbox One आणि नंतरचे कंट्रोलर ती USB वर स्वीकारतात. 2015 चा Steam Controller ती कोणत्याही कनेक्शनवर स्वीकारतो, आणि सर्व Steam Controller एकच चमक सामायिक करतात. Switch Pro कंट्रोलर आणि उजवे Joy-Con (एकटे, जोडलेले किंवा चार्जिंग ग्रिपमध्ये) ती कोणत्याही कनेक्शनवर स्वीकारतात.</value></data>
@@ -4830,7 +4830,7 @@ PadForge ला तपशील PadForge.exe च्या शेजारील 
     <value>पूर्ण विचलित स्टिक धरलेली पातळी किती वेगाने सरकवते, प्रति सेकंद ट्रिगर श्रेणीच्या टक्केवारीत. 100 एका सेकंदात रिकाम्यापासून पूर्णापर्यंत नेते.</value>
   </data>
   <data name="Pad_Mapping_MotionMode" xml:space="preserve"><value>मोशन मोड</value></data>
-  <data name="Pad_Mapping_MotionMode_Tooltip" xml:space="preserve"><value>विचलन व्हर्च्युअल कंट्रोलर कसा हलवते. Speed तो फिरवते, Angle तो झुकवते.</value></data>
+  <data name="Pad_Mapping_MotionMode_Tooltip" xml:space="preserve"><value>विचलन व्हर्च्युअल कंट्रोलर कसा हलवते. गती तो फिरवते, कोन तो झुकवते.</value></data>
   <data name="Pad_Mapping_MotionSpeed_Name" xml:space="preserve"><value>गती</value></data>
   <data name="Pad_Mapping_MotionSpeed_Description" xml:space="preserve"><value>विचलन कंट्रोलर किती वेगाने फिरेल ते ठरवते. सोडल्यास तो आहे तिथेच थांबतो.</value></data>
   <data name="Pad_Mapping_MotionAngle_Name" xml:space="preserve"><value>कोन</value></data>
@@ -4846,7 +4846,7 @@ PadForge ला तपशील PadForge.exe च्या शेजारील 
   <data name="Pad_Mapping_MotionRowUnreadNote" xml:space="preserve"><value>या ओळीवर स्टिक आणि बटणे वाचली जात नाहीत. त्यांना मोशन पिच, मोशन यॉ किंवा मोशन रोलवर मॅप करा, मग येथून काढून टाका.</value></data>
   <data name="Pad_Mapping_MotionSourceElsewhereNote" xml:space="preserve"><value>मोशन जायरो आणि मोशन ॲक्सेलेरोमीटर स्रोत फक्त मोशन जायरो आणि मोशन ॲक्सेलेरोमीटर ओळींवरच चालतात.</value></data>
   <data name="Pad_Mapping_MotionPresetNote" xml:space="preserve"><value>या प्रीसेटच्या रिपोर्टमध्ये मोशन नाही. मोशन सर्व्हर (DSU) ला तो अजूनही स्लॉट 1 ते 4 साठी मिळतो.</value></data>
-  <data name="Pad_Mapping_MotionPitchRollRateNote" xml:space="preserve"><value>या प्रीसेटच्या रिपोर्टमध्ये पिच किंवा रोल रेट नाही. Speed मोडमध्ये ही ओळ गेमपर्यंत फक्त झुकाव म्हणून पोहोचते, आणि तेही मोशन ॲक्सेलेरोमीटर ओळीला कोणताही ॲक्सेलेरोमीटर फीड करत नसतानाच. मोशन सर्व्हर (DSU) ला तो अजूनही स्लॉट 1 ते 4 साठी मिळतो.</value></data>
+  <data name="Pad_Mapping_MotionPitchRollRateNote" xml:space="preserve"><value>या प्रीसेटच्या रिपोर्टमध्ये पिच किंवा रोल रेट नाही. गती मोडमध्ये ही ओळ गेमपर्यंत फक्त झुकाव म्हणून पोहोचते, आणि तेही मोशन ॲक्सेलेरोमीटर ओळीला कोणताही ॲक्सेलेरोमीटर फीड करत नसतानाच. मोशन सर्व्हर (DSU) ला तो अजूनही स्लॉट 1 ते 4 साठी मिळतो.</value></data>
   <data name="Pad_Mapping_TrimReset" xml:space="preserve">
     <value>सोडल्यावर रीसेट</value>
   </data>
@@ -4871,7 +4871,7 @@ PadForge ला तपशील PadForge.exe च्या शेजारील 
   <data name="Settings_WhatIsSent" xml:space="preserve"><value>काय पाठवले जाते</value></data>
   <data name="Settings_EnableCommunityConfigs" xml:space="preserve"><value>समुदाय कॉन्फिग सक्षम करा</value></data>
   <data name="Settings_ShowLegacyConfigs" xml:space="preserve"><value>जुने Workshop कॉन्फिग दाखवा</value></data>
-  <data name="Settings_ShowLegacyConfigsTooltip" xml:space="preserve"><value>काही जुन्या कॉन्फिगसाठी Steam च्या CDN वर डाउनलोड करण्यायोग्य फाइल नसते. PadForge त्यांना Legacy बॅजसह यादीत दाखवते आणि तुम्ही सबस्क्राइब केल्यावर Steam ठेवत असलेली प्रत वाचते. तोपर्यंत ते कॉन्फिग Steam Workshop वर उघडण्याची सूचना देते.</value></data>
+  <data name="Settings_ShowLegacyConfigsTooltip" xml:space="preserve"><value>काही जुन्या कॉन्फिगसाठी Steam च्या CDN वर डाउनलोड करण्यायोग्य फाइल नसते. PadForge त्यांना जुने बॅजसह यादीत दाखवते आणि तुम्ही सबस्क्राइब केल्यावर Steam ठेवत असलेली प्रत वाचते. तोपर्यंत ते कॉन्फिग Steam Workshop वर उघडण्याची सूचना देते.</value></data>
   <data name="Settings_ClearWorkshopCache" xml:space="preserve"><value>कॅश केलेले कॉन्फिग साफ करा</value></data>
   <data name="Settings_CheckWorkshopUpdates" xml:space="preserve"><value>आयात केलेल्या प्रोफाइलचे अपडेट तपासा</value></data>
   <data name="Status_WorkshopCacheCleared" xml:space="preserve"><value>Workshop कॅश साफ केली</value></data>
@@ -5059,7 +5059,7 @@ PadForge ला तपशील PadForge.exe च्या शेजारील 
   <data name="Macro_DoublePress" xml:space="preserve"><value>दुहेरी दाबावर</value></data>
   <data name="Macro_DoublePress_Tooltip" xml:space="preserve"><value>प्रेस विंडोमध्ये ट्रिगर दोनदा दाबल्यावर चालते. दुसऱ्या दाबावर दाबून ठेवल्यास, सोडेपर्यंत ते सक्रिय राहते.</value></data>
   <data name="Macro_SinglePress" xml:space="preserve"><value>एकल दाबावर</value></data>
-  <data name="Macro_SinglePress_Tooltip" xml:space="preserve"><value>दाबानंतर प्रेस विंडोमध्ये दुसरा दाब न आल्यास चालते, म्हणून ते दुहेरी किंवा तिहेरी दाबासोबत एकाच बटणावर वापरता येते. दाबावर तत्काळ चालते.</value></data>
+  <data name="Macro_SinglePress_Tooltip" xml:space="preserve"><value>दाबानंतर प्रेस विंडोमध्ये दुसरा दाब न आल्यास चालते, म्हणून ते दुहेरी किंवा तिहेरी दाबासोबत एकाच बटणावर वापरता येते. “दाबल्यावर” तत्काळ चालते.</value></data>
   <data name="Macro_TriplePress" xml:space="preserve"><value>तिहेरी दाबावर</value></data>
   <data name="Macro_TriplePress_Tooltip" xml:space="preserve"><value>प्रेस विंडोमध्ये ट्रिगर तीनदा दाबल्यावर चालते. तिसऱ्या दाबावर दाबून ठेवल्यास, सोडेपर्यंत ते सक्रिय राहते.</value></data>
   <data name="Macro_Toggle" xml:space="preserve"><value>टॉगल</value></data>
@@ -5170,7 +5170,7 @@ PadForge ला तपशील PadForge.exe च्या शेजारील 
   <data name="Menu_Binding_None" xml:space="preserve"><value>काहीही नाही</value></data>
   <data name="Menu_Binding_Key" xml:space="preserve"><value>कीबोर्ड की</value></data>
   <data name="Menu_Binding_Button" xml:space="preserve"><value>कंट्रोलर बटण</value></data>
-  <data name="Menu_Style_Tip" xml:space="preserve"><value>रेडियल रिंग दिशेनुसार सेल निवडते, वेपन व्हीलप्रमाणे. टच ग्रिड स्थानानुसार सेल निवडते: बोट पॅडवर कुठे आहे, किंवा स्टिक कुठे दाखवते.</value></data>
+  <data name="Menu_Style_Tip" xml:space="preserve"><value>रेडियल रिंग दिशेनुसार सेल निवडते, वेपन व्हीलप्रमाणे. टच ग्रिड स्थानानुसार सेल निवडते: बोट पॅडवर कुठे आहे, किंवा स्टिक कुठे दाखवते. हॉटबार सेलची एक रांग दाखवतो, त्यावरून पुढे-मागे सरकतो आणि निवडलेला सेल चालवतो, प्रत्येकासाठी स्वतःचे नियंत्रक आहे.</value></data>
   <data name="Menu_HostInput_Tip" xml:space="preserve"><value>ज्या इनपुटच्या चार दिशा या बारचे रिकामे नियंत्रक भरतात ते, स्लॉटला नेमलेल्या भौतिक कंट्रोलरवरून वाचलेले. खाली बार दाखवते किंवा लपवते, डावीकडे आणि उजवीकडे त्यावरून पुढे सरकतात आणि वर निवडलेला सेल फायर करते. सक्रिय होण्याच्या डेडझोनच्या पुढे गेल्यावर स्टिक किंवा टचपॅडवरील बोट मोजले जाते, टचपॅड फक्त क्लिक केलेले असतानाच. कस्टम अक्ष काहीही भरत नाहीत.</value></data>
   <data name="Menu_HostHalf_Tip" xml:space="preserve"><value>हा मेनू ट्रॅकपॅडच्या एका अर्ध्या भागापुरता मर्यादित करा, म्हणजे दोन मेनू पॅड सामायिक करू शकतात.</value></data>
   <data name="Menu_FireMode_Tip" xml:space="preserve"><value>हायलाइट केलेला सेल त्याचे बाइंडिंग केव्हा चालवतो. प्रत्येक पर्याय खाली स्पष्ट केला आहे.</value></data>
@@ -5227,7 +5227,7 @@ PadForge ला तपशील PadForge.exe च्या शेजारील 
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>बास शेकर</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>गेम कंपन बास शेकर किंवा सबवूफरमधून खालच्या स्वरांत वाजवते.</value></data>
   <data name="Pad_More_BassShakers" xml:space="preserve"><value>आउटपुट डिव्हाइस, चॅनेल, गेन, किमान आउटपुट, प्रतिसाद वक्र, प्रत्येक मोटरसाठी एक स्वर</value></data>
-  <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Xbox, DualShock 3, DualShock 4 / DualSense आणि Nintendo Switch Pro व्हर्च्युअल कंट्रोलरसोबत चालते, तसेच रेसिंग व्हीलसारखे फोर्स फीडबॅक असलेले एक्स्टेंडेड व्हर्च्युअल कंट्रोलर. हे Steam Deck Controller (Composite), SInput Gamepad आणि Joypad-OS Steam Input Gamepad सोबतही चालते. गेम फीडबॅक आणि टेस्ट रंबल ऑडिओ आउटपुटवरून वाजतात. मॅक्रो कंपन कंट्रोलरवरच राहते.</value></data>
+  <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Xbox, DualShock 3, DualShock 4 / DualSense आणि Nintendo Switch Pro व्हर्च्युअल कंट्रोलरसोबत चालते, तसेच रेसिंग व्हीलसारखे फोर्स फीडबॅक असलेले विस्तारित व्हर्च्युअल कंट्रोलर. हे Steam Deck Controller (Composite), SInput Gamepad आणि Joypad-OS Steam Input Gamepad सोबतही चालते. गेम फीडबॅक आणि “कंपन चाचणी” ऑडिओ आउटपुटवरून वाजतात. मॅक्रो कंपन कंट्रोलरवरच राहते.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>कंपन ते ऑडिओ रीसेट करा</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>कंपन ऑडिओ आउटपुटकडे पाठवा</value></data>
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>या व्हर्च्युअल कंट्रोलरला मिळणारे गेम कंपन आणि फोर्स फीडबॅक निवडलेल्या ऑडिओ आउटपुटवर कमी-वारंवारतेच्या टोन म्हणून वाजवते. बंद केल्याने प्रत्येक सेटिंग तशीच राहते.</value></data>
@@ -5440,16 +5440,16 @@ PadForge ने ते आता अनइन्स्टॉल करावे�
   <data name="About_MouseArt" xml:space="preserve"><value>Zergatul.Obs.InputOverlay</value></data>
   <data name="About_MouseArtDesc" xml:space="preserve"><value>कीबोर्ड + माउस व्हिज्युअलायझेशनमधील माउस आर्टवर्क, Igor Budzhak यांचे.</value></data>
   <data name="Macro_PressureScaledRate" xml:space="preserve"><value>दाबानुसार दर</value></data>
-  <data name="Macro_PressureScaledRate_Tooltip" xml:space="preserve"><value>पुनरावृत्तीचा दर निवडलेला ॲनालॉग स्रोत किती जोरात दाबला आहे यावर अवलंबून असतो. हलक्या दाबावर स्लो इंटरव्हलने, पूर्ण दाबावर वरील इंटरव्हलने पुनरावृत्ती होते आणि मधले सर्व सहजपणे मिसळते.</value></data>
+  <data name="Macro_PressureScaledRate_Tooltip" xml:space="preserve"><value>पुनरावृत्तीचा दर निवडलेला ॲनालॉग स्रोत किती जोरात दाबला आहे यावर अवलंबून असतो. हलक्या दाबावर स्लो इंटरव्हलने, पूर्ण दाबावर वरील अंतरालाने पुनरावृत्ती होते आणि मधले सर्व सहजपणे मिसळते.</value></data>
   <data name="Macro_SlowInterval_Label" xml:space="preserve"><value>स्लो इंटरव्हल</value></data>
-  <data name="Macro_SlowInterval_Tooltip" xml:space="preserve"><value>सर्वात हलक्या दाबावरील पुनरावृत्तीचा कालावधी. वरील इंटरव्हल ओळ पूर्ण दाबाचा कालावधी आहे.</value></data>
+  <data name="Macro_SlowInterval_Tooltip" xml:space="preserve"><value>सर्वात हलक्या दाबावरील पुनरावृत्तीचा कालावधी. वरील अंतराल ओळ पूर्ण दाबाचा कालावधी आहे.</value></data>
   <data name="Macro_TurboRateCurve_Label" xml:space="preserve"><value>दर वक्र</value></data>
   <data name="Macro_PressureTurboHint" xml:space="preserve"><value>दर ज्याला अनुसरतो तो ॲनालॉग स्रोत निवडा: ट्रिगर, DualShock 3 दाब अक्ष (Axis 6-15), किंवा हा मॅक्रो ज्या स्टिकवर चालतो ती स्टिक. स्रोत ट्रिगरचा स्वतःचा अक्ष असताना, दाब ट्रिगरच्या दिशेला अनुसरतो, त्यामुळे स्टिक केंद्रावर 0 आणि पूर्ण ढकलल्यावर 1 वाचते, कोणत्याही दिशेने.</value></data>
   <data name="MacroAction_PressureSuffix" xml:space="preserve"><value>(दाब)</value></data>
   <data name="Macro_PressureStart_Label" xml:space="preserve"><value>रॅम्प सुरुवात</value></data>
   <data name="Macro_PressureStart_Tooltip" xml:space="preserve"><value>रॅम्प जिथे सुरू होतो तो दाब. याच्या खाली दर स्लो इंटरव्हलवर राहतो.</value></data>
   <data name="Macro_PressureEnd_Label" xml:space="preserve"><value>रॅम्प शेवट</value></data>
-  <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>रॅम्प जिथे कमाल गाठतो तो दाब. यावर आणि त्यावरील दर पूर्ण दाबाचा इंटरव्हल असतो.</value></data>
+  <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>रॅम्प जिथे कमाल गाठतो तो दाब. यावर आणि त्यावरील दर पूर्ण दाबाचा अंतराल असतो.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>कोडद्वारे जोडत आहे…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>पीअरपर्यंत थेट पोहोचता आले नाही. VPN वर पत्त्याद्वारे कनेक्ट करा वापरून पाहा.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>या PC चा कोड</value></data>
@@ -5626,9 +5626,9 @@ PadForge ने ते आता अनइन्स्टॉल करावे�
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>मेनूच्या सामान्य आयकॉन आकाराच्या तुलनेत आयकॉन आकार, 25% ते 200%. आयकॉन साफ केल्यास तो 100% वर रीसेट होतो.</value></data>
   <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>क्लिक इनपुट दाबून ठेवेपर्यंत हायलाइट केलेल्या सेलचे बाइंडिंग दाबून ठेवते. स्टिक स्थिर असतानाही हायलाइट केलेला रेडियल केंद्र चालू शकतो.</value></data>
   <data name="Menu_Fire_ClickRelease_LayerHold_Desc" xml:space="preserve"><value>क्लिक इनपुट सोडल्यावर एकदा चालते. पृष्ठभाग त्याच क्षणी सुटल्यास मागील निवड चालते.</value></data>
-  <data name="Menu_Fire_TouchRelease_LayerHold_Desc" xml:space="preserve"><value>तुम्ही बोट उचलल्यावर किंवा स्टिक एंगेज डेडझोनच्या आत परत आणल्यावर एकदा चालते, मेनू उघडा राहतो. लेयर सोडल्यासही अजून चालवल्या जाणाऱ्या निवडीची नोंद होते.</value></data>
+  <data name="Menu_Fire_TouchRelease_LayerHold_Desc" xml:space="preserve"><value>तुम्ही बोट उचलल्यावर किंवा स्टिक सक्रिय होण्याच्या डेडझोनच्या आत परत आणल्यावर एकदा चालते, मेनू उघडा राहतो. लेयर सोडल्यासही अजून चालवल्या जाणाऱ्या निवडीची नोंद होते.</value></data>
   <data name="Menu_Fire_Always_LayerHold_Desc" xml:space="preserve"><value>सेल हायलाइट असेपर्यंत बाइंडिंग दाबून ठेवते. लेयर उघडताच रेडियल केंद्र लगेच चालू शकतो.</value></data>
-  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>दिशा दाबल्याने सेलमधून पुढे सरकता येते आणि नव्याने निवडलेला प्रत्येक सेल चालतो. हे हॉटबार वर्तन फायर मोड किंवा क्लिक इनपुट वापरत नाही.</value></data>
+  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>दिशा दाबल्याने सेलमधून पुढे सरकता येते आणि नव्याने निवडलेला प्रत्येक सेल चालतो, फायर मोड किंवा क्लिक इनपुटशिवाय. हॉटबार शैली न चालवता पुढे सरकते आणि स्वतःच्या फायर नियंत्रकाने चालवते.</value></data>
   <data name="Settings_FlydigiEnhanced" xml:space="preserve"><value>Flydigi एन्हान्स्ड प्रोटोकॉल</value></data>
   <data name="Settings_FlydigiEnhancedTooltip" xml:space="preserve"><value>समर्थित Flydigi कंट्रोलरवर अतिरिक्त बटणे आणि मोशन सेन्सर सक्षम करते.</value></data>
   <data name="Flydigi_ServiceWarning_Format" xml:space="preserve"><value>Flydigi सॉफ्टवेअर चालू आहे: {0}. ते PadForge वापरत असलेल्या इंटरफेसवरून कंट्रोलरशी संवाद साधते. हा कंट्रोलर तुटून पुन्हा जुळत असेल, तर PadForge वापरताना ते सॉफ्टवेअर थांबवा.</value></data>
@@ -5932,7 +5932,7 @@ PadForge ने ते आता अनइन्स्टॉल करावे�
   <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>V.E.N.O.M. स्क्रीनवर PadForge निवडा</value></data>
   <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>V.E.N.O.M. स्क्रीनवर</value></data>
   <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>स्क्रीन आढळली नाही</value></data>
-  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, लाइटबार रंगाची वाट पाहत आहे</value></data>
+  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, लाइटबार रंग नाही</value></data>
   <data name="KeyboardScreens_Status_NoPicture_Format" xml:space="preserve"><value>{0}, चित्र निवडलेले नाही</value></data>
   <data name="KeyboardScreens_LgsShared_Format" xml:space="preserve"><value>Logitech Gaming Software चालू असताना, या प्रकारची प्रत्येक स्क्रीन {0} साठी ठरवलेले चित्र दाखवते.</value></data>
   <data name="DeviceType_KeyboardScreenKeys" xml:space="preserve"><value>कीबोर्ड स्क्रीन</value></data>
@@ -6299,7 +6299,7 @@ PadForge ने ते आता अनइन्स्टॉल करावे�
   <data name="Dashboard_EnableScreenOverlay" xml:space="preserve"><value>स्क्रीन ओव्हरले सक्षम करा</value></data>
   <data name="Dashboard_ScreenOverlayChoose" xml:space="preserve"><value>काय दिसते ते निवडा…</value></data>
   <data name="Dashboard_ScreenOverlayWindowTitle" xml:space="preserve"><value>PadForge स्क्रीन ओव्हरले</value></data>
-  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>अद्याप दाखवण्यासारखे काही नाही. एक्स्ट्रामधील स्क्रीन ओव्हरले पृष्ठावर काय दिसते ते निवडा.</value></data>
+  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>अद्याप दाखवण्यासारखे काही नाही. अतिरिक्तमधील स्क्रीन ओव्हरले पृष्ठावर काय दिसते ते निवडा.</value></data>
   <data name="Macro_EveryCrosshair" xml:space="preserve"><value>प्रत्येक क्रॉसहेअर</value></data>
   <data name="Macro_Crosshair" xml:space="preserve"><value>क्रॉसहेअर</value></data>
   <data name="MacroAction_ToggleScreenOverlay" xml:space="preserve"><value>स्क्रीन ओव्हरले टॉगल करा</value></data>
@@ -6371,8 +6371,8 @@ PadForge ने ते आता अनइन्स्टॉल करावे�
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>ही सेटिंग आली नाही: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD ने हे इनपुट Windows पर्यंत पोहोचण्यापासून थांबवले. डिव्हाइस पृष्ठावर {0} साठी मॅप केलेले इनपुट अडवा चालू करा, जे या प्रोफाइलने मॅप केलेले इनपुट थांबवते.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD मध्ये {0} अजूनही Windows पर्यंत पोहोचते, कारण फाइल ते अनमॅपशिवाय मॅप करते. मॅप केलेले इनपुट अडवा चालू असताना PadForge ते रोखून ठेवते.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>त्याचे उप-मेनू स्वतंत्र मेनू झाले. प्रत्येक मेनू त्याच्या स्लॉटवर स्टिक सोडल्यावर उघडतो.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>स्टिक पुन्हा मध्यभागी आल्यावर किंवा लेयर संपल्यावर निश्चित होते. reWASD चे ॲप्लाय बटण वापरले जात नाही.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>त्याचे उप-मेनू स्वतंत्र मेनू झाले. प्रत्येक मेनू त्याच्या स्लॉटवर सोडल्यावर उघडतो.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>तुम्ही सोडल्यावर किंवा लेयर संपल्यावर निश्चित होते. reWASD चे ॲप्लाय बटण वापरले जात नाही.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>ही फाइल दोन कंट्रोलर वेगळे ठेवते. PadForge मध्ये, स्लॉटवरील कोणताही कंट्रोलर हे मॅपिंग चालवतो.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>हालचालीचा वेग किंवा फ्लिक आला नाही.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>हे आले नाही. ते गती आणि स्पर्श अंतर्गत सेट करा.</value></data>
@@ -6637,7 +6637,7 @@ PadForge ने ते आता अनइन्स्टॉल करावे�
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>या स्लॉटला नेमलेल्या डिव्हाइसवरील कोणतेही इनपुट, टचपॅड जेश्चर किंवा मेनू सेलसह, किंवा दोन एकत्र दाबून ठेवलेली. तेच इनपुट कीबोर्ड बंद करते, कीबोर्डचे एखादे नियंत्रकही ते वापरत नसेल तर. रिकामे असल्यास तो उघडणारे त्याचे स्वतःचे कोणतेही इनपुट नसते.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>'यासह उघडतो' रीसेट करा</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>मजकूर बॉक्ससाठी उघडा</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows अॅप्स आणि ब्राउझरमध्ये, बटणाशिवाय. गेम स्वतःचे मजकूर बॉक्स काढतात, म्हणून गेममध्ये तो वरील इनपुटने उघडतो, किंवा लेयर मेनू उघडा ठेवतो चालू असल्यास त्याच्या लेयरने.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows अॅप्स आणि ब्राउझरमध्ये, बटणाशिवाय. गेम स्वतःचे मजकूर बॉक्स काढतात, ज्यांनी कीबोर्ड उघडत नाही.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>डी-पॅड</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>फेस बटणे</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>कीबोर्ड नियंत्रक</value></data>
@@ -6779,7 +6779,7 @@ PadForge ने ते आता अनइन्स्टॉल करावे�
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>कॉपी केले.</value></data>
   <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>कॉपी केले नाही. Windows ने PadForge ला क्लिपबोर्ड वापरू दिला नाही.</value></data>
   <data name="Extras_Automation_Message_Format" xml:space="preserve"><value>PadForge शी जोडा, माझ्या PC वरील कंट्रोलर मॅपर. हा stdio वर चालणारा स्थानिक MCP सर्व्हर आहे: कमांड {0} आहे, आर्ग्युमेंट --mcp सह. JSON सेटिंग्ज म्हणून: {1} जोडल्यानंतर, आधी त्याचे status टूल कॉल करा, मग मला काय सेट करायचे आहे ते विचारा, उदाहरणार्थ: “माझ्या कंट्रोलरचे ट्रिगर कुठे मॅप करायचे ते दाखवा.”</value></data>
-  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>PadForge मध्ये ऑटोमेशन बंद आहे: आधी PadForge मध्ये एक्स्ट्रा, ऑटोमेशन येथे ते चालू करा.</value></data>
+  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>PadForge मध्ये ऑटोमेशन बंद आहे: आधी PadForge मध्ये अतिरिक्त, ऑटोमेशन येथे ते चालू करा.</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>परवानगी दिलेले प्रोग्राम</value></data>
   <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>वाचा किंवा त्याहून जास्त हवे असलेला प्रोग्राम पहिल्यांदा कनेक्ट होताना एकदा विचारतो आणि त्याने मागितलेला स्तर मिळवतो, वरील स्तरापर्यंत. तुम्ही वर जोडलेल्या असिस्टंटला त्याद्वारे परवानगी मिळते.</value></data>
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}. {1}. {2}</value></data>
@@ -7032,9 +7032,9 @@ PadForge ने ते आता अनइन्स्टॉल करावे�
   <data name="Net_Add_Level" xml:space="preserve"><value>पातळी</value></data>
   <data name="Net_Add_Make" xml:space="preserve"><value>की बनवा</value></data>
   <data name="Net_Add_NoName" xml:space="preserve"><value>त्याला एक नाव द्या.</value></data>
-  <data name="Net_Add_Full_Format" xml:space="preserve"><value>PadForge जास्तीत जास्त {0} नेटवर्क की ठेवते. आधी एक रद्द करा.</value></data>
+  <data name="Net_Add_Full_Format" xml:space="preserve"><value>PadForge जास्तीत जास्त {0} नेटवर्क की ठेवते. आधी एकीची परवानगी काढून घ्या.</value></data>
   <data name="Net_Key_Title_Format" xml:space="preserve"><value>{0} साठी की</value></data>
-  <data name="Net_Key_Subtitle" xml:space="preserve"><value>ती एकदाच दिसते. PadForge फक्त तिचा हॅश ठेवते, म्हणून ती आता कॉपी करा. या नेटवर्कवरील असिस्टंट अंतर्गत रद्द करा तिला संपवते.</value></data>
+  <data name="Net_Key_Subtitle" xml:space="preserve"><value>ती एकदाच दिसते. PadForge फक्त तिचा हॅश ठेवते, म्हणून ती आता कॉपी करा. या नेटवर्कवरील असिस्टंट अंतर्गत परवानगी काढून घ्या तिला संपवते.</value></data>
   <data name="Net_Key_Label" xml:space="preserve"><value>की</value></data>
   <data name="Net_Key_For" xml:space="preserve"><value>साठी</value></data>
   <data name="Net_Key_Other" xml:space="preserve"><value>इतर कोणताही होस्ट</value></data>
@@ -7096,7 +7096,7 @@ PadForge ने ते आता अनइन्स्टॉल करावे�
   <data name="Answer_Pair_NotHidden" xml:space="preserve"><value>Windows ने ही विंडो स्क्रीन कॅप्चरपासून लपवली नाही, म्हणून ती कोड दाखवत नाही.</value></data>
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>टाइप केलेला कोड पाच चुकीच्या प्रयत्नांनंतर बंद होतो. QR कोड {0} पर्यंत अजूनही चालतो.</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>कोडची मुदत संपली. डिव्हाइस पेअर करा नवीन कोड बनवते.</value></data>
-  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge जास्तीत जास्त {0} नेटवर्क की ठेवते. आधी ती रद्द करा.</value></data>
+  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge जास्तीत जास्त {0} नेटवर्क की ठेवते. आधी तिची परवानगी काढून घ्या.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge प्लगइन किट जतन करू शकले नाही.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge हालचाल {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>ध्वनी{0}</value></data>
@@ -7235,7 +7235,7 @@ PadForge ने ते आता अनइन्स्टॉल करावे�
   <data name="Watch_Card_Line" xml:space="preserve"><value>पेअर केलेला PC येथे पाहा आणि ऐका, आणि स्वतःच्या कंट्रोलरने त्यावर खेळा.</value></data>
   <data name="Watch_Card_None" xml:space="preserve"><value>PadForge 7 किंवा नंतरची आवृत्ती असलेले पेअर केलेले PC कनेक्ट असताना येथे दिसतात. [रिमोट लिंक] पानावर एक PC पेअर करा.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>एक्सक्लूसिव्ह फुल स्क्रीनमधील गेम {1} वरील “{0}” लपवतो. गेम विंडो किंवा बॉर्डरलेस मोडमध्ये चालवा.</value></data>
-  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>कोणताही पॅड निवडलेला नाही. Pads मधून एक निवडा किंवा नवीन पॅड वापरून एक बनवा.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>कोणताही पॅड निवडलेला नाही. पॅड अंतर्गत एक निवडा किंवा नवीन पॅड वापरून एक बनवा.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>निवडलेला पॅड आता नाही. पॅड अंतर्गत दुसरा निवडा.</value></data>
   <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>इंजिन थांबलेले आहे. ते सुरू झाल्यावर पॅड दिसतो.</value></data>
   <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>मुख्य डिस्प्ले</value></data>

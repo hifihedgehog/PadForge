@@ -1070,7 +1070,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>și încă {0}</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} din {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Lipsa unui răspuns în {0} înseamnă refuz.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Funcționează cu OpenTrack și cu orice dispozitiv de urmărire care își trimite ieșirea prin UDP sau scrie în memoria partajată FreeTrack 2.0, precum și cu un mediu de execuție OpenXR de pe acest computer care poate rula o sesiune în fundal.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Funcționează cu OpenTrack și cu orice dispozitiv de urmărire care trimite ieșirea UDP a OpenTrack sau scrie în memoria partajată FreeTrack 2.0, precum și cu un mediu de execuție OpenXR de pe acest computer care poate rula o sesiune în fundal.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Citire taste G Logitech</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Citește tastele G prin Logitech G-key SDK. Necesită să ruleze Logitech Gaming Software 8.55 sau o versiune ulterioară. În acel program, trageți comanda G-key pe fiecare tastă din profilul PadForge. Setați acel profil ca persistent, altfel tastele ajung la PadForge doar când fereastra sa este în prim-plan. Un mouse G600 sau G300 trebuie, de asemenea, scos din modul de memorie integrată.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>Logitech G-key SDK nu este instalat pe acest computer. Se instalează odată cu Logitech Gaming Software 8.55 sau o versiune ulterioară.</value></data>
@@ -1223,7 +1223,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Păstrează PadForge în execuție când faceți clic pe Închidere sau apăsați Alt+F4. Pentru a ieși, folosiți Ieșire din meniul din zona de notificare.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Păstrează PadForge în zona de notificare când minimizați fereastra, în loc de bara de activități.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge pornește în zona de notificare sau, când Minimizare în zona de notificare este dezactivată, minimizat pe bara de activități. Programul rulează și mapează ca de obicei.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Pornește PadForge automat când vă conectați la Windows. Cât timp este activat, PadForge pornește și fără solicitarea Windows dintr-o scurtătură, un script sau alt program.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Pornește PadForge automat când vă conectați la Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge rulează din {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge nu a putut crea blocajul care îl limitează la o singură copie în execuție, deci nu a pornit.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Afișare permanentă în zona de notificare</value></data>
@@ -2071,8 +2071,8 @@ O copie a versiunii anterioare se află în acest folder: {1}</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Iluminare</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Iluminare</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Setați culoarea de bază și comportamentul audio al barei luminoase pe controlerul fizic atribuit. Scrierile jocului au întotdeauna prioritate. Setările utilizatorului se aplică atunci când niciun joc nu controlează bara luminoasă.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Cât timp este setat pe Număr jucător, controlerul afișează în repaus identitatea de jucător a controlerului său virtual: culoarea de jucător Sony pe bara luminoasă (1 albastru, 2 roșu, 3 verde, 4 roz) și punctele de jucător corespunzătoare pe un DualSense. Toate dispozitivele de pe același controler virtual afișează același număr. Un joc preia controlul ori de câte ori scrie iluminarea. Orice alt mod setat aici înlocuiește culoarea de jucător, iar Dezactivat stinge complet lumina.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Setați culoarea de bază și comportamentul audio al barei luminoase pe controlerul fizic atribuit. Setările utilizatorului se aplică atunci când niciun joc nu controlează bara luminoasă.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Cât timp este setat pe Număr jucător, controlerul afișează în repaus identitatea de jucător a controlerului său virtual: culoarea de jucător Sony pe bara luminoasă (1 albastru, 2 roșu, 3 verde, 4 roz) și punctele de jucător corespunzătoare pe un DualSense. Toate dispozitivele de pe același controler virtual afișează același număr. Orice alt mod setat aici înlocuiește culoarea de jucător, iar Dezactivat stinge complet lumina.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Acest controler virtual iluminează dispozitivul cu aceleași moduri pe care le are bara luminoasă a unui DualSense, setate aici doar pentru acest controler. Pe un controler virtual PlayStation, un joc care scrie bara luminoasă preia controlul la fel ca pe un DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Controlul iluminării acestui dispozitiv</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Controlul iluminării</value></data>
@@ -2125,7 +2125,7 @@ O copie a versiunii anterioare se află în acest folder: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>mousepaduri, căști și suporturi pentru căști</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Jocurile preiau controlul ori de câte ori scriu iluminarea.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Păstrare culoare joc</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Cât timp păstrează acest dispozitiv iluminarea setată de un joc, calculat de la ultima comandă de orice fel trimisă de joc, inclusiv vibrațiile. Apoi revine culoarea jucătorului. „Până la închiderea jocului” o păstrează până când programul jocului se încheie. Dacă PadForge nu poate afla care este acel program, o păstrează timp de 15 secunde.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Cât timp păstrează acest dispozitiv iluminarea setată de un joc, calculat de la ultima comandă de orice fel trimisă de joc, inclusiv vibrațiile. Apoi revine culoarea jucătorului. „Până la închiderea jocului” o păstrează cât timp rulează programul jocului și cel puțin 15 secunde după ultima comandă trimisă de joc. Dacă PadForge nu poate afla care este acel program, iluminarea rămâne pentru acele 15 secunde.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Până la închiderea jocului</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Introduceți o culoare hexazecimală de șase cifre (RRGGBB sau #RRGGBB) și apăsați Enter sau faceți clic în altă parte pentru a o aplica.</value></data>
@@ -3263,9 +3263,9 @@ O copie a versiunii anterioare se află în acest folder: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Accelerație</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Amplificare dependentă de rată. 0 = dezactivat (scalare liniară). Valorile mai mari lasă mișcările lente nemodificate și amplifică mișcările rapide. Util pentru a combina țintirea precisă cu întoarcerile rapide.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Curbă de ieșire</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Remodelează răspunsul. Liniară = trecere directă. Agresivă = x² (lentul rămâne lent, rapidul se amplifică). Relaxată = √x (lentul se amplifică, rapidul se saturează). Wide / ExtraWide (Largă / Foarte largă) se situează între agresiv și saturat. Se combină cu Accelerația.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Remodelează răspunsul. Liniară = trecere directă. Agresivă = x² (lentul rămâne lent, rapidul se amplifică). Relaxată = √x (lentul se amplifică, rapidul se saturează). Largă / Foarte largă se situează între agresiv și saturat. Se combină cu Accelerația.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Unități</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Unitatea de afișare a sensibilității. Multiplicator este scara internă × (1 = referință). DegPerScreenTurn este în stilul Steam: grade de rotație fizică a controlerului pentru o întoarcere completă pe ecran.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Unitatea de afișare a sensibilității. Multiplicator este scara internă × (1 = referință). „Grade per tură de ecran” este în stilul Steam: grade de rotație fizică a controlerului pentru o întoarcere completă pe ecran.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Prag de țintire ușoară</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Deplasarea stickului de activare (0–100%) sub care ieșirea giroscopului este anulată. 0 = mereu activ. Senzația Steam de „giroscop activ în timpul țintirii”. Giroscopul funcționează doar când utilizatorul împinge acel stick peste prag.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Giroscop</value></data>
@@ -3502,7 +3502,7 @@ O copie a versiunii anterioare se află în acest folder: {1}</value></data>
   <data name="Mapping_MousePositionAnchor" xml:space="preserve"><value>Pornire de unde a început conducerea</value></data>
   <data name="Mapping_MousePositionAnchor_Tooltip" xml:space="preserve"><value>Cu o Intrare de direcție, stickul măsoară de la locul în care era pointerul când a început conducerea, ca un stick pe ecranul unui telefon, care pornește de unde aterizează degetul. Dezactivat, măsoară de la centrul monitorului pointerului.</value></data>
   <data name="Mapping_AxisRelative" xml:space="preserve"><value>Această axă se mișcă relativ</value></data>
-  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>Pentru un trackball sau un spinner care raportează cât s-a rotit. Activat, axa ține o poziție ca Cursă mouse și folosește setările de cursă. SDL citește un controler generic prin DirectInput, care citește fiecare axă ca poziție, deci acest comutator spune care axe se mișcă astfel.</value></data>
+  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>Pentru un trackball sau un spinner care raportează cât s-a rotit. Când este activat, axa ține o poziție ca Cursă mouse și folosește setările de cursă. SDL citește un controler generic prin DirectInput, care citește fiecare axă ca poziție, deci acest comutator spune care axe se mișcă astfel.</value></data>
   <data name="Mapping_MouseTravelCounts_Centimeters" xml:space="preserve"><value>{0}, {1} cm</value></data>
   <data name="Mapping_Preview" xml:space="preserve"><value>Previzualizare</value></data>
   <data name="Mapping_Preview_Tooltip" xml:space="preserve"><value>Arată cum urmărește această familie propriul dumneavoastră mouse. Nimic nu este mapat până nu o alegeți.</value></data>
@@ -4085,8 +4085,8 @@ PadForge nu a putut scrie detaliile în crash.log, lângă PadForge.exe. Ca să 
   <data name="Pad_Shift_BaseTabLabel" xml:space="preserve"><value>Bază</value></data>
   <data name="Pad_Shift_DialogTitle" xml:space="preserve"><value>Strat de comutare</value></data>
   <data name="Pad_Shift_BaseConfigTitle" xml:space="preserve"><value>Configurare Bază</value></data>
-  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Numele, pictograma și culoarea stratului Bază în indicatorul stratului de comutare și în rândul de straturi.</value></data>
-  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Numele, pictograma și culoarea stratului Bază în indicatorul stratului de comutare și în rândul de straturi, precum și cât timp le afișează panoul flotant.</value></data>
+  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Numele, pictograma și culoarea stratului Bază în panoul flotant al stratului de comutare și în rândul de straturi.</value></data>
+  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Numele, pictograma și culoarea stratului Bază în panoul flotant al stratului de comutare și în rândul de straturi, precum și cât timp le afișează panoul flotant.</value></data>
   <data name="Pad_Shift_LayerName" xml:space="preserve"><value>Numele stratului</value></data>
   <data name="Pad_Shift_NameLabel" xml:space="preserve"><value>Nume</value></data>
   <data name="Pad_Shift_HeldWith" xml:space="preserve"><value>Ținut cu</value></data>
@@ -4451,7 +4451,7 @@ PadForge nu a putut scrie detaliile în crash.log, lângă PadForge.exe. Ca să 
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Alegere fișiere de sunet pentru pachet</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Macrocomandă</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Macrocomanda pe care o declanșează această celulă. Modul de declanșare propriu al macrocomenzii se aplică cât timp celula este activată.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Meniul pe care îl deschide această celulă. Acest meniu se închide, iar meniul ales se deschide ca și cum „Se deschide cu” al său ar fi fost apăsat. Meniul ales se închide conform propriilor setări. Cât timp stratul său nu este activ, celula nu face nimic.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Meniul pe care îl deschide această celulă. Acest meniu se închide, iar meniul ales se deschide ca și cum „Se deschide cu” al său ar fi fost apăsat. Meniul ales se închide conform propriilor setări. Cât timp stratul său nu este activ, celula nu face nimic. Un meniu Inel radial, Grilă tactilă sau Bară rapidă se deschide numai când un dispozitiv de pe acest slot îl poate controla.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Alegeți pictograma acestei celule: un emoji, o intrare dintr-un pachet de pictograme sau un fișier imagine.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Fără pictogramă</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Alegeți o pictogramă</value></data>
@@ -4635,7 +4635,7 @@ PadForge nu a putut scrie detaliile în crash.log, lângă PadForge.exe. Ca să 
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions și DependencyInjection.Abstractions, pe care este construit MCP C# SDK, de Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Referințe pentru Remote Play</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Cum trimite Remote Play imaginea și sunetul, cum preia comenzile și cum se conectează, citit din Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) și nICEr al său (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) și ZeroTier (MPL-2.0). Doar documentație, nu este inclus niciun cod.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Cum trimite Remote Play imaginea și sunetul, cum preia comenzile și cum se conectează, citit din Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) și nICEr al său (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) și ZeroTier (MPL-2.0). Doar documentație, nu este inclus niciun cod.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Referințe pentru RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Suprapunerile afișate prin RivaTuner Statistics Server, scrise în structura din RTSSSharedMemory.h al RivaTuner SDK (fără licență publicată), așa cum le scriu CapFrameX (MIT) și RTSSSharedMemoryNET (LGPL-3.0) și așa cum le folosesc Handheld Companion și steam-deck-tools (CC BY-NC-SA 4.0). Doar documentație, nu este inclus niciun cod.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Referințe pentru semnatarii programelor</value></data>
@@ -4912,7 +4912,7 @@ PadForge nu a putut scrie detaliile în crash.log, lângă PadForge.exe. Ca să 
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Comutare la stratul {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Mută acest slot pe stratul de comutare ales. Stratul rămâne activ până la o altă comutare, un activator Reținere sau Ciclu ori o schimbare de profil. Bază revine la stratul de bază. Restrângeți această macrocomandă la un strat de mai sus pentru ca același buton să comute diferit pe fiecare strat.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Deschidere meniu: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Deschide unul dintre meniurile acestui slot ca și cum „Se deschide cu” al său ar fi fost apăsat. Meniul care era deschis pe acest slot se închide, iar cel nou se închide conform propriilor setări. Cât timp stratul său nu este activ, nu se întâmplă nimic.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Deschide unul dintre meniurile acestui slot ca și cum „Se deschide cu” al său ar fi fost apăsat. Meniul care era deschis pe acest slot se închide, iar cel nou se închide conform propriilor setări. Cât timp stratul său nu este activ, nu se întâmplă nimic. Un meniu Inel radial, Grilă tactilă sau Bară rapidă se deschide numai când un dispozitiv de pe acest slot îl poate controla.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED buton Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Strălucirea butonului Guide sau Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Luminozitatea butonului Guide sau Home iluminat. Controlerele Xbox One și ulterioare o acceptă prin USB. Steam Controller din 2015 o acceptă pe orice conexiune, iar toate controlerele Steam Controller au aceeași luminozitate. Controlerele Switch Pro Controller și Joy-Con-urile drepte (singure, asociate sau în suportul de încărcare) o acceptă pe orice conexiune.</value></data>
@@ -6526,7 +6526,7 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="Import_ImportedCleanly" xml:space="preserve"><value>Importate corect</value></data>
   <data name="Import_Detail_Format" xml:space="preserve"><value>{0}. {1}</value></data>
   <data name="Import_NothingToImport" xml:space="preserve"><value>Acest fișier nu mapează nimic ce poate folosi PadForge.</value></data>
-  <data name="Import_NoteController" xml:space="preserve"><value>După încărcarea acestui profil, atribuiți controllerul sloturilor sale în pagina Dispozitive.</value></data>
+  <data name="Import_NoteController" xml:space="preserve"><value>După încărcarea acestui profil, atribuiți controlerul sloturilor sale în pagina Dispozitive.</value></data>
   <data name="Import_NoteAssignsOne_Format" xml:space="preserve"><value>Atribuie {0} sloturilor sale la încărcare.</value></data>
   <data name="Import_NoteAssignsTwo_Format" xml:space="preserve"><value>Atribuie {0} și {1} sloturilor sale la încărcare.</value></data>
   <data name="Profiles_ImportFilterAll" xml:space="preserve"><value>Profiluri</value></data>
@@ -6568,20 +6568,20 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD își păstrează reticulele în propriile setări, nu în configurație. Configurați-l pe al dumneavoastră pe pagina Reticul.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Tremurul și scuturarea manetei nu au fost preluate.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Punctele de acționare analogică ale tastelor nu au fost preluate.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD a trimis acest controller către alt dispozitiv printr-un adaptor. PadForge îl redă pe acest PC, iar Legătură la distanță îl trimite către alt PC pe care rulează PadForge.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD a trimis acest controler către alt dispozitiv printr-un adaptor. PadForge îl folosește pe acest PC, iar Legătura la distanță îl trimite către alt PC pe care rulează PadForge.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge citește două manete, iar aici este numită a treia.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Emularea volanului nu a fost preluată. Mapați volanul în secțiunea Mapări.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Acest profil numește o acțiune specială care lipsește din Actions.xml de lângă dosarul său Profiles: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Această setare nu a fost preluată: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD a împiedicat aceste intrări să ajungă în Windows. Activați Blocare intrări mapate pentru {0} în pagina Dispozitive, care le blochează pe cele mapate de acest profil.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Se confirmă când maneta revine în centru sau când stratul se încheie. Butonul Apply din reWASD nu este folosit.</value></data>
-  <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Acest fișier ține separate două controllere. În PadForge, orice controller de pe slot activează aceste mapări.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Se confirmă când dați drumul sau când stratul se încheie. Butonul Apply din reWASD nu este folosit.</value></data>
+  <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Acest fișier ține separate două controlere. În PadForge, orice controler de pe slot activează aceste mapări.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Viteza de mișcare sau flick-ul nu au fost preluate.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Acestea nu au fost preluate. Setați-le în secțiunea Mișcare și atingere.</value></data>
   <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Nimic din acest fișier nu deschide acest strat. În secțiunea Mapări, faceți clic dreapta pe strat și alegeți Configurare activator.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>Butoanele sale rulează acestea când sunt apăsate: {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Comandă rapidă de profil</value></data>
-  <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Face ce face o comandă rapidă de profil: încarcă un profil indicat prin nume, pe următorul sau pe cel anterior, afișează sau ascunde fereastra ori dezactivează și reactivează controllerele virtuale.</value></data>
+  <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Face ce face o comandă rapidă de profil: încarcă un profil indicat prin nume, pe următorul sau pe cel anterior, afișează sau ascunde fereastra ori dezactivează și reactivează controlerele virtuale.</value></data>
   <data name="MacroAction_ProfileShortcut_Format" xml:space="preserve"><value>Comandă rapidă de profil: {0}</value></data>
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Înregistrare problemă</value></data>
   <data name="MacroAction_ProblemRecording_Tooltip" xml:space="preserve"><value>Pornește sau oprește o înregistrare de problemă, marchează înregistrarea care rulează sau salvează ultimele 60 de secunde, fără a părăsi jocul.</value></data>
@@ -6602,9 +6602,9 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="Mapping_Stage_Soft" xml:space="preserve"><value>Apăsare ușoară</value></data>
   <data name="Mapping_Stage_Full" xml:space="preserve"><value>Apăsare completă</value></data>
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Pornește acest program la încărcare: {0}.</value></data>
-  <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD a ascuns acest controller față de jocuri. Activați Ascundere față de jocuri pentru el în pagina Dispozitive.</value></data>
+  <data name="Import_Tr_HideController" xml:space="preserve"><value>reWASD a ascuns acest controler față de jocuri. Activați Ascundere față de jocuri pentru el în pagina Dispozitive.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>PadForge nu are o astfel de setare: {0}</value></data>
-  <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Un controller virtual Xbox nu are mișcare. Alegeți un tip de controller PlayStation sau Nintendo pentru a trimite mișcarea.</value></data>
+  <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Un controler virtual Xbox nu are mișcare. Alegeți un tip de controler PlayStation sau Nintendo pentru a trimite mișcarea.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>DS4Windows revenea la acest profil din {0} la apăsarea unui buton. Pentru a face acest lucru în PadForge, adăugați o comandă rapidă pentru profiluri pentru acest profil în pagina Profiluri.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">
     <value>Grilă</value>
@@ -6762,7 +6762,7 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Orice intrare de pe un dispozitiv atribuit acestui slot, inclusiv un gest de touchpad sau o celulă de meniu, sau două apăsate împreună. Aceeași intrare închide tastatura, dacă o comandă a tastaturii nu o folosește și ea. Gol înseamnă că nicio intrare proprie nu o deschide.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Resetare „Se deschide cu”</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Se deschide pentru casete de text</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>În aplicațiile Windows și în browsere, fără niciun buton. Jocurile își desenează propriile casete de text, deci într-un joc se deschide cu intrarea de mai sus sau cu stratul ei, când „Stratul menține meniul deschis” este activat.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>În aplicațiile Windows și în browsere, fără niciun buton. Jocurile își desenează propriile casete de text, care nu deschid tastatura.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Butoane frontale</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Comenzi tastatură</value></data>
@@ -7385,7 +7385,7 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>fiecare direcție este ținută activă cât timp este apăsată (emularea analogică din Steam o pornește și o oprește în pulsuri, tot mai lungi cu cât este apăsată mai departe)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>activator cu apăsare ușoară pe o intrare fără citire analogică (Steam nu îl declanșează niciodată)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>În reWASD, {0} ajunge totuși în Windows, deoarece fișierul îl mapează fără o demapare. Cu Blocare intrări mapate activată, PadForge îl blochează.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Submeniurile sale au devenit meniuri separate. Fiecare se deschide când eliberați stickul pe slotul său.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Submeniurile sale au devenit meniuri separate. Fiecare se deschide când dați drumul pe slotul său.</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows modelează {0} ale unei manete radiale după unghiul împingerii. Cardul manetei din PadForge tratează la fel o împingere dreaptă și diferit una diagonală.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows modelează zona moartă a giroscopului pe fiecare axă după unghiul mișcării. PadForge scoate întreaga zonă moartă de pe fiecare axă, deci o mișcare dreaptă se comportă la fel, iar una diagonală lentă începe mai târziu.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Straturile reglează {0} diferit, așa că fiecare păstrează propriile setări, iar curba este preluată ca cea mai apropiată curbă de putere.</value></data>

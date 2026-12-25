@@ -444,7 +444,7 @@
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Muiden ohjelmien kanssa</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Käytä puhelinta tai tablettia ohjaimena.</value></data>
   <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Pelaa tämän tietokoneen pelejä puhelimella, tabletilla tai toisella tietokoneella.</value></data>
-  <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Katsele ympärillesi pääseurantalaitteella tai VR-kuulokkeilla.</value></data>
+  <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Katsele ympärillesi päänseurantalaitteella tai VR-kuulokkeilla.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Yhdistä ajopelien nopeus, polkimet ja vaihteet ohjaimen toimintoihin.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Anna katsojien painaa painikkeita kirjoittamalla chattiin.</value></data>
   <data name="Extras_Tile_RemoteLink" xml:space="preserve"><value>Ohjaa virtuaaliohjaimia toisella tietokoneella.</value></data>
@@ -1070,7 +1070,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>ja {0} muuta</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0}/{1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Vastaamatta jättäminen {0} kuluessa tarkoittaa kieltoa.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Toimii OpenTrack-ohjelman ja minkä tahansa sellaisen seurantaohjelman kanssa, joka lähettää tulosteensa UDP:nä tai kirjoittaa FreeTrack 2.0 -muotoiseen jaettuun muistiin, sekä tämän koneen OpenXR-ajoympäristön kanssa, joka pystyy suorittamaan istunnon taustalla.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Toimii OpenTrack-ohjelman ja minkä tahansa sellaisen seurantaohjelman kanssa, joka lähettää tietonsa OpenTrack-ohjelman UDP-muodossa tai kirjoittaa FreeTrack 2.0 -muotoiseen jaettuun muistiin, sekä tämän koneen OpenXR-ajoympäristön kanssa, joka pystyy suorittamaan istunnon taustalla.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Lue Logitechin G-näppäimet</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Lukee G-näppäimet Logitechin G-key SDK:n kautta. Vaatii, että Logitech Gaming Software 8.55 tai uudempi on käynnissä. Vedä ohjelmassa G-key-komento PadForge-profiilin jokaiselle näppäimelle. Tee profiilista pysyvä, muuten näppäimet tavoittavat PadForge-sovelluksen vain, kun sen ikkuna on edessä. G600- tai G300-hiiren on myös oltava poissa sisäisen muistin tilasta.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>Tässä koneessa ei ole Logitechin G-key SDK:ta. Se asennetaan Logitech Gaming Software -ohjelmiston version 8.55 tai uudemman mukana.</value></data>
@@ -1223,7 +1223,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Pidä PadForge käynnissä, kun valitset Sulje tai painat Alt+F4. Lopeta ohjelma ilmaisinalueen valikon Lopeta-komennolla.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Pidä PadForge ilmaisinalueella tehtäväpalkin sijaan, kun pienennät ikkunan.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Käynnistä PadForge ilmaisinalueelle tai pienennettynä tehtäväpalkkiin, kun Pienennä ilmaisinalueelle ei ole käytössä. Ohjelma toimii ja tekee määritykset tavalliseen tapaan.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Käynnistä PadForge automaattisesti, kun kirjaudut Windowsiin. Kun tämä on päällä, PadForge käynnistyy myös ilman Windowsin kehotetta pikakuvakkeesta, komentosarjasta tai toisesta ohjelmasta.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Käynnistä PadForge automaattisesti, kun kirjaudut Windowsiin.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge suoritetaan sijainnista {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge ei voinut luoda lukkoa, joka sallii vain yhden käynnissä olevan kopion, joten se ei käynnistynyt.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Näytä aina ilmaisinalueella</value></data>
@@ -2071,8 +2071,8 @@ Kopio edellisestä versiosta on tässä kansiossa: {1}</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Valaistus</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Valaistus</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Aseta liitetyn fyysisen ohjaimen valopalkin perusväri ja äänireaktiot. Pelin asettamat arvot ovat aina etusijalla. Käyttäjän asetukset ovat voimassa, kun mikään peli ei ohjaa valopalkkia.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Kun asetuksena on Pelaajanumero, ohjain näyttää levossa virtuaaliohjaimensa pelaajatunnuksen: Sonyn pelaajavärin valopalkissa (1 sininen, 2 punainen, 3 vihreä, 4 pinkki) ja vastaavat pelaajavalot DualSense-ohjaimessa. Kaikki saman virtuaaliohjaimen laitteet näyttävät saman numeron. Peli ottaa ohjauksen aina, kun se kirjoittaa valaistusta. Mikä tahansa muu täällä valittu tila korvaa pelaajavärin, ja Pois sammuttaa valon kokonaan.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Aseta liitetyn fyysisen ohjaimen valopalkin perusväri ja äänireaktiot. Käyttäjän asetukset ovat voimassa, kun mikään peli ei ohjaa valopalkkia.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Kun asetuksena on Pelaajanumero, ohjain näyttää levossa virtuaaliohjaimensa pelaajatunnuksen: Sonyn pelaajavärin valopalkissa (1 sininen, 2 punainen, 3 vihreä, 4 pinkki) ja vastaavat pelaajavalot DualSense-ohjaimessa. Kaikki saman virtuaaliohjaimen laitteet näyttävät saman numeron. Mikä tahansa muu täällä valittu tila korvaa pelaajavärin, ja Pois sammuttaa valon kokonaan.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Tämä virtuaaliohjain valaisee laitteen samoilla tiloilla kuin DualSense-ohjaimen valopalkissa on, ja ne asetetaan täällä vain tälle ohjaimelle. PlayStation-virtuaaliohjaimessa valopalkkia ohjaava peli ottaa ohjauksen samoin kuin DualSense-ohjaimessa.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Ohjaa tämän laitteen valaistusta</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Valaistuksen ohjaus</value></data>
@@ -2125,7 +2125,7 @@ Kopio edellisestä versiosta on tässä kansiossa: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>hiirimatot, kuulokkeet ja kuuloketelineet</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Pelit ottavat ohjauksen aina, kun ne kirjoittavat valaistusta.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Säilytä pelin väri</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Kuinka kauan tämä laite säilyttää pelin asettaman valaistuksen laskettuna pelin viimeisimmästä minkä tahansa lajin lähdöstä, tärinä mukaan lukien. Sen jälkeen pelaajan väri palaa. ”Kunnes peli suljetaan” säilyttää sen, kunnes pelin ohjelma päättyy. Jos PadForge ei pysty selvittämään, mikä ohjelma se on, valaistus säilytetään 15 sekuntia.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Kuinka kauan tämä laite säilyttää pelin asettaman valaistuksen laskettuna pelin viimeisimmästä minkä tahansa lajin lähdöstä, tärinä mukaan lukien. Sen jälkeen pelaajan väri palaa. ”Kunnes peli suljetaan” säilyttää sen niin kauan kuin pelin ohjelma on käynnissä ja vähintään 15 sekuntia pelin viimeisimmän lähdön jälkeen. Jos PadForge ei pysty selvittämään, mikä ohjelma se on, valaistus säilytetään nuo 15 sekuntia.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Kunnes peli suljetaan</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Kirjoita kuusinumeroinen heksadesimaaliväri (RRGGBB tai #RRGGBB) ja ota se käyttöön painamalla Enteriä tai napsauttamalla muualle.</value></data>
@@ -3263,9 +3263,9 @@ Kopio edellisestä versiosta on tässä kansiossa: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Kiihdytys</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Nopeudesta riippuva vahvistus. 0 = pois (lineaarinen skaalaus). Suuremmat arvot päästävät hitaat liikkeet läpi muuttumattomina ja vahvistavat nopeita liikkeitä. Hyödyllinen, kun haluat yhdistää tarkan tähtäyksen ja nopeat käännökset.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Lähtökäyrä</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Muokkaa vastetta. Lineaarinen = suora läpivienti. Aggressiivinen = x² (hidas pysyy hitaana, nopea vahvistuu). Rento = √x (hidas vahvistuu, nopea kyllästyy). Leveä ja Erittäin leveä (ExtraWide) sijoittuvat aggressiivisen ja kyllästyneen väliin. Yhdistyy Kiihdytys-asetuksen kanssa.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Muokkaa vastetta. Lineaarinen = suora läpivienti. Aggressiivinen = x² (hidas pysyy hitaana, nopea vahvistuu). Rento = √x (hidas vahvistuu, nopea kyllästyy). Leveä ja Erittäin leveä sijoittuvat aggressiivisen ja kyllästyneen väliin. Yhdistyy Kiihdytys-asetuksen kanssa.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Yksiköt</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Herkkyyden näyttöyksikkö. Kerroin on sisäinen ×-skaala (1 = perustaso). DegPerScreenTurn on Steamin tapainen: ohjaimen fyysisen kierron asteet yhtä täyttä näyttökierrosta kohden.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Herkkyyden näyttöyksikkö. Kerroin on sisäinen ×-skaala (1 = perustaso). ”Astetta näyttökierrosta kohden” on Steamin tapainen: ohjaimen fyysisen kierron asteet yhtä täyttä näyttökierrosta kohden.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Helpon tähtäyksen kynnys</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Kytkentäsauvan poikkeama (0–100 %), jonka alapuolella gyrolähtö nollataan. 0 = aina päällä. Vastaa Steamin ”gyro käytössä tähdättäessä” -tuntumaa. Gyro toimii vain, kun käyttäjä työntää kyseisen sauvan kynnyksen yli.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Gyro</value></data>
@@ -3502,7 +3502,7 @@ Kopio edellisestä versiosta on tässä kansiossa: {1}</value></data>
   <data name="Mapping_MousePositionAnchor" xml:space="preserve"><value>Aloita ohjauksen alkupisteestä</value></data>
   <data name="Mapping_MousePositionAnchor_Tooltip" xml:space="preserve"><value>Ohjaussyötteen kanssa sauva mitataan siitä, missä osoitin oli ohjauksen alkaessa, kuten puhelimen näytön sauva alkaa siitä, mihin sormi osuu. Pois päältä se mitataan osoittimen näytön keskeltä.</value></data>
   <data name="Mapping_AxisRelative" xml:space="preserve"><value>Tämä akseli liikkuu suhteellisesti</value></data>
-  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>Pallohiirelle tai pyörittimelle, joka raportoi, kuinka pitkälle se kääntyi. Päällä akseli pitää asentoa kuten Hiiren liike ja ottaa liikeasetukset käyttöön. SDL lukee yleisen ohjaimen DirectInput-rajapinnan kautta, joka lukee jokaisen akselin asentona, joten tämä kytkin kertoo, mitkä akselit liikkuvat näin.</value></data>
+  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>Pallohiirelle tai pyörittimelle, joka raportoi, kuinka pitkälle se kääntyi. Kun päällä, akseli pitää asentoa kuten Hiiren liike ja ottaa liikeasetukset käyttöön. SDL lukee yleisen ohjaimen DirectInput-rajapinnan kautta, joka lukee jokaisen akselin asentona, joten tämä kytkin kertoo, mitkä akselit liikkuvat näin.</value></data>
   <data name="Mapping_MouseTravelCounts_Centimeters" xml:space="preserve"><value>{0}, {1} cm</value></data>
   <data name="Mapping_Preview" xml:space="preserve"><value>Esikatselu</value></data>
   <data name="Mapping_Preview_Tooltip" xml:space="preserve"><value>Näyttää, miten tämä ryhmä seuraa omaa hiirtäsi. Mitään ei määritetä, ennen kuin valitset sen.</value></data>
@@ -3517,7 +3517,7 @@ Kopio edellisestä versiosta on tässä kansiossa: {1}</value></data>
   <data name="Mapping_Preview_Waits_Format" xml:space="preserve"><value>Liikkuu, kun {0} on pohjassa.</value></data>
   <data name="Devices_MouseDpi" xml:space="preserve"><value>Hiiren DPI</value></data>
   <data name="Devices_MouseDpi_Tooltip" xml:space="preserve"><value>Askeleet, jotka tämä hiiri raportoi jokaisesta liikkumastaan tuumasta, sellaisina kuin sen valmistajan ohjelmisto ne asettaa.</value></data>
-  <data name="Devices_MouseDpi_Note" xml:space="preserve"><value>Kun DPI on asetettu, Mouse Travel näyttää liikkeensä myös senttimetreinä. 0 tarkoittaa, ettei sitä ole asetettu.</value></data>
+  <data name="Devices_MouseDpi_Note" xml:space="preserve"><value>Kun DPI on asetettu, ”Hiiren liike” näyttää liikkeensä myös senttimetreinä. 0 tarkoittaa, ettei sitä ole asetettu.</value></data>
   <data name="Mapping_IrPointerX" xml:space="preserve"><value>IR-osoitin X</value></data>
   <data name="Mapping_IrPointerY" xml:space="preserve"><value>IR-osoitin Y</value></data>
   <data name="Mapping_JoyConIrBrightness" xml:space="preserve"><value>IR-kirkkaus</value></data>
@@ -4451,7 +4451,7 @@ PadForge ei voinut kirjoittaa tietoja tiedostoon crash.log PadForge.exe-tiedosto
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Valitse paketin äänitiedostot</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Makro, jonka tämä solu laukaisee. Makron oma laukaisutila on voimassa, kun solu on laukaistu.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Valikko, jonka tämä solu avaa. Tämä valikko sulkeutuu, ja valittu valikko avautuu aivan kuin sen Avaava syöte -asetuksen syötettä olisi painettu. Valittu valikko sulkeutuu omien asetustensa mukaan. Kun sen kerros ei ole aktiivinen, solu ei tee mitään.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Valikko, jonka tämä solu avaa. Tämä valikko sulkeutuu, ja valittu valikko avautuu aivan kuin sen Avaava syöte -asetuksen syötettä olisi painettu. Valittu valikko sulkeutuu omien asetustensa mukaan. Kun sen kerros ei ole aktiivinen, solu ei tee mitään. Säteittäinen rengas, Kosketusruudukko tai Pikapalkki avautuu vain, kun jokin tähän paikkaan määritetty laite pystyy ohjaamaan sitä.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Valitse tämän solun kuvake: emoji, kuvakepaketin kohde tai kuvatiedosto.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Ei kuvaketta</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Valitse kuvake</value></data>
@@ -4635,7 +4635,7 @@ PadForge ei voinut kirjoittaa tietoja tiedostoon crash.log PadForge.exe-tiedosto
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ja DependencyInjection.Abstractions, joihin MCP C# SDK perustuu, tekijä Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Etäpelin viitteet</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Se, miten Etäpeli lähettää kuvan ja äänen, ottaa vastaan syötteen ja muodostaa yhteyden, luettu lähteistä Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ja sen nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) ja ZeroTier (MPL-2.0). Vain dokumentaatio, koodia ei toimiteta.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Se, miten Etäpeli lähettää kuvan ja äänen, ottaa vastaan syötteen ja muodostaa yhteyden, luettu lähteistä Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ja sen nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) ja ZeroTier (MPL-2.0). Vain dokumentaatio, koodia ei toimiteta.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner-viitteet</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server -ohjelman kautta näytetyt peitteet, kirjoitettu RivaTuner SDK:n RTSSSharedMemory.h-tiedoston (lisenssiä ei julkaistu) rakenteen mukaan, kuten CapFrameX (MIT) ja RTSSSharedMemoryNET (LGPL-3.0) sen kirjoittavat ja kuten Handheld Companion ja steam-deck-tools (CC BY-NC-SA 4.0) sitä ohjaavat. Vain dokumentaatio, koodia ei toimiteta.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Ohjelman allekirjoittajan viitteet</value></data>
@@ -4912,7 +4912,7 @@ PadForge ei voinut kirjoittaa tietoja tiedostoon crash.log PadForge.exe-tiedosto
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Vaihda kerrokseen {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Siirtää tämän paikan valittuun vaihtokerrokseen. Kerros pysyy aktiivisena seuraavaan vaihtoon, Lukitus- tai Kierto-aktivoijaan tai profiilin vaihtoon asti. Perus palaa peruskerrokseen. Rajaa tämä makro yllä kerrokseen, jos haluat saman painikkeen siirtyvän eri kerroksissa eri tavalla.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Avaa valikko: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Avaa yhden tämän paikan valikoista aivan kuin sen Avaava syöte -asetuksen syötettä olisi painettu. Tässä paikassa avoinna ollut valikko sulkeutuu, ja uusi valikko sulkeutuu omien asetustensa mukaan. Kun sen kerros ei ole aktiivinen, mitään ei tapahdu.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Avaa yhden tämän paikan valikoista aivan kuin sen Avaava syöte -asetuksen syötettä olisi painettu. Tässä paikassa avoinna ollut valikko sulkeutuu, ja uusi valikko sulkeutuu omien asetustensa mukaan. Kun sen kerros ei ole aktiivinen, mitään ei tapahdu. Säteittäinen rengas, Kosketusruudukko tai Pikapalkki avautuu vain, kun jokin tähän paikkaan määritetty laite pystyy ohjaamaan sitä.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide-painikkeen LED-valo</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Guide- tai Home-painikkeen hehku</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Hehkuvan Guide- tai Home-painikkeen kirkkaus. Xbox One- ja uudemmat ohjaimet hyväksyvät sen USB-yhteydellä. Vuoden 2015 Steam Controller hyväksyy sen millä tahansa yhteydellä, ja kaikilla Steam Controller -ohjaimilla on yhteinen kirkkaus. Switch Pro Controller -ohjaimet ja oikeat Joy-Con-ohjaimet (yksin, parina tai latauskahvassa) hyväksyvät sen millä tahansa yhteydellä.</value></data>
@@ -6266,11 +6266,11 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>Sinä, moderaattorisi tai kaksi muuta katsojaa</value></data>
   <data name="TwitchChat_Pause" xml:space="preserve"><value>Keskeytä</value></data>
   <data name="TwitchChat_Resume" xml:space="preserve"><value>Jatka</value></data>
-  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Pysäyttää toistettavan komennon, tyhjentää jonon ja ohittaa chat-komennot, kunnes jatkat.</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Pysäyttää suoritettavan komennon, tyhjentää jonon ja ohittaa chat-komennot, kunnes jatkat.</value></data>
   <data name="TwitchChat_Skip" xml:space="preserve"><value>Ohita</value></data>
-  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Pysäyttää toistettavan komennon. Jonon seuraava alkaa.</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Pysäyttää suoritettavan komennon. Jonon seuraava alkaa.</value></data>
   <data name="TwitchChat_ClearLine" xml:space="preserve"><value>Tyhjennä jono</value></data>
-  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Poistaa jonossa odottavat komennot. Toistettava komento suoritetaan loppuun.</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Poistaa jonossa odottavat komennot. Käynnissä oleva komento suoritetaan loppuun.</value></data>
   <data name="TwitchChat_EndClaim" xml:space="preserve"><value>Lopeta yksinohjaus</value></data>
   <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>Lopettaa yksinohjauksen, jonka katsoja otti komennolla !claim.</value></data>
   <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>Anna kanavasi nimi.</value></data>
@@ -6281,7 +6281,7 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>Keskeytetty.</value></data>
   <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>Lisää tämä osoite OBS-ohjelmaan selainlähteeksi.</value></data>
   <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>Kuva tarvitsee Web-ohjaimen ja sen salaamattoman HTTP-osoitteen. Ota Web-ohjain-sivulla kohdassa Lisää käyttöön Tarjoa myös salaamaton HTTP. Vain tämä tietokone riittää, kun käytät OBS-ohjelmaa tällä tietokoneella.</value></data>
-  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Katsojat ottavat vuoron komennolla !claim ja ohittavat komennon komennolla !skip. Jonossa odottaa uusimmat 20 komentoa, ja komento soi enintään 10 sekuntia.</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Katsojat ottavat vuoron komennolla !claim ja ohittavat komennon komennolla !skip. Jonossa odottaa uusimmat 20 komentoa, ja komento kestää enintään 10 sekuntia.</value></data>
   <data name="TwitchChat_ManageButton" xml:space="preserve"><value>Hallitse chat-komentoja</value></data>
   <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>Chat-komennot</value></data>
   <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>Jokainen sana on painike Twitch-chat-rivillä. Katsoja kirjoittaa sen huutomerkin kanssa.</value></data>
@@ -6568,13 +6568,13 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD säilyttää tähtäimensä omissa asetuksissaan, ei määrityksessä. Tee omasi Tähtäin-sivulla.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Sauvan tärinää ja ravistusta ei saatu mukaan.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Analogisten näppäinten aktivointipisteitä ei saatu mukaan.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD lähetti tämän ohjaimen toiseen laitteeseen sovittimen kautta. PadForge toistaa sen tällä tietokoneella, ja Etälinkki lähettää sen toiselle tietokoneelle, jolla PadForge on käynnissä.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD lähetti tämän ohjaimen toiseen laitteeseen sovittimen kautta. PadForge käyttää sitä tällä tietokoneella, ja Etälinkki lähettää sen toiselle tietokoneelle, jolla PadForge on käynnissä.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge lukee kaksi sauvaa, ja tämä nimeää kolmannen.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Ohjauspyörän emulointia ei saatu mukaan. Määritä pyörä Määritykset-osiossa.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Tämä profiili viittaa erikoistoimintoon, jota ei löydy Actions.xml-tiedostosta Profiles-kansion vierestä: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Tätä asetusta ei saatu mukaan: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD esti nämä syötteet pääsemästä Windowsiin. Ota Estä määritetyt syötteet käyttöön laitteelle {0} Laitteet-sivulla, jolloin tämän profiilin määrittämät syötteet estetään.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Vahvistuu, kun sauva palaa keskelle tai taso päättyy. reWASDin Apply-painiketta ei käytetä.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Vahvistuu, kun päästät irti tai kun kerros päättyy. reWASDin Apply-painiketta ei käytetä.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Tämä tiedosto pitää kaksi ohjainta erillään. PadForge-ssa mikä tahansa paikan ohjain laukaisee nämä määritykset.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Liikenopeutta tai pyyhkäisyä ei saatu mukaan.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Näitä ei saatu mukaan. Määritä ne Liike ja kosketus -osiossa.</value></data>
@@ -6762,7 +6762,7 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Mikä tahansa syöte tähän paikkaan määritetyllä laitteella, kosketuslevyn ele tai valikon solu mukaan lukien, tai kaksi yhdessä pidettyä. Sama syöte sulkee näppäimistön, ellei jokin näppäimistön ohjaus käytä sitä myös. Tyhjä tarkoittaa, ettei mikään sen oma syöte avaa sitä.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Palauta avaava syöte</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Avaa tekstikentille</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows-sovelluksissa ja selaimissa ilman painiketta. Pelit piirtävät omat tekstikenttänsä, joten pelissä näppäimistö avautuu yllä olevalla syötteellä tai sen kerroksella, kun Kerros pitää valikon auki on käytössä.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows-sovelluksissa ja selaimissa ilman painiketta. Pelit piirtävät omat tekstikenttänsä, jotka eivät avaa näppäimistöä.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Ristiohjain</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Etupainikkeet</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Näppäimistön ohjaus</value></data>
@@ -7367,8 +7367,8 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="FileDialog_HidMaestroProfileFilter" xml:space="preserve"><value>HIDMaestro-profiili (*.json)|*.json</value></data>
   <data name="FileDialog_KeyLightsFilter" xml:space="preserve"><value>PadForge-näppäinvalot (*.json)|*.json</value></data>
   <data name="Import_Tr_MacroCannotPress" xml:space="preserve"><value>Makro ei voi painaa kohdetta {0}. Määritykset-osion rivi voi.</value></data>
-  <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge lukee Gyron vasemman ja oikean suunnan kallistuksesta ja Gyron nojauksen kiertymästä, kuten reWASD oletuksena. reWASD-in Preferences-asetuksissa nämä kaksi voi vaihtaa keskenään, eikä tämä tiedosto kerro, onko niin tehty.</value></data>
-  <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Tilt-tilassa reWASD-in Lean on kierto pystyakselin ympäri, eikä liikeanturi anna kulmaa tälle kierrolle.</value></data>
+  <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge lukee Gyron vasemman ja oikean suunnan kallistuksesta ja Gyron nojauksen kiertymästä, kuten reWASD oletuksena. reWASDin Preferences-asetuksissa nämä kaksi voi vaihtaa keskenään, eikä tämä tiedosto kerro, onko niin tehty.</value></data>
+  <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Tilt-tilassa reWASDin Lean on kierto pystyakselin ympäri, eikä liikeanturi anna kulmaa tälle kierrolle.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge lukee kosketuslevyn viistosuunnan kahtena suuntana yhtä aikaa, minkä kosketuslevy ilmoittaa vain, kun sen Ristiohjaintila Liike ja kosketus -osiossa on 8-suuntainen.</value></data>
   <data name="Import_Tr_GyroZone" xml:space="preserve"><value>PadForge lukee gyron suunnan yhden kynnysarvon yli, eikä reWASD anna gyrovyöhykkeen reunalle yksikköä.</value></data>
   <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>DS4Windows asetti osoittimen sinne, minne sauva osoittaa. PadForge-ssa sauva siirtää osoitinta sen sijaan.</value></data>
@@ -7384,10 +7384,10 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="Workshop_Tr_OutputJoystickUnrouted" xml:space="preserve"><value>output_joystick {0} ei ohjaa paria sauvalle eikä hiirelle, joten mitään ei määritetä</value></data>
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>kukin suunta pidetään päällä, kun sitä painetaan (Steam-asetus analoginen emulointi kytkee suuntaa päälle ja pois pulsseina, jotka pitenevät mitä kauemmas painetaan)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>kevyen painalluksen aktivoija syötteellä, jolla ei ole analogista lukemaa (Steam ei laukaise sitä koskaan)</value></data>
-  <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD-issa {0} pääsee silti Windows-iin, koska tiedosto määrittää sen ilman määrityksen poistoa. Kun Estä määritetyt syötteet on käytössä, PadForge estää sen.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Sen alivalikoista tuli omia valikoitaan. Kukin avautuu, kun päästät sauvan irti sen paikan kohdalla.</value></data>
-  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows muotoilee säteittäisen sauvan asetuksia {0} työnnön kulman mukaan. PadForge-n sauvakortti toistaa suoran työnnön samoin ja vinon eri tavalla.</value></data>
-  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows skaalaa gyron kuolleen alueen kullakin akselilla liikkeen kulman mukaan. PadForge poistaa koko kuolleen alueen jokaiselta akselilta, joten suora liike toistuu samoin ja hidas vino liike alkaa myöhemmin.</value></data>
+  <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASDissa {0} pääsee silti Windowsiin, koska tiedosto määrittää sen ilman määrityksen poistoa. Kun Estä määritetyt syötteet on käytössä, PadForge estää sen.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Sen alivalikoista tuli omia valikoitaan. Kukin avautuu, kun päästät irti sen paikan kohdalla.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows muotoilee säteittäisen sauvan asetuksia {0} työnnön kulman mukaan. PadForge-n sauvakortti käsittelee suoran työnnön samoin ja vinon eri tavalla.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows skaalaa gyron kuolleen alueen kullakin akselilla liikkeen kulman mukaan. PadForge poistaa koko kuolleen alueen jokaiselta akselilta, joten suora liike toimii samoin ja hidas vino liike alkaa myöhemmin.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Tasot säätävät kohdetta {0} eri tavoin, joten kullakin on omat säätönsä, ja käyrä tulee mukaan lähimpänä potenssikäyränä.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX tallentaa tämän muodossa {0}, eikä se julkaise, mitä sen numerot tarkoittavat.</value></data>
   <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX ei anna tälle yksikköä, joten PadForge käyttää omaansa.</value></data>

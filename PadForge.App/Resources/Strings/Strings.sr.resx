@@ -1070,7 +1070,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>и још {0}</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} од {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Изостанак одговора за {0} рачуна се као не.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Ради са програмом OpenTrack и сваким програмом за праћење који шаље свој UDP излаз или уписује у дељену меморију FreeTrack 2.0, као и са OpenXR извршним окружењем на овом рачунару које може да покрене сесију у позадини.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Ради са програмом OpenTrack и сваким програмом за праћење који шаље исти UDP излаз као OpenTrack или уписује у дељену меморију FreeTrack 2.0, као и са OpenXR извршним окружењем на овом рачунару које може да покрене сесију у позадини.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Очитавање Logitech G-тастера</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Очитава G-тастере преко пакета Logitech G-key SDK. Потребан је покренут Logitech Gaming Software 8.55 или новији. У том програму превуците команду G-key на сваки тастер у профилу PadForge. Подесите тај профил као трајни, иначе тастери стижу до програма PadForge само док је његов прозор у првом плану. Миш G600 или G300 такође мора бити изван режима уграђене меморије.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>На овом рачунару нема пакета Logitech G-key SDK. Инсталира се уз Logitech Gaming Software 8.55 или новији.</value></data>
@@ -1223,7 +1223,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge наставља да ради када кликнете на „Затвори“ или притиснете Alt+F4. Да бисте изашли, користите „Изађи“ у менију системске палете.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Када минимизујете прозор, PadForge остаје у области за обавештења уместо на траци задатака.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge се покреће у системској палети, или минимизован на траци задатака када је искључено „Минимизуј у системску палету“. Програм ради и мапира као и обично.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>PadForge се аутоматски покреће када се пријавите у Windows. Док је ово укључено, PadForge се покреће и без Windows упита из пречице, скрипте или другог програма.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>PadForge се аутоматски покреће када се пријавите у Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge ради из {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge није могао да направи браву која га држи на једној покренутој копији, па се није покренуо.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Увек прикажи у системској палети</value></data>
@@ -1337,8 +1337,8 @@
   <data name="BthPS3Uninstall_Reading" xml:space="preserve"><value>Читање онога што је BthPS3 оставио на овом рачунару…</value></data>
   <data name="BthPS3Uninstall_Nothing" xml:space="preserve"><value>BthPS3 није оставио ништа за уклањање на овом рачунару.</value></data>
   <data name="BthPS3Uninstall_DsHidMini" xml:space="preserve"><value>DsHidMini користи ове драјвере, па остају док је он инсталиран.</value></data>
-  <data name="BthPS3Uninstall_Connected" xml:space="preserve"><value>PlayStation контролер је повезан преко Bluetooth-а. Искључи га, па покушај поново. Уклањање драјвера из меморије док је контролер повезан може да сруши Windows.</value></data>
-  <data name="BthPS3Uninstall_NotChecked" xml:space="preserve"><value>PadForge није могао да провери да ли су PlayStation контролери повезани преко Bluetooth-а. Покушај поново за тренутак.</value></data>
+  <data name="BthPS3Uninstall_Connected" xml:space="preserve"><value>PlayStation контролер је повезан преко Bluetooth-а. Искључите га, па покушајте поново. Уклањање драјвера из меморије док је контролер повезан може да сруши Windows.</value></data>
+  <data name="BthPS3Uninstall_NotChecked" xml:space="preserve"><value>PadForge није могао да провери да ли су PlayStation контролери повезани преко Bluetooth-а. Покушајте поново за тренутак.</value></data>
   <data name="BthPS3Uninstall_KindSetup" xml:space="preserve"><value>Програм, уклања га сопствени деинсталатор</value></data>
   <data name="BthPS3Uninstall_KindFilter" xml:space="preserve"><value>Регистрација Bluetooth филтера</value></data>
   <data name="BthPS3Uninstall_KindService" xml:space="preserve"><value>Услуга драјвера</value></data>
@@ -1350,7 +1350,7 @@
   <data name="BthPS3Uninstall_KindRadio" xml:space="preserve"><value>Bluetooth</value></data>
   <data name="BthPS3Uninstall_CertificateKept" xml:space="preserve"><value>Њиме су потписани и остали WinUSB драјвери програма PadForge.</value></data>
   <data name="BthPS3Uninstall_StillThere" xml:space="preserve"><value>Још је на овом рачунару.</value></data>
-  <data name="BthPS3Uninstall_RadioOff" xml:space="preserve"><value>Bluetooth се није поново укључио. Укључи га у Windows подешавањима.</value></data>
+  <data name="BthPS3Uninstall_RadioOff" xml:space="preserve"><value>Bluetooth се није поново укључио. Укључите га у Windows подешавањима.</value></data>
   <data name="Settings_MidiServices" xml:space="preserve"><value>Windows MIDI Services</value></data>
   <data name="Settings_MidiDesc" xml:space="preserve"><value>Виртуелни MIDI портови и MIDI улаз. Windows 11 25H2 садржи овај API почев од ажурирања с краја новембра 2026. Остали рачунари користе извршно окружење Windows MIDI Services, које PadForge може да инсталира, или стари MIDI API.</value></data>
   <data name="Settings_MidiLine" xml:space="preserve"><value>Виртуелни MIDI портови и MIDI улаз.</value></data>
@@ -2071,8 +2071,8 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Осветљење</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Осветљење</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Подесите основну боју светлосне траке и њено понашање уз звук на додељеном физичком контролеру. Подешавања која шаље игра увек имају предност. Корисничка подешавања се примењују када ниједна игра не управља светлосном траком.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Када је подешено на „Број играча“, контролер у мировању приказује идентитет играча свог виртуелног контролера: Sony боју играча на светлосној траци (1 плава, 2 црвена, 3 зелена, 4 розе) и одговарајуће индикаторе играча на DualSense контролеру. Сваки уређај на истом виртуелном контролеру приказује исти број. Игра преузима контролу кад год шаље осветљење. Сваки други режим подешен овде замењује боју играча, а „Искључено“ потпуно гаси светло.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Подесите основну боју светлосне траке и њено понашање уз звук на додељеном физичком контролеру. Корисничка подешавања се примењују када ниједна игра не управља светлосном траком.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Када је подешено на „Број играча“, контролер у мировању приказује идентитет играча свог виртуелног контролера: Sony боју играча на светлосној траци (1 плава, 2 црвена, 3 зелена, 4 розе) и одговарајуће индикаторе играча на DualSense контролеру. Сваки уређај на истом виртуелном контролеру приказује исти број. Сваки други режим подешен овде замењује боју играча, а „Искључено“ потпуно гаси светло.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Овај виртуелни контролер осветљава уређај истим режимима које има светлосна трака DualSense контролера, подешеним овде само за овај контролер. На PlayStation виртуелном контролеру игра која шаље боју светлосне траке преузима контролу као и на DualSense контролеру.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Управљај осветљењем овог уређаја</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Управљање осветљењем</value></data>
@@ -2125,7 +2125,7 @@
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>подлоге за миш, слушалица и постоља за слушалице</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Игре преузимају контролу кад год шаљу осветљење.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Задржи боју игре</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Колико дуго овај уређај задржава осветљење које је поставила игра, рачунајући од последњег излаза игре било које врсте, укључујући вибрацију. Затим се враћа боја играча. „До затварања игре“ га задржава док се програм игре не заврши. Ако PadForge не може да утврди који је то програм, задржава га 15 секунди.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Колико дуго овај уређај задржава осветљење које је поставила игра, рачунајући од последњег излаза игре било које врсте, укључујући вибрацију. Затим се враћа боја играча. „До затварања игре“ га задржава све док програм игре ради, и то најмање 15 секунди после последњег излаза игре. Ако PadForge не може да утврди који је то програм, осветљење остаје тих 15 секунди.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>До затварања игре</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Унесите шестоцифрену хексадецималну боју (RRGGBB или #RRGGBB) и притисните Enter или кликните ван поља да бисте је применили.</value></data>
@@ -2461,7 +2461,7 @@
   <data name="Pad_List_GamesSee" xml:space="preserve"><value>Игре виде</value></data>
   <data name="Pad_List_NotConnected_Format" xml:space="preserve"><value>Није повезано: {0}</value></data>
   <data name="Pad_List_ShowNotConnected_Tooltip" xml:space="preserve"><value>Прикажи колону за сваки уређај који није повезан</value></data>
-  <data name="Pad_List_Cell_Tooltip" xml:space="preserve"><value>Кликни, па притисни улаз на овом уређају који треба да покреће {0}</value></data>
+  <data name="Pad_List_Cell_Tooltip" xml:space="preserve"><value>Кликните, па притисните улаз на овом уређају који треба да покреће {0}</value></data>
   <data name="Pad_List_Scroll" xml:space="preserve"><value>Помери уређаје бочно</value></data>
   <data name="Pad_Row_Device" xml:space="preserve"><value>Уређај</value></data>
   <data name="Pad_Row_Mode" xml:space="preserve"><value>Режим</value></data>
@@ -3263,9 +3263,9 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Убрзање</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Појачање које зависи од брзине. 0 = искључено (линеарно скалирање). Веће вредности пропуштају споре покрете непромењене, а брзе појачавају. Корисно за спајање прецизног нишањења са брзим окретима.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Излазна крива</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Мења облик одзива. Линеарна = без промене. Агресивна = x² (споро остаје споро, брзо се појачава). Опуштена = √x (споро се појачава, брзо се засићује). Широка / ExtraWide су између агресивне и засићене. Комбинује се са убрзањем.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Мења облик одзива. Линеарна = без промене. Агресивна = x² (споро остаје споро, брзо се појачава). Опуштена = √x (споро се појачава, брзо се засићује). Широка / Врло широка су између агресивне и засићене. Комбинује се са убрзањем.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Јединице</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Приказ јединица осетљивости. „Множилац“ је унутрашња × скала (1 = основна вредност). DegPerScreenTurn је у Steam стилу: степени физичког окретања контролера за један пун окрет на екрану.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Приказ јединица осетљивости. „Множилац“ је унутрашња × скала (1 = основна вредност). „Степени по окрету екрана“ је у Steam стилу: степени физичког окретања контролера за један пун окрет на екрану.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Праг лаког нишањења</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Отклон палице за активирање (0–100%) испод којег је излаз жироскопа нула. 0 = увек укључено. Осећај као Steam опција „жироскоп активан током нишањења“. Жироскоп ради само када корисник помери ту палицу преко прага.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Жироскоп</value></data>
@@ -3337,7 +3337,7 @@
   <data name="Settings_GyroEngageStickDirection_YNeg" xml:space="preserve"><value>Доле (Y-)</value></data>
   <data name="Settings_GyroEngageStickDirection_YPos" xml:space="preserve"><value>Горе (Y+)</value></data>
   <data name="Pad_Gyro_Engage_Header" xml:space="preserve"><value>Активирање</value></data>
-  <data name="Pad_GyroEngage_FoldHint" xml:space="preserve"><value>Дугме за активирање нишањења, Смер активирања, Жироскоп укључен, Поновно центрирање, Праг лаког нишањења</value></data>
+  <data name="Pad_GyroEngage_FoldHint" xml:space="preserve"><value>Дугме за активирање нишањења, Режим активирања, Жироскоп укључен, Поновно центрирање, Праг лаког нишањења</value></data>
   <data name="Pad_Gyro_Engage_Subtitle" xml:space="preserve"><value>Опциони услови који ограничавају када је жироскоп активан. Могу се подесити отклон палице за активирање и дугме за активирање нишањења. Жироскоп ради само док је сваки подешени услов активан.</value></data>
   <data name="Pad_Gyro_Space_Local" xml:space="preserve"><value>Локални</value></data>
   <data name="Pad_Gyro_Space_Player" xml:space="preserve"><value>Играч</value></data>
@@ -3414,7 +3414,7 @@
   <data name="Mapping_SourceCurve" xml:space="preserve"><value>Крива</value></data>
   <data name="Mapping_SourceCurve_Tooltip" xml:space="preserve"><value>Степенује очитавање овог улаза овом вредношћу пре него што покрене излаз. 0 и 1 га остављају праволинијским. Изнад 1 је спорије близу центра.</value></data>
   <data name="Mapping_SourceOuterRange" xml:space="preserve"><value>Спољни опсег</value></data>
-  <data name="Mapping_SourceOuterRange_Tooltip" xml:space="preserve"><value>Излаз достиже максимум при овом делу ходa. 100% је искључено.</value></data>
+  <data name="Mapping_SourceOuterRange_Tooltip" xml:space="preserve"><value>Излаз достиже максимум при овом делу хода. 100% је искључено.</value></data>
   <data name="Mapping_SourceAntiDeadzone" xml:space="preserve"><value>Анти-мртва зона</value></data>
   <data name="Mapping_SourceAntiDeadzone_Tooltip" xml:space="preserve"><value>Излаз почиње од ове вредности чим се улаз помери. 0 је искључено.</value></data>
   <data name="Mapping_SourceDeadZoneShape" xml:space="preserve"><value>Облик мртве зоне</value></data>
@@ -3517,7 +3517,7 @@
   <data name="Mapping_Preview_Waits_Format" xml:space="preserve"><value>Креће се док је притиснуто: {0}.</value></data>
   <data name="Devices_MouseDpi" xml:space="preserve"><value>DPI миша</value></data>
   <data name="Devices_MouseDpi_Tooltip" xml:space="preserve"><value>Број корака које овај миш пријављује за сваки инч који пређе, како га подешава софтвер његовог произвођача.</value></data>
-  <data name="Devices_MouseDpi_Note" xml:space="preserve"><value>Када је DPI подешен, Mouse Travel приказује свој помак и у центиметрима. 0 значи да није подешено.</value></data>
+  <data name="Devices_MouseDpi_Note" xml:space="preserve"><value>Када је DPI подешен, „Помак миша“ приказује свој помак и у центиметрима. 0 значи да није подешено.</value></data>
   <data name="Mapping_IrPointerX" xml:space="preserve"><value>IR показивач X</value></data>
   <data name="Mapping_IrPointerY" xml:space="preserve"><value>IR показивач Y</value></data>
   <data name="Mapping_JoyConIrBrightness" xml:space="preserve"><value>IR осветљеност</value></data>
@@ -4085,8 +4085,8 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="Pad_Shift_BaseTabLabel" xml:space="preserve"><value>Основни</value></data>
   <data name="Pad_Shift_DialogTitle" xml:space="preserve"><value>Слој</value></data>
   <data name="Pad_Shift_BaseConfigTitle" xml:space="preserve"><value>Подеси основни слој</value></data>
-  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Назив, икона и боја основног слоја на менију слојева и у реду слојева.</value></data>
-  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Назив, икона и боја основног слоја на менију слојева и у реду слојева, као и колико дуго их мени приказује.</value></data>
+  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Назив, икона и боја основног слоја на искачућем панелу слоја и у реду слојева.</value></data>
+  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Назив, икона и боја основног слоја на искачућем панелу слоја и у реду слојева, као и колико дуго их панел приказује.</value></data>
   <data name="Pad_Shift_LayerName" xml:space="preserve"><value>Назив слоја</value></data>
   <data name="Pad_Shift_NameLabel" xml:space="preserve"><value>Назив</value></data>
   <data name="Pad_Shift_HeldWith" xml:space="preserve"><value>Држи се са</value></data>
@@ -4162,7 +4162,7 @@ PadForge није могао да упише детаље у crash.log поре�
 
   <data name="Pad_Wheel_RotationRange" xml:space="preserve"><value>Опсег ротације</value></data>
   <data name="Pad_Wheel_SetRotationRange" xml:space="preserve"><value>Подеси опсег ротације</value></data>
-  <data name="Pad_Wheel_SetRotationRangeTooltip" xml:space="preserve"><value>Поништи ово да опсегом управљају волан и његов сопствени софтвер. PadForge тада волану не шаље никакав опсег.</value></data>
+  <data name="Pad_Wheel_SetRotationRangeTooltip" xml:space="preserve"><value>Поништите ово да опсегом управљају волан и његов сопствени софтвер. PadForge тада волану не шаље никакав опсег.</value></data>
   <data name="Pad_Wheel_Autocenter" xml:space="preserve"><value>Јачина аутоматског центрирања</value></data>
   <data name="Pad_Wheel_RpmLeds" xml:space="preserve"><value>LED индикатори обртаја</value></data>
   <data name="Pad_Steering_Header" xml:space="preserve"><value>Управљање</value></data>
@@ -4451,7 +4451,7 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Изаберите звучне датотеке за пакет</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Макро</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Макро који ова ћелија покреће. Док је ћелија активирана, примењује се сопствени режим покретања макроа.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Мени који ова ћелија отвара. Овај мени се затвара, а изабрани мени се отвара као да је притиснуто његово „Отвара се помоћу“. Изабрани мени се затвара према сопственим подешавањима. Док његов слој није активан, ћелија не ради ништа.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Мени који ова ћелија отвара. Овај мени се затвара, а изабрани мени се отвара као да је притиснуто његово „Отвара се помоћу“. Изабрани мени се затвара према сопственим подешавањима. Док његов слој није активан, ћелија не ради ништа. Мени у стилу „Радијални прстен“, „Мрежа на додир“ или „Трака пречица“ отвара се само када неки уређај додељен овом слоту може њиме да управља.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Изаберите икону ове ћелије: емоџи, унос из пакета икона или датотеку слике.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Без иконе</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Изаберите икону</value></data>
@@ -4635,7 +4635,7 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions и DependencyInjection.Abstractions, на којима је изграђен MCP C# SDK, аутор Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Референце за Играње на даљину</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Како Играње на даљину шаље слику и звук, прима унос и повезује се, прочитано из Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) и његовог nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) и ZeroTier (MPL-2.0). Само документација, не испоручује се код.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Како Играње на даљину шаље слику и звук, прима унос и повезује се, прочитано из Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) и његовог nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) и ZeroTier (MPL-2.0). Само документација, не испоручује се код.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Референце за RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Преклопи приказани преко RivaTuner Statistics Server, записани у распореду датотеке RTSSSharedMemory.h из RivaTuner SDK (лиценца није објављена) онако како их записују CapFrameX (MIT) и RTSSSharedMemoryNET (LGPL-3.0) и како њима управљају Handheld Companion и steam-deck-tools (CC BY-NC-SA 4.0). Само документација, не испоручује се код.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Референце за потписнике програма</value></data>
@@ -4912,7 +4912,7 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Пређи на слој {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Пребацује овај слот на изабрани слој. Слој остаје активан до следеће промене, активатора „Закључавање“ или „Кружење“ или промене профила. „Основни“ враћа на основни слој. Ограничите овај макро на слој изнад да би исто дугме различито пребацивало у сваком слоју.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Отвори мени: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Отвара један од менија овог слота као да је притиснуто његово „Отвара се помоћу“. Мени који је био отворен на овом слоту се затвара, а нови се затвара према сопственим подешавањима. Док његов слој није активан, ништа се не дешава.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Отвара један од менија овог слота као да је притиснуто његово „Отвара се помоћу“. Мени који је био отворен на овом слоту се затвара, а нови се затвара према сопственим подешавањима. Док његов слој није активан, ништа се не дешава. Мени у стилу „Радијални прстен“, „Мрежа на додир“ или „Трака пречица“ отвара се само када неки уређај додељен овом слоту може њиме да управља.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED дугмета Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Сјај дугмета Guide или Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Осветљеност светлећег дугмета Guide или Home. Xbox One и новији контролери прихватају је преко USB везе. Steam Controller из 2015. прихвата је на било којој вези, а сви Steam контролери деле једну осветљеност. Switch Pro контролери и десни Joy-Con контролери (сами, упарени или у држачу за пуњење) прихватају је на било којој вези.</value></data>
@@ -6574,7 +6574,7 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Овај профил помиње посебну радњу која недостаје у датотеци Actions.xml поред његове фасцикле Profiles: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Ово подешавање није пренето: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD је спречавао да ови улази стигну до система Windows. Укључите Блокирај мапиране улазе за {0} на страници Уређаји, што блокира оне које овај профил мапира.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Потврђује се када се штапић врати у центар или када слој заврши. reWASD-ово дугме Примени се не користи.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Потврђује се када пустите контролу којом управљате менијем или када слој заврши. reWASD-ово дугме Примени се не користи.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Ова датотека раздваја два контролера. У PadForge-у ова мапирања активира било који контролер на слоту.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Брзина кретања или брзи покрет нису пренети.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Ово није пренето. Подесите то у одељку „Покрет и додир“.</value></data>
@@ -6762,7 +6762,7 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Било који улаз на уређају додељеном овом слоту, укључујући покрет на тачпеду или ћелију менија, или два држана заједно. Исти улаз затвара тастатуру, осим ако га користи и нека контрола тастатуре. Празно значи да нема сопствени улаз који је отвара.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Ресетуј „Отвара се помоћу“</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Отвори за поља за текст</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>У Windows апликацијама и прегледачима, без дугмета. Игре цртају сопствена поља за текст, па се у игри отвара помоћу улаза изнад, или помоћу свог слоја када је укључено „Слој држи мени отвореним“.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>У Windows апликацијама и прегледачима, без дугмета. Игре цртају сопствена поља за текст, која не отварају тастатуру.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Дугмад на лицу</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Контроле тастатуре</value></data>
@@ -7385,7 +7385,7 @@ PadForge није могао да упише детаље у crash.log поре�
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>сваки смер се држи док је притиснут (аналогна емулација у програму Steam га укључује и искључује у импулсима, све дуже што се даље притисне)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>активатор лаганог притиска на улазу без аналогног очитавања (Steam га никад не покреће)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>У програму reWASD, {0} и даље стиже до система Windows јер га датотека мапира без поништавања мапирања. Када је укључено Блокирај мапиране улазе, PadForge га задржава.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Његови подмени постали су засебни менији. Сваки се отвара када пустите палицу на његовом слоту.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Његови подмени постали су засебни менији. Сваки се отвара када на његовом слоту пустите контролу којом управљате менијем.</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows обликује {0} радијалног штапића према углу гурања. Картица штапића у програму PadForge једнако изводи право гурање, а дијагонално другачије.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows умањује мртву зону жироскопа на свакој оси сразмерно углу покрета. PadForge одузима целу мртву зону на свакој оси, па се прав покрет понаша једнако, а спор дијагонални почиње касније.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Слојеви различито подешавају {0}, па сваки задржава своје подешавање, а крива се преноси као најближа степена крива.</value></data>

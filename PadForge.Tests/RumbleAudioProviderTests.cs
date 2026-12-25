@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using PadForge.Common.Input;
 using PadForge.Engine.Common;
 using PadForge.Engine.Data;
@@ -12,8 +13,11 @@ namespace PadForge.Tests
     /// Issue #236: the WASAPI sample provider's DSP contract. Rendering
     /// runs against the RumbleAudioService's published packs, so each test
     /// publishes through the real poll-thread surface (generation checked)
-    /// and silences in teardown.
+    /// and silences in teardown. The levels are static, and the tests of the
+    /// settings run an input manager that writes every slot's
+    /// (UpdateRumbleAudioLane, SilenceAll), so these run in their collection.
     /// </summary>
+    [Collection("SettingsManagerStatics")]
     public class RumbleAudioProviderTests : IDisposable
     {
         private const int TestSlot = 7;
@@ -180,10 +184,14 @@ namespace PadForge.Tests
             var p = new RumbleAudioSampleProvider();
             p.SetVoices(OneVoice(TestSlot));
             Publish(TestSlot, LfeOutputState.Pack(65535, 0, 0, 0));
-            // The provider compares against the publish timestamp; rather
-            // than sleep past the 1 s window, assert the gate exists by
-            // checking the timestamp surface the provider reads.
-            Assert.True(Environment.TickCount64 - RumbleAudioService.ReadLastPublishMs(TestSlot) < 1000);
+            var published = (long[])typeof(RumbleAudioService)
+                .GetField("_lastPublishMs", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null);
+            published[TestSlot] = Environment.TickCount64 - 5000;
+            foreach (var v in Render(p, 4800)) Assert.Equal(0f, v);
+            // The same pack sounds while it is fresh. The stamp is a minute
+            // ahead, so it stays fresh however slow the test runs.
+            published[TestSlot] = Environment.TickCount64 + 60_000;
+            Assert.Contains(Render(p, 4800), v => v != 0f);
         }
 
         [Fact]

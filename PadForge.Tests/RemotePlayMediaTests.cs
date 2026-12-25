@@ -182,14 +182,32 @@ namespace PadForge.Tests
             }
         }
 
+        /// <summary>A unit has more than the two bytes of its header. What is
+        /// shorter stays behind, and the rest of the picture travels.</summary>
+        [Theory]
+        [InlineData(1)]
+        [InlineData(2)]
+        public void AUnitOfHevcWithoutAPayload_StaysBehind(int length)
+        {
+            byte[] set = [32 << 1, 1, 5, 6], slice = [1 << 1, 1, 7, 8, 9], empty = new byte[] { 1 << 1, 1 }[..length], together = [48 << 1, 1, 0, 4, .. set, 0, 5, .. slice];
+            var sent = new List<byte[]>();
+            RtpH265.Split([0, 0, 1, .. set, 0, 0, 1, .. empty, 0, 0, 1, .. slice], 1160, (payload, last) =>
+            {
+                Assert.True(last);
+                sent.Add(payload.ToArray());
+            });
+            Assert.Equal(together, Assert.Single(sent));
+        }
+
         /// <summary>Both codecs go in one stream, whose packets count on. The type
         /// of a packet says which one it is, and a lost one goes again with the
-        /// type that its codec's repairs have. Without such a type it goes under
-        /// its own number.</summary>
+        /// type that its codec's repairs have. A codec without such a type has its
+        /// packet sent again as it was, and that goes past the line.</summary>
         [Theory]
-        [InlineData(100)]
-        [InlineData(-1)]
-        public void TwoCodecs_ShareAStream(int repair)
+        [InlineData(97, 100, new[] { 100, 100, 97, 97 })]
+        [InlineData(97, -1, new[] { 99, 99, 97, 97 })]
+        [InlineData(-1, 100, new[] { 96, 96, 100, 100 })]
+        public void TwoCodecs_ShareAStream(int repair, int hevcRepair, int[] again)
         {
             static int Type(byte[] packet) => packet[1] & 127;
             static byte[] InHevc(int bytes)
@@ -200,7 +218,7 @@ namespace PadForge.Tests
             }
             var carrier = new Carrier();
             var plan = Plan();
-            (plan.Hevc, plan.HevcRepair) = (99, repair);
+            (plan.Repair, plan.Hevc, plan.HevcRepair) = (repair, 99, hevcRepair);
             using var sender = Sender(carrier, plan);
             sender.SendVideo(InHevc(5_000), MediaClock.Now, PictureCodec.Hevc);
             sender.SendVideo(Picture(5_000), MediaClock.Now);
@@ -212,11 +230,11 @@ namespace PadForge.Tests
             for (int i = 1; i < sent.Count; i++) Assert.Equal((ushort)(Sequence(sent[0]) + i), Sequence(sent[i]));
 
             carrier.Rtp.Clear();
-            sender.OnRtcp(Nack(0x01020304, Sequence(sent[1])));
-            sender.OnRtcp(Nack(0x01020304, Sequence(sent.First(packet => Type(packet) == 96))));
+            var lost = new[] { sent[1], sent.First(packet => Type(packet) == 96) };
+            foreach (var packet in lost) sender.OnRtcp(Nack(0x01020304, Sequence(packet)));
             sender.Pump(MediaClock.Now);
-            Assert.Equal(repair < 0 ? new[] { 99, 99, 97, 97 } : new[] { 100, 100, 97, 97 }, carrier.Rtp.Select(Type));
-            if (repair < 0) Assert.All(carrier.Rtp.Take(2), again => Assert.Equal(sent[1], again));
+            Assert.Equal(again, carrier.Rtp.Select(Type));
+            Assert.All(carrier.Rtp.Where(packet => Type(packet) is 96 or 99), packet => Assert.Equal(lost.Single(l => Type(l) == Type(packet)), packet));
         }
 
         /// <summary>What the sender makes of both codecs, at another PC's

@@ -334,6 +334,9 @@ namespace PadForge.Tests
             lock (gate) state.Remove(slot);
         }
 
+        private static bool Shakes(Guid device)
+            => ((System.Collections.IDictionary)typeof(UserEffectsDispatcher).GetField("s_shaking", Static)!.GetValue(null)!).Contains(device);
+
         /// <summary>One pass on a DualSense pass-through target that the
         /// slot's other sources rumble at 200/100 and its persona haptics at
         /// <paramref name="persona"/>. <paramref name="body"/> gets the
@@ -353,6 +356,7 @@ namespace PadForge.Tests
             var personaProvider = UserEffectsDispatcher.SlotPersonaRumbleForDeviceProvider;
             var id = Guid.NewGuid();
             UserEffectsDispatcher dispatcher = null;
+            bool stopped;
             try
             {
                 SettingsManager.UserDevices = new();
@@ -380,7 +384,12 @@ namespace PadForge.Tests
             }
             finally
             {
+                // The end of the slot stops a pad that its last frame left
+                // shaking, on the thread pool. The stop needs the pad's row
+                // and its file, and the file is closed by the time the pad
+                // leaves the list.
                 dispatcher?.Dispose();
+                stopped = System.Threading.SpinWait.SpinUntil(() => !Shakes(id), 15_000);
                 ForgetMirror(Slot);
                 UserEffectsDispatcher.SlotPersonaRumbleForDeviceProvider = personaProvider;
                 UserEffectsDispatcher.SlotRumbleForDeviceProvider = rumble;
@@ -390,6 +399,7 @@ namespace PadForge.Tests
                 if (System.IO.File.Exists(file)) System.IO.File.Delete(file);
                 System.IO.Directory.Delete(dir);
             }
+            Assert.True(stopped, "the pad shakes on after its slot has gone");
         }
 
         private static void AssertClaimIsTheFrame(byte[] frame, long claim)

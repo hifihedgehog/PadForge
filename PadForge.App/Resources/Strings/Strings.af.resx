@@ -333,7 +333,7 @@
   <data name="Home_Hero_Forging" xml:space="preserve"><value>Speletjies sien elke controller wat regstreeks is.</value></data>
   <data name="Home_Hero_Idle" xml:space="preserve"><value>Die enjin is aan en geen controller is regstreeks nie.</value></data>
   <data name="Home_Hero_Stopped" xml:space="preserve"><value>Begin die enjin om jou controllers terug te bring.</value></data>
-  <data name="Home_Stat_PollingRate" xml:space="preserve"><value>Peilkoers</value></data>
+  <data name="Home_Stat_PollingRate" xml:space="preserve"><value>Pollingfrekwensie</value></data>
   <data name="Home_Stat_ControllersLive" xml:space="preserve"><value>Controllers regstreeks</value></data>
   <data name="Home_Stat_DevicesConnected" xml:space="preserve"><value>Toestelle gekoppel</value></data>
   <data name="Home_Card_Power" xml:space="preserve"><value>Skakel hierdie controller aan of af</value></data>
@@ -444,7 +444,7 @@
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Met ander programme</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Gebruik 'n foon of tablet as 'n controller.</value></data>
   <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Speel hierdie rekenaar se speletjies op 'n foon, tablet of 'n ander rekenaar.</value></data>
-  <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Kyk rond met 'n kopnasporer of VR-bril.</value></data>
+  <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Kyk rond met 'n kopvolger of VR-bril.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Wys spoed, pedale en rade van bestuurspeletjies toe.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Laat kykers knoppies druk deur in die klets te tik.</value></data>
   <data name="Extras_Tile_RemoteLink" xml:space="preserve"><value>Beheer die virtuele controllers op 'n ander rekenaar.</value></data>
@@ -1010,7 +1010,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>en nog {0}</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} van {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Geen antwoord binne {0} tel as nee.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Werk saam met OpenTrack en enige volger wat sy UDP-uitvoer stuur of FreeTrack 2.0 gedeelde geheue skryf, en met 'n OpenXR-looptyd op hierdie rekenaar wat 'n sessie in die agtergrond kan laat loop.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Werk saam met OpenTrack en enige volger wat OpenTrack se UDP-uitvoer stuur of FreeTrack 2.0 gedeelde geheue skryf, en met 'n OpenXR-looptyd op hierdie rekenaar wat 'n sessie in die agtergrond kan laat loop.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Lees Logitech G-sleutels</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Lees G-sleutels deur die Logitech G-key SDK. Vereis dat Logitech Gaming Software 8.55 of nuwer loop. Sleep in daardie sagteware die G-key-opdrag na elke sleutel in die PadForge-profiel. Maak daardie profiel bestendig, anders bereik die sleutels PadForge net terwyl sy venster vooraan is. 'n G600- of G300-muis moet ook uit die ingeboude geheuemodus wees.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>Geen Logitech G-key SDK op hierdie rekenaar nie. Dit installeer saam met Logitech Gaming Software 8.55 of nuwer.</value></data>
@@ -1110,7 +1110,7 @@
   <data name="Settings_AutoStart" xml:space="preserve"><value>Begin enjin outomaties by opstart</value></data>
   <data name="Settings_BackgroundPolling" xml:space="preserve"><value>Gaan voort met peil wanneer die venster fokus verloor</value></data>
   <data name="Settings_PollingRate" xml:space="preserve"><value>Pollingfrekwensie (tensy 'n profiel dit oorheers)</value></data>
-  <data name="Settings_PollingRateTooltip_Format" xml:space="preserve"><value>Die enjin lees elke toestel en werk die virtuele controllers soveel keer per sekonde op, van 60 tot 10000. 'n Hoër frekwensie gebruik meer verwerkertyd. Op hierdie rekenaar maak Windows die enjin hoogstens {0} keer per sekonde wakker, so 'n hoër frekwensie voer by elke wakker word etlike rondtes uit. Terwyl 'n profiel met sy eie peilfrekwensie aktief is, geld daardie frekwensie in die plek. Hierdie waarde kom terug wanneer die profiel deaktiveer.</value></data>
+  <data name="Settings_PollingRateTooltip_Format" xml:space="preserve"><value>Die enjin lees elke toestel en werk die virtuele controllers soveel keer per sekonde op, van 60 tot 10000. 'n Hoër frekwensie gebruik meer verwerkertyd. Op hierdie rekenaar maak Windows die enjin hoogstens {0} keer per sekonde wakker, so 'n hoër frekwensie voer by elke wakker word etlike rondtes uit. Terwyl 'n profiel met sy eie pollingfrekwensie aktief is, geld daardie frekwensie in die plek. Hierdie waarde kom terug wanneer die profiel deaktiveer.</value></data>
   <data name="Settings_HideDevices" xml:space="preserve"><value>Versteek toestelle vir speletjies</value></data>
   <data name="Settings_HideDevicesTooltip" xml:space="preserve"><value>Hoofskakelaar vir HidHide-toestelversteking en laevlak-invoerhake. Wanneer dit af is, word geen toestelle versteek nie, ongeag per-toestel-instellings.</value></data>
   <data name="Settings_KeepCloaksBetweenLaunches" xml:space="preserve"><value>Hou toestelle versteek tussen lanserings</value></data>
@@ -1119,14 +1119,14 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Begin- en minimeergedrag.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Minimeer na stelselbalk</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Sluit na stelselbalk</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Hou PadForge aan die gang wanneer jy op Sluit klik of Alt+F4 druk. Gebruik Verlaat in die stelselbalkkieslys om te stop.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Hou PadForge aan die gang wanneer jy op Sluit klik of Alt+F4 druk. Gebruik “Sluit af” in die stelselbalkkieslys om te stop.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Hou PadForge in die kennisgewingarea wanneer jy die venster minimeer, in plaas van op die taakbalk.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Begin PadForge in die stelselbalk, of geminimeer op die taakbalk wanneer Minimeer na stelselbalk af is. Dit loop en wys toe soos gewoonlik.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Begin PadForge outomaties wanneer jy by Windows aanmeld. Solank dit aan is, begin PadForge ook sonder Windows se venster vanaf 'n kortpad, 'n skrip of 'n ander program.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Begin PadForge outomaties wanneer jy by Windows aanmeld.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge loop vanaf {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge kon nie die slot maak wat dit tot een lopende kopie beperk nie, so dit het nie begin nie.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Wys altyd in stelselbalk</value></data>
-  <data name="Settings_AlwaysShowTrayIconTip" xml:space="preserve"><value>Hou die balkikoon sigbaar terwyl die venster oop is, sodat Verlaat in sy kieslys altyd een klik weg is.</value></data>
+  <data name="Settings_AlwaysShowTrayIconTip" xml:space="preserve"><value>Hou die balkikoon sigbaar terwyl die venster oop is, sodat “Sluit af” in sy kieslys altyd een klik weg is.</value></data>
   <data name="Settings_Updates" xml:space="preserve"><value>Opdaterings</value></data>
   <data name="Settings_UpdatesDesc" xml:space="preserve"><value>Kyk op GitHub vir nuwe weergawes van PadForge en installeer hulle van hier af, en opdateer die controller-databasis. PadForge kontak net GitHub (api.github.com, github.com en sy aflaaibedieners, en raw.githubusercontent.com vir die controller-databasis), en die adres wat jy onder die Controller-databasis-ry se Laai af van stel. Die enigste data wat dit stuur, is sy eie weergawenommer en, vir die controller-databasis, die etiket wat die bediener aan die laaste aflaai gegee het.</value></data>
   <data name="Settings_CheckForUpdates" xml:space="preserve"><value>Kyk outomaties vir opdaterings</value></data>
@@ -1845,7 +1845,7 @@
   <data name="Pad_ImpulseTriggers_MotorActivity" xml:space="preserve"><value>Snellermotor-aktiwiteit</value></data>
   <data name="Pad_RawAxisValue" xml:space="preserve"><value>Rou aswaarde</value></data>
   <data name="Pad_ResetImpulseTriggers" xml:space="preserve"><value>Stel Impulse-snellers terug</value></data>
-  <data name="Pad_ResetImpulseOverallGain" xml:space="preserve"><value>Stel totale versterking terug</value></data>
+  <data name="Pad_ResetImpulseOverallGain" xml:space="preserve"><value>Stel algehele versterking terug</value></data>
   <data name="Pad_ResetImpulseLeft" xml:space="preserve"><value>Stel linkersneller terug</value></data>
   <data name="Pad_ResetImpulseRight" xml:space="preserve"><value>Stel regtersneller terug</value></data>
   <data name="Pad_TriggerRouting_Header" xml:space="preserve"><value>Snellerroetering</value></data>
@@ -1941,8 +1941,8 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Beligting</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Beligting</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Stel die ligbalk se basiskleur en oudiogedrag op die toegewysde fisiese controller. Wat 'n speletjie skryf, geld altyd. Gebruikerinstellings geld wanneer geen speletjie die ligbalk aandryf nie.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Solank dit op Spelernommer gestel is, wys die toestel in rus sy virtuele controller se spelersidentiteit: die Sony-spelerkleur op die ligbalk (1 blou, 2 rooi, 3 groen, 4 pienk) en die ooreenstemmende speler-LED's op 'n DualSense. Elke toestel op dieselfde virtuele controller wys dieselfde nommer. 'n Speletjie neem oor wanneer dit beligting skryf. Enige ander modus wat jy hier stel, vervang die spelerkleur, en Af maak 'n lig heeltemal donker.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Stel die ligbalk se basiskleur en oudiogedrag op die toegewysde fisiese controller. Gebruikerinstellings geld wanneer geen speletjie die ligbalk aandryf nie.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Solank dit op Spelernommer gestel is, wys die toestel in rus sy virtuele controller se spelersidentiteit: die Sony-spelerkleur op die ligbalk (1 blou, 2 rooi, 3 groen, 4 pienk) en die ooreenstemmende speler-LED's op 'n DualSense. Elke toestel op dieselfde virtuele controller wys dieselfde nommer. Enige ander modus wat jy hier stel, vervang die spelerkleur, en Af maak 'n lig heeltemal donker.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Hierdie virtuele controller verlig die toestel met dieselfde modusse as wat 'n DualSense-ligbalk het, hier net vir hierdie controller gestel. Op 'n virtuele PlayStation-controller neem 'n speletjie wat die ligbalk skryf oor, soos op 'n DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Beheer hierdie toestel se beligting</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Beligtingbeheer</value></data>
@@ -1995,7 +1995,7 @@
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>muismatte, headsets en headsetstaanders</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Speletjies neem oor wanneer hulle beligting skryf.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Behou die speletjie se kleur</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Hoe lank hierdie toestel die beligting behou wat ’n speletjie gestel het, gereken vanaf die speletjie se laaste uitset van enige soort, vibrasie ingesluit. Daarna keer die spelerkleur terug. “Totdat die speletjie toemaak” behou dit totdat die speletjie se program eindig. As PadForge nie kan uitmaak watter program dit is nie, word die beligting 15 sekondes lank behou.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Hoe lank hierdie toestel die beligting behou wat ’n speletjie gestel het, gereken vanaf die speletjie se laaste uitset van enige soort, vibrasie ingesluit. Daarna keer die spelerkleur terug. “Totdat die speletjie toemaak” behou dit solank die speletjie se program loop, en minstens 15 sekondes lank ná die speletjie se laaste uitset. As PadForge nie kan uitmaak watter program dit is nie, word die beligting daardie 15 sekondes lank behou.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Totdat die speletjie toemaak</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Voer 'n sessyfer-hex-kleur in (RRGGBB of #RRGGBB) en druk Enter of klik weg om toe te pas.</value></data>
@@ -2178,7 +2178,7 @@
   <data name="Pad_ExtendedClone_NoDevice" xml:space="preserve"><value>Kies 'n toestel op hierdie gleuf om te kloon.</value></data>
   <data name="Pad_ExtendedClone_NoInputs" xml:space="preserve"><value>Die gekose toestel stel geen asse, knoppies of hoedskakelaars beskikbaar om te kloon nie.</value></data>
   <data name="Pad_ExtendedClone_Confirm_Format" xml:space="preserve"><value>Kloon {0} op hierdie gleuf as 'n 1:1-deurlating? Die uitleg word {1}, {2} en {3}, en hierdie toestel se rye op die gleuf word met sy eie inset vervang.</value></data>
-  <data name="Pad_ExtendedClone_Overflow_Format" xml:space="preserve"><value>Hierdie toestel het meer inset as wat 'n Extended-controller kan dra. {0} van {1}, {2} van {3} en {4} van {5} is toegewys. Die res is ontoegewys gelaat.</value></data>
+  <data name="Pad_ExtendedClone_Overflow_Format" xml:space="preserve"><value>Hierdie toestel het meer inset as wat 'n Uitgebreide controller kan dra. {0} van {1}, {2} van {3} en {4} van {5} is toegewys. Die res is ontoegewys gelaat.</value></data>
   <data name="ManageProfiles_Title" xml:space="preserve"><value>Controller-voorinstellings</value></data>
   <data name="ManageProfiles_Description" xml:space="preserve"><value>Voeg 'n voorinstelling by vir 'n controller wat PadForge nie lewer nie, vanaf 'n lêer of vanaf die controller self.</value></data>
   <data name="ManageProfiles_Imported" xml:space="preserve"><value>Ingevoer</value></data>
@@ -2187,7 +2187,7 @@
   <data name="ManageProfiles_Delete" xml:space="preserve"><value>Vee uit</value></data>
   <data name="ManageProfiles_ExportTitle" xml:space="preserve"><value>Voer voorinstelling-JSON uit</value></data>
   <data name="ManageProfiles_DeleteTitle" xml:space="preserve"><value>Skrap voorinstelling?</value></data>
-  <data name="ManageProfiles_DeleteConfirm_Format" xml:space="preserve"><value>Enige controller wat {0} gebruik, gaan terug na die Custom-inskrywing. Dit kan nie ontdoen word nie.</value></data>
+  <data name="ManageProfiles_DeleteConfirm_Format" xml:space="preserve"><value>Enige controller wat {0} gebruik, gaan terug na die Pasgemaak-inskrywing. Dit kan nie ontdoen word nie.</value></data>
   <data name="ManageProfiles_StatusExported_Format" xml:space="preserve"><value>Uitgevoer na {0}</value></data>
   <data name="ManageProfiles_StatusExportFailed_Format" xml:space="preserve"><value>Uitvoer het misluk: {0}</value></data>
   <data name="ManageProfiles_StatusDeleted_Format" xml:space="preserve"><value>"{0}" uitgevee.</value></data>
@@ -2276,7 +2276,7 @@
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Stel pasgemaakte Y terug</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Stel klik terug</value></data>
   <data name="Menu_Reset_HostHalf" xml:space="preserve"><value>Stel padhelfte terug</value></data>
-  <data name="Menu_Reset_FireMode" xml:space="preserve"><value>Stel aktiveringsmodus terug</value></data>
+  <data name="Menu_Reset_FireMode" xml:space="preserve"><value>Stel vuurmodus terug</value></data>
   <data name="Menu_Reset_Deadzone" xml:space="preserve"><value>Stel aktiveringsdooisone terug</value></data>
   <data name="Menu_Reset_Geometry" xml:space="preserve"><value>Stel kieslysgeometrie terug</value></data>
   <data name="Menu_Reset_Cell" xml:space="preserve"><value>Stel sel terug</value></data>
@@ -3133,9 +3133,9 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Versnelling</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Tempo-afhanklike versterking. 0 = af (lineêre skalering). Hoër waardes laat stadige bewegings onveranderd deurgaan terwyl vinnige bewegings versterk word. Nuttig om presiese mik met vinnige draaie te kombineer.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Uitsetkurwe</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Hervorm die reaksie. Lineêr = deurlating. Aggressief = x² (stadig bly stadig, vinnig versterk). Soepel = √x (stadig versterk, vinnig versadig). Breed / ExtraWide lê tussen aggressief en versadig. Kombineer met Versnelling.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Hervorm die reaksie. Lineêr = deurlating. Aggressief = x² (stadig bly stadig, vinnig versterk). Soepel = √x (stadig versterk, vinnig versadig). Breed / Ekstra breed lê tussen aggressief en versadig. Kombineer met Versnelling.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Eenhede</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Wys-eenheid vir sensitiwiteit. Vermenigvuldiger is die interne × skaal (1 = basislyn). DegPerScreenTurn is Steam-styl: grade fisiese controller-rotasie per een volle skermdraai.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Wys-eenheid vir sensitiwiteit. Vermenigvuldiger is die interne × skaal (1 = basislyn). “Grade per skermdraai” is Steam-styl: grade fisiese controller-rotasie per een volle skermdraai.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Easy Aim-drempel</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Aktiveerstokkie-uitwyking (0–100%) waaronder giro-uitset op nul gestel word. 0 = altyd aan. Steam se “giro aan tydens mik”-gevoel. Giro werk slegs wanneer die gebruiker daardie stokkie verby die drempel druk.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Giro</value></data>
@@ -3320,9 +3320,9 @@
   <data name="Pad_ResetTouchpadMomentumMinLift" xml:space="preserve"><value>Stel gooidrempel terug</value></data>
   <data name="Pad_Touchpad_MomentumMaxSpeed" xml:space="preserve"><value>Maks. gooispoed</value></data>
   <data name="Pad_Touchpad_MomentumMaxSpeed_Tooltip" xml:space="preserve"><value>Beperk hoe vinnig 'n swiep kan afskiet, in plaatwydtes per sekonde. 0 skakel die perk af.</value></data>
-  <data name="Pad_ResetTouchpadMomentumMaxSpeed" xml:space="preserve"><value>Stel maksimum swiepspoed terug</value></data>
+  <data name="Pad_ResetTouchpadMomentumMaxSpeed" xml:space="preserve"><value>Stel maks. gooispoed terug</value></data>
   <data name="Pad_Touchpad_MomentumStacking" xml:space="preserve"><value>Swiepe stapel</value></data>
-  <data name="Pad_Touchpad_MomentumStacking_Tooltip" xml:space="preserve"><value>Elke nuwe veeg tel by die momentum wat reeds rol, in plaas daarvan om dit te vervang. 'n Tik of 'n stil optel stop alles. Die spoed word beperk deur die maksimum swiepspoed, of deur 'n ingeboude plafon as die perk af is.</value></data>
+  <data name="Pad_Touchpad_MomentumStacking_Tooltip" xml:space="preserve"><value>Elke nuwe veeg tel by die momentum wat reeds rol, in plaas daarvan om dit te vervang. 'n Tik of 'n stil optel stop alles. Die spoed word beperk deur die maks. gooispoed, of deur 'n ingeboude plafon as die perk af is.</value></data>
   <data name="Pad_ResetTouchpadMomentumStacking" xml:space="preserve"><value>Stel swiepe stapel terug</value></data>
   <data name="Mapping_MouseSpeedX" xml:space="preserve"><value>Muisspoed X</value></data>
   <data name="Mapping_MouseSpeedY" xml:space="preserve"><value>Muisspoed Y</value></data>
@@ -3372,7 +3372,7 @@
   <data name="Mapping_MousePositionAnchor" xml:space="preserve"><value>Begin waar stuur begin het</value></data>
   <data name="Mapping_MousePositionAnchor_Tooltip" xml:space="preserve"><value>Met 'n Stuurinvoer meet die stokkie vanaf waar die wyser was toe stuur begin het, soos 'n stokkie op 'n foon se skerm begin waar die vinger land. Af meet dit vanaf die middel van die wyser se monitor.</value></data>
   <data name="Mapping_AxisRelative" xml:space="preserve"><value>Hierdie as beweeg relatief</value></data>
-  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>Vir 'n rolbal of 'n draaiknop wat rapporteer hoe ver dit gedraai het. Aan hou die as 'n posisie soos Muisbeweging doen en neem die bewegingsinstellings. SDL lees 'n generiese controller deur DirectInput, wat elke as as 'n posisie lees, so hierdie skakelaar sê watter asse so beweeg.</value></data>
+  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>Vir 'n rolbal of 'n draaiknop wat rapporteer hoe ver dit gedraai het. Wanneer dit aan is, hou die as 'n posisie soos Muisbeweging doen en neem dit die bewegingsinstellings. SDL lees 'n generiese controller deur DirectInput, wat elke as as 'n posisie lees, so hierdie skakelaar sê watter asse so beweeg.</value></data>
   <data name="Mapping_MouseTravelCounts_Centimeters" xml:space="preserve"><value>{0}, {1} cm</value></data>
   <data name="Mapping_Preview" xml:space="preserve"><value>Voorskou</value></data>
   <data name="Mapping_Preview_Tooltip" xml:space="preserve"><value>Wys hoe hierdie familie jou eie muis volg. Niks is toegewys totdat jy dit kies nie.</value></data>
@@ -3648,14 +3648,14 @@ PadForge kon nie die besonderhede na crash.log langs PadForge.exe skryf nie. Om 
   <data name="Pad_ResetLedBrightness" xml:space="preserve"><value>Stel LED-helderheid terug</value></data>
   <data name="Pad_ResetPlayerPattern" xml:space="preserve"><value>Stel spelerpatroon terug</value></data>
   <data name="Pad_ResetMuteLedMode" xml:space="preserve"><value>Stel demp-LED-modus terug</value></data>
-  <data name="Pad_ResetLightbarPeriod" xml:space="preserve"><value>Stel tydperk terug</value></data>
+  <data name="Pad_ResetLightbarPeriod" xml:space="preserve"><value>Stel periode terug</value></data>
   <data name="Pad_ResetLightbarRainbowBrightness" xml:space="preserve"><value>Stel helderheid terug</value></data>
-  <data name="Pad_ResetLightbarInputHold" xml:space="preserve"><value>Stel pulshouduur terug</value></data>
+  <data name="Pad_ResetLightbarInputHold" xml:space="preserve"><value>Stel pulsduur terug</value></data>
   <data name="Pad_ResetLightbarInputDecay" xml:space="preserve"><value>Stel pulsverval terug</value></data>
   <data name="Pad_ResetAudioLightbarSensitivity" xml:space="preserve"><value>Stel sensitiwiteit terug</value></data>
   <data name="Pad_ResetAudioLowToMidPercent" xml:space="preserve"><value>Stel laag-na-middel-grens terug</value></data>
   <data name="Pad_ResetAudioMidToHighPercent" xml:space="preserve"><value>Stel middel-na-hoog-grens terug</value></data>
-  <data name="Pad_ResetAudioCrossFadePercent" xml:space="preserve"><value>Stel kruisverloopwydte terug</value></data>
+  <data name="Pad_ResetAudioCrossFadePercent" xml:space="preserve"><value>Stel kruisvervaag-breedte terug</value></data>
   <data name="Pad_ResetLightbarRed" xml:space="preserve"><value>Stel rooi terug</value></data>
   <data name="Pad_ResetLightbarGreen" xml:space="preserve"><value>Stel groen terug</value></data>
   <data name="Pad_ResetLightbarBlue" xml:space="preserve"><value>Stel blou terug</value></data>
@@ -3683,7 +3683,7 @@ PadForge kon nie die besonderhede na crash.log langs PadForge.exe skryf nie. Om 
   <data name="Pad_Mapping_Accel" xml:space="preserve"><value>Versnelling</value></data>
   <data name="Pad_Mapping_Accel_Tooltip" xml:space="preserve"><value>Vinnige beweging op hierdie invoer word versterk, stadige beweging gaan onveranderd deur. 0 hou die reaksie plat. Invoere bring Steam se muisversnelling hierheen op rye wat op 'n stokkie gehuisves word.</value></data>
   <data name="Pad_InvertOutput_Tooltip" xml:space="preserve"><value>Keer hierdie invoer se resultaat om. By 'n halfas-bron kies die Keer om-blokkie watter helfte van die as gelees word, dus is dit hierdie kontrole wat die uitvoerrigting omkeer.</value></data>
-  <data name="Pad_Either_Tooltip" xml:space="preserve"><value>Wanneer Half aan is, vuur by uitswaai verby die dooisone in enige rigting vanaf die middel (Keer om het geen effek nie).</value></data>
+  <data name="Pad_Either_Tooltip" xml:space="preserve"><value>Wanneer Helfte aan is, vuur by uitswaai verby die dooisone in enige rigting vanaf die middel (Keer om het geen effek nie).</value></data>
   <data name="Macro_SysVolumeHint" xml:space="preserve"><value>Kaart die gekose as aanhoudend (0 tot 100%) na die Windows-stelselvolume, geskaal tot die volumelimiet. Gebruik met die “Altyd”-sneller, of 'n knoppie- of as-sneller met “Terwyl vasgehou” + “Tot loslaat.”</value></data>
   <data name="Macro_AppVolumeHint" xml:space="preserve"><value>Beheer die volume van 'n spesifieke toepassing in die Windows-volumemenger, geskaal tot die volumelimiet. Voer die prosesnaam in (sigbaar in Taakbestuurder). Gebruik met die “Altyd”-sneller, of 'n knoppie- of as-sneller met “Terwyl vasgehou” + “Tot loslaat.”</value></data>
   <data name="Macro_MouseMoveHint" xml:space="preserve"><value>Kaart die gekose as aanhoudend na muisbeweging (of rol). Gebruik met die “Altyd”-sneller, of 'n knoppie- of as-sneller met “Terwyl vasgehou” + “Tot loslaat.” Vir stokkie-na-muis, skep twee aksies: een vir die X-as, een vir die Y-as.</value></data>
@@ -3897,8 +3897,8 @@ PadForge kon nie die besonderhede na crash.log langs PadForge.exe skryf nie. Om 
   <data name="Pad_Shift_BaseTabLabel" xml:space="preserve"><value>Basis</value></data>
   <data name="Pad_Shift_DialogTitle" xml:space="preserve"><value>Shift-laag</value></data>
   <data name="Pad_Shift_BaseConfigTitle" xml:space="preserve"><value>Stel basis op</value></data>
-  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Die basislaag se naam, ikoon en kleur op die skuiflaag-opsteller en in die ry van lae.</value></data>
-  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Die basislaag se naam, ikoon en kleur op die skuiflaag-opsteller en in die ry van lae, en hoe lank die flyout dit wys.</value></data>
+  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Die basislaag se naam, ikoon en kleur op die Shift-laag-flyout en in die ry van lae.</value></data>
+  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Die basislaag se naam, ikoon en kleur op die Shift-laag-flyout en in die ry van lae, en hoe lank die flyout dit wys.</value></data>
   <data name="Pad_Shift_LayerName" xml:space="preserve"><value>Laagnaam</value></data>
   <data name="Pad_Shift_NameLabel" xml:space="preserve"><value>Naam</value></data>
   <data name="Pad_Shift_HeldWith" xml:space="preserve"><value>Vasgehou met</value></data>
@@ -4212,7 +4212,7 @@ PadForge kon nie die besonderhede na crash.log langs PadForge.exe skryf nie. Om 
   <data name="Macro_Sound_Preview" xml:space="preserve"><value>Voorskou</value></data>
   <data name="Macro_Sound_Volume_Label" xml:space="preserve"><value>Volume</value></data>
   <data name="Macro_Sound_Loop" xml:space="preserve"><value>Herhaal tot gestop</value></data>
-  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>Herhaal die klank totdat 'n Stop klanke-aksie loop, of by Terwyl gehou- en Tot gelos-makro's, totdat die sneller gelos word</value></data>
+  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>Herhaal die klank totdat 'n Stop klanke-aksie loop, of by Terwyl vasgehou- en Tot loslaat-makro's, totdat die sneller gelos word</value></data>
   <data name="Pad_Audio_Mirror" xml:space="preserve"><value>Spieël stelseloudio na die controller-luidspreker</value></data>
   <data name="Pad_Audio_Engage_Label" xml:space="preserve"><value>Speel gespieëlde oudio</value></data>
   <data name="Pad_ResetMirrorEngageMode" xml:space="preserve"><value>Stel aktiveringsmodus terug</value></data>
@@ -4263,7 +4263,7 @@ PadForge kon nie die besonderhede na crash.log langs PadForge.exe skryf nie. Om 
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Kies klanklêers vir die pakket</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Die makro wat hierdie sel aktiveer. Die makro se eie snellermodus geld terwyl die sel gevuur word.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Die kieslys wat hierdie sel oopmaak. Hierdie kieslys maak toe, en die gekose kieslys gaan oop asof sy Maak oop met gedruk is. Die gekose kieslys maak volgens sy eie instellings toe. Terwyl sy laag nie aktief is nie, doen die sel niks.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Die kieslys wat hierdie sel oopmaak. Hierdie kieslys maak toe, en die gekose kieslys gaan oop asof sy Maak oop met gedruk is. Die gekose kieslys maak volgens sy eie instellings toe. Terwyl sy laag nie aktief is nie, doen die sel niks. ’n Radiale ring, Raakrooster of Aksiebalk gaan net oop wanneer ’n toestel op hierdie gleuf dit kan stuur.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Kies hierdie sel se ikoon: 'n emoji, 'n inskrywing uit 'n ikoonpakket, of 'n beeldlêer.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Geen ikoon</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Kies 'n ikoon</value></data>
@@ -4444,7 +4444,7 @@ PadForge kon nie die besonderhede na crash.log langs PadForge.exe skryf nie. Om 
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions en DependencyInjection.Abstractions, waarop die MCP C# SDK gebou is, deur Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Afstandspelverwysings</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Hoe Afstandspel die prent en die klank stuur, invoer ontvang en koppel, gelees uit Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) en sy nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) en ZeroTier (MPL-2.0). Slegs dokumentasie, geen kode word gelewer nie.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Hoe Afstandspel die prent en die klank stuur, invoer ontvang en koppel, gelees uit Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) en sy nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) en ZeroTier (MPL-2.0). Slegs dokumentasie, geen kode word gelewer nie.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner-verwysings</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Die oorlegsels wat deur RivaTuner Statistics Server gewys word, geskryf in die uitleg van die RivaTuner SDK se RTSSSharedMemory.h (geen lisensie gepubliseer nie) soos CapFrameX (MIT) en RTSSSharedMemoryNET (LGPL-3.0) dit skryf, en soos Handheld Companion en steam-deck-tools (CC BY-NC-SA 4.0) dit aanstuur. Slegs dokumentasie, geen kode word gelewer nie.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Verwysings vir programondertekenaars</value></data>
@@ -4707,7 +4707,7 @@ PadForge kon nie die besonderhede na crash.log langs PadForge.exe skryf nie. Om 
   <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Maak kieslys oop</value></data>
   <data name="MacroAction_Type_SetChromaColor" xml:space="preserve"><value>Stel Chroma-kleur</value></data>
   <data name="MacroAction_SetChromaColor_Tooltip" xml:space="preserve"><value>Verf die Razer-toestelle wat aan hierdie virtuele controller toegewys is, en elke ander Razer-toestel van hul soort, in een kleur terwyl die aksie loop.</value></data>
-  <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Vir die tydsduur hierbo verf dit hierdie kleur op die Razer-toestelle wat aan hierdie virtuele controller toegewys is en op elke ander Razer-toestel van hul soort, of op elke Razer-toestel wanneer die Razer Chroma-ry toegewys is. Dit oorheers die beligting wat enige virtuele controller onder Beligting en oudio stel, en gee dan die beligting terug. Om die kleur te hou solank die sneller vasgehou word, gebruik Terwyl vasgehou met Tot los. Wanneer twee makro’s gelyk verf, wen die een laer in die lys, so plaas ’n volledige-druk-makro onder sy sagte-druk-tweeling. Wanneer makro’s op twee virtuele controllers dieselfde soort Razer-toestel verf, wen die kleiner spelernommer. Vereis dat Razer Synapse loop.</value></data>
+  <data name="MacroAction_SetChromaColor_Hint" xml:space="preserve"><value>Vir die tydsduur hierbo verf dit hierdie kleur op die Razer-toestelle wat aan hierdie virtuele controller toegewys is en op elke ander Razer-toestel van hul soort, of op elke Razer-toestel wanneer die Razer Chroma-ry toegewys is. Dit oorheers die beligting wat enige virtuele controller onder Beligting en oudio stel, en gee dan die beligting terug. Om die kleur te hou solank die sneller vasgehou word, gebruik Terwyl vasgehou met Tot loslaat. Wanneer twee makro’s gelyk verf, wen die een laer in die lys, so plaas ’n volledige-druk-makro onder sy sagte-druk-tweeling. Wanneer makro’s op twee virtuele controllers dieselfde soort Razer-toestel verf, wen die kleiner spelernommer. Vereis dat Razer Synapse loop.</value></data>
   <data name="MacroAction_Type_ShowDreamcastScreen" xml:space="preserve"><value>Wys Dreamcast-skerm</value></data>
   <data name="MacroAction_ShowDreamcastScreen_Tooltip" xml:space="preserve"><value>Speel prentjies op die VMU van elke Dreamcast-pad in ’n Bliss-Box-poort wat hierdie gleuf voed, en stel dan elke poort terug na sy eie skerminstelling.</value></data>
   <data name="MacroAction_ShowDreamcastScreen_Format" xml:space="preserve"><value>Wys Dreamcast-prentjies: {0} × {1} ms, herhaaltelling {2}</value></data>
@@ -4719,9 +4719,9 @@ PadForge kon nie die besonderhede na crash.log langs PadForge.exe skryf nie. Om 
   <data name="Macro_Dreamcast_Repeat" xml:space="preserve"><value>Herhaaltelling</value></data>
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} vir {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Wissel na laag {0}</value></data>
-  <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Spring hierdie gleuf na die gekose shift-laag. Die laag bly aktief tot ’n ander wissel, ’n Latch- of Cycle-aktiveerder, of ’n profielwissel. Base keer terug na die basislaag. Beperk hierdie makro tot ’n laag hierbo sodat dieselfde knoppie per laag anders spring.</value></data>
+  <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Spring hierdie gleuf na die gekose shift-laag. Die laag bly aktief tot ’n ander wissel, ’n Vergrendel- of Siklus-aktiveerder, of ’n profielwissel. Basis keer terug na die basislaag. Beperk hierdie makro tot ’n laag hierbo sodat dieselfde knoppie per laag anders spring.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Maak kieslys oop: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Maak een van hierdie gleuf se kieslyste oop asof sy Maak oop met gedruk is. Die kieslys wat op hierdie gleuf oop was, maak toe, en die nuwe een maak volgens sy eie instellings toe. Terwyl sy laag nie aktief is nie, gebeur niks nie.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Maak een van hierdie gleuf se kieslyste oop asof sy Maak oop met gedruk is. Die kieslys wat op hierdie gleuf oop was, maak toe, en die nuwe een maak volgens sy eie instellings toe. Terwyl sy laag nie aktief is nie, gebeur niks nie. ’n Radiale ring, Raakrooster of Aksiebalk gaan net oop wanneer ’n toestel op hierdie gleuf dit kan stuur.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide-knoppie-LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Die gloed van die Guide- of Home-knoppie</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Helderheid van die gloeiende Guide- of Home-knoppie. Xbox One- en later controllers aanvaar dit oor USB. Die 2015 Steam Controller aanvaar dit op enige verbinding, en alle Steam Controllers deel een helderheid. Switch Pro Controllers en regter Joy-Cons (alleen, gepaar of in die laaihouer) aanvaar dit op enige verbinding.</value></data>
@@ -4774,7 +4774,7 @@ PadForge kon nie die besonderhede na crash.log langs PadForge.exe skryf nie. Om 
   <data name="Pad_Mapping_MotionLeanAngle_Tooltip" xml:space="preserve"><value>Kanteling by volle uitwyking, in grade.</value></data>
   <data name="Pad_Mapping_MotionDeadzone" xml:space="preserve"><value>Bewegingsdooisone</value></data>
   <data name="Pad_Mapping_MotionDeadzone_Tooltip" xml:space="preserve"><value>Uitwyking onder hierdie persentasie tel as rus, sodat stokkiedrywing nie die controller draai nie.</value></data>
-  <data name="Pad_Mapping_MotionRowUnreadNote" xml:space="preserve"><value>Stokkies en knoppies word nie op hierdie ry gelees nie. Wys hulle aan Beweging Pitch, Beweging Yaw of Beweging Roll toe, en verwyder hulle dan hier.</value></data>
+  <data name="Pad_Mapping_MotionRowUnreadNote" xml:space="preserve"><value>Stokkies en knoppies word nie op hierdie ry gelees nie. Wys hulle aan Beweging-helling, Beweging-gier of Beweging-rol toe, en verwyder hulle dan hier.</value></data>
   <data name="Pad_Mapping_MotionSourceElsewhereNote" xml:space="preserve"><value>Bronne vir Beweging Giro en Beweging Versnellingsmeter werk net op die rye Beweging Giro en Beweging Versnellingsmeter.</value></data>
   <data name="Pad_Mapping_MotionPresetNote" xml:space="preserve"><value>Hierdie voorinstelling se verslag dra geen beweging nie. Die bewegingsbediener (DSU) ontvang dit steeds vir gleuwe 1 tot 4.</value></data>
   <data name="Pad_Mapping_MotionPitchRollRateNote" xml:space="preserve"><value>Hierdie voorinstelling se verslag dra geen helling- of rolspoed nie. In Spoed-modus bereik hierdie ry die spel slegs as kanteling, en slegs solank geen versnellingsmeter die Beweging Versnellingsmeter-ry voed nie. Die bewegingsbediener (DSU) ontvang dit steeds vir gleuwe 1 tot 4.</value></data>
@@ -4802,7 +4802,7 @@ PadForge kon nie die besonderhede na crash.log langs PadForge.exe skryf nie. Om 
   <data name="Settings_WhatIsSent" xml:space="preserve"><value>Wat word gestuur</value></data>
   <data name="Settings_EnableCommunityConfigs" xml:space="preserve"><value>Skakel gemeenskapskonfigurasies aan</value></data>
   <data name="Settings_ShowLegacyConfigs" xml:space="preserve"><value>Wys ou Workshop-konfigurasies</value></data>
-  <data name="Settings_ShowLegacyConfigsTooltip" xml:space="preserve"><value>Sommige ouer konfigurasies het geen aflaaibare lêer op Steam se CDN nie. PadForge lys hulle met ’n Legacy-kentekentjie en lees die kopie wat Steam hou sodra jy inteken. Tot dan bied dit aan om die konfigurasie op Steam Workshop oop te maak.</value></data>
+  <data name="Settings_ShowLegacyConfigsTooltip" xml:space="preserve"><value>Sommige ouer konfigurasies het geen aflaaibare lêer op Steam se CDN nie. PadForge lys hulle met ’n Erfenis-kentekentjie en lees die kopie wat Steam hou sodra jy inteken. Tot dan bied dit aan om die konfigurasie op Steam Workshop oop te maak.</value></data>
   <data name="Settings_ClearWorkshopCache" xml:space="preserve"><value>Maak gekaste konfigurasies skoon</value></data>
   <data name="Settings_CheckWorkshopUpdates" xml:space="preserve"><value>Gaan ingevoerde profiele vir opdaterings na</value></data>
   <data name="Status_WorkshopCacheCleared" xml:space="preserve"><value>Workshop-kas is skoongemaak</value></data>
@@ -5009,7 +5009,7 @@ PadForge kon nie die besonderhede na crash.log langs PadForge.exe skryf nie. Om 
   <data name="MacroAction_Type_ToggleKey" xml:space="preserve"><value>Wissel sleutel</value></data>
   <data name="MacroAction_ToggleKey_Tooltip" xml:space="preserve"><value>Elke vuur sluit die sleutel in of ontsluit dit. ’n Ingeslote sleutel bly vasgehou tot die volgende vuur of tot die makro afgeskakel word.</value></data>
   <data name="MacroAction_Type_AxisHold" xml:space="preserve"><value>Hou as vas</value></data>
-  <data name="MacroAction_AxisHold_Tooltip" xml:space="preserve"><value>Skryf die aswaarde elke raam vir die tydsduur. Met herhaling Tot los bly die as aktief tot die sneller gelos word.</value></data>
+  <data name="MacroAction_AxisHold_Tooltip" xml:space="preserve"><value>Skryf die aswaarde elke raam vir die tydsduur. Met herhaling Tot loslaat bly die as aktief tot die sneller gelos word.</value></data>
   <data name="MacroAction_HoldAxis_Format" xml:space="preserve"><value>Hou {0} = {1} vas ({2} ms)</value></data>
   <data name="MacroAction_Type_MouseWheelTap" xml:space="preserve"><value>Muiswiel-klik</value></data>
   <data name="MacroAction_MouseWheelTap_Tooltip" xml:space="preserve"><value>Stuur een diskrete muiswiel-klik per vuur. Die waarde is die getekende kliktelling (positief rol op of regs).</value></data>
@@ -5057,7 +5057,7 @@ PadForge kon nie die besonderhede na crash.log langs PadForge.exe skryf nie. Om 
   <data name="Macro_CycleWrap_Label" xml:space="preserve"><value>Herhaal</value></data>
   <data name="MacroAction_ToggleKey_Format" xml:space="preserve"><value>Wissel sleutels {0}</value></data>
   <data name="MacroAction_Type_GyroRecenter" xml:space="preserve"><value>Giro-hersentrering</value></data>
-  <data name="MacroAction_GyroRecenter_Tooltip" xml:space="preserve"><value>Stel die pad se opgehoopte giro-rigverwysings by druk op nul. Gladmaakgeskiedenis word uitgevee, die Beweging Leun-neutraal word weer vasgelê, die swaartekragskatting word weer gesaai uit die controller se huidige houding, en die draai wat die rye Beweging Pitch, Yaw en Roll opgebou het, word ongedaan gemaak.</value></data>
+  <data name="MacroAction_GyroRecenter_Tooltip" xml:space="preserve"><value>Stel die pad se opgehoopte giro-rigverwysings by druk op nul. Gladmaakgeskiedenis word uitgevee, die Beweging-leun-neutraal word weer vasgelê, die swaartekragskatting word weer gesaai uit die controller se huidige houding, en die draai wat die rye Beweging-helling, Beweging-gier en Beweging-rol opgebou het, word ongedaan gemaak.</value></data>
   <data name="MacroAction_Type_CenterMouseSteering" xml:space="preserve"><value>Sentreer muisstuur</value></data>
   <data name="MacroAction_CenterMouseSteering_Tooltip" xml:space="preserve"><value>Bring die stuurwiel van elke Muisbeweging-invoer op hierdie virtuele controller terug na die middel.</value></data>
   <data name="Mapping_AnyDevice" xml:space="preserve"><value>(Enige toestel)</value></data>
@@ -5101,7 +5101,7 @@ PadForge kon nie die besonderhede na crash.log langs PadForge.exe skryf nie. Om 
   <data name="Menu_Binding_None" xml:space="preserve"><value>Geen</value></data>
   <data name="Menu_Binding_Key" xml:space="preserve"><value>Sleutelbordsleutel</value></data>
   <data name="Menu_Binding_Button" xml:space="preserve"><value>Controller-knoppie</value></data>
-  <data name="Menu_Style_Tip" xml:space="preserve"><value>Radiale ring kies ’n sel volgens rigting, soos ’n wapenwiel. Raakrooster kies ’n sel volgens posisie: waar die vinger op die pad sit, of waar die stokkie wys.</value></data>
+  <data name="Menu_Style_Tip" xml:space="preserve"><value>Radiale ring kies ’n sel volgens rigting, soos ’n wapenwiel. Raakrooster kies ’n sel volgens posisie: waar die vinger op die pad sit, of waar die stokkie wys. Aksiebalk wys ’n ry selle, beweeg langs die ry en vuur die gekose sel, elk met sy eie kontrole.</value></data>
   <data name="Menu_HostInput_Tip" xml:space="preserve"><value>Die invoer wie se vier rigtings die leë kontroles van hierdie balk vul, gelees van die fisiese controllers wat aan die gleuf toegewys is. Af wys of versteek die balk, links en regs beweeg langs die balk, en op vuur die gekose sel. ’n Stokkie of ’n vinger op ’n raakplaat tel eers verby die aktiveringsdooisone, die raakplaat slegs terwyl dit gedruk word. Pasgemaakte asse vul geen een nie.</value></data>
   <data name="Menu_HostHalf_Tip" xml:space="preserve"><value>Beperk hierdie kieslys tot een helfte van die raakplaat, sodat twee kieslyste die pad kan deel.</value></data>
   <data name="Menu_FireMode_Tip" xml:space="preserve"><value>Wanneer die gemerkte sel sy toewysing vuur. Elke keuse word hieronder verduidelik.</value></data>
@@ -5350,11 +5350,11 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Macro_PressureEnd_Label" xml:space="preserve"><value>Rampeinde</value></data>
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Druk waar die ramp sy hoogste punt bereik. Op en bo hierdie punt is die tempo die volledrukinterval.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Verbind tans per kode…</value></data>
-  <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Kon nie die portuur direk bereik nie. Probeer Verbind per adres oor 'n VPN.</value></data>
+  <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Kon nie die portuur direk bereik nie. Probeer Koppel via adres oor 'n VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Hierdie rekenaar se kode</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Ruil kodes met die ander persoon: plak hulle s'n in Koppel via adres, onder Meer, terwyl hulle joune plak, dan klik julle albei Paar / Koppel. Dit open 'n direkte pad oor die internet, geen VPN nodig nie. Die kode verfris terwyl Afstandskakel loop.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Hierdie netwerk kan nie direkte verbindings maak nie (dit lyk na 'n mobiele hotspot of carrier-grade NAT). Die skakel loop dan deur 'n aflosbediener, wat vertraging byvoeg. 'n VPN soos ZeroTier, of huisbreëband, kan dit vermy.</value></data>
-  <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Kon nie hierdie rekenaar se openbare adres vind nie (die netwerk blokkeer dalk die nodige verkeer). Direkte verbindings sal nie hier werk nie. Gebruik 'n VPN, of Verbind per adres op dieselfde netwerk.</value></data>
+  <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Kon nie hierdie rekenaar se openbare adres vind nie (die netwerk blokkeer dalk die nodige verkeer). Direkte verbindings sal nie hier werk nie. Gebruik 'n VPN, of Koppel via adres op dieselfde netwerk.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Controller-battery laag</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Controller</value></data>
   <data name="Battery_LowText_Format" xml:space="preserve"><value>{0}: {1}% battery oor</value></data>
@@ -5494,7 +5494,7 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Menu_Fire_ClickRelease_LayerHold_Desc" xml:space="preserve"><value>Aktiveer een keer wanneer die Klik-invoer los. As die oppervlak op dieselfde oomblik los, aktiveer dit die vorige keuse.</value></data>
   <data name="Menu_Fire_TouchRelease_LayerHold_Desc" xml:space="preserve"><value>Aktiveer een keer wanneer jy jou vinger optel of die stokkie terugbring binne die Aktiveringsdooisone, terwyl die kieslys oop bly. Om die laag te verlaat bevestig ook 'n keuse wat nog gestuur word.</value></data>
   <data name="Menu_Fire_Always_LayerHold_Desc" xml:space="preserve"><value>Hou die toewysing vas terwyl sy sel uitgelig is. 'n Radiale middelpunt kan dadelik aktiveer wanneer die laag open.</value></data>
-  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>Rigtingdrukke stap deur die selle en aktiveer elke nuut gekose sel. Hierdie aksiebalkgedrag gebruik nie Aktiveringsmodus of Klik-invoer nie.</value></data>
+  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>Rigtingdrukke stap deur die selle en vuur elke nuut gekose sel, sonder Vuurmodus of Klikinvoer. Die styl Aksiebalk stap sonder om te vuur en vuur met sy eie kontrole Vuur.</value></data>
   <data name="Settings_FlydigiEnhanced" xml:space="preserve"><value>Flydigi-uitgebreide protokol</value></data>
   <data name="Settings_FlydigiEnhancedTooltip" xml:space="preserve"><value>Skakel ekstra knoppies en bewegingsensors aan op ondersteunde Flydigi-controllers.</value></data>
   <data name="Flydigi_ServiceWarning_Format" xml:space="preserve"><value>Flydigi-sagteware loop: {0}. Dit praat met die controller oor die koppelvlak wat PadForge gebruik. As hierdie controller wegval en weer koppel, stop daardie sagteware terwyl jy PadForge gebruik.</value></data>
@@ -5747,7 +5747,7 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>kies PadForge op die V.E.N.O.M.-skerm</value></data>
   <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>op die V.E.N.O.M.-skerm</value></data>
   <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>geen skerm gevind nie</value></data>
-  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, wag vir 'n ligbalkkleur</value></data>
+  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, geen ligbalkkleur nie</value></data>
   <data name="KeyboardScreens_Status_NoPicture_Format" xml:space="preserve"><value>{0}, geen prent gekies nie</value></data>
   <data name="KeyboardScreens_LgsShared_Format" xml:space="preserve"><value>Solank Logitech Gaming Software loop, wys elke skerm van hierdie soort die prent wat vir {0} gestel is.</value></data>
   <data name="DeviceType_KeyboardScreenKeys" xml:space="preserve"><value>Sleutelbordskerm</value></data>
@@ -5784,22 +5784,22 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Status_Strike7SdkHashMismatch" xml:space="preserve"><value>Die S.T.R.I.K.E. 7 SDK-aflaai stem nie ooreen met sy bekende SHA-256 nie, so niks daarvan is behou nie.</value></data>
   <data name="Status_Vc2008RuntimeMissing" xml:space="preserve"><value>Die Visual C++ 2008-looptyd ontbreek steeds nadat sy installeerder gehardloop het.</value></data>
   <data name="MacroAction_Type_ShowKeyboardScreen" xml:space="preserve"><value>Wys sleutelbordskerm</value></data>
-  <data name="MacroAction_ShowKeyboardScreen_Tooltip" xml:space="preserve"><value>Speel prente op elke sleutelbordskerm van die gekose soort wat hierdie gleuf voed, en stel dan elke skerm terug na sy eie modus. Die Skermvoering neem hulle van enige gleuf.</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Tooltip" xml:space="preserve"><value>Speel prente op elke sleutelbordskerm van die gekose soort wat hierdie gleuf voed, en stel dan elke skerm terug na sy eie modus. Die Skermoorlegsel neem hulle van enige gleuf.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Format" xml:space="preserve"><value>Wys {0}-prente: {1} × {2} ms, herhaaltelling {3}</value></data>
-  <data name="MacroAction_ShowKeyboardScreen_Hint" xml:space="preserve"><value>Prente word by die skerm ingepas: 160 by 43 swart-en-wit piksels op ’n monochroomskerm, 320 by 240 op die G19 s’n, en 480 by 320 vir Arx Control en die S.T.R.I.K.E. 7. ’n Skermvoering behou elke prent se eie vorm, tot 800 piksels aan sy langer kant. ’n Tiende van ’n sekonde is die kortste raamtyd. ’n Herhaaltelling van 0 speel aan totdat nog ’n Wys sleutelbordskerm- of Sleutelbordskermmodus-makro dit stop.</value></data>
+  <data name="MacroAction_ShowKeyboardScreen_Hint" xml:space="preserve"><value>Prente word by die skerm ingepas: 160 by 43 swart-en-wit piksels op ’n monochroomskerm, 320 by 240 op die G19 s’n, en 480 by 320 vir Arx Control en die S.T.R.I.K.E. 7. ’n Skermoorlegsel behou elke prent se eie vorm, tot 800 piksels aan sy langer kant. ’n Tiende van ’n sekonde is die kortste raamtyd. ’n Herhaaltelling van 0 speel aan totdat nog ’n Wys sleutelbordskerm- of Sleutelbordskermmodus-makro dit stop.</value></data>
   <data name="MacroAction_Type_KeyboardScreenMode" xml:space="preserve"><value>Sleutelbordskermmodus</value></data>
-  <data name="MacroAction_KeyboardScreenMode_Tooltip" xml:space="preserve"><value>Skakel elke sleutelbordskerm van die gekose soort wat hierdie gleuf voed oor na ’n ander modus, en hou dit as daardie skerm se instelling. Die Skermvoering neem dit van enige gleuf.</value></data>
+  <data name="MacroAction_KeyboardScreenMode_Tooltip" xml:space="preserve"><value>Skakel elke sleutelbordskerm van die gekose soort wat hierdie gleuf voed oor na ’n ander modus, en hou dit as daardie skerm se instelling. Die Skermoorlegsel neem dit van enige gleuf.</value></data>
   <data name="MacroAction_KeyboardScreenMode_Format" xml:space="preserve"><value>{0} wys {1}</value></data>
   <data name="MacroAction_KeyboardScreenMode_Hint" xml:space="preserve"><value>Die modus bly totdat 'n ander makro of die skerm se dialoog dit verander.</value></data>
   <data name="MacroAction_Type_Stopwatch" xml:space="preserve"><value>Stophorlosie</value></data>
-  <data name="MacroAction_Stopwatch_Tooltip" xml:space="preserve"><value>Begin of onderbreek, of stel terug, die stophorlosie wat sleutelbordskerms en Skermvoerings in stophorlosiemodus wys.</value></data>
+  <data name="MacroAction_Stopwatch_Tooltip" xml:space="preserve"><value>Begin of onderbreek, of stel terug, die stophorlosie wat sleutelbordskerms en Skermoorlegsels in stophorlosiemodus wys.</value></data>
   <data name="MacroAction_Stopwatch_StartPause" xml:space="preserve"><value>Begin of onderbreek stophorlosie</value></data>
   <data name="MacroAction_Stopwatch_Reset" xml:space="preserve"><value>Stel stophorlosie terug</value></data>
-  <data name="MacroAction_Stopwatch_Hint" xml:space="preserve"><value>Terugstel stop die stophorlosie en stel dit op nul. Elke sleutelbordskerm en Skermvoering in stophorlosiemodus wys dieselfde stophorlosie.</value></data>
+  <data name="MacroAction_Stopwatch_Hint" xml:space="preserve"><value>Terugstel stop die stophorlosie en stel dit op nul. Elke sleutelbordskerm en Skermoorlegsel in stophorlosiemodus wys dieselfde stophorlosie.</value></data>
   <data name="MacroAction_Type_PanKeyboardScreen" xml:space="preserve"><value>Skuif sleutelbordskermprent</value></data>
-  <data name="MacroAction_PanKeyboardScreen_Tooltip" xml:space="preserve"><value>Skuif die venster van elke sleutelbordskerm wat hierdie gleuf voed oor ’n prent wat groter as die skerm is, vir ’n kaart. ’n Skermvoering skuif op dieselfde manier wanneer sy zoem bo 100 persent is.</value></data>
+  <data name="MacroAction_PanKeyboardScreen_Tooltip" xml:space="preserve"><value>Skuif die venster van elke sleutelbordskerm wat hierdie gleuf voed oor ’n prent wat groter as die skerm is, vir ’n kaart. ’n Skermoorlegsel skuif op dieselfde manier wanneer sy zoem bo 100 persent is.</value></data>
   <data name="MacroAction_PanKeyboardScreen_Format" xml:space="preserve"><value>Skuif prente {0} by {1} px</value></data>
-  <data name="MacroAction_PanKeyboardScreen_Hint" xml:space="preserve"><value>Skuif elke skerm wat hierdie gleuf voed en ’n gekose prent wys wat groter as homself is. Die venster stop by die prent se rande. ’n Skermvoering skuif wanneer sy zoem bo 100 persent is, watter gleuf ook al die makro laat loop. ’n Makro wat een oorlegsel noem, skuif net daardie oorlegsel.</value></data>
+  <data name="MacroAction_PanKeyboardScreen_Hint" xml:space="preserve"><value>Skuif elke skerm wat hierdie gleuf voed en ’n gekose prent wys wat groter as homself is. Die venster stop by die prent se rande. ’n Skermoorlegsel skuif wanneer sy zoem bo 100 persent is, watter gleuf ook al die makro laat loop. ’n Makro wat een oorlegsel noem, skuif net daardie oorlegsel.</value></data>
   <data name="Macro_KeyboardScreen_Kind" xml:space="preserve"><value>Skerm</value></data>
   <data name="Macro_Stopwatch_Action" xml:space="preserve"><value>Aksie</value></data>
   <data name="Macro_Pan_Direction" xml:space="preserve"><value>Rigting</value></data>
@@ -6109,16 +6109,16 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="MacroAction_SetKeyColors_Hint" xml:space="preserve"><value>Die aksie laat dieselfde sleutels gloei op elke sleutelbord wat hierdie virtuele controller verlig, oor die kleure wat dit daarvoor onder Beligting en oudio stel. Die getalle wys die volgorde waarin gekies is. Aftelling skakel die sleutels een op ’n slag af, die laaste gekose eerste, so kies 1 tot 0 vir ’n afkoeltyd op die getalry. ’n Sleutelbord of muis gloei net terwyl sy Beheer hierdie toestel se beligting aan is.</value></data>
   <data name="Pad_Lighting_KeyColors_OtherGroup" xml:space="preserve"><value>Ander</value></data>
   <data name="Pad_Lighting_KeyColors_LightOrder_Format" xml:space="preserve"><value>{0}, nommer {1}</value></data>
-  <data name="Dashboard_ScreenOverlay" xml:space="preserve"><value>Skermvoering</value></data>
+  <data name="Dashboard_ScreenOverlay" xml:space="preserve"><value>Skermoorlegsel</value></data>
   <data name="Dashboard_ScreenOverlayDescription" xml:space="preserve"><value>’n Prent, ’n tydtaster, die tyd of ’n ligbalk se kleur bo ander vensters, sonder dat ’n sleutelbordskerm nodig is.</value></data>
-  <data name="Dashboard_EnableScreenOverlay" xml:space="preserve"><value>Skakel skermvoering aan</value></data>
+  <data name="Dashboard_EnableScreenOverlay" xml:space="preserve"><value>Skakel skermoorlegsel aan</value></data>
   <data name="Dashboard_ScreenOverlayChoose" xml:space="preserve"><value>Kies wat dit wys…</value></data>
-  <data name="Dashboard_ScreenOverlayWindowTitle" xml:space="preserve"><value>PadForge-skermvoering</value></data>
-  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Nog niks om te wys nie. Kies wat dit wys op die Skermvoering-bladsy, onder Ekstras.</value></data>
+  <data name="Dashboard_ScreenOverlayWindowTitle" xml:space="preserve"><value>PadForge-skermoorlegsel</value></data>
+  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Nog niks om te wys nie. Kies wat dit wys op die Skermoorlegsel-bladsy, onder Ekstras.</value></data>
   <data name="Macro_EveryCrosshair" xml:space="preserve"><value>Elke kruishaar</value></data>
   <data name="Macro_Crosshair" xml:space="preserve"><value>Kruishaar</value></data>
-  <data name="MacroAction_ToggleScreenOverlay" xml:space="preserve"><value>Wissel skermvoering</value></data>
-  <data name="KeyboardScreens_Kind_Overlay" xml:space="preserve"><value>Skermvoering</value></data>
+  <data name="MacroAction_ToggleScreenOverlay" xml:space="preserve"><value>Wissel skermoorlegsel</value></data>
+  <data name="KeyboardScreens_Kind_Overlay" xml:space="preserve"><value>Skermoorlegsel</value></data>
   <data name="KeyboardScreen_Hint_Off_Overlay" xml:space="preserve"><value>Die oorlegsel wys niks nie.</value></data>
   <data name="KeyboardScreen_Hint_ProfileName_Overlay" xml:space="preserve"><value>Die oorlegsel wys die aktiewe profiel se naam en volg elke profielwissel.</value></data>
   <data name="KeyboardScreen_Hint_ProfileNumber_Overlay" xml:space="preserve"><value>Die oorlegsel wys die aktiewe profiel se plek in die profiellys. Die verstekprofiel is 0.</value></data>
@@ -6179,19 +6179,19 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD hou sy kruishare in sy eie instellings, nie in die konfigurasie nie. Stel joune op die Kruishaar-bladsy op.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Stokkie-sidderkrag en -skudding is nie oorgedra nie.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Analoogsleutel-aktiveringspunte is nie oorgedra nie.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD het hierdie controller deur ’n adapter na ’n ander toestel gestuur. PadForge speel dit op hierdie rekenaar, en Afstandskakel stuur dit na ’n ander rekenaar wat PadForge loop.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD het hierdie controller deur ’n adapter na ’n ander toestel gestuur. PadForge gebruik dit op hierdie rekenaar, en Afstandskakel stuur dit na ’n ander rekenaar wat PadForge loop.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge lees twee stokkies, en dit noem ’n derde.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Stuurwielemulasie is nie oorgedra nie. Wys die wiel onder Toewysings toe.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Hierdie profiel noem ’n spesiale aksie wat ontbreek in Actions.xml langs sy Profiles-vouer: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Hierdie instelling is nie oorgedra nie: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD het hierdie invoere gestop om Windows te bereik. Skakel Verbruik toegewysde invoere vir {0} aan op die Toestelle-bladsy, wat die invoere stop wat hierdie profiel toewys.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>In reWASD bereik {0} steeds Windows omdat die lêer dit toewys sonder ’n ontwysing. Met Verbruik toegewysde invoere aan hou PadForge dit terug.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Sy sub-kieslyste het eie kieslyste geword. Elkeen gaan oop wanneer jy die stokkie op sy gleuf laat los.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Bevestig wanneer die stokkie weer sentreer of die laag eindig. reWASD se Pas toe-knoppie word nie gebruik nie.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Sy sub-kieslyste het eie kieslyste geword. Elkeen gaan oop wanneer jy op sy gleuf laat los.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Bevestig wanneer jy laat los of wanneer die laag eindig. reWASD se Pas toe-knoppie word nie gebruik nie.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Hierdie lêer hou twee controllers uitmekaar. In PadForge vuur enige controller op die gleuf hierdie toewysings.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Die bewegingspoed of flick is nie oorgedra nie.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Hierdie is nie oorgedra nie. Stel hulle onder Beweging en raak op.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Niks in hierdie lêer maak hierdie laag oop nie. Regskliek onder Toewysings op die laag en kies Konfigureer aktiveerder.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Niks in hierdie lêer maak hierdie laag oop nie. Regskliek onder Toewysings op die laag en kies Stel aktiveerder op.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>PadForge lees Giro links en regs uit rol en Leun uit gier, reWASD se verstek. reWASD se Voorkeure kan die twee omruil, en hierdie lêer sê nie of hulle omgeruil is nie.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>In Kantelmodus is reWASD se Leun ’n draai om die vertikale as, en ’n bewegingsensor gee geen hoek vir daardie draai nie.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>PadForge lees ’n raakplaatskuinste as twee rigtings gelyk, wat die raakplaat net rapporteer wanneer sy D-pad-modus onder Beweging en raak 8-rigting is.</value></data>
@@ -6199,8 +6199,8 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>DS4Windows het die wyser geplaas waar die stokkie wys. In PadForge beweeg die stokkie die wyser eerder.</value></data>
   <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>{0} lees die stokkie voor sy rotasie. DS4Windows het dit daarna gelees.</value></data>
   <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>{0} lees die stokkie se hoek voor sy sones en kurwe. DS4Windows het dit daarna gelees.</value></data>
-  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows vorm ’n radiale stokkie se {0} volgens die hoek van die stoot. PadForge se stokkiekaart speel ’n reguit stoot dieselfde en ’n diagonale een anders.</value></data>
-  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows skaal die giro-dooisone op elke as volgens die hoek van die beweging. PadForge neem die hele dooisone van elke as af, so ’n reguit beweging speel dieselfde en ’n stadige diagonale een begin later.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows vorm ’n radiale stokkie se {0} volgens die hoek van die stoot. PadForge se stokkiekaart hanteer ’n reguit stoot dieselfde en ’n diagonale een anders.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows skaal die giro-dooisone op elke as volgens die hoek van die beweging. PadForge neem die hele dooisone van elke as af, so ’n reguit beweging werk dieselfde en ’n stadige diagonale een begin later.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Die lae stel {0} verskillend af, so elkeen hou sy eie instelling, en die kurwe kom oor as die naaste magskurwe.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX stoor dit as {0} en publiseer nie waarvoor sy getalle staan nie.</value></data>
   <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX gee geen eenheid hiervoor nie, so PadForge gebruik sy eie.</value></data>
@@ -6223,7 +6223,7 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="ProfileDialog_AddRunningGame" xml:space="preserve"><value>Voeg 'n lopende speletjie by</value></data>
   <data name="ProfileDialog_NoRunningGames" xml:space="preserve"><value>Geen ander oop venster is gevind nie.</value></data>
   <data name="ProfileDialog_RemoveGame_Format" xml:space="preserve"><value>Verwyder {0}</value></data>
-  <data name="ProfileDialog_MoreHint" xml:space="preserve"><value>Peilkoers terwyl hierdie profiel gelaai is</value></data>
+  <data name="ProfileDialog_MoreHint" xml:space="preserve"><value>Pollingfrekwensie terwyl hierdie profiel gelaai is</value></data>
   <data name="Profile_GameLook" xml:space="preserve"><value>Dra die speletjie se voorkoms</value></data>
   <data name="Profile_GameLook_Tip" xml:space="preserve"><value>Terwyl hierdie profiel aktief is, wys PadForge die speletjie se prent en kleure. Jou tema kom terug wanneer 'n ander profiel aktief is.</value></data>
   <data name="Profile_GameLook_NoPicture" xml:space="preserve"><value>Die speletjie se prent is nie op hierdie rekenaar nie.</value></data>
@@ -6253,7 +6253,7 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Skuif hierdie gereedskap</value></data>
   <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Rooster</value></data>
   <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Outopas</value></data>
-  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Gooi hierdie skerm se eie rangskikking weg en pas die skermbeheerder hier in vanaf die een wat vir die ander manier van die skerm vashou gemaak is.</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Gooi hierdie skerm se eie rangskikking weg en pas die pad hier in vanaf die een wat vir die ander manier van die skerm vashou gemaak is.</value></data>
   <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Klaar</value></data>
   <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Rond</value></data>
   <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>Pil</value></data>
@@ -6262,8 +6262,8 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Byskrif</value></data>
   <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Ingepas by hierdie skerm. Skuif ’n kontrole om dit hier te rangskik.</value></data>
   <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Voeg eers minstens een kontrole by.</value></data>
-  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>’n Skermbeheerder bevat hoogstens {0} kontroles.</value></data>
-  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Die skermbeheerder is nie gestoor nie.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>’n Pad bevat hoogstens {0} kontroles.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Die pad is nie gestoor nie.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>Wys {0} prente: {1} × {2} ms, tot die volgende wys- of modusmakro</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>Voer profiel in</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}, ’n {1}-lêer.</value></data>
@@ -6439,7 +6439,7 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Enige invoer op ’n toestel wat aan hierdie gleuf toegewys is, ’n raakplaatgebaar of ’n kieslyssel ingesluit, of twee wat saam vasgehou word. Dieselfde invoer sluit die sleutelbord, tensy ’n sleutelbordkontrole dit ook gebruik. Leeg beteken geen invoer van sy eie maak dit oop nie.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Stel Maak oop met terug</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Maak oop vir teksblokkies</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>In Windows-programme en blaaiers, sonder knoppie. Speletjies teken hul eie teksblokkies, so in ’n speletjie maak dit oop met die invoer hierbo, of met sy laag wanneer Laag hou die kieslys oop aan is.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>In Windows-programme en blaaiers, sonder knoppie. Speletjies teken hul eie teksblokkies, wat nie die sleutelbord oopmaak nie.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Rigtingblok</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Voorknoppies</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Sleutelbordkontroles</value></data>
@@ -6522,16 +6522,16 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Menu_Keyboard_OpenPress_Triple_Desc" xml:space="preserve"><value>Maak die sleutelbord oop of toe wanneer Maak oop met drie keer binne die drukvenster gedruk word.</value></data>
   <data name="Menu_Keyboard_OpenPress_Single_Desc" xml:space="preserve"><value>Maak die sleutelbord oop of toe wanneer die drukvenster eindig ná een druk van Maak oop met. ’n Tweede druk binne die venster kanselleer dit.</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Enige invoer op ’n toestel wat aan hierdie gleuf toegewys is, ’n raakplaatgebaar of ’n kieslyssel ingesluit, of twee wat saam vasgehou word. Maak oop by bepaal hoe sy druk die kieslys oop- en toemaak, en Stuur met beweeg dan net die uitligting. Wanneer Maak oop met leeg is, sê die reël daaronder wat die kieslys oopmaak.</value></data>
-  <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Die overlay lys die toegewysde toestelle wat nie gekoppel is nie, by die name wat die Toestelle-bladsy wys, en sê Almal gekoppel wanneer geeneen ontbreek nie.</value></data>
-  <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Skermvoering {0}</value></data>
-  <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Voeg voering by</value></data>
+  <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Die oorlegsel lys die toegewysde toestelle wat nie gekoppel is nie, by die name wat die Toestelle-bladsy wys, en sê Almal gekoppel wanneer geeneen ontbreek nie.</value></data>
+  <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Skermoorlegsel {0}</value></data>
+  <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Voeg oorlegsel by</value></data>
   <data name="KeyboardScreen_LightbarSlot_Lowest" xml:space="preserve"><value>Laagste gleuf met 'n kleur</value></data>
   <data name="KeyboardScreen_Zoom_Label" xml:space="preserve"><value>Zoem</value></data>
   <data name="ScreenOverlay_Blank_NoPicture" xml:space="preserve"><value>Geen prent gekies nie.</value></data>
   <data name="ScreenOverlay_Blank_NoLightbar" xml:space="preserve"><value>Geen DualShock 4- of DualSense-ligbalkkleur om te wys nie.</value></data>
-  <data name="Macro_KeyboardScreen_Overlay" xml:space="preserve"><value>Voering</value></data>
-  <data name="Macro_KeyboardScreen_EveryOverlay" xml:space="preserve"><value>Elke voering</value></data>
-  <data name="MacroAction_ToggleScreenOverlay_Format" xml:space="preserve"><value>Wissel skermvoering {0}</value></data>
+  <data name="Macro_KeyboardScreen_Overlay" xml:space="preserve"><value>Oorlegsel</value></data>
+  <data name="Macro_KeyboardScreen_EveryOverlay" xml:space="preserve"><value>Elke oorlegsel</value></data>
+  <data name="MacroAction_ToggleScreenOverlay_Format" xml:space="preserve"><value>Wissel skermoorlegsel {0}</value></data>
   <data name="MacroAction_ToggleCrosshair" xml:space="preserve"><value>Wissel kruishaar</value></data>
   <data name="MacroAction_ToggleCrosshair_Format" xml:space="preserve"><value>Wissel kruishaar {0}</value></data>
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Wissel vergroter</value></data>
@@ -6812,7 +6812,7 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge begin ’n hulpprogram wat met dieselfde regte as PadForge loop en net op hierdie rekenaar luister, en die tunnelprogram wat jy kies gee dit ’n openbare adres. ’n Webassistent kom net in nadat jy sy aanmelding op PadForge se vraagkaart toelaat, en dit werk op die vlak hierbo.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Poort</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Verander…</value></data>
-  <data name="Net_Note_Rule" xml:space="preserve"><value>Oproepe en hul sleutel gaan onversleuteld oor hierdie netwerk. Die Windows-brandmuurreël wat PadForge vir hierdie poort maak, noem slegs private netwerke.</value></data>
+  <data name="Net_Note_Rule" xml:space="preserve"><value>Oproepe en hul sleutel gaan ongeënkripteer oor hierdie netwerk. Die Windows-brandmuurreël wat PadForge vir hierdie poort maak, noem slegs private netwerke.</value></data>
   <data name="Net_Port_Taken_Format" xml:space="preserve"><value>Poort {0} is in gebruik deur 'n ander program. Verander dit om PadForge vanaf hierdie netwerk te bereik.</value></data>
   <data name="Net_Port_NoReservation_Format" xml:space="preserve"><value>Windows hou geen bespreking vir PadForge se helper op poort {0} nie. Skakel dit af en aan, en PadForge maak dit weer.</value></data>
   <data name="Net_Port_Failed_Format" xml:space="preserve"><value>PadForge se helper kon nie op poort {0} luister nie. Verander die poort, of skakel dit af en aan.</value></data>
@@ -6833,9 +6833,9 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Net_Add_Level" xml:space="preserve"><value>Vlak</value></data>
   <data name="Net_Add_Make" xml:space="preserve"><value>Maak sleutel</value></data>
   <data name="Net_Add_NoName" xml:space="preserve"><value>Gee dit ’n naam.</value></data>
-  <data name="Net_Add_Full_Format" xml:space="preserve"><value>PadForge hou hoogstens {0} netwerksleutels. Herroep eers een.</value></data>
+  <data name="Net_Add_Full_Format" xml:space="preserve"><value>PadForge hou hoogstens {0} netwerksleutels. Trek eers een terug.</value></data>
   <data name="Net_Key_Title_Format" xml:space="preserve"><value>Die sleutel vir {0}</value></data>
-  <data name="Net_Key_Subtitle" xml:space="preserve"><value>Dit word een keer gewys. PadForge hou net sy kontrolesom, so kopieer dit nou. Herroep onder Assistente op hierdie netwerk beëindig dit.</value></data>
+  <data name="Net_Key_Subtitle" xml:space="preserve"><value>Dit word een keer gewys. PadForge hou net sy kontrolesom, so kopieer dit nou. Trek terug onder Assistente op hierdie netwerk beëindig dit.</value></data>
   <data name="Net_Key_Label" xml:space="preserve"><value>Sleutel</value></data>
   <data name="Net_Key_For" xml:space="preserve"><value>Vir</value></data>
   <data name="Net_Key_Other" xml:space="preserve"><value>Enige ander gasheer</value></data>
@@ -6872,7 +6872,7 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Web_ChatGpt_IdLabel" xml:space="preserve"><value>Tonnel-ID</value></data>
   <data name="Web_ChatGpt_Then" xml:space="preserve"><value>Voeg dan hierdie tunnel in ChatGPT by.</value></data>
   <data name="Web_ChatGpt_Open" xml:space="preserve"><value>Maak ChatGPT oop</value></data>
-  <data name="Web_ChatGpt_Footnote" xml:space="preserve"><value>PadForge hou die sleutel versleuteld vir jou alleen. 'n Leë boks vergeet dit. ChatGPT werk op die vlak hierbo.</value></data>
+  <data name="Web_ChatGpt_Footnote" xml:space="preserve"><value>PadForge hou die sleutel geënkripteer vir jou alleen. 'n Leë boks vergeet dit. ChatGPT werk op die vlak hierbo.</value></data>
   <data name="Web_ChatGpt_KeyNotKept" xml:space="preserve"><value>Die sleutel is nie behou nie: PadForge se webhulpprogram loop nie, en net dit kan die sleutel vir jou enkripteer.</value></data>
   <data name="Web_ChatGpt_KeyHelperEnded" xml:space="preserve"><value>Die sleutel is nie behou nie: PadForge se webhulpprogram het geëindig voordat dit die sleutel geënkripteer het. Plak dit weer.</value></data>
   <data name="Web_ChatGpt_KeyNotEncrypted" xml:space="preserve"><value>Die sleutel is nie behou nie: Windows kon dit nie vir jou enkripteer nie. Plak dit weer.</value></data>
@@ -6897,7 +6897,7 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Answer_Pair_NotHidden" xml:space="preserve"><value>Windows wou nie hierdie venster vir skermvaslegging versteek nie, so dit wys geen kode nie.</value></data>
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>Die getikte kode is ná vyf verkeerde pogings gesluit. Die QR-kode werk steeds tot {0}.</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>Die kode het verval. Paar 'n toestel maak ’n nuwe een.</value></data>
-  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge hou hoogstens {0} netwerksleutel. Herroep dit eers.</value></data>
+  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge hou hoogstens {0} netwerksleutel. Trek dit eers terug.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge kon nie die inpropprogramstel stoor nie.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Aktiwiteit {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Klanke{0}</value></data>
@@ -7036,20 +7036,20 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Watch_Card_Line" xml:space="preserve"><value>Sien en hoor 'n gepaarde rekenaar hier, en speel daarop met jou eie controllers.</value></data>
   <data name="Watch_Card_None" xml:space="preserve"><value>Gepaarde rekenaars met PadForge 7 of later word hier gelys terwyl hulle gekoppel is. Paar een op die [Afstandskakel]-bladsy.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>'n Speletjie in eksklusiewe volskerm versteek “{0}” op {1}. Laat die speletjie in 'n venster of randloos loop.</value></data>
-  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Geen pad is gekies nie. Kies een onder Controllers, of maak een met Nuwe pad.</value></data>
-  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Die gekose skermbeheerder bestaan nie meer nie. Kies ’n ander onder Controllers.</value></data>
-  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Die enjin is gestop. Die skermbeheerder verskyn wanneer dit begin.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Geen pad is gekies nie. Kies een onder Pads, of maak een met Nuwe pad.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Die gekose pad bestaan nie meer nie. Kies ’n ander onder Pads.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Die enjin is gestop. Die pad verskyn wanneer dit begin.</value></data>
   <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>die primêre skerm</value></data>
   <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>skerm {0}</value></data>
-  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Controllers</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Pads</value></data>
   <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Nog geen pads nie. Nuwe pad maak een uit 'n beginpunt en open Rangskik op die skerm.</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Nuwe pad</value></data>
-  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Controller wat gewys word</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Pad wat gewys word</value></data>
   <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Elke profiel hou sy eie. 'n Pad wat met Nuwe pad gemaak word, word die pad wat gewys word.</value></data>
   <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Geen</value></data>
   <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
-  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Verwyderde controller</value></data>
-  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Controllernaam</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Verwyderde pad</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Padnaam</value></data>
   <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Rangskik</value></data>
   <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} kopie</value></data>
   <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Verwyder pad</value></data>
@@ -7058,9 +7058,9 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Ondeursigtigheid</value></data>
   <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Hoe soliede die kontroles in rus is. 'n Ingedrukte kontrole lig op teen volle sterkte.</value></data>
   <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Vervaag wanneer ledig</value></data>
-  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Die skermbeheerder vervaag so lank ná die laaste raak. Die eerste raak bring dit terug.</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Die pad vervaag so lank ná die laaste raak. Die eerste raak bring dit terug.</value></data>
   <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Vervaag terwyl 'n ander toestel speel</value></data>
-  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Die skermbeheerder vervaag terwyl ’n ander toestel op dieselfde virtuele controller invoer stuur, soos ’n handtoestel se ingeboude beheerder.</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Die pad vervaag terwyl ’n ander toestel op dieselfde virtuele controller invoer stuur, soos ’n handtoestel se ingeboude beheerder.</value></data>
   <data name="Extras_TouchController_Size" xml:space="preserve"><value>Grootte</value></data>
   <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Byskrifte</value></data>
   <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Soos geskryf</value></data>
@@ -7082,10 +7082,10 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>’n Kort pols op die vibrasietoestelle wat aan dieselfde virtuele controller toegewys is, soos ’n handtoestel se ingeboude beheerder.</value></data>
   <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Skerm</value></data>
   <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Versteek in opnames</value></data>
-  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Die skermbeheerder bly op die skerm en word uit skermkiekies, opnames en strome weggelaat.</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Die pad bly op die skerm en word uit skermkiekies, opnames en strome weggelaat.</value></data>
   <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Windows-gebare</value></data>
   <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Maak raakinstellings oop</value></data>
-  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Windows se drie- en vierviningerhandelinge werk oor elke venster, ook ’n skermbeheerder s’n. Skakel hulle af in Windows se raakinstellings. Die beginners hou kontroles weg van die skerm se linker- en regterrande, waar Windows randvee neem.</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Windows se drie- en vierviningerhandelinge werk oor elke venster, ook ’n pad s’n. Skakel hulle af in Windows se raakinstellings. Die beginners hou kontroles weg van die skerm se linker- en regterrande, waar Windows randvee neem.</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>Die pad is die Raakcontroller-ry by [Toestelle], gekarteer soos enige controller.</value></data>
   <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Wissel raakcontroller, Wys raakcontroller-pad en Raakcontroller (vasgehou) is stappe in 'n controller se [Makro's en kieslyste].</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Die pad wys oor speletjies in 'n venster en randlose speletjies. 'n Speletjie in eksklusiewe volskerm versteek dit, so laat dit in 'n venster of randloos loop.</value></data>

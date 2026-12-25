@@ -120,6 +120,8 @@
   <data name="BlissBox_TypeNumber_Format" xml:space="preserve"><value>Sókkun {0}</value></data>
   <data name="Dashboard_WebPlainLocalOnly" xml:space="preserve"><value>Ei PC chék</value></data>
   <data name="RemoteLink_Connected" xml:space="preserve"><value>A riri</value></data>
+  <data name="RemoteLink_Revoke" xml:space="preserve"><value>Atoui</value></data>
+  <data name="RemoteLink_RevokeAll" xml:space="preserve"><value>Atoui Meinisin</value></data>
   <data name="Dashboard_NoDevice" xml:space="preserve"><value>Esor device</value></data>
 
   <!-- ═══ Settings ═══ -->
@@ -1483,7 +1485,7 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions me DependencyInjection.Abstractions, ekkewe ewe MCP C# SDK a pwo won, ren Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Ekkewe source ren Remote Play</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ifa usun Remote Play a tinala ewe sasing me ewe sound, a etiwa input me a riri, álleani seni Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) me an nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) me ZeroTier (MPL-2.0). Sia chök álleani usun documentation, esor code a nóm lón.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ifa usun Remote Play a tinala ewe sasing me ewe sound, a etiwa input me a riri, álleani seni Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) me an nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) me ZeroTier (MPL-2.0). Sia chök álleani usun documentation, esor code a nóm lón.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>A angang.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>A angang, ren pöúm.</value></data>
   <data name="Plugins_TC_ByHand" xml:space="preserve"><value>Ren pöúm</value></data>
@@ -1515,9 +1517,9 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Profiles_ActiveProfile" xml:space="preserve"><value>Profile mi angang:</value></data>
   <data name="KeyboardScreens_Mode_OfflineDevices" xml:space="preserve"><value>Device mi Ese Riri</value></data>
   <data name="KeyboardScreen_NoDeviceOffline" xml:space="preserve"><value>Meinisin a riri</value></data>
-  <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Ewe screen a pwáraatá ekkewe device mi map nge ese riri, ren ekkewe it won ewe page Devices, me a apasa Meinisin a riri lupwen esor eu mi mano.</value></data>
+  <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Ewe screen a pwáraatá ekkewe device mi map nge ese riri, ren ekkewe it won ewe page Ekkewe device, me a apasa Meinisin a riri lupwen esor eu mi mano.</value></data>
   <data name="KeyboardScreen_PictureFilter" xml:space="preserve"><value>Sasing (*.png, *.jpg, *.bmp, *.gif)|*.png;*.jpg;*.jpeg;*.bmp;*.gif|File meinisin (*.*)|*.*</value></data>
-  <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Ewe overlay a pwáraatá ekkewe device mi map nge ese riri, ren ekkewe it won ewe page Devices, me a apasa Meinisin a riri lupwen esor eu mi mano.</value></data>
+  <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Ewe overlay a pwáraatá ekkewe device mi map nge ese riri, ren ekkewe it won ewe page Ekkewe device, me a apasa Meinisin a riri lupwen esor eu mi mano.</value></data>
   <data name="TouchController_Arrange_Done" xml:space="preserve"><value>A unusoló</value></data>
   <data name="Import_Detail_Format" xml:space="preserve"><value>{0}. {1}</value></data>
   <data name="Import_Tr_FileUnreadable" xml:space="preserve"><value>PadForge ese tongeni álleani ena file.</value></data>
@@ -1635,7 +1637,7 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="SdlMappingDialog_Search" xml:space="preserve"><value>Kútta ren it, ID are VID:PID</value></data>
   <data name="SdlMappingDialog_FindList" xml:space="preserve"><value>Row PadForge a uwei</value></data>
   <data name="SdlMappingDialog_FindNone" xml:space="preserve"><value>Esor row a tipeew ngeni.</value></data>
-  <data name="SdlMappingDialog_FindNote_Format" xml:space="preserve"><value>Ewe row ka filata epwe aea ngeni {0} fán pwisin an ID, fiti ewe chök etittin me ewe chök filata usun Paste.</value></data>
+  <data name="SdlMappingDialog_FindNote_Format" xml:space="preserve"><value>Ewe row ka filata epwe aea ngeni {0} fán pwisin an ID, fiti ewe chök etittin me ewe chök filata usun Pacheei.</value></data>
   <data name="SdlMappingDialog_FindStopped" xml:space="preserve"><value>Ewe engine a stop, ina minne ewe list ese apachaatá ekkewe row SDL a amwéchú, pwisin an me ewe community kopi mi nóm lón. Repwe nóm lón ewe list lupwen a angang.</value></data>
   <data name="SdlMappingDialog_FindNoAnswer" xml:space="preserve"><value>SDL ese pélúweni lón fansoun, ina minne ewe list ese apachaatá ekkewe row a amwéchú, pwisin an me ewe community kopi mi nóm lón.</value></data>
   <data name="SdlMappingDialog_RowBox" xml:space="preserve"><value>Row ren SDL mapping</value></data>
@@ -1777,7 +1779,7 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Reach_All" xml:space="preserve"><value>Unusen PadForge</value></data>
   <data name="Reach_Pick" xml:space="preserve"><value>Filata device…</value></data>
   <data name="Reach_Pick_Title" xml:space="preserve"><value>Filata device</value></data>
-  <data name="Reach_Pick_None" xml:space="preserve"><value>Esor eú device won ewe page Devices.</value></data>
+  <data name="Reach_Pick_None" xml:space="preserve"><value>Esor eú device won ewe page Ekkewe device.</value></data>
   <data name="Web_ChatGpt_Open" xml:space="preserve"><value>Suuki ChatGPT</value></data>
   <data name="Web_ChatGpt_Footnote" xml:space="preserve"><value>PadForge a isóni ewe key mi encrypt ren om chök. Ika ewe box esor met lón, PadForge epwe likitiló ewe key. ChatGPT a angang won ewe level asan.</value></data>
   <data name="Answer_Device_Unnamed" xml:space="preserve"><value>Device mi esor itan</value></data>
@@ -1935,6 +1937,7 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="HIDMaestroUninstall_OutcomeKept" xml:space="preserve"><value>Epwe nóm</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Trigger rumble seni ewe audio bass</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Suuki fán iten ekkewe text box</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Lón ekkewe app me browser won Windows, esor button. Ekkewe urumwot ra pwisin makkei ar kewe text box, me ekkena rese suuki ewe keyboard.</value></data>
   <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Urumwot ren ekkewe game an ei PC won eú phone, tablet are pwal eú PC.</value></data>
   <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Virtual controller, sound, port</value></data>
   <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Remote Play</value></data>
@@ -1998,13 +2001,14 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Ds3Pair_RadioBusy" xml:space="preserve"><value>Windows ese poputá sefál Bluetooth, ina minne ewe pairing ese mwo wes. Kúnú ekkewe ekkóch program mi áeá Bluetooth, mwirin click Pair sefál.</value></data>
   <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Pinei {0}</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Amwéchú ewe color an ewe urumwot</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Ifa langattamen an ei device amwéchú ewe saram ewe urumwot a akkota, a poputá seni ewe output mi le sópwólóón an ewe urumwot, sókkun output meinisin, fiti chechchech. Mwirin, ewe color an ewe chón urumwot a liwinsefál. “Tori an ewe urumwot kkúnnú” a amwéchú tori an ewe program an ewe urumwot muchuló. Ika PadForge ese tongeni silei ifa ewe program, a amwéchú ewe saram lón 15 sekon.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Ifa langattamen an ei device amwéchú ewe saram ewe urumwot a akkota, a poputá seni ewe output mi le sópwólóón an ewe urumwot, sókkun output meinisin, fiti chechchech. Mwirin, ewe color an ewe chón urumwot a liwinsefál. “Tori an ewe urumwot kkúnnú” a amwéchú ewe saram lupwen an ewe program an ewe urumwot a chúen angang, me ese kúkkún seni 15 sekon mwirin ewe output mi le sópwólóón an ewe urumwot. Ika PadForge ese tongeni silei ifa ewe program, ewe saram a nómottiw lón ena 15 sekon.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Tori an ewe urumwot kkúnnú</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Ewe menu ei cell a suuki. Ei menu a kkúnnú, me ewe menu ka filata a suuk usun lupwen ka tiki an Opens With. Ewe menu ka filata a kkúnnú ren pwisin an kewe setting. Lupwen an layer ese angang, esor met ei cell a féri.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Ewe menu ei cell a suuki. Ei menu a kkúnnú, me ewe menu ka filata a suuk usun lupwen ka tiki an Opens With. Ewe menu ka filata a kkúnnú ren pwisin an kewe setting. Lupwen an layer ese angang, esor met ei cell a féri. Eú Radial Ring, Touch Grid are Hotbar a chök suuk lupwen a wor eú device won ei slot mi tongeni emmweni.</value></data>
   <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Suuki menu: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>A suuki eú me lein an ei slot kewe menu usun lupwen ka tiki an Opens With. Ewe menu mi suuk me mwan won ei slot a kkúnnú, me ewe menu minefé a kkúnnú ren pwisin an kewe setting. Lupwen an layer ese angang, esor met a fis.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>An kewe sub-menu ra wiliti pwisin menu. Eú me eú a suuk lupwen ka mwúttiiló ewe stick won an slot.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>A suuki eú me lein an ei slot kewe menu usun lupwen ka tiki an Opens With. Ewe menu mi suuk me mwan won ei slot a kkúnnú, me ewe menu minefé a kkúnnú ren pwisin an kewe setting. Lupwen an layer ese angang, esor met a fis. Eú Radial Ring, Touch Grid are Hotbar a chök suuk lupwen a wor eú device won ei slot mi tongeni emmweni.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>An kewe sub-menu ra wiliti pwisin menu. Eú me eú a suuk lupwen ka mwúttiiló won an slot.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>A féri met a nóm won ewe slot ka filatá lupwen ka mwúttiiló are lupwen ewe layer a wesiló. PadForge ese áeá ewe Apply button an reWASD.</value></data>
   <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Eú cell lón {0} a suuki ewe menu</value></data>
   <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Met ei cell a féri lupwen a angang: “Keyboard Key” a tiki eú keyboard key, “Controller Button” a tiki eú button won ewe virtual controller an ei slot, “Macro” a poputááni eú me lein an ei slot kewe macro, me “Suuki menu” a kúnú ei menu me suuki pwal eú. Eú cell mi akkota ngeni “Esor” a chúen angang usun eú menu item source ren ekkewe mapping me macro trigger.</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Sókkun input meinisin won eú device mi assign ngeni ei slot, fiti eú gesture won touchpad are eú menu cell, are ruu input mi kamwéch fengen. Opens On a filatá ifa usun an tiki a suuki me kúnú ewe menu, me Steer With a chök mwékútúkú ewe highlight. Lupwen esor met lón Opens With, ewe line fán a apasa met a suuki ewe menu.</value></data>
@@ -2020,4 +2024,6 @@ PadForge ese tongeni makkei porousen ei lón crash.log arun PadForge.exe. Ren om
   <data name="Pad_RumbleAudio_ResponseCurve_Tooltip" xml:space="preserve"><value>Ifa usun iteiten tone a lapóló seni ewe chechchech mi kúkkún seni meinisin tori ewe mi péchékkúl seni meinisin. 1 a eú line mi wenechar. Ekkewe value mi kúkkún seni 1 ra apéchékkúla ewe chechchech mi kúkkún me ewe mi lukanap, nge ewe mi péchékkúl seni meinisin ese siwil.</value></data>
   <data name="Pad_RumbleAudio_ResetResponseCurve" xml:space="preserve"><value>Liwinsefáli Curve ren chechchech</value></data>
   <data name="Pad_More_BassShakers" xml:space="preserve"><value>Output device, channel, gain, output kúkkún seni meinisin, curve ren chechchech, eú tone ren iteiten motor</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Akkota ewe base color an ewe lightbar me ifa usun an angang ren audio won ewe physical controller mi assign. Ekkewe setting an ewe chón áeá ra angang lupwen esor urumwot a nemeni ewe lightbar.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Lupwen a akkota ngeni Player Number, me esor urumwot a nemeni ewe saram, ewe controller a pwári nampaan chón urumwot an ewe virtual controller: ewe color an Sony ren ena chón urumwot won ewe lightbar (1 blue, 2 red, 3 green, 4 pink) me ekkewe kúkkún saram won eú DualSense mi tipeew ngeni ena nampa. Device meinisin won ewe chök virtual controller ra pwári ewe chök nampa. Pwal eú mode ka akkota ikei a siwili ewe color an ewe chón urumwot, me Off a kúnaaló unusen ewe saram.</value></data>
 </root>

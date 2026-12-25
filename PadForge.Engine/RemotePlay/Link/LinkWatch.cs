@@ -109,7 +109,7 @@ public sealed class LinkWatch : IDisposable
         get { lock (_gate) return _codecs ?? LinkCodec.H264Alone; }
         set
         {
-            var codecs = value?.Select(c => new LinkCodec(c.Codec, Math.Clamp(c.Width, 1, MostPixels), Math.Clamp(c.Height, 1, MostPixels)))
+            var codecs = value?.Select(c => c with { Width = Math.Clamp(c.Width, 1, MostPixels), Height = Math.Clamp(c.Height, 1, MostPixels) })
                 .DistinctBy(c => c.Codec).ToArray();
             if (codecs is null or { Length: 0 } || codecs.AsSpan().SequenceEqual(LinkCodec.H264Alone)) codecs = null;
             lock (_gate)

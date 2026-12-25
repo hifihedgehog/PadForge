@@ -1139,7 +1139,10 @@ namespace PadForge.Tests
         }
 
         /// <summary>What a PC decodes: its favorite first, without names from a later version, without a codec twice, and H.264 for a PC that says nothing.</summary>
+        /// <param name="expected">"As it is" stands behind a size that the decoder does not take turned, which only a plain yes says.</param>
         [Theory]
+        [InlineData("[{'codec':'hevc','width':4096,'height':2304,'asIs':true},{'codec':'h264','width':1920,'height':1088,'asIs':false}]", "Hevc 4096x2304 as it is, H264 1920x1088")]
+        [InlineData("[{'codec':'hevc','width':4096,'height':2304,'asIs':'true'},{'codec':'h264','width':1920,'height':1088,'asIs':1}]", "Hevc 4096x2304, H264 1920x1088")]
         [InlineData("[{'codec':'hevc','width':4096,'height':2176},{'codec':'h264','width':1920,'height':1088}]", "Hevc 4096x2176, H264 1920x1088")]
         [InlineData("[{'codec':'h264','width':1920,'height':1088},{'codec':'hevc','width':4096,'height':2176}]", "H264 1920x1088, Hevc 4096x2176")]
         [InlineData("[{'codec':'av1','width':7680,'height':4320},{'codec':'hevc','width':1920,'height':1080}]", "Hevc 1920x1080")]
@@ -1154,7 +1157,7 @@ namespace PadForge.Tests
         {
             string message = "{'stream':{'width':800,'height':600" + (codecs == null ? "" : ",'codecs':" + codecs) + "}}";
             var wish = LinkStreamWish.Read(Json(message.Replace('\'', '"'))).Value;
-            Assert.Equal(expected, string.Join(", ", wish.Codecs.Select(c => $"{c.Codec} {c.Width}x{c.Height}")));
+            Assert.Equal(expected, string.Join(", ", wish.Codecs.Select(c => $"{c.Codec} {c.Width}x{c.Height}{(c.AsIs ? " as it is" : "")}")));
             Assert.Equal((800, 600), (wish.Width, wish.Height));
         }
 
@@ -1168,6 +1171,7 @@ namespace PadForge.Tests
             Assert.Equal(With(hevc, h264).GetHashCode(), With(hevc, h264).GetHashCode());
             Assert.NotEqual(With(hevc, h264), With(h264, hevc));
             Assert.NotEqual(With(hevc, h264), With(hevc));
+            Assert.NotEqual(With(hevc), With(hevc with { AsIs = true }));
             Assert.NotEqual(With(h264), new LinkStreamWish(1, 800, 600, 60));
             Assert.Equal(With(), new LinkStreamWish(1, 800, 600, 60));
             Assert.Equal(With(hevc) with { Slot = 9 }, new LinkStreamWish(9, 800, 600, 60) { Codecs = [hevc] });

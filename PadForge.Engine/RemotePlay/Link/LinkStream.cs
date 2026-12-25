@@ -6,16 +6,24 @@ using PadForge.Engine.RemotePlay.Media;
 
 namespace PadForge.Engine.RemotePlay.Link;
 
-/// <summary>A codec that a watching PC decodes, and how large its pictures may be.</summary>
-/// <param name="Width">The width of the largest picture its decoder takes, in pixels. One that stands upright may have the two sides the other way around.</param>
+/// <summary>A codec that a viewer decodes, and how large its pictures may be.</summary>
+/// <param name="Width">The width of the largest picture its decoder takes, in pixels. One that stands upright may have the two sides the other way around, unless <see cref="AsIs"/> is set.</param>
 public readonly record struct LinkCodec(PictureCodec Codec, int Width, int Height)
 {
     internal const int MostPixels = 16384;
 
-    /// <summary>What a PC decodes that does not say.</summary>
+    /// <summary>What a viewer decodes that does not say.</summary>
     internal static readonly LinkCodec[] H264Alone = [new(PictureCodec.H264, MostPixels, MostPixels)];
 
-    internal JsonObject Write() => new() { ["codec"] = Codec == PictureCodec.Hevc ? "hevc" : "h264", ["width"] = Width, ["height"] = Height };
+    /// <summary>The decoder takes that size as it is and not turned by 90 degrees. No picture may be wider than Width or higher than Height then.</summary>
+    public bool AsIs { get; init; }
+
+    internal JsonObject Write()
+    {
+        var words = new JsonObject { ["codec"] = Codec == PictureCodec.Hevc ? "hevc" : "h264", ["width"] = Width, ["height"] = Height };
+        if (AsIs) words["asIs"] = true;
+        return words;
+    }
 
     /// <summary>Reads a list of them. A codec this version does not know is left out, and so is an entry that makes no sense. Null when none is left.</summary>
     internal static LinkCodec[] Read(JsonElement stream)
@@ -31,23 +39,23 @@ public readonly record struct LinkCodec(PictureCodec Codec, int Width, int Heigh
             else continue;
             int width = LinkTerms.Int(entry, "width", 0), height = LinkTerms.Int(entry, "height", 0);
             if (width is < 1 or > MostPixels || height is < 1 or > MostPixels || codecs.Exists(c => c.Codec == codec)) continue;
-            codecs.Add(new(codec, width, height));
+            codecs.Add(new(codec, width, height) { AsIs = entry.TryGetProperty("asIs", out var asIs) && asIs.ValueKind == JsonValueKind.True });
         }
         return codecs.Count > 0 ? codecs.ToArray() : null;
     }
 }
 
-/// <summary>What the watching PC wants, in the field "stream" of its "ask" and "view".</summary>
+/// <summary>What a viewer wants, in the field "stream": of a linked PC's "ask" and "view", and of a page's "offer" and "view".</summary>
 /// <param name="Slot">The number it wants in front of each datagram. Only "ask" has it.</param>
-/// <param name="Width">The room for the picture in its window, in pixels.</param>
-/// <param name="Rate">Its display's refresh rate in hertz, or 0.</param>
+/// <param name="Width">The room for the picture, in the viewer's own pixels.</param>
+/// <param name="Rate">The most pictures a second it takes, for a PC its display's refresh rate in hertz, or 0.</param>
 public readonly record struct LinkStreamWish(int Slot, int Width, int Height, double Rate)
 {
     private const int MostPixels = LinkCodec.MostPixels;
 
     private readonly LinkCodec[] _codecs;
 
-    /// <summary>What it decodes, its favorite first, each codec once. H.264 alone, of any size, for a PC that does not say. Never empty.</summary>
+    /// <summary>What it decodes, its favorite first, each codec once. H.264 alone, of any size, for one that does not say. Never empty.</summary>
     public LinkCodec[] Codecs { get => _codecs ?? LinkCodec.H264Alone; init => _codecs = value is { Length: > 0 } ? value : null; }
 
     public bool Equals(LinkStreamWish other)
@@ -55,7 +63,7 @@ public readonly record struct LinkStreamWish(int Slot, int Width, int Height, do
 
     public override int GetHashCode() => HashCode.Combine(Slot, Width, Height, Rate, Codecs[0]);
 
-    /// <summary>Reads the field, or gives null for a message without one, as a browser's is, and for one that makes no sense.</summary>
+    /// <summary>Reads the field, or gives null for a message without one, as a browser's "ask" is, and for one that makes no sense.</summary>
     public static LinkStreamWish? Read(JsonElement message)
     {
         if (message.ValueKind != JsonValueKind.Object || !message.TryGetProperty("stream", out var stream) || stream.ValueKind != JsonValueKind.Object) return null;

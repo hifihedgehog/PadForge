@@ -72,14 +72,14 @@ namespace PadForge.Tests
             string src = InputService();
 
             Assert.Contains("private const int PulseFieldDirectional = 4;", src);
-            Assert.Contains("new long[InputManager.MaxPads, 5];", src);
+            Assert.Contains("static _ => new long[5]);", src);
             Assert.Contains(
                 "long myDirGen = (isExtended && (left != right))",
                 src);
 
             // The clear is gated on that generation, not the slot's.
             var gated = Regex.Match(src,
-                @"if \(isExtended && \(left != right\)\s*\r?\n\s*&& _testPulseMotorGeneration\[padIndex, PulseFieldDirectional\] == myDirGen\)\s*\r?\n\s*\{\s*\r?\n\s*vib\.HasDirectionalData = false;");
+                @"if \(isExtended && \(left != right\)\s*\r?\n\s*&& motorGen\[PulseFieldDirectional\] == myDirGen\)\s*\r?\n\s*\{\s*\r?\n\s*vib\.HasDirectionalData = false;");
             Assert.True(gated.Success, "the directional clear is not gated on its own generation");
         }
 

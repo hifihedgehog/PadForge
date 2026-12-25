@@ -146,6 +146,30 @@ namespace PadForge.Tests
             Assert.True(GameColorHold.Over(Close, quiet, 76_000, true));
         }
 
+        /// <summary>The row's tooltip says what Until the Game Closes does
+        /// when the game closes: the lighting stays for as long as the
+        /// program runs, and for the default's seconds after the last output
+        /// at least.</summary>
+        [Fact]
+        public void TheTooltip_SaysHowLongTheLightingStaysAfterTheGameClosed()
+        {
+            var quiet = new GameQuiet();
+            quiet.Wrote(1000);
+            quiet.Output(61_000, gameRan: true);
+            long end = 61_000 + GameColorHold.DefaultSeconds * 1000L;
+            Assert.False(GameColorHold.Over(Close, quiet, end - 1, gameRuns: false));
+            Assert.True(GameColorHold.Over(Close, quiet, end, gameRuns: false));
+            Assert.False(GameColorHold.Over(Close, quiet, end, gameRuns: true));
+
+            foreach (string file in new[] { "Strings.resx", "Strings.en-GB.resx" })
+            {
+                string tip = LocaleFiles.Read(file)["Pad_Lighting_GameColorHold_Tooltip"];
+                Assert.Contains("for as long as the game\u2019s program runs", tip);
+                Assert.Contains($"for at least {GameColorHold.DefaultSeconds} seconds after the game\u2019s last output", tip);
+                Assert.DoesNotContain("until the game\u2019s program ends", tip);
+            }
+        }
+
         [Fact]
         public void WithNoWriteKnown_AndOnceEnded_EveryHoldIsOver()
         {
@@ -226,6 +250,32 @@ namespace PadForge.Tests
             Assert.DoesNotContain(lit, p => p.Id is "dualshock-3" or "xbox-360-wired");
             Assert.All(lit, p => Assert.True(p.VendorId == 0x054C && p.ProductId is not 0x0268, p.Id));
             Assert.False(GameColorHold.Reaches(null, true, true));
+        }
+
+        /// <summary>A DualShock 4's report sets its bar every time, so it
+        /// carries the color the pad keeps. Under lighting of the pad's own
+        /// that color is not in it, and what the game writes now is in it
+        /// either way.</summary>
+        [Fact]
+        public void ADualShock4sReport_CarriesTheKeptColor_AtPlayerNumberAlone()
+        {
+            byte[] kept = { 0x11, 0x22, 0x33 }, now = { 0x44, 0x55, 0x66 };
+            byte[] Bar(DeviceSlotConfig cfg, byte[] fresh)
+            {
+                var game = new UserEffectsDispatcher.ExternalSubsystemOverrides { LightbarRgb = fresh, LastLightbarRgb = kept };
+                return (byte[])Ds4EffectSynthesizer.BuildFields(cfg, 0f, 0, 0, 0, 0f, 0, 0,
+                    overrides: game, playerNumber: 1)["lightbar"];
+            }
+            var player = new DeviceSlotConfig();
+            var own = new DeviceSlotConfig
+            {
+                LightbarMode = LightbarMode.Static, LightbarRed = 5, LightbarGreen = 6, LightbarBlue = 7,
+            };
+
+            Assert.Equal(kept, Bar(player, null));
+            Assert.Equal(new byte[] { 5, 6, 7 }, Bar(own, null));
+            Assert.Equal(now, Bar(player, now));
+            Assert.Equal(now, Bar(own, now));
         }
 
         // ── The setting ──
@@ -324,11 +374,11 @@ namespace PadForge.Tests
 
         // ── Who asks for a pass ──
 
-        /// <summary>The three places outside the lights' own code: a profile
-        /// switch, the PC's wake, and the end of the virtual
-        /// controller.</summary>
+        /// <summary>The four places outside the lights' own code: a profile
+        /// switch, a press of Reload on Settings, the PC's wake, and the end
+        /// of the virtual controller.</summary>
         [Fact]
-        public void TheProfileSwitch_TheWake_AndTheControllersEnd_AreWired()
+        public void TheProfileSwitch_TheReload_TheWake_AndTheControllersEnd_AreWired()
         {
             static string After(string text, string mark)
             {
@@ -342,13 +392,18 @@ namespace PadForge.Tests
             apply = apply[..apply.IndexOf("private void OnAutoProfileSwitchRequired(", StringComparison.Ordinal)];
             Assert.Contains("UserEffectsDispatcher.RequestFullRefreshAll();", After(apply, "finally { VmMappingsStale = false; }"));
 
+            string reload = After(ExtrasPageTests.RepoText("PadForge.App", "MainWindow.xaml.cs").Replace("\r\n", "\n"),
+                "_viewModel.Settings.ReloadRequested += (s, e) =>");
+            reload = reload[..reload.IndexOf("\n            };", StringComparison.Ordinal)];
+            Assert.Contains("UserEffectsDispatcher.RequestFullRefreshAll();", After(reload, "_settingsService.Reload();"));
+
             string wake = After(ExtrasPageTests.RepoText("PadForge.App", "App.xaml.cs"), "e.Mode == PowerModes.Resume");
             Assert.Contains("GameLightbarCapture.ArmWatch();", wake);
 
             string end = After(ExtrasPageTests.RepoText("PadForge.App", "Common", "Input", "HMaestroVirtualController.cs"),
                 "public void Disconnect()");
             end = After(end, "_ds5Dispatcher?.Dispose();");
-            end = After(end, "_userEffectsDispatcher?.HandBackGameLights();");
+            end = After(end, "_userEffectsDispatcher?.HandBackGameLights(_gameLightbar);");
             end = After(end, "_userEffectsDispatcher?.Dispose();");
             After(end, "GameLightbarCapture.WithdrawEverywhere(_gameLightbar);");
         }

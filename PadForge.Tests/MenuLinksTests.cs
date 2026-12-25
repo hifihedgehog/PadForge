@@ -218,6 +218,52 @@ namespace PadForge.Tests
             Assert.False(MenuLinks.SteerAlike(ring, bar));
         }
 
+        /// <summary>One press opens two menus when both read the same input and
+        /// act on it at the same moment.</summary>
+        [Fact]
+        public void OpenAlike_IsTheSameInputAtTheSameMoment()
+        {
+            var a = Menu(1);
+            var b = Menu(2);
+            void Same(bool alike) =>
+                Assert.Equal((alike, alike), (MenuLinks.OpenAlike(a, b), MenuLinks.OpenAlike(b, a)));
+            var chord = new KeyboardInput("Button 4", "", "Button 5");
+            Same(false);
+            KeyboardMenuDefaults.SetOpenInput(a, chord);
+            Same(false);
+            KeyboardMenuDefaults.SetOpenInput(b, new KeyboardInput("Button 4"));
+            Same(false);
+            KeyboardMenuDefaults.SetOpenInput(b, chord);
+            Same(true);
+
+            a.OpenPress = KeyboardOpenPress.WhileHeld;
+            Same(true);
+            a.OpenPress = KeyboardOpenPress.Hold;
+            Same(false);
+            b.OpenPress = KeyboardOpenPress.Hold;
+            Same(true);
+            b.OpenPressMs = 800;
+            Same(false);
+            b.OpenPressMs = KeyboardMenuDefaults.DefaultHoldMs;
+            Same(true);
+
+            // A hotbar shows as its Show or Hide is pressed, whatever its Opens
+            // With says, and may still have it where it was saved before Opens
+            // With took it.
+            b.Kind = MenuKind.Hotbar;
+            Same(false);
+            a.OpenPress = KeyboardOpenPress.Press;
+            Same(true);
+            KeyboardMenuDefaults.SetOpenInput(a, new KeyboardInput("Button 4"));
+            KeyboardMenuDefaults.SetOpenInput(b, KeyboardInput.None);
+            Same(false);
+            b.HotbarShowDescriptor = "Button 4";
+            Same(true);
+            b.Kind = MenuKind.Keyboard;
+            KeyboardMenuDefaults.SetOpenInput(b, new KeyboardInput("Button 4"));
+            Same(false);
+        }
+
         [Theory]
         [InlineData(true, "Layer_1", MenuKind.Radial, true)]
         [InlineData(true, "Layer_1", MenuKind.Grid, true)]

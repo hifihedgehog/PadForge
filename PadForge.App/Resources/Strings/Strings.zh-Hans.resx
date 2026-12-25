@@ -591,7 +591,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>另有 {0} 项</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} / {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>{0} 内无回应将视为拒绝。</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>适用于 OpenTrack、任何发送 UDP 输出或写入 FreeTrack 2.0 共享内存的跟踪器，以及本机安装的、能够在后台运行会话的 OpenXR 运行时。</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>适用于 OpenTrack、任何发送与 OpenTrack 相同的 UDP 输出或写入 FreeTrack 2.0 共享内存的跟踪器，以及本机安装的、能够在后台运行会话的 OpenXR 运行时。</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>读取罗技 G 键</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>通过罗技 G-key SDK 读取 G 键。需要运行 Logitech Gaming Software 8.55 或更高版本。请在该软件中，将 G-key 命令拖到 PadForge 配置文件的每个键上。请将该配置文件设为常驻，否则这些键仅在 PadForge 窗口位于前台时才会送达。此外，G600 或 G300 鼠标不能处于板载模式。</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>此电脑上没有罗技 G-key SDK。它随 Logitech Gaming Software 8.55 或更高版本一起安装。</value></data>
@@ -640,7 +640,7 @@
   <data name="Settings_SearchPlaceholder" xml:space="preserve"><value>搜索设置</value></data>
   <data name="Settings_SearchNone_Format" xml:space="preserve"><value>没有与“{0}”匹配的设置。</value></data>
   <data name="Settings_Appearance" xml:space="preserve"><value>外观</value></data>
-  <data name="Settings_AppearanceDesc" xml:space="preserve"><value>选择您喜欢的视觉主题。</value></data>
+  <data name="Settings_AppearanceDesc" xml:space="preserve"><value>选择你喜欢的视觉主题。</value></data>
   <data name="Settings_Theme" xml:space="preserve"><value>主题</value></data>
   <data name="Settings_ThemeSystem" xml:space="preserve"><value>跟随系统</value></data>
   <data name="Settings_ThemeLight" xml:space="preserve"><value>浅色</value></data>
@@ -712,7 +712,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>点击关闭按钮或按 Alt+F4 后，PadForge 将继续运行。要退出程序，请在系统托盘菜单中选择“退出”。</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>最小化窗口时将 PadForge 留在通知区域，而不是任务栏。</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge 启动到系统托盘，“最小化到系统托盘”关闭时则最小化到任务栏。它照常运行并进行映射。</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>登录 Windows 时自动启动 PadForge。启用后，从快捷方式、脚本或其他程序启动 PadForge 时，也不会出现 Windows 的提示。</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>登录 Windows 时自动启动 PadForge。</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge 从 {0} 运行。</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge 无法创建保证只运行一个副本的锁，因此没有启动。</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>始终显示在系统托盘</value></data>
@@ -865,7 +865,7 @@
   <data name="Settings_SteamVRUninstall_Title" xml:space="preserve"><value>卸载 SteamVR</value></data>
   <data name="Settings_SteamVRUninstallConfirm_Message" xml:space="preserve"><value>移除位于 {0} 的免 Steam 版 SteamVR 安装并释放数 GB 空间。在重新安装 SteamVR 之前，虚拟 VR 控制器将无法工作。</value></data>
   <data name="Settings_SettingsFile" xml:space="preserve"><value>设置文件</value></data>
-  <data name="Settings_SettingsFileDesc" xml:space="preserve"><value>保存、重新加载或重置您的配置。</value></data>
+  <data name="Settings_SettingsFileDesc" xml:space="preserve"><value>保存、重新加载或重置你的配置。</value></data>
   <data name="Settings_Reload" xml:space="preserve"><value>重新加载</value></data>
   <data name="Settings_ResetToDefaults" xml:space="preserve"><value>恢复默认设置</value></data>
   <data name="Settings_OpenFolder" xml:space="preserve"><value>打开文件夹</value></data>
@@ -968,7 +968,7 @@
   <data name="Settings_DotNetRuntime" xml:space="preserve"><value>.NET 运行时</value></data>
   <data name="Settings_SdlVersion" xml:space="preserve"><value>SDL 版本</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>语言</value></data>
-  <data name="Settings_LanguageDesc" xml:space="preserve"><value>选择您喜欢的显示语言。</value></data>
+  <data name="Settings_LanguageDesc" xml:space="preserve"><value>选择你喜欢的显示语言。</value></data>
 
   <!-- ═══ About ═══ -->
   <data name="About_Title" xml:space="preserve"><value>关于</value></data>
@@ -1097,11 +1097,11 @@
   <data name="Devices_DriverRestore" xml:space="preserve"><value>恢复 Windows 驱动程序</value></data>
   <data name="Devices_TouchpadGiveBack" xml:space="preserve"><value>归还给 Windows</value></data>
   <data name="Devices_DriverConfirmTitle" xml:space="preserve"><value>切换到 PadForge 驱动程序</value></data>
-  <data name="Devices_DriverConfirm_Xbox360Pad" xml:space="preserve"><value>PadForge 会将此控制器切换到 Windows 的 WinUSB 驱动程序，以便读取聊天键盘。之后该控制器仅在 PadForge 运行时工作，游戏通过 PadForge 的虚拟控制器看到它。已连接的同型号控制器都会一起切换，并且每个都需要重新分配到其插槽。您可以随时在此页面恢复 Windows 驱动程序。</value></data>
-  <data name="Devices_DriverConfirm_Xbox360Receiver" xml:space="preserve"><value>PadForge 会将此接收器切换到 Windows 的 WinUSB 驱动程序，以便读取聊天键盘和 uDraw 绘图板。接收器上的所有控制器和耳机都会一起切换，仅在 PadForge 运行时工作，并需要重新分配到其插槽。您可以随时在此页面恢复 Windows 驱动程序。</value></data>
-  <data name="Devices_DriverConfirm_IntelBaseStation" xml:space="preserve"><value>PadForge 会将基座切换到 Windows 的 WinUSB 驱动程序，以便读取手柄。之后基座上的 Intel 无线键盘将无法在 Windows 中输入。您可以随时在此页面恢复 Windows 驱动程序。</value></data>
-  <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>PadForge 会将音乐键切换到 Windows 的 WinUSB 驱动程序，以便读取它们。之后键盘的媒体键和睡眠键在 Windows 中将无法使用，打字键仍可使用。您可以随时在此页面恢复 Windows 驱动程序。</value></data>
-  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge 会将此鼠标切换到 Windows 的 WinUSB 驱动程序，以便在其上播放震动。之后在恢复其驱动程序之前，Windows 不再将此鼠标用作指针设备。只有在 PadForge 运行且此鼠标已分配给“键盘 + 鼠标”虚拟控制器时，PadForge 才会用它移动指针。您可以随时在此页面恢复 Windows 驱动程序。</value></data>
+  <data name="Devices_DriverConfirm_Xbox360Pad" xml:space="preserve"><value>PadForge 会将此控制器切换到 Windows 的 WinUSB 驱动程序，以便读取聊天键盘。之后该控制器仅在 PadForge 运行时工作，游戏通过 PadForge 的虚拟控制器看到它。已连接的同型号控制器都会一起切换，并且每个都需要重新分配到其插槽。你可以随时在此页面恢复 Windows 驱动程序。</value></data>
+  <data name="Devices_DriverConfirm_Xbox360Receiver" xml:space="preserve"><value>PadForge 会将此接收器切换到 Windows 的 WinUSB 驱动程序，以便读取聊天键盘和 uDraw 绘图板。接收器上的所有控制器和耳机都会一起切换，仅在 PadForge 运行时工作，并需要重新分配到其插槽。你可以随时在此页面恢复 Windows 驱动程序。</value></data>
+  <data name="Devices_DriverConfirm_IntelBaseStation" xml:space="preserve"><value>PadForge 会将基座切换到 Windows 的 WinUSB 驱动程序，以便读取手柄。之后基座上的 Intel 无线键盘将无法在 Windows 中输入。你可以随时在此页面恢复 Windows 驱动程序。</value></data>
+  <data name="Devices_DriverConfirm_Prodikeys" xml:space="preserve"><value>PadForge 会将音乐键切换到 Windows 的 WinUSB 驱动程序，以便读取它们。之后键盘的媒体键和睡眠键在 Windows 中将无法使用，打字键仍可使用。你可以随时在此页面恢复 Windows 驱动程序。</value></data>
+  <data name="Devices_DriverConfirm_TouchSenseMouse" xml:space="preserve"><value>PadForge 会将此鼠标切换到 Windows 的 WinUSB 驱动程序，以便在其上播放震动。之后在恢复其驱动程序之前，Windows 不再将此鼠标用作指针设备。只有在 PadForge 运行且此鼠标已分配给“键盘 + 鼠标”虚拟控制器时，PadForge 才会用它移动指针。你可以随时在此页面恢复 Windows 驱动程序。</value></data>
   <data name="Devices_DriverSwitch" xml:space="preserve"><value>切换驱动程序</value></data>
   <data name="Status_DriverSwitching_Format" xml:space="preserve"><value>正在更改 {0} 的驱动程序…</value></data>
   <data name="Status_DriverBound_Format" xml:space="preserve"><value>{0} 已在使用 PadForge 驱动程序。</value></data>
@@ -1113,8 +1113,8 @@
   <data name="Status_DriverLeft_Format" xml:space="preserve"><value>{0} 已不再使用 PadForge 的驱动程序。</value></data>
   <data name="Status_DriverAdopted_Format" xml:space="preserve"><value>{0} 仍在使用 PadForge 的驱动程序。在“设备”页面选中它，即可交还给 Windows。</value></data>
   <data name="Devices_DriverBind_OnlyInPadForge" xml:space="preserve"><value>仅在 PadForge 中使用</value></data>
-  <data name="Devices_DriverConfirm_Keyboard" xml:space="preserve"><value>PadForge 会将此键盘切换到 Windows 的 WinUSB 驱动程序，并由自己读取它。之后在恢复其 Windows 驱动程序之前，Windows 不再在任何程序中使用此键盘打字，即使 PadForge 已关闭也是如此。PadForge 运行期间，其映射和宏仍可使用。您可以随时在此页面恢复 Windows 驱动程序。</value></data>
-  <data name="Devices_DriverConfirm_Mouse" xml:space="preserve"><value>PadForge 会将此鼠标切换到 Windows 的 WinUSB 驱动程序，并由自己读取它。之后在恢复其 Windows 驱动程序之前，Windows 不再在任何程序中使用此鼠标移动指针，即使 PadForge 已关闭也是如此。PadForge 运行期间，其映射和宏仍可使用。您可以随时在此页面恢复 Windows 驱动程序。</value></data>
+  <data name="Devices_DriverConfirm_Keyboard" xml:space="preserve"><value>PadForge 会将此键盘切换到 Windows 的 WinUSB 驱动程序，并由自己读取它。之后在恢复其 Windows 驱动程序之前，Windows 不再在任何程序中使用此键盘打字，即使 PadForge 已关闭也是如此。PadForge 运行期间，其映射和宏仍可使用。你可以随时在此页面恢复 Windows 驱动程序。</value></data>
+  <data name="Devices_DriverConfirm_Mouse" xml:space="preserve"><value>PadForge 会将此鼠标切换到 Windows 的 WinUSB 驱动程序，并由自己读取它。之后在恢复其 Windows 驱动程序之前，Windows 不再在任何程序中使用此鼠标移动指针，即使 PadForge 已关闭也是如此。PadForge 运行期间，其映射和宏仍可使用。你可以随时在此页面恢复 Windows 驱动程序。</value></data>
   <data name="Devices_TouchpadConfirm" xml:space="preserve"><value>PadForge 会通过 HidHide 对 Windows 隐藏此触控板，并由自己读取它。引擎运行期间，它不会在任何程序中移动指针，也不会点击或滚动任何内容，其映射在 PadForge 中仍可使用。引擎停止或 PadForge 关闭后，Windows 会重新获得它。</value></data>
   <data name="Devices_DriverTakes_Format" xml:space="preserve"><value>以下设备也会随之脱离 Windows：{0}。</value></data>
   <data name="Devices_DriverTakes_Mouse" xml:space="preserve"><value>鼠标</value></data>
@@ -1186,13 +1186,13 @@
   <data name="Devices_Gyro" xml:space="preserve"><value>陀螺仪</value></data>
   <data name="Devices_Nfc" xml:space="preserve"><value>NFC</value></data>
   <data name="Devices_HideHidAction" xml:space="preserve"><value>对以 HID 设备方式打开此设备的程序隐藏此设备</value></data>
-  <data name="Devices_WarnHideHid_Keyboard" xml:space="preserve"><value>Windows 仍会读取您键入的按键，因此在所有程序（包括游戏）中仍可打字。若要让此 USB 键盘不再由 Windows 使用，请点击“{0}”。</value></data>
+  <data name="Devices_WarnHideHid_Keyboard" xml:space="preserve"><value>Windows 仍会读取你键入的按键，因此在所有程序（包括游戏）中仍可打字。若要让此 USB 键盘不再由 Windows 使用，请点击“{0}”。</value></data>
   <data name="Devices_WarnHideHid_Mouse" xml:space="preserve"><value>Windows 仍会通过此鼠标在所有程序（包括游戏）中移动指针。若要让此 USB 鼠标不再由 Windows 使用，请点击“{0}”。</value></data>
   <data name="Devices_ConsumeAction" xml:space="preserve"><value>屏蔽此设备已映射的输入</value></data>
   <data name="Devices_WarnScope_Format" xml:space="preserve"><value>（适用于所有已连接的{0}）</value></data>
-  <data name="Devices_WarnHide_Format" xml:space="preserve"><value>如果这是您唯一的{0}，您将无法与系统交互。仅在有其他输入设备时继续。</value></data>
-  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>如果您映射了系统交互所需的关键输入（例如左/右键点击、X/Y 移动），您可能无法控制系统。仅在有其他输入设备时继续。直接读取鼠标的游戏仍会收到这些输入。可以用“{0}”让 Windows 无法使用 USB 鼠标。</value></data>
-  <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>如果您映射了系统交互所需的关键输入（例如常用按键），您可能无法控制系统。仅在有其他输入设备时继续。</value></data>
+  <data name="Devices_WarnHide_Format" xml:space="preserve"><value>如果这是你唯一的{0}，你将无法与系统交互。仅在有其他输入设备时继续。</value></data>
+  <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>如果你映射了系统交互所需的关键输入（例如左/右键点击、X/Y 移动），你可能无法控制系统。仅在有其他输入设备时继续。直接读取鼠标的游戏仍会收到这些输入。可以用“{0}”让 Windows 无法使用 USB 鼠标。</value></data>
+  <data name="Devices_WarnConsumeKeyboard" xml:space="preserve"><value>如果你映射了系统交互所需的关键输入（例如常用按键），你可能无法控制系统。仅在有其他输入设备时继续。</value></data>
   <data name="Devices_WarnAction_Format" xml:space="preserve"><value>这将{0}{1}。
 
 {2}</value></data>
@@ -1213,7 +1213,7 @@
   <data name="Pad_ExtendedButtons" xml:space="preserve"><value>按钮</value></data>
   <data name="Pad_ExtendedImportFromDevice" xml:space="preserve"><value>控制器预设…</value></data>
   <data name="Pad_ExtendedCard_Title" xml:space="preserve"><value>扩展控制器</value></data>
-  <data name="Pad_ExtendedImportFromDeviceTooltip" xml:space="preserve"><value>管理您添加的控制器预设：从文件或已连接的设备导入预设、将预设导出为 JSON，或删除不再需要的预设。</value></data>
+  <data name="Pad_ExtendedImportFromDeviceTooltip" xml:space="preserve"><value>管理你添加的控制器预设：从文件或已连接的设备导入预设、将预设导出为 JSON，或删除不再需要的预设。</value></data>
   <data name="ManageProfiles_Title" xml:space="preserve"><value>控制器预设</value></data>
   <data name="ManageProfiles_Description" xml:space="preserve"><value>为 PadForge 未内置的控制器添加预设，来源可以是文件或控制器本身。</value></data>
   <data name="ManageProfiles_Imported" xml:space="preserve"><value>已导入</value></data>
@@ -1644,19 +1644,19 @@
 
   <!-- ═══ Macro action: Rumble ═══ -->
   <data name="MacroAction_Type_Rumble" xml:space="preserve"><value>震动</value></data>
-  <data name="MacroAction_Rumble_Tooltip" xml:space="preserve"><value>从宏驱动该插槽物理设备的震动。Reactive 在保持窗口内以全强度运行，然后在淡出窗口内线性降至零。Sticky 保持全强度，直到执行停止震动动作。通过 max() 覆盖到游戏驱动的震动之上，确保用户驱动的反馈始终能感受到。</value></data>
+  <data name="MacroAction_Rumble_Tooltip" xml:space="preserve"><value>从宏驱动该插槽物理设备的震动。“反应式”在保持窗口内以全强度运行，然后在淡出窗口内线性降至零。“持续”保持全强度，直到执行停止震动动作。通过 max() 覆盖到游戏驱动的震动之上，确保用户驱动的反馈始终能感受到。</value></data>
   <data name="MacroAction_Rumble_Reactive_Format" xml:space="preserve"><value>震动 {0} ({1} ms)</value></data>
   <data name="MacroAction_Rumble_Sticky_Format" xml:space="preserve"><value>震动 {0} 保持至清除</value></data>
   <data name="MacroAction_Rumble_Motors_Format" xml:space="preserve"><value>左 {0}%，右 {1}%</value></data>
   <data name="MacroAction_Rumble_Triggers_Format" xml:space="preserve"><value>左扳机 {0}%，右扳机 {1}%</value></data>
   <data name="MacroAction_Type_RumbleStop" xml:space="preserve"><value>停止震动</value></data>
   <data name="MacroAction_RumbleStop" xml:space="preserve"><value>停止震动</value></data>
-  <data name="MacroAction_RumbleStop_Tooltip" xml:space="preserve"><value>释放分配插槽上任何活跃的震动覆盖。与 Sticky 震动动作搭配，通过另一个宏解除保持。</value></data>
+  <data name="MacroAction_RumbleStop_Tooltip" xml:space="preserve"><value>释放分配插槽上任何活跃的震动覆盖。与“持续”震动动作搭配，通过另一个宏解除保持。</value></data>
   <data name="MacroAction_Type_RumbleTrigger" xml:space="preserve"><value>覆盖扳机振动</value></data>
   <data name="MacroAction_RumbleTrigger_Tooltip" xml:space="preserve"><value>通过宏驱动插槽的扳机振动。保持模式与覆盖振动相同，但强度馈送到扳机通道（Xbox 脉冲扳机和 DualSense 自适应扳机振动），而非握把马达。与扳机路由按最大值合成。</value></data>
   <data name="MacroAction_Type_RumbleTriggerStop" xml:space="preserve"><value>停止扳机振动</value></data>
   <data name="MacroAction_RumbleTriggerStop" xml:space="preserve"><value>停止扳机振动</value></data>
-  <data name="MacroAction_RumbleTriggerStop_Tooltip" xml:space="preserve"><value>释放插槽上任何活动的宏扳机振动。与粘滞的覆盖扳机振动搭配，以通过宏结束保持。</value></data>
+  <data name="MacroAction_RumbleTriggerStop_Tooltip" xml:space="preserve"><value>释放插槽上任何活动的宏扳机振动。与“持续”的覆盖扳机振动搭配，以通过宏结束保持。</value></data>
   <data name="Macro_SetGyroEngaged" xml:space="preserve"><value>设置陀螺仪激活</value></data>
   <data name="Macro_SetGyroEngaged_Tooltip" xml:space="preserve"><value>从宏中设置插槽的陀螺仪激活状态。切换：翻转当前状态。开：强制激活。关：强制停用。独立于“体感与触控”中的“激活键”。两个来源以 OR 方式组合，因此任何一方都无法停用另一方激活的状态。</value></data>
   <data name="Macro_SetGyroEngaged_Mode_Label" xml:space="preserve"><value>模式</value></data>
@@ -2225,9 +2225,9 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>加速</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>与速度相关的增益。0 = 关闭（线性缩放）。较高的值让慢速移动保持原样，加快快速移动。适合在精确瞄准和快速转向之间切换。</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>输出曲线</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>对响应进行整形。Linear = 直通。Aggressive = x²（慢的更慢，快的更猛）。Relaxed = √x（慢的放大、快的饱和）。Wide / ExtraWide 介于其间。可与加速组合。</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>对响应进行整形。线性 = 直通。激进 = x²（慢的更慢，快的更猛）。平缓 = √x（慢的放大、快的饱和）。宽广 / 极宽介于其间。可与加速组合。</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>单位</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>灵敏度的显示单位。Multiplier 为内部 × 倍率（1 = 基准）。DegPerScreenTurn 为 Steam 风格：屏幕转动一整圈所需的手柄物理转动角度。</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>灵敏度的显示单位。“倍率” 为内部 × 倍率（1 = 基准）。“每屏旋转角度” 为 Steam 风格：屏幕转动一整圈所需的手柄物理转动角度。</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Easy Aim 阈值</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>激活摇杆的偏转量（0–100%）低于该值时，陀螺仪输出归零。0 = 始终开启。Steam 的“仅在瞄准时陀螺”手感：只有当该摇杆超过阈值时陀螺仪才生效。</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>陀螺仪</value></data>
@@ -2241,7 +2241,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Pad_Gyro_Space_Header" xml:space="preserve"><value>参考系</value></data>
   <data name="Pad_GyroSpace_FoldHint" xml:space="preserve"><value>本地、玩家或世界</value></data>
   <data name="Settings_GyroSpace" xml:space="preserve"><value>坐标系</value></data>
-  <data name="Settings_GyroSpace_Tooltip" xml:space="preserve"><value>Local = 手柄原始本地轴。Player = 把偏航投影到真实垂直轴（重力），俯仰保持本地。Jibb Smart 推荐的默认值，在任意倾斜角度都自然。World = 偏航与俯仰均投影到世界坐标轴。</value></data>
+  <data name="Settings_GyroSpace_Tooltip" xml:space="preserve"><value>本地 = 手柄原始本地轴。玩家 = 把偏航投影到真实垂直轴（重力），俯仰保持本地。Jibb Smart 推荐的默认值，在任意倾斜角度都自然。世界 = 偏航与俯仰均投影到世界坐标轴。</value></data>
   <data name="Settings_MotionGrip" xml:space="preserve"><value>握持方式</value></data>
   <data name="Settings_MotionGrip_Tooltip" xml:space="preserve"><value>手柄的握持方式。指向屏幕保持驱动提供的坐标系，即 Wii 遥控器指向屏幕。横握是遥控器平放转过来、顶端朝左、正面仍朝上，即 NES 式握法。Wii 方向盘是顶端朝左、正面转向自己，即方向盘外壳的握法。竖握为遥控器指向天花板。每种方式都同时旋转陀螺仪、加速度计和重力，用于映射以及虚拟手柄报告的体感。 十字键遵循同一坐标系，因此“上”即握持时的上方。</value></data>
   <data name="Settings_GyroInvertPitch" xml:space="preserve"><value>反转俯仰（Y）</value></data>
@@ -2262,7 +2262,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Pad_Gyro_Simulation_Description" xml:space="preserve"><value>此手柄的陀螺仪只能感知左右转动。开启模拟后，PadForge 会根据加速度计推算俯仰和滚转，并与陀螺仪的偏航一起发送到映射和虚拟手柄的体感。加速度计无法区分推动和倾斜，因此不转动而向侧面或前方移动手柄会被读成短暂的旋转。</value></data>
   <data name="Settings_GyroSimulation" xml:space="preserve"><value>模拟俯仰与滚转</value></data>
   <data name="Settings_GyroSimulation_Tooltip" xml:space="preserve"><value>用由加速度计推算的速率填充俯仰和滚转。偏航仍是陀螺仪自身的读数。默认关闭。</value></data>
-  <data name="Pad_ResetGyroSimulation" xml:space="preserve"><value>重置模拟开关</value></data>
+  <data name="Pad_ResetGyroSimulation" xml:space="preserve"><value>重置模拟俯仰与滚转</value></data>
   <data name="Settings_GyroSimulationSmoothing" xml:space="preserve"><value>模拟平滑</value></data>
   <data name="Settings_GyroSimulationSmoothing_Tooltip" xml:space="preserve"><value>推算俯仰和滚转前对加速度计求平均的时长。越长越平稳，跟随手柄越慢。越短跟随越快，但会显示更多加速度计的粗糙阶跃。默认 100 ms。</value></data>
   <data name="Pad_ResetGyroSimulationSmoothing" xml:space="preserve"><value>重置模拟平滑</value></data>
@@ -2328,7 +2328,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Pad_ResetGyroInvertPitch" xml:space="preserve"><value>重置俯仰反转</value></data>
   <data name="Pad_ResetGyroRealWorldCalibration" xml:space="preserve"><value>重置真实世界校准</value></data>
   <data name="Pad_ResetGyroDeadZone" xml:space="preserve"><value>重置死区</value></data>
-  <data name="Pad_ResetGyroTightening" xml:space="preserve"><value>重置收紧</value></data>
+  <data name="Pad_ResetGyroTightening" xml:space="preserve"><value>重置收紧阈值</value></data>
   <data name="Pad_ResetGyroSmoothingThreshold" xml:space="preserve"><value>重置平滑阈值</value></data>
   <data name="Pad_ResetGyroSmoothingWindow" xml:space="preserve"><value>重置平滑窗口</value></data>
   <data name="Pad_ResetGyroAcceleration" xml:space="preserve"><value>重置加速</value></data>
@@ -2339,9 +2339,9 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Pad_GyroActivation_Layer" xml:space="preserve"><value>层</value></data>
   <data name="Pad_GyroActivation_Layer_Tooltip" xml:space="preserve"><value>下方各行所显示和更改的“陀螺仪开启”设置所属的层。</value></data>
   <data name="Pad_GyroActivation" xml:space="preserve"><value>陀螺仪开启</value></data>
-  <data name="Pad_GyroActivation_Tooltip" xml:space="preserve"><value>陀螺仪在此层何时生效，叠加在激活按键之上。设为“与 Base 相同”的 Shift 层沿用 Base 层的设置。</value></data>
+  <data name="Pad_GyroActivation_Tooltip" xml:space="preserve"><value>陀螺仪在此层何时生效，叠加在激活按键之上。设为“与基础层相同”的 Shift 层沿用基础层的设置。</value></data>
   <data name="Pad_GyroActivation_Always" xml:space="preserve"><value>始终开启</value></data>
-  <data name="Pad_GyroActivation_SameAsBase" xml:space="preserve"><value>与 Base 相同</value></data>
+  <data name="Pad_GyroActivation_SameAsBase" xml:space="preserve"><value>与基础层相同</value></data>
   <data name="Pad_GyroActivation_Hold" xml:space="preserve"><value>按住时</value></data>
   <data name="Pad_GyroActivation_Release" xml:space="preserve"><value>未按住时</value></data>
   <data name="Pad_GyroActivation_Toggle" xml:space="preserve"><value>每按一次切换</value></data>
@@ -2399,7 +2399,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Pad_GyroTilt_Deadzone_Tooltip" xml:space="preserve"><value>在静止握姿周围忽略的倾斜度数，在缩放前减去，因此边缘处不会跳变。</value></data>
   <data name="Pad_GyroTilt_Reset_Range" xml:space="preserve"><value>重置满偏转角度</value></data>
   <data name="Pad_GyroTilt_Reset_Deadzone" xml:space="preserve"><value>重置倾斜死区</value></data>
-  <data name="Pad_GyroTilt_Reset_All" xml:space="preserve"><value>重置陀螺仪倾斜</value></data>
+  <data name="Pad_GyroTilt_Reset_All" xml:space="preserve"><value>重置陀螺仪倾角</value></data>
   <data name="Pad_CombineChip_Tooltip" xml:space="preserve"><value>当多个输入源同时活动时，本行的合并方式。展开该行，即可在“合并”中修改。</value></data>
   <data name="Pad_StickMomentum" xml:space="preserve"><value>动量</value></data>
   <data name="Pad_StickMomentum_Tooltip" xml:space="preserve"><value>轨迹球模式：快速拨动摇杆后松开，光标会继续滑行并逐渐停下。再次移动摇杆即可接住它。</value></data>
@@ -2575,8 +2575,8 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Pad_AT_MultiPosVibration_Tooltip" xml:space="preserve"><value>断续振动：在起始到结束的范围内分布短促的振动突发。扣动扳机时，你会感到穿越多个独立的振动区，而不是一段连续嗡鸣。</value></data>
   <data name="Pad_Lighting" xml:space="preserve"><value>灯光</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>灯光</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>设置已分配的物理手柄的灯条基础颜色和音频行为。游戏写入始终优先。当无游戏驱动灯条时,用户设置生效。</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>选择玩家编号时，手柄空闲状态会显示其虚拟控制器的玩家身份：灯条显示索尼玩家颜色（1 蓝、2 红、3 绿、4 粉），DualSense 还会点亮对应的玩家指示灯。同一虚拟控制器下的所有设备显示相同编号。游戏写入灯光时由游戏接管。此处选择其他任何模式都会取代玩家颜色，选择关闭则该灯完全熄灭。</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>设置已分配的物理手柄的灯条基础颜色和音频行为。当无游戏驱动灯条时,用户设置生效。</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>选择玩家编号时，手柄空闲状态会显示其虚拟控制器的玩家身份：灯条显示索尼玩家颜色（1 蓝、2 红、3 绿、4 粉），DualSense 还会点亮对应的玩家指示灯。同一虚拟控制器下的所有设备显示相同编号。此处选择其他任何模式都会取代玩家颜色，选择关闭则该灯完全熄灭。</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>此虚拟控制器以与 DualSense 灯条相同的模式点亮该设备，此处的设置仅作用于这个控制器。在 PlayStation 虚拟控制器上，游戏写入灯条时会像在 DualSense 上一样接管灯光。</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>控制此设备的灯光</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>灯光控制</value></data>
@@ -2629,7 +2629,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>鼠标垫、耳机和耳机支架</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>游戏写入灯光时由游戏接管。</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>保留游戏的颜色</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>此设备保留游戏所设灯光的时长，从游戏最后一次任意输出（包括振动）起计算。之后恢复玩家颜色。“直到游戏关闭”会一直保留灯光，直到游戏程序结束。如果 PadForge 无法判断是哪个程序，则将灯光保留 15 秒。</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>此设备保留游戏所设灯光的时长，从游戏最后一次任意输出（包括振动）起计算。之后恢复玩家颜色。“直到游戏关闭”会在游戏程序运行期间一直保留灯光，并且在游戏最后一次输出后至少保留 15 秒。如果 PadForge 无法判断是哪个程序，则灯光保留这 15 秒。</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>直到游戏关闭</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>输入六位十六进制颜色 (RRGGBB 或 #RRGGBB),按 Enter 或移开焦点应用。</value></data>
@@ -2645,7 +2645,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Pad_ResetLightbar" xml:space="preserve"><value>重置灯条</value></data>
   <data name="Pad_ResetIndicatorLeds" xml:space="preserve"><value>重置指示 LED</value></data>
   <data name="Pad_ResetForceFeedback" xml:space="preserve"><value>重置力反馈</value></data>
-  <data name="Pad_ResetAudioRumble" xml:space="preserve"><value>重置音频震动</value></data>
+  <data name="Pad_ResetAudioRumble" xml:space="preserve"><value>重置音频振动</value></data>
   <data name="Pad_ResetSection_Format" xml:space="preserve"><value>重置{0}</value></data>
   <data name="Pad_ClearMappings" xml:space="preserve"><value>清除映射</value></data>
   <data name="Pad_ClearMappingsConfirm" xml:space="preserve"><value>此层上的所有映射都将被清除。来源分配、额外来源和合并设置将重置为默认值。</value></data>
@@ -2667,8 +2667,8 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Pad_Lighting_AudioLightbar_LowColor" xml:space="preserve"><value>弱声颜色</value></data>
   <data name="Pad_Lighting_AudioLightbar_MidColor" xml:space="preserve"><value>中声颜色</value></data>
   <data name="Pad_Lighting_AudioLightbar_HighColor" xml:space="preserve"><value>强声颜色</value></data>
-  <data name="Pad_Lighting_AudioLightbar_LowToMid" xml:space="preserve"><value>低频到中频的分界</value></data>
-  <data name="Pad_Lighting_AudioLightbar_MidToHigh" xml:space="preserve"><value>中频到高频的分界</value></data>
+  <data name="Pad_Lighting_AudioLightbar_LowToMid" xml:space="preserve"><value>弱声到中声的分界</value></data>
+  <data name="Pad_Lighting_AudioLightbar_MidToHigh" xml:space="preserve"><value>中声到强声的分界</value></data>
   <data name="Pad_Lighting_Mode" xml:space="preserve"><value>模式</value></data>
   <data name="Pad_Lighting_Mode_Off" xml:space="preserve"><value>关闭</value></data>
   <data name="Pad_Lighting_Mode_PlayerNumber" xml:space="preserve"><value>玩家编号(默认)</value></data>
@@ -2798,21 +2798,21 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Pad_ResetLightbarInputHold" xml:space="preserve"><value>重置脉冲保持</value></data>
   <data name="Pad_ResetLightbarInputDecay" xml:space="preserve"><value>重置脉冲衰减</value></data>
   <data name="Pad_ResetAudioLightbarSensitivity" xml:space="preserve"><value>重置灵敏度</value></data>
-  <data name="Pad_ResetAudioLowToMidPercent" xml:space="preserve"><value>重置弱→中阈值</value></data>
-  <data name="Pad_ResetAudioMidToHighPercent" xml:space="preserve"><value>重置中→强阈值</value></data>
+  <data name="Pad_ResetAudioLowToMidPercent" xml:space="preserve"><value>重置弱声到中声的分界</value></data>
+  <data name="Pad_ResetAudioMidToHighPercent" xml:space="preserve"><value>重置中声到强声的分界</value></data>
   <data name="Pad_ResetAudioCrossFadePercent" xml:space="preserve"><value>重置交叉淡化宽度</value></data>
   <data name="Pad_ResetLightbarRed" xml:space="preserve"><value>重置红</value></data>
   <data name="Pad_ResetLightbarGreen" xml:space="preserve"><value>重置绿</value></data>
   <data name="Pad_ResetLightbarBlue" xml:space="preserve"><value>重置蓝</value></data>
-  <data name="Pad_ResetAudioLowR" xml:space="preserve"><value>重置弱声频带红</value></data>
-  <data name="Pad_ResetAudioLowG" xml:space="preserve"><value>重置弱声频带绿</value></data>
-  <data name="Pad_ResetAudioLowB" xml:space="preserve"><value>重置弱声频带蓝</value></data>
-  <data name="Pad_ResetAudioMidR" xml:space="preserve"><value>重置中声频带红</value></data>
-  <data name="Pad_ResetAudioMidG" xml:space="preserve"><value>重置中声频带绿</value></data>
-  <data name="Pad_ResetAudioMidB" xml:space="preserve"><value>重置中声频带蓝</value></data>
-  <data name="Pad_ResetAudioHighR" xml:space="preserve"><value>重置强声频带红</value></data>
-  <data name="Pad_ResetAudioHighG" xml:space="preserve"><value>重置强声频带绿</value></data>
-  <data name="Pad_ResetAudioHighB" xml:space="preserve"><value>重置强声频带蓝</value></data>  <data name="Pad_Lighting_InputReactive" xml:space="preserve"><value>输入响应</value></data>  <data name="Pad_Lighting_InputReactive_Off" xml:space="preserve"><value>关闭</value></data>  <data name="Pad_Lighting_InputReactive_Random" xml:space="preserve"><value>每次按下随机颜色</value></data>  <data name="Pad_Lighting_InputReactive_Cycle" xml:space="preserve"><value>循环调色板</value></data>  <data name="Pad_Lighting_InputReactive_Fixed" xml:space="preserve"><value>每次按下单一颜色</value></data>  <data name="Pad_ResetInputReactive" xml:space="preserve"><value>重置输入响应</value></data>  <data name="Pad_Lighting_InputReactive_FixedColor" xml:space="preserve"><value>按下时闪烁颜色</value></data>  <data name="Settings_KeepCloaksBetweenLaunchesTooltip" xml:space="preserve"><value>在 PadForge 会话之间保持 HidHide 的隐藏。当 PadForge 关闭时，另一个应用（例如 Steam）扫描手柄并希望它仍然把物理设备视为隐藏，这很有用。默认关闭。会话中关闭上方的总开关会立即取消隐藏设备。</value></data>  <data name="Settings_KeepCloaksBetweenLaunches" xml:space="preserve"><value>在两次启动之间保持设备隐藏</value></data>  <data name="Pad_AT_LoadGameCubePreset_Tooltip" xml:space="preserve"><value>将范围与强度设为模拟真实 GameCube 扳机物理点击手感的值（起点约 56%、终点约 63%、最大力度）。如需其他手感，可随后再微调滑块。</value></data>
+  <data name="Pad_ResetAudioLowR" xml:space="preserve"><value>重置弱声段红</value></data>
+  <data name="Pad_ResetAudioLowG" xml:space="preserve"><value>重置弱声段绿</value></data>
+  <data name="Pad_ResetAudioLowB" xml:space="preserve"><value>重置弱声段蓝</value></data>
+  <data name="Pad_ResetAudioMidR" xml:space="preserve"><value>重置中声段红</value></data>
+  <data name="Pad_ResetAudioMidG" xml:space="preserve"><value>重置中声段绿</value></data>
+  <data name="Pad_ResetAudioMidB" xml:space="preserve"><value>重置中声段蓝</value></data>
+  <data name="Pad_ResetAudioHighR" xml:space="preserve"><value>重置强声段红</value></data>
+  <data name="Pad_ResetAudioHighG" xml:space="preserve"><value>重置强声段绿</value></data>
+  <data name="Pad_ResetAudioHighB" xml:space="preserve"><value>重置强声段蓝</value></data>  <data name="Pad_Lighting_InputReactive" xml:space="preserve"><value>输入响应</value></data>  <data name="Pad_Lighting_InputReactive_Off" xml:space="preserve"><value>关闭</value></data>  <data name="Pad_Lighting_InputReactive_Random" xml:space="preserve"><value>每次按下随机颜色</value></data>  <data name="Pad_Lighting_InputReactive_Cycle" xml:space="preserve"><value>循环调色板</value></data>  <data name="Pad_Lighting_InputReactive_Fixed" xml:space="preserve"><value>每次按下单一颜色</value></data>  <data name="Pad_ResetInputReactive" xml:space="preserve"><value>重置输入响应</value></data>  <data name="Pad_Lighting_InputReactive_FixedColor" xml:space="preserve"><value>按下时闪烁颜色</value></data>  <data name="Settings_KeepCloaksBetweenLaunchesTooltip" xml:space="preserve"><value>在 PadForge 会话之间保持 HidHide 的隐藏。当 PadForge 关闭时，另一个应用（例如 Steam）扫描手柄并希望它仍然把物理设备视为隐藏，这很有用。默认关闭。会话中关闭上方的总开关会立即取消隐藏设备。</value></data>  <data name="Settings_KeepCloaksBetweenLaunches" xml:space="preserve"><value>在两次启动之间保持设备隐藏</value></data>  <data name="Pad_AT_LoadGameCubePreset_Tooltip" xml:space="preserve"><value>将范围与强度设为模拟真实 GameCube 扳机物理点击手感的值（起点约 56%、终点约 63%、最大力度）。如需其他手感，可随后再微调滑块。</value></data>
 
 
 
@@ -2828,8 +2828,8 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Pad_Shift_BaseTabLabel" xml:space="preserve"><value>基础</value></data>
   <data name="Pad_Shift_DialogTitle" xml:space="preserve"><value>Shift 层</value></data>
   <data name="Pad_Shift_BaseConfigTitle" xml:space="preserve"><value>配置基础层</value></data>
-  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>基础层在 Shift 层悬浮窗和层行中使用的名称、图标和颜色。</value></data>
-  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>基础层在 Shift 层悬浮窗和层行中使用的名称、图标和颜色，以及悬浮窗显示它们的时长。</value></data>
+  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>基础层在切换层浮出控件和层行中使用的名称、图标和颜色。</value></data>
+  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>基础层在切换层浮出控件和层行中使用的名称、图标和颜色，以及浮出控件显示它们的时长。</value></data>
   <data name="Pad_Shift_LayerName" xml:space="preserve"><value>层名称</value></data>
   <data name="Pad_Shift_NameLabel" xml:space="preserve"><value>名称</value></data>
   <data name="Pad_Shift_HeldWith" xml:space="preserve"><value>按住输入</value></data>
@@ -2914,7 +2914,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Pad_ImpulseTriggers_TestRightTrigger" xml:space="preserve"><value>测试右扳机</value></data>
   <data name="Pad_ImpulseTriggers_MotorActivity" xml:space="preserve"><value>扳机马达活动</value></data>
   <data name="Pad_ResetImpulseTriggers" xml:space="preserve"><value>重置冲击扳机</value></data>
-  <data name="Pad_ResetImpulseOverallGain" xml:space="preserve"><value>重置总体增益</value></data>
+  <data name="Pad_ResetImpulseOverallGain" xml:space="preserve"><value>重置总增益</value></data>
   <data name="Pad_ResetImpulseLeft" xml:space="preserve"><value>重置左扳机</value></data>
   <data name="Pad_ResetImpulseRight" xml:space="preserve"><value>重置右扳机</value></data>
   <data name="Pad_TriggerRouting_Header" xml:space="preserve"><value>扳机路由</value></data>
@@ -3216,7 +3216,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Pad_MotionSteer_Reset_All" xml:space="preserve"><value>重置体感转向</value></data>
   <data name="Pad_Steering_LockFeedback" xml:space="preserve"><value>转向极限反馈</value></data>
   <data name="Pad_LockFeedback_FoldHint" xml:space="preserve"><value>转向到达极限时的提示</value></data>
-  <data name="Pad_Steering_LockFeedback_Subtitle" xml:space="preserve"><value>当转向模式下的摇杆、Motion Lean 输入或鼠标行程输入到达极限时，发出提示（震动、扳机或灯条），让你感受到极限。默认全部关闭。</value></data>
+  <data name="Pad_Steering_LockFeedback_Subtitle" xml:space="preserve"><value>当转向模式下的摇杆、体感倾斜输入或鼠标行程输入到达极限时，发出提示（震动、扳机或灯条），让你感受到极限。默认全部关闭。</value></data>
   <data name="Pad_Steering_Lock_Rumble" xml:space="preserve"><value>到达极限时震动脉冲</value></data>
   <data name="Pad_Steering_Lock_TriggerVib" xml:space="preserve"><value>到达极限时扳机振动</value></data>
   <data name="Pad_Steering_Lock_Lightbar" xml:space="preserve"><value>到达极限时灯条脉冲</value></data>
@@ -3335,7 +3335,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Macro_Sound_Browse" xml:space="preserve"><value>浏览…</value></data>
   <data name="Macro_Sound_File_Label" xml:space="preserve"><value>声音文件</value></data>
   <data name="Macro_Sound_Loop" xml:space="preserve"><value>循环直到停止</value></data>
-  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>重复播放该声音，直到“停止声音”动作运行。对于按住期间 / 松开时结束的宏，则播放到触发被松开为止</value></data>
+  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>重复播放该声音，直到“停止声音”动作运行。对于“按住时”/“直到释放”的宏，则播放到触发被松开为止</value></data>
   <data name="Macro_Sound_Preview" xml:space="preserve"><value>试听</value></data>
   <data name="Macro_Sound_Volume_Label" xml:space="preserve"><value>音量</value></data>
   <data name="Mapping_MotionLean" xml:space="preserve"><value>体感倾斜</value></data>
@@ -3356,7 +3356,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Pad_Pointer_Mode_169" xml:space="preserve"><value>16:9边框</value></data>
   <data name="Pad_Pointer_FpsSpeed" xml:space="preserve"><value>FPS速度</value></data>
   <data name="Pad_Pointer_FpsSpeed_Tooltip" xml:space="preserve"><value>满偏时的光标速度。35为Touchmote系默认值。</value></data>
-  <data name="Pad_Pointer_ModeNote" xml:space="preserve"><value>模式只影响光标。映射到摇杆或按键的IR指针X/Y仍读取原始瞄准。</value></data>
+  <data name="Pad_Pointer_ModeNote" xml:space="preserve"><value>模式只影响光标。映射到摇杆或按键的红外指针 X/Y 仍读取原始瞄准。</value></data>
   <data name="Pad_ResetPointerMode" xml:space="preserve"><value>重置指针模式</value></data>
   <data name="Pad_ResetPointerFpsSpeed" xml:space="preserve"><value>重置FPS速度</value></data>
   <data name="Mapping_IrOffscreen" xml:space="preserve"><value>IR屏幕外</value></data>
@@ -3438,7 +3438,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>选择要放入声音包的声音文件</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>宏</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>此单元格触发的宏。单元格触发期间应用宏自身的触发模式。</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>此单元格打开的菜单。此菜单关闭，所选菜单打开，如同其“打开方式”被按下一样。所选菜单按其自身的设置关闭。当它所在的层未激活时，此单元格不执行任何操作。</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>此单元格打开的菜单。此菜单关闭，所选菜单打开，如同其“打开方式”被按下一样。所选菜单按其自身的设置关闭。当它所在的层未激活时，此单元格不执行任何操作。径向环、触摸网格或快捷栏仅在此插槽上有设备能够操控它时才会打开。</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>选择此单元格的图标：表情符号、图标包中的条目或图像文件。</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>无图标</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>选择图标</value></data>
@@ -3535,7 +3535,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
     <value>身份保护已更新。</value>
   </data>
   <data name="RemoteLink_PasswordUnlockPrompt" xml:space="preserve">
-    <value>输入您的 Remote Link 密码以解锁此身份。</value>
+    <value>输入你的 Remote Link 密码以解锁此身份。</value>
   </data>
   <data name="RemoteLink_StatusWrongMachine" xml:space="preserve">
     <value>Remote Link 身份已绑定到另一台电脑。请在原电脑上切换到便携模式以移动它。</value>
@@ -3672,7 +3672,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="WiiPair_Searching" xml:space="preserve"><value>正在查找遥控器。</value></data>
   <data name="WiiPair_Found" xml:space="preserve"><value>找到的控制器</value></data>
   <data name="WiiPair_NothingYet" xml:space="preserve"><value>尚未找到控制器。请确认蓝色指示灯正在闪烁。</value></data>
-  <data name="WiiPair_SuccessFormat" xml:space="preserve"><value>已配对 {0}。它将出现在您的设备列表中。</value></data>
+  <data name="WiiPair_SuccessFormat" xml:space="preserve"><value>已配对 {0}。它将出现在你的设备列表中。</value></data>
   <data name="WiiPair_NoBluetooth" xml:space="preserve"><value>未找到蓝牙适配器。请连接蓝牙适配器后重试。</value></data>
   <data name="WiiPair_PsmUnavailable" xml:space="preserve"><value>Wii 配对无法保持 PS3 蓝牙支持处于暂停状态。请关闭其他控制器工具，然后重试。</value></data>
   <data name="WiiPair_Failed" xml:space="preserve"><value>无法完成 Wii 配对。请重试。</value></data>
@@ -3778,7 +3778,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Handheld_RegisteredFormat" xml:space="preserve"><value>已注册“{0}”。选择“重新开始”以学习另一个。</value></data>
   <data name="Handheld_ChordFormat" xml:space="preserve"><value>按键：{0}</value></data>
   <data name="Handheld_NoDevice" xml:space="preserve"><value>隐藏按键已关闭。请先在设置中启用掌机按键。</value></data>
-  <data name="Handheld_DaemonWarning_Format" xml:space="preserve"><value>{0} 正在运行。在您停止它之前，它仍会响应这些按键。</value></data>
+  <data name="Handheld_DaemonWarning_Format" xml:space="preserve"><value>{0} 正在运行。在你停止它之前，它仍会响应这些按键。</value></data>
   <data name="Handheld_Export" xml:space="preserve"><value>导出…</value></data>
   <data name="MapKeyLights_ManageButton" xml:space="preserve"><value>映射按键灯光</value></data>
   <data name="MapKeyLights_Title" xml:space="preserve"><value>映射按键灯光</value></data>
@@ -3853,9 +3853,9 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Devices_BlissBoxPlayer" xml:space="preserve"><value>玩家编号…</value></data>
   <data name="Devices_BlissBoxPlayerTooltip" xml:space="preserve"><value>设置此端口的玩家编号（1 到 4）。适配器会保存编号并以该玩家身份重新连接。</value></data>
   <data name="Devices_DreamcastScreen" xml:space="preserve"><value>Dreamcast 屏幕…</value></data>
-  <data name="Devices_DreamcastScreenTooltip" xml:space="preserve"><value>设置 Dreamcast 手柄 VMU 显示的内容：适配器自己的图片、当前配置文件的名称、编号或图片、时钟、游戏时间，或您选择的图片。</value></data>
+  <data name="Devices_DreamcastScreenTooltip" xml:space="preserve"><value>设置 Dreamcast 手柄 VMU 显示的内容：适配器自己的图片、当前配置文件的名称、编号或图片、时钟、游戏时间，或你选择的图片。</value></data>
   <data name="Devices_FlydigiScreen" xml:space="preserve"><value>控制器屏幕…</value></data>
-  <data name="Devices_FlydigiScreenTooltip" xml:space="preserve"><value>向控制器的屏幕发送图片：您选择的图片或 GIF，或当前配置文件的图片、名称或编号。控制器会一直保留，直到下一次发送。</value></data>
+  <data name="Devices_FlydigiScreenTooltip" xml:space="preserve"><value>向控制器的屏幕发送图片：你选择的图片或 GIF，或当前配置文件的图片、名称或编号。控制器会一直保留，直到下一次发送。</value></data>
   <data name="Devices_PakBackup" xml:space="preserve"><value>备份控制器记忆卡…</value></data>
   <data name="Devices_PakBackupTooltip" xml:space="preserve"><value>将此 N64 手柄中的控制器记忆卡保存为 32 KB 的 .mpk 文件，即 N64 模拟器读取的格式。</value></data>
   <data name="Devices_PakRestore" xml:space="preserve"><value>恢复控制器记忆卡…</value></data>
@@ -3883,7 +3883,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="DreamcastScreen_Hint_ProfilePicture" xml:space="preserve"><value>VMU 显示当前配置文件自己的图片，没有图片时显示其名称。每个配置文件保存各自的图片。</value></data>
   <data name="DreamcastScreen_Hint_Clock" xml:space="preserve"><value>VMU 显示当前时间，每分钟重写一次。适配器把每幅图片存入自己的存储器，因此 PadForge 重写的频率不会高于此。</value></data>
   <data name="DreamcastScreen_Hint_PlayTime" xml:space="preserve"><value>VMU 显示 PadForge 找到手柄后经过的小时和分钟，每分钟重写一次。手柄离开端口超过十秒后，计时从零重新开始。适配器把每幅图片存入自己的存储器，因此 PadForge 重写的频率不会高于每分钟一次。</value></data>
-  <data name="DreamcastScreen_Hint_Picture" xml:space="preserve"><value>VMU 显示您选择的图片：BMP 或 PNG、VMU Animator 的 .lcd 文件或 Dreamcast 的 .vms 图标。图片会转为 48×32 的黑白像素。</value></data>
+  <data name="DreamcastScreen_Hint_Picture" xml:space="preserve"><value>VMU 显示你选择的图片：BMP 或 PNG、VMU Animator 的 .lcd 文件或 Dreamcast 的 .vms 图标。图片会转为 48×32 的黑白像素。</value></data>
   <data name="DreamcastScreen_ChoosePicture" xml:space="preserve"><value>选择图片…</value></data>
   <data name="DreamcastScreen_ChooseProfilePicture_Format" xml:space="preserve"><value>为 {0} 选择图片…</value></data>
   <data name="DreamcastScreen_RemoveProfilePicture" xml:space="preserve"><value>移除配置文件图片</value></data>
@@ -3891,7 +3891,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="DreamcastScreen_ImportFailed" xml:space="preserve"><value>该文件中没有 PadForge 可以读取的图片。</value></data>
   <data name="FlydigiScreen_Title" xml:space="preserve"><value>控制器屏幕</value></data>
   <data name="FlydigiScreen_Subtitle" xml:space="preserve"><value>发送前不会向控制器发送任何内容。</value></data>
-  <data name="FlydigiScreen_Hint_Picture" xml:space="preserve"><value>您选择的图片或 GIF，会适配屏幕的 160×80 像素。控制器会一直保留，直到您发送另一张。</value></data>
+  <data name="FlydigiScreen_Hint_Picture" xml:space="preserve"><value>你选择的图片或 GIF，会适配屏幕的 160×80 像素。控制器会一直保留，直到你发送另一张。</value></data>
   <data name="FlydigiScreen_Hint_ProfilePicture" xml:space="preserve"><value>当前配置文件的图片，没有图片时显示其名称，以发送时的状态为准。控制器在切换配置文件后仍会保留。</value></data>
   <data name="FlydigiScreen_Hint_ProfileName" xml:space="preserve"><value>当前配置文件的名称，以发送时的状态为准。控制器在切换配置文件后仍会保留。</value></data>
   <data name="FlydigiScreen_Hint_ProfileNumber" xml:space="preserve"><value>当前配置文件在配置文件列表中的位置，以发送时的状态为准。默认配置文件为 0。</value></data>
@@ -4544,7 +4544,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Pad_ToggleAnnotations" xml:space="preserve"><value>映射标注</value></data>
   <data name="WiiPair_FamilyDs3" xml:space="preserve"><value>Sony DualShock 3</value></data>
   <data name="About_OpenVR" xml:space="preserve"><value>OpenVR API</value></data>
-  <data name="About_OpenVRDesc" xml:space="preserve"><value>Valve 的 OpenVR 客户端 API：将 VR 头显和体感控制器用作输入源。原生运行时从您自己的 SteamVR 安装加载。</value></data>
+  <data name="About_OpenVRDesc" xml:space="preserve"><value>Valve 的 OpenVR 客户端 API：将 VR 头显和体感控制器用作输入源。原生运行时从你自己的 SteamVR 安装加载。</value></data>
   <data name="Vr_Status_Running" xml:space="preserve"><value>运行中</value></data>
   <data name="Vr_Status_DriverConnected" xml:space="preserve"><value>运行中，驱动已连接</value></data>
   <data name="Vr_Status_ControllersLive" xml:space="preserve"><value>运行中，控制器已激活</value></data>
@@ -4579,7 +4579,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Pad_ExtendedClone_NoDevice" xml:space="preserve"><value>请选择该插槽上的设备进行克隆。</value></data>
   <data name="Pad_ExtendedClone_NoInputs" xml:space="preserve"><value>所选设备没有可克隆的轴、按钮或方向帽。</value></data>
   <data name="Pad_ExtendedClone_Confirm_Format" xml:space="preserve"><value>以 1:1 直通方式将 {0} 克隆到该插槽？布局将变为 {1}、{2}和 {3}，并且该设备在该插槽上的行将替换为其自身的输入。</value></data>
-  <data name="Pad_ExtendedClone_Overflow_Format" xml:space="preserve"><value>该设备的输入数量超过了 Extended 控制器所能承载的上限。已映射 {1} 中的 {0}、{3} 中的 {2}、{5} 中的 {4}。其余部分未映射。</value></data>
+  <data name="Pad_ExtendedClone_Overflow_Format" xml:space="preserve"><value>该设备的输入数量超过了扩展控制器所能承载的上限。已映射 {1} 中的 {0}、{3} 中的 {2}、{5} 中的 {4}。其余部分未映射。</value></data>
   <data name="MacroAction_Type_TextBlock" xml:space="preserve"><value>文本块</value></data>
   <data name="MacroAction_TextBlock_Tooltip" xml:space="preserve"><value>宏运行时将文本作为按键输入逐字打出。支持任何字符，包括重音字母、中日韩文字和表情符号。换行按 Enter。粘贴的制表符按 Tab（在此输入框按 Tab 键会切换到下一个字段）。按键组合请继续使用"按下按键"。</value></data>
   <data name="MacroAction_TextBlock_Format" xml:space="preserve"><value>输入"{0}"</value></data>
@@ -4643,9 +4643,9 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Macro_Dreamcast_Repeat" xml:space="preserve"><value>重复次数</value></data>
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0}，持续 {1} 毫秒</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>切换到层{0}</value></data>
-  <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>将此插槽切换到所选的Shift层。该层保持激活，直到下一次切换、Latch或Cycle激活器或配置文件切换。Base返回基础层。配合上方的层限定，同一按钮可在不同层上执行不同跳转。</value></data>
+  <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>将此插槽切换到所选的Shift层。该层保持激活，直到下一次切换、“锁定”或“循环”激活器或配置文件切换。“基础”返回基础层。配合上方的层限定，同一按钮可在不同层上执行不同跳转。</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>打开菜单:{0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>打开此插槽的某个菜单，如同其“打开方式”被按下一样。此插槽上原先打开的菜单会关闭，新菜单按其自身的设置关闭。当它所在的层未激活时，不会发生任何事。</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>打开此插槽的某个菜单，如同其“打开方式”被按下一样。此插槽上原先打开的菜单会关闭，新菜单按其自身的设置关闭。当它所在的层未激活时，不会发生任何事。径向环、触摸网格或快捷栏仅在此插槽上有设备能够操控它时才会打开。</value></data>
   <data name="Pad_ResetSensorBarPos" xml:space="preserve"><value>重置感应条位置</value></data>
   <data name="Pad_ResetSensorBarComp" xml:space="preserve"><value>重置垂直偏移</value></data>
   <data name="Pad_ResetIrSmoothing" xml:space="preserve"><value>重置平滑</value></data>
@@ -4689,25 +4689,25 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Menu_Reset_Click" xml:space="preserve"><value>重置点击</value></data>
   <data name="Menu_Reset_HostHalf" xml:space="preserve"><value>重置触控板半区</value></data>
   <data name="Menu_Reset_FireMode" xml:space="preserve"><value>重置触发模式</value></data>
-  <data name="Menu_Reset_Deadzone" xml:space="preserve"><value>重置启用死区</value></data>
+  <data name="Menu_Reset_Deadzone" xml:space="preserve"><value>重置激活死区</value></data>
   <data name="Menu_Reset_Geometry" xml:space="preserve"><value>重置菜单布局</value></data>
   <data name="Menu_Reset_Cell" xml:space="preserve"><value>重置单元格</value></data>
   <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>重置灵敏度</value></data>
   <data name="Common_Reset_DeadZone" xml:space="preserve"><value>重置死区</value></data>
-  <data name="Macro_Reset_HoldTime" xml:space="preserve"><value>重置按住时长</value></data>
-  <data name="Macro_Reset_PressWindow" xml:space="preserve"><value>重置按键判定窗口</value></data>
+  <data name="Macro_Reset_HoldTime" xml:space="preserve"><value>重置保持时间</value></data>
+  <data name="Macro_Reset_PressWindow" xml:space="preserve"><value>重置连按时间</value></data>
   <data name="Macro_Reset_Interval" xml:space="preserve"><value>重置间隔</value></data>
   <data name="Macro_Reset_SlowInterval" xml:space="preserve"><value>重置慢速间隔</value></data>
   <data name="Macro_Reset_InsetX" xml:space="preserve"><value>重置内边距 X</value></data>
   <data name="Macro_Reset_InsetY" xml:space="preserve"><value>重置内边距 Y</value></data>
-  <data name="Macro_Reset_RampStart" xml:space="preserve"><value>重置渐变起点</value></data>
-  <data name="Macro_Reset_RampEnd" xml:space="preserve"><value>重置渐变终点</value></data>
-  <data name="Pad_Reset_AxisToButtonDeadZone" xml:space="preserve"><value>重置轴转按钮死区</value></data>
+  <data name="Macro_Reset_RampStart" xml:space="preserve"><value>重置斜坡起点</value></data>
+  <data name="Macro_Reset_RampEnd" xml:space="preserve"><value>重置斜坡终点</value></data>
+  <data name="Pad_Reset_AxisToButtonDeadZone" xml:space="preserve"><value>重置轴到按钮死区</value></data>
   <data name="Pad_KeepAwake_Reset_Enable" xml:space="preserve"><value>重置保持活跃</value></data>
   <data name="Pad_Audio_BufferLength" xml:space="preserve"><value>音频缓冲长度</value></data>
   <data name="Pad_Audio_BufferLength_Tooltip" xml:space="preserve"><value>高级设置。设置本手柄用于扬声器声音、触觉反馈与麦克风采集的蓝牙音频缓冲，并非仅影响扬声器。数值越小，这三者的延迟越低，但留给蓝牙时序波动的余量也越少，更容易出现断音。默认值为 48，与参考实现所采用的一致。在某一环境下实测：扬声器延迟在 255 时约 223 毫秒，64 时为 110 毫秒，32 时为 70 毫秒，16 时则频繁断音。32 到 64 之间是较实用的起点，但合适的数值取决于你的适配器与所处环境。更改后几秒内生效。</value></data>
   <data name="Pad_Audio_Reset_BufferLength" xml:space="preserve"><value>重置音频缓冲长度</value></data>
-  <data name="Pad_KeepAwake_ResetCard_Tooltip" xml:space="preserve"><value>重置保持手柄活跃</value></data>
+  <data name="Pad_KeepAwake_ResetCard_Tooltip" xml:space="preserve"><value>重置保持控制器活跃</value></data>
   <data name="Pad_Socd_Card_Desc" xml:space="preserve"><value>解决此插槽虚拟控制器输出上同时按住的按钮对。当一对按钮同时按下时，所选规则决定游戏看到哪个输入。</value></data>
   <data name="Pad_Socd_ResetCard_Tooltip" xml:space="preserve"><value>重置同时反向输入</value></data>
   <data name="Pad_Socd_Mode_Label" xml:space="preserve"><value>模式</value></data>
@@ -4790,12 +4790,12 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Mapping_TouchpadFingerRing_Format" xml:space="preserve"><value>触控板 {0} 手指 {1} 环</value></data>
   <data name="Mapping_Gamepad_Format" xml:space="preserve"><value>游戏手柄 {0}</value></data>
   <data name="Settings_CommunityConfigs" xml:space="preserve"><value>社区配置</value></data>
-  <data name="Settings_CommunityConfigsDesc" xml:space="preserve"><value>浏览社区制作的 Steam Input 控制器配置，并将其转换为 PadForge 配置文件。PadForge 会发送搜索文本、相关游戏、配置和作者的 ID，以及自身的版本。匿名 Steam 登录还会发送您的 Windows 版本，以及由 Windows 安装 ID、网络适配器地址和启动磁盘序列号的哈希生成的机器 ID。不涉及任何第三方服务。</value></data>
+  <data name="Settings_CommunityConfigsDesc" xml:space="preserve"><value>浏览社区制作的 Steam Input 控制器配置，并将其转换为 PadForge 配置文件。PadForge 会发送搜索文本、相关游戏、配置和作者的 ID，以及自身的版本。匿名 Steam 登录还会发送你的 Windows 版本，以及由 Windows 安装 ID、网络适配器地址和启动磁盘序列号的哈希生成的机器 ID。不涉及任何第三方服务。</value></data>
   <data name="Settings_CommunityConfigs_Line" xml:space="preserve"><value>PadForge 仅在你搜索、打开配置、检查已导入配置的更新或获取游戏图片时才连接 Steam 服务器。无遥测，无需 Steam 账户。</value></data>
   <data name="Settings_WhatIsSent" xml:space="preserve"><value>发送的内容</value></data>
   <data name="Settings_EnableCommunityConfigs" xml:space="preserve"><value>启用社区配置</value></data>
   <data name="Settings_ShowLegacyConfigs" xml:space="preserve"><value>显示旧版创意工坊配置</value></data>
-  <data name="Settings_ShowLegacyConfigsTooltip" xml:space="preserve"><value>部分较早的配置在 Steam CDN 上没有可下载的文件。PadForge 会以 Legacy 徽章列出它们，并在您订阅后读取 Steam 保存的副本。在此之前，它会提供在 Steam 创意工坊中打开该配置的选项。</value></data>
+  <data name="Settings_ShowLegacyConfigsTooltip" xml:space="preserve"><value>部分较早的配置在 Steam CDN 上没有可下载的文件。PadForge 会以“旧版”徽章列出它们，并在你订阅后读取 Steam 保存的副本。在此之前，它会提供在 Steam 创意工坊中打开该配置的选项。</value></data>
   <data name="Settings_ClearWorkshopCache" xml:space="preserve"><value>清除缓存的配置</value></data>
   <data name="Settings_CheckWorkshopUpdates" xml:space="preserve"><value>检查已导入配置文件的更新</value></data>
   <data name="Status_WorkshopCacheCleared" xml:space="preserve"><value>已清除创意工坊缓存</value></data>
@@ -4807,7 +4807,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="GetProfiles_File" xml:space="preserve"><value>导入文件</value></data>
   <data name="GetProfiles_SaveHint" xml:space="preserve"><value>保存后会添加一个可编辑的普通配置文件。</value></data>
   <data name="Workshop_ColdTitle" xml:space="preserve"><value>锻炉尚冷</value></data>
-  <data name="Workshop_ColdBody" xml:space="preserve"><value>浏览社区配置时 PadForge 才直接连接 Steam，仅在您搜索时连接，启动时绝不连接。</value></data>
+  <data name="Workshop_ColdBody" xml:space="preserve"><value>浏览社区配置时 PadForge 才直接连接 Steam，仅在你搜索时连接，启动时绝不连接。</value></data>
   <data name="Workshop_EnableButton" xml:space="preserve"><value>启用社区配置</value></data>
   <data name="Workshop_SearchPlaceholder" xml:space="preserve"><value>搜索游戏</value></data>
   <data name="Workshop_Games" xml:space="preserve"><value>游戏</value></data>
@@ -4844,11 +4844,11 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Workshop_Votes_One_Format" xml:space="preserve"><value>{0} 票</value></data>
   <data name="Workshop_TagAll" xml:space="preserve"><value>全部</value></data>
   <data name="Workshop_EmptyTitle" xml:space="preserve"><value>此游戏暂无配置</value></data>
-  <data name="Workshop_EmptyBody_Format" xml:space="preserve"><value>Steam 创意工坊上还没有 {0} 的社区控制器配置。您可以成为第一个：在 Steam 中制作一个，它就会出现在这里。</value></data>
+  <data name="Workshop_EmptyBody_Format" xml:space="preserve"><value>Steam 创意工坊上还没有 {0} 的社区控制器配置。你可以成为第一个：在 Steam 中制作一个，它就会出现在这里。</value></data>
   <data name="Workshop_ErrorTitle" xml:space="preserve"><value>无法连接 Steam</value></data>
   <data name="Workshop_ErrorBody" xml:space="preserve"><value>无法连接 Steam。请检查网络连接。已导入的配置文件保存在本机，仍可继续使用。</value></data>
   <data name="Workshop_Retry" xml:space="preserve"><value>重试</value></data>
-  <data name="Workshop_LegacyBody" xml:space="preserve"><value>Steam 未提供此配置可下载的文件，您的 Steam 文件夹中也没有它的副本。请在 Steam 中订阅它，PadForge 会从那里读取。</value></data>
+  <data name="Workshop_LegacyBody" xml:space="preserve"><value>Steam 未提供此配置可下载的文件，你的 Steam 文件夹中也没有它的副本。请在 Steam 中订阅它，PadForge 会从那里读取。</value></data>
   <data name="Workshop_LegacyOpenButton" xml:space="preserve"><value>在 Steam 创意工坊中打开</value></data>
   <data name="Workshop_LegacyTag" xml:space="preserve"><value>旧版</value></data>
   <data name="Workshop_DefaultProfileName" xml:space="preserve"><value>创意工坊配置文件</value></data>
@@ -4965,7 +4965,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions、Logging.Abstractions 和 DependencyInjection.Abstractions，MCP C# SDK 基于它们构建，作者为 Microsoft。</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>远程畅玩参考来源</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>远程畅玩传送画面和声音、接收输入以及建立连接的方式，读自 Android (Apache-2.0)、BoringSSL (Apache-2.0)、Chromium (BSD-3-Clause)、displayrecorder (MIT)、FFmpeg (LGPL-2.1-or-later)、Firefox (MPL-2.0) 及其 nICEr (BSD-3-Clause)、libdatachannel (MPL-2.0)、libinput (MIT)、libjuice (MPL-2.0)、libpeer (MIT)、libsrtp (BSD-3-Clause)、libwebrtc (BSD-3-Clause)、Moonlight (GPL-3.0)、noVNC (MPL-2.0)、OBS Studio (GPL-2.0-or-later)、Pion Interceptor (MIT)、QEMU (GPL-2.0)、Selkies (MPL-2.0)、SharpSRTP (MIT)、spice-gtk (LGPL-2.1-or-later)、Sunshine (GPL-3.0)、WebKit (BSD-2-Clause) 和 ZeroTier (MPL-2.0)。仅为文档参考，不含任何代码。</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>远程畅玩传送画面和声音、接收输入以及建立连接的方式，读自 Android (Apache-2.0)、BoringSSL (Apache-2.0)、Chromium (BSD-3-Clause)、displayrecorder (MIT)、FFmpeg (LGPL-2.1-or-later)、Firefox (MPL-2.0) 及其 nICEr (BSD-3-Clause)、Intel Media Driver (MIT)、libdatachannel (MPL-2.0)、libinput (MIT)、libjuice (MPL-2.0)、libpeer (MIT)、libsrtp (BSD-3-Clause)、libwebrtc (BSD-3-Clause)、Mesa (MIT)、Moonlight (GPL-3.0)、noVNC (MPL-2.0)、OBS Studio (GPL-2.0-or-later)、Pion Interceptor (MIT)、QEMU (GPL-2.0)、Selkies (MPL-2.0)、SharpSRTP (MIT)、spice-gtk (LGPL-2.1-or-later)、Sunshine (GPL-3.0)、WebKit (BSD-2-Clause) 和 ZeroTier (MPL-2.0)。仅为文档参考，不含任何代码。</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner 参考来源</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>通过 RivaTuner Statistics Server 显示的叠加层，按 RivaTuner SDK 的 RTSSSharedMemory.h (未公布许可) 的布局写入，写法与 CapFrameX (MIT) 和 RTSSSharedMemoryNET (LGPL-3.0) 相同，也与 Handheld Companion 和 steam-deck-tools (CC BY-NC-SA 4.0) 驱动它的方式一致。仅为文档参考，不含任何代码。</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>程序签名者参考来源</value></data>
@@ -5067,7 +5067,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Pad_FlickStick_Header" xml:space="preserve"><value>Flick Stick</value></data>
   <data name="Pad_FlickStick_FoldHint" xml:space="preserve"><value>Flick Stick 输入的调节</value></data>
   <data name="Pad_FlickStick_Subtitle" xml:space="preserve"><value>Flick Stick 输入的设置：推动摇杆，镜头随之转向，沿边缘滑动可微调转向。在“键盘与鼠标”中将“Flick Stick（右摇杆）”映射到鼠标 X，任何层均可。</value></data>
-  <data name="Pad_FlickStick_Reset_All" xml:space="preserve"><value>重置快拨摇杆</value></data>
+  <data name="Pad_FlickStick_Reset_All" xml:space="preserve"><value>重置 Flick Stick</value></data>
   <data name="Settings_FlickCountsPer360" xml:space="preserve"><value>每 360° 计数</value></data>
   <data name="Settings_FlickCountsPer360_Tooltip" xml:space="preserve"><value>镜头旋转整整 360° 所需的鼠标计数。取决于游戏的鼠标灵敏度：如果甩杆转向不足就调高，转向过度就调低。</value></data>
   <data name="Settings_FlickTime" xml:space="preserve"><value>甩杆时间</value></data>
@@ -5138,7 +5138,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="MacroAction_Type_ToggleKey" xml:space="preserve"><value>切换按键</value></data>
   <data name="MacroAction_ToggleKey_Tooltip" xml:space="preserve"><value>每次触发都会锁定或解锁按键。锁定的按键会保持按下，直到下次触发或宏被禁用。</value></data>
   <data name="MacroAction_Type_AxisHold" xml:space="preserve"><value>保持轴</value></data>
-  <data name="MacroAction_AxisHold_Tooltip" xml:space="preserve"><value>在持续时间内每帧写入轴值。将重复设为“直到松开”时,轴会一直保持到触发器松开。</value></data>
+  <data name="MacroAction_AxisHold_Tooltip" xml:space="preserve"><value>在持续时间内每帧写入轴值。将重复设为“直到释放”时,轴会一直保持到触发器松开。</value></data>
   <data name="MacroAction_HoldAxis_Format" xml:space="preserve"><value>保持 {0} = {1}({2} 毫秒)</value></data>
   <data name="MacroAction_Type_MouseWheelTap" xml:space="preserve"><value>滚轮一格</value></data>
   <data name="MacroAction_MouseWheelTap_Tooltip" xml:space="preserve"><value>每次触发发送一格鼠标滚轮。数值为带符号的格数(正值向上或向右滚动)。</value></data>
@@ -5186,7 +5186,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Macro_CycleWrap_Label" xml:space="preserve"><value>循环</value></data>
   <data name="MacroAction_ToggleKey_Format" xml:space="preserve"><value>切换按键 {0}</value></data>
   <data name="MacroAction_Type_GyroRecenter" xml:space="preserve"><value>陀螺仪重新居中</value></data>
-  <data name="MacroAction_GyroRecenter_Tooltip" xml:space="preserve"><value>按下时将手柄累积的陀螺仪瞄准基准归零。平滑历史被清除，Motion Lean 中立点重新捕获，重力估计从控制器当前姿态重新初始化，运动 俯仰、偏航和翻滚行产生的旋转被撤销。</value></data>
+  <data name="MacroAction_GyroRecenter_Tooltip" xml:space="preserve"><value>按下时将手柄累积的陀螺仪瞄准基准归零。平滑历史被清除，体感倾斜中立点重新捕获，重力估计从控制器当前姿态重新初始化，运动 俯仰、偏航和翻滚行产生的旋转被撤销。</value></data>
   <data name="MacroAction_Type_CenterMouseSteering" xml:space="preserve"><value>鼠标转向回中</value></data>
   <data name="MacroAction_CenterMouseSteering_Tooltip" xml:space="preserve"><value>把此虚拟控制器上每个鼠标行程输入的方向盘都放回中心。</value></data>
   <data name="Pad_Menus" xml:space="preserve"><value>菜单</value></data>
@@ -5237,7 +5237,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Menu_Fire_ClickRelease_Desc" xml:space="preserve"><value>松开按压时触发一次:指向单元格,按下摇杆或触摸板,再松开按压。</value></data>
   <data name="Menu_Fire_TouchRelease_Desc" xml:space="preserve"><value>松手时触发一次:在单元格高亮时抬起手指离开触摸板,或让摇杆弹回中心。</value></data>
   <data name="Menu_Fire_Always_Desc" xml:space="preserve"><value>单元格高亮期间绑定一直保持按下。无需按压。</value></data>
-  <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>添加一个中心单元格,摇杆或手指停在触发死区内时选中它。</value></data>
+  <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>添加一个中心单元格,摇杆或手指停在激活死区内时选中它。</value></data>
   <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>对摇杆而言，决定推动多远后高亮环上的单元格，以及当菜单由推动打开时，推动多远后打开菜单。在径向菜单中，它同时也是摇杆和触摸板的中心区域：在其内部，若存在中心单元格则选中它。</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>在屏幕悬浮层上绘制每个单元格的标签。</value></data>
   <data name="Menu_ShowOnWebController" xml:space="preserve"><value>在网页控制器上显示</value></data>
@@ -5253,7 +5253,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Menu_CustomY" xml:space="preserve"><value>操控轴Y</value></data>
   <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>录制任意两个轴来操控菜单,每个轴都推过激活死区。当“打开方式”下方的文字如此说明时,这一推也会打开菜单。摇杆、方向盘等非手柄设备就是通过这种方式承载菜单的。</value></data>
   <data name="Menu_ClickInput" xml:space="preserve"><value>点击输入</value></data>
-  <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>「按下时」和「松开按压时」触发模式使用的按钮,可从任何已分配设备录制。留空则使用打开方式的默认值:摇杆按键或触摸板按键。自定义轴没有默认值,要使用这些模式请录制一个按钮。</value></data>
+  <data name="Menu_ClickInput_Tip" xml:space="preserve"><value>「点击时」和「松开点击时」触发模式使用的按钮,可从任何已分配设备录制。留空则使用打开方式的默认值:摇杆按键或触摸板按键。自定义轴没有默认值,要使用这些模式请录制一个按钮。</value></data>
   <data name="Menu_ClickDefault" xml:space="preserve"><value>(默认)</value></data>
   <data name="Menu_NotRecorded" xml:space="preserve"><value>(未设置)</value></data>
   <data name="Menu_Binding_Unsupported_Format" xml:space="preserve"><value>{0}(此插槽类型不可用)</value></data>
@@ -5343,7 +5343,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Mapping_VoicePhraseNamed" xml:space="preserve"><value>语音短语：{0}</value></data>
   <data name="Nfc_WaitingController" xml:space="preserve"><value>用 Switch 手柄轻触标签…</value></data>
   <data name="Settings_GyroCalibrateFailed" xml:space="preserve"><value>校准失败。请放稳手柄后重试。</value></data>
-  <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>移除遗留的图层条目"{0}"？Base 的映射和宏不会受到影响。</value></data>
+  <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>移除遗留的层条目"{0}"？基础层的映射和宏不会受到影响。</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>保留</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>旧驱动程序清理</value></data>
   <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge 使用 HIDMaestro，不再需要以下旧驱动程序：{0}。
@@ -5460,7 +5460,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Pad_Audio_EqRemove" xml:space="preserve"><value>移除频段</value></data>
   <data name="Pad_Audio_EqClear" xml:space="preserve"><value>清空</value></data>
   <data name="Pad_Audio_EqImport" xml:space="preserve"><value>从剪贴板导入</value></data>
-  <data name="Pad_Audio_EqImport_Tooltip" xml:space="preserve"><value>复制适用于您耳机的 AutoEq 配置文件后点击。将替换频段并设置前置增益。剪贴板中没有可读内容时，当前均衡器保持不变。</value></data>
+  <data name="Pad_Audio_EqImport_Tooltip" xml:space="preserve"><value>复制适用于你耳机的 AutoEq 配置文件后点击。将替换频段并设置前置增益。剪贴板中没有可读内容时，当前均衡器保持不变。</value></data>
   <data name="Pad_Audio_EqImportFile" xml:space="preserve"><value>从文件导入…</value></data>
   <data name="Pad_Audio_EqImportFileTitle" xml:space="preserve"><value>导入参数均衡器</value></data>
   <data name="Pad_Audio_EqImportFile_Tooltip" xml:space="preserve"><value>选择 AutoEq 下载的 .txt。通常用这一项：autoeq.app 提供的是文件，而不是可复制的文本。</value></data>
@@ -5476,7 +5476,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Pad_Audio_LimiterCeiling" xml:space="preserve"><value>上限</value></data>
   <data name="Pad_Audio_LimiterCeiling_Tooltip" xml:space="preserve"><value>限制器允许通过的最高电平，以满量程的百分比表示。</value></data>
   <data name="Pad_Audio_Reset_Crossfeed" xml:space="preserve"><value>重置串扰</value></data>
-  <data name="Pad_Audio_Reset_Eq" xml:space="preserve"><value>重置均衡器</value></data>
+  <data name="Pad_Audio_Reset_Eq" xml:space="preserve"><value>重置参数均衡器</value></data>
   <data name="Pad_Audio_Reset_EqPreamp" xml:space="preserve"><value>重置前置增益</value></data>
   <data name="Pad_Audio_Reset_Limiter" xml:space="preserve"><value>重置限制器</value></data>
   <data name="Pad_Audio_Reset_LimiterCeiling" xml:space="preserve"><value>重置上限</value></data>
@@ -5511,11 +5511,11 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Macro_PressureEnd_Label" xml:space="preserve"><value>斜坡终点</value></data>
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>斜坡达到最大值的按压力度。达到及超过此值时使用全力按下的间隔。</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>正在通过代码连接…</value></data>
-  <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>无法直接连接对方。请尝试通过 VPN 使用按地址连接。</value></data>
+  <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>无法直接连接对方。请尝试通过 VPN 使用“通过地址连接”。</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>此电脑的代码</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>与对方交换代码：在“更多”下把对方的代码粘贴到“通过地址连接”，对方也粘贴你的代码，然后双方都点击“配对 / 连接”。这会通过互联网打开一条直连通道，无需 VPN。代码会在 Remote Link 运行时刷新。</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>此网络无法建立直接连接（看起来是移动热点或运营商级 NAT）。此时连接会经由中继服务器，从而增加延迟。使用 ZeroTier 等 VPN 或家庭宽带可以避免这种情况。</value></data>
-  <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>找不到此电脑的公网地址（网络可能屏蔽了所需流量）。此处无法直接连接。请使用 VPN，或在同一网络内按地址连接。</value></data>
+  <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>找不到此电脑的公网地址（网络可能屏蔽了所需流量）。此处无法直接连接。请使用 VPN，或在同一网络内使用“通过地址连接”。</value></data>
   <data name="Dashboard_WebPlainTitle" xml:space="preserve"><value>未加密的 HTTP 地址</value></data>
   <data name="Dashboard_WebPlainDescription" xml:space="preserve"><value>不使用 HTTPS 的第二个地址，供拒绝 PadForge 证书的浏览器使用，也供自带证书的隧道或反向代理使用。手机体感需要 HTTPS，因此在此地址上只能通过提供 HTTPS 的隧道或代理使用。</value></data>
   <data name="Dashboard_WebPlainEnable" xml:space="preserve"><value>同时提供未加密的 HTTP</value></data>
@@ -5775,7 +5775,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Pad_SteeringAngleRumble_Deadzone" xml:space="preserve"><value>中心死区</value></data>
   <data name="Pad_SteeringAngleRumble_ResetStrength" xml:space="preserve"><value>重置强度（50%）</value></data>
   <data name="Pad_SteeringAngleRumble_ResetDeadzone" xml:space="preserve"><value>重置中心死区（2%）</value></data>
-  <data name="Pad_SteeringAngleRumble_ResetEnable" xml:space="preserve"><value>重置“启用转向角震动”</value></data>
+  <data name="Pad_SteeringAngleRumble_ResetEnable" xml:space="preserve"><value>重置“启用转向角度振动”</value></data>
   <data name="ResetLabel_Profile" xml:space="preserve"><value>配置文件</value></data>
   <data name="ResetLabel_InputSurfaces" xml:space="preserve"><value>输入表面</value></data>
   <data name="ResetLabel_OutputChannel" xml:space="preserve"><value>输出通道</value></data>
@@ -6140,7 +6140,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Falcon_InstallDriver" xml:space="preserve"><value>安装 Falcon 驱动</value></data>
   <data name="Falcon_InstallDriver_Tooltip" xml:space="preserve"><value>将 SDK 文件夹中 Force Dimension 的驱动安装到没有驱动的 Falcon 上。Windows 可能会先询问是否信任 Force Dimension。</value></data>
   <data name="Falcon_OpenDownload" xml:space="preserve"><value>获取 Force Dimension 的 SDK</value></data>
-  <data name="Falcon_OpenDownload_Tooltip" xml:space="preserve"><value>在浏览器中打开 Force Dimension 的 SDK 下载页面。PadForge 只加载您安装的 SDK，自身不附带任何 SDK 文件。</value></data>
+  <data name="Falcon_OpenDownload_Tooltip" xml:space="preserve"><value>在浏览器中打开 Force Dimension 的 SDK 下载页面。PadForge 只加载你安装的 SDK，自身不附带任何 SDK 文件。</value></data>
   <data name="Falcon_Reach_Format" xml:space="preserve"><value>行程：左右 {0:0} mm，上下 {1:0} mm，内外 {2:0} mm。</value></data>
   <data name="Falcon_Calibrate_NotOpen" xml:space="preserve"><value>校准需要先打开这台 Falcon。请在设置中开启“驱动 Novint Falcon”，并插好 Falcon。</value></data>
   <data name="Falcon_Calibrate_Running" xml:space="preserve"><value>请将握柄移动到其行程的每个边缘…</value></data>
@@ -6170,7 +6170,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Pad_Falcon_Spring" xml:space="preserve"><value>回中弹簧</value></data>
   <data name="Pad_Falcon_ResetSpring" xml:space="preserve"><value>重置回中弹簧</value></data>
   <data name="Pad_Falcon_KickButton" xml:space="preserve"><value>后坐按钮</value></data>
-  <data name="Pad_Falcon_KickButton_Tooltip" xml:space="preserve"><value>按住此握柄按钮期间及松开后四分之一秒内，游戏的振动会使握柄向您后坐。其他时候的振动会使握柄抖动。</value></data>
+  <data name="Pad_Falcon_KickButton_Tooltip" xml:space="preserve"><value>按住此握柄按钮期间及松开后四分之一秒内，游戏的振动会使握柄向你后坐。其他时候的振动会使握柄抖动。</value></data>
   <data name="Pad_Falcon_Button1" xml:space="preserve"><value>按钮 1</value></data>
   <data name="Pad_Falcon_Button2" xml:space="preserve"><value>按钮 2</value></data>
   <data name="Pad_Falcon_Button3" xml:space="preserve"><value>按钮 3</value></data>
@@ -6529,7 +6529,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>此配置文件指定了一个特殊动作，但其 Profiles 文件夹旁的 Actions.xml 中没有它：{0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>此设置未导入：{0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD 会阻止这些输入传到 Windows。请在设备页面为 {0} 开启拦截已映射的输入，这会拦截此配置文件映射的输入。</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>在摇杆回中或层结束时确认。不使用 reWASD 的应用按钮。</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>在松开时或层结束时确认。不使用 reWASD 的应用按钮。</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>该文件将两个控制器分开处理。在 PadForge 中，插槽上的任何控制器都会触发这些映射。</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>移动速度或快速甩动未导入。</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>这些未导入。请在“体感与触控”中设置。</value></data>
@@ -6717,7 +6717,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>分配给此槽位的设备上的任意输入（包括触控板手势或菜单单元格），或同时按住的两个输入。同一输入也会关闭键盘，除非某个键盘控制也使用它。留空表示没有专属于它的输入来打开它。</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>重置打开方式</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>为文本框打开</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>在 Windows 应用和浏览器中，无需按键。游戏自己绘制文本框，因此在游戏中用上方的输入打开，或在“由层保持菜单打开”开启时用其层打开。</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>在 Windows 应用和浏览器中，无需按键。游戏自己绘制文本框，这些文本框不会打开键盘。</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>十字键</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>正面按键</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>键盘控制</value></data>
@@ -7340,7 +7340,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>每个方向在推动期间持续保持按下（Steam 的模拟仿真会让它脉冲开关，推得越远脉冲越长）</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>轻按激活方式用在没有模拟读数的输入上（Steam 永远不会触发它）</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>在 reWASD 中，{0} 仍会传到 Windows，因为文件映射了它但没有取消映射。开启拦截已映射的输入后，PadForge 会拦截它。</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>其子菜单变成了各自独立的菜单。在其插槽上松开摇杆时，相应的子菜单就会打开。</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>其子菜单变成了各自独立的菜单。在其插槽上松开时，相应的子菜单就会打开。</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows 按推动的角度来调整放射状摇杆的 {0}。PadForge 的摇杆卡片对笔直推动的处理一致，对斜向推动的处理则不同。</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows 按移动的角度来调整每个轴上的陀螺仪死区。PadForge 会在每个轴上去掉整个死区，因此笔直的移动表现一致，缓慢的斜向移动则开始得更晚。</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>各层对 {0} 的调节不同，因此每层保留各自的调节设置，曲线则导入为最接近的幂曲线。</value></data>

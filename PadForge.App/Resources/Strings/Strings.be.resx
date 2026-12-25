@@ -491,7 +491,7 @@
   <data name="Extras_Overlays_UnmappedKinds" xml:space="preserve"><value>Тыпы прылад</value></data>
   <data name="Extras_Overlays_DurationOutput" xml:space="preserve"><value>Працягласць і вывад</value></data>
   <data name="Extras_Overlays_Duration" xml:space="preserve"><value>Працягласць</value></data>
-  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Як доўга застаюцца накладкі профілю, кантролераў і прылад. Адключэнне і паведамленне пра тое, што прылада глядзіць гэты ПК, застаюцца ўдвая даўжэй. Усплывае слой зруху застаецца столькі, колькі задае яго слой.</value></data>
+  <data name="Extras_Overlays_DurationNote" xml:space="preserve"><value>Як доўга застаюцца накладкі профілю, кантролераў і прылад. Адключэнне і паведамленне пра тое, што прылада глядзіць гэты ПК, застаюцца ўдвая даўжэй. Усплываючая панэль слоя зруху застаецца столькі, колькі задае яе слой.</value></data>
   <data name="Extras_Overlays_Output" xml:space="preserve"><value>Вывад</value></data>
   <data name="Extras_Overlays_Output_Window" xml:space="preserve"><value>Акно PadForge</value></data>
   <data name="Extras_Overlays_Output_RivaTuner" xml:space="preserve"><value>RivaTuner</value></data>
@@ -1070,7 +1070,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>і яшчэ {0}</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} з {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Адсутнасць адказу праз {0} лічыцца адмовай.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Працуе з OpenTrack і любым трэкерам, які адпраўляе даныя па UDP або запісвае іх у агульную памяць FreeTrack 2.0, а таксама з асяроддзем выканання OpenXR на гэтым камп'ютары, якое можа запускаць сеанс у фоне.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Працуе з OpenTrack і любым трэкерам, які адпраўляе даныя ў яго фармаце UDP або запісвае іх у агульную памяць FreeTrack 2.0, а таксама з асяроддзем выканання OpenXR на гэтым камп'ютары, якое можа запускаць сеанс у фоне.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Чытаць G-клавішы Logitech</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Чытае G-клавішы праз Logitech G-key SDK. Патрабуецца запушчаная праграма Logitech Gaming Software 8.55 або навейшая. У гэтай праграме перацягніце каманду G-key на кожную клавішу ў профілі PadForge. Зрабіце гэты профіль пастаянным, інакш клавішы трапляюць у PadForge, толькі калі яго акно на пярэднім плане. Мыш G600 або G300 таксама павінна быць выведзена з рэжыму ўбудаванай памяці.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>На гэтым камп'ютары няма Logitech G-key SDK. Ён усталёўваецца разам з Logitech Gaming Software версіі 8.55 або навейшай.</value></data>
@@ -1223,7 +1223,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge працягвае працаваць, калі вы націскаеце «Закрыць» або Alt+F4. Каб выйсці, выберыце «Выхад» у меню сістэмнага трэя.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Пры згортванні акна PadForge застаецца ў вобласці апавяшчэнняў, а не на панэлі задач.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Запускае PadForge у сістэмным трэі або згорнутым на панэлі задач, калі выключана «Згортваць у сістэмны трэй». Праграма працуе і прызначае ўвод як звычайна.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Аўтаматычна запускаць PadForge пры ўваходзе ў Windows. Пакуль гэта ўключана, PadForge таксама запускаецца без запыту Windows з ярлыка, скрыпту або іншай праграмы.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Аўтаматычна запускаць PadForge пры ўваходзе ў Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge працуе з {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge не змог стварыць блакіроўку, якая не дазваляе запускаць больш за адну копію, таму не запусціўся.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Заўсёды паказваць у сістэмным трэі</value></data>
@@ -1710,10 +1710,10 @@
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>Порт экрана не адкрыўся. Закрыйце Flydigi Space Station і адпраўце яшчэ раз.</value></data>
   <data name="FlydigiScreen_Fail_NoReply" xml:space="preserve"><value>Экран перастаў адказваць. Выключыце і ўключыце кантролер яго ўласным пераключальнікам і адпраўце яшчэ раз.</value></data>
   <data name="FlydigiScreen_Fail_Refused" xml:space="preserve"><value>Экран адхіліў выяву. Адпраўце яшчэ раз.</value></data>
-  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Кантролер не вярнуўся як кантролер Xbox 360, таму нічога не адпраўлена. Вярніце яго ў рэжым DInput ўласным пераключальнікам і адпраўце яшчэ раз.</value></data>
-  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Адключыце ўсе іншыя кантролеры Xbox 360 і адпраўце яшчэ раз. Змена драйвера закранула б і іх. Кантролер, які застаўся ў рэжыме Xbox, вяртаецца ў рэжым DInput ўласным пераключальнікам.</value></data>
-  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Кантролер у рэжыме Xbox не адказаў як Apex 4, таму нічога не адпраўлена, і Windows атрымала яго назад. Вярніце яго ў рэжым DInput ўласным пераключальнікам.</value></data>
-  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows не перанесла кантролер на WinUSB, таму нічога не адпраўлена. Вярніце яго ў рэжым DInput ўласным пераключальнікам.</value></data>
+  <data name="FlydigiScreen_Fail_NoXboxPad" xml:space="preserve"><value>Кантролер не вярнуўся як кантролер Xbox 360, таму нічога не адпраўлена. Вярніце яго ў рэжым DInput уласным пераключальнікам і адпраўце яшчэ раз.</value></data>
+  <data name="FlydigiScreen_Fail_OtherXboxPads" xml:space="preserve"><value>Адключыце ўсе іншыя кантролеры Xbox 360 і адпраўце яшчэ раз. Змена драйвера закранула б і іх. Кантролер, які застаўся ў рэжыме Xbox, вяртаецца ў рэжым DInput уласным пераключальнікам.</value></data>
+  <data name="FlydigiScreen_Fail_NotApex4" xml:space="preserve"><value>Кантролер у рэжыме Xbox не адказаў як Apex 4, таму нічога не адпраўлена, і Windows атрымала яго назад. Вярніце яго ў рэжым DInput уласным пераключальнікам.</value></data>
+  <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows не перанесла кантролер на WinUSB, таму нічога не адпраўлена. Вярніце яго ў рэжым DInput уласным пераключальнікам.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Спынена. Перад новай адпраўкай выключыце і ўключыце кантролер яго ўласным пераключальнікам.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Порт экрана не адкрыўся, таму нічога не адпраўлена. Выключыце і ўключыце кантролер яго ўласным пераключальнікам і адпраўце яшчэ раз.</value></data>
   <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>У выяве больш кадраў, чым змяшчае экран гэтага кантролера.</value></data>
@@ -2071,8 +2071,8 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Падсветка</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Падсветка</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Задайце асноўны колер светлавой панэлі і яе рэакцыю на гук на прызначаным фізічным кантролеры. Запісы гульні заўсёды маюць перавагу. Налады карыстальніка дзейнічаюць, калі гульня не кіруе светлавой панэллю.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>У рэжыме «Нумар гульца» геймпад у спакоі паказвае нумар гульца свайго віртуальнага кантролера: колер гульца Sony на светлавой панэлі (1 сіні, 2 чырвоны, 3 зялёны, 4 ружовы) і адпаведныя індыкатары гульца на DualSense. Усе прылады на адным віртуальным кантролеры паказваюць адзін і той жа нумар. Гульня пераймае кіраванне, калі запісвае падсветку. Любы іншы рэжым, абраны тут, замяняе колер гульца, а «Выключана» цалкам гасіць святло.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Задайце асноўны колер светлавой панэлі і яе рэакцыю на гук на прызначаным фізічным кантролеры. Налады карыстальніка дзейнічаюць, калі гульня не кіруе светлавой панэллю.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>У рэжыме «Нумар гульца» геймпад у спакоі паказвае нумар гульца свайго віртуальнага кантролера: колер гульца Sony на светлавой панэлі (1 сіні, 2 чырвоны, 3 зялёны, 4 ружовы) і адпаведныя індыкатары гульца на DualSense. Усе прылады на адным віртуальным кантролеры паказваюць адзін і той жа нумар. Любы іншы рэжым, абраны тут, замяняе колер гульца, а «Выключана» цалкам гасіць святло.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Гэты віртуальны кантролер падсвечвае прыладу ў тых жа рэжымах, што і светлавая панэль DualSense, з наладамі толькі для гэтага кантролера. На віртуальным кантролеры PlayStation гульня, якая запісвае светлавую панэль, пераймае кіраванне так жа, як на DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Кіраваць падсветкай гэтай прылады</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Кіраванне падсветкай</value></data>
@@ -2125,7 +2125,7 @@
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>дыванкі для мышы, гарнітуры і падстаўкі для гарнітур</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Гульні пераймаюць кіраванне, калі запісваюць падсветку.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Захоўваць колер гульні</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Як доўга гэтая прылада захоўвае падсветку, зададзеную гульнёй. Час лічыцца ад апошняга вываду гульні любога віду, уключна з вібрацыяй. Потым вяртаецца колер гульца. «Да закрыцця гульні» захоўвае падсветку, пакуль праграма гульні не завершыцца. Калі PadForge не можа вызначыць, што гэта за праграма, падсветка захоўваецца 15 секунд.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Як доўга гэтая прылада захоўвае падсветку, зададзеную гульнёй. Час лічыцца ад апошняга вываду гульні любога віду, уключна з вібрацыяй. Потым вяртаецца колер гульца. «Да закрыцця гульні» захоўвае падсветку, пакуль працуе праграма гульні, і не менш за 15 секунд пасля апошняга вываду гульні. Калі PadForge не можа вызначыць, што гэта за праграма, падсветка захоўваецца гэтыя 15 секунд.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Да закрыцця гульні</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Увядзіце шасцізначны шаснаццатковы колер (RRGGBB або #RRGGBB) і націсніце Enter або пстрыкніце па-за полем, каб ужыць.</value></data>
@@ -3263,9 +3263,9 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Паскарэнне</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Узмацненне, якое залежыць ад хуткасці. 0 = выключана (лінейнае маштабаванне). Большыя значэнні пакідаюць павольныя рухі без змен і ўзмацняюць хуткія. Карысна, каб спалучаць дакладнае прыцэльванне з хуткімі паваротамі.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Крывая выхаду</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Змяняе форму водгуку. «Лінейная» = без змен. «Агрэсіўная» = x² (павольнае застаецца павольным, хуткае ўзмацняецца). «Мяккая» = √x (павольнае ўзмацняецца, хуткае насычаецца). Wide / ExtraWide («Шырокая» / «Вельмі шырокая») знаходзяцца паміж агрэсіўнай і насычанай. Спалучаецца з паскарэннем.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Змяняе форму водгуку. «Лінейная» = без змен. «Агрэсіўная» = x² (павольнае застаецца павольным, хуткае ўзмацняецца). «Мяккая» = √x (павольнае ўзмацняецца, хуткае насычаецца). «Шырокая» / «Вельмі шырокая» знаходзяцца паміж агрэсіўнай і насычанай. Спалучаецца з паскарэннем.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Адзінкі</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Адзінкі адлюстравання адчувальнасці. «Множнік» паказвае ўнутраны маштаб × (1 = база). DegPerScreenTurn (у стылі Steam) паказвае градусы фізічнага павароту кантролера на адзін поўны паварот экрана.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Адзінкі адлюстравання адчувальнасці. «Множнік» паказвае ўнутраны маштаб × (1 = база). «Градусы на паварот экрана» (у стылі Steam) паказвае градусы фізічнага павароту кантролера на адзін поўны паварот экрана.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Парог лёгкага прыцэльвання</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Адхіленне стыка актывацыі (0–100%), ніжэй за якое выхад гіраскопа абнуляецца. 0 = заўсёды ўключана. Адчуванне, як у Steam з «гіраскопам падчас прыцэльвання». Гіраскоп працуе, толькі калі гэты стык адхілены далей за парог.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Гіраскоп</value></data>
@@ -4451,7 +4451,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Выберыце гукавыя файлы для пакета</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Макрас</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Макрас, які запускае гэтая ячэйка. Пакуль ячэйка актывавана, дзейнічае ўласны рэжым запуску макраса.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Меню, якое адкрывае гэтая ячэйка. Гэтае меню закрываецца, а выбранае адкрываецца так, нібы націснулі яго «Адкрываецца праз». Выбранае меню закрываецца паводле ўласных налад. Пакуль яго слой неактыўны, ячэйка нічога не робіць.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Меню, якое адкрывае гэтая ячэйка. Гэтае меню закрываецца, а выбранае адкрываецца так, нібы націснулі яго «Адкрываецца праз». Выбранае меню закрываецца паводле ўласных налад. Пакуль яго слой неактыўны, ячэйка нічога не робіць. Меню са стылем «Радыяльнае кола», «Сэнсарная сетка» або «Хот-бар» адкрываецца, толькі калі прылада на гэтым слоце можа ім кіраваць.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Выберыце значок гэтай ячэйкі: эмодзі, элемент з пакета значкоў або файл выявы.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Без значка</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Выберыце значок</value></data>
@@ -4635,7 +4635,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions і DependencyInjection.Abstractions, на якіх пабудаваны MCP C# SDK, ад Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Матэрыялы па «Аддаленай гульні»</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Тое, як Аддаленая гульня перадае відарыс і гук, прымае ўвод і ўсталёўвае злучэнне, прачытана з Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) і яго nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) і ZeroTier (MPL-2.0). Толькі дакументацыя, код не пастаўляецца.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Тое, як Аддаленая гульня перадае відарыс і гук, прымае ўвод і ўсталёўвае злучэнне, прачытана з Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) і яго nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) і ZeroTier (MPL-2.0). Толькі дакументацыя, код не пастаўляецца.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Матэрыялы па RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Накладкі, што паказваюцца праз RivaTuner Statistics Server, запісаныя ў раскладцы файла RTSSSharedMemory.h з RivaTuner SDK (ліцэнзія не апублікавана) так, як іх запісваюць CapFrameX (MIT) і RTSSSharedMemoryNET (LGPL-3.0), і так, як імі кіруюць Handheld Companion і steam-deck-tools (CC BY-NC-SA 4.0). Толькі дакументацыя, код не пастаўляецца.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Матэрыялы па подпісе праграм</value></data>
@@ -4912,7 +4912,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Пераключыць на слой {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Пераключае гэты слот на выбраны слой. Слой застаецца актыўным да наступнага пераключэння, актыватара «Фіксацыя» або «Цыкл» ці змены профілю. «Базавы» вяртае да базавага слоя. Абмяжуйце гэты макрас слоем вышэй, каб адна і тая ж кнопка пераключала па-рознаму ў розных слаях.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Адкрыць меню: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Адкрывае адно з меню гэтага слота так, нібы націснулі яго «Адкрываецца праз». Меню, якое было адкрыта на гэтым слоце, закрываецца, а новае закрываецца паводле ўласных налад. Пакуль яго слой неактыўны, нічога не адбываецца.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Адкрывае адно з меню гэтага слота так, нібы націснулі яго «Адкрываецца праз». Меню, якое было адкрыта на гэтым слоце, закрываецца, а новае закрываецца паводле ўласных налад. Пакуль яго слой неактыўны, нічога не адбываецца. Меню са стылем «Радыяльнае кола», «Сэнсарная сетка» або «Хот-бар» адкрываецца, толькі калі прылада на гэтым слоце можа ім кіраваць.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED кнопкі Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Свячэнне кнопкі Guide або Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Яркасць падсветкі кнопкі Guide або Home. Кантролеры Xbox One і навейшыя прымаюць яе па USB. Steam Controller 2015 года прымае яе пры любым падключэнні, і ўсе Steam Controller маюць адну агульную яркасць. Switch Pro Controller і правыя Joy-Con (асобна, у пары або ў зараднай ручцы) прымаюць яе пры любым падключэнні.</value></data>
@@ -5318,7 +5318,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Dashboard_MenuOverlay" xml:space="preserve"><value>Накладка меню</value></data>
   <data name="Dashboard_Overlays" xml:space="preserve"><value>Накладкі</value></data>
   <data name="Dashboard_OverlaysDescription" xml:space="preserve"><value>Экранныя індыкатары, якія PadForge паказвае падчас гульні. Выключэнне індыкатара ніколі не змяняе паводзіны, толькі тое, ці паказваецца ён.</value></data>
-  <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Усплывае слой зруху</value></data>
+  <data name="Dashboard_ShiftLayerFlyout" xml:space="preserve"><value>Усплываючая панэль слоя зруху</value></data>
   <data name="Dashboard_ProfileOverlay" xml:space="preserve"><value>Накладка пераключэння профілю</value></data>
   <data name="Dashboard_ControllersOverlay" xml:space="preserve"><value>Кантролеры ўключаны або выключаны</value></data>
   <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Накладка адключэння прылады</value></data>
@@ -5479,7 +5479,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="MacroAction_Type_HeadphoneVolumeDown" xml:space="preserve"><value>Панізіць гучнасць навушнікаў</value></data>
   <data name="MacroAction_HeadphoneVolumeUp_Tooltip" xml:space="preserve"><value>Павышае гучнасць гнязда гарнітуры кантролера на 10%.</value></data>
   <data name="MacroAction_HeadphoneVolumeDown_Tooltip" xml:space="preserve"><value>Паніжае гучнасць гнязда гарнітуры кантролера на 10%.</value></data>
-  <data name="Pad_Audio_Crossfeed" xml:space="preserve"><value>Крослфід</value></data>
+  <data name="Pad_Audio_Crossfeed" xml:space="preserve"><value>Кросфід</value></data>
   <data name="Pad_Audio_Crossfeed_Tooltip" xml:space="preserve"><value>Падмешвае трохі кожнага канала ў другі, як гук ад калонак даходзіць да абодвух вушэй. Змякчае рэзка панарамаваны гук гульні ў навушніках. Не ўжываецца на шляхах дынамікаў, якія нясуць монамікс.</value></data>
   <data name="Pad_Audio_Crossfeed_Off" xml:space="preserve"><value>Выкл.</value></data>
   <data name="Pad_Audio_Crossfeed_Low" xml:space="preserve"><value>Нізкі</value></data>
@@ -5742,8 +5742,8 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Увод, які кіруе гэтым меню, чытаецца з фізічных кантролераў, прызначаных слоту. Калі радок пад Адкрываецца праз паведамляе пра гэта, ён адкрывае і меню: стык, калі яго адхіліць за мёртвую зону ўключэння, сэнсарная панэль пры дотыку.</value></data>
   <data name="Menu_IconScale" xml:space="preserve"><value>Памер значка</value></data>
   <data name="Menu_IconScale_Tip" xml:space="preserve"><value>Памер значка адносна звычайнага памеру значкоў меню, ад 25% да 200%. Ачыстка значка скідае яго на 100%.</value></data>
-  <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Утрымлівае прывязку вылучанай ячэйкі, пакуль утрымліваецца «Увод пстрычкі». Вылучаны цэнтр радыяльнага меню можа спрацаваць, пакуль стык у спакоі.</value></data>
-  <data name="Menu_Fire_ClickRelease_LayerHold_Desc" xml:space="preserve"><value>Спрацоўвае адзін раз, калі «Увод пстрычкі» адпускаецца. Калі паверхня адпускаецца ў той жа момант, спрацоўвае папярэдні выбар.</value></data>
+  <data name="Menu_Fire_Click_LayerHold_Desc" xml:space="preserve"><value>Утрымлівае прывязку вылучанай ячэйкі, пакуль утрымліваецца «Увод націску». Вылучаны цэнтр радыяльнага меню можа спрацаваць, пакуль стык у спакоі.</value></data>
+  <data name="Menu_Fire_ClickRelease_LayerHold_Desc" xml:space="preserve"><value>Спрацоўвае адзін раз, калі «Увод націску» адпускаецца. Калі паверхня адпускаецца ў той жа момант, спрацоўвае папярэдні выбар.</value></data>
   <data name="Menu_Fire_TouchRelease_LayerHold_Desc" xml:space="preserve"><value>Спрацоўвае адзін раз, калі вы адрываеце палец або вяртаеце стык унутр мёртвай зоны ўключэння, пакуль меню застаецца адкрытым. Выхад са слоя таксама фіксуе выбар, які яшчэ кіруецца.</value></data>
   <data name="Menu_Fire_Always_LayerHold_Desc" xml:space="preserve"><value>Утрымлівае прывязку, пакуль яе ячэйка вылучана. Цэнтр радыяльнага меню можа спрацаваць адразу пры адкрыцці слоя.</value></data>
   <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>Націскі напрамкаў перабіраюць ячэйкі і запускаюць кожную новую вылучаную ячэйку, без «Рэжым запуску» і «Увод націску». Стыль «Хот-бар» перамяшчае вылучэнне без запуску і запускае праз свой элемент «Запуск».</value></data>
@@ -6074,7 +6074,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Ds3Pair_Step_Write" xml:space="preserve"><value>Запісваецца ў кантролер адрас Bluetooth гэтага ПК…</value></data>
   <data name="Ds3Pair_Step_Register" xml:space="preserve"><value>Кантролер рэгіструецца ў Bluetooth Windows…</value></data>
   <data name="Ds3Pair_Step_Restart" xml:space="preserve"><value>Перазапускаецца Bluetooth…</value></data>
-  <data name="Ds3Pair_FaultAccess" xml:space="preserve"><value>Спалучэнне спынена: Windows адмовіла PadForge ў доступе да кантролера або налад Bluetooth. Падрабязнасці ёсць у журнале дыягностыкі.</value></data>
+  <data name="Ds3Pair_FaultAccess" xml:space="preserve"><value>Спалучэнне спынена: Windows адмовіла PadForge у доступе да кантролера або налад Bluetooth. Падрабязнасці ёсць у журнале дыягностыкі.</value></data>
   <data name="Ds3Pair_FaultDevice" xml:space="preserve"><value>Спалучэнне спынена: не ўдалося прачытаць або запісаць даныя кантролера ці радыёмодуля Bluetooth. Падрабязнасці ёсць у журнале дыягностыкі.</value></data>
   <data name="Ds3Pair_FaultOther" xml:space="preserve"><value>Спалучэнне спынілася на памылцы, якой PadForge не чакаў. Падрабязнасці ёсць у журнале дыягностыкі.</value></data>
   <data name="KeyboardScreens_Status_ArxNoLibrary" xml:space="preserve"><value>патрэбна Logitech Gaming Software версіі 8.52 або новай</value></data>
@@ -6270,7 +6270,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="TwitchChat_Skip" xml:space="preserve"><value>Прапусціць</value></data>
   <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Спыняе каманду, што выконваецца. Пачынаецца наступная ў чарзе.</value></data>
   <data name="TwitchChat_ClearLine" xml:space="preserve"><value>Ачысціць чаргу</value></data>
-  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Скідае каманды, якія чакаюць у чарзе. Бягучая дагульвае.</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Скідае каманды, якія чакаюць у чарзе. Бягучая завяршаецца.</value></data>
   <data name="TwitchChat_EndClaim" xml:space="preserve"><value>Скончыць кіраванне</value></data>
   <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>Завяршае адзіночнае кіраванне, якое гледач узяў камандай !claim.</value></data>
   <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>Увядзіце назву свайго канала.</value></data>
@@ -6471,7 +6471,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>Накладка паказвае гадзіны і хвіліны з моманту, калі актыўны профіль уключыўся. Профіль, звязаны з праграмай гульні, уключаецца пры яе запуску, таму лічыцца час гэтага сеанса. Пры профілі «Па змаўчанні» лік ідзе з запуску рухавіка.</value></data>
   <data name="KeyboardScreen_Hint_Picture_Overlay" xml:space="preserve"><value>Накладка паказвае выбраную вамі выяву, якая запаўняе яе акно з захаваннем прапорцый. Пры маштабе вышэй за 100 працэнтаў паказваецца частка выявы, напрыклад карты. Гэтую частку перасоўвае макрас «Зрух выявы экрана клавіятуры», а таксама перацягванне левай кнопкай мышы, пакуль PadForge знаходзіцца на пярэднім плане.</value></data>
   <data name="KeyboardScreen_Hint_Stopwatch_Overlay" xml:space="preserve"><value>Накладка паказвае секундамер, які макрас «Секундамер» запускае, прыпыняе і скідае. Гэта той жа секундамер, што паказваюць усе экраны клавіятуры.</value></data>
-  <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>Накладка паказвае колер светлавой панэлі DualShock 4 або DualSense ў слоце, які вы тут выбралі, або ў слоце з найменшым нумарам, у якога ёсць колер. Пакуль колер не дасягнуў светлавой панэлі, яна нічога не паказвае.</value></data>
+  <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>Накладка паказвае колер светлавой панэлі DualShock 4 або DualSense у слоце, які вы тут выбралі, або ў слоце з найменшым нумарам, у якога ёсць колер. Пакуль колер не дасягнуў светлавой панэлі, яна нічога не паказвае.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Накладка паказвае спіс прызначаных прылад, якія не падключаны, пад назвамі са старонкі «Прылады», а калі ўсе на месцы, піша «Усё падключана».</value></data>
   <data name="Dashboard_ScreenOverlay_Number_Format" xml:space="preserve"><value>Накладка экрана {0}</value></data>
   <data name="Dashboard_ScreenOverlayAdd" xml:space="preserve"><value>Дадаць накладку</value></data>
@@ -6568,13 +6568,13 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD трымае свае прыцэлы ў сваіх наладах, а не ў канфігурацыі. Наладзьце свой на старонцы «Прыцэл».</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Дрыжанне і трасенне стыкаў не перанесліся.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Кропкі аналагавага зрабатання клавіш не перанесліся.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD адпраўляў гэты кантролер на іншую прыладу праз адаптар. PadForge ўзнаўляе яго на гэтым ПК, а Аддаленая сувязь адпраўляе яго на іншы ПК з PadForge.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD адпраўляў гэты кантролер на іншую прыладу праз адаптар. PadForge выкарыстоўвае яго на гэтым ПК, а Аддаленая сувязь адпраўляе яго на іншы ПК з PadForge.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge чытае два стыкі, а тут названы трэці.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Эмуляцыя руля не перанеслася. Прызначце руль у раздзеле «Прызначэнні».</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Гэты профіль называе асаблівае дзеянне, якога няма ў Actions.xml побач з яго папкай Profiles: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Гэта налада не перанеслася: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD не пускаў гэтыя ўводы ў Windows. Уключыце Паглынаць прызначаныя ўводы для {0} на старонцы Прылады: гэта спыніць тыя, што прызначае гэты профіль.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Прымяняецца, калі стык вяртаецца ў цэнтр або пласт заканчваецца. Кнопка Ужыць у reWASD не выкарыстоўваецца.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Прымяняецца, калі адпусціць элемент кіравання або калі слой заканчваецца. Кнопка Ужыць у reWASD не выкарыстоўваецца.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Гэты файл трымае два кантролеры асобна. У PadForge гэтыя прызначэнні выконвае любы кантролер на слоце.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Хуткасць руху або рэзкі рух не перанеслася.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Гэтыя налады не перанесліся. Задайце іх у раздзеле «Рух і сэнсар».</value></data>
@@ -6762,7 +6762,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Любы ўвод на прыладзе, прызначанай гэтаму слоту, уключна з жэстам сэнсарнай панэлі або ячэйкай меню, або два ўводы разам. Той самы ўвод закрывае клавіятуру, калі яго не выкарыстоўвае таксама які-небудзь элемент кіравання клавіятурай. Пустое поле значыць, што ў яе няма ўласнага ўводу, які б яе адкрываў.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Скінуць «Адкрываецца праз»</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Адкрываць для тэкставых палёў</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>У праграмах Windows і браўзерах, без кнопкі. Гульні малююць свае тэкставыя палі, таму ў гульні клавіятура адкрываецца ўводам вышэй або яго слоем, калі ўключана Слой трымае меню адкрытым.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>У праграмах Windows і браўзерах, без кнопкі. Гульні малююць свае тэкставыя палі, і такія палі не адкрываюць клавіятуру.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Крыжавіна</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Асноўныя кнопкі</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Элементы кіравання клавіятурай</value></data>
@@ -6903,7 +6903,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>Скапіравана.</value></data>
   <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>Не скапіравана. Windows не дазволіла PadForge скарыстацца буферам абмену.</value></data>
   <data name="Extras_Automation_Message_Format" xml:space="preserve"><value>Падключыся да PadForge, мапера кантролераў на маім ПК. Гэта лакальны сервер MCP, які працуе праз stdio: каманда {0}, з аргументам --mcp. Налады ў выглядзе JSON: {1} Пасля падключэння спачатку выклікай яго інструмент status, а потым спытай мяне, што я хачу наладзіць, напрыклад: «Пакажы, дзе супаставіць трыгеры майго кантролера.»</value></data>
-  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>«Аўтаматызацыя» у PadForge цяпер выключана: спачатку ўключыце яе ў PadForge ў раздзеле «Дадаткова», «Аўтаматызацыя».</value></data>
+  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>«Аўтаматызацыя» у PadForge цяпер выключана: спачатку ўключыце яе ў PadForge у раздзеле «Дадаткова», «Аўтаматызацыя».</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>Дазволеныя праграмы</value></data>
   <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>Праграма, якой патрэбны «Чытанне» або вышэй, пытаецца адзін раз, пры першым падключэнні, і атрымлівае ўзровень, які просіць, але не вышэй за ўзровень вышэй. Памочнік, якога вы дадалі вышэй, дазволены гэтым.</value></data>
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}. {1}. {2}</value></data>
@@ -7103,7 +7103,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Web_SignIn_Moves" xml:space="preserve"><value>Гэтая старонка пяройдзе далей сама, як толькі вы адкажаце на ПК.</value></data>
   <data name="Web_SignIn_LocalWarning" xml:space="preserve"><value>Гэты ўваход вяртаецца да праграмы на вашым ПК, і любая праграма там можа заняць гэты адрас.</value></data>
   <data name="Web_SignIn_NotAccepting" xml:space="preserve"><value>PadForge цяпер не прымае новага вэб-памочніка. На вашым ПК адкрыйце PadForge, перайдзіце ў «Дадаткова», «Аўтаматызацыя» і пад «Памочнікі ў вэбе» націсніце «Пачаць прыём». Потым увайдзіце зноў.</value></data>
-  <data name="Web_SignIn_CannotGoOn" xml:space="preserve"><value>Гэты ўваход нельга працягнуць. Дадайце адрас PadForge ў памочніку зноў і ўвайдзіце.</value></data>
+  <data name="Web_SignIn_CannotGoOn" xml:space="preserve"><value>Гэты ўваход нельга працягнуць. Дадайце адрас PadForge у памочніку зноў і ўвайдзіце.</value></data>
   <data name="Web_SignIn_Expired" xml:space="preserve"><value>Гэты ўваход завершаны. Увайдзіце зноў з памочніка.</value></data>
   <data name="Web_Helper_Why_NotStarted" xml:space="preserve"><value>Windows не запусціла яе</value></data>
   <data name="Web_Helper_Why_Ended_Format" xml:space="preserve"><value>яна завяршылася з кодам {0}</value></data>
@@ -7116,7 +7116,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Extras_Automation_Scripts_Installed" xml:space="preserve"><value>Усталяваныя копіі</value></data>
   <data name="Extras_Automation_Scripts_RemoveAll" xml:space="preserve"><value>Прыбраць усе</value></data>
   <data name="Extras_Automation_Scripts_Removed" xml:space="preserve"><value>Прыбрана.</value></data>
-  <data name="Extras_Automation_Scripts_State_Current_Format" xml:space="preserve"><value>Бібліятэка PadForge ўсталявана для {0} і актуальная. Скрыпт пачынаецца з {1}.</value></data>
+  <data name="Extras_Automation_Scripts_State_Current_Format" xml:space="preserve"><value>Бібліятэка PadForge усталявана для {0} і актуальная. Скрыпт пачынаецца з {1}.</value></data>
   <data name="Extras_Automation_Scripts_State_Older_Format" xml:space="preserve"><value>Бібліятэка PadForge для {0} адрозніваецца ад копіі ў гэтым PadForge.</value></data>
   <data name="Extras_Automation_Scripts_State_Missing_Format" xml:space="preserve"><value>Бібліятэка PadForge не ўсталявана для {0}.</value></data>
   <data name="Extras_Automation_Scripts_State_CurrentOlder_Format" xml:space="preserve"><value>Бібліятэка PadForge актуальная для {0}. Копія для {1} адрозніваецца ад копіі ў гэтым PadForge.</value></data>
@@ -7385,8 +7385,8 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>кожны кірунак утрымліваецца, пакуль ён націснуты (аналагавая эмуляцыя Steam уключае і выключае яго імпульсамі, якія даўжэйшыя пры большым адхіленні)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>актыватар мяккага націску на ўводзе без аналагавага чытання (Steam ніколі яго не запускае)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>У reWASD {0} усё роўна трапляе ў Windows, бо файл прызначае яго без скасавання. Калі ўключана Паглынаць прызначаныя ўводы, PadForge яго стрымлівае.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Яго падменю сталі асобнымі меню. Кожнае адкрываецца, калі адпусціць стык на яго слоце.</value></data>
-  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows фармуе {0} радыяльнага стыка па вуглу націску. Картка налад стыка ў PadForge прамы націск праводзіць аднолькава, а дыяганальны па-іншаму.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Яго падменю сталі асобнымі меню. Кожнае адкрываецца, калі адпусціць элемент кіравання на яго слоце.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows фармуе {0} радыяльнага стыка па вуглу націску. Картка налад стыка ў PadForge прамы націск апрацоўвае аднолькава, а дыяганальны па-іншаму.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows памяншае мёртвую зону гіраскопа на кожнай восі ў залежнасці ад вугла руху. PadForge здымае мёртвую зону на кожнай восі цалкам, таму прамы рух працуе аднолькава, а павольны дыяганальны пачынаецца пазней.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Пласты па-рознаму наладжваюць {0}, таму кожны захоўвае ўласную наладу, а крывая пераносіцца як бліжэйшая ступенная крывая.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX захоўвае гэта як {0} і не публікуе, што азначаюць яго лічбы.</value></data>

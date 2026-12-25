@@ -4,6 +4,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading;
 using PadForge.Common.Input.ScreenColor;
+using PadForge.Engine.RemotePlay.Link;
 using PadForge.Engine.RemotePlay.Media;
 using PadForge.Services.RemotePlay.Picture;
 using PadForge.Services.RemotePlay.Watch;
@@ -221,13 +222,29 @@ namespace PadForge.Tests
         //  The card, and then the processor
         // ─────────────────────────────────────────────
 
+        /// <summary>HEVC goes to the graphics card's own decoder, which the software
+        /// renderer has none of. H.264 goes to Windows' own.</summary>
+        [Fact]
+        public void EachCodec_HasItsDecoder()
+        {
+            using var gpu = Card.Renderer();
+            var none = Assert.Throws<NotSupportedException>(() => WatchDecoder.Make(gpu, PictureCodec.Hevc, false));
+            Assert.Equal("the graphics card decodes no video", none.Message);
+            using var decoder = WatchDecoder.Make(gpu, PictureCodec.H264, true);
+            Assert.IsType<WindowsDecoder>(decoder);
+        }
+
         /// <summary>Counts what is asked of it and does what the test
         /// says.</summary>
-        private sealed class MadeUpDecoder(Func<byte, bool> decode) : IPictureDecoder
+        private sealed class MadeUpDecoder(Func<byte, bool> decode, Action closing = null) : IPictureDecoder
         {
             public bool Gone;
             public bool Decode(ReadOnlySpan<byte> bytes, WatchPicture into) => decode(bytes[0]);
-            public void Dispose() => Gone = true;
+            public void Dispose()
+            {
+                closing?.Invoke();
+                Gone = true;
+            }
         }
 
         /// <summary>A PC without a graphics driver, or with a card that has no
@@ -412,11 +429,34 @@ namespace PadForge.Tests
         //  HEVC, and then H.264
         // ─────────────────────────────────────────────
 
-        /// <summary>HEVC is over at its first failure, because the other PC has
-        /// H.264 for this one. It is not asked for a key frame in HEVC before
-        /// that. What it had sent in HEVC until it heard of it is passed over. The
-        /// card is not left for the processor by this, and the next device of the
-        /// same card knows about it.</summary>
+        /// <summary>What the made-up graphics card takes in HEVC.</summary>
+        private static readonly LinkCodec s_hevc = new(PictureCodec.Hevc, 4096, 2304);
+
+        /// <summary>A decoder for HEVC that gives nothing for its pictures is left
+        /// as well, and the other PC is asked for H.264.</summary>
+        [Fact]
+        public void HevcThatStaysSilent_IsLeftForH264()
+        {
+            using var card = new Card();
+            using var picture = new WatchPicture();
+            int taken = 0;
+            using var decoder = new WatchDecoder(() => { }, (_, codec, _) => new MadeUpDecoder(_ => codec == PictureCodec.H264 || ++taken > 8), _ => s_hevc);
+            decoder.Use(card.Gpu);
+            for (int n = 1; n <= WatchDecoder.MostSilent + 1; n++)
+            {
+                Assert.Equal(s_hevc, decoder.Hevc);
+                Assert.False(decoder.Decode([1], PictureCodec.Hevc, true, picture, n));
+            }
+            Assert.Equal(default, decoder.Hevc);
+            Assert.True(decoder.Decode([1], PictureCodec.H264, true, picture, 10));
+            Assert.False(decoder.OnProcessor);
+        }
+
+        /// <summary>HEVC is left at a failure, because the other PC has H.264 for
+        /// this one. It is not asked for a key frame in HEVC before that. What it
+        /// had sent in HEVC until it heard of it is passed over. The card is not
+        /// left for the processor by this, and the next device of the same card
+        /// knows about it.</summary>
         [Fact]
         public void HevcThatFails_IsLeftForH264()
         {
@@ -432,16 +472,16 @@ namespace PadForge.Tests
             }, _ =>
             {
                 looked++;
-                return (4096, 2304);
+                return s_hevc;
             });
             decoder.Use(card.Gpu);
-            Assert.Equal((4096, 2304), decoder.Hevc);
+            Assert.Equal(s_hevc, decoder.Hevc);
             asked = 0;
 
             Assert.True(decoder.Decode([1], PictureCodec.Hevc, true, picture, 1));
             Assert.True(decoder.Decode([2], PictureCodec.Hevc, false, picture, 2));
             Assert.False(decoder.Decode([0xFF], PictureCodec.Hevc, false, picture, 3));
-            Assert.Equal((0, 0), decoder.Hevc);
+            Assert.Equal(default, decoder.Hevc);
             Assert.True(opened[0].Decoder.Gone);
             Assert.False(decoder.Decode([4], PictureCodec.Hevc, false, picture, 4));
             Assert.False(decoder.Decode([5], PictureCodec.Hevc, true, picture, 5));
@@ -452,25 +492,282 @@ namespace PadForge.Tests
 
             decoder.Use(card.Gpu);
             decoder.Prepare(8);
-            Assert.Equal((0, 0), decoder.Hevc);
+            Assert.Equal(default, decoder.Hevc);
             Assert.Equal((3, PictureCodec.H264, 1), (opened.Count, opened[^1].Codec, looked));
         }
 
+        /// <summary>Opens made-up decoders and keeps them all. The byte 0xFF is
+        /// a picture they fail at.</summary>
+        private static WatchDecoder Decoder(List<(PictureCodec Codec, bool Processor, MadeUpDecoder Decoder)> opened, Func<StreamGpu, LinkCodec> most = null)
+            => new(() => { }, (_, codec, processor) =>
+            {
+                var made = new MadeUpDecoder(b => b != 0xFF ? true : throw new InvalidOperationException("SubmitDecoderBuffers 0x80004005"));
+                opened.Add((codec, processor, made));
+                return made;
+            }, most ?? (_ => s_hevc));
+
+        /// <summary>The other PC may have no encoder for HEVC. The decoder for
+        /// H.264 takes a tenth of a second to open, so it is there as well when the
+        /// first picture comes, in either codec. The one that is not needed goes
+        /// after that. On another device in the middle of a watch in HEVC only that
+        /// decoder opens.</summary>
+        [Theory]
+        [InlineData(PictureCodec.Hevc)]
+        [InlineData(PictureCodec.H264)]
+        public void BothDecoders_AreOpenAheadOfTheFirstPicture(PictureCodec comes)
+        {
+            using var card = new Card();
+            using var picture = new WatchPicture();
+            var opened = new List<(PictureCodec Codec, bool Processor, MadeUpDecoder Decoder)>();
+            var decoder = Decoder(opened);
+            decoder.Use(card.Gpu);
+            decoder.Prepare(1);
+            Assert.Equal([(PictureCodec.Hevc, false), (PictureCodec.H264, false)], opened.Select(o => (o.Codec, o.Processor)));
+            decoder.Prepare(2);
+            Assert.All(opened, o => Assert.False(o.Decoder.Gone));
+
+            Assert.True(decoder.Decode([1], comes, true, picture, 3));
+            decoder.Prepare(4);
+            Assert.True(decoder.Decode([2], comes, false, picture, 5));
+            Assert.Equal([comes != PictureCodec.Hevc, comes != PictureCodec.H264], opened.Select(o => o.Decoder.Gone));
+
+            decoder.Use(card.Gpu);
+            decoder.Prepare(6);
+            Assert.Equal(comes == PictureCodec.Hevc ? 3 : 4, opened.Count);
+            decoder.Dispose();
+            Assert.All(opened, o => Assert.True(o.Decoder.Gone));
+        }
+
+        /// <summary>HEVC fails, and the other PC's H.264 is on its way. The decoder
+        /// for that is open when it comes. It is the one that was opened ahead when
+        /// HEVC failed at its first picture, and another one later.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void WhenHevcFails_TheDecoderForH264IsOpenAhead(bool atTheFirst)
+        {
+            using var card = new Card();
+            using var picture = new WatchPicture();
+            var opened = new List<(PictureCodec Codec, bool Processor, MadeUpDecoder Decoder)>();
+            using var decoder = Decoder(opened);
+            decoder.Use(card.Gpu);
+            decoder.Prepare(1);
+            if (!atTheFirst)
+            {
+                Assert.True(decoder.Decode([1], PictureCodec.Hevc, true, picture, 2));
+                decoder.Prepare(3);
+            }
+            Assert.False(decoder.Decode([0xFF], PictureCodec.Hevc, atTheFirst, picture, 4));
+            decoder.Prepare(5);
+            Assert.Equal(Enumerable.Repeat(PictureCodec.H264, atTheFirst ? 1 : 2).Prepend(PictureCodec.Hevc), opened.Select(o => o.Codec));
+            Assert.Equal((true, false), (opened[0].Decoder.Gone, opened[^1].Decoder.Gone));
+            int count = opened.Count;
+            Assert.True(decoder.Decode([6], PictureCodec.H264, true, picture, 6));
+            Assert.Equal((count, false), (opened.Count, decoder.OnProcessor));
+        }
+
+        /// <summary>HEVC fails in the middle of a watch, and the window comes to
+        /// another card before the first picture in H.264. That card may get either
+        /// codec, so both decoders are opened ahead again.</summary>
+        [Fact]
+        public void AnotherCardAfterAFailure_HasBothDecoders()
+        {
+            using var card = new Card();
+            using var other = new LostCard(card.Gpu, card.Gpu.Luid + 1);
+            using var picture = new WatchPicture();
+            var opened = new List<(PictureCodec Codec, bool Processor, MadeUpDecoder Decoder)>();
+            using var decoder = Decoder(opened);
+            decoder.Use(card.Gpu);
+            Assert.True(decoder.Decode([1], PictureCodec.Hevc, true, picture, 1));
+            Assert.False(decoder.Decode([0xFF], PictureCodec.Hevc, false, picture, 2));
+            opened.Clear();
+            decoder.Use(other.Gpu);
+            decoder.Prepare(3);
+            Assert.Equal([PictureCodec.Hevc, PictureCodec.H264], opened.Select(o => o.Codec));
+        }
+
+        /// <summary>The card has no decoder for H.264, so the processor's is at work
+        /// when something else hangs the card. That is no trouble of a decoder, and
+        /// the first one of the processor's is forgiven as ever.</summary>
+        [Fact]
+        public void ACardThatOnlyDraws_CountsForNoTrouble()
+        {
+            using var card = new Card();
+            using var picture = new WatchPicture();
+            using var decoder = new WatchDecoder(() => { }, (_, _, processor) => processor
+                ? new MadeUpDecoder(b => b != 0xFF ? true : throw new InvalidOperationException("ProcessOutput 0x80004005"))
+                : throw new NotSupportedException("none"), _ => default);
+            using (var device = new LostCard(card.Gpu) { By = StreamGpu.CardHung })
+            {
+                decoder.Use(device.Gpu);
+                decoder.Prepare(1);
+                Assert.True(decoder.OnProcessor);
+                device.Lost = true;
+                decoder.Dispose();
+            }
+            decoder.Use(card.Gpu);
+            Assert.False(decoder.Decode([0xFF], PictureCodec.H264, true, picture, 2));
+            Assert.False(decoder.Failed);
+            Assert.True(decoder.Decode([1], PictureCodec.H264, true, picture, 3));
+        }
+
+        /// <summary>The graphics card decodes HEVC and has no decoder for H.264. The
+        /// processor's is opened ahead then, and HEVC stays with the card. An N
+        /// edition of Windows has no decoder for H.264 at all, and HEVC is decoded
+        /// there all the same.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void ACardWithoutADecoderForH264_KeepsHevc(bool processors)
+        {
+            using var card = new Card();
+            using var picture = new WatchPicture();
+            var opened = new List<(PictureCodec Codec, bool Processor)>();
+            var hevc = new MadeUpDecoder(_ => true);
+            using var decoder = new WatchDecoder(() => { }, (_, codec, processor) =>
+            {
+                if (codec == PictureCodec.H264 && !(processor && processors)) throw new NotSupportedException("none");
+                opened.Add((codec, processor));
+                return codec == PictureCodec.Hevc ? hevc : new MadeUpDecoder(_ => true);
+            }, _ => s_hevc);
+            decoder.Use(card.Gpu);
+            decoder.Prepare(1);
+            var ahead = new[] { (PictureCodec.Hevc, false), (PictureCodec.H264, true) };
+            Assert.Equal(processors ? ahead : ahead[..1], opened);
+            Assert.True(decoder.Decode([1], PictureCodec.Hevc, true, picture, 2));
+            Assert.Equal((processors ? 2 : 1, false, false, s_hevc), (opened.Count, hevc.Gone, decoder.Failed, decoder.Hevc));
+        }
+
+        /// <summary>The card's decoder for HEVC failed, which may have been a
+        /// matter of a moment. HEVC is asked for again after a minute, and after two
+        /// when it fails again. The third failure is the last. The picture goes on
+        /// in H.264 meanwhile, also on another device of that card. Another card
+        /// begins anew.</summary>
+        [Fact]
+        public void HevcThatFailed_IsAskedForAgain()
+        {
+            using var card = new Card();
+            using var other = new LostCard(card.Gpu, card.Gpu.Luid + 1);
+            using var picture = new WatchPicture();
+            var opened = new List<(PictureCodec Codec, bool Processor, MadeUpDecoder Decoder)>();
+            int looked = 0;
+            LinkCodec all = s_hevc, none = default;
+            using var decoder = Decoder(opened, _ => { looked++; return all; });
+            decoder.Use(card.Gpu);
+            long now = 1;
+            for (int time = 1; time <= 3; time++)
+            {
+                Assert.True(decoder.Decode([1], PictureCodec.Hevc, true, picture, now));
+                Assert.False(decoder.Decode([0xFF], PictureCodec.Hevc, false, picture, now));
+                Assert.Equal((none, time), (decoder.Hevc, looked));
+                Assert.True(decoder.Decode([2], PictureCodec.H264, true, picture, now));
+                if (time == 2) decoder.Use(card.Gpu);
+                long due = now + time * 60 * MediaClock.Second;
+                decoder.Prepare(due - 1);
+                Assert.Equal(none, decoder.Hevc);
+                decoder.Prepare(due);
+                Assert.Equal((time < 3 ? all : none, time < 3 ? time + 1 : 3), (decoder.Hevc, looked));
+                now = due;
+            }
+            decoder.Prepare(now + 24 * 3600 * MediaClock.Second);
+            Assert.Equal((none, 3), (decoder.Hevc, looked));
+
+            decoder.Use(other.Gpu);
+            Assert.Equal((all, 4), (decoder.Hevc, looked));
+            Assert.False(decoder.Decode([0xFF], PictureCodec.Hevc, true, picture, now));
+            now += 60 * MediaClock.Second;
+            decoder.Prepare(now);
+            Assert.Equal((all, 5), (decoder.Hevc, looked));
+            // The next card comes before the second try is due, and is asked once.
+            Assert.False(decoder.Decode([0xFF], PictureCodec.Hevc, true, picture, now));
+            decoder.Use(card.Gpu);
+            decoder.Prepare(now + 24 * 3600 * MediaClock.Second);
+            Assert.Equal((all, 6), (decoder.Hevc, looked));
+        }
+
+        /// <summary>The minute is over while the driver starts again. The device that
+        /// has ended is not asked about HEVC, nor is one that the player has let go
+        /// of. The next one is, also when the former one ended while it was
+        /// asked.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void ADeviceThatHasEnded_IsNotAskedForHevc(bool meanwhile)
+        {
+            using var card = new Card();
+            using var picture = new WatchPicture();
+            var opened = new List<(PictureCodec Codec, bool Processor, MadeUpDecoder Decoder)>();
+            int looked = 0;
+            Action asks = null;
+            using var decoder = Decoder(opened, gpu =>
+            {
+                looked++;
+                asks?.Invoke();
+                return gpu.Ended ? default : s_hevc;
+            });
+            decoder.Prepare(long.MaxValue - 1);
+            long due = 1 + 60 * MediaClock.Second;
+            using (var before = new LostCard(card.Gpu))
+            {
+                decoder.Use(before.Gpu);
+                Assert.False(decoder.Decode([0xFF], PictureCodec.Hevc, true, picture, 1));
+                if (meanwhile) asks = () => before.Lost = true;
+                else before.Lost = true;
+                decoder.Prepare(due);
+                decoder.Dispose();
+                before.Gpu.Dispose();
+                decoder.Prepare(due);
+                Assert.Equal((meanwhile ? 2 : 1, default), (looked, decoder.Hevc));
+            }
+            asks = null;
+            decoder.Use(card.Gpu);
+            decoder.Prepare(due);
+            Assert.Equal((meanwhile ? 3 : 2, s_hevc), (looked, decoder.Hevc));
+        }
+
+        /// <summary>Each card is asked for itself what it takes in HEVC, and the log
+        /// has it. A device that ended meanwhile says nothing about its card. The log
+        /// has no word of it, and the next device of that card is asked
+        /// again.</summary>
+        [Fact]
+        public void EachCard_IsAskedForItself()
+        {
+            const string Gone = "26.21.14.4001", Works = "26.21.14.4002"; // no other test has these
+            static (uint, uint, Version) With(string driver) => (StreamGpu.Nvidia, 0x1C03, Version.Parse(driver));
+            using var card = new Card();
+            using LostCard first = new(card.Gpu, 1), gone = new(card.Gpu, 2) { Lost = true, Card = With(Gone) }, second = new(card.Gpu, 2) { Card = With(Works) };
+            LinkCodec takes = default;
+            var asked = new List<StreamGpu>();
+            using var decoder = Decoder(new(), gpu => { asked.Add(gpu); return takes; });
+            foreach (var device in new[] { first, first, gone, second }) decoder.Use(device.Gpu);
+            Assert.Equal(new[] { first.Gpu, gone.Gpu, second.Gpu }, asked);
+            string log = PadForge.Engine.SdlDiagLog.Snapshot();
+            Assert.Equal((false, true), (log.Contains(Gone), log.Contains(Works)));
+
+            takes = s_hevc;
+            decoder.Use(second.Gpu);
+            Assert.Equal(default, decoder.Hevc);
+            decoder.Use(first.Gpu);
+            Assert.Equal(s_hevc, decoder.Hevc);
+        }
+
         /// <summary>A card whose HEVC decoder does not even open is no reason to
-        /// show nothing.</summary>
+        /// show nothing. When the card has none, it is not asked again.</summary>
         [Fact]
         public void HevcThatDoesNotOpen_IsLeftForH264()
         {
             using var card = new Card();
             using var picture = new WatchPicture();
-            using var decoder = new WatchDecoder(() => { }, (_, codec, _) => codec == PictureCodec.Hevc ? throw new NotSupportedException("none") : new MadeUpDecoder(_ => true), _ => (4096, 2304));
+            using var decoder = new WatchDecoder(() => { }, (_, codec, _) => codec == PictureCodec.Hevc ? throw new NotSupportedException("none") : new MadeUpDecoder(_ => true), _ => s_hevc);
             decoder.Use(card.Gpu);
-            Assert.Equal((4096, 2304), decoder.Hevc);
+            Assert.Equal(s_hevc, decoder.Hevc);
             decoder.Prepare(0);
-            Assert.Equal((0, 0), decoder.Hevc);
+            Assert.Equal(default, decoder.Hevc);
             Assert.False(decoder.Decode([1], PictureCodec.Hevc, true, picture, 1));
             Assert.True(decoder.Decode([2], PictureCodec.H264, true, picture, 2));
             Assert.Equal((false, false), (decoder.OnProcessor, decoder.Failed));
+            decoder.Prepare(3600 * MediaClock.Second);
+            Assert.Equal(default, decoder.Hevc);
         }
 
         /// <summary>The window came to a graphics card that decodes smaller
@@ -488,7 +785,7 @@ namespace PadForge.Tests
             using var card = new Card();
             using var picture = new WatchPicture();
             int asked = 0;
-            using var decoder = new WatchDecoder(() => asked++, (_, _, _) => new MadeUpDecoder(b => b != Large ? true : throw new NotSupportedException("no HEVC decoder for 7680x4320")), _ => (4096, 2304));
+            using var decoder = new WatchDecoder(() => asked++, (_, _, _) => new MadeUpDecoder(b => b != Large ? true : throw new NotSupportedException("no HEVC decoder for 7680x4320")), _ => s_hevc);
             decoder.Use(card.Gpu);
             asked = 0;
             for (int n = 1; n <= large; n++)
@@ -496,7 +793,7 @@ namespace PadForge.Tests
                 Assert.False(decoder.Decode([Large], PictureCodec.Hevc, true, picture, n));
                 Assert.False(decoder.Decode([1], PictureCodec.Hevc, false, picture, n));
             }
-            Assert.Equal((goesOn ? large : WatchDecoder.MostSilent, goesOn ? (4096, 2304) : (0, 0)), (asked, decoder.Hevc));
+            Assert.Equal((goesOn ? large : WatchDecoder.MostSilent, goesOn ? s_hevc : default), (asked, decoder.Hevc));
             Assert.Equal(goesOn, decoder.Decode([1], PictureCodec.Hevc, true, picture, large + 1));
             Assert.Equal(goesOn, decoder.Decode([1], PictureCodec.Hevc, false, picture, large + 2));
             Assert.Equal((false, false), (decoder.OnProcessor, decoder.Failed));
@@ -519,7 +816,7 @@ namespace PadForge.Tests
                 var made = new MadeUpDecoder(_ => true);
                 opened.Add((codec, made));
                 return made;
-            }, _ => (4096, 2304));
+            }, _ => s_hevc);
             decoder.Use(card.Gpu);
             asked = 0;
             int now = 0;
@@ -529,7 +826,7 @@ namespace PadForge.Tests
                 Assert.True(decoder.Decode([2], codec, false, picture, ++now));
             }
             Assert.Equal([PictureCodec.Hevc, PictureCodec.H264, PictureCodec.Hevc], opened.Select(o => o.Codec));
-            Assert.Equal((0, (4096, 2304)), (asked, decoder.Hevc));
+            Assert.Equal((0, s_hevc), (asked, decoder.Hevc));
         }
 
         /// <summary>A driver that starts again was not at fault, so the card is
@@ -539,7 +836,7 @@ namespace PadForge.Tests
         {
             using var card = new Card();
             using var picture = new WatchPicture();
-            using var decoder = new WatchDecoder(() => { }, (gpu, _, _) => new MadeUpDecoder(_ => gpu.Ended ? throw new InvalidOperationException("0x887A0005") : true), _ => (4096, 2304));
+            using var decoder = new WatchDecoder(() => { }, (gpu, _, _) => new MadeUpDecoder(_ => gpu.Ended ? throw new InvalidOperationException("0x887A0005") : true), _ => s_hevc);
             using (var before = new LostCard(card.Gpu))
             {
                 decoder.Use(before.Gpu);
@@ -549,7 +846,7 @@ namespace PadForge.Tests
                 Assert.False(decoder.Decode([3], PictureCodec.Hevc, true, picture, 4));
             }
             decoder.Use(card.Gpu);
-            Assert.Equal((4096, 2304), decoder.Hevc);
+            Assert.Equal(s_hevc, decoder.Hevc);
             Assert.True(decoder.Decode([1], PictureCodec.Hevc, true, picture, 6));
         }
 
@@ -566,19 +863,24 @@ namespace PadForge.Tests
         [InlineData(0x887A0007, false)] // DXGI_ERROR_DEVICE_RESET
         public void ADecoderThatHangsTheCardTwice_IsLeft(uint reason, bool atFault)
         {
-            (int, int) all = (4096, 2304), left = atFault ? (0, 0) : all;
+            LinkCodec all = s_hevc, left = atFault ? default : all;
             using var card = new Card();
             using var picture = new WatchPicture();
             using var decoder = new WatchDecoder(() => { }, (gpu, _, _) => new MadeUpDecoder(_ => gpu.Ended ? throw new InvalidOperationException("0x887A0005") : true), _ => all);
             long now = 0;
-            // The player finds the device gone and lets go of everything. The decoder may have found it first, with its next picture.
+            // The player finds the device gone and lets go of everything. The decoder may have found it first, with its next picture. Then the key frame
+            // that it asked for may come ahead of the player's look too. All of that is one hang.
             void Hang(PictureCodec codec, bool withANextPicture)
             {
                 using var device = new LostCard(card.Gpu) { By = unchecked((int)reason) };
                 decoder.Use(device.Gpu);
                 Assert.True(decoder.Decode([1], codec, true, picture, now += 3 * MediaClock.Second));
                 device.Lost = true;
-                if (withANextPicture) Assert.False(decoder.Decode([2], codec, false, picture, now + 1));
+                if (withANextPicture)
+                {
+                    Assert.False(decoder.Decode([2], codec, false, picture, now + 1));
+                    Assert.False(decoder.Decode([3], codec, true, picture, now + 2));
+                }
                 decoder.Dispose();
             }
 
@@ -599,6 +901,72 @@ namespace PadForge.Tests
             Assert.Equal((atFault, false), (decoder.OnProcessor, decoder.Failed));
         }
 
+        /// <summary>The processor decodes H.264 already, because the card has no
+        /// decoder for that, and HEVC hangs the card. The good pictures in HEVC
+        /// between two hangs say nothing about it, so it is left at the second time.
+        /// The same goes for a card that hangs before the first picture. That card
+        /// is not asked for HEVC again.</summary>
+        [Theory]
+        [InlineData(3)]
+        [InlineData(0)]
+        public void HevcThatHangsTheCard_IsLeftAlsoBesideTheProcessor(int pictures)
+        {
+            using var card = new Card();
+            using var picture = new WatchPicture();
+            using var decoder = new WatchDecoder(() => { }, (gpu, codec, processor) => codec == PictureCodec.H264 && !processor ? throw new NotSupportedException("none")
+                : new MadeUpDecoder(_ => gpu.Ended ? throw new InvalidOperationException("0x887A0005") : true), _ => s_hevc);
+            for (int time = 1; time <= 2; time++)
+            {
+                using var device = new LostCard(card.Gpu) { By = StreamGpu.CardHung };
+                decoder.Use(device.Gpu);
+                decoder.Prepare(time);
+                Assert.Equal((true, s_hevc), (decoder.OnProcessor, decoder.Hevc));
+                for (int n = 0; n < pictures; n++) Assert.True(decoder.Decode([1], PictureCodec.Hevc, n == 0, picture, time));
+                device.Lost = true;
+                decoder.Dispose();
+            }
+            Assert.Equal(default, decoder.Hevc);
+            decoder.Use(card.Gpu);
+            decoder.Prepare(24 * 3600 * MediaClock.Second);
+            Assert.Equal(default, decoder.Hevc);
+        }
+
+        /// <summary>The card decodes HEVC, and its decoder for H.264 hangs it when it
+        /// opens. The one that is opened ahead does so once. HEVC had no part in that
+        /// and goes on alone on the next devices. When the other PC sends H.264 after
+        /// all, the second hang leaves that for the processor, and HEVC
+        /// stays.</summary>
+        [Fact]
+        public void H264ThatHangsTheCard_CostsNoHevc()
+        {
+            using var card = new Card();
+            using var picture = new WatchPicture();
+            LostCard device = null;
+            int hangs = 0;
+            using var decoder = new WatchDecoder(() => { }, (_, codec, processor) =>
+            {
+                if (codec == PictureCodec.Hevc || processor) return new MadeUpDecoder(_ => true);
+                hangs++;
+                device.Lost = true;
+                throw new InvalidOperationException("SetOutputType 0x887A0005");
+            }, _ => s_hevc);
+            for (int time = 1; time <= 4; time++)
+            {
+                using (device = new LostCard(card.Gpu) { By = StreamGpu.CardHung })
+                {
+                    decoder.Use(device.Gpu);
+                    decoder.Prepare(time);
+                    Assert.Equal((1, false, s_hevc), (hangs, decoder.OnProcessor, decoder.Hevc));
+                    if (time is 2 or 3) Assert.True(decoder.Decode([1], PictureCodec.Hevc, true, picture, time));
+                    if (time == 4) Assert.False(decoder.Decode([1], PictureCodec.H264, true, picture, time));
+                    decoder.Dispose();
+                }
+            }
+            Assert.Equal((2, true, s_hevc), (hangs, decoder.OnProcessor, decoder.Hevc));
+            decoder.Use(card.Gpu);
+            Assert.True(decoder.Decode([1], PictureCodec.H264, true, picture, 5));
+        }
+
         /// <summary>The driver fails already when the decoder is
         /// opened.</summary>
         [Fact]
@@ -610,7 +978,7 @@ namespace PadForge.Tests
             {
                 device.Lost = true;
                 throw new InvalidOperationException("CreateVideoDecoder 0x887A0005");
-            }, _ => (4096, 2304));
+            }, _ => s_hevc);
             for (int time = 1; time <= 2; time++)
             {
                 using (device = new LostCard(card.Gpu) { By = StreamGpu.DriverFailed })
@@ -619,8 +987,83 @@ namespace PadForge.Tests
                     decoder.Prepare(time);
                     decoder.Dispose();
                 }
-                Assert.Equal(time < 2 ? (4096, 2304) : (0, 0), decoder.Hevc);
+                Assert.Equal(time < 2 ? s_hevc : default, decoder.Hevc);
             }
+        }
+
+        /// <summary>The device ends while the card's decoder for H.264 opens, or
+        /// while one that has just failed is let go. That is one trouble. The card
+        /// keeps H.264, and the other PC is asked for a key frame. At the second time
+        /// within a minute the processor takes over, whatever ended the device, because
+        /// a decoder that never opens shows nothing.</summary>
+        [Theory]
+        [InlineData(0x887A0006, true)]  // DXGI_ERROR_DEVICE_HUNG
+        [InlineData(0x887A0020, true)]  // DXGI_ERROR_DRIVER_INTERNAL_ERROR
+        [InlineData(0x887A0005, true)]  // DXGI_ERROR_DEVICE_REMOVED
+        [InlineData(0x887A0006, false)]
+        public void ADecoderForH264ThatEndsTheDevice_IsLeftAtTheSecondTime(uint reason, bool opening)
+        {
+            using var card = new Card();
+            using var picture = new WatchPicture();
+            LostCard device = null;
+            int asked = 0;
+            using var decoder = new WatchDecoder(() => asked++, (_, _, processor) =>
+            {
+                if (processor) return new MadeUpDecoder(_ => true);
+                if (!opening) return new MadeUpDecoder(_ => throw new InvalidOperationException("ProcessOutput 0x80004005"), () => device.Lost = true);
+                device.Lost = true;
+                throw new InvalidOperationException("SetOutputType 0x887A0005");
+            }, _ => default);
+            void End(long now)
+            {
+                using (device = new LostCard(card.Gpu) { By = unchecked((int)reason) })
+                {
+                    decoder.Use(device.Gpu);
+                    asked = 0;
+                    decoder.Prepare(now);
+                    Assert.False(decoder.Decode([1], PictureCodec.H264, true, picture, now));
+                    Assert.Equal((true, 1), (device.Lost, asked));
+                    decoder.Dispose(); // the player finds the device gone
+                }
+            }
+
+            End(1);
+            Assert.False(decoder.OnProcessor);
+            End(WatchDecoder.TroubleLife + 2);
+            Assert.False(decoder.OnProcessor);
+            End(WatchDecoder.TroubleLife + 3);
+            Assert.Equal((true, false), (decoder.OnProcessor, decoder.Failed));
+            decoder.Use(card.Gpu);
+            Assert.True(decoder.Decode([1], PictureCodec.H264, true, picture, WatchDecoder.TroubleLife + 4));
+        }
+
+        /// <summary>The decoder for HEVC hangs the card twice within a minute. The
+        /// second time it fails first, and the driver ends the device while it is let
+        /// go. HEVC is left for good then too, and not for the minute that follows a
+        /// failure.</summary>
+        [Fact]
+        public void HevcThatFailsBeforeTheDeviceEnds_IsLeftAtTheSecondTimeToo()
+        {
+            using var card = new Card();
+            using var picture = new WatchPicture();
+            LostCard device = null;
+            using var decoder = new WatchDecoder(() => { },
+                (_, _, _) => new MadeUpDecoder(_ => throw new InvalidOperationException("DecoderBeginFrame 0x8000000A"), () => device.Lost = true), _ => s_hevc);
+            for (int time = 1; time <= 2; time++)
+            {
+                using (device = new LostCard(card.Gpu) { By = StreamGpu.CardHung })
+                {
+                    decoder.Use(device.Gpu);
+                    decoder.Prepare(time);
+                    Assert.Equal(s_hevc, decoder.Hevc);
+                    if (time == 2) Assert.False(decoder.Decode([1], PictureCodec.Hevc, true, picture, time));
+                    decoder.Dispose();
+                }
+            }
+            Assert.Equal(default, decoder.Hevc);
+            decoder.Use(card.Gpu);
+            decoder.Prepare(24 * 3600 * MediaClock.Second);
+            Assert.Equal(default, decoder.Hevc);
         }
 
         // ─────────────────────────────────────────────

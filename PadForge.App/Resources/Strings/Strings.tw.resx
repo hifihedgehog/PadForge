@@ -229,7 +229,7 @@
   <data name="Settings_RecordProblem_Saved_Format" xml:space="preserve"><value>Wɔakora {0}</value></data>
   <data name="Settings_RecordProblem_Busy" xml:space="preserve"><value>Wɔda so rewie recording a etwa to no.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Kora sɛkɛn 60 a etwa to</value></data>
-  <data name="Settings_RecordProblem_Waiting" xml:space="preserve"><value>Recording no retwɛn wo sɛ wobɛkenkan no wɔ Home.</value></data>
+  <data name="Settings_RecordProblem_Waiting" xml:space="preserve"><value>Recording no retwɛn wo sɛ wobɛkenkan no wɔ Fie.</value></data>
   <data name="Recording_Part_SettingsAndDevices" xml:space="preserve"><value>Nhyehyɛe ne devices</value></data>
   <data name="Recording_Part_Activity" xml:space="preserve"><value>Dwumadi</value></data>
   <data name="Review_Snapshot_Format" xml:space="preserve"><value>Snapshot bi wɔ {0}.</value></data>
@@ -415,6 +415,8 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Kanea</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Kanea</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Hyehyɛ lightbar no ahosuo a ɛyɛ fapem ne sɛnea ɛne nnyegyeɛ yɛ adwuma, wɔ controller ankasa a wɔde ama no so. Nhyehyɛe a wo ara woayɛ di dwuma bere a agodie biara nkyerɛ lightbar no kwan.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Bere a wɔapaw Agodifoɔ nɔma no, sɛ agodie biara nhyehyɛ kanea no a, pad no kyerɛ agodifoɔ a ne virtual controller no yɛ: Sony agodifoɔ ahosuo no wɔ lightbar no so (1 bruu, 2 kɔkɔɔ, 3 ahabammono, 4 pink) ne agodifoɔ nkanea nketewa a ɛne no hyia wɔ DualSense so. Device biara a ɛwɔ virtual controller koro no ara so kyerɛ nɔma koro no ara. Mode foforɔ biara a wɔbɛpaw wɔ ha si agodifoɔ ahosuo no ananmu, na Adum dum kanea no koraa.</value></data>
   <data name="Pad_Lighting_RouteDirect" xml:space="preserve"><value>Ahosuo kɔ {0} so tẽẽ.</value></data>
   <data name="Pad_Lighting_RouteThrough" xml:space="preserve"><value>Ahosuo fa {0} mu.</value></data>
   <data name="Pad_Lighting_RouteOtherControllerOnly" xml:space="preserve"><value>Virtual Controller {0} na ɛhyerɛn device yi.</value></data>
@@ -1708,11 +1710,13 @@
   <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>Ɛrekyerɛ “{0}” wɔ {1} so.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Pad a wopawee no nni hɔ bio. Paw foforo wɔ Pads ase.</value></data>
   <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Engine no agyae. Pad no bɛda adi bere a ɛbɛfi ase.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>display titiriw no</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Pad foforo</value></data>
   <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Hwee</value></data>
   <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
   <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Pad a wɔayi</value></data>
   <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Pad din</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Hyehyɛ</value></data>
   <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} sɛso</value></data>
   <data name="Workshop_UpdatesBody" xml:space="preserve"><value>Profiles a wɔde aba yi wɔ nea ɛyɛ foforo wɔ Steam Workshop so. San fa wɔn bra bio fi Nya Profiles mu na nsakrae no nka ho.</value></data>
   <data name="Macro_TriggerHoldMs_Label" xml:space="preserve"><value>Bere a wokura mu</value></data>
@@ -1944,7 +1948,7 @@
   <data name="Automation_Result_Refused" xml:space="preserve"><value>PadForge annye program yi nkitahodi</value></data>
   <data name="Automation_Result_UnnamedProgram" xml:space="preserve"><value>PadForge anyɛ device biara, efisɛ Windows amma program no file din</value></data>
   <data name="Automation_Result_TooSoon" xml:space="preserve"><value>Wɔsan bisaa ntɛm dodo</value></data>
-  <data name="Automation_Result_TooManyWaiting" xml:space="preserve"><value>Eyinom a programs ama retwɛn sɛ wohwɛ wɔ Home no dodow dodo</value></data>
+  <data name="Automation_Result_TooManyWaiting" xml:space="preserve"><value>Eyinom a programs ama retwɛn sɛ wohwɛ wɔ Fie no dodow dodo</value></data>
   <data name="Automation_Result_UnknownTool" xml:space="preserve"><value>PadForge nni adwinnade a ɛte saa</value></data>
   <data name="Automation_Result_Stale" xml:space="preserve"><value>Program no kenkanee tebea dedaw bi</value></data>
   <data name="Automation_Result_UnknownSetting" xml:space="preserve"><value>Biribiara nni hɔ a ɛwɔ ID no</value></data>
@@ -2111,7 +2115,7 @@
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ne DependencyInjection.Abstractions, a wɔde MCP C# SDK no si so, a Microsoft na ɔyɛe.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Remote Play fibea ahorow</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Sɛnea Remote Play soma mfonini ne nnyegyeɛ, sɛnea egye input, ne sɛnea ɛyɛ nkitahodi, a wɔkenkan fii Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ne ne nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) ne ZeroTier (MPL-2.0) mu. Nkyerɛkyerɛmu nko ara, code biara nni mu.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Sɛnea Remote Play soma mfonini ne nnyegyeɛ, sɛnea egye input, ne sɛnea ɛyɛ nkitahodi, a wɔkenkan fii Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ne ne nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) ne ZeroTier (MPL-2.0) mu. Nkyerɛkyerɛmu nko ara, code biara nni mu.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>Ɛreyɛ adwuma.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>Ɛreyɛ adwuma, ɛnam wo nsa so.</value></data>
   <data name="Plugins_TC_WhatMoves_Both" xml:space="preserve"><value>Sticks ne triggers</value></data>
@@ -2212,7 +2216,7 @@
   <data name="Extras_Automation_Update" xml:space="preserve"><value>Yɛ No Foforo</value></data>
   <data name="Extras_Automation_RowMenu_Format" xml:space="preserve"><value>Afoforo ma {0}</value></data>
   <data name="Extras_Automation_SaveZip" xml:space="preserve"><value>Kora Skill No Sɛ ZIP…</value></data>
-  <data name="Extras_Automation_OpenSettings" xml:space="preserve"><value>Bue Ne Settings File</value></data>
+  <data name="Extras_Automation_OpenSettings" xml:space="preserve"><value>Bue Ne Nhyehyɛe Fael</value></data>
   <data name="Extras_Automation_ZipSaved_Format" xml:space="preserve"><value>Wɔakora. Wɔ {0} mu, fa {1} ka ho wɔ {2} ase.</value></data>
   <data name="Extras_Automation_NoSettingsFile_Format" xml:space="preserve"><value>{0} nni settings file biara mmom. Fa ka ho bɛyɛ baako.</value></data>
   <data name="Extras_Automation_State_NotAdded" xml:space="preserve"><value>Wɔmfaa nkaa ho.</value></data>
@@ -2326,7 +2330,7 @@
   <data name="SdlMappingDialog_NoController_Format" xml:space="preserve"><value>Eyi sesa sɛnea wɔkenkan {0}. Ɛnni controller biara so, enti rows biara nsesa.</value></data>
   <data name="SdlMappingDialog_Shortcuts_Format" xml:space="preserve"><value>Profile shortcuts a ɛkenkan {0} kora inputs a wɔde hyehyɛɛ wɔn.</value></data>
   <data name="SdlMappingDialog_Note" xml:space="preserve"><value>Wɔkora row no sɛ wo de wɔ PadForge.xml mu na ɛdi kan sen fibea foforo biara ma device yi. Yi Me De san de row dedaw ne rows dedaw no ba.</value></data>
-  <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>Wɔkora rows no sɛ wo de wɔ PadForge.xml mu na ɛdi kan ma wɔn devices sen fibea foforo biara. Clear, wɔ Controller Database row no More ase, yi wɔn fi hɔ.</value></data>
+  <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>Wɔkora rows no sɛ wo de wɔ PadForge.xml mu na ɛdi kan ma wɔn devices sen fibea foforo biara. Popa, wɔ Controller Database row no More ase, yi wɔn fi hɔ.</value></data>
   <data name="SdlMappingDialog_AddWindows_Format" xml:space="preserve"><value>Rows ma Windows: {0:N0}.</value></data>
   <data name="SdlMappingDialog_AddAll_Format" xml:space="preserve"><value>Wɔde {0:N0} nyinaa bɛka ho. PadForge kora wo rows kosi {1:N0}.</value></data>
   <data name="SdlMappingDialog_AddAll_One_Format" xml:space="preserve"><value>Wɔde bɛka ho. PadForge kora wo rows kosi {1:N0}.</value></data>
@@ -2479,7 +2483,7 @@
   <data name="Extras_Automation_State_SettingsUnreadable_Format" xml:space="preserve"><value>PadForge ntumi nkenkan settings a ɛwɔ {0} mu, enti onnim sɛ wɔde PadForge aka ho anaa.</value></data>
   <data name="Extras_Automation_State_SkillUnreadable" xml:space="preserve"><value>Wɔde aka ho. PadForge antumi ankenkan ne skill folder no.</value></data>
   <data name="Extras_Automation_OtherAssistants" xml:space="preserve"><value>Assistants Afoforo</value></data>
-  <data name="Extras_Automation_CopySettings" xml:space="preserve"><value>Kɔpi Settings</value></data>
+  <data name="Extras_Automation_CopySettings" xml:space="preserve"><value>Kɔpi Nhyehyɛe</value></data>
   <data name="Extras_Automation_CopyMessage" xml:space="preserve"><value>Kɔpi Nkra Bi</value></data>
   <data name="SdlMappingDialog_AddOther_Format" xml:space="preserve"><value>Rows ma systems foforo a wɔbu ani gu so: {0:N0}.</value></data>
   <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Yi pad no fi mu</value></data>
@@ -2627,6 +2631,7 @@ Wopɛ sɛ PadForge yi wɔn fi hɔ seesei? Eyi hia admin tumi na ebetumi agye ber
   <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
   <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Bue ma nkyerɛwee nnaka</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Wɔ Windows apps ne browsers mu, a button biara nka ho. Agodie yɛ n'ankasa nkyerɛwee nnaka, na ɛno mmue keyboard no.</value></data>
   <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Virtual controller, nnyegyeɛ, port</value></data>
   <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Remote Play</value></data>
   <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Hwɛ PC yi na tie ne nnyegyeɛ wɔ device foforo so, na di agorɔ fi hɔ. Biribiara nni hɔ a wode bɛgu so.</value></data>
@@ -2688,14 +2693,15 @@ Wopɛ sɛ PadForge yi wɔn fi hɔ seesei? Eyi hia admin tumi na ebetumi agye ber
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Network yi ntumi nyɛ nkitahodi tẽẽ (ɛte sɛ mobile hotspot anaa carrier-grade NAT). Ɛno nti link no fa relay bi so, na ɛno ma ɛkyɛ kakra. VPN te sɛ ZeroTier, anaa fie broadband, betumi ama woakwati eyi.</value></data>
   <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Siw {0} ano</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Ma agodie no ahosuo ntena hɔ</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Bere tenten a device yi kora kanea a agodie bi ahyehyɛ, a wɔkan fi output biara a agodie no mane a ɛtwa toɔ so, rumble nso ka ho. Ɛno akyi no, agodifoɔ ahosuo no san ba. “Kosi sɛ wɔbɛto agodie no mu” kora kanea no kosi sɛ agodie no program bɛba awieɛ. Sɛ PadForge ntumi nhu program ko a ɛyɛ a, ɛkora kanea no sɛkɛn 15.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Bere tenten a device yi kora kanea a agodie bi ahyehyɛ, a wɔkan fi output biara a agodie no mane a ɛtwa toɔ so, rumble nso ka ho. Ɛno akyi no, agodifoɔ ahosuo no san ba. “Kosi sɛ wɔbɛto agodie no mu” kora kanea no bere tenten a agodie no program reyɛ adwuma, na anyɛ yiye koraa no, sɛkɛn 15 wɔ output a agodie no mane a ɛtwa toɔ no akyi. Sɛ PadForge ntumi nhu program ko a ɛyɛ a, kanea no tena hɔ sɛkɛn 15 no.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Kosi sɛ wɔbɛto agodie no mu</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menu a cell yi bue. Menu yi to mu, na menu a woapaw no bue te sɛ nea wɔamia ne Opens With. Menu a woapaw no to mu sɛnea n'ankasa nhyehyɛe kyerɛ. Bere a ne layer no nyɛ adwuma no, cell no nyɛ hwee.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menu a cell yi bue. Menu yi to mu, na menu a woapaw no bue te sɛ nea wɔamia ne Opens With. Menu a woapaw no to mu sɛnea n'ankasa nhyehyɛe kyerɛ. Bere a ne layer no nyɛ adwuma no, cell no nyɛ hwee. Radial Ring, Touch Grid anaa Hotbar bue bere a device bi a ɛwɔ slot yi so betumi akyerɛ no kwan nko ara.</value></data>
   <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
   <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Bue menu</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Bue menu: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Ɛbue slot yi menus no mu baako te sɛ nea wɔamia ne Opens With. Menu a na abue wɔ slot yi so no to mu, na foforɔ no to mu sɛnea n'ankasa nhyehyɛe kyerɛ. Bere a ne layer no nyɛ adwuma no, hwee nsi.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Ne sub-menus no abɛyɛ menus a ɛgyina wɔn ho so. Biara bue bere a wogyae stick no wɔ ne slot so.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Ɛbue slot yi menus no mu baako te sɛ nea wɔamia ne Opens With. Menu a na abue wɔ slot yi so no to mu, na foforɔ no to mu sɛnea n'ankasa nhyehyɛe kyerɛ. Bere a ne layer no nyɛ adwuma no, hwee nsi. Radial Ring, Touch Grid anaa Hotbar bue bere a device bi a ɛwɔ slot yi so betumi akyerɛ no kwan nko ara.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Ne sub-menus no abɛyɛ menus a ɛgyina wɔn ho so. Biara bue bere a wogyae mu wɔ ne slot so.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Ɛde nea woapaw no di dwuma bere a wogyae mu anaa bere a layer no ba awieɛ. Wɔmfa reWASD Apply button no nni dwuma.</value></data>
   <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>{0} cell bi bue menu no</value></data>
   <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Nea cell yi yɛ bere a ɛyɛ adwuma: “Keyboard Key” mia keyboard key bi, “Controller Button” mia button bi wɔ slot yi virtual controller no so, “Macro” ma slot yi macros no mu baako yɛ adwuma, na “Bue menu” to menu yi mu na ɛbue foforɔ. Cell a wɔahyɛ no “Hwee” no da so yɛ adwuma sɛ menu item fibea ma mappings ne macro triggers.</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Input biara a ɛwɔ device a wɔde ama slot yi so, touchpad gesture anaa menu cell nso ka ho, anaa mmienu a wɔkura mu bɔ mu. Opens On na ɛkyerɛ sɛnea ne mia bue menu no na ɛto mu, na ɛno akyi no Steer With kanyan highlight no nko ara. Sɛ hwee nni Opens With mu a, line a ɛwɔ ase no ka nea ɛbue menu no.</value></data>

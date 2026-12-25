@@ -1194,13 +1194,15 @@ Protocol documentation references (no code from these projects ships)
   (https://github.com/robmikh/displayrecorder, MIT), FFmpeg
   (https://github.com/FFmpeg/FFmpeg, LGPL-2.1-or-later), Firefox
   (https://github.com/mozilla-firefox/firefox, MPL-2.0) and its nICEr
-  (BSD-3-Clause), libdatachannel
+  (BSD-3-Clause), Intel Media Driver (https://github.com/intel/media-driver,
+  MIT), libdatachannel
   (https://github.com/paullouisageneau/libdatachannel, MPL-2.0), libinput
   (https://gitlab.freedesktop.org/libinput/libinput, MIT), libjuice
   (https://github.com/paullouisageneau/libjuice, MPL-2.0), libpeer
   (https://github.com/sepfy/libpeer, MIT), libsrtp
   (https://github.com/cisco/libsrtp, BSD-3-Clause), libwebrtc
-  (https://webrtc.googlesource.com/src, BSD-3-Clause), Moonlight
+  (https://webrtc.googlesource.com/src, BSD-3-Clause), Mesa
+  (https://gitlab.freedesktop.org/mesa/mesa, MIT), Moonlight
   (https://github.com/moonlight-stream/moonlight-qt, GPL-3.0), noVNC
   (https://github.com/novnc/noVNC, MPL-2.0), OBS Studio
   (https://github.com/obsproject/obs-studio, GPL-2.0-or-later), Pion

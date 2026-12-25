@@ -475,7 +475,7 @@
   <data name="Extras_Note_GameTelemetry" xml:space="preserve"><value>The values are the Game Telemetry row on [Devices]. Map them in a controller’s Mappings section or use them to trigger macros.</value></data>
   <data name="Extras_Note_Overlays" xml:space="preserve"><value>A menu’s own place, size and opacity are set on the menu, in a controller’s [Macros &amp; Menus] section.</value></data>
   <data name="Extras_HeadTracking_Sources" xml:space="preserve"><value>Sources</value></data>
-  <data name="Extras_HeadTracking_UdpHint" xml:space="preserve"><value>OpenTrack and anything that sends its UDP format.</value></data>
+  <data name="Extras_HeadTracking_UdpHint" xml:space="preserve"><value>OpenTrack and any program that sends OpenTrack’s UDP format.</value></data>
   <data name="Extras_HeadTracking_Range" xml:space="preserve"><value>Range</value></data>
   <data name="Extras_HeadTracking_AxisNote" xml:space="preserve"><value>Per-Axis Range. Zero follows the range above.</value></data>
   <data name="Extras_GameTelemetry_UnknownGames" xml:space="preserve"><value>Games PadForge Does Not Know</value></data>
@@ -1070,7 +1070,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>and {0} more</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} of {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>No answer in {0} counts as no.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Works with OpenTrack and any tracker that sends its UDP output or writes FreeTrack 2.0 shared memory, and with an OpenXR runtime on this machine that can run a session in the background.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Works with OpenTrack and any tracker that sends OpenTrack’s UDP output or writes FreeTrack 2.0 shared memory, and with an OpenXR runtime on this machine that can run a session in the background.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Read Logitech G-Keys</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Reads G-keys through the Logitech G-key SDK. Needs Logitech Gaming Software 8.55 or later running. In that software, drag the G-key command onto each key in the PadForge profile. Make that profile persistent, or the keys only reach PadForge while its window is in front. A G600 or G300 mouse also has to be out of on-board memory mode.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>No Logitech G-key SDK on this machine. It installs with Logitech Gaming Software 8.55 or later.</value></data>
@@ -2071,8 +2071,8 @@ A copy of the previous version is in this folder: {1}</value></data>
   <!-- Lighting group (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Lighting</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Lighting</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Set the lightbar base color and audio behavior on the assigned physical controller. Game writes always win. User settings apply when no game is driving the lightbar.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>While set to Player Number, the pad idles showing its virtual controller’s player identity: the Sony player color on the lightbar (1 blue, 2 red, 3 green, 4 pink) and the matching player pips on a DualSense. Every device on the same virtual controller shows the same number. A game takes over whenever it writes lighting. Any other mode set here replaces the player color, and Off turns a light fully dark.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Set the lightbar base color and audio behavior on the assigned physical controller. User settings apply when no game is driving the lightbar.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>While set to Player Number, the pad idles showing its virtual controller’s player identity: the Sony player color on the lightbar (1 blue, 2 red, 3 green, 4 pink) and the matching player pips on a DualSense. Every device on the same virtual controller shows the same number. Any other mode set here replaces the player color, and Off turns a light fully dark.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>This virtual controller lights the device with the same modes a DualSense lightbar has, set here for this controller alone. On a PlayStation virtual controller, a game that writes the lightbar takes over the way it does on a DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Control This Device’s Lighting</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Lighting Control</value></data>
@@ -2126,7 +2126,7 @@ A copy of the previous version is in this folder: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>mousepads, headsets, and headset stands</value><comment>Examples that end the route line of the Corsair iCUE row, the same use as Pad_Lighting_VendorRowExamples_Aura. Lowercase and plural, a list as it reads in the middle of a sentence.</comment></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Games take over whenever they write lighting.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Keep the Game’s Color</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>How long this device keeps the lighting a game set, counted from the game’s last output of any kind, rumble included. Then the player color returns. “Until the Game Closes” keeps it until the game’s program ends. If PadForge cannot tell which program that is, it keeps it for 15 seconds.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>How long this device keeps the lighting a game set, counted from the game’s last output of any kind, rumble included. Then the player color returns. “Until the Game Closes” keeps it for as long as the game’s program runs, and for at least 15 seconds after the game’s last output. If PadForge cannot tell which program that is, the lighting stays for those 15 seconds.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Until the Game Closes</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Enter a six-digit hex color (RRGGBB or #RRGGBB) and press Enter or click away to apply.</value></data>
@@ -3264,9 +3264,9 @@ A copy of the previous version is in this folder: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Acceleration</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Rate-dependent gain. 0 = off (linear scaling). Higher values let slow movements pass through unchanged while amplifying fast movements. Useful for combining precision aim with quick turns.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Output Curve</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Reshapes the response. Linear = pass-through. Aggressive = x² (slow stays slow, fast amplifies). Relaxed = √x (slow amplifies, fast saturates). Wide / ExtraWide sit between aggressive and saturated. Composes with Acceleration.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Reshapes the response. Linear = pass-through. Aggressive = x² (slow stays slow, fast amplifies). Relaxed = √x (slow amplifies, fast saturates). Wide and Extra Wide sit between aggressive and saturated. Composes with Acceleration.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Units</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Sensitivity unit display. Multiplier is the internal × scale (1 = baseline). DegPerScreenTurn is Steam-style: degrees of physical controller rotation per one full screen turn.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Sensitivity unit display. Multiplier is the internal × scale (1 = baseline). Degrees per Screen Turn is Steam-style: degrees of physical controller rotation per one full screen turn.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Easy Aim Threshold</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Deflection of the Engage Stick (0–100%) below which gyro output is zeroed. 0 = always on. Steam’s “gyro engaged while aiming” feel. Gyro fires only when the user pushes that stick past the threshold.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Gyro</value></data>
@@ -3503,7 +3503,7 @@ A copy of the previous version is in this folder: {1}</value></data>
   <data name="Mapping_MousePositionAnchor" xml:space="preserve"><value>Start Where Steering Began</value></data>
   <data name="Mapping_MousePositionAnchor_Tooltip" xml:space="preserve"><value>With a Steer Input, the stick measures from where the pointer was when steering began, as a stick on a phone’s screen starts where the finger lands. Off, it measures from the center of the pointer’s monitor.</value></data>
   <data name="Mapping_AxisRelative" xml:space="preserve"><value>Moves Relatively</value></data>
-  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>For a trackball or a spinner that reports how far it turned. On, the axis holds a position as Mouse Travel does and takes the travel settings. SDL reads a generic controller through DirectInput, which reads every axis as a position, so this switch says which axes move this way.</value></data>
+  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>For a trackball or a spinner that reports how far it turned. When on, the axis holds a position as Mouse Travel does and takes the travel settings. SDL reads a generic controller through DirectInput, which reads every axis as a position, so this switch says which axes move this way.</value></data>
   <data name="Mapping_MouseTravelCounts_Centimeters" xml:space="preserve"><value>{0}, {1} cm</value></data>
   <data name="Mapping_Preview" xml:space="preserve"><value>Preview</value></data>
   <data name="Mapping_Preview_Tooltip" xml:space="preserve"><value>Shows how this family follows your own mouse. Nothing is mapped until you pick it.</value></data>
@@ -4414,7 +4414,7 @@ PadForge could not write the details to crash.log beside PadForge.exe. To report
   <data name="Macro_Sound_Preview" xml:space="preserve"><value>Preview</value></data>
   <data name="Macro_Sound_Volume_Label" xml:space="preserve"><value>Volume</value></data>
   <data name="Macro_Sound_Loop" xml:space="preserve"><value>Loop Until Stopped</value></data>
-  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>Repeat the sound until a Stop Sounds action runs, or for While Held / Until Released macros, until the trigger is released</value></data>
+  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>Repeat the sound until a Stop Sounds action runs, or for While Held / Until Release macros, until the trigger is released</value></data>
   <data name="Pad_Audio_Mirror" xml:space="preserve"><value>Mirror System Audio to the Controller Speaker</value></data>
   <data name="Pad_Audio_Engage_Label" xml:space="preserve"><value>Play Mirrored Audio</value></data>
   <data name="Pad_ResetMirrorEngageMode" xml:space="preserve"><value>Reset Engage Mode</value></data>
@@ -4465,7 +4465,7 @@ PadForge could not write the details to crash.log beside PadForge.exe. To report
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Choose Sound Files for the Package</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Macro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>The macro this cell triggers. The macro’s own trigger mode applies while the cell is fired.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>The menu this cell opens. This menu closes, and the chosen menu opens as if its Opens With had been pressed. The chosen menu closes by its own settings. While its layer is not active, the cell does nothing.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>The menu this cell opens. This menu closes, and the chosen menu opens as if its Opens With had been pressed. The chosen menu closes by its own settings. While its layer is not active, the cell does nothing. A Radial Ring, Touch Grid or Hotbar opens only when a device on this slot can steer it.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Choose this cell’s icon: an emoji, an entry from an icon package, or an image file.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>No Icon</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Pick an Icon</value></data>
@@ -4649,7 +4649,7 @@ PadForge could not write the details to crash.log beside PadForge.exe. To report
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions and DependencyInjection.Abstractions, which the MCP C# SDK is built on, by Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Remote Play references</value><comment>About page: title of a credit row, the sources behind Remote Play.</comment></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>How Remote Play sends the picture and the sound, takes input and connects, read from Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) and its nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) and ZeroTier (MPL-2.0). Documentation only, no code ships.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>How Remote Play sends the picture and the sound, takes input and connects, read from Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) and its nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) and ZeroTier (MPL-2.0). Documentation only, no code ships.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner references</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>The overlays shown through RivaTuner Statistics Server, written in the layout of the RivaTuner SDK’s RTSSSharedMemory.h (no license published) as CapFrameX (MIT) and RTSSSharedMemoryNET (LGPL-3.0) write it, and as Handheld Companion and steam-deck-tools (CC BY-NC-SA 4.0) drive it. Documentation only, no code ships.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Program signer references</value></data>
@@ -4926,7 +4926,7 @@ PadForge could not write the details to crash.log beside PadForge.exe. To report
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Switch to layer {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Jumps this slot to the chosen shift layer. The layer stays engaged until another switch, a Latch or Cycle activator, or a profile switch. Base returns to the base layer. Scope this macro to a layer above to make the same button jump differently per layer.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Open Menu: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Opens one of this slot’s menus as if its Opens With had been pressed. The menu that was open on this slot closes, and the new one closes by its own settings. While its layer is not active, nothing happens.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Opens one of this slot’s menus as if its Opens With had been pressed. The menu that was open on this slot closes, and the new one closes by its own settings. While its layer is not active, nothing happens. A Radial Ring, Touch Grid or Hotbar opens only when a device on this slot can steer it.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide Button LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>The glow of the Guide or Home button</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Brightness of the glowing Guide or Home button. Xbox One and later controllers accept it over USB. The 2015 Steam Controller accepts it on any connection, and all Steam Controllers share one brightness. Switch Pro Controllers and right Joy-Cons (alone, paired, or in the charging grip) accept it on any connection.</value></data>
@@ -6328,7 +6328,7 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>Paused.</value></data>
   <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>Add this address to OBS as a browser source.</value></data>
   <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>The picture needs the Web Controller and its plain HTTP address. Turn on Also Serve Plain HTTP on the Web Controller page, under More. This PC Only is enough for OBS on this PC.</value></data>
-  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Viewers take turns with !claim and skip a command with !skip. The newest 20 commands wait in line, and a command plays for at most 10 seconds.</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Viewers take turns with !claim and skip a command with !skip. The newest 20 commands wait in line, and a command runs for at most 10 seconds.</value></data>
   <data name="TwitchChat_ManageButton" xml:space="preserve"><value>Manage Chat Commands</value></data>
   <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>Chat Commands</value></data>
   <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>Each word is a button on the Twitch Chat row. A viewer types it with an exclamation mark.</value></data>
@@ -6588,15 +6588,15 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD keeps its crosshairs in its own settings, not in the config. Set yours up on the Crosshair page.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Stick jitter and shaking did not come across.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Analog key actuation points did not come across.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD sent this controller to another device through an adapter. PadForge plays it on this PC, and Remote Link sends it to another PC running PadForge.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD sent this controller to another device through an adapter. PadForge uses it on this PC, and Remote Link sends it to another PC running PadForge.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge reads two sticks, and this names a third.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Steering wheel emulation did not come across. Map the wheel under Mappings.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>This profile names a special action missing from Actions.xml beside its Profiles folder: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>This setting did not come across: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD stopped these inputs reaching Windows. Turn on Consume Mapped Inputs for {0} on the Devices page, which stops the ones this profile maps.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>In reWASD, {0} still reaches Windows because the file maps it without an unmap. With Consume Mapped Inputs on, PadForge holds it back.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Its sub-menus became menus of their own. Each opens when you let the stick go on its slot.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Commits when the stick re-centers or the layer ends. reWASD’s Apply button is not used.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Its sub-menus became menus of their own. Each opens when you let go on its slot.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Commits when you let go or when the layer ends. reWASD’s Apply button is not used.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>This file keeps two controllers apart. In PadForge, any controller on the slot fires these mappings.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>The movement speed or flick did not come across.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>These did not come across. Set them under Motion &amp; Touch.</value></data>
@@ -6608,8 +6608,8 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>DS4Windows placed the pointer where the stick points. In PadForge the stick moves the pointer instead.</value></data>
   <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>{0} reads the stick before its rotation. DS4Windows read it after.</value></data>
   <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>{0} reads the stick’s angle before its zones and curve. DS4Windows read it after.</value></data>
-  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows shapes a radial stick’s {0} by the angle of the push. PadForge’s stick card plays a straight push the same and a diagonal one differently.</value></data>
-  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows scales the gyro dead zone on each axis by the angle of the movement. PadForge takes the whole dead zone off each axis, so a straight movement plays the same and a slow diagonal one starts later.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows shapes a radial stick’s {0} by the angle of the push. PadForge’s stick card treats a straight push the same and a diagonal one differently.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows scales the gyro dead zone on each axis by the angle of the movement. PadForge takes the whole dead zone off each axis, so a straight movement stays the same and a slow diagonal one starts later.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>The layers tune {0} differently, so each keeps its own tuning, and the curve comes across as the nearest power curve.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX stores this as {0} and does not publish what its numbers stand for.</value></data>
   <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX gives no unit for this, so PadForge uses its own.</value></data>
@@ -6836,7 +6836,7 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Any input on a device assigned to this slot, a touchpad gesture or a menu cell included, or two held together. The same input closes the keyboard, unless a keyboard control uses it too. Empty means no input of its own opens it.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Reset Opens With</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Open for Text Boxes</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>In Windows apps and browsers, with no button. Games draw their own text boxes, so in a game it opens with the input above, or with its layer when Layer Holds the Menu Open is on.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>In Windows apps and browsers, with no button. Games draw their own text boxes, which do not open the keyboard.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Face Buttons</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Keyboard Controls</value></data>

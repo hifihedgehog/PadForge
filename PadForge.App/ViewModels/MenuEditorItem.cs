@@ -59,11 +59,33 @@ namespace PadForge.ViewModels
         /// number no menu of the slot has reads as that, marked.</summary>
         internal static string NameOf(IReadOnlyList<MenuDefinitionEntry> menus, int menuId)
         {
-            string byNumber = string.Format(Strings.Instance.Menu_NewNameFormat, menuId);
-            if (menus == null) return byNumber;
+            if (menus == null) return ByNumber(menuId);
             var menu = MenuLinks.Find(menus, menuId);
-            if (menu == null) return string.Format(Strings.Instance.Menu_OpenMenu_Missing_Format, byNumber);
-            return string.IsNullOrWhiteSpace(menu.Name) ? byNumber : menu.Name;
+            return menu == null
+                ? string.Format(Strings.Instance.Menu_OpenMenu_Missing_Format, ByNumber(menuId))
+                : NameOf(menu);
+        }
+
+        private static string NameOf(MenuDefinitionEntry menu)
+            => string.IsNullOrWhiteSpace(menu.Name) ? ByNumber(menu.MenuId) : menu.Name;
+
+        private static string ByNumber(int menuId) => string.Format(Strings.Instance.Menu_NewNameFormat, menuId);
+
+        /// <summary>The menu among <paramref name="menus"/> with the kind and
+        /// the name of <paramref name="menu"/>, which stands on another slot or
+        /// stood on this one before: the one under its own number first, then
+        /// any other. Null when none has them. The case of a name does not
+        /// count, as in a cell's macro name.</summary>
+        internal static MenuDefinitionEntry SameAs(IReadOnlyList<MenuDefinitionEntry> menus, MenuDefinitionEntry menu)
+        {
+            if (menus == null || menu == null) return null;
+            bool Same(MenuDefinitionEntry other) => other != null && other.MenuId > 0 && other.Kind == menu.Kind
+                && string.Equals(NameOf(other), NameOf(menu), StringComparison.OrdinalIgnoreCase);
+            var numbered = MenuLinks.Find(menus, menu.MenuId);
+            if (Same(numbered)) return numbered;
+            foreach (var other in menus)
+                if (Same(other)) return other;
+            return null;
         }
 
         /// <summary>The slot's menus in their order, without the one of
@@ -639,7 +661,10 @@ namespace PadForge.ViewModels
                 ? Strings.Instance.Menu_Host_SteerWith_OpenerTip
                 : Strings.Instance.Menu_HostInput_Tip;
 
-        public string HostInputCaption => EffectiveLayerHoldsOpen
+        /// <summary>The second half of that tooltip. It says that the layer opens
+        /// the menu where the layer does, and not another menu whose cells lead
+        /// to this one (#630).</summary>
+        public string HostInputCaption => EffectiveLayerHoldsOpen && CellOpenerName() == null
             ? Strings.Instance.Menu_Host_SteerWith_Caption
             : Strings.Instance.Menu_HostInput_Caption;
 
@@ -1644,10 +1669,14 @@ namespace PadForge.ViewModels
             foreach (var c in Cells) c.RefreshCulture();
         }
 
-        /// <summary>Re-reads the line under an empty Opens With, which another
-        /// menu's cell can answer (#630), after any menu of the slot
-        /// changed.</summary>
-        internal void RefreshOpenerLine() => _openRow?.RaiseSubtitle();
+        /// <summary>Re-reads the line under an empty Opens With and the tooltip
+        /// of Steer With, which another menu's cell can answer (#630), after any
+        /// menu of the slot changed.</summary>
+        internal void RefreshOpenerLine()
+        {
+            _openRow?.RaiseSubtitle();
+            OnPropertyChanged(nameof(HostInputCaption));
+        }
     }
 
     /// <summary>One cell row in the menu editor: label + one direct

@@ -1010,7 +1010,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>және тағы {0}</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} / {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>{0} ішінде жауап болмаса, бұл бас тарту болып саналады.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>OpenTrack-пен, UDP шығысын жіберетін немесе FreeTrack 2.0 ортақ жадына жазатын кез келген трекермен, сондай-ақ осы компьютердегі сеансты фондық режимде іске қоса алатын OpenXR орындау ортасымен жұмыс істейді.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>OpenTrack-пен, OpenTrack UDP шығысын жіберетін немесе FreeTrack 2.0 ортақ жадына жазатын кез келген трекермен, сондай-ақ осы компьютердегі сеансты фондық режимде іске қоса алатын OpenXR орындау ортасымен жұмыс істейді.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Logitech G-Keys пернелерін оқу</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>G пернелерін Logitech G-key SDK арқылы оқиды. Logitech Gaming Software 8.55 немесе одан кейінгі нұсқасы іске қосулы болуы керек. Сол бағдарламада G-key командасын PadForge профиліндегі әр пернеге сүйреп апарыңыз. Ол профильді тұрақты етіңіз, әйтпесе пернелер PadForge бағдарламасына тек оның терезесі алдыңғы жоспарда тұрғанда ғана жетеді. G600 не G300 тінтуірін де кірістірілген жад режимінен шығару керек.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>Бұл компьютерде Logitech G-key SDK жоқ. Ол Logitech Gaming Software 8.55 немесе одан кейінгі нұсқасымен бірге орнатылады.</value></data>
@@ -1122,7 +1122,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>«Жабу» түймесін немесе Alt+F4 пернелерін басқанда PadForge жұмысын жалғастырады. Шығу үшін хабарландыру аймағындағы мәзірден «Шығу» пунктін таңдаңыз.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Терезені кішірейткенде PadForge тапсырмалар тақтасында емес, хабарландыру аймағында тұрады.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge хабарландыру аймағында немесе «Хабарландыру аймағына кішірейту» өшірулі болса, тапсырмалар тақтасында кішірейтілген күйде іске қосылады. Бағдарлама әдеттегідей жұмыс істеп, тағайындауларды орындайды.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows жүйесіне кіргенде PadForge автоматты түрде іске қосылады. Бұл қосулы тұрғанда PadForge Windows сұрауынсыз таңбашадан, скриптен немесе басқа бағдарламадан да іске қосылады.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Windows жүйесіне кіргенде PadForge автоматты түрде іске қосылады.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge мына жерден жұмыс істейді: {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge өзінің тек бір данасы жұмыс істеуін қамтамасыз ететін құлыпты жасай алмады, сондықтан іске қосылмады.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Хабарландыру аймағында әрқашан көрсету</value></data>
@@ -1942,8 +1942,8 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Жарықтандыру</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Жарықтандыру</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Тағайындалған физикалық контроллердегі жарық жолағының негізгі түсін және дыбысқа байланысты әрекетін орнатыңыз. Ойынның жазғаны әрқашан басым болады. Пайдаланушы параметрлері ешбір ойын жарық жолағын басқармай тұрғанда қолданылады.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>«Ойыншы нөмірі» таңдалғанда, геймпад бос тұрғанда өз виртуалды контроллерінің ойыншы нөмірін көрсетеді: жарық жолағында Sony ойыншы түсі (1 көк, 2 қызыл, 3 жасыл, 4 қызғылт) және DualSense контроллерінде сәйкес ойыншы нүктелері. Бір виртуалды контроллердегі барлық құрылғылар бірдей нөмірді көрсетеді. Ойын жарықтандыруды жазған сайын басқаруды өзіне алады. Мұнда таңдалған кез келген басқа режим ойыншы түсін ауыстырады, ал «Өшірулі» шамды толығымен сөндіреді.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Тағайындалған физикалық контроллердегі жарық жолағының негізгі түсін және дыбысқа байланысты әрекетін орнатыңыз. Пайдаланушы параметрлері ешбір ойын жарық жолағын басқармай тұрғанда қолданылады.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>«Ойыншы нөмірі» таңдалғанда, геймпад бос тұрғанда өз виртуалды контроллерінің ойыншы нөмірін көрсетеді: жарық жолағында Sony ойыншы түсі (1 көк, 2 қызыл, 3 жасыл, 4 қызғылт) және DualSense контроллерінде сәйкес ойыншы нүктелері. Бір виртуалды контроллердегі барлық құрылғылар бірдей нөмірді көрсетеді. Мұнда таңдалған кез келген басқа режим ойыншы түсін ауыстырады, ал «Өшірулі» шамды толығымен сөндіреді.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Бұл виртуалды контроллер құрылғыны DualSense жарық жолағындағыдай режимдермен жарықтандырады, олар мұнда тек осы контроллер үшін орнатылады. PlayStation виртуалды контроллерінде жарық жолағын жазатын ойын басқаруды DualSense контроллеріндегідей өзіне алады.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Осы құрылғының жарықтандыруын басқару</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Жарықтандыруды басқару</value></data>
@@ -1996,7 +1996,7 @@
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>тінтуір кілемшелері, гарнитуралар және гарнитура тіректері</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Ойындар жарықтандыруды жазған сайын басқаруды өзіне алады.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Ойын түсін сақтау</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Бұл құрылғы ойын орнатқан жарықтандыруды қанша уақыт сақтайтыны. Уақыт ойынның кез келген соңғы шығысынан, соның ішінде дірілден бастап есептеледі. Содан кейін ойыншы түсі қайтады. «Ойын жабылғанша» таңдалса, жарықтандыру ойын бағдарламасы аяқталғанша сақталады. PadForge оның қай бағдарлама екенін анықтай алмаса, жарықтандыруды 15 секунд сақтайды.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Бұл құрылғы ойын орнатқан жарықтандыруды қанша уақыт сақтайтыны. Уақыт ойынның кез келген соңғы шығысынан, соның ішінде дірілден бастап есептеледі. Содан кейін ойыншы түсі қайтады. «Ойын жабылғанша» таңдалса, жарықтандыру ойын бағдарламасы жұмыс істеп тұрғанша және ойынның соңғы шығысынан кейін кемінде 15 секунд сақталады. PadForge оның қай бағдарлама екенін анықтай алмаса, жарықтандыру сол 15 секунд бойы сақталады.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Ойын жабылғанша</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Алты таңбалы hex түсті енгізіңіз (RRGGBB немесе #RRGGBB) және қолдану үшін Enter басыңыз немесе басқа жерді басыңыз.</value></data>
@@ -3134,9 +3134,9 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Үдеу</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Жылдамдыққа тәуелді күшейту. 0 = өшірулі (сызықтық масштабтау). Жоғарырақ мәндер баяу қозғалыстарды өзгеріссіз өткізіп, жылдам қозғалыстарды күшейтеді. Дәл көздеуді жылдам бұрылыстармен үйлестіру үшін пайдалы.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Шығыс қисығы</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Жауапты қайта пішіндейді. «Сызықтық» = өзгеріссіз. «Агрессивті» = x² (баяу баяу қалады, жылдам күшейеді). «Бәсең» = √x (баяу күшейеді, жылдам қанығады). Wide / ExtraWide («Кең» / «Аса кең») агрессивті мен қаныққан аралығында орналасқан. «Үдеу» параметрімен бірге қолданылады.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Жауапты қайта пішіндейді. «Сызықтық» = өзгеріссіз. «Агрессивті» = x² (баяу баяу қалады, жылдам күшейеді). «Бәсең» = √x (баяу күшейеді, жылдам қанығады). «Кең» / «Аса кең» агрессивті мен қаныққан аралығында орналасқан. «Үдеу» параметрімен бірге қолданылады.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Бірліктер</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Сезімталдық бірлігінің көрінісі. «Көбейткіш» ішкі × масштаб (1 = базалық). DegPerScreenTurn Steam стиліндегі бірлік: экрандағы бір толық бұрылысқа келетін физикалық контроллер айналуының градусы.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Сезімталдық бірлігінің көрінісі. «Көбейткіш» ішкі × масштаб (1 = базалық). «Экран айналымына градус» Steam стиліндегі бірлік: экрандағы бір толық бұрылысқа келетін физикалық контроллер айналуының градусы.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Жеңіл көздеу шегі</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Қосатын стиктің ауытқуы (0–100%) осы мәннен төмен болғанда гироскоп шығысы нөлге теңестіріледі. 0 = әрқашан қосулы. Steam ұсынатын «көздегенде гироскоп қосулы» сезімі. Гироскоп пайдаланушы сол стикті шектен асыра итергенде ғана іске қосылады.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Гироскоп</value></data>
@@ -3968,8 +3968,8 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="Pad_Shift_BaseTabLabel" xml:space="preserve"><value>Негізгі</value></data>
   <data name="Pad_Shift_DialogTitle" xml:space="preserve"><value>Ауыстыру қабаты</value></data>
   <data name="Pad_Shift_BaseConfigTitle" xml:space="preserve"><value>Негізгіні баптау</value></data>
-  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Ауыстыру қабаты ұшпа тақтасындағы және қабаттар жолындағы Негізгі қабаттың атауы, белгішесі және түсі.</value></data>
-  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Ауыстыру қабаты ұшпа тақтасындағы және қабаттар жолындағы Негізгі қабаттың атауы, белгішесі және түсі, сондай-ақ қалқымалы терезенің оларды қанша уақыт көрсететіні.</value></data>
+  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Қабатты ауыстырудың қалқымалы терезесіндегі және қабаттар жолындағы Негізгі қабаттың атауы, белгішесі және түсі.</value></data>
+  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Қабатты ауыстырудың қалқымалы терезесіндегі және қабаттар жолындағы Негізгі қабаттың атауы, белгішесі және түсі, сондай-ақ қалқымалы терезенің оларды қанша уақыт көрсететіні.</value></data>
   <data name="Pad_Shift_LayerName" xml:space="preserve"><value>Қабат атауы</value></data>
   <data name="Pad_Shift_NameLabel" xml:space="preserve"><value>Атауы</value></data>
   <data name="Pad_Shift_HeldWith" xml:space="preserve"><value>Ұстап тұратын кіріс</value></data>
@@ -4334,7 +4334,7 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Пакетке арналған дыбыс файлдарын таңдаңыз</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Макрос</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Бұл торкөз іске қосатын макрос. Торкөз іске қосылып тұрғанда макростың өз іске қосу режимі қолданылады.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Бұл торкөз ашатын мәзір. Осы мәзір жабылады, ал таңдалған мәзір оның «Ашатын кіріс» басылғандай ашылады. Таңдалған мәзір өз параметрлері бойынша жабылады. Оның қабаты белсенді болмаса, торкөз ештеңе істемейді.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Бұл торкөз ашатын мәзір. Осы мәзір жабылады, ал таңдалған мәзір оның «Ашатын кіріс» басылғандай ашылады. Таңдалған мәзір өз параметрлері бойынша жабылады. Оның қабаты белсенді болмаса, торкөз ештеңе істемейді. «Радиалды сақина», «Сенсорлы тор» немесе «Жылдам панель» мәзірі осы ұяшықтағы құрылғы оны басқара алса ғана ашылады.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Бұл торкөздің белгішесін таңдаңыз: эмодзи, белгішелер пакетіндегі жазба немесе сурет файлы.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Белгішесіз</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Белгіше таңдау</value></data>
@@ -4515,7 +4515,7 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>MCP C# SDK құрылған Microsoft.Extensions.AI.Abstractions, Logging.Abstractions және DependencyInjection.Abstractions, автор: Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Қашықтан ойнау дереккөздері</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>«Қашықтан ойнау» кескін мен дыбысты қалай жіберетіні, енгізуді қалай қабылдайтыны және қалай қосылатыны. Оқылған көздер: Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) және оның nICEr бөлігі (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) және ZeroTier (MPL-2.0). Тек құжаттама, код жеткізілмейді.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>«Қашықтан ойнау» кескін мен дыбысты қалай жіберетіні, енгізуді қалай қабылдайтыны және қалай қосылатыны. Оқылған көздер: Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) және оның nICEr бөлігі (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) және ZeroTier (MPL-2.0). Тек құжаттама, код жеткізілмейді.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner сілтемелері</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server арқылы көрсетілетін оверлейлер, RivaTuner SDK жобасының RTSSSharedMemory.h файлының (лицензия жарияланбаған) құрылымымен жазылған, CapFrameX (MIT) және RTSSSharedMemoryNET (LGPL-3.0) оны қалай жазса солай, Handheld Companion және steam-deck-tools (CC BY-NC-SA 4.0) оны қалай басқарса солай. Тек құжаттама, код жеткізілмейді.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Бағдарламаны қол қоюшы сілтемелері</value></data>
@@ -4792,7 +4792,7 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>{0} қабатына ауысу</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Бұл ұяшықты таңдалған ауыстыру қабатына ауыстырады. Қабат басқа ауысуға, «Бекіту» не «Цикл» белсендіргішіне немесе профиль ауысқанға дейін белсенді қалады. «Негізгі» негізгі қабатқа қайтарады. Бір түйменің әр қабатта әр түрлі ауыстыруы үшін бұл макросты жоғарыдағы қабатпен шектеңіз.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Мәзірді ашу: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Осы ұяшық мәзірлерінің бірін оның «Ашатын кіріс» басылғандай ашады. Бұл ұяшықта ашық тұрған мәзір жабылады, ал жаңасы өз параметрлері бойынша жабылады. Оның қабаты белсенді болмаса, ештеңе болмайды.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Осы ұяшық мәзірлерінің бірін оның «Ашатын кіріс» басылғандай ашады. Бұл ұяшықта ашық тұрған мәзір жабылады, ал жаңасы өз параметрлері бойынша жабылады. Оның қабаты белсенді болмаса, ештеңе болмайды. «Радиалды сақина», «Сенсорлы тор» немесе «Жылдам панель» мәзірі осы ұяшықтағы құрылғы оны басқара алса ғана ашылады.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide түймесінің LED шамы</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Guide немесе Home түймесінің жарқырауы</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Жарқырайтын Guide немесе Home түймесінің жарықтығы. Xbox One және одан кейінгі контроллерлер оны USB арқылы қабылдайды. 2015 жылғы Steam Controller оны кез келген қосылыммен қабылдайды, және барлық Steam Controller контроллерлерінің жарықтығы ортақ. Switch Pro Controller және оң Joy-Con контроллерлері (жеке, жұптастырылған немесе зарядтау тұтқасында) оны кез келген қосылыммен қабылдайды.</value></data>
@@ -5172,7 +5172,7 @@ PadForge мәліметтерді PadForge.exe жанындағы crash.log фа
   <data name="Menu_Binding_None" xml:space="preserve"><value>Жоқ</value></data>
   <data name="Menu_Binding_Key" xml:space="preserve"><value>Пернетақта пернесі</value></data>
   <data name="Menu_Binding_Button" xml:space="preserve"><value>Контроллер түймесі</value></data>
-  <data name="Menu_Style_Tip" xml:space="preserve"><value>«Радиалды сақина» торкөзді қару дөңгелегі сияқты бағыт бойынша таңдайды. «Сенсорлы тор» торкөзді орын бойынша таңдайды: саусақ тақтаның қай жерінде тұрғанына немесе стик қайда бағытталғанына қарай.</value></data>
+  <data name="Menu_Style_Tip" xml:space="preserve"><value>«Радиалды сақина» торкөзді қару дөңгелегі сияқты бағыт бойынша таңдайды. «Сенсорлы тор» торкөзді орын бойынша таңдайды: саусақ тақтаның қай жерінде тұрғанына немесе стик қайда бағытталғанына қарай. «Жылдам панель» торкөздер қатарын көрсетеді, оның бойымен жылжиды және таңдалған торкөзді іске қосады, әр әрекеттің өз басқару элементі бар.</value></data>
   <data name="Menu_HostInput_Tip" xml:space="preserve"><value>Төрт бағыты осы панельдің бос басқару элементтерін толтыратын, ұяшыққа тағайындалған физикалық контроллерлерден оқылатын кіріс. Төмен панельді көрсетеді немесе жасырады, сол және оң оның бойымен жылжиды, ал жоғары таңдалған торкөзді іске қосады. Стик немесе сенсорлық тақтадағы саусақ «Іске қосылу өлі аймағынан» асқанда есептеледі, сенсорлық тақта тек басылған кезде ғана. «Теңшелетін осьтер» ештеңені толтырмайды.</value></data>
   <data name="Menu_HostHalf_Tip" xml:space="preserve"><value>Екі мәзір тақтаны бөлісуі үшін бұл мәзірді трекпадтың бір жартысымен шектеңіз.</value></data>
   <data name="Menu_FireMode_Tip" xml:space="preserve"><value>Ерекшеленген торкөз өз байланыстыруын қашан іске қосатыны. Әр таңдау төменде түсіндірілген.</value></data>
@@ -5628,7 +5628,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Menu_Fire_ClickRelease_LayerHold_Desc" xml:space="preserve"><value>Басу кірісі жіберілгенде бір рет іске қосылады. Бет сол сәтте жіберілсе, алдыңғы таңдауды іске қосады.</value></data>
   <data name="Menu_Fire_TouchRelease_LayerHold_Desc" xml:space="preserve"><value>Саусағыңызды көтергенде немесе стикті Қосылу өлі аймағының ішіне қайтарғанда, мәзір ашық тұрған кезде, бір рет іске қосылады. Қабаттан шығу әлі басқарылып жатқан таңдауды да бекітеді.</value></data>
   <data name="Menu_Fire_Always_LayerHold_Desc" xml:space="preserve"><value>Элемент бөлектелген кезде тағайындауды ұстап тұрады. Радиалды орталық қабат ашылғанда бірден іске қосыла алады.</value></data>
-  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>Бағыт басулары элементтер бойымен жылжиды және жаңа таңдалған әрбір элементті іске қосады. Бұл жылдам панель әрекеті Іске қосу режимін немесе Басу кірісін қолданбайды.</value></data>
+  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>Бағыт басулары торкөздер бойымен жылжиды және жаңа таңдалған әрбір торкөзді «Іске қосу режимі» мен «Басу кірісін» қолданбай іске қосады. «Жылдам панель» стилі іске қоспай жылжиды және өзінің «Іске қосу» басқару элементімен іске қосады.</value></data>
   <data name="Settings_FlydigiEnhanced" xml:space="preserve"><value>Flydigi кеңейтілген протоколы</value></data>
   <data name="Settings_FlydigiEnhancedTooltip" xml:space="preserve"><value>Қолдау көрсетілетін Flydigi контроллерлерінде қосымша түймелер мен қозғалыс сенсорларын қосады.</value></data>
   <data name="Flydigi_ServiceWarning_Format" xml:space="preserve"><value>Flydigi бағдарламасы жұмыс істеп тұр: {0}. Ол контроллермен PadForge қолданатын интерфейс арқылы сөйлеседі. Бұл контроллер ажырап, қайта қосылса, PadForge қолданған кезде сол бағдарламаны тоқтатыңыз.</value></data>
@@ -5653,7 +5653,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
     <value>Белсенді профиль: {0}</value>
   </data>
   <data name="RemoteLink_AssignmentDenied" xml:space="preserve">
-    <value>Екінші ДК-де Қашықтан байланыс &gt; Жұпталған ДК-лер бөлімінде осы ДК үшін қашықтан тағайындауды өзгертуге рұқсат беріңіз.</value>
+    <value>Екінші ДК-де Қашықтан байланыс &gt; Жұптастырылған компьютерлер бөлімінде осы ДК үшін қашықтан тағайындауды өзгертуге рұқсат беріңіз.</value>
   </data>
   <data name="RemoteLink_AssignmentUnavailable" xml:space="preserve">
     <value>Құрылғы немесе байланыс қолжетімсіз. Қайта қосылып, бұл терезені қайта ашыңыз.</value>
@@ -5934,7 +5934,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>V.E.N.O.M. экранынан PadForge таңдаңыз</value></data>
   <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>V.E.N.O.M. экранында</value></data>
   <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>экран табылмады</value></data>
-  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, жарық жолағының түсі күтілуде</value></data>
+  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, жарық жолағының түсі жоқ</value></data>
   <data name="KeyboardScreens_Status_NoPicture_Format" xml:space="preserve"><value>{0}, сурет таңдалмаған</value></data>
   <data name="KeyboardScreens_LgsShared_Format" xml:space="preserve"><value>Logitech Gaming Software жұмыс істеп тұрғанда, осы түрдегі әр экран {0} үшін орнатылған суретті көрсетеді.</value></data>
   <data name="DeviceType_KeyboardScreenKeys" xml:space="preserve"><value>Пернетақта экраны</value></data>
@@ -6040,7 +6040,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Settings_Falcon_Title" xml:space="preserve"><value>Novint Falcon</value></data>
   <data name="Settings_Falcon_Desc" xml:space="preserve"><value>Novint Falcon құрылғысымен Force Dimension SDK арқылы ойнауға мүмкіндік береді, оны Force Dimension сайтынан орнатасыз. Тұтқа стик ретінде, тұтқадағы төрт түйме түймелер ретінде жұмыс істейді, ал PadForge ойынның дірілі мен әсерлерін тұтқаға күш ретінде береді. Falcon сезімін әр контроллердің «Діріл және хаптика» бөліміндегі «Novint Falcon» карточкасы реттейді.</value></data>
   <data name="Settings_Falcon" xml:space="preserve"><value>Novint Falcon басқару</value></data>
-  <data name="Settings_FalconTooltip" xml:space="preserve"><value>Әр Falcon құрылғысын Force Dimension dhd64.dll файлы арқылы ашады. Ашық Falcon тек PadForge-ге тиесілі, сондықтан бұл қосулы кезде FalconJoyForce пен Force Dimension құралдары оны аша алмайды. Өшірулі болса, PadForge барлық Falcon құрылғыларын жабады.</value></data>
+  <data name="Settings_FalconTooltip" xml:space="preserve"><value>Әр Falcon құрылғысын Force Dimension dhd64.dll файлы арқылы ашады. Ашық Falcon тек PadForge-қа тиесілі, сондықтан бұл қосулы кезде FalconJoyForce пен Force Dimension құралдары оны аша алмайды. Өшірулі болса, PadForge барлық Falcon құрылғыларын жабады.</value></data>
   <data name="Status_FalconLibraryPicked_Format" xml:space="preserve"><value>Falcon кітапханасы {0} болып орнатылды. PadForge оны бірнеше секунд ішінде жүктейді, ал басқа көшірмеде ашық тұрған Falcon осы көшірмеде қайта ашылады.</value></data>
   <data name="Status_InstallingFalconDriver" xml:space="preserve"><value>Force Dimension Falcon драйвері орнатылуда…</value></data>
   <data name="Status_FalconDriverPackageMissing_Format" xml:space="preserve"><value>Force Dimension Falcon драйвер пакеті немесе оның каталогы жоқ: {0}. Force Dimension SDK-ын қайта орнатыңыз.</value></data>
@@ -6095,7 +6095,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Dashboard_GameTelemetryFullSpeed_Tooltip" xml:space="preserve"><value>Жылдамдық осін соңына дейін жылжытатын жылдамдық.</value></data>
   <data name="Dashboard_GameTelemetryFormats" xml:space="preserve"><value>Теңшелетін пішімдер…</value></data>
   <data name="Dashboard_GameTelemetryFormats_Tooltip" xml:space="preserve"><value>PadForge танымайтын ойынның пакеттерін өріс бойынша сипаттайды.</value></data>
-  <data name="Dashboard_GameTelemetryFooter" xml:space="preserve"><value>Әр ойында телеметрия шығысын қосып, оны осы компьютер мен портқа бағыттаңыз. F1, Codemasters ойындары және EA SPORTS WRC өзгертілмесе 20777 портын пайдаланады, Project CARS 2 және Automobilista 2 әрдайым 5606 портын, ал MrHokss-тің жүк көлігі симуляторларына арналған плагині 49001 портын пайдаланады. Assetto Corsa және ACC үшін порт қажет емес.</value></data>
+  <data name="Dashboard_GameTelemetryFooter" xml:space="preserve"><value>Әр ойында телеметрия шығысын қосып, оны осы компьютер мен портқа бағыттаңыз. F1, Codemasters ойындары және EA SPORTS WRC өзгертілмесе 20777 портын пайдаланады, Project CARS 2 және Automobilista 2 әрдайым 5606 портын, ал MrHokss-тың жүк көлігі симуляторларына арналған плагині 49001 портын пайдаланады. Assetto Corsa және ACC үшін порт қажет емес.</value></data>
   <data name="TwitchChat_AnyCommand" xml:space="preserve"><value>Кез келген команда</value></data>
   <data name="Dashboard_TwitchChat" xml:space="preserve"><value>Twitch чаты</value></data>
   <data name="Dashboard_TwitchChatDescription" xml:space="preserve"><value>Ағынды көріп отырғандарға оның чатына теру арқылы ойнауға мүмкіндік беріңіз. PadForge чатты кірмей оқиды және онда ешқашан хабар жазбайды.</value></data>
@@ -6109,11 +6109,11 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>Сіз, модераторларыңыз немесе тағы екі көрермен</value></data>
   <data name="TwitchChat_Pause" xml:space="preserve"><value>Үзіліс</value></data>
   <data name="TwitchChat_Resume" xml:space="preserve"><value>Жалғастыру</value></data>
-  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Ойнатылып жатқан команданы тоқтатады, кезекті тазалайды және жалғастырғанша чат командаларын елемейді.</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Орындалып жатқан команданы тоқтатады, кезекті тазалайды және жалғастырғанша чат командаларын елемейді.</value></data>
   <data name="TwitchChat_Skip" xml:space="preserve"><value>Өткізу</value></data>
-  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Ойнатылып жатқан команданы тоқтатады. Кезектегі келесісі басталады.</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Орындалып жатқан команданы тоқтатады. Кезектегі келесісі басталады.</value></data>
   <data name="TwitchChat_ClearLine" xml:space="preserve"><value>Жолды тазалау</value></data>
-  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Кезекте күтіп тұрған командаларды алып тастайды. Ойнатылып жатқаны аяқталады.</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Кезекте күтіп тұрған командаларды алып тастайды. Орындалып жатқаны аяқталады.</value></data>
   <data name="TwitchChat_EndClaim" xml:space="preserve"><value>Талапты аяқтау</value></data>
   <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>Көрермен !claim арқылы алған жеке басқаруды аяқтайды.</value></data>
   <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>Арнаңыздың атауын енгізіңіз.</value></data>
@@ -6124,7 +6124,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>Кідіртілген.</value></data>
   <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>OBS ішіне браузер көзі ретінде бұл мекенжайды қосыңыз.</value></data>
   <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>Суретке веб-контроллер және оның қарапайым HTTP мекенжайы қажет. «Қосымша» астындағы Веб-контроллер бетінде «Қарапайым HTTP арқылы да ұсыну» қосыңыз. Осы компьютердегі OBS үшін «Тек осы компьютер» жеткілікті.</value></data>
-  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Көрермендер !claim арқылы кезекпен басқарады және !skip арқылы команданы өткізеді. Кезекте соңғы 20 команда күтеді, ал команда ең көбі 10 секунд ойнатылады.</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Көрермендер !claim арқылы кезекпен басқарады және !skip арқылы команданы өткізеді. Кезекте соңғы 20 команда күтеді, ал команда ең көбі 10 секунд орындалады.</value></data>
   <data name="TwitchChat_ManageButton" xml:space="preserve"><value>Чат командаларын басқару</value></data>
   <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>Чат командалары</value></data>
   <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>Әр сөз Twitch чаты жолындағы түйме. Көрермен оны леп белгісімен теріп жібереді.</value></data>
@@ -6258,7 +6258,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Белгіленген уақытқа</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Тоқтатылғанша</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Уақыт</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Осы ұяшықтағы әрбір DualSense, DualSense Edge және Flydigi Apex құрылғысында ойнайды. Ойынның өз триггер эффектісі мен ойын модының эффектісі бірінші орында, ал эффект аяқталғанда «Бейімделгіш триггерлер» карточкасының параметрі қайтады. Аймақтар тыныштықтағы 0-ден толық басылған 9-ға дейін жүреді. Bow, Galloping және Machine ресми DualSense эффектілері емес, микробағдарламаны жаңарту оларды жоюы мүмкін. Бейімделгіш триггер дірілдерін түрлендіру қосулы Xbox контроллерлері дірілдеу эффектілерін триггер дірілі ретінде сезінеді.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Осы ұяшықтағы әрбір DualSense, DualSense Edge және Flydigi Apex құрылғысында ойнайды. Ойынның өз триггер эффектісі мен ойын модының эффектісі бірінші орында, ал эффект аяқталғанда «Бейімделгіш триггерлер» карточкасының параметрі қайтады. Аймақтар тыныштықтағы 0-ден толық басылған 9-ға дейін жүреді. Садақ, Шапқылау және Машина ресми DualSense эффектілері емес, микробағдарламаны жаңарту оларды жоюы мүмкін. Бейімделгіш триггер дірілдерін түрлендіру қосулы Xbox контроллерлері дірілдеу эффектілерін триггер дірілі ретінде сезінеді.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0}: {1}, {2} мс</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0}: {1}, ұсталып тұрғанда</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0}: {1}, тоқтатылғанша</value></data>
@@ -6301,7 +6301,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Dashboard_EnableScreenOverlay" xml:space="preserve"><value>Экран оверлейін қосу</value></data>
   <data name="Dashboard_ScreenOverlayChoose" xml:space="preserve"><value>Не көрсетілетінін таңдау…</value></data>
   <data name="Dashboard_ScreenOverlayWindowTitle" xml:space="preserve"><value>PadForge экран оверлейі</value></data>
-  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Көрсететін ештеңе жоқ. «Қосымшалар» астындағы «Экран оверлейі» бетінде не көрсетілетінін таңдаңыз.</value></data>
+  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Көрсететін ештеңе жоқ. «Қосымша мүмкіндіктер» астындағы «Экран оверлейі» бетінде не көрсетілетінін таңдаңыз.</value></data>
   <data name="Macro_EveryCrosshair" xml:space="preserve"><value>Әрбір көздеу белгісі</value></data>
   <data name="Macro_Crosshair" xml:space="preserve"><value>Көздеу белгісі</value></data>
   <data name="MacroAction_ToggleScreenOverlay" xml:space="preserve"><value>Экран оверлейін қосу немесе өшіру</value></data>
@@ -6366,15 +6366,15 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD көздеуіштерін конфигте емес, өз параметрлерінде сақтайды. Өзіңіздікін Көздеуіш бетінде орнатыңыз.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Стиктің дірілі мен селкілдеуі тасымалданбады.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Аналогтық перненің іске қосылу нүктелері тасымалданбады.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD бұл контроллерді адаптер арқылы басқа құрылғыға жіберді. PadForge оны осы компьютерде ойнатады, ал «Қашықтан байланыс» оны PadForge жұмыс істеп тұрған басқа компьютерге жібереді.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD бұл контроллерді адаптер арқылы басқа құрылғыға жіберді. PadForge оны осы компьютерде пайдаланады, ал «Қашықтан байланыс» оны PadForge жұмыс істеп тұрған басқа компьютерге жібереді.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge екі стик оқиды, ал мұнда үшіншісі аталған.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Рульді эмуляциялау тасымалданбады. Рульді «Тағайындаулар» астында тағайындаңыз.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Бұл профиль Profiles қалтасының жанындағы Actions.xml файлынан жоқ арнайы әрекетті атайды: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Бұл параметр тасымалданбады: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD бұл кірістердің Windows жүйесіне жетуін тоқтатты. Құрылғылар бетінде {0} үшін «Тағайындалған кірістерді тұтыну» қосыңыз, ол осы профиль тағайындайтындарды тоқтатады.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD бағдарламасында {0} әлі Windows жүйесіне жетеді, себебі файл оны бұғаттау белгісінсіз тағайындайды. «Тағайындалған кірістерді тұтыну» қосулы болса, PadForge оны ұстап қалады.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Оның ішкі мәзірлері өз алдына бөлек мәзірлерге айналды. Әрқайсысы стикті оның ұяшығында босатқанда ашылады.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Стик қайта ортаға оралғанда немесе қабат аяқталғанда растайды. reWASD Apply түймесі қолданылмайды.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Оның ішкі мәзірлері өз алдына бөлек мәзірлерге айналды. Әрқайсысы басқару құралын оның ұяшығында босатқанда ашылады.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Басқару құралын босатқанда немесе қабат аяқталғанда растайды. reWASD Apply түймесі қолданылмайды.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Бұл файл екі контроллерді бөлек ұстайды. PadForge-та ұяшықтағы кез келген контроллер бұл тағайындауларды іске қосады.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Қозғалыс жылдамдығы немесе флик тасымалданбады.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Мыналар тасымалданбады. Оларды «Қозғалыс және сенсор» астында орнатыңыз.</value></data>
@@ -6386,8 +6386,8 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>DS4Windows меңзерді стик көрсеткен жерге қоятын. PadForge-та оның орнына стик меңзерді жылжытады.</value></data>
   <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>{0} стикті бұрылуына дейін оқиды. DS4Windows оны кейін оқыған.</value></data>
   <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>{0} стиктің бұрышын оның аймақтары мен қисығына дейін оқиды. DS4Windows оны кейін оқыған.</value></data>
-  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows радиалды стиктің мына параметрін итеру бұрышына қарай қалыптастырады: {0}. PadForge-тың стик картасы түзу итеруді бірдей, ал диагональді итеруді басқаша ойнатады.</value></data>
-  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows гироскоптың өлі аймағын әр ось бойынша қозғалыс бұрышына қарай масштабтайды. PadForge әр осьтен өлі аймақтың бәрін алып тастайды, сондықтан түзу қозғалыс бірдей ойнатылады, ал баяу диагональді қозғалыс кейінірек басталады.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows радиалды стиктің мына параметрін итеру бұрышына қарай қалыптастырады: {0}. PadForge-тың стик картасы түзу итеруді бірдей, ал диагональді итеруді басқаша өңдейді.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows гироскоптың өлі аймағын әр ось бойынша қозғалыс бұрышына қарай масштабтайды. PadForge әр осьтен өлі аймақтың бәрін алып тастайды, сондықтан түзу қозғалыс бірдей жұмыс істейді, ал баяу диагональді қозғалыс кейінірек басталады.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Қабаттар мынаны әртүрлі баптайды: {0}, сондықтан әрқайсысы өз баптауын сақтайды, ал қисық ең жақын дәрежелік қисық ретінде тасымалданады.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX мұны {0} ретінде сақтайды және оның сандары нені білдіретінін жарияламайды.</value></data>
   <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX бұған өлшем бірлігін бермейді, сондықтан PadForge өзінікін пайдаланады.</value></data>
@@ -6430,7 +6430,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="TouchController_Arrange_MoveTools" xml:space="preserve"><value>Бұл құралдарды жылжыту</value></data>
   <data name="TouchController_Arrange_Grid" xml:space="preserve"><value>Тор</value></data>
   <data name="TouchController_Arrange_AutoFit" xml:space="preserve"><value>Автоқондыру</value></data>
-  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Осы экранның өз орналасуын алып тастап, падты мұнда экранды ұстаудың басқа тәсілі үшін жасалғаннан сәйкестендіреді.</value></data>
+  <data name="TouchController_Arrange_AutoFitTooltip" xml:space="preserve"><value>Осы экранның өз орналасуын алып тастап, пэдті мұнда экранды ұстаудың басқа тәсілі үшін жасалғаннан сәйкестендіреді.</value></data>
   <data name="TouchController_Arrange_Done" xml:space="preserve"><value>Дайын</value></data>
   <data name="TouchController_Arrange_Round" xml:space="preserve"><value>Дөңгелек</value></data>
   <data name="TouchController_Arrange_Pill" xml:space="preserve"><value>Сопақ</value></data>
@@ -6439,8 +6439,8 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="TouchController_Arrange_Label" xml:space="preserve"><value>Белгі</value></data>
   <data name="TouchController_Arrange_Fitted" xml:space="preserve"><value>Осы экранға сәйкестендірілді. Мұнда орналастыру үшін басқару элементін жылжытыңыз.</value></data>
   <data name="TouchController_Arrange_NeedsControl" xml:space="preserve"><value>Алдымен кемінде бір басқару элементін қосыңыз.</value></data>
-  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Падта ең көбі {0} басқару элементі болады.</value></data>
-  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Пад сақталмады.</value></data>
+  <data name="TouchController_Arrange_Full_Format" xml:space="preserve"><value>Пэдте ең көбі {0} басқару элементі болады.</value></data>
+  <data name="TouchController_Arrange_NotSaved" xml:space="preserve"><value>Пэд сақталмады.</value></data>
   <data name="MacroAction_ShowKeyboardScreen_Hold_Format" xml:space="preserve"><value>{0} суретті көрсету: {1} × {2} мс, келесі көрсету немесе режим макросына дейін</value></data>
   <data name="Import_DialogTitle" xml:space="preserve"><value>Профильді импорттау</value></data>
   <data name="Import_Source_Format" xml:space="preserve"><value>{0}, {1} файлы.</value></data>
@@ -6631,7 +6631,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Осы ұяшыққа тағайындалған құрылғыдағы кез келген кіріс, соның ішінде сенсорлық тақта қимылы немесе мәзір торкөзі, не бірге ұсталған екі кіріс. Пернетақта басқару элементі де пайдаланбаса, сол кіріс пернетақтаны жабады. Бос болса, оны ашатын өз кірісі болмайды.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>«Ашатын кіріс» параметрін қалпына келтіру</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Мәтін өрістері үшін ашу</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows қолданбалары мен браузерлерде, түймесіз. Ойындар өз мәтін өрістерін өзі салады, сондықтан ойында ол жоғарыдағы кіріспен немесе «Қабат мәзірді ашық ұстайды» қосулы болса, өз қабатымен ашылады.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows қолданбалары мен браузерлерде, түймесіз. Ойындар өз мәтін өрістерін өзі салады, ал олар пернетақтаны ашпайды.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Бағыт тақтасы</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Алдыңғы түймелер</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Пернетақта басқаруы</value></data>
@@ -6771,7 +6771,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>Көшірілді.</value></data>
   <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>Көшірілмеді. Windows PadForge-қа алмасу буферін пайдалануға рұқсат бермеді.</value></data>
   <data name="Extras_Automation_Message_Format" xml:space="preserve"><value>PadForge-қа қосылыңыз, ол менің компьютеріммен жұмыс істейтін контроллер тағайындаушы. Бұл stdio арқылы жұмыс істейтін жергілікті MCP сервері: команда {0}, аргумент --mcp. JSON параметрлері ретінде: {1} Қосылғаннан кейін алдымен оның status құралын шақырыңыз, содан кейін менен нені баптағым келетінін сұраңыз, мысалы: «Контроллерімнің триггерлерін қайда тағайындау керектігін көрсет.»</value></data>
-  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>PadForge-тың Автоматтандыруы қазір өшірулі: алдымен оны PadForge ішінде «Қосымшалар», «Автоматтандыру» астында қосыңыз.</value></data>
+  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>PadForge-тың Автоматтандыруы қазір өшірулі: алдымен оны PadForge ішінде «Қосымша мүмкіндіктер», «Автоматтандыру» астында қосыңыз.</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>Рұқсат етілген бағдарламалар</value></data>
   <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>Оқу немесе одан жоғарыны қалайтын бағдарлама бірінші рет қосылғанда бір рет сұрайды және сұраған деңгейін алады, жоғарыдағы деңгейге дейін. Жоғарыда қосқан көмекшіңіз осымен рұқсат етіледі.</value></data>
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}. {1}. {2}</value></data>
@@ -7225,10 +7225,10 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Watch_Card_Title" xml:space="preserve"><value>Басқа компьютерді көру</value></data>
   <data name="Watch_Card_Line" xml:space="preserve"><value>Жұптастырылған компьютерді осында көріп, естіп, онда өз контроллерлеріңізбен ойнаңыз.</value></data>
   <data name="Watch_Card_None" xml:space="preserve"><value>PadForge 7 немесе одан кейінгі нұсқасы бар жұптастырылған компьютерлер қосылып тұрғанда осында тізіледі. Біреуін [Қашықтан байланыс] бетінде жұптастырыңыз.</value></data>
-  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Эксклюзивті толық экрандағы ойын {1} дисплейіндегі “{0}” пэдін жасырады. Ойынды терезелі немесе жиексіз режимде іске қосыңыз.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Эксклюзивті толық экрандағы ойын {1} экранындағы “{0}” пэдін жасырады. Ойынды терезелі немесе жиексіз режимде іске қосыңыз.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Пэд таңдалмаған. Геймпадтар бөлімінен таңдаңыз немесе Жаңа пэд арқылы жасаңыз.</value></data>
-  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Таңдалған пад жоқ. Падтар астынан басқасын таңдаңыз.</value></data>
-  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Қозғалтқыш тоқтатылған. Ол іске қосылғанда пад көрінеді.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Таңдалған пэд жоқ. Геймпадтар бөлімінен басқасын таңдаңыз.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Қозғалтқыш тоқтатылған. Ол іске қосылғанда пэд көрінеді.</value></data>
   <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>негізгі дисплей</value></data>
   <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>{0}-дисплей</value></data>
   <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Геймпадтар</value></data>
@@ -7248,9 +7248,9 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Extras_TouchController_Opacity" xml:space="preserve"><value>Мөлдір еместік</value></data>
   <data name="Extras_TouchController_OpacityNote" xml:space="preserve"><value>Басқару элементтерінің тыныштық күйіндегі тығыздығы. Басылған элемент толық күшпен жанады.</value></data>
   <data name="Extras_TouchController_FadeIdle" xml:space="preserve"><value>Әрекетсіз кезде күңгірттеу</value></data>
-  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Пад соңғы түртуден кейін осынша уақыттан соң бұлдырайды. Бірінші түрту оны қайтарады.</value></data>
+  <data name="Extras_TouchController_FadeIdleNote" xml:space="preserve"><value>Пэд соңғы түртуден кейін осынша уақыттан соң бұлдырайды. Бірінші түрту оны қайтарады.</value></data>
   <data name="Extras_TouchController_FadeWhileOther" xml:space="preserve"><value>Басқа құрылғымен ойнағанда күңгірттеу</value></data>
-  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Сол виртуалды контроллердегі басқа құрылғы, мысалы қол консолінің кіріктірілген пады, кіріс жібергенде пад бұлдырайды.</value></data>
+  <data name="Extras_TouchController_FadeWhileOtherNote" xml:space="preserve"><value>Сол виртуалды контроллердегі басқа құрылғы, мысалы қол консолінің кіріктірілген пэді, кіріс жібергенде пэд бұлдырайды.</value></data>
   <data name="Extras_TouchController_Size" xml:space="preserve"><value>Өлшемі</value></data>
   <data name="Extras_TouchController_Labels" xml:space="preserve"><value>Белгілер</value></data>
   <data name="Extras_TouchController_Labels_AsWritten" xml:space="preserve"><value>Жазылғандай</value></data>
@@ -7269,13 +7269,13 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Extras_TouchController_SlideNote" xml:space="preserve"><value>Бас бармақ бір түймеден екіншісіне сырғыса, бірінші түйме жіберіледі де, екіншісі басылады.</value></data>
   <data name="Extras_TouchController_PressSound" xml:space="preserve"><value>Басу дыбысы</value></data>
   <data name="Extras_TouchController_PressRumble" xml:space="preserve"><value>Басу дірілі</value></data>
-  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Сол виртуалды контроллерге тағайындалған діріл құрылғыларында, мысалы қол консолінің кіріктірілген падында, қысқа импульс беріледі.</value></data>
+  <data name="Extras_TouchController_PressRumbleNote" xml:space="preserve"><value>Сол виртуалды контроллерге тағайындалған діріл құрылғыларында, мысалы қол консолінің кіріктірілген пэдінде, қысқа импульс беріледі.</value></data>
   <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Дисплей</value></data>
   <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Жазбалардан жасыру</value></data>
-  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Пад экранда қалады, бірақ скриншоттарға, жазбаларға және ағындарға кірмейді.</value></data>
+  <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>Пэд экранда қалады, бірақ скриншоттарға, жазбаларға және ағындарға кірмейді.</value></data>
   <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Windows қимылдары</value></data>
   <data name="Extras_TouchController_OpenTouchSettings" xml:space="preserve"><value>Сенсорлық параметрлерді ашу</value></data>
-  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Windows жүйесінің үш және төрт саусақты ым-қимылдары барлық терезеде, пад үстінде де жұмыс істейді. Оларды Windows сенсор параметрлерінен өшіріңіз. Бастапқы үлгілер басқару элементтерін экранның сол және оң жиектерінен аулақ ұстайды, себебі Windows жиектегі сипауды сол жерде алады.</value></data>
+  <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>Windows жүйесінің үш және төрт саусақты ым-қимылдары барлық терезеде, пэд үстінде де жұмыс істейді. Оларды Windows сенсор параметрлерінен өшіріңіз. Бастапқы үлгілер басқару элементтерін экранның сол және оң жиектерінен аулақ ұстайды, себебі Windows жиектегі сипауды сол жерде алады.</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>Пэд [Құрылғылар] бетіндегі Сенсорлық контроллер жолында көрінеді және кез келген контроллер сияқты сәйкестендіріледі.</value></data>
   <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Сенсорлық контроллерді қосу/өшіру, Сенсорлық контроллер пэдін көрсету және Сенсорлық контроллер (ұстап тұрғанда) контроллердің [Макростар және мәзірлер] бөліміндегі қадамдар.</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Пэд терезелі және жиексіз ойындардың үстінде көрінеді. Эксклюзивті толық экрандағы ойын оны жасырады, сондықтан ойынды терезелі немесе жиексіз режимде іске қосыңыз.</value></data>

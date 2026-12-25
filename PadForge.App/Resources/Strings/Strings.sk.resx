@@ -1070,7 +1070,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>a ďalšie: {0}</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} z {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Ak do {0} neodpoviete, platí odpoveď nie.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Funguje s OpenTrack a s každým sledovačom, ktorý posiela výstup cez UDP alebo zapisuje do zdieľanej pamäte FreeTrack 2.0, a s modulom runtime OpenXR na tomto počítači, ktorý dokáže spustiť reláciu na pozadí.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Funguje s OpenTrack a s každým sledovačom, ktorý posiela rovnaký výstup UDP ako OpenTrack alebo zapisuje do zdieľanej pamäte FreeTrack 2.0, a s modulom runtime OpenXR na tomto počítači, ktorý dokáže spustiť reláciu na pozadí.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Čítať klávesy Logitech G-key</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Číta klávesy G cez Logitech G-key SDK. Vyžaduje spustený Logitech Gaming Software 8.55 alebo novší. V tomto softvéri presuňte príkaz G-key na každý kláves v profile PadForge. Nastavte tento profil ako trvalý, inak sa klávesy dostanú do programu PadForge, len keď je jeho okno v popredí. Myš G600 alebo G300 tiež nesmie byť v režime vstavanej pamäte.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>Na tomto počítači nie je Logitech G-key SDK. Inštaluje sa spolu s Logitech Gaming Software 8.55 alebo novším.</value></data>
@@ -1223,7 +1223,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge zostane spustený, keď kliknete na Zavrieť alebo stlačíte Alt+F4. Na ukončenie použite Ukončiť v ponuke v oblasti oznámení.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Pri minimalizácii okna ponechá PadForge v oblasti oznámení namiesto panela úloh.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Spustí PadForge v oblasti oznámení alebo minimalizovaný na paneli úloh, keď je Minimalizovať do oblasti oznámení vypnuté. Program beží a mapuje ako zvyčajne.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Automaticky spustí PadForge, keď sa prihlásite do systému Windows. Kým je to zapnuté, PadForge sa spustí aj bez výzvy systému Windows zo skratky, skriptu alebo iného programu.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Automaticky spustí PadForge, keď sa prihlásite do systému Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge beží z {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge nedokázal vytvoriť zámok, ktorý drží spustenú iba jednu kópiu, preto sa nespustil.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Vždy zobrazovať v oblasti oznámení</value></data>
@@ -2071,8 +2071,8 @@ Kópia predchádzajúcej verzie je v tomto priečinku: {1}</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Osvetlenie</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Osvetlenie</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Nastavte základnú farbu svetelnej lišty a jej správanie podľa zvuku na priradenom fyzickom ovládači. Zápisy z hry majú vždy prednosť. Používateľské nastavenia platia, keď svetelnú lištu neovláda žiadna hra.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Pri nastavení Číslo hráča ovládač v nečinnosti zobrazuje identitu hráča svojho virtuálneho ovládača: farbu hráča Sony na svetelnej lište (1 modrá, 2 červená, 3 zelená, 4 ružová) a zodpovedajúce indikátory hráča na ovládači DualSense. Každé zariadenie na tom istom virtuálnom ovládači zobrazuje rovnaké číslo. Hra prevezme kontrolu vždy, keď zapisuje osvetlenie. Každý iný režim nastavený tu nahradí farbu hráča a Vypnuté svetlo úplne zhasne.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Nastavte základnú farbu svetelnej lišty a jej správanie podľa zvuku na priradenom fyzickom ovládači. Používateľské nastavenia platia, keď svetelnú lištu neovláda žiadna hra.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Pri nastavení Číslo hráča ovládač v nečinnosti zobrazuje identitu hráča svojho virtuálneho ovládača: farbu hráča Sony na svetelnej lište (1 modrá, 2 červená, 3 zelená, 4 ružová) a zodpovedajúce indikátory hráča na ovládači DualSense. Každé zariadenie na tom istom virtuálnom ovládači zobrazuje rovnaké číslo. Každý iný režim nastavený tu nahradí farbu hráča a Vypnuté svetlo úplne zhasne.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Tento virtuálny ovládač osvetľuje zariadenie rovnakými režimami, aké má svetelná lišta ovládača DualSense, nastavenými tu iba pre tento ovládač. Na virtuálnom ovládači PlayStation hra, ktorá zapisuje do svetelnej lišty, prevezme kontrolu rovnako ako na ovládači DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Ovládať osvetlenie tohto zariadenia</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Ovládanie osvetlenia</value></data>
@@ -2125,7 +2125,7 @@ Kópia predchádzajúcej verzie je v tomto priečinku: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>podložky pod myš, slúchadlá a stojany na slúchadlá</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Hry prevezmú kontrolu vždy, keď zapisujú osvetlenie.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Ponechať farbu z hry</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Ako dlho si toto zariadenie ponechá osvetlenie nastavené hrou, počítané od posledného akéhokoľvek výstupu hry vrátane vibrácií. Potom sa vráti farba hráča. Voľba „Kým sa hra nezavrie“ ho ponechá, kým sa program hry neukončí. Ak PadForge nedokáže zistiť, ktorý program to je, ponechá osvetlenie 15 sekúnd.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Ako dlho si toto zariadenie ponechá osvetlenie nastavené hrou, počítané od posledného akéhokoľvek výstupu hry vrátane vibrácií. Potom sa vráti farba hráča. Voľba „Kým sa hra nezavrie“ ho ponechá, kým je program hry spustený, a najmenej 15 sekúnd od posledného výstupu hry. Ak PadForge nedokáže zistiť, ktorý program to je, osvetlenie zostane tých 15 sekúnd.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Kým sa hra nezavrie</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Zadajte šesťmiestnu hexadecimálnu farbu (RRGGBB alebo #RRGGBB) a použite ju stlačením klávesu Enter alebo kliknutím mimo poľa.</value></data>
@@ -3263,9 +3263,9 @@ Kópia predchádzajúcej verzie je v tomto priečinku: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Zrýchlenie</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Zosilnenie závislé od rýchlosti. 0 = vypnuté (lineárne škálovanie). Vyššie hodnoty nechajú pomalé pohyby bez zmeny a rýchle zosilnia. Užitočné na spojenie presného mierenia s rýchlymi otočkami.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Výstupná krivka</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Pretvára odozvu. Lineárna = bez zmeny. Agresívna = x² (pomalé zostáva pomalé, rýchle sa zosilní). Uvoľnená = √x (pomalé sa zosilní, rýchle sa nasýti). Široká a Extra široká (ExtraWide) sú medzi agresívnou a nasýtenou. Kombinuje sa so Zrýchlením.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Pretvára odozvu. Lineárna = bez zmeny. Agresívna = x² (pomalé zostáva pomalé, rýchle sa zosilní). Uvoľnená = √x (pomalé sa zosilní, rýchle sa nasýti). Široká a Extra široká sú medzi agresívnou a nasýtenou. Kombinuje sa so Zrýchlením.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Jednotky</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Zobrazenie jednotky citlivosti. Násobiteľ je interná mierka × (1 = základ). DegPerScreenTurn je v štýle Steamu: stupne fyzického otočenia ovládača na jedno plné otočenie obrazovky.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Zobrazenie jednotky citlivosti. Násobiteľ je interná mierka × (1 = základ). „Stupne na otočenie obrazovky“ je v štýle Steamu: stupne fyzického otočenia ovládača na jedno plné otočenie obrazovky.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Prah ľahkého mierenia</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Vychýlenie páčky aktivácie (0–100 %), pod ktorým sa výstup gyroskopu vynuluje. 0 = vždy zapnuté. Pocit ako „gyroskop aktívny pri mierení“ v Steame. Gyroskop pracuje, iba keď používateľ vychýli túto páčku za prah.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Gyroskop</value></data>
@@ -3502,7 +3502,7 @@ Kópia predchádzajúcej verzie je v tomto priečinku: {1}</value></data>
   <data name="Mapping_MousePositionAnchor" xml:space="preserve"><value>Začať tam, kde sa riadenie začalo</value></data>
   <data name="Mapping_MousePositionAnchor_Tooltip" xml:space="preserve"><value>Pri Vstupe riadenia sa páčka meria od miesta, kde bol ukazovateľ na začiatku riadenia, tak ako páčka na obrazovke telefónu začína tam, kde pristane prst. Vypnuté, meria sa od stredu monitora ukazovateľa.</value></data>
   <data name="Mapping_AxisRelative" xml:space="preserve"><value>Táto os sa pohybuje relatívne</value></data>
-  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>Pre trackball alebo spinner, ktorý hlási, ako ďaleko sa otočil. Zapnuté, os drží polohu tak, ako to robí Dráha myši, a preberá nastavenia dráhy. SDL číta všeobecný ovládač cez DirectInput, ktorý číta každú os ako polohu, preto toto nastavenie určuje, ktoré osi sa takto pohybujú.</value></data>
+  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>Pre trackball alebo spinner, ktorý hlási, ako ďaleko sa otočil. Keď je zapnuté, os drží polohu tak, ako to robí Dráha myši, a preberá nastavenia dráhy. SDL číta všeobecný ovládač cez DirectInput, ktorý číta každú os ako polohu, preto toto nastavenie určuje, ktoré osi sa takto pohybujú.</value></data>
   <data name="Mapping_MouseTravelCounts_Centimeters" xml:space="preserve"><value>{0}, {1} cm</value></data>
   <data name="Mapping_Preview" xml:space="preserve"><value>Ukážka</value></data>
   <data name="Mapping_Preview_Tooltip" xml:space="preserve"><value>Ukáže, ako táto rodina sleduje vašu myš. Nič sa nenamapuje, kým ju nevyberiete.</value></data>
@@ -4451,7 +4451,7 @@ PadForge nemohol zapísať podrobnosti do súboru crash.log vedľa súboru PadFo
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Vyberte zvukové súbory pre balík</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Makro, ktoré táto bunka spúšťa. Kým je bunka aktivovaná, platí vlastný režim spúšťania makra.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Ponuka, ktorú táto bunka otvorí. Táto ponuka sa zatvorí a zvolená ponuka sa otvorí, akoby bol stlačený jej vstup Otvára sa pomocou. Zvolená ponuka sa zatvára podľa vlastných nastavení. Kým jej vrstva nie je aktívna, bunka nerobí nič.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Ponuka, ktorú táto bunka otvorí. Táto ponuka sa zatvorí a zvolená ponuka sa otvorí, akoby bol stlačený jej vstup Otvára sa pomocou. Zvolená ponuka sa zatvára podľa vlastných nastavení. Kým jej vrstva nie je aktívna, bunka nerobí nič. Ponuka so štýlom Kruhový prstenec, Dotyková mriežka alebo Rýchly panel sa otvorí, len keď ju môže ovládať niektoré zariadenie v tomto slote.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Vyberte ikonu tejto bunky: emoji, položku z balíka ikon alebo súbor obrázka.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Bez ikony</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Vyberte ikonu</value></data>
@@ -4635,7 +4635,7 @@ PadForge nemohol zapísať podrobnosti do súboru crash.log vedľa súboru PadFo
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions a DependencyInjection.Abstractions, na ktorých je postavený MCP C# SDK, od Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Referencie pre Hranie na diaľku</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Spôsob, akým Hranie na diaľku posiela obraz a zvuk, prijíma vstup a pripája sa, prevzatý z Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) a jeho nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) a ZeroTier (MPL-2.0). Iba dokumentácia, nedodáva sa žiadny kód.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Spôsob, akým Hranie na diaľku posiela obraz a zvuk, prijíma vstup a pripája sa, prevzatý z Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) a jeho nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) a ZeroTier (MPL-2.0). Iba dokumentácia, nedodáva sa žiadny kód.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Referencie pre RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Prekrytia zobrazené cez RivaTuner Statistics Server, zapísané v rozložení súboru RTSSSharedMemory.h z RivaTuner SDK (licencia nezverejnená) tak, ako ich zapisujú CapFrameX (MIT) a RTSSSharedMemoryNET (LGPL-3.0) a ako ich ovládajú Handheld Companion a steam-deck-tools (CC BY-NC-SA 4.0). Iba dokumentácia, nedodáva sa žiadny kód.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Referencie pre podpisovateľa programov</value></data>
@@ -4912,7 +4912,7 @@ PadForge nemohol zapísať podrobnosti do súboru crash.log vedľa súboru PadFo
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Prepnúť na vrstvu {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Prepne tento slot na zvolenú vrstvu Shift. Vrstva zostane aktívna až do ďalšieho prepnutia, aktivátora Zaistenie alebo Cyklus alebo prepnutia profilu. Základná vráti na základnú vrstvu. Ak toto makro obmedzíte na vrstvu vyššie, rovnaké tlačidlo môže v každej vrstve prepínať inam.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Otvoriť ponuku: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Otvorí jednu z ponúk tohto slotu, akoby bol stlačený jej vstup Otvára sa pomocou. Ponuka, ktorá bola v tomto slote otvorená, sa zatvorí a nová sa zatvára podľa vlastných nastavení. Kým jej vrstva nie je aktívna, nič sa nestane.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Otvorí jednu z ponúk tohto slotu, akoby bol stlačený jej vstup Otvára sa pomocou. Ponuka, ktorá bola v tomto slote otvorená, sa zatvorí a nová sa zatvára podľa vlastných nastavení. Kým jej vrstva nie je aktívna, nič sa nestane. Ponuka so štýlom Kruhový prstenec, Dotyková mriežka alebo Rýchly panel sa otvorí, len keď ju môže ovládať niektoré zariadenie v tomto slote.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED tlačidla Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Žiara tlačidla Guide alebo Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Jas svietiaceho tlačidla Guide alebo Home. Ovládače Xbox One a novšie ho prijímajú cez USB. Steam Controller z roku 2015 ho prijíma pri akomkoľvek pripojení a všetky Steam Controllery zdieľajú jeden jas. Ovládače Switch Pro Controller a pravé Joy-Con (samostatne, v páre alebo v nabíjacom držiaku) ho prijímajú pri akomkoľvek pripojení.</value></data>
@@ -6266,11 +6266,11 @@ Chcete, aby ich PadForge teraz odinštaloval? Vyžaduje to oprávnenia správcu 
   <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>Vy, vaši moderátori alebo dvaja iní diváci</value></data>
   <data name="TwitchChat_Pause" xml:space="preserve"><value>Pozastaviť</value></data>
   <data name="TwitchChat_Resume" xml:space="preserve"><value>Pokračovať</value></data>
-  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Zastaví prehrávaný príkaz, vymaže rad a ignoruje príkazy z chatu, kým nepokračujete.</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Zastaví prebiehajúci príkaz, vymaže rad a ignoruje príkazy z chatu, kým nepokračujete.</value></data>
   <data name="TwitchChat_Skip" xml:space="preserve"><value>Preskočiť</value></data>
-  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Zastaví prehrávaný príkaz. Spustí sa ďalší v rade.</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Zastaví prebiehajúci príkaz. Spustí sa ďalší v rade.</value></data>
   <data name="TwitchChat_ClearLine" xml:space="preserve"><value>Vymazať rad</value></data>
-  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Zahodí príkazy čakajúce v rade. Prehrávaný príkaz sa dokončí.</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Zahodí príkazy čakajúce v rade. Prebiehajúci príkaz sa dokončí.</value></data>
   <data name="TwitchChat_EndClaim" xml:space="preserve"><value>Ukončiť ovládanie</value></data>
   <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>Ukončí výhradné ovládanie, ktoré si divák vzal príkazom !claim.</value></data>
   <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>Zadajte názov svojho kanála.</value></data>
@@ -6281,7 +6281,7 @@ Chcete, aby ich PadForge teraz odinštaloval? Vyžaduje to oprávnenia správcu 
   <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>Pozastavené.</value></data>
   <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>Pridajte túto adresu do OBS ako zdroj prehliadača.</value></data>
   <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>Obraz potrebuje Webový ovládač a jeho obyčajnú adresu HTTP. Zapnite Poskytovať aj obyčajné HTTP na stránke Webový ovládač v časti Viac. Pre OBS na tomto počítači stačí Iba tento počítač.</value></data>
-  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Diváci sa striedajú pomocou !claim a príkaz preskočia pomocou !skip. V rade čaká 20 najnovších príkazov a príkaz sa prehráva najviac 10 sekúnd.</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Diváci sa striedajú pomocou !claim a príkaz preskočia pomocou !skip. V rade čaká 20 najnovších príkazov a príkaz trvá najviac 10 sekúnd.</value></data>
   <data name="TwitchChat_ManageButton" xml:space="preserve"><value>Spravovať príkazy chatu</value></data>
   <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>Príkazy chatu</value></data>
   <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>Každé slovo je tlačidlo v riadku Twitch Chat. Divák ho píše s výkričníkom.</value></data>
@@ -6568,13 +6568,13 @@ Chcete, aby ich PadForge teraz odinštaloval? Vyžaduje to oprávnenia správcu 
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD si ukladá zameriavače vo vlastných nastaveniach, nie v konfigurácii. Svoj nastavíte na stránke Zameriavač.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Chvenie a trasenie páčky sa neprenieslo.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Body aktivácie analógových klávesov sa nepreniesli.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD poslal tento ovládač cez adaptér do iného zariadenia. PadForge ho prehráva na tomto počítači a Vzdialené prepojenie ho posiela do iného počítača so spusteným PadForge.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD poslal tento ovládač cez adaptér do iného zariadenia. PadForge ho používa na tomto počítači a Vzdialené prepojenie ho posiela do iného počítača so spusteným PadForge.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge číta dve páčky a toto uvádza tretiu.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Emulácia volantu sa nepreniesla. Volant namapujte v časti Mapovania.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Tento profil uvádza špeciálnu akciu, ktorá chýba v Actions.xml vedľa priečinka Profiles: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Toto nastavenie sa neprenieslo: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD bránil týmto vstupom dostať sa do Windowsu. Zapnite Pohltiť namapované vstupy pre {0} na stránke Zariadenia, čo zastaví tie, ktoré tento profil mapuje.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Potvrdí sa, keď sa páčka vráti do stredu alebo skončí vrstva. Tlačidlo Použiť z reWASD sa nepoužíva.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Potvrdí sa, keď pustíte ovládací prvok alebo keď skončí vrstva. Tlačidlo Použiť z reWASD sa nepoužíva.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Tento súbor oddeľuje dva ovládače. V PadForge tieto mapovania spustí ktorýkoľvek ovládač na slote.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Rýchlosť pohybu alebo švih sa nepreniesli.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Tieto sa nepreniesli. Nastavte ich v časti Pohyb a dotyk.</value></data>
@@ -6762,7 +6762,7 @@ Chcete, aby ich PadForge teraz odinštaloval? Vyžaduje to oprávnenia správcu 
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Ľubovoľný vstup na zariadení priradenom k tomuto slotu, vrátane gesta touchpadu alebo bunky ponuky, alebo dva vstupy podržané spolu. Ten istý vstup klávesnicu aj zatvorí, pokiaľ ho nepoužíva aj niektoré ovládanie klávesnice. Prázdne pole znamená, že ju neotvorí žiadny vlastný vstup.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Resetovať spôsob otvárania</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Otvoriť pre textové polia</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>V aplikáciách Windows a v prehliadačoch, bez tlačidla. Hry kreslia vlastné textové polia, preto sa v hre otvára vstupom uvedeným vyššie alebo svojou vrstvou, ak je zapnuté Vrstva drží ponuku otvorenú.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>V aplikáciách Windows a v prehliadačoch, bez tlačidla. Hry kreslia vlastné textové polia, ktoré klávesnicu neotvoria.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Tlačidlá na prednej strane</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Ovládanie klávesnice</value></data>
@@ -7300,7 +7300,7 @@ Chcete, aby ich PadForge teraz odinštaloval? Vyžaduje to oprávnenia správcu 
   <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Pripojenie k počítaču {0} sa prerušilo.</value></data>
   <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>PadForge to bude skúšať ešte {0}.</value></data>
   <data name="Watch_Refused_Title" xml:space="preserve"><value>Nepovolené</value></data>
-  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Na počítači {0} zaznela odpoveď Nepovoliť.</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Na počítači {0} bola zvolená odpoveď Nepovoliť.</value></data>
   <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>Počítač {0} neukazuje svoju obrazovku tomuto počítaču. Zmeniť to možno na jeho stránke Hranie na diaľku.</value></data>
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Bez odpovede</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Na otázku na počítači {0} nikto neodpovedal.</value></data>
@@ -7385,8 +7385,8 @@ Chcete, aby ich PadForge teraz odinštaloval? Vyžaduje to oprávnenia správcu 
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>každý smer sa drží, kým je stlačený (analógová emulácia Steam ho pulzuje, tým dlhšie, čím ďalej je stlačený)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>aktivátor jemného stlačenia na vstupe bez analógového údaja (Steam ho tam nikdy nespustí)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>V reWASD sa {0} stále dostáva do systému Windows, pretože ho súbor mapuje bez zrušenia mapovania. Keď je zapnuté Pohltiť namapované vstupy, PadForge ho zadrží.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Jeho podponuky sa stali samostatnými ponukami. Každá sa otvorí, keď páčku pustíte na jej slote.</value></data>
-  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows tvaruje {0} radiálnej páčky podľa uhla vychýlenia. Karta páčky v PadForge hrá priame vychýlenie rovnako a uhlopriečne inak.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Jeho podponuky sa stali samostatnými ponukami. Každá sa otvorí, keď ovládací prvok pustíte na jej slote.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows tvaruje {0} radiálnej páčky podľa uhla vychýlenia. Karta páčky v PadForge spracuje priame vychýlenie rovnako a uhlopriečne inak.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows upravuje mŕtvu zónu gyroskopu na každej osi podľa uhla pohybu. PadForge odoberie celú mŕtvu zónu na každej osi, takže priamy pohyb sa správa rovnako a pomalý uhlopriečny sa rozbehne neskôr.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Vrstvy ladia {0} odlišne, preto si každá ponecháva vlastné ladenie a krivka sa prenesie ako najbližšia mocninová krivka.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX toto ukladá ako {0} a nezverejňuje, čo jeho čísla znamenajú.</value></data>

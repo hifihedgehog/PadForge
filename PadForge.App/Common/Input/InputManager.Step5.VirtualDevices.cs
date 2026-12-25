@@ -52,7 +52,9 @@ namespace PadForge.Common.Input
         //      _extendedAppliedFfbEnabled, _extendedAppliedCustomize,
         //      _extendedAppliedVendorId, _extendedAppliedProductId,
         //      _oemOverrideClaimedVidPid, _lastAppliedOemLabel. So does
-        //      the element of VibrationStates its game writes to.
+        //      the element of VibrationStates its game writes to, and what
+        //      the game set: its light, player lights and trigger effects.
+        //      A VC whose pad stays the same is left alone.
         //
         //  (e) Different-profile positions destroy + recreate.
         //      Only the positions whose profile actually changed.
@@ -1610,8 +1612,6 @@ namespace PadForge.Common.Input
                     _slotInactiveCounter[padIndex] = 0;
                     _slotInitializing[padIndex] = false;
                     _createFailed[padIndex] = false; // Slot toggle. Allow retry.
-                    VibrationStates[padIndex].LeftMotorSpeed = 0;
-                    VibrationStates[padIndex].RightMotorSpeed = 0;
                     // Round 33, C2: this branch consumed the SIDEBAR-DISABLE
                     // reason before the documented cascade branch below could
                     // see it, so surviving HM VCs at higher positions in the
@@ -1709,8 +1709,6 @@ namespace PadForge.Common.Input
                     _virtualControllers[padIndex] = null;
                     _slotInactiveCounter[padIndex] = 0;
                     _slotInitializing[padIndex] = false;
-                    VibrationStates[padIndex].LeftMotorSpeed = 0;
-                    VibrationStates[padIndex].RightMotorSpeed = 0;
 
                     // For HM-backed slots, fire the bubble-down cascade
                     // so survivors at higher positions in the same
@@ -1779,8 +1777,6 @@ namespace PadForge.Common.Input
                         // type (the 10 s short grace predated the contract).
                         DestroyVirtualController(padIndex);
                         _virtualControllers[padIndex] = null;
-                        VibrationStates[padIndex].LeftMotorSpeed = 0;
-                        VibrationStates[padIndex].RightMotorSpeed = 0;
                     }
                     else if (isHMaestro
                              && vc != null
@@ -3413,9 +3409,8 @@ namespace PadForge.Common.Input
                 if (controller is HMaestroVirtualController hm)
                 {
                     effects = hm.PrepareDeviceEffectsForPublication(_deviceSlotConfigs[padIndex]);
-                    // The pad's motors are the ones this controller's game
-                    // writes to. It took them when it registered, and a
-                    // reorder may have given the pad others since.
+                    // The motors this controller's game sets come with it and
+                    // are the pad's from here on.
                     if (hm.Motors is { } motors) VibrationStates[padIndex] = motors;
                 }
                 else if (_deviceSlotConfigs[padIndex] != null)
@@ -3882,8 +3877,10 @@ namespace PadForge.Common.Input
         /// at position V (post-reorder) share the same profile slug,
         /// reuse the VC. Pointer-only swap: <c>_virtualControllers</c>,
         /// the per-VC state arrays and the element of
-        /// <c>VibrationStates</c> move together, and
-        /// <c>FeedbackPadIndex</c> follows. No teardown.</item>
+        /// <c>VibrationStates</c> move together, then what the games set and
+        /// <c>FeedbackPadIndex</c>
+        /// (<see cref="HMaestroVirtualController.RetargetToPads"/>). No
+        /// teardown.</item>
         /// <item>If the profiles differ, the VC at position V is
         /// destroyed (via the regular async-dispose path). Pass 2's
         /// visual-order gate plus <c>ApplyAscendingIndexPreemption</c>
@@ -4006,9 +4003,15 @@ namespace PadForge.Common.Input
 
             // Step 1: Destroy mismatched VCs. This releases their OEM
             // override claims and queues async dispose. Per-pad state at
-            // these old pads is cleared by DestroyVirtualController.
+            // these old pads is cleared by DestroyVirtualController. A light
+            // lane whose pad a reused VC takes stops first: the dispose runs
+            // in the background, and the lane's last frame would land on a
+            // pad that the other game drives by then.
             foreach (int oldPad in destroyOldPads)
             {
+                for (int V = 0; V < n; V++)
+                    if (reuseAtPosition[V] != null && newOrder[V] == oldPad)
+                        (_virtualControllers[oldPad] as HMaestroVirtualController)?.StopLightLane(padTaken: true);
                 DestroyVirtualController(oldPad, asyncDispose: true);
             }
 
@@ -4044,7 +4047,7 @@ namespace PadForge.Common.Input
             // Step 3: Write the new arrangement. For each reused VC,
             // its destination pad gets the VC pointer + the snapshot of
             // its per-VC state, its motors among them. FeedbackPadIndex
-            // follows in RetargetToPad below.
+            // follows in RetargetToPads below.
             for (int V = 0; V < n; V++)
             {
                 int newPad = newOrder[V];
@@ -4060,7 +4063,10 @@ namespace PadForge.Common.Input
                 // it is not needed there either. Retire it before taking the index.
                 var displaced = _virtualControllers[newPad];
                 if (displaced != null && !ReferenceEquals(displaced, vc))
+                {
+                    (displaced as HMaestroVirtualController)?.StopLightLane(padTaken: true);
                     DestroyVirtualController(newPad, asyncDispose: true);
+                }
 
                 _virtualControllers[newPad] = vc;
                 _personaAudioFeeds[newPad] = reuseAudioAtPosition[V];
@@ -4083,17 +4089,17 @@ namespace PadForge.Common.Input
             foreach (var move in audioMoves)
                 if (move.Feed != null) movedFeeds.Add(move.Feed);
 
-            // Keep the existing dispatcher retarget order. All controller and
-            // audio routing metadata is now in place before these live calls.
-            // Dispatchers capture pad identity. The destination's configuration
-            // remains keyed by that pad index and must follow the reused VC.
+            // The moved VCs' own routing goes last, all of them together. All
+            // controller and audio routing metadata is in place before this
+            // live call. The destination's configuration remains keyed by that
+            // pad index and goes to the reused VC. A VC that keeps its pad
+            // has nothing to change, and the pass every pad gets once the new
+            // order stands shows its new player number.
+            var moves = new List<(HMaestroVirtualController Controller, int Pad, DeviceSlotConfig Config)>();
             for (int v = 0; v < n; v++)
-            {
-                int newPad = newOrder[v];
-                if (newPad < 0 || newPad >= MaxPads) continue;
-                if (reuseAtPosition[v] is HMaestroVirtualController hm)
-                    hm.RetargetToPad(newPad, _deviceSlotConfigs[newPad]);
-            }
+                if (reuseAtPosition[v] is HMaestroVirtualController hm && newOrder[v] != oldOrder[v])
+                    moves.Add((hm, newOrder[v], _deviceSlotConfigs[newOrder[v]]));
+            HMaestroVirtualController.RetargetToPads(moves);
             return movedFeeds;
         }
 
@@ -4237,55 +4243,31 @@ namespace PadForge.Common.Input
             // capture/reader cleanup runs separately from this lifecycle lock.
 
             // #236: VC destruction is an explicit silence edge for ALL
-            // FOUR voices (the legacy lifecycle zeroing below touches only
-            // the two body motors of VibrationStates). The vacated route
-            // resolves to zero before the async disposal below can run,
-            // and the generation bump discards any racing lane publish.
+            // FOUR voices. The vacated route resolves to zero before the
+            // async disposal below can run, and the generation bump
+            // discards any racing lane publish.
             RumbleAudioService.SilenceSlot(padIndex);
 
-            // 2026-07-25 audit: make VibrationStates itself honor that
-            // edge, all four motors. The per-site clears zero only the
-            // body pair (and the recreate-transition sites clear nothing),
-            // so stale Left/RightTriggerMotorSpeed survived destruction
-            // with no remaining writer. The LFE lane MaxMerges
-            // VibrationStates every tick, latching a trigger shaker voice
-            // on until the next game write. A destroyed VC has no game
-            // feedback by definition; the successor VC starts from zero.
             // 2026-07-25 audit (C38): detach the driver-side feedback
-            // callbacks SYNCHRONOUSLY before zeroing. The async dispose
-            // below can take seconds (xinputhid ~11 s worst case) and the
-            // OutputDecoded/OutputReceived handlers die only when the
-            // controller disposes, so a late game write between the zero
-            // and the driver-side close repopulated the motors for a slot
-            // that no longer owns them. FeedbackPadIndex = -1 makes every
-            // late callback no-op at its own guard.
+            // callbacks SYNCHRONOUSLY, before the pad gets new motors. The
+            // async dispose below can take seconds (xinputhid ~11 s worst
+            // case) and the OutputDecoded/OutputReceived handlers die only
+            // when the controller disposes. FeedbackPadIndex = -1 makes
+            // every late callback no-op at its own guard.
             if (vc is HMaestroVirtualController hmFb)
                 hmFb.UnregisterFeedback();
 
-            var vib = VibrationStates[padIndex];
-            if (vib != null)
-            {
-                vib.LeftMotorSpeed = 0;
-                vib.RightMotorSpeed = 0;
-                vib.LeftTriggerMotorSpeed = 0;
-                vib.RightTriggerMotorSpeed = 0;
-                // 2026-07-25 audit (C33): the PID directional/condition
-                // projection latches too. Step 2 selects on these flags
-                // with no VC-existence check, and the only writer that
-                // clears them (HMaestroFfbDecoder.Apply via TickFfb) dies
-                // with the VC, so a destroyed slot kept issuing the last
-                // constant/spring force to a physical wheel forever, and
-                // the stale HasDirectionalData also suppressed the user's
-                // own Constant Force feature.
-                vib.HasDirectionalData = false;
-                vib.HasConditionData = false;
-                vib.EffectType = 0;
-                vib.SignedMagnitude = 0;
-                vib.Direction = 0;
-                vib.Period = 0;
-                vib.ConditionAxisCount = 0;
-                vib.DeviceGain = 255;
-            }
+            // The pad starts over with new motors, all four at rest and with
+            // no directional or condition force. A destroyed VC has no game
+            // feedback, and its game was the only one that would end what is
+            // left here: Step 2 and the LFE lane read the pad's motors with
+            // no look at whether a VC exists, so a stale value would hold a
+            // motor, a trigger voice or a wheel's force on, and a stale
+            // HasDirectionalData would suppress the user's own Constant Force
+            // (audit 2026-07-25, C33). New ones and not zeros in the old, as a
+            // callback already past its guard and the end of a test rumble
+            // hold the old ones and write to them later.
+            VibrationStates[padIndex] = new Vibration();
 
             // #240: forget SOCD winner state with the VC. Without this a
             // recreate with identical config strings no-ops Configure and

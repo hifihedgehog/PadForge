@@ -73,7 +73,7 @@ namespace PadForge.Services.RemotePlay.Watch
         private WatchCard _card, _former;
         private WatchPace _pace;
         private WatchLoad _load;
-        private (int Width, int Height) _hevc;
+        private LinkCodec _hevc;
         private bool _begun, _minimized, _rests, _awake, _busy, _asked, _current, _told, _failed;
         private long _nextTick, _nextLook, _nextTry, _decoded, _shown;
         private int _changes, _failures;
@@ -88,7 +88,7 @@ namespace PadForge.Services.RemotePlay.Watch
         /// <param name="most">Test seam: the largest picture in HEVC that a
         /// graphics card decodes.</param>
         internal WatchPlayer(LinkWatch watch, Func<nint, IWatchDisplay> find = null, DecoderMaker open = null, SpeakerMaker speak = null, long mostWait = MostWait,
-            Func<StreamGpu, (int Width, int Height)> most = null)
+            Func<StreamGpu, LinkCodec> most = null)
         {
             (_watch, _mostWait) = (watch, mostWait);
             _find = find ?? (window => new WatchDisplay(window));
@@ -303,7 +303,8 @@ namespace PadForge.Services.RemotePlay.Watch
                 due = _begun = _card != null || now >= _nextTick;
                 now = MediaClock.Now;
             }
-            if (due || now >= _nextTick)
+            // Another codec is said at once, so that the other PC gets ready while the decoder for it opens below.
+            if (due || now >= _nextTick || _decoder.Hevc != _hevc)
             {
                 SayCodecs();
                 _watch.Tick(now);
@@ -333,7 +334,7 @@ namespace PadForge.Services.RemotePlay.Watch
             if (_decoder.Hevc == _hevc) return;
             _hevc = _decoder.Hevc;
             var h264 = default(LinkStreamWish).Codecs[0];
-            _watch.Codecs = _hevc.Width > 0 ? [new LinkCodec(PictureCodec.Hevc, _hevc.Width, _hevc.Height), h264] : [h264];
+            _watch.Codecs = _hevc.Width > 0 ? [_hevc, h264] : [h264];
         }
 
         /// <summary>Does what a state of the watch asks for.</summary>

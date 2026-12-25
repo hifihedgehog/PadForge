@@ -677,13 +677,14 @@ namespace PadForge.Common.Input.Peripherals
         }
 
         /// <summary>Whether a slot lights and rumbles anything: a live effects
-        /// dispatcher lights it, or a virtual controller still sits there. A
-        /// reorder moves the controllers first and rebuilds the slots'
-        /// dispatchers after, one slot at a time, so a slot can be without a
-        /// dispatcher for a second or two while its controller is in place,
-        /// and this stays true through it. The link pass prunes the claims of
-        /// a slot this answers false for, and the groups read the same answer,
-        /// so a group never names a route the pass has let go.</summary>
+        /// dispatcher lights it, or a virtual controller sits there. A reorder
+        /// can bring a controller to a slot that had none, or that loses its
+        /// own in the same reorder, and that slot's dispatcher is made only
+        /// after the old lanes have stopped
+        /// (<see cref="HMaestroVirtualController.RetargetToPads"/>). This is
+        /// true in between. The link pass prunes the claims of a slot this
+        /// answers false for, and the groups read the same answer, so a group
+        /// never names a route the pass has let go.</summary>
         public static bool SlotLive(int slot)
             => UserEffectsDispatcher.HasLiveDispatcher(slot) || SlotHasController?.Invoke(slot) == true;
 

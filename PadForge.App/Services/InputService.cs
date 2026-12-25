@@ -52,8 +52,8 @@ namespace PadForge.Services
         // clears (round 34). UI thread only.
         private readonly long[] _testPulseGeneration = new long[InputManager.MaxPads];
         // Per-MOTOR-FIELD generations. The slot-wide generation above governs
-        // only the state the two lanes genuinely share (the target filter and
-        // the directional block). It must not govern the motors, because the
+        // only the state the two lanes genuinely share (the target filter). It
+        // must not govern the motors or the directional block, because the
         // lanes write DISJOINT fields: main rumble owns Left/RightMotorSpeed,
         // impulse owns Left/RightTriggerMotorSpeed. Gating the motor clears on
         // the slot-wide counter meant "Test Left Motor" then "Test Right Motor"
@@ -61,9 +61,13 @@ namespace PadForge.Services
         // timer bailed at the generation check and the second never touched a
         // field it did not set. Each pulse now stamps only the fields it wrote,
         // so a superseded timer still clears whatever no newer pulse claimed.
-        // UI thread only.
-        private readonly long[,] _testPulseMotorGeneration =
-            new long[InputManager.MaxPads, 5];
+        // They are kept with the motors and not by slot. A reorder moves the
+        // motors to another slot while a pulse runs, and only a newer pulse of
+        // the same motors may hold its clear off. UI thread only.
+        private readonly System.Runtime.CompilerServices.ConditionalWeakTable<Vibration, long[]>
+            _testPulseMotorGenerations = new();
+        private long[] TestPulseGenerationsOf(Vibration motors)
+            => _testPulseMotorGenerations.GetValue(motors, static _ => new long[5]);
         private const int PulseFieldMainLeft = 0;
         private const int PulseFieldMainRight = 1;
         private const int PulseFieldTriggerLeft = 2;
@@ -4890,9 +4894,10 @@ namespace PadForge.Services
                 if (sonyLightbar || otherLightbar || devGuideLed)
                 {
                     // Lighting defaults: LightbarMode.PlayerNumber base +
-                    // InputReactiveMode.Off overlay (DeviceSlotConfig
-                    // field initializers). Tokens = the picked mode names,
-                    // including the deliberate Off (hard dark).
+                    // InputReactiveMode.Off overlay, and fifteen seconds of
+                    // a game's color (DeviceSlotConfig field initializers).
+                    // Tokens = the picked mode names, including the
+                    // deliberate Off (hard dark).
                     var parts = new List<string>();
                     // Bar modes ride every lightbar family, Move and browser pad
                     // included. The indicator block below stays DualSense
@@ -4906,13 +4911,20 @@ namespace PadForge.Services
                     }
                     if (cfg != null && sonyLightbar)
                     {
+                        var s = Strings.Instance;
+                        // How long a game's color stays (#629), where the
+                        // choice counts: on a pad that the controller's games
+                        // reach and that shows no lighting of its own.
+                        if (cfg.GameColorHoldSeconds != GameColorHold.DefaultSeconds && GameColorHold.KeepsColor(cfg)
+                            && GameColorHold.Reaches(HMaestroProfileCatalog.GetProfileById(padVm.ProfileId), sonyPad: true, litDevice: false))
+                            AddToken(parts, StageOn(s.Pad_Lighting_GameColorHold,
+                                GameColorHoldChoice.All[GameColorHold.Steps.IndexOf(cfg.GameColorHoldSeconds)].Label));
                         // Indicator LEDs. Defaults: PlayerLedMode
                         // PlayerNumber, PlayerLedBrightness High,
                         // MicLedMode Off (DeviceSlotConfig field
                         // initializers; ResetIndicatorLedsAllCommand
                         // restores them). Each reads as the Lighting group's
                         // row and the choice it shows.
-                        var s = Strings.Instance;
                         if (cfg.PlayerLedMode != PlayerLedMode.PlayerNumber)
                             AddToken(parts, StageOn(s.Pad_Lighting_PlayerPattern, cfg.PlayerLedMode switch
                             {
@@ -19975,8 +19987,9 @@ namespace PadForge.Services
             if (right) vib.RightTriggerMotorSpeed = 65535;
 
             long myGen = ++_testPulseGeneration[padIndex];
-            long myLeftGen = left ? ++_testPulseMotorGeneration[padIndex, PulseFieldTriggerLeft] : 0;
-            long myRightGen = right ? ++_testPulseMotorGeneration[padIndex, PulseFieldTriggerRight] : 0;
+            var motorGen = TestPulseGenerationsOf(vib);
+            long myLeftGen = left ? ++motorGen[PulseFieldTriggerLeft] : 0;
+            long myRightGen = right ? ++motorGen[PulseFieldTriggerRight] : 0;
             var clearTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
             clearTimer.Tick += (s2, e2) =>
             {
@@ -19984,12 +19997,13 @@ namespace PadForge.Services
                 if (_inputManager == null || padIndex >= InputManager.MaxPads) return;
 
                 // Motors clear per FIELD, not per slot: only a newer pulse that
-                // wrote THIS field may stop this timer from zeroing it. Gating
-                // these on the slot-wide generation stranded a motor at full
-                // whenever the other lane fired inside the 500 ms window.
-                if (left && _testPulseMotorGeneration[padIndex, PulseFieldTriggerLeft] == myLeftGen)
+                // wrote THIS field of the same motors may stop this timer from
+                // zeroing it. Gating these on the slot-wide generation stranded
+                // a motor at full whenever the other lane fired inside the
+                // 500 ms window.
+                if (left && motorGen[PulseFieldTriggerLeft] == myLeftGen)
                     vib.LeftTriggerMotorSpeed = 0;
-                if (right && _testPulseMotorGeneration[padIndex, PulseFieldTriggerRight] == myRightGen)
+                if (right && motorGen[PulseFieldTriggerRight] == myRightGen)
                     vib.RightTriggerMotorSpeed = 0;
 
                 // Only the NEWEST pulse on this slot may clear shared state.
@@ -20051,10 +20065,11 @@ namespace PadForge.Services
             // The target filter is the one genuinely shared piece, so only the
             // newest pulse on the slot clears that.
             long myGen = ++_testPulseGeneration[padIndex];
-            long myLeftGen = left ? ++_testPulseMotorGeneration[padIndex, PulseFieldMainLeft] : 0;
-            long myRightGen = right ? ++_testPulseMotorGeneration[padIndex, PulseFieldMainRight] : 0;
+            var motorGen = TestPulseGenerationsOf(vib);
+            long myLeftGen = left ? ++motorGen[PulseFieldMainLeft] : 0;
+            long myRightGen = right ? ++motorGen[PulseFieldMainRight] : 0;
             long myDirGen = (isExtended && (left != right))
-                ? ++_testPulseMotorGeneration[padIndex, PulseFieldDirectional] : 0;
+                ? ++motorGen[PulseFieldDirectional] : 0;
             var clearTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
             clearTimer.Tick += (s2, e2) =>
             {
@@ -20064,9 +20079,9 @@ namespace PadForge.Services
                 // Motors clear per FIELD (see the impulse twin): the two test
                 // lanes write disjoint motor fields, so the slot-wide
                 // generation must not veto this lane's own clear.
-                if (left && _testPulseMotorGeneration[padIndex, PulseFieldMainLeft] == myLeftGen)
+                if (left && motorGen[PulseFieldMainLeft] == myLeftGen)
                     vib.LeftMotorSpeed = 0;
-                if (right && _testPulseMotorGeneration[padIndex, PulseFieldMainRight] == myRightGen)
+                if (right && motorGen[PulseFieldMainRight] == myRightGen)
                     vib.RightMotorSpeed = 0;
 
                 // Same condition the SET above uses, plus this lane's OWN
@@ -20078,7 +20093,7 @@ namespace PadForge.Services
                 // a directional field, so this clear never ran and the block
                 // latched for good.
                 if (isExtended && (left != right)
-                    && _testPulseMotorGeneration[padIndex, PulseFieldDirectional] == myDirGen)
+                    && motorGen[PulseFieldDirectional] == myDirGen)
                 {
                     vib.HasDirectionalData = false;
                     vib.SignedMagnitude = 0;

@@ -512,7 +512,7 @@
   <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Вижте и чуйте този компютър на друго устройство и играйте оттам. На него не се инсталира нищо.</value></data>
   <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Включи Отдалечена игра</value></data>
   <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Изключено. Никое устройство не може да гледа този компютър.</value></data>
-  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Енджинът е спрян. Устройствата могат да гледат, щом тръгне.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Двигателят е спрян. Устройствата могат да гледат, щом тръгне.</value></data>
   <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Стартиране…</value></data>
   <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>На пауза до {0}.</value></data>
   <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Гледащи в момента: {0}.</value></data>
@@ -654,7 +654,7 @@
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Игра на цял екран в изключителен режим скрива „{0}“ на {1}. Пуснете играта в прозорец или без рамка.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Не е избран пад. Изберете от Падове или направете нов с Нов пад.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Избраният пад липсва. Изберете друг от Падове.</value></data>
-  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Енджинът е спрян. Падът се показва, щом тръгне.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Двигателят е спрян. Падът се показва, щом тръгне.</value></data>
   <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>основния дисплей</value></data>
   <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>дисплей {0}</value></data>
   <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Падове</value></data>
@@ -1070,7 +1070,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>и още {0}</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} от {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Липсата на отговор до {0} се счита за отказ.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Работи с OpenTrack и всеки тракер, който изпраща изхода си по UDP или записва в споделената памет на FreeTrack 2.0, както и с OpenXR среда за изпълнение на този компютър, която може да изпълнява сесия във фонов режим.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Работи с OpenTrack и всеки тракер, който изпраща същия UDP изход като OpenTrack или записва в споделената памет на FreeTrack 2.0, както и с OpenXR среда за изпълнение на този компютър, която може да изпълнява сесия във фонов режим.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Четене на Logitech G-клавиши</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Чете G-клавишите чрез Logitech G-key SDK. Изисква да работи Logitech Gaming Software 8.55 или по-нова версия. В този софтуер плъзнете командата G-key върху всеки клавиш в профила на PadForge. Направете този профил постоянен, иначе клавишите достигат до PadForge само докато прозорецът му е на преден план. Мишка G600 или G300 също трябва да е извън режима на вградена памет.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>На този компютър няма Logitech G-key SDK. Той се инсталира с Logitech Gaming Software 8.55 или по-нова версия.</value></data>
@@ -1223,7 +1223,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge продължава да работи, когато щракнете „Затвори“ или натиснете Alt+F4. За да излезете, използвайте „Изход“ в менюто на областта за уведомяване.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>При минимизиране на прозореца PadForge остава в областта за уведомяване вместо в лентата на задачите.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Стартира PadForge в областта за уведомяване или минимизиран в лентата на задачите, когато „Минимизиране в областта за уведомяване“ е изключено. Програмата работи и съпоставя както обикновено.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>PadForge се стартира автоматично, когато влезете в Windows. Докато това е включено, PadForge се стартира и без подканата на Windows от пряк път, скрипт или друга програма.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>PadForge се стартира автоматично, когато влезете в Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge се изпълнява от {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge не можа да създаде заключването, което позволява работа само на едно копие, затова не стартира.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Винаги показвай в областта за уведомяване</value></data>
@@ -1862,7 +1862,7 @@
   <data name="Status_DriverRestoreFailed_Format" xml:space="preserve"><value>Драйверът на Windows за {0} не можа да бъде възстановен.</value></data>
   <data name="Status_DriverMovedBack_Format" xml:space="preserve"><value>Windows върна {0} към собствения му драйвер. Изберете устройството на страницата „Устройства“, за да го превключите отново.</value></data>
   <data name="Status_DriverLeft_Format" xml:space="preserve"><value>{0} вече не е на драйвера на PadForge.</value></data>
-  <data name="Status_DriverAdopted_Format" xml:space="preserve"><value>{0} все още е на драйвера на PadForge. Избери го на страницата „Устройства“, за да го върнеш на Windows.</value></data>
+  <data name="Status_DriverAdopted_Format" xml:space="preserve"><value>{0} все още е на драйвера на PadForge. Изберете го на страницата „Устройства“, за да го върнете на Windows.</value></data>
   <data name="Devices_DriverBind_OnlyInPadForge" xml:space="preserve"><value>Използване само в PadForge</value></data>
   <data name="Devices_DriverConfirm_Keyboard" xml:space="preserve"><value>PadForge прехвърля тази клавиатура към драйвера WinUSB на Windows и я чете сам. След това Windows спира да пише с нея във всички програми, дори когато PadForge е затворен, докато драйверът ѝ от Windows не бъде възстановен от тази страница. Нейните съпоставяния и макроси продължават да работят, докато PadForge работи.</value></data>
   <data name="Devices_DriverConfirm_Mouse" xml:space="preserve"><value>PadForge прехвърля тази мишка към драйвера WinUSB на Windows и я чете сам. След това Windows спира да движи показалеца с нея във всички програми, дори когато PadForge е затворен, докато драйверът ѝ от Windows не бъде възстановен от тази страница. Нейните съпоставяния и макроси продължават да работят, докато PadForge работи.</value></data>
@@ -2071,8 +2071,8 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Осветление</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Осветление</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Задайте основния цвят на светлинната лента и реакцията ѝ на звук на назначения физически контролер. Цветовете, зададени от играта, винаги имат предимство. Потребителските настройки се прилагат, когато никоя игра не управлява светлинната лента.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Когато е зададено „Номер на играча“, геймпадът в покой показва номера на играча на своя виртуален контролер: цвета на играча на Sony върху светлинната лента (1 син, 2 червен, 3 зелен, 4 розов) и съответните индикатори за играча на DualSense. Всички устройства на един и същ виртуален контролер показват един и същ номер. Играта поема управлението, когато зададе осветление. Всеки друг режим, зададен тук, замества цвета на играча, а „Изключено“ изгасва светлината напълно.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Задайте основния цвят на светлинната лента и реакцията ѝ на звук на назначения физически контролер. Потребителските настройки се прилагат, когато никоя игра не управлява светлинната лента.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Когато е зададено „Номер на играча“, геймпадът в покой показва номера на играча на своя виртуален контролер: цвета на играча на Sony върху светлинната лента (1 син, 2 червен, 3 зелен, 4 розов) и съответните индикатори за играча на DualSense. Всички устройства на един и същ виртуален контролер показват един и същ номер. Всеки друг режим, зададен тук, замества цвета на играча, а „Изключено“ изгасва светлината напълно.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Този виртуален контролер осветява устройството със същите режими като светлинната лента на DualSense, зададени тук само за този контролер. При виртуален контролер PlayStation игра, която управлява светлинната лента, поема контрола по същия начин като при DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Управление на осветлението на това устройство</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Управление на осветлението</value></data>
@@ -2102,8 +2102,8 @@
   <data name="Pad_Lighting_RouteThroughOpenRgb" xml:space="preserve"><value>Цветовете минават през SDK Server на OpenRGB. Докато OpenRGB не работи, PadForge осветява това устройство сам.</value></data>
   <data name="Pad_Lighting_RouteThroughOpenRgbOnly" xml:space="preserve"><value>Цветовете минават през SDK Server на OpenRGB.</value></data>
   <data name="Pad_Lighting_RouteLeftToOpenRgb" xml:space="preserve"><value>OpenRGB държи това устройство и няма режим Direct за него, затова осветлението му остава при OpenRGB.</value></data>
-  <data name="Pad_Lighting_RouteOpenRgbServerNoAnswer" xml:space="preserve"><value>OpenRGB работи, но неговият SDK Server не отговаря на порт {0}, затова PadForge оставя това устройство на OpenRGB. Включи SDK Server в OpenRGB и PadForge ще осветява устройството през него.</value></data>
-  <data name="Pad_Lighting_RouteIcueSdkOff" xml:space="preserve"><value>Corsair iCUE работи с изключен SDK. Включи SDK на iCUE в настройките на iCUE и PadForge ще осветява устройството през него.</value></data>
+  <data name="Pad_Lighting_RouteOpenRgbServerNoAnswer" xml:space="preserve"><value>OpenRGB работи, но неговият SDK Server не отговаря на порт {0}, затова PadForge оставя това устройство на OpenRGB. Включете SDK Server в OpenRGB и PadForge ще осветява устройството през него.</value></data>
+  <data name="Pad_Lighting_RouteIcueSdkOff" xml:space="preserve"><value>Corsair iCUE работи с изключен SDK. Включете SDK на iCUE в настройките на iCUE и PadForge ще осветява устройството през него.</value></data>
   <data name="Pad_Lighting_RouteProgramRefused" xml:space="preserve"><value>{0} работи и не позволи на PadForge да осветява устройствата му. PadForge продължава да пита.</value></data>
   <data name="Pad_Lighting_RouteShared" xml:space="preserve"><value>{0} осветява всички устройства от този вид едновременно, затова цветът им се задава от устройството на виртуален контролер {1}.</value></data>
   <data name="Pad_Lighting_RouteSharedVendorRow" xml:space="preserve"><value>{0} осветява всички устройства от този вид едновременно, затова цветът им се задава от реда {1} на виртуален контролер {2}.</value></data>
@@ -2125,7 +2125,7 @@
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>подложки за мишка, слушалки и стойки за слушалки</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Игрите поемат управлението, когато зададат осветление.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Задържане на цвета от играта</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Колко време това устройство пази осветлението, зададено от игра, считано от последния изход на играта от какъвто и да е вид, включително вибрацията. След това се връща цветът на играча. „До затваряне на играта“ го запазва, докато програмата на играта не приключи. Ако PadForge не може да определи коя е тази програма, го запазва 15 секунди.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Колко време това устройство пази осветлението, зададено от игра, считано от последния изход на играта от какъвто и да е вид, включително вибрацията. След това се връща цветът на играча. „До затваряне на играта“ го запазва, докато програмата на играта работи, и поне 15 секунди след последния изход на играта. Ако PadForge не може да определи коя е тази програма, осветлението остава за тези 15 секунди.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>До затваряне на играта</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Въведете шестнадесетичен цвят от шест цифри (RRGGBB или #RRGGBB) и натиснете Enter или щракнете другаде, за да го приложите.</value></data>
@@ -2245,11 +2245,11 @@
   <data name="Pad_Lighting_LedStrips" xml:space="preserve"><value>LED ленти</value></data>
   <data name="Pad_Lighting_LedStrips_Description" xml:space="preserve"><value>Колко светодиода управлява всеки адресируем конектор. При зададен брой всеки светодиод получава собствен цвят. При 0 конекторът свети без брой.</value></data>
   <data name="Pad_Lighting_LedStrips_Header_Format" xml:space="preserve"><value>Конектор {0}</value></data>
-  <data name="Pad_Lighting_LedStrips_Tooltip" xml:space="preserve"><value>Броят на светодиодите на това, което е включено в този конектор. Остави 0, ако не го знаеш.</value></data>
+  <data name="Pad_Lighting_LedStrips_Tooltip" xml:space="preserve"><value>Броят на светодиодите на това, което е включено в този конектор. Оставете 0, ако не го знаете.</value></data>
   <data name="Pad_Lighting_LedStrips_ResetAll" xml:space="preserve"><value>Нулиране на броя светодиоди на всички конектори</value></data>
   <data name="Pad_Lighting_ZoneColors" xml:space="preserve"><value>Цветове на зоните</value></data>
-  <data name="Pad_Lighting_KeyColors_Description" xml:space="preserve"><value>Избери клавиши на картината или ги натисни на клавиатурата и им задай цвят. Всеки слой може да има свои цветове, показвани, докато слоят е активен.</value></data>
-  <data name="Pad_Lighting_ZoneColors_Description" xml:space="preserve"><value>Избери зони и им задай цвят. Всеки слой може да има свои цветове, показвани, докато слоят е активен.</value></data>
+  <data name="Pad_Lighting_KeyColors_Description" xml:space="preserve"><value>Изберете клавиши на картината или ги натиснете на клавиатурата и им задайте цвят. Всеки слой може да има свои цветове, показвани, докато слоят е активен.</value></data>
+  <data name="Pad_Lighting_ZoneColors_Description" xml:space="preserve"><value>Изберете зони и им задайте цвят. Всеки слой може да има свои цветове, показвани, докато слоят е активен.</value></data>
   <data name="Pad_Lighting_KeyColors_ResetAll_Tooltip" xml:space="preserve"><value>Премахни цветовете от всеки слой.</value></data>
   <data name="Pad_Lighting_KeyColors_Others" xml:space="preserve"><value>Други светлини</value></data>
   <data name="Pad_Lighting_KeyColors_Others_Tooltip" xml:space="preserve"><value>Какво показват светлините без собствен цвят на този слой.</value></data>
@@ -2257,8 +2257,8 @@
   <data name="Pad_Lighting_KeyColors_Others_Mode" xml:space="preserve"><value>Като светлинната лента</value></data>
   <data name="Pad_Lighting_KeyColors_Others_Off" xml:space="preserve"><value>Изключено</value></data>
   <data name="Pad_Lighting_KeyColors_Others_Color" xml:space="preserve"><value>Един цвят</value></data>
-  <data name="Pad_Lighting_KeyColors_PickHint" xml:space="preserve"><value>Натискай клавиши, за да избереш светлините им, и натисни избран клавиш отново, за да го изчистиш. Ctrl+Tab продължава нататък.</value></data>
-  <data name="Pad_Lighting_KeyColors_NoneSelected" xml:space="preserve"><value>Няма избрани светлини. Щракни или плъзни по картината, за да избереш светлини.</value></data>
+  <data name="Pad_Lighting_KeyColors_PickHint" xml:space="preserve"><value>Натискайте клавиши, за да изберете светлините им, и натиснете избран клавиш отново, за да го изчистите. Ctrl+Tab продължава нататък.</value></data>
+  <data name="Pad_Lighting_KeyColors_NoneSelected" xml:space="preserve"><value>Няма избрани светлини. Щракнете или плъзнете по картината, за да изберете светлини.</value></data>
   <data name="Pad_Lighting_KeyColors_Selected_Format" xml:space="preserve"><value>Избрани: {0}</value></data>
   <data name="Pad_Lighting_KeyColors_SelectAllKeys" xml:space="preserve"><value>Всички клавиши</value></data>
   <data name="Pad_Lighting_KeyColors_SelectNumberRow" xml:space="preserve"><value>Цифров ред</value></data>
@@ -3263,9 +3263,9 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Ускорение</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Усилване, зависещо от скоростта. 0 = изключено (линейно мащабиране). По-високите стойности пропускат бавните движения непроменени и усилват бързите. Полезно за съчетаване на прецизно прицелване с бързи обръщания.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Изходна крива</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Променя формата на реакцията. „Линейна“ = без промяна. „Агресивна“ = x² (бавното остава бавно, бързото се усилва). „Мека“ = √x (бавното се усилва, бързото достига насищане). „Широка“ / ExtraWide са между агресивната и наситената. Комбинира се с „Ускорение“.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Променя формата на реакцията. „Линейна“ = без промяна. „Агресивна“ = x² (бавното остава бавно, бързото се усилва). „Мека“ = √x (бавното се усилва, бързото достига насищане). „Широка“ / „Много широка“ са между агресивната и наситената. Комбинира се с „Ускорение“.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Единици</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Единици за показване на чувствителността. „Множител“ е вътрешният мащаб × (1 = базова стойност). DegPerScreenTurn е в стила на Steam: градуси физическо въртене на контролера за един пълен оборот в играта.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Единици за показване на чувствителността. „Множител“ е вътрешният мащаб × (1 = базова стойност). „Градуси за пълен оборот“ е в стила на Steam: градуси физическо въртене на контролера за един пълен оборот в играта.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Праг за лесно прицелване</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Отклонение на стика за активиране (0–100%), под което изходът на жироскопа се нулира. 0 = винаги включено. Усещане като „жироскопът е активен при прицелване“ в Steam. Жироскопът работи само когато потребителят отклони този стик над прага.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Жироскоп</value></data>
@@ -3502,7 +3502,7 @@
   <data name="Mapping_MousePositionAnchor" xml:space="preserve"><value>Начало от мястото, където е започнало управлението</value></data>
   <data name="Mapping_MousePositionAnchor_Tooltip" xml:space="preserve"><value>При зададен Вход за управление стикът се измерва от мястото, където е бил показалецът, когато е започнало управлението, както стик на екрана на телефон започва там, където се приземи пръстът. Изключено, измерва се от центъра на монитора на показалеца.</value></data>
   <data name="Mapping_AxisRelative" xml:space="preserve"><value>Тази ос се движи относително</value></data>
-  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>За тракбол или въртящ се регулатор, който отчита колко е завъртян. Включено, оста държи положение като „Ход на мишката“ и приема настройките за хода. SDL чете общ контролер през DirectInput, който чете всяка ос като положение, затова този превключвател казва кои оси се движат така.</value></data>
+  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>За тракбол или въртящ се регулатор, който отчита колко е завъртян. Когато е включено, оста държи положение като „Ход на мишката“ и приема настройките за хода. SDL чете общ контролер през DirectInput, който чете всяка ос като положение, затова този превключвател казва кои оси се движат така.</value></data>
   <data name="Mapping_MouseTravelCounts_Centimeters" xml:space="preserve"><value>{0}, {1} см</value></data>
   <data name="Mapping_Preview" xml:space="preserve"><value>Преглед</value></data>
   <data name="Mapping_Preview_Tooltip" xml:space="preserve"><value>Показва как това семейство следва вашата мишка. Нищо не е съпоставено, докато не го изберете.</value></data>
@@ -4451,7 +4451,7 @@ PadForge не можа да запише подробностите в crash.log
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Изберете звукови файлове за пакета</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Макрос</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Макросът, който задейства тази клетка. Докато клетката е задействана, се прилага собственият режим на задействане на макроса.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Менюто, което тази клетка отваря. Това меню се затваря, а избраното меню се отваря, сякаш е натиснато неговото „Отваря се с“. Избраното меню се затваря според собствените си настройки. Докато неговият слой не е активен, клетката не прави нищо.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Менюто, което тази клетка отваря. Това меню се затваря, а избраното меню се отваря, сякаш е натиснато неговото „Отваря се с“. Избраното меню се затваря според собствените си настройки. Докато неговият слой не е активен, клетката не прави нищо. Меню „Радиален пръстен“, „Сензорна мрежа“ или „Лента с умения“ се отваря само когато устройство, назначено към този слот, може да го управлява.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Изберете иконата на тази клетка: емоджи, елемент от пакет с икони или файл с изображение.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Без икона</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Изберете икона</value></data>
@@ -4635,7 +4635,7 @@ PadForge не можа да запише подробностите в crash.log
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions и DependencyInjection.Abstractions, върху които е изграден MCP C# SDK, от Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Референции за „Отдалечена игра“</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Как „Отдалечена игра“ изпраща картината и звука, приема входа и се свързва, взето от Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) и неговия nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) и ZeroTier (MPL-2.0). Само документация, не е включен код.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Как „Отдалечена игра“ изпраща картината и звука, приема входа и се свързва, взето от Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) и неговия nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) и ZeroTier (MPL-2.0). Само документация, не е включен код.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Референции за RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Наслагванията, показвани през RivaTuner Statistics Server, записани в оформлението на RTSSSharedMemory.h от RivaTuner SDK (без публикуван лиценз) така, както ги записват CapFrameX (MIT) и RTSSSharedMemoryNET (LGPL-3.0), и както ги управляват Handheld Companion и steam-deck-tools (CC BY-NC-SA 4.0). Само документация, не е включен код.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Референции за подписващите програми</value></data>
@@ -4830,8 +4830,8 @@ PadForge не можа да запише подробностите в crash.log
   <data name="MapKeyLights_Progress_Format" xml:space="preserve"><value>Наименувани клавиши: {0} от {1}</value></data>
   <data name="MapKeyLights_NoLights" xml:space="preserve"><value>Това устройство няма светлини на клавиши, за които PadForge да научи имена.</value></data>
   <data name="MapKeyLights_Ready" xml:space="preserve"><value>„Старт“ осветява първата светлина на клавиш без име.</value></data>
-  <data name="MapKeyLights_Ask_Format" xml:space="preserve"><value>Светлина {0} свети. Натисни клавиша под нея.</value></data>
-  <data name="MapKeyLights_AskNamed_Format" xml:space="preserve"><value>Светлина {0} свети и се казва {1}. Натисни клавиша под нея, за да я наименуваш отново.</value></data>
+  <data name="MapKeyLights_Ask_Format" xml:space="preserve"><value>Светлина {0} свети. Натиснете клавиша под нея.</value></data>
+  <data name="MapKeyLights_AskNamed_Format" xml:space="preserve"><value>Светлина {0} свети и се казва {1}. Натиснете клавиша под нея, за да я наименувате отново.</value></data>
   <data name="MapKeyLights_Start" xml:space="preserve"><value>Старт</value></data>
   <data name="MapKeyLights_Back" xml:space="preserve"><value>Назад</value></data>
   <data name="MapKeyLights_Skip" xml:space="preserve"><value>Пропусни</value></data>
@@ -4912,7 +4912,7 @@ PadForge не можа да запише подробностите в crash.log
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Превключване към слой {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Превключва този слот към избрания слой. Слоят остава активен до следваща смяна, активатор „Фиксиране“ или „Цикъл“ или смяна на профила. „Основен“ връща към основния слой. Ограничете този макрос до слой по-горе, за да може един и същ бутон да превключва различно във всеки слой.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Отваряне на меню: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Отваря едно от менютата на този слот, сякаш е натиснато неговото „Отваря се с“. Менюто, което е било отворено на този слот, се затваря, а новото се затваря според собствените си настройки. Докато неговият слой не е активен, не се случва нищо.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Отваря едно от менютата на този слот, сякаш е натиснато неговото „Отваря се с“. Менюто, което е било отворено на този слот, се затваря, а новото се затваря според собствените си настройки. Докато неговият слой не е активен, не се случва нищо. Меню „Радиален пръстен“, „Сензорна мрежа“ или „Лента с умения“ се отваря само когато устройство, назначено към този слот, може да го управлява.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED на бутона Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Светенето на бутона Guide или Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Яркост на светещия бутон Guide или Home. Контролерите Xbox One и по-новите я приемат чрез USB. Steam Controller от 2015 г. я приема при всякаква връзка, а всички Steam Controller споделят една яркост. Switch Pro Controller и десните Joy-Con (самостоятелно, в двойка или в зарядната дръжка) я приемат при всякаква връзка.</value></data>
@@ -4993,7 +4993,7 @@ PadForge не можа да запише подробностите в crash.log
   <data name="Settings_WhatIsSent" xml:space="preserve"><value>Какво се изпраща</value></data>
   <data name="Settings_EnableCommunityConfigs" xml:space="preserve"><value>Включване на конфигурациите от общността</value></data>
   <data name="Settings_ShowLegacyConfigs" xml:space="preserve"><value>Показване на старите конфигурации от Работилницата</value></data>
-  <data name="Settings_ShowLegacyConfigsTooltip" xml:space="preserve"><value>Някои по-стари конфигурации нямат файл за изтегляне в CDN на Steam. PadForge ги показва със значка „Legacy“ и чете копието, което Steam пази, след като се абонирате. Дотогава предлага да отвори конфигурацията в Steam Работилница.</value></data>
+  <data name="Settings_ShowLegacyConfigsTooltip" xml:space="preserve"><value>Някои по-стари конфигурации нямат файл за изтегляне в CDN на Steam. PadForge ги показва със значка „Стара“ и чете копието, което Steam пази, след като се абонирате. Дотогава предлага да отвори конфигурацията в Steam Работилница.</value></data>
   <data name="Settings_ClearWorkshopCache" xml:space="preserve"><value>Изчисти кешираните конфигурации</value></data>
   <data name="Settings_CheckWorkshopUpdates" xml:space="preserve"><value>Провери импортираните профили за актуализации</value></data>
   <data name="Status_WorkshopCacheCleared" xml:space="preserve"><value>Кешът на Работилницата е изчистен</value></data>
@@ -6277,7 +6277,7 @@ PadForge не можа да запише подробностите в crash.log
   <data name="TwitchChat_Status_Connecting_Format" xml:space="preserve"><value>Свързване с чата на {0}…</value></data>
   <data name="TwitchChat_Status_Reading_Format" xml:space="preserve"><value>Четене на чата на {0}.</value></data>
   <data name="TwitchChat_Status_Retrying_Format" xml:space="preserve"><value>Няма връзка с чата на {0}. Нов опит.</value></data>
-  <data name="TwitchChat_Status_NoChat_Format" xml:space="preserve"><value>Twitch няма чат за {0}. Провери името на канала.</value></data>
+  <data name="TwitchChat_Status_NoChat_Format" xml:space="preserve"><value>Twitch няма чат за {0}. Проверете името на канала.</value></data>
   <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>На пауза.</value></data>
   <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>Добавете този адрес в OBS като източник „Браузър“.</value></data>
   <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>Картината изисква Уеб контролер и неговия обикновен HTTP адрес. Включете „Предоставяй и обикновен HTTP“ на страницата „Уеб контролер“, под „Още“. „Само този компютър“ е достатъчно за OBS на този компютър.</value></data>
@@ -6568,13 +6568,13 @@ PadForge не можа да запише подробностите в crash.log
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD пази мерниците си в собствените си настройки, а не в конфигурацията. Настройте своя на страницата Мерник.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Треперенето и разклащането на стика не бяха пренесени.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Точките на задействане на аналоговите клавиши не бяха пренесени.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD изпращаше този контролер към друго устройство чрез адаптер. PadForge го пуска на този компютър, а Отдалечена връзка го изпраща към друг компютър с PadForge.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD изпращаше този контролер към друго устройство чрез адаптер. PadForge го използва на този компютър, а Отдалечена връзка го изпраща към друг компютър с PadForge.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge чете два стика, а тук е посочен трети.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Емулацията на волан не беше пренесена. Съпоставете волана в „Съпоставяния“.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Този профил посочва специално действие, което липсва в Actions.xml до папката му Profiles: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Тази настройка не беше пренесена: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD пречеше на тези входове да стигнат до Windows. Включете Поглъщане на съпоставените входове за {0} на страницата Устройства, което спира входовете, съпоставени от този профил.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Потвърждава се, когато стикът се върне в центъра или слоят приключи. Бутонът Приложи на reWASD не се използва.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Потвърждава се, когато отпуснете управлението или когато слоят приключи. Бутонът Приложи на reWASD не се използва.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Този файл държи два контролера разделени. В PadForge всеки контролер на слота задейства тези съпоставяния.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Скоростта на движение или рязкото движение не бяха пренесени.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Те не бяха пренесени. Задайте ги в „Движение и докосване“.</value></data>
@@ -6762,7 +6762,7 @@ PadForge не можа да запише подробностите в crash.log
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Всеки вход на устройство, зададено на този слот, включително жест на тъчпад или клетка на меню, или два входа, задържани заедно. Същият вход затваря клавиатурата, освен ако контрол на клавиатурата го ползва също. Празно означава, че никой собствен вход не я отваря.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Нулиране на „Отваря се с“</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Отваряне при текстови полета</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>В приложения на Windows и в браузъри, без бутон. Игрите рисуват свои текстови полета, затова в игра клавиатурата се отваря с входа по-горе или със своя слой, когато „Слоят държи менюто отворено“ е включено.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>В приложения на Windows и в браузъри, без бутон. Игрите рисуват свои текстови полета, които не отварят клавиатурата.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Кръстачка</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Лицеви бутони</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Контроли на клавиатурата</value></data>
@@ -6903,7 +6903,7 @@ PadForge не можа да запише подробностите в crash.log
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>Копирано.</value></data>
   <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>Не е копирано. Windows не позволи на PadForge да използва клипборда.</value></data>
   <data name="Extras_Automation_Message_Format" xml:space="preserve"><value>Свържи се с PadForge, програмата за съпоставяне на контролери на моя компютър. Това е локален MCP сървър, който работи през stdio: командата е {0}, с аргумент --mcp. Като настройки в JSON: {1} След като се свържеш, първо извикай неговия инструмент status, после ме попитай какво искам да настроя, например: „Покажи ми къде да съпоставя тригерите на контролера ми.“</value></data>
-  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>Автоматизацията на PadForge е изключена сега: първо я включи в PadForge под Допълнения, Автоматизация.</value></data>
+  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>Автоматизацията на PadForge е изключена сега: първо я включете в PadForge под Допълнения, Автоматизация.</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>Разрешени програми</value></data>
   <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>Програма, която иска Четене или повече, пита веднъж, при първото си свързване, и получава нивото, което иска, до нивото по-горе. Асистент, който добавите по-горе, е разрешен с това.</value></data>
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}. {1}. {2}</value></data>
@@ -7385,9 +7385,9 @@ PadForge не можа да запише подробностите в crash.log
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>всяка посока се задържа, докато е натисната (аналоговата емулация на Steam я включва и изключва на импулси, които стават по-дълги, колкото по-далеч е натисната)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>активатор при леко натискане върху вход без аналогово отчитане (Steam никога не го задейства)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>В reWASD {0} все още стига до Windows, защото файлът го съпоставя без отмяна на съпоставянето. При включено Поглъщане на съпоставените входове PadForge го задържа.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Подменютата му станаха отделни менюта. Всяко се отваря, когато отпуснете стика на неговия слот.</value></data>
-  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows оформя {0} на радиален стик според ъгъла на натиска. Картата на стика в PadForge възпроизвежда еднакво прав натиск, а диагоналния по различен начин.</value></data>
-  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows мащабира мъртвата зона на жироскопа по всяка ос според ъгъла на движението. PadForge сваля цялата мъртва зона от всяка ос, така че прякото движение се възпроизвежда еднакво, а бавното диагонално започва по-късно.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Подменютата му станаха отделни менюта. Всяко се отваря, когато отпуснете управлението на неговия слот.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows оформя {0} на радиален стик според ъгъла на натиска. Картата на стика в PadForge обработва еднакво прав натиск, а диагоналния по различен начин.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows мащабира мъртвата зона на жироскопа по всяка ос според ъгъла на движението. PadForge сваля цялата мъртва зона от всяка ос, така че прякото движение действа еднакво, а бавното диагонално започва по-късно.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Слоевете настройват {0} по различен начин, затова всеки запазва собствените си настройки, а кривата се пренася като най-близката степенна крива.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX съхранява това като {0} и не публикува какво означават числата му.</value></data>
   <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX не дава мерна единица за това, затова PadForge използва своя.</value></data>

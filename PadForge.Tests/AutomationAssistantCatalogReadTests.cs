@@ -2,8 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Data;
 using PadForge.Common.Input;
 using PadForge.Engine;
 using PadForge.Engine.Data;
@@ -17,9 +20,10 @@ namespace PadForge.Tests
 {
     /// <summary>
     /// The catalog's read and find on the real pages (#600): another
-    /// device's panel read whole while it shows, a device named by its
-    /// product as list_devices names it, and a name the user gave a device
-    /// that no find's match spells out.
+    /// device's panel read whole while it shows, a picker's value and
+    /// choices in the words the page shows, a device named by its product as
+    /// list_devices names it, and a name the user gave a device that no
+    /// find's match spells out.
     /// </summary>
     [Collection("WpfApplicationSingleton")]
     public class AutomationAssistantCatalogReadTests
@@ -61,24 +65,62 @@ namespace PadForge.Tests
             });
         }
 
-        /// <summary>A picker's value is in the language of its choices: each
-        /// one the pages show names a choice of its own list after the
-        /// language changed under it.</summary>
+        /// <summary>A DualSense on the first controller, picked under Driven
+        /// by, so the page shows the groups that device has.</summary>
+        private static void DriveByADualSense(AutomationAssistantCatalogTests.Pages p)
+        {
+            var ud = new UserDevice
+            {
+                InstanceGuid = Guid.NewGuid(), ProductName = "DualSense Wireless Controller", VendorId = 0x054C, ProdId = 0x0CE6,
+                DevicePath = @"\\?\HID#VID_054C&PID_0CE6", IsOnline = true, HasGyro = true, HasAccel = true,
+            };
+            ud.LoadCapabilities(6, 15, 1, InputDeviceType.Gamepad);
+            lock (SettingsManager.UserDevices.SyncRoot) SettingsManager.UserDevices.Items.Add(ud);
+            var mapped = new PadViewModel.MappedDeviceInfo { Name = ud.ProductName, InstanceGuid = ud.InstanceGuid, IsOnline = true };
+            p.Vm.Pads[0].MappedDevices.Add(mapped);
+            p.Vm.Pads[0].SelectedMappedDevice = mapped;
+        }
+
+        /// <summary>The settings of the pickers whose items hold a panel:
+        /// both Adaptive Triggers effects and Crossfeed.</summary>
+        private static List<string> PanelPickers(AutomationAssistantCatalogTests.Pages p)
+            => new[] { "DeviceConfig.LeftTriggerMode", "DeviceConfig.RightTriggerMode", "DeviceConfig.AudioCrossfeedLevel" }
+                .Select(path => p.Service.IdOf(p.Service.Index.Single(e => e.Page == SearchPage.Pad && e.Kind == SearchKind.Setting && e.Value?.Path == path)))
+                .ToList();
+
+        /// <summary>Each picker the pages show reads as a choice of its own
+        /// list, in the language of the moment, and no choice of any is a
+        /// type's name. The pickers whose items hold a panel are among
+        /// them.</summary>
         [Fact]
         public void APickersValue_IsOneOfItsChoices_AfterTheLanguageChanged()
         {
             AutomationAssistantCatalogTests.WithPages(p =>
             {
+                DriveByADualSense(p);
+                var config = p.Vm.Pads[0].DeviceConfig;
+                config.LeftTriggerMode = AdaptiveTriggerMode.Feedback;
+                config.RightTriggerMode = AdaptiveTriggerMode.Weapon;
+                config.AudioCrossfeedLevel = 1;
                 Dictionary<string, AssistantPlace> Pickers() => p.Catalog.All()
                     .Where(s => s.Takes == "choice" && s.Choices != null && !string.IsNullOrEmpty(s.ValueText))
                     .GroupBy(s => s.Id, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.First(), StringComparer.Ordinal);
+                static List<string> Wrong(Dictionary<string, AssistantPlace> pickers)
+                    => pickers.Values.Where(s => !s.Choices.Contains(s.ValueText)
+                            || s.Choices.Any(c => c.StartsWith("System.", StringComparison.Ordinal) || c.StartsWith("PadForge.", StringComparison.Ordinal)))
+                        .Select(s => s.Id + ": " + s.ValueText + " of " + string.Join(" | ", s.Choices)).ToList();
                 var before = CultureInfo.CurrentUICulture;
                 try
                 {
                     Strings.ChangeCulture(CultureInfo.GetCultureInfo("en"));
                     PageRenderDump.Settle(p.Pad.Dispatcher);
-                    var english = Pickers().Where(s => s.Value.Choices.Contains(s.Value.ValueText)).ToDictionary(s => s.Key, s => s.Value);
+                    var english = Pickers();
                     Assert.True(english.Count > 10, "only " + english.Count + " pickers");
+                    void HoldsThePanelPickers(Dictionary<string, AssistantPlace> pickers) => Assert.All(PanelPickers(p),
+                        id => Assert.Contains(pickers.Keys, k => k.StartsWith(id + "@", StringComparison.Ordinal)));
+                    HoldsThePanelPickers(english);
+                    var wrong = Wrong(english);
+                    Assert.True(wrong.Count == 0, string.Join("; ", wrong));
 
                     Strings.ChangeCulture(CultureInfo.GetCultureInfo("de"));
                     PageRenderDump.Settle(p.Pad.Dispatcher);
@@ -90,13 +132,91 @@ namespace PadForge.Tests
                     Assert.Contains(boxes, b => b.Text != SearchLocator.PickedText(b));
                     Assert.Contains(english, s => german.TryGetValue(s.Key, out var now) && now.ValueText != s.Value.ValueText);
 
-                    var stale = english.Keys.Where(id => german.TryGetValue(id, out var now) && !now.Choices.Contains(now.ValueText))
-                        .Select(id => id + ": " + german[id].ValueText).ToList();
-                    Assert.True(stale.Count == 0, string.Join("; ", stale));
+                    HoldsThePanelPickers(german);
+                    wrong = Wrong(german);
+                    Assert.True(wrong.Count == 0, string.Join("; ", wrong));
                 }
                 finally
                 {
                     Strings.ChangeCulture(before);
+                }
+            });
+        }
+
+        /// <summary>A picker whose items hold a panel is set by a choice's
+        /// name, as read gives it, and reads it back.</summary>
+        [Fact]
+        public void APickerOfPanels_IsSetByAChoicesName()
+        {
+            AutomationAssistantCatalogTests.WithPages(p =>
+            {
+                DriveByADualSense(p);
+                foreach (string id in PanelPickers(p))
+                {
+                    var place = p.Catalog.Read(id).Place;
+                    // A name says which choice only when no other has it.
+                    Assert.Equal(place.Choices.Distinct().Count(), place.Choices.Count);
+                    string name = place.Choices[3];
+                    Assert.NotEqual(name, place.ValueText);
+                    Assert.Equal(name, p.Catalog.Set(place.Id, JsonSerializer.SerializeToElement(name)).ValueText);
+                    Assert.Equal(name, p.Catalog.Read(id).Place.ValueText);
+                }
+                var config = p.Vm.Pads[0].DeviceConfig;
+                Assert.Equal((AdaptiveTriggerMode.Vibration, AdaptiveTriggerMode.Vibration, 3),
+                    (config.LeftTriggerMode, config.RightTriggerMode, config.AudioCrossfeedLevel));
+            });
+        }
+
+        /// <summary>A row whose picker sits deeper in it than its label has no
+        /// value in the index. While the page shows it, it reads as its own
+        /// picker does: the picked item's words of the moment, one of the
+        /// choices.</summary>
+        [Fact]
+        public void ARowReadByItsOwnPicker_GivesThePickedItemsWordsOfTheMoment()
+        {
+            AutomationAssistantCatalogTests.WithPages(p =>
+            {
+                DriveByADualSense(p);
+                var pad = p.Vm.Pads[0];
+                string device = pad.SelectedMappedDevice.InstanceGuid.ToString("D");
+                var picked = new InputChoice { Descriptor = "Button 1", DisplayName = "one", DeviceGuid = device, DeviceLabel = "Pad" };
+                pad.SlotAvailableInputs.Add(new InputChoice { Descriptor = "Button 0", DisplayName = "other", DeviceGuid = device, DeviceLabel = "Pad" });
+                pad.SlotAvailableInputs.Add(picked);
+                pad.GyroAimEngageSelectedInput = picked;
+                var entry = p.Service.Index.Single(e => e.Page == SearchPage.Pad && e.Kind == SearchKind.Setting && e.Label?.Key == "Settings_GyroAimEngageButton");
+                Assert.Null(entry.Value);
+
+                var window = new Window
+                {
+                    Content = p.Pad, Width = 1456, Height = 985, Left = -10000, Top = -10000,
+                    ShowActivated = false, ShowInTaskbar = false, WindowStyle = WindowStyle.None,
+                };
+                var card = (PadForge.Controls.FoldCard)p.Pad.FindName("GyroEngageCard");
+                bool wasOpen = card.IsExpanded;
+                try
+                {
+                    window.Show();
+                    p.Pad.OpenSection(PadViewModel.MotionSection);
+                    card.IsExpanded = true;
+                    window.UpdateLayout();
+                    PageRenderDump.Settle(window.Dispatcher);
+                    var box = SearchLocator.LogicalDescendants(p.Pad).OfType<ComboBox>().Single(b =>
+                        BindingOperations.GetBinding(b, Selector.SelectedItemProperty)?.Path?.Path == nameof(PadViewModel.GyroAimEngageSelectedInput));
+                    Assert.True(box.IsVisible);
+                    Assert.Same(picked, box.SelectedItem);
+
+                    picked.DisplayName = "eins";
+                    // The control: WPF's own Text has the words of the pick.
+                    Assert.Equal("one", box.Text);
+                    var place = p.Catalog.Read(p.Service.IdOf(entry)).Place;
+                    Assert.Equal("choice", place.Takes);
+                    Assert.Equal(new[] { "other", "eins" }, place.Choices);
+                    Assert.Equal("eins", place.ValueText);
+                }
+                finally
+                {
+                    card.IsExpanded = wasOpen;
+                    window.Close();
                 }
             });
         }

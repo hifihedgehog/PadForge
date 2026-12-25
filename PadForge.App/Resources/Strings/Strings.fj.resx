@@ -192,7 +192,7 @@
   <data name="Profiles_ShortcutMode_ToggleWindow" xml:space="preserve"><value>Vakaraitaka se Vunitaka na PadForge</value></data>
   <data name="Profiles_ShortcutDevice_Any" xml:space="preserve"><value>Dua ga na iyaya e semati</value></data>
   <data name="Profiles_ShortcutDevice_NotConnected_Format" xml:space="preserve"><value>{0} (e sega ni vakasemati)</value></data>
-  <data name="Profiles_ShortcutDevice_Removed" xml:space="preserve"><value>E dua na iyaya e sega ni tu ena tabana Devices</value></data>
+  <data name="Profiles_ShortcutDevice_Removed" xml:space="preserve"><value>E dua na iyaya e sega ni tu ena tabana Iyaya</value></data>
   <data name="Profiles_ShortcutLearning" xml:space="preserve"><value>Rekoteti tiko…</value></data>
   <data name="Profiles_ShortcutCountdown_Format" xml:space="preserve"><value>({0} s)</value></data>
 
@@ -529,6 +529,8 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Rarama</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Rarama</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Digitaka na roka taumada ni lightbar kei na ivakarau ni rorogo ena controller dina e lesi. E vakayagataki na setting ni dauvakayagataka ni sega ni dua na qito e lewa tiko na lightbar.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Ni digitaki tiko na Naba ni dauqito, ni vakacegu tiko na controller e vakaraitaka na naba ni dauqito ni nona controller vakaivakarau: na roka ni dauqito ni Sony ena lightbar (1 karakarawa, 2 damudamu, 3 drokadroka, 4 piqi) kei na rarama lalai ni dauqito e salavata kaya ena DualSense. E vakaraitaka na naba vata ga na iyaya kece ena controller vakaivakarau vata ga. Na ivakarau tale e digitaki eke e sosomitaka na roka ni dauqito, ka na Off e bokoca vakaoti e dua na rarama.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Lewa na rarama ni iyaya qo</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Lewai ni rarama</value></data>
   <data name="Pad_Lighting_RouteDirect" xml:space="preserve"><value>Na roka e lako vakadodonu ki na {0}.</value></data>
@@ -554,7 +556,7 @@
   <data name="Pad_Lighting_RouteCannotLight" xml:space="preserve"><value>E sega ni rawa ni vakararamataka na Logitech LED engine ena PC qo na mataqali iyaya qo.</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Era na lewa na qito ena gauna kece era vola kina na rarama.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Maroroya na roka ni qito</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Na balavu ni gauna e maroroya kina na iyaya qo na rarama e digitaka e dua na qito, e wiliki mai na iotioti ni output ni qito, se mataqali output cava ga, wili kina na yavavala. Ni oti oya e lesu mai na roka ni dauqito. Na “Me yacova ni sogoti na qito” e maroroya na rarama me yacova ni cava na parokaramu ni qito. Ke sega ni kila rawa na PadForge se parokaramu cava oya, e maroroya na rarama me 15 na sekodi.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Na balavu ni gauna e maroroya kina na iyaya qo na rarama e digitaka e dua na qito, e wiliki mai na iotioti ni output ni qito, se mataqali output cava ga, wili kina na yavavala. Ni oti oya e lesu mai na roka ni dauqito. Na “Me yacova ni sogoti na qito” e maroroya na rarama ena gauna kece e cici tiko kina na parokaramu ni qito, ka sega ni lailai sobu mai na 15 na sekodi ni oti na iotioti ni output ni qito. Ke sega ni kila rawa na PadForge se parokaramu cava oya, e tiko ga na rarama me 15 na sekodi oya.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Me yacova ni sogoti na qito</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_RemoveColor" xml:space="preserve"><value>Kauta tani na roka qo mai na palette</value></data>
@@ -981,7 +983,7 @@
   <data name="Pad_Gyro_Curve_Wide" xml:space="preserve"><value>Raba</value></data>
   <data name="Pad_Gyro_Curve_ExtraWide" xml:space="preserve"><value>Raba sara</value></data>
   <data name="Pad_ResetGyroDeadZone" xml:space="preserve"><value>Reset na deadzone</value></data>
-  <data name="Pad_ResetGyroAcceleration" xml:space="preserve"><value>Reset na acceleration</value></data>
+  <data name="Pad_ResetGyroAcceleration" xml:space="preserve"><value>Reset na vakatotolotaki</value></data>
   <data name="Pad_ResetGyroOutputCurve" xml:space="preserve"><value>Reset na curve ni output</value></data>
   <data name="Pad_GyroActivation_SameAsBase" xml:space="preserve"><value>Tautauvata kei na yavu</value></data>
   <data name="Pad_GyroActivation_Hold" xml:space="preserve"><value>Ni tabaki tiko</value></data>
@@ -1468,7 +1470,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Handheld_ImportedOneFormat" xml:space="preserve"><value>Sa vakacurumi e {0} na bulukau.</value></data>
   <data name="Settings_Handheld" xml:space="preserve"><value>Bulukau ni Handheld PC</value></data>
   <data name="Settings_HandheldEnable" xml:space="preserve"><value>Vakacakacataka na Bulukau ni Handheld PC</value></data>
-  <data name="Settings_HandheldEnable_Tooltip" xml:space="preserve"><value>E vakuria e dua na iyaya Bulukau e Vuni kei na dua na iyaya System Motion ki na tabana ni Devices. Ke vakamatei, e sega ni cici e dua na ka.</value></data>
+  <data name="Settings_HandheldEnable_Tooltip" xml:space="preserve"><value>E vakuria e dua na iyaya Bulukau e Vuni kei na dua na iyaya System Motion ki na tabana ni Iyaya. Ke vakamatei, e sega ni cici e dua na ka.</value></data>
   <data name="Mapping_MouseGestureLeft" xml:space="preserve"><value>Mawi</value></data>
   <data name="Mapping_MouseGestureRight" xml:space="preserve"><value>Matau</value></data>
   <data name="Mapping_MouseGestureUp" xml:space="preserve"><value>Cake</value></data>
@@ -1982,7 +1984,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Extras_WebController_Step3" xml:space="preserve"><value>Digitaka e dua na ituvatuva ni controller.</value></data>
   <data name="Extras_WebController_Phones" xml:space="preserve"><value>Talevoni</value></data>
   <data name="Extras_WebController_NoPhones" xml:space="preserve"><value>E sega ni dua na talevoni e semati.</value></data>
-  <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Na talevoni e sema e basika eke kei na tabana Devices, ka o lesia kina ki na dua na controller.</value></data>
+  <data name="Extras_WebController_PhonesHint" xml:space="preserve"><value>Na talevoni e sema e basika eke kei na tabana Iyaya, ka o lesia kina ki na dua na controller.</value></data>
   <data name="Extras_RemotePlay_Title" xml:space="preserve"><value>Remote Play</value></data>
   <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Raica ka rogoca na PC oqo ena dua tale na iyaya, ka qito mai kina. E sega ni dua na ka me vakacurumi kina.</value></data>
   <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Vakacilava na Remote Play</value></data>
@@ -2037,7 +2039,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Extras_RemotePlay_Mute" xml:space="preserve"><value>Vakagaluya na PC oqo ni vakaraici tiko</value></data>
   <data name="Extras_RemotePlay_MuteNote" xml:space="preserve"><value>E galu na output taumada ni PC oqo ni vakaraica tiko e dua na iyaya, ia e rogoca tiko ga na iyaya na veika kece. Ni sa sega ni dua e vakaraica tiko, e lesu tale na rorogo me vaka e liu. Ena Windows 10 ni bera na version 2004, e rogo tiko ga na HDMI kei na levu na output USB.</value></data>
   <data name="Extras_TwitchChat_ChannelPlaceholder" xml:space="preserve"><value>Nomu channel</value></data>
-  <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>E vola e dua na dausarasara e dua na vosa me vaka na !a, ka tabaka na PadForge na ka e map kina na !a ena laini Twitch Chat ena tabana Devices. Lesia na laini oqo ki na dua na controller me vaka e dua tale na iyaya.</value></data>
+  <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>E vola e dua na dausarasara e dua na vosa me vaka na !a, ka tabaka na PadForge na ka e map kina na !a ena laini Twitch Chat ena tabana Iyaya. Lesia na laini oqo ki na dua na controller me vaka e dua tale na iyaya.</value></data>
   <data name="Extras_RemoteLink_NoPaired" xml:space="preserve"><value>E sega ni dua na PC e pair.</value></data>
   <data name="Extras_RemoteLink_PairAnother" xml:space="preserve"><value>Semata e dua tale na PC</value></data>
   <data name="Extras_RemoteLink_NoNearby" xml:space="preserve"><value>E sega ni dua na PC e voleka e se bera ni pair.</value></data>
@@ -2084,6 +2086,8 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>E sega ni digitaki e dua na pad. Digitaka e dua ena Pad, se cakava e dua ena Pad vou.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Sa yali na pad e digitaki. Digitaka e dua tale ena Pad.</value></data>
   <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Sa tarovi na engine. E basika na pad ni tekivu.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>sikirini levu</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>sikirini {0}</value></data>
   <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Pad</value></data>
   <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>E se bera ni dua na pad. E cakava e dua na Pad vou mai na dua na ivakatekivu ka dolava na Arrange ena sikirini.</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Pad vou</value></data>
@@ -2135,7 +2139,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Status_DriverRestoreFailed_Format" xml:space="preserve"><value>E sega ni rawa ni vakalesui tale na driver ni Windows me baleta na {0}.</value></data>
   <data name="Status_DriverMovedBack_Format" xml:space="preserve"><value>E vakalesuya tale na Windows na {0} ena nona driver. Digitaka ena page Iyaya mo veisautaka tale.</value></data>
   <data name="Status_DriverLeft_Format" xml:space="preserve"><value>Sa sega tale ni tu na {0} ena driver ni PadForge.</value></data>
-  <data name="Status_DriverAdopted_Format" xml:space="preserve"><value>Se tu ga na {0} ena driver ni PadForge. Digitaka ena tabana Devices mo vakalesuya ki na Windows.</value></data>
+  <data name="Status_DriverAdopted_Format" xml:space="preserve"><value>Se tu ga na {0} ena driver ni PadForge. Digitaka ena tabana Iyaya mo vakalesuya ki na Windows.</value></data>
   <data name="Devices_DriverBind_OnlyInPadForge" xml:space="preserve"><value>Vakayagataka ga ena PadForge</value></data>
   <data name="Devices_DriverTakes_Mouse" xml:space="preserve"><value>e dua na mouse</value></data>
   <data name="Devices_DriverTakes_Keyboard" xml:space="preserve"><value>e dua na keyboard</value></data>
@@ -2428,7 +2432,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Na tabaka cava e raica na qito ni rau tabaki tiko vata na rua na key ni dua na pair</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>E taura tu e dua na toso lailai ni stick me ra vakaraitaka tiko kina na qito na prompt ni controller</value></data>
-  <data name="Macro_EmptyHint" xml:space="preserve"><value>Digitaka e dua na macro ena lisi, se tabaka na + ena yasa ni Macros me buli e dua.</value></data>
+  <data name="Macro_EmptyHint" xml:space="preserve"><value>Digitaka e dua na macro ena lisi, se tabaka na + ena yasa ni Macro me buli e dua.</value></data>
   <data name="Pad_Chip_Curve" xml:space="preserve"><value>Curve</value></data>
   <data name="Pad_Chip_ShiftLayers" xml:space="preserve"><value>Shift layer</value></data>
   <data name="Pad_Chip_Inverted" xml:space="preserve"><value>Vukici</value></data>
@@ -2459,8 +2463,8 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Extras_StatusHint_GameTelemetry" xml:space="preserve"><value>Vakacilava na telemetry output ena qito ka vakadusia ki na PC kei na port oqo.</value></data>
   <data name="Extras_StatusHint_MotionServer" xml:space="preserve"><value>Ena dua na emulator ena PC oqo, vakuria e dua na motion source ena 127.0.0.1 kei na port oqo.</value></data>
   <data name="Extras_StatusHint_GameMods" xml:space="preserve"><value>E yacova e dua na mod na controller vakaivakarau yadua e semati kina e dua na DualSense se DualShock 4, ka cakacaka na kena effect ena controller kece e kea e tu kina na hardware me baleta.</value></data>
-  <data name="Extras_Note_HeadTracking" xml:space="preserve"><value>Na itutu ni ulu e laini Head Tracker ena [Devices]. Map na yaw ni ulu ki na axis ni stick ena tikina Mappings ni dua na controller.</value></data>
-  <data name="Extras_Note_GameTelemetry" xml:space="preserve"><value>Na value e laini Telemetry ni Qito ena [Devices]. Map ena tikina Mappings ni dua na controller se vakayagataka me vakacakacakataka kina na macro.</value></data>
+  <data name="Extras_Note_HeadTracking" xml:space="preserve"><value>Na itutu ni ulu e laini Head Tracker ena [Iyaya]. Map na yaw ni ulu ki na axis ni stick ena tikina Mapping ni dua na controller.</value></data>
+  <data name="Extras_Note_GameTelemetry" xml:space="preserve"><value>Na value e laini Telemetry ni Qito ena [Iyaya]. Map ena tikina Mapping ni dua na controller se vakayagataka me vakacakacakataka kina na macro.</value></data>
   <data name="Pad_Audio_Crossfeed_Bs2bDefault" xml:space="preserve"><value>bs2b taumada</value></data>
   <data name="FlydigiScreen_Subtitle" xml:space="preserve"><value>E sega ni dua na ka e yaco ki na controller me yacova ni o vakauta.</value></data>
   <data name="FlydigiScreen_Hint_Picture" xml:space="preserve"><value>E dua na itaba se GIF o digitaka, e vakarautaki ki na 160 x 80 na pixel ni sikirini. E maroroya na controller me yacova ni o vakauta e dua tale.</value></data>
@@ -2621,7 +2625,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions kei na DependencyInjection.Abstractions, ka tara kina na MCP C# SDK, mai vei Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Ivurevure ni Remote Play</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Na sala e vakauta kina na Remote Play na iyaloyalo kei na rorogo, e taura kina na input ka semati kina, e wiliki mai na Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) kei na kena nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) kei na ZeroTier (MPL-2.0). Ivakamacala ga, e sega ni dua na code e vakauta.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Na sala e vakauta kina na Remote Play na iyaloyalo kei na rorogo, e taura kina na input ka semati kina, e wiliki mai na Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) kei na kena nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) kei na ZeroTier (MPL-2.0). Ivakamacala ga, e sega ni dua na code e vakauta.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Ivurevure ni RivaTuner</value></data>
   <data name="Main_DevicesConnectedNamed_Format" xml:space="preserve"><value>Sa semati e {0} na iyaya: {1}</value></data>
   <data name="Main_DeviceKeepsDisconnecting_Format" xml:space="preserve"><value>Sa motu na {0} e {1} na gauna ena dua na miniti</value></data>
@@ -2808,9 +2812,9 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Mapping_MouseMotionY" xml:space="preserve"><value>Yavala ni mouse Y</value></data>
   <data name="KeyboardScreens_Mode_OfflineDevices" xml:space="preserve"><value>Iyaya e sega ni semati</value></data>
   <data name="KeyboardScreen_NoDeviceOffline" xml:space="preserve"><value>Sa semati kece</value></data>
-  <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Na screen e vakaraitaka na iyaya e mapped ka sega ni semati, ena yaca e vakaraitaka na tabana Devices, ka tukuna Sa semati kece ni sega ni dua e yali.</value></data>
+  <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>Na screen e vakaraitaka na iyaya e mapped ka sega ni semati, ena yaca e vakaraitaka na tabana Iyaya, ka tukuna Sa semati kece ni sega ni dua e yali.</value></data>
   <data name="KeyboardScreen_PictureFilter" xml:space="preserve"><value>Iyaloyalo (*.png, *.jpg, *.bmp, *.gif)|*.png;*.jpg;*.jpeg;*.bmp;*.gif|Faile kece (*.*)|*.*</value></data>
-  <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Na overlay e vakaraitaka na iyaya e mapped ka sega ni semati, ena yaca e vakaraitaka na tabana Devices, ka tukuna Sa semati kece ni sega ni dua e yali.</value></data>
+  <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>Na overlay e vakaraitaka na iyaya e mapped ka sega ni semati, ena yaca e vakaraitaka na tabana Iyaya, ka tukuna Sa semati kece ni sega ni dua e yali.</value></data>
   <data name="ScreenOverlay_Blank_NoPicture" xml:space="preserve"><value>E sega ni digitaki e dua na itaba.</value></data>
   <data name="ScreenOverlay_Blank_NoLightbar" xml:space="preserve"><value>E sega na roka ni lightbar ni DualShock 4 se DualSense me vakaraitaki.</value></data>
   <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>E vakayagataka se vakacegua na Controller ni tara ena profile e vakayagataki tiko. Vakarautaka ena tabana Controller ni tara.</value></data>
@@ -2834,7 +2838,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Import_Confirm" xml:space="preserve"><value>Vakacuruma</value></data>
   <data name="Import_Detail_Format" xml:space="preserve"><value>{0}. {1}</value></data>
   <data name="Import_NothingToImport" xml:space="preserve"><value>E sega ni map tu ena faile qo e dua na ka e rawa ni vakayagataka na PadForge.</value></data>
-  <data name="Import_NoteController" xml:space="preserve"><value>Ni oti na nomu vakacuruma na profile qo, vakarautaka na nomu controller ki na nona slot ena tabana Devices.</value></data>
+  <data name="Import_NoteController" xml:space="preserve"><value>Ni oti na nomu vakacuruma na profile qo, vakarautaka na nomu controller ki na nona slot ena tabana Iyaya.</value></data>
   <data name="Profiles_ImportFilterAll" xml:space="preserve"><value>Profile</value></data>
   <data name="Import_Tr_FileUnreadable" xml:space="preserve"><value>E sega ni rawa ni wilika na PadForge na faile oya.</value></data>
   <data name="Import_Tr_FileTooLarge" xml:space="preserve"><value>E levu sara na faile oya me dua na profile.</value></data>
@@ -2983,7 +2987,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="SdlMappingDialog_Search" xml:space="preserve"><value>Vakasaqara ena yaca, ID se VID:PID</value></data>
   <data name="SdlMappingDialog_FindList" xml:space="preserve"><value>Laini e tu ena PadForge</value></data>
   <data name="SdlMappingDialog_FindNone" xml:space="preserve"><value>E sega ni dua na laini e veiraurau.</value></data>
-  <data name="SdlMappingDialog_FindNote_Format" xml:space="preserve"><value>Na laini o digitaka e vakayagataki ena {0} ena ruku ni nona ID, ena vakadidike vata kei na digidigi vata me vaka na Paste.</value></data>
+  <data name="SdlMappingDialog_FindNote_Format" xml:space="preserve"><value>Na laini o digitaka e vakayagataki ena {0} ena ruku ni nona ID, ena vakadidike vata kei na digidigi vata me vaka na Vakotora.</value></data>
   <data name="SdlMappingDialog_FindStopped" xml:space="preserve"><value>Sa vakacegui na engine, o koya e sega ni okati kina ena lisi na laini e taura na SDL, na nona vakataki koya kei na kopi ni community e tiko kina. Era na lisi ni sa cici.</value></data>
   <data name="SdlMappingDialog_FindNoAnswer" xml:space="preserve"><value>E sega ni sauma ena gauna na SDL, o koya e sega ni okati kina ena lisi na laini e taura, na nona vakataki koya kei na kopi ni community e tiko kina.</value></data>
   <data name="SdlMappingDialog_RowBox" xml:space="preserve"><value>Laini ni mapping ni SDL</value></data>
@@ -3004,7 +3008,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="SdlMappingDialog_NoController_Format" xml:space="preserve"><value>Oqo e veisautaka na kena wiliki na {0}. E sega ni tu ena dua na controller, sa sega kina ni veisau e dua na laini.</value></data>
   <data name="SdlMappingDialog_Shortcuts_Format" xml:space="preserve"><value>Na shortcut ni profile e wilika na {0} era maroroya ga na input a vakarautaki kina.</value></data>
   <data name="SdlMappingDialog_Note" xml:space="preserve"><value>Na laini e maroroi me nomu ena PadForge.xml ka liu mai na ivurevure tale eso kece me baleta na iyaya oqo. Na Kauta tani na Noqu e vakalesuya na laini makawa kei na laini makawa tale eso.</value></data>
-  <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>Na laini e maroroi me nomu ena PadForge.xml ka liu me baleta na nodra iyaya mai na ivurevure tale eso kece. Na Clear, ena ruku ni More ni laini Controller Database, e kauta tani.</value></data>
+  <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>Na laini e maroroi me nomu ena PadForge.xml ka liu me baleta na nodra iyaya mai na ivurevure tale eso kece. Na Vakasavasavataka, ena ruku ni Eso tale ni laini Controller Database, e kauta tani.</value></data>
   <data name="SdlMappingDialog_AddWindows_Format" xml:space="preserve"><value>{0:N0} na laini me baleta na Windows.</value></data>
   <data name="SdlMappingDialog_AddWindows_One_Format" xml:space="preserve"><value>{0:N0} na laini me baleta na Windows.</value></data>
   <data name="SdlMappingDialog_AddAll_Format" xml:space="preserve"><value>Ena vakuri kece e {0:N0}. E rawa ni maroroya na PadForge e {1:N0} na nomu laini ena kena levu duadua.</value></data>
@@ -3288,7 +3292,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="Extras_TouchController_HideFromRecordingsNote" xml:space="preserve"><value>E tiko ga na pad ena sikirini ka sega ni wili ena screenshot, rekodi kei na stream.</value></data>
   <data name="Extras_TouchController_Gestures" xml:space="preserve"><value>Gesture ni Windows</value></data>
   <data name="Extras_TouchController_GesturesNote" xml:space="preserve"><value>E cakacaka na gesture ni Windows ni qaqalo e tolu kei na va ena katubaleka kece, wili kina na katubaleka ni pad. Vakamatea ena setting ni tara ni Windows. E sega ni biuta na ivakatekivu na control ena bati imawi kei na imatau ni sikirini, ni taura kina na Windows na edge swipe.</value></data>
-  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Na pad oqo e laini Controller ni tara ena [Devices], ka map me vaka e dua tale na controller.</value></data>
+  <data name="Extras_Note_TouchController" xml:space="preserve"><value>Na pad oqo e laini Controller ni tara ena [Iyaya], ka map me vaka e dua tale na controller.</value></data>
   <data name="Extras_Note_TouchController_Macros" xml:space="preserve"><value>Na Toggle Touch Controller, Show Touch Controller Pad kei na Touch Controller (While Held) e ikalawa ena [Macro kei na Menu] ni dua na controller.</value></data>
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>E basika na pad ena dela ni qito ena katubaleka se sega na iyalayala. E vunitaka e dua na qito ena sikirini taucoko vakatabakidua, sa koya mo vakacakacakataka ena katubaleka se sega na iyalayala.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Automation</value></data>
@@ -3428,17 +3432,19 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>Na motion ni Vader 3 kei na Vader 3 Pro ena fork ni SDL, mai na vader-3-pro-gyro i fishchev (e sega ni tabaki e dua na laiseni) kei na ivolavola i openflydigi (MIT). Ivakamacala ga, e sega ni dua na code e vakauta.</value></data>
   <data name="Pad_AudioTriggerRumble_FoldHint" xml:space="preserve"><value>Yavavala ni trigger mai na bass ni rorogo</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Dolava ena kato ni volavola</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Ena app ni Windows kei na browser, ka sega ni gadrevi e dua na bulukau. Era droinitaka ga na qito na nodra kato ni volavola, ka sega ni dolava na keyboard na kato oya.</value></data>
   <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Controller vakaivakarau, rorogo, port</value></data>
   <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>E sega ni yacova na program tale eso na input ga o map. Na input kece tale e curu yani.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>E sega ni rawa ni cakava na isema vakadodonu na network oqo (e vaka me dua na mobile hotspot se carrier-grade NAT). E qai lako na isema ena dua na relay, ka vakaberaberataka. E rawa ni levei oya ena dua na VPN me vaka na ZeroTier, se na broadband ni vale.</value></data>
   <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Vakatabuya na {0}</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Na menu e dolava na sela qo. E sogo na menu qo, ka dola na menu e digitaki me vaka ga ni sa tabaki na kena Opens With. Na menu e digitaki e sogo ena nona setting ga. Ni sega ni cakacaka tiko na kena layer, e sega ni cakava e dua na ka na sela.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Na menu e dolava na sela qo. E sogo na menu qo, ka dola na menu e digitaki me vaka ga ni sa tabaki na kena Opens With. Na menu e digitaki e sogo ena nona setting ga. Ni sega ni cakacaka tiko na kena layer, e sega ni cakava e dua na ka na sela. E dola ga e dua na Radial Ring, Touch Grid se Hotbar ke rawa ni lewa e dua na iyaya ena slot qo.</value></data>
   <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
   <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Dolava na menu</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Dolava na menu: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>E dolava e dua na menu ni slot qo me vaka ga ni sa tabaki na kena Opens With. E sogo na menu a dola tiko ena slot qo, ka sogo na menu vou ena nona setting ga. Ni sega ni cakacaka tiko na kena layer, e sega ni dua na ka e yaco.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>E dolava e dua na menu ni slot qo me vaka ga ni sa tabaki na kena Opens With. E sogo na menu a dola tiko ena slot qo, ka sogo na menu vou ena nona setting ga. Ni sega ni cakacaka tiko na kena layer, e sega ni dua na ka e yaco. E dola ga e dua na Radial Ring, Touch Grid se Hotbar ke rawa ni lewa e dua na iyaya ena slot qo.</value></data>
   <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (e sega na menu vakaoqo)</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Na kena sub-menu era sa yaco me ra menu vakataki ira. Era dola yadudua ni o sereka na stick ena nodra slot.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Na kena sub-menu era sa yaco me ra menu vakataki ira. Era dola yadudua ni o sereka ena nodra slot.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>E vakayacora na digidigi ni o sereka se ni cava na layer. E sega ni vakayagataki na bulukau Apply ni reWASD.</value></data>
   <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>E dua na sela ni {0} e dolava na menu</value></data>
   <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Na ka e cakava na sela qo ni vakayacori: na “Keyboard Key” e tabaka e dua na key ni keyboard, na “Bulukau ni controller” e tabaka e dua na bulukau ena controller vakaivakarau ni slot qo, na “Macro” e cicivaka e dua na macro ni slot qo, ka na “Dolava na menu” e sogota na menu qo ka dolava e dua tale. Na sela e digitaki kina na “Sega” e se vakayacori tiko ga me ivurevure ni menu me baleta na mapping kei na trigger ni macro.</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Na input cava ga ena dua na iyaya e lesi ki na slot qo, wili kina e dua na gesture ni touchpad se dua na sela ni menu, se rua na input e taura vata tu. Na Opens On e lewa na sala e dolava ka sogota kina na menu na kena tabaki, ka na Steer With e qai tosoya ga na digidigi. Ni lala na Opens With, na laini ena rukuna e tukuna na ka e dolava na menu.</value></data>

@@ -512,7 +512,7 @@
   <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Xem và nghe PC này trên thiết bị khác rồi chơi từ đó. Không cần cài gì trên thiết bị đó.</value></data>
   <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Bật Chơi từ xa</value></data>
   <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Đang tắt. Không thiết bị nào xem được PC này.</value></data>
-  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Công cụ đang dừng. Thiết bị có thể xem khi công cụ chạy.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Bộ máy đang dừng. Thiết bị có thể xem khi bộ máy chạy.</value></data>
   <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Đang khởi động…</value></data>
   <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>Tạm dừng đến {0}.</value></data>
   <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Hiện đang xem: {0}.</value></data>
@@ -654,7 +654,7 @@
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Trò chơi ở chế độ toàn màn hình độc quyền sẽ ẩn “{0}” trên {1}. Hãy chạy trò chơi ở chế độ cửa sổ hoặc không viền.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Chưa chọn bảng nút nào. Hãy chọn một bảng trong mục Bảng nút, hoặc tạo bằng Bảng nút mới.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Bảng nút đã chọn không còn. Hãy chọn bảng khác trong mục Bảng nút.</value></data>
-  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Công cụ đang dừng. Bảng nút sẽ hiện khi công cụ chạy.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Bộ máy đang dừng. Bảng nút sẽ hiện khi bộ máy chạy.</value></data>
   <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>màn hình chính</value></data>
   <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>màn hình {0}</value></data>
   <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Bảng nút</value></data>
@@ -1070,7 +1070,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>và {0} mục nữa</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} trên {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Không trả lời trong {0} được tính là từ chối.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Hoạt động với OpenTrack và mọi bộ theo dõi gửi đầu ra UDP hoặc ghi vào bộ nhớ dùng chung FreeTrack 2.0, cũng như với một runtime OpenXR trên máy này có thể chạy phiên ở chế độ nền.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Hoạt động với OpenTrack và mọi bộ theo dõi gửi đầu ra UDP của OpenTrack hoặc ghi vào bộ nhớ dùng chung FreeTrack 2.0, cũng như với một runtime OpenXR trên máy này có thể chạy phiên ở chế độ nền.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Đọc phím G của Logitech</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Đọc phím G thông qua Logitech G-key SDK. Cần Logitech Gaming Software 8.55 trở lên đang chạy. Trong phần mềm đó, hãy kéo lệnh G-key vào từng phím trong hồ sơ PadForge. Hãy đặt hồ sơ đó ở chế độ cố định (persistent), nếu không các phím chỉ đến được PadForge khi cửa sổ của nó ở phía trước. Chuột G600 hoặc G300 còn phải thoát khỏi chế độ bộ nhớ tích hợp.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>Máy này không có Logitech G-key SDK. SDK này được cài cùng Logitech Gaming Software 8.55 trở lên.</value></data>
@@ -1223,7 +1223,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Giữ PadForge chạy khi bạn nhấp Đóng hoặc nhấn Alt+F4. Dùng Thoát trong menu khay hệ thống để thoát hẳn.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Giữ PadForge trong vùng thông báo khi bạn thu nhỏ cửa sổ, thay vì trên thanh tác vụ.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Khởi động PadForge trong khay hệ thống, hoặc ở dạng thu nhỏ trên thanh tác vụ khi Thu nhỏ xuống khay hệ thống đang tắt. Chương trình vẫn chạy và ánh xạ như thường.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Tự động khởi động PadForge khi bạn đăng nhập Windows. Khi mục này bật, PadForge cũng khởi động mà không có lời nhắc của Windows từ một lối tắt, một tập lệnh hoặc chương trình khác.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Tự động khởi động PadForge khi bạn đăng nhập Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge chạy từ {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge không tạo được khóa để chỉ cho một bản chạy duy nhất, nên đã không khởi động.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Luôn hiện trong khay hệ thống</value></data>
@@ -2071,8 +2071,8 @@ Bản sao của phiên bản trước nằm trong thư mục này: {1}</value></
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Đèn</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Đèn</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Đặt màu nền của thanh đèn và cách phản ứng theo âm thanh trên tay cầm vật lý đã gán. Lệnh ghi từ trò chơi luôn được ưu tiên. Thiết lập của người dùng áp dụng khi không có trò chơi nào điều khiển thanh đèn.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Khi đặt là Số thứ tự người chơi, lúc nhàn rỗi tay cầm hiển thị danh tính người chơi của tay cầm ảo: màu người chơi của Sony trên thanh đèn (1 xanh dương, 2 đỏ, 3 xanh lá, 4 hồng) và các chấm người chơi tương ứng trên DualSense. Mọi thiết bị trên cùng một tay cầm ảo hiển thị cùng một số. Trò chơi giành quyền điều khiển mỗi khi nó ghi đèn. Mọi chế độ khác bạn đặt ở đây sẽ thay thế màu người chơi, và Tắt sẽ làm đèn tắt hẳn.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Đặt màu nền của thanh đèn và cách phản ứng theo âm thanh trên tay cầm vật lý đã gán. Thiết lập của người dùng áp dụng khi không có trò chơi nào điều khiển thanh đèn.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Khi đặt là Số thứ tự người chơi, lúc nhàn rỗi tay cầm hiển thị danh tính người chơi của tay cầm ảo: màu người chơi của Sony trên thanh đèn (1 xanh dương, 2 đỏ, 3 xanh lá, 4 hồng) và các chấm người chơi tương ứng trên DualSense. Mọi thiết bị trên cùng một tay cầm ảo hiển thị cùng một số. Mọi chế độ khác bạn đặt ở đây sẽ thay thế màu người chơi, và Tắt sẽ làm đèn tắt hẳn.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Tay cầm ảo này chiếu sáng thiết bị bằng chính các chế độ mà thanh đèn DualSense có, được đặt ở đây chỉ riêng cho tay cầm này. Trên tay cầm ảo PlayStation, trò chơi ghi vào thanh đèn sẽ giành quyền điều khiển giống như trên DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Điều khiển đèn của thiết bị này</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Điều khiển đèn</value></data>
@@ -2125,7 +2125,7 @@ Bản sao của phiên bản trước nằm trong thư mục này: {1}</value></
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>tấm lót chuột, tai nghe và giá đỡ tai nghe</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Trò chơi giành quyền điều khiển mỗi khi chúng ghi đèn.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Giữ màu của trò chơi</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Thiết bị này giữ ánh đèn do trò chơi đặt trong bao lâu, tính từ lần cuối trò chơi gửi bất kỳ đầu ra nào, kể cả rung. Sau đó màu người chơi trở lại. "Cho đến khi đóng trò chơi" giữ ánh đèn đó cho đến khi chương trình của trò chơi kết thúc. Nếu PadForge không xác định được đó là chương trình nào, ánh đèn đó được giữ trong 15 giây.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Thiết bị này giữ ánh đèn do trò chơi đặt trong bao lâu, tính từ lần cuối trò chơi gửi bất kỳ đầu ra nào, kể cả rung. Sau đó màu người chơi trở lại. "Cho đến khi đóng trò chơi" giữ ánh đèn đó trong suốt thời gian chương trình của trò chơi còn chạy, và ít nhất 15 giây sau đầu ra cuối cùng của trò chơi. Nếu PadForge không xác định được đó là chương trình nào, ánh đèn được giữ trong 15 giây đó.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Cho đến khi đóng trò chơi</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Nhập mã màu hex sáu chữ số (RRGGBB hoặc #RRGGBB) rồi nhấn Enter hoặc nhấp ra ngoài để áp dụng.</value></data>
@@ -3263,9 +3263,9 @@ Bản sao của phiên bản trước nằm trong thư mục này: {1}</value></
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Gia tốc</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Độ lợi phụ thuộc vào tốc độ. 0 = tắt (tỷ lệ tuyến tính). Giá trị cao hơn cho các chuyển động chậm đi qua không đổi trong khi khuếch đại các chuyển động nhanh. Hữu ích để kết hợp ngắm chính xác với xoay nhanh.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Đường cong đầu ra</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Định hình lại đáp ứng. Tuyến tính = cho qua nguyên trạng. Gắt = x² (chậm vẫn chậm, nhanh được khuếch đại). Thoải = √x (chậm được khuếch đại, nhanh bị bão hòa). Rộng / Rất rộng (Wide / ExtraWide) nằm giữa gắt và bão hòa. Kết hợp được với Gia tốc.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Định hình lại đáp ứng. Tuyến tính = cho qua nguyên trạng. Gắt = x² (chậm vẫn chậm, nhanh được khuếch đại). Thoải = √x (chậm được khuếch đại, nhanh bị bão hòa). Rộng / Rất rộng nằm giữa gắt và bão hòa. Kết hợp được với Gia tốc.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Đơn vị</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Cách hiển thị đơn vị độ nhạy. Hệ số nhân là tỷ lệ × nội bộ (1 = mức cơ sở). DegPerScreenTurn (Độ trên mỗi vòng quay màn hình) là kiểu Steam: số độ xoay vật lý của tay cầm cho một vòng quay màn hình đầy đủ.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Cách hiển thị đơn vị độ nhạy. Hệ số nhân là tỷ lệ × nội bộ (1 = mức cơ sở). Độ trên mỗi vòng quay màn hình là kiểu Steam: số độ xoay vật lý của tay cầm cho một vòng quay màn hình đầy đủ.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Ngưỡng ngắm dễ</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Độ lệch của Cần kích hoạt (0–100%) mà dưới đó đầu ra con quay hồi chuyển bị đưa về không. 0 = luôn bật. Cảm giác "con quay hồi chuyển kích hoạt khi ngắm" của Steam. Con quay hồi chuyển chỉ hoạt động khi người dùng đẩy cần đó vượt ngưỡng.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Con quay hồi chuyển</value></data>
@@ -4085,8 +4085,8 @@ PadForge không ghi được chi tiết vào crash.log cạnh PadForge.exe. Đ�
   <data name="Pad_Shift_BaseTabLabel" xml:space="preserve"><value>Cơ sở</value></data>
   <data name="Pad_Shift_DialogTitle" xml:space="preserve"><value>Lớp shift</value></data>
   <data name="Pad_Shift_BaseConfigTitle" xml:space="preserve"><value>Cấu hình Cơ sở</value></data>
-  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Tên, biểu tượng và màu của lớp Cơ sở trên bảng Lớp chuyển và trong hàng các lớp.</value></data>
-  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Tên, biểu tượng và màu của lớp Cơ sở trên bảng Lớp chuyển và trong hàng các lớp, cùng thời gian cửa sổ bật lên hiển thị chúng.</value></data>
+  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Tên, biểu tượng và màu của lớp Cơ sở trên cửa sổ bật lên của lớp shift và trong hàng các lớp.</value></data>
+  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Tên, biểu tượng và màu của lớp Cơ sở trên cửa sổ bật lên của lớp shift và trong hàng các lớp, cùng thời gian cửa sổ bật lên hiển thị chúng.</value></data>
   <data name="Pad_Shift_LayerName" xml:space="preserve"><value>Tên lớp</value></data>
   <data name="Pad_Shift_NameLabel" xml:space="preserve"><value>Tên</value></data>
   <data name="Pad_Shift_HeldWith" xml:space="preserve"><value>Giữ bằng</value></data>
@@ -4451,7 +4451,7 @@ PadForge không ghi được chi tiết vào crash.log cạnh PadForge.exe. Đ�
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Chọn tệp âm thanh cho gói</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Macro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Macro mà ô này kích hoạt. Chế độ kích hoạt riêng của macro được áp dụng khi ô đang được kích hoạt.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menu mà ô này mở. Menu này đóng lại, và menu đã chọn mở ra như thể Mở bằng của nó được nhấn. Menu đã chọn đóng theo cài đặt riêng của nó. Khi lớp của nó không hoạt động, ô không làm gì cả.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menu mà ô này mở. Menu này đóng lại, và menu đã chọn mở ra như thể Mở bằng của nó được nhấn. Menu đã chọn đóng theo cài đặt riêng của nó. Khi lớp của nó không hoạt động, ô không làm gì cả. Menu kiểu Vòng tròn, Lưới cảm ứng hoặc Hotbar chỉ mở khi có thiết bị trên khe này điều hướng được nó.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Chọn biểu tượng cho ô này: một emoji, một mục từ gói biểu tượng, hoặc một tệp hình ảnh.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Không có biểu tượng</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Chọn biểu tượng</value></data>
@@ -4635,7 +4635,7 @@ PadForge không ghi được chi tiết vào crash.log cạnh PadForge.exe. Đ�
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions và DependencyInjection.Abstractions, nền tảng mà MCP C# SDK được xây dựng trên đó, bởi Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Tài liệu tham chiếu Chơi từ xa</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Cách Chơi từ xa gửi hình ảnh và âm thanh, nhận thao tác điều khiển và kết nối, được đọc từ Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) cùng nICEr (BSD-3-Clause) của nó, libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) và ZeroTier (MPL-2.0). Chỉ dùng làm tài liệu, không có mã nào được phát hành kèm.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Cách Chơi từ xa gửi hình ảnh và âm thanh, nhận thao tác điều khiển và kết nối, được đọc từ Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) cùng nICEr (BSD-3-Clause) của nó, Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) và ZeroTier (MPL-2.0). Chỉ dùng làm tài liệu, không có mã nào được phát hành kèm.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Tài liệu tham chiếu RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Các lớp phủ hiển thị qua RivaTuner Statistics Server, được ghi theo bố cục của RTSSSharedMemory.h trong RivaTuner SDK (không công bố giấy phép) giống cách CapFrameX (MIT) và RTSSSharedMemoryNET (LGPL-3.0) ghi, và giống cách Handheld Companion và steam-deck-tools (CC BY-NC-SA 4.0) điều khiển. Chỉ dùng làm tài liệu, không có mã nào được phát hành kèm.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Tài liệu tham chiếu người ký chương trình</value></data>
@@ -4912,7 +4912,7 @@ PadForge không ghi được chi tiết vào crash.log cạnh PadForge.exe. Đ�
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Chuyển sang lớp {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Chuyển khe này sang lớp shift đã chọn. Lớp vẫn hoạt động cho đến khi có một lần chuyển khác, một bộ kích hoạt Chốt hoặc Xoay vòng, hoặc một lần chuyển hồ sơ. Cơ sở sẽ trở về lớp cơ sở. Hãy giới hạn macro này vào một lớp ở trên để cùng một nút chuyển khác nhau theo từng lớp.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Mở menu: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Mở một trong các menu của khe này như thể Mở bằng của nó được nhấn. Menu đang mở trên khe này đóng lại, và menu mới đóng theo cài đặt riêng của nó. Khi lớp của nó không hoạt động, không có gì xảy ra.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Mở một trong các menu của khe này như thể Mở bằng của nó được nhấn. Menu đang mở trên khe này đóng lại, và menu mới đóng theo cài đặt riêng của nó. Khi lớp của nó không hoạt động, không có gì xảy ra. Menu kiểu Vòng tròn, Lưới cảm ứng hoặc Hotbar chỉ mở khi có thiết bị trên khe này điều hướng được nó.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Đèn LED nút Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Ánh sáng của nút Guide hoặc Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Độ sáng của nút Guide hoặc Home phát sáng. Tay cầm Xbox One trở về sau nhận lệnh này qua USB. Steam Controller 2015 nhận trên mọi kiểu kết nối, và mọi Steam Controller dùng chung một độ sáng. Switch Pro Controller và Joy-Con phải (dùng riêng, ghép cặp hoặc gắn trong tay cầm sạc) nhận trên mọi kiểu kết nối.</value></data>
@@ -6574,7 +6574,7 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Hồ sơ này nêu một hành động đặc biệt không có trong Actions.xml cạnh thư mục Profiles của nó: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Thiết lập này đã không được chuyển sang: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD đã chặn các đầu vào này không đến được Windows. Hãy bật Chặn các đầu vào đã ánh xạ cho {0} trên trang Thiết bị, tùy chọn này chặn những đầu vào mà hồ sơ này ánh xạ.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Xác nhận khi cần analog về tâm hoặc khi lớp kết thúc. Nút Apply của reWASD không được dùng.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Xác nhận khi bạn thả ra hoặc khi lớp kết thúc. Nút Apply của reWASD không được dùng.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Tệp này tách riêng hai tay cầm. Trong PadForge, bất kỳ tay cầm nào ở ô này đều kích hoạt các ánh xạ này.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Tốc độ di chuyển hoặc cú gạt nhanh đã không được chuyển sang.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Những mục này đã không được chuyển sang. Hãy đặt chúng trong mục Chuyển động và cảm ứng.</value></data>
@@ -6762,7 +6762,7 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Bất kỳ đầu vào nào trên thiết bị được gán cho slot này, kể cả cử chỉ bàn cảm ứng hoặc ô menu, hoặc hai đầu vào giữ cùng lúc. Chính đầu vào đó cũng đóng bàn phím, trừ khi một điều khiển của bàn phím cũng dùng nó. Để trống nghĩa là không có đầu vào riêng nào mở bàn phím.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Đặt lại Mở bằng</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Mở cho hộp văn bản</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Trong ứng dụng Windows và trình duyệt, không cần nút nào. Game tự vẽ hộp văn bản, nên trong game bàn phím mở bằng đầu vào ở trên, hoặc bằng lớp của nó khi Lớp giữ menu mở được bật.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Trong ứng dụng Windows và trình duyệt, không cần nút nào. Game tự vẽ hộp văn bản, và các hộp đó không mở bàn phím.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Nút mặt</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Điều khiển bàn phím</value></data>
@@ -7385,7 +7385,7 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>mỗi hướng được giữ liên tục khi đang đẩy (tính năng mô phỏng analog của Steam bật tắt hướng đó theo từng nhịp, nhịp càng dài khi càng đẩy xa)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>bộ kích hoạt nhấn nhẹ đặt trên đầu vào không có giá trị analog (Steam không bao giờ kích hoạt nó)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Trong reWASD, {0} vẫn đến được Windows vì tệp ánh xạ nó mà không hủy ánh xạ. Khi bật Chặn các đầu vào đã ánh xạ, PadForge sẽ chặn nó.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Các menu con của nó đã thành các menu riêng. Mỗi menu mở khi bạn thả cần analog ở ô của nó.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Các menu con của nó đã thành các menu riêng. Mỗi menu mở khi bạn thả ra ở ô của nó.</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows định hình {0} của cần analog tròn theo góc đẩy. Thẻ cần analog của PadForge xử lý cú đẩy thẳng như nhau và cú đẩy chéo thì khác.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows điều chỉnh vùng chết của con quay hồi chuyển trên từng trục theo góc của chuyển động. PadForge trừ toàn bộ vùng chết khỏi từng trục, nên chuyển động thẳng hoạt động như nhau còn chuyển động chéo chậm bắt đầu muộn hơn.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Các lớp tinh chỉnh {0} khác nhau, nên mỗi lớp giữ tinh chỉnh riêng, và đường cong được chuyển sang thành đường cong lũy thừa gần nhất.</value></data>

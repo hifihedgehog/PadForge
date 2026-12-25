@@ -5455,11 +5455,11 @@ namespace PadForge.Views
                 case ViewModels.LightbarMode.PlayerNumber:
                 {
                     // #191 default: the idle floor. Preview the Sony
-                    // player color the hardware will actually show, over
-                    // the card's foot line that says a game's write takes
-                    // over and persists for the session. For a device feeding
-                    // several virtual controllers that is the identity
-                    // winner's color (smallest displayed number), not this
+                    // player color the hardware shows while no game has the
+                    // light. A game's color takes its place for as long as
+                    // Keep the Game's Color says. For a device feeding
+                    // several virtual controllers the player color is the
+                    // identity winner's (smallest displayed number), not this
                     // slot's own; fall back to the slot number when no
                     // device is selected. The firmware table runs dim on
                     // purpose (0x40 peak channel), so normalize to full

@@ -159,7 +159,7 @@ namespace PadForge.Tests
             Assert.Equal(at + 1000, Stamp("_lastSourcePacketTicks"));
 
             string controller = ExtrasPageTests.RepoText("PadForge.App", "Common", "Input", "HMaestroVirtualController.cs");
-            Assert.Contains("_ds5Dispatcher.Enqueue(0x02, effectPayload, gameFrame.At);", controller);
+            Assert.Contains("ds5.Enqueue(0x02, effectPayload, gameFrame.At);", controller);
         }
 
         /// <summary>An unknown slot never holds anything: the identity writer
@@ -266,6 +266,23 @@ namespace PadForge.Tests
             Assert.True(
                 UserEffectsDispatcher.ShouldAssertLightbar(
                     Slot, PadGuid, gameDrivenBar: true, isDs5: false));
+        }
+
+        /// <summary>A pad whose choice is shorter than the lane's window takes
+        /// its bar back when its own hold ends, although the lane still counts
+        /// the bar as the game's (#629).</summary>
+        [Fact]
+        public void Decision_AHoldThatIsOver_TakesTheBarBackFromTheLane()
+        {
+            SeedMappedDualSense();
+            _d.Enqueue(0x02, Payload(Vf1Lightbar, 0, 0, 255));
+            WaitForLaneDriving();
+            Assert.True(DualSensePassthroughDispatcher.IsHoldingLightbar(Slot), "the lane's window is open");
+
+            Assert.False(UserEffectsDispatcher.ShouldAssertLightbar(
+                Slot, PadGuid, gameDrivenBar: false, isDs5: true, holdOver: false));
+            Assert.True(UserEffectsDispatcher.ShouldAssertLightbar(
+                Slot, PadGuid, gameDrivenBar: false, isDs5: true, holdOver: true));
         }
 
         /// <summary>A payload too short to carry validFlag1 must not be read

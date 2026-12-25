@@ -176,8 +176,8 @@
   <data name="Status_MidiPortInUse_Format" xml:space="preserve"><value>Ginagamit na an Port han output nga “{1}” han {0}.</value></data>
   <data name="Status_MidiPortShared_Format" xml:space="preserve"><value>Pareho nga Port han output nga “{1}” an gin-set ha {0} ngan {2}. Pili hin iba nga port para ha usa ha ira.</value></data>
   <data name="Status_MidiPortDidNotOpen_Format" xml:space="preserve"><value>Diri nabuksan an Port han output nga “{1}” han {0}.</value></data>
-  <data name="Status_MidiReleaseTimedOut" xml:space="preserve"><value>Diri tumubag an Windows MIDI service, salit diri na-uninstall an runtime. Pilia liwat an Uninstall ha kadali.</value></data>
-  <data name="Status_MidiReleaseTimedOutDriver" xml:space="preserve"><value>Diri tumubag an usa nga MIDI driver, salit diri na-uninstall an runtime. Pilia liwat an Uninstall kun nadalagan na an MIDI.</value></data>
+  <data name="Status_MidiReleaseTimedOut" xml:space="preserve"><value>Diri tumubag an Windows MIDI service, salit diri na-uninstall an runtime. Pilia liwat an I-uninstall ha kadali.</value></data>
+  <data name="Status_MidiReleaseTimedOutDriver" xml:space="preserve"><value>Diri tumubag an usa nga MIDI driver, salit diri na-uninstall an runtime. Pilia liwat an I-uninstall kun nadalagan na an MIDI.</value></data>
   <data name="Status_DownloadingInstallingMidi" xml:space="preserve"><value>Gindadownload ngan gin-iinstall an runtime han Windows MIDI Services, ngan an Visual C++ Redistributable han Microsoft anay kun kinahanglan hini nga PC…</value></data>
   <data name="Status_OperationCanceled" xml:space="preserve"><value>Ginkansela han user an operasyon.</value></data>
   <data name="Status_DownloadingSteamVR" xml:space="preserve"><value>Gindadownload an SteamVR…</value></data>
@@ -393,14 +393,14 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Pagsugod ngan pag-minimize.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>I-minimize ngadto ha system tray</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Isara ngadto ha system tray</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Ipabilin nga nadalagan an PadForge kun pidliton mo an Close o pindoton an Alt+F4. Gamita an Exit ha menu han system tray para gumawas.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Ipabilin nga nadalagan an PadForge kun pidliton mo an Close o pindoton an Alt+F4. Gamita an Gawas ha menu han system tray para gumawas.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Ipabilin an PadForge ha notification area kun i-minimize mo an bintana, imbes ha taskbar.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Sugdi an PadForge ha system tray, o naka-minimize ha taskbar kun patay an I-minimize ngadto ha system tray. Nadalagan ngan nagma-map ini sugad han dati.</value></data>
   <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Awtomatiko nga sugdi an PadForge kun mag-sign in ka ha Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>Nadalagan an PadForge tikang ha {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>Diri nahimo han PadForge an lock nga nagpapabilin hini ha usa la nga nadalagan nga kopya, salit waray ini nagsugod.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Permi ipakita ha system tray</value></data>
-  <data name="Settings_AlwaysShowTrayIconTip" xml:space="preserve"><value>Ipabilin nga nakikita an icon ha tray samtang bukas an bintana, salit an Exit ha menu hini permi usa la nga click.</value></data>
+  <data name="Settings_AlwaysShowTrayIconTip" xml:space="preserve"><value>Ipabilin nga nakikita an icon ha tray samtang bukas an bintana, salit an Gawas ha menu hini permi usa la nga click.</value></data>
   <data name="Settings_Updates" xml:space="preserve"><value>Mga update</value></data>
   <data name="Settings_UpdatesDesc" xml:space="preserve"><value>Bilnga ha GitHub an bag-o nga mga bersyon han PadForge ngan i-install tikang dinhi, ngan i-update an database han controller. GitHub la an ginkokontak han PadForge (api.github.com, github.com ngan an mga download server hini, ngan raw.githubusercontent.com para ha database han controller), ngan an adres nga imo gin-set ha “I-download tikang ha” han linya han Database han Controller. An data la nga ginpapadara hini amo an iya kalugaringon nga numero han bersyon ngan, para ha database han controller, an tag nga ginhatag han server ha urhi nga download.</value></data>
   <data name="Settings_CheckForUpdates" xml:space="preserve"><value>Awtomatiko nga bilnga an mga update</value></data>
@@ -446,7 +446,7 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="Settings_HidHide" xml:space="preserve"><value>HidHide</value></data>
   <data name="Settings_HidHideDesc" xml:space="preserve"><value>Gintatago an mga pisikal nga device tikang ha mga dula para malikyan an doble nga input.</value></data>
   <data name="Settings_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
-  <data name="Settings_HIDMaestroDesc" xml:space="preserve"><value>Gin-iinstall han PadForge ini nga driver upod han siyahan nga virtual nga controller nga imo ginhimo. Ginlilista han Uninstall an ginbilin han HIDMaestro hini nga PC antes ito kuhaon.</value></data>
+  <data name="Settings_HIDMaestroDesc" xml:space="preserve"><value>Gin-iinstall han PadForge ini nga driver upod han siyahan nga virtual nga controller nga imo ginhimo. Ginlilista han I-uninstall an ginbilin han HIDMaestro hini nga PC antes ito kuhaon.</value></data>
   <data name="Settings_HIDMaestroLine" xml:space="preserve"><value>Naghihimo han mga virtual nga controller.</value></data>
   <data name="HIDMaestroUninstall_Title" xml:space="preserve"><value>I-uninstall an HIDMaestro</value></data>
   <data name="HIDMaestroUninstall_Message" xml:space="preserve"><value>Ini an kukuhaon tikang hini nga PC. I-iinstall utro han PadForge an HIDMaestro ha sunod niya nga virtual nga controller.</value></data>
@@ -519,7 +519,7 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="Settings_MidiNotRunning" xml:space="preserve"><value>Diri tumubag an Windows MIDI service. Gin-rerestart han PadForge an service ngan ginbibiling liwat.</value></data>
   <data name="Settings_MidiNotRunningDriver" xml:space="preserve"><value>Diri tumubag an usa nga MIDI driver. Magbibiling liwat an PadForge kun tumubag na ini.</value></data>
   <data name="Settings_MidiUninstallRunning" xml:space="preserve"><value>Nadalagan pa an uninstaller han runtime. Masugod liwat an MIDI kun mahuman ini.</value></data>
-  <data name="Settings_MidiInstallAfterUninstaller" xml:space="preserve"><value>Nadalagan pa an uninstaller han runtime. Magagamit an Install kun mahuman ini.</value></data>
+  <data name="Settings_MidiInstallAfterUninstaller" xml:space="preserve"><value>Nadalagan pa an uninstaller han runtime. Magagamit an I-install kun mahuman ini.</value></data>
   <data name="Settings_MidiInBoxFailed_Format" xml:space="preserve"><value>Diri nakasugod an MIDI API nga nakaupod ha Windows (error 0x{0}), salit gingagamit han PadForge an legacy MIDI API. Nagpapadara an kada MIDI slot ha port nga ginpili ha pahina han slot. Ginbubuksan la han MIDI input an mga device nga gin-assign ha usa nga slot.</value></data>
   <data name="Settings_MidiStatusLegacy" xml:space="preserve"><value>Legacy nga MIDI API</value></data>
   <data name="Settings_MidiLegacy" xml:space="preserve"><value>Nagpapadara an kada MIDI slot ha port nga ginpili ha pahina han slot. Ginbubuksan la han MIDI input an mga device nga gin-assign ha usa nga slot.</value></data>
@@ -978,8 +978,8 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Suga</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Suga</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>I-set an base nga kolor han lightbar ngan an pamatasan han audio ha naka-assign nga pisikal nga controller. An pagsurat han dula pirme nauuna. Nagagamit an mga setting han user kun waray dula nga nagpapadalagan han lightbar.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Kun naka-set ha Numero han player, ginpapakita han pad samtang waray ginbubuhat an identidad han player han virtual nga controller hini: an kolor han player han Sony ha lightbar (1 asul, 2 pula, 3 berde, 4 rosas) ngan an katugbang nga mga player pip ha DualSense. Kada device ha pareho nga virtual nga controller nagpapakita han pareho nga numero. Ginkukuha han dula an kontrol kada nagsusurat ini hin suga. An bisan ano nga iba nga mode nga gin-set dinhi nagsasaliwan han kolor han player, ngan an Sarado nagpapadulom hin bug-os han suga.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>I-set an base nga kolor han lightbar ngan an pamatasan han audio ha naka-assign nga pisikal nga controller. Nagagamit an mga setting han user kun waray dula nga nagpapadalagan han lightbar.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Kun naka-set ha Numero han player, ginpapakita han pad samtang waray ginbubuhat an identidad han player han virtual nga controller hini: an kolor han player han Sony ha lightbar (1 asul, 2 pula, 3 berde, 4 rosas) ngan an katugbang nga mga player pip ha DualSense. Kada device ha pareho nga virtual nga controller nagpapakita han pareho nga numero. An bisan ano nga iba nga mode nga gin-set dinhi nagsasaliwan han kolor han player, ngan an Sarado nagpapadulom hin bug-os han suga.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Ginpapasanag hini nga virtual nga controller an device gamit an pareho nga mga mode nga aada ha lightbar han DualSense, nga gin-set dinhi para la hini nga controller. Ha PlayStation nga virtual nga controller, an dula nga nagsusurat ha lightbar nagkukuha han kontrol sugad han ginbubuhat hini ha DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Kontrola an suga hini nga device</value></data>
   <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>An Sarado nagpupugong hini nga virtual nga controller ha pagpasanag han device. An vendor row, o iba nga device nga pareho an klase nga ginpapasanag pinaagi han pareho nga software, puydi pa mag-set han kolor hini. An macro nga I-set an kolor han Chroma hini nga virtual nga controller nagkokolor pa han Razer nga device.</value></data>
@@ -1027,7 +1027,7 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_GameSense" xml:space="preserve"><value>mga headset</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Ginkukuha han mga dula an kontrol kada nagsusurat hira hin suga.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Ipabilin an kolor han dula</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Kon gaano kaiha ginpapabilin hini nga device an suga nga gin-set han dula, gin-iihap tikang ha kataposan nga output han dula ha bisan ano nga klase, upod an rumble. Katapos nabalik an kolor han player. An “Tubtob masirado an dula” nagpapabilin hini tubtob matapos an programa han dula. Kon diri mahibaroan han PadForge kon ano ito nga programa, ginpapabilin hini an suga hin 15 segundo.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Kon gaano kaiha ginpapabilin hini nga device an suga nga gin-set han dula, gin-iihap tikang ha kataposan nga output han dula ha bisan ano nga klase, upod an rumble. Katapos nabalik an kolor han player. An “Tubtob masirado an dula” nagpapabilin hini samtang nagdadalagan an programa han dula, ngan diri maubos ha 15 segundo katapos han kataposan nga output han dula. Kon diri mahibaroan han PadForge kon ano ito nga programa, napapabilin an suga hito nga 15 segundo.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Tubtob masirado an dula</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Isulod an unom nga digit nga hex nga kolor (RRGGBB o #RRGGBB) ngan pindota an Enter o i-click ha iba para i-apply.</value></data>
@@ -1041,7 +1041,7 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="Pad_ResetLightbar" xml:space="preserve"><value>I-reset an lightbar</value></data>
   <data name="Pad_ResetIndicatorLeds" xml:space="preserve"><value>I-reset an mga indicator LED</value></data>
   <data name="Pad_ResetForceFeedback" xml:space="preserve"><value>I-reset an force feedback</value></data>
-  <data name="Pad_ResetAudioRumble" xml:space="preserve"><value>I-reset an Audio Rumble</value></data>
+  <data name="Pad_ResetAudioRumble" xml:space="preserve"><value>I-reset an rumble han tingog</value></data>
   <data name="Pad_ResetSection_Format" xml:space="preserve"><value>I-reset an {0}</value></data>
   <data name="Pad_ClearMappings" xml:space="preserve"><value>Hawani an mga mapping</value></data>
   <data name="Pad_ClearMappingsConfirm" xml:space="preserve"><value>Mahahawan an kada mapping hini nga layer. An mga assignment han tinikangan, mga dugang nga tinikangan, ngan mga setting han pagtipon mababalik ha default.</value></data>
@@ -1192,7 +1192,7 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="ManageProfiles_Delete" xml:space="preserve"><value>I-delete</value></data>
   <data name="ManageProfiles_ExportTitle" xml:space="preserve"><value>I-export an preset nga JSON</value></data>
   <data name="ManageProfiles_DeleteTitle" xml:space="preserve"><value>I-delete an preset?</value></data>
-  <data name="ManageProfiles_DeleteConfirm_Format" xml:space="preserve"><value>An bisan ano nga controller nga nagamit han {0} nabalik ha Custom nga entry. Diri na ini mababalik.</value></data>
+  <data name="ManageProfiles_DeleteConfirm_Format" xml:space="preserve"><value>An bisan ano nga controller nga nagamit han {0} nabalik ha Kustom nga entry. Diri na ini mababalik.</value></data>
   <data name="ManageProfiles_StatusExported_Format" xml:space="preserve"><value>Gin-export ngadto ha {0}</value></data>
   <data name="ManageProfiles_StatusExportFailed_Format" xml:space="preserve"><value>Napakyas an pag-export: {0}</value></data>
   <data name="ManageProfiles_StatusDeleted_Format" xml:space="preserve"><value>Gin-delete an “{0}.”</value></data>
@@ -1271,7 +1271,7 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="Pad_KeepAwake_Reset_Deflection" xml:space="preserve"><value>I-reset an pagkiling</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>I-reset an Magdugang hin lihok</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>I-reset an estilo</value></data>
-  <data name="Menu_Reset_HostInput" xml:space="preserve"><value>I-reset an Opens With</value></data>
+  <data name="Menu_Reset_HostInput" xml:space="preserve"><value>I-reset an Nabubukas Gamit</value></data>
   <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>I-reset an Steer With</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>I-reset an Custom X</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>I-reset an Custom Y</value></data>
@@ -1283,7 +1283,7 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="Menu_Reset_Cell" xml:space="preserve"><value>I-reset an cell</value></data>
   <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>I-reset an sensitivity</value></data>
   <data name="Common_Reset_DeadZone" xml:space="preserve"><value>I-reset an deadzone</value></data>
-  <data name="Macro_Reset_HoldTime" xml:space="preserve"><value>I-reset an oras han pagkapot</value></data>
+  <data name="Macro_Reset_HoldTime" xml:space="preserve"><value>I-reset an hold time</value></data>
   <data name="Macro_Reset_PressWindow" xml:space="preserve"><value>I-reset an window han pagpindot</value></data>
   <data name="Macro_Reset_Interval" xml:space="preserve"><value>I-reset an interval</value></data>
   <data name="Macro_Reset_SlowInterval" xml:space="preserve"><value>I-reset an mahinay nga interval</value></data>
@@ -1906,7 +1906,7 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Gyro</value></data>
   <data name="Pad_Gyro_Header" xml:space="preserve"><value>Gyro</value></data>
   <data name="Pad_Gyro_Calibration_Header" xml:space="preserve"><value>Kalibrasyon</value></data>
-  <data name="Pad_More_GyroSensitivity" xml:space="preserve"><value>Mga yunit, pagbaliskad, Real-World Calibration</value></data>
+  <data name="Pad_More_GyroSensitivity" xml:space="preserve"><value>Mga yunit, pagbaliskad, Kalibrasyon ha tinuod nga kalibutan</value></data>
   <data name="Pad_Gyro_Response_Header" xml:space="preserve"><value>Pagporma han response</value></data>
   <data name="Settings_GyroInvertPitch" xml:space="preserve"><value>Baliskara an pitch (Y)</value></data>
   <data name="Settings_GyroInvertPitch_Tooltip" xml:space="preserve"><value>Ginbabaliskad an pitch nga axis. Nagagamit ini katapos han projection han gyro space, bulag ha bisan ano nga invert flag han kada source ha mapping table.</value></data>
@@ -2010,7 +2010,7 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="Pad_GyroTilt_Reset_Range" xml:space="preserve"><value>I-reset an bug-os nga range han kiling</value></data>
   <data name="Pad_GyroTilt_Reset_Deadzone" xml:space="preserve"><value>I-reset an deadzone han kiling</value></data>
   <data name="Pad_GyroTilt_Reset_All" xml:space="preserve"><value>I-reset an kiling han gyro</value></data>
-  <data name="Pad_CombineChip_Tooltip" xml:space="preserve"><value>Kun paonan-o naghihiusa an mga source hini nga row kun sobra ha usa an aktibo. Abrihi an row para bag-uhon ini ha ilarom han Combine.</value></data>
+  <data name="Pad_CombineChip_Tooltip" xml:space="preserve"><value>Kun paonan-o naghihiusa an mga source hini nga row kun sobra ha usa an aktibo. Abrihi an row para bag-uhon ini ha ilarom han Pagtipon.</value></data>
   <data name="Pad_StickMomentum_Tooltip" xml:space="preserve"><value>Trackball mode: i-flick an stick ngan buhii, ngan nagpapadayon an cursor paglakat ngan hinay-hinay nga nauuntat. Kun ilihok mo liwat an stick, napupugngan ini.</value></data>
   <data name="Pad_StickMomentumGlide_Tooltip" xml:space="preserve"><value>Kahirayo han paglakat han cursor katapos han flick. Ha igbaw han range nagpapadayon ini tubtob nga ilihok mo liwat an stick.</value></data>
   <data name="Pad_Touchpad_MomentumFlingGain" xml:space="preserve"><value>Boost han fling</value></data>
@@ -2201,13 +2201,13 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="Pad_ResetLedBrightness" xml:space="preserve"><value>I-reset an kasanag han LED</value></data>
   <data name="Pad_ResetPlayerPattern" xml:space="preserve"><value>I-reset an pattern han player</value></data>
   <data name="Pad_ResetMuteLedMode" xml:space="preserve"><value>I-reset an mode han mute LED</value></data>
-  <data name="Pad_ResetLightbarPeriod" xml:space="preserve"><value>I-reset an period</value></data>
+  <data name="Pad_ResetLightbarPeriod" xml:space="preserve"><value>I-reset an gidugayon</value></data>
   <data name="Pad_ResetLightbarRainbowBrightness" xml:space="preserve"><value>I-reset an kasanag</value></data>
-  <data name="Pad_ResetLightbarInputHold" xml:space="preserve"><value>I-reset an hold han pulse</value></data>
-  <data name="Pad_ResetLightbarInputDecay" xml:space="preserve"><value>I-reset an decay han pulse</value></data>
+  <data name="Pad_ResetLightbarInputHold" xml:space="preserve"><value>I-reset an kapot han pitik</value></data>
+  <data name="Pad_ResetLightbarInputDecay" xml:space="preserve"><value>I-reset an pagkahanaw han pitik</value></data>
   <data name="Pad_ResetAudioLightbarSensitivity" xml:space="preserve"><value>I-reset an sensitivity</value></data>
-  <data name="Pad_ResetAudioLowToMidPercent" xml:space="preserve"><value>I-reset an boundary han low ngadto ha mid</value></data>
-  <data name="Pad_ResetAudioMidToHighPercent" xml:space="preserve"><value>I-reset an boundary han mid ngadto ha high</value></data>
+  <data name="Pad_ResetAudioLowToMidPercent" xml:space="preserve"><value>I-reset an sidsid tikang hababa ngadto ha butnga</value></data>
+  <data name="Pad_ResetAudioMidToHighPercent" xml:space="preserve"><value>I-reset an sidsid tikang butnga ngadto ha hitaas</value></data>
   <data name="Pad_ResetAudioCrossFadePercent" xml:space="preserve"><value>I-reset an kahalapad han crossfade</value></data>
   <data name="Pad_ResetLightbarRed" xml:space="preserve"><value>I-reset an pula</value></data>
   <data name="Pad_ResetLightbarGreen" xml:space="preserve"><value>I-reset an berde</value></data>
@@ -2231,8 +2231,8 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="Pad_Either" xml:space="preserve"><value>Duha nga direksyon</value></data>
   <data name="Pad_InvertOutput" xml:space="preserve"><value>Baliskara an output</value></data>
   <data name="Pad_Mapping_Accel" xml:space="preserve"><value>Akselerasyon</value></data>
-  <data name="Pad_InvertOutput_Tooltip" xml:space="preserve"><value>Ginbabaliskad an resulta hini nga input. Ha source nga half-axis, an Invert nga kahon an napili kun hain nga tunga han axis an ginbabasa, salit ini an kontrol nga nagbabaliskad han direksyon han output.</value></data>
-  <data name="Pad_Either_Tooltip" xml:space="preserve"><value>Kun naka-on an Half, mag-fire kun lumabaw ha deadzone ha bisan hain nga direksyon tikang ha butnga (waray epekto an Invert).</value></data>
+  <data name="Pad_InvertOutput_Tooltip" xml:space="preserve"><value>Ginbabaliskad an resulta hini nga input. Ha source nga half-axis, an Baliskara nga kahon an napili kun hain nga tunga han axis an ginbabasa, salit ini an kontrol nga nagbabaliskad han direksyon han output.</value></data>
+  <data name="Pad_Either_Tooltip" xml:space="preserve"><value>Kun naka-on an Tunga, mag-fire kun lumabaw ha deadzone ha bisan hain nga direksyon tikang ha butnga (waray epekto an Baliskara).</value></data>
 
   <!-- ═══ Pad: Macro Hints ═══ -->
   <data name="Macro_InvertAxis" xml:space="preserve"><value>Baliskara an axis</value></data>
@@ -2586,7 +2586,7 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="ReleaseTest_Result_AfterNone_Format" xml:space="preserve"><value>Yana nabalik ini nga waray paglabaw ngan nahunong hin {0}° tikang ha butnga.</value></data>
   <data name="ReleaseTest_RunAgain" xml:space="preserve"><value>Utroha</value></data>
   <data name="Pad_Audio" xml:space="preserve"><value>Tingog</value></data>
-  <data name="Pad_Pointer_Subtitle" xml:space="preserve"><value>Itumong ini nga Wii Remote ha screen gamit an IR camera hini. Kinahanglan hin sensor bar, o duha nga infrared LED, ha ibabaw o ha ubos han display. I-calibrate ini sugad nga light gun ha Devices nga page para matumong ha eksakto nga lugar. An na-calibrate nga remote diri nagtatagad han Posisyon han sensor bar ngan Bertikal nga offset.</value></data>
+  <data name="Pad_Pointer_Subtitle" xml:space="preserve"><value>Itumong ini nga Wii Remote ha screen gamit an IR camera hini. Kinahanglan hin sensor bar, o duha nga infrared LED, ha ibabaw o ha ubos han display. I-calibrate ini sugad nga light gun ha pahina han Mga device para matumong ha eksakto nga lugar. An na-calibrate nga remote diri nagtatagad han Posisyon han sensor bar ngan Bertikal nga offset.</value></data>
   <data name="Pad_Pointer_SensorBar" xml:space="preserve"><value>Posisyon han sensor bar</value></data>
   <data name="Pad_Pointer_SensorBar_Centered" xml:space="preserve"><value>Ha butnga</value></data>
   <data name="Pad_Pointer_SensorBar_Above" xml:space="preserve"><value>Ha ibabaw han screen</value></data>
@@ -2639,7 +2639,7 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="Macro_Sound_Browse" xml:space="preserve"><value>I-browse…</value></data>
   <data name="Macro_Sound_Volume_Label" xml:space="preserve"><value>Volume</value></data>
   <data name="Macro_Sound_Loop" xml:space="preserve"><value>Utroha tubtob nga untaton</value></data>
-  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>Utroha an tingog tubtob nga dumalagan an Untata an mga tingog nga action, o para ha While Held / Until Released nga mga macro, tubtob nga i-release an trigger</value></data>
+  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>Utroha an tingog tubtob nga dumalagan an Untata an mga tingog nga action, o para ha While Held / Tubtob ma-release nga mga macro, tubtob nga i-release an trigger</value></data>
   <data name="Pad_Audio_Mirror" xml:space="preserve"><value>I-mirror an tingog han system ngadto ha speaker han controller</value></data>
   <data name="Pad_Audio_Engage_Label" xml:space="preserve"><value>Patokara an gin-mirror nga tingog</value></data>
   <data name="Pad_ResetMirrorEngageMode" xml:space="preserve"><value>I-reset an engage mode</value></data>
@@ -2678,7 +2678,7 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="Pad_Audio_Packages_Header" xml:space="preserve"><value>Mga sound package</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Macro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>An macro nga gin-titrigger hini nga cell. Gin-aaplay an kalugaringon nga trigger mode han macro samtang gin-fi-fire an cell.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>An menu nga ginbubuksan hini nga cell. Nasisirado ini nga menu, ngan nabubukas an napili nga menu sugad hin ginpidlit an Nabubukas Gamit hini. An napili nga menu nasisirado sumala han kalugaringon nga mga setting hini. Samtang diri aktibo an layer hini, waray ginbubuhat an cell.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>An menu nga ginbubuksan hini nga cell. Nasisirado ini nga menu, ngan nabubukas an napili nga menu sugad hin ginpidlit an Nabubukas Gamit hini. An napili nga menu nasisirado sumala han kalugaringon nga mga setting hini. Samtang diri aktibo an layer hini, waray ginbubuhat an cell. An Radial nga ring, Touch grid o Hotbar nabubukas la kon may device nga gin-assign hini nga slot nga makakagiya hito.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Pilia an icon hini nga cell: emoji, entry tikang ha icon package, o image file.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Waray icon</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Pagpili hin icon</value></data>
@@ -2888,7 +2888,7 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="VrCtl_Secondary" xml:space="preserve"><value>Secondary nga button</value></data>
   <data name="VrCtl_Menu" xml:space="preserve"><value>Button han menu</value></data>
   <data name="Dashboard_HeadTracking" xml:space="preserve"><value>Head tracking</value></data>
-  <data name="Dashboard_HeadTrackingDesc" xml:space="preserve"><value>Nagbabasa hin pose han ulo tikang ha UDP output han OpenTrack, tikang ha FreeTrack 2.0 shared memory, o tikang ha VR headset pinaagi han OpenXR runtime, ngan ginpapakita ini sugad nga unom nga axis ha Head tracker nga device: yaw, pitch, roll, ngan an tulo nga translation. I-map an yaw han ulo ha axis han stick para makakita ha palibot samtang nagpapabilin an duha nga thumb ha mga button.</value></data>
+  <data name="Dashboard_HeadTrackingDesc" xml:space="preserve"><value>Nagbabasa hin pose han ulo tikang ha UDP output han OpenTrack, tikang ha FreeTrack 2.0 shared memory, o tikang ha VR headset pinaagi han OpenXR runtime, ngan ginpapakita ini sugad nga unom nga axis ha Head tracker nga device: yaw, pitch, roll, ngan an tulo nga translation. I-map an yaw han ulo ha axis han stick para makakita ha palibot samtang nagpapabilin an duha nga kumagko ha mga button.</value></data>
   <data name="Dashboard_HeadTrackingEnable" xml:space="preserve"><value>I-enable an UDP nga tracking input</value></data>
   <data name="Dashboard_HeadTrackingEnable_Tooltip" xml:space="preserve"><value>Ginkakarawat an head tracking pinaagi han UDP. An FreeTrack nga input mahimo i-enable nga bulag.</value></data>
   <data name="Dashboard_HeadTrackingFreeTrack" xml:space="preserve"><value>I-enable an FreeTrack 2.0 shared memory nga input</value></data>
@@ -2943,7 +2943,7 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="Handheld_StartOver" xml:space="preserve"><value>Sumugod Utro</value></data>
   <data name="Handheld_NoneLearned" xml:space="preserve"><value>Waray pa button nga nakuha.</value></data>
   <data name="Handheld_ChordFormat" xml:space="preserve"><value>Mga key: {0}</value></data>
-  <data name="Handheld_NoDevice" xml:space="preserve"><value>Patay an mga tago nga button. Pilia anay an I-enable an mga button han handheld PC ha Settings.</value></data>
+  <data name="Handheld_NoDevice" xml:space="preserve"><value>Patay an mga tago nga button. Pilia anay an I-enable an mga button han handheld PC ha Mga setting.</value></data>
   <data name="Handheld_DaemonWarning_Format" xml:space="preserve"><value>Nagdadalagan an {0}. Nag-rereact pa ini hini nga mga button tubtob nga imo ini pahunongon.</value></data>
   <data name="Handheld_Export" xml:space="preserve"><value>I-export…</value></data>
   <data name="MapKeyLights_Intro" xml:space="preserve"><value>Ginpapasiga han PadForge an usa nga suga kada higayon. Pinduta an key ha ilarom hito.</value></data>
@@ -2975,7 +2975,7 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="Settings_Handheld" xml:space="preserve"><value>Mga button han handheld PC</value></data>
   <data name="Settings_HandheldDesc" xml:space="preserve"><value>An mga handheld gaming PC ngan laptop may-ada mga button nga diri gud ginpapakita han operating system sugad nga controller: mga paddle ha luyo, mga menu key, mga wheel, mga vendor hotkey. I-on ini para makuha hira han PadForge ha usa la nga pagpidlit, katapos i-map hira sugad han bisan ano nga button. Gindudugang liwat an kalugaringon nga gyroscope han makina sugad nga motion device.</value></data>
   <data name="Settings_HandheldEnable" xml:space="preserve"><value>I-enable an mga button han handheld PC</value></data>
-  <data name="Settings_HandheldEnable_Tooltip" xml:space="preserve"><value>Nagdudugang hin Mga tago nga button nga device ngan hin Motion han sistema nga device ha Devices nga pahina. Kon patay, waray nagdadalagan.</value></data>
+  <data name="Settings_HandheldEnable_Tooltip" xml:space="preserve"><value>Nagdudugang hin Mga tago nga button nga device ngan hin Motion han sistema nga device ha pahina han Mga device. Kon patay, waray nagdadalagan.</value></data>
   <data name="Pad_MouseGestures_Header" xml:space="preserve"><value>Mga gesture han mouse</value></data>
   <data name="Pad_MouseGestures_Desc" xml:space="preserve"><value>Kuptan an gesture button, i-flick, ngan usa nga aksyon an mahitabo kon imo buhian: wala, tuo, ibabaw, ubos, o simple nga click kon ubos han flick distance. I-map an lima nga gesture ha bisan ano nga output o gamita hira sugad nga trigger han macro.</value></data>
   <data name="Pad_MouseGestures_Enabled" xml:space="preserve"><value>I-enable an mga gesture han mouse</value></data>
@@ -3027,7 +3027,7 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Ibalhin ha layer {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Ginbabalhin hini nga slot ha napili nga shift layer. Napapabilin an layer tubtob ha iba nga pagbalhin, Latch o Cycle nga activator, o pagbalhin han profile. An Base nagbabalik ha base nga layer. I-scope ini nga macro ha usa nga layer ha ibabaw para an pareho nga button magbalhin hin iba kada layer.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Buksan an menu: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Ginbubuksan an usa han mga menu hini nga slot sugad hin ginpidlit an Nabubukas Gamit hini. Nasisirado an menu nga bukas hini nga slot, ngan an bag-o nasisirado sumala han kalugaringon nga mga setting hini. Samtang diri aktibo an layer hini, waray nahitatabo.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Ginbubuksan an usa han mga menu hini nga slot sugad hin ginpidlit an Nabubukas Gamit hini. Nasisirado an menu nga bukas hini nga slot, ngan an bag-o nasisirado sumala han kalugaringon nga mga setting hini. Samtang diri aktibo an layer hini, waray nahitatabo. An Radial nga ring, Touch grid o Hotbar nabubukas la kon may device nga gin-assign hini nga slot nga makakagiya hito.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED han Guide button</value></data>
   <data name="Pad_Lighting_GuideLed_DeviceDefault" xml:space="preserve"><value>Default han device</value></data>
   <data name="Pad_Lighting_GuideLed_Fixed" xml:space="preserve"><value>Pirmi nga kasanag</value></data>
@@ -3042,7 +3042,7 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="MacroAction_GuideLedBrightness_Tooltip" xml:space="preserve"><value>Gin-seset an kasanag han LED han Guide o Home button para ha kada controller nga makakaya ha slot. An mga Xbox controller nakarawat hini pinaagi la han USB.</value></data>
   <data name="Macro_GuideLedBrightness_Hint" xml:space="preserve"><value>Para ha mga Xbox controller pinaagi han USB, ha 2015 Steam Controller, ngan ha mga Switch controller nga may LED ha Home button. Pagparisa an duha hini nga mga aksyon para mag-flash an LED kon magsugod an macro ngan ibalik ini kon matapos.</value></data>
   <data name="Pad_ResetSensorBarPos" xml:space="preserve"><value>I-reset an posisyon han sensor bar</value></data>
-  <data name="Pad_ResetSensorBarComp" xml:space="preserve"><value>I-reset an vertical offset</value></data>
+  <data name="Pad_ResetSensorBarComp" xml:space="preserve"><value>I-reset an bertikal nga offset</value></data>
   <data name="Pad_ResetIrSmoothing" xml:space="preserve"><value>I-reset an smoothing</value></data>
   <data name="Pad_ResetAudioMirror" xml:space="preserve"><value>I-reset an audio mirror</value></data>
   <data name="Pad_Combine_StickTrim_Name" xml:space="preserve"><value>Stick trim</value></data>
@@ -3262,7 +3262,7 @@ Aada ha ini nga folder an kopya han nauna nga bersyon: {1}</value></data>
   <data name="MacroAction_ToggleKey_Format" xml:space="preserve"><value>I-toggle an mga key {0}</value></data>
   <data name="MacroAction_Type_GyroRecenter" xml:space="preserve"><value>Gyro recenter</value></data>
   <data name="MacroAction_GyroRecenter_Tooltip" xml:space="preserve"><value>Gin-zero an natipon nga mga gyro aim reference han pad ha pagpidlit. Nahahawan an smoothing history, ginkukuha utro an neutral han Kiling han lihok, an gravity estimate ginsusugdan utro tikang ha yana nga pose han controller, ngan ginbabawi an pagtuyok nga ginhimo han mga row han Pitch han lihok, Yaw han lihok, ngan Roll han lihok.</value></data>
-  <data name="MacroAction_CenterMouseSteering_Tooltip" xml:space="preserve"><value>Ginbabalik ha butnga an wheel han kada Mouse Travel nga input hini nga virtual controller.</value></data>
+  <data name="MacroAction_CenterMouseSteering_Tooltip" xml:space="preserve"><value>Ginbabalik ha butnga an wheel han kada Lakat han mouse nga input hini nga virtual controller.</value></data>
   <data name="Mapping_AnyDevice" xml:space="preserve"><value>(Bisan ano nga device)</value></data>
   <data name="Pad_Menus" xml:space="preserve"><value>Mga menu</value></data>
   <data name="Menu_EmptyHint" xml:space="preserve"><value>An mga menu nagbabag-o han pisikal nga stick o touchpad ngadto ha on-screen nga ring o grid. Pidlita an + ha kilid han Mga menu para maghimo hin usa, pilia kon ano an nagbubukas hini, katapos hatagi an kada cell hin ngaran ngan aksyon.</value></data>
@@ -3617,7 +3617,7 @@ Karuyag mo ba nga i-uninstall ini han PadForge yana? Kinahanglan hini hin elevat
   <data name="Menu_Layer_Tip" xml:space="preserve"><value>Pilia an layer nga nagtutugot hini nga menu. An Bisan ano nga layer ngan an Base pareho nga nagtutugot hini ha ilarom han iba nga aktibo nga mga layer. An layer nga may ngaran kinahanglan tumugma ha yana nga aktibo nga layer.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (waray ha listahan hini nga slot)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Ginpapabilin han layer nga bukas an menu</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Ipabilin nga bukas ini nga menu samtang aktibo an may ngaran nga layer hini. An napili nga pisikal nga input an nagiigiya han highlight. An Bisan ano nga layer ngan an Base nagbubukas han menu sumala han pag-set han mga Opens nga row hini.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Ipabilin nga bukas ini nga menu samtang aktibo an may ngaran nga layer hini. An napili nga pisikal nga input an nagiigiya han highlight. An Bisan ano nga layer ngan an Base nagbubukas han menu sumala han pag-set han mga Pagbukas nga row hini.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Igiya gamit</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>An pisikal nga input nga nagiigiya han nahighlight nga cell samtang ginpapabilin han layer nga bukas ini nga menu.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Ginbabasa tikang ha mga pisikal nga controller nga gin-assign hini nga slot. An layer an nagbubukas han menu, ngan ini nga input an nagiigiya hito. An mga cell hini nagsisiring kon ano an ira output.</value></data>
@@ -3644,7 +3644,7 @@ Karuyag mo ba nga i-uninstall ini han PadForge yana? Kinahanglan hini hin elevat
   <data name="RemoteLink_AssignmentDenied" xml:space="preserve"><value>Ha usa nga PC, tugoti an mga pagbag-o han remote nga assignment para hini nga PC ha Remote Link &gt; Mga gin-pair nga PC.</value></data>
   <data name="RemoteLink_AssignmentUnavailable" xml:space="preserve"><value>Diri magamit an device o an koneksyon. Kumonek utro ngan bukasa utro ini nga window.</value></data>
   <data name="RemoteLink_AssignmentStale" xml:space="preserve"><value>Nagbag-o an mga setting ha usa nga PC. Susiha an mga assignment ngan sulayi utro.</value></data>
-  <data name="RemoteLink_AssignmentTimeout" xml:space="preserve"><value>Waray sumabat an usa nga PC. I-refresh para masusi kon gin-apply an pagbag-o. Kinahanglan han duha nga PC an bersyon nga nasuporta han remote nga mga assignment.</value></data>
+  <data name="RemoteLink_AssignmentTimeout" xml:space="preserve"><value>Waray bumaton an usa nga PC. I-refresh para masusi kon gin-apply an pagbag-o. Kinahanglan han duha nga PC an bersyon nga nasuporta han remote nga mga assignment.</value></data>
   <data name="RemoteLink_AssignmentNoDevices" xml:space="preserve"><value>Waray lokal nga device nga gin-share. Ikonek an controller o bukasa an web controller, katapos i-refresh.</value></data>
   <data name="RemoteLink_AssignmentNoSlots" xml:space="preserve"><value>Paghimo hin virtual nga controller ha usa nga PC, katapos i-refresh.</value></data>
   <data name="RemoteLink_AssignmentBusy" xml:space="preserve"><value>Naghuhulat ha usa nga PC…</value></data>
@@ -3696,9 +3696,9 @@ Karuyag mo ba nga i-uninstall ini han PadForge yana? Kinahanglan hini hin elevat
   <data name="Status_VcRedistUnsigned" xml:space="preserve"><value>An download han Visual C++ Redistributable diri pirmado han Microsoft.</value></data>
   <data name="Status_MidiRuntimeHashMismatch" xml:space="preserve"><value>An gin-download nga MIDI runtime diri tumugma ha ginpublikar nga SHA-256 hini.</value></data>
   <data name="Status_NoMidiRuntimeToRemove" xml:space="preserve"><value>Waray na-install nga Windows MIDI Services runtime.</value></data>
-  <data name="Status_VcRuntimeHeld" xml:space="preserve"><value>May programa nga nagkukupot nga bukas han daan nga Visual C++ runtime, salit diri ini masalidan han Windows. Sarhi an iba nga mga programa ngan pilia utro an Install.</value></data>
+  <data name="Status_VcRuntimeHeld" xml:space="preserve"><value>May programa nga nagkukupot nga bukas han daan nga Visual C++ runtime, salit diri ini masalidan han Windows. Sarhi an iba nga mga programa ngan pilia utro an I-install.</value></data>
   <data name="Status_VcRuntimeStillOld_Format" xml:space="preserve"><value>An Visual C++ runtime mas daan pa gihapon kaysa {0} kahuman dumalagan an installer hini.</value></data>
-  <data name="Status_VcRedistStillRunning" xml:space="preserve"><value>Nadalagan pa an installer han Visual C++ Redistributable. Pilia utro an Install kon matapos na ini.</value></data>
+  <data name="Status_VcRedistStillRunning" xml:space="preserve"><value>Nadalagan pa an installer han Visual C++ Redistributable. Pilia utro an I-install kon matapos na ini.</value></data>
   <data name="Status_NoOwnedSteamVRToRemove" xml:space="preserve"><value>Waray kalugaringon nga SteamVR install an PadForge nga makuha.</value></data>
   <data name="Status_SteamVRFolderIsDriveRoot_Format" xml:space="preserve"><value>An narekord nga SteamVR folder {0} usa nga drive root, salit diri ini papapason han PadForge.</value></data>
   <data name="Status_SteamVRNotRemoved_Format" xml:space="preserve"><value>Diri bug-os nga nakuha an SteamVR: aada pa an {0}. Sarhi an bisan ano nga naggagamit han SteamVR ngan sulayi utro.</value></data>
@@ -3884,7 +3884,7 @@ Karuyag mo ba nga i-uninstall ini han PadForge yana? Kinahanglan hini hin elevat
   <data name="About_ThemeArtEnterpriseD" xml:space="preserve"><value>Litrato han tema: USS Enterprise-D</value></data>
   <data name="About_ThemeArtEnterpriseDDesc" xml:space="preserve"><value>Usa nga frame han Star Trek: The Next Generation: an litrato han tema han Star Trek nga Starfleet. Nakita ha Memory Alpha.</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Mga screen han keyboard</value></data>
-  <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Nagdodrowing ha mga screen nga nakabutang ha GamePanel nga mga keyboard han Logitech ngan ha Mad Catz S.T.R.I.K.E. 7, ngan ha telepono pinaagi han Logitech Arx Control: an profile, orasan, play time, stopwatch, litrato, o an kolor han lightbar han DualShock 4 o DualSense. May kalugaringon nga row an kada screen ha pahina han Mga device, diin imo ginbubutang kun ano an iya ipakita. An mga key ha kilid han screen amo an mga button han iya row.</value></data>
+  <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Nagdodrowing ha mga screen nga nakabutang ha GamePanel nga mga keyboard han Logitech ngan ha Mad Catz S.T.R.I.K.E. 7, ngan ha telepono pinaagi han Logitech Arx Control: an profile, orasan, oras han pagdula, stopwatch, litrato, o an kolor han lightbar han DualShock 4 o DualSense. May kalugaringon nga row an kada screen ha pahina han Mga device, diin imo ginbubutang kun ano an iya ipakita. An mga key ha kilid han screen amo an mga button han iya row.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>Kontrola an mga screen han keyboard</value></data>
   <data name="Settings_KeyboardScreensTooltip" xml:space="preserve"><value>Nagdodrowing ha mga screen han Logitech G15, G15 v2, G510, G13, Z-10, GamePanel, ngan G19, ha Arx Control, ngan ha Mad Catz S.T.R.I.K.E. 7. Samtang nadalagan an Logitech Gaming Software, nagdodrowing an PadForge pinaagi hito. Kun waray ito, ginsusurat han PadForge an mga monochrome nga screen pinaagi han HID ngan ginbibinding an WinUSB ha screen interface han G19. An pagpatay hini nagbabalik han screen han G19 ngadto ha Windows.</value></data>
   <data name="KeyboardScreens_Configure_Monochrome" xml:space="preserve"><value>Itom ngan busag nga screen…</value></data>
@@ -3935,7 +3935,7 @@ Karuyag mo ba nga i-uninstall ini han PadForge yana? Kinahanglan hini hin elevat
   <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>pilia an PadForge ha screen han V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>ha screen han V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>waray screen nga nakit-an</value></data>
-  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, naghuhulat hin kolor han lightbar</value></data>
+  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, waray kolor han lightbar</value></data>
   <data name="KeyboardScreens_Status_NoPicture_Format" xml:space="preserve"><value>{0}, waray napili nga litrato</value></data>
   <data name="KeyboardScreens_LgsShared_Format" xml:space="preserve"><value>Samtang nadalagan an Logitech Gaming Software, ginpapakita han kada screen hini nga klase an litrato nga ginbutang para ha {0}.</value></data>
   <data name="DeviceType_KeyboardScreenKeys" xml:space="preserve"><value>Screen han keyboard</value></data>
@@ -4066,7 +4066,7 @@ Karuyag mo ba nga i-uninstall ini han PadForge yana? Kinahanglan hini hin elevat
   <data name="DeviceType_TwitchChat" xml:space="preserve"><value>Chat han Twitch</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>Programa</value></data>
   <data name="Dashboard_GameTelemetry" xml:space="preserve"><value>Telemetry han dula</value></data>
-  <data name="Dashboard_GameTelemetryDescription" xml:space="preserve"><value>Ginbubutang an telemetry nga ginpapadara han mga driving nga dula, ngan an shared memory han Assetto Corsa, ha row han Telemetry han dula ha pahina han Mga device. I-map an kadagmit, mga pedal ngan mga gear hini sugad han bisan ano nga input, magtrigger hin mga macro pinaagi hira, o susiha hira ha Custom nga expression. Samtang namamati ini, ginbabasa liwat han mga RPM shift LED han manibela an dula tikang dinhi.</value></data>
+  <data name="Dashboard_GameTelemetryDescription" xml:space="preserve"><value>Ginbubutang an telemetry nga ginpapadara han mga driving nga dula, ngan an shared memory han Assetto Corsa, ha row han Telemetry han dula ha pahina han Mga device. I-map an kadagmit, mga pedal ngan mga gear hini sugad han bisan ano nga input, magtrigger hin mga macro pinaagi ha ira, o susiha hira ha Custom nga expression. Samtang namamati ini, ginbabasa liwat han mga RPM shift LED han manibela an dula tikang dinhi.</value></data>
   <data name="Dashboard_EnableGameTelemetry" xml:space="preserve"><value>Pamatii an Telemetry han dula</value></data>
   <data name="Dashboard_GameTelemetryGame" xml:space="preserve"><value>Dula</value></data>
   <data name="Dashboard_GameTelemetryGame_Tooltip" xml:space="preserve"><value>Ginkikilala han Awtomatiko nga pagkilala an dula tikang ha mga packet hini. An pagpili han Project CARS 2 ngan Automobilista 2, o han mga truck simulator, nagbubutang liwat han port nga permi ginpapadad-an hadton nga mga dula.</value></data>
@@ -4088,9 +4088,9 @@ Karuyag mo ba nga i-uninstall ini han PadForge yana? Kinahanglan hini hin elevat
   <data name="TwitchChat_Approval_Streamer" xml:space="preserve"><value>Ikaw la</value></data>
   <data name="TwitchChat_Approval_Moderators" xml:space="preserve"><value>Ikaw ngan an imo mga moderator</value></data>
   <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>Ikaw, an imo mga moderator o duha nga iba nga viewer</value></data>
-  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Ginpupundo an command nga nagtotokar, ginhahawan an linya ngan ginbabaliwala an mga command han chat tubtob nga magpadayon ka.</value></data>
-  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Ginpupundo an command nga nagtotokar. Nasugod an sunod ha linya.</value></data>
-  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Ginkukuha an mga command nga naghuhulat ha linya. Natatapos an nagtotokar.</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Ginpupundo an command nga nadalagan, ginhahawan an linya ngan ginbabaliwala an mga command han chat tubtob nga magpadayon ka.</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Ginpupundo an command nga nadalagan. Nasugod an sunod ha linya.</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Ginkukuha an mga command nga naghuhulat ha linya. Natatapos an nadalagan.</value></data>
   <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>Gintatapos an solo nga kontrol nga kinuha han viewer pinaagi han !claim.</value></data>
   <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>Isurat an ngaran han imo channel.</value></data>
   <data name="TwitchChat_Status_Connecting_Format" xml:space="preserve"><value>Nagkokonek ha chat han {0}…</value></data>
@@ -4100,7 +4100,7 @@ Karuyag mo ba nga i-uninstall ini han PadForge yana? Kinahanglan hini hin elevat
   <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>Gin-pause.</value></data>
   <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>Idugang ini nga address ha OBS sugad nga browser source.</value></data>
   <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>Nagkikinahanglan an litrato han Web Controller ngan han plain HTTP nga address hini. Bukasa an Mag-serve liwat hin plain HTTP ha pahina han Web Controller, ha Dugang pa. Igo na an Ini la nga PC para ha OBS hini nga PC.</value></data>
-  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Nagbubulos an mga viewer pinaagi han !claim ngan naglalaktaw hin command pinaagi han !skip. Naghuhulat ha linya an pinakabag-o nga 20 nga command, ngan natokar an command hin diri sobra 10 segundos.</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Nagbubulos an mga viewer pinaagi han !claim ngan naglalaktaw hin command pinaagi han !skip. Naghuhulat ha linya an pinakabag-o nga 20 nga command, ngan nadalagan an command hin diri sobra 10 segundos.</value></data>
   <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>Mga command han chat</value></data>
   <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>Button ha row han Chat han Twitch an kada pulong. Ginsusurat ini han viewer upod an exclamation mark.</value></data>
   <data name="TwitchChat_DialogHint" xml:space="preserve"><value>Nagsusurat an mga viewer hin ! ngan usa nga pulong ha chat han imo stream, sugad han !jump. Button ha row han Chat han Twitch an kada pulong, gin-aassign sugad han bisan ano nga input. Ginpipindot han !a500ms an A hin 500 ms, ginpipindot han !a+b an duha, ngan ginpipindot han !a b an duha nga sunod-sunod.</value></data>
@@ -4221,7 +4221,7 @@ Karuyag mo ba nga i-uninstall ini han PadForge yana? Kinahanglan hini hin elevat
   <data name="Dashboard_ScreenOverlay" xml:space="preserve"><value>Overlay han screen</value></data>
   <data name="Dashboard_ScreenOverlayDescription" xml:space="preserve"><value>Usa nga litrato, timer, an oras o an kolor han lightbar ibabaw han iba nga mga window, nga diri kinahanglan an keyboard screen.</value></data>
   <data name="Dashboard_ScreenOverlayChoose" xml:space="preserve"><value>Pilia an Ano an Ginpapakita Hini…</value></data>
-  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Waray pa ipapakita. Pilia an ipapakita hini ha pahina han Overlay han screen, ha Extras.</value></data>
+  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Waray pa ipapakita. Pilia an ipapakita hini ha pahina han Overlay han screen, ha Mga dugang.</value></data>
   <data name="Macro_EveryCrosshair" xml:space="preserve"><value>Ngatanan nga crosshair</value></data>
   <data name="Macro_Crosshair" xml:space="preserve"><value>Crosshair</value></data>
   <data name="KeyboardScreens_Kind_Overlay" xml:space="preserve"><value>Overlay han screen</value></data>
@@ -4333,7 +4333,7 @@ Karuyag mo ba nga i-uninstall ini han PadForge yana? Kinahanglan hini hin elevat
   <data name="Pad_Kbm_Socd_FoldHint" xml:space="preserve"><value>Kun ano nga pindot an nakikita han mga dula kun ginkakapotan an duha nga key han usa nga pares</value></data>
   <data name="Pad_KeepAwake_FoldHint" xml:space="preserve"><value>Nagkakapot hin gutiay nga deflection han stick para padayon nga ipakita han mga dula an mga prompt han controller</value></data>
   <data name="Pad_LockFeedback_FoldHint" xml:space="preserve"><value>Senyas kun naabot han manibela an full lock</value></data>
-  <data name="Pad_Steering_LockFeedback_Subtitle" xml:space="preserve"><value>Kon an stick ha steering mode, an input nga Kiling han lihok, o an Mouse Travel nga input umabot ha full lock, magpatokar hin cue (rumble, trigger, o lightbar) para maabat mo an limitasyon. Off an ngatanan ha default.</value></data>
+  <data name="Pad_Steering_LockFeedback_Subtitle" xml:space="preserve"><value>Kon an stick ha steering mode, an input nga Kiling han lihok, o an Lakat han mouse nga input umabot ha full lock, magpatokar hin cue (rumble, trigger, o lightbar) para maabat mo an limitasyon. Off an ngatanan ha default.</value></data>
   <data name="Pad_Steering_Lock_Rumble" xml:space="preserve"><value>Pulso han rumble ha lock</value></data>
   <data name="Pad_Steering_Lock_TriggerVib" xml:space="preserve"><value>Pagkurog han trigger ha lock</value></data>
   <data name="Pad_Steering_Lock_Lightbar" xml:space="preserve"><value>Pulso han lightbar ha lock</value></data>
@@ -4349,7 +4349,7 @@ Karuyag mo ba nga i-uninstall ini han PadForge yana? Kinahanglan hini hin elevat
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Padalagan an mga motor han trigger tikang ha bass han audio han sistema. An pwersa han trigger tikang ha dula nauuna samtang aktibo ini.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Padalagan an mga motor han trigger tikang ha audio</value></data>
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Mga deadzone han pagkiling, oryentasyon han controller</value></data>
-  <data name="Pad_MotionSteer_Subtitle" xml:space="preserve"><value>Mga setting para han input nga Kiling han lihok: ikiling an controller sugad hin manibela. I-map an “Kiling han lihok” ngadto ha axis han stick ha Mappings.</value></data>
+  <data name="Pad_MotionSteer_Subtitle" xml:space="preserve"><value>Mga setting para han input nga Kiling han lihok: ikiling an controller sugad hin manibela. I-map an “Kiling han lihok” ngadto ha axis han stick ha Mga mapping.</value></data>
   <data name="Pad_MotionSteer_Reset_All" xml:space="preserve"><value>I-reset an pagmanibela gamit an motion</value></data>
   <data name="Pad_GyroResponse_FoldHint" xml:space="preserve"><value>Deadzone, pagpahapsay, Akselerasyon, kurba han output</value></data>
   <data name="Settings_GyroSpace" xml:space="preserve"><value>Espasyo</value></data>
@@ -4442,7 +4442,7 @@ Karuyag mo ba nga i-uninstall ini han PadForge yana? Kinahanglan hini hin elevat
   <data name="Vr_DriverNameConflict_Format" xml:space="preserve"><value>Naggagamit an lain nga OpenVR driver han ngaran han driver han HIDMaestro, salit mahimo ito i-load han SteamVR imbes han ha PadForge ngan diri mapapakita an mga virtual VR controller. Kuhaa ito nga driver para mawara ini: {0}</value></data>
   <data name="SerialPair_Instructions" xml:space="preserve"><value>Diri maaram an Windows kon ano nga controller an aada ha COM port. Pilia an port ngan an controller, katapos idugang ini. Bubuksan han PadForge ito nga port tikang yana.</value></data>
   <data name="Extras_PageLine_GameMods" xml:space="preserve"><value>Kuhaa an adaptive trigger ngan mga epekto han suga tikang ha mga game mod nga ginsurat para ha DSX.</value></data>
-  <data name="Extras_StatusHint_GameTelemetry" xml:space="preserve"><value>Buhata an telemetry output ha dula ngan itudlo ini ha ini nga PC ngan port.</value></data>
+  <data name="Extras_StatusHint_GameTelemetry" xml:space="preserve"><value>Bukasa an telemetry output ha dula ngan itudlo ini ha ini nga PC ngan port.</value></data>
   <data name="Extras_StatusHint_MotionServer" xml:space="preserve"><value>Ha emulator ha ini nga PC, idugang an motion source ha 127.0.0.1 ngan ini nga port.</value></data>
   <data name="Extras_StatusHint_GameMods" xml:space="preserve"><value>Naaabot han mod an kada virtual nga controller nga may-ada nakakonek nga DualSense o DualShock 4, ngan natotokar an mga epekto hini ha kada controller didto nga may-ada hardware para hini.</value></data>
   <data name="Extras_Note_HeadTracking" xml:space="preserve"><value>An pose han ulo amo an Head Tracker nga row ha [Mga device]. I-map an yaw han ulo ha usa nga axis han stick ha Mga mapping nga seksyon han controller.</value></data>
@@ -4592,7 +4592,7 @@ Karuyag mo ba nga i-uninstall ini han PadForge yana? Kinahanglan hini hin elevat
   <data name="Status_DriverBindOthersPluggedIn" xml:space="preserve"><value>Una anay, i-unplug an iba nga mouse hini nga modelo. Ginbabalhin dayon han Windows an ngatanan nga nakaplug ngadto ha driver han PadForge, ngan diri na ginagamit an kada usa sugad nga pointer.</value></data>
   <data name="Status_DriverRestored_Format" xml:space="preserve"><value>Aada na utro an {0} ha driver han Windows hini.</value></data>
   <data name="Status_DriverRestoreFailed_Format" xml:space="preserve"><value>Diri naibalik an driver han Windows para ha {0}.</value></data>
-  <data name="Status_DriverMovedBack_Format" xml:space="preserve"><value>Ginbalik han Windows an {0} ha kalugaringon nga driver hini. Pilia ini ha page han Devices para balhinon utro.</value></data>
+  <data name="Status_DriverMovedBack_Format" xml:space="preserve"><value>Ginbalik han Windows an {0} ha kalugaringon nga driver hini. Pilia ini ha pahina han Mga device para balhinon utro.</value></data>
   <data name="Status_DriverLeft_Format" xml:space="preserve"><value>Waray na ha driver han PadForge an {0}.</value></data>
   <data name="Status_DriverAdopted_Format" xml:space="preserve"><value>Aada pa ha driver han PadForge an {0}. Pilia ini ha pahina han Mga device para ibalik ha Windows.</value></data>
   <data name="Devices_DriverBind_OnlyInPadForge" xml:space="preserve"><value>Gamita la ha PadForge</value></data>
@@ -4905,6 +4905,7 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Waray napili nga pad. Pumili hin usa ha ilarom han Mga pad, o paghimo hin usa gamit an Bag-o nga pad.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Nawara an napili nga pad. Pumili hin iba ha ilarom han Mga pad.</value></data>
   <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Naundang an engine. Makikita an pad kun magsugod ini.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>panguna nga display</value></data>
   <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Mga pad</value></data>
   <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Waray pa pad. Naghihimo an Bag-o nga pad hin usa tikang ha starter ngan ginbubuksan an Arrange ha screen.</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Bag-o nga pad</value></data>
@@ -5061,7 +5062,7 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="Main_DevicesAreBack_Format" xml:space="preserve"><value>Nakabalik an {0} nga mga device: {1}</value></data>
   <data name="Extras_Tile_Automation" xml:space="preserve"><value>Tugoti an mga launcher, script ngan assistant nga gumamit han PadForge.</value></data>
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Pagdugang hin mga device nga ginhahatag han mga programa.</value></data>
-  <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Auto-Reconnect, port, identity han pag-pair, pagkonek pinaagi han adres</value></data>
+  <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Kusa nga pag-reconnect, port, identity han pag-pair, pagkonek pinaagi han adres</value></data>
   <data name="Extras_More_Automation" xml:space="preserve"><value>Iba nga mga assistant, mga assistant ha web ngan hini nga network</value></data>
   <data name="Extras_PageLine_HeadTracking" xml:space="preserve"><value>Tan-awa an palibot gamit an head tracker o VR headset samtang nagpapabilin an duha nga kumagko ha mga button.</value></data>
   <data name="Extras_PageLine_GameTelemetry" xml:space="preserve"><value>I-map an kalaksihon, mga pedal ngan mga gear nga ginpapadara han dula hin pagmaneho, sugad han bisan ano nga input.</value></data>
@@ -5087,7 +5088,7 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="Extras_Automation_Level_SendInputs" xml:space="preserve"><value>Ipadara an mga Input</value></data>
   <data name="Extras_Automation_Level_ChangeSettings" xml:space="preserve"><value>Bag-oha an mga Setting</value></data>
   <data name="Extras_Automation_LevelLine_Commands" xml:space="preserve"><value>Puydi magbalhin an mga programa hin mga profile ngan buhian hira, sugdan ngan undangon an engine, i-on ngan i-off an mga virtual nga controller, ipakita ngan itago an bintana, isara an PadForge, pakianhan kun ano an nadalagan, tipigan an diagnostics snapshot, ngan sugdan, undangon ngan markahan an recording han problema.</value></data>
-  <data name="Extras_Automation_LevelLine_Read" xml:space="preserve"><value>Ngatanan ha Commands, ngan puydi makita han mga programa an mga device, virtual nga controller, mapping, profile ngan setting, sundon an mga input han kada device samtang nahitatabo, ngan ipakita ha imo an usa nga lugar ha PadForge. An programa ha Basaha nakakakita han kada key nga ginpindot ha kada device, upod an mga key nga ginsurat ha mga bintana nga nadalagan sugad nga administrator.</value></data>
+  <data name="Extras_Automation_LevelLine_Read" xml:space="preserve"><value>Ngatanan ha Mga command, ngan puydi makita han mga programa an mga device, virtual nga controller, mapping, profile ngan setting, sundon an mga input han kada device samtang nahitatabo, ngan ipakita ha imo an usa nga lugar ha PadForge. An programa ha Basaha nakakakita han kada key nga ginpindot ha kada device, upod an mga key nga ginsurat ha mga bintana nga nadalagan sugad nga administrator.</value></data>
   <data name="Extras_Automation_LevelLine_SendInputs" xml:space="preserve"><value>Ngatanan ha Basaha, ngan puydi magdugang an mga programa hin kalugaringon nga mga device ngan kontrolon hira, kaptan an kontrol han bisan ano nga device ngan ihatag an mga value nga may ngaran ha mga macro trigger.</value></data>
   <data name="Extras_Automation_LevelLine_ChangeSettings" xml:space="preserve"><value>Ngatanan ha Ipadara an mga Input, ngan puydi bag-ohon han mga programa an puydi mo bag-ohon ha mga pahina. An pira nga pagbag-o pirme anay nagpapakiana ha imo ha card han pakiana han PadForge.</value></data>
   <data name="Extras_Automation_Card_Assistants" xml:space="preserve"><value>Mga Assistant</value></data>
@@ -5191,7 +5192,7 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="Automation_Result_Declined" xml:space="preserve"><value>Waray mo ini tugoti</value></data>
   <data name="Automation_Result_TimedOut" xml:space="preserve"><value>Waray nagbaton ha husto nga oras</value></data>
   <data name="Automation_Result_Waiting" xml:space="preserve"><value>Naghuhulat han imo baton</value></data>
-  <data name="Automation_Result_NotAnswered" xml:space="preserve"><value>Waray ka pa sumabat</value></data>
+  <data name="Automation_Result_NotAnswered" xml:space="preserve"><value>Waray ka pa bumaton</value></data>
   <data name="Automation_Result_UnknownRequest" xml:space="preserve"><value>Waray sugad nga hangyo</value></data>
   <data name="Automation_Result_NothingToUndo" xml:space="preserve"><value>Waray bawion</value></data>
   <data name="Automation_Result_UsersOwn" xml:space="preserve"><value>Ikaw la an makakabag-o hini</value></data>
@@ -5244,7 +5245,7 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="Automation_Ask_Consent_Format" xml:space="preserve"><value>Tugotan an {0} nga magtrabaho upod an PadForge ha {1}?</value></data>
   <data name="Automation_Consent_Started_Format" xml:space="preserve"><value>Ginsugdan han {0}</value></data>
   <data name="Automation_Consent_Signed_Format" xml:space="preserve"><value>Gin-sign han {0}.</value></data>
-  <data name="Automation_Consent_ReadsKeys" xml:space="preserve"><value>Ha Read ngan pataas, nakikita hini an kada key nga ginpindot ha kada device, upod an mga keyboard.</value></data>
+  <data name="Automation_Consent_ReadsKeys" xml:space="preserve"><value>Ha Basaha ngan pataas, nakikita hini an kada key nga ginpindot ha kada device, upod an mga keyboard.</value></data>
   <data name="Automation_Consent_AsksOnce" xml:space="preserve"><value>Usa la ini nagpapakiana. Makukuha mo ini ha pahina han Automation.</value></data>
   <data name="Automation_Consent_StartedByUnknown" xml:space="preserve"><value>Ginsugdan han programa nga diri nakilala han PadForge.</value></data>
   <data name="Automation_Consent_AsksEachTime" xml:space="preserve"><value>Diri maipaiba han PadForge ini nga programa ha iba, salit nagpapakiana ini utro ha sunod nga koneksyon hini.</value></data>
@@ -5281,7 +5282,7 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>ngan {0} pa</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} ha {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Kun waray baton ha sulod han {0}, iginkakaihap ini nga diri.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Nagana ha OpenTrack ngan ha bisan ano nga tracker nga nagpapadara han UDP output hini o nagsusurat ha FreeTrack 2.0 shared memory, ngan ha OpenXR runtime hini nga makina nga makakapadalagan hin session ha background.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Nagana ha OpenTrack ngan ha bisan ano nga tracker nga nagpapadara han UDP output han OpenTrack o nagsusurat ha FreeTrack 2.0 shared memory, ngan ha OpenXR runtime hini nga makina nga makakapadalagan hin session ha background.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Basaha an Logitech G-Keys</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Ginbabasa an mga G-key pinaagi han Logitech G-key SDK. Kinahanglan nadalagan an Logitech Gaming Software 8.55 o mas bag-o. Hito nga software, i-drag an G-key nga command ngadto ha kada key ha PadForge nga profile. Himoa nga persistent ito nga profile, kay kundi naabot la ha PadForge an mga key samtang aada ha atubangan an bintana hini. An G600 o G300 nga mouse kinahanglan liwat nga gawas ha on-board memory mode.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>Waray Logitech G-key SDK hini nga makina. Nai-install ini upod han Logitech Gaming Software 8.55 o mas bag-o.</value></data>
@@ -5293,7 +5294,7 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="Settings_GKeysStatus_Running_Format" xml:space="preserve"><value>Nadalagan, mga key event: {0}</value></data>
   <data name="Settings_AnalogKeyboards" xml:space="preserve"><value>Basaha an mga analog nga keyboard</value></data>
   <data name="Settings_ControllerDatabase" xml:space="preserve"><value>Database han Controller</value></data>
-  <data name="Settings_ControllerDatabaseDesc" xml:space="preserve"><value>An I-update Yana nagdadownload han database han controller han komunidad (SDL_GameControllerDB) tikang ha GitHub, o tikang ha adres nga gin-set ha ilarom han Dugang pa, ngan gintitipig ha file han mga setting an mga mapping nga waray hini nga bersyon han PadForge. Ginagamit dayon hira. Tikang ha iba nga adres, bag-o la nga mga mapping an gintitipig. Ginagamit anay la an bag-o nga mapping para ha controller nga ginrereport han SDL sugad nga gamepad o waray partikular nga klase, nga waray iba nga nagbabasa sugad nga gamepad, diri gin-assign ngan diri aada ha Force Raw Joystick Mode. Kun ginagamit na, nagpapabilin ini nga ginagamit bisan katapos ma-assign an controller. Ginwawara han reset an mga mapping nga gin-download ngan ginbabalik an “I-download tikang ha” ha file han komunidad, nga igdadownload han sunod nga I-update Yana. Nagpapabilin an imo kalugaringon nga mga linya, ha ilarom han Dugang pa.</value></data>
+  <data name="Settings_ControllerDatabaseDesc" xml:space="preserve"><value>An I-update Yana nagdadownload han database han controller han komunidad (SDL_GameControllerDB) tikang ha GitHub, o tikang ha adres nga gin-set ha ilarom han Dugang pa, ngan gintitipig ha file han mga setting an mga mapping nga waray hini nga bersyon han PadForge. Ginagamit dayon hira. Tikang ha iba nga adres, bag-o la nga mga mapping an gintitipig. Ginagamit anay la an bag-o nga mapping para ha controller nga ginrereport han SDL sugad nga gamepad o waray partikular nga klase, nga waray iba nga nagbabasa sugad nga gamepad, diri gin-assign ngan diri aada ha “Pirit nga raw joystick mode”. Kun ginagamit na, nagpapabilin ini nga ginagamit bisan katapos ma-assign an controller. Ginwawara han reset an mga mapping nga gin-download ngan ginbabalik an “I-download tikang ha” ha file han komunidad, nga igdadownload han sunod nga I-update Yana. Nagpapabilin an imo kalugaringon nga mga linya, ha ilarom han Dugang pa.</value></data>
   <data name="Settings_ControllerDatabaseUpdateNow" xml:space="preserve"><value>I-update Yana</value></data>
   <data name="Settings_ControllerDatabaseUpdating" xml:space="preserve"><value>Gin-a-update…</value></data>
   <data name="Update_Checking" xml:space="preserve"><value>Ginbibiling an mga update…</value></data>
@@ -5359,7 +5360,7 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="Mapping_Preview_Waits_Format" xml:space="preserve"><value>Nalihok samtang ginpipindot an {0}.</value></data>
   <data name="Devices_MouseDpi" xml:space="preserve"><value>DPI han mouse</value></data>
   <data name="Devices_MouseDpi_Tooltip" xml:space="preserve"><value>An counts nga ginrereport hini nga mouse kada pulgada nga lihok hini, sugad han pag-set han software han naghimo.</value></data>
-  <data name="Devices_MouseDpi_Note" xml:space="preserve"><value>Kun gin-set an DPI, ginpapakita liwat han Mouse Travel an travel hini ha sentimetro. An 0 amo an waray gin-set.</value></data>
+  <data name="Devices_MouseDpi_Note" xml:space="preserve"><value>Kun gin-set an DPI, ginpapakita liwat han Lakat han mouse an travel hini ha sentimetro. An 0 amo an waray gin-set.</value></data>
   <data name="Mapping_IrPointerX" xml:space="preserve"><value>IR pointer X</value></data>
   <data name="Mapping_IrPointerY" xml:space="preserve"><value>IR pointer Y</value></data>
   <data name="About_McpSdk" xml:space="preserve"><value>MCP C# SDK</value></data>
@@ -5367,7 +5368,7 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ngan DependencyInjection.Abstractions, nga gintukoran han MCP C# SDK, han Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Mga reperensya han Remote Play</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Kon paonan-o ginpapadara han Remote Play an litrato han screen ngan an tingog, ginkakarawat an input ngan nakonekta, ginbasa tikang ha Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ngan an nICEr hini (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) ngan ZeroTier (MPL-2.0). Dokumentasyon la, waray code nga kaupod.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Kon paonan-o ginpapadara han Remote Play an litrato han screen ngan an tingog, ginkakarawat an input ngan nakonekta, ginbasa tikang ha Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ngan an nICEr hini (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) ngan ZeroTier (MPL-2.0). Dokumentasyon la, waray code nga kaupod.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Mga reperensya han RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>An mga overlay nga ginpapakita pinaagi han RivaTuner Statistics Server, ginsurat ha layout han RTSSSharedMemory.h han RivaTuner SDK (waray gin-publish nga lisensya) sugad han pagsurat hini han CapFrameX (MIT) ngan RTSSSharedMemoryNET (LGPL-3.0), ngan sugad han paggamit hini han Handheld Companion ngan steam-deck-tools (CC BY-NC-SA 4.0). Dokumentasyon la, waray code nga iginhahatag.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Mga reperensya han nag-sign han programa</value></data>
@@ -5426,9 +5427,9 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="Plugins_TC_LeftTrigger" xml:space="preserve"><value>Wala nga trigger</value></data>
   <data name="Plugins_TC_RightTrigger" xml:space="preserve"><value>Tuo nga trigger</value></data>
   <data name="Plugins_TC_ReadsPerSecond" xml:space="preserve"><value>Pagbasa kada segundo</value></data>
-  <data name="Automation_Ask_RunsProgram" xml:space="preserve"><value>Pinapadalagan han PadForge an usa nga programa.</value></data>
+  <data name="Automation_Ask_RunsProgram" xml:space="preserve"><value>Ginpapadalagan han PadForge an usa nga programa.</value></data>
   <data name="Automation_Ask_OpensPlace" xml:space="preserve"><value>Nagbubukas hin file, folder o web page.</value></data>
-  <data name="Automation_Ask_SendsInput" xml:space="preserve"><value>Pinapadara han PadForge an mga key o input han mouse ngadto ha Windows.</value></data>
+  <data name="Automation_Ask_SendsInput" xml:space="preserve"><value>Ginpapadara han PadForge an mga key o input han mouse ngadto ha Windows.</value></data>
   <data name="Automation_Ask_ImportsProfile" xml:space="preserve"><value>Nag-iimport hin profile tikang ha gawas han PadForge.</value></data>
   <data name="Automation_Ask_Always" xml:space="preserve"><value>Nagpapakiana anay ha imo an PadForge antes buhaton ini han programa.</value></data>
   <data name="Search_Group_Dialogs" xml:space="preserve"><value>Mga dialog</value></data>
@@ -5527,7 +5528,7 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>Nakopya.</value></data>
   <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>Diri nakopya. Diri gintugotan han Windows an PadForge nga gamiton an clipboard.</value></data>
   <data name="Extras_Automation_Message_Format" xml:space="preserve"><value>Kumonek ha PadForge, an controller mapper ha akon PC. Usa ini nga lokal nga MCP server nga nadalagan pinaagi han stdio: an command amo an {0}, upod an argument nga --mcp. Sugad nga JSON settings: {1} Kun nakakonek na, tawaga anay an status tool hini, kahuman pakianha ako kun ano an akon karuyag ihanda, pananglitan: “Ipakita ha akon kun diin i-assign an mga trigger han akon controller.”</value></data>
-  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>Sarado an automation han PadForge yana: bukasa anay ini ha PadForge ha Extras, Automation.</value></data>
+  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>Sarado an automation han PadForge yana: bukasa anay ini ha PadForge ha Mga dugang, Automation.</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>Mga Programa nga Gintugotan</value></data>
   <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>An programa nga karuyag hin “Basaha” o labaw napakiana makausa, ha siyahan nga pagkonek hini, ngan nakakakuha han lebel nga ginpapakiana niya, tubtob ha lebel nga aada ha igbaw. An assistant nga imo idugang ha igbaw gintutugotan hito.</value></data>
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}. {1}. {2}</value></data>
@@ -5614,7 +5615,7 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="SdlMappingDialog_FindNone" xml:space="preserve"><value>Waray linya nga naangay.</value></data>
   <data name="SdlMappingDialog_FindNote_Format" xml:space="preserve"><value>Ginagamit an pinili nga linya ha {0} ha ilarom han kalugaringon nga ID niya, pinaagi han pareho nga pagsusi ngan pareho nga pagpili sugad han Idikit.</value></data>
   <data name="SdlMappingDialog_FindStopped" xml:space="preserve"><value>Hunong an engine, salit diri upod ha listahan an mga linya nga kapot han SDL, an iya kalugaringon ngan an kopya han komunidad nga aada ha sulod. Ilista hira kun nadalagan na ini.</value></data>
-  <data name="SdlMappingDialog_FindNoAnswer" xml:space="preserve"><value>Diri sumabat ha oras an SDL, salit diri upod ha listahan an mga linya nga kapot niya, an iya kalugaringon ngan an kopya han komunidad nga aada ha sulod.</value></data>
+  <data name="SdlMappingDialog_FindNoAnswer" xml:space="preserve"><value>Diri bumaton ha oras an SDL, salit diri upod ha listahan an mga linya nga kapot niya, an iya kalugaringon ngan an kopya han komunidad nga aada ha sulod.</value></data>
   <data name="SdlMappingDialog_RowBox" xml:space="preserve"><value>Linya han mapping han SDL</value></data>
   <data name="SdlMappingDialog_ForThisDevice" xml:space="preserve"><value>Linya para hini nga device.</value></data>
   <data name="SdlMappingDialog_GuessLead" xml:space="preserve"><value>Tinagna nga layout.</value></data>
@@ -5633,7 +5634,7 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="SdlMappingDialog_NoController_Format" xml:space="preserve"><value>Ginbabag-o hini kun paonan-o ginbabasa an {0}. Waray ini ha bisan ano nga controller, salit waray linya nga nagbabag-o.</value></data>
   <data name="SdlMappingDialog_Shortcuts_Format" xml:space="preserve"><value>An mga shortcut han profile nga nagbabasa han {0} nagpapabilin ha mga input nga ginbutang ha ira.</value></data>
   <data name="SdlMappingDialog_Note" xml:space="preserve"><value>Gintitipig an linya sugad nga imo ha PadForge.xml ngan ini an ginsusunod labaw ha ngatanan nga iba nga source para hini nga device. An Kuhaa an Akon nagbabalik han daan nga linya ngan han daan nga mga linya.</value></data>
-  <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>Gintitipig an mga linya sugad nga imo ha PadForge.xml ngan ira an ginsusunod para ha ira mga device labaw ha ngatanan nga iba nga source. An Clear, ha ilarom han Dugang pa han linya han Database han Controller, nagkukuha hini.</value></data>
+  <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>Gintitipig an mga linya sugad nga imo ha PadForge.xml ngan ira an ginsusunod para ha ira mga device labaw ha ngatanan nga iba nga source. An Hawani, ha ilarom han Dugang pa han linya han Database han Controller, nagkukuha hini.</value></data>
   <data name="SdlMappingDialog_AddWindows_Format" xml:space="preserve"><value>{0:N0} nga linya para ha Windows.</value></data>
   <data name="SdlMappingDialog_AddWindows_One_Format" xml:space="preserve"><value>{0:N0} nga row para ha Windows.</value></data>
   <data name="SdlMappingDialog_AddAll_Format" xml:space="preserve"><value>Idudugang an ngatanan nga {0:N0}. Tubtob {1:N0} nga imo mga linya an gintitipig han PadForge.</value></data>
@@ -5657,8 +5658,8 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="ControllerDatabase_YourRowsTip" xml:space="preserve"><value>An mga row nga imo gindugang dinhi, o ginpaste ha card han Mapping han SDL han device, an ginsusunod para han ira mga device labaw ha ngatanan nga iba nga source ngan nagpapabilin bisan kahuman han reset.</value></data>
   <data name="ControllerDatabase_AddRows" xml:space="preserve"><value>Idugang an mga row tikang ha file o ha clipboard…</value></data>
   <data name="ControllerDatabase_MineNone" xml:space="preserve"><value>Waray pa.</value></data>
-  <data name="ControllerDatabase_ProfileRows_Format" xml:space="preserve"><value>Aada ha imo SDL_GAMECONTROLLERCONFIG nga variable an {0} nga mga linya nga diri gintitipig han PadForge. Nabubuksan an Add Rows From a File or the Clipboard upod hira.</value></data>
-  <data name="ControllerDatabase_ProfileRows_One_Format" xml:space="preserve"><value>Aada ha imo SDL_GAMECONTROLLERCONFIG nga variable an {0} nga linya nga diri gintitipig han PadForge. Nabubuksan an Add Rows From a File or the Clipboard upod ito.</value></data>
+  <data name="ControllerDatabase_ProfileRows_Format" xml:space="preserve"><value>Aada ha imo SDL_GAMECONTROLLERCONFIG nga variable an {0} nga mga linya nga diri gintitipig han PadForge. Nabubuksan an Pagdugang hin mga Linya tikang ha File o ha Clipboard upod hira.</value></data>
+  <data name="ControllerDatabase_ProfileRows_One_Format" xml:space="preserve"><value>Aada ha imo SDL_GAMECONTROLLERCONFIG nga variable an {0} nga linya nga diri gintitipig han PadForge. Nabubuksan an Pagdugang hin mga Linya tikang ha File o ha Clipboard upod ito.</value></data>
   <data name="ControllerDatabase_InUseAtOnce" xml:space="preserve"><value>Ginagamit dayon.</value></data>
   <data name="ControllerDatabase_DownloadFrom" xml:space="preserve"><value>I-download tikang ha</value></data>
   <data name="ControllerDatabase_DownloadFromNote" xml:space="preserve"><value>HTTPS la. Tikang ha address nga diri han komunidad, mga bag-o nga row la an ginkukuha han PadForge.</value></data>
@@ -5752,7 +5753,7 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="Net_Reach_Label" xml:space="preserve"><value>Pag-abot ha PadForge tikang hini nga network</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>An assistant ha iba nga PC hini nga network naabot ha PadForge gamit an key nga imo ginhihimo dinhi, nga waray tunnel nga programa o account ha gawas. Kun bubukasan mo ini, papakianhan ka anay.</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Abuton an PadForge tikang hini nga network?</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Nadalagan an helper han PadForge upod an pareho nga katungod sugad han PadForge ngan namamati ha mga network address hini nga PC. Ginpapasulod han PadForge an port hini ha mga pribado nga network la. Nakakasulod la an assistant ha iba nga PC gamit an key nga imo ginhimo dinhi. Natabok ha network an mga tawag ngan an key hira nga diri naka-encrypt.</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Nadalagan an helper han PadForge upod an pareho nga katungod sugad han PadForge ngan namamati ha mga network address hini nga PC. Ginpapasulod han PadForge an port hini ha mga pribado nga network la. Nakakasulod la an assistant ha iba nga PC gamit an key nga imo ginhimo dinhi. Natabok ha network an mga tawag ngan an ira key nga diri naka-encrypt.</value></data>
   <data name="Plugins_ShowInFolder" xml:space="preserve"><value>Ipakita ha Folder</value></data>
   <data name="Plugins_Trust" xml:space="preserve"><value>Saligi an bag-o nga mga bersyon tikang hini nga signer</value></data>
   <data name="Plugins_Trust_Note_Format" xml:space="preserve"><value>An bag-o nga bersyon nga gin-sign gamit an pareho nga certificate key han {0} nag-rerestart bisan waray Aprobahi ngan i-restart. Bisan ano nga iba nga pagbag-o nagpapakiana anay ha imo.</value></data>
@@ -5788,7 +5789,7 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="Net_Add_NoName" xml:space="preserve"><value>Hatagi ini hin ngaran.</value></data>
   <data name="Net_Add_Full_Format" xml:space="preserve"><value>Diri sobra {0} nga network key an gintitipig han PadForge. Bawia anay an usa.</value></data>
   <data name="Net_Key_Title_Format" xml:space="preserve"><value>An key para ha {0}</value></data>
-  <data name="Net_Key_Subtitle" xml:space="preserve"><value>Makausa la ini ginpapakita. An hash la an gintitipig han PadForge, salit kopyaha ini yana. Gintatapos ini han Revoke ha Mga assistant hini nga network.</value></data>
+  <data name="Net_Key_Subtitle" xml:space="preserve"><value>Makausa la ini ginpapakita. An hash la an gintitipig han PadForge, salit kopyaha ini yana. Gintatapos ini han Bawia ha Mga assistant hini nga network.</value></data>
   <data name="Net_Key_Label" xml:space="preserve"><value>Key</value></data>
   <data name="Net_Key_For" xml:space="preserve"><value>Para ha</value></data>
   <data name="Net_Key_Other" xml:space="preserve"><value>Bisan ano nga iba nga host</value></data>
@@ -5829,7 +5830,7 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="Web_ChatGpt_KeyNotKept" xml:space="preserve"><value>Diri natipig an key: diri nadalagan an web helper han PadForge, ngan ito la an makaka-encrypt han key para ha imo.</value></data>
   <data name="Web_ChatGpt_KeyHelperEnded" xml:space="preserve"><value>Diri natipig an key: natapos an web helper han PadForge una nga na-encrypt an key. I-paste ini liwat.</value></data>
   <data name="Web_ChatGpt_KeyNotEncrypted" xml:space="preserve"><value>Diri natipig an key: diri ini na-encrypt han Windows para ha imo. I-paste ini liwat.</value></data>
-  <data name="Answer_Label" xml:space="preserve"><value>Sabat tikang ha iba nga device</value></data>
+  <data name="Answer_Label" xml:space="preserve"><value>Baton tikang ha iba nga device</value></data>
   <data name="Answer_Hint" xml:space="preserve"><value>Hatagi hin baton an mga pakiana han PadForge tikang ha telepono o iba nga PC samtang harayo ka hini.</value></data>
   <data name="Answer_Where" xml:space="preserve"><value>Nagana hini nga network la, pinaagi han address han web controller.</value></data>
   <data name="Answer_Pair" xml:space="preserve"><value>I-pair an usa nga device…</value></data>
@@ -5913,7 +5914,7 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="Watch_Dropped_Line_Format" xml:space="preserve"><value>Naputol an koneksyon ha {0}.</value></data>
   <data name="Watch_Dropped_Left_Format" xml:space="preserve"><value>Padayon nga masulay an PadForge ha sulod han {0}.</value></data>
   <data name="Watch_Refused_Title" xml:space="preserve"><value>Waray tugoti</value></data>
-  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>Ayaw Pagtugoti an baton ha {0}.</value></data>
+  <data name="Watch_Refused_Line_Format" xml:space="preserve"><value>An baton ha {0} amo an Ayaw Pagtugoti.</value></data>
   <data name="Watch_Blocked_Line_Format" xml:space="preserve"><value>Diri ginpapakita han {0} an screen hini ha ini nga PC. Mababag-o ito ha pahina han Remote Play didto.</value></data>
   <data name="Watch_NoAnswer_Title" xml:space="preserve"><value>Waray baton</value></data>
   <data name="Watch_NoAnswer_Line_Format" xml:space="preserve"><value>Waray nagbaton han card ha {0}.</value></data>
@@ -5991,7 +5992,7 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="Extras_Automation_Reason_HostCommandMissing_Format" xml:space="preserve"><value>Waray hini nga PC an command han {0}.</value></data>
   <data name="Extras_Automation_Reason_FileRefused" xml:space="preserve"><value>Diri gintugotan han Windows an PadForge nga magbasa o magsurat hin file nga kinahanglan niya.</value></data>
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>Waray nakita an PadForge nga Python: waray nakarehistro, na-install tikang ha Microsoft Store, nakalista han py launcher o aada ha imo PATH.</value></data>
-  <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Waray Python nga nakita han PadForge an sumabat ha sulod han {0} segundo.</value></data>
+  <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Waray Python nga nakita han PadForge an bumaton ha sulod han {0} segundo.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Waray hatag an pagdalagan nga rason nga aram han PadForge.</value></data>
   <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Kuhaa an pad</value></data>
   <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Kuhaa an “{0}”? Ginpapakita ini han mga profile: {1}. Katapos, waray na hira ipapakita nga pad.</value></data>
@@ -6044,23 +6045,23 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="Import_Tr_UnknownOutput" xml:space="preserve"><value>Diri kilala han PadForge ini nga output: {0}</value></data>
   <data name="Import_Tr_UnknownCommand" xml:space="preserve"><value>Waray sugad nga command an PadForge: {0}</value></data>
   <data name="Import_Tr_NoSuchPadButton" xml:space="preserve"><value>Waray sugad nga button an virtual controller: {0}</value></data>
-  <data name="Import_Tr_MacroCannotPress" xml:space="preserve"><value>Diri makakapindot an macro han {0}. Makakapindot an usa nga row ha Mappings.</value></data>
+  <data name="Import_Tr_MacroCannotPress" xml:space="preserve"><value>Diri makakapindot an macro han {0}. Makakapindot an usa nga row ha Mga mapping.</value></data>
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>Ginbubutang han reWASD an iya mga crosshair ha kalugaringon nga mga setting, diri ha config. Ihanda an imo ha pahina han Crosshair.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Diri nakaupod an jitter ngan pag-uyog han stick.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Diri nakaupod an mga actuation point han analog nga key.</value></data>
   <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>Ginpadara han reWASD ini nga controller ha iba nga device pinaagi han adapter. Ginpapadalagan ini han PadForge hini nga PC, ngan ginpapadara ini han Remote Link ha iba nga PC nga nagpapadalagan han PadForge.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>Duha nga stick an ginbabasa han PadForge, ngan ini nagngangaran hin ikatulo.</value></data>
-  <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Diri nakaupod an emulation han steering wheel. I-assign an wheel ha Mappings.</value></data>
+  <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Diri nakaupod an emulation han steering wheel. I-assign an wheel ha Mga mapping.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Ini nga profile nagngangaran hin espesyal nga aksyon nga waray ha Actions.xml ha kilid han Profiles nga folder hini: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Diri nakaupod ini nga setting: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>Ginpugngan han reWASD ini nga mga input nga makaabot ha Windows. Bukasa an Pugngi an mga na-map nga input para ha {0} ha pahina han Mga device, nga nagpupugong han mga gin-assign hini nga profile.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Ha reWASD, naabot pa gihapon ha Windows an {0} kay gin-assign ini han file nga waray unmap. Kun bukas an Pugngi an mga na-map nga input, ginpupugngan ini han PadForge.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Nagin kalugaringon nga mga menu an mga sub-menu hini. Nabubukas an kada usa kon imo buhian an stick ha slot hini.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Napipili kun nabalik ha butnga an stick o natapos an layer. Diri gingagamit an Apply nga button han reWASD.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Nagin kalugaringon nga mga menu an mga sub-menu hini. Nabubukas an kada usa kon magbuhi ka ha slot hini.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Napipili kun magbuhi ka o kun matapos an layer. Diri gingagamit an Apply nga button han reWASD.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Ginbubulag hini nga file an duha nga controller. Ha PadForge, ginpapalihok han bisan ano nga controller ha slot ini nga mga mapping.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Diri nakaupod an kalaksi han paglihok o an flick.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Diri nakaupod ini. Ihanda hira ha Lihok ngan hikap.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Waray ha sulod hini nga file an nagbubukas hini nga layer. Ha Mappings, i-right-click an layer ngan pilia an Configure Activator.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Waray ha sulod hini nga file an nagbubukas hini nga layer. Ha Mga mapping, i-right-click an layer ngan pilia an I-configure an activator.</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>Ginbabasa han PadForge an Gyro Left ngan Right tikang ha roll ngan an Lean tikang ha yaw, an default han reWASD. Mahimo ibaylo han Preferences han reWASD an duha, ngan diri nasiring ini nga file kun ginbaylo hira.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>Ha Tilt mode, an Lean han reWASD usa nga pagliko palibot han bertikal nga axis, ngan waray ihahatag nga anggulo an motion sensor para hito nga pagliko.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>Ginbabasa han PadForge an diagonal han touchpad sugad nga duha nga direksyon ha usa la nga higayon, nga ginrereport la han touchpad kun 8-Way an Mode han D-Pad hini ha Lihok ngan hikap.</value></data>
@@ -6130,7 +6131,7 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="Import_Tr_HideController" xml:space="preserve"><value>Gintago han reWASD ini nga controller tikang ha mga dula. Bukasa an Itago tikang ha mga dula para hini ha pahina han Mga device.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>Waray sugad nga setting an PadForge: {0}</value></data>
   <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Waray motion an Xbox nga virtual controller. Pilia an PlayStation o Nintendo nga klase han controller para magpadara hin motion.</value></data>
-  <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>Nabalik an DS4Windows hini nga profile tikang ha {0} ha usa nga button. Para buhaton ini ha PadForge, idugang an Shortcut han profile para hini nga profile ha pahina han Profiles.</value></data>
+  <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>Nabalik an DS4Windows hini nga profile tikang ha {0} ha usa nga button. Para buhaton ini ha PadForge, idugang an Shortcut han profile para hini nga profile ha pahina han Mga profile.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve"><value>Grid</value></data>
   <data name="Osk_Style_Wheel" xml:space="preserve"><value>Ligid</value></data>
   <data name="Osk_CloseKeyboard" xml:space="preserve"><value>Isara an keyboard</value></data>
@@ -6174,8 +6175,9 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="Menu_Reset_HotbarControl" xml:space="preserve"><value>I-reset an kontrol</value></data>
   <data name="Menu_KeyboardLayout" xml:space="preserve"><value>Layout</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>I-reset an layout</value></data>
-  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>I-reset an Opens With</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>I-reset an Nabubukas Gamit</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Ablihi para ha mga text box</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Ha mga app han Windows ngan ha mga browser, nga waray pipidliton nga button. An mga dula nagdodrowing han ira kalugaringon nga mga text box, nga diri nagbubukas han keyboard.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Mga kontrol han keyboard</value></data>
   <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Layout: {0}, mga kontrol: {1}</value></data>
@@ -6230,5 +6232,6 @@ Diri naisurat han PadForge an mga detalye ha crash.log ha kilid han PadForge.exe
   <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Virtual nga controller, tingog, port</value></data>
   <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>An usa nga cell han {0} nagbubukas han menu</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Bisan ano nga input ha device nga gin-assign hini nga slot, upod an touchpad gesture o cell han menu, o duha nga dungan nga ginkukuptan. An Opens On an nagbubuot kon gin-aano han pagpidlit hini pagbukas ngan pagsirado han menu, ngan an Igiya gamit nagpapabalhin na la han highlight. Kon waray sulod an Nabubukas Gamit, an linya ha ubos hini an nagsisiring kon ano an nagbubukas han menu.</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Nabubukas Gamit</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Bisan ano nga input ha device nga gin-assign hini nga slot, upod an touchpad gesture o cell han menu, o duha nga dungan nga ginkukuptan. An pareho nga input an nagsisirado han keyboard, labot la kon ginagamit liwat ini han usa nga kontrol han keyboard. Kon waray sulod, an keyboard waray kalugaringon nga input nga nagbubukas hini.</value></data>
 </root>

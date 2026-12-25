@@ -284,6 +284,8 @@
   <data name="GameMods_UnknownSender" xml:space="preserve"><value>He mod pāʻani</value></data>
   <data name="RemoteLink_Reject" xml:space="preserve"><value>Hōʻole</value></data>
   <data name="RemoteLink_GamepadOnly" xml:space="preserve"><value>Gamepad wale nō</value></data>
+  <data name="RemoteLink_Revoke" xml:space="preserve"><value>Hoʻopau</value></data>
+  <data name="RemoteLink_RevokeAll" xml:space="preserve"><value>Hoʻopau i nā mea a pau</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Hoʻihoʻi i ke kūlana</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>E kaomi ʻākau a paʻa e kauo</value></data>
 
@@ -697,6 +699,8 @@ Aia kekahi kope o ka mana mua ma kēia waihona: {1}</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Lighting</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Lighting</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>E hoʻonohonoho i ka waihoʻoluʻu kumu o ka lightbar a me kāna hana me ke leo ma ka controller kino i hāʻawi ʻia. Hoʻohana ʻia nā hoʻonohonoho a ka mea hoʻohana i ka wā ʻaʻohe pāʻani e hoʻomalu ana i ka lightbar.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>I ka wā i koho ʻia ai ʻo “Player Number”, hōʻike ka controller e kali ana i ka helu mea pāʻani o kona controller virtual: ka waihoʻoluʻu mea pāʻani a Sony ma ka lightbar (1 uliuli, 2 ʻulaʻula, 3 ʻōmaʻomaʻo, 4 ʻākala) a me nā kukui mea pāʻani kūpono ma kekahi DualSense. Hōʻike nā hāmeʻa a pau ma ka controller virtual hoʻokahi i ka helu like. Pani kekahi ʻano ʻē aʻe i koho ʻia ma ʻaneʻi i ka waihoʻoluʻu mea pāʻani, a hoʻopio loa ʻo “Pio” i ke kukui.</value></data>
   <data name="Pad_Lighting_RouteDirect" xml:space="preserve"><value>Hele pololei nā waihoʻoluʻu i {0}.</value></data>
   <data name="Pad_Lighting_RouteAsleep" xml:space="preserve"><value>ʻAʻole i pane mai kēia hāmeʻa. Hōʻike ʻia kona mau waihoʻoluʻu ke ala ʻo ia.</value></data>
   <data name="Pad_Lighting_RouteThrough" xml:space="preserve"><value>Hele nā waihoʻoluʻu ma o {0}.</value></data>
@@ -2371,7 +2375,7 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="Macro_KeyboardScreen_Kind" xml:space="preserve"><value>Papakaumaka</value></data>
   <data name="DreamcastScreen_Subtitle" xml:space="preserve"><value>ʻAʻohe mea e hiki i ke port a mālama ʻoe.</value></data>
   <data name="Shell_Foot_Live_Format" xml:space="preserve"><value>Ola: {0} o {1}</value></data>
-  <data name="Macro_EmptyHint" xml:space="preserve"><value>E koho i kekahi macro ma ka papa inoa, a i ʻole e kaomi i ka + ma ka ʻaoʻao o Macros e hana i hoʻokahi.</value></data>
+  <data name="Macro_EmptyHint" xml:space="preserve"><value>E koho i kekahi macro ma ka papa inoa, a i ʻole e kaomi i ka + ma ka ʻaoʻao o Nā macro e hana i hoʻokahi.</value></data>
   <data name="Instr_Raw" xml:space="preserve"><value>Maka</value></data>
   <data name="Instr_Out" xml:space="preserve"><value>Hoʻopuka</value></data>
   <data name="Dashboard_StatusCold" xml:space="preserve"><value>Anu</value></data>
@@ -2776,7 +2780,7 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>a he {0} hou aku</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} o {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Inā ʻaʻohe pane i loko o {0}, he ʻaʻole ia.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Hana pū me OpenTrack a me kekahi tracker e hoʻouna ana i kona hoʻopuka UDP a i ʻole e kākau ana i ka shared memory FreeTrack 2.0, a me kekahi runtime OpenXR ma kēia mīkini hiki ke holo i kekahi session ma ke kua.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Hana pū me OpenTrack a me kekahi tracker e hoʻouna ana i ka hoʻopuka UDP o OpenTrack a i ʻole e kākau ana i ka shared memory FreeTrack 2.0, a me kekahi runtime OpenXR ma kēia mīkini hiki ke holo i kekahi session ma ke kua.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Heluhelu i nā G-key Logitech</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Heluhelu i nā G-key ma o ka Logitech G-key SDK. Pono e holo ana ʻo Logitech Gaming Software 8.55 a i ʻole hope aku. Ma ia polokalamu, e kauo i ke kauoha G-key ma luna o kēlā me kēia pihi i ka profile PadForge. E hoʻonohonoho i kēlā profile ma ke ʻano persistent, a i ʻole e hiki nā pihi iā PadForge ʻoiai aia kona pukaaniani ma mua wale nō. Pono hoʻi e haʻalele ka ʻiole G600 a i ʻole G300 i ke ʻano on-board memory.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>ʻAʻohe Logitech G-key SDK ma kēia mīkini. Hoʻokomo ʻia ia me Logitech Gaming Software 8.55 a i ʻole hope aku.</value></data>
@@ -2881,7 +2885,7 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions a me DependencyInjection.Abstractions, kahi i kūkulu ʻia ai ka MCP C# SDK, na Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Nā kūmole no Pāʻani mamao</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ke ʻano o ka hoʻouna ʻana o Pāʻani mamao i ke kiʻi a me ke kani, ka loaʻa ʻana o ka hoʻokomo a me ka hoʻopili ʻana, i heluhelu ʻia mai Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) a me kāna nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) a me ZeroTier (MPL-2.0). He palapala kuhikuhi wale nō, ʻaʻohe code i hoʻouna ʻia.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ke ʻano o ka hoʻouna ʻana o Pāʻani mamao i ke kiʻi a me ke kani, ka loaʻa ʻana o ka hoʻokomo a me ka hoʻopili ʻana, i heluhelu ʻia mai Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) a me kāna nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) a me ZeroTier (MPL-2.0). He palapala kuhikuhi wale nō, ʻaʻohe code i hoʻouna ʻia.</value></data>
   <data name="Plugins_TC_State_Moving" xml:space="preserve"><value>E holo ana.</value></data>
   <data name="Plugins_TC_State_ByHand" xml:space="preserve"><value>E holo ana, ma ka lima.</value></data>
   <data name="Plugins_TC_WhatMoves_Sticks" xml:space="preserve"><value>Nā stick</value></data>
@@ -3316,6 +3320,8 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>ʻAʻohe Python i loaʻa iā PadForge i pane i loko o {0} kekona.</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>ʻAʻole i hāʻawi ka holo ʻana i kekahi kumu i ʻike ʻia e PadForge.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>ʻAʻohe pad i koho ʻia. E koho i hoʻokahi ma lalo o Nā pad, a i ʻole e hana i hoʻokahi me Pad hou.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>ka papakaumaka nui</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>ka papakaumaka {0}</value></data>
   <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Nā pad</value></data>
   <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>ʻAʻohe pad i kēia manawa. Hana ʻo Pad hou i hoʻokahi mai kekahi starter a wehe iā Arrange ma ka pakuhi.</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Pad hou</value></data>
@@ -3468,6 +3474,7 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="About_Wine" xml:space="preserve"><value>Wine</value></data>
   <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Wehe no nā pahu kikokikona</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Ma nā polokalamu Windows a me nā polokalamu kele pūnaewele, me ke kaomi ʻole i kekahi pihi. Kaha nā pāʻani i kā lākou mau pahu kikokikona ponoʻī, a ʻaʻole wehe kēlā mau pahu i ka papa pihi.</value></data>
   <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>E pāʻani i nā pāʻani o kēia PC ma kekahi kelepona, tablet a i ʻole PC ʻē aʻe.</value></data>
   <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Controller virtual, kani, port</value></data>
   <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Ke nānā nei i kēia PC: {0}. E kaomi e wehe i ka Pāʻani mamao.</value></data>
@@ -3477,15 +3484,16 @@ Ua kākau ʻo PadForge i nā kikoʻī ma crash.log ma ka ʻaoʻao o PadForge.exe
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>ʻAʻole hiki i kēia pūnaewele ke hana i nā pilina pololei (me he mea lā he hotspot kelepona a i ʻole he carrier-grade NAT). A laila holo ka pilina ma o kekahi relay, a hoʻonui ia i ka lohi. Hiki i kekahi VPN e like me ZeroTier, a i ʻole i ka broadband o ka home, ke pale i kēlā.</value></data>
   <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Pāpā iā {0}</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Mālama i ka waihoʻoluʻu o ka pāʻani</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Ka lōʻihi o ka mālama ʻana o kēia hāmeʻa i nā kukui a ka pāʻani i hoʻonohonoho ai, i helu ʻia mai ka hoʻopuka hope loa o ka pāʻani, ʻo ke ʻano hea nō, me ka haʻalulu pū. A laila hoʻi mai ka waihoʻoluʻu mea pāʻani. Mālama ʻo “A hiki i ka pani ʻana o ka pāʻani” i nā kukui a hiki i ka pau ʻana o ka polokalamu o ka pāʻani. Inā ʻaʻole hiki iā PadForge ke ʻike i ka polokalamu o ka pāʻani, mālama ia i nā kukui no 15 kekona.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Ka lōʻihi o ka mālama ʻana o kēia hāmeʻa i nā kukui a ka pāʻani i hoʻonohonoho ai, i helu ʻia mai ka hoʻopuka hope loa o ka pāʻani, ʻo ke ʻano hea nō, me ka haʻalulu pū. A laila hoʻi mai ka waihoʻoluʻu mea pāʻani. Mālama ʻo “A hiki i ka pani ʻana o ka pāʻani” i nā kukui i ka wā e holo ana ka polokalamu o ka pāʻani, a no 15 kekona ma ka liʻiliʻi loa ma hope o ka hoʻopuka hope loa o ka pāʻani. Inā ʻaʻole hiki iā PadForge ke ʻike i ka polokalamu o ka pāʻani, mau nā kukui no ia 15 kekona.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>A hiki i ka pani ʻana o ka pāʻani</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Ka papa kuhikuhi a kēia keʻena e wehe ai. Pani kēia papa kuhikuhi, a wehe ka papa kuhikuhi i koho ʻia me he mea lā ua kaomi ʻia kona “Opens With”. Pani ka papa kuhikuhi i koho ʻia e like me kona mau hoʻonohonoho ponoʻī. I ka wā ʻaʻole e hana ana kona papa, ʻaʻohe hana a ke keʻena.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Ka papa kuhikuhi a kēia keʻena e wehe ai. Pani kēia papa kuhikuhi, a wehe ka papa kuhikuhi i koho ʻia me he mea lā ua kaomi ʻia kona “Opens With”. Pani ka papa kuhikuhi i koho ʻia e like me kona mau hoʻonohonoho ponoʻī. I ka wā ʻaʻole e hana ana kona papa, ʻaʻohe hana a ke keʻena. Wehe ʻia kekahi “Radial Ring”, “Touch Grid” a i ʻole “Hotbar” i ka wā wale nō e hiki ai i kekahi hāmeʻa ma kēia slot ke hoʻokele iā ia.</value></data>
   <data name="Macro_OpenMenuName" xml:space="preserve"><value>Papa kuhikuhi</value></data>
   <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Wehe i ka papa kuhikuhi</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Wehe i ka papa kuhikuhi: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Wehe i kekahi o nā papa kuhikuhi o kēia slot me he mea lā ua kaomi ʻia kona “Opens With”. Pani ka papa kuhikuhi e hāmama ana ma kēia slot, a pani ka mea hou e like me kona mau hoʻonohonoho ponoʻī. I ka wā ʻaʻole e hana ana kona papa, ʻaʻohe mea e hana ʻia.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Wehe i kekahi o nā papa kuhikuhi o kēia slot me he mea lā ua kaomi ʻia kona “Opens With”. Pani ka papa kuhikuhi e hāmama ana ma kēia slot, a pani ka mea hou e like me kona mau hoʻonohonoho ponoʻī. I ka wā ʻaʻole e hana ana kona papa, ʻaʻohe mea e hana ʻia. Wehe ʻia kekahi “Radial Ring”, “Touch Grid” a i ʻole “Hotbar” i ka wā wale nō e hiki ai i kekahi hāmeʻa ma kēia slot ke hoʻokele iā ia.</value></data>
   <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (ʻaʻohe papa kuhikuhi pēlā)</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Ua lilo kona mau papa kuhikuhi o loko i mau papa kuhikuhi kaʻawale. Wehe kēlā me kēia ke hoʻokuʻu ʻoe i ka stick ma kona slot.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Ua lilo kona mau papa kuhikuhi o loko i mau papa kuhikuhi kaʻawale. Wehe kēlā me kēia ke hoʻokuʻu ʻoe ma kona slot.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Hoʻokō ʻia ke koho ke hoʻokuʻu ʻoe a i ʻole ke pau kona papa. ʻAʻole hoʻohana ʻia ke pihi “Apply” o reWASD.</value></data>
   <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Wehe kekahi keʻena o {0} i ka papa kuhikuhi</value></data>
   <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Ka hana a kēia keʻena ke hoʻāla ʻia: kaomi ʻo “Pihi papa pihi” i kekahi pihi papa pihi, kaomi ʻo “Pihi controller” i kekahi pihi ma ka controller virtual o kēia slot, hoʻomaka ʻo “Macro” i kekahi o nā macro o kēia slot, a pani ʻo “Wehe i ka papa kuhikuhi” i kēia papa kuhikuhi a wehe i kekahi papa kuhikuhi ʻē aʻe. Hoʻāla ʻia nō ke keʻena i hoʻonohonoho ʻia i “ʻAʻohe” ma ke ʻano he kumu papa kuhikuhi no nā mapping a me nā trigger macro.</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Kekahi hoʻokomo ma kekahi hāmeʻa i hāʻawi ʻia i kēia slot, me nā kuhi lima touchpad a me nā keʻena papa kuhikuhi pū, a i ʻole ʻelua hoʻokomo i paʻa pū ʻia. Hoʻoholo ʻo “Opens On” i ke ʻano o ka wehe ʻana a me ka pani ʻana o kona kaomi i ka papa kuhikuhi, a laila hoʻoneʻe wale nō ʻo “Steer With” i ke koho. Ke hakahaka ʻo “Opens With”, hōʻike ka laina ma lalo ona i ka mea e wehe ai i ka papa kuhikuhi.</value></data>

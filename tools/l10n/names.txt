@@ -116,7 +116,6 @@ DatMoshu
 daydream2hid
 dB
 DCL
-DegPerScreenTurn
 dekuNukem
 DenkiSuki
 DeviceBuddy
@@ -164,7 +163,6 @@ ets2-telemetry-udp
 Euro Truck Simulator 2
 EX
 EXT
-ExtraWide
 F0
 F1
 f1-24-udp

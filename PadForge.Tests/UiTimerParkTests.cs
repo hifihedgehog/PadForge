@@ -188,7 +188,7 @@ namespace PadForge.Tests
             Assert.Equal(3, Regex.Matches(Text("PadForge.App", "Common", "Input", "InputManager.Crosshairs.cs"), Regex.Escape(wake)).Count);
             Assert.Equal(2, Regex.Matches(Text("PadForge.App", "Common", "Input", "InputManager.Recording.cs"), Regex.Escape(wake)).Count);
             Assert.Equal(5, Regex.Matches(Text("PadForge.App", "Common", "Input", "InputManager.Step3.MappingSetEval.cs"), @"rt\.Version\+\+;\n\s+" + Regex.Escape(wake)).Count);
-            Assert.Contains("                };\n                " + wake, Text("PadForge.App", "Common", "Input", "InputManager.MenuRuntime.cs"));
+            Assert.Contains("            };\n            " + wake, Text("PadForge.App", "Common", "Input", "InputManager.MenuRuntime.cs"));
             Assert.Contains("if (e.IsOpen) " + wake, Text("PadForge.App", "Common", "Input", "InputManager.OnScreenKeyboard.cs"));
             Assert.Contains("if (changed) RaiseOnlineNotice();", Text("PadForge.Engine", "Data", "UserDevice.cs"));
             Assert.Contains("_requests.Enqueue(request);\n            UiWake.Request();", Text("PadForge.App", "Services", "KeyboardScreenService.cs"));

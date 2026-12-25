@@ -321,7 +321,7 @@
   <data name="Automation_Result_Refused" xml:space="preserve"><value>PadForge anabataghị njikọ mmemme a</value></data>
   <data name="Automation_Result_UnnamedProgram" xml:space="preserve"><value>PadForge emeghị ngwaọrụ ọ bụla, ebe ọ bụ na Windows akpọghị aha faịlụ mmemme ahụ</value></data>
   <data name="Automation_Result_TooSoon" xml:space="preserve"><value>A jụrụ ọzọ ngwa ngwa karịa</value></data>
-  <data name="Automation_Result_TooManyWaiting" xml:space="preserve"><value>Ihe ndị a karịrị akarị nke mmemme mere ka ha chere nyocha gị na Home</value></data>
+  <data name="Automation_Result_TooManyWaiting" xml:space="preserve"><value>Ihe ndị a karịrị akarị nke mmemme mere ka ha chere nyocha gị na Ụlọ</value></data>
   <data name="Automation_Result_UnknownTool" xml:space="preserve"><value>PadForge enweghị ngwaọrụ dị otu a</value></data>
   <data name="Automation_Result_Stale" xml:space="preserve"><value>Mmemme ahụ gụrụ ọnọdụ ochie</value></data>
   <data name="Automation_Result_UnknownSetting" xml:space="preserve"><value>Ọ dịghị ihe nwere ID ahụ</value></data>
@@ -443,13 +443,13 @@
   <data name="Automation_Consent_Started_Format" xml:space="preserve"><value>{0} malitere ya</value></data>
   <data name="Automation_Consent_Signed_Format" xml:space="preserve"><value>{0} bịanyere aka.</value></data>
   <data name="Automation_Consent_NotSigned" xml:space="preserve"><value>Abịanyeghị aka.</value></data>
-  <data name="Automation_Consent_ReadsKeys" xml:space="preserve"><value>Na Read na karịa, ọ na-ahụ igodo ọ bụla a pịrị na ngwaọrụ ọ bụla, gụnyere keyboard.</value></data>
+  <data name="Automation_Consent_ReadsKeys" xml:space="preserve"><value>Na Gụọ na karịa, ọ na-ahụ igodo ọ bụla a pịrị na ngwaọrụ ọ bụla, gụnyere keyboard.</value></data>
   <data name="Automation_Consent_AsksOnce" xml:space="preserve"><value>Ọ na-ajụ otu ugboro. Ị nwere ike iwepụ ya na peeji Automation.</value></data>
   <data name="Automation_Consent_StartedByUnknown" xml:space="preserve"><value>Mmemme PadForge enweghị ike ịmata malitere ya.</value></data>
   <data name="Automation_Consent_AsksEachTime" xml:space="preserve"><value>PadForge enweghị ike ịmata ọdịiche dị n'etiti mmemme a na nke ọzọ, ya mere ọ na-ajụ ọzọ na njikọ ya na-esote.</value></data>
   <data name="Automation_Ask_SetsTo_Format" xml:space="preserve"><value>Na-etọ {0} ka ọ bụrụ {1}</value></data>
   <data name="Automation_Ask_Network" xml:space="preserve"><value>Na-ege ntị na netwọk, ya mere ngwaọrụ ndị ọzọ nwere ike iru PC a.</value></data>
-  <data name="Automation_Ask_HeadTrackingUdp" xml:space="preserve"><value>Ntinye UDP nke Head Tracking</value></data>
+  <data name="Automation_Ask_HeadTrackingUdp" xml:space="preserve"><value>Ntinye UDP nke Nsochi isi</value></data>
   <data name="Automation_Ask_ProfileTurnsOn_Format" xml:space="preserve"><value>Profile “{0}” na-agbanye {1}</value></data>
   <data name="Automation_Ask_Drivers" xml:space="preserve"><value>Na-agbanwe driver ma ọ bụ HidHide, nke mmemme na egwuregwu ndị ọzọ dabere na ya.</value></data>
   <data name="Automation_Ask_File_Format" xml:space="preserve"><value>Faịlụ: {0}</value></data>
@@ -657,7 +657,7 @@ Otu mbipụta nke ụdị gara aga dị na folda a: {1}</value></data>
   <data name="Settings_RecordProblem_FolderIsLink" xml:space="preserve"><value>Folda ndekọ bụ njikọ gaa n'ebe ọzọ, nke PadForge anaghị eso.</value></data>
   <data name="Settings_RecordProblem_Busy" xml:space="preserve"><value>A ka na-emecha ndekọ ikpeazụ.</value></data>
   <data name="Settings_RecordProblem_NothingKept" xml:space="preserve"><value>Debe sekọnd 60 ikpeazụ gbanyụrụ, ya mere ọ dịghị ihe a ga-echekwa.</value></data>
-  <data name="Settings_RecordProblem_LeftOver_Format" xml:space="preserve"><value>Ndekọ PadForge na-akwụsịbeghị na-eche ka ị gụọ ya na Home: {0}</value></data>
+  <data name="Settings_RecordProblem_LeftOver_Format" xml:space="preserve"><value>Ndekọ PadForge na-akwụsịbeghị na-eche ka ị gụọ ya na Ụlọ: {0}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinute" xml:space="preserve"><value>Debe sekọnd 60 ikpeazụ</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Mgbe engine na-agba, na-ejide na memory nkeji ikpeazụ nke ihe ndekọ na-ejide, maka nsogbu na-abịa otu ugboro n'abalị. Chekwaa sekọnd 60 ikpeazụ na-emepe ya ka ị gụọ ya tupu ị chekwaa ya.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Chekwaa sekọnd 60 ikpeazụ</value></data>
@@ -668,7 +668,7 @@ Otu mbipụta nke ụdị gara aga dị na folda a: {1}</value></data>
   <data name="Settings_RecordProblem_WhatToRecord" xml:space="preserve"><value>Ihe a ga-edekọ</value></data>
   <data name="Settings_RecordProblem_WhatToRecord_Hint" xml:space="preserve"><value>Akụkụ ọ bụla gbanyere na ndabara. A na-ahapụ akụkụ a gbanyụrụ na ndekọ na-esote, faịlụ ahụ na-ekwukwa akụkụ ndị o nwere.</value></data>
   <data name="Settings_RecordProblem_KeepLastMinute_Hint" xml:space="preserve"><value>Maka nsogbu na-abịa otu ugboro n'abalị.</value></data>
-  <data name="Settings_RecordProblem_Waiting" xml:space="preserve"><value>Ndekọ ahụ na-eche ka ị gụọ ya na Home.</value></data>
+  <data name="Settings_RecordProblem_Waiting" xml:space="preserve"><value>Ndekọ ahụ na-eche ka ị gụọ ya na Ụlọ.</value></data>
   <data name="Recording_Part_Summary" xml:space="preserve"><value>Nchịkọta</value></data>
   <data name="Recording_Part_SettingsAndDevices" xml:space="preserve"><value>Ntọala na ngwaọrụ</value></data>
   <data name="Recording_Part_Input" xml:space="preserve"><value>Ntinye</value></data>
@@ -1044,7 +1044,7 @@ Otu mbipụta nke ụdị gara aga dị na folda a: {1}</value></data>
   <data name="Pad_ImpulseTriggers_MotorActivity" xml:space="preserve"><value>Ọrụ motor trigger</value></data>
   <data name="Pad_RawAxisValue" xml:space="preserve"><value>Uru axis raw</value></data>
   <data name="Pad_ResetImpulseTriggers" xml:space="preserve"><value>Tọgharịa impulse trigger</value></data>
-  <data name="Pad_ResetImpulseOverallGain" xml:space="preserve"><value>Tọgharịa gain niile</value></data>
+  <data name="Pad_ResetImpulseOverallGain" xml:space="preserve"><value>Tọgharịa gain n'ozuzu</value></data>
   <data name="Pad_ResetImpulseLeft" xml:space="preserve"><value>Tọgharịa trigger aka ekpe</value></data>
   <data name="Pad_ResetImpulseRight" xml:space="preserve"><value>Tọgharịa trigger aka nri</value></data>
   <data name="Pad_TriggerRouting_Header" xml:space="preserve"><value>Nduzi trigger</value></data>
@@ -1082,8 +1082,8 @@ Otu mbipụta nke ụdị gara aga dị na folda a: {1}</value></data>
   <data name="Pad_ResetAudioLeftTrigger" xml:space="preserve"><value>Tọgharịa trigger aka ekpe</value></data>
   <data name="Pad_ResetAudioRightTrigger" xml:space="preserve"><value>Tọgharịa trigger aka nri</value></data>
   <data name="Pad_AdaptiveTriggers_Subtitle" xml:space="preserve"><value>Hazie mmetụta trigger na DualSense a kenyere. A na-eziga mmetụta trigger site n'egwuregwu ma ọ bụ mod egwuregwu n'onwe ya. Ntọala ndị a na-agbakwunye layer onye ọrụ hazịrị nke na-arụ ọrụ mgbe ọ dịghị nke n'ime ha na-ede.</value></data>
-  <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>Deadzone, anti-deadzone, curve sensitivity na calibration center-offset maka stick ọ bụla. Ngalaba ọ bụla dị n'okpuru na-elekwasị anya n'otu analog stick na output na-arụ ọrụ. Profaịlụ Extended nwere ike inwe ihe ruru stick anọ. Gamepad nkịtị nwere abụọ.</value></data>
-  <data name="Pad_Triggers_Subtitle" xml:space="preserve"><value>Deadzone, anti-deadzone, scaling max-range na curve sensitivity maka trigger ọ bụla. Kaadị trigger ọ bụla na-elekwasị anya n'otu axis trigger na output na-arụ ọrụ. Profaịlụ Extended nwere ike igosi ihe ruru axis asatọ, nke stick na trigger na-ekerịta.</value></data>
+  <data name="Pad_Sticks_Subtitle" xml:space="preserve"><value>Deadzone, anti-deadzone, curve sensitivity na calibration center-offset maka stick ọ bụla. Ngalaba ọ bụla dị n'okpuru na-elekwasị anya n'otu analog stick na output na-arụ ọrụ. Profaịlụ Agbatịrị nwere ike inwe ihe ruru stick anọ. Gamepad nkịtị nwere abụọ.</value></data>
+  <data name="Pad_Triggers_Subtitle" xml:space="preserve"><value>Deadzone, anti-deadzone, scaling max-range na curve sensitivity maka trigger ọ bụla. Kaadị trigger ọ bụla na-elekwasị anya n'otu axis trigger na output na-arụ ọrụ. Profaịlụ Agbatịrị nwere ike igosi ihe ruru axis asatọ, nke stick na trigger na-ekerịta.</value></data>
   <data name="Pad_ForceFeedback_Subtitle" xml:space="preserve"><value>Na-ahazi otú PadForge si eme ka ihe force feedback sitere n'egwuregwu buo ibu ma ọ bụ pere mpe, na otú o si eduzi ha gaa na motor rumble ma ọ bụ haptic actuator nke controller. Ịma jijiji site n'ụda na-agbakwunye layer ụda sistemụ na-achụ n'elu ya.</value></data>
   <!-- Adaptive Triggers tab (DualSense / DualSense Edge only) -->
   <data name="Pad_LeftTrigger" xml:space="preserve"><value>Trigger aka ekpe</value></data>
@@ -1102,8 +1102,8 @@ Otu mbipụta nke ụdị gara aga dị na folda a: {1}</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Ọkụ</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Ọkụ</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Hazie agba isi lightbar na omume ụda na controller a kenyere. Ihe egwuregwu dere na-emeri mgbe niile. Ntọala onye ọrụ na-arụ ọrụ mgbe ọ dịghị egwuregwu na-achịkwa lightbar.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Mgbe edoro ya na Nọmba onye egwuregwu, pad ahụ na-egosi njirimara onye egwuregwu nke virtual controller ya mgbe ọ na-ezu ike: agba onye egwuregwu Sony na lightbar (1 acha anụnụ anụnụ, 2 uhie, 3 akwụkwọ ndụ, 4 pink) na ntụpọ onye egwuregwu kwekọrọ na DualSense. Ngwaọrụ ọ bụla dị na otu virtual controller ahụ na-egosi otu nọmba. Egwuregwu na-eweghara mgbe ọ bụla o dere ọkụ. Ọnọdụ ọ bụla ọzọ edoro ebe a na-anọchi agba onye egwuregwu, Gbanyụọ na-emekwa ka ọkụ gbachie kpamkpam.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Hazie agba isi lightbar na omume ụda na controller a kenyere. Ntọala onye ọrụ na-arụ ọrụ mgbe ọ dịghị egwuregwu na-achịkwa lightbar.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Mgbe edoro ya na Nọmba onye egwuregwu, pad ahụ na-egosi njirimara onye egwuregwu nke virtual controller ya mgbe ọ na-ezu ike: agba onye egwuregwu Sony na lightbar (1 acha anụnụ anụnụ, 2 uhie, 3 akwụkwọ ndụ, 4 pink) na ntụpọ onye egwuregwu kwekọrọ na DualSense. Ngwaọrụ ọ bụla dị na otu virtual controller ahụ na-egosi otu nọmba. Ọnọdụ ọ bụla ọzọ edoro ebe a na-anọchi agba onye egwuregwu, Gbanyụọ na-emekwa ka ọkụ gbachie kpamkpam.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Virtual controller a na-enye ngwaọrụ ahụ ọkụ n'ọnọdụ ndị ahụ lightbar DualSense nwere, edoro ebe a maka naanị controller a. Na virtual controller PlayStation, egwuregwu na-ede lightbar na-eweghara ya dị ka o si eme na DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Chịkwaa ọkụ ngwaọrụ a</value></data>
   <data name="Pad_Lighting_ControlDevice_Tooltip" xml:space="preserve"><value>Gbanyụọ na-akwụsị virtual controller a inye ngwaọrụ ahụ ọkụ. Ahịrị vendor, ma ọ bụ ngwaọrụ ọzọ nke ụdị ya a na-enye ọkụ site na otu software ahụ, ka nwere ike ịhazi agba ya. Macro Tọọ agba Chroma na virtual controller a ka na-ese ngwaọrụ Razer agba.</value></data>
@@ -1150,7 +1150,7 @@ Otu mbipụta nke ụdị gara aga dị na folda a: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_LedSdk" xml:space="preserve"><value>headset, mousepad na speaker</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Egwuregwu na-eweghara mgbe ọ bụla ha na-ede ọkụ.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Debe agba egwuregwu ahụ</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Ogologo oge ngwaọrụ a na-edebe ọkụ egwuregwu tọrọ, a na-agụ ya site n'ihe ikpeazụ ọ bụla egwuregwu ahụ zipụrụ, tinyere ịma jijiji. Mgbe ahụ, agba onye egwuregwu na-alọghachi. “Ruo mgbe e mechiri egwuregwu ahụ” na-edebe ọkụ ahụ ruo mgbe mmemme egwuregwu ahụ kwụsịrị. Ọ bụrụ na PadForge enweghị ike ịmata mmemme ọ bụ, ọ na-edebe ọkụ ahụ ruo sekọnd 15.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Ogologo oge ngwaọrụ a na-edebe ọkụ egwuregwu tọrọ, a na-agụ ya site n'ihe ikpeazụ ọ bụla egwuregwu ahụ zipụrụ, tinyere ịma jijiji. Mgbe ahụ, agba onye egwuregwu na-alọghachi. “Ruo mgbe e mechiri egwuregwu ahụ” na-edebe ọkụ ahụ ogologo oge niile mmemme egwuregwu ahụ na-arụ ọrụ, ọ na-edebekwa ya opekata mpe sekọnd 15 ka egwuregwu ahụ zipụchara ihe ikpeazụ ya. Ọ bụrụ na PadForge enweghị ike ịmata mmemme ọ bụ, ọkụ ahụ na-anọgide ruo sekọnd 15 ahụ.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Ruo mgbe e mechiri egwuregwu ahụ</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Tinye agba hex nwere ọnụọgụ isii (RRGGBB ma ọ bụ #RRGGBB) ma pịa Enter ma ọ bụ pịa ebe ọzọ iji tinye ya.</value></data>
@@ -1233,7 +1233,7 @@ Otu mbipụta nke ụdị gara aga dị na folda a: {1}</value></data>
   <data name="Pad_Lighting_ScreenWaiting" xml:space="preserve"><value>Windows jidere ihuenyo ugbu a, ya mere ọkụ ahụ na-edebe agba ikpeazụ ya.</value></data>
   <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge enweghị ike ịgụ ihuenyo na PC a ugbu a, ọ na-anwakwa. Save a Snapshot na Ntọala na-edekọ ihe kpatara ya.</value></data>
   <data name="Pad_ResetScreenColorDisplay" xml:space="preserve"><value>Tọgharịa ihuenyo</value></data>
-  <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Tọgharịa mpaghara ihuenyo</value></data>
+  <data name="Pad_ResetScreenColorArea" xml:space="preserve"><value>Tọgharịa ebe ihuenyo</value></data>
   <data name="Pad_ResetScreenColorLeft" xml:space="preserve"><value>Tọgharịa nsọtụ aka ekpe</value></data>
   <data name="Pad_ResetScreenColorTop" xml:space="preserve"><value>Tọgharịa nsọtụ elu</value></data>
   <data name="Pad_ResetScreenColorWidth" xml:space="preserve"><value>Tọgharịa obosara</value></data>
@@ -1299,7 +1299,7 @@ Otu mbipụta nke ụdị gara aga dị na folda a: {1}</value></data>
   <data name="Pad_ExtendedClone_NoDevice" xml:space="preserve"><value>Họrọ ngwaọrụ dị na slot a iji mepụta oyiri ya.</value></data>
   <data name="Pad_ExtendedClone_NoInputs" xml:space="preserve"><value>Ngwaọrụ a họọrọ enweghị axis, bọtịn ma ọ bụ hat a ga-emepụta oyiri ya.</value></data>
   <data name="Pad_ExtendedClone_Confirm_Format" xml:space="preserve"><value>Mepụta oyiri {0} na slot a dị ka passthrough 1:1? Layout ga-abụ {1}, {2} na {3}, a ga-ejikwa input nke ya dochie ahịrị ngwaọrụ a na slot ahụ.</value></data>
-  <data name="Pad_ExtendedClone_Overflow_Format" xml:space="preserve"><value>Ngwaọrụ a nwere input karịa nke controller Extended nwere ike iburu. E hazịrị {0} n'ime {1}, {2} n'ime {3}, na {4} n'ime {5}. A hapụrụ ndị fọdụrụ n'ahazighị ha.</value></data>
+  <data name="Pad_ExtendedClone_Overflow_Format" xml:space="preserve"><value>Ngwaọrụ a nwere input karịa nke controller Agbatịrị nwere ike iburu. E hazịrị {0} n'ime {1}, {2} n'ime {3}, na {4} n'ime {5}. A hapụrụ ndị fọdụrụ n'ahazighị ha.</value></data>
   <data name="ManageProfiles_Title" xml:space="preserve"><value>Preset controller</value></data>
   <data name="ManageProfiles_Description" xml:space="preserve"><value>Tinye preset maka controller PadForge na-ebughị, site na faịlụ ma ọ bụ site na controller ahụ n'onwe ya.</value></data>
   <data name="ManageProfiles_Export" xml:space="preserve"><value>Bupụ…</value></data>
@@ -1370,7 +1370,7 @@ Otu mbipụta nke ụdị gara aga dị na folda a: {1}</value></data>
   <data name="Pad_KeepAwake_Reset_Axis" xml:space="preserve"><value>Tọgharịa axis a jidere</value></data>
   <data name="Pad_KeepAwake_Reset_Deflection" xml:space="preserve"><value>Tọgharịa deflection</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Tọgharịa Tinye mmegharị</value></data>
-  <data name="Menu_Reset_Style" xml:space="preserve"><value>Tọgharịa ụdị</value></data>
+  <data name="Menu_Reset_Style" xml:space="preserve"><value>Tọgharịa ọdịdị</value></data>
   <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Tọgharịa Steer With</value></data>
   <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>Tọgharịa sensitivity</value></data>
   <data name="Common_Reset_DeadZone" xml:space="preserve"><value>Tọgharịa deadzone</value></data>
@@ -2001,11 +2001,11 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Pad_ResetLightbarMode" xml:space="preserve"><value>Tọgharịa ụdị lightbar</value></data>
 
   <!-- ═══ Pad: Lighting reset tooltips ═══ -->
-  <data name="Pad_ResetLedBrightness" xml:space="preserve"><value>Tọgharịa brightness LED</value></data>
-  <data name="Pad_ResetPlayerPattern" xml:space="preserve"><value>Tọgharịa pattern player</value></data>
-  <data name="Pad_ResetMuteLedMode" xml:space="preserve"><value>Tọgharịa ụdị LED mute</value></data>
+  <data name="Pad_ResetLedBrightness" xml:space="preserve"><value>Tọgharịa nchapụta LED</value></data>
+  <data name="Pad_ResetPlayerPattern" xml:space="preserve"><value>Tọgharịa usoro onye egwuregwu</value></data>
+  <data name="Pad_ResetMuteLedMode" xml:space="preserve"><value>Tọgharịa ọnọdụ mute LED</value></data>
   <data name="Pad_ResetLightbarPeriod" xml:space="preserve"><value>Tọgharịa ogologo oge</value></data>
-  <data name="Pad_ResetLightbarRainbowBrightness" xml:space="preserve"><value>Tọgharịa brightness</value></data>
+  <data name="Pad_ResetLightbarRainbowBrightness" xml:space="preserve"><value>Tọgharịa nchapụta</value></data>
   <data name="Pad_ResetLightbarInputHold" xml:space="preserve"><value>Tọgharịa ijide pulse</value></data>
   <data name="Pad_ResetLightbarInputDecay" xml:space="preserve"><value>Tọgharịa mbelata pulse</value></data>
   <data name="Pad_ResetAudioLightbarSensitivity" xml:space="preserve"><value>Tọgharịa sensitivity</value></data>
@@ -2333,7 +2333,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="ReleaseTest_RunAgain" xml:space="preserve"><value>Gbaa ọzọ</value></data>
   <data name="Pad_Audio" xml:space="preserve"><value>Ụda</value></data>
   <data name="Pad_Pointer_Header" xml:space="preserve"><value>Pointer IR</value></data>
-  <data name="Pad_Pointer_Subtitle" xml:space="preserve"><value>Tụọ Wii Remote a n'ihuenyo site na camera IR ya. Ọ chọrọ sensor bar, ma ọ bụ LED infrared abụọ, n'elu ma ọ bụ n'okpuru ihuenyo. Hazie ya dị ka light gun na peeji Devices iji tụọ kpọmkwem ebe ahụ. Remote e haziri ahazi na-eleghara Ọnọdụ sensor bar na Vertical Offset anya.</value></data>
+  <data name="Pad_Pointer_Subtitle" xml:space="preserve"><value>Tụọ Wii Remote a n'ihuenyo site na camera IR ya. Ọ chọrọ sensor bar, ma ọ bụ LED infrared abụọ, n'elu ma ọ bụ n'okpuru ihuenyo. Hazie ya dị ka light gun na peeji Ngwaọrụ iji tụọ kpọmkwem ebe ahụ. Remote e haziri ahazi na-eleghara Ọnọdụ sensor bar na Vertical Offset anya.</value></data>
   <data name="Pad_Pointer_SensorBar" xml:space="preserve"><value>Ọnọdụ sensor bar</value></data>
   <data name="Pad_Pointer_SensorBar_Centered" xml:space="preserve"><value>N'etiti</value></data>
   <data name="Pad_Pointer_SensorBar_Above" xml:space="preserve"><value>N'elu ihuenyo</value></data>
@@ -2426,7 +2426,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Pad_Audio_Packages_Empty" xml:space="preserve"><value>Agbakwunyeghị ngwugwu ụda ọ bụla.</value></data>
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Họrọ faịlụ ụda maka ngwugwu ahụ</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Macro cell a na-akpalite. Ụdị trigger nke macro ahụ n'onwe ya na-arụ ọrụ mgbe a na-akpalite cell ahụ.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menu cell a na-emepe. Menu a na-emechi, menu a họọrọ na-emepe dị ka à ga-asị na a pịrị Opens With ya. Menu a họọrọ na-emechi dị ka ntọala nke ya si dị. Mgbe layer ya anaghị arụ ọrụ, cell ahụ anaghị eme ihe ọ bụla.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menu cell a na-emepe. Menu a na-emechi, menu a họọrọ na-emepe dị ka à ga-asị na a pịrị Opens With ya. Menu a họọrọ na-emechi dị ka ntọala nke ya si dị. Mgbe layer ya anaghị arụ ọrụ, cell ahụ anaghị eme ihe ọ bụla. Ring gburugburu, Grid mmetụ ma ọ bụ Hotbar na-emepe naanị mgbe ngwaọrụ dị na slot a nwere ike iduzi ya.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Họrọ akara ngosi cell a: emoji, ihe si na ngwugwu akara ngosi, ma ọ bụ faịlụ onyonyo.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Enweghị akara ngosi</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Họrọ akara ngosi</value></data>
@@ -2462,7 +2462,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   </data>
   <data name="RemoteLink_PasswordConfirm" xml:space="preserve"><value>Pịnye ya ọzọ</value></data>
   <data name="RemoteLink_PasswordSetTitle" xml:space="preserve"><value>Tọọ paswọọdụ</value></data>
-  <data name="RemoteLink_PasswordUnlockTitle" xml:space="preserve"><value>Mepee Remote Link</value></data>
+  <data name="RemoteLink_PasswordUnlockTitle" xml:space="preserve"><value>Mepee Njikọ dị anya</value></data>
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Paswọọdụ</value></data>
   <data name="Dashboard_TouchpadOverlayWindowTitle" xml:space="preserve"><value>Touchpad PadForge</value></data>
   <data name="RemoteLink_PasswordEmpty" xml:space="preserve">
@@ -2477,7 +2477,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="RemoteLink_IdentityHintPortablePassword" xml:space="preserve"><value>Njirimara gị na-eso drive a, ọ na-emepekwa site na paswọọdụ gị na PC ọ bụla. Drive furu efu enweghị uru na-enweghị ya.</value></data>
   <data name="RemoteLink_IdentityHintPortableOpen" xml:space="preserve"><value>Njirimara gị na-eso drive a na-enweghị ajụjụ ọ bụla. Onye ọ bụla jidere drive ahụ nwere ike iji ya, ya mere chekwaa ya nke ọma.</value></data>
   <data name="RemoteLink_IdentityHintSecure" xml:space="preserve"><value>Ejikọtara ya na PC a (ọ na-arụ ọrụ maka akaụntụ Windows ọ bụla dị na ya). Enweghị ike ibufe ya na kọmputa ọzọ.</value></data>
-  <data name="RemoteLink_DefaultPeerName" xml:space="preserve"><value>PC ejikọrọ</value></data>
+  <data name="RemoteLink_DefaultPeerName" xml:space="preserve"><value>PC ejikọtara</value></data>
   <data name="RemoteLink_Offline" xml:space="preserve"><value>Anọghị n'ịntanetị</value></data>
   <data name="RemoteLink_GamepadOnlySuffix" xml:space="preserve"><value>gamepad naanị</value></data>
   <data name="RemoteLink_PeerConnectedSuffix" xml:space="preserve"><value>(ejikọtara ugbu a)</value></data>
@@ -2782,9 +2782,9 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Macro_Dreamcast_Repeat" xml:space="preserve"><value>Ọnụ ọgụgụ ikwughachi</value></data>
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} maka {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Gbanwee gaa na layer {0}</value></data>
-  <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Na-ebuga slot a na shift layer a họọrọ. Layer ahụ na-anọgide ruo mgbe mgbanwe ọzọ, activator Latch ma ọ bụ Cycle, ma ọ bụ mgbanwe profile. Base na-alaghachi na layer ntọala. Kenye macro a na layer dị n'elu ka otu bọtịn ahụ wụlie n'ụzọ dị iche na layer ọ bụla.</value></data>
+  <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Na-ebuga slot a na shift layer a họọrọ. Layer ahụ na-anọgide ruo mgbe mgbanwe ọzọ, activator Latch ma ọ bụ Gagharịa, ma ọ bụ mgbanwe profile. Base na-alaghachi na layer ntọala. Kenye macro a na layer dị n'elu ka otu bọtịn ahụ wụlie n'ụzọ dị iche na layer ọ bụla.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Mepee menu: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Na-emepe otu n'ime menu nke slot a dị ka à ga-asị na a pịrị Opens With ya. Menu mepere emepe na slot a na-emechi, nke ọhụrụ ahụ na-emechi dị ka ntọala nke ya si dị. Mgbe layer ya anaghị arụ ọrụ, ọ dịghị ihe na-eme.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Na-emepe otu n'ime menu nke slot a dị ka à ga-asị na a pịrị Opens With ya. Menu mepere emepe na slot a na-emechi, nke ọhụrụ ahụ na-emechi dị ka ntọala nke ya si dị. Mgbe layer ya anaghị arụ ọrụ, ọ dịghị ihe na-eme. Ring gburugburu, Grid mmetụ ma ọ bụ Hotbar na-emepe naanị mgbe ngwaọrụ dị na slot a nwere ike iduzi ya.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED bọtịn Guide</value></data>
   <data name="Pad_Lighting_GuideLed_DeviceDefault" xml:space="preserve"><value>Ndabara ngwaọrụ</value></data>
   <data name="Pad_Lighting_GuideLed_Fixed" xml:space="preserve"><value>Brightness a kapịrị ọnụ</value></data>
@@ -3005,7 +3005,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Menu_HasCenter_Tip" xml:space="preserve"><value>Na-agbakwunye cell etiti, nke a na-ahọrọ mgbe stick ma ọ bụ mkpịsị aka nọ n'ime Engage Deadzone.</value></data>
   <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Maka stick, ókè ị ga-akwapụ ya tupu cell ring apụta ìhè, na tupu menu emepe mgbe ọ bụ ịkwapụ stick na-emepe ya. Na menu ring gburugburu, ọ bụkwa mpaghara etiti maka stick na touchpad: n'ime ya, a na-ahọrọ cell etiti mgbe o nwere.</value></data>
   <data name="Menu_ShowLabels_Tip" xml:space="preserve"><value>Dee aha cell ọ bụla na overlay dị na ihuenyo.</value></data>
-  <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Gosi na Web Controller</value></data>
+  <data name="Menu_ShowOnWebController" xml:space="preserve"><value>Gosi na Controller weebụ</value></data>
   <data name="Menu_ShowOnWebController_Tip" xml:space="preserve"><value>Na-egosi menu a dị ka otu peeji nke nhazi Menu web nke web controller, ebe ịpị tile na-eme ka cell ya rụọ ọrụ.</value></data>
   <data name="Menu_Position_Tip" xml:space="preserve"><value>Ebe etiti overlay nọ na ihuenyo, na pasentị. 50 na 50 bụ etiti.</value></data>
   <data name="Menu_Scale_Tip" xml:space="preserve"><value>Nha overlay, na pasentị nke nha ya nkịtị.</value></data>
@@ -3369,7 +3369,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>họrọ PadForge na ihuenyo V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>na ihuenyo V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>ahụghị ihuenyo ọ bụla</value></data>
-  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, na-eche agba lightbar</value></data>
+  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, ọ dịghị agba lightbar</value></data>
   <data name="KeyboardScreens_Status_NoPicture_Format" xml:space="preserve"><value>{0}, ahọrọghị foto</value></data>
   <data name="KeyboardScreens_LgsShared_Format" xml:space="preserve"><value>Mgbe Logitech Gaming Software na-arụ ọrụ, ihuenyo ọ bụla nke ụdị a na-egosi foto edobere maka {0}.</value></data>
   <data name="DeviceType_KeyboardScreenKeys" xml:space="preserve"><value>Ihuenyo keyboard</value></data>
@@ -3619,15 +3619,15 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Dashboard_EnableScreenOverlay" xml:space="preserve"><value>Gbanye overlay ihuenyo</value></data>
   <data name="Dashboard_ScreenOverlayChoose" xml:space="preserve"><value>Họrọ ihe ọ na-egosi…</value></data>
   <data name="Dashboard_ScreenOverlayWindowTitle" xml:space="preserve"><value>Overlay ihuenyo PadForge</value></data>
-  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Ọ dịbeghị ihe ọ ga-egosi. Họrọ ihe ọ na-egosi na ibe Overlay ihuenyo, n'okpuru Extras.</value></data>
+  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Ọ dịbeghị ihe ọ ga-egosi. Họrọ ihe ọ na-egosi na ibe Overlay ihuenyo, n'okpuru Ihe ndị ọzọ.</value></data>
   <data name="MacroAction_ToggleScreenOverlay" xml:space="preserve"><value>Toggle overlay ihuenyo</value></data>
   <data name="KeyboardScreens_Kind_Overlay" xml:space="preserve"><value>Overlay ihuenyo</value></data>
   <data name="KeyboardScreen_Hint_Off_Overlay" xml:space="preserve"><value>Overlay ahụ anaghị egosi ihe ọ bụla.</value></data>
   <data name="KeyboardScreen_Hint_ProfileName_Overlay" xml:space="preserve"><value>Overlay ahụ na-egosi aha profile nọ n'ọrụ, ọ na-agbanwekwa mgbe ọ bụla a gbanwere profile.</value></data>
-  <data name="KeyboardScreen_Hint_ProfileNumber_Overlay" xml:space="preserve"><value>Overlay ahụ na-egosi ọnọdụ profile nọ n'ọrụ na ndepụta profile. Profile Default bụ 0.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileNumber_Overlay" xml:space="preserve"><value>Overlay ahụ na-egosi ọnọdụ profile nọ n'ọrụ na ndepụta profile. Profile Ndabara bụ 0.</value></data>
   <data name="KeyboardScreen_Hint_ProfilePicture_Overlay" xml:space="preserve"><value>Overlay ahụ na-egosi foto nke profile nọ n'ọrụ, ma ọ bụ aha ya mgbe o nweghị foto. Profile ọ bụla na-edebe foto nke ya.</value></data>
   <data name="KeyboardScreen_Hint_Clock_Overlay" xml:space="preserve"><value>Overlay ahụ na-egosi oge.</value></data>
-  <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>Overlay ahụ na-egosi awa na nkeji kemgbe profile nọ n'ọrụ batara. Profile ejikọtara na mmemme egwuregwu na-abata mgbe egwuregwu ahụ malitere, ya mere ọnụ ọgụgụ ahụ bụ oge egwuregwu ahụ. N'okpuru profile Default, ọ na-agụ site na mmalite engine.</value></data>
+  <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>Overlay ahụ na-egosi awa na nkeji kemgbe profile nọ n'ọrụ batara. Profile ejikọtara na mmemme egwuregwu na-abata mgbe egwuregwu ahụ malitere, ya mere ọnụ ọgụgụ ahụ bụ oge egwuregwu ahụ. N'okpuru profile Ndabara, ọ na-agụ site na mmalite engine.</value></data>
   <data name="KeyboardScreen_Hint_Stopwatch_Overlay" xml:space="preserve"><value>Overlay ahụ na-egosi stopwatch, nke macro Stopwatch na-amalite, na-akwụsịtụ ma na-atọgharị. Ọ bụ otu stopwatch ahụ ihuenyo keyboard ọ bụla na-egosi.</value></data>
   <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>Overlay ahụ na-egosi agba lightbar dị na DualShock 4 ma ọ bụ DualSense dị na slot ị họọrọ ebe a, ma ọ bụ na slot kacha ala nwere agba. Ruo mgbe agba ruru lightbar, ọ naghị egosi ihe ọ bụla.</value></data>
   <data name="Extras_Title" xml:space="preserve"><value>Ihe ndị ọzọ</value></data>
@@ -3651,7 +3651,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Extras_Tile_Crosshair" xml:space="preserve"><value>Crosshair nke gị n'elu egwuregwu.</value></data>
   <data name="Extras_Tile_Magnifier" xml:space="preserve"><value>Lens zoom, zoom ihuenyo zuru ezu ma ọ bụ spotlight.</value></data>
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Port, ihe nnọchi DSX.exe</value></data>
-  <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Port, Ọsọ zuru ezu, Usoro nke gị</value></data>
+  <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Port, Ọsọ zuru ezu, Format ahaziri</value></data>
   <data name="Extras_More_Automation" xml:space="preserve"><value>Assistant ndị ọzọ, assistant na weebụ na na netwọk a</value></data>
   <data name="Extras_PageLine_HeadTracking" xml:space="preserve"><value>Lee anya gburugburu site na head tracker ma ọ bụ headset VR ka aka gị abụọ ka nọ na bọtịn.</value></data>
   <data name="Home_Offer_Format" xml:space="preserve"><value>{0} jikọrọ, mana a naghị eji ya.</value></data>
@@ -3667,7 +3667,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Macro na Menu</value></data>
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Shaker bass</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Na-akpọ ịma jijiji egwuregwu dị ka ụda dị ala site na shaker bass ma ọ bụ subwoofer.</value></data>
-  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Ngwaọrụ output, channel, gain, output kacha nta, curve nzaghachi, ụda maka motor ọ bụla</value></data>
+  <data name="Pad_More_BassShakers" xml:space="preserve"><value>Ngwaọrụ output, channel, Ike, output kacha nta, curve nzaghachi, ụda maka motor ọ bụla</value></data>
   <data name="Pad_RumbleAudio_Status_Active_Format" xml:space="preserve"><value>Na-akpọ na {0}.</value></data>
   <data name="Pad_RumbleAudio_Voice_Low" xml:space="preserve"><value>Motor dị ala</value></data>
   <data name="Pad_RumbleAudio_Voice_High" xml:space="preserve"><value>Motor dị elu</value></data>
@@ -3687,8 +3687,8 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Pad_AudioTriggerRumble_Description" xml:space="preserve"><value>Jiri bass ụda sistemụ chụọ motor trigger. Ike trigger egwuregwu na-eme na-ewere ọnọdụ mgbe ọ na-arụ ọrụ.</value></data>
   <data name="Pad_AudioTriggerRumble_Toggle" xml:space="preserve"><value>Jiri ụda chụọ motor trigger</value></data>
   <data name="Pad_AudioTriggerRumble_Cutoff" xml:space="preserve"><value>Oke bass (Hz)</value></data>
-  <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Deadzone ịdabere, Ntụziaka njikwa</value></data>
-  <data name="Pad_MotionSteer_Subtitle" xml:space="preserve"><value>Ntọala maka ntinye Motion Lean: tụgharịa controller ahụ dị ka wheel. Mapụ “Motion Lean” na axis stick n'okpuru Mappings.</value></data>
+  <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Deadzone ịdabere, Ọnọdụ controller</value></data>
+  <data name="Pad_MotionSteer_Subtitle" xml:space="preserve"><value>Ntọala maka ntinye Motion Lean: tụgharịa controller ahụ dị ka wheel. Mapụ “Motion Lean” na axis stick n'okpuru Nhazi.</value></data>
   <data name="Pad_MotionSteer_Reset_All" xml:space="preserve"><value>Tọgharịa steering site na mmegharị</value></data>
   <data name="Mapping_FlickStickRight" xml:space="preserve"><value>Flick Stick (stick aka nri)</value></data>
   <data name="Mapping_FlickStickLeft" xml:space="preserve"><value>Flick Stick (stick aka ekpe)</value></data>
@@ -3786,11 +3786,11 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Pad_InvertOutput" xml:space="preserve"><value>Tụgharịa output</value></data>
   <data name="Pad_Mapping_Accel" xml:space="preserve"><value>Mmụba ọsọ</value></data>
   <data name="Pad_Mapping_Accel_Tooltip" xml:space="preserve"><value>A na-amụba mmegharị ngwa ngwa na ntinye a, mmegharị nwayọọ na-agafe n'agbanweghị. 0 na-eme ka nzaghachi ahụ nọrọ otu. Import na-ebute mouse acceleration Steam ebe a n'ahịrị ndị dị na stick.</value></data>
-  <data name="Pad_InvertOutput_Tooltip" xml:space="preserve"><value>Na-atụgharị nsonaazụ ntinye a. N'isi iyi ọkara axis, igbe Invert na-ahọrọ ọkara axis a na-agụ, ya mere nke a bụ njikwa na-atụgharị ụzọ output.</value></data>
-  <data name="Pad_Either_Tooltip" xml:space="preserve"><value>Mgbe Half gbanyere, rụọ ọrụ mgbe e megharịrị ya karịa deadzone n'ụzọ ọ bụla site n'etiti (Invert enweghị mmetụta).</value></data>
-  <data name="Macro_SysVolumeHint" xml:space="preserve"><value>Na-ejikọ axis a họọrọ (0 ruo 100%) na olu sistemụ Windows n'oge niile, dị ka oke olu si dị. Jiri ya na trigger “Always”, ma ọ bụ trigger bọtịn/axis nwere “Mgbe a na-ejide ya” + “Ruo mgbe a hapụrụ.”</value></data>
-  <data name="Macro_AppVolumeHint" xml:space="preserve"><value>Na-achịkwa olu otu ngwa n'ime volume mixer Windows, dị ka oke olu si dị. Tinye aha process ahụ (ị ga-ahụ ya na Task Manager). Jiri ya na trigger “Always”, ma ọ bụ trigger bọtịn/axis nwere “Mgbe a na-ejide ya” + “Ruo mgbe a hapụrụ.”</value></data>
-  <data name="Macro_MouseMoveHint" xml:space="preserve"><value>Na-ejikọ axis a họọrọ na mmegharị mouse (ma ọ bụ scroll) n'oge niile. Jiri ya na trigger “Always”, ma ọ bụ trigger bọtịn/axis nwere “Mgbe a na-ejide ya” + “Ruo mgbe a hapụrụ.” Maka stick gaa na mouse, mepụta omume abụọ: otu maka axis X, otu maka axis Y.</value></data>
+  <data name="Pad_InvertOutput_Tooltip" xml:space="preserve"><value>Na-atụgharị nsonaazụ ntinye a. N'isi iyi ọkara axis, igbe Tụgharịa na-ahọrọ ọkara axis a na-agụ, ya mere nke a bụ njikwa na-atụgharị ụzọ output.</value></data>
+  <data name="Pad_Either_Tooltip" xml:space="preserve"><value>Mgbe Ọkara gbanyere, rụọ ọrụ mgbe e megharịrị ya karịa deadzone n'ụzọ ọ bụla site n'etiti (Tụgharịa enweghị mmetụta).</value></data>
+  <data name="Macro_SysVolumeHint" xml:space="preserve"><value>Na-ejikọ axis a họọrọ (0 ruo 100%) na olu sistemụ Windows n'oge niile, dị ka oke olu si dị. Jiri ya na trigger “Mgbe niile”, ma ọ bụ trigger bọtịn/axis nwere “Mgbe a na-ejide ya” + “Ruo mgbe a hapụrụ.”</value></data>
+  <data name="Macro_AppVolumeHint" xml:space="preserve"><value>Na-achịkwa olu otu ngwa n'ime volume mixer Windows, dị ka oke olu si dị. Tinye aha process ahụ (ị ga-ahụ ya na Task Manager). Jiri ya na trigger “Mgbe niile”, ma ọ bụ trigger bọtịn/axis nwere “Mgbe a na-ejide ya” + “Ruo mgbe a hapụrụ.”</value></data>
+  <data name="Macro_MouseMoveHint" xml:space="preserve"><value>Na-ejikọ axis a họọrọ na mmegharị mouse (ma ọ bụ scroll) n'oge niile. Jiri ya na trigger “Mgbe niile”, ma ọ bụ trigger bọtịn/axis nwere “Mgbe a na-ejide ya” + “Ruo mgbe a hapụrụ.” Maka stick gaa na mouse, mepụta omume abụọ: otu maka axis X, otu maka axis Y.</value></data>
   <data name="Macro_InvertAxis" xml:space="preserve"><value>Tụgharịa axis</value></data>
   <data name="Macro_ShowVolumeOsd" xml:space="preserve"><value>Gosi ihe ngosi olu</value></data>
   <data name="Macro_AxisDirection" xml:space="preserve"><value>Ụzọ</value></data>
@@ -3878,8 +3878,8 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Extras_TwitchChat_Words" xml:space="preserve"><value>Okwu ndị na-ekiri nwere ike ide</value></data>
   <data name="Extras_TwitchChat_Words_Tooltip" xml:space="preserve"><value>Onye na-ekiri na-ede okwu dị ka !a, PadForge na-apịkwa ihe e kenyere !a na ahịrị Chat Twitch nke peeji Ngwaọrụ. Kenye ahịrị ahụ controller dị ka ngwaọrụ ọ bụla.</value></data>
   <data name="Extras_TwitchChat_DisplayTitle" xml:space="preserve"><value>Foto maka mgbasa gị</value></data>
-  <data name="Extras_RemoteLink_NoPaired" xml:space="preserve"><value>Ọ dịghị PC ejikọrọ.</value></data>
-  <data name="Extras_RemoteLink_PairAnother" xml:space="preserve"><value>Jikọọ PC ọzọ</value></data>
+  <data name="Extras_RemoteLink_NoPaired" xml:space="preserve"><value>Ọ dịghị PC ejikọtara.</value></data>
+  <data name="Extras_RemoteLink_PairAnother" xml:space="preserve"><value>Jikọta PC ọzọ</value></data>
   <data name="Extras_RemoteLink_NoNearby" xml:space="preserve"><value>Ọ dịghị PC na-ejikọghị nọ nso.</value></data>
   <data name="Extras_RemoteLink_PairHowTo" xml:space="preserve"><value>Gbanye Njikọ dị anya na PadForge dị na PC nke ọzọ. Ọ na-egosi ebe a, ị na-atụnyekwa koodu dị mkpụmkpụ na ihuenyo abụọ ahụ.</value></data>
   <data name="Extras_TouchpadOverlay_LookAndPlace" xml:space="preserve"><value>Ọdịdị na ọnọdụ</value></data>
@@ -4072,7 +4072,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Aha, akara ngosi na agba nke layer Base na Shift Layer Flyout na n'ahịrị layer.</value></data>
   <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Aha, akara ngosi na agba nke layer Base na Shift Layer Flyout na n'ahịrị layer, na ogologo oge flyout na-egosi ha.</value></data>
   <data name="Voice_MoreHint" xml:space="preserve"><value>Ige ntị gbanyere ma ọ bụ gbanyụrụ, ọnọdụ, ntụkwasị obi</value></data>
-  <data name="Voice_ListeningOff" xml:space="preserve"><value>Ige ntị agbanyụọla. Gbanye ya n'okpuru Ihe ndị ọzọ.</value></data>
+  <data name="Voice_ListeningOff" xml:space="preserve"><value>Ige ntị agbanyụọla. Gbanye ya n'okpuru Ọzọ.</value></data>
   <data name="Voice_HeardFired_Format" xml:space="preserve"><value>Anụrụ {0} na {1}</value></data>
   <data name="Voice_HeardIgnored_Format" xml:space="preserve"><value>Anụrụ {0} na {1}. Ọ dị n'okpuru oke ntụkwasị obi, ma ọ bụ na a pịghị key okwu ahụ.</value></data>
   <data name="ManageProfiles_Imported" xml:space="preserve"><value>Ebubatara</value></data>
@@ -4096,7 +4096,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Home_Stage_On_Format" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="Home_Stage_LeftStick" xml:space="preserve"><value>Stick aka ekpe</value></data>
   <data name="Home_Stage_RightStick" xml:space="preserve"><value>Stick aka nri</value></data>
-  <data name="Home_MoreExtras" xml:space="preserve"><value>{0} ọzọ na [Extras]. Extra ọ bụla na-anọ gbanyụrụ ruo mgbe ị gbanyere ya.</value></data>
+  <data name="Home_MoreExtras" xml:space="preserve"><value>{0} ọzọ na [Ihe ndị ọzọ]. Extra ọ bụla na-anọ gbanyụrụ ruo mgbe ị gbanyere ya.</value></data>
   <data name="Home_OpenExtras" xml:space="preserve"><value>Mepee Ihe ndị ọzọ</value></data>
   <data name="Home_ShowQr" xml:space="preserve"><value>Gosi QR</value></data>
   <data name="Pad_List_GamesSee" xml:space="preserve"><value>Egwuregwu na-ahụ</value></data>
@@ -4153,8 +4153,8 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>E zoro “{0}” na {1}. Mmetụ na grip ahụ na-eweghachi ya.</value></data>
   <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>Na-ahazi “{0}” na {1}.</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Egwuregwu nọ na exclusive full screen na-ezo “{0}” na {1}. Gbaa egwuregwu ahụ na windowed ma ọ bụ borderless.</value></data>
-  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Ọ dịghị pad a họọrọ. Họrọ otu n'okpuru Pads, ma ọ bụ mepụta otu site na Pad ọhụrụ.</value></data>
-  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Pad a họọrọ adịghịzi. Họrọ ọzọ n'okpuru Pads.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Ọ dịghị pad a họọrọ. Họrọ otu n'okpuru Pad, ma ọ bụ mepụta otu site na Pad ọhụrụ.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Pad a họọrọ adịghịzi. Họrọ ọzọ n'okpuru Pad.</value></data>
   <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Engine kwụsịrị. Pad ahụ ga-egosi mgbe ọ malitere.</value></data>
   <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>ihuenyo bụ isi</value></data>
   <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>ihuenyo {0}</value></data>
@@ -4185,9 +4185,9 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="FlydigiScreen_Fit_Stretch" xml:space="preserve"><value>Gbatịa ruo ihuenyo</value></data>
   <data name="FlydigiScreen_PictureFilter" xml:space="preserve"><value>Foto (*.png, *.jpg, *.bmp, *.gif)|*.png;*.jpg;*.jpeg;*.bmp;*.gif|Faịlụ niile (*.*)|*.*</value></data>
   <data name="FlydigiScreen_Send" xml:space="preserve"><value>Zipu</value></data>
-  <data name="FlydigiScreen_Size_Format" xml:space="preserve"><value>Fremu: {0}. Izipu na-ewe ihe dịka {1}.</value></data>
-  <data name="FlydigiScreen_Cut_Format" xml:space="preserve"><value>Njikwa ahụ na-anabata fremu {0} kacha, ya mere a hapụrụ {1} ikpeazụ.</value></data>
-  <data name="FlydigiScreen_Cut_One_Format" xml:space="preserve"><value>Njikwa ahụ na-anabata fremu {0} kacha, ya mere a hapụrụ nke ikpeazụ.</value></data>
+  <data name="FlydigiScreen_Size_Format" xml:space="preserve"><value>Frame: {0}. Izipu na-ewe ihe dịka {1}.</value></data>
+  <data name="FlydigiScreen_Cut_Format" xml:space="preserve"><value>Njikwa ahụ na-anabata frame {0} kacha, ya mere a hapụrụ {1} ikpeazụ.</value></data>
+  <data name="FlydigiScreen_Cut_One_Format" xml:space="preserve"><value>Njikwa ahụ na-anabata frame {0} kacha, ya mere a hapụrụ nke ikpeazụ.</value></data>
   <data name="FlydigiScreen_Note_Serial" xml:space="preserve"><value>Jikọọ njikwa ahụ site na eriri. Ọ na-amalitegharị onwe ya ihe dịka sekọnd 15 mgbe foto ahụ banyere.</value></data>
   <data name="FlydigiScreen_Note_Apex4" xml:space="preserve"><value>Jikọọ njikwa ahụ site na eriri. Maka izipu, PadForge na-agbanwe ya gaa na ọnọdụ Xbox ma bufee ya site na draịva Xbox nke Windows gaa na WinUSB, wee weghachi ha abụọ.</value></data>
   <data name="FlydigiScreen_Apex4Confirm" xml:space="preserve"><value>PadForge ga-agbanwe njikwa ahụ gaa na ọnọdụ Xbox, bufee ya na WinUSB maka izipu, wee weghachi ya na draịva Xbox nke Windows ma gbanwee ya laghachi na ọnọdụ DInput. Buru ụzọ wepụ njikwa Xbox 360 ọ bụla ọzọ. Zipu ugbu a?</value></data>
@@ -4274,8 +4274,8 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Settings_ThemeRemoveTip" xml:space="preserve"><value>Wepụ ya na ndepụta. Faịlụ ahụ ka nọ ebe ọ dị.</value></data>
   <data name="Settings_ThemeMissing" xml:space="preserve"><value>Ahụghị faịlụ</value></data>
   <data name="Settings_ThemeUnreadable" xml:space="preserve"><value>Enweghị ike ịgụ ya</value></data>
-  <data name="Settings_ThemeFaultNote_Format" xml:space="preserve"><value>Faịlụ nke “{0}” adịghị ma ọ bụ enweghị ike ịgụ ya. PadForge na-egosi Dark ruo mgbe ọ laghachiri.</value></data>
-  <data name="Settings_ThemeNotAThemeNote_Format" xml:space="preserve"><value>Faịlụ nke “{0}” enweghị ọdịdị PadForge. PadForge na-egosi Dark ruo mgbe o nwere.</value></data>
+  <data name="Settings_ThemeFaultNote_Format" xml:space="preserve"><value>Faịlụ nke “{0}” adịghị ma ọ bụ enweghị ike ịgụ ya. PadForge na-egosi “Ọchịchịrị” ruo mgbe ọ laghachiri.</value></data>
+  <data name="Settings_ThemeNotAThemeNote_Format" xml:space="preserve"><value>Faịlụ nke “{0}” enweghị ọdịdị PadForge. PadForge na-egosi “Ọchịchịrị” ruo mgbe o nwere.</value></data>
   <data name="Settings_ThemeProfileNote_Format" xml:space="preserve"><value>Profile “{0}” yi ọdịdị egwuregwu ya. Ọdịdị gị na-alọghachi mgbe profile ọzọ na-arụ ọrụ.</value></data>
   <data name="Settings_ThemeFileFilter" xml:space="preserve"><value>Ọdịdị PadForge (*.pftheme)|*.pftheme</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>Faịlụ ahụ abụghị ọdịdị PadForge.</value></data>
@@ -4369,7 +4369,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Extras_Tile_Plugins" xml:space="preserve"><value>Tinye ngwaọrụ ndị mmemme na-enye.</value></data>
   <data name="Extras_More_WebController" xml:space="preserve"><value>Port, HTTP nkịtị, koodu nnweta</value></data>
   <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Controller virtual, ụda, port</value></data>
-  <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Auto-Reconnect, port, njirimara njikọ, jikọọ site na adreesị</value></data>
+  <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Njikọ ọzọ akpaghị aka, port, njirimara njikọ, jikọọ site na adreesị</value></data>
   <data name="Extras_Overlays_DeviceDisconnectedHint" xml:space="preserve"><value>Aha ngwaọrụ e kenyere mgbe ọ kwụsịrị njikọ.</value></data>
   <data name="Extras_Overlays_DeviceConnectedHint" xml:space="preserve"><value>Aha ngwaọrụ e kenyere na controller virtual ndị ọ na-achịkwa, mgbe ọ jikọrọ.</value></data>
   <data name="Extras_Overlays_UnmappedDeviceHint" xml:space="preserve"><value>Aha ngwaọrụ mgbe ọ jikọrọ ma ọ dịghị controller virtual na-eji ya.</value></data>
@@ -4460,7 +4460,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Automation_Pointer_Step_Format" xml:space="preserve"><value>Nzọụkwụ {0} n'ime {1}.</value></data>
   <data name="Automation_Pointer_ClickToGoOn" xml:space="preserve"><value>Pịa ya ka ị gaa n'ihu.</value></data>
   <data name="Automation_Pointer_Open_Format" xml:space="preserve"><value>Mepee {0}.</value></data>
-  <data name="Automation_Pointer_OpenMore" xml:space="preserve"><value>Mepee More.</value></data>
+  <data name="Automation_Pointer_OpenMore" xml:space="preserve"><value>Mepee Ọzọ.</value></data>
   <data name="Automation_Pointer_Pick_Format" xml:space="preserve"><value>Họrọ {0}.</value></data>
   <data name="Automation_Pointer_ClearSearch" xml:space="preserve"><value>Hichapụ igbe ọchụchọ.</value></data>
   <data name="Automation_Request_From_Format" xml:space="preserve"><value>Site na {0}</value></data>
@@ -4470,7 +4470,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>na {0} ọzọ</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} n'ime {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Ọ bụrụ na azaghị n'ime {0}, ọ bụ mba.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Na-arụ ọrụ na OpenTrack na tracker ọ bụla na-eziga mpụta UDP ya ma ọ bụ na-ede FreeTrack 2.0 shared memory, yana runtime OpenXR na igwe a nwere ike ịgba session n'azụ.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Na-arụ ọrụ na OpenTrack na tracker ọ bụla na-eziga mpụta UDP nke OpenTrack ma ọ bụ na-ede FreeTrack 2.0 shared memory, yana runtime OpenXR na igwe a nwere ike ịgba session n'azụ.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Gụọ G-Keys Logitech</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Na-agụ G-key site na Logitech G-key SDK. Chọrọ ka Logitech Gaming Software 8.55 ma ọ bụ nke ọhụrụ karịa na-arụ ọrụ. Na software ahụ, dọkpụrụ iwu G-key gaa na key ọ bụla na profile PadForge. Mee ka profile ahụ bụrụ nke na-adịgide adịgide, ma ọ bụghị ya, key ndị ahụ na-eru PadForge naanị mgbe window ya nọ n'ihu. Mouse G600 ma ọ bụ G300 kwesịkwara ịpụ na mode on-board memory.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>Ọ dịghị Logitech G-key SDK na igwe a. Ọ na-esoro Logitech Gaming Software 8.55 ma ọ bụ nke ọhụrụ karịa abata.</value></data>
@@ -4510,7 +4510,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Dashboard_RemoteLinkConnectButton" xml:space="preserve"><value>Jikọta / Jikọọ</value></data>
   <data name="Dashboard_RemoteLinkPairButton" xml:space="preserve"><value>Jikọta</value></data>
   <data name="Settings_ControllerDatabase" xml:space="preserve"><value>Ọdụ data controller</value></data>
-  <data name="Settings_ControllerDatabaseDesc" xml:space="preserve"><value>Melite ugbu a na-ebudata ọdụ data controller nke obodo (SDL_GameControllerDB) site na GitHub, ma ọ bụ site na adreesị e setịrị n'okpuru More, ma na-edebe, na faịlụ ntọala, mapping ndị ụdị PadForge a na-enweghị. Ha nọ n'ọrụ ozugbo. Site na adreesị ọzọ, ọ na-edebe naanị mapping ọhụrụ. A na-ebu ụzọ jiri mapping ọhụrụ naanị maka controller nke SDL kọrọ dịka gamepad ma ọ bụ dịka nke na-enweghị ụdị a kapịrị ọnụ, nke ọ dịghị ihe ọzọ na-agụ dịka gamepad, nke a na-ekenyeghị, nke na-anọghị na Force Raw Joystick Mode. Ozugbo ọ nọ n'ọrụ, ọ na-anọgide n'ọrụ mgbe e kenyechara controller ahụ. Ntọgharị ahụ na-ewepụ mapping e budatara ma tọghachi Budata site na ka ọ bụrụ faịlụ obodo, nke Melite ugbu a na-esote ga-ebudata. Ahịrị nke gị, n'okpuru More, na-anọgide.</value></data>
+  <data name="Settings_ControllerDatabaseDesc" xml:space="preserve"><value>Melite ugbu a na-ebudata ọdụ data controller nke obodo (SDL_GameControllerDB) site na GitHub, ma ọ bụ site na adreesị e setịrị n'okpuru Ọzọ, ma na-edebe, na faịlụ ntọala, mapping ndị ụdị PadForge a na-enweghị. Ha nọ n'ọrụ ozugbo. Site na adreesị ọzọ, ọ na-edebe naanị mapping ọhụrụ. A na-ebu ụzọ jiri mapping ọhụrụ naanị maka controller nke SDL kọrọ dịka gamepad ma ọ bụ dịka nke na-enweghị ụdị a kapịrị ọnụ, nke ọ dịghị ihe ọzọ na-agụ dịka gamepad, nke a na-ekenyeghị, nke na-anọghị na Force Raw Joystick Mode. Ozugbo ọ nọ n'ọrụ, ọ na-anọgide n'ọrụ mgbe e kenyechara controller ahụ. Ntọgharị ahụ na-ewepụ mapping e budatara ma tọghachi Budata site na ka ọ bụrụ faịlụ obodo, nke Melite ugbu a na-esote ga-ebudata. Ahịrị nke gị, n'okpuru Ọzọ, na-anọgide.</value></data>
   <data name="Settings_ControllerDatabaseUpdateNow" xml:space="preserve"><value>Melite ugbu a</value></data>
   <data name="Settings_ControllerDatabaseUpdating" xml:space="preserve"><value>Na-emelite…</value></data>
   <data name="ControllerDatabase_BuiltIn_Format" xml:space="preserve"><value>Dị n'ime: mapping {0}, oyiri obodo nke {1}.</value></data>
@@ -4547,7 +4547,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions na DependencyInjection.Abstractions, nke e wuru MCP C# SDK na ha, nke Microsoft mere.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Ntụaka Egwuregwu dị anya</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Otu Egwuregwu dị anya si eziga onyonyo na ụda, na-anata input ma na-ejikọ, nke a gụtara na Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) na nICEr nke ya (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) na ZeroTier (MPL-2.0). A gụrụ ha dị ka akwụkwọ naanị, enweghị koodu a na-ebu.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Otu Egwuregwu dị anya si eziga onyonyo na ụda, na-anata input ma na-ejikọ, nke a gụtara na Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) na nICEr nke ya (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) na ZeroTier (MPL-2.0). A gụrụ ha dị ka akwụkwọ naanị, enweghị koodu a na-ebu.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Ntụaka RivaTuner</value></data>
   <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay ngwaọrụ kwụsịrị njikọ</value></data>
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay ngwaọrụ jikọrọ</value></data>
@@ -4661,7 +4661,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Import_Tr_NoSuchPadButton" xml:space="preserve"><value>Controller virtual ahụ enweghị bọtịn dị otu a: {0}</value></data>
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD na-edebe crosshair ya na setting nke ya, ọ bụghị na config. Hazie nke gị na ibe Crosshair.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Jitter na ịma jijiji stick esoghị bata.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD zigara controller a na ngwaọrụ ọzọ site na adapter. PadForge na-egwu ya na PC a, Njikọ dị anya na-eziga ya na PC ọzọ na-agba PadForge.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD zigara controller a na ngwaọrụ ọzọ site na adapter. PadForge na-eji ya na PC a, Njikọ dị anya na-eziga ya na PC ọzọ na-agba PadForge.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge na-agụ stick abụọ, ma nke a na-akpọ nke atọ.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Profile a na-akpọ omume pụrụ iche na-adịghị na Actions.xml dị n'akụkụ folda Profiles ya: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Setting a esoghị bata: {0}</value></data>
@@ -4757,12 +4757,13 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Ntinye ọ bụla na ngwaọrụ e kenyere slot a, gụnyere mmegharị touchpad ma ọ bụ cell menu, ma ọ bụ abụọ e jidere ọnụ. Otu ntinye ahụ na-emechi keyboard ahụ, ma ọ bụrụ na njikwa keyboard ejighị ya. Efu pụtara na ọ dịghị ntinye nke aka ya na-emepe ya.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Tọgharịa Opens With</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Mepee maka igbe ederede</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>N'ime app Windows na browser, na-enweghị bọtịn. Egwuregwu na-ese igbe ederede nke ha, ya mere n'egwuregwu ọ na-emeghe site na ntinye dị n'elu, ma ọ bụ site na layer ya mgbe Layer na-eme ka menu ahụ mepee gbanyere.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>N'ime app Windows na browser, na-enweghị bọtịn. Egwuregwu na-ese igbe ederede nke ha, nke na-anaghị emepe keyboard ahụ.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Bọtịn ihu</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Njikwa keyboard</value></data>
   <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Nhazi {0}, njikwa: {1}</value></data>
   <data name="Menu_Keyboard_Controls_Desc" xml:space="preserve"><value>A na-agụ ha site na controller ndị dị adị e kenyere slot a. Njikwa ọ bụla na-ewe bọtịn, ntụziaka axis, hat, touchpad, ma ọ bụ abụọ e jidere ọnụ, na nke ọ bụla n'ime ha. Axis na-apị key na Axis-to-Button Deadzone ya. Mmegharị na cell menu na-akwụsị mgbe keyboard na-ejide controller ahụ n'izu ike, ya mere naanị Opens With na-ewe ha. Pịa bọtịn ndekọ ma pịa ntinye ahụ, ma ọ bụ jide otu ntinye ma pịa nke abụọ maka njikọ. Hazie niile na-edekọ ha n'usoro.</value></data>
+  <data name="Menu_Keyboard_MapAll" xml:space="preserve"><value>Hazie niile</value></data>
   <data name="Menu_Keyboard_MapAll_Tip" xml:space="preserve"><value>Na-edekọ njikwa ọ bụla nke nhazi ahụ n'usoro. Ahịrị ọnọdụ na-akpọ aha njikwa a ga-apịrị ntinye maka ya.</value></data>
   <data name="Menu_Keyboard_MapAll_Prompt_Format" xml:space="preserve"><value>Pịa ntinye maka {0} ({1} n'ime {2})</value></data>
   <data name="Menu_Keyboard_MapAll_Done" xml:space="preserve"><value>Edekọla njikwa keyboard niile.</value></data>
@@ -4847,7 +4848,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Extras_Automation_OpenSettings" xml:space="preserve"><value>Mepee faịlụ ntọala ya</value></data>
   <data name="Extras_Automation_ZipSaved_Format" xml:space="preserve"><value>Echekwala. Na {0}, tinye {1} n'okpuru {2}.</value></data>
   <data name="Extras_Automation_NoSettingsFile_Format" xml:space="preserve"><value>{0} enwebeghị faịlụ ntọala. Tinye na-emepụta otu.</value></data>
-  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge achọtaghị mmemme assistant ọ bụla na PC a nke onye mere ya na-akọwa nhazi na Windows. Copy Settings n'okpuru More na-arụ ọrụ maka nke ọ bụla ọzọ.</value></data>
+  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge achọtaghị mmemme assistant ọ bụla na PC a nke onye mere ya na-akọwa nhazi na Windows. Copy Settings n'okpuru Ọzọ na-arụ ọrụ maka nke ọ bụla ọzọ.</value></data>
   <data name="Extras_Automation_CheckFailed_Format" xml:space="preserve"><value>PadForge enweghị ike ilele mmemme assistant: {0}</value></data>
   <data name="Extras_Automation_State_NotAdded" xml:space="preserve"><value>Etinyebeghị.</value></data>
   <data name="Extras_Automation_State_Added" xml:space="preserve"><value>Etinyela.</value></data>
@@ -4976,7 +4977,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="SdlMappingDialog_NoController_Format" xml:space="preserve"><value>Nke a na-agbanwe otú e si agụ {0}. Ọ nọghị na controller ọ bụla, ya mere ọ dịghị ahịrị na-agbanwe.</value></data>
   <data name="SdlMappingDialog_Shortcuts_Format" xml:space="preserve"><value>Shortcut profile na-agụ {0} na-edebe ntinye e tọrọ ha.</value></data>
   <data name="SdlMappingDialog_Note" xml:space="preserve"><value>A na-edebe ahịrị ahụ dị ka nke gị na PadForge.xml, ọ na-ebulikwa karịa isi iyi ọ bụla ọzọ maka ngwaọrụ a. Wepụ nke m na-eweghachi ahịrị ochie ahụ na ahịrị controller ochie.</value></data>
-  <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>A na-edebe ahịrị ndị ahụ dị ka nke gị na PadForge.xml, ha na-ebulikwa karịa isi iyi ọ bụla ọzọ maka ngwaọrụ ha. Kpochapụ, n'okpuru More nke ahịrị Ọdụ data controller, na-ewepụ ha.</value></data>
+  <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>A na-edebe ahịrị ndị ahụ dị ka nke gị na PadForge.xml, ha na-ebulikwa karịa isi iyi ọ bụla ọzọ maka ngwaọrụ ha. Kpochapụ, n'okpuru Ọzọ nke ahịrị Ọdụ data controller, na-ewepụ ha.</value></data>
   <data name="SdlMappingDialog_AddWindows_Format" xml:space="preserve"><value>Ahịrị {0:N0} maka Windows.</value></data>
   <data name="SdlMappingDialog_AddWindows_One_Format" xml:space="preserve"><value>Ahịrị {0:N0} maka Windows.</value></data>
   <data name="SdlMappingDialog_AddAll_Format" xml:space="preserve"><value>A ga-agbakwunye ha {0:N0} niile. PadForge na-edebe ihe ruru ahịrị {1:N0} nke gị.</value></data>
@@ -5272,7 +5273,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="Watch_AskAgain" xml:space="preserve"><value>Jụọ ọzọ</value></data>
   <data name="Watch_TryAgain" xml:space="preserve"><value>Nwaa ọzọ</value></data>
   <data name="Watch_WatchAgain" xml:space="preserve"><value>Lelee ọzọ</value></data>
-  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} n'ime {1}</value></data>
+  <data name="Watch_Wait_Format" xml:space="preserve"><value>{0} mgbe {1} gachara</value></data>
   <data name="Watch_Connecting" xml:space="preserve"><value>Na-ejikọ</value></data>
   <data name="Watch_NoAnswerYet_Title" xml:space="preserve"><value>Azịza adịbeghị</value></data>
   <data name="Watch_NoAnswerYet_Line_Format" xml:space="preserve"><value>{0} anaghị aza. PadForge ka na-anwale.</value></data>
@@ -5370,7 +5371,8 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Netwọk a enweghị ike ime njikọ kpọmkwem (o yiri hotspot ekwentị ma ọ bụ NAT nke ụlọ ọrụ netwọk). Njikọ ahụ na-esizi na relay gafee, nke na-agbakwunye igbu oge. VPN dịka ZeroTier, ma ọ bụ broadband ụlọ, nwere ike izere nke ahụ.</value></data>
   <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Gbochie {0}</value></data>
   <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Sub-menu ya ghọrọ menu nọọrọ onwe ha. Nke ọ bụla na-emepe mgbe ị hapụrụ stick ahụ na slot ya.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Sub-menu ya ghọrọ menu nọọrọ onwe ha. Nke ọ bụla na-emepe mgbe ị wepụrụ aka na slot ya.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Ọ na-eme ihe a họọrọ mgbe ị wepụrụ aka ma ọ bụ mgbe layer ahụ kwụsịrị. A naghị eji bọtịn Apply nke reWASD.</value></data>
   <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Output kacha nta</value></data>
   <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>Ụda ọ bụla na-amalite n'ike a ozugbo motor ya nwetara ịma jijiji ọ bụla. Bulie ya elu ruo mgbe ịma jijiji na-adịghị ike na-akwagharị shaker ahụ. Ọ dịghị ụda na-akpọ n'ike karịrị ike ndị ị tọrọ, ya mere ịma jijiji zuru oke na-anọgide otú ọ dị. 0% pụtara na ọ gbanyụrụ.</value></data>
   <data name="Pad_RumbleAudio_TestMinimumOutput_Tooltip" xml:space="preserve"><value>Na-akpọ ịma jijiji kacha nta n'ụda nke motor dị ala ruo sekọnd 1.5.</value></data>

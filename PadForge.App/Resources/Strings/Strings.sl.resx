@@ -512,7 +512,7 @@
   <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>Glejte in poslušajte ta računalnik na drugi napravi ter igrajte z nje. Nanjo ni treba nič nameščati.</value></data>
   <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>Omogoči Igranje na daljavo</value></data>
   <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>Izklopljeno. Nobena naprava ne more gledati tega računalnika.</value></data>
-  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Pogon je ustavljen. Naprave lahko gledajo, ko se zažene.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>Mehanizem je ustavljen. Naprave lahko gledajo, ko se zažene.</value></data>
   <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>Zaganjanje…</value></data>
   <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>V pavzi do {0}.</value></data>
   <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>Zdaj gleda: {0}.</value></data>
@@ -654,7 +654,7 @@
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Igra v izključnem celozaslonskem načinu skrije ploščo „{0}“ na {1}. Igro zaženite v oknu ali brez obrobe.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Nobena plošča ni izbrana. Izberite jo v razdelku Plošče ali ustvarite novo z gumbom Nova plošča.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Izbrane plošče ni več. Izberite drugo v razdelku Plošče.</value></data>
-  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Pogon je ustavljen. Plošča se prikaže, ko se zažene.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Mehanizem je ustavljen. Plošča se prikaže, ko se zažene.</value></data>
   <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>primarnem zaslonu</value></data>
   <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>zaslonu {0}</value></data>
   <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Plošče</value></data>
@@ -1070,7 +1070,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>in še {0}</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} od {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Brez odgovora v {0} velja kot ne.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Deluje s programom OpenTrack in vsakim sledilnikom, ki pošilja izhod prek UDP ali zapisuje v skupni pomnilnik FreeTrack 2.0, ter z izvajalnim okoljem OpenXR na tem računalniku, ki lahko izvaja sejo v ozadju.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Deluje s programom OpenTrack in vsakim sledilnikom, ki pošilja enak izhod UDP kot OpenTrack ali zapisuje v skupni pomnilnik FreeTrack 2.0, ter z izvajalnim okoljem OpenXR na tem računalniku, ki lahko izvaja sejo v ozadju.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Beri tipke G Logitech</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Bere tipke G prek kompleta SDK Logitech G-key. Zahteva, da se izvaja Logitech Gaming Software 8.55 ali novejši. V tem programu povlecite ukaz G-key na vsako tipko v profilu PadForge. Profil nastavite kot trajen, sicer tipke dosežejo PadForge le, ko je njegovo okno v ospredju. Miška G600 ali G300 mora biti poleg tega izven načina vgrajenega pomnilnika.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>Na tem računalniku ni kompleta SDK Logitech G-key. Namesti se s programom Logitech Gaming Software 8.55 ali novejšim.</value></data>
@@ -1112,7 +1112,7 @@
   <data name="Dashboard_RemoteLinkPairButton" xml:space="preserve"><value>Seznani</value></data>
   <data name="RemoteLink_Connect" xml:space="preserve"><value>Poveži</value></data>
   <data name="RemoteLink_Connected" xml:space="preserve"><value>Povezano</value></data>
-  <data name="RemoteLink_PairTitle" xml:space="preserve"><value>Želite seznaniti z drugim računalnikom?</value></data>
+  <data name="RemoteLink_PairTitle" xml:space="preserve"><value>Se želite seznaniti z drugim računalnikom?</value></data>
   <data name="RemoteLink_PairPrompt" xml:space="preserve"><value>Preverite, ali obe zaslona prikazujeta isto kodo.</value></data>
   <data name="RemoteLink_Pair" xml:space="preserve"><value>Seznani</value></data>
   <data name="RemoteLink_Reject" xml:space="preserve"><value>Zavrni</value></data>
@@ -1196,7 +1196,7 @@
   <data name="ThemeBuilder_Background" xml:space="preserve"><value>Ozadje</value></data>
   <data name="ThemeBuilder_BackgroundTip" xml:space="preserve"><value>Stran. Okno, stranska vrstica, kartice in črte so odtenki te barve.</value></data>
   <data name="ThemeBuilder_Accent" xml:space="preserve"><value>Poudarek</value></data>
-  <data name="ThemeBuilder_AccentTip" xml:space="preserve"><value>Vse, kar je živo: pogon, glavni gumb, izbrani element.</value></data>
+  <data name="ThemeBuilder_AccentTip" xml:space="preserve"><value>Vse, kar je živo: mehanizem, glavni gumb, izbrani element.</value></data>
   <data name="ThemeBuilder_Secondary" xml:space="preserve"><value>Sekundarna</value></data>
   <data name="ThemeBuilder_SecondaryTip" xml:space="preserve"><value>Izmerjene vrednosti in oznake naprav: hitrosti, ravni baterije, surovi vnosi.</value></data>
   <data name="ThemeBuilder_Attention" xml:space="preserve"><value>Pozornost</value></data>
@@ -1223,7 +1223,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge se izvaja naprej, ko kliknete „Zapri“ ali pritisnete Alt+F4. Za izhod uporabite ukaz „Izhod“ v meniju območja za obvestila.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Ko pomanjšate okno, PadForge ostane v območju za obvestila namesto v opravilni vrstici.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Zažene PadForge v območju za obvestila ali pomanjšan v opravilni vrstici, kadar je izklopljeno Pomanjšaj v območje za obvestila. Program se izvaja in preslikuje kot običajno.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Samodejno zaženi PadForge, ko se vpišete v Windows. Dokler je to vklopljeno, se PadForge zažene tudi brez poziva sistema Windows, iz bližnjice, skripte ali drugega programa.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Samodejno zaženi PadForge, ko se vpišete v Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge se izvaja iz {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge ni mogel ustvariti ključavnice, ki omogoča samo en zagnan izvod, zato se ni zagnal.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Vedno pokaži v območju za obvestila</value></data>
@@ -1862,7 +1862,7 @@ Kopija prejšnje različice je v tej mapi: {1}</value></data>
   <data name="Status_DriverRestoreFailed_Format" xml:space="preserve"><value>Gonilnika sistema Windows za {0} ni bilo mogoče obnoviti.</value></data>
   <data name="Status_DriverMovedBack_Format" xml:space="preserve"><value>Windows je za {0} znova nastavil lasten gonilnik. Za ponovni preklop izberite napravo na strani Naprave.</value></data>
   <data name="Status_DriverLeft_Format" xml:space="preserve"><value>{0} ni več na gonilniku programa PadForge.</value></data>
-  <data name="Status_DriverAdopted_Format" xml:space="preserve"><value>{0} je še vedno na gonilniku programa PadForge. Izberi ga na strani Naprave, da ga vrneš sistemu Windows.</value></data>
+  <data name="Status_DriverAdopted_Format" xml:space="preserve"><value>{0} je še vedno na gonilniku programa PadForge. Izberite ga na strani Naprave, da ga vrnete sistemu Windows.</value></data>
   <data name="Devices_DriverBind_OnlyInPadForge" xml:space="preserve"><value>Uporabljaj samo v programu PadForge</value></data>
   <data name="Devices_DriverConfirm_Keyboard" xml:space="preserve"><value>PadForge to tipkovnico prestavi na gonilnik WinUSB sistema Windows in jo bere sam. Windows nato s tipkovnico v nobenem programu več ne tipka, tudi ko PadForge ni zagnan, dokler njen gonilnik sistema Windows ni obnovljen na tej strani. Njene preslikave in makri delujejo, dokler se PadForge izvaja.</value></data>
   <data name="Devices_DriverConfirm_Mouse" xml:space="preserve"><value>PadForge to miško prestavi na gonilnik WinUSB sistema Windows in jo bere sam. Windows nato z miško v nobenem programu več ne premika kazalca, tudi ko PadForge ni zagnan, dokler njen gonilnik sistema Windows ni obnovljen na tej strani. Njene preslikave in makri delujejo, dokler se PadForge izvaja.</value></data>
@@ -2071,8 +2071,8 @@ Kopija prejšnje različice je v tej mapi: {1}</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Osvetlitev</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Osvetlitev</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Nastavite osnovno barvo svetlobnega traku in odziv na zvok na dodeljenem fizičnem krmilniku. Vrednosti, ki jih zapiše igra, imajo vedno prednost. Uporabniške nastavitve veljajo, ko svetlobnega traku ne upravlja nobena igra.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Ko je nastavljena možnost „Številka igralca“, krmilnik v mirovanju prikazuje identiteto igralca svojega navideznega krmilnika: Sonyjevo barvo igralca na svetlobnem traku (1 modra, 2 rdeča, 3 zelena, 4 rožnata) in ustrezne lučke igralca na krmilniku DualSense. Vse naprave na istem navideznem krmilniku prikazujejo isto številko. Igra prevzame nadzor, kadar zapiše osvetlitev. Vsak drug način, nastavljen tukaj, nadomesti barvo igralca, „Izklopljeno“ pa luč popolnoma ugasne.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Nastavite osnovno barvo svetlobnega traku in odziv na zvok na dodeljenem fizičnem krmilniku. Uporabniške nastavitve veljajo, ko svetlobnega traku ne upravlja nobena igra.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Ko je nastavljena možnost „Številka igralca“, krmilnik v mirovanju prikazuje identiteto igralca svojega navideznega krmilnika: Sonyjevo barvo igralca na svetlobnem traku (1 modra, 2 rdeča, 3 zelena, 4 rožnata) in ustrezne lučke igralca na krmilniku DualSense. Vse naprave na istem navideznem krmilniku prikazujejo isto številko. Vsak drug način, nastavljen tukaj, nadomesti barvo igralca, „Izklopljeno“ pa luč popolnoma ugasne.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Ta navidezni krmilnik osvetljuje napravo z enakimi načini, kot jih ima svetlobni trak krmilnika DualSense, nastavljenimi tukaj samo za ta krmilnik. Na navideznem krmilniku PlayStation igra, ki piše na svetlobni trak, prevzame nadzor tako kot na krmilniku DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Upravljaj osvetlitev te naprave</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Nadzor osvetlitve</value></data>
@@ -2102,8 +2102,8 @@ Kopija prejšnje različice je v tej mapi: {1}</value></data>
   <data name="Pad_Lighting_RouteThroughOpenRgb" xml:space="preserve"><value>Barve gredo prek SDK Server programa OpenRGB. Dokler OpenRGB ne deluje, PadForge to napravo osvetljuje sam.</value></data>
   <data name="Pad_Lighting_RouteThroughOpenRgbOnly" xml:space="preserve"><value>Barve gredo prek SDK Server programa OpenRGB.</value></data>
   <data name="Pad_Lighting_RouteLeftToOpenRgb" xml:space="preserve"><value>OpenRGB drži to napravo in zanjo nima načina Direct, zato njena osvetlitev ostane pri OpenRGB.</value></data>
-  <data name="Pad_Lighting_RouteOpenRgbServerNoAnswer" xml:space="preserve"><value>OpenRGB deluje, vendar se njegov SDK Server ne odziva na vratih {0}, zato PadForge to napravo prepusti programu OpenRGB. Vklopi SDK Server v OpenRGB in PadForge bo napravo osvetljeval prek njega.</value></data>
-  <data name="Pad_Lighting_RouteIcueSdkOff" xml:space="preserve"><value>Corsair iCUE deluje z izklopljenim SDK. Vklopi iCUE SDK v nastavitvah programa iCUE in PadForge bo napravo osvetljeval prek njega.</value></data>
+  <data name="Pad_Lighting_RouteOpenRgbServerNoAnswer" xml:space="preserve"><value>OpenRGB deluje, vendar se njegov SDK Server ne odziva na vratih {0}, zato PadForge to napravo prepusti programu OpenRGB. Vklopite SDK Server v OpenRGB in PadForge bo napravo osvetljeval prek njega.</value></data>
+  <data name="Pad_Lighting_RouteIcueSdkOff" xml:space="preserve"><value>Corsair iCUE deluje z izklopljenim SDK. Vklopite iCUE SDK v nastavitvah programa iCUE in PadForge bo napravo osvetljeval prek njega.</value></data>
   <data name="Pad_Lighting_RouteProgramRefused" xml:space="preserve"><value>{0} deluje in ne dovoli, da bi PadForge osvetljeval njegove naprave. PadForge ga še naprej prosi.</value></data>
   <data name="Pad_Lighting_RouteShared" xml:space="preserve"><value>{0} hkrati osvetljuje vse naprave te vrste, zato njihovo barvo določa tista na navideznem krmilniku {1}.</value></data>
   <data name="Pad_Lighting_RouteSharedVendorRow" xml:space="preserve"><value>{0} hkrati osvetljuje vse naprave te vrste, zato njihovo barvo določa vrstica {1} na navideznem krmilniku {2}.</value></data>
@@ -2125,7 +2125,7 @@ Kopija prejšnje različice je v tej mapi: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>podloge za miško, slušalke in stojala za slušalke</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Igre prevzamejo nadzor, kadar zapišejo osvetlitev.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Ohrani barvo igre</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Kako dolgo ta naprava ohrani osvetlitev, ki jo je nastavila igra, šteto od zadnjega izhoda igre katere koli vrste, tudi vibriranja. Nato se vrne barva igralca. „Dokler se igra ne zapre“ osvetlitev ohrani, dokler se program igre ne konča. Če PadForge ne more ugotoviti, kateri program je to, osvetlitev ohrani 15 sekund.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Kako dolgo ta naprava ohrani osvetlitev, ki jo je nastavila igra, šteto od zadnjega izhoda igre katere koli vrste, tudi vibriranja. Nato se vrne barva igralca. „Dokler se igra ne zapre“ osvetlitev ohrani, dokler program igre teče, in najmanj 15 sekund po zadnjem izhodu igre. Če PadForge ne more ugotoviti, kateri program je to, osvetlitev ostane teh 15 sekund.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Dokler se igra ne zapre</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Vnesite šestmestno šestnajstiško barvo (RRGGBB ali #RRGGBB) in za uporabo pritisnite Enter ali kliknite drugam.</value></data>
@@ -2245,11 +2245,11 @@ Kopija prejšnje različice je v tej mapi: {1}</value></data>
   <data name="Pad_Lighting_LedStrips" xml:space="preserve"><value>Trakovi LED</value></data>
   <data name="Pad_Lighting_LedStrips_Description" xml:space="preserve"><value>Koliko LED poganja vsak naslovljivi priključek. S številom dobi vsaka LED svojo barvo. Pri 0 priključek sveti brez njega.</value></data>
   <data name="Pad_Lighting_LedStrips_Header_Format" xml:space="preserve"><value>Priključek {0}</value></data>
-  <data name="Pad_Lighting_LedStrips_Tooltip" xml:space="preserve"><value>Število LED na tem, kar je priključeno na ta priključek. Če ga ne poznaš, pusti 0.</value></data>
+  <data name="Pad_Lighting_LedStrips_Tooltip" xml:space="preserve"><value>Število LED na tem, kar je priključeno na ta priključek. Če ga ne poznate, pustite 0.</value></data>
   <data name="Pad_Lighting_LedStrips_ResetAll" xml:space="preserve"><value>Ponastavi število LED vseh priključkov</value></data>
   <data name="Pad_Lighting_ZoneColors" xml:space="preserve"><value>Barve con</value></data>
-  <data name="Pad_Lighting_KeyColors_Description" xml:space="preserve"><value>Izberi tipke na sliki ali jih pritisni na tipkovnici in jim dodeli barvo. Vsaka plast premika ima lahko svoje barve, ki se prikažejo, ko je plast vključena.</value></data>
-  <data name="Pad_Lighting_ZoneColors_Description" xml:space="preserve"><value>Izberi cone in jim dodeli barvo. Vsaka plast premika ima lahko svoje barve, ki se prikažejo, ko je plast vključena.</value></data>
+  <data name="Pad_Lighting_KeyColors_Description" xml:space="preserve"><value>Izberite tipke na sliki ali jih pritisnite na tipkovnici in jim dodelite barvo. Vsaka plast premika ima lahko svoje barve, ki se prikažejo, ko je plast vključena.</value></data>
+  <data name="Pad_Lighting_ZoneColors_Description" xml:space="preserve"><value>Izberite cone in jim dodelite barvo. Vsaka plast premika ima lahko svoje barve, ki se prikažejo, ko je plast vključena.</value></data>
   <data name="Pad_Lighting_KeyColors_ResetAll_Tooltip" xml:space="preserve"><value>Odstrani barve iz vseh plasti.</value></data>
   <data name="Pad_Lighting_KeyColors_Others" xml:space="preserve"><value>Druge lučke</value></data>
   <data name="Pad_Lighting_KeyColors_Others_Tooltip" xml:space="preserve"><value>Kaj kažejo lučke brez lastne barve na tej plasti.</value></data>
@@ -2257,8 +2257,8 @@ Kopija prejšnje različice je v tej mapi: {1}</value></data>
   <data name="Pad_Lighting_KeyColors_Others_Mode" xml:space="preserve"><value>Enako kot svetlobni trak</value></data>
   <data name="Pad_Lighting_KeyColors_Others_Off" xml:space="preserve"><value>Izklopljeno</value></data>
   <data name="Pad_Lighting_KeyColors_Others_Color" xml:space="preserve"><value>Ena barva</value></data>
-  <data name="Pad_Lighting_KeyColors_PickHint" xml:space="preserve"><value>Pritiskaj tipke, da izbereš njihove lučke, in ponovno pritisni izbrano tipko, da jo počistiš. Ctrl+Tab gre naprej.</value></data>
-  <data name="Pad_Lighting_KeyColors_NoneSelected" xml:space="preserve"><value>Nobena lučka ni izbrana. Klikni ali povleci po sliki, da izbereš lučke.</value></data>
+  <data name="Pad_Lighting_KeyColors_PickHint" xml:space="preserve"><value>Pritiskajte tipke, da izberete njihove lučke, in ponovno pritisnite izbrano tipko, da jo počistite. Ctrl+Tab gre naprej.</value></data>
+  <data name="Pad_Lighting_KeyColors_NoneSelected" xml:space="preserve"><value>Nobena lučka ni izbrana. Kliknite ali povlecite po sliki, da izberete lučke.</value></data>
   <data name="Pad_Lighting_KeyColors_Selected_Format" xml:space="preserve"><value>Izbrano: {0}</value></data>
   <data name="Pad_Lighting_KeyColors_SelectAllKeys" xml:space="preserve"><value>Vse tipke</value></data>
   <data name="Pad_Lighting_KeyColors_SelectNumberRow" xml:space="preserve"><value>Vrstica številk</value></data>
@@ -3263,9 +3263,9 @@ Kopija prejšnje različice je v tej mapi: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Pospešek</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Ojačitev, odvisna od hitrosti. 0 = izklopljeno (linearno skaliranje). Pri višjih vrednostih gredo počasni gibi naprej nespremenjeni, hitri pa se ojačajo. Uporabno za združevanje natančnega ciljanja s hitrimi obrati.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Izhodna krivulja</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Preoblikuje odziv. Linearna = brez spremembe. Agresivna = x² (počasno ostane počasno, hitro se ojača). Sproščena = √x (počasno se ojača, hitro se nasiti). Široka / zelo široka (ExtraWide) sta med agresivno in nasičeno. Deluje skupaj s pospeškom.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Preoblikuje odziv. Linearna = brez spremembe. Agresivna = x² (počasno ostane počasno, hitro se ojača). Sproščena = √x (počasno se ojača, hitro se nasiti). Široka / zelo široka sta med agresivno in nasičeno. Deluje skupaj s pospeškom.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Enote</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Prikaz enot občutljivosti. Množitelj je notranje merilo × (1 = izhodišče). DegPerScreenTurn je v slogu Steama: stopinje fizičnega vrtenja krmilnika za en poln obrat zaslona.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Prikaz enot občutljivosti. Množitelj je notranje merilo × (1 = izhodišče). „Stopinje na obrat zaslona“ je v slogu Steama: stopinje fizičnega vrtenja krmilnika za en poln obrat zaslona.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Prag lažjega ciljanja</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Odklon palice za vklop (0–100%), pod katerim je izhod žiroskopa nič. 0 = vedno vklopljeno. Občutek „žiroskop vklopljen med ciljanjem“, kot v Steamu. Žiroskop deluje le, ko uporabnik to palico potisne čez prag.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Žiroskop</value></data>
@@ -4451,7 +4451,7 @@ PadForge ni mogel zapisati podrobnosti v crash.log ob PadForge.exe. Če želite 
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Izberite zvočne datoteke za paket</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Makro, ki ga sproži ta celica. Ko je celica sprožena, velja makrov lastni način proženja.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Meni, ki ga odpre ta celica. Ta meni se zapre, izbrani meni pa se odpre, kot da bi bil pritisnjen njegov „Odpre se z“. Izbrani meni se zapre po svojih nastavitvah. Dokler njegova plast ni dejavna, celica ne naredi ničesar.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Meni, ki ga odpre ta celica. Ta meni se zapre, izbrani meni pa se odpre, kot da bi bil pritisnjen njegov „Odpre se z“. Izbrani meni se zapre po svojih nastavitvah. Dokler njegova plast ni dejavna, celica ne naredi ničesar. Meni v slogu „Radialni obroč“, „Mreža na dotik“ ali „Hitra vrstica“ se odpre le, če ga lahko upravlja naprava na tej reži.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Izberite ikono te celice: emodži, vnos iz paketa ikon ali slikovno datoteko.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Brez ikone</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Izberite ikono</value></data>
@@ -4635,7 +4635,7 @@ PadForge ni mogel zapisati podrobnosti v crash.log ob PadForge.exe. Če želite 
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions in DependencyInjection.Abstractions, na katerih temelji MCP C# SDK, avtor Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Reference za Igranje na daljavo</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Kako Igranje na daljavo pošilja sliko in zvok, sprejema vnos in se povezuje, je prebrano iz Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) in njegovega nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) in ZeroTier (MPL-2.0). Samo dokumentacija, nobena koda ni vključena.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Kako Igranje na daljavo pošilja sliko in zvok, sprejema vnos in se povezuje, je prebrano iz Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) in njegovega nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) in ZeroTier (MPL-2.0). Samo dokumentacija, nobena koda ni vključena.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Reference za RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Prekrivni sloji, prikazani prek RivaTuner Statistics Server, zapisani v razporeditvi datoteke RTSSSharedMemory.h iz RivaTuner SDK (brez objavljene licence), kot jih zapisujeta CapFrameX (MIT) in RTSSSharedMemoryNET (LGPL-3.0) ter kot jih upravljata Handheld Companion in steam-deck-tools (CC BY-NC-SA 4.0). Samo dokumentacija, nobena koda ni vključena.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Reference za podpisnike programov</value></data>
@@ -4830,8 +4830,8 @@ PadForge ni mogel zapisati podrobnosti v crash.log ob PadForge.exe. Če želite 
   <data name="MapKeyLights_Progress_Format" xml:space="preserve"><value>Poimenovane tipke: {0} od {1}</value></data>
   <data name="MapKeyLights_NoLights" xml:space="preserve"><value>Ta naprava nima lučk tipk, za katere bi se PadForge lahko naučil imen.</value></data>
   <data name="MapKeyLights_Ready" xml:space="preserve"><value>Začetek osvetli prvo lučko tipke brez imena.</value></data>
-  <data name="MapKeyLights_Ask_Format" xml:space="preserve"><value>Lučka {0} sveti. Pritisni tipko pod njo.</value></data>
-  <data name="MapKeyLights_AskNamed_Format" xml:space="preserve"><value>Lučka {0} sveti in se imenuje {1}. Pritisni tipko pod njo, da jo poimenuješ znova.</value></data>
+  <data name="MapKeyLights_Ask_Format" xml:space="preserve"><value>Lučka {0} sveti. Pritisnite tipko pod njo.</value></data>
+  <data name="MapKeyLights_AskNamed_Format" xml:space="preserve"><value>Lučka {0} sveti in se imenuje {1}. Pritisnite tipko pod njo, da jo poimenujete znova.</value></data>
   <data name="MapKeyLights_Start" xml:space="preserve"><value>Začetek</value></data>
   <data name="MapKeyLights_Back" xml:space="preserve"><value>Nazaj</value></data>
   <data name="MapKeyLights_Skip" xml:space="preserve"><value>Preskoči</value></data>
@@ -4912,7 +4912,7 @@ PadForge ni mogel zapisati podrobnosti v crash.log ob PadForge.exe. Če želite 
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Preklopi na plast {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>To režo preklopi na izbrano preklopno plast. Plast ostane vklopljena do naslednjega preklopa, aktivatorja Zaskok ali Kroženje ali zamenjave profila. Osnova vrne na osnovno plast. Če ta makro zgoraj omejite na plast, lahko isti gumb v vsaki plasti preklopi drugam.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Odpri meni: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Odpre enega od menijev te reže, kot da bi bil pritisnjen njegov „Odpre se z“. Meni, ki je bil odprt na tej reži, se zapre, novi pa se zapre po svojih nastavitvah. Dokler njegova plast ni dejavna, se ne zgodi nič.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Odpre enega od menijev te reže, kot da bi bil pritisnjen njegov „Odpre se z“. Meni, ki je bil odprt na tej reži, se zapre, novi pa se zapre po svojih nastavitvah. Dokler njegova plast ni dejavna, se ne zgodi nič. Meni v slogu „Radialni obroč“, „Mreža na dotik“ ali „Hitra vrstica“ se odpre le, če ga lahko upravlja naprava na tej reži.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Lučka LED gumba Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Žarenje gumba Guide ali Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Svetlost svetlečega gumba Guide ali Home. Krmilniki Xbox One in novejši jo sprejmejo prek USB. Steam Controller iz leta 2015 jo sprejme pri vsaki povezavi, vsi krmilniki Steam Controller pa si delijo isto svetlost. Krmilniki Switch Pro Controller in desni Joy-Con (sami, v paru ali v ročaju za polnjenje) jo sprejmejo pri vsaki povezavi.</value></data>
@@ -6082,12 +6082,12 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="KeyboardScreens_Status_ArxNotRunning" xml:space="preserve"><value>zaženi Logitech Gaming Software</value></data>
   <data name="KeyboardScreens_Status_ArxWaiting" xml:space="preserve"><value>čakanje na telefon z Arx Control</value></data>
   <data name="KeyboardScreens_Status_ArxOnPhone" xml:space="preserve"><value>na telefonu</value></data>
-  <data name="KeyboardScreens_Status_Strike7NoLibrary" xml:space="preserve"><value>zahteva Strike7API.dll, zato ga prenesi ali izberi kopijo</value></data>
+  <data name="KeyboardScreens_Status_Strike7NoLibrary" xml:space="preserve"><value>zahteva Strike7API.dll, zato ga prenesite ali izberite kopijo</value></data>
   <data name="KeyboardScreens_Status_Strike7Changed" xml:space="preserve"><value>preneseni Strike7API.dll se je spremenil, zato ga prenesi znova</value></data>
   <data name="KeyboardScreens_Status_Strike7NeedsRuntime" xml:space="preserve"><value>zahteva izvajalno okolje Microsoft Visual C++ 2008</value></data>
   <data name="KeyboardScreens_Status_Strike7LoadFailed" xml:space="preserve"><value>Strike7API.dll se ni naložil</value></data>
-  <data name="KeyboardScreens_Status_Strike7NotRunning" xml:space="preserve"><value>zaženi programsko opremo S.T.R.I.K.E. 7</value></data>
-  <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>na zaslonu V.E.N.O.M. izberi PadForge</value></data>
+  <data name="KeyboardScreens_Status_Strike7NotRunning" xml:space="preserve"><value>zaženite programsko opremo S.T.R.I.K.E. 7</value></data>
+  <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>na zaslonu V.E.N.O.M. izberite PadForge</value></data>
   <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>na zaslonu V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>zaslon ni najden</value></data>
   <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, ni barve svetlobnega traku</value></data>
@@ -6109,7 +6109,7 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="KeyboardScreen_Hint_ProfileNumber" xml:space="preserve"><value>Zaslon prikazuje mesto aktivnega profila na seznamu profilov. Privzeti profil je 0.</value></data>
   <data name="KeyboardScreen_Hint_ProfilePicture" xml:space="preserve"><value>Zaslon prikazuje sliko aktivnega profila ali njegovo ime, če slike nima. Vsak profil ima svojo sliko.</value></data>
   <data name="KeyboardScreen_Hint_Clock" xml:space="preserve"><value>Zaslon prikazuje trenutni čas.</value></data>
-  <data name="KeyboardScreen_Hint_PlayTime" xml:space="preserve"><value>Zaslon prikazuje ure in minute od vklopa aktivnega profila. Profil, vezan na program igre, se vklopi ob zagonu igre, zato štetje velja za to sejo. Pri privzetem profilu šteje od zagona pogona.</value></data>
+  <data name="KeyboardScreen_Hint_PlayTime" xml:space="preserve"><value>Zaslon prikazuje ure in minute od vklopa aktivnega profila. Profil, vezan na program igre, se vklopi ob zagonu igre, zato štetje velja za to sejo. Pri privzetem profilu šteje od zagona mehanizma.</value></data>
   <data name="KeyboardScreen_Hint_Picture" xml:space="preserve"><value>Zaslon prikazuje izbrano sliko v njeni velikosti. Slika, večja od zaslona, prikaže okno velikosti zaslona, ki ga premika makro Premakni sliko zaslona tipkovnice. Na S.T.R.I.K.E. 7 ga premakne tudi prst, vlečen čez zaslon.</value></data>
   <data name="KeyboardScreen_Hint_Stopwatch" xml:space="preserve"><value>Zaslon prikazuje štoparico, ki jo makro Štoparica zažene, začasno ustavi in ponastavi. Vsi zasloni prikazujejo isto štoparico.</value></data>
   <data name="KeyboardScreen_Hint_Lightbar" xml:space="preserve"><value>Zaslon prikazuje barvo svetlobnega traku na krmilniku DualShock 4 ali DualSense v najnižji reži, ki jo ta zaslon napaja, ali v najnižji reži sploh, če ne napaja nobene. Enobarvni zaslon prikaže svetlost kot vzorec pik. Dokler barva ne doseže svetlobnega traku, PadForge ne prikaže ničesar.</value></data>
@@ -6168,30 +6168,30 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Falcon_Status_Arm64" xml:space="preserve"><value>Knjižnica Force Dimension deluje samo v različici PadForge x64.</value></data>
   <data name="Falcon_Status_LoadFailed" xml:space="preserve"><value>Datoteka dhd64.dll je bila najdena, vendar je ni bilo mogoče naložiti.</value></data>
   <data name="Falcon_Status_NotLibrary" xml:space="preserve"><value>Ta dhd64.dll ni knjižnica Force Dimension, ki jo PadForge pričakuje.</value></data>
-  <data name="Falcon_Status_NoSdk" xml:space="preserve"><value>Na tem računalniku ni Force Dimension SDK. Prenesi ga s spletne strani za prenos Force Dimension ali izberi njegov dhd64.dll.</value></data>
+  <data name="Falcon_Status_NoSdk" xml:space="preserve"><value>Na tem računalniku ni Force Dimension SDK. Prenesite ga s spletne strani za prenos Force Dimension ali izberite njegov dhd64.dll.</value></data>
   <data name="Falcon_Status_Home" xml:space="preserve"><value>ročaj povleci do konca ven, nato do konca noter, da najde izhodišče</value></data>
   <data name="Falcon_Status_Rate_Format" xml:space="preserve"><value>deluje s frekvenco {0:0.0} kHz</value></data>
   <data name="Falcon_Status_Open" xml:space="preserve"><value>odprto</value></data>
-  <data name="Falcon_Status_InUse" xml:space="preserve"><value>Falcon je odprt v drugem programu, na primer FalconJoyForce ali orodjih Force Dimension. Tam ga zapri.</value></data>
-  <data name="Falcon_Status_OtherDriver_Format" xml:space="preserve"><value>Falcon uporablja drug gonilnik ({0}), zato ga knjižnica Force Dimension ne more odpreti. V upravitelju naprav posodobi gonilnik naprave Falcon iz mape drivers\usb v mapi SDK Force Dimension.</value></data>
-  <data name="Falcon_Status_OwnDriverNotOpen_Format" xml:space="preserve"><value>Falcon uporablja gonilnik Force Dimension, knjižnica Force Dimension pa ga ni mogla odpreti: {0}. Preveri napajanje in kabel USB.</value></data>
+  <data name="Falcon_Status_InUse" xml:space="preserve"><value>Falcon je odprt v drugem programu, na primer FalconJoyForce ali orodjih Force Dimension. Tam ga zaprite.</value></data>
+  <data name="Falcon_Status_OtherDriver_Format" xml:space="preserve"><value>Falcon uporablja drug gonilnik ({0}), zato ga knjižnica Force Dimension ne more odpreti. V upravitelju naprav posodobite gonilnik naprave Falcon iz mape drivers\usb v mapi SDK Force Dimension.</value></data>
+  <data name="Falcon_Status_OwnDriverNotOpen_Format" xml:space="preserve"><value>Falcon uporablja gonilnik Force Dimension, knjižnica Force Dimension pa ga ni mogla odpreti: {0}. Preverite napajanje in kabel USB.</value></data>
   <data name="Falcon_Status_NoDriver" xml:space="preserve"><value>Falcon je priključen brez gonilnika. Z gumbom Namesti gonilnik Falcon dobi gonilnik Force Dimension.</value></data>
-  <data name="Falcon_Status_NoDriverNoPackage" xml:space="preserve"><value>Falcon je priključen brez gonilnika, mapa SDK pa nima paketa gonilnika zanj. Znova namesti Force Dimension SDK.</value></data>
-  <data name="Falcon_Status_NotFound" xml:space="preserve"><value>Falcon ni bil najden. Priključi napajanje in kabel USB.</value></data>
+  <data name="Falcon_Status_NoDriverNoPackage" xml:space="preserve"><value>Falcon je priključen brez gonilnika, mapa SDK pa nima paketa gonilnika zanj. Znova namestite Force Dimension SDK.</value></data>
+  <data name="Falcon_Status_NotFound" xml:space="preserve"><value>Falcon ni bil najden. Priključite napajanje in kabel USB.</value></data>
   <data name="Falcon_PickLibrary" xml:space="preserve"><value>Izberi dhd64.dll …</value></data>
   <data name="Falcon_PickLibrary_Tooltip" xml:space="preserve"><value>Namesto vseh drugih naloži to kopijo knjižnice Force Dimension. Falcon, odprt na drugi kopiji, se zapre in znova odpre na tej. Kopije, ki jih namesti SDK, se najdejo tudi brez tega.</value></data>
   <data name="Falcon_LibraryFilter" xml:space="preserve"><value>dhd64.dll|dhd64.dll|Knjižnice (*.dll)|*.dll</value></data>
   <data name="Falcon_DownloadNotOpened_Format" xml:space="preserve"><value>Stran za prenos Falcon SDK se ni odprla: {0}.</value></data>
   <data name="Falcon_InstallDriver" xml:space="preserve"><value>Namesti gonilnik Falcon</value></data>
-  <data name="Falcon_InstallDriver_Tooltip" xml:space="preserve"><value>Namesti gonilnik Force Dimension iz mape SDK v napravo Falcon, ki ga nima. Windows te bo morda najprej vprašal, ali zaupaš podjetju Force Dimension.</value></data>
+  <data name="Falcon_InstallDriver_Tooltip" xml:space="preserve"><value>Namesti gonilnik Force Dimension iz mape SDK v napravo Falcon, ki ga nima. Windows vas bo morda najprej vprašal, ali zaupate podjetju Force Dimension.</value></data>
   <data name="Falcon_OpenDownload" xml:space="preserve"><value>Pridobi Force Dimension SDK</value></data>
-  <data name="Falcon_OpenDownload_Tooltip" xml:space="preserve"><value>V brskalniku odpre spletno stran za prenos Force Dimension SDK. PadForge naloži SDK, ki ga namestiš sam, in ga ne vsebuje.</value></data>
+  <data name="Falcon_OpenDownload_Tooltip" xml:space="preserve"><value>V brskalniku odpre spletno stran za prenos Force Dimension SDK. PadForge naloži SDK, ki ga namestite sami, in ga ne vsebuje.</value></data>
   <data name="Falcon_Reach_Format" xml:space="preserve"><value>Doseg: {0:0} mm levo in desno, {1:0} mm gor in dol, {2:0} mm noter in ven.</value></data>
-  <data name="Falcon_Calibrate_NotOpen" xml:space="preserve"><value>Umerjanje zahteva odprt Falcon. V nastavitvah vklopi Upravljaj Novint Falcon in priključi Falcon.</value></data>
+  <data name="Falcon_Calibrate_NotOpen" xml:space="preserve"><value>Umerjanje zahteva odprt Falcon. V nastavitvah vklopite Upravljaj Novint Falcon in priključite Falcon.</value></data>
   <data name="Falcon_Calibrate_Running" xml:space="preserve"><value>Premakni ročaj do vseh robov njegovega dosega …</value></data>
   <data name="Falcon_Calibrate_Done_Format" xml:space="preserve"><value>Umerjeno. {0}</value></data>
   <data name="Falcon_Calibrate_Partial_Format" xml:space="preserve"><value>Nekatere osi niso prepotovale dovolj daleč in obdržijo prejšnji doseg. {0}</value></data>
-  <data name="Falcon_Calibrate_TooSmall" xml:space="preserve"><value>Ročaj ni prepotoval dovolj daleč, zato doseg ostane nespremenjen. Med umerjanjem ga premakni do vseh robov.</value></data>
+  <data name="Falcon_Calibrate_TooSmall" xml:space="preserve"><value>Ročaj ni prepotoval dovolj daleč, zato doseg ostane nespremenjen. Med umerjanjem ga premaknite do vseh robov.</value></data>
   <data name="Falcon_Calibrate_Closed" xml:space="preserve"><value>Falcon se je zaprl, preden se je umerjanje končalo.</value></data>
   <data name="Settings_Falcon_Title" xml:space="preserve"><value>Novint Falcon</value></data>
   <data name="Settings_Falcon_Desc" xml:space="preserve"><value>Igra igre z napravo Novint Falcon prek Force Dimension SDK, ki ga namestite od podjetja Force Dimension. Ročaj je palica, štirje gumbi na ročaju so gumbi, PadForge pa vibriranje in učinke igre prenese na ročaj kot silo. Kartica Novint Falcon v razdelku Vibracije in haptika vsakega krmilnika nastavi, kakšen je občutek naprave Falcon.</value></data>
@@ -6199,11 +6199,11 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Settings_FalconTooltip" xml:space="preserve"><value>Vsak Falcon odpre prek Force Dimension dhd64.dll. Odprt Falcon pripada samo PadForge, zato ga FalconJoyForce in orodja Force Dimension ne morejo odpreti, dokler je to vklopljeno. Ko je izklopljeno, PadForge zapre vse naprave Falcon.</value></data>
   <data name="Status_FalconLibraryPicked_Format" xml:space="preserve"><value>Knjižnica Falcon je nastavljena na {0}. PadForge jo naloži v nekaj sekundah, Falcon, odprt na drugi kopiji, pa se znova odpre na tej.</value></data>
   <data name="Status_InstallingFalconDriver" xml:space="preserve"><value>Nameščanje gonilnika Force Dimension za Falcon …</value></data>
-  <data name="Status_FalconDriverPackageMissing_Format" xml:space="preserve"><value>Paket gonilnika Force Dimension za Falcon ali njegov katalog manjka: {0}. Znova namesti Force Dimension SDK.</value></data>
+  <data name="Status_FalconDriverPackageMissing_Format" xml:space="preserve"><value>Paket gonilnika Force Dimension za Falcon ali njegov katalog manjka: {0}. Znova namestite Force Dimension SDK.</value></data>
   <data name="Status_FalconNotPluggedIn" xml:space="preserve"><value>Noben Falcon ni priključen.</value></data>
-  <data name="Status_FalconOnAnotherDriver_Format" xml:space="preserve"><value>Falcon uporablja drug gonilnik ({0}), zato ga PadForge ne spreminja. Gonilnik lahko v Force Dimension zamenjaš v upravitelju naprav.</value></data>
-  <data name="Status_FalconDriverDeclined" xml:space="preserve"><value>Windows ni namestil gonilnika Force Dimension. Če Windows vpraša, ali zaupaš podjetju Force Dimension, izberi Namesti.</value></data>
-  <data name="Status_FalconDriverNotBound" xml:space="preserve"><value>Gonilnik je nameščen, vendar Falcon še ni prešel nanj. Odklopi Falcon in ga znova priključi.</value></data>
+  <data name="Status_FalconOnAnotherDriver_Format" xml:space="preserve"><value>Falcon uporablja drug gonilnik ({0}), zato ga PadForge ne spreminja. V upravitelju naprav ga lahko zamenjate z gonilnikom Force Dimension.</value></data>
+  <data name="Status_FalconDriverDeclined" xml:space="preserve"><value>Windows ni namestil gonilnika Force Dimension. Če Windows vpraša, ali zaupate podjetju Force Dimension, izberite Namesti.</value></data>
+  <data name="Status_FalconDriverNotBound" xml:space="preserve"><value>Gonilnik je nameščen, vendar Falcon še ni prešel nanj. Odklopite Falcon in ga znova priključite.</value></data>
   <data name="Pad_Falcon_Header" xml:space="preserve"><value>Novint Falcon</value></data>
   <data name="Pad_More_Falcon" xml:space="preserve"><value>Sunek, tresenje, opora, prednapetost, teža</value></data>
   <data name="Pad_Falcon_Description" xml:space="preserve"><value>PadForge izračuna vsako silo na ročaju naprave Falcon približno tisočkrat na sekundo, glede na položaj ročaja in to, kar igra predvaja. Te nastavitve pripadajo tej reži.</value></data>
@@ -6215,7 +6215,7 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Pad_Falcon_Spring" xml:space="preserve"><value>Središčna vzmet</value></data>
   <data name="Pad_Falcon_ResetSpring" xml:space="preserve"><value>Ponastavi središčno vzmet</value></data>
   <data name="Pad_Falcon_KickButton" xml:space="preserve"><value>Gumb za sunek</value></data>
-  <data name="Pad_Falcon_KickButton_Tooltip" xml:space="preserve"><value>Dokler držiš ta gumb na ročaju in še četrt sekunde po tem, vibriranje igre sune ročaj proti tebi. Ob drugih časih vibriranje ročaj trese.</value></data>
+  <data name="Pad_Falcon_KickButton_Tooltip" xml:space="preserve"><value>Dokler držite ta gumb na ročaju in še četrt sekunde po tem, vibriranje igre sune ročaj proti vam. Ob drugih časih vibriranje ročaj trese.</value></data>
   <data name="Pad_Falcon_Button1" xml:space="preserve"><value>Gumb 1</value></data>
   <data name="Pad_Falcon_Button2" xml:space="preserve"><value>Gumb 2</value></data>
   <data name="Pad_Falcon_Button3" xml:space="preserve"><value>Gumb 3</value></data>
@@ -6225,9 +6225,9 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Pad_Falcon_Shake" xml:space="preserve"><value>Moč tresenja</value></data>
   <data name="Pad_Falcon_ResetShake" xml:space="preserve"><value>Ponastavi moč tresenja</value></data>
   <data name="Pad_Falcon_BraceButton" xml:space="preserve"><value>Gumb za oporo</value></data>
-  <data name="Pad_Falcon_BraceButton_Tooltip" xml:space="preserve"><value>Dokler držiš ta gumb na ročaju, se ciljanje upočasni na 30 odstotkov za natančne popravke.</value></data>
+  <data name="Pad_Falcon_BraceButton_Tooltip" xml:space="preserve"><value>Dokler držite ta gumb na ročaju, se ciljanje upočasni na 30 odstotkov za natančne popravke.</value></data>
   <data name="Pad_Falcon_PreloadButton" xml:space="preserve"><value>Gumb za prednapetost</value></data>
-  <data name="Pad_Falcon_PreloadButton_Tooltip" xml:space="preserve"><value>Dokler držiš ta gumb na ročaju, stalen potisk 1.6 N obremeni ročaj, kar zgladi majhne popravke.</value></data>
+  <data name="Pad_Falcon_PreloadButton_Tooltip" xml:space="preserve"><value>Dokler držite ta gumb na ročaju, stalen potisk 1.6 N obremeni ročaj, kar zgladi majhne popravke.</value></data>
   <data name="Pad_Falcon_Gravity" xml:space="preserve"><value>Kompenzacija teže</value></data>
   <data name="Pad_Falcon_Gravity_Tooltip" xml:space="preserve"><value>Kolikšen del teže ročaja drži naprava Falcon, v odstotkih standardne gravitacije.</value></data>
   <data name="Pad_Falcon_ResetGravity" xml:space="preserve"><value>Ponastavi kompenzacijo teže</value></data>
@@ -6236,7 +6236,7 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Pad_Falcon_NewtonsUnit" xml:space="preserve"><value>N</value></data>
   <data name="Pad_Falcon_ResetForceCap" xml:space="preserve"><value>Ponastavi omejitev sile</value></data>
   <data name="Falcon_Calibrate" xml:space="preserve"><value>Umeri doseg</value></data>
-  <data name="Falcon_Calibrate_Tooltip" xml:space="preserve"><value>Izmeri, kako daleč potuje ročaj. Premakni ga do vseh robov dosega v štirih sekundah, kolikor traja pometanje. Sile medtem mirujejo.</value></data>
+  <data name="Falcon_Calibrate_Tooltip" xml:space="preserve"><value>Izmeri, kako daleč potuje ročaj. Premaknite ga do vseh robov dosega v štirih sekundah, kolikor traja pometanje. Sile medtem mirujejo.</value></data>
   <data name="DeviceType_GameTelemetry" xml:space="preserve"><value>Telemetrija iger</value></data>
   <data name="DeviceType_TwitchChat" xml:space="preserve"><value>Klepet Twitch</value></data>
   <data name="DeviceType_Program" xml:space="preserve"><value>Program</value></data>
@@ -6277,7 +6277,7 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="TwitchChat_Status_Connecting_Format" xml:space="preserve"><value>Povezovanje s klepetom kanala {0}…</value></data>
   <data name="TwitchChat_Status_Reading_Format" xml:space="preserve"><value>Branje klepeta kanala {0}.</value></data>
   <data name="TwitchChat_Status_Retrying_Format" xml:space="preserve"><value>Klepeta kanala {0} ni mogoče doseči. Poskus se ponovi.</value></data>
-  <data name="TwitchChat_Status_NoChat_Format" xml:space="preserve"><value>Twitch nima klepeta za {0}. Preveri ime kanala.</value></data>
+  <data name="TwitchChat_Status_NoChat_Format" xml:space="preserve"><value>Twitch nima klepeta za {0}. Preverite ime kanala.</value></data>
   <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>Pavza.</value></data>
   <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>Ta naslov dodajte v OBS kot vir brskalnika.</value></data>
   <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>Slika potrebuje Spletni krmilnik in njegov navaden naslov HTTP. Vklopite Streži tudi navaden HTTP na strani Spletni krmilnik, pod Več. Samo ta računalnik zadostuje za OBS na tem računalniku.</value></data>
@@ -6468,7 +6468,7 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="KeyboardScreen_Hint_ProfileNumber_Overlay" xml:space="preserve"><value>Prekrivni prikaz prikazuje mesto aktivnega profila na seznamu profilov. Privzeti profil je 0.</value></data>
   <data name="KeyboardScreen_Hint_ProfilePicture_Overlay" xml:space="preserve"><value>Prekrivni prikaz prikazuje sliko aktivnega profila ali njegovo ime, če slike nima. Vsak profil ima svojo sliko.</value></data>
   <data name="KeyboardScreen_Hint_Clock_Overlay" xml:space="preserve"><value>Prekrivni prikaz prikazuje trenutni čas.</value></data>
-  <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>Prekrivni prikaz prikazuje ure in minute od vklopa aktivnega profila. Profil, vezan na program igre, se vklopi ob zagonu igre, zato štetje velja za to sejo. Pri privzetem profilu šteje od zagona pogona.</value></data>
+  <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>Prekrivni prikaz prikazuje ure in minute od vklopa aktivnega profila. Profil, vezan na program igre, se vklopi ob zagonu igre, zato štetje velja za to sejo. Pri privzetem profilu šteje od zagona mehanizma.</value></data>
   <data name="KeyboardScreen_Hint_Picture_Overlay" xml:space="preserve"><value>Prekrivni prikaz prikazuje izbrano sliko, prilagojeno tako, da zapolni njegovo okno, pri čemer ohrani razmerja. Pri povečavi nad 100 odstotki prikaže del slike, na primer zemljevida. Ta del premakne makro Premakni sliko zaslona tipkovnice, premakne pa ga tudi vlečenje z levim miškinim gumbom, medtem ko je PadForge v ospredju.</value></data>
   <data name="KeyboardScreen_Hint_Stopwatch_Overlay" xml:space="preserve"><value>Prekrivni prikaz prikazuje štoparico, ki jo makro Štoparica zažene, začasno ustavi in ponastavi. To je ista štoparica, kot jo prikazuje vsak tipkovnični zaslon.</value></data>
   <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>Prekrivni prikaz prikazuje barvo svetlobnega traku na krmilniku DualShock 4 ali DualSense v reži, ki jo izberete tukaj, ali v najnižji reži z barvo. Dokler barva ne doseže svetlobnega traku, ne prikaže ničesar.</value></data>
@@ -6568,13 +6568,13 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD hrani svoje merilne križe v lastnih nastavitvah, ne v konfiguraciji. Svojega nastavite na strani Merilni križ.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Tresenje in drhtenje palčke se ni preneslo.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Analogne točke aktivacije tipk se niso prenesle.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD je ta krmilnik prek adapterja poslal na drugo napravo. PadForge ga predvaja na tem računalniku, Oddaljena povezava pa ga pošlje na drug računalnik, na katerem teče PadForge.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD je ta krmilnik prek adapterja poslal na drugo napravo. PadForge ga uporablja na tem računalniku, Oddaljena povezava pa ga pošlje na drug računalnik, na katerem teče PadForge.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge bere dve palčki, ta pa omenja tretjo.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Posnemanje volana se ni preneslo. Volan preslikajte v razdelku Preslikave.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Ta profil omenja posebno dejanje, ki manjka v datoteki Actions.xml poleg mape Profiles: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Ta nastavitev se ni prenesla: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD je tem vnosom preprečil dostop do sistema Windows. Na strani Naprave vklopite Zadrži preslikane vnose za {0}, kar zadrži vnose, ki jih preslika ta profil.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Potrdi se, ko se palčka vrne v sredino ali ko se plast konča. Gumb Uveljavi iz reWASD se ne uporablja.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Potrdi se, ko upravljalni vnos spustite ali ko se plast konča. Gumb Uveljavi iz reWASD se ne uporablja.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Ta datoteka ločuje dva krmilnika. V PadForge te preslikave sproži kateri koli krmilnik na reži.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Hitrost premikanja ali sunek se nista prenesla.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Ti se niso prenesli. Nastavite jih v razdelku Gibanje in dotik.</value></data>
@@ -6762,7 +6762,7 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Kateri koli vnos na napravi, dodeljeni tej reži, vključno s kretnjo na sledilni ploščici ali celico menija, ali dva hkrati držana. Isti vnos tipkovnico tudi zapre, razen če ga uporablja tudi kakšen kontrolnik tipkovnice. Prazno pomeni, da je ne odpre noben njen lasten vnos.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Ponastavi „Odpre se z“</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Odpri za besedilna polja</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>V aplikacijah Windows in brskalnikih, brez gumba. Igre rišejo lastna besedilna polja, zato se v igri odpre z zgornjim vnosom ali z njegovo plastjo, ko je vklopljeno „Plast drži meni odprt“.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>V aplikacijah Windows in brskalnikih, brez gumba. Igre rišejo lastna besedilna polja, ki tipkovnice ne odprejo.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Smerni križ</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Akcijski gumbi</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Kontrolniki tipkovnice</value></data>
@@ -7385,9 +7385,9 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>vsaka smer je držana, dokler je pritisnjena (analogna emulacija pri Steam jo vklaplja in izklaplja v pulzih, daljših, čim dlje je pritisnjena)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>aktivator z rahlim pritiskom na vnosu brez analognega odčitka (Steam ga nikoli ne sproži)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>V reWASD {0} še vedno doseže Windows, ker ga datoteka preslika brez preklica preslikave. Če je vklopljeno Zadrži preslikane vnose, ga PadForge zadrži.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Njegovi podmeniji so postali samostojni meniji. Vsak se odpre, ko palico spustite na njegovi reži.</value></data>
-  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows oblikuje {0} radialne palčke glede na kot potiska. Kartica nastavitev palčke v PadForge raven potisk odigra enako, diagonalnega pa drugače.</value></data>
-  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows mrtvo območje žiroskopa na vsaki osi prilagodi glede na kot gibanja. PadForge na vsaki osi odvzame celotno mrtvo območje, zato raven premik odigra enako, počasen diagonalen pa se začne pozneje.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Njegovi podmeniji so postali samostojni meniji. Vsak se odpre, ko upravljalni vnos spustite na njegovi reži.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows oblikuje {0} radialne palčke glede na kot potiska. Kartica nastavitev palčke v PadForge raven potisk obravnava enako, diagonalnega pa drugače.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows mrtvo območje žiroskopa na vsaki osi prilagodi glede na kot gibanja. PadForge na vsaki osi odvzame celotno mrtvo območje, zato raven premik obravnava enako, počasen diagonalen pa se začne pozneje.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Plasti {0} nastavijo različno, zato vsaka obdrži svoje nastavitve, krivulja pa se prenese kot najbližja potenčna krivulja.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX to shranjuje kot {0} in ne objavlja, kaj te številke pomenijo.</value></data>
   <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX za to ne podaja enote, zato PadForge uporabi svojo.</value></data>

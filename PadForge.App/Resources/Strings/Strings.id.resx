@@ -464,7 +464,7 @@
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Port, DSX.exe pengganti</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Port, Kecepatan penuh, Format kustom</value></data>
   <data name="Extras_More_Automation" xml:space="preserve"><value>Asisten lain, asisten di web dan di jaringan ini</value></data>
-  <data name="Extras_PageLine_HeadTracking" xml:space="preserve"><value>Lihat sekeliling dengan head tracker atau headset VR sementara kedua jempol tetap di tombol.</value></data>
+  <data name="Extras_PageLine_HeadTracking" xml:space="preserve"><value>Lihat sekeliling dengan pelacak kepala atau headset VR sementara kedua jempol tetap di tombol.</value></data>
   <data name="Extras_PageLine_GameTelemetry" xml:space="preserve"><value>Petakan kecepatan, pedal, dan gigi yang dikirim game balap, seperti input lainnya.</value></data>
   <data name="Extras_PageLine_MotionServer" xml:space="preserve"><value>Kirim gerakan kontroler ke emulator yang membaca sumber gerak DSU.</value></data>
   <data name="Extras_PageLine_GameMods" xml:space="preserve"><value>Ambil efek pelatuk adaptif dan lampu dari mod game yang dibuat untuk DSX.</value></data>
@@ -1070,7 +1070,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>dan {0} lagi</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} dari {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Tanpa jawaban dalam {0}, dianggap tidak.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Berfungsi dengan OpenTrack dan pelacak apa pun yang mengirim output UDP-nya atau menulis memori bersama FreeTrack 2.0, serta dengan runtime OpenXR di komputer ini yang dapat menjalankan sesi di latar belakang.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Berfungsi dengan OpenTrack dan pelacak apa pun yang mengirim output UDP OpenTrack atau menulis memori bersama FreeTrack 2.0, serta dengan runtime OpenXR di komputer ini yang dapat menjalankan sesi di latar belakang.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Baca tombol G-key Logitech</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Membaca tombol G-key melalui SDK G-key Logitech. Logitech Gaming Software 8.55 atau yang lebih baru harus berjalan. Di perangkat lunak itu, seret perintah G-key ke setiap tombol dalam profil PadForge. Jadikan profil itu persisten, atau tombol-tombol tersebut hanya sampai ke PadForge selama jendelanya berada di depan. Mouse G600 atau G300 juga harus keluar dari mode memori on-board.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>SDK G-key Logitech tidak ada di komputer ini. SDK tersebut terinstal bersama Logitech Gaming Software 8.55 atau yang lebih baru.</value></data>
@@ -1223,7 +1223,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge tetap berjalan saat Anda mengeklik Tutup atau menekan Alt+F4. Gunakan Keluar di menu baki sistem untuk keluar.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Menaruh PadForge di area pemberitahuan saat Anda memperkecil jendela, bukan di bilah tugas.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge dimulai di baki sistem, atau diperkecil di bilah tugas saat Perkecil ke baki sistem nonaktif. PadForge berjalan dan memetakan seperti biasa.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Mulai PadForge secara otomatis saat Anda masuk ke Windows. Selama ini aktif, PadForge juga dimulai tanpa permintaan Windows dari pintasan, skrip, atau program lain.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Mulai PadForge secara otomatis saat Anda masuk ke Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge berjalan dari {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge tidak dapat membuat kunci yang membatasinya pada satu salinan yang berjalan, jadi PadForge tidak dimulai.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Selalu tampilkan di baki sistem</value></data>
@@ -1688,9 +1688,9 @@ Salinan versi sebelumnya ada di folder ini: {1}</value></data>
   <data name="FlydigiScreen_Fit_Stretch" xml:space="preserve"><value>Regangkan ke layar</value></data>
   <data name="FlydigiScreen_PictureFilter" xml:space="preserve"><value>Gambar (*.png, *.jpg, *.bmp, *.gif)|*.png;*.jpg;*.jpeg;*.bmp;*.gif|Semua file (*.*)|*.*</value></data>
   <data name="FlydigiScreen_Send" xml:space="preserve"><value>Kirim</value></data>
-  <data name="FlydigiScreen_Size_Format" xml:space="preserve"><value>Bingkai: {0}. Pengiriman memakan waktu sekitar {1}.</value></data>
-  <data name="FlydigiScreen_Cut_Format" xml:space="preserve"><value>Kontroler hanya menerima maksimal {0} bingkai, jadi {1} bingkai terakhir dihilangkan.</value></data>
-  <data name="FlydigiScreen_Cut_One_Format" xml:space="preserve"><value>Kontroler hanya menerima maksimal {0} bingkai, jadi bingkai terakhir dihilangkan.</value></data>
+  <data name="FlydigiScreen_Size_Format" xml:space="preserve"><value>Frame: {0}. Pengiriman memakan waktu sekitar {1}.</value></data>
+  <data name="FlydigiScreen_Cut_Format" xml:space="preserve"><value>Kontroler hanya menerima maksimal {0} frame, jadi {1} frame terakhir dihilangkan.</value></data>
+  <data name="FlydigiScreen_Cut_One_Format" xml:space="preserve"><value>Kontroler hanya menerima maksimal {0} frame, jadi frame terakhir dihilangkan.</value></data>
   <data name="FlydigiScreen_Note_Serial" xml:space="preserve"><value>Sambungkan kontroler dengan kabel. Kontroler restart sendiri sekitar 15 detik setelah gambar masuk.</value></data>
   <data name="FlydigiScreen_Note_Apex4" xml:space="preserve"><value>Sambungkan kontroler dengan kabel. Untuk pengiriman, PadForge mengalihkannya ke mode Xbox dan memindahkannya dari driver Xbox Windows ke WinUSB, lalu mengembalikan keduanya.</value></data>
   <data name="FlydigiScreen_Apex4Confirm" xml:space="preserve"><value>PadForge akan mengalihkan kontroler ke mode Xbox, memindahkannya ke WinUSB untuk pengiriman, lalu mengembalikannya ke driver Xbox Windows dan mengalihkannya kembali ke mode DInput. Cabut dulu semua kontroler Xbox 360 lainnya. Kirim sekarang?</value></data>
@@ -1716,7 +1716,7 @@ Salinan versi sebelumnya ada di folder ini: {1}</value></data>
   <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows tidak berhasil memindahkan kontroler ke WinUSB, jadi tidak ada yang terkirim. Alihkan kembali ke mode DInput dengan sakelarnya sendiri.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>Dihentikan. Matikan lalu nyalakan kontroler dengan sakelarnya sendiri sebelum mengirim lagi.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>Port layar tidak dapat dibuka, jadi tidak ada yang terkirim. Matikan lalu nyalakan kontroler dengan sakelarnya sendiri, lalu kirim lagi.</value></data>
-  <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Gambar ini memiliki lebih banyak bingkai daripada yang dapat ditampung layar kontroler ini.</value></data>
+  <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>Gambar ini memiliki lebih banyak frame daripada yang dapat ditampung layar kontroler ini.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>Sebuah gambar sedang dikirim ke kontroler ini. Tunggu sampai selesai.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>Layar meminta gambar di alamat yang tidak ditulisi PadForge, jadi tidak ada yang terkirim. Matikan lalu nyalakan kontroler dengan sakelarnya sendiri, lalu kirim lagi.</value></data>
   <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Gambar sudah terkirim, tetapi kontroler tidak kembali ke mode DInput. Kembalikan dengan sakelarnya sendiri.</value></data>
@@ -2071,8 +2071,8 @@ Salinan versi sebelumnya ada di folder ini: {1}</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Pencahayaan</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Pencahayaan</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Atur warna dasar bilah lampu dan perilaku audio pada kontroler fisik yang ditetapkan. Penulisan dari game selalu diutamakan. Pengaturan pengguna berlaku saat tidak ada game yang mengendalikan bilah lampu.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Selama diatur ke Nomor pemain, gamepad yang diam menampilkan identitas pemain kontroler virtualnya: warna pemain Sony pada bilah lampu (1 biru, 2 merah, 3 hijau, 4 merah muda) dan titik pemain yang sesuai pada DualSense. Setiap perangkat pada kontroler virtual yang sama menampilkan nomor yang sama. Game mengambil alih setiap kali menulis pencahayaan. Mode lain yang diatur di sini menggantikan warna pemain, dan Nonaktif membuat lampu padam sepenuhnya.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Atur warna dasar bilah lampu dan perilaku audio pada kontroler fisik yang ditetapkan. Pengaturan pengguna berlaku saat tidak ada game yang mengendalikan bilah lampu.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Selama diatur ke Nomor pemain, gamepad yang diam menampilkan identitas pemain kontroler virtualnya: warna pemain Sony pada bilah lampu (1 biru, 2 merah, 3 hijau, 4 merah muda) dan titik pemain yang sesuai pada DualSense. Setiap perangkat pada kontroler virtual yang sama menampilkan nomor yang sama. Mode lain yang diatur di sini menggantikan warna pemain, dan Nonaktif membuat lampu padam sepenuhnya.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Kontroler virtual ini menerangi perangkat dengan mode yang sama seperti bilah lampu DualSense, diatur di sini khusus untuk kontroler ini. Pada kontroler virtual PlayStation, game yang menulis ke bilah lampu mengambil alih seperti halnya pada DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Kendalikan pencahayaan perangkat ini</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Kendali pencahayaan</value></data>
@@ -2125,7 +2125,7 @@ Salinan versi sebelumnya ada di folder ini: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>mousepad, headset, dan dudukan headset</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Game mengambil alih setiap kali menulis pencahayaan.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Pertahankan warna game</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Berapa lama perangkat ini mempertahankan pencahayaan yang diatur game, dihitung dari output terakhir game dalam bentuk apa pun, termasuk getaran. Setelah itu warna pemain kembali. "Sampai game ditutup" mempertahankannya sampai program game berakhir. Jika PadForge tidak dapat mengetahui program mana itu, pencahayaan dipertahankan selama 15 detik.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Berapa lama perangkat ini mempertahankan pencahayaan yang diatur game, dihitung dari output terakhir game dalam bentuk apa pun, termasuk getaran. Setelah itu warna pemain kembali. "Sampai game ditutup" mempertahankannya selama program game berjalan, dan setidaknya selama 15 detik setelah output terakhir game. Jika PadForge tidak dapat mengetahui program mana itu, pencahayaan dipertahankan selama 15 detik tersebut.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Sampai game ditutup</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Masukkan warna heksa enam digit (RRGGBB atau #RRGGBB), lalu tekan Enter atau klik di tempat lain untuk menerapkannya.</value></data>
@@ -3263,9 +3263,9 @@ Salinan versi sebelumnya ada di folder ini: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Akselerasi</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Gain yang bergantung pada laju. 0 = nonaktif (penskalaan linear). Nilai lebih tinggi membiarkan gerakan lambat diteruskan tanpa perubahan sekaligus memperkuat gerakan cepat. Berguna untuk memadukan bidikan presisi dengan putaran cepat.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Kurva output</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Membentuk ulang respons. Linear = diteruskan apa adanya. Agresif = x² (lambat tetap lambat, cepat diperkuat). Santai = √x (lambat diperkuat, cepat tersaturasi). Lebar / Ekstra lebar (ExtraWide) berada di antara agresif dan tersaturasi. Bekerja bersama Akselerasi.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Membentuk ulang respons. Linear = diteruskan apa adanya. Agresif = x² (lambat tetap lambat, cepat diperkuat). Santai = √x (lambat diperkuat, cepat tersaturasi). Lebar / Ekstra lebar berada di antara agresif dan tersaturasi. Bekerja bersama Akselerasi.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Satuan</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Tampilan satuan sensitivitas. Pengali adalah skala × internal (1 = nilai dasar). Derajat per putaran layar (DegPerScreenTurn) bergaya Steam: derajat rotasi fisik kontroler per satu putaran layar penuh.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Tampilan satuan sensitivitas. Pengali adalah skala × internal (1 = nilai dasar). Derajat per putaran layar bergaya Steam: derajat rotasi fisik kontroler per satu putaran layar penuh.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Ambang batas bidik mudah</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Defleksi stik aktivasi (0–100%) yang di bawahnya output giroskop dinolkan. 0 = selalu aktif. Rasa "giroskop aktif saat membidik" ala Steam. Giroskop hanya bekerja saat pengguna mendorong stik itu melewati ambang batas.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Giroskop</value></data>
@@ -4451,7 +4451,7 @@ PadForge tidak dapat menulis rinciannya ke crash.log di samping PadForge.exe. Un
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Pilih file suara untuk paket</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Makro yang dipicu sel ini. Mode pemicu milik makro itu sendiri berlaku selama sel ini dipicu.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menu yang dibuka sel ini. Menu ini tertutup, dan menu yang dipilih terbuka seolah-olah Dibuka dengan miliknya telah ditekan. Menu yang dipilih tertutup sesuai pengaturannya sendiri. Selama lapisannya tidak aktif, sel ini tidak melakukan apa pun.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menu yang dibuka sel ini. Menu ini tertutup, dan menu yang dipilih terbuka seolah-olah Dibuka dengan miliknya telah ditekan. Menu yang dipilih tertutup sesuai pengaturannya sendiri. Selama lapisannya tidak aktif, sel ini tidak melakukan apa pun. Cincin radial, Kisi sentuh, atau Hotbar hanya terbuka jika ada perangkat di slot ini yang dapat mengendalikannya.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Pilih ikon sel ini: emoji, entri dari paket ikon, atau file gambar.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Tanpa ikon</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Pilih ikon</value></data>
@@ -4635,7 +4635,7 @@ PadForge tidak dapat menulis rinciannya ke crash.log di samping PadForge.exe. Un
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions, dan DependencyInjection.Abstractions, yang menjadi dasar MCP C# SDK, oleh Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Referensi Remote Play</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Cara Remote Play mengirim gambar dan suara, menerima input, dan tersambung, dibaca dari Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) beserta nICEr miliknya (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause), dan ZeroTier (MPL-2.0). Hanya dokumentasi, tidak ada kode yang disertakan.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Cara Remote Play mengirim gambar dan suara, menerima input, dan tersambung, dibaca dari Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) beserta nICEr miliknya (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause), dan ZeroTier (MPL-2.0). Hanya dokumentasi, tidak ada kode yang disertakan.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Referensi RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Overlay yang ditampilkan lewat RivaTuner Statistics Server, ditulis dalam tata letak RTSSSharedMemory.h milik RivaTuner SDK (tanpa lisensi yang dipublikasikan) seperti yang ditulis CapFrameX (MIT) dan RTSSSharedMemoryNET (LGPL-3.0), dan seperti yang dijalankan Handheld Companion dan steam-deck-tools (CC BY-NC-SA 4.0). Hanya dokumentasi, tidak ada kode yang disertakan.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Referensi penanda tangan program</value></data>
@@ -4912,7 +4912,7 @@ PadForge tidak dapat menulis rinciannya ke crash.log di samping PadForge.exe. Un
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Ganti ke lapisan {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Memindahkan slot ini ke lapisan shift yang dipilih. Lapisan tetap aktif sampai ada pergantian lain, aktivator Kunci atau Gilir, atau pergantian profil. Dasar mengembalikan ke lapisan dasar. Batasi makro ini pada suatu lapisan di atas agar tombol yang sama berpindah secara berbeda di tiap lapisan.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Buka menu: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Membuka salah satu menu slot ini seolah-olah Dibuka dengan miliknya telah ditekan. Menu yang sedang terbuka di slot ini tertutup, dan menu yang baru tertutup sesuai pengaturannya sendiri. Selama lapisannya tidak aktif, tidak terjadi apa pun.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Membuka salah satu menu slot ini seolah-olah Dibuka dengan miliknya telah ditekan. Menu yang sedang terbuka di slot ini tertutup, dan menu yang baru tertutup sesuai pengaturannya sendiri. Selama lapisannya tidak aktif, tidak terjadi apa pun. Cincin radial, Kisi sentuh, atau Hotbar hanya terbuka jika ada perangkat di slot ini yang dapat mengendalikannya.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED tombol Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Nyala tombol Guide atau Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Kecerahan tombol Guide atau Home yang menyala. Kontroler Xbox One dan yang lebih baru menerimanya lewat USB. Steam Controller 2015 menerimanya pada sambungan apa pun, dan semua Steam Controller berbagi satu kecerahan. Switch Pro Controller dan Joy-Con kanan (sendiri, berpasangan, atau di charging grip) menerimanya pada sambungan apa pun.</value></data>
@@ -6266,11 +6266,11 @@ Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerluk
   <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>Anda, moderator Anda, atau dua penonton lain</value></data>
   <data name="TwitchChat_Pause" xml:space="preserve"><value>Jeda</value></data>
   <data name="TwitchChat_Resume" xml:space="preserve"><value>Lanjutkan</value></data>
-  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Menghentikan perintah yang sedang dimainkan, mengosongkan antrean, dan mengabaikan perintah chat sampai Anda melanjutkan.</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Menghentikan perintah yang sedang dijalankan, mengosongkan antrean, dan mengabaikan perintah chat sampai Anda melanjutkan.</value></data>
   <data name="TwitchChat_Skip" xml:space="preserve"><value>Lewati</value></data>
-  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Menghentikan perintah yang sedang dimainkan. Perintah berikutnya dalam antrean dimulai.</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Menghentikan perintah yang sedang dijalankan. Perintah berikutnya dalam antrean dimulai.</value></data>
   <data name="TwitchChat_ClearLine" xml:space="preserve"><value>Kosongkan antrean</value></data>
-  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Membuang perintah yang menunggu dalam antrean. Perintah yang sedang dimainkan diselesaikan.</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Membuang perintah yang menunggu dalam antrean. Perintah yang sedang dijalankan diselesaikan.</value></data>
   <data name="TwitchChat_EndClaim" xml:space="preserve"><value>Akhiri klaim</value></data>
   <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>Mengakhiri kendali penuh yang diambil penonton dengan !claim.</value></data>
   <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>Masukkan nama kanal Anda.</value></data>
@@ -6281,7 +6281,7 @@ Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerluk
   <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>Dijeda.</value></data>
   <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>Tambahkan alamat ini ke OBS sebagai browser source.</value></data>
   <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>Gambar ini memerlukan Kontroler web beserta alamat HTTP biasanya. Aktifkan Sajikan juga HTTP biasa di halaman Kontroler web, di bawah Lainnya. Hanya PC ini sudah cukup untuk OBS di PC ini.</value></data>
-  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Penonton bergiliran dengan !claim dan melewati perintah dengan !skip. 20 perintah terbaru menunggu dalam antrean, dan satu perintah dimainkan paling lama 10 detik.</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Penonton bergiliran dengan !claim dan melewati perintah dengan !skip. 20 perintah terbaru menunggu dalam antrean, dan satu perintah dijalankan paling lama 10 detik.</value></data>
   <data name="TwitchChat_ManageButton" xml:space="preserve"><value>Kelola perintah chat</value></data>
   <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>Perintah chat</value></data>
   <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>Setiap kata adalah tombol pada baris Chat Twitch. Penonton mengetiknya dengan tanda seru.</value></data>
@@ -6568,13 +6568,13 @@ Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerluk
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD menyimpan crosshair di pengaturannya sendiri, bukan di konfigurasi. Atur milik Anda di halaman Crosshair.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Jitter dan guncangan stik tidak terbawa.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Titik aktuasi tombol analog tidak terbawa.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD mengirim kontroler ini ke perangkat lain melalui adaptor. PadForge memainkannya di PC ini, dan Tautan Jarak Jauh mengirimkannya ke PC lain yang menjalankan PadForge.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD mengirim kontroler ini ke perangkat lain melalui adaptor. PadForge menggunakannya di PC ini, dan Tautan Jarak Jauh mengirimkannya ke PC lain yang menjalankan PadForge.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge membaca dua stik, dan ini menyebut stik ketiga.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Emulasi setir tidak terbawa. Petakan setir di bagian Pemetaan.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Profil ini menyebut aksi khusus yang tidak ada di Actions.xml di samping folder Profiles-nya: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Pengaturan ini tidak terbawa: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD mencegah input ini mencapai Windows. Aktifkan Serap input yang dipetakan untuk {0} di halaman Perangkat, yang mencegah input yang dipetakan profil ini.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Dikonfirmasi saat stik kembali ke tengah atau lapisan berakhir. Tombol Terapkan milik reWASD tidak digunakan.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Dikonfirmasi saat Anda melepaskan input atau saat lapisan berakhir. Tombol Terapkan milik reWASD tidak digunakan.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>File ini memisahkan dua kontroler. Di PadForge, kontroler mana pun pada slot memicu pemetaan ini.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Kecepatan gerak atau flick tidak terbawa.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Ini tidak terbawa. Atur di bagian Gerak dan sentuhan.</value></data>
@@ -6762,7 +6762,7 @@ Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerluk
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Input apa pun pada perangkat yang ditetapkan ke slot ini, termasuk gestur panel sentuh atau sel menu, atau dua input yang ditahan bersamaan. Input yang sama menutup keyboard, kecuali kontrol keyboard juga memakainya. Kosong berarti tidak ada input tersendiri yang membukanya.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Atur ulang Dibuka dengan</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Buka untuk kotak teks</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Di aplikasi Windows dan browser, tanpa tombol. Game menggambar kotak teksnya sendiri, jadi di dalam game keyboard terbuka dengan input di atas, atau dengan lapisannya saat Lapisan menahan menu tetap terbuka aktif.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Di aplikasi Windows dan browser, tanpa tombol. Game menggambar kotak teksnya sendiri, yang tidak membuka keyboard.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Tombol depan</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Kontrol keyboard</value></data>
@@ -7385,7 +7385,7 @@ Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerluk
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>setiap arah ditahan selama didorong (emulasi analog Steam menyalakan dan mematikannya berulang, dengan denyut yang makin panjang semakin jauh didorong)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>aktivator tekan ringan pada input tanpa pembacaan analog (Steam tidak pernah memicunya)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Di reWASD, {0} tetap mencapai Windows karena file memetakannya tanpa unmap. Dengan Serap input yang dipetakan aktif, PadForge menahannya.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Submenunya menjadi menu tersendiri. Masing-masing terbuka saat Anda melepaskan stik pada slotnya.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Submenunya menjadi menu tersendiri. Masing-masing terbuka saat Anda melepaskan input pada slotnya.</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows membentuk {0} stik radial menurut sudut dorongan. Kartu stik PadForge memperlakukan dorongan lurus dengan cara yang sama dan dorongan diagonal dengan cara berbeda.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows menyesuaikan zona mati giroskop pada tiap sumbu menurut sudut gerakan. PadForge mengurangi seluruh zona mati pada tiap sumbu, jadi gerakan lurus berperilaku sama dan gerakan diagonal yang lambat mulai bergerak lebih lambat.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Lapisan menyetel {0} secara berbeda, sehingga masing-masing mempertahankan penyetelannya sendiri, dan kurvanya diterapkan sebagai kurva pangkat terdekat.</value></data>

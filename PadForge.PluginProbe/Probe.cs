@@ -21,7 +21,9 @@ namespace PadForge.PluginProbe
     /// for that long and ends at once (<see cref="Linger"/>), and
     /// <c>sleep &lt;ms&gt;</c> is that child.
     /// <c>launch &lt;ms&gt;</c> is a launcher that stays open beside the
-    /// program it started (<see cref="Launch"/>).
+    /// program it started (<see cref="Launch"/>), and <c>relay &lt;ms&gt;</c>
+    /// one whose game comes through another program
+    /// (<see cref="Relay"/>).
     /// <c>startup &lt;file&gt;</c> writes the flags it was started with
     /// (<see cref="Startup"/>).
     /// <c>ask &lt;pipe&gt; &lt;line&gt;</c> sends one line to a pipe of a
@@ -39,6 +41,7 @@ namespace PadForge.PluginProbe
             if (args.Length > 1 && args[0] == "serve") return Serve(args[1]);
             if (args.Length > 1 && args[0] == "linger" && int.TryParse(args[1], out int lingerMs)) return Linger(lingerMs);
             if (args.Length > 1 && args[0] == "launch" && int.TryParse(args[1], out int launchMs)) return Launch(launchMs);
+            if (args.Length > 1 && args[0] == "relay" && int.TryParse(args[1], out int relayMs)) return Relay(relayMs);
             if (args.Length > 1 && args[0] == "sleep" && int.TryParse(args[1], out int sleepMs))
             {
                 Thread.Sleep(sleepMs);
@@ -206,12 +209,33 @@ namespace PadForge.PluginProbe
             return 0;
         }
 
+        /// <summary>
+        /// A launcher whose game comes through another program: it starts
+        /// itself again as a <see cref="Launch"/>, writes the id of that
+        /// process and of the game it started, and sleeps for
+        /// <paramref name="ms"/> milliseconds beside them.
+        /// </summary>
+        private static int Relay(int ms)
+        {
+            var psi = Itself("launch", ms);
+            psi.RedirectStandardOutput = true;
+            using var between = System.Diagnostics.Process.Start(psi)!;
+            string? game = between.StandardOutput.ReadLine();
+            Console.WriteLine(between.Id.ToString(System.Globalization.CultureInfo.InvariantCulture) + " " + game);
+            Console.Out.Flush();
+            Thread.Sleep(ms);
+            return 0;
+        }
+
         private static System.Diagnostics.Process StartSleeper(int ms)
+            => System.Diagnostics.Process.Start(Itself("sleep", ms))!;
+
+        private static System.Diagnostics.ProcessStartInfo Itself(string mode, int ms)
         {
             var psi = new System.Diagnostics.ProcessStartInfo(Environment.ProcessPath!) { UseShellExecute = false };
-            psi.ArgumentList.Add("sleep");
+            psi.ArgumentList.Add(mode);
             psi.ArgumentList.Add(ms.ToString(System.Globalization.CultureInfo.InvariantCulture));
-            return System.Diagnostics.Process.Start(psi)!;
+            return psi;
         }
 
         private static void Write(Stream stream, string text)

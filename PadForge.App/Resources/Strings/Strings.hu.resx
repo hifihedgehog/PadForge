@@ -475,7 +475,7 @@
   <data name="Extras_Note_GameTelemetry" xml:space="preserve"><value>Az értékeket az [Eszközök] oldal Játéktelemetria sora adja. Képezze le őket egy kontroller Hozzárendelések szakaszában, vagy használja őket makrók indítására.</value></data>
   <data name="Extras_Note_Overlays" xml:space="preserve"><value>Egy menü saját helyét, méretét és átlátszatlanságát magán a menün lehet beállítani, egy kontroller [Makrók és menük] szakaszában.</value></data>
   <data name="Extras_HeadTracking_Sources" xml:space="preserve"><value>Források</value></data>
-  <data name="Extras_HeadTracking_UdpHint" xml:space="preserve"><value>OpenTrack és minden program, amely UDP-formátumban küld.</value></data>
+  <data name="Extras_HeadTracking_UdpHint" xml:space="preserve"><value>OpenTrack és minden program, amely az OpenTrack UDP-formátumában küld.</value></data>
   <data name="Extras_HeadTracking_Range" xml:space="preserve"><value>Tartomány</value></data>
   <data name="Extras_HeadTracking_AxisNote" xml:space="preserve"><value>Tengelyenkénti tartomány. A nulla a fenti tartományt követi.</value></data>
   <data name="Extras_GameTelemetry_UnknownGames" xml:space="preserve"><value>A PadForge által nem ismert játékok</value></data>
@@ -713,7 +713,7 @@
   <data name="Extras_Automation_Level_Read" xml:space="preserve"><value>Olvasás</value></data>
   <data name="Extras_Automation_Level_SendInputs" xml:space="preserve"><value>Bemenetek küldése</value></data>
   <data name="Extras_Automation_Level_ChangeSettings" xml:space="preserve"><value>Beállítások módosítása</value></data>
-  <data name="Extras_Automation_LevelLine_Commands" xml:space="preserve"><value>A programok válthatnak profilt és elengedhetik azt, elindíthatják és leállíthatják a motort, be- és kikapcsolhatják a virtuális kontrollereket, megjeleníthetik és elrejthetik az ablakot, bezárhatják a PadForge-ot, megkérdezhetik, mi fut éppen, menthetnek diagnosztikai pillanatképet, valamint elindíthatnak, leállíthatnak és megjelölhetnek egy hibafelvételt.</value></data>
+  <data name="Extras_Automation_LevelLine_Commands" xml:space="preserve"><value>A programok válthatnak profilt és elengedhetik azt, elindíthatják és leállíthatják a motort, be- és kikapcsolhatják a virtuális kontrollereket, megjeleníthetik és elrejthetik az ablakot, bezárhatják a PadForge-ot, megkérdezhetik, mi fut éppen, menthetnek diagnosztikai pillanatképet, valamint elindíthatnak, leállíthatnak és megjelölhetnek egy problémafelvételt.</value></data>
   <data name="Extras_Automation_LevelLine_Read" xml:space="preserve"><value>Minden, ami a Parancsok szinten, ezen felül a programok láthatják az eszközöket, a virtuális kontrollereket, a leképezéseket, a profilokat és a beállításokat, valós időben követhetik minden eszköz bemeneteit, és megmutathatnak Önnek egy helyet a PadForge-ban. Az Olvasás szinten lévő program minden eszköz minden lenyomott billentyűjét látja, a rendszergazdaként futó ablakokba gépelteket is.</value></data>
   <data name="Extras_Automation_LevelLine_SendInputs" xml:space="preserve"><value>Minden, ami az Olvasás szinten, ezen felül a programok hozzáadhatnak saját eszközöket és vezérelhetik azokat, bármely eszköz egy vezérlőelemét lenyomva tarthatják, és megnevezett értékeket adhatnak át a makróindítóknak.</value></data>
   <data name="Extras_Automation_LevelLine_ChangeSettings" xml:space="preserve"><value>Minden, ami a Bemenetek küldése szinten, ezen felül a programok módosíthatják mindazt, amit Ön az oldalakon módosíthat. Egyes módosítások előtt mindig megkérdezi Önt a PadForge kérdéskártyáján.</value></data>
@@ -750,7 +750,7 @@
   <data name="Plugins_Replay_Position_Format" xml:space="preserve"><value>{0} / {1}</value></data>
   <data name="Plugins_Replay_DeviceName_Format" xml:space="preserve"><value>{0} (visszajátszás)</value></data>
   <data name="Plugins_Replay_Filter" xml:space="preserve"><value>Problémafelvételek|*.zip;*.log|Minden fájl|*.*</value></data>
-  <data name="Plugins_Replay_NotARecording_Format" xml:space="preserve"><value>A PadForge nem tudja lejátszani ezt: {0}. Nem olyan hibafelvétel, amelyet a PadForge olvasni tud.</value></data>
+  <data name="Plugins_Replay_NotARecording_Format" xml:space="preserve"><value>A PadForge nem tudja lejátszani ezt: {0}. Nem olyan problémafelvétel, amelyet a PadForge olvasni tud.</value></data>
   <data name="Plugins_Replay_TooManyDevices_Format" xml:space="preserve"><value>A PadForge nem tudja lejátszani ezt: {0}. Több mint {1} eszközt tartalmaz, a Visszajátszás pedig legfeljebb {1} eszközt játszik le.</value></data>
   <data name="Plugins_Replay_NoInput_Format" xml:space="preserve"><value>A PadForge nem tudja lejátszani ezt: {0}. Egyetlen eszköz bemenetét sem tartalmazza.</value></data>
   <data name="Plugins_Replay_Unreadable_Format" xml:space="preserve"><value>A PadForge nem tudta beolvasni ezt: {0}.</value></data>
@@ -1070,7 +1070,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>és még {0}</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} / {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Ha {0} alatt nem válaszol, az elutasításnak számít.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Együttműködik az OpenTrack programmal és minden olyan követővel, amely elküldi az UDP-kimenetét vagy FreeTrack 2.0 megosztott memóriába ír, valamint a gépen lévő olyan OpenXR-futtatókörnyezettel, amely a háttérben is tud munkamenetet futtatni.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Együttműködik az OpenTrack programmal és minden olyan követővel, amely az OpenTrack UDP-formátumában küldi az adatait vagy FreeTrack 2.0 megosztott memóriába ír, valamint a gépen lévő olyan OpenXR-futtatókörnyezettel, amely a háttérben is tud munkamenetet futtatni.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Logitech G-billentyűk olvasása</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>A G-billentyűket a Logitech G-key SDK-n keresztül olvassa. Ehhez futnia kell a Logitech Gaming Software 8.55-ös vagy újabb verziójának. Abban a programban húzza a „G-key” parancsot a PadForge-profil minden billentyűjére. Állítsa a profilt állandóra, különben a billentyűk csak akkor jutnak el a PadForge-hoz, amikor annak ablaka van előtérben. A G600 és a G300 egeret emellett ki kell venni a beépített memóriás módból.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>Ezen a gépen nincs Logitech G-key SDK. A Logitech Gaming Software 8.55-ös vagy újabb verziójával települ.</value></data>
@@ -1223,7 +1223,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>A PadForge tovább fut, amikor a Bezárás gombra kattint vagy megnyomja az Alt+F4 billentyűkombinációt. A kilépéshez használja a rendszertálca menüjének Kilépés parancsát.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Az ablak kis méretre állításakor a PadForge a tálca helyett az értesítési területen marad.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>A PadForge a rendszertálcán indul, vagy kicsinyítve a tálcán, ha a Kicsinyítés a rendszertálcára ki van kapcsolva. A program a szokott módon fut és végzi a hozzárendeléseket.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>A PadForge automatikus indítása a Windowsba való bejelentkezéskor. Amíg ez be van kapcsolva, a PadForge a Windows kérdése nélkül is elindul parancsikonból, szkriptből vagy másik programból.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>A PadForge automatikus indítása a Windowsba való bejelentkezéskor.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>A PadForge innen fut: {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>A PadForge nem tudta létrehozni azt a zárat, amely egyetlen futó példányra korlátozza, ezért nem indult el.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Megjelenítés mindig a rendszertálcán</value></data>
@@ -1447,7 +1447,7 @@ Az előző verzió egy példánya ebben a mappában található: {1}</value></da
   <data name="Review_NotRecorded" xml:space="preserve"><value>nincs rögzítve</value></data>
   <data name="Review_PartSize_Format" xml:space="preserve"><value>{0} szövegként, {1} a zipben</value></data>
   <data name="Review_Sizes_Format" xml:space="preserve"><value>{0} szövegként, {1} a megosztott zipben. A felvétel leáll, ha a zip eléri ezt: {2}, vagy ennyi idő után: {3}.</value></data>
-  <data name="Review_Scrub_Format" xml:space="preserve"><value>Megtisztítás ellenőrzése: a PadForge lecserélt {0} / {1}. Ennek a számítógépnek egyetlen neve, sorozatszáma vagy címe sincs a megtartott részekben.</value></data>
+  <data name="Review_Scrub_Format" xml:space="preserve"><value>Megtisztítás ellenőrzése: a PadForge lecserélt {0} {1}. Ennek a számítógépnek egyetlen neve, sorozatszáma vagy címe sincs a megtartott részekben.</value></data>
   <data name="Review_ScrubValues_Format" xml:space="preserve"><value>{0} értéket, összesen</value></data>
   <data name="Review_ScrubOneValue" xml:space="preserve"><value>1 értéket, összesen</value></data>
   <data name="Review_ScrubKinds_Format" xml:space="preserve"><value>{0} személyes fajtából</value></data>
@@ -2071,8 +2071,8 @@ Az előző verzió egy példánya ebben a mappában található: {1}</value></da
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Világítás</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Világítás</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>A fénysáv alapszínének és hangra reagáló viselkedésének beállítása a hozzárendelt fizikai kontrolleren. A játék írásai mindig elsőbbséget élveznek. A felhasználói beállítások akkor érvényesek, amikor egyetlen játék sem vezérli a fénysávot.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Játékosszám beállítás mellett a kontroller alaphelyzetben a virtuális kontrollere játékosazonosítóját mutatja: a fénysávon a Sony játékosszínét (1 kék, 2 piros, 3 zöld, 4 rózsaszín), DualSense kontrolleren pedig a megfelelő játékosjelző pontokat. Az ugyanazon a virtuális kontrolleren lévő összes eszköz ugyanazt a számot mutatja. A játék átveszi az irányítást, valahányszor világítást ír. Az itt beállított bármely más mód felváltja a játékosszínt, a Ki pedig teljesen elsötétíti a fényt.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>A fénysáv alapszínének és hangra reagáló viselkedésének beállítása a hozzárendelt fizikai kontrolleren. A felhasználói beállítások akkor érvényesek, amikor egyetlen játék sem vezérli a fénysávot.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Játékosszám beállítás mellett a kontroller alaphelyzetben a virtuális kontrollere játékosazonosítóját mutatja: a fénysávon a Sony játékosszínét (1 kék, 2 piros, 3 zöld, 4 rózsaszín), DualSense kontrolleren pedig a megfelelő játékosjelző pontokat. Az ugyanazon a virtuális kontrolleren lévő összes eszköz ugyanazt a számot mutatja. Az itt beállított bármely más mód felváltja a játékosszínt, a Ki pedig teljesen elsötétíti a fényt.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Ez a virtuális kontroller ugyanazokkal a módokkal világítja meg az eszközt, amelyekkel a DualSense fénysávja rendelkezik. A módok itt, csak erre a kontrollerre vonatkozóan állíthatók be. PlayStation virtuális kontrolleren a fénysávot író játék ugyanúgy átveszi az irányítást, mint egy DualSense esetében.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Az eszköz világításának vezérlése</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Világításvezérlés</value></data>
@@ -2125,7 +2125,7 @@ Az előző verzió egy példánya ebben a mappában található: {1}</value></da
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>egérpadok, headsetek és headsetállványok</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>A játékok átveszik az irányítást, valahányszor világítást írnak.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>A játék színének megtartása</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Mennyi ideig tartja meg ez az eszköz a játék által beállított világítást, a játék bármilyen fajtájú utolsó kimenetétől számítva, a rezgést is beleértve. Ezután visszatér a játékosszín. „A játék bezárásáig” beállítással a játék programjának leállásáig megmarad. Ha a PadForge nem tudja megállapítani, melyik ez a program, a világítást 15 másodpercig tartja meg.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Mennyi ideig tartja meg ez az eszköz a játék által beállított világítást, a játék bármilyen fajtájú utolsó kimenetétől számítva, a rezgést is beleértve. Ezután visszatér a játékosszín. „A játék bezárásáig” beállítással addig tartja meg, amíg a játék programja fut, és a játék utolsó kimenete után legalább 15 másodpercig. Ha a PadForge nem tudja megállapítani, melyik ez a program, a világítás arra a 15 másodpercre marad meg.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>A játék bezárásáig</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Adjon meg egy hatjegyű hexadecimális színt (RRGGBB vagy #RRGGBB), majd az alkalmazáshoz nyomja meg az Enter billentyűt, vagy kattintson máshová.</value></data>
@@ -3263,9 +3263,9 @@ Az előző verzió egy példánya ebben a mappában található: {1}</value></da
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Gyorsítás</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Sebességfüggő erősítés. 0 = ki (lineáris skálázás). A nagyobb értékek a lassú mozdulatokat változatlanul átengedik, a gyorsakat pedig felerősítik. Hasznos a precíz célzás és a gyors fordulások ötvözéséhez.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Kimeneti görbe</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Átformálja a választ. Lineáris = változatlan. Agresszív = x² (a lassú lassú marad, a gyors felerősödik). Laza = √x (a lassú felerősödik, a gyors telítődik). A Széles és az Extra széles (ExtraWide) az agresszív és a telített között helyezkedik el. A Gyorsítással együtt érvényesül.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Átformálja a választ. Lineáris = változatlan. Agresszív = x² (a lassú lassú marad, a gyors felerősödik). Laza = √x (a lassú felerősödik, a gyors telítődik). A Széles és az Extra széles az agresszív és a telített között helyezkedik el. A Gyorsítással együtt érvényesül.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Mértékegység</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Az érzékenység mértékegységének megjelenítése. A Szorzó a belső × skála (1 = alapérték). A DegPerScreenTurn a Steam megoldását követi: a kontroller hány fokos fizikai elforgatása felel meg egy teljes képernyőfordulatnak.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Az érzékenység mértékegységének megjelenítése. A Szorzó a belső × skála (1 = alapérték). A Fok/képernyőfordulat a Steam megoldását követi: a kontroller hány fokos fizikai elforgatása felel meg egy teljes képernyőfordulatnak.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Könnyű célzás küszöbe</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Az Aktiváló kar azon kitérése (0–100%), amely alatt a giroszkóp kimenete nulla. 0 = mindig be. A Steam „célzás közben aktív giroszkóp” érzetét adja. A giroszkóp csak akkor aktív, ha a felhasználó a küszöbön túl tolja azt a kart.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Giroszkóp</value></data>
@@ -4451,7 +4451,7 @@ A PadForge nem tudta a részleteket a PadForge.exe melletti crash.log fájlba í
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Hangfájlok kiválasztása a csomaghoz</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makró</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>A cella által kiváltott makró. Amíg a cella aktív, a makró saját kiváltási módja érvényes.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>A menü, amelyet ez a cella megnyit. Ez a menü bezárul, a kiválasztott menü pedig úgy nyílik meg, mintha a Megnyitás ezzel bemenetét lenyomták volna. A kiválasztott menü a saját beállításai szerint záródik be. Amíg a rétege nem aktív, a cella nem csinál semmit.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>A menü, amelyet ez a cella megnyit. Ez a menü bezárul, a kiválasztott menü pedig úgy nyílik meg, mintha a Megnyitás ezzel bemenetét lenyomták volna. A kiválasztott menü a saját beállításai szerint záródik be. Amíg a rétege nem aktív, a cella nem csinál semmit. A Radiális gyűrű, az Érintőrács vagy a Gyorssáv csak akkor nyílik meg, ha a foglalat valamelyik eszközével irányítható.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Válassza ki a cella ikonját: emojit, egy ikoncsomag elemét vagy képfájlt.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Nincs ikon</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Ikon kiválasztása</value></data>
@@ -4635,7 +4635,7 @@ A PadForge nem tudta a részleteket a PadForge.exe melletti crash.log fájlba í
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions és DependencyInjection.Abstractions, amelyekre az MCP C# SDK épül, készítette: Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Távoli játék-referenciák</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Az, ahogyan a Távoli játék a képet és a hangot küldi, a bevitelt fogadja és kapcsolódik, a következő projektek alapján kiolvasva: Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) és annak nICEr része (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) és ZeroTier (MPL-2.0). Csak dokumentációként, a program nem tartalmaz belőlük kódot.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Az, ahogyan a Távoli játék a képet és a hangot küldi, a bevitelt fogadja és kapcsolódik, a következő projektek alapján kiolvasva: Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) és annak nICEr része (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) és ZeroTier (MPL-2.0). Csak dokumentációként, a program nem tartalmaz belőlük kódot.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner-referenciák</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>A RivaTuner Statistics Server programon keresztül megjelenített fedőrétegek, a RivaTuner SDK RTSSSharedMemory.h fájljának (nincs közzétett licenc) elrendezésében írva, ahogy a CapFrameX (MIT) és az RTSSSharedMemoryNET (LGPL-3.0) írja, és ahogy a Handheld Companion és a steam-deck-tools (CC BY-NC-SA 4.0) vezérli. Csak dokumentációként, a program nem tartalmaz belőlük kódot.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Programaláíró-referenciák</value></data>
@@ -4912,7 +4912,7 @@ A PadForge nem tudta a részleteket a PadForge.exe melletti crash.log fájlba í
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Váltás erre a rétegre: {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>A foglalatot a kiválasztott váltórétegre ugratja. A réteg aktív marad egy újabb váltásig, egy Retesz vagy Léptetés aktivátorig, illetve profilváltásig. Az Alap az alaprétegre tér vissza. Ha fent egy rétegre szűkíti a makró hatókörét, ugyanaz a gomb rétegenként máshová ugorhat.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Menü megnyitása: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Megnyitja a foglalat egyik menüjét, mintha a Megnyitás ezzel bemenetét lenyomták volna. A foglalaton addig nyitva lévő menü bezárul, az új pedig a saját beállításai szerint záródik be. Amíg a rétege nem aktív, nem történik semmi.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Megnyitja a foglalat egyik menüjét, mintha a Megnyitás ezzel bemenetét lenyomták volna. A foglalaton addig nyitva lévő menü bezárul, az új pedig a saját beállításai szerint záródik be. Amíg a rétege nem aktív, nem történik semmi. A Radiális gyűrű, az Érintőrács vagy a Gyorssáv csak akkor nyílik meg, ha a foglalat valamelyik eszközével irányítható.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide gomb LED-je</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>A Guide vagy Home gomb fénye</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>A világító Guide vagy Home gomb fényereje. Az Xbox One és az újabb kontrollerek USB-n fogadják. A 2015-ös Steam Controller bármilyen kapcsolaton fogadja, és minden Steam Controller egy közös fényerőt használ. A Switch Pro kontrollerek és a jobb Joy-Conok (önállóan, párban vagy a töltőmarkolatban) bármilyen kapcsolaton fogadják.</value></data>
@@ -6011,7 +6011,7 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="About_MenuRefs" xml:space="preserve"><value>Menü-referenciák</value></data>
   <data name="About_MenuRefsDesc" xml:space="preserve"><value>A Képernyő-billentyűzet Kerék elrendezése és első három karakterkészlete a daisywheeljs (MIT) alapján, valamint azok a kitérések, amelyek bekapcsolják és elengedik egy radiális menü kijelölését, az sc-controller (GPL-2.0) alapján. A program nem tartalmaz GPL-kódot.</value></data>
   <data name="About_ObsBrowser" xml:space="preserve"><value>obs-browser</value></data>
-  <data name="About_ObsBrowserDesc" xml:space="preserve"><value>Az OBS böngészője megszakít minden oldalt, amelynek a tanúsítványában nem bízik, ezért az OBS böngészőforrás vezérlőképes oldala sima címen érhető el. Kizárólag dokumentációként olvasva, a program nem tartalmaz GPL-kódot.</value></data>
+  <data name="About_ObsBrowserDesc" xml:space="preserve"><value>Az OBS böngészője megszakít minden oldalt, amelynek a tanúsítványában nem bízik, ezért az OBS böngészőforráshoz készült, a kontroller képét mutató oldal sima címen érhető el. Kizárólag dokumentációként olvasva, a program nem tartalmaz GPL-kódot.</value></data>
   <data name="About_ProfileImportRefs" xml:space="preserve"><value>Profilimport-referenciák</value></data>
   <data name="About_ProfileImportRefsDesc" xml:space="preserve"><value>A reWASD profilformátuma hcn1z1 shunt sémakimentéséből (MIT), DatMoshu reWASD-Powertools dokumentációjából (MIT) és a reWASD súgójából kiolvasva, a DS4Windows profilformátuma Schmaldeo DS4Windows forkjából (GPL-3.0-or-later), a DSX profilformátuma pedig winkywong1998 DSX-profile-share profiljaiból, RAIZ-Zzz DualSense projektjéből (MIT) és a Paliverse által készített DSX Mod Systemjéből (Apache-2.0) kiolvasva. Csak dokumentációként, a program nem tartalmaz belőlük kódot.</value></data>
   <data name="About_ScreenColorRefs" xml:space="preserve"><value>Képernyőszín-referenciák</value></data>
@@ -6252,7 +6252,7 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Dashboard_GameTelemetryFullSpeed_Tooltip" xml:space="preserve"><value>Az a sebesség, amelynél a Sebesség tengely végig kitér.</value></data>
   <data name="Dashboard_GameTelemetryFormats" xml:space="preserve"><value>Egyéni formátumok…</value></data>
   <data name="Dashboard_GameTelemetryFormats_Tooltip" xml:space="preserve"><value>Mezőről mezőre leírja egy olyan játék csomagjait, amelyet a PadForge nem ismer.</value></data>
-  <data name="Dashboard_GameTelemetryFooter" xml:space="preserve"><value>A telemetriakimenetet minden játékban be kell kapcsolni, és erre a gépre és portra kell irányítani. Az F1, a Codemasters-játékok és az EA SPORTS WRC változtatás nélkül a 20777-es portot használja, a Project CARS 2 és az Automobilista 2 mindig az 5606-ost, MrHokss teherautó-szimulátorokhoz készült beépülő modulja pedig a 49001-est. Assetto Corsa és ACC esetén nem kell port.</value></data>
+  <data name="Dashboard_GameTelemetryFooter" xml:space="preserve"><value>A telemetriakimenetet minden játékban be kell kapcsolni, és erre a gépre és portra kell irányítani. Az F1, a Codemasters-játékok és az EA SPORTS WRC változtatás nélkül a 20777-es portot használja, a Project CARS 2 és az Automobilista 2 mindig az 5606-ost, MrHokss teherautó-szimulátorokhoz készült bővítménye pedig a 49001-est. Assetto Corsa és ACC esetén nem kell port.</value></data>
   <data name="TwitchChat_AnyCommand" xml:space="preserve"><value>Bármely parancs</value></data>
   <data name="Dashboard_TwitchChat" xml:space="preserve"><value>Twitch-csevegés</value></data>
   <data name="Dashboard_TwitchChatDescription" xml:space="preserve"><value>Lehetővé teszi, hogy a közvetítését nézők a csevegésbe gépeléssel játsszanak. A PadForge bejelentkezés nélkül olvassa a csevegést, és soha nem ír bele.</value></data>
@@ -6266,11 +6266,11 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>Te, a moderátoraid vagy két másik néző</value></data>
   <data name="TwitchChat_Pause" xml:space="preserve"><value>Szünet</value></data>
   <data name="TwitchChat_Resume" xml:space="preserve"><value>Folytatás</value></data>
-  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Leállítja a játszó parancsot, törli a sort, és a folytatásig figyelmen kívül hagyja a csevegés parancsait.</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Leállítja a futó parancsot, törli a sort, és a folytatásig figyelmen kívül hagyja a csevegés parancsait.</value></data>
   <data name="TwitchChat_Skip" xml:space="preserve"><value>Kihagyás</value></data>
-  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Leállítja a játszó parancsot. A sorban következő indul el.</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Leállítja a futó parancsot. A sorban következő indul el.</value></data>
   <data name="TwitchChat_ClearLine" xml:space="preserve"><value>Sor törlése</value></data>
-  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Eldobja a sorban váró parancsokat. A játszó parancs befejeződik.</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Eldobja a sorban váró parancsokat. A futó parancs befejeződik.</value></data>
   <data name="TwitchChat_EndClaim" xml:space="preserve"><value>Irányítás vége</value></data>
   <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>Véget vet az egyedüli irányításnak, amelyet egy néző a !claim paranccsal vett át.</value></data>
   <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>Add meg a csatornád nevét.</value></data>
@@ -6281,7 +6281,7 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>Szüneteltetve.</value></data>
   <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>Adja hozzá ezt a címet az OBS-hez böngészőforrásként.</value></data>
   <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>A kép a Webes kontrollert és annak sima HTTP-címét igényli. Kapcsolja be a Sima HTTP kiszolgálása is lehetőséget a Webes kontroller oldalon, a Továbbiak alatt. Az ezen a számítógépen futó OBS-hez elég a Csak ez a számítógép.</value></data>
-  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>A nézők a !claim paranccsal kérhetik az irányítást, a !skip paranccsal pedig kihagynak egy parancsot. A sorban a legutóbbi 20 parancs vár, és egy parancs legfeljebb 10 másodpercig játszik.</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>A nézők a !claim paranccsal kérhetik az irányítást, a !skip paranccsal pedig kihagynak egy parancsot. A sorban a legutóbbi 20 parancs vár, és egy parancs legfeljebb 10 másodpercig fut.</value></data>
   <data name="TwitchChat_ManageButton" xml:space="preserve"><value>Csevegésparancsok kezelése</value></data>
   <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>Csevegésparancsok</value></data>
   <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>Minden szó egy gomb a Twitch-csevegés sorában. A néző felkiáltójellel írja be.</value></data>
@@ -6422,8 +6422,8 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="MacroAction_TriggerEffectStop_Format" xml:space="preserve"><value>Ravaszhatás leállítása: {0}</value></data>
   <data name="MacroAction_Type_SetKeyColors" xml:space="preserve"><value>Billentyűszínek beállítása</value></data>
   <data name="MacroAction_Type_ClearKeyColors" xml:space="preserve"><value>Billentyűszínek törlése</value></data>
-  <data name="MacroAction_SetKeyColors_Tooltip" xml:space="preserve"><value>Színnel világítja meg a billentyűket azokon a billentyűzeteken és más eszközökön, amelyeket ez a virtuális vezérlő világít: állandóan, halványodva vagy egyesével visszaszámolva.</value></data>
-  <data name="MacroAction_ClearKeyColors_Tooltip" xml:space="preserve"><value>Leállítja azokat a Billentyűszínek beállítása műveleteket ezen a virtuális vezérlőn, amelyek az itt kiválasztott billentyűk valamelyikét világítják, vagy mindet, ha nincs kiválasztva egy sem.</value></data>
+  <data name="MacroAction_SetKeyColors_Tooltip" xml:space="preserve"><value>Színnel világítja meg a billentyűket azokon a billentyűzeteken és más eszközökön, amelyeket ez a virtuális kontroller világít: állandóan, halványodva vagy egyesével visszaszámolva.</value></data>
+  <data name="MacroAction_ClearKeyColors_Tooltip" xml:space="preserve"><value>Leállítja azokat a Billentyűszínek beállítása műveleteket ezen a virtuális kontrolleren, amelyek az itt kiválasztott billentyűk valamelyikét világítják, vagy mindet, ha nincs kiválasztva egy sem.</value></data>
   <data name="MacroAction_ClearKeyColors_All" xml:space="preserve"><value>Az összes billentyűszín törlése</value></data>
   <data name="MacroAction_ClearKeyColors_Format" xml:space="preserve"><value>Billentyűszínek törlése {0} fénynél</value></data>
   <data name="MacroAction_ClearKeyColors_One_Format" xml:space="preserve"><value>Billentyűszínek törlése {0} fénynél</value></data>
@@ -6526,7 +6526,7 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Import_ImportedCleanly" xml:space="preserve"><value>Hibátlanul importálva</value></data>
   <data name="Import_Detail_Format" xml:space="preserve"><value>{0}. {1}</value></data>
   <data name="Import_NothingToImport" xml:space="preserve"><value>Ez a fájl semmit nem rendel hozzá, amit a PadForge fel tudna használni.</value></data>
-  <data name="Import_NoteController" xml:space="preserve"><value>A profil betöltése után rendelje hozzá a vezérlőt a profil szlotjaihoz az Eszközök oldalon.</value></data>
+  <data name="Import_NoteController" xml:space="preserve"><value>A profil betöltése után rendelje hozzá a kontrollert a profil szlotjaihoz az Eszközök oldalon.</value></data>
   <data name="Import_NoteAssignsOne_Format" xml:space="preserve"><value>Betöltéskor hozzárendeli a(z) {0} eszközt a szlotjaihoz.</value></data>
   <data name="Import_NoteAssignsTwo_Format" xml:space="preserve"><value>Betöltéskor hozzárendeli a(z) {0} és a(z) {1} eszközt a szlotjaihoz.</value></data>
   <data name="Profiles_ImportFilterAll" xml:space="preserve"><value>Profilok</value></data>
@@ -6553,7 +6553,7 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Import_RightTriggerEffectMacro" xml:space="preserve"><value>Jobb ravasz hatása</value></data>
   <data name="Import_ButtonMappingMacro_Format" xml:space="preserve"><value>Gombkiosztás {0}</value></data>
   <data name="Import_MenuItem_Format" xml:space="preserve"><value>{0}. elem</value></data>
-  <data name="Import_Line_Controller" xml:space="preserve"><value>Vezérlő</value></data>
+  <data name="Import_Line_Controller" xml:space="preserve"><value>Kontroller</value></data>
   <data name="Import_Line_Native" xml:space="preserve"><value>Megtartja a saját kimeneteit</value></data>
   <data name="Import_Line_ToLayer_Format" xml:space="preserve"><value>Ide: {0}</value></data>
   <data name="Import_Tr_FileUnreadable" xml:space="preserve"><value>A PadForge nem tudta beolvasni a fájlt.</value></data>
@@ -6564,24 +6564,24 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Import_Tr_UnknownInput" xml:space="preserve"><value>A PadForge nem ismeri fel ezt a bemenetet: {0}</value></data>
   <data name="Import_Tr_UnknownOutput" xml:space="preserve"><value>A PadForge nem ismeri fel ezt a kimenetet: {0}</value></data>
   <data name="Import_Tr_UnknownCommand" xml:space="preserve"><value>A PadForge-ban nincs ilyen parancs: {0}</value></data>
-  <data name="Import_Tr_NoSuchPadButton" xml:space="preserve"><value>A virtuális vezérlőn nincs ilyen gomb: {0}</value></data>
+  <data name="Import_Tr_NoSuchPadButton" xml:space="preserve"><value>A virtuális kontrolleren nincs ilyen gomb: {0}</value></data>
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>A reWASD a célkereszteket a saját beállításaiban tartja, nem a konfigurációban. Állítsa be a sajátját a Célkereszt oldalon.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>A kar remegése és rázása nem került át.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Az analóg billentyűk aktiválási pontjai nem kerültek át.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>A reWASD ezt a vezérlőt egy adapteren keresztül egy másik eszközre küldte. A PadForge ezen a számítógépen játssza le, a Távoli kapcsolat pedig egy másik, PadForge-ot futtató számítógépre küldi.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>A reWASD ezt a kontrollert egy adapteren keresztül egy másik eszközre küldte. A PadForge ezen a számítógépen működteti, a Távoli kapcsolat pedig egy másik, PadForge-ot futtató számítógépre küldi.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>A PadForge két kart olvas, ez pedig egy harmadikat nevez meg.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>A kormány emulálása nem került át. Rendelje hozzá a kormányt a Hozzárendelések szakaszban.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Ez a profil olyan különleges műveletet nevez meg, amely hiányzik a Profiles mappa melletti Actions.xml fájlból: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Ez a beállítás nem került át: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>A reWASD megakadályozta, hogy ezek a bemenetek eljussanak a Windowsig. Kapcsolja be a Hozzárendelt bemenetek elnyelése beállítást a(z) {0} eszközhöz az Eszközök oldalon, amely elnyeli a profil által hozzárendelteket.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Akkor érvényesít, amikor a kar visszaáll középre, vagy a réteg véget ér. A reWASD Alkalmaz gombját nem használja.</value></data>
-  <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Ez a fájl két vezérlőt tart külön. A PadForge-ban a szlot bármely vezérlője kiváltja ezeket a hozzárendeléseket.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Akkor érvényesít, amikor elengedi az irányítást, vagy amikor a réteg véget ér. A reWASD Alkalmaz gombját nem használja.</value></data>
+  <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Ez a fájl két kontrollert tart külön. A PadForge-ban a szlot bármely kontrollere kiváltja ezeket a hozzárendeléseket.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>A mozgás sebessége vagy a gyors elhúzás nem került át.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Ezek nem kerültek át. Állítsa be őket a Mozgás és érintés szakaszban.</value></data>
   <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>A fájlban semmi nem nyitja meg ezt a réteget. A Hozzárendelések szakaszban kattintson a jobb gombbal a rétegre, és válassza az Aktivátor beállítása lehetőséget.</value></data>
   <data name="Import_NoteRuns_Format" xml:space="preserve"><value>A gombjai megnyomáskor ezeket futtatják: {0}.</value></data>
   <data name="MacroAction_Type_ProfileShortcut" xml:space="preserve"><value>Profil-gyorsparancs</value></data>
-  <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Azt teszi, amit egy profil-gyorsparancs: betölt egy megnevezett profilt, a következőt vagy az előzőt, megjeleníti vagy elrejti az ablakot, vagy ki- és bekapcsolja a virtuális vezérlőket.</value></data>
+  <data name="MacroAction_ProfileShortcut_Tooltip" xml:space="preserve"><value>Azt teszi, amit egy profil-gyorsparancs: betölt egy megnevezett profilt, a következőt vagy az előzőt, megjeleníti vagy elrejti az ablakot, vagy ki- és bekapcsolja a virtuális kontrollereket.</value></data>
   <data name="MacroAction_ProfileShortcut_Format" xml:space="preserve"><value>Profil-gyorsparancs: {0}</value></data>
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Problémafelvétel</value></data>
   <data name="MacroAction_ProblemRecording_Tooltip" xml:space="preserve"><value>Elindít vagy leállít egy problémafelvételt, megjelöli a futót, vagy elmenti az utolsó 60 másodpercet, a játék elhagyása nélkül.</value></data>
@@ -6602,9 +6602,9 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Mapping_Stage_Soft" xml:space="preserve"><value>Könnyű húzás</value></data>
   <data name="Mapping_Stage_Full" xml:space="preserve"><value>Teljes húzás</value></data>
   <data name="Import_NoteStarts_Format" xml:space="preserve"><value>Betöltéskor elindítja ezt a programot: {0}.</value></data>
-  <data name="Import_Tr_HideController" xml:space="preserve"><value>A reWASD elrejtette ezt a vezérlőt a játékok elől. Kapcsolja be hozzá az Elrejtés a játékok elől beállítást az Eszközök oldalon.</value></data>
+  <data name="Import_Tr_HideController" xml:space="preserve"><value>A reWASD elrejtette ezt a kontrollert a játékok elől. Kapcsolja be hozzá az Elrejtés a játékok elől beállítást az Eszközök oldalon.</value></data>
   <data name="Import_Tr_NoSuchSetting" xml:space="preserve"><value>A PadForge-ban nincs ilyen beállítás: {0}</value></data>
-  <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Az Xbox virtuális vezérlőnek nincs mozgása. Mozgás küldéséhez válasszon PlayStation vagy Nintendo vezérlőtípust.</value></data>
+  <data name="Import_Tr_MotionOutput" xml:space="preserve"><value>Az Xbox virtuális kontrollernek nincs mozgása. Mozgás küldéséhez válasszon PlayStation vagy Nintendo kontrollertípust.</value></data>
   <data name="Import_Tr_UnloadTrigger" xml:space="preserve"><value>A DS4Windows egy gombnyomásra visszatért ehhez a profilhoz a(z) {0} profilból. Ennek PadForge-ban történő megvalósításához adjon hozzá egy Profil-gyorsparancsot ehhez a profilhoz a Profilok oldalon.</value></data>
   <data name="Osk_Style_Grid" xml:space="preserve">
     <value>Rács</value>
@@ -6762,7 +6762,7 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Bármely, a tárolóhoz rendelt eszköz bármely bemenete, beleértve az érintőpad-gesztust és a menücellát, vagy kettő egyszerre lenyomva. Ugyanez a bemenet zárja be a billentyűzetet, kivéve ha az egyik billentyűzetvezérlő is ezt használja. Ha üres, semmilyen saját bemenete nem nyitja meg.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>A „Megnyitás ezzel” visszaállítása</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Megnyitás szövegmezőknél</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows-alkalmazásokban és böngészőkben, gomb nélkül. A játékok saját szövegmezőket rajzolnak, ezért játékban a fenti bemenettel nyílik meg, vagy a rétegével, ha a „A réteg nyitva tartja a menüt” be van kapcsolva.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows-alkalmazásokban és böngészőkben, gomb nélkül. A játékok saját szövegmezőket rajzolnak, ezek nem nyitják meg a billentyűzetet.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Főgombok</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Billentyűzetvezérlők</value></data>
@@ -6903,7 +6903,7 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>Másolva.</value></data>
   <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>Nincs másolva. A Windows nem engedte, hogy a PadForge használja a vágólapot.</value></data>
   <data name="Extras_Automation_Message_Format" xml:space="preserve"><value>Csatlakozz a PadForge-hoz, a számítógépemen lévő kontrollerleképezőhöz. Ez egy helyi MCP-kiszolgáló, amely stdio-n fut: a parancs {0}, a --mcp argumentummal. JSON-beállításként: {1} Csatlakozás után először a status eszközét hívd meg, aztán kérdezd meg, mit szeretnék beállítani, például: „Mutasd meg, hol képezhetem le a kontrollerem ravaszait.”</value></data>
-  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>A PadForge Automatizálás szolgáltatása most ki van kapcsolva: előbb kapcsold be a PadForge-ban az Extrák, Automatizálás oldalon.</value></data>
+  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>A PadForge Automatizálás szolgáltatása most ki van kapcsolva: előbb kapcsolja be a PadForge-ban az Extrák, Automatizálás oldalon.</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>Engedélyezett programok</value></data>
   <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>Az a program, amely Olvasás vagy magasabb szintet kér, egyszer kérdez, az első csatlakozáskor, és megkapja a kért szintet, legfeljebb a fenti szintig. A fent hozzáadott asszisztens ezzel engedélyezett.</value></data>
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}. {1}. {2}</value></data>
@@ -7214,7 +7214,7 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Web_ChatGpt_KeyNotEncrypted" xml:space="preserve"><value>A kulcs nem lett megtartva: a Windows nem tudta titkosítani az Ön számára. Illessze be újra.</value></data>
   <data name="Answer_Label" xml:space="preserve"><value>Válasz másik eszközről</value></data>
   <data name="Answer_Hint" xml:space="preserve"><value>Válaszoljon a PadForge kérdéseire telefonról vagy másik számítógépről, amíg távol van ettől.</value></data>
-  <data name="Answer_Where" xml:space="preserve"><value>Csak ezen a hálózaton működik, a webes vezérlő címén keresztül.</value></data>
+  <data name="Answer_Where" xml:space="preserve"><value>Csak ezen a hálózaton működik, a webes kontroller címén keresztül.</value></data>
   <data name="Answer_Pair" xml:space="preserve"><value>Eszköz párosítása…</value></data>
   <data name="Answer_Device_Paired_Format" xml:space="preserve"><value>Párosítva: {0}.</value></data>
   <data name="Answer_Device_Answered_Format" xml:space="preserve"><value>Legutóbb válaszolt: {0}.</value></data>
@@ -7227,7 +7227,7 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Answer_Pair_Hidden" xml:space="preserve"><value>Rejtve a képernyőfelvétel elől, így csak Ön olvashatja be.</value></data>
   <data name="Answer_Pair_Open_Format" xml:space="preserve"><value>Vagy nyissa meg a(z) {0} címet az eszközön, és írja be ezt a kódot:</value></data>
   <data name="Answer_Pair_Until_Format" xml:space="preserve"><value>A kód egyszer használható, eddig: {0}. Öt hibás próbálkozás lezárja, a QR-kód ettől még működik.</value></data>
-  <data name="Answer_Pair_Starting" xml:space="preserve"><value>A webes vezérlő címének indítása…</value></data>
+  <data name="Answer_Pair_Starting" xml:space="preserve"><value>A webes kontroller címének indítása…</value></data>
   <data name="Answer_Pair_NoPage_Format" xml:space="preserve"><value>Az oldal nem nyitható meg: {0}.</value></data>
   <data name="Answer_NoPrivateAddress" xml:space="preserve"><value>Ennek a számítógépnek nincs címe magánhálózaton.</value></data>
   <data name="Answer_Pair_NotHidden" xml:space="preserve"><value>A Windows nem rejtette el ezt az ablakot a képernyőfelvétel elől, ezért nem mutat kódot.</value></data>
@@ -7384,10 +7384,10 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Workshop_Tr_OutputJoystickUnrouted" xml:space="preserve"><value>az output_joystick {0} értéke a párt sem a karra, sem az egérre nem küldi, ezért semmi sincs hozzárendelve</value></data>
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>minden irány nyomva tartva, amíg el van tolva (a Steam analóg emulációja impulzusokban kapcsolgatja, annál hosszabbakban, minél messzebb van eltolva)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>könnyű lenyomásos aktivátor analóg leolvasás nélküli bemeneten (a Steam sosem váltja ki)</value></data>
-  <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>A reWASD-ban a(z) {0} még így is eljut a Windows-ig, mert a fájl hozzárendeli, de nem szünteti meg az eredeti funkcióját. Ha a Hozzárendelt bemenetek elnyelése be van kapcsolva, a PadForge visszatartja.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Az almenüi külön menük lettek. Mindegyik akkor nyílik meg, amikor a kart elengedi a hozzá tartozó szloton.</value></data>
-  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>A DS4Windows a radiális kar {0} beállítását a kitérítés szöge szerint alakítja. A PadForge kar kártyája az egyenes kitérítést ugyanúgy, az átlósat másképp játssza le.</value></data>
-  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>A DS4Windows a giroszkóp holtzónáját tengelyenként a mozgás szöge szerint méretezi. A PadForge a teljes holtzónát levonja minden tengelyről, ezért az egyenes mozgást ugyanúgy játssza le, a lassú átlós mozgás viszont később indul.</value></data>
+  <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>A reWASD-ban a(z) {0} még így is eljut a Windowsig, mert a fájl hozzárendeli, de nem szünteti meg az eredeti funkcióját. Ha a Hozzárendelt bemenetek elnyelése be van kapcsolva, a PadForge visszatartja.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Az almenüi külön menük lettek. Mindegyik akkor nyílik meg, amikor a hozzá tartozó szloton elengedi az irányítást.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>A DS4Windows a radiális kar {0} beállítását a kitérítés szöge szerint alakítja. A PadForge kar kártyája az egyenes kitérítést ugyanúgy, az átlósat másképp kezeli.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>A DS4Windows a giroszkóp holtzónáját tengelyenként a mozgás szöge szerint méretezi. A PadForge a teljes holtzónát levonja minden tengelyről, ezért az egyenes mozgást ugyanúgy kezeli, a lassú átlós mozgás viszont később indul.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>A rétegek eltérően hangolják ezt: {0}, ezért mindegyik megtartja a saját hangolását, a görbe pedig a legközelebbi hatványgörbeként került át.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>A DSX ezt a következő számokként tárolja: {0}, és nem közli, mit jelentenek a számai.</value></data>
   <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>A DSX nem ad meg mértékegységet ehhez, ezért a PadForge a sajátját használja.</value></data>

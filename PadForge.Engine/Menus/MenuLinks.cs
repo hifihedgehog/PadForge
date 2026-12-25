@@ -4,10 +4,26 @@ using System.Collections.Generic;
 namespace PadForge.Engine.Menus
 {
     /// <summary>The links Open Menu cells make between the menus of one slot
-    /// (#630). The menu runtime reads them when a cell fires and when a push
-    /// starts, and the editor reads them for the line under Opens With.</summary>
+    /// (#630). The menu runtime reads them when a cell fires, when a push
+    /// starts and when Opens With, Show or Hide or a layer opens a menu, and
+    /// the editor reads them for the line under Opens With.</summary>
     public static class MenuLinks
     {
+        private static volatile bool s_inUse;
+
+        /// <summary>Whether a cell or a macro step has named a menu to open
+        /// since PadForge started. Until one does, no menu can open another,
+        /// so the menu runtime follows no push for that.</summary>
+        public static bool InUse => s_inUse;
+
+        /// <summary>Notes a menu that a cell or a macro step names. Both call it
+        /// before they keep the number, so <see cref="InUse"/> is never
+        /// late.</summary>
+        public static void Named(int menuId)
+        {
+            if (menuId > 0) s_inUse = true;
+        }
+
         /// <summary>The menu of this number, or null.</summary>
         public static MenuDefinitionEntry Find(IReadOnlyList<MenuDefinitionEntry> menus, int menuId)
         {
@@ -119,6 +135,26 @@ namespace PadForge.Engine.Menus
 
         private static bool Same(string a, string b)
             => string.Equals((a ?? "").Trim(), (b ?? "").Trim(), StringComparison.Ordinal);
+
+        /// <summary>Whether one press of Opens With opens both menus: the same
+        /// input, or two held together, at the same moment. While Held opens as
+        /// it is pressed, and so does a hotbar, whose Show or Hide knows no
+        /// other press. A keyboard opens by its own tick.</summary>
+        public static bool OpenAlike(MenuDefinitionEntry a, MenuDefinitionEntry b)
+        {
+            if (a == null || b == null || a.Kind == MenuKind.Keyboard || b.Kind == MenuKind.Keyboard) return false;
+            var input = OpenerOf(a);
+            return !input.IsEmpty && input.SameAs(OpenerOf(b)) && MomentOf(a) == MomentOf(b);
+        }
+
+        private static KeyboardInput OpenerOf(MenuDefinitionEntry def)
+            => def.Kind == MenuKind.Hotbar ? MenuHotbar.ShowInput(def) : KeyboardMenuDefaults.OpenInput(def);
+
+        /// <summary>The press that acts, and its hold time or press window where
+        /// it has one.</summary>
+        private static (KeyboardOpenPress Press, int Ms) MomentOf(MenuDefinitionEntry def)
+            => def.Kind == MenuKind.Hotbar || def.OpenPress == KeyboardOpenPress.WhileHeld
+                ? (KeyboardOpenPress.Press, 0) : (def.OpenPress, KeyboardMenuDefaults.OpenPressMs(def));
 
         private static bool ReadsHost(MenuDefinitionEntry def)
             => def != null && def.Kind != MenuKind.Keyboard

@@ -569,7 +569,7 @@
   <data name="Extras_RemoteLink_NoPaired" xml:space="preserve"><value>Engar paraðar tölvur.</value></data>
   <data name="Extras_RemoteLink_PairAnother" xml:space="preserve"><value>Para aðra tölvu</value></data>
   <data name="Extras_RemoteLink_NoNearby" xml:space="preserve"><value>Engar óparaðar tölvur í nágrenninu.</value></data>
-  <data name="Extras_RemoteLink_PairHowTo" xml:space="preserve"><value>Kveiktu á Fjartengingu í PadForge á hinni tölvunni. Hún birtist hér og þið berið saman stuttan kóða á báðum skjám.</value></data>
+  <data name="Extras_RemoteLink_PairHowTo" xml:space="preserve"><value>Kveiktu á Fjartengingu í PadForge á hinni tölvunni. Hún birtist hér og þú berð saman stuttan kóða á báðum skjám.</value></data>
   <data name="Extras_TouchpadOverlay_LookAndPlace" xml:space="preserve"><value>Útlit og staðsetning</value></data>
   <data name="Extras_TouchpadOverlay_DragHint" xml:space="preserve"><value>Dragðu það með hægri músarhnappi eða þremur fingrum til að færa það.</value></data>
   <data name="Extras_ScreenOverlay_Number_Format" xml:space="preserve"><value>Yfirlag {0}</value></data>
@@ -739,7 +739,7 @@
   <data name="Plugins_TestController" xml:space="preserve"><value>Prófunarstýring</value></data>
   <data name="Plugins_TestController_Note" xml:space="preserve"><value>Stýring sem hreyfist sjálf, svo hægt sé að prófa vörpun án tækis við höndina. Stýripinnar hennar, gikkir eða hvort tveggja hreyfast saman og hvílast svo, en hnapparnir sem hún ýtir á skiptast á.</value></data>
   <data name="Plugins_Replay" xml:space="preserve"><value>Endurspilun</value></data>
-  <data name="Plugins_Replay_Note" xml:space="preserve"><value>Spilar vandamálsupptöku aftur sem tækin sem bjuggu hana til, með sama tímasetningu. Þau eru ný tæki í þessari tölvu og varpað eins og þú eða snið varpar þeim.</value></data>
+  <data name="Plugins_Replay_Note" xml:space="preserve"><value>Spilar vandamálsupptöku aftur sem tækin sem bjuggu hana til, með sömu tímasetningu. Þau eru ný tæki í þessari tölvu og varpað eins og þú eða snið varpar þeim.</value></data>
   <data name="Plugins_Replay_Recording" xml:space="preserve"><value>Upptaka</value></data>
   <data name="Plugins_Replay_Open" xml:space="preserve"><value>Opna upptöku…</value></data>
   <data name="Plugins_Replay_None" xml:space="preserve"><value>Engin upptaka er opin.</value></data>
@@ -956,11 +956,11 @@
   <data name="Automation_Asked_Set_Format" xml:space="preserve"><value>Stilla stjórntæki tækisins {0}</value></data>
   <data name="Automation_Asked_Gone_Format" xml:space="preserve"><value>Fjarlægja tækið {0}</value></data>
   <data name="Automation_Asked_Rest_Format" xml:space="preserve"><value>Setja öll stjórntæki tækisins {0} í hvíld</value></data>
-  <data name="Automation_Asked_Held_Format" xml:space="preserve"><value>Lyklaborðs og músarúttak sem það sendir er haldið frá {0}, sem keyrir sem stjórnandi</value></data>
-  <data name="Automation_Asked_Held" xml:space="preserve"><value>Lyklaborðs og músarúttak sem það sendir er haldið frá glugga sem keyrir sem stjórnandi</value></data>
+  <data name="Automation_Asked_Held_Format" xml:space="preserve"><value>Lyklaborðs- og músarúttak sem það sendir er haldið frá {0}, sem keyrir sem stjórnandi</value></data>
+  <data name="Automation_Asked_Held" xml:space="preserve"><value>Lyklaborðs- og músarúttak sem það sendir er haldið frá glugga sem keyrir sem stjórnandi</value></data>
   <data name="Automation_Ask_RunsProgram" xml:space="preserve"><value>Lætur PadForge keyra forrit.</value></data>
   <data name="Automation_Ask_OpensPlace" xml:space="preserve"><value>Opnar skrá, möppu eða vefsíðu.</value></data>
-  <data name="Automation_Ask_SendsInput" xml:space="preserve"><value>Lætur PadForge senda lyklaborðs- eða músainntak til Windows.</value></data>
+  <data name="Automation_Ask_SendsInput" xml:space="preserve"><value>Lætur PadForge senda lyklaborðs- eða músarinntak til Windows.</value></data>
   <data name="Automation_Ask_ImportsProfile" xml:space="preserve"><value>Flytur inn snið utan PadForge.</value></data>
   <data name="Automation_Ask_Always" xml:space="preserve"><value>PadForge spyr þig áður en forrit gerir þetta.</value></data>
   <data name="Search_Group_Dialogs" xml:space="preserve"><value>Gluggar</value></data>
@@ -1070,7 +1070,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>og {0} í viðbót</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} af {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Ef ekkert svar berst innan {0} telst það nei.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Virkar með OpenTrack og hverjum þeim rakningarbúnaði sem sendir UDP-úttak sitt eða skrifar í sameiginlegt minni FreeTrack 2.0, og með OpenXR-keyrsluumhverfi á þessari vél sem getur keyrt lotu í bakgrunni.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Virkar með OpenTrack og hverjum þeim rakningarbúnaði sem sendir sama UDP-úttak og OpenTrack eða skrifar í sameiginlegt minni FreeTrack 2.0, og með OpenXR-keyrsluumhverfi á þessari vél sem getur keyrt lotu í bakgrunni.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Lesa Logitech G-lykla</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Les G-lykla í gegnum Logitech G-key SDK. Logitech Gaming Software 8.55 eða nýrra þarf að vera í gangi. Í því forriti skaltu draga skipunina „G-key“ á hvern lykil í PadForge-sniðinu. Gerðu sniðið varanlegt, annars berast lyklarnir aðeins til PadForge á meðan gluggi þess er fremstur. Einnig þarf að taka G600- eða G300-mús úr ham innbyggðs minnis.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>Ekkert Logitech G-key SDK er á þessari vél. Það fylgir uppsetningu Logitech Gaming Software 8.55 eða nýrra.</value></data>
@@ -1120,7 +1120,7 @@
   <data name="RemoteLink_Identity" xml:space="preserve"><value>Auðkenni</value></data>
   <data name="RemoteLink_ConsentWarning" xml:space="preserve"><value>Pöruð tölva getur stjórnað leikjastýringarúttaki þessarar tölvu og, nema þú takmarkir hana, einnig lyklaborði, mús og fjölvum hennar.</value></data>
   <data name="RemoteLink_PairedPeers" xml:space="preserve"><value>Paraðar tölvur</value></data>
-  <data name="RemoteLink_PairedPeersDescription" xml:space="preserve"><value>Tölvur sem þú hefur parað við fyrir Fjartengingu. Afturkallaðu tölvu til að hún hætti að tengjast. Þá þyrfti hún að para aftur.</value></data>
+  <data name="RemoteLink_PairedPeersDescription" xml:space="preserve"><value>Tölvur sem þú hefur parað við fyrir Fjartengingu. Afturkallaðu tölvu til að hún hætti að tengjast. Þá þyrfti að para hana aftur.</value></data>
   <data name="RemoteLink_Revoke" xml:space="preserve"><value>Afturkalla</value></data>
   <data name="RemoteLink_RevokeAll" xml:space="preserve"><value>Afturkalla allar</value></data>
   <data name="Dashboard_TouchpadOverlay" xml:space="preserve"><value>Yfirlag snertiflatar</value></data>
@@ -1223,7 +1223,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Halda PadForge gangandi þegar þú smellir á „Loka“ eða ýtir á Alt+F4. Notaðu „Hætta“ í valmynd kerfisbakkans til að hætta.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Halda PadForge á tilkynningasvæðinu þegar þú lágmarkar gluggann, í stað verkstikunnar.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Ræsa PadForge í kerfisbakkanum eða lágmarkað á verkefnastikunni þegar slökkt er á Lágmarka í kerfisbakka. Forritið keyrir og varpar eins og venjulega.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Ræsa PadForge sjálfkrafa þegar þú skráir þig inn í Windows. Meðan þetta er í gangi ræsist PadForge líka án fyrirspurnar Windows frá flýtileið, skriftu eða öðru forriti.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Ræsa PadForge sjálfkrafa þegar þú skráir þig inn í Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge keyrir úr {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge gat ekki búið til læsinguna sem heldur því í einu keyrandi eintaki, svo það ræstist ekki.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Sýna alltaf í kerfisbakka</value></data>
@@ -2071,8 +2071,8 @@ Afrit af fyrri útgáfu er í þessari möppu: {1}</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Lýsing</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Lýsing</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Stilla grunnlit ljósrandarinnar og hegðun hennar gagnvart hljóði á úthlutaðri raunverulegri leikjastýringu. Það sem leikir skrifa gengur alltaf fyrir. Stillingar notanda gilda þegar enginn leikur stýrir ljósröndinni.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Þegar stillt er á „Númer spilara“ sýnir leikjastýringin í hvíld auðkenni spilara á sýndarstýringunni sinni: spilaralit Sony á ljósröndinni (1 blár, 2 rauður, 3 grænn, 4 bleikur) og samsvarandi spilaraljós á DualSense. Öll tæki á sömu sýndarstýringu sýna sama númer. Leikur tekur yfir þegar hann skrifar lýsingu. Hver önnur stilling sem þú velur hér kemur í stað spilaralitarins og „Slökkt“ slekkur ljós alveg.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Stilla grunnlit ljósrandarinnar og hegðun hennar gagnvart hljóði á úthlutaðri raunverulegri leikjastýringu. Stillingar notanda gilda þegar enginn leikur stýrir ljósröndinni.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Þegar stillt er á „Númer spilara“ sýnir leikjastýringin í hvíld auðkenni spilara á sýndarstýringunni sinni: spilaralit Sony á ljósröndinni (1 blár, 2 rauður, 3 grænn, 4 bleikur) og samsvarandi spilaraljós á DualSense. Öll tæki á sömu sýndarstýringu sýna sama númer. Hver önnur stilling sem þú velur hér kemur í stað spilaralitarins og „Slökkt“ slekkur ljós alveg.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Þessi sýndarstýring lýsir tækið með sömu hömum og ljósrönd DualSense hefur, stillt hér fyrir þessa leikjastýringu eingöngu. Á PlayStation-sýndarstýringu tekur leikur sem skrifar á ljósröndina yfir á sama hátt og á DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Stjórna lýsingu þessa tækis</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Stjórnun lýsingar</value></data>
@@ -2125,7 +2125,7 @@ Afrit af fyrri útgáfu er í þessari möppu: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>músamottur, heyrnartól og heyrnartólastandar</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Leikir taka yfir þegar þeir skrifa lýsingu.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Halda lit leiksins</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Hversu lengi þetta tæki heldur lýsingunni sem leikur stillti, talið frá síðasta úttaki leiksins af hvaða tagi sem er, titringi meðtöldum. Síðan kemur spilaraliturinn aftur. „Þar til leiknum er lokað“ heldur henni þar til forriti leiksins lýkur. Geti PadForge ekki greint hvaða forrit það er, er lýsingunni haldið í 15 sekúndur.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Hversu lengi þetta tæki heldur lýsingunni sem leikur stillti, talið frá síðasta úttaki leiksins af hvaða tagi sem er, titringi meðtöldum. Síðan kemur spilaraliturinn aftur. „Þar til leiknum er lokað“ heldur henni á meðan forrit leiksins er í gangi og í að minnsta kosti 15 sekúndur eftir síðasta úttak leiksins. Geti PadForge ekki greint hvaða forrit það er, er lýsingunni haldið í þessar 15 sekúndur.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Þar til leiknum er lokað</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Sláðu inn sex stafa hex-lit (RRGGBB eða #RRGGBB) og ýttu á Enter eða smelltu annars staðar til að virkja hann.</value></data>
@@ -3263,9 +3263,9 @@ Afrit af fyrri útgáfu er í þessari möppu: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Hröðun</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Mögnun sem fer eftir hraða. 0 = slökkt (línuleg kvörðun). Hærri gildi láta hægar hreyfingar fara óbreyttar í gegn en magna hraðar hreyfingar. Gagnlegt til að sameina nákvæma miðun og snögga snúninga.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Úttaksferill</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Mótar svörunina upp á nýtt. Línulegt = óbreytt. Snarpt = x² (hægt helst hægt, hratt magnast). Afslappað = √x (hægt magnast, hratt mettast). Breitt / ExtraWide eru á milli snarps og mettaðs. Virkar saman með hröðun.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Mótar svörunina upp á nýtt. Línulegt = óbreytt. Snarpt = x² (hægt helst hægt, hratt magnast). Afslappað = √x (hægt magnast, hratt mettast). Breitt / Mjög breitt eru á milli snarps og mettaðs. Virkar saman með hröðun.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Einingar</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Hvernig næmi er birt. „Margfaldari“ er innri ×-kvarðinn (1 = grunngildi). DegPerScreenTurn er að hætti Steam: gráður af raunverulegum snúningi leikjastýringar fyrir einn heilan snúning á skjánum.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Hvernig næmi er birt. „Margfaldari“ er innri ×-kvarðinn (1 = grunngildi). „Gráður á skjásnúning“ er að hætti Steam: gráður af raunverulegum snúningi leikjastýringar fyrir einn heilan snúning á skjánum.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Þröskuldur auðveldrar miðunar</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Útslag virkjunarpinna (0–100%). Undir því er úttak snúningsskynjarans núllað. 0 = alltaf virkt. Sama tilfinning og „gyro engaged while aiming“ í Steam. Snúningsskynjarinn virkar aðeins þegar notandinn ýtir þeim pinna yfir þröskuldinn.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Snúningsskynjari</value></data>
@@ -4451,7 +4451,7 @@ PadForge gat ekki skrifað nánari upplýsingar í crash.log við hlið PadForge
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Veldu hljóðskrár fyrir pakkann</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Fjölvi</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Fjölvinn sem þessi reitur ræsir. Eigin ræsihamur fjölvans gildir á meðan reiturinn er virkur.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Valmyndin sem þessi reitur opnar. Þessi valmynd lokast og valda valmyndin opnast eins og ýtt hefði verið á „Opnast með“ hennar. Valda valmyndin lokast eftir eigin stillingum. Reiturinn gerir ekkert á meðan lag hennar er ekki virkt.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Valmyndin sem þessi reitur opnar. Þessi valmynd lokast og valda valmyndin opnast eins og ýtt hefði verið á „Opnast með“ hennar. Valda valmyndin lokast eftir eigin stillingum. Reiturinn gerir ekkert á meðan lag hennar er ekki virkt. Valmynd af gerðinni „Hringur“, „Snertinet“ eða „Flýtistika“ opnast aðeins þegar tæki á þessari rauf getur stýrt henni.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Veldu tákn þessa reits: tjákn, færslu úr táknapakka eða myndskrá.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Ekkert tákn</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Veldu tákn</value></data>
@@ -4487,7 +4487,7 @@ PadForge gat ekki skrifað nánari upplýsingar í crash.log við hlið PadForge
     <value>Paraauðkenni</value>
   </data>
   <data name="RemoteLink_IdentityDescription" xml:space="preserve">
-    <value>Hvernig pörunarauðkenni þessarar tölvu er geymt. Veldu færanlegan ham til að flytja paranir þínar á minnislykli milli véla.</value>
+    <value>Hvernig paraauðkenni þessarar tölvu er geymt. Veldu færanlegan ham til að flytja paranir þínar á minnislykli milli véla.</value>
   </data>
   <data name="Common_Reset" xml:space="preserve">
     <value>Endurstilla</value>
@@ -4635,7 +4635,7 @@ PadForge gat ekki skrifað nánari upplýsingar í crash.log við hlið PadForge
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions og DependencyInjection.Abstractions, sem MCP C# SDK er byggt á, frá Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Viðmiðanir fyrir Fjarspilun</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Hvernig Fjarspilun sendir mynd og hljóð, tekur við inntaki og tengist, lesið úr Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) og nICEr-hluta hans (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) og ZeroTier (MPL-2.0). Aðeins skjölun, enginn kóði fylgir.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Hvernig Fjarspilun sendir mynd og hljóð, tekur við inntaki og tengist, lesið úr Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) og nICEr-hluta hans (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) og ZeroTier (MPL-2.0). Aðeins skjölun, enginn kóði fylgir.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Heimildir um RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Yfirlögin sem birtast í gegnum RivaTuner Statistics Server, skrifuð í uppsetningu RTSSSharedMemory.h úr RivaTuner SDK (ekkert leyfi birt) eins og CapFrameX (MIT) og RTSSSharedMemoryNET (LGPL-3.0) skrifa hana, og eins og Handheld Companion og steam-deck-tools (CC BY-NC-SA 4.0) stjórna henni. Aðeins skjölun, enginn kóði fylgir.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Heimildir um undirritun forrita</value></data>
@@ -4912,7 +4912,7 @@ PadForge gat ekki skrifað nánari upplýsingar í crash.log við hlið PadForge
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Skipta yfir í lagið {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Lætur þessa rauf stökkva á valið lag. Lagið helst virkt þar til önnur skipti verða, virkir af gerðinni „Læsa“ eða „Hringrás“ eða sniðaskipti. „Grunnur“ fer aftur í grunnlagið. Bittu þennan fjölva við lag hér fyrir ofan til að sami hnappur stökkvi á mismunandi staði eftir lögum.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Opna valmynd: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Opnar eina af valmyndum þessarar raufar eins og ýtt hefði verið á „Opnast með“ hennar. Valmyndin sem var opin á þessari rauf lokast og sú nýja lokast eftir eigin stillingum. Ekkert gerist á meðan lag hennar er ekki virkt.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Opnar eina af valmyndum þessarar raufar eins og ýtt hefði verið á „Opnast með“ hennar. Valmyndin sem var opin á þessari rauf lokast og sú nýja lokast eftir eigin stillingum. Ekkert gerist á meðan lag hennar er ekki virkt. Valmynd af gerðinni „Hringur“, „Snertinet“ eða „Flýtistika“ opnast aðeins þegar tæki á þessari rauf getur stýrt henni.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED-ljós Guide-hnapps</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Ljómi Guide- eða Home-hnappsins</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Birtustig upplýsta Guide- eða Home-hnappsins. Xbox One-leikjastýringar og nýrri taka við því um USB. Steam Controller frá 2015 tekur við því um hvaða tengingu sem er, og allar Steam Controller deila einu birtustigi. Switch Pro Controller og hægri Joy-Con (stakir, paraðir eða í hleðslugripinu) taka við því um hvaða tengingu sem er.</value></data>
@@ -6068,14 +6068,14 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="KeyboardScreens_Status_G19Preparing" xml:space="preserve"><value>tengi WinUSB við skjá G19</value></data>
   <data name="KeyboardScreens_Status_G19OtherDriver_Format" xml:space="preserve"><value>skjár G19 er á öðrum rekli ({0}), ræstu því Logitech Gaming Software</value></data>
   <data name="KeyboardScreens_Status_G19ForeignDriver_Format" xml:space="preserve"><value>skjár G19 er á rekli annars forrits ({0}), sem PadForge lætur í friði</value></data>
-  <data name="Ds3Pair_Step_Drivers" xml:space="preserve"><value>Athuga PlayStation Bluetooth rekla PadForge…</value></data>
-  <data name="Ds3Pair_Step_Radio" xml:space="preserve"><value>Les Bluetooth útvarpið í þessari tölvu…</value></data>
+  <data name="Ds3Pair_Step_Drivers" xml:space="preserve"><value>Athuga PlayStation Bluetooth-rekla PadForge…</value></data>
+  <data name="Ds3Pair_Step_Radio" xml:space="preserve"><value>Les Bluetooth-sendinn í þessari tölvu…</value></data>
   <data name="Ds3Pair_Step_Usb" xml:space="preserve"><value>Opna leikjastýringuna á USB snúrunni…</value></data>
-  <data name="Ds3Pair_Step_Write" xml:space="preserve"><value>Skrifa Bluetooth vistfang þessarar tölvu í leikjastýringuna…</value></data>
+  <data name="Ds3Pair_Step_Write" xml:space="preserve"><value>Skrifa Bluetooth-vistfang þessarar tölvu í leikjastýringuna…</value></data>
   <data name="Ds3Pair_Step_Register" xml:space="preserve"><value>Skrái leikjastýringuna í Windows Bluetooth…</value></data>
   <data name="Ds3Pair_Step_Restart" xml:space="preserve"><value>Endurræsi Bluetooth…</value></data>
-  <data name="Ds3Pair_FaultAccess" xml:space="preserve"><value>Pörun stöðvaðist: Windows hafnaði aðgangi PadForge að leikjastýringunni eða Bluetooth stillingunum. Greiningarannállinn hefur nánari upplýsingar.</value></data>
-  <data name="Ds3Pair_FaultDevice" xml:space="preserve"><value>Pörun stöðvaðist: ekki tókst að lesa eða skrifa á leikjastýringuna eða Bluetooth útvarpið. Greiningarannállinn hefur nánari upplýsingar.</value></data>
+  <data name="Ds3Pair_FaultAccess" xml:space="preserve"><value>Pörun stöðvaðist: Windows hafnaði aðgangi PadForge að leikjastýringunni eða Bluetooth-stillingunum. Greiningarannállinn hefur nánari upplýsingar.</value></data>
+  <data name="Ds3Pair_FaultDevice" xml:space="preserve"><value>Pörun stöðvaðist: ekki tókst að lesa eða skrifa á leikjastýringuna eða Bluetooth-sendinn. Greiningarannállinn hefur nánari upplýsingar.</value></data>
   <data name="Ds3Pair_FaultOther" xml:space="preserve"><value>Pörun stöðvaðist á villu sem PadForge bjóst ekki við. Greiningarannállinn hefur nánari upplýsingar.</value></data>
   <data name="KeyboardScreens_Status_ArxNoLibrary" xml:space="preserve"><value>krefst Logitech Gaming Software 8.52 eða nýrra</value></data>
   <data name="KeyboardScreens_Status_ArxLoadFailed" xml:space="preserve"><value>fann bókasafn sitt og gat ekki notað það, og greiningarannállinn segir hvers vegna</value></data>
@@ -6252,7 +6252,7 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="Dashboard_GameTelemetryFullSpeed_Tooltip" xml:space="preserve"><value>Hraðinn sem færir hraðaásinn alla leið.</value></data>
   <data name="Dashboard_GameTelemetryFormats" xml:space="preserve"><value>Sérsniðin snið…</value></data>
   <data name="Dashboard_GameTelemetryFormats_Tooltip" xml:space="preserve"><value>Lýsir pökkum leiks sem PadForge þekkir ekki, reit fyrir reit.</value></data>
-  <data name="Dashboard_GameTelemetryFooter" xml:space="preserve"><value>Kveiktu á fjarmælingaútgangi í hverjum leik og beindu honum á þessa tölvu og gátt. F1, Codemasters-leikir og EA SPORTS WRC nota 20777 nema því sé breytt, Project CARS 2 og Automobilista 2 nota alltaf 5606 og viðbót MrHokss fyrir vörubílahermana notar 49001. Assetto Corsa og ACC þurfa enga gátt.</value></data>
+  <data name="Dashboard_GameTelemetryFooter" xml:space="preserve"><value>Kveiktu á fjarmælingaúttaki í hverjum leik og beindu því á þessa tölvu og gátt. F1, Codemasters-leikir og EA SPORTS WRC nota 20777 nema því sé breytt, Project CARS 2 og Automobilista 2 nota alltaf 5606 og viðbót MrHokss fyrir vörubílahermana notar 49001. Assetto Corsa og ACC þurfa enga gátt.</value></data>
   <data name="TwitchChat_AnyCommand" xml:space="preserve"><value>Hvaða skipun sem er</value></data>
   <data name="Dashboard_TwitchChat" xml:space="preserve"><value>Twitch-spjall</value></data>
   <data name="Dashboard_TwitchChatDescription" xml:space="preserve"><value>Leyfðu áhorfendum straumsins þíns að spila með því að skrifa í spjallið hans. PadForge les spjallið án innskráningar og skrifar aldrei í það.</value></data>
@@ -6568,13 +6568,13 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD geymir miðunarkrossa sína í eigin stillingum, ekki í stillingaskránni. Settu þinn upp á síðunni Miðunarkross.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Skjálfti og hristingur stýripinna fluttist ekki með.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Greiningarpunktar hliðrænna lykla fluttust ekki með.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD sendi þennan stýripinna í annað tæki í gegnum millistykki. PadForge spilar hann á þessari tölvu og Fjartenging sendir hann í aðra tölvu sem keyrir PadForge.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD sendi þennan stýripinna í annað tæki í gegnum millistykki. PadForge notar hann á þessari tölvu og Fjartenging sendir hann í aðra tölvu sem keyrir PadForge.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge les tvo stýripinna og hér er nefndur sá þriðji.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Hermun stýris fluttist ekki með. Varpaðu stýrinu undir „Varpanir“.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Þetta snið nefnir sérstaka aðgerð sem vantar í Actions.xml við hlið Profiles-möppunnar: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Þessi stilling fluttist ekki með: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD kom í veg fyrir að þessi inntök næðu til Windows. Kveiktu á Gleypa varpað inntak fyrir {0} á Tækjasíðunni, sem stöðvar þau inntök sem þetta snið varpar.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Staðfestir þegar stýripinninn miðjast aftur eða lagið endar. Apply-hnappur reWASD er ekki notaður.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Staðfestir þegar þú sleppir takinu eða þegar lagið endar. Apply-hnappur reWASD er ekki notaður.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Þessi skrá heldur tveimur stýripinnum aðskildum. Í PadForge kveikir hvaða stýripinni sem er á raufinni á þessum varpunum.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Hreyfihraðinn eða rykkurinn fluttist ekki með.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Þetta fluttist ekki með. Stilltu það undir „Hreyfing og snerting“.</value></data>
@@ -6762,7 +6762,7 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Hvaða inntak sem er á tæki sem er úthlutað á þessa rauf, þar með talin snertiflatarhreyfing eða valmyndarreitur, eða tvö inntök haldin saman. Sama inntak lokar lyklaborðinu, nema stýring lyklaborðsins noti það líka. Tómt þýðir að ekkert eigið inntak opnar það.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Endurstilla „Opnast með“</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Opna fyrir textareiti</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Í Windows-forritum og vöfrum, án hnapps. Leikir teikna sína eigin textareiti, svo í leik opnast það með inntakinu hér að ofan, eða með laginu sínu þegar kveikt er á „Lagið heldur valmyndinni opinni“.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Í Windows-forritum og vöfrum, án hnapps. Leikir teikna sína eigin textareiti og þeir opna ekki lyklaborðið.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Stefnuhnappar</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Aðalhnappar</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Stýringar lyklaborðs</value></data>
@@ -6960,7 +6960,7 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="SdlMapping_LeftOut_Macros" xml:space="preserve"><value>fjölva</value></data>
   <data name="SdlMapping_LeftOut_Curves" xml:space="preserve"><value>ferla</value></data>
   <data name="SdlMapping_LeftOut_DeadZones" xml:space="preserve"><value>dauðasvæði</value></data>
-  <data name="SdlMapping_LeftOut_Keys" xml:space="preserve"><value>lyklaborðs- og músaúttök</value></data>
+  <data name="SdlMapping_LeftOut_Keys" xml:space="preserve"><value>lyklaborðs- og músarúttök</value></data>
   <data name="SdlMapping_LeftOut_Actions" xml:space="preserve"><value>turbo, víxl og aðrar aðgerðir</value></data>
   <data name="SdlMapping_ListAnd_Format" xml:space="preserve"><value>{0} og {1}</value></data>
   <data name="SdlMapping_CopyNothing" xml:space="preserve"><value>Ekkert til að afrita: SDL hefur enga vörpun fyrir þetta tæki og það er á engri stýringu.</value></data>
@@ -7145,7 +7145,7 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="Net_Reach_Label" xml:space="preserve"><value>Ná í PadForge af þessu neti</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>Aðstoðarforrit á annarri tölvu á þessu neti nær í PadForge með lykli sem þú býrð til hér, án göngaforrits eða utanaðkomandi aðgangs. Þegar þú kveikir á þessu er fyrst spurt.</value></data>
   <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Ná í PadForge af þessu neti?</value></data>
-  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Hjálparforrit PadForge keyrir með sömu réttindum og PadForge og hlustar á netföngum þessarar tölvu. PadForge hleypir tengi þess inn á einkanetum eingöngu. Aðstoðarforrit á annarri tölvu kemst aðeins inn með lykli sem þú býrð til hér. Köll og lykill þeirra fara yfir netið ódulkóðuð.</value></data>
+  <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Hjálparforrit PadForge keyrir með sömu réttindum og PadForge og hlustar á vistföngum þessarar tölvu á netinu. PadForge hleypir tengi þess inn á einkanetum eingöngu. Aðstoðarforrit á annarri tölvu kemst aðeins inn með lykli sem þú býrð til hér. Köll og lykill þeirra fara yfir netið ódulkóðuð.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Tengi</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Breyta…</value></data>
   <data name="Net_Note_Rule" xml:space="preserve"><value>Köll og lykill þeirra fara ódulkóðuð yfir þetta net. Reglan í Windows-eldveggnum sem PadForge býr til fyrir þetta tengi nær aðeins til einkaneta.</value></data>
@@ -7385,9 +7385,9 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>hver stefna haldin á meðan ýtt er (hliðræn hermun hjá Steam púlsar henni, lengur eftir því sem lengra er ýtt)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>virkir með léttri ýtingu á inntaki án hliðræns gildis (Steam virkjar hann aldrei)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Í reWASD nær {0} enn til Windows því skráin varpar honum án afvörpunar. Með Gleypa varpað inntak kveikt heldur PadForge honum til baka.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Undirvalmyndir þess urðu að sjálfstæðum valmyndum. Hver þeirra opnast þegar þú ýtir pinnanum á rauf hennar og sleppir honum.</value></data>
-  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows mótar {0} hringlaga stýripinna eftir horni hreyfingarinnar. Stillingaspjald stýripinna í PadForge spilar beina hreyfingu eins en skáhreyfingu á annan hátt.</value></data>
-  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows mótar dautt svæði snúningsskynjarans á hverjum ási eftir horni hreyfingarinnar. PadForge tekur allt dauða svæðið af hverjum ási, svo bein hreyfing spilar eins en hæg skáhreyfing byrjar síðar.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Undirvalmyndir þess urðu að sjálfstæðum valmyndum. Hver þeirra opnast þegar þú sleppir takinu á rauf hennar.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows mótar {0} hringlaga stýripinna eftir horni hreyfingarinnar. Stillingaspjald stýripinna í PadForge meðhöndlar beina hreyfingu eins en skáhreyfingu á annan hátt.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows mótar dautt svæði snúningsskynjarans á hverjum ási eftir horni hreyfingarinnar. PadForge tekur allt dauða svæðið af hverjum ási, svo bein hreyfing virkar eins en hæg skáhreyfing byrjar síðar.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Lögin stilla {0} á mismunandi hátt, svo hvert þeirra heldur sínum stillingum og ferillinn fluttist yfir sem næsti veldisferill.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX geymir þetta sem {0} og birtir ekki hvað tölurnar standa fyrir.</value></data>
   <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX gefur enga einingu fyrir þetta, svo PadForge notar sína eigin.</value></data>

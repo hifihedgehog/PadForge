@@ -8,9 +8,7 @@ namespace PadForge.Tests
     /// controller (#597), the Sony vendor test feature 0x80 that a DualSense
     /// tester page sends among them. The handler forwards that feature to the
     /// physical DualSense and returns, so the recording's tap has to come
-    /// before the forward. The handler is subscribed on the SDK controller,
-    /// which the test host never makes, so its order is read from the
-    /// source.
+    /// before the forward. Its order is read from the source.
     /// </summary>
     public class OutputReceivedRecordingTests
     {
@@ -20,7 +18,7 @@ namespace PadForge.Tests
             string src = ExtrasPageTests.RepoText("PadForge.App", "Common", "Input", "HMaestroVirtualController.cs").Replace("\r", "");
             int handler = src.IndexOf("_controller.OutputReceived += (ctrl, pkt) =>", StringComparison.Ordinal);
             Assert.True(handler >= 0, "the output handler moved");
-            int forward = src.IndexOf("_ds5Dispatcher.EnqueueFeature(pkt.ReportId, pkt.Data.Span);", handler, StringComparison.Ordinal);
+            int forward = src.IndexOf("ds5.EnqueueFeature(pkt.ReportId, pkt.Data.Span);", handler, StringComparison.Ordinal);
             int tap = src.IndexOf("Recording.RecordingTaps.GameReport(idx, pkt.Source, pkt.ReportId, pkt.Data.Span);", handler, StringComparison.Ordinal);
             int index = src.IndexOf("int idx = FeedbackPadIndex;", handler, StringComparison.Ordinal);
             Assert.True(forward > handler, "the vendor test forward is gone");

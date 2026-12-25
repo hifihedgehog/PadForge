@@ -778,7 +778,8 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>K'anchaykuna</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>K'anchaykuna</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Asignasqa controlpi lightbarpa llimp'inta audio ruwayninta allinchay. Pukllaypa qillqasqanqa sapa kuti atipan. Ruwaqpa allinchaynin mana ima pukllaypas lightbarta kamachichkaqtin llamk'an.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Asignasqa controlpi lightbarpa llimp'inta audio ruwayninta allinchay. Ruwaqpa allinchaynin mana ima pukllaypas lightbarta kamachichkaqtin llamk'an.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Pukllaqpa yupaynin nisqapi churasqa kaqtin, mana ima pukllaypas k'anchayta kamachichkaqtin, controlqa control virtualninpa pukllaq identidadninta rikuchin: lightbarpi Sonypa pukllaqpaq llimp'inta (1 anqas, 2 puka, 3 q'umir, 4 rosado), DualSense nisqapitaq pukllaqpa yupayninman hina huch'uy k'anchaykunata. Kikin control virtualpi kaq tukuy dispositivokuna kikin yupayta rikuchinku. Kaypi churasqa mayqin wak modopas pukllaqpa llimp'inta rantinchan, Wañuchisqa nisqataq k'anchayta hunt'ata wañuchin.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Kay dispositivopa k'anchayninta kamachiy</value></data>
   <data name="Pad_Lighting_RouteDirect" xml:space="preserve"><value>Llimp'ikunaqa {0} nisqaman chiqanta rinku.</value></data>
   <data name="Pad_Lighting_RouteDirectPower" xml:space="preserve"><value>Llimp'ikunaqa {0} nisqaman chiqanta rinku. K'anchachisqa kachkaqtinqa mana kikillanmanta k'anchayninta pisiyachinchu.</value></data>
@@ -797,7 +798,7 @@
   <data name="Pad_Lighting_RouteCannotLight" xml:space="preserve"><value>Kay PCpi Logitech LED motorqa mana kay laya dispositivota k'anchachiyta atinchu.</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Pukllaykunaqa k'anchayta qillqaqtinku, paykuna kamachinku.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Pukllaypa llimp'inta waqaychay</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Pukllay churasqan k'anchayta kay dispositivo hayk'a pacha waqaychasqan, pukllaypa qhipa kaq lluqsiyninmanta pacha yupasqa, ima laya lluqsiypas kachun, rumblepas. Chaymanta pukllaqpa llimp'in kutimun. “Pukllay wisq'akunankama” nisqaqa pukllaypa programan tukukunankama waqaychan. PadForge mayqin programachus chay kasqanta mana yachayta atiqtinqa, k'anchayta 15 segundopaq waqaychan.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Pukllay churasqan k'anchayta kay dispositivo hayk'a pacha waqaychasqan, pukllaypa qhipa kaq lluqsiyninmanta pacha yupasqa, ima laya lluqsiypas kachun, rumblepas. Chaymanta pukllaqpa llimp'in kutimun. “Pukllay wisq'akunankama” nisqaqa pukllaypa programan purichkaqtin waqaychan, pukllaypa qhipa kaq lluqsiyninmanta pachataq mana 15 segundomanta pisitachu. PadForge mayqin programachus chay kasqanta mana yachayta atiqtinqa, k'anchayqa chay 15 segundopaq qhipakun.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Pukllay wisq'akunankama</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Suqta digitoyuq hex llimp'ita qillqay (RRGGBB utaq #RRGGBB), hinaspa Enter ñit'iy utaq hawapi click ruway churanaykipaq.</value></data>
@@ -986,12 +987,12 @@
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Kikinchasqa X nisqata ñawpaqman kutichiy</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Kikinchasqa Y nisqata ñawpaqman kutichiy</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Clickta ñawpaqman kutichiy</value></data>
-  <data name="Menu_Reset_FireMode" xml:space="preserve"><value>Disparo modota ñawpaqman kutichiy</value></data>
+  <data name="Menu_Reset_FireMode" xml:space="preserve"><value>Ruwakuy modota ñawpaqman kutichiy</value></data>
   <data name="Menu_Reset_Geometry" xml:space="preserve"><value>Menúq geometríanta ñawpaqman kutichiy</value></data>
   <data name="Menu_Reset_Cell" xml:space="preserve"><value>Celdata ñawpaqman kutichiy</value></data>
   <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>Sensibilidadta ñawpaqman kutichiy</value></data>
   <data name="Common_Reset_DeadZone" xml:space="preserve"><value>Zona muertata ñawpaqman kutichiy</value></data>
-  <data name="Macro_Reset_HoldTime" xml:space="preserve"><value>Hap'iy pachata ñawpaqman kutichiy</value></data>
+  <data name="Macro_Reset_HoldTime" xml:space="preserve"><value>Hap'iy unayta ñawpaqman kutichiy</value></data>
   <data name="Macro_Reset_Interval" xml:space="preserve"><value>Intervalota ñawpaqman kutichiy</value></data>
   <data name="Macro_Reset_SlowInterval" xml:space="preserve"><value>Pisi utqaq intervalota ñawpaqman kutichiy</value></data>
   <data name="Pad_KeepAwake_Reset_Enable" xml:space="preserve"><value>Rikch'asqa waqaychay nisqata ñawpaqman kutichiy</value></data>
@@ -2211,7 +2212,7 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Pad_Audio_Packages_Header" xml:space="preserve"><value>Sonido paquetekuna</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Macro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Kay celda llamk'achiq macro. Macropa kikin disparador modon celda llamk'achkaptin kamachin.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Kay celda kichasqan menú. Kay menú wisq'akun, akllasqa menútaq kichakun, Kaywan kichakun nisqan ñit'isqa kanman hina. Akllasqa menúqa kikin allinchayninkunaman hina wisq'akun. Capan mana activo kaqtin, celdaqa mana imatapas ruwanchu.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Kay celda kichasqan menú. Kay menú wisq'akun, akllasqa menútaq kichakun, Kaywan kichakun nisqan ñit'isqa kanman hina. Akllasqa menúqa kikin allinchayninkunaman hina wisq'akun. Capan mana activo kaqtin, celdaqa mana imatapas ruwanchu. Radial anillo, Llamiy grilla utaq Hotbar nisqaqa kay slotman asignasqa huk dispositivo pusayta atiqtinlla kichakun.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Kay celdapa íconota akllay: emoji, ícono paquetemanta huk, utaq rikch'ay archivo.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Mana íconoyuq</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Huk íconota akllay</value></data>
@@ -2470,7 +2471,7 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Handheld_LearnedOn_Format" xml:space="preserve"><value>{0} nisqapi yachasqa</value></data>
   <data name="Handheld_RegisteredFormat" xml:space="preserve"><value>“{0}” qillqachasqa. Huktawan yachanaykipaq Watiqmanta qallariy nisqata akllay.</value></data>
   <data name="Handheld_ChordFormat" xml:space="preserve"><value>Teclakuna: {0}</value></data>
-  <data name="Handheld_NoDevice" xml:space="preserve"><value>Pakasqa botonkunaqa wañuchisqa kashan. Ñawpaqta Configuraciónpi Handheld PC botonkunata hap'ichiy nisqata akllay.</value></data>
+  <data name="Handheld_NoDevice" xml:space="preserve"><value>Pakasqa botonkunaqa wañuchisqa kashan. Ñawpaqta Allinchaykunapi Handheld PC botonkunata hap'ichiy nisqata akllay.</value></data>
   <data name="Handheld_DaemonWarning_Format" xml:space="preserve"><value>{0} llamk'ashan. Sayachinaykikama kay botonkunaman kutichillanpuni.</value></data>
   <data name="Handheld_Export" xml:space="preserve"><value>Exportay…</value></data>
   <data name="MapKeyLights_Intro" xml:space="preserve"><value>PadForge sapa kutita huk k'anchayllata k'anchachin. Uranpi kaq teclata ñit'iy.</value></data>
@@ -2552,9 +2553,9 @@ PadForge nisqaqa mana detallekunata PadForge.exe nisqap waqtanpi crash.log nisqa
   <data name="Macro_Dreamcast_Repeat" xml:space="preserve"><value>Kutipay yupay</value></data>
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0}, {1} ms unaypaq</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>{0} capaman tikray</value></data>
-  <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Kay slotta akllasqa shift capaman pawachin. Capaqa hap'ichisqa qhipakun huk tikraykama, Latch utaq Cycle activadorkama, utaq perfil tikraykama. Base nisqa base capaman kutichin. Kay macrota hanaq capaman tupachiy, kikin botón sapa capapi hukniray pawananpaq.</value></data>
+  <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Kay slotta akllasqa shift capaman pawachin. Capaqa hap'ichisqa qhipakun huk tikraykama, Wichq'ay utaq Muyu activadorkama, utaq perfil tikraykama. Base nisqa base capaman kutichin. Kay macrota hanaq capaman tupachiy, kikin botón sapa capapi hukniray pawananpaq.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Menúta kichay: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Kay slotpa huk menúnta kichan, Kaywan kichakun nisqan ñit'isqa kanman hina. Kay slotpi kichasqa kaq menú wisq'akun, musuq kaqtaq kikin allinchayninkunaman hina wisq'akun. Capan mana activo kaqtin, mana imapas ruwakunchu.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Kay slotpa huk menúnta kichan, Kaywan kichakun nisqan ñit'isqa kanman hina. Kay slotpi kichasqa kaq menú wisq'akun, musuq kaqtaq kikin allinchayninkunaman hina wisq'akun. Capan mana activo kaqtin, mana imapas ruwakunchu. Radial anillo, Llamiy grilla utaq Hotbar nisqaqa kay slotman asignasqa huk dispositivo pusayta atiqtinlla kichakun.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide botónpa LED-nin</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Guide utaq Home botónpa k'anchaynin</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Guide utaq Home k'anchaq botónpa k'anchaynin. Xbox One, qhipa controlkunapas USB-wan chaskinku. 2015 Steam Controller mayqin tinkiypipas chaskin, llapan Steam Controllerkunataq huk k'anchaylla rak'inakunku. Switch Pro Controllerkuna, paña Joy-Conkunapas (sapallan, iskaychasqa, utaq cargana hap'inapi) mayqin tinkiypipas chaskinku.</value></data>
@@ -2992,7 +2993,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
     <value>Ruwaq perfil: {0}</value>
   </data>
   <data name="RemoteLink_AssignmentStale" xml:space="preserve"><value>Huk PC-pi configuración tikrakurqan. Asignacionkunata qhawariy, wakmanta ruwaytaq.</value></data>
-  <data name="RemoteLink_AssignmentNoSlots" xml:space="preserve"><value>Huk PC-pi huk control virtualta ruway, chaymanta musuqyachiy.</value></data>
+  <data name="RemoteLink_AssignmentNoSlots" xml:space="preserve"><value>Huk PC-pi huk control virtualta ruway, chaymanta musuqchay.</value></data>
   <data name="RemoteLink_AssignmentBusy" xml:space="preserve"><value>Huk PC-ta suyachkan…</value></data>
   <data name="DeviceType_Tablet" xml:space="preserve"><value>Dibujana tableta</value></data>
   <data name="Tablet_InputShared" xml:space="preserve"><value>Compartisqa entrada</value></data>
@@ -3142,7 +3143,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>V.E.N.O.M. pantallapi PadForge-ta akllay</value></data>
   <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>V.E.N.O.M. pantallapi</value></data>
   <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>mana ima pantallapas tarikunchu</value></data>
-  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, lightbarpa llimp'inta suyachkan</value></data>
+  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, mana lightbar llimp'i kanchu</value></data>
   <data name="KeyboardScreens_Status_NoPicture_Format" xml:space="preserve"><value>{0}, mana rikch'ay akllasqachu</value></data>
   <data name="KeyboardScreens_LgsShared_Format" xml:space="preserve"><value>Logitech Gaming Software llamk'achkaptinqa, kay laya tukuy pantallakuna {0}-paq churasqa imagenta rikuchinku.</value></data>
   <data name="DeviceType_KeyboardScreenKeys" xml:space="preserve"><value>Teclado pantalla</value></data>
@@ -3198,7 +3199,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Falcon_InstallDriver" xml:space="preserve"><value>Falcon controladorta instalay</value></data>
   <data name="Falcon_InstallDriver_Tooltip" xml:space="preserve"><value>Force Dimension-pa controladorninta SDK carpetamanta mana controladoryuq Falcon-pi instalan. Windows ñawpaqta tapusunkiman Force Dimension-pi confianaykita.</value></data>
   <data name="Falcon_OpenDownload" xml:space="preserve"><value>Force Dimension-pa SDK nisqanta uraykachiy</value></data>
-  <data name="Falcon_OpenDownload_Tooltip" xml:space="preserve"><value>Force Dimension-pa SDK uraykachina p'anqanta browserniykipi kichan. PadForge nisqaqa instalasqayki SDK nisqata cargan, manataq imatapas chaymanta apanchu.</value></data>
+  <data name="Falcon_OpenDownload_Tooltip" xml:space="preserve"><value>Force Dimension-pa SDK uraykachina p'anqanta navegadorniykipi kichan. PadForge nisqaqa instalasqayki SDK nisqata cargan, manataq imatapas chaymanta apanchu.</value></data>
   <data name="Falcon_Reach_Format" xml:space="preserve"><value>Aypay: lluq'imanta pañaman {0:0} mm, hanaymanta uraman {1:0} mm, ukhumanta hawaman {2:0} mm.</value></data>
   <data name="Falcon_Calibrate_Running" xml:space="preserve"><value>Manijata aypasqanpa sapa k'uchunman kuyuchiy…</value></data>
   <data name="Falcon_Calibrate_Done_Format" xml:space="preserve"><value>Calibrasqa. {0}</value></data>
@@ -3425,7 +3426,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Dashboard_EnableScreenOverlay" xml:space="preserve"><value>Pantalla overlayta hap'ichiy</value></data>
   <data name="Dashboard_ScreenOverlayChoose" xml:space="preserve"><value>Ima rikuchisqanta akllay…</value></data>
   <data name="Dashboard_ScreenOverlayWindowTitle" xml:space="preserve"><value>PadForge pantalla overlay</value></data>
-  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Manaraq ima rikuchinapas kanchu. Pantalla overlay paginapi, Extras ukhupi, ima rikuchisqanta akllay.</value></data>
+  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Manaraq ima rikuchinapas kanchu. Pantalla overlay paginapi, Yapakuna ukhupi, ima rikuchisqanta akllay.</value></data>
   <data name="KeyboardScreens_Kind_Overlay" xml:space="preserve"><value>Pantalla overlay</value></data>
   <data name="KeyboardScreen_Hint_Off_Overlay" xml:space="preserve"><value>Overlayqa mana imatapas rikuchinchu.</value></data>
   <data name="KeyboardScreen_Hint_ProfileName_Overlay" xml:space="preserve"><value>Overlayqa activo perfilpa sutinta rikuchin, sapa perfil cambiaytataq qatin.</value></data>
@@ -3449,7 +3450,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Extras_Tile_TouchController" xml:space="preserve"><value>Qam ruwasqayki control, touch pantallapi pukllaypa hawanpi siq'isqa.</value></data>
   <data name="Extras_Tile_ScreenOverlay" xml:space="preserve"><value>Huk rikch'ay, timer utaq reloj huk ventanakunap hawanpi.</value></data>
   <data name="Extras_More_RemoteLink" xml:space="preserve"><value>Kikillanmanta watiqmanta tinkiy, puerto, emparejaypa identidadnin, direcciónwan tinkiy</value></data>
-  <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Puertokuna, Hunt'a velocidad, Kikinchasqa formatokuna</value></data>
+  <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Puertokuna, Hunt'a velocidad, Formato personalizadokuna</value></data>
   <data name="Extras_PageLine_HeadTracking" xml:space="preserve"><value>Huk head trackerwan utaq VR headsetwan muyuriqta qhaway, iskaynin mama rukanaykikuna botonkunapi qhipakuchkaqtin.</value></data>
   <data name="Main_ProfileLabel" xml:space="preserve"><value>Perfil</value></data>
   <data name="Search_Placeholder" xml:space="preserve"><value>Allinchaykunata, dispositivokunata, perfilkunata maskay</value></data>
@@ -3490,7 +3491,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Bass shakerkuna</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Pukllaypa rumblenta bass shakerkunawan utaq subwooferwan uray tonokuna hina tocan.</value></data>
   <data name="Pad_More_BassShakers" xml:space="preserve"><value>Lluqsiy dispositivo, canalkuna, ganancia, aswan pisi lluqsiy, kutichiy curva, sapa motorpaq huk tono</value></data>
-  <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Xbox, DualShock 3, DualShock 4 / DualSense, Nintendo Switch Pro virtual controlkunawan llamk'an, force feedbackniyuq Extended virtual controlkunawanpas, carrera volantekuna hina. Steam Deck Controller (Composite), SInput Gamepad, Joypad-OS Steam Input Gamepadwanpas llamk'an. Pukllaypa feedbacknin Vibraciónta pruebay nisqa ima audio lluqsiynin kaqta tocakun. Macro rumbleqa control nisqallapi qhipakun.</value></data>
+  <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Xbox, DualShock 3, DualShock 4 / DualSense, Nintendo Switch Pro virtual controlkunawan llamk'an, force feedbackniyuq Mast'arisqa virtual controlkunawanpas, carrera volantekuna hina. Steam Deck Controller (Composite), SInput Gamepad, Joypad-OS Steam Input Gamepadwanpas llamk'an. Pukllaypa feedbacknin Vibraciónta pruebay nisqa ima audio lluqsiynin kaqta tocakun. Macro rumbleqa control nisqallapi qhipakun.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Audioman rumbleta ñawpaqman kutichiy</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Rumbleta audio lluqsiyman pusay</value></data>
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>Kay virtual control chaskisqan pukllay rumbleta force feedbacktawan akllasqa audio lluqsiypi uray frecuencia tonokuna hina tocan. Wañuchiyqa sapa churayta waqaychan.</value></data>
@@ -3535,7 +3536,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Pad_MotionSteering_FoldHint" xml:space="preserve"><value>Kinrayaypa zona muertankuna, controlpa orientacionnin</value></data>
   <data name="Pad_MotionSteer_Subtitle" xml:space="preserve"><value>Motion Lean yaykuypaq configuracionkuna: controlta volante hina k'umuchiy. “Motion Lean” nisqata palancap ejenman asignay Asignacionkuna nisqapi.</value></data>
   <data name="Pad_MotionSteer_Reset_All" xml:space="preserve"><value>Ñawpaqman kutichiy: kuyuywan dirección</value></data>
-  <data name="Pad_GyroResponse_FoldHint" xml:space="preserve"><value>Zona muerta, llamp'uchay, Aceleración, lluqsiy curva</value></data>
+  <data name="Pad_GyroResponse_FoldHint" xml:space="preserve"><value>Zona muerta, llamp'uchay, Aceleración, Salida curva</value></data>
   <data name="Settings_GyroSpace" xml:space="preserve"><value>Espacio</value></data>
   <data name="Settings_MotionGrip" xml:space="preserve"><value>Imayna hap'isqa</value></data>
   <data name="Pad_GyroEngage_FoldHint" xml:space="preserve"><value>Aim Engage Button, Engage Mode, Gyro hap'ichisqa, Wakmanta chawpichay, Easy Aim Threshold</value></data>
@@ -3903,7 +3904,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="ProfileDialog_MoreHint" xml:space="preserve"><value>Polling rate kay perfil cargasqa kashaptin</value></data>
   <data name="Profile_GameLook_Tip" xml:space="preserve"><value>Kay perfil activo kashaptin, PadForge pukllaypa rikch'ayninta llimp'inkunatawan rikuchin. Huk perfil activo kaptin, temaykiqa kutimun.</value></data>
   <data name="Profile_GameLook_NoPicture" xml:space="preserve"><value>Pukllaypa rikch'ayninqa mana kay PC-pichu kashan.</value></data>
-  <data name="Profile_GameLook_LookupOff" xml:space="preserve"><value>Configuraciónpi Comunidad configuracionkunata hap'ichiy, pukllaypa rikch'ayninta Steam-manta chaskinaykipaq.</value></data>
+  <data name="Profile_GameLook_LookupOff" xml:space="preserve"><value>Allinchaykunapi Comunidad configuracionkunata hap'ichiy, pukllaypa rikch'ayninta Steam-manta chaskinaykipaq.</value></data>
   <data name="CopyFrom_Title" xml:space="preserve"><value>Kaymanta copiay</value></data>
   <data name="CopyFrom_Subtitle_Format" xml:space="preserve"><value>{0} nisqapa asignacionninkunata, sapa dispositivopa ajusteninkunatawan huk controlpa kaqninkunawan reemplazay.</value></data>
   <data name="CopyFrom_MacrosSubtitle_Format" xml:space="preserve"><value>Huk controlpa macronkunata {0} nisqaman yapay.</value></data>
@@ -3953,11 +3954,11 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Profiles_InFront_None_Format" xml:space="preserve"><value>Kunan ñawpaqpi: {0}, mana perfil churasqayuq</value></data>
   <data name="Profiles_InFront_Match_Format" xml:space="preserve"><value>Kunan ñawpaqpi: {0}, {1} nisqata cargan</value></data>
   <data name="Profiles_InFront_NoGames_Format" xml:space="preserve"><value>Kunan ñawpaqpi: {0}, manaraqtaq mayqin perfilpas pukllayniyuqchu</value></data>
-  <data name="Profiles_ExternalControlDescription" xml:space="preserve"><value>Huk launcher utaq script Automation nisqawan perfilkunata cambiayta atin. Kay hinata cambiasqa perfilqa kashallan programa kacharinankama utaq qam kikiyki perfilta cambianaykikama.</value></data>
-  <data name="Profiles_Automation_Commands" xml:space="preserve"><value>Automation hap'ichisqa: programakuna perfilkunata cambiayta atinku</value></data>
-  <data name="Profiles_Automation_Read" xml:space="preserve"><value>Automation hap'ichisqa: programakuna perfilkunata cambiayta, dispositivokunata configuraciónkunatawan ñawiriyta atinku</value></data>
-  <data name="Profiles_Automation_SendInputs" xml:space="preserve"><value>Automation hap'ichisqa: programakuna perfilkunata cambiayta, dispositivokunata configuraciónkunatawan ñawiriyta, entradakunata apachiytawan atinku</value></data>
-  <data name="Profiles_Automation_ChangeSettings" xml:space="preserve"><value>Automation hap'ichisqa: programakuna perfilkunata cambiayta, entradakunata apachiyta, configuraciónkunata cambiaytawan atinku</value></data>
+  <data name="Profiles_ExternalControlDescription" xml:space="preserve"><value>Huk launcher utaq script Automatización nisqawan perfilkunata cambiayta atin. Kay hinata cambiasqa perfilqa kashallan programa kacharinankama utaq qam kikiyki perfilta cambianaykikama.</value></data>
+  <data name="Profiles_Automation_Commands" xml:space="preserve"><value>Automatización hap'ichisqa: programakuna perfilkunata cambiayta atinku</value></data>
+  <data name="Profiles_Automation_Read" xml:space="preserve"><value>Automatización hap'ichisqa: programakuna perfilkunata cambiayta, dispositivokunata configuraciónkunatawan ñawiriyta atinku</value></data>
+  <data name="Profiles_Automation_SendInputs" xml:space="preserve"><value>Automatización hap'ichisqa: programakuna perfilkunata cambiayta, dispositivokunata configuraciónkunatawan ñawiriyta, entradakunata apachiytawan atinku</value></data>
+  <data name="Profiles_Automation_ChangeSettings" xml:space="preserve"><value>Automatización hap'ichisqa: programakuna perfilkunata cambiayta, entradakunata apachiyta, configuraciónkunata cambiaytawan atinku</value></data>
   <data name="Extras_OnCount_Format" xml:space="preserve"><value>{0} / {1} hap'isqa</value></data>
   <data name="Workshop_UpdatesBody" xml:space="preserve"><value>Kay importasqa perfilkunaqa Steam Workshop nisqapi musuq versionniyuqmi. Perfilkunata tariy nisqamanta watiqmanta importay tikraykunata hap'inaykipaq.</value></data>
   <data name="Pad_Stick_Speed" xml:space="preserve"><value>Utqaylla</value></data>
@@ -4071,8 +4072,8 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Settings_ThemeRemoveTip" xml:space="preserve"><value>Listamanta urquy. Archivoqa maypichus kashan chaypi qhepan.</value></data>
   <data name="Settings_ThemeMissing" xml:space="preserve"><value>Archivoqa mana tarikunchu</value></data>
   <data name="Settings_ThemeUnreadable" xml:space="preserve"><value>Mana ñawinchayta atikunchu</value></data>
-  <data name="Settings_ThemeFaultNote_Format" xml:space="preserve"><value>“{0}” nisqap archivonqa mana kanchu utaq mana ñawinchayta atikunchu. PadForge nisqaqa Dark nisqata rikuchin kutimunankama.</value></data>
-  <data name="Settings_ThemeNotAThemeNote_Format" xml:space="preserve"><value>“{0}” nisqap archivonpiqa mana PadForge tema kanchu. PadForge nisqaqa Dark nisqata rikuchin chay kanankama.</value></data>
+  <data name="Settings_ThemeFaultNote_Format" xml:space="preserve"><value>“{0}” nisqap archivonqa mana kanchu utaq mana ñawinchayta atikunchu. PadForge nisqaqa Tutayaq nisqata rikuchin kutimunankama.</value></data>
+  <data name="Settings_ThemeNotAThemeNote_Format" xml:space="preserve"><value>“{0}” nisqap archivonpiqa mana PadForge tema kanchu. PadForge nisqaqa Tutayaq nisqata rikuchin chay kanankama.</value></data>
   <data name="Settings_ThemeFileFilter" xml:space="preserve"><value>PadForge temakuna (*.pftheme)|*.pftheme</value></data>
   <data name="Settings_ThemeAddFailed" xml:space="preserve"><value>Chay archivoqa mana PadForge temachu.</value></data>
   <data name="Settings_ThemeAddUnreadable" xml:space="preserve"><value>PadForge nisqaqa chay archivota mana ñawinchayta atinchu.</value></data>
@@ -4139,7 +4140,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Main_Nintendo_Max_Format" xml:space="preserve"><value>Nintendo (máximo {0})</value></data>
   <data name="Main_Extended_Max_Format" xml:space="preserve"><value>Mast'arisqa (máximo {0})</value></data>
   <data name="Main_KBM_Max_Format" xml:space="preserve"><value>Keyboard + Mouse (máximo {0})</value></data>
-  <data name="Main_MIDI_NotRunning" xml:space="preserve"><value>MIDI (mana llamk'achkanchu, Allinchaykunapi Driverkuna ukhupi Windows MIDI Services nisqata qhaway)</value></data>
+  <data name="Main_MIDI_NotRunning" xml:space="preserve"><value>MIDI (mana llamk'achkanchu, Allinchaykunapi Controladorkuna ukhupi Windows MIDI Services nisqata qhaway)</value></data>
   <data name="Main_MIDI_Max_Format" xml:space="preserve"><value>MIDI (máximo {0})</value></data>
   <data name="Main_VR_RequiresSteamVR" xml:space="preserve"><value>VR (SteamVR-ta munan)</value></data>
   <data name="Main_VR_Max_Format" xml:space="preserve"><value>VR (máximo {0})</value></data>
@@ -4148,7 +4149,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Status_HidHideRefusedPadForge" xml:space="preserve"><value>HidHide-qa PadForge pakasqan huk dispositivomanta PadForge-ta hark'arqan, chayrayku PadForge-qa dispositivokunata pakayta sayachirqan.</value></data>
   <data name="Status_HidHideInverse" xml:space="preserve"><value>HidHide-pa Inverse application cloak nisqan hap'ichisqa, chayrayku PadForge-qa mana ima dispositivotapas pakanchu.</value></data>
   <data name="Status_UninstallingMidi" xml:space="preserve"><value>Windows MIDI Services runtime-ta desinstalachkan…</value></data>
-  <data name="Status_MidiNotRunning_Format" xml:space="preserve"><value>{0} mana qallariyta atirqanchu, MIDI mana llamk'achkasqanrayku. Allinchaykunapi Driverkuna ukhupi Windows MIDI Services nisqata qhaway.</value></data>
+  <data name="Status_MidiNotRunning_Format" xml:space="preserve"><value>{0} mana qallariyta atirqanchu, MIDI mana llamk'achkasqanrayku. Allinchaykunapi Controladorkuna ukhupi Windows MIDI Services nisqata qhaway.</value></data>
   <data name="Status_MidiCreateFailed_Format" xml:space="preserve"><value>{0} mana qallariyta atirqanchu, Windows MIDI Services puertonta mana ruwasqanrayku.</value></data>
   <data name="Status_MidiPortNotPicked_Format" xml:space="preserve"><value>{0}-paq mana Lluqsina puerto kanchu. Paginanpi hukta akllay.</value></data>
   <data name="Status_MidiPortNotConnected_Format" xml:space="preserve"><value>{0}-pa Lluqsina puerto “{1}” mana tinkisqachu. Ranuraqa puerto kutimuqtin qallarinqa.</value></data>
@@ -4423,7 +4424,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Automation_Consent_StartedByUnknown" xml:space="preserve"><value>PadForge mana riqsiyta atisqan programawan qallarichisqa.</value></data>
   <data name="Automation_Ask_SetsTo_Format" xml:space="preserve"><value>{0} nisqata {1} nisqaman churan</value></data>
   <data name="Automation_Ask_Network" xml:space="preserve"><value>Redpi uyarin, chayrayku huk dispositivokuna kay PC-man chayayta atinku.</value></data>
-  <data name="Automation_Ask_HeadTrackingUdp" xml:space="preserve"><value>Head Tracking-pa UDP yaykuynin</value></data>
+  <data name="Automation_Ask_HeadTrackingUdp" xml:space="preserve"><value>Umap qatipayninpa UDP yaykuynin</value></data>
   <data name="Automation_Ask_ProfileTurnsOn_Format" xml:space="preserve"><value>“{0}” perfilqa hap'ichin: {1}</value></data>
   <data name="Automation_Ask_Drivers" xml:space="preserve"><value>Huk driverta utaq HidHide nisqata t'ikran, chaykunapitaq huk programakuna pukllaykunapas tiyakunku.</value></data>
   <data name="Automation_Ask_File_Format" xml:space="preserve"><value>Archivo: {0}</value></data>
@@ -4448,7 +4449,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Automation_Pointer_Step_Format" xml:space="preserve"><value>Paso {0} / {1}.</value></data>
   <data name="Automation_Pointer_ClickToGoOn" xml:space="preserve"><value>Chayta ñit'iy qatinaykipaq.</value></data>
   <data name="Automation_Pointer_Open_Format" xml:space="preserve"><value>{0} nisqata kichay.</value></data>
-  <data name="Automation_Pointer_OpenMore" xml:space="preserve"><value>More nisqata kichay.</value></data>
+  <data name="Automation_Pointer_OpenMore" xml:space="preserve"><value>Astawan nisqata kichay.</value></data>
   <data name="Automation_Pointer_Pick_Format" xml:space="preserve"><value>{0} nisqata akllay.</value></data>
   <data name="Automation_Pointer_ClearSearch" xml:space="preserve"><value>Maskana cajata ch'uyanchay.</value></data>
   <data name="Automation_Request_From_Format" xml:space="preserve"><value>{0} nisqamanta</value></data>
@@ -4479,7 +4480,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Dashboard_WebAccessCode" xml:space="preserve"><value>Yaykuna código</value></data>
   <data name="Dashboard_WebNewAccessCode" xml:space="preserve"><value>Musuq código</value></data>
   <data name="Devices_IdentifyTooltip" xml:space="preserve"><value>Kay dispositivota khatatachin, mayqinchus kasqanta riqsinaykipaq.</value></data>
-  <data name="Settings_ControllerDatabaseDesc" xml:space="preserve"><value>Update Now nisqa comunidadpa control base de datosninta (SDL_GameControllerDB) GitHub nisqamanta, utaq More ukhupi churasqa direcciónmanta uraykachin, configuración archivopitaq kay PadForge versiónpa mana kapuqnin asignaciónkunata waqaychan. Chaylla llamk'achikunku. Huk direcciónmantaqa musuq asignaciónkunallata waqaychan. Musuq asignaciónqa ñawpaqtaqa SDL nisqa gamepad hina utaq mana ima tipoyuq hina willasqan, mana imapas gamepad hina ñawinchasqan, mana asignasqa, mana Force Raw Joystick Mode nisqapi kaq controlpaqlla llamk'achikun. Llamk'achisqaña kaqtinqa, control asignasqa kaqtinpas llamk'achikullanpuni. Ñawpaqman kutichiyqa uraykachisqa asignaciónkunata qichun, Maymanta uraykachina nisqatataq comunidadpa archivonman kutichin, hamuq Update Now nisqataq chayta uraykachinqa. More ukhupi kaq kikiyki filakunaqa qhipakunku.</value></data>
+  <data name="Settings_ControllerDatabaseDesc" xml:space="preserve"><value>Update Now nisqa comunidadpa control base de datosninta (SDL_GameControllerDB) GitHub nisqamanta, utaq Astawan ukhupi churasqa direcciónmanta uraykachin, configuración archivopitaq kay PadForge versiónpa mana kapuqnin asignaciónkunata waqaychan. Chaylla llamk'achikunku. Huk direcciónmantaqa musuq asignaciónkunallata waqaychan. Musuq asignaciónqa ñawpaqtaqa SDL nisqa gamepad hina utaq mana ima tipoyuq hina willasqan, mana imapas gamepad hina ñawinchasqan, mana asignasqa, mana Force Raw Joystick Mode nisqapi kaq controlpaqlla llamk'achikun. Llamk'achisqaña kaqtinqa, control asignasqa kaqtinpas llamk'achikullanpuni. Ñawpaqman kutichiyqa uraykachisqa asignaciónkunata qichun, Maymanta uraykachina nisqatataq comunidadpa archivonman kutichin, hamuq Update Now nisqataq chayta uraykachinqa. More ukhupi kaq kikiyki filakunaqa qhipakunku.</value></data>
   <data name="Settings_ControllerDatabaseUpdating" xml:space="preserve"><value>Musuqyachichkan…</value></data>
   <data name="Update_Checking" xml:space="preserve"><value>Musuqyachiykunata qhawachkan…</value></data>
   <data name="Update_UpToDate_Format" xml:space="preserve"><value>PadForge {0} musuqyachisqa kachkan.</value></data>
@@ -4526,7 +4527,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions, DependencyInjection.Abstractions ima, MCP C# SDK nisqap tiyanan, Microsoft ruwasqan.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Remote Play referenciakuna</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Remote Play rikch'ayta sonidotapas imayna kachasqan, entradata chaskisqan, tinkikusqan ima, Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0), Firefox-pa nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause), ZeroTier (MPL-2.0) ima nisqakunamanta ñawirisqa. Documentaciónlla, mana ima códigotapas apachinchu.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Remote Play rikch'ayta sonidotapas imayna kachasqan, entradata chaskisqan, tinkikusqan ima, Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0), Firefox-pa nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause), ZeroTier (MPL-2.0) ima nisqakunamanta ñawirisqa. Documentaciónlla, mana ima códigotapas apachinchu.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner referenciakuna</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server nisqawan rikuchisqa overlaykuna, RivaTuner SDK-pa RTSSSharedMemory.h (mana licencia publicasqachu) layoutninpi qillqasqa, CapFrameX (MIT), RTSSSharedMemoryNET (LGPL-3.0) ima qillqasqankuman hina, Handheld Companion, steam-deck-tools (CC BY-NC-SA 4.0) ima llamk'achisqankuman hina. Documentaciónlla, mana ima códigotapas apachinchu.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Programa firmaq referenciakuna</value></data>
@@ -4756,7 +4757,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Extras_Automation_OpenSettings" xml:space="preserve"><value>Configuración archivonta kichay</value></data>
   <data name="Extras_Automation_ZipSaved_Format" xml:space="preserve"><value>Waqaychasqa. {0} nisqapi, {1} nisqata {2} ukhupi yapay.</value></data>
   <data name="Extras_Automation_NoSettingsFile_Format" xml:space="preserve"><value>{0} nisqaqa manaraq configuración archivoyuqchu. Yapay hukta ruwan.</value></data>
-  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge nisqaqa kay PC-pi mana tarinchu ni mayqin asistente programata, ruwaqnin Windows nisqapi churanata qillqasqanta. More ukhupi Configuraciónta copiay nisqa mayqin hukpaqpas llamk'an.</value></data>
+  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge nisqaqa kay PC-pi mana tarinchu ni mayqin asistente programata, ruwaqnin Windows nisqapi churanata qillqasqanta. Astawan ukhupi Configuraciónta copiay nisqa mayqin hukpaqpas llamk'an.</value></data>
   <data name="Extras_Automation_CheckFailed_Format" xml:space="preserve"><value>PadForge nisqaqa mana asistente programakunata qhawayta atirqanchu: {0}</value></data>
   <data name="Extras_Automation_State_NotAdded" xml:space="preserve"><value>Mana yapasqachu.</value></data>
   <data name="Extras_Automation_State_Added" xml:space="preserve"><value>Yapasqa.</value></data>
@@ -4788,9 +4789,9 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Automation_Allowed_ConnectedNow" xml:space="preserve"><value>Kunan tinkisqa.</value></data>
   <data name="Automation_Allowed_LastUsed_Format" xml:space="preserve"><value>Qhipa kuti llamk'achisqa: {0}.</value></data>
   <data name="Automation_Allowed_NeverUsed" xml:space="preserve"><value>Manaraq llamk'achisqachu.</value></data>
-  <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Tinkisqa: {0}. Automation kichanapaq click ñit'iy.</value></data>
-  <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Kay PC-pi: {0}. Webmanta: {1}. Automation kichanapaq click ñit'iy.</value></data>
-  <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Webmanta tinkisqa: {0}. Automation kichanapaq click ñit'iy.</value></data>
+  <data name="Main_ConnectedMark_Format" xml:space="preserve"><value>Tinkisqa: {0}. Automatización kichanapaq click ñit'iy.</value></data>
+  <data name="Main_ConnectedMark_Web_Format" xml:space="preserve"><value>Kay PC-pi: {0}. Webmanta: {1}. Automatización kichanapaq click ñit'iy.</value></data>
+  <data name="Main_ConnectedMark_WebOnly_Format" xml:space="preserve"><value>Webmanta tinkisqa: {0}. Automatización kichanapaq click ñit'iy.</value></data>
   <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Kay PC-ta qhawachkan: {0}. Remote Play kichanaykipaq ñit'iy.</value></data>
   <data name="Main_Watched_Format" xml:space="preserve"><value>Kay PC-ta qhawachkan: {0}</value></data>
   <data name="SdlMapping_Title" xml:space="preserve"><value>SDL asignación</value></data>
@@ -4809,7 +4810,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="SdlMapping_From_Downloaded_Format" xml:space="preserve"><value>Uraykachisqa {0}</value></data>
   <data name="SdlMapping_From_PadForge" xml:space="preserve"><value>PadForge nisqap kikin archivon</value></data>
   <data name="SdlMapping_From_Yours_Format" xml:space="preserve"><value>Qampa, yapasqa {0}</value></data>
-  <data name="SdlMapping_Copy" xml:space="preserve"><value>SDL Mapping nisqata copiay</value></data>
+  <data name="SdlMapping_Copy" xml:space="preserve"><value>SDL asignación nisqata copiay</value></data>
   <data name="SdlMapping_CopyTip" xml:space="preserve"><value>Dispositivop asignacionninta portapapelesman churan comunidadpa base de datosninpa huk filan hina, dispositivop ID nisqanwan, checksum versiónpas ceroman churasqa.</value></data>
   <data name="SdlMapping_Paste" xml:space="preserve"><value>SDL asignación nisqata ch'aqtay…</value></data>
   <data name="SdlMapping_PasteTip" xml:space="preserve"><value>Kay dispositivopaq huk filata chaskin, qhawan, qampa hina waqaychan, chayllataq churan.</value></data>
@@ -4853,8 +4854,8 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="SdlMapping_AppliesAtStart" xml:space="preserve"><value>Qampa hina waqaychasqa. Motor llamk'aqtin, dispositivo tinkisqa kaqtintaq llamk'achikunqa.</value></data>
   <data name="SdlMapping_SdlRefused" xml:space="preserve"><value>SDL nisqaqa mana filata chaskirqanchu. Kay dispositivopaq mana imapas t'ikrakurqanchu.</value></data>
   <data name="SdlMapping_Full_Format" xml:space="preserve"><value>Mana waqaychasqachu. PadForge nisqaqa {0:N0} filaykikama waqaychan, kunantaq chhayna achkhata hap'ichkan.</value></data>
-  <data name="SdlMappingDialog_Title" xml:space="preserve"><value>Huk SDL Mapping nisqata ch'aqtay</value></data>
-  <data name="SdlMappingDialog_PasteTitle_Format" xml:space="preserve"><value>{0} nisqapaq huk SDL Mapping nisqata ch'aqtay</value></data>
+  <data name="SdlMappingDialog_Title" xml:space="preserve"><value>Huk SDL asignación nisqata ch'aqtay</value></data>
+  <data name="SdlMappingDialog_PasteTitle_Format" xml:space="preserve"><value>{0} nisqapaq huk SDL asignación nisqata ch'aqtay</value></data>
   <data name="SdlMappingDialog_FindTitle_Format" xml:space="preserve"><value>{0} nisqapaq huk asignaciónta maskay</value></data>
   <data name="SdlMappingDialog_GuessTitle_Format" xml:space="preserve"><value>{0} nisqapaq huk diseñota yuyaykuy</value></data>
   <data name="SdlMappingDialog_AddTitle" xml:space="preserve"><value>Archivomanta utaq portapapelesmanta filakunata yapay</value></data>
@@ -4886,7 +4887,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="SdlMappingDialog_NoController_Format" xml:space="preserve"><value>Kayqa {0} imayna ñawinchakusqanta t'ikran. Mana ima controlpipas kanchu, chayrayku mana ima filapas t'ikrakunchu.</value></data>
   <data name="SdlMappingDialog_Shortcuts_Format" xml:space="preserve"><value>{0} nisqata ñawinchaq perfil atajokunaqa churasqa entradankunata waqaychanku.</value></data>
   <data name="SdlMappingDialog_Note" xml:space="preserve"><value>Filaqa PadForge.xml nisqapi qampa hina waqaychakun, kay dispositivopaqtaq tukuy huk fuentekunamanta atipan. Ñuqaqta urquy mawk'a filata mawk'a filakunatapas kutichin.</value></data>
-  <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>Filakunaqa PadForge.xml nisqapi qampa hina waqaychakun, dispositivonkupaqtaq tukuy huk fuentekunamanta atipanku. Controlkunap base de datosnin nisqa filap More ukhunpi Pichay chaykunata urqun.</value></data>
+  <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>Filakunaqa PadForge.xml nisqapi qampa hina waqaychakun, dispositivonkupaqtaq tukuy huk fuentekunamanta atipanku. Controlkunap base de datosnin nisqa filap Astawan ukhunpi Pichay chaykunata urqun.</value></data>
   <data name="SdlMappingDialog_AddWindows_Format" xml:space="preserve"><value>Windows nisqapaq {0:N0} fila.</value></data>
   <data name="SdlMappingDialog_AddWindows_One_Format" xml:space="preserve"><value>Windowspaq {0:N0} fila.</value></data>
   <data name="SdlMappingDialog_AddAll_Format" xml:space="preserve"><value>Tukuy {0:N0} yapakunqa. PadForge nisqaqa {1:N0} filaykikama waqaychan.</value></data>
@@ -4944,7 +4945,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Web_Accept_Stop" xml:space="preserve"><value>Chaskiyta sayachiy</value></data>
   <data name="Web_Accept_Until_Format" xml:space="preserve"><value>{0} kama chaskichkan.</value></data>
   <data name="Web_Accept_Off" xml:space="preserve"><value>Mana chaskichkanchu. Chaskiyta qallariy pichqa minutopaq kichan.</value></data>
-  <data name="Web_Accept_Hint" xml:space="preserve"><value>Direcciónta asistentepi yapay, yaykuytaq. Sapa yaykuy sujta digitoyuq kikin códigonta yaykuy paginanpi, PadForge nisqap tapukuy tarjetanpipas rikuchin. Iskaynin códigokuna tupaqtinlla Allow nisqawan saqiy. Huk pachakunapiqa yaykuyqa mana chaskisqa, mana imapas tapusunkichu.</value></data>
+  <data name="Web_Accept_Hint" xml:space="preserve"><value>Direcciónta asistentepi yapay, yaykuytaq. Sapa yaykuy sujta digitoyuq kikin códigonta yaykuy paginanpi, PadForge nisqap tapukuy tarjetanpipas rikuchin. Iskaynin códigokuna tupaqtinlla Saqiy nisqawan saqiy. Huk pachakunapiqa yaykuyqa mana chaskisqa, mana imapas tapusunkichu.</value></data>
   <data name="Web_Allowed_Label" xml:space="preserve"><value>Webpi saqisqa</value></data>
   <data name="Web_Allowed_None" xml:space="preserve"><value>Manaraq mayqinpas.</value></data>
   <data name="Web_Allowed_ReturnsTo_Format" xml:space="preserve"><value>Yaykuynin {0} nisqaman kutirqan.</value></data>
@@ -4955,22 +4956,22 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Web_Footnote" xml:space="preserve"><value>PadForge nisqaqa ChatGPT Secure MCP Tunnel nisqapaqlla túnel programata uraykachin. Web asistenteqa hanaq nivelpi llamk'an.</value></data>
   <data name="Web_Ask_ReturnsTo_Format" xml:space="preserve"><value>Yaykuynin {0} nisqaman kutin.</value></data>
   <data name="Web_Ask_CallsItself_Format" xml:space="preserve"><value>Payqa {0} sutiwan sutichakun.</value></data>
-  <data name="Web_Ask_CodeLead" xml:space="preserve"><value>Yaykuy paginan kay códigota rikuchiqtinlla Allow nisqawan saqiy:</value></data>
-  <data name="Web_Ask_CodeOnCard" xml:space="preserve"><value>Sujta digitoyuq códigonqa PadForge nisqap tapukuy tarjetanpi rikukun. Yaykuy paginan kikin códigota rikuchiqtinlla Allow nisqawan saqiy.</value></data>
+  <data name="Web_Ask_CodeLead" xml:space="preserve"><value>Yaykuy paginan kay códigota rikuchiqtinlla Saqiy nisqawan saqiy:</value></data>
+  <data name="Web_Ask_CodeOnCard" xml:space="preserve"><value>Sujta digitoyuq códigonqa PadForge nisqap tapukuy tarjetanpi rikukun. Yaykuy paginan kikin códigota rikuchiqtinlla Saqiy nisqawan saqiy.</value></data>
   <data name="Web_Ask_Through_Format" xml:space="preserve"><value>{0} nivelpi llamk'an, {1} ñanta.</value></data>
   <data name="Web_Ask_LocalWarning" xml:space="preserve"><value>Yaykuynin kay PC-man kutin, kaypi mayqin programapas chay direcciónta hap'ikuyta atin.</value></data>
   <data name="Web_SignIn_Title" xml:space="preserve"><value>PadForge nisqaman yaykuy</value></data>
   <data name="Web_SignIn_Asks_Format" xml:space="preserve"><value>{0} PC-ykipi PadForge nisqawan llamk'ayta mañakun.</value></data>
   <data name="Web_SignIn_CallsItself_Format" xml:space="preserve"><value>Payqa {0} sutiwan sutichakun.</value></data>
-  <data name="Web_SignIn_Code" xml:space="preserve"><value>PC-ykipi, PadForge nisqap tapukuy tarjetan kay yaykuymanta tapun. Tarjeta kay códigota rikuchiqtinlla chaypi Allow nisqawan saqiy:</value></data>
+  <data name="Web_SignIn_Code" xml:space="preserve"><value>PC-ykipi, PadForge nisqap tapukuy tarjetan kay yaykuymanta tapun. Tarjeta kay códigota rikuchiqtinlla chaypi Saqiy nisqawan saqiy:</value></data>
   <data name="Web_SignIn_Moves" xml:space="preserve"><value>Kay paginaqa PC-pi kutichiqtiyki kikinmanta purinqa.</value></data>
   <data name="Web_SignIn_LocalWarning" xml:space="preserve"><value>Kay yaykuyqa PC-ykipi huk programaman kutin, chaypi mayqin programapas chay direcciónta hap'ikuyta atin.</value></data>
-  <data name="Web_SignIn_NotAccepting" xml:space="preserve"><value>PadForge nisqaqa kunan mana musuq web asistenteta chaskichkanchu. PC-ykipi PadForge nisqata kichay, Yapakuna, Automation nisqaman riy, Webpi asistentekuna ukhupitaq Chaskiyta qallariy ñit'iy. Chaymanta hukmanta yaykuy.</value></data>
+  <data name="Web_SignIn_NotAccepting" xml:space="preserve"><value>PadForge nisqaqa kunan mana musuq web asistenteta chaskichkanchu. PC-ykipi PadForge nisqata kichay, Yapakuna, Automatización nisqaman riy, Webpi asistentekuna ukhupitaq Chaskiyta qallariy ñit'iy. Chaymanta hukmanta yaykuy.</value></data>
   <data name="Web_SignIn_CannotGoOn" xml:space="preserve"><value>Kay yaykuyqa mana purinmanchu. PadForge nisqap direcciónninta asistentepi hukmanta yapay, yaykuytaq.</value></data>
   <data name="Web_SignIn_Expired" xml:space="preserve"><value>Kay yaykuyqa tukukunña. Asistentemanta hukmanta yaykuy.</value></data>
   <data name="Web_Helper_Why_NotStarted" xml:space="preserve"><value>Windows mana qallarichirqanchu</value></data>
   <data name="Web_Helper_Why_Ended_Format" xml:space="preserve"><value>{0} códigowan tukukurqan</value></data>
-  <data name="Web_Helper_AutomationOff" xml:space="preserve"><value>Automation is off, chayrayku mana ni mayqin web asistente PadForge nisqaman chayanchu. Web yanapaqqa Automation hap'ichisqa kaqtin qallarin.</value></data>
+  <data name="Web_Helper_AutomationOff" xml:space="preserve"><value>Automatización wañuchisqa, chayrayku mana ni mayqin web asistente PadForge nisqaman chayanchu. Web yanapaqqa Automatización hap'ichisqa kaqtin qallarin.</value></data>
   <data name="Extras_Automation_Scripts_Checking" xml:space="preserve"><value>Qhawachkan…</value></data>
   <data name="Extras_Automation_Scripts_Installing" xml:space="preserve"><value>Instalachkan…</value></data>
   <data name="Extras_Automation_Scripts_CheckFailed_Format" xml:space="preserve"><value>PadForge nisqaqa mana qhawayta atirqanchu: {0}</value></data>
@@ -5004,7 +5005,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Net_Port_NoReservation_Format" xml:space="preserve"><value>Windows mana PadForge nisqap yanapaqninpaq puerto {0} nisqapi reservata hap'inchu. Kayta wañuchiy, hap'ichiytaq, PadForge nisqataq hukmanta ruwanqa.</value></data>
   <data name="Net_Port_Failed_Format" xml:space="preserve"><value>PadForge nisqap yanapaqninqa mana puerto {0} nisqapi uyariyta atirqanchu. Puertota t'ikray, utaq kayta wañuchiy, hap'ichiytaq.</value></data>
   <data name="Net_Helper_Retrying_Format" xml:space="preserve"><value>PadForge nisqap yanapaqninqa sayarqan ({0}). PadForge nisqaqa qallarichiyta kallpachakuchkallanpuni.</value></data>
-  <data name="Net_Helper_AutomationOff" xml:space="preserve"><value>Automation is off, chayrayku mana ni mayqin kay redpi kaq asistente PadForge nisqaman chayanchu. Yanapaqqa Automation hap'ichisqa kaqtin qallarin.</value></data>
+  <data name="Net_Helper_AutomationOff" xml:space="preserve"><value>Automatización wañuchisqa, chayrayku mana ni mayqin kay redpi kaq asistente PadForge nisqaman chayanchu. Yanapaqqa Automatización hap'ichisqa kaqtin qallarin.</value></data>
   <data name="Net_NoAddress" xml:space="preserve"><value>Kay PC nisqaqa kunan mana privado redpi direcciónniyuqchu.</value></data>
   <data name="Net_Keys_Label" xml:space="preserve"><value>Kay redpi asistentekuna</value></data>
   <data name="Net_Key_Line_Format" xml:space="preserve"><value>{0}. Llavinqa {1} ruwasqa, qhipa kuti llamk'achisqa {2}.</value></data>
@@ -5037,7 +5038,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Reach_Line_Own" xml:space="preserve"><value>Kikin dispositivonkunallata kamachin. Tukuy dispositivokunata ñawinchallantaq.</value></data>
   <data name="Reach_LocalCommands" xml:space="preserve"><value>Línea de comandosmanta kamachiykunaqa PadForge nisqaman chayallantaq, tukuy programakunapaq hina.</value></data>
   <data name="Automation_Consent_OwnDevices" xml:space="preserve"><value>Kikin dispositivonkunallata purichiyta mañakun.</value></data>
-  <data name="Automation_Consent_AsksOnceReach" xml:space="preserve"><value>Huk kutillata mañakun. Automation paginapi qhichuyta utaq aypayninta cambiayta atinki.</value></data>
+  <data name="Automation_Consent_AsksOnceReach" xml:space="preserve"><value>Huk kutillata mañakun. Automatización paginapi qhichuyta utaq aypayninta cambiayta atinki.</value></data>
   <data name="Reach_Pick_Title" xml:space="preserve"><value>Dispositivokunata akllay</value></data>
   <data name="Reach_Pick_None" xml:space="preserve"><value>Dispositivokuna paginapi mana dispositivokuna kanchu.</value></data>
   <data name="Web_ChatGpt_MakeOne" xml:space="preserve"><value>Hukta ruway</value></data>
@@ -5129,6 +5130,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Devices_ScriptNames_Format" xml:space="preserve"><value>Scriptkunaqa controlninkunata {0} sutichanku.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Mana ima padpas akllasqachu. Padkuna nisqapi hukta akllay, utaq Musuq pad nisqawan hukta ruway.</value></data>
   <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Motorqa sayachisqa. Padqa motor qallariqtin rikhurinqa.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>principal pantalla</value></data>
   <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>pantalla {0}</value></data>
   <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Padkuna</value></data>
   <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Manaraq padkuna kanchu. Musuq pad nisqaqa huk qallariqmanta hukta ruwan, pantallapitaq Arrange nisqata kichan.</value></data>
@@ -5266,12 +5268,15 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="Pad_Lighting_ScreenUnavailable" xml:space="preserve"><value>PadForge-qa kunanqa kay PC-pi pantallata mana ñawinchayta atinchu, watiqmanta watiqmanta kallpachakun. Allinchaykunapi Save a Snapshot imaraykuchus kasqanta waqaychan.</value></data>
   <data name="About_License_Psf2" xml:space="preserve"><value>PSF-2.0</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Texto cajakunapaq kichay</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows aplicacionkunapi navegadorkunapipas, mana ima botonniyuq. Pukllaykunaqa kikinkupa texto cajankuta siq'inku, chaykunaqa mana tecladota kichankuchu.</value></data>
   <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Control virtual, sonido, puerto</value></data>
   <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>Asignasqayki inputkunallata huk programakunamanta hark'an. Tukuy wakin inputkunaqa pasanku.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Kay redqa mana chiqan tinkiykunata ruwayta atinchu (celularpa hotspotnin utaq operadorpa NAT nisqan hina rikch'akun). Chayrayku tinkiyqa chawpi servidorninta purin, chaytaq suyayta yapan. ZeroTier hina VPN, utaq wasipi banda ancha internet, chayta hark'ayta atin.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Sub-menúnkuna sapaq menúkunaman tukurqan. Sapa huk kichakun slotninpi palancata kachariqtiyki.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Sub-menúnkuna sapaq menúkunaman tukurqan. Sapa huk kichakun slotninpi kachariqtiyki.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Akllasqa celdata ruwachin kachariqtiyki utaq capa tukukuqtin. reWASD-pa Apply botonninqa mana llamk'achisqachu.</value></data>
   <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>{0} nisqapa huk celdan menúta kichan</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Kay slotman asignasqa dispositivopa mayqin entradanpas, touchpad gestopas menú celdapas, utaq iskay entrada kuska hap'isqa. Opens On nisqaqa ñit'iynin menúta imayna kichasqanta wisq'asqantapas akllan, chaypachataq Steer With nisqa k'anchachiyllata kuyuchin. Kaywan kichakun ch'usaq kaqtin, uranpi kaq línea nin imachus menúta kichasqanta.</value></data>
   <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Kay menúta pusaq entrada, slotman asignasqa físico controlkunamanta ñawinchasqa. Kaywan kichakun nisqap uranpi kaq qillqa chayta niqtin, menútapas kichan: palancaqa Qallariy zona muertamanta aswan karuman tanqasqa kaqtin, touchpadtaq llamisqa kaqtin.</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Kaywan kichakun</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Kay slotman asignasqa dispositivopa mayqin entradanpas, touchpad gestopas menú celdapas, utaq iskay entrada kuska hap'isqa. Kikin entradallataq tecladota wisq'an, mana teclado controlpas chayta llamk'achiqtinqa. Ch'usaq kaqtin, tecladopa kikinpa kichaq entradan mana kanchu.</value></data>
 </root>

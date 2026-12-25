@@ -190,7 +190,7 @@
   <data name="Main_Nintendo_Max_Format" xml:space="preserve"><value>Nintendo (kuze kufike ku-{0})</value></data>
   <data name="Main_Extended_Max_Format" xml:space="preserve"><value>Okunwetshiwe (kuze kufike ku-{0})</value></data>
   <data name="Main_KBM_Max_Format" xml:space="preserve"><value>Ikhibhodi + igundane (kuze kufike ku-{0})</value></data>
-  <data name="Main_MIDI_NotRunning" xml:space="preserve"><value>MIDI (ayisebenzi, bheka i-Windows MIDI Services kokuthi Izilungiselelo, ngaphansi kokuthi Drivers)</value></data>
+  <data name="Main_MIDI_NotRunning" xml:space="preserve"><value>MIDI (ayisebenzi, bheka i-Windows MIDI Services kokuthi Izilungiselelo, ngaphansi kokuthi Abashayeli)</value></data>
   <data name="Main_MIDI_Max_Format" xml:space="preserve"><value>MIDI (kuze kufike ku-{0})</value></data>
   <data name="Main_VR_RequiresSteamVR" xml:space="preserve"><value>VR (idinga i-SteamVR)</value></data>
   <data name="Main_VR_Max_Format" xml:space="preserve"><value>VR (kuze kufike ku-{0})</value></data>
@@ -201,15 +201,15 @@
   <data name="Status_HidHideRefusedPadForge" xml:space="preserve"><value>I-HidHide ivimbe i-PadForge kudivayisi i-PadForge eyayiyifihlile, ngakho i-PadForge iyekile ukufihla amadivayisi.</value></data>
   <data name="Status_HidHideInverse" xml:space="preserve"><value>I-Inverse application cloak ye-HidHide ivuliwe, ngakho i-PadForge ayifihli madivayisi.</value></data>
   <data name="Status_UninstallingMidi" xml:space="preserve"><value>Kukhishwa i-runtime ye-Windows MIDI Services…</value></data>
-  <data name="Status_MidiNotRunning_Format" xml:space="preserve"><value>{0} ayikwazanga ukuqala ngoba i-MIDI ayisebenzi. Bheka i-Windows MIDI Services kokuthi Izilungiselelo, ngaphansi kokuthi Drivers.</value></data>
+  <data name="Status_MidiNotRunning_Format" xml:space="preserve"><value>{0} ayikwazanga ukuqala ngoba i-MIDI ayisebenzi. Bheka i-Windows MIDI Services kokuthi Izilungiselelo, ngaphansi kokuthi Abashayeli.</value></data>
   <data name="Status_MidiCreateFailed_Format" xml:space="preserve"><value>{0} ayikwazanga ukuqala ngoba i-Windows MIDI Services ayizange idale imbobo yayo.</value></data>
   <data name="Status_MidiPortNotPicked_Format" xml:space="preserve"><value>{0} ayinayo Imbobo yokukhipha. Khetha eyodwa ekhasini layo.</value></data>
   <data name="Status_MidiPortNotConnected_Format" xml:space="preserve"><value>Imbobo yokukhipha “{1}” ye-{0} ayixhunyiwe. Isikhala siqala uma imbobo isibuyile.</value></data>
   <data name="Status_MidiPortInUse_Format" xml:space="preserve"><value>Imbobo yokukhipha “{1}” ye-{0} isivele isetshenziswa.</value></data>
   <data name="Status_MidiPortShared_Format" xml:space="preserve"><value>{0} no-{2} kusethwe ku-Imbobo yokukhipha efanayo “{1}.” Khetha enye imbobo kwesinye sazo.</value></data>
   <data name="Status_MidiPortDidNotOpen_Format" xml:space="preserve"><value>Imbobo yokukhipha “{1}” ye-{0} ayivulekanga.</value></data>
-  <data name="Status_MidiReleaseTimedOut" xml:space="preserve"><value>Isevisi ye-Windows MIDI ayiphendulanga, ngakho i-runtime ayikhishwanga. Khetha okuthi Uninstall futhi maduze.</value></data>
-  <data name="Status_MidiReleaseTimedOutDriver" xml:space="preserve"><value>Idrayiva ye-MIDI ayiphendulanga, ngakho i-runtime ayikhishwanga. Khetha okuthi Uninstall futhi uma i-MIDI isisebenza.</value></data>
+  <data name="Status_MidiReleaseTimedOut" xml:space="preserve"><value>Isevisi ye-Windows MIDI ayiphendulanga, ngakho i-runtime ayikhishwanga. Khetha okuthi Khipha futhi maduze.</value></data>
+  <data name="Status_MidiReleaseTimedOutDriver" xml:space="preserve"><value>Idrayiva ye-MIDI ayiphendulanga, ngakho i-runtime ayikhishwanga. Khetha okuthi Khipha futhi uma i-MIDI isisebenza.</value></data>
   <data name="Status_DownloadingInstallingMidi" xml:space="preserve"><value>Kulandwa futhi kufakwa i-runtime ye-Windows MIDI Services, ne-Visual C++ Redistributable ye-Microsoft kuqala uma le PC iyidinga…</value></data>
   <data name="Status_OperationCanceled" xml:space="preserve"><value>Umsebenzi ukhanselwe umsebenzisi.</value></data>
   <data name="Status_DownloadingSteamVR" xml:space="preserve"><value>Kulandwa i-SteamVR…</value></data>
@@ -488,8 +488,8 @@
   <data name="Automation_Asked_Set_Format" xml:space="preserve"><value>Setha izilawuli zedivayisi {0}</value></data>
   <data name="Automation_Asked_Gone_Format" xml:space="preserve"><value>Susa idivayisi {0}</value></data>
   <data name="Automation_Asked_Rest_Format" xml:space="preserve"><value>Beka zonke izilawuli zedivayisi {0} ekuphumuleni</value></data>
-  <data name="Automation_Asked_Held_Format" xml:space="preserve"><value>Okukhishwa ngamakhiye negundane elikufakayo kuvinjelwe ukuya ku-{0}, ngoba isebenza njengomphathi</value></data>
-  <data name="Automation_Asked_Held" xml:space="preserve"><value>Okukhishwa ngamakhiye negundane elikufakayo kuvinjelwe ukuya ewindini elisebenza njengomphathi</value></data>
+  <data name="Automation_Asked_Held_Format" xml:space="preserve"><value>Okukhishwa ngokhiye negundane elikufakayo kuvinjelwe ukuya ku-{0}, ngoba isebenza njengomphathi</value></data>
+  <data name="Automation_Asked_Held" xml:space="preserve"><value>Okukhishwa ngokhiye negundane elikufakayo kuvinjelwe ukuya ewindini elisebenza njengomphathi</value></data>
   <data name="Automation_Ask_RunsProgram" xml:space="preserve"><value>Yenza i-PadForge isebenzise uhlelo.</value></data>
   <data name="Automation_Ask_OpensPlace" xml:space="preserve"><value>Ivula ifayela, ifolda noma ikhasi lewebhu.</value></data>
   <data name="Automation_Ask_SendsInput" xml:space="preserve"><value>Yenza i-PadForge ithumele okhiye noma okufakwayo kwegundane ku-Windows.</value></data>
@@ -602,7 +602,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>nokunye okungu-{0}</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} kwangu-{1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Ukungaphenduli ku-{0} kubalwa njengokuthi cha.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Isebenza ne-OpenTrack nanoma iyiphi i-tracker ethumela okukhiphayo kwayo kwe-UDP noma ebhala inkumbulo eyabiwe ye-FreeTrack 2.0, futhi ne-runtime ye-OpenXR kulo mshini engaqhuba iseshini ngemuva.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Isebenza ne-OpenTrack nanoma iyiphi i-tracker ethumela okukhiphayo kwe-UDP kwe-OpenTrack noma ebhala inkumbulo eyabiwe ye-FreeTrack 2.0, futhi ne-runtime ye-OpenXR kulo mshini engaqhuba iseshini ngemuva.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Funda ama-G-key e-Logitech</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Ifunda ama-G-key nge-Logitech G-key SDK. Idinga i-Logitech Gaming Software 8.55 noma kamuva isebenza. Kuleyo software, hudula umyalo we-G-key uwubeke kukhiye ngamunye kuphrofayela ye-PadForge. Yenza leyo phrofayela ihlale njalo, kungenjalo okhiye bafinyelela ku-PadForge kuphela uma iwindi layo liphambili. Igundane le-G600 noma le-G300 kumele futhi lingabi kumodi yenkumbulo ekulo.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>Ayikho i-Logitech G-key SDK kulo mshini. Ifakwa ne-Logitech Gaming Software 8.55 noma kamuva.</value></data>
@@ -654,9 +654,9 @@
   <data name="RemoteLink_PairedPeersDescription" xml:space="preserve"><value>Ama-PC obhangqe nawo kokuthi Isixhumanisi sakude. Hoxisa eyodwa ukuze uyivimbe ukuxhuma. Kuzofanele iphinde ibhangqe.</value></data>
   <data name="RemoteLink_Revoke" xml:space="preserve"><value>Hoxisa</value></data>
   <data name="RemoteLink_RevokeAll" xml:space="preserve"><value>Hoxisa konke</value></data>
-  <data name="Dashboard_TouchpadOverlay" xml:space="preserve"><value>Isembozo sephedi yokuthinta</value></data>
+  <data name="Dashboard_TouchpadOverlay" xml:space="preserve"><value>I-overlay yephedi yokuthinta</value></data>
   <data name="Dashboard_TouchpadOverlayDescription" xml:space="preserve"><value>Indawo yokuthinta esesikrinini yemidlalo ye-PlayStation esebenzisa iphedi yokuthinta, yesikrini sokuthinta.</value></data>
-  <data name="Dashboard_EnableTouchpadOverlay" xml:space="preserve"><value>Vula isembozo sephedi yokuthinta</value></data>
+  <data name="Dashboard_EnableTouchpadOverlay" xml:space="preserve"><value>Vula i-overlay yephedi yokuthinta</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Setha kabusha indawo</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Chofoza kwesokudla bese ubamba ukuze uhudule</value></data>
   <data name="Dashboard_TouchController" xml:space="preserve"><value>Isilawuli sokuthinta</value></data>
@@ -699,14 +699,14 @@
   <data name="Settings_WindowDesc" xml:space="preserve"><value>Ukuqala nokunciphisa.</value></data>
   <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Nciphisa uye kuthreyi yesistimu</value></data>
   <data name="Settings_CloseToTray" xml:space="preserve"><value>Vala uye kuthreyi yesistimu</value></data>
-  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Gcina i-PadForge isebenza uma uchofoza okuthi Vala noma ucindezela u-Alt+F4. Sebenzisa okuthi Exit kumenyu yethreyi yesistimu ukuze uphume.</value></data>
+  <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Gcina i-PadForge isebenza uma uchofoza okuthi Vala noma ucindezela u-Alt+F4. Sebenzisa okuthi Phuma kumenyu yethreyi yesistimu ukuze uphume.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Gcina i-PadForge endaweni yezaziso uma unciphisa iwindi, esikhundleni sokuba kubha yemisebenzi.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Qala i-PadForge kuthreyi yesistimu, noma incishisiwe ku-taskbar uma isilungiselelo esithi Nciphisa uye kuthreyi yesistimu sivaliwe. Isebenza futhi imaphe njengenjwayelo.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Qala i-PadForge ngokuzenzakalelayo uma ungena ku-Windows. Uma lokhu kuvuliwe, i-PadForge iqala futhi ngaphandle komyalezo we-Windows uma iqalwa yisinqamuleli, iskripthi noma olunye uhlelo.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Qala i-PadForge ngokuzenzakalelayo uma ungena ku-Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>I-PadForge isebenza isuka ku-{0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>I-PadForge ayikwazanga ukwenza isikhiya esiyigcina ikhophi eyodwa esebenzayo, ngakho ayiqalanga.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Bonisa njalo kuthreyi yesistimu</value></data>
-  <data name="Settings_AlwaysShowTrayIconTip" xml:space="preserve"><value>Gcina isithonjana sethreyi sibonakala ngenkathi iwindi livuliwe, ukuze okuthi Exit kumenyu yaso kuhlale kukude ngokuchofoza okukodwa.</value></data>
+  <data name="Settings_AlwaysShowTrayIconTip" xml:space="preserve"><value>Gcina isithonjana sethreyi sibonakala ngenkathi iwindi livuliwe, ukuze okuthi Phuma kumenyu yaso kuhlale kukude ngokuchofoza okukodwa.</value></data>
   <data name="Settings_Updates" xml:space="preserve"><value>Izibuyekezo</value></data>
   <data name="Settings_UpdatesDesc" xml:space="preserve"><value>Hlola i-GitHub ukuthola izinguqulo ezintsha ze-PadForge futhi uzifake lapha, futhi ubuyekeze isizindalwazi sezilawuli. I-PadForge ixhumana ne-GitHub kuphela (api.github.com, github.com namaseva ayo okulanda, ne-raw.githubusercontent.com yesizindalwazi sezilawuli), nekheli olisetha ngaphansi kokuthi Umthombo wokulanda emgqeni othi Isizindalwazi sezilawuli. Idatha kuphela eyithumelayo inombolo yenguqulo yayo futhi, kwesizindalwazi sezilawuli, ithegi iseva eyinike ukulanda kokugcina.</value></data>
   <data name="Settings_CheckForUpdates" xml:space="preserve"><value>Hlola izibuyekezo ngokuzenzakalelayo</value></data>
@@ -768,7 +768,7 @@ Ikhophi yenguqulo yangaphambilini ikule folda: {1}</value></data>
   <data name="Settings_WhitelistDesc" xml:space="preserve"><value>Lezi zinhlelo zisengawabona amadivayisi afihliwe. I-PadForge ihlala ivunyelwe ngokuzenzakalelayo.</value></data>
   <data name="Settings_AddDots" xml:space="preserve"><value>Engeza…</value></data>
   <data name="Settings_HIDMaestro" xml:space="preserve"><value>HIDMaestro</value></data>
-  <data name="Settings_HIDMaestroDesc" xml:space="preserve"><value>I-PadForge ifaka le drayiva nesilawuli sokuqala esibonakalayo osidalayo. Okuthi Uninstall kubala lokho i-HIDMaestro ekushiye kule PC ngaphambi kokukususa.</value></data>
+  <data name="Settings_HIDMaestroDesc" xml:space="preserve"><value>I-PadForge ifaka le drayiva nesilawuli sokuqala esibonakalayo osidalayo. Okuthi Khipha kubala lokho i-HIDMaestro ekushiye kule PC ngaphambi kokukususa.</value></data>
   <data name="HIDMaestroUninstall_Title" xml:space="preserve"><value>Khipha i-HIDMaestro</value></data>
   <data name="HIDMaestroUninstall_Message" xml:space="preserve"><value>Yilokhu okuzosuswa kule PC. I-PadForge iphinda ifake i-HIDMaestro nesilawuli sayo esibonakalayo esilandelayo.</value></data>
   <data name="HIDMaestroUninstall_IncludeUsbip" xml:space="preserve"><value>Susa futhi ne-usbip-win2</value></data>
@@ -880,7 +880,7 @@ Ikhophi yenguqulo yangaphambilini ikule folda: {1}</value></data>
   <data name="Settings_RecordProblem_FolderIsLink" xml:space="preserve"><value>Ifolda yokuqoshiwe iyisixhumanisi esiya kwenye indawo, i-PadForge engasilandeli.</value></data>
   <data name="Settings_RecordProblem_Busy" xml:space="preserve"><value>Okuqoshiwe kokugcina kusaqedwa.</value></data>
   <data name="Settings_RecordProblem_NothingKept" xml:space="preserve"><value>Okuthi Gcina imizuzwana engu-60 yokugcina kuvaliwe, ngakho akukho okungalondolozwa.</value></data>
-  <data name="Settings_RecordProblem_LeftOver_Format" xml:space="preserve"><value>Okuqoshiwe i-PadForge engakumisanga kulinde ukuthi ukufunde ekhaya: {0}</value></data>
+  <data name="Settings_RecordProblem_LeftOver_Format" xml:space="preserve"><value>Okuqoshiwe i-PadForge engakumisanga kulinde ukuthi ukufunde ekhasini elithi Ikhaya: {0}</value></data>
   <data name="Settings_RecordProblem_KeepLastMinute" xml:space="preserve"><value>Gcina imizuzwana engu-60 yokugcina</value></data>
   <data name="Settings_RecordProblem_KeepLastMinuteTooltip" xml:space="preserve"><value>Lapho injini isebenza, igcina enkumbulweni umzuzu wokugcina walokho okuqoshiwe okuqukethe, ngenkinga eyenzeka kanye ngobusuku. Londoloza imizuzwana engu-60 yokugcina ikuvula ukuze ukufunde ngaphambi kokuthi ukulondoloze.</value></data>
   <data name="Settings_RecordProblem_SaveLastMinute" xml:space="preserve"><value>Londoloza imizuzwana engu-60 yokugcina</value></data>
@@ -1314,7 +1314,8 @@ Ikhophi yenguqulo yangaphambilini ikule folda: {1}</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Ukukhanyisa</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Ukukhanyisa</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Setha umbala oyisisekelo we-lightbar nokuziphatha komsindo esilawulini sangempela esinikeziwe. Lokho okubhalwa yigeyimu kuhlala kuqala. Izilungiselelo zomsebenzisi ziyasebenza uma ingekho igeyimu elawula i-lightbar.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Setha umbala oyisisekelo we-lightbar nokuziphatha komsindo esilawulini sangempela esinikeziwe. Izilungiselelo zomsebenzisi ziyasebenza uma ingekho igeyimu elawula i-lightbar.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Uma kusethwe kokuthi Inombolo yomdlali, isilawuli esingasetshenziswa umdlalo sibonisa inombolo yomdlali yesilawuli saso esibonakalayo: umbala womdlali we-Sony ku-lightbar (1 oluhlaza okwesibhakabhaka, 2 obomvu, 3 oluhlaza okotshani, 4 ophinki) nezibani ezincane zomdlali ezihambisanayo ku-DualSense. Onke amadivayisi akusilawuli esibonakalayo esifanayo abonisa inombolo efanayo. Noma iyiphi enye imodi esethwe lapha ithatha indawo yombala womdlali, futhi okuthi Kuvaliwe kucima isibani ngokuphelele.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Lesi silawuli esibonakalayo sikhanyisa idivayisi ngamamodi afanayo ane-lightbar ye-DualSense, asethwe lapha kulesi silawuli sodwa. Esilawulini esibonakalayo se-PlayStation, igeyimu ebhala i-lightbar ithatha izintambo njengoba yenza ku-DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Lawula ukukhanya kwale divayisi</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Ukulawula ukukhanyisa</value></data>
@@ -1365,7 +1366,7 @@ Ikhophi yenguqulo yangaphambilini ikule folda: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>ama-mousepad, ama-headset, nezindawo zokubeka ama-headset</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Imidlalo iyathatha lapho ibhala ukukhanya.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Gcina umbala womdlalo</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Isikhathi le divayisi egcina ngaso ukukhanya okusethwe umdlalo, esibalwa kusukela kokukhiphayo kokugcina komdlalo kwanoma yiluphi uhlobo, kuhlanganise nokudlidliza. Bese kubuya umbala womdlali. “Kuze kuvalwe umdlalo” kukugcina kuze kuphele uhlelo lomdlalo. Uma i-PadForge ingakwazi ukusho ukuthi yiluphi lolo hlelo, kugcina ukukhanya imizuzwana engu-15.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Isikhathi le divayisi egcina ngaso ukukhanya okusethwe umdlalo, esibalwa kusukela kokukhiphayo kokugcina komdlalo kwanoma yiluphi uhlobo, kuhlanganise nokudlidliza. Bese kubuya umbala womdlali. “Kuze kuvalwe umdlalo” kukugcina ngaso sonke isikhathi uhlelo lomdlalo lusebenza, futhi okungenani imizuzwana engu-15 ngemva kokukhiphayo kokugcina komdlalo. Uma i-PadForge ingakwazi ukusho ukuthi yiluphi lolo hlelo, ukukhanya kuhlala leyo mizuzwana engu-15.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Kuze kuvalwe umdlalo</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Faka umbala we-hex wezinombolo eziyisithupha (RRGGBB noma #RRGGBB) bese ucindezela u-Enter noma uchofoze kwenye indawo ukuze usebenzise.</value></data>
@@ -1631,20 +1632,20 @@ Ikhophi yenguqulo yangaphambilini ikule folda: {1}</value></data>
   <data name="Pad_KeepAwake_Reset_Deflection" xml:space="preserve"><value>Setha kabusha ukuchezuka</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Setha kabusha ukwengeza ukunyakaza</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Setha kabusha isitayela</value></data>
-  <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Setha kabusha i-Opens With</value></data>
+  <data name="Menu_Reset_HostInput" xml:space="preserve"><value>Setha kabusha okuthi Okuvula</value></data>
   <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Setha kabusha i-Steer With</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Setha kabusha i-X yangokwezifiso</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Setha kabusha i-Y yangokwezifiso</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Setha kabusha ukuchofoza</value></data>
-  <data name="Menu_Reset_HostHalf" xml:space="preserve"><value>Setha kabusha isigamu sephedi</value></data>
+  <data name="Menu_Reset_HostHalf" xml:space="preserve"><value>Setha kabusha ingxenye yephedi</value></data>
   <data name="Menu_Reset_FireMode" xml:space="preserve"><value>Setha kabusha imodi yokuqalisa</value></data>
-  <data name="Menu_Reset_Deadzone" xml:space="preserve"><value>Setha kabusha indawo efile yokuvula</value></data>
+  <data name="Menu_Reset_Deadzone" xml:space="preserve"><value>Setha kabusha indawo efile yokuqalisa</value></data>
   <data name="Menu_Reset_Geometry" xml:space="preserve"><value>Setha kabusha isimo semenyu</value></data>
   <data name="Menu_Reset_Cell" xml:space="preserve"><value>Setha kabusha iseli</value></data>
   <data name="Common_Reset_Sensitivity" xml:space="preserve"><value>Setha kabusha ukuzwela</value></data>
   <data name="Common_Reset_DeadZone" xml:space="preserve"><value>Setha kabusha indawo efile</value></data>
   <data name="Macro_Reset_HoldTime" xml:space="preserve"><value>Setha kabusha isikhathi sokubamba</value></data>
-  <data name="Macro_Reset_PressWindow" xml:space="preserve"><value>Setha kabusha isikhathi sokucindezela</value></data>
+  <data name="Macro_Reset_PressWindow" xml:space="preserve"><value>Setha kabusha iwindi lokucindezela</value></data>
   <data name="Macro_Reset_Interval" xml:space="preserve"><value>Setha kabusha isikhawu</value></data>
   <data name="Macro_Reset_SlowInterval" xml:space="preserve"><value>Setha kabusha isikhawu esihamba kancane</value></data>
   <data name="Macro_Reset_InsetX" xml:space="preserve"><value>Setha kabusha umngcele wangaphakathi X</value></data>
@@ -2482,9 +2483,9 @@ Ikhophi yenguqulo yangaphambilini ikule folda: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Ukusheshisa</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Ukukhuliswa okuncike esilinganisweni. U-0 = kuvaliwe (ukulinganisa okuqondile). Amanani aphezulu avumela ukunyakaza okunensa kudlule kungashintshile, kukhuliswe ukunyakaza okusheshayo. Kuyasiza ukuhlanganisa ukunemba okuqondile nokujika okusheshayo.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Ijika lokukhiphayo</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Ishintsha indlela okuphendula ngayo. Okuqondile = kudlula njengoba kunjalo. Okunamandla = x² (okunensa kuhlala kunensa, okusheshayo kuyakhula). Okuphumulile = √x (okunensa kuyakhula, okusheshayo kuyagcwala). I-Wide ne-ExtraWide ziphakathi kokunamandla nokugcwele. Kuhlangana nokusheshisa.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Ishintsha indlela okuphendula ngayo. Okuqondile = kudlula njengoba kunjalo. Okunamandla = x² (okunensa kuhlala kunensa, okusheshayo kuyakhula). Okuphumulile = √x (okunensa kuyakhula, okusheshayo kuyagcwala). “Okubanzi” kanye no-“Okubanzi kakhulu” ziphakathi kokunamandla nokugcwele. Kuhlangana nokusheshisa.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Amayunithi</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Ukubonisa iyunithi yokuzwela. Isiphindaphindi siyisikali sangaphakathi se-× (1 = isisekelo). I-DegPerScreenTurn iyisitayela se-Steam: amadigri okujikeleza kwesilawuli ngokwenyama ngokujika kwesikrini okukodwa okuphelele.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Ukubonisa iyunithi yokuzwela. Isiphindaphindi siyisikali sangaphakathi se-× (1 = isisekelo). “Amadigri ngokujika kwesikrini” yisitayela se-Steam: amadigri okujikeleza kwesilawuli ngokwenyama ngokujika kwesikrini okukodwa okuphelele.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Umkhawulo wokunemba okulula</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Ukuchezuka kwenduku yokuvula (0 kuya ku-100%) okungaphansi kwakho okukhiphayo kwe-gyro kwenziwa uziro. U-0 = kuhlala kuvuliwe. Umuzwa we-Steam othi “i-gyro isebenza ngesikhathi unemba”. I-gyro isebenza kuphela lapho umsebenzisi ephusha leyo nduku idlule umkhawulo.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>I-gyro</value></data>
@@ -2980,11 +2981,11 @@ I-PadForge ayikwazanga ukubhala imininingwane ku-crash.log eceleni kwe-PadForge.
   <data name="Pad_ResetMuteLedMode" xml:space="preserve"><value>Setha kabusha imodi ye-LED yokuthulisa</value></data>
   <data name="Pad_ResetLightbarPeriod" xml:space="preserve"><value>Setha kabusha isikhathi</value></data>
   <data name="Pad_ResetLightbarRainbowBrightness" xml:space="preserve"><value>Setha kabusha ukukhanya</value></data>
-  <data name="Pad_ResetLightbarInputHold" xml:space="preserve"><value>Setha kabusha ukubamba kokushaya</value></data>
-  <data name="Pad_ResetLightbarInputDecay" xml:space="preserve"><value>Setha kabusha ukuncipha kokushaya</value></data>
+  <data name="Pad_ResetLightbarInputHold" xml:space="preserve"><value>Setha kabusha ukubamba kokubaneka</value></data>
+  <data name="Pad_ResetLightbarInputDecay" xml:space="preserve"><value>Setha kabusha ukuncipha kokubaneka</value></data>
   <data name="Pad_ResetAudioLightbarSensitivity" xml:space="preserve"><value>Setha kabusha ukuzwela</value></data>
-  <data name="Pad_ResetAudioLowToMidPercent" xml:space="preserve"><value>Setha kabusha umngcele webhendi ephansi nephakathi</value></data>
-  <data name="Pad_ResetAudioMidToHighPercent" xml:space="preserve"><value>Setha kabusha umngcele webhendi ephakathi nephezulu</value></data>
+  <data name="Pad_ResetAudioLowToMidPercent" xml:space="preserve"><value>Setha kabusha umngcele ophansi kuya ophakathi</value></data>
+  <data name="Pad_ResetAudioMidToHighPercent" xml:space="preserve"><value>Setha kabusha umngcele ophakathi kuya ophezulu</value></data>
   <data name="Pad_ResetAudioCrossFadePercent" xml:space="preserve"><value>Setha kabusha ububanzi bokuhlanganisa</value></data>
   <data name="Pad_ResetLightbarRed" xml:space="preserve"><value>Setha kabusha okubomvu</value></data>
   <data name="Pad_ResetLightbarGreen" xml:space="preserve"><value>Setha kabusha okuluhlaza okotshani</value></data>
@@ -3424,7 +3425,7 @@ I-PadForge ayikwazanga ukubhala imininingwane ku-crash.log eceleni kwe-PadForge.
   <data name="Pad_Centering_FixedSpeed" xml:space="preserve"><value>Ijubane elingashintshi</value></data>
   <data name="Pad_Centering_WheelTorque" xml:space="preserve"><value>I-torque yesondo</value></data>
   <data name="Pad_Centering_WheelTorque_Tooltip" xml:space="preserve"><value>I-torque enkulu kakhulu enikezwa yileli sondo. I-PadForge iyigcwalisa lapho umkhiqizi wesondo eyishicilela. Inani elingaphezu kwelesondo uqobo lenza wonke amandla abe buthakathaka.</value></data>
-  <data name="Pad_Centering_Status_TorqueUnset" xml:space="preserve"><value>I-torque yesondo ayisethiwe kuleli sondo, ngakho amandla alo agcinwa ephansi. Yifake ngaphansi kokuthi Okwengeziwe.</value></data>
+  <data name="Pad_Centering_Status_TorqueUnset" xml:space="preserve"><value>I-torque yesondo ayisethiwe kuleli sondo, ngakho amandla alo agcinwa ephansi. Yifake ngaphansi kokuthi Okuningi.</value></data>
   <data name="Pad_Centering_Status_HeldBack" xml:space="preserve"><value>Isondo liqale ukujiwuzela lodwa, ngakho amandla ayabanjwa. Qalisa okuthi Ukuhlola ukudedela.</value></data>
   <data name="Pad_Centering_Status_Stopped" xml:space="preserve"><value>Amandla avaliwe ngoba isondo laqhubeka lijiwuzela noma lagijima lisuka esikhungweni. Qalisa okuthi Ukuhlola ukudedela.</value></data>
   <data name="Pad_Centering_ReleaseTest" xml:space="preserve"><value>Ukuhlola ukudedela</value></data>
@@ -3511,8 +3512,8 @@ I-PadForge ayikwazanga ukubhala imininingwane ku-crash.log eceleni kwe-PadForge.
   <data name="Pad_Audio_Engage_Label" xml:space="preserve"><value>Dlala umsindo okopishiwe</value></data>
   <data name="Pad_ResetMirrorEngageMode" xml:space="preserve"><value>Setha kabusha imodi yokuvula</value></data>
   <data name="Pad_ResetMirrorSource" xml:space="preserve"><value>Setha kabusha umthombo wokukopisha</value></data>
-  <data name="Pad_ResetMirrorEngageInput" xml:space="preserve"><value>Setha kabusha okokufaka kokuvula</value></data>
-  <data name="Pad_ResetMirrorEngageRelease" xml:space="preserve"><value>Setha kabusha ukulibala kokudedela</value></data>
+  <data name="Pad_ResetMirrorEngageInput" xml:space="preserve"><value>Setha kabusha okokufaka kokuqalisa</value></data>
+  <data name="Pad_ResetMirrorEngageRelease" xml:space="preserve"><value>Setha kabusha ukubambezeleka kokudedela</value></data>
   <data name="Pad_Audio_Engage_Tooltip" xml:space="preserve"><value>Lapho umsindo okopishiwe udlala njengamathoni okudlidliza. Wuvule ngokufaka okubanjiwe noma ngokudlidliza kwegeyimu ukuze umculo ungadlidlizi isilawuli ngaso sonke isikhathi.</value></data>
   <data name="Pad_Audio_Engage_Always" xml:space="preserve"><value>Njalo</value></data>
   <data name="Pad_Audio_Engage_Input" xml:space="preserve"><value>Ngesikhathi okokufaka kubanjwe</value></data>
@@ -3555,7 +3556,7 @@ I-PadForge ayikwazanga ukubhala imininingwane ku-crash.log eceleni kwe-PadForge.
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Khetha amafayela omsindo ephakheji</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>I-macro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>I-macro eqaliswa yileli seli. Imodi yokuqalisa ye-macro ngokwayo iyasebenza ngesikhathi iseli liqaliswa.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Imenyu evulwa yileli seli. Le menyu iyavaleka, bese imenyu ekhethiwe ivuleka sengathi okuthi Okuvula kwayo kucindezelwe. Imenyu ekhethiwe ivaleka ngokwezilungiselelo zayo. Ngesikhathi ungqimba lwayo lungasebenzi, iseli alenzi lutho.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Imenyu evulwa yileli seli. Le menyu iyavaleka, bese imenyu ekhethiwe ivuleka sengathi okuthi Okuvula kwayo kucindezelwe. Imenyu ekhethiwe ivaleka ngokwezilungiselelo zayo. Ngesikhathi ungqimba lwayo lungasebenzi, iseli alenzi lutho. I-Radial Ring, Igridi yokuthinta noma I-Hotbar ivuleka kuphela uma idivayisi ekulesi sikhala ikwazi ukuyishayela.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Khetha isithonjana saleli seli: i-emoji, okuthile okuvela ephakhejini lezithonjana, noma ifayela lesithombe.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Asikho isithonjana</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Khetha isithonjana</value></data>
@@ -3592,7 +3593,7 @@ I-PadForge ayikwazanga ukubhala imininingwane ku-crash.log eceleni kwe-PadForge.
   </data>
   <data name="RemoteLink_PasswordConfirm" xml:space="preserve"><value>Kubhale futhi</value></data>
   <data name="RemoteLink_PasswordSetTitle" xml:space="preserve"><value>Setha iphasiwedi</value></data>
-  <data name="RemoteLink_PasswordUnlockTitle" xml:space="preserve"><value>Vula i-Remote Link</value></data>
+  <data name="RemoteLink_PasswordUnlockTitle" xml:space="preserve"><value>Vula isixhumanisi sakude</value></data>
   <data name="RemoteLink_PasswordLabel" xml:space="preserve"><value>Iphasiwedi</value></data>
   <data name="Dashboard_TouchpadOverlayWindowTitle" xml:space="preserve">
     <value>Iphedi yokuthinta ye-PadForge</value>
@@ -3920,9 +3921,9 @@ I-PadForge ayikwazanga ukubhala imininingwane ku-crash.log eceleni kwe-PadForge.
   <data name="Macro_Dreamcast_Repeat" xml:space="preserve"><value>Inani lokuphinda</value></data>
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>I-Chroma {0} isikhathi esingu-{1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Shintshela kungqimba {0}</value></data>
-  <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Yeqisa lesi sikhala siye kungqimba lwe-Shift olukhethiwe. Ungqimba luhlala lusebenza kuze kube nokunye ukushintsha, isiqalisi se-Latch noma se-Cycle, noma ukushintsha kwephrofayela. Isisekelo sibuyela kungqimba lwesisekelo. Khawulela le macro kungqimba olungenhla ukuze inkinobho efanayo yeqe ngokuhlukile kungqimba ngalunye.</value></data>
+  <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Yeqisa lesi sikhala siye kungqimba lwe-Shift olukhethiwe. Ungqimba luhlala lusebenza kuze kube nokunye ukushintsha, isiqalisi sokuthi Khiya noma sokuthi Jikeleza, noma ukushintsha kwephrofayela. Isisekelo sibuyela kungqimba lwesisekelo. Khawulela le macro kungqimba olungenhla ukuze inkinobho efanayo yeqe ngokuhlukile kungqimba ngalunye.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Vula imenyu: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Ivula enye yamamenyu alesi sikhala sengathi okuthi Okuvula kwayo kucindezelwe. Imenyu ebivuliwe kulesi sikhala iyavaleka, bese entsha ivaleka ngokwezilungiselelo zayo. Ngesikhathi ungqimba lwayo lungasebenzi, akwenzeki lutho.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Ivula enye yamamenyu alesi sikhala sengathi okuthi Okuvula kwayo kucindezelwe. Imenyu ebivuliwe kulesi sikhala iyavaleka, bese entsha ivaleka ngokwezilungiselelo zayo. Ngesikhathi ungqimba lwayo lungasebenzi, akwenzeki lutho. I-Radial Ring, Igridi yokuthinta noma I-Hotbar ivuleka kuphela uma idivayisi ekulesi sikhala ikwazi ukuyishayela.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>I-LED yenkinobho ye-Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Ukukhanya kwenkinobho ye-Guide noma ye-Home</value></data>
   <data name="Pad_Lighting_GuideLed_DeviceDefault" xml:space="preserve"><value>Okuzenzakalelayo kwedivayisi</value></data>
@@ -3938,7 +3939,7 @@ I-PadForge ayikwazanga ukubhala imininingwane ku-crash.log eceleni kwe-PadForge.
   <data name="MacroAction_GuideLedBrightness_Tooltip" xml:space="preserve"><value>Isetha ukukhanya kwe-LED yenkinobho ye-Guide noma ye-Home kuso sonke isilawuli esikwazi lokho kulesi sikhala. Izilawuli ze-Xbox zikwamukela nge-USB kuphela.</value></data>
   <data name="Macro_GuideLedBrightness_Hint" xml:space="preserve"><value>Kusebenza kuzilawuli ze-Xbox nge-USB, ku-Steam Controller ka-2015, nakuzilawuli ze-Switch ezine-LED yenkinobho ye-Home. Bhangqa izenzo ezimbili zalolu hlobo ukuze ucwazimulise i-LED lapho i-macro iqala futhi uyibuyisele lapho iphela.</value></data>
   <data name="Pad_ResetSensorBarPos" xml:space="preserve"><value>Setha kabusha indawo yebha yenzwa</value></data>
-  <data name="Pad_ResetSensorBarComp" xml:space="preserve"><value>Setha kabusha ukuhlehliswa okuqondile</value></data>
+  <data name="Pad_ResetSensorBarComp" xml:space="preserve"><value>Setha kabusha ibanga eliqondile</value></data>
   <data name="Pad_ResetIrSmoothing" xml:space="preserve"><value>Setha kabusha ukushelelisa</value></data>
   <data name="Pad_ResetAudioMirror" xml:space="preserve"><value>Setha kabusha isibuko somsindo</value></data>
   <data name="Pad_Combine_StickTrim_Name" xml:space="preserve"><value>I-trim yenduku</value></data>
@@ -4264,7 +4265,7 @@ I-PadForge ayikwazanga ukubhala imininingwane ku-crash.log eceleni kwe-PadForge.
   <data name="Mapping_VoicePhraseNamed" xml:space="preserve"><value>Umusho wezwi: {0}</value></data>
   <data name="Nfc_WaitingController" xml:space="preserve"><value>Thepha ithegi esilawulini sakho se-Switch…</value></data>
   <data name="Settings_GyroCalibrateFailed" xml:space="preserve"><value>Akukwazanga ukulinganisa. Beka isilawuli phansi bese uzama futhi.</value></data>
-  <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Susa okufakiwe okusele kongqimba “{0}”? Ukumepha kwakho kwe-Base nama-macro akho ngeke kuthintwe.</value></data>
+  <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Susa okufakiwe okusele kongqimba “{0}”? Ukumepha kwakho kwesisekelo nama-macro akho ngeke kuthintwe.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Gcina</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Ukuhlanza abashayeli abadala</value></data>
   <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>I-PadForge isebenzisa i-HIDMaestro futhi ayisabadingi abashayeli abadala: {0}.
@@ -4455,10 +4456,10 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   </data>
   <data name="Pad_Mapping_Scope_Tooltip" xml:space="preserve"><value>Nciphisa ithebula libe yimigqa yekhibhodi noma imigqa yegundane.</value></data>
   <data name="Menu_Layer" xml:space="preserve"><value>Ungqimba</value></data>
-  <data name="Menu_Layer_Tip" xml:space="preserve"><value>Khetha ungqimba oluvumela le menyu. Noma yiluphi ungqimba no-Base kokubili kuyayivumela ngaphansi kwezinye izingqimba ezisebenzayo. Ungqimba olunegama kumele lufane nongqimba olusebenzayo njengamanje.</value></data>
+  <data name="Menu_Layer_Tip" xml:space="preserve"><value>Khetha ungqimba oluvumela le menyu. Okuthi Noma yiluphi ungqimba nokuthi Isisekelo kokubili kuyayivumela ngaphansi kwezinye izingqimba ezisebenzayo. Ungqimba olunegama kumele lufane nongqimba olusebenzayo njengamanje.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (alubalwanga kulesi sikhala)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Ungqimba lugcina imenyu ivuliwe</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Gcina le menyu ivuliwe ngenkathi ungqimba lwayo olunegama lusebenza. Okokufaka okubambekayo okukhethiwe kushayela ukugqama. Noma yiluphi ungqimba no-Base kuvula imenyu ngendlela imigqa yayo ye-Opens esetha ngayo.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Gcina le menyu ivuliwe ngenkathi ungqimba lwayo olunegama lusebenza. Okokufaka okubambekayo okukhethiwe kushayela ukugqama. Okuthi Noma yiluphi ungqimba nokuthi Isisekelo kuvula imenyu ngendlela imigqa yayo ethi Ukuvula esetha ngayo.</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Okokufaka okubambekayo okushayela iseli eligqanyisiwe ngenkathi ungqimba lugcina le menyu ivuliwe.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Kufundwa ezilawulini ezibambekayo ezabelwe lesi sikhala. Ungqimba luvula imenyu, futhi lokhu kokufaka kuyayishayela. Amaseli ayo asho ukuthi ikhipha ini.</value></data>
   <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>Okokufaka okushayela le menyu, okufundwa ezilawulini ezibambekayo ezabelwe lesi sikhala. Uma umugqa ongaphansi kokuthi Okuvula usho njalo, kuvula nemenyu: induku uma isunduzwe yedlula okuthi Indawo efile yokuqalisa, iphedi yokuthinta uma ithintwa.</value></data>
@@ -4534,9 +4535,9 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Status_VcRedistUnsigned" xml:space="preserve"><value>Okulandiwe kwe-Visual C++ Redistributable akusayinwanga yi-Microsoft.</value></data>
   <data name="Status_MidiRuntimeHashMismatch" xml:space="preserve"><value>I-runtime ye-MIDI elandiwe ayifani ne-SHA-256 yayo eshicilelwe.</value></data>
   <data name="Status_NoMidiRuntimeToRemove" xml:space="preserve"><value>Ayikho i-runtime ye-Windows MIDI Services efakiwe.</value></data>
-  <data name="Status_VcRuntimeHeld" xml:space="preserve"><value>Uhlelo oluthile lubambe i-runtime endala ye-Visual C++ ivuliwe, ngakho i-Windows ayikwazanga ukuyishintsha. Vala ezinye izinhlelo bese ukhetha i-Install futhi.</value></data>
+  <data name="Status_VcRuntimeHeld" xml:space="preserve"><value>Uhlelo oluthile lubambe i-runtime endala ye-Visual C++ ivuliwe, ngakho i-Windows ayikwazanga ukuyishintsha. Vala ezinye izinhlelo bese ukhetha okuthi Faka futhi.</value></data>
   <data name="Status_VcRuntimeStillOld_Format" xml:space="preserve"><value>I-runtime ye-Visual C++ isadala kune-{0} ngemuva kokusebenza kwesifaki sayo.</value></data>
-  <data name="Status_VcRedistStillRunning" xml:space="preserve"><value>Isifaki se-Visual C++ Redistributable sisasebenza. Khetha i-Install futhi uma sesiqedile.</value></data>
+  <data name="Status_VcRedistStillRunning" xml:space="preserve"><value>Isifaki se-Visual C++ Redistributable sisasebenza. Khetha okuthi Faka futhi uma sesiqedile.</value></data>
   <data name="Status_NoOwnedSteamVRToRemove" xml:space="preserve"><value>I-PadForge ayinakho ukufakwa kwe-SteamVR okungokwayo okungasuswa.</value></data>
   <data name="Status_SteamVRFolderIsDriveRoot_Format" xml:space="preserve"><value>Ifolda ye-SteamVR erekhodiwe {0} iyimpande yedrayivu, ngakho i-PadForge ngeke iyisuse.</value></data>
   <data name="Status_SteamVRNotRemoved_Format" xml:space="preserve"><value>I-SteamVR ayisuswanga ngokuphelele: {0} isekhona. Vala noma yini esebenzisa i-SteamVR bese uzama futhi.</value></data>
@@ -4715,7 +4716,7 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>khetha i-PadForge esikrinini se-V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>esikrinini se-V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>akukho sikrini esitholakele</value></data>
-  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, kulindwe umbala webha yokukhanya</value></data>
+  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, awukho umbala webha yokukhanya</value></data>
   <data name="KeyboardScreens_Status_NoPicture_Format" xml:space="preserve"><value>{0}, akukho sithombe esikhethiwe</value></data>
   <data name="KeyboardScreens_LgsShared_Format" xml:space="preserve"><value>Ngesikhathi i-Logitech Gaming Software isebenza, zonke izikrini zalolu hlobo zibonisa isithombe esisethwe ku-{0}.</value></data>
   <data name="DeviceType_KeyboardScreenKeys" xml:space="preserve"><value>Isikrini sekhibhodi</value></data>
@@ -5001,7 +5002,7 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Isikhathi esinqunyiwe</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Kuze kumiswe</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Isikhathi</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Idlala kuyo yonke i-DualSense, DualSense Edge ne-Flydigi Apex kulesi sikhala. Umphumela we-trigger womdlalo uqobo nowe-mod yomdlalo kuza kuqala, futhi isilungiselelo sekhadi le-Adaptive Triggers siyabuya uma umphumela uphela. Izindawo zisuka ku-0 uma iphumule kuya ku-9 uma idonswe ngokugcwele. I-Bow, i-Galloping ne-Machine akuyona imiphumela esemthethweni ye-DualSense, futhi ukubuyekezwa kwe-firmware kungayisusa. Izilawuli ze-Xbox ezivule i-Translate Adaptive Trigger Vibrations zizwa imiphumela edlidlizayo njengokudlidliza kwe-trigger.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>Idlala kuyo yonke i-DualSense, DualSense Edge ne-Flydigi Apex kulesi sikhala. Umphumela we-trigger womdlalo uqobo nowe-mod yomdlalo kuza kuqala, futhi isilungiselelo sekhadi le-Adaptive Triggers siyabuya uma umphumela uphela. Izindawo zisuka ku-0 uma iphumule kuya ku-9 uma idonswe ngokugcwele. I-“Umnsalo”, i-Galloping ne-“Umshini” akuyona imiphumela esemthethweni ye-DualSense, futhi ukubuyekezwa kwe-firmware kungayisusa. Izilawuli ze-Xbox ezivule i-Translate Adaptive Trigger Vibrations zizwa imiphumela edlidlizayo njengokudlidliza kwe-trigger.</value></data>
   <data name="MacroAction_TriggerEffect_Timed_Format" xml:space="preserve"><value>{0} ku-{1} isikhathi esingu-{2} ms</value></data>
   <data name="MacroAction_TriggerEffect_Held_Format" xml:space="preserve"><value>{0} ku-{1} ngenkathi kubanjiwe</value></data>
   <data name="MacroAction_TriggerEffect_Sticky_Format" xml:space="preserve"><value>{0} ku-{1} kuze kumiswe</value></data>
@@ -5227,11 +5228,11 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Extras_RemoteLink_PairHowTo" xml:space="preserve"><value>Vula Isixhumanisi sakude ku-PadForge kwenye i-PC. Izovela lapha, bese uqhathanisa ikhodi emfushane ezikrinini zombili.</value></data>
   <data name="Extras_TouchpadOverlay_LookAndPlace" xml:space="preserve"><value>Ukubukeka nendawo</value></data>
   <data name="Extras_TouchpadOverlay_DragHint" xml:space="preserve"><value>Yihudule ngenkinobho yegundane yesokudla noma ngeminwe emithathu ukuze uyihambise.</value></data>
-  <data name="Extras_ScreenOverlay_Number_Format" xml:space="preserve"><value>Isembozo {0}</value></data>
+  <data name="Extras_ScreenOverlay_Number_Format" xml:space="preserve"><value>I-overlay {0}</value></data>
   <data name="Extras_ScreenOverlay_Shows" xml:space="preserve"><value>Okuboniswayo</value></data>
   <data name="Extras_ScreenOverlay_Footer" xml:space="preserve"><value>Lapho olunye uhlelo luphambili, ukuchofoza kudlula ku-overlay. Lapho i-PadForge iphambili, yihudule ngenkinobho yegundane yesokudla bese ulungisa ubukhulu bayo ekhoneni layo. I-macro ingabonisa noma ifihle i-overlay ngenombolo yayo.</value></data>
   <data name="Extras_Crosshair_Title" xml:space="preserve"><value>I-crosshair</value></data>
-  <data name="Extras_Crosshair_Description" xml:space="preserve"><value>Ama-crosshair phezu kwamanye amawindi, maphakathi nesibonisi: isiphambano, indingilizi, ichashazi noma isithombe sakho.</value></data>
+  <data name="Extras_Crosshair_Description" xml:space="preserve"><value>Ama-crosshair phezu kwamanye amawindi, maphakathi nesibonisi: isiphambano, indilinga, ichashazi noma isithombe sakho.</value></data>
   <data name="Extras_Crosshair_Add" xml:space="preserve"><value>Engeza i-crosshair</value></data>
   <data name="Extras_Crosshair_Number_Format" xml:space="preserve"><value>I-crosshair {0}</value></data>
   <data name="Extras_Crosshair_Show" xml:space="preserve"><value>Bonisa i-crosshair</value></data>
@@ -5307,12 +5308,12 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Battery_FullTitle" xml:space="preserve"><value>Isilawuli sishajwe ngokugcwele</value></data>
   <data name="Battery_FullText_Format" xml:space="preserve"><value>{0}: ishajwe ngokugcwele</value></data>
   <data name="Settings_AssignOffer" xml:space="preserve"><value>Imibuzo yokwabela</value></data>
-  <data name="Settings_AssignOfferDesc" xml:space="preserve"><value>Uma idivayisi ixhuma ngenkathi ikhasi lesilawuli esibonakalayo livuliwe, i-PadForge ingacela ukuyabela lapho, futhi ikhasi le-Home lingacela ukunika idivayisi entsha isilawuli esibonakalayo sayo. Akukho okwabelwayo uze wamukele isicelo. Akukaze kunikezwe amakhibhodi, amagundane, amaphedi okuthinta nokhiye bemidiya.</value></data>
+  <data name="Settings_AssignOfferDesc" xml:space="preserve"><value>Uma idivayisi ixhuma ngenkathi ikhasi lesilawuli esibonakalayo livuliwe, i-PadForge ingacela ukuyabela lapho, futhi ikhasi elithi Ikhaya lingacela ukunika idivayisi entsha isilawuli esibonakalayo sayo. Akukho okwabelwayo uze wamukele isicelo. Akukaze kunikezwe amakhibhodi, amagundane, amaphedi okuthinta nokhiye bemidiya.</value></data>
   <data name="Settings_AssignOfferNew" xml:space="preserve"><value>Nikeza amadivayisi amasha esilawulini esibonakalayo esivuliwe</value></data>
   <data name="Settings_AssignOfferNew_Tooltip" xml:space="preserve"><value>Amadivayisi i-PadForge engakaze iwabone kuphela. Amadivayisi esivele iwazi axhuma ngaphandle kombuzo.</value></data>
   <data name="Settings_AssignOfferEmpty" xml:space="preserve"><value>Nikeza noma iyiphi idivayisi exhumayo uma isilawuli esibonakalayo esivuliwe singenamadivayisi</value></data>
   <data name="Settings_AssignOfferEmpty_Tooltip" xml:space="preserve"><value>Entsha noma esaziwa kakade. Uma isilawuli esibonakalayo sesinedivayisi eyabelwe, lo mbuzo awusaveli.</value></data>
-  <data name="Settings_AssignOfferHome_Tooltip" xml:space="preserve"><value>Ekhaya kubuza kanye mayelana nedivayisi ngayinye entsha engasetshenziswa yisilawuli esibonakalayo. Yisebenzise yenza isilawuli esibonakalayo sayo, futhi Hhayi manje iqeda isicelo sale divayisi.</value></data>
+  <data name="Settings_AssignOfferHome_Tooltip" xml:space="preserve"><value>Ikhasi elithi Ikhaya libuza kanye mayelana nedivayisi ngayinye entsha engasetshenziswa yisilawuli esibonakalayo. Yisebenzise yenza isilawuli esibonakalayo sayo, futhi Hhayi manje iqeda isicelo sale divayisi.</value></data>
   <data name="Settings_HIDMaestroLine" xml:space="preserve"><value>Idala izilawuli ezibonakalayo.</value></data>
   <data name="About_UpToDate" xml:space="preserve"><value>Kubuyekeziwe.</value></data>
   <data name="About_SubtitleState_Format" xml:space="preserve"><value>{0}. {1}</value></data>
@@ -5329,7 +5330,7 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="AddController_Midi_Line" xml:space="preserve"><value>Amanothi nama-control change ezinhlelo zomculo.</value></data>
   <data name="AddController_Vr_Line" xml:space="preserve"><value>Izilawuli ze-VR ezibonakalayo nge-SteamVR.</value></data>
   <data name="AddController_Foot" xml:space="preserve"><value>Ukuze ushintshe uhlobo kamuva, chofoza i-chip yohlobo esilawulini. Kudinga ukuchofoza kanye.</value></data>
-  <data name="AddController_MidiNotRunning" xml:space="preserve"><value>I-Windows MIDI Services ayiphenduli. Ibheke kuzilungiselelo, ngaphansi kwama-driver.</value></data>
+  <data name="AddController_MidiNotRunning" xml:space="preserve"><value>I-Windows MIDI Services ayiphenduli. Ibheke kuzilungiselelo, ngaphansi kokuthi Abashayeli.</value></data>
   <data name="AddController_VrNeedsSteamVr" xml:space="preserve"><value>Idinga i-SteamVR. Yifake kuzilungiselelo, ngaphansi kokuthi Abashayeli.</value></data>
   <data name="AddController_VrOnlyOne" xml:space="preserve"><value>Sesikhona isilawuli se-VR. Esisodwa silawula izandla zombili.</value></data>
   <data name="AddController_Full_Format" xml:space="preserve"><value>I-PadForge inezilawuli ezingu-{0}, okuyinani eliphezulu engalisebenzisa. Susa esisodwa ukuze wengeze esinye.</value></data>
@@ -5427,10 +5428,10 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Ilensi ne-spotlight kubonakala phezu kwemidlalo esewindini nengenamngcele, futhi ukuchofoza kudlula kukho. Isikrini esigcwele sisondeza yonke ideskithophu ngesikhulisi sesikrini esigcwele se-Windows. I-macro ingabonisa noma ifihle isikhulisi, noma isibonise kuphela lapho ibanjiwe.</value></data>
   <data name="Extras_TouchController_Description" xml:space="preserve"><value>Iphedi oyakhayo, phezu komdlalo esikrinini sokuthinta. Izinto zayo zokulawula zimephwa njengezanoma isiphi isilawuli.</value></data>
   <data name="Extras_TouchController_Show" xml:space="preserve"><value>Bonisa isilawuli sokuthinta</value></data>
-  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>Kuboniswa “{0}” ku-{1}.</value></data>
-  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>“{0}” kufihliwe ku-{1}. Ukuthepha esibambweni kuyakubuyisa.</value></data>
-  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>Kuhlelwa “{0}” ku-{1}.</value></data>
-  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Umdlalo osesikrinini esigcwele esikhethekile ufihla “{0}” ku-{1}. Dlala umdlalo ewindini noma ungenamngcele.</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>Kuboniswa “{0}” lapha: {1}.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>“{0}” kufihliwe lapha: {1}. Ukuthepha esibambweni kuyakubuyisa.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>Kuhlelwa “{0}” lapha: {1}.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Umdlalo osesikrinini esigcwele esikhethekile ufihla “{0}” lapha: {1}. Dlala umdlalo ewindini noma ungenamngcele.</value></data>
   <data name="Pad_Chip_Curve" xml:space="preserve"><value>Ijika</value></data>
   <data name="Pad_Chip_ShiftLayers" xml:space="preserve"><value>Izingqimba ze-Shift</value></data>
   <data name="Pad_Chip_Inverted" xml:space="preserve"><value>Kuphendulwe</value></data>
@@ -5706,7 +5707,7 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>I-Microsoft.Extensions.AI.Abstractions, i-Logging.Abstractions ne-DependencyInjection.Abstractions, okwakhelwe phezu kwazo i-MCP C# SDK, ngu-Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Izinkomba zokudlala ukude</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Indlela Ukudlala ukude okuthumela ngayo isithombe nomsindo, okwamukela ngayo okokufaka nokuxhuma ngayo, kufundwe ku-Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ne-nICEr yayo (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) naku-ZeroTier (MPL-2.0). Imibhalo kuphela, ayikho ikhodi efakiwe.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Indlela Ukudlala ukude okuthumela ngayo isithombe nomsindo, okwamukela ngayo okokufaka nokuxhuma ngayo, kufundwe ku-Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ne-nICEr yayo (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) naku-ZeroTier (MPL-2.0). Imibhalo kuphela, ayikho ikhodi efakiwe.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Izinkomba ze-RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Izembozo eziboniswa nge-RivaTuner Statistics Server, ezibhalwe ngohlaka lwe-RTSSSharedMemory.h ye-RivaTuner SDK (ayikho ilayisensi eshicilelwe) njengoba i-CapFrameX (MIT) ne-RTSSSharedMemoryNET (LGPL-3.0) zilubhala, nanjengoba i-Handheld Companion ne-steam-deck-tools (CC BY-NC-SA 4.0) zilusebenzisa. Imibhalo kuphela, ayikho ikhodi efakiwe.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Izinkomba zabasayini bezinhlelo</value></data>
@@ -5724,7 +5725,7 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Settings_RecordProblem_WhatToRecord" xml:space="preserve"><value>Okumele kuqoshwe</value></data>
   <data name="Settings_RecordProblem_WhatToRecord_Hint" xml:space="preserve"><value>Yonke ingxenye ivuliwe ngokuzenzakalelayo. Ingxenye evaliwe ishiywa ngaphandle kokuqoshwa okulandelayo, futhi ifayela lisho ukuthi iziphi izingxenye eliqukethe.</value></data>
   <data name="Settings_RecordProblem_KeepLastMinute_Hint" xml:space="preserve"><value>Ngenkinga eyenzeka kanye ngobusuku.</value></data>
-  <data name="Settings_RecordProblem_Waiting" xml:space="preserve"><value>Okuqoshiwe kulinde ukuthi ukufunde ekhaya.</value></data>
+  <data name="Settings_RecordProblem_Waiting" xml:space="preserve"><value>Okuqoshiwe kulinde ukuthi ukufunde ekhasini elithi Ikhaya.</value></data>
   <data name="Recording_Part_Summary" xml:space="preserve"><value>Isifinyezo</value></data>
   <data name="Recording_Part_SettingsAndDevices" xml:space="preserve"><value>Izilungiselelo namadivayisi</value></data>
   <data name="Recording_Part_Input" xml:space="preserve"><value>Okokufaka</value></data>
@@ -5779,7 +5780,7 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Review_Scrub_Unread" xml:space="preserve"><value>Ukuhlola ukuhlanzwa: i-PadForge ayikwazanga ukufunda izingxenye ozigcinayo, ngakho inkinobho yokulondoloza ihlala ivaliwe.</value></data>
   <data name="Review_SaveNotWritten" xml:space="preserve"><value>I-Windows ayizange ivumele ukuthi ifayela libhalwe lapho.</value></data>
   <data name="Review_SaveNotOwn" xml:space="preserve"><value>I-PadForge ayizange ilamukele leli fayela njengokuqoshiwe kwayo.</value></data>
-  <data name="Review_Footnote" xml:space="preserve"><value>Kulondolozwa njengawe, efolda yakho ye-Downloads okokuqala, bese kuba lapho ugcine ukulondoloza khona, futhi kuboniswe ku-Explorer. Okuqoshiwe okuma lapho kungekho muntu ekhasini (umkhawulo wakho, i-macro, uhlelo, ithuluzi lomsizi noma --record stop) kulinda lokhu kubuyekeza ekhaya, futhi kususwa ngemva kwezinsuku ezingu-7 ngaphandle uma kulondoloziwe. Uhlelo luyatshelwa ukuthi kuyalinda, kodwa hhayi ukuthi kuphi.</value></data>
+  <data name="Review_Footnote" xml:space="preserve"><value>Kulondolozwa njengawe, efolda yakho ye-Downloads okokuqala, bese kuba lapho ugcine ukulondoloza khona, futhi kuboniswe ku-Explorer. Okuqoshiwe okuma lapho kungekho muntu ekhasini (umkhawulo wakho, i-macro, uhlelo, ithuluzi lomsizi noma --record stop) kulinda lokhu kubuyekeza ekhasini elithi Ikhaya, futhi kususwa ngemva kwezinsuku ezingu-7 ngaphandle uma kulondoloziwe. Uhlelo luyatshelwa ukuthi kuyalinda, kodwa hhayi ukuthi kuphi.</value></data>
   <data name="Home_RecordingWaiting_Format" xml:space="preserve"><value>Okuqoshiwe kwenkinga kusukela ku-{0} kulinde ukuthi ukufunde.</value></data>
   <data name="Home_RecordingWaiting_Review" xml:space="preserve"><value>Bukeza</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Maka okuqoshwayo</value></data>
@@ -6276,19 +6277,19 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Extras_Automation_Reason_NoPython" xml:space="preserve"><value>I-PadForge ayitholi i-Python: ayikho ebhalisiwe, efakwe ku-Microsoft Store, ebalwe yisiqalisi se-py noma eku-PATH yakho.</value></data>
   <data name="Extras_Automation_Reason_NoPythonAnswered_Format" xml:space="preserve"><value>Ayikho i-Python i-PadForge eyitholile ephendule ngesikhathi (imizuzwana: {0}).</value></data>
   <data name="Extras_Automation_Reason_Other" xml:space="preserve"><value>Ukusebenza akunikezanga isizathu i-PadForge esaziyo.</value></data>
-  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Ayikho iphedi ekhethiwe. Khetha eyodwa kokuthi Ama-pad, noma wenze eyodwa ngokuthi Iphedi entsha.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Ayikho iphedi ekhethiwe. Khetha eyodwa kokuthi Amaphedi, noma wenze eyodwa ngokuthi Iphedi entsha.</value></data>
   <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Injini imisiwe. Iphedi izobonakala lapho injini iqala.</value></data>
   <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>isikrini esiyinhloko</value></data>
   <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>isikrini {0}</value></data>
-  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Ama-pad</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Amaphedi</value></data>
   <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Awekho amaphedi okwamanje. Iphedi entsha yenza iphedi esuka esiqalweni bese ivula okuthi Hlela esikrinini.</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Iphedi entsha</value></data>
-  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>I-pad eboniswayo</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Iphedi eboniswayo</value></data>
   <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Iphrofayela ngayinye igcina eyayo. Iphedi eyenziwe ngokuthi Iphedi entsha iba yiphedi ekhonjiswayo.</value></data>
   <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Akukho</value></data>
   <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
-  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>I-pad esusiwe</value></data>
-  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Igama le-pad</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Iphedi esusiwe</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Igama lephedi</value></data>
   <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Hlela</value></data>
   <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} (ikhophi)</value></data>
   <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Susa iphedi</value></data>
@@ -6329,7 +6330,7 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Extras_TouchController_Footer" xml:space="preserve"><value>Iphedi ibonakala phezu kwemidlalo esewindini nengenamngcele. Umdlalo osesikrinini esigcwele esikhethekile uyayifihla, ngakho wudlale ewindini noma ungenamngcele.</value></data>
   <data name="TouchController_Starter_FullGamepad" xml:space="preserve"><value>Iphedi yemidlalo ephelele</value></data>
   <data name="TouchController_Starter_Racing" xml:space="preserve"><value>Iphedi yomjaho</value></data>
-  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>I-pad ephathwa ngesandla</value></data>
+  <data name="TouchController_Starter_Handheld" xml:space="preserve"><value>Iphedi ephathwa ngesandla</value></data>
   <data name="TouchController_TouchArea" xml:space="preserve"><value>Indawo yokuthinta</value></data>
   <data name="TouchController_TouchAreaTag" xml:space="preserve"><value>Ukuthinta</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Fihla</value></data>
@@ -6376,8 +6377,8 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Lesi silungiselelo asidluliselwanga: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>I-reWASD ivimbele lokhu okufakwayo ukuthi kufinyelele ku-Windows. Vula okuthi Vimba okokufaka okumaphiwe kwedivayisi {0} ekhasini elithi Amadivayisi. Lokhu kuvimba okufakwayo le phrofayela ekumephayo.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Ku-reWASD, okufakwayo {0} kusafinyelela ku-Windows ngoba ifayela likumepha ngaphandle kokukususa ekumepheni. Uma okuthi Vimba okokufaka okumaphiwe kuvuliwe, i-PadForge iyakuvimba.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Amamenyu ayo angaphansi aba amamenyu azimele. Ngayinye ivuleka lapho udedela induku esikhaleni sayo.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Kuqinisekiswa lapho induku ibuyela maphakathi noma ungqimba luphela. Inkinobho ye-Apply ye-reWASD ayisetshenziswa.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Amamenyu ayo angaphansi aba amamenyu azimele. Ngayinye ivuleka lapho udedela esikhaleni sayo.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Kuqinisekiswa lapho udedela noma lapho ungqimba luphela. Inkinobho ye-Apply ye-reWASD ayisetshenziswa.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Leli fayela lihlukanisa izilawuli ezimbili. Ku-PadForge, noma yisiphi isilawuli esikulesi sikhala siqalisa lokhu kumepha.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Ijubane lokuhamba noma i-flick akudluliselwanga.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Lokhu akudluliselwanga. Kusethe esigabeni esithi Ukunyakaza nokuthinta.</value></data>
@@ -6389,8 +6390,8 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>I-DS4Windows ibibeka isikhombi lapho induku ikhomba khona. Ku-PadForge induku ihambisa isikhombi esikhundleni salokho.</value></data>
   <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>{0} ifunda induku ngaphambi kokuzungezisa kwayo. I-DS4Windows yayiyifunda ngemva.</value></data>
   <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>{0} ifunda i-engeli yenduku ngaphambi kwezindawo zayo nejika layo. I-DS4Windows yayiyifunda ngemva.</value></data>
-  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>I-DS4Windows ilolonga i-{0} yenduku eyindilinga ngokwe-engeli yokucindezela. Ikhadi lenduku le-PadForge lidlala ukucindezela okuqondile ngendlela efanayo, kodwa okutshekile ngendlela ehlukile.</value></data>
-  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>I-DS4Windows ilinganisa indawo efile ye-gyro kwi-eksisi ngayinye ngokwe-engeli yokunyakaza. I-PadForge isusa yonke indawo efile kwi-eksisi ngayinye, ngakho ukunyakaza okuqondile kudlala ngendlela efanayo, kanti okutshekile okuhamba kancane kuqala kamuva.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>I-DS4Windows ilolonga i-{0} yenduku eyindilinga ngokwe-engeli yokucindezela. Ikhadi lenduku le-PadForge liphatha ukucindezela okuqondile ngendlela efanayo, kodwa okutshekile ngendlela ehlukile.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>I-DS4Windows ilinganisa indawo efile ye-gyro kwi-eksisi ngayinye ngokwe-engeli yokunyakaza. I-PadForge isusa yonke indawo efile kwi-eksisi ngayinye, ngakho ukunyakaza okuqondile kusebenza ngendlela efanayo, kanti okutshekile okuhamba kancane kuqala kamuva.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Izingqimba zilungisa i-{0} ngokuhlukile, ngakho ngalunye lugcina ukulungisa kwalo, futhi ijika lidluliselwa njengejika le-power eliseduze kakhulu.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>I-DSX igcina lokhu njengo-{0} futhi ayishicileli ukuthi izinombolo zayo zisho ukuthini.</value></data>
   <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>I-DSX ayiniki iyunithi yalokhu, ngakho i-PadForge isebenzisa eyayo.</value></data>
@@ -6482,10 +6483,11 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Ingxenye ngayinye yekhibhodi ithola okokufaka kwayo kokushayela nokokufaka kwayo kokuthayipha.</value></data>
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Isondo le-daisy: khetha elilodwa kwamaqembu ayisishiyagalombili, bese ukhetha olulodwa lwezinhlamvu zalo ezine.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Setha kabusha isakhiwo</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Okuvula</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Noma yikuphi okokufaka kudivayisi eyabelwe lesi sikhala, kuhlanganise nokunyakaza kwephedi yokuthinta noma iseli lemenyu, noma okubili okubanjwe ndawonye. Okokufaka okufanayo kuvala ikhibhodi, ngaphandle uma ulawulo lwekhibhodi nalo lukusebenzisa. Okungenalutho kusho ukuthi ikhibhodi ayinakho okokufaka kwayo okuyivulayo.</value></data>
-  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Setha kabusha i-Opens With</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Setha kabusha okuthi Okuvula</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Vula emabhokisini ombhalo</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Ezinhlelweni ze-Windows naseziphequluli, ngaphandle kwenkinobho. Imidlalo idweba amabhokisi ayo ombhalo, ngakho emdlalweni ivuleka ngokokufaka okungenhla, noma ngongqimba lwayo uma okuthi Ungqimba lugcina imenyu ivuliwe kuvuliwe.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Ezinhlelweni ze-Windows naseziphequluli, ngaphandle kwenkinobho. Imidlalo idweba amabhokisi ayo ombhalo, angayivuli ikhibhodi.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>I-D-Pad</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Ulawulo lwekhibhodi</value></data>
   <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Isakhiwo: {0}, ulawulo: {1}</value></data>

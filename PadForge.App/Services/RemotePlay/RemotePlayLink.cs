@@ -25,10 +25,6 @@ namespace PadForge.Services.RemotePlay
         /// graphics card of the last ten years does.</summary>
         private const string Profile = "6400";
 
-        /// <summary>For a watching PC that does not say how many pictures a
-        /// second its display shows.</summary>
-        private const int UsualRate = 60;
-
         private readonly RemotePlaySessions _sessions;
         private readonly RemotePlayHost _host;
         private readonly RemotePlayTalk _words;
@@ -142,9 +138,7 @@ namespace PadForge.Services.RemotePlay
 
             private void Start(LinkStream way)
             {
-                var wish = _wish.Value;
-                if (wish.Rate == 0) wish = wish with { Rate = UsualRate };
-                _stream = link._host.Make(_line, way, way.Dispose, way.Plan, Profile, wish, linked: true);
+                _stream = link._host.Make(_line, way, way.Dispose, way.Plan, Profile, _wish.Value, linked: true);
                 way.RtcpArrived = _stream.Hear;
                 way.Input = _stream.Input;
                 if (!link._sessions.Show(_line, _stream)) { _stream.End(); return; }

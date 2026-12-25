@@ -358,18 +358,19 @@ namespace PadForge.Tests
         public void APcWithoutAnOutput_IsAskedOnceASecond()
         {
             int asked = 0;
+            long opened = long.MaxValue;
             Ear ear = null;
             var sound = new PcSound(() =>
             {
                 if (Interlocked.Increment(ref asked) < 3) throw new InvalidOperationException("there is no output");
+                opened = MediaClock.Now;
                 return ear = new Ear();
             });
             using var viewer = new Viewer();
             long at = MediaClock.Now;
             sound.Listen(viewer.Sender, true);
-            Until(() => asked == 2);
-            Assert.Empty(viewer.Heard);
             viewer.Hears(5);
+            Assert.True(viewer.Heard[0].At >= opened, "something was heard before there was an output");
             Assert.InRange((MediaClock.Now - at) / Millisecond, 1950, 8000);
             Assert.Equal(3, asked);
             sound.Listen(viewer.Sender, false);

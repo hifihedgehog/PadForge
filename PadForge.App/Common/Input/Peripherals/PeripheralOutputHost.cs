@@ -192,11 +192,9 @@ namespace PadForge.Common.Input.Peripherals
         /// <summary>Whether a slot still holds a virtual controller, set by
         /// the owner and published while the host runs
         /// (<see cref="PeripheralOutputs.SlotHasController"/>), where
-        /// <see cref="PeripheralOutputs.SlotLive"/> reads it. A reorder moves
-        /// the controllers first and rebuilds the slots' effects dispatchers
-        /// after, one slot at a time, so a slot can be without a dispatcher
-        /// for a second or two while its controller is in place. Null treats
-        /// every slot as without one.</summary>
+        /// <see cref="PeripheralOutputs.SlotLive"/> reads it for a slot that a
+        /// reorder has given a controller and not yet a dispatcher. Null
+        /// treats every slot as without a controller.</summary>
         public Func<int, bool> SlotHasController { get; set; }
 
         /// <summary>Test seam: the backends, the Sensa worker's factory, the

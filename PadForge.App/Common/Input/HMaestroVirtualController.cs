@@ -34,11 +34,12 @@ namespace PadForge.Common.Input
         // The latch _target is, or null.
         private HMaestroRefusalLatch _latch;
         private HMaestroFfbDecoder _ffbDecoder;
-        /// <summary>The motors this controller's game sets: the element
-        /// InputManager.VibrationStates holds for its pad. A reorder moves the
-        /// element with the controller, so a write needs no pad index and
-        /// cannot land on another controller's motors. Null before the
-        /// registration and once the controller is unregistered.</summary>
+        /// <summary>The motors this controller's game sets, its own from the
+        /// registration on. The publication puts them at its pad in
+        /// InputManager.VibrationStates and a reorder moves them with the
+        /// controller, so a write needs no pad index and cannot land on
+        /// another controller's motors. Null before the registration and once
+        /// the controller is unregistered.</summary>
         private volatile Vibration _motors;
         internal Vibration Motors => _motors;
         private DualSensePassthroughDispatcher _ds5Dispatcher;
@@ -689,8 +690,13 @@ namespace PadForge.Common.Input
         private long _feedbackGeneration;
 
         /// <summary>Holds a Deck command and the stop of an older one apart:
-        /// the stop's check and its zeros are one step.</summary>
+        /// the stop's check and what it writes are one step.</summary>
         private readonly object _deckLock = new();
+
+        /// <summary>The rumble the game set last (0xEB), under
+        /// <see cref="_deckLock"/>. It runs until the next one, so a haptic
+        /// plays over it and gives the motors back to it.</summary>
+        private ushort _deckRumbleLeft, _deckRumbleRight;
 
         public void Disconnect()
         {
@@ -729,8 +735,10 @@ namespace PadForge.Common.Input
                 // zombie writer this lock was added to prevent.
                 _retiring = true;
                 // The slot's controllers keep no light of a game whose
-                // controller is gone (#629). The lane has stopped above.
-                try { _userEffectsDispatcher?.HandBackGameLights(); }
+                // controller is gone (#629). The lane has stopped above. A
+                // reorder may have given the slot to another controller
+                // meanwhile, whose game's lights stay.
+                try { _userEffectsDispatcher?.HandBackGameLights(_gameLightbar); }
                 catch { /* best-effort teardown */ }
                 try
                 {
@@ -821,7 +829,13 @@ namespace PadForge.Common.Input
             }
         }
 
-        /// <summary>Re-points this VC's effect dispatchers at a different pad.
+        /// <summary>Moves this controller alone to another pad
+        /// (<see cref="RetargetToPads"/>).</summary>
+        internal void RetargetToPad(int newPadIndex, PadForge.ViewModels.DeviceSlotConfig config)
+            => RetargetToPads(new[] { (this, newPadIndex, config) });
+
+        /// <summary>Re-points the controllers of a slot reorder at their new
+        /// pads, each with the configuration of the pad it goes to.
         ///
         /// <para>A slot reorder REUSES a kernel VC at a new pad index (pad
         /// index is data identity, visual position is the kernel-slot anchor),
@@ -832,56 +846,100 @@ namespace PadForge.Common.Input
         /// writing lightbar / triggers / rumble to the OLD pad's controllers.
         /// Worse, the DevicesUpdated handler re-binds their CONFIG by the new
         /// index, so they end up running the new pad's settings against the
-        /// old pad's hardware.</para>
+        /// old pad's hardware. The fields are readonly by design (they are
+        /// read from a timer thread), so both are rebuilt.</para>
         ///
-        /// <para>The fields are readonly by design (they are read from a timer
-        /// thread), so the honest fix is to rebuild rather than mutate. The
-        /// registry hand-off is safe: a disposing dispatcher only removes its
-        /// slot key when it is still the registered instance, so on a two-pad
-        /// swap the second rebuild cannot evict the first's fresh
-        /// entry.</para></summary>
-        internal void RetargetToPad(int newPadIndex, PadForge.ViewModels.DeviceSlotConfig config)
+        /// <para>The controllers go step by step together, because their games
+        /// keep writing meanwhile. What each game set and the pad its reports
+        /// enter move first, and every old lane stops, before the first new
+        /// dispatcher writes. With one controller after the other, a report of
+        /// the second one's game would enter the slot that the first has just
+        /// taken, and its rumble would stay on that slot's pads with no game
+        /// to stop it.</para>
+        ///
+        /// <para>A new dispatcher takes over its pad's registry entry when it
+        /// is made, and a disposing one removes only an entry that is still
+        /// its own. So the old ones go after the new ones are there, and no
+        /// pad with a controller is without one in between.</para></summary>
+        internal static void RetargetToPads(
+            IReadOnlyList<(HMaestroVirtualController Controller, int Pad, PadForge.ViewModels.DeviceSlotConfig Config)> moves)
         {
-            int oldPadIndex = FeedbackPadIndex;
-            FeedbackPadIndex = newPadIndex;
-            // The game color moves with the controller. In a two-pad swap the
-            // second move finds its old pad already taken and leaves it.
-            if (_profile.VendorId == SonyVid)
+            var games = new UserEffectsDispatcher.GameMove[moves.Count];
+            for (int i = 0; i < moves.Count; i++)
             {
-                Peripherals.GameLightbarCapture.Withdraw(oldPadIndex, _gameLightbar);
-                Peripherals.GameLightbarCapture.Publish(newPadIndex, _gameLightbar);
+                var vc = moves[i].Controller;
+                lock (vc._dispatcherLock)
+                    games[i] = new(vc._userEffectsDispatcher, vc._profile.VendorId == SonyVid ? vc._gameLightbar : null,
+                        vc.FeedbackPadIndex, moves[i].Pad);
             }
+            UserEffectsDispatcher.MoveGameRecords(games);
+            foreach (var (vc, pad, _) in moves) vc.FeedbackPadIndex = pad;
 
-            // DS5 pass-through: rebuild against the new pad. Recreated here
+            // DS5 pass-through: rebuild against the new pads. Recreated here
             // rather than deferred, because RegisterFeedbackCallback (its only
             // other creator) runs solely from VC construction, so a reset alone
             // would leave pass-through dead until the slot was torn down.
-            if (IsDualSenseVirtual)
+            for (int i = 0; i < moves.Count; i++)
+                moves[i].Controller.StopLightLane(Array.Exists(games, game => game.To == games[i].From));
+            foreach (var (vc, pad, _) in moves)
             {
-                // Migration hand-off: the successor takes over below in the
-                // same call, so the outgoing dispatcher must not write its
-                // shutdown release (old slot's identity color, zeroed
-                // triggers) onto a pad the game is still driving.
-                try { _ds5Dispatcher?.SkipShutdownRelease(); } catch { }
-                try { _ds5Dispatcher?.Dispose(); }
-                catch { /* best-effort teardown */ }
-                _ds5Dispatcher = null;
-                if (_controller != null && IsConnected)
+                if (!vc.IsDualSenseVirtual) continue;
+                DualSensePassthroughDispatcher lane = null;
+                if (vc._controller != null && vc.IsConnected)
                 {
-                    _ds5Dispatcher = new DualSensePassthroughDispatcher(newPadIndex);
-                    _ds5Dispatcher.Start();
+                    // A trigger effect that is still fresh goes along: the
+                    // first pass below puts it on the new pads. A game that
+                    // never writes again leaves it there, so the lane ends it
+                    // although it has forwarded nothing.
+                    lane = new DualSensePassthroughDispatcher(pad, UserEffectsDispatcher.MirroredTriggersAt(pad));
+                    lane.Start();
                 }
+                vc._ds5Dispatcher = lane;
             }
 
-            // User effects: drop, then let AttachDeviceConfig rebuild against
-            // the new FeedbackPadIndex set above.
-            lock (_dispatcherLock)
+            // User effects: every new dispatcher is there before the first of
+            // them runs a pass.
+            var old = new UserEffectsDispatcher[moves.Count];
+            var next = new UserEffectsDispatcher[moves.Count];
+            for (int i = 0; i < moves.Count; i++)
             {
-                try { _userEffectsDispatcher?.Dispose(); }
-                catch { /* best-effort teardown */ }
-                _userEffectsDispatcher = null;
+                var (vc, pad, config) = moves[i];
+                lock (vc._dispatcherLock)
+                {
+                    old[i] = vc._userEffectsDispatcher;
+                    if (config != null && vc.IsConnected && !vc._retiring)
+                        next[i] = new UserEffectsDispatcher(pad, config, startTimer: false, ownsRecord: true);
+                    vc._userEffectsDispatcher = next[i];
+                }
             }
-            if (config != null) AttachDeviceConfig(config);
+            foreach (var dispatcher in old)
+            {
+                try { dispatcher?.Dispose(); }
+                catch { /* best-effort teardown */ }
+            }
+            foreach (var dispatcher in next)
+            {
+                // A pass that fails takes no other controller's with it.
+                try { dispatcher?.StartDeferredEffects(); }
+                catch { /* the next pass brings the pad's lights */ }
+            }
+        }
+
+        /// <summary>Stops the pass-through lane for a reorder. The controller
+        /// keeps the stopped lane until its next one is there: it drops what
+        /// it is given, and the game's reports still enter the record of their
+        /// slot, which only a controller with a lane keeps.</summary>
+        /// <param name="padTaken">Whether another controller takes the pad the
+        /// lane writes to. Its game drives that pad next, so the lane must not
+        /// write its shutdown release there (the old slot's identity color,
+        /// zeroed triggers). A pad nobody takes gets the release.</param>
+        internal void StopLightLane(bool padTaken)
+        {
+            var lane = _ds5Dispatcher;
+            if (lane == null) return;
+            if (padTaken) lane.SkipShutdownRelease();
+            try { lane.Dispose(); }
+            catch { /* best-effort teardown */ }
         }
 
         /// <summary>Triggers a fresh apply pass on the user-effects
@@ -1661,15 +1719,15 @@ namespace PadForge.Common.Input
         private int _lastPackedLength;
         private long _lastPackedTick;
 
-        /// <summary>Detaches this VC from the engine's feedback array
+        /// <summary>Detaches this VC from its pad's feedback
         /// (audit 2026-07-25, C38). Called synchronously by
-        /// DestroyVirtualController BEFORE the motor zero: the driver-side
-        /// OutputDecoded / OutputReceived handlers die only when the async
-        /// dispose reaches _controller.Dispose() (seconds later for
+        /// DestroyVirtualController BEFORE it gives the pad new motors: the
+        /// driver-side OutputDecoded / OutputReceived handlers die only when
+        /// the async dispose reaches _controller.Dispose() (seconds later for
         /// xinputhid), and every one of them guards on FeedbackPadIndex
         /// and on its motors, so parking the one at -1 and dropping the
-        /// other makes late callbacks no-op instead of repopulating a slot
-        /// this VC no longer owns.</summary>
+        /// other makes late callbacks no-op. One already past its guard
+        /// writes to motors no pad has any more.</summary>
         public void UnregisterFeedback()
         {
             int pad = FeedbackPadIndex;
@@ -1680,39 +1738,47 @@ namespace PadForge.Common.Input
 
         /// <summary>Plays a Steam Deck haptic command on this controller's
         /// two <paramref name="motors"/> (#338). Steam drives a Deck's
-        /// rumble with vendor feature commands on the controller
-        /// interface, decoded byte-for-byte per
-        /// HandheldCompanion's SteamDeckTarget.HandleOutput (proven against
-        /// live Steam): 0xEB trigger rumble (u16 speeds at 5/7), 0xEA haptic
-        /// (intensity at 4 plus signed gain at 5, x8), 0x8F the classic pulse
-        /// train (period u16 at 5, count u16 at 7, gain at 9). The persona's
-        /// reports are id-less, so the command byte is data[0].</summary>
-        internal void DecodeDeckFeature(ReadOnlySpan<byte> data, Vibration motors)
+        /// rumble with vendor feature commands on the controller interface.
+        /// <paramref name="report"/> is the whole report, its command at 0 and
+        /// its length at 1.
+        ///
+        /// <para>0xEB is the game's rumble, u16 speeds at 5 and 7 (SDL
+        /// src/joystick/hidapi/steam/controller_structs.h,
+        /// MsgSimpleRumbleCmd). It runs until the next one.</para>
+        ///
+        /// <para>0xEA is one haptic of a kind, a strength
+        /// (<see cref="DeckHapticLevel"/>) and a length
+        /// (<see cref="DeckHapticMs"/>).</para>
+        ///
+        /// <para>0x8F is a train of pulses: how long each lasts at 3 and the
+        /// time after it at 5, u16 in microseconds, their count u16 at 7 and a
+        /// signed gain in dB at 9 (Linux hid-steam.c, steam_haptic_pulse). A
+        /// train of no length is silence, which is how SteamControllerSinger
+        /// ends a note: its count is 0.</para></summary>
+        internal void DecodeDeckFeature(ReadOnlySpan<byte> report, Vibration motors)
         {
-            switch (data[0])
+            switch (report[0])
             {
-                case 0xEB when data.Length >= 9:
-                    // HC scales /256 to a byte then back out. The motors
-                    // here take the u16 as it is.
-                    PlayDeckMotors(motors, (ushort)(data[5] | (data[6] << 8)),
-                        (ushort)(data[7] | (data[8] << 8)), -1);
+                case 0xEB when report.Length >= 9:
+                    PlayDeckRumble(motors, (ushort)(report[5] | (report[6] << 8)),
+                        (ushort)(report[7] | (report[8] << 8)));
                     break;
-                case 0xEA when data.Length >= 6:
+                case 0xEA when report.Length >= 6:
                 {
-                    int durMs = DeckHapticMs(data);
-                    int v = durMs == 0 ? 0 : data[4] + unchecked((sbyte)data[5]) * 8;
-                    ushort mag = (ushort)(Math.Clamp(v, 0, 255) * 257);
-                    PlayDeckMotors(motors, mag, mag, durMs);
+                    int durMs = DeckHapticMs(report);
+                    PlayDeckHaptic(motors, durMs == 0 ? (ushort)0
+                        : DeckHapticLevel(report[4], unchecked((sbyte)report[5])), durMs);
                     break;
                 }
-                case 0x8F when data.Length >= 10:
+                case 0x8F when report.Length >= 10:
                 {
-                    ushort period = (ushort)(data[5] | (data[6] << 8));
-                    ushort count = (ushort)(data[7] | (data[8] << 8));
-                    ushort mag = (ushort)(Math.Min(255, count * 16 + data[9]) * 257);
-                    // A pulse train is finite: stop when it ends, the way HC does.
-                    int durMs = Math.Max(1, (int)Math.Ceiling(period * (long)count / 1000.0));
-                    PlayDeckMotors(motors, mag, mag, durMs);
+                    int onUs = report[3] | (report[4] << 8);
+                    int offUs = report[5] | (report[6] << 8);
+                    int count = report[7] | (report[8] << 8);
+                    int durMs = (int)Math.Ceiling((onUs + offUs) * (long)count / 1000.0);
+                    int level = durMs == 0 ? 0
+                        : Math.Clamp(count * 16 + unchecked((sbyte)report[9]), 0, 255);
+                    PlayDeckHaptic(motors, (ushort)(level * 257), durMs);
                     break;
                 }
                 // An unrecognized command (settings writes, mappings,
@@ -1720,6 +1786,18 @@ namespace PadForge.Common.Input
                 // the motors.
             }
         }
+
+        /// <summary>How strong a 0xEA haptic plays, of a motor's 65535. The
+        /// packet has an intensity of five steps, 0 to 4, and a gain in dB from
+        /// -24 to +6, where 0 is the plain strength (SDL MsgTriggerHaptic,
+        /// InputPlumber src/drivers/steam_deck/hid_report.rs). The scale is
+        /// InputPlumber's, (gain + 24) * (intensity + 1) / 150
+        /// (src/input/source/evdev/gamepad.rs:364-368): silent at -24 dB, full
+        /// at +6 dB and the top step. A value past an end of its range counts
+        /// as that end, so a gain of 0x80, with which SteamHapticsSinger ends a
+        /// note (main.cpp:293), is silent.</summary>
+        internal static ushort DeckHapticLevel(byte intensity, sbyte gain)
+            => (ushort)(Math.Clamp(gain + 24, 0, 30) * (Math.Min((int)intensity, 4) + 1) * 65535 / 150);
 
         /// <summary>How long a 0xEA haptic plays, in milliseconds. 0 is
         /// silence, negative plays until the next command.
@@ -1740,17 +1818,31 @@ namespace PadForge.Common.Input
         ///
         /// <para>With no end, one tick on a trackpad left both motors at its
         /// strength until a later command said 0.</para></summary>
-        internal static int DeckHapticMs(ReadOnlySpan<byte> data) => data[3] switch
+        internal static int DeckHapticMs(ReadOnlySpan<byte> report) => report[3] switch
         {
             0 => 0,
             1 => 50,
-            3 or 4 or 5 or 7 when data.Length >= 10 => (short)(data[8] | (data[9] << 8)),
+            3 or 4 or 5 or 7 when report.Length >= 10 => (short)(report[8] | (report[9] << 8)),
             _ => 150,
         };
 
-        /// <summary>Sets the two <paramref name="motors"/> for a Deck command
-        /// and stops them after <paramref name="durMs"/>, unless a newer
-        /// command came by then. 0 and below arm no stop.
+        /// <summary>Sets the two <paramref name="motors"/> to the game's
+        /// rumble, until the next one. A haptic still playing is over.</summary>
+        private void PlayDeckRumble(Vibration motors, ushort left, ushort right)
+        {
+            lock (_deckLock)
+            {
+                _feedbackGeneration++;
+                _deckRumbleLeft = left;
+                _deckRumbleRight = right;
+                SetDeckMotors(motors, left, right);
+            }
+        }
+
+        /// <summary>Plays a haptic on the two <paramref name="motors"/> over
+        /// the game's rumble: each has the stronger of the two, and after
+        /// <paramref name="durMs"/> the rumble alone, unless a newer command
+        /// came by then. 0 and below arm no stop.
         ///
         /// <para>The yield used to be a magnitude compare, which cannot tell a
         /// newer pulse of equal amplitude from the one it queued against: two
@@ -1759,33 +1851,36 @@ namespace PadForge.Common.Input
         /// the one that queued this stop can still own it.</para>
         ///
         /// <para>The motors and the pack are this controller's own and move
-        /// with it at a reorder, so the stop ends both wherever the
-        /// controller is by then. Once it is unregistered the motors are the
-        /// ones of the slot's next controller, and the stop leaves them
-        /// alone.</para></summary>
-        private void PlayDeckMotors(Vibration motors, ushort left, ushort right, int durMs)
+        /// with it at a reorder, so the stop ends the haptic wherever the
+        /// controller is by then. Once it is unregistered no pad has them,
+        /// and the stop reaches nothing.</para></summary>
+        private void PlayDeckHaptic(Vibration motors, ushort level, int durMs)
         {
             long myGen;
             lock (_deckLock)
             {
                 myGen = ++_feedbackGeneration;
-                motors.LeftMotorSpeed = left;
-                motors.RightMotorSpeed = right;
-                System.Threading.Volatile.Write(ref _inboundRumblePack,
-                    Engine.Common.LfeOutputState.Pack(left, right, 0, 0));
+                SetDeckMotors(motors, Math.Max(_deckRumbleLeft, level), Math.Max(_deckRumbleRight, level));
             }
             if (durMs <= 0) return;
             _ = System.Threading.Tasks.Task.Delay(durMs).ContinueWith(_ =>
             {
                 lock (_deckLock)
                 {
-                    if (_feedbackGeneration != myGen) return;
-                    System.Threading.Volatile.Write(ref _inboundRumblePack, 0);
-                    if (_motors == null) return;
-                    motors.LeftMotorSpeed = 0;
-                    motors.RightMotorSpeed = 0;
+                    if (_feedbackGeneration == myGen)
+                        SetDeckMotors(motors, _deckRumbleLeft, _deckRumbleRight);
                 }
             });
+        }
+
+        /// <summary>Writes the two <paramref name="motors"/> and the pack.
+        /// The caller holds <see cref="_deckLock"/>.</summary>
+        private void SetDeckMotors(Vibration motors, ushort left, ushort right)
+        {
+            motors.LeftMotorSpeed = left;
+            motors.RightMotorSpeed = right;
+            System.Threading.Volatile.Write(ref _inboundRumblePack,
+                Engine.Common.LfeOutputState.Pack(left, right, 0, 0));
         }
 
         public void RegisterFeedbackCallback(int padIndex, Vibration[] vibrationStates)
@@ -1799,7 +1894,12 @@ namespace PadForge.Common.Input
             // (discussion #125: Jedi Outcast's stuck rumble — the field log
             // showed Apply timestamps exactly matching packet arrivals and
             // nothing after the final packet).
-            _motors = vibrationStates[padIndex];
+            //
+            // They are new ones and not the pad's. This runs on the thread
+            // that made the controller, outside the lifecycle lock, and the
+            // pad can have another controller's just then: one a reorder is
+            // moving through, or one that has won the pad.
+            _motors = new Vibration();
             if (_controller == null) return;
 
             // Virtual DualSense slots get a per-VC pass-through dispatcher
@@ -1848,6 +1948,10 @@ namespace PadForge.Common.Input
             {
                 int idx = FeedbackPadIndex;
                 var motors = _motors;
+                // One look at the lane, as at the two above: a teardown or a
+                // reorder takes it away on another thread. A lane that is
+                // gone drops what it is given.
+                var ds5 = _ds5Dispatcher;
                 if (idx < 0 || motors == null) return;
 
                 int declaredSize = _profile.ExtendedOutputReport?.Size ?? -1;
@@ -1902,7 +2006,7 @@ namespace PadForge.Common.Input
                 // when its state packet arrived whole. USB profiles
                 // declare no CRC, so CrcValid is trivially true there and
                 // only the length leg bites.
-                if (_ds5Dispatcher != null
+                if (ds5 != null
                     && _profile.VendorId == SonyVid
                     // AT LEAST, not exactly, and > 0 so a profile with no
                     // declared report fails closed. See SonyMotorsValid: an
@@ -1913,7 +2017,7 @@ namespace PadForge.Common.Input
                     // declared size and every effect frame was dropped.
                     && SonyForwardPayload(e.Fields, e.RawBytes.Length, declaredSize, e.CrcValid) is byte[] effectPayload)
                 {
-                    _ds5Dispatcher.Enqueue(0x02, effectPayload, gameFrame.At);
+                    ds5.Enqueue(0x02, effectPayload, gameFrame.At);
                     // Capture per-subsystem state from the external write.
                     // The user-effects dispatcher mirrors each touched
                     // subsystem (rumble / triggers / mic / lightbar /
@@ -2044,16 +2148,18 @@ namespace PadForge.Common.Input
                 // deferred-response path; fire-and-forget commands like the
                 // sine test don't need one.
                 int idx = FeedbackPadIndex;
+                // One look at the lane, as in the handler above.
+                var ds5 = _ds5Dispatcher;
 
                 // A problem recording takes every report a game sends (#600),
                 // the vendor test feature forwarded below among them.
                 Recording.RecordingTaps.GameReport(idx, pkt.Source, pkt.ReportId, pkt.Data.Span);
 
-                if (_ds5Dispatcher != null
+                if (ds5 != null
                     && pkt.Source == HMOutputSource.HidFeature
                     && pkt.ReportId == 0x80)
                 {
-                    _ds5Dispatcher.EnqueueFeature(pkt.ReportId, pkt.Data.Span);
+                    ds5.EnqueueFeature(pkt.ReportId, pkt.Data.Span);
                     return;
                 }
 
@@ -2171,10 +2277,16 @@ namespace PadForge.Common.Input
                 // DecodesFeedbackWithoutPidBlock, and two spellings would let
                 // the gate fall behind the decode.
                 if (pkt.Source == HMOutputSource.HidFeature
-                    && DecodesDeckFeatureFeedback(_profile.Id)
-                    && data.Length >= 1)
+                    && DecodesDeckFeatureFeedback(_profile.Id))
                 {
-                    DecodeDeckFeature(data, motors);
+                    // A Deck's reports have no ID. HIDMaestro then hands over
+                    // a report's first byte, here the command, as ReportId and
+                    // the rest as Data (HMOutputPacket.ReportId).
+                    Span<byte> report = stackalloc byte[64];
+                    int rest = Math.Min(data.Length, report.Length - 1);
+                    report[0] = pkt.ReportId;
+                    data[..rest].CopyTo(report[1..]);
+                    DecodeDeckFeature(report[..(rest + 1)], motors);
                     return;
                 }
 

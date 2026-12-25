@@ -365,9 +365,9 @@ namespace PadForge.Engine.Menus
             st.AssertedIndex = -1;
         }
 
-        /// <summary>Closes a menu from outside its own input: an Open Menu
-        /// opens another one in its place (#630). Nothing commits, and a
-        /// pulse that runs keeps running. <paramref name="fired"/> is the
+        /// <summary>Closes a menu from outside its own input: another one
+        /// opens in its place (#630). Nothing commits, and a pulse that runs
+        /// keeps running. <paramref name="fired"/> is the
         /// cell that closed it, or -1. A cell its click held goes with the
         /// menu, so it stays readable as one commit, and a row or a macro on
         /// the same cell still sees it. A hotbar's pressed cell needs none:

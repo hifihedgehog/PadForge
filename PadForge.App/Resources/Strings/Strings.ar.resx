@@ -1010,7 +1010,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>و{0} أخرى</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} من {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>عدم الرد خلال {0} يُعد رفضا.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>يعمل مع OpenTrack وأي متتبع يرسل مخرجاته عبر UDP أو يكتب في الذاكرة المشتركة FreeTrack 2.0، ومع وقت تشغيل OpenXR على هذا الجهاز يستطيع تشغيل جلسة في الخلفية.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>يعمل مع OpenTrack وأي متتبع يرسل مخرجات UDP نفسها أو يكتب في الذاكرة المشتركة FreeTrack 2.0، ومع وقت تشغيل OpenXR على هذا الجهاز يستطيع تشغيل جلسة في الخلفية.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>قراءة مفاتيح G من Logitech</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>يقرأ مفاتيح G عبر Logitech G-key SDK. يتطلب تشغيل Logitech Gaming Software 8.55 أو أحدث. في ذلك البرنامج، اسحب أمر G-key إلى كل مفتاح في ملف تعريف PadForge. اجعل ملف التعريف هذا دائما، وإلا فلن تصل المفاتيح إلى PadForge إلا ونافذته في المقدمة. ويجب كذلك إخراج ماوس G600 أو G300 من وضع الذاكرة المدمجة.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>لا يوجد Logitech G-key SDK على هذا الجهاز. يتم تثبيته مع Logitech Gaming Software 8.55 أو أحدث.</value></data>
@@ -1122,7 +1122,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>يبقي PadForge قيد التشغيل عندما تنقر «إغلاق» أو تضغط Alt+F4. استخدم «خروج» في قائمة علبة النظام للإنهاء.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>يبقي PadForge في منطقة الإعلام عند تصغير النافذة، بدلا من شريط المهام.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>يبدأ PadForge في علبة النظام، أو مصغرا على شريط المهام عندما يكون «التصغير إلى علبة النظام» متوقفا. يعمل البرنامج وينفذ التعيينات كالمعتاد.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>تشغيل PadForge تلقائيا عند تسجيل دخولك إلى Windows. ما دام هذا الخيار مفعلا، يبدأ PadForge أيضا من دون مطالبة Windows من اختصار أو سكربت أو برنامج آخر.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>تشغيل PadForge تلقائيا عند تسجيل دخولك إلى Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>يعمل PadForge من {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>تعذر على PadForge إنشاء القفل الذي يبقيه نسخة واحدة قيد التشغيل، لذا لم يبدأ.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>الإظهار دائما في علبة النظام</value></data>
@@ -1942,8 +1942,8 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>الإضاءة</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>الإضاءة</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>ضبط اللون الأساسي لشريط الإضاءة وسلوكه مع الصوت في وحدة التحكم الفعلية المعينة. ما تكتبه اللعبة له الأولوية دائما. إعدادات المستخدم تسري عندما لا تتحكم أي لعبة في شريط الإضاءة.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>عند الضبط على «رقم اللاعب»، يعرض ذراع التحكم في وضع الخمول هوية اللاعب لوحدة التحكم الظاهرية: لون اللاعب من Sony على شريط الإضاءة (1 أزرق، 2 أحمر، 3 أخضر، 4 وردي) ونقاط اللاعب المطابقة على DualSense. كل جهاز على وحدة التحكم الظاهرية نفسها يعرض الرقم نفسه. تتولى اللعبة التحكم كلما كتبت إضاءة. أي وضع آخر تضبطه هنا يحل محل لون اللاعب، و«إيقاف» يطفئ الضوء تماما.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>ضبط اللون الأساسي لشريط الإضاءة وسلوكه مع الصوت في وحدة التحكم الفعلية المعينة. إعدادات المستخدم تسري عندما لا تتحكم أي لعبة في شريط الإضاءة.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>عند الضبط على «رقم اللاعب»، يعرض ذراع التحكم في وضع الخمول هوية اللاعب لوحدة التحكم الظاهرية: لون اللاعب من Sony على شريط الإضاءة (1 أزرق، 2 أحمر، 3 أخضر، 4 وردي) ونقاط اللاعب المطابقة على DualSense. كل جهاز على وحدة التحكم الظاهرية نفسها يعرض الرقم نفسه. أي وضع آخر تضبطه هنا يحل محل لون اللاعب، و«إيقاف» يطفئ الضوء تماما.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>وحدة التحكم الظاهرية هذه تضيء الجهاز بالأوضاع نفسها المتاحة لشريط إضاءة DualSense، ويتم ضبطها هنا لوحدة التحكم هذه وحدها. في وحدة تحكم PlayStation ظاهرية، اللعبة التي تكتب إلى شريط الإضاءة تتولى التحكم كما تفعل في DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>التحكم في إضاءة هذا الجهاز</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>التحكم في الإضاءة</value></data>
@@ -1996,7 +1996,7 @@
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>وسادات الماوس وسماعات الرأس وحوامل سماعات الرأس</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>تتولى الألعاب التحكم كلما كتبت إضاءة.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>الاحتفاظ بلون اللعبة</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>المدة التي يحتفظ فيها هذا الجهاز بالإضاءة التي ضبطتها اللعبة، محسوبة من آخر مخرج من اللعبة أيا كان نوعه، بما في ذلك الاهتزاز. بعدها يعود لون اللاعب. «حتى إغلاق اللعبة» يبقي الإضاءة إلى أن ينتهي برنامج اللعبة. وإذا تعذر على PadForge تحديد هذا البرنامج، فإنه يبقي الإضاءة 15 ثانية.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>المدة التي يحتفظ فيها هذا الجهاز بالإضاءة التي ضبطتها اللعبة، محسوبة من آخر مخرج من اللعبة أيا كان نوعه، بما في ذلك الاهتزاز. بعدها يعود لون اللاعب. «حتى إغلاق اللعبة» يبقي الإضاءة طوال تشغيل برنامج اللعبة، ولمدة 15 ثانية على الأقل بعد آخر مخرج من اللعبة. وإذا تعذر على PadForge تحديد هذا البرنامج، فإن الإضاءة تبقى لتلك الثواني الـ15.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>حتى إغلاق اللعبة</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>أدخل لونا سداسيا عشريا من ستة أرقام (RRGGBB أو #RRGGBB) ثم اضغط Enter أو انقر في مكان آخر للتطبيق.</value></data>
@@ -3134,9 +3134,9 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>التسارع</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>كسب يعتمد على المعدل. 0 = متوقف (تحجيم خطي). القيم الأعلى تترك الحركات البطيئة تمر دون تغيير وتضخّم الحركات السريعة. مفيد للجمع بين التصويب الدقيق والالتفاتات السريعة.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>منحنى الإخراج</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>يعيد تشكيل الاستجابة. خطي = تمرير كما هو. حاد = x² (البطيء يبقى بطيئا والسريع يتضخم). هادئ = √x (البطيء يتضخم والسريع يتشبع). «واسع» و«واسع جدا» (Wide / ExtraWide) يقعان بين الحاد والمشبع. يتراكب مع التسارع.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>يعيد تشكيل الاستجابة. خطي = تمرير كما هو. حاد = x² (البطيء يبقى بطيئا والسريع يتضخم). هادئ = √x (البطيء يتضخم والسريع يتشبع). «واسع» و«واسع جدا» يقعان بين الحاد والمشبع. يتراكب مع التسارع.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>الوحدات</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>طريقة عرض وحدة الحساسية. «المعامل» هو مقياس × الداخلي (1 = الأساس). «درجات لكل دورة شاشة» (DegPerScreenTurn) بأسلوب Steam: درجات الدوران الفعلي لوحدة التحكم لكل دورة كاملة للشاشة.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>طريقة عرض وحدة الحساسية. «المعامل» هو مقياس × الداخلي (1 = الأساس). «درجات لكل دورة شاشة» بأسلوب Steam: درجات الدوران الفعلي لوحدة التحكم لكل دورة كاملة للشاشة.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>عتبة التصويب السهل</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>انحراف «عصا التفعيل» (0–100%) الذي يصبح إخراج الجيروسكوب دونه صفرا. 0 = مفعل دائما. يشبه إحساس «تفعيل الجيروسكوب أثناء التصويب» في Steam. لا يعمل الجيروسكوب إلا عندما يدفع المستخدم تلك العصا متجاوزا العتبة.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>الجيروسكوب</value></data>
@@ -3968,8 +3968,8 @@
   <data name="Pad_Shift_BaseTabLabel" xml:space="preserve"><value>الأساسية</value></data>
   <data name="Pad_Shift_DialogTitle" xml:space="preserve"><value>طبقة Shift</value></data>
   <data name="Pad_Shift_BaseConfigTitle" xml:space="preserve"><value>إعداد الطبقة الأساسية</value></data>
-  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>اسم الطبقة الأساسية وأيقونتها ولونها في قائمة الطبقة المنبثقة وفي صف الطبقات.</value></data>
-  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>اسم الطبقة الأساسية وأيقونتها ولونها في قائمة الطبقة المنبثقة وفي صف الطبقات، ومدة عرض النافذة المنبثقة لها.</value></data>
+  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>اسم الطبقة الأساسية وأيقونتها ولونها في النافذة المنبثقة لطبقة Shift وفي صف الطبقات.</value></data>
+  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>اسم الطبقة الأساسية وأيقونتها ولونها في النافذة المنبثقة لطبقة Shift وفي صف الطبقات، ومدة عرض النافذة المنبثقة لها.</value></data>
   <data name="Pad_Shift_LayerName" xml:space="preserve"><value>اسم الطبقة</value></data>
   <data name="Pad_Shift_NameLabel" xml:space="preserve"><value>الاسم</value></data>
   <data name="Pad_Shift_HeldWith" xml:space="preserve"><value>يُضغط باستمرار مع</value></data>
@@ -4334,7 +4334,7 @@
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>اختر ملفات الصوت للحزمة</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>ماكرو</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>الماكرو الذي تشغّله هذه الخلية. يسري وضع التشغيل الخاص بالماكرو ما دامت الخلية منطلقة.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>القائمة التي تفتحها هذه الخلية. تنغلق هذه القائمة، وتنفتح القائمة المختارة كما لو أن «الفتح بواسطة» الخاص بها قد ضُغط. تنغلق القائمة المختارة وفق إعداداتها الخاصة. ما دامت طبقتها غير مفعلة، لا تفعل الخلية شيئا.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>القائمة التي تفتحها هذه الخلية. تنغلق هذه القائمة، وتنفتح القائمة المختارة كما لو أن «الفتح بواسطة» الخاص بها قد ضُغط. تنغلق القائمة المختارة وفق إعداداتها الخاصة. ما دامت طبقتها غير مفعلة، لا تفعل الخلية شيئا. قائمة «حلقة شعاعية» أو «شبكة لمس» أو «شريط المهارات» لا تنفتح إلا عندما يستطيع جهاز معين لهذه الخانة توجيهها.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>اختر أيقونة هذه الخلية: رمز تعبيري، أو عنصر من حزمة أيقونات، أو ملف صورة.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>بلا أيقونة</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>اختيار أيقونة</value></data>
@@ -4515,7 +4515,7 @@
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions وLogging.Abstractions وDependencyInjection.Abstractions، وهي التي يقوم عليها MCP C# SDK، من Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>مراجع اللعب عن بعد</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>طريقة «اللعب عن بعد» في إرسال الصورة والصوت واستقبال الإدخال والاتصال، تمت قراءتها من Android (Apache-2.0) وBoringSSL (Apache-2.0) وChromium (BSD-3-Clause) وdisplayrecorder (MIT) وFFmpeg (LGPL-2.1-or-later) وFirefox (MPL-2.0) وnICEr التابع له (BSD-3-Clause) وlibdatachannel (MPL-2.0) وlibinput (MIT) وlibjuice (MPL-2.0) وlibpeer (MIT) وlibsrtp (BSD-3-Clause) وlibwebrtc (BSD-3-Clause) وMoonlight (GPL-3.0) وnoVNC (MPL-2.0) وOBS Studio (GPL-2.0-or-later) وPion Interceptor (MIT) وQEMU (GPL-2.0) وSelkies (MPL-2.0) وSharpSRTP (MIT) وspice-gtk (LGPL-2.1-or-later) وSunshine (GPL-3.0) وWebKit (BSD-2-Clause) وZeroTier (MPL-2.0). للتوثيق فقط، ولا يتضمن البرنامج أي شيفرة.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>طريقة «اللعب عن بعد» في إرسال الصورة والصوت واستقبال الإدخال والاتصال، تمت قراءتها من Android (Apache-2.0) وBoringSSL (Apache-2.0) وChromium (BSD-3-Clause) وdisplayrecorder (MIT) وFFmpeg (LGPL-2.1-or-later) وFirefox (MPL-2.0) وnICEr التابع له (BSD-3-Clause) وIntel Media Driver (MIT) وlibdatachannel (MPL-2.0) وlibinput (MIT) وlibjuice (MPL-2.0) وlibpeer (MIT) وlibsrtp (BSD-3-Clause) وlibwebrtc (BSD-3-Clause) وMesa (MIT) وMoonlight (GPL-3.0) وnoVNC (MPL-2.0) وOBS Studio (GPL-2.0-or-later) وPion Interceptor (MIT) وQEMU (GPL-2.0) وSelkies (MPL-2.0) وSharpSRTP (MIT) وspice-gtk (LGPL-2.1-or-later) وSunshine (GPL-3.0) وWebKit (BSD-2-Clause) وZeroTier (MPL-2.0). للتوثيق فقط، ولا يتضمن البرنامج أي شيفرة.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>مراجع RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>التراكبات المعروضة عبر RivaTuner Statistics Server، مكتوبة بتخطيط ملف RTSSSharedMemory.h في RivaTuner SDK (بلا ترخيص منشور) كما تكتبه CapFrameX (MIT) وRTSSSharedMemoryNET (LGPL-3.0)، وكما تشغّلها Handheld Companion وsteam-deck-tools (CC BY-NC-SA 4.0). للتوثيق فقط، ولا يتضمن البرنامج أي شيفرة.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>مراجع الجهة الموقِّعة للبرامج</value></data>
@@ -4792,7 +4792,7 @@
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>التبديل إلى الطبقة {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>ينقل هذه الخانة إلى طبقة Shift المختارة. تبقى الطبقة مفعلة إلى أن يحدث تبديل آخر، أو يعمل مدخل تفعيل من نوع «تثبيت» أو «دورة»، أو يتبدل ملف التعريف. «الأساسية» تعيد إلى الطبقة الأساسية. اقصر هذا الماكرو على طبقة من الأعلى ليقفز الزر نفسه قفزة مختلفة في كل طبقة.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>فتح قائمة: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>يفتح إحدى قوائم هذه الخانة كما لو أن «الفتح بواسطة» الخاص بها قد ضُغط. تنغلق القائمة التي كانت مفتوحة على هذه الخانة، وتنغلق الجديدة وفق إعداداتها الخاصة. ما دامت طبقتها غير مفعلة، لا يحدث شيء.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>يفتح إحدى قوائم هذه الخانة كما لو أن «الفتح بواسطة» الخاص بها قد ضُغط. تنغلق القائمة التي كانت مفتوحة على هذه الخانة، وتنغلق الجديدة وفق إعداداتها الخاصة. ما دامت طبقتها غير مفعلة، لا يحدث شيء. قائمة «حلقة شعاعية» أو «شبكة لمس» أو «شريط المهارات» لا تنفتح إلا عندما يستطيع جهاز معين لهذه الخانة توجيهها.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>مصباح LED لزر Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>توهج زر Guide أو Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>سطوع زر Guide أو Home المضيء. وحدات تحكم Xbox One وما بعدها تقبله عبر USB. وحدة Steam Controller لعام 2015 تقبله على أي اتصال، وكل وحدات Steam Controller تتشارك سطوعا واحدا. وحدات Switch Pro Controller ووحدات Joy-Con اليمنى (منفردة أو مقترنة أو في مقبض الشحن) تقبله على أي اتصال.</value></data>
@@ -5172,7 +5172,7 @@
   <data name="Menu_Binding_None" xml:space="preserve"><value>لا شيء</value></data>
   <data name="Menu_Binding_Key" xml:space="preserve"><value>مفتاح لوحة المفاتيح</value></data>
   <data name="Menu_Binding_Button" xml:space="preserve"><value>زر وحدة التحكم</value></data>
-  <data name="Menu_Style_Tip" xml:space="preserve"><value>«حلقة شعاعية» تختار الخلية بالاتجاه، مثل عجلة الأسلحة. «شبكة لمس» تختار الخلية بالموضع: حيث يستقر الإصبع على اللوحة، أو حيث تشير العصا.</value></data>
+  <data name="Menu_Style_Tip" xml:space="preserve"><value>«حلقة شعاعية» تختار الخلية بالاتجاه، مثل عجلة الأسلحة. «شبكة لمس» تختار الخلية بالموضع: حيث يستقر الإصبع على اللوحة، أو حيث تشير العصا. «شريط المهارات» يعرض صفا من الخلايا، ويتنقل على طوله ويطلق الخلية المحددة، ولكل من ذلك عنصر تحكم خاص به.</value></data>
   <data name="Menu_HostInput_Tip" xml:space="preserve"><value>المدخل الذي تملأ اتجاهاته الأربعة عناصر التحكم الفارغة في هذا الشريط، ويقرأ من وحدات التحكم الفعلية المعينة للخانة. الاتجاه لأسفل يُظهر الشريط أو يخفيه، ولليسار ولليمين ينتقل على طوله، ولأعلى يُطلق الخلية المحددة. تُحتسب العصا أو إصبع على لوحة اللمس عند تجاوز «المنطقة الميتة للتفعيل»، ولا تُحتسب لوحة اللمس إلا أثناء النقر عليها. «محاور مخصصة» لا تملأ شيئاً.</value></data>
   <data name="Menu_HostHalf_Tip" xml:space="preserve"><value>قصر هذه القائمة على نصف واحد من لوحة التتبع، فتتشارك قائمتان اللوحة.</value></data>
   <data name="Menu_FireMode_Tip" xml:space="preserve"><value>متى تطلق الخلية المميزة ارتباطها. كل خيار مشروح أدناه.</value></data>
@@ -5630,7 +5630,7 @@
   <data name="Menu_Fire_ClickRelease_LayerHold_Desc" xml:space="preserve"><value>ينطلق مرة واحدة عند تحرير «مدخل الضغطة». إذا تحرر السطح في اللحظة نفسها، ينطلق التحديد السابق.</value></data>
   <data name="Menu_Fire_TouchRelease_LayerHold_Desc" xml:space="preserve"><value>ينطلق مرة واحدة عندما ترفع إصبعك أو تعيد العصا إلى داخل «المنطقة الميتة للتفعيل»، والقائمة باقية مفتوحة. مغادرة الطبقة تثبّت كذلك تحديدا ما زال قيد التوجيه.</value></data>
   <data name="Menu_Fire_Always_LayerHold_Desc" xml:space="preserve"><value>يبقي الارتباط مضغوطا ما دامت خليته مميزة. المركز الشعاعي يمكن أن ينطلق فورا عند فتح الطبقة.</value></data>
-  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>ضغطات الاتجاه تتنقل بين الخلايا وتطلق كل خلية يتم تحديدها. سلوك شريط المهارات هذا لا يستخدم «وضع الإطلاق» ولا «مدخل الضغطة».</value></data>
+  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>ضغطات الاتجاه تتنقل بين الخلايا وتطلق كل خلية يتم تحديدها، من دون «وضع الإطلاق» أو «مدخل الضغطة». نمط «شريط المهارات» يتنقل من دون إطلاق، ويطلق بعنصر التحكم «إطلاق» الخاص به.</value></data>
   <data name="Settings_FlydigiEnhanced" xml:space="preserve"><value>بروتوكول Flydigi المحسن</value></data>
   <data name="Settings_FlydigiEnhancedTooltip" xml:space="preserve"><value>يفعّل الأزرار الإضافية ومستشعرات الحركة في وحدات تحكم Flydigi المدعومة.</value></data>
   <data name="Flydigi_ServiceWarning_Format" xml:space="preserve"><value>برنامج Flydigi قيد التشغيل: {0}. يتواصل مع وحدة التحكم عبر الواجهة التي يستخدمها PadForge. إذا انقطع اتصال وحدة التحكم هذه وعاد، أوقف ذلك البرنامج أثناء استخدام PadForge.</value></data>
@@ -5952,7 +5952,7 @@
   <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>اختر PadForge على شاشة V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>على شاشة V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>لم يتم العثور على شاشة</value></data>
-  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}، في انتظار لون شريط الإضاءة</value></data>
+  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}، لا يوجد لون لشريط الإضاءة</value></data>
   <data name="KeyboardScreens_Status_NoPicture_Format" xml:space="preserve"><value>{0}، لم يتم اختيار صورة</value></data>
   <data name="KeyboardScreens_LgsShared_Format" xml:space="preserve"><value>ما دام Logitech Gaming Software قيد التشغيل، تعرض كل شاشة من هذا النوع الصورة المضبوطة لـ {0}.</value></data>
   <data name="DeviceType_KeyboardScreenKeys" xml:space="preserve"><value>شاشة لوحة المفاتيح</value></data>
@@ -6102,7 +6102,7 @@
   <data name="DeviceType_GameTelemetry" xml:space="preserve"><value>بيانات قياس الألعاب</value></data>
   <data name="DeviceType_TwitchChat" xml:space="preserve"><value>دردشة Twitch</value></data>
   <data name="Dashboard_GameTelemetry" xml:space="preserve"><value>بيانات قياس الألعاب</value></data>
-  <data name="Dashboard_GameTelemetryDescription" xml:space="preserve"><value>يعرض بيانات القياس التي ترسلها ألعاب القيادة، والذاكرة المشتركة للعبة Assetto Corsa، في صف بيانات قياس الألعاب بصفحة الأجهزة. عيّن سرعتها ودواساتها وتروسها كأي دخل، وشغّل بها وحدات الماكرو، أو اختبرها في تعبير مخصص. وأثناء الاستماع، تقرأ مصابيح LED لتبديل السرعة حسب RPM في العجلة اللعبة من هنا أيضًا.</value></data>
+  <data name="Dashboard_GameTelemetryDescription" xml:space="preserve"><value>يعرض بيانات القياس التي ترسلها ألعاب القيادة، والذاكرة المشتركة للعبة Assetto Corsa، في صف بيانات قياس الألعاب بصفحة الأجهزة. عيّن سرعتها ودواساتها وتروسها كأي مدخل، وشغّل بها وحدات الماكرو، أو اختبرها في تعبير مخصص. وأثناء الاستماع، تقرأ مصابيح LED لتبديل السرعة حسب RPM في العجلة اللعبة من هنا أيضًا.</value></data>
   <data name="Dashboard_EnableGameTelemetry" xml:space="preserve"><value>الاستماع إلى بيانات قياس الألعاب</value></data>
   <data name="Dashboard_GameTelemetryGame" xml:space="preserve"><value>اللعبة</value></data>
   <data name="Dashboard_GameTelemetryGame_Tooltip" xml:space="preserve"><value>الخيار اكتشاف تلقائي يميّز اللعبة من حزمها. واختيار Project CARS 2 وAutomobilista 2، أو ألعاب الشاحنات، يضبط أيضًا المنفذ الذي ترسل إليه تلك الألعاب دائمًا.</value></data>
@@ -6391,12 +6391,12 @@
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>لم ينتقل هذا الإعداد: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>أوقف reWASD وصول هذه المدخلات إلى Windows. فعّل «استهلاك المدخلات المعيّنة» للجهاز {0} في صفحة الأجهزة، فيوقف ما يعيّنه هذا الملف.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>في reWASD، لا يزال {0} يصل إلى Windows لأن الملف يعيّنه دون إلغاء تعيين. ومع تفعيل «استهلاك المدخلات المعيّنة»، يحجبه PadForge.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>صارت قوائمه الفرعية قوائم مستقلة. تنفتح كل واحدة منها عندما تترك العصا وهي على خانتها.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>يُثبَّت عند عودة العصا إلى المنتصف أو انتهاء الطبقة. لا يُستخدم زر Apply في reWASD.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>صارت قوائمه الفرعية قوائم مستقلة. تنفتح كل واحدة منها عندما تترك ما يوجه القائمة والتمييز على خانتها.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>يُثبَّت عندما تترك ما يوجه القائمة أو عند انتهاء الطبقة. لا يُستخدم زر Apply في reWASD.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>يفصل هذا الملف بين وحدتي تحكم. في PadForge، تُطلق أي وحدة تحكم على الخانة هذه التعيينات.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>لم تنتقل سرعة الحركة أو الالتفات السريع.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>لم تنتقل هذه. اضبطها ضمن «الحركة واللمس».</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>لا شيء في هذا الملف يفتح هذه الطبقة. ضمن «التعيينات»، انقر بزر الماوس الأيمن على الطبقة واختر Configure Activator.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>لا شيء في هذا الملف يفتح هذه الطبقة. ضمن «التعيينات»، انقر بزر الماوس الأيمن على الطبقة واختر «إعداد مدخل التفعيل».</value></data>
   <data name="Import_Tr_GyroAxes" xml:space="preserve"><value>يقرأ PadForge ميل الجيروسكوب يمينا ويسارا من الدحرجة والميل للأمام من الانعراج، وهذا افتراضي reWASD. يمكن لتفضيلات reWASD تبديل الاثنين، ولا يذكر هذا الملف هل بُدّلا.</value></data>
   <data name="Import_Tr_TiltLean" xml:space="preserve"><value>في وضع Tilt، «الميل» في reWASD هو دوران حول المحور العمودي، ولا يعطي مستشعر الحركة زاوية لذلك الدوران.</value></data>
   <data name="Import_Tr_TouchpadDiagonal" xml:space="preserve"><value>يقرأ PadForge قطر لوحة اللمس كاتجاهين معا، ولا تبلغ به لوحة اللمس إلا عندما يكون «وضع لوحة الاتجاهات» ضمن «الحركة واللمس» هو 8-Way.</value></data>
@@ -6637,7 +6637,7 @@
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>أي مدخل على جهاز معين لهذه الخانة، بما في ذلك إيماءة لوحة اللمس أو خلية قائمة، أو مدخلان مضغوطان معا. المدخل نفسه يغلق لوحة المفاتيح، ما لم يستخدمه أحد عناصر تحكمها. الفارغ يعني أنه لا يوجد مدخل خاص بها يفتحها.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>إعادة ضبط «الفتح بواسطة»</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>الفتح لمربعات النص</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>في تطبيقات Windows والمتصفحات، دون زر. الألعاب ترسم مربعات النص بنفسها، لذا تفتح في اللعبة بالمدخل أعلاه، أو بطبقتها عند تفعيل «الطبقة تبقي القائمة مفتوحة».</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>في تطبيقات Windows والمتصفحات، دون زر. الألعاب ترسم مربعات النص بنفسها، وهذه المربعات لا تفتح لوحة المفاتيح.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>الأسهم الاتجاهية</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>أزرار الوجه</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>عناصر تحكم لوحة المفاتيح</value></data>
@@ -6981,7 +6981,7 @@
   <data name="Extras_Automation_Scripts_Checking" xml:space="preserve"><value>جارٍ الفحص…</value></data>
   <data name="Extras_Automation_Scripts_Installing" xml:space="preserve"><value>جارٍ التثبيت…</value></data>
   <data name="Extras_Automation_Scripts_CheckFailed_Format" xml:space="preserve"><value>تعذر على PadForge فحصه: {0}</value></data>
-  <data name="Extras_Automation_Scripts_Hint" xml:space="preserve"><value>تثبيت يضع مكتبة PadForge حيث تجدها تلك اللغة. النص الذي يحمّلها يقرأ الأجهزة ويتحكم في التعيينات بالمستوى المذكور أعلاه.</value></data>
+  <data name="Extras_Automation_Scripts_Hint" xml:space="preserve"><value>تثبيت يضع مكتبة PadForge حيث تجدها تلك اللغة. النص البرمجي الذي يحمّلها يقرأ الأجهزة ويتحكم في التعيينات بالمستوى المذكور أعلاه.</value></data>
   <data name="Extras_More_Scripts" xml:space="preserve"><value>حفظ مكتبة في أي مكان</value></data>
   <data name="Extras_Automation_Scripts_Installed" xml:space="preserve"><value>النسخ المثبّتة</value></data>
   <data name="Extras_Automation_Scripts_RemoveAll" xml:space="preserve"><value>إزالة الكل</value></data>
@@ -7013,7 +7013,7 @@
   <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>يشغّل PadForge برنامجا مساعدا يعمل بالصلاحيات نفسها التي يعمل بها PadForge ويستمع على هذا الكمبيوتر فقط، ويمنحه برنامج النفق الذي تختاره عنوانا عاما. لا يدخل مساعد الويب إلا بعد أن تسمح بتسجيل دخوله على بطاقة أسئلة PadForge، ويعمل بالمستوى المذكور أعلاه.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>المنفذ</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>تغيير…</value></data>
-  <data name="Net_Note_Rule" xml:space="preserve"><value>تعبر المكالمات ومفتاحها هذه الشبكة من دون تشفير. وقاعدة جدار حماية Windows التي ينشئها PadForge لهذا المنفذ تخص الشبكات الخاصة فقط.</value></data>
+  <data name="Net_Note_Rule" xml:space="preserve"><value>تعبر الاستدعاءات ومفتاحها هذه الشبكة من دون تشفير. وقاعدة جدار حماية Windows التي ينشئها PadForge لهذا المنفذ تخص الشبكات الخاصة فقط.</value></data>
   <data name="Net_Port_Taken_Format" xml:space="preserve"><value>المنفذ {0} قيد الاستخدام من برنامج آخر. غيّره للوصول إلى PadForge من هذه الشبكة.</value></data>
   <data name="Net_Port_NoReservation_Format" xml:space="preserve"><value>لا يحجز Windows شيئا لمساعد PadForge على المنفذ {0}. أوقف هذا الخيار وشغّله من جديد، وسينشئه PadForge مرة أخرى.</value></data>
   <data name="Net_Port_Failed_Format" xml:space="preserve"><value>تعذر على المساعد الخاص بـ PadForge الاستماع على المنفذ {0}. غيّر المنفذ، أو أوقف هذا الخيار وشغّله من جديد.</value></data>
@@ -7036,7 +7036,7 @@
   <data name="Net_Add_NoName" xml:space="preserve"><value>أعطه اسما.</value></data>
   <data name="Net_Add_Full_Format" xml:space="preserve"><value>الحد الأقصى لمفاتيح الشبكة في PadForge: {0}. ألغِ أحدها أولا.</value></data>
   <data name="Net_Key_Title_Format" xml:space="preserve"><value>المفتاح الخاص بـ {0}</value></data>
-  <data name="Net_Key_Subtitle" xml:space="preserve"><value>يظهر مرة واحدة. لا يحتفظ PadForge إلا بتجزئته، لذا انسخه الآن. الإلغاء ضمن «المساعدون على هذه الشبكة» ينهيه.</value></data>
+  <data name="Net_Key_Subtitle" xml:space="preserve"><value>يظهر مرة واحدة. لا يحتفظ PadForge إلا بتجزئته، لذا انسخه الآن. «إلغاء السماح» ضمن «المساعدون على هذه الشبكة» ينهيه.</value></data>
   <data name="Net_Key_Label" xml:space="preserve"><value>المفتاح</value></data>
   <data name="Net_Key_For" xml:space="preserve"><value>من أجل</value></data>
   <data name="Net_Key_Other" xml:space="preserve"><value>أي مضيف آخر</value></data>
@@ -7237,20 +7237,20 @@
   <data name="Watch_Card_Line" xml:space="preserve"><value>شاهد كمبيوترا مقترنا واسمعه هنا، والعب عليه بوحدات التحكم الخاصة بك.</value></data>
   <data name="Watch_Card_None" xml:space="preserve"><value>تظهر هنا أجهزة الكمبيوتر المقترنة التي تعمل بإصدار PadForge 7 أو أحدث أثناء اتصالها. أقرن واحدا في صفحة [الربط عن بعد].</value></data>
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>اللعبة في وضع ملء الشاشة الحصري تخفي «{0}» على {1}. شغّل اللعبة في وضع النافذة أو بلا إطار.</value></data>
-  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>لم تُختر أي لوحة. اختر واحدة ضمن أذرع التحكم، أو أنشئ واحدة بالزر لوحة جديدة.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>لم تُختر أي لوحة. اختر واحدة ضمن اللوحات، أو أنشئ واحدة بالزر لوحة جديدة.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>اللوحة المختارة لم تعد موجودة. اختر لوحة أخرى.</value></data>
   <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>المحرك متوقف. تظهر اللوحة عند بدء تشغيله.</value></data>
   <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>الشاشة الرئيسية</value></data>
   <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>الشاشة {0}</value></data>
-  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>أذرع التحكم</value></data>
+  <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>اللوحات</value></data>
   <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>لا توجد لوحات بعد. لوحة جديدة تنشئ لوحة من قالب جاهز وتفتح ترتيب على الشاشة.</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>لوحة جديدة</value></data>
-  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>الذراع المعروض</value></data>
+  <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>اللوحة المعروضة</value></data>
   <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>لكل ملف تعريف لوحته الخاصة. اللوحة المنشأة بـ لوحة جديدة تصبح اللوحة المعروضة.</value></data>
   <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>لا شيء</value></data>
   <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
-  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>ذراع محذوف</value></data>
-  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>اسم الذراع</value></data>
+  <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>لوحة محذوفة</value></data>
+  <data name="Extras_TouchController_PadName" xml:space="preserve"><value>اسم اللوحة</value></data>
   <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>ترتيب</value></data>
   <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>نسخة من {0}</value></data>
   <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>إزالة اللوحة</value></data>

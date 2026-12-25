@@ -461,6 +461,57 @@ namespace PadForge.Tests
             Assert.DoesNotContain((ushort)InertKey, im._latchedKeysDown);
         }
 
+        /// <summary>A command on a held button runs once while the button stays
+        /// down, and once more at each press after that. With a pause in front
+        /// of it, a press that is let go in the pause leaves it out.</summary>
+        [Theory]
+        [InlineData("")]
+        [InlineData("""{"pause":{"value":5000}},""")]
+        public void RewasdHeldCommand_RunsOncePerPress(string pause)
+        {
+            string json = """
+                {"schemaVersion":"3.0","config":{"appName":"x"},
+                 "devices":{"hardware":[{"id":1,"name":"gamepad"}]},
+                 "commands":[{"id":1,"type":101}],
+                 "masks":[{"id":1,"set":[{"deviceId":1,"buttonId":1}]}],
+                 "mappings":[{"condition":{"mask":{"id":1,"activator":{"type":"single","mode":"hold_until_release"}}},
+                              "macros":[PAUSE{"command":{"id":1}}]}]}
+                """.Replace("PAUSE", pause);
+            var macros = Loaded(ForeignConfigImporter.Translate(Encoding.UTF8.GetBytes(json), "C:/x/T.rewasd").Profile);
+            var macro = Assert.Single(macros);
+            // A virtual button that each run flips stands in for the crosshair,
+            // so a change of it is a run.
+            int command = macro.Actions.ToList().FindIndex(a => a.Type == MacroActionType.ToggleCrosshair);
+            macro.Actions[command] = Latch(MacroActionType.ToggleVcButton, MacroLatchDirection.Toggle, flags: Gamepad.X);
+            var im = Engine(macros);
+
+            int runs = 0;
+            int before = 0;
+            void Passes(int count, bool held, bool pauseIsOver = true)
+            {
+                for (int i = 0; i < count; i++)
+                {
+                    if (pauseIsOver) macro.ActionStartTime = DateTime.UtcNow.AddMilliseconds(-10000);
+                    int now = Tick(im, macros, held) & Gamepad.X;
+                    if (now != before) runs++;
+                    before = now;
+                }
+            }
+
+            for (int press = 1; press <= 3; press++)
+            {
+                Passes(20, held: true);
+                Passes(3, held: false);
+                Assert.Equal(press, runs);
+            }
+            if (pause.Length == 0) return;
+            Passes(3, held: true, pauseIsOver: false);
+            Passes(5, held: false);
+            Assert.Equal(3, runs);
+            Passes(20, held: true);
+            Assert.Equal(4, runs);
+        }
+
         [Fact]
         public void RewasdHeldLongPress_OnAVirtualButton_HoldsUntilRelease()
         {

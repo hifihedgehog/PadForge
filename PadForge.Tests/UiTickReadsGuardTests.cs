@@ -73,7 +73,7 @@ namespace PadForge.Tests
             ["engine.PendingToggleWindow"] = (Wake, new[] { "InputManager.Step4b.EvaluateMacros.cs|PendingToggleWindow = true;" }),
             ["engine.PendingToggleVCsDisabled"] = (Wake, new[] { "InputManager.Step4b.EvaluateMacros.cs|PendingToggleVCsDisabled = true;" }),
             ["engine.PendingProblemRecording"] = (Wake, new[] { "InputManager.Recording.cs|Interlocked.Or(ref PendingProblemRecording, PendingRecordingSave);", "InputManager.Recording.cs|Interlocked.Or(ref PendingProblemRecording, PendingRecordingToggle);" }),
-            ["engine.ActiveMenuOverlay"] = (Wake, new[] { "InputManager.MenuRuntime.cs|StampMs = nowMs,\n                };" }),
+            ["engine.ActiveMenuOverlay"] = (Wake, new[] { "InputManager.MenuRuntime.cs|StampMs = nowMs,\n            };" }),
             ["engine.OnScreenKeyboardView"] = (Wake, new[] { "InputManager.OnScreenKeyboard.cs|_oskPublishedMs = now;" }),
             ["engine.GetEngagedLayerMask"] = (Wake, new[] { "InputManager.Step3.MappingSetEval.cs|rt.Version++;" }),
             ["SettingsManager.UserDevices"] = (Wake, new[] { "UserDevice.OnlineNotice" }),
@@ -457,6 +457,19 @@ namespace PadForge.Tests
                 }
             }
             Assert.True(writers >= 10, "writers found: " + writers);
+        }
+
+        /// <summary>The menu overlay's snapshot has one writer, the one its
+        /// class names, so no menu comes on screen past the wake. Every other
+        /// assignment takes the snapshot away.</summary>
+        [Fact]
+        public void The_menu_overlay_has_one_writer()
+        {
+            var dir = Path.Combine(RepoRoot(), "PadForge.App", "Common", "Input");
+            var writes = Directory.GetFiles(dir, "InputManager*.cs").SelectMany(f =>
+                Regex.Matches(File.ReadAllText(f), @"_activeMenuOverlay = (?!null;)[^\n]*")
+                    .Select(m => Path.GetFileName(f) + ": " + m.Value.Trim()));
+            Assert.Equal(new[] { "InputManager.MenuRuntime.cs: _activeMenuOverlay = new MenuOverlayState" }, writes);
         }
 
         [Fact]

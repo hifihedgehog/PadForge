@@ -1,11 +1,17 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Text.RegularExpressions;
+using System.Threading;
+using System.Windows.Threading;
 using HIDMaestro;
 using PadForge.Common.Input;
 using PadForge.Engine;
 using PadForge.Engine.Data;
+using PadForge.Services;
+using PadForge.ViewModels;
 using Xunit;
 
 namespace PadForge.Tests;
@@ -107,15 +113,24 @@ public sealed class VirtualControllerLifecycleAudit16Tests : IDisposable
 
     private const string PadP = "reorder-probe-p", PadQ = "reorder-probe-q";
 
-    /// <summary>A pad with a controller that is registered as a create
-    /// leaves it, its game rumbling at <paramref name="left"/>.</summary>
+    /// <summary>A controller as the thread that made it hands it to the
+    /// publication: registered on <paramref name="pad"/>.</summary>
+    private static HMaestroVirtualController Registered(InputManager im, string profile, int pad)
+    {
+        var vc = Hm(profile, pad);
+        typeof(HMaestroVirtualController).GetField("_deckLock", Private)!.SetValue(vc, new object());
+        vc.RegisterFeedbackCallback(pad, im.VibrationStates);
+        return vc;
+    }
+
+    /// <summary>A pad with a published controller, its game rumbling at
+    /// <paramref name="left"/>.</summary>
     private static HMaestroVirtualController Rumbling(InputManager im, string profile, int pad, ushort left)
     {
         im.SlotControllerTypes[pad] = VirtualControllerType.Extended;
         im.SlotProfileIds[pad] = profile;
-        var vc = Hm(profile, pad);
-        typeof(HMaestroVirtualController).GetField("_deckLock", Private)!.SetValue(vc, new object());
-        vc.RegisterFeedbackCallback(pad, im.VibrationStates);
+        var vc = Registered(im, profile, pad);
+        im.VibrationStates[pad] = vc.Motors;
         Publish(im, pad, vc);
         GameRumble(vc, left);
         return vc;
@@ -185,9 +200,9 @@ public sealed class VirtualControllerLifecycleAudit16Tests : IDisposable
         Assert.Equal(0, Left(im, b));
     }
 
-    /// <summary>Two reorders while a slot's controller is still being made
-    /// give the slot other motors than the ones that controller registered
-    /// with. Once it is published its game's rumble is the slot's.</summary>
+    /// <summary>A controller comes with the motors its game sets, and at
+    /// its publication they become the slot's, whichever the slot had until
+    /// then.</summary>
     [Fact]
     public void AControllerPublishedAfterAReorderStillReachesItsSlot()
     {
@@ -196,9 +211,7 @@ public sealed class VirtualControllerLifecycleAudit16Tests : IDisposable
         _managers.Add(im);
         im.SlotControllerTypes[pad] = VirtualControllerType.Extended;
         im.SlotProfileIds[pad] = PadP;
-        var vc = Hm(PadP, pad);
-        typeof(HMaestroVirtualController).GetField("_deckLock", Private)!.SetValue(vc, new object());
-        vc.RegisterFeedbackCallback(pad, im.VibrationStates);
+        var vc = Registered(im, PadP, pad);
         im.VibrationStates[pad] = new Vibration();
 
         Assert.True(im.TryPublishCreatedController(pad, vc, out var prior, out _));
@@ -207,9 +220,281 @@ public sealed class VirtualControllerLifecycleAudit16Tests : IDisposable
         Assert.Equal(40000, Left(im, pad));
     }
 
-    /// <summary>The two output handlers write to the controller's own motors.
-    /// They are subscribed on the SDK controller, which the test host never
-    /// makes, so the writes are read from the source.</summary>
+    /// <summary>A slot's controller is made on a thread of its own, and a
+    /// reorder can put another controller on that slot while the new one
+    /// registers. Each of the two shakes its own slot alone. With one set of
+    /// motors between them, either game would shake both slots.</summary>
+    [Fact]
+    public void AControllerMadeWhileAnotherPassesThroughItsSlot_RumblesAlone()
+    {
+        const int pad = 9, next = 10;
+        ArrangeActiveSlot(next);
+        var im = new InputManager();
+        _managers.Add(im);
+        im.SlotControllerTypes[next] = VirtualControllerType.Extended;
+        im.SlotProfileIds[next] = PadP;
+        var passing = Rumbling(im, PadP, pad, 10000);
+        var made = Registered(im, PadP, pad);
+
+        im.RerouteVirtualControllersForReorder(VirtualControllerType.Extended,
+            new[] { pad, next }, new[] { next, pad });
+        Assert.Same(passing, Field<IVirtualController[]>(im, "_virtualControllers")[next]);
+        Assert.True(im.TryPublishCreatedController(pad, made, out var prior, out _));
+        Assert.Null(prior);
+
+        GameRumble(made, 20000);
+        Assert.Equal((20000, 10000), ((int)Left(im, pad), (int)Left(im, next)));
+        GameRumble(passing, 0);
+        Assert.Equal((20000, 0), ((int)Left(im, pad), (int)Left(im, next)));
+    }
+
+    /// <summary>A controller that finds its slot taken is disposed, which can
+    /// take seconds. Nothing a program sends it until then reaches the slot,
+    /// not even a 0, which would end the rumble of the controller that has the
+    /// slot.</summary>
+    [Fact]
+    public void AControllerThatLosesItsSlot_LeavesTheSlotsRumbleAlone()
+    {
+        const int pad = 9;
+        var im = new InputManager();
+        _managers.Add(im);
+        var winner = Rumbling(im, PadP, pad, 40000);
+        var spare = Registered(im, PadP, pad);
+        Assert.True(im.TryPublishCreatedController(pad, spare, out var prior, out _));
+        Assert.Same(winner, prior);
+
+        GameRumble(spare, 0);
+        Assert.Equal(40000, Left(im, pad));
+        GameRumble(spare, 10000);
+        Assert.Equal(40000, Left(im, pad));
+        GameRumble(winner, 0);
+        Assert.Equal(0, Left(im, pad));
+    }
+
+    /// <summary>The two output handlers a registration on
+    /// <paramref name="pad"/> subscribes, for a test to call as HIDMaestro
+    /// does. The SDK controller they are subscribed on only holds them: its
+    /// constructor never runs, so it has no device, and
+    /// <paramref name="vc"/> lets go of it again.</summary>
+    internal static (EventHandler<HMOutputDecodedEventArgs> Decoded, Action<HMController, HMOutputPacket> Received)
+        OutputHandlers(HMaestroVirtualController vc, int pad, Vibration[] motors)
+    {
+        var sdk = (HMController)RuntimeHelpers.GetUninitializedObject(typeof(HMController));
+        var controller = typeof(HMaestroVirtualController).GetField("_controller", Private)!;
+        controller.SetValue(vc, sdk);
+        vc.RegisterFeedbackCallback(pad, motors);
+        controller.SetValue(vc, null);
+        T Subscribed<T>(string name) => (T)typeof(HMController).GetField(name, Private)!.GetValue(sdk)!;
+        return (Subscribed<EventHandler<HMOutputDecodedEventArgs>>(nameof(HMController.OutputDecoded)),
+            Subscribed<Action<HMController, HMOutputPacket>>(nameof(HMController.OutputReceived)));
+    }
+
+    /// <summary>A report's decoded fields. The first look for
+    /// <paramref name="at"/> runs <paramref name="step"/> before it answers,
+    /// as another thread can run between two lines of the handler.</summary>
+    private sealed class Fields(string at = null, Action step = null)
+        : Dictionary<string, object>, IReadOnlyDictionary<string, object>
+    {
+        private Action _step = step;
+
+        bool IReadOnlyDictionary<string, object>.TryGetValue(string key, out object value)
+        {
+            if (key == at) Interlocked.Exchange(ref _step, null)?.Invoke();
+            return TryGetValue(key, out value);
+        }
+    }
+
+    private static HMOutputDecodedEventArgs Decoded(Fields fields, int size = 8)
+    {
+        fields["leftMotor"] = (byte)200;
+        fields["rightMotor"] = (byte)100;
+        return new HMOutputDecodedEventArgs { Fields = fields, RawBytes = new byte[size] };
+    }
+
+    /// <summary>A game's rumble is in the output handler while the slot's
+    /// controller is taken away, and the handler writes it after that. The
+    /// slot is at rest all the same. In motors the slot still has, the rumble
+    /// would stay on until the slot's next controller gets one of its
+    /// own.</summary>
+    [Fact]
+    public void ARumbleThatArrivesWhileItsControllerGoes_LeavesTheSlotAtRest()
+    {
+        const int pad = 9;
+        var im = new InputManager();
+        _managers.Add(im);
+        im.SlotControllerTypes[pad] = VirtualControllerType.Extended;
+        im.SlotProfileIds[pad] = PadP;
+        var vc = Hm(PadP, pad);
+        var game = OutputHandlers(vc, pad, im.VibrationStates).Decoded;
+        Assert.True(im.TryPublishCreatedController(pad, vc, out _, out _));
+
+        game(null, Decoded(new Fields()));
+        var set = im.VibrationStates[pad];
+        Assert.Equal((200 * 257, 100 * 257), ((int)set.LeftMotorSpeed, (int)set.RightMotorSpeed));
+        set.LeftTriggerMotorSpeed = set.RightTriggerMotorSpeed = 9000;
+        set.HasDirectionalData = set.HasConditionData = true;
+        set.SignedMagnitude = 5000;
+        set.DeviceGain = 100;
+
+        game(null, Decoded(new Fields("leftMotor", () => im.DestroyVirtualControllerAsync(pad))));
+
+        Assert.Null(Field<IVirtualController[]>(im, "_virtualControllers")[pad]);
+        var rest = im.VibrationStates[pad];
+        Assert.Equal((0, 0, 0, 0), ((int)rest.LeftMotorSpeed, (int)rest.RightMotorSpeed,
+            (int)rest.LeftTriggerMotorSpeed, (int)rest.RightTriggerMotorSpeed));
+        Assert.False(rest.HasDirectionalData || rest.HasConditionData);
+        Assert.Equal((0, 255), ((int)rest.SignedMagnitude, (int)rest.DeviceGain));
+    }
+
+    /// <summary>A reorder takes a virtual DualSense's lane away while a frame
+    /// of its game is in the output handler. The frame keeps its motors. A
+    /// second read of the lane would find none and end the handler there, the
+    /// motors unwritten.</summary>
+    [Fact]
+    public void AFrameThatMeetsAReorder_KeepsItsMotors()
+    {
+        const int pad = 9, next = 10;
+        var profile = HMaestroProfileCatalog.GetProfileById("dualsense");
+        var vc = new HMaestroVirtualController((HMContext)RuntimeHelpers.GetUninitializedObject(typeof(HMContext)),
+            profile, VirtualControllerType.PlayStation);
+        // A lane that is never started: it has no thread and writes nothing.
+        var lane = typeof(HMaestroVirtualController).GetField("_ds5Dispatcher", Private)!;
+        lane.SetValue(vc, new DualSensePassthroughDispatcher(pad));
+        try
+        {
+            var game = OutputHandlers(vc, pad, Enumerable.Range(0, InputManager.MaxPads).Select(_ => new Vibration()).ToArray()).Decoded;
+            var fields = new Fields("effectPayload", () => vc.RetargetToPad(next, null))
+            {
+                ["validFlag0"] = (byte)0x03,
+                ["effectPayload"] = new byte[47],
+            };
+            game(null, Decoded(fields, profile.ExtendedOutputReport.Size));
+
+            Assert.Null(lane.GetValue(vc));
+            Assert.Equal(next, vc.FeedbackPadIndex);
+            Assert.Equal((200 * 257, 100 * 257), ((int)vc.Motors.LeftMotorSpeed, (int)vc.Motors.RightMotorSpeed));
+        }
+        finally
+        {
+            (lane.GetValue(vc) as IDisposable)?.Dispose();
+            vc.UnregisterFeedback();
+        }
+    }
+
+    /// <summary>Both output handlers read the lane once, into a local.
+    /// Another thread takes it away. The raw reports' handler does nothing
+    /// between its test and its use that a test could step into, so this one
+    /// reads the source.</summary>
+    [Fact]
+    public void EachOutputHandler_ReadsTheLaneOnce()
+    {
+        string src = ExtrasPageTests.RepoText("PadForge.App", "Common", "Input", "HMaestroVirtualController.cs");
+        int decoded = src.IndexOf("_controller.OutputDecoded += (ctrl, e) =>", StringComparison.Ordinal);
+        int received = src.IndexOf("_controller.OutputReceived += (ctrl, pkt) =>", StringComparison.Ordinal);
+        Assert.True(decoded > 0 && received > decoded, "the output handlers moved");
+        Assert.Single(Regex.Matches(src[decoded..received], "_ds5Dispatcher"));
+        Assert.Single(Regex.Matches(src[received..], "_ds5Dispatcher"));
+    }
+
+    /// <summary>A service on this engine. It is never started.</summary>
+    private static void WithService(InputManager im, Action<InputService> body)
+    {
+        var service = new InputService(new MainViewModel());
+        var engine = typeof(InputService).GetField("_inputManager", Private)!;
+        engine.SetValue(service, im);
+        try { body(service); }
+        finally { engine.SetValue(service, null); }
+    }
+
+    /// <summary>Presses Test on a pad and gives what its timer does when it
+    /// ends, half a second later. No dispatcher runs here, so a test ends
+    /// when the caller says.</summary>
+    private static Action Press(InputService service, int pad, bool triggers)
+    {
+        var timers = (List<DispatcherTimer>)typeof(Dispatcher).GetField("_timers", Private)!.GetValue(Dispatcher.CurrentDispatcher)!;
+        var before = timers.ToArray();
+        if (triggers) service.SendTestImpulseTrigger(pad, null, left: true, right: false);
+        else service.SendTestRumble(pad, null, left: true, right: false);
+        var timer = timers.Except(before).Single();
+        var end = (EventHandler)typeof(DispatcherTimer).GetField("Tick", Private)!.GetValue(timer)!;
+        return () => end(timer, EventArgs.Empty);
+    }
+
+    /// <summary>What a test of the left side sets. On an Extended slot the
+    /// main motor's test also pushes a wheel to one side.</summary>
+    private static (int Motor, int Trigger, bool Push) Set(Vibration motors)
+        => (motors.LeftMotorSpeed, motors.LeftTriggerMotorSpeed, motors.HasDirectionalData);
+
+    private static readonly (int, int, bool) Silent = (0, 0, false);
+
+    private static void TradePlaces(InputManager im, int a, int b)
+        => im.RerouteVirtualControllersForReorder(VirtualControllerType.Extended, new[] { a, b }, new[] { b, a });
+
+    /// <summary>Test on a slot, a reorder, and Test on that slot again, in
+    /// half a second: the two set the motors of two controllers, and each
+    /// ends the ones it set, wherever they are by then. The second press does
+    /// not hold the end of the first off, which would leave its motors
+    /// on.</summary>
+    [Theory]
+    [InlineData(false, false)]
+    [InlineData(false, true)]
+    [InlineData(true, false)]
+    [InlineData(true, true)]
+    public void ATestRumbleEndsTheMotorsItSet_AfterAReorder(bool triggers, bool andBack)
+    {
+        const int a = 9, b = 10;
+        var on = triggers ? (0, 65535, false) : (65535, 0, true);
+        var im = new InputManager();
+        _managers.Add(im);
+        var first = Rumbling(im, PadP, a, 0).Motors;
+        var second = Rumbling(im, PadP, b, 0).Motors;
+        WithService(im, service =>
+        {
+            Action endFirst = Press(service, a, triggers);
+            TradePlaces(im, a, b);
+            Action endSecond = Press(service, a, triggers);
+            if (andBack) TradePlaces(im, a, b);
+            Assert.Equal((on, on), (Set(first), Set(second)));
+
+            endFirst();
+            Assert.Equal((Silent, on), (Set(first), Set(second)));
+            endSecond();
+            Assert.Equal((Silent, Silent), (Set(first), Set(second)));
+        });
+    }
+
+    /// <summary>Two tests of the same motors: the end of the older leaves the
+    /// newer one alone, pressed on the same slot or, after a reorder, on the
+    /// slot the motors are at now.</summary>
+    [Theory]
+    [InlineData(false, false)]
+    [InlineData(false, true)]
+    [InlineData(true, false)]
+    [InlineData(true, true)]
+    public void ANewerTestOfTheSameMotors_PlaysItsWholeLength(bool triggers, bool moved)
+    {
+        const int a = 9, b = 10;
+        var on = triggers ? (0, 65535, false) : (65535, 0, true);
+        var im = new InputManager();
+        _managers.Add(im);
+        var motors = Rumbling(im, PadP, a, 0).Motors;
+        Rumbling(im, PadP, b, 0);
+        WithService(im, service =>
+        {
+            Action endOlder = Press(service, a, triggers);
+            if (moved) TradePlaces(im, a, b);
+            Action endNewer = Press(service, moved ? b : a, triggers);
+
+            endOlder();
+            Assert.Equal(on, Set(motors));
+            endNewer();
+            Assert.Equal(Silent, Set(motors));
+        });
+    }
+
+    /// <summary>The two output handlers write to the controller's own motors,
+    /// whichever report they take, so every write is read from the
+    /// source.</summary>
     [Fact]
     public void NoOutputHandlerFindsItsMotorsByPadIndex()
     {

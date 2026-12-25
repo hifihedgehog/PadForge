@@ -232,7 +232,8 @@ namespace PadForge.Tests
                 return true;
             };
             pc.Watch(true);
-            // The turn of the news may still be at work.
+            // The news brings its turn by itself. Settles, which asks for one, comes after that.
+            Until(() => pc.Muted.Ids.Length == 0);
             pc.Settles();
             Assert.Contains("saved speakers", pc.Done);
             Assert.False(pc.Speakers.Mute);

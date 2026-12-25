@@ -523,8 +523,8 @@
   <data name="Automation_Asked_Set_Format" xml:space="preserve"><value>Difini kontrolus di dispozitivu {0}</value></data>
   <data name="Automation_Asked_Gone_Format" xml:space="preserve"><value>Rimove dispozitivu {0}</value></data>
   <data name="Automation_Asked_Rest_Format" xml:space="preserve"><value>Poi tudu kontrolu di dispozitivu {0} na repouzu</value></data>
-  <data name="Automation_Asked_Held_Format" xml:space="preserve"><value>Saída di tekla i di rátu ki e ta manda sta retidu pa {0}, ki ta roda suma administrador</value></data>
-  <data name="Automation_Asked_Held" xml:space="preserve"><value>Saída di tekla i di rátu ki e ta manda sta retidu pa un janela ki ta roda suma administrador</value></data>
+  <data name="Automation_Asked_Held_Format" xml:space="preserve"><value>Saída di tekla i di mouse ki e ta manda sta retidu pa {0}, ki ta roda suma administrador</value></data>
+  <data name="Automation_Asked_Held" xml:space="preserve"><value>Saída di tekla i di mouse ki e ta manda sta retidu pa un janela ki ta roda suma administrador</value></data>
   <data name="Automation_Ask_RunsProgram" xml:space="preserve"><value>Ta faze PadForge roda un programa.</value></data>
   <data name="Automation_Ask_OpensPlace" xml:space="preserve"><value>Ta abri un fixeru, un pasta o un página web.</value></data>
   <data name="Automation_Ask_SendsInput" xml:space="preserve"><value>Ta faze PadForge manda teklas o entrada di mouse pa Windows.</value></data>
@@ -595,8 +595,8 @@
   <data name="Automation_Consent_Started_Format" xml:space="preserve"><value>Kumesadu pa {0}</value></data>
   <data name="Automation_Consent_Signed_Format" xml:space="preserve"><value>Asinadu pa {0}.</value></data>
   <data name="Automation_Consent_NotSigned" xml:space="preserve"><value>Ka asinadu.</value></data>
-  <data name="Automation_Consent_ReadsKeys" xml:space="preserve"><value>Na Read o más, e ta odja tudu tekla primidu na tudu dispozitivu, inkluindu tekladus.</value></data>
-  <data name="Automation_Consent_AsksOnce" xml:space="preserve"><value>E ta pergunta un bês. Bu podi tira-l na pájina Automation.</value></data>
+  <data name="Automation_Consent_ReadsKeys" xml:space="preserve"><value>Na Lé o más, e ta odja tudu tekla primidu na tudu dispozitivu, inkluindu tekladus.</value></data>
+  <data name="Automation_Consent_AsksOnce" xml:space="preserve"><value>E ta pergunta un bês. Bu podi tira-l na pájina Automatizason.</value></data>
   <data name="Automation_Consent_StartedByUnknown" xml:space="preserve"><value>Inisiadu pa un programa ki PadForge ka konsigi identifika.</value></data>
   <data name="Automation_Consent_AsksEachTime" xml:space="preserve"><value>PadForge ka podi distingi es programa di otu, pur isu e ta torna pergunta na se prósimu konekson.</value></data>
   <data name="Automation_Consent_CommandLine" xml:space="preserve"><value>Linha di komandu di PadForge</value></data>
@@ -1298,7 +1298,8 @@ Un kópia di vérson anterior sta na es pasta: {1}</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Iluminason</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Iluminason</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Difini kor di bazi di lightbar i komportamentu di áudiu na komandu físiku atribuídu. Ora ki un jogu ta skrebe, se kor ta fika. Konfigurason di uzuáriu ta aplika ora ki nenhun jogu ka sta ta kontrola lightbar.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Difini kor di bazi di lightbar i komportamentu di áudiu na komandu físiku atribuídu. Konfigurason di uzuáriu ta aplika ora ki nenhun jogu ka sta ta kontrola lightbar.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Timenti modu sta na Númeru di jugador, komandu paradu ta mostra identidadi di jugador di se komandu virtual: kor di jugador di Sony na lightbar (1 azul, 2 burmedju, 3 verdi, 4 roza) i kes luz di jugador korespondenti na un DualSense. Tudu dispozitivu na mésmu komandu virtual ta mostra mésmu númeru. Kualker otu modu difinidu li ta toma lugar di kor di jugador, i Dizligadu ta dexa luz tudu sukuru.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Kontrola iluminason di es dispozitivu</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Kontrolu di iluminason</value></data>
   <data name="Pad_Lighting_ClaimLevel" xml:space="preserve"><value>Kontrolu di iluminason</value></data>
@@ -1345,7 +1346,7 @@ Un kópia di vérson anterior sta na es pasta: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_LedSdk" xml:space="preserve"><value>headsets, mousepads i kolunas</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Jogus ta toma kontrolu sempri ki es ta skrebe luzis.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Manti kor di jogu</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Kantu tenpu es dispozitivu ta manti iluminason ki un jogu difini, kontadu di últimu saída di jogu di kualker tipu, vibrason inkluídu. Dipôs, kor di jugador ta volta. “Ti jogu fitxa” ta manti-l ti ki programa di jogu kaba. Si PadForge ka podi sabe kal programa ki é, e ta manti iluminason pa 15 sigundu.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Kantu tenpu es dispozitivu ta manti iluminason ki un jogu difini, kontadu di últimu saída di jogu di kualker tipu, vibrason inkluídu. Dipôs, kor di jugador ta volta. “Ti jogu fitxa” ta manti-l timenti programa di jogu sta ta roda, i pelu menus 15 sigundu dipôs di últimu saída di jogu. Si PadForge ka podi sabe kal programa ki é, iluminason ta fika pa kes 15 sigundu.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Ti jogu fitxa</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Skrebe un kor hex di sés dijitu (RRGGBB o #RRGGBB) i karga Enter o klika fora pa aplika.</value></data>
@@ -1598,12 +1599,12 @@ Un kópia di vérson anterior sta na es pasta: {1}</value></data>
   <data name="Pad_KeepAwake_Reset_Deflection" xml:space="preserve"><value>Ripoi diflekson</value></data>
   <data name="Pad_KeepAwake_Reset_Motion" xml:space="preserve"><value>Ripoi Adisiona muvimentu</value></data>
   <data name="Menu_Reset_Style" xml:space="preserve"><value>Ripoi stilu</value></data>
-  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Ripoi Steer With</value></data>
+  <data name="Menu_Reset_SteerWith" xml:space="preserve"><value>Ripoi Dirijí ku</value></data>
   <data name="Menu_Reset_CustomX" xml:space="preserve"><value>Ripoi X personalizadu</value></data>
   <data name="Menu_Reset_CustomY" xml:space="preserve"><value>Ripoi Y personalizadu</value></data>
   <data name="Menu_Reset_Click" xml:space="preserve"><value>Ripoi klik</value></data>
-  <data name="Menu_Reset_HostHalf" xml:space="preserve"><value>Ripoi metádi di touchpad</value></data>
-  <data name="Menu_Reset_FireMode" xml:space="preserve"><value>Ripoi modu di disparu</value></data>
+  <data name="Menu_Reset_HostHalf" xml:space="preserve"><value>Ripoi metadi di pad</value></data>
+  <data name="Menu_Reset_FireMode" xml:space="preserve"><value>Ripoi modu di ativason</value></data>
   <data name="Menu_Reset_Deadzone" xml:space="preserve"><value>Ripoi zona morta di ativason</value></data>
   <data name="Menu_Reset_Geometry" xml:space="preserve"><value>Ripoi jeometria di menu</value></data>
   <data name="Menu_Reset_Cell" xml:space="preserve"><value>Ripoi sélula</value></data>
@@ -1615,7 +1616,7 @@ Un kópia di vérson anterior sta na es pasta: {1}</value></data>
   <data name="Macro_Reset_SlowInterval" xml:space="preserve"><value>Ripoi intervalu lentu</value></data>
   <data name="Macro_Reset_InsetX" xml:space="preserve"><value>Ripoi margen X</value></data>
   <data name="Macro_Reset_InsetY" xml:space="preserve"><value>Ripoi margen Y</value></data>
-  <data name="Macro_Reset_RampStart" xml:space="preserve"><value>Ripoi inísiu di rampa</value></data>
+  <data name="Macro_Reset_RampStart" xml:space="preserve"><value>Ripoi kumesu di rampa</value></data>
   <data name="Macro_Reset_RampEnd" xml:space="preserve"><value>Ripoi fin di rampa</value></data>
   <data name="Pad_Reset_AxisToButtonDeadZone" xml:space="preserve"><value>Ripoi zona morta di eixu pa botãu</value></data>
   <data name="Pad_KeepAwake_Reset_Enable" xml:space="preserve"><value>Ripoi Manti ativu</value></data>
@@ -2753,7 +2754,7 @@ PadForge ka konsigi skrebe detalhis na crash.log djuntu di PadForge.exe. Pa repo
   <!-- ═══ Pad: Lighting reset tooltips ═══ -->
   <data name="Pad_ResetLightbarMode" xml:space="preserve"><value>Ripoi modu di lightbar</value></data>
   <data name="Pad_ResetLedBrightness" xml:space="preserve"><value>Ripoi brilhu di LED</value></data>
-  <data name="Pad_ResetPlayerPattern" xml:space="preserve"><value>Ripoi padron di jogador</value></data>
+  <data name="Pad_ResetPlayerPattern" xml:space="preserve"><value>Ripoi padron di jugador</value></data>
   <data name="Pad_ResetLightbarPeriod" xml:space="preserve"><value>Ripoi períodu</value></data>
   <data name="Pad_ResetLightbarRainbowBrightness" xml:space="preserve"><value>Ripoi brilhu</value></data>
   <data name="Pad_ResetLightbarInputHold" xml:space="preserve"><value>Ripoi durason di pulsu</value></data>
@@ -3096,7 +3097,7 @@ PadForge ka konsigi skrebe detalhis na crash.log djuntu di PadForge.exe. Pa repo
   <data name="Pad_Steering_Orient_Left" xml:space="preserve"><value>Skérda</value></data>
   <data name="Pad_Steering_Orient_Right" xml:space="preserve"><value>Direita</value></data>
   <data name="Pad_Steering_Orient_Backward" xml:space="preserve"><value>Pa tras</value></data>
-  <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Ripoi modu di volanti</value></data>
+  <data name="Pad_Steering_Reset_Mode" xml:space="preserve"><value>Ripoi modu di guia</value></data>
   <data name="Pad_Steering_Reset_AngleInnerDz" xml:space="preserve"><value>Ripoi zona morta interna di ángulu</value></data>
   <data name="Pad_Steering_Reset_AngleOuterDz" xml:space="preserve"><value>Ripoi zona morta esterna di ángulu</value></data>
   <data name="Pad_Steering_StickDeadZone" xml:space="preserve"><value>Zona morta di stick</value></data>
@@ -3831,7 +3832,7 @@ PadForge ka konsigi skrebe detalhis na crash.log djuntu di PadForge.exe. Pa repo
   <data name="MacroAction_ToggleKey_Format" xml:space="preserve"><value>Alterna tékla {0}</value></data>
   <data name="MacroAction_Type_GyroRecenter" xml:space="preserve"><value>Sentra jiroskópiu di novu</value></data>
   <data name="MacroAction_Type_CenterMouseSteering" xml:space="preserve"><value>Sentra diresãu di mouse</value></data>
-  <data name="MacroAction_CenterMouseSteering_Tooltip" xml:space="preserve"><value>Ta poi roda di tudu entrada Mouse Travel na es komandu virtual di volta na sentru.</value></data>
+  <data name="MacroAction_CenterMouseSteering_Tooltip" xml:space="preserve"><value>Ta poi roda di tudu entrada Perkursu di mouse na es komandu virtual di volta na sentru.</value></data>
   <data name="Mapping_AnyDevice" xml:space="preserve"><value>(Kualker dispozitivu)</value></data>
   <data name="Pad_Menus" xml:space="preserve"><value>Menu</value></data>
   <data name="Menu_NewNameFormat" xml:space="preserve"><value>Menu {0}</value></data>
@@ -3903,7 +3904,7 @@ PadForge ka konsigi skrebe detalhis na crash.log djuntu di PadForge.exe. Pa repo
   <data name="Pad_Section_Macros" xml:space="preserve"><value>Makrus i Menu</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Ta toka vibrason di jogu suma tons baxu atravez di bass shakers o un subwoofer.</value></data>
   <data name="Pad_More_BassShakers" xml:space="preserve"><value>Dispozitivu di saída, kanal, ganhu, saída mínimu, kurva di risposta, un tom pa kada motor</value></data>
-  <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Ta funsiona ku komandus virtual Xbox, DualShock 3, DualShock 4 / DualSense i Nintendo Switch Pro, i tanbe ku komandus virtual Extended ku force feedback, suma volantis di korida. E ta funsiona tanbe ku Steam Deck Controller (Composite), SInput Gamepad i Joypad-OS Steam Input Gamepad. Feedback di jogu i Testa vibrason ta toka na saída di áudiu. Vibrason di makru ta fika na komandu.</value></data>
+  <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Ta funsiona ku komandus virtual Xbox, DualShock 3, DualShock 4 / DualSense i Nintendo Switch Pro, i tanbe ku komandus virtual Stendidu ku force feedback, suma volantis di korida. E ta funsiona tanbe ku Steam Deck Controller (Composite), SInput Gamepad i Joypad-OS Steam Input Gamepad. Feedback di jogu i Testa vibrason ta toka na saída di áudiu. Vibrason di makru ta fika na komandu.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Ripoi vibrason pa áudiu</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Manda vibrason pa un saída di áudiu</value></data>
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>Ta toka vibrason di jogu i force feedback ki es komandu virtual ta resebe suma tons di frekuénsia baxu na saída di áudiu skodjidu. Disliga-l ta manti tudu konfigurason.</value></data>
@@ -3960,7 +3961,7 @@ PadForge ka konsigi skrebe detalhis na crash.log djuntu di PadForge.exe. Pa repo
   <data name="Mapping_VoicePhraseNamed" xml:space="preserve"><value>Frazi di vos: {0}</value></data>
   <data name="Nfc_WaitingController" xml:space="preserve"><value>Toka un etiketa na bu komandu Switch…</value></data>
   <data name="Settings_GyroCalibrateFailed" xml:space="preserve"><value>Ka konsigi kalibra. Poi komandu kietu i tenta otu bes.</value></data>
-  <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Tira entrada di kamada “{0}” ki sobra? Bu mapeamentus i makrus di Base ta fika sen mudansa.</value></data>
+  <data name="Pad_Shift_DeleteConfirmBase_Format" xml:space="preserve"><value>Tira entrada di kamada “{0}” ki sobra? Bu mapeamentus i makrus di Bazi ta fika sen mudansa.</value></data>
   <data name="Common_KeepLegacyDrivers" xml:space="preserve"><value>Manti</value></data>
   <data name="LegacyCleanup_Title" xml:space="preserve"><value>Linpeza di driver antigu</value></data>
   <data name="LegacyCleanup_Prompt_Format" xml:space="preserve"><value>PadForge ta uza HIDMaestro i dja ka meste driver antigu: {0}.
@@ -4100,8 +4101,8 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Ka foi posível txiga diretamenti na otu PC. Tenta Konekta pa enderesu atravez di un VPN.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Kódigu di es PC</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Troka kódigu ku otu pesoa: kola di sel na Konekta pa enderesu, na Más, timenti el ta kola di bo, dipos nhos dos klika Emparelha / Konekta. Isu ta abri un kaminhu diretu pa internet, sen meste VPN. Kódigu ta atualiza timenti Remote Link sta ta roda.</value></data>
-  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Es rede ka pode fazi konekson diretu (e ta parse un hotspot móvel o NAT di operador). Purisu ligason ta pasa pa un relay, ki ta aumenta atrazu. Un VPN suma ZeroTier, o banda larga di kaza, pode evita kel-la.</value></data>
-  <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Ka foi posível atxa enderesu públiku di es PC (rede pode sta ta bloka tráfegu nesesáriu). Konekson diretu ka ta funsiona li. Uza un VPN, o Konekta pa enderesu na mésmu rede.</value></data>
+  <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Es redi ka pode fazi konekson diretu (e ta parse un hotspot móvel o NAT di operador). Purisu ligason ta pasa pa un relay, ki ta aumenta atrazu. Un VPN suma ZeroTier, o banda larga di kaza, pode evita kel-la.</value></data>
+  <data name="RemoteLink_NatNoPublic" xml:space="preserve"><value>Ka foi posível atxa enderesu públiku di es PC (redi pode sta ta bloka tráfegu nesesáriu). Konekson diretu ka ta funsiona li. Uza un VPN, o Konekta pa enderesu na mésmu redi.</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Bateria di komandu baxu</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Komandu</value></data>
   <data name="Battery_LowText_Format" xml:space="preserve"><value>{0}: {1}% di bateria ki fika</value></data>
@@ -4230,10 +4231,10 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
     <value>Limita tabela a linhas di tekladu o di mouse.</value>
   </data>
   <data name="Menu_Layer" xml:space="preserve"><value>Kamada</value></data>
-  <data name="Menu_Layer_Tip" xml:space="preserve"><value>Skodje kamada ki ta permiti es menu. Kualker kamada i Base ta permiti-l mésmu ku otus kamada ativu. Un kamada ku nómi meste kombina ku kamada ki sta ativu gosi.</value></data>
+  <data name="Menu_Layer_Tip" xml:space="preserve"><value>Skodje kamada ki ta permiti es menu. Kualker kamada i Bazi ta permiti-l mésmu ku otus kamada ativu. Un kamada ku nómi meste kombina ku kamada ki sta ativu gosi.</value></data>
   <data name="Menu_Layer_Missing_Format" xml:space="preserve"><value>{0} (ka sta na lista di es slot)</value></data>
   <data name="Menu_LayerHoldsOpen" xml:space="preserve"><value>Kamada ta manti menu abertu</value></data>
-  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Manti es menu abertu timenti se kamada ku nómi sta ativu. Entrada fíziku skodjidu ta dirijí distaki. Kualker kamada i Base ta abri menu suma se linhas Opens ta konfigura.</value></data>
+  <data name="Menu_LayerHoldsOpen_Tip" xml:space="preserve"><value>Manti es menu abertu timenti se kamada ku nómi sta ativu. Entrada fíziku skodjidu ta dirijí distaki. Kualker kamada i Bazi ta abri menu suma se linhas Abertura ta konfigura.</value></data>
   <data name="Menu_Host_SteerWith" xml:space="preserve"><value>Dirijí ku</value></data>
   <data name="Menu_Host_SteerWith_Tip" xml:space="preserve"><value>Entrada fíziku ki ta dirijí sélula distakadu timenti kamada ta manti es menu abertu.</value></data>
   <data name="Menu_Host_SteerWith_Caption" xml:space="preserve"><value>Lidu di komandus fíziku atribuídu a es slot. Kamada ta abri menu, i es entrada ta dirijí-l. Se sélulas ta fla kuze ki e ta manda.</value></data>
@@ -4244,7 +4245,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Menu_Fire_ClickRelease_LayerHold_Desc" xml:space="preserve"><value>Ta dispara un bes kantu Entrada di klik solta. Si superfísi solta na mésmu instanti, e ta dispara seleson anterior.</value></data>
   <data name="Menu_Fire_TouchRelease_LayerHold_Desc" xml:space="preserve"><value>Ta dispara un bes kantu bu leba dedu o bu volta stick pa dentu di Zona morta di ativason, timenti menu ta fika abertu. Sai di kamada tanbe ta konfirma un seleson ki inda sta ta dirijidu.</value></data>
   <data name="Menu_Fire_Always_LayerHold_Desc" xml:space="preserve"><value>Ta sigura ligason timenti se sélula sta distakadu. Un sentru radial pode dispara lógu kantu kamada abri.</value></data>
-  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>Toki di diresãu ta pasa pa sélulas i ta dispara kada sélula novu skodjidu, sen Modu di ativason o Entrada di klik. Stilu Hotbar ta pasa sen dispara i ta dispara ku se própi kontrolu Fire.</value></data>
+  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>Toki di diresãu ta pasa pa sélulas i ta dispara kada sélula novu skodjidu, sen Modu di ativason o Entrada di klik. Stilu Bara di atalhu ta pasa sen dispara i ta dispara ku se própi kontrolu Fire.</value></data>
   <data name="Settings_FlydigiEnhanced" xml:space="preserve"><value>Protokolu avansadu di Flydigi</value></data>
   <data name="Settings_FlydigiEnhancedTooltip" xml:space="preserve"><value>Ta ativa botãus extra i sensoris di muvimentu na komandus Flydigi suportadu.</value></data>
   <data name="Flydigi_ServiceWarning_Format" xml:space="preserve"><value>Software di Flydigi sta ta roda: {0}. E ta fala ku komandu pa mésmu interfasi ki PadForge ta uza. Si es komandu ta kai i ta rekonekta, para kel software timenti bu sta ta uza PadForge.</value></data>
@@ -4321,9 +4322,9 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Status_VcRedistUnsigned" xml:space="preserve"><value>Download di Visual C++ Redistributable ka sta asinadu pa Microsoft.</value></data>
   <data name="Status_MidiRuntimeHashMismatch" xml:space="preserve"><value>Runtime MIDI baxadu ka ta kombina ku se SHA-256 publikadu.</value></data>
   <data name="Status_NoMidiRuntimeToRemove" xml:space="preserve"><value>Nenhun runtime Windows MIDI Services ka sta instaladu.</value></data>
-  <data name="Status_VcRuntimeHeld" xml:space="preserve"><value>Un programa ta manti runtime antigu di Visual C++ abertu, pur isu Windows ka konsigi trosa-l. Fitxa otus programa i skodje Install otu bes.</value></data>
+  <data name="Status_VcRuntimeHeld" xml:space="preserve"><value>Un programa ta manti runtime antigu di Visual C++ abertu, pur isu Windows ka konsigi trosa-l. Fitxa otus programa i skodje Instala otu bes.</value></data>
   <data name="Status_VcRuntimeStillOld_Format" xml:space="preserve"><value>Runtime di Visual C++ inda é más antigu ki {0} dipos ki se instalador roda.</value></data>
-  <data name="Status_VcRedistStillRunning" xml:space="preserve"><value>Instalador di Visual C++ Redistributable inda sta ta roda. Skodje Install otu bes kantu e kaba.</value></data>
+  <data name="Status_VcRedistStillRunning" xml:space="preserve"><value>Instalador di Visual C++ Redistributable inda sta ta roda. Skodje Instala otu bes kantu e kaba.</value></data>
   <data name="Status_NoOwnedSteamVRToRemove" xml:space="preserve"><value>PadForge ka ten nenhun instalason própi di SteamVR pa tira.</value></data>
   <data name="Status_SteamVRFolderIsDriveRoot_Format" xml:space="preserve"><value>Pasta di SteamVR rejistadu {0} é raís di un drive, pur isu PadForge ka ta apaga-l.</value></data>
   <data name="Status_SteamVRNotRemoved_Format" xml:space="preserve"><value>SteamVR ka foi tiradu tudu: {0} inda ezisti. Fitxa kualker kuza ki sta ta uza SteamVR i tenta otu bes.</value></data>
@@ -4517,7 +4518,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>skodji PadForge na ekrã V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>na ekrã V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>nenhun ekrã ka atxadu</value></data>
-  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, ta spera kor di lightbar</value></data>
+  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, nenhun kor di lightbar</value></data>
   <data name="KeyboardScreens_Status_NoPicture_Format" xml:space="preserve"><value>{0}, nenhun imajen skodjidu</value></data>
   <data name="KeyboardScreens_LgsShared_Format" xml:space="preserve"><value>Óras ki Logitech Gaming Software sta ta funsiona, tudu ekrã di es tipu ta mostra imajen difinidu pa {0}.</value></data>
   <data name="DeviceType_KeyboardScreenKeys" xml:space="preserve"><value>Ekrã di tekladu</value></data>
@@ -4536,7 +4537,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="KeyboardScreen_Hint_ProfileNumber" xml:space="preserve"><value>Ekrã ta mostra lugar di perfil ativu na lista di perfil. Perfil Padron e 0.</value></data>
   <data name="KeyboardScreen_Hint_ProfilePicture" xml:space="preserve"><value>Ekrã ta mostra imajen própi di perfil ativu, o se nómi kantu e ka ten imajen. Kada perfil ta manti se própi imajen.</value></data>
   <data name="KeyboardScreen_Hint_Clock" xml:space="preserve"><value>Ekrã ta mostra ora di dia.</value></data>
-  <data name="KeyboardScreen_Hint_PlayTime" xml:space="preserve"><value>Ekrã ta mostra oras i minutus dizdi ki perfil ativu entra. Un perfil ligadu a programa di un jogu ta entra kantu jogu kumesa, pur isu kontaji é di kel seson. Ku perfil Default e ta konta dizdi kumesu di motor.</value></data>
+  <data name="KeyboardScreen_Hint_PlayTime" xml:space="preserve"><value>Ekrã ta mostra oras i minutus dizdi ki perfil ativu entra. Un perfil ligadu a programa di un jogu ta entra kantu jogu kumesa, pur isu kontaji é di kel seson. Ku perfil Padron e ta konta dizdi kumesu di motor.</value></data>
   <data name="KeyboardScreen_Hint_Picture" xml:space="preserve"><value>Ekrã ta mostra un imajen ki bu skodje, na se própi tamanhu. Un imajen más grandi ki ekrã ta mostra un janela di tamanhu di ekrã, ki makru Muvi imajen di ekrã di tekladu ta muvi. Na S.T.R.I.K.E. 7 un dedu rastadu na ekrã tanbe ta muvi-l.</value></data>
   <data name="KeyboardScreen_Hint_Stopwatch" xml:space="preserve"><value>Ekrã ta mostra kronómetru, ki makru Kronómetru ta kumesa, pauza i ripoi. Tudu ekrã ta mostra mésmu kronómetru.</value></data>
   <data name="KeyboardScreen_Hint_Lightbar" xml:space="preserve"><value>Ekrã ta mostra kor di lightbar di DualShock 4 o DualSense na slot más baxu ki es ekrã ta alimenta, o na slot más baxu di tudu kantu e ka ta alimenta nenhun. Un ekrã monokrómiku ta mostra se brilhu suma un padrãu di pontus. Ti ki un kor txiga na un lightbar, PadForge ka ta mostra nada.</value></data>
@@ -4554,10 +4555,10 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="MacroAction_KeyboardScreenMode_Format" xml:space="preserve"><value>{0} ta mostra {1}</value></data>
   <data name="MacroAction_KeyboardScreenMode_Hint" xml:space="preserve"><value>Modu ta fika ti otu makru o dialógu di ekrã muda-l.</value></data>
   <data name="MacroAction_Type_Stopwatch" xml:space="preserve"><value>Kronómetru</value></data>
-  <data name="MacroAction_Stopwatch_Tooltip" xml:space="preserve"><value>Ta kumesa o ta pauza, o ta ripoi, kronómetru ki ekrãs di tekladu i Sobreposison di ekrã na modu Stopwatch ta mostra.</value></data>
+  <data name="MacroAction_Stopwatch_Tooltip" xml:space="preserve"><value>Ta kumesa o ta pauza, o ta ripoi, kronómetru ki ekrãs di tekladu i Sobreposison di ekrã na modu Kronómetru ta mostra.</value></data>
   <data name="MacroAction_Stopwatch_StartPause" xml:space="preserve"><value>Kumesa o pauza kronómetru</value></data>
   <data name="MacroAction_Stopwatch_Reset" xml:space="preserve"><value>Ripoi kronómetru</value></data>
-  <data name="MacroAction_Stopwatch_Hint" xml:space="preserve"><value>Ripoi ta para kronómetru i ta volta-l pa zeru. Tudu ekrã di tekladu i Sobreposison di ekrã na modu Stopwatch ta mostra mésmu kronómetru.</value></data>
+  <data name="MacroAction_Stopwatch_Hint" xml:space="preserve"><value>Ripoi ta para kronómetru i ta volta-l pa zeru. Tudu ekrã di tekladu i Sobreposison di ekrã na modu Kronómetru ta mostra mésmu kronómetru.</value></data>
   <data name="MacroAction_Type_PanKeyboardScreen" xml:space="preserve"><value>Muvi imajen di ekrã di tekladu</value></data>
   <data name="MacroAction_PanKeyboardScreen_Tooltip" xml:space="preserve"><value>Ta muvi janela di kada ekrã di tekladu ki ta alimenta es slot riba di un imajen más grandi ki ekrã, pa un mapa. Un Sobreposison di ekrã ta muvi di mésmu manera kantu se zoom sta riba di 100 pursentu.</value></data>
   <data name="MacroAction_PanKeyboardScreen_Format" xml:space="preserve"><value>Muvi imajens {0} pa {1} px</value></data>
@@ -4604,7 +4605,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Falcon_InstallDriver" xml:space="preserve"><value>Instala driver di Falcon</value></data>
   <data name="Falcon_InstallDriver_Tooltip" xml:space="preserve"><value>Ta instala driver di Force Dimension, di pasta di SDK, na un Falcon ki ka ten nenhun. Windows pode purgunta purmeru si e debe konfia na Force Dimension.</value></data>
   <data name="Falcon_OpenDownload" xml:space="preserve"><value>Baxa SDK di Force Dimension</value></data>
-  <data name="Falcon_OpenDownload_Tooltip" xml:space="preserve"><value>Ta abri pájina di download di SDK di Force Dimension na bu browser. PadForge ta karega SDK ki bu instala i ka ta leba nada di el.</value></data>
+  <data name="Falcon_OpenDownload_Tooltip" xml:space="preserve"><value>Ta abri pájina di download di SDK di Force Dimension na bu navegador. PadForge ta karega SDK ki bu instala i ka ta leba nada di el.</value></data>
   <data name="Falcon_Reach_Format" xml:space="preserve"><value>Alkansi: {0:0} mm pa skerdu i direitu, {1:0} mm pa riba i baxu, {2:0} mm pa dentu i fora.</value></data>
   <data name="Falcon_Calibrate_NotOpen" xml:space="preserve"><value>Pa kalibra, es Falcon debe sta abertu. Liga «Kontrola Novint Falcon» na Konfigurason i liga Falcon.</value></data>
   <data name="Falcon_Calibrate_Running" xml:space="preserve"><value>Muvi pega ti tudu borda di se alkansi…</value></data>
@@ -4697,7 +4698,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>Pauzadu.</value></data>
   <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>Djunta es enderesu na OBS suma browser source.</value></data>
   <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>Imajen presiza di Komandu web i se enderesu HTTP simplis. Liga Serbi tanbe HTTP simples na pájina Komandu web, baxu di Más. Só es PC ta txiga pa OBS na es PC.</value></data>
-  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Spetadoris ta toma bês ku !claim i ta salta un komandu ku !skip. Es 20 komandu más novu ta spera na fila, i un komandu ta toka nu máximu 10 sigundu.</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Spetadoris ta toma bês ku !claim i ta salta un komandu ku !skip. Es 20 komandu más novu ta spera na fila, i un komandu ta dura nu máximu 10 sigundu.</value></data>
   <data name="TwitchChat_ManageButton" xml:space="preserve"><value>Jera komandus di chat</value></data>
   <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>Komandus di chat</value></data>
   <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>Kada palavra é un boton na linha Chat di Twitch. Un spetador ta skrebe-l ku un pontu di eskramason.</value></data>
@@ -4901,7 +4902,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Porta, substitutu di DSX.exe</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Portas, Velosidadi máxima, Formatus personalizadu</value></data>
   <data name="Extras_More_Automation" xml:space="preserve"><value>Otus asistentis, asistentis na web i na es redi</value></data>
-  <data name="Extras_PageLine_HeadTracking" xml:space="preserve"><value>Odja pa tudu ladu ku un head tracker o un óklus VR timenti ki dos dedu grandi ta fika na botons.</value></data>
+  <data name="Extras_PageLine_HeadTracking" xml:space="preserve"><value>Odja pa tudu ladu ku un rastreador di kabesa o un óklus VR timenti ki dos dedu grandi ta fika na botons.</value></data>
   <data name="Extras_PageLine_GameTelemetry" xml:space="preserve"><value>Mapia velosidadi, pedal i marxa ki un jogu di kondison ta manda, sima kualker entrada.</value></data>
   <data name="Extras_PageLine_MotionServer" xml:space="preserve"><value>Manda muvimentu di komandu pa emuladoris ki ta lê un fonti di muvimentu DSU.</value></data>
   <data name="Extras_PageLine_GameMods" xml:space="preserve"><value>Resebe efeitus di gatilhu adaptativu i di lus di mods di jogu skrebedu pa DSX.</value></data>
@@ -5031,7 +5032,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Extras_TouchpadOverlay_LookAndPlace" xml:space="preserve"><value>Aparénsia i lugar</value></data>
   <data name="Extras_TouchpadOverlay_DragHint" xml:space="preserve"><value>Rasta-l ku botãu direitu di mouse o ku tres dedu pa muda-l.</value></data>
   <data name="Extras_ScreenOverlay_Shows" xml:space="preserve"><value>Ta mostra</value></data>
-  <data name="Extras_ScreenOverlay_Footer" xml:space="preserve"><value>Timenti otu programa sta na frenti, kliks ta pasa atravez di overlay. Timenti PadForge sta na frenti, rasta-l ku botãu direitu di mouse i muda se tamanhu na se kantu. Un makru podi mostra o skondi un overlay pa se númeru.</value></data>
+  <data name="Extras_ScreenOverlay_Footer" xml:space="preserve"><value>Timenti otu programa sta na frenti, kliks ta pasa atravez di sobreposison. Timenti PadForge sta na frenti, rasta-l ku botãu direitu di mouse i muda se tamanhu na se kantu. Un makru podi mostra o skondi un sobreposison pa se númeru.</value></data>
   <data name="Extras_Crosshair_Title" xml:space="preserve"><value>Mira</value></data>
   <data name="Extras_Crosshair_Description" xml:space="preserve"><value>Miras riba di otu janelas, sentradu na un ekran: un krus, un sírkulu, un pontu o un imajen di bo.</value></data>
   <data name="Extras_Crosshair_Add" xml:space="preserve"><value>Djunta mira</value></data>
@@ -5134,12 +5135,12 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Profiles_InFront_Match_Format" xml:space="preserve"><value>Na frenti gosi: {0}, ki ta karega {1}</value></data>
   <data name="Profiles_InFront_NoGames_Format" xml:space="preserve"><value>Na frenti gosi: {0}, i inda nenhun perfil ka ten un jogu difinidu</value></data>
   <data name="Profiles_ExternalControlTitle" xml:space="preserve"><value>Kontrolu sterna</value></data>
-  <data name="Profiles_ExternalControlDescription" xml:space="preserve"><value>Un launcher o un script podi troka perfis atravez di Automation. Un perfil trokadu di es manera ta fika ti programa solta-l o bu troka perfil bu mésmu.</value></data>
+  <data name="Profiles_ExternalControlDescription" xml:space="preserve"><value>Un launcher o un script podi troka perfis atravez di Automatizason. Un perfil trokadu di es manera ta fika ti programa solta-l o bu troka perfil bu mésmu.</value></data>
   <data name="Profiles_Automation_Off" xml:space="preserve"><value>Automatizason sta dizligadu</value></data>
-  <data name="Profiles_Automation_Commands" xml:space="preserve"><value>Automation sta ligadu: programas podi troka perfis</value></data>
-  <data name="Profiles_Automation_Read" xml:space="preserve"><value>Automation sta ligadu: programas podi troka perfis i lé dispozitivus i konfigurasons</value></data>
-  <data name="Profiles_Automation_SendInputs" xml:space="preserve"><value>Automation sta ligadu: programas podi troka perfis, lé dispozitivus i konfigurasons, i manda entradas</value></data>
-  <data name="Profiles_Automation_ChangeSettings" xml:space="preserve"><value>Automation sta ligadu: programas podi troka perfis, manda entradas i muda konfigurasons</value></data>
+  <data name="Profiles_Automation_Commands" xml:space="preserve"><value>Automatizason sta ligadu: programas podi troka perfis</value></data>
+  <data name="Profiles_Automation_Read" xml:space="preserve"><value>Automatizason sta ligadu: programas podi troka perfis i lé dispozitivus i konfigurasons</value></data>
+  <data name="Profiles_Automation_SendInputs" xml:space="preserve"><value>Automatizason sta ligadu: programas podi troka perfis, lé dispozitivus i konfigurasons, i manda entradas</value></data>
+  <data name="Profiles_Automation_ChangeSettings" xml:space="preserve"><value>Automatizason sta ligadu: programas podi troka perfis, manda entradas i muda konfigurasons</value></data>
   <data name="Profiles_OpenAutomation" xml:space="preserve"><value>Abri automatizason</value></data>
   <data name="Profiles_CardMore_Format" xml:space="preserve"><value>Más pa {0}</value></data>
   <data name="Profiles_SaveHereConfirm_Format" xml:space="preserve"><value>Sustitui konfigurason guardadu na "{0}" ku kel atual? Si nómi i si jogus ta fika.</value></data>
@@ -5166,7 +5167,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Battery_FullTitle" xml:space="preserve"><value>Bateria di komandu xeiu</value></data>
   <data name="Battery_FullText_Format" xml:space="preserve"><value>{0}: bateria xeiu</value></data>
   <data name="Settings_AssignOffer" xml:space="preserve"><value>Propostas di atribuison</value></data>
-  <data name="Settings_AssignOfferDesc" xml:space="preserve"><value>Kantu un dispozitivu konekta timenti pájina di un komandu virtual sta abertu, PadForge pode oferese pa atribui-l la, i Home pode oferese a un dispozitivu novu un komandu virtual própi. Nada ka ta atribuídu ti bu aseita un oferta. Tekladus, mouses, touchpads i téklas di média nunka ka ta oferesidu.</value></data>
+  <data name="Settings_AssignOfferDesc" xml:space="preserve"><value>Kantu un dispozitivu konekta timenti pájina di un komandu virtual sta abertu, PadForge pode oferese pa atribui-l la, i Inísiu pode oferese a un dispozitivu novu un komandu virtual própi. Nada ka ta atribuídu ti bu aseita un oferta. Tekladus, mouses, touchpads i téklas di média nunka ka ta oferesidu.</value></data>
   <data name="Settings_AssignOfferNew" xml:space="preserve"><value>Oferese dispozitivus novu a Komandu virtual abertu</value></data>
   <data name="Settings_AssignOfferNew_Tooltip" xml:space="preserve"><value>Só dispozitivus ki PadForge nunka ka odja antis. Dispozitivus ki e dja konxe ta konekta sen pergunta.</value></data>
   <data name="Settings_AssignOfferEmpty" xml:space="preserve"><value>Oferese kualker dispozitivu ki konekta kantu Komandu virtual abertu ka ten dispozitivu</value></data>
@@ -5250,7 +5251,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="FlydigiScreen_Hint_Picture" xml:space="preserve"><value>Un imajen o GIF ki bu skodji, ajustadu pa 160 pa 80 pixel di ekran. Komandu ta guarda-l ti bu manda otu.</value></data>
   <data name="FlydigiScreen_Hint_ProfilePicture" xml:space="preserve"><value>Imajen di perfil ativu, o se nómi si e ka ten imajen, sima e sta óra ki bu manda. Komandu ta fika ku el mesmu ku troka di perfil.</value></data>
   <data name="FlydigiScreen_Hint_ProfileName" xml:space="preserve"><value>Nómi di perfil ativu sima el sta óra ki bu manda. Komandu ta fika ku el mesmu ku troka di perfil.</value></data>
-  <data name="FlydigiScreen_Hint_ProfileNumber" xml:space="preserve"><value>Lugar di perfil ativu na lista di perfis sima e sta óra ki bu manda. Perfil Default é 0.</value></data>
+  <data name="FlydigiScreen_Hint_ProfileNumber" xml:space="preserve"><value>Lugar di perfil ativu na lista di perfis sima e sta óra ki bu manda. Perfil Padron é 0.</value></data>
   <data name="FlydigiScreen_Fit_Label" xml:space="preserve"><value>Ajusta</value></data>
   <data name="FlydigiScreen_Fit_Fill" xml:space="preserve"><value>Intxi ekran</value></data>
   <data name="FlydigiScreen_Fit_Fit" xml:space="preserve"><value>Mostra imajen interu</value></data>
@@ -5580,7 +5581,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Mapping_MousePositionAnchor" xml:space="preserve"><value>Kumesa undi guia kumesa</value></data>
   <data name="Mapping_MousePositionAnchor_Tooltip" xml:space="preserve"><value>Ku un Entrada di guia, stick ta mide di undi pontero staba kantu guia kumesa, sima un stick na ekran di un telemovel ta kumesa undi dedu ta toka. Disligadu, e ta mide di sentru di monitor di pontero.</value></data>
   <data name="Mapping_AxisRelative" xml:space="preserve"><value>Es eixu ta move di forma relativu</value></data>
-  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>Pa un trackball o un spinner ki ta manda kantu e vira. Ligadu, eixu ta guarda un pozison sima Perkursu di mouse ta faze i ta toma konfigurason di perkursu. SDL ta lé un komandu jenériku pa DirectInput, ki ta lé tudu eixu suma un pozison, pur isu es opson ta fla ki eixus ta move asi.</value></data>
+  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>Pa un trackball o un spinner ki ta manda kantu e vira. Timenti ligadu, eixu ta guarda un pozison sima Perkursu di mouse ta faze i ta toma konfigurason di perkursu. SDL ta lé un komandu jenériku pa DirectInput, ki ta lé tudu eixu suma un pozison, pur isu es opson ta fla ki eixus ta move asi.</value></data>
   <data name="Mapping_MouseTravelCounts_Centimeters" xml:space="preserve"><value>{0}, {1} cm</value></data>
   <data name="Mapping_Preview" xml:space="preserve"><value>Prévia</value></data>
   <data name="Mapping_Preview_Tooltip" xml:space="preserve"><value>Ta mostra modi es família ta sigi bu propi mouse. Nada ka ta mapiadu ti bu skodje-l.</value></data>
@@ -5603,7 +5604,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions i DependencyInjection.Abstractions, ki MCP C# SDK ta konstruídu riba es, di Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Referénsias di Remote Play</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Modi ki Remote Play ta manda imajen i son, ta risebe entrada i ta konekta, lidu di Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) i se nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) i ZeroTier (MPL-2.0). Só dokumentason, nenhun kódigu ka ta bai djuntu.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Modi ki Remote Play ta manda imajen i son, ta risebe entrada i ta konekta, lidu di Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) i se nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) i ZeroTier (MPL-2.0). Só dokumentason, nenhun kódigu ka ta bai djuntu.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Referénsias di RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Overlays mostradu pa RivaTuner Statistics Server, skrebedu na formatu di RTSSSharedMemory.h di RivaTuner SDK (sen lisensa publikadu) sima CapFrameX (MIT) i RTSSSharedMemoryNET (LGPL-3.0) ta skrebe-l, i sima Handheld Companion i steam-deck-tools (CC BY-NC-SA 4.0) ta manda-l. Só dokumentason, nenhun kódigu ka ta bai djuntu.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Referénsias di asinanti di programa</value></data>
@@ -5696,10 +5697,11 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Menu_KeyboardLayout_Split_Desc" xml:space="preserve"><value>Kada metádi di tekladu ten se propi entrada di diresan i se propi entrada di skrita.</value></data>
   <data name="Menu_KeyboardLayout_Wheel_Desc" xml:space="preserve"><value>Roda di margarida: skodje un di oitu grupu, dipôs un di se kuatu karakter.</value></data>
   <data name="Menu_Reset_KeyboardLayout" xml:space="preserve"><value>Ripoi disposison</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Ta abri ku</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Kualker entrada na un aparelhu atribuídu a es slot, inkluindu un jestu di touchpad o un sélula di menu, o dós siguradu djuntu. Mesmu entrada ta fitxa tekladu, a menus ki un kontrolu di tekladu ta uza-l tanbe. Bazio ta signifika ki tekladu ka ten nenhun entrada própi ki ta abri-l.</value></data>
-  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Ripoi Opens With</value></data>
+  <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Ripoi Ta abri ku</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Abri pa kaxas di testu</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Na aplikason di Windows i navegador, sen botãu. Jogu ta dezenha ses propi kaxa di testu, entãu na un jogu e ta abri ku entrada di riba, o ku se kamada ora ki Kamada ta manti menu abertu sta ligadu.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Na aplikason di Windows i navegador, sen botãu. Jogu ta dezenha ses propi kaxa di testu, ki ka ta abri tekladu.</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Botãu frontal</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Kontrolu di tekladu</value></data>
   <data name="Menu_Keyboard_Controls_Summary_Format" xml:space="preserve"><value>Disposison {0}, kontrolu: {1}</value></data>
@@ -6070,7 +6072,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Web_Allowed_CallsItself_Format" xml:space="preserve"><value>E ta txoma si mésmu {0}.</value></data>
   <data name="Web_Allowed_When_Format" xml:space="preserve"><value>Permitidu {0}, uzadu pa última bês {1}.</value></data>
   <data name="Web_Allowed_WhenNew_Format" xml:space="preserve"><value>Permitidu {0}, inda ka uzadu.</value></data>
-  <data name="Web_Allowed_Revoke" xml:space="preserve"><value>Ruvoga</value></data>
+  <data name="Web_Allowed_Revoke" xml:space="preserve"><value>Revoga</value></data>
   <data name="Web_Footnote" xml:space="preserve"><value>PadForge ta baxa un programa di túnel só pa ChatGPT Secure MCP Tunnel. Un asistenti web ta trabadja na nível di riba.</value></data>
   <data name="Web_Ask_Title_Format" xml:space="preserve"><value>Dexa {0} trabadja ku PadForge di web?</value></data>
   <data name="Web_Ask_ReturnsTo_Format" xml:space="preserve"><value>Se login ta volta pa {0}.</value></data>
@@ -6085,7 +6087,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Web_SignIn_Code" xml:space="preserve"><value>Na bu PC, kartãu di pergunta di PadForge ta pergunta sobri es login. Dexa-l la só si kartãu ta mostra es kódigu:</value></data>
   <data name="Web_SignIn_Moves" xml:space="preserve"><value>Es página ta kontinua sozinhu kantu bu responde na PC.</value></data>
   <data name="Web_SignIn_LocalWarning" xml:space="preserve"><value>Es login ta volta pa un programa na bu PC, i kualker programa la podi reklama es enderesu.</value></data>
-  <data name="Web_SignIn_NotAccepting" xml:space="preserve"><value>PadForge ka sta ta aseita un asistenti web novu gosi. Na bu PC, abri PadForge, bai pa Extras, Automation, i baxu di Asistentis na web primi Kumesa aseita. Dipôs faze login otu bês.</value></data>
+  <data name="Web_SignIn_NotAccepting" xml:space="preserve"><value>PadForge ka sta ta aseita un asistenti web novu gosi. Na bu PC, abri PadForge, bai pa Extras, Automatizason, i baxu di Asistentis na web primi Kumesa aseita. Dipôs faze login otu bês.</value></data>
   <data name="Web_SignIn_CannotGoOn" xml:space="preserve"><value>Es login ka podi kontinua. Djunta enderesu di PadForge na asistenti otu bês i faze login.</value></data>
   <data name="Web_SignIn_Expired" xml:space="preserve"><value>Es login dja kaba. Faze login otu bês a partir di asistenti.</value></data>
   <data name="Web_Helper_Why_NotStarted" xml:space="preserve"><value>Windows ka inisia-l</value></data>
@@ -6134,7 +6136,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>PadForge ta inisia un ajudanti ki ta kore ku mésmu direitus ki PadForge i ki ta skuta só na es PC, i programa di túnel ki bu skodje ta da-l un enderesu públiku. Un asistenti di web ta entra só dipôs ki bu dexa se login na kartãu di pergunta di PadForge, i e ta trabadja na nível di riba.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Porta</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Muda…</value></data>
-  <data name="Net_Note_Rule" xml:space="preserve"><value>Txamadas i se xavi ta trabesa es redi sen enkriptason. Régra di Firewall di Windows ki PadForge ta kria pa es porta ta nomia só redis privadu.</value></data>
+  <data name="Net_Note_Rule" xml:space="preserve"><value>Txamadas i ses xavi ta trabesa es redi sen enkriptason. Régra di Firewall di Windows ki PadForge ta kria pa es porta ta nomia só redis privadu.</value></data>
   <data name="Net_Port_Taken_Format" xml:space="preserve"><value>Porta {0} sta na uzu pa otu programa. Muda-l pa txiga PadForge di es redi.</value></data>
   <data name="Net_Port_NoReservation_Format" xml:space="preserve"><value>Windows ka ten nenhun rezerva pa ajudanti di PadForge na porta {0}. Disliga i liga es, i PadForge ta torna faze-l.</value></data>
   <data name="Net_Port_Failed_Format" xml:space="preserve"><value>Ajudanti di PadForge ka konsigi obi na porta {0}. Muda porta, o disliga i liga es.</value></data>
@@ -6468,7 +6470,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
   <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Pad tiradu</value></data>
   <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Nomi di pad</value></data>
-  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Aruma</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Arruma</value></data>
   <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>{0} kópia</value></data>
   <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Tira pad</value></data>
   <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Tira “{0}”? Es perfis ta mostra-l: {1}. Dipos es ka ta mostra nenhun pad.</value></data>
@@ -6565,7 +6567,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD ta guarda se miras na se própriu konfigurason, ka na config. Konfigura bu mira na página Mira.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Tremura i sakudimentu di stick ka pasa.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Puntus di atuason analójiku di tekla ka pasa.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD ta manda es komandu pa otu dispozitivu através di un adaptador. PadForge ta toka-l na es PC, i Remote Link ta manda-l pa otu PC ki ta kore PadForge.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD ta manda es komandu pa otu dispozitivu através di un adaptador. PadForge ta uza-l na es PC, i Remote Link ta manda-l pa otu PC ki ta kore PadForge.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge ta lé dos stick, i es li ta nomia un terseru.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Emulason di volanti ka pasa. Mapia volanti baxu di Mapiamentus.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Es perfil ta nomia un ason spesial ki ta falta na Actions.xml djuntu di se pasta Profiles: {0}</value></data>
@@ -6573,7 +6575,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Es fixeru ta separa dos komandu. Na PadForge, kualker komandu na slot ta dispara es mapiamentus.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Velosidadi di muvimentu o flick ka pasa.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Es li ka pasa. Konfigura-s baxu di Muvimentu i Toki.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Nada na es fixeru ka ta abri es kamada. Baxu di Mapiamentus, klika ku boton direitu na kamada i skodje Configure Activator.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>Nada na es fixeru ka ta abri es kamada. Baxu di Mapiamentus, klika ku boton direitu na kamada i skodje Konfigura ativador.</value></data>
   <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>DS4Windows ta poi ponteru undi stick ta aponta. Na PadForge, stick ta muve ponteru.</value></data>
   <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>{0} ta lé stick antis di se rotason. DS4Windows ta lé-l dipôs.</value></data>
   <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>{0} ta lé ángulu di stick antis di se zonas i kurva. DS4Windows ta lé-l dipôs.</value></data>
@@ -6624,10 +6626,11 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="MacroAction_ProfileShortcut_Format" xml:space="preserve"><value>Atalhu di perfil: {0}</value></data>
   <data name="MacroAction_Type_ProblemRecording" xml:space="preserve"><value>Gravason di problema</value></data>
   <data name="MacroAction_ProblemRecording_Tooltip" xml:space="preserve"><value>Ta kumesa o ta para un gravason di problema, ta marka kel ki sta ta kore, o ta guarda últimu 60 sigundu, sen sai di jogu.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menu ki es sélula ta abri. Es menu ta fitxa, i menu skodjidu ta abri suma si se Ta abri ku karegadu. Menu skodjidu ta fitxa konformi se propi konfigurason. Timenti se kamada ka sta ativu, sélula ka ta fazi nada.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menu ki es sélula ta abri. Es menu ta fitxa, i menu skodjidu ta abri suma si se Ta abri ku karegadu. Menu skodjidu ta fitxa konformi se propi konfigurason. Timenti se kamada ka sta ativu, sélula ka ta fazi nada. Un Anel radial, Grelha di toki o Bara di atalhu ta abri só ora ki un aparelhu na es slot podi dirijí-l.</value></data>
   <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Abri menu: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Ta abri un di menus di es slot suma si se Ta abri ku karegadu. Menu ki staba abertu na es slot ta fitxa, i kel novu ta fitxa konformi se propi konfigurason. Timenti se kamada ka sta ativu, nada ka ta kontise.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Se submenus bira menus separadu. Kada un ta abri ora ki bu larga stick na se slot.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Ta abri un di menus di es slot suma si se Ta abri ku karegadu. Menu ki staba abertu na es slot ta fitxa, i kel novu ta fitxa konformi se propi konfigurason. Timenti se kamada ka sta ativu, nada ka ta kontise. Un Anel radial, Grelha di toki o Bara di atalhu ta abri só ora ki un aparelhu na es slot podi dirijí-l.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Se submenus bira menus separadu. Kada un ta abri ora ki bu larga na se slot.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Ta konfirma ora ki bu larga o ora ki kamada kaba. Botãu Apply di reWASD ka ta uzadu.</value></data>
   <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Grava kualker dôs eixu pa dirijí menu, kada un empuradu alén di Zona morta di ativason. Ora ki linha dibaxu di Ta abri ku ta fla asin, empura-l ta abri menu tanbe. É asin ki joysticks, volantis i otus dispozitivu ki ka é gamepad ta uza menus.</value></data>
 </root>

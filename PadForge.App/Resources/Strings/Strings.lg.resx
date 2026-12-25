@@ -255,7 +255,7 @@
   <data name="Pad_Kind_LeftHand_Format" xml:space="preserve"><value>{0}, omukono ogwa kkono</value></data>
   <data name="Pad_Kind_RightHand_Format" xml:space="preserve"><value>{0}, omukono ogwa ddyo</value></data>
   <data name="Pad_Socd_FoldTitle" xml:space="preserve"><value>SOCD</value></data>
-  <data name="Macro_EmptyHint" xml:space="preserve"><value>Londa macro mu lukalala, oba nyiga + ku mabbali ga Macros okukola emu.</value></data>
+  <data name="Macro_EmptyHint" xml:space="preserve"><value>Londa macro mu lukalala, oba nyiga + ku mabbali ga Macro okukola emu.</value></data>
   <data name="Instr_Out" xml:space="preserve"><value>Ebifuluma</value></data>
   <data name="RemoteLink_Connect" xml:space="preserve"><value>Yunga</value></data>
   <data name="RemoteLink_Connected" xml:space="preserve"><value>Kiyungiddwa</value></data>
@@ -267,6 +267,7 @@
   <data name="RemoteLink_PairedPeers" xml:space="preserve"><value>Kompyuta ezikwataganyiziddwa</value></data>
   <data name="RemoteLink_PairedPeersDescription" xml:space="preserve"><value>Kompyuta z'okwataganyizza nazo ku Remote Link. Ggyako olukusa ku emu okugiziyiza okuyunga. Yandyetaaze okuddamu okukwataganya.</value></data>
   <data name="RemoteLink_Revoke" xml:space="preserve"><value>Ggyako olukusa</value></data>
+  <data name="RemoteLink_RevokeAll" xml:space="preserve"><value>Ggyako olukusa ku zonna</value></data>
   <data name="Dashboard_TouchpadOverlayResetPosition" xml:space="preserve"><value>Zzaawo ekifo</value></data>
   <data name="TouchpadOverlay_DragTooltip" xml:space="preserve"><value>Nyiga eppeesa erya ddyo era onyweze okusika</value></data>
   <data name="TouchController_Grip_Hide" xml:space="preserve"><value>Kweka</value></data>
@@ -557,6 +558,8 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Ettaala</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Ettaala</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Teekateeka langi ya lightbar eya bulijjo n'engeri gy'egobereramu eddoboozi ku controller eya ddala eweereddwa. Ensengeka z'omukozesa zikola nga tewali muzannyo gufuga lightbar.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Bw'eba eteekeddwa ku Player Number, controller ewummudde eraga omuzannyi wa virtual controller yaayo: langi y'omuzannyi eya Sony ku lightbar (1 bbulu, 2 mmyufu, 3 kiragala, 4 pinka) n'obutaala bw'omuzannyi obukwatagana nayo ku DualSense. Buli kyuma ekiri ku virtual controller y'emu kiraga ennamba y'emu. Enkola endala yonna eteekebwawo wano edda mu kifo kya langi y'omuzannyi, ate Off ezikiriza ddala ettaala.</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Okufuga ettaala</value></data>
   <data name="Pad_Lighting_RouteDirect" xml:space="preserve"><value>Langi zigenda butereevu ku {0}.</value></data>
   <data name="Peripheral_SerialDeviceOnPort" xml:space="preserve"><value>Ekyuma kya serial ku {0}</value></data>
@@ -1472,7 +1475,7 @@
   <data name="About_Kodi" xml:space="preserve"><value>Kodi</value></data>
   <data name="About_ObsBrowser" xml:space="preserve"><value>obs-browser</value></data>
   <data name="Settings_KeyboardScreens_Title" xml:space="preserve"><value>Endutimbe za kiibodi</value></data>
-  <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Ewandiika ku ndutimbe eziri mu kiibodi za Logitech GamePanel ne ku Mad Catz S.T.R.I.K.E. 7, ne ku ssimu ng'eyita mu Logitech Arx Control: pulofayiro, essaawa, obudde bw'ozannye, stopwatch, ekifaananyi, oba langi ya lightbar ya DualShock 4 oba DualSense. Buli lutimbe lufuna olunyiriri lwalwo ku lupapula Ebyuma, w'olondera ky'eraga. Kiizi eziri ku mabbali g'olutimbe ge mapeesa g'olunyiriri lwalwo.</value></data>
+  <data name="Settings_KeyboardScreens_Desc" xml:space="preserve"><value>Ewandiika ku ndutimbe eziri mu kiibodi za Logitech GamePanel ne ku Mad Catz S.T.R.I.K.E. 7, ne ku ssimu ng'eyita mu Logitech Arx Control: pulofayiro, essaawa, obudde bw'ozannye, stopwatch, ekifaananyi, oba langi ya lightbar ya DualShock 4 oba DualSense. Buli lutimbe lufuna olunyiriri lwalwo ku lupapula Ebyuma, w'olondera kye lulaga. Kiizi eziri ku mabbali g'olutimbe ge mapeesa g'olunyiriri lwalwo.</value></data>
   <data name="Settings_KeyboardScreens" xml:space="preserve"><value>Kozesa endutimbe za kiibodi</value></data>
   <data name="Settings_KeyboardScreensTooltip" xml:space="preserve"><value>Ewandiika ku ndutimbe za Logitech G15, G15 v2, G510, G13, Z-10, GamePanel ne G19, ku Arx Control, ne ku Mad Catz S.T.R.I.K.E. 7. Logitech Gaming Software bw'eba ekola, PadForge ewandiika ng'eyita mu yo. Awatali yo, PadForge ewandiika ku ndutimbe za langi emu ng'ekozesa HID, era eyunga WinUSB ku interface y'olutimbe lwa G19. Bw'okizikiza, olutimbe lwa G19 luddizibwa Windows.</value></data>
   <data name="KeyboardScreens_Configure_Monochrome" xml:space="preserve"><value>Olutimbe lwa langi emu…</value></data>
@@ -1851,12 +1854,15 @@
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Tewali pad erondeddwa. Londa emu wansi wa Pads, oba kola emu ne Pad empya.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Pad erondeddwa evuddewo. Londa endala wansi wa Pads.</value></data>
   <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Yingini eyimiriziddwa. Pad erabika yingini bw'etandika.</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>ssirini enkulu</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>ssirini {0}</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Pad empya</value></data>
   <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>Buli pulofayiro ekuuma pad yaayo. Pad ekoleddwa ne Pad empya y'efuuka pad eragibwa.</value></data>
   <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Tewali</value></data>
   <data name="Extras_TouchController_PadRepeat_Format" xml:space="preserve"><value>{0} ({1})</value></data>
   <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Pad eggyiddwawo</value></data>
   <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Erinnya lya pad</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Tegeka</value></data>
   <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>Kkopi ya {0}</value></data>
   <data name="Devices_SearchPlaceholder" xml:space="preserve"><value>Noonya ebyuma</value></data>
   <data name="Devices_Filter_All" xml:space="preserve"><value>Byonna</value></data>
@@ -1897,7 +1903,7 @@
   <data name="Status_DriverRestored_Format" xml:space="preserve"><value>{0} ezzeeyo ku driver yaayo eya Windows.</value></data>
   <data name="Status_DriverRestoreFailed_Format" xml:space="preserve"><value>Driver ya Windows eya {0} teyasobodde kuzzibwawo.</value></data>
   <data name="Devices_DriverBind_OnlyInPadForge" xml:space="preserve"><value>Kozesa mu PadForge mwokka</value></data>
-  <data name="Devices_DriverKind_KeyboardOrMouse" xml:space="preserve"><value>keyboard oba mouse</value></data>
+  <data name="Devices_DriverKind_KeyboardOrMouse" xml:space="preserve"><value>kiibodi oba mouse</value></data>
   <data name="Devices_DriverKind_MouseOrTouchpad" xml:space="preserve"><value>mouse oba touchpad</value></data>
   <data name="Devices_DriverKeepTitle" xml:space="preserve"><value>Okuuma kiibodi eno mu PadForge?</value></data>
   <data name="Devices_DriverKeepTitle_Mouse" xml:space="preserve"><value>Okuuma maawusi eno mu PadForge?</value></data>
@@ -2217,7 +2223,7 @@
   <data name="Main_PlayStation_Max_Format" xml:space="preserve"><value>PlayStation (okutuuka ku {0})</value></data>
   <data name="Main_Nintendo_Max_Format" xml:space="preserve"><value>Nintendo (okutuuka ku {0})</value></data>
   <data name="Main_KBM_Max_Format" xml:space="preserve"><value>Keyboard + Mouse (okutuuka ku {0})</value></data>
-  <data name="Main_MIDI_NotRunning" xml:space="preserve"><value>MIDI (tekikola, laba Windows MIDI Services mu Nsengeka, wansi wa Drivers)</value></data>
+  <data name="Main_MIDI_NotRunning" xml:space="preserve"><value>MIDI (tekikola, laba Windows MIDI Services mu Nsengeka, wansi wa Driver)</value></data>
   <data name="Main_MIDI_Max_Format" xml:space="preserve"><value>MIDI (okutuuka ku {0})</value></data>
   <data name="Main_VR_RequiresSteamVR" xml:space="preserve"><value>VR (yeetaaga SteamVR)</value></data>
   <data name="Main_VR_Max_Format" xml:space="preserve"><value>VR (okutuuka ku {0})</value></data>
@@ -2226,7 +2232,7 @@
   <data name="Status_HidHideRefusedPadForge" xml:space="preserve"><value>HidHide yaziyiza PadForge okutuuka ku kyuma PadForge kye yali ekwese, n'olwekyo PadForge yalekedde awo okukweka ebyuma.</value></data>
   <data name="Status_HidHideInverse" xml:space="preserve"><value>Inverse application cloak ya HidHide eteekeddwako, n'olwekyo PadForge tekweka kyuma kyonna.</value></data>
   <data name="Status_UninstallingMidi" xml:space="preserve"><value>Okuggyawo runtime ya Windows MIDI Services…</value></data>
-  <data name="Status_MidiNotRunning_Format" xml:space="preserve"><value>{0} teyasobodde kutandika kubanga MIDI tekola. Laba Windows MIDI Services mu Nsengeka, wansi wa Drivers.</value></data>
+  <data name="Status_MidiNotRunning_Format" xml:space="preserve"><value>{0} teyasobodde kutandika kubanga MIDI tekola. Laba Windows MIDI Services mu Nsengeka, wansi wa Driver.</value></data>
   <data name="Status_MidiCreateFailed_Format" xml:space="preserve"><value>{0} teyasobodde kutandika kubanga Windows MIDI Services teyakola port yaayo.</value></data>
   <data name="Status_MidiPortNotPicked_Format" xml:space="preserve"><value>{0} terina Output Port. Londa emu ku lupapula lwayo.</value></data>
   <data name="Status_MidiPortNotConnected_Format" xml:space="preserve"><value>Output Port “{1}” eya {0} teyungiddwa. Slot etandika port bw'eneddamu okubaawo.</value></data>
@@ -2311,7 +2317,7 @@
   <data name="Automation_Result_Refused" xml:space="preserve"><value>PadForge teyakkiriza kuyunga kwa pulogulaamu eno</value></data>
   <data name="Automation_Result_UnnamedProgram" xml:space="preserve"><value>PadForge teyakola kyuma, kubanga Windows teyatuuma fayiro ya pulogulaamu</value></data>
   <data name="Automation_Result_TooSoon" xml:space="preserve"><value>Kisabiddwa nate mangu nnyo</value></data>
-  <data name="Automation_Result_TooManyWaiting" xml:space="preserve"><value>Bingi nnyo ku bino pulogulaamu bye zakulindiza okwekenneenya ku Home</value></data>
+  <data name="Automation_Result_TooManyWaiting" xml:space="preserve"><value>Bingi nnyo ku bino pulogulaamu bye zakulindiza okwekenneenya ku Awaka</value></data>
   <data name="Automation_Result_UnknownTool" xml:space="preserve"><value>PadForge terina kikozesebwa ekyo</value></data>
   <data name="Automation_Result_Stale" xml:space="preserve"><value>Pulogulaamu yasoma embeera enkadde</value></data>
   <data name="Automation_Result_UnknownSetting" xml:space="preserve"><value>Tewali kintu kirina ID eyo</value></data>
@@ -2361,11 +2367,11 @@
   <data name="Automation_Asked_Set_Format" xml:space="preserve"><value>Teekawo ebifuga by'ekyuma {0}</value></data>
   <data name="Automation_Asked_Gone_Format" xml:space="preserve"><value>Ggyawo ekyuma {0}</value></data>
   <data name="Automation_Asked_Rest_Format" xml:space="preserve"><value>Teeka buli kifuga ky'ekyuma {0} mu kiwummulo</value></data>
-  <data name="Automation_Asked_Held_Format" xml:space="preserve"><value>Ebiva ku keyboard ne mawusi by'eweereza biziyizibwa okutuuka ku {0}, ekikola n'obuyinza bw'omuddukanya</value></data>
-  <data name="Automation_Asked_Held" xml:space="preserve"><value>Ebiva ku keyboard ne mawusi by'eweereza biziyizibwa okutuuka ku ddirisa erikola n'obuyinza bw'omuddukanya</value></data>
+  <data name="Automation_Asked_Held_Format" xml:space="preserve"><value>Ebiva ku kiibodi ne maawusi by'eweereza biziyizibwa okutuuka ku {0}, ekikola n'obuyinza bw'omuddukanya</value></data>
+  <data name="Automation_Asked_Held" xml:space="preserve"><value>Ebiva ku kiibodi ne maawusi by'eweereza biziyizibwa okutuuka ku ddirisa erikola n'obuyinza bw'omuddukanya</value></data>
   <data name="Automation_Ask_RunsProgram" xml:space="preserve"><value>Ereetera PadForge okuddukanya pulogulaamu.</value></data>
   <data name="Automation_Ask_OpensPlace" xml:space="preserve"><value>Eggulawo fayiro, folda oba olupapula lw'oku mutimbagano.</value></data>
-  <data name="Automation_Ask_SendsInput" xml:space="preserve"><value>Ereetera PadForge okusindika kiizi oba ebikolwa bya mawusu eri Windows.</value></data>
+  <data name="Automation_Ask_SendsInput" xml:space="preserve"><value>Ereetera PadForge okusindika kiizi oba ebikolwa bya maawusi eri Windows.</value></data>
   <data name="Automation_Ask_ImportsProfile" xml:space="preserve"><value>Eyingiza pulofayiro okuva ebweru wa PadForge.</value></data>
   <data name="Automation_Ask_Always" xml:space="preserve"><value>PadForge ekubuuza nga pulogulaamu tennakola kino.</value></data>
   <data name="Search_Group_Dialogs" xml:space="preserve"><value>Amadirisa g'Ebibuuzo</value></data>
@@ -2496,7 +2502,7 @@
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ne DependencyInjection.Abstractions, MCP C# SDK kw'ezimbiddwa, okuva eri Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Ebyasomebwa ku Remote Play</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Engeri Remote Play gy'esindikamu ekifaananyi n'eddoboozi, gy'efunamu ebiyingizibwa ne gy'eyungamu, yasomebwa okuva mu Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ne nICEr yaayo (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) ne ZeroTier (MPL-2.0). Yasomebwa ng'ebiwandiiko byokka, tewali koodi eweerezebwa.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Engeri Remote Play gy'esindikamu ekifaananyi n'eddoboozi, gy'efunamu ebiyingizibwa ne gy'eyungamu, yasomebwa okuva mu Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ne nICEr yaayo (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) ne ZeroTier (MPL-2.0). Yasomebwa ng'ebiwandiiko byokka, tewali koodi eweerezebwa.</value></data>
   <data name="Tray_MarkRecording" xml:space="preserve"><value>Ssaako Akabonero mu Kukwata</value></data>
   <data name="Tray_StopRemotePlay" xml:space="preserve"><value>Yimiriza Remote Play</value></data>
   <data name="Settings_AppVersion" xml:space="preserve"><value>Enkyusa ya app</value></data>
@@ -2589,7 +2595,7 @@
   <data name="Extras_Automation_OpenSettings" xml:space="preserve"><value>Ggulawo Fayiro y'Ensengeka Zaakyo</value></data>
   <data name="Extras_Automation_ZipSaved_Format" xml:space="preserve"><value>Kiterekeddwa. Mu {0}, gattako {1} wansi wa {2}.</value></data>
   <data name="Extras_Automation_NoSettingsFile_Format" xml:space="preserve"><value>{0} tennaba kuba na fayiro ya nsengeka. Gattako ekola emu.</value></data>
-  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge tesanga ku PC eno pulogulaamu ya muyambi ng'oyo eyagikola annyonnyola engeri y'okugiteekawo ku Windows. Copy Settings wansi wa More ekola ku ndala yonna.</value></data>
+  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>PadForge tesanga ku PC eno pulogulaamu ya muyambi ng'oyo eyagikola annyonnyola engeri y'okugiteekawo ku Windows. Copy Settings wansi wa Ebirala ekola ku ndala yonna.</value></data>
   <data name="Extras_Automation_CheckFailed_Format" xml:space="preserve"><value>PadForge teyasobodde kukebera pulogulaamu z'abayambi: {0}</value></data>
   <data name="Extras_Automation_State_NotAdded" xml:space="preserve"><value>Tegattiddwako.</value></data>
   <data name="Extras_Automation_State_Added" xml:space="preserve"><value>Egattiddwako.</value></data>
@@ -2663,7 +2669,7 @@
   <data name="SdlMapping_LeftOut_Macros" xml:space="preserve"><value>macro</value></data>
   <data name="SdlMapping_LeftOut_Curves" xml:space="preserve"><value>curve</value></data>
   <data name="SdlMapping_LeftOut_DeadZones" xml:space="preserve"><value>dead zone</value></data>
-  <data name="SdlMapping_LeftOut_Keys" xml:space="preserve"><value>ebifulumizibwa bya kiizi ne mawusu</value></data>
+  <data name="SdlMapping_LeftOut_Keys" xml:space="preserve"><value>ebifulumizibwa bya kiizi ne maawusi</value></data>
   <data name="SdlMapping_LeftOut_Actions" xml:space="preserve"><value>turbo, toggle n'ebikolwa ebirala</value></data>
   <data name="SdlMapping_ListAnd_Format" xml:space="preserve"><value>{0} ne {1}</value></data>
   <data name="SdlMapping_CopyNothing" xml:space="preserve"><value>Tewali kya kukoppa: SDL terina kugatta kwa kyuma kino, era tekiri ku controller yonna.</value></data>
@@ -2692,7 +2698,7 @@
   <data name="SdlMappingDialog_FindList" xml:space="preserve"><value>Ennyiriri PadForge z'erina</value></data>
   <data name="SdlMappingDialog_FindNone" xml:space="preserve"><value>Tewali lunyiriri lukwatagana.</value></data>
   <data name="SdlMappingDialog_FindNote_Format" xml:space="preserve"><value>Olunyiriri olulondeddwa lukozesebwa ku {0} wansi wa ID yaalwo, nga luyita mu kukebera kwe kumu n'okulonda kwe kumu nga Teekamu.</value></data>
-  <data name="SdlMappingDialog_FindStopped" xml:space="preserve"><value>Engine eyimiriziddwa, n'olwekyo olukalala telulimu nnyiriri SDL z'erina, ezaayo ne kkopi ya community eri munda mu yo. Zirabikira mu lukalala nga ekola.</value></data>
+  <data name="SdlMappingDialog_FindStopped" xml:space="preserve"><value>Yingini eyimiriziddwa, n'olwekyo olukalala telulimu nnyiriri SDL z'erina, ezaayo ne kkopi ya community eri munda mu yo. Zirabikira mu lukalala nga ekola.</value></data>
   <data name="SdlMappingDialog_FindNoAnswer" xml:space="preserve"><value>SDL teyaddamu mu budde, n'olwekyo olukalala telulimu nnyiriri z'erina, ezaayo ne kkopi ya community eri munda mu yo.</value></data>
   <data name="SdlMappingDialog_RowBox" xml:space="preserve"><value>Olunyiriri lw'okugatta kwa SDL</value></data>
   <data name="SdlMappingDialog_ForThisDevice" xml:space="preserve"><value>Olunyiriri lw'ekyuma kino.</value></data>
@@ -2712,7 +2718,7 @@
   <data name="SdlMappingDialog_NoController_Format" xml:space="preserve"><value>Kino kikyusa engeri {0} gye kisomebwamu. Tekiri ku controller yonna, n'olwekyo tewali lunyiriri lukyuka.</value></data>
   <data name="SdlMappingDialog_Shortcuts_Format" xml:space="preserve"><value>Shortcut za pulofayiro ezisoma {0} zikuuma ebiyingizibwa ze zaateekebwako.</value></data>
   <data name="SdlMappingDialog_Note" xml:space="preserve"><value>Olunyiriri lukuumibwa ng'olwo mu PadForge.xml era lukulembera okusinga buli nsibuko endala ku kyuma kino. Ggyawo Olwange ezzaawo olunyiriri olukadde n'ennyiriri enkadde.</value></data>
-  <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>Ennyiriri zikuumibwa ng'ezizo mu PadForge.xml era zikulembera ku byuma byazo okusinga buli nsibuko endala. Clear, wansi wa More ku lunyiriri lwa Controller Database, eziggyawo.</value></data>
+  <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>Ennyiriri zikuumibwa ng'ezizo mu PadForge.xml era zikulembera ku byuma byazo okusinga buli nsibuko endala. Clear, wansi wa Ebirala ku lunyiriri lwa Controller Database, eziggyawo.</value></data>
   <data name="SdlMappingDialog_AddWindows_Format" xml:space="preserve"><value>Ennyiriri za Windows: {0:N0}.</value></data>
   <data name="SdlMappingDialog_AddAll_Format" xml:space="preserve"><value>Zonna zijja kwongerwako: {0:N0}. PadForge ekuuma ennyiriri zo okutuuka ku {1:N0}.</value></data>
   <data name="SdlMappingDialog_AddAll_One_Format" xml:space="preserve"><value>Lujja kwongerwako. PadForge ekuuma ennyiriri zo okutuuka ku {1:N0}.</value></data>
@@ -2792,7 +2798,7 @@
   <data name="Web_Helper_Why_Ended_Format" xml:space="preserve"><value>kyakoma ne koodi {0}</value></data>
   <data name="Web_Helper_AutomationOff" xml:space="preserve"><value>Automation eggyiddwako, n'olwekyo tewali muyambi wa ku mutimbagano atuuka ku PadForge. Ekiyambi eky'oku mutimbagano kitandika nga Automation ekola.</value></data>
   <data name="Extras_Automation_Scripts_CheckFailed_Format" xml:space="preserve"><value>PadForge teyasobodde kukikebera: {0}</value></data>
-  <data name="Extras_Automation_Scripts_Hint" xml:space="preserve"><value>Install eteeka etterekero lya PadForge awo olulimi olwo we lulisanga. Sikulipiti egiteeka esoma ebyuma era efuga okugatta ku ddaala eriri waggulu.</value></data>
+  <data name="Extras_Automation_Scripts_Hint" xml:space="preserve"><value>Teekamu eteeka etterekero lya PadForge awo olulimi olwo we lulisanga. Sikulipiti egiteeka esoma ebyuma era efuga okugatta ku ddaala eriri waggulu.</value></data>
   <data name="Extras_Automation_Scripts_Installed" xml:space="preserve"><value>Kkopi Eziteereddwamu</value></data>
   <data name="Extras_Automation_Scripts_RemoveAll" xml:space="preserve"><value>Ggyawo Zonna</value></data>
   <data name="Extras_Automation_Scripts_Removed" xml:space="preserve"><value>Biggyiddwawo.</value></data>
@@ -2934,7 +2940,7 @@
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>Kweka engeri gye kyalondebwamu</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>Londa nate</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>Londa ku PC eno</value></data>
-  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>PC eno epimibwa ng'engine etandika.</value></data>
+  <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>PC eno epimibwa nga yingini etandika.</value></data>
   <data name="Settings_PollingPickNoneFits" xml:space="preserve"><value>Wadde eddaala erisinga okugenda mpola litwala okusingawo ku PC eno, n'olwekyo kirondawo erisinga okugenda mpola.</value></data>
   <data name="Pad_UnassignTooltip" xml:space="preserve"><value>Ggyako ku controller eno</value></data>
   <data name="Pad_UnassignConfirmTitle" xml:space="preserve"><value>Ggyako ekyuma</value></data>
@@ -3085,6 +3091,7 @@ Oyagala PadForge ziggyeemu kati? Kino kyetaaga olukusa lwa administrator era kiy
   <data name="About_CPython" xml:space="preserve"><value>CPython</value></data>
   <data name="About_CPythonDesc" xml:space="preserve"><value>Engeri plugin oba script ya Python gy'etandikibwamu fayiro yaayo bw'etayogera ku pulogulaamu yonna, nga eyita mu py launcher. Yasomebwa ng'ebiwandiiko byokka, tewali koodi eweerezebwa.</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Ggulawo olw'ebifo by'okuwandiikamu</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Mu pulogulaamu za Windows ne mu browser, nga tewali ppeesa linyigiddwa. Emizannyo gyekubira ebifo byagyo eby'okuwandiikamu, era ebyo tebiggulawo kiibodi.</value></data>
   <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Virtual controller, eddoboozi, port</value></data>
   <data name="Main_WatchedMark_Format" xml:space="preserve"><value>Ebiraba PC eno: {0}. Nyiga okuggulawo Remote Play.</value></data>
   <data name="Main_Watched_Format" xml:space="preserve"><value>Ebiraba PC eno: {0}</value></data>
@@ -3093,15 +3100,16 @@ Oyagala PadForge ziggyeemu kati? Kino kyetaaga olukusa lwa administrator era kiy
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Omutimbagano guno tegusobola kukola kuyunga kwa butereevu (gulabika nga hotspot y'essimu oba NAT ya kampuni ya yintaneeti). Okuyunga olwo kuyita mu relay, era ekyo kyongera okulwawo. VPN nga ZeroTier, oba yintaneeti y'awaka, esobola okukiziyiza.</value></data>
   <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Ziyiza {0}</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Kuuma langi y'omuzannyo</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Ebbanga ekyuma kino lye kikuuma ettaala nga bwe zaateekebwawo omuzannyo, nga libalibwa okuva ku kintu ekisembyeyo omuzannyo kye gwasindika, okukankana nakwo nga mw'okutwalidde. Oluvannyuma langi y'omuzannyi ekomawo. “Okutuusa omuzannyo lwe guggalwa” kikuuma ettaala ezo okutuusa pulogulaamu y'omuzannyo lw'eggalwa. PadForge bw'eba tesobola kumanya pulogulaamu eyo y'eruwa, kikuuma ettaala ezo okumala sikonda 15.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Ebbanga ekyuma kino lye kikuuma ettaala nga bwe zaateekebwawo omuzannyo, nga libalibwa okuva ku kintu ekisembyeyo omuzannyo kye gwasindika, okukankana nakwo nga mw'okutwalidde. Oluvannyuma langi y'omuzannyi ekomawo. “Okutuusa omuzannyo lwe guggalwa” kikuuma ettaala ezo ebbanga lyonna pulogulaamu y'omuzannyo ly'emala ng'ekola, era okumala sikonda ezitakka wansi wa 15 okuva ku kintu ekisembyeyo omuzannyo kye gwasindika. PadForge bw'eba tesobola kumanya pulogulaamu eyo y'eruwa, ettaala ezo zisigalawo okumala sikonda ezo 15.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Okutuusa omuzannyo lwe guggalwa</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menu akasenge kano gye kaggulawo. Menu eno eggalwa, menu erondeddwa n'eggulwawo nga bw'eggulwawo Opens With yaayo bw'enyigibwa. Menu erondeddwa eggalwa okusinziira ku nsengeka zaayo. Nga layer yaayo tekola, akasenge tekalina kye kakola.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menu akasenge kano gye kaggulawo. Menu eno eggalwa, menu erondeddwa n'eggulwawo nga bw'eggulwawo Opens With yaayo bw'enyigibwa. Menu erondeddwa eggalwa okusinziira ku nsengeka zaayo. Nga layer yaayo tekola, akasenge tekalina kye kakola. Radial Ring, Touch Grid oba Hotbar eggulwawo nga ku slot eno kuliko ekyuma ekisobola okugifuga, awatali ekyo teggulwawo.</value></data>
   <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
   <data name="MacroAction_Type_OpenMenu" xml:space="preserve"><value>Ggulawo menu</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Ggulawo menu: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Eggulawo emu ku menu za slot eno nga bw'eggulwawo Opens With yaayo bw'enyigibwa. Menu ebadde eggule ku slot eno eggalwa, ate empya eggalwa okusinziira ku nsengeka zaayo. Nga layer yaayo tekola, tewali kibaawo.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Eggulawo emu ku menu za slot eno nga bw'eggulwawo Opens With yaayo bw'enyigibwa. Menu ebadde eggule ku slot eno eggalwa, ate empya eggalwa okusinziira ku nsengeka zaayo. Nga layer yaayo tekola, tewali kibaawo. Radial Ring, Touch Grid oba Hotbar eggulwawo nga ku slot eno kuliko ekyuma ekisobola okugifuga, awatali ekyo teggulwawo.</value></data>
   <data name="Menu_OpenMenu_Missing_Format" xml:space="preserve"><value>{0} (tewali menu eyo)</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Sub-menu zaayo zaafuuka menu ezeetongodde. Buli emu eggulwawo ng'ota stick eri ku slot yaayo.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Sub-menu zaayo zaafuuka menu ezeetongodde. Buli emu eggulwawo ng'ota ekifuga nga kiri ku slot yaayo.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Ekola ekirondeddwa ng'ota ekifuga oba nga layer eweddeko. Eppeesa Apply erya reWASD terikozesebwa.</value></data>
   <data name="Menu_OpensWith_Empty_Cell_Format" xml:space="preserve"><value>Akasenge ka {0} kaggulawo menu</value></data>
   <data name="Menu_BindingKind_Tip" xml:space="preserve"><value>Akasenge kano kye kakola nga kakozeseddwa: “Keyboard Key” enyiga kiizi ya kiibodi, “Controller Button” enyiga eppeesa ku virtual controller ya slot eno, “Macro” etandika emu ku macro za slot eno, ate “Ggulawo menu” eggalawo menu eno n'eggulawo endala. Akasenge akateekeddwa ku “Tewali” era kakola ng'ensibuko y'ekiyingizibwa kya menu eri mappings n'ebitandika macro.</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Ekiyingizibwa kyonna ku kyuma ekiweereddwa slot eno, nga mw'otwalidde gesture ya touchpad oba akasenge ka menu, oba ebiyingizibwa bibiri ebikwatiddwa wamu. Opens On esalawo engeri okukinyiga gye kuggulawo ne kuggalawo menu, olwo Steer With n'etambuza akabonero k'okulonda kokka. Opens With bw'eba nga njereere, olunyiriri oluli wansi waayo lulaga ekiggulawo menu.</value></data>

@@ -531,5 +531,14 @@ namespace PadForge.Tests
         internal static void Set() => PadForge.Common.Recording.RecorderReaders.OffLimitsForTest = true;
     }
 
+    /// <summary>The window in front on the bench's own desktop is not asked
+    /// which program a game is (#629): that comes from a test's seam or not
+    /// at all, so no program of the bench is held or waited on.</summary>
+    internal static class GameProgramWatchOffLimits
+    {
+        [ModuleInitializer]
+        internal static void Set() => PadForge.Common.Input.GameProgramWatch.OffLimitsForTest = true;
+    }
+
 #pragma warning restore CA2255
 }

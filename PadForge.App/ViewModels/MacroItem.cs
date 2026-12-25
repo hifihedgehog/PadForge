@@ -5027,6 +5027,7 @@ namespace PadForge.ViewModels
             get => _openMenuId;
             set
             {
+                PadForge.Engine.Menus.MenuLinks.Named(value);
                 if (SetProperty(ref _openMenuId, Math.Max(0, value)))
                     OnPropertyChanged(nameof(DisplayText));
             }

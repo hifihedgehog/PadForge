@@ -251,7 +251,7 @@ namespace PadForge.Tests
             var macros = new List<MacroData>(pad.Macros.Count);
             foreach (var macro in pad.Macros)
                 macros.Add(SettingsService.BuildMacroDataForMacro(macro, slot));
-            ps.SlotMacrosJson = SettingsService.SerializeMacrosToClipboard(macros.ToArray());
+            ps.SlotMacrosJson = SettingsService.SerializeMacrosToClipboard(macros.ToArray(), pad.SlotMenus());
 
             var perDevice = InputService.BuildPerDeviceSettingsSnapshot(slot, type, raw);
             ps.SlotPerDeviceSettingsJson = System.Text.Json.JsonSerializer.Serialize(
@@ -278,13 +278,17 @@ namespace PadForge.Tests
             bool copiesWhole = InputService.CopiesWhole(copiedFrom, targetLayout);
             var wire = InputService.WireMoveOf(copiedFrom, targetLayout);
             var layersBefore = PadPage.DeclaredLayers(slot);
+            var menusBefore = pad.SlotMenus();
 
             InputService.ApplySlotRowsFromClipboard(slot, ps, sourceType, sourceRaw, InputService.SlotLayoutOf(pad));
             if (!string.IsNullOrEmpty(ps.SlotShiftActivatorsJson) && copiesWhole)
                 InputService.ApplyShiftLayerSnapshotJson(slot, ps.SlotShiftActivatorsJson);
             PadPage.DropLeftoversOfNewLayers(slot, layersBefore, _vm.Pads);
             if (!string.IsNullOrEmpty(ps.SlotMenusJson) && copiesWhole)
+            {
                 InputService.ApplyMenusSnapshotJson(slot, ps.SlotMenusJson);
+                pad.SettleOpenMenus(pad.Macros, menusBefore);
+            }
             if (!string.IsNullOrEmpty(ps.SlotSetExtrasJson))
                 InputService.ApplySlotSetExtrasJson(slot, ps.SlotSetExtrasJson, copiesWhole, wire);
             MainWindow.ApplySlotMacrosFromClipboard(pad, ps.SlotMacrosJson);
@@ -345,8 +349,10 @@ namespace PadForge.Tests
             var layersBefore = PadPage.DeclaredLayers(pad.PadIndex);
             if (otherSlot && InputService.CopiesWhole(sourceLayout, targetLayout))
             {
+                var menusBefore = pad.SlotMenus();
                 InputService.ReplaceSlotMappingSet(pad.PadIndex, entry.SourceSlot,
                     InputService.WireMoveOf(sourceLayout, targetLayout));
+                pad.SettleOpenMenus(pad.Macros, menusBefore);
                 entry.PadSetting.DeviceScopedMultiSourceRows = null;
             }
             else if (otherSlot && entry.SourceSlot < _vm.Pads.Count)
@@ -2381,26 +2387,33 @@ namespace PadForge.Tests
 
             string copy = Between(window, "private void OnCopySettings(", "private void OnPasteSettings(");
             int profile = At(copy, "ps.SlotProfileId = padVm.ProfileId;");
-            Assert.True(profile < At(copy, "PadForge.Common.ShellLaunch.SetClipboardText(ps.ToJson(copyOutputType, copyIsExtended));"));
+            int macros = At(copy, "ps.SlotMacrosJson = SettingsService.SerializeMacrosToClipboard(macroData.ToArray(), padVm.SlotMenus());");
+            Assert.True(profile < macros
+                && macros < At(copy, "PadForge.Common.ShellLaunch.SetClipboardText(ps.ToJson(copyOutputType, copyIsExtended));"));
 
             string paste = Between(window, "private void OnPasteSettings(", "private void OnCopyMacro(");
             int pasteFrom = At(paste, "var copiedFrom = InputService.ClipboardSlotLayout(ps, srcType, srcIsExtended);");
             int pasteWhole = At(paste, "bool copiesWhole = InputService.CopiesWhole(copiedFrom, targetLayout);");
             int pasteWire = At(paste, "var wire = InputService.WireMoveOf(copiedFrom, targetLayout);");
             int pasteBefore = At(paste, "var layersBefore = PadForge.Views.PadPage.DeclaredLayers(padVm.PadIndex);");
+            int menusBefore = At(paste, "var menusBefore = padVm.SlotMenus();");
             int rows = At(paste, "InputService.ApplySlotRowsFromClipboard(padVm.PadIndex, ps,");
             int layouts = At(paste, "srcType, srcIsExtended, InputService.SlotLayoutOf(padVm));");
             int shift = At(paste, "if (!string.IsNullOrEmpty(ps.SlotShiftActivatorsJson) && copiesWhole)");
             int pasteDrop = At(paste, "PadForge.Views.PadPage.DropLeftoversOfNewLayers(padVm.PadIndex, layersBefore, _viewModel.Pads);");
             int menus = At(paste, "if (!string.IsNullOrEmpty(ps.SlotMenusJson) && copiesWhole)");
+            int menusLand = At(paste, "InputService.ApplyMenusSnapshotJson(padVm.PadIndex, ps.SlotMenusJson);");
+            int stepsSettle = At(paste, "padVm.SettleOpenMenus(padVm.Macros, menusBefore);");
             int extras = At(paste, "InputService.ApplySlotSetExtrasJson(padVm.PadIndex, ps.SlotSetExtrasJson,");
             int extrasMove = At(paste, "copiesWhole, wire);");
+            int macrosLand = At(paste, "ApplySlotMacrosFromClipboard(padVm, ps.SlotMacrosJson);");
             int tuning = At(paste, "_inputService.ApplyPadSettingToCurrentDeviceTranslated(");
             int tuningFrom = At(paste, "targetType, targetIsExtended, copiedFrom: copiedFrom);");
             int perDevice = At(paste, "srcType, srcIsExtended, targetType, targetIsExtended, copiedFrom);");
             Assert.True(pasteFrom < pasteWhole && pasteWhole < pasteWire && pasteWire < pasteBefore
-                && pasteBefore < rows && rows < layouts && layouts < shift && shift < pasteDrop
-                && pasteDrop < menus && menus < extras && extras < extrasMove && extrasMove < tuning
+                && pasteBefore < menusBefore && menusBefore < rows && rows < layouts && layouts < shift && shift < pasteDrop
+                && pasteDrop < menus && menus < menusLand && menusLand < stepsSettle && stepsSettle < extras
+                && extras < extrasMove && extrasMove < macrosLand && macrosLand < tuning
                 && tuning < tuningFrom && tuningFrom < perDevice);
 
             string copyFrom = Between(window, "private void OnCopyFrom(", "internal static void ApplyCopyFromSettings(");
@@ -2409,8 +2422,10 @@ namespace PadForge.Tests
             int sourceLayout = At(copyFrom, "? InputService.SlotLayoutOf(_viewModel.Pads[srcEntry.SourceSlot])");
             int copyBefore = At(copyFrom, "var layersBefore = PadForge.Views.PadPage.DeclaredLayers(padVm.PadIndex);");
             int choice = At(copyFrom, "if (otherSlot && InputService.CopiesWhole(sourceLayout, targetLayout))");
+            int wholeMenus = At(copyFrom, "var menusBefore = padVm.SlotMenus();");
             int whole = At(copyFrom, "InputService.ReplaceSlotMappingSet(padVm.PadIndex, srcEntry.SourceSlot,");
             int wholeMove = At(copyFrom, "InputService.WireMoveOf(sourceLayout, targetLayout));");
+            int wholeSettle = At(copyFrom, "padVm.SettleOpenMenus(padVm.Macros, menusBefore);");
             int translated = At(copyFrom, "InputService.TranslateSlotMappingSet(padVm.PadIndex, srcEntry.SourceSlot,");
             int translatedLayouts = At(copyFrom, "sourceLayout, targetLayout);");
             int sameSlot = At(copyFrom, "InputService.ExtractDeviceScopedRowsForSlot(srcEntry.SourceSlot, srcEntry.InstanceGuid);");
@@ -2418,8 +2433,8 @@ namespace PadForge.Tests
             int apply = At(copyFrom, "ApplyCopyFromSettings(_inputService, _settingsService, padVm, srcEntry,");
             int applyFrom = At(copyFrom, "targetOutputType, targetIsExtended, targetDeviceOverride, otherSlot ? sourceLayout : null);");
             Assert.True(other < targetLayout && targetLayout < sourceLayout && sourceLayout < copyBefore
-                && copyBefore < choice && choice < whole
-                && whole < wholeMove && wholeMove < translated && translated < translatedLayouts
+                && copyBefore < choice && choice < wholeMenus && wholeMenus < whole
+                && whole < wholeMove && wholeMove < wholeSettle && wholeSettle < translated && translated < translatedLayouts
                 && translatedLayouts < sameSlot && sameSlot < copyDrop && copyDrop < apply && apply < applyFrom);
 
             string settings = Between(window, "internal static void ApplyCopyFromSettings(", "internal static string DescribeDriverFailure(");
@@ -2433,6 +2448,68 @@ namespace PadForge.Tests
             int swap = At(step, "else current.Rows = replaced;");
             int reset = At(step, "Common.Input.InputManager.ResetSourceKindRuntimeForSlot(padIndex);");
             Assert.True(owed < swap && swap < reset);
+        }
+
+        // The menus of a slot and the macros that open them.
+
+        /// <summary>A copy on one layout replaces the target's menus, and an
+        /// Open Menu step holds its menu's number (#630). A macro of the
+        /// target's that stays, by Copy From or by a clipboard from before
+        /// macros were in it, keeps the menu of the same kind and name. "Map"
+        /// is not among the new menus, whose number 2 is Magic, so its step
+        /// opens nothing.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void AMacroThatStays_KeepsItsMenu_ThroughACopyOfOtherMenus(bool copyFrom)
+        {
+            Arrange(Xbox, Xbox);
+            void Menus(int slot, params string[] names)
+            {
+                for (int i = 0; i < names.Length; i++)
+                    SettingsManager.SlotMappingSets[slot].Menus.Add(new MenuDefinitionEntry { MenuId = i + 1, Name = names[i] });
+                _vm.Pads[slot].ReloadMenus();
+            }
+            Menus(SourceSlot, "Emotes", "Magic");
+            Menus(TargetSlot, "Magic", "Map");
+            var macro = new MacroItem { Name = "Mine" };
+            macro.Actions.Add(new MacroAction { Type = MacroActionType.OpenMenu, OpenMenuId = 1 });
+            macro.Actions.Add(new MacroAction { Type = MacroActionType.OpenMenu, OpenMenuId = 2 });
+            _vm.Pads[TargetSlot].Macros.Add(macro);
+
+            if (copyFrom) CopyFrom(TargetSlot, SourceSlot);
+            else
+            {
+                var ps = PadSetting.FromJson(Copy(SourceSlot), out var type, out bool raw);
+                ps.SlotMacrosJson = null;
+                Paste(TargetSlot, ps.ToJson(type, raw));
+            }
+
+            Assert.Equal(new[] { "Emotes", "Magic" }, SettingsManager.SlotMappingSets[TargetSlot].Menus.Select(m => m.Name));
+            Assert.Same(macro, Assert.Single(_vm.Pads[TargetSlot].Macros));
+            Assert.Equal(new[] { 2, 3 }, macro.Actions.Select(a => a.OpenMenuId));
+        }
+
+        /// <summary>A Paste of a controller brings its macros with it. On one
+        /// layout its menus come too, and on another the target keeps its
+        /// own.</summary>
+        [Theory]
+        [InlineData(Xbox, 2)]
+        [InlineData(Extended, 1)]
+        public void APastedMacro_OpensTheMenuOfItsName(VirtualControllerType to, int number)
+        {
+            Arrange(Xbox, to);
+            SettingsManager.SlotMappingSets[SourceSlot].Menus.Add(new MenuDefinitionEntry { MenuId = 2, Name = "Magic" });
+            SettingsManager.SlotMappingSets[TargetSlot].Menus.Add(new MenuDefinitionEntry { MenuId = 1, Name = "Magic" });
+            SettingsManager.SlotMappingSets[TargetSlot].Menus.Add(new MenuDefinitionEntry { MenuId = 2, Name = "Map" });
+            var macro = new MacroItem { Name = "Theirs" };
+            macro.Actions.Add(new MacroAction { Type = MacroActionType.OpenMenu, OpenMenuId = 2 });
+            _vm.Pads[SourceSlot].Macros.Add(macro);
+
+            Transfer(copyFrom: false);
+
+            Assert.Equal(number, Assert.Single(_vm.Pads[TargetSlot].Macros).Actions[0].OpenMenuId);
+            Assert.Equal("Magic", SettingsManager.SlotMappingSets[TargetSlot].Menus.Single(m => m.MenuId == number).Name);
         }
 
         // A copied layer and what a layer gone before left.

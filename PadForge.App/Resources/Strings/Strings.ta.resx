@@ -512,7 +512,7 @@
   <data name="Extras_RemotePlay_Description" xml:space="preserve"><value>இந்த PC-யை வேறொரு சாதனத்தில் பார்த்து, கேட்டு, அங்கிருந்தே விளையாடுங்கள். அதில் எதையும் நிறுவ வேண்டாம்.</value></data>
   <data name="Extras_RemotePlay_Enable" xml:space="preserve"><value>தொலை விளையாட்டை இயக்கு</value></data>
   <data name="Extras_RemotePlay_Status_Off" xml:space="preserve"><value>அணைக்கப்பட்டுள்ளது. எந்தச் சாதனமும் இந்த PC-யைப் பார்க்க முடியாது.</value></data>
-  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>எஞ்சின் நிறுத்தப்பட்டுள்ளது. அது தொடங்கும்போது சாதனங்கள் பார்க்கலாம்.</value></data>
+  <data name="Extras_RemotePlay_Status_EngineStopped" xml:space="preserve"><value>இன்ஜின் நிறுத்தப்பட்டுள்ளது. அது தொடங்கும்போது சாதனங்கள் பார்க்கலாம்.</value></data>
   <data name="Extras_RemotePlay_Status_Starting" xml:space="preserve"><value>தொடங்குகிறது…</value></data>
   <data name="Extras_RemotePlay_Status_Paused_Format" xml:space="preserve"><value>இடைநிறுத்தப்பட்டுள்ளது. மீண்டும் தொடங்குவது: {0}.</value></data>
   <data name="Extras_RemotePlay_Status_Watching_Format" xml:space="preserve"><value>இப்போது பார்ப்பவை: {0}.</value></data>
@@ -572,9 +572,9 @@
   <data name="Extras_RemoteLink_PairHowTo" xml:space="preserve"><value>மற்ற PC-யில் PadForge-இல் தொலை இணைப்பை ஆன் செய்யவும். அது இங்கே தோன்றும், இரு திரைகளிலும் ஒரு சிறிய குறியீட்டை ஒப்பிடுவீர்கள்.</value></data>
   <data name="Extras_TouchpadOverlay_LookAndPlace" xml:space="preserve"><value>தோற்றமும் இடமும்</value></data>
   <data name="Extras_TouchpadOverlay_DragHint" xml:space="preserve"><value>நகர்த்த, வலது சுட்டி பொத்தானால் அல்லது மூன்று விரல்களால் இழுக்கவும்.</value></data>
-  <data name="Extras_ScreenOverlay_Number_Format" xml:space="preserve"><value>ஓவர்லே {0}</value></data>
+  <data name="Extras_ScreenOverlay_Number_Format" xml:space="preserve"><value>மேலடுக்கு {0}</value></data>
   <data name="Extras_ScreenOverlay_Shows" xml:space="preserve"><value>காட்டுவது</value></data>
-  <data name="Extras_ScreenOverlay_Footer" xml:space="preserve"><value>வேறொரு நிரல் முன்னணியில் இருக்கும்போது, கிளிக்குகள் ஓவர்லே வழியாகச் செல்லும். PadForge முன்னணியில் இருக்கும்போது, வலது சுட்டி பொத்தானால் இழுக்கவும், அதன் மூலையிலிருந்து அளவை மாற்றவும். ஒரு மேக்ரோ ஓவர்லேயை அதன் எண்ணால் காட்டவோ மறைக்கவோ முடியும்.</value></data>
+  <data name="Extras_ScreenOverlay_Footer" xml:space="preserve"><value>வேறொரு நிரல் முன்னணியில் இருக்கும்போது, கிளிக்குகள் மேலடுக்கு வழியாகச் செல்லும். PadForge முன்னணியில் இருக்கும்போது, வலது சுட்டி பொத்தானால் இழுக்கவும், அதன் மூலையிலிருந்து அளவை மாற்றவும். ஒரு மேக்ரோ மேலடுக்கை அதன் எண்ணால் காட்டவோ மறைக்கவோ முடியும்.</value></data>
   <data name="Extras_Crosshair_Title" xml:space="preserve"><value>குறுக்குக்கோடு</value></data>
   <data name="Extras_Crosshair_Description" xml:space="preserve"><value>மற்ற சாளரங்களுக்கு மேலே காட்சியின் நடுவில் குறுக்குக்கோடுகள்: ஒரு சிலுவை, ஒரு வட்டம், ஒரு புள்ளி அல்லது உங்கள் சொந்தப் படம்.</value></data>
   <data name="Extras_Crosshair_Add" xml:space="preserve"><value>குறுக்குக்கோட்டைச் சேர்</value></data>
@@ -618,7 +618,7 @@
   <data name="Extras_Crosshair_PickColor" xml:space="preserve"><value>நிறத் தேர்வியைக் காட்டு அல்லது மறை</value></data>
   <data name="Extras_Crosshair_Status_NoPicture" xml:space="preserve"><value>காட்ட படம் இல்லை</value></data>
   <data name="Extras_Crosshair_Status_OffDisplay" xml:space="preserve"><value>காட்சிக்கு வெளியே</value></data>
-  <data name="Extras_Crosshair_Footer" xml:space="preserve"><value>குறுக்குக்கோடுகள் சாளர மற்றும் எல்லையற்ற முறை விளையாட்டுகளின் மேல் தெரியும், கிளிக்குகள் அவற்றின் வழியாகச் செல்லும். பிரத்யேக முழுத்திரையில் உள்ள விளையாட்டு அவற்றை மறைக்கும், எனவே அதை சாளர அல்லது எல்லையற்ற முறையில் இயக்கவும். ஒரு மேக்ரோ குறுக்குக்கோட்டை அதன் எண்ணால் காட்டவோ மறைக்கவோ முடியும்.</value></data>
+  <data name="Extras_Crosshair_Footer" xml:space="preserve"><value>குறுக்குக்கோடுகள் சாளர மற்றும் எல்லையற்ற முறை விளையாட்டுகளின் மேல் தெரியும், கிளிக்குகள் அவற்றின் வழியாகச் செல்லும். பிரத்யேக முழுத்திரையில் உள்ள விளையாட்டு அவற்றை மறைக்கும், எனவே அதைச் சாளர அல்லது எல்லையற்ற முறையில் இயக்கவும். ஒரு மேக்ரோ குறுக்குக்கோட்டை அதன் எண்ணால் காட்டவோ மறைக்கவோ முடியும்.</value></data>
   <data name="Extras_Magnifier_Title" xml:space="preserve"><value>பெரிதாக்கி</value></data>
   <data name="Extras_Magnifier_Description" xml:space="preserve"><value>குறிபார்க்கும் கருவி போன்ற ஒரு லென்ஸ், முழுக் காட்சியும் பெரிதாக்கப்பட்டது, அல்லது மற்றதை இருட்டாக்கும் ஒளிக்குவியல்.</value></data>
   <data name="Extras_Magnifier_Show" xml:space="preserve"><value>பெரிதாக்கியைக் காட்டு</value></data>
@@ -654,7 +654,7 @@
   <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>பிரத்யேக முழுத்திரையில் உள்ள விளையாட்டு {1} இல் “{0}” பேடை மறைக்கும். விளையாட்டை சாளர அல்லது எல்லையற்ற முறையில் இயக்கவும்.</value></data>
   <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>பேட் எதுவும் தேர்ந்தெடுக்கப்படவில்லை. பேடுகள் என்பதில் ஒன்றைத் தேர்ந்தெடுக்கவும், அல்லது புதிய பேட் மூலம் ஒன்றை உருவாக்கவும்.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>தேர்ந்தெடுத்த பேட் இல்லை. பேடுகள் என்பதில் வேறொன்றைத் தேர்ந்தெடுக்கவும்.</value></data>
-  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>எஞ்சின் நிறுத்தப்பட்டுள்ளது. அது தொடங்கும்போது பேட் காட்டப்படும்.</value></data>
+  <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>இன்ஜின் நிறுத்தப்பட்டுள்ளது. அது தொடங்கும்போது பேட் காட்டப்படும்.</value></data>
   <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>முதன்மைக் காட்சி</value></data>
   <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>காட்சி {0}</value></data>
   <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>பேடுகள்</value></data>
@@ -927,7 +927,7 @@
   <data name="Automation_Asked_Deactivate" xml:space="preserve"><value>இயல்புநிலை சுயவிவரத்துக்குத் திரும்பு</value></data>
   <data name="Automation_Asked_Query" xml:space="preserve"><value>எந்தச் சுயவிவரம் செயலில் உள்ளது என்று கேள்</value></data>
   <data name="Automation_Asked_Show" xml:space="preserve"><value>சாளரத்தைக் காட்டு</value></data>
-  <data name="Automation_Asked_Hide" xml:space="preserve"><value>சாளரத்தை சிஸ்டம் ட்ரேக்கு அனுப்பு</value></data>
+  <data name="Automation_Asked_Hide" xml:space="preserve"><value>சாளரத்தைச் சிஸ்டம் ட்ரேக்கு அனுப்பு</value></data>
   <data name="Automation_Asked_Minimize" xml:space="preserve"><value>சாளரத்தைச் சிறிதாக்கு</value></data>
   <data name="Automation_Asked_Maximize" xml:space="preserve"><value>சாளரத்தைப் பெரிதாக்கு</value></data>
   <data name="Automation_Asked_Exit" xml:space="preserve"><value>PadForge-ஐ மூடு</value></data>
@@ -1070,7 +1070,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>மேலும் {0}</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{1}-இல் {0}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>{0}-க்குள் பதில் இல்லையெனில் மறுப்பாகக் கருதப்படும்.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>OpenTrack உடனும், தன் UDP வெளியீட்டை அனுப்பும் அல்லது FreeTrack 2.0 பகிர்ந்த நினைவகத்தில் எழுதும் எந்த டிராக்கருடனும், பின்னணியில் ஓர் அமர்வை இயக்கக்கூடிய இந்தக் கணினியிலுள்ள OpenXR ரன்டைமுடனும் வேலை செய்யும்.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>OpenTrack உடனும், OpenTrack-இன் UDP வெளியீட்டை அனுப்பும் அல்லது FreeTrack 2.0 பகிர்ந்த நினைவகத்தில் எழுதும் எந்த டிராக்கருடனும், பின்னணியில் ஓர் அமர்வை இயக்கக்கூடிய இந்தக் கணினியிலுள்ள OpenXR ரன்டைமுடனும் வேலை செய்யும்.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Logitech G-விசைகளைப் படி</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Logitech G-key SDK வழியாக G-விசைகளைப் படிக்கிறது. Logitech Gaming Software 8.55 அல்லது அதற்குப் பிந்தைய பதிப்பு இயங்கிக்கொண்டிருக்க வேண்டும். அந்த மென்பொருளில், PadForge சுயவிவரத்தில் உள்ள ஒவ்வொரு விசையின் மீதும் G-key கட்டளையை இழுத்து விடவும். அந்தச் சுயவிவரத்தை நிலையானதாக (Persistent) அமைக்கவும், இல்லையெனில் PadForge சாளரம் முன்னால் இருக்கும்போது மட்டுமே விசைகள் PadForge-ஐ வந்தடையும். G600 அல்லது G300 சுட்டியாக இருந்தால், அது ஆன்-போர்டு நினைவகப் பயன்முறையிலிருந்தும் வெளியே இருக்க வேண்டும்.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>இந்தக் கணினியில் Logitech G-key SDK இல்லை. இது Logitech Gaming Software 8.55 அல்லது அதற்குப் பிந்தைய பதிப்புடன் நிறுவப்படும்.</value></data>
@@ -1223,7 +1223,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>மூடு என்பதைக் கிளிக் செய்தாலும் Alt+F4 அழுத்தினாலும் PadForge இயங்கிக்கொண்டே இருக்கும். வெளியேற, சிஸ்டம் டிரே மெனுவில் உள்ள வெளியேறு என்பதைப் பயன்படுத்தவும்.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>சாளரத்தைச் சிறிதாக்கும்போது PadForge-ஐப் பணிப்பட்டியில் அல்லாமல் அறிவிப்புப் பகுதியில் வைத்திருக்கும்.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge தொடங்கும்போது சாளரம் சிஸ்டம் டிரேயில் இருக்கும், சிஸ்டம் டிரேக்குச் சிறிதாக்கு அணைந்திருந்தால் டாஸ்க்பாரில் சிறிதாக்கப்பட்டிருக்கும். அது வழக்கம்போல் இயங்கி மேப் செய்யும்.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>நீங்கள் Windows-இல் உள்நுழையும்போது PadForge-ஐத் தானாகத் தொடங்கும். இது இயக்கத்தில் இருக்கும்போது, ஒரு குறுக்குவழி, ஸ்கிரிப்ட் அல்லது வேறொரு நிரலிலிருந்தும் Windows-இன் கேள்வி இல்லாமல் PadForge தொடங்கும்.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>நீங்கள் Windows-இல் உள்நுழையும்போது PadForge-ஐத் தானாகத் தொடங்கும்.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge {0} இலிருந்து இயங்குகிறது.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge-ஆல் ஒரு நேரத்தில் ஒரு நகலை மட்டும் இயங்க வைக்கும் பூட்டை உருவாக்க முடியவில்லை, எனவே அது தொடங்கவில்லை.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>சிஸ்டம் டிரேயில் எப்போதும் காட்டு</value></data>
@@ -1688,11 +1688,11 @@
   <data name="FlydigiScreen_Fit_Stretch" xml:space="preserve"><value>திரைக்கு இழு</value></data>
   <data name="FlydigiScreen_PictureFilter" xml:space="preserve"><value>படங்கள் (*.png, *.jpg, *.bmp, *.gif)|*.png;*.jpg;*.jpeg;*.bmp;*.gif|அனைத்துக் கோப்புகள் (*.*)|*.*</value></data>
   <data name="FlydigiScreen_Send" xml:space="preserve"><value>அனுப்பு</value></data>
-  <data name="FlydigiScreen_Size_Format" xml:space="preserve"><value>பிரேம்கள்: {0}. அனுப்ப சுமார் {1} ஆகும்.</value></data>
-  <data name="FlydigiScreen_Cut_Format" xml:space="preserve"><value>கட்டுப்படுத்தி அதிகபட்சம் {0} பிரேம்களையே ஏற்கும், எனவே கடைசி {1} விடப்பட்டன.</value></data>
-  <data name="FlydigiScreen_Cut_One_Format" xml:space="preserve"><value>கட்டுப்படுத்தி அதிகபட்சம் {0} பிரேம்களையே ஏற்கும், எனவே கடைசி ஒன்று விடப்பட்டது.</value></data>
-  <data name="FlydigiScreen_Note_Serial" xml:space="preserve"><value>கட்டுப்படுத்தியை கேபிள் மூலம் இணைக்கவும். படம் சென்ற சுமார் 15 விநாடிகளுக்குப் பிறகு அது தானாக மறுதொடங்கும்.</value></data>
-  <data name="FlydigiScreen_Note_Apex4" xml:space="preserve"><value>கட்டுப்படுத்தியை கேபிள் மூலம் இணைக்கவும். அனுப்புவதற்காக PadForge அதை Xbox பயன்முறைக்கு மாற்றி, Windows இன் Xbox இயக்கியிலிருந்து WinUSB க்கு நகர்த்தும், பின்னர் இரண்டையும் மீண்டும் முன்பு போல வைக்கும்.</value></data>
+  <data name="FlydigiScreen_Size_Format" xml:space="preserve"><value>ஃப்ரேம்கள்: {0}. அனுப்ப சுமார் {1} ஆகும்.</value></data>
+  <data name="FlydigiScreen_Cut_Format" xml:space="preserve"><value>கட்டுப்படுத்தி அதிகபட்சம் {0} ஃப்ரேம்களையே ஏற்கும், எனவே கடைசி {1} விடப்பட்டன.</value></data>
+  <data name="FlydigiScreen_Cut_One_Format" xml:space="preserve"><value>கட்டுப்படுத்தி அதிகபட்சம் {0} ஃப்ரேம்களையே ஏற்கும், எனவே கடைசி ஒன்று விடப்பட்டது.</value></data>
+  <data name="FlydigiScreen_Note_Serial" xml:space="preserve"><value>கட்டுப்படுத்தியைக் கேபிள் மூலம் இணைக்கவும். படம் சென்ற சுமார் 15 விநாடிகளுக்குப் பிறகு அது தானாக மறுதொடங்கும்.</value></data>
+  <data name="FlydigiScreen_Note_Apex4" xml:space="preserve"><value>கட்டுப்படுத்தியைக் கேபிள் மூலம் இணைக்கவும். அனுப்புவதற்காக PadForge அதை Xbox பயன்முறைக்கு மாற்றி, Windows இன் Xbox இயக்கியிலிருந்து WinUSB க்கு நகர்த்தும், பின்னர் இரண்டையும் மீண்டும் முன்பு போல வைக்கும்.</value></data>
   <data name="FlydigiScreen_Apex4Confirm" xml:space="preserve"><value>PadForge கட்டுப்படுத்தியை Xbox பயன்முறைக்கு மாற்றி, அனுப்புவதற்காக WinUSB க்கு நகர்த்தும், பின்னர் அதை Windows இன் Xbox இயக்கிக்கே திருப்பிக் கொடுத்து DInput பயன்முறைக்கு மாற்றும். முதலில் மற்ற எல்லா Xbox 360 கட்டுப்படுத்திகளையும் துண்டிக்கவும். இப்போது அனுப்பவா?</value></data>
   <data name="FlydigiScreen_Step_Starting" xml:space="preserve"><value>தொடங்குகிறது…</value></data>
   <data name="FlydigiScreen_Step_Switching" xml:space="preserve"><value>கட்டுப்படுத்தியை மாற்றுகிறது…</value></data>
@@ -1704,7 +1704,7 @@
   <data name="FlydigiScreen_Step_HandingBack" xml:space="preserve"><value>கட்டுப்படுத்தியை Windows இடம் திருப்பிக் கொடுக்கிறது…</value></data>
   <data name="FlydigiScreen_Done_Serial" xml:space="preserve"><value>அனுப்பப்பட்டது. கட்டுப்படுத்தி மறுதொடங்கிய பிறகு படத்தைக் காட்டும்.</value></data>
   <data name="FlydigiScreen_Done_Apex4" xml:space="preserve"><value>அனுப்பப்பட்டது. கட்டுப்படுத்தி படத்தைக் காட்டுகிறது.</value></data>
-  <data name="FlydigiScreen_Fail_NotWired" xml:space="preserve"><value>கட்டுப்படுத்தியை கேபிள் மூலம் இணைக்கவும். அதன் திரை USB வழியாக மட்டுமே படத்தை ஏற்கும்.</value></data>
+  <data name="FlydigiScreen_Fail_NotWired" xml:space="preserve"><value>கட்டுப்படுத்தியைக் கேபிள் மூலம் இணைக்கவும். அதன் திரை USB வழியாக மட்டுமே படத்தை ஏற்கும்.</value></data>
   <data name="FlydigiScreen_Fail_NoPort" xml:space="preserve"><value>திரையின் போர்ட் தோன்றவில்லை. கட்டுப்படுத்தியை அதன் சொந்த சுவிட்சால் அணைத்து இயக்கி, கேபிள் மூலம் இணைத்து, மீண்டும் அனுப்பவும்.</value></data>
   <data name="FlydigiScreen_Fail_SeveralPorts" xml:space="preserve"><value>ஒன்றுக்கு மேற்பட்ட கட்டுப்படுத்தித் திரைகள் படத்துக்காகக் காத்திருக்கின்றன. மற்றவற்றைத் துண்டித்து மீண்டும் அனுப்பவும்.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpen" xml:space="preserve"><value>திரையின் போர்ட் திறக்கவில்லை. Flydigi Space Station ஐ மூடி மீண்டும் அனுப்பவும்.</value></data>
@@ -1716,7 +1716,7 @@
   <data name="FlydigiScreen_Fail_BindFailed" xml:space="preserve"><value>Windows கட்டுப்படுத்தியை WinUSB க்கு நகர்த்தவில்லை, எனவே எதுவும் அனுப்பப்படவில்லை. அதை அதன் சொந்த சுவிட்சால் மீண்டும் DInput பயன்முறைக்கு மாற்றவும்.</value></data>
   <data name="FlydigiScreen_Fail_Canceled" xml:space="preserve"><value>நிறுத்தப்பட்டது. மீண்டும் அனுப்பும் முன் கட்டுப்படுத்தியை அதன் சொந்த சுவிட்சால் அணைத்து இயக்கவும்.</value></data>
   <data name="FlydigiScreen_Fail_PortDidNotOpenPlain" xml:space="preserve"><value>திரையின் போர்ட் திறக்கவில்லை, எனவே எதுவும் அனுப்பப்படவில்லை. கட்டுப்படுத்தியை அதன் சொந்த சுவிட்சால் அணைத்து இயக்கி மீண்டும் அனுப்பவும்.</value></data>
-  <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>இந்தக் கட்டுப்படுத்தியின் திரை தாங்கும் அளவைவிட படத்தில் அதிக பிரேம்கள் உள்ளன.</value></data>
+  <data name="FlydigiScreen_Fail_TooManyFrames" xml:space="preserve"><value>இந்தக் கட்டுப்படுத்தியின் திரை தாங்கும் அளவைவிட படத்தில் அதிக ஃப்ரேம்கள் உள்ளன.</value></data>
   <data name="FlydigiScreen_Fail_Busy" xml:space="preserve"><value>ஒரு படம் ஏற்கெனவே இந்தக் கட்டுப்படுத்திக்கு அனுப்பப்பட்டுக் கொண்டிருக்கிறது. அது முடியும் வரை காத்திருக்கவும்.</value></data>
   <data name="FlydigiScreen_Fail_BadAddress" xml:space="preserve"><value>PadForge எழுதாத ஒரு முகவரியில் திரை படத்தைக் கேட்டது, எனவே எதுவும் அனுப்பப்படவில்லை. கட்டுப்படுத்தியை அதன் சொந்த சுவிட்சால் அணைத்து இயக்கி மீண்டும் அனுப்பவும்.</value></data>
   <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>படம் அனுப்பப்பட்டது, ஆனால் கட்டுப்படுத்தி DInput பயன்முறைக்குத் திரும்பவில்லை. அதன் சொந்த சுவிட்சால் மீண்டும் மாற்றவும்.</value></data>
@@ -1824,7 +1824,7 @@
   <data name="Devices_More_TestInputs" xml:space="preserve"><value>ஒவ்வொரு அச்சு, பொத்தான், சென்சார்</value></data>
   <data name="Devices_More_ScriptNames" xml:space="preserve"><value>ஸ்கிரிப்ட்கள் பயன்படுத்தும் பெயர்களில் அதன் கட்டுப்பாடுகள்</value></data>
   <data name="Devices_Pressed_Format" xml:space="preserve"><value>அழுத்தப்பட்டவை: {0}</value></data>
-  <data name="Devices_Details_FoldHint" xml:space="preserve"><value>IDகள், பாதை, திறன்கள், Raw ஜாய்ஸ்டிக் பயன்முறையை கட்டாயப்படுத்து</value></data>
+  <data name="Devices_Details_FoldHint" xml:space="preserve"><value>IDகள், பாதை, திறன்கள், Raw ஜாய்ஸ்டிக் பயன்முறையைக் கட்டாயப்படுத்து</value></data>
   <data name="Devices_Details_FoldHintShort" xml:space="preserve"><value>IDகள், பாதை, திறன்கள்</value></data>
   <data name="Devices_CopyDetails" xml:space="preserve"><value>விவரங்களை நகலெடு</value></data>
   <data name="Devices_Detail_Product" xml:space="preserve"><value>தயாரிப்பு</value></data>
@@ -2071,8 +2071,8 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>ஒளியமைப்பு</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>ஒளியமைப்பு</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>ஒதுக்கப்பட்ட இயற்பியல் கட்டுப்படுத்தியில் லைட்பாரின் அடிப்படை நிறத்தையும் ஆடியோ நடத்தையையும் அமைக்கவும். கேம் எழுதுபவை எப்போதும் முன்னுரிமை பெறும். எந்த கேமும் லைட்பாரை இயக்காதபோது பயனர் அமைப்புகள் பொருந்தும்.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>பிளேயர் எண் என அமைக்கப்பட்டிருக்கும்போது, பேட் ஓய்வில் இருக்கையில் அதன் மெய்நிகர் கட்டுப்படுத்தியின் பிளேயர் அடையாளத்தைக் காட்டும்: லைட்பாரில் Sony பிளேயர் நிறம் (1 நீலம், 2 சிவப்பு, 3 பச்சை, 4 இளஞ்சிவப்பு), DualSense-இல் அதற்குப் பொருந்தும் பிளேயர் புள்ளிகள். ஒரே மெய்நிகர் கட்டுப்படுத்தியில் உள்ள ஒவ்வொரு சாதனமும் அதே எண்ணைக் காட்டும். ஒரு கேம் ஒளியமைப்பை எழுதும்போதெல்லாம் அது பொறுப்பேற்கும். இங்கே அமைக்கும் வேறு எந்தப் பயன்முறையும் பிளேயர் நிறத்தை மாற்றும், ஆஃப் என்பது விளக்கை முழுவதுமாக அணைக்கும்.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>ஒதுக்கப்பட்ட இயற்பியல் கட்டுப்படுத்தியில் லைட்பாரின் அடிப்படை நிறத்தையும் ஆடியோ நடத்தையையும் அமைக்கவும். எந்த கேமும் லைட்பாரை இயக்காதபோது பயனர் அமைப்புகள் பொருந்தும்.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>பிளேயர் எண் என அமைக்கப்பட்டிருக்கும்போது, பேட் ஓய்வில் இருக்கையில் அதன் மெய்நிகர் கட்டுப்படுத்தியின் பிளேயர் அடையாளத்தைக் காட்டும்: லைட்பாரில் Sony பிளேயர் நிறம் (1 நீலம், 2 சிவப்பு, 3 பச்சை, 4 இளஞ்சிவப்பு), DualSense-இல் அதற்குப் பொருந்தும் பிளேயர் புள்ளிகள். ஒரே மெய்நிகர் கட்டுப்படுத்தியில் உள்ள ஒவ்வொரு சாதனமும் அதே எண்ணைக் காட்டும். இங்கே அமைக்கும் வேறு எந்தப் பயன்முறையும் பிளேயர் நிறத்தை மாற்றும், ஆஃப் என்பது விளக்கை முழுவதுமாக அணைக்கும்.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>இந்த மெய்நிகர் கட்டுப்படுத்தி, DualSense லைட்பாரில் உள்ள அதே பயன்முறைகளைக் கொண்டு சாதனத்தை ஒளிரச் செய்யும், அவை இந்தக் கட்டுப்படுத்திக்கு மட்டும் இங்கே அமைக்கப்படும். PlayStation மெய்நிகர் கட்டுப்படுத்தியில், லைட்பாரை எழுதும் கேம், DualSense-இல் செய்வது போலவே பொறுப்பேற்கும்.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>இந்தச் சாதனத்தின் ஒளியமைப்பைக் கட்டுப்படுத்து</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>ஒளியமைப்புக் கட்டுப்பாடு</value></data>
@@ -2125,7 +2125,7 @@
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>மவுஸ்பேடுகள், ஹெட்செட்டுகள், ஹெட்செட் ஸ்டாண்டுகள்</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>கேம்கள் ஒளியமைப்பை எழுதும்போதெல்லாம் அவை பொறுப்பேற்கும்.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>கேமின் நிறத்தை வைத்திரு</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>ஒரு கேம் அமைத்த ஒளியமைப்பை இந்தச் சாதனம் எவ்வளவு நேரம் வைத்திருக்கும் என்பது, ரம்பிள் உட்பட கேமின் எந்த வகையான கடைசி வெளியீட்டிலிருந்தும் கணக்கிடப்படும். அதன்பின் பிளேயர் நிறம் திரும்பும். "கேம் மூடும் வரை" என்பது கேமின் நிரல் முடியும் வரை அதை வைத்திருக்கும். அது எந்த நிரல் என்று PadForge-ஆல் கண்டறிய முடியாவிட்டால், அதை 15 வினாடிகள் வைத்திருக்கும்.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>ஒரு கேம் அமைத்த ஒளியமைப்பை இந்தச் சாதனம் எவ்வளவு நேரம் வைத்திருக்கும் என்பது, ரம்பிள் உட்பட கேமின் எந்த வகையான கடைசி வெளியீட்டிலிருந்தும் கணக்கிடப்படும். அதன்பின் பிளேயர் நிறம் திரும்பும். "கேம் மூடும் வரை" என்பது கேமின் நிரல் இயங்கும் வரையும், கேமின் கடைசி வெளியீட்டுக்குப் பிறகு குறைந்தது 15 வினாடிகளுக்கும் அதை வைத்திருக்கும். அது எந்த நிரல் என்று PadForge-ஆல் கண்டறிய முடியாவிட்டால், ஒளியமைப்பு அந்த 15 வினாடிகளுக்கு இருக்கும்.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>கேம் மூடும் வரை</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>ஆறு இலக்க ஹெக்ஸ் நிறத்தை (RRGGBB அல்லது #RRGGBB) உள்ளிட்டு, பயன்படுத்த Enter-ஐ அழுத்தவும் அல்லது வெளியே கிளிக் செய்யவும்.</value></data>
@@ -3082,14 +3082,14 @@
   <data name="Pad_Touchpad_SwipeHapticsEnabled" xml:space="preserve"><value>ஸ்வைப் ஹாப்டிக்ஸை இயக்கு</value></data>
   <data name="Pad_Touchpad_SwipeHapticsEnabled_Tooltip" xml:space="preserve"><value>இந்தப் பேடில் விரல் ஒரு குறிப்பிட்ட தூரம் நகரும் ஒவ்வொரு முறையும் ஒரு குறுகிய ஹாப்டிக் டிக்கை இயக்கும். விரலை வைப்பதோ பேடைக் கிளிக் செய்வதோ ஒருபோதும் டிக் செய்யாது. இயல்பாக ஆஃப்.</value></data>
   <data name="Pad_Touchpad_SwipeHapticsIntensity" xml:space="preserve"><value>துடிப்புத் தீவிரம்</value></data>
-  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>ஒவ்வொரு டிக்கின் வலிமை. 100% என்றால் Steam Controller 2026 தனது சொந்த டிக்கைப் போலவே வலுவாக டிக் செய்யும். DualSense அல்லது DualShock 4-இல், டிக் மோட்டார்களை கேம் அதிர்வுடன் பகிர்ந்துகொள்ளும், இரண்டில் வலிமையானதே இயங்கும்.</value></data>
+  <data name="Pad_Touchpad_SwipeHapticsIntensity_Tooltip" xml:space="preserve"><value>ஒவ்வொரு டிக்கின் வலிமை. 100% என்றால் Steam Controller 2026 தனது சொந்த டிக்கைப் போலவே வலுவாக டிக் செய்யும். DualSense அல்லது DualShock 4-இல், டிக் மோட்டார்களைக் கேம் அதிர்வுடன் பகிர்ந்துகொள்ளும், இரண்டில் வலிமையானதே இயங்கும்.</value></data>
   <data name="Pad_Touchpad_ClickHaptics_Header" xml:space="preserve"><value>கிளிக் ஹாப்டிக்ஸ்</value></data>
   <data name="Pad_ClickHaptics_FoldHint" xml:space="preserve"><value>பேட் கீழே செல்லும்போதும் மேலே வரும்போதும் ஒரு கிளிக்</value></data>
   <data name="Pad_Touchpad_ClickHaptics_Subtitle" xml:space="preserve"><value>இந்த டச்பேட் அழுத்தப்படும்போதும் விடப்படும்போதும், ஒரு பொத்தானைப் போல, கட்டுப்படுத்தியின் ஹாப்டிக்ஸில் ஒரு கிளிக்கை இயக்கும். PadForge படிக்கும்போது Steam Deck-இன் மற்றும் Steam Controller 2026-இன் பேடுகள் தாமாக எந்தக் கிளிக்கையும் தருவதில்லை, எனவே இது அழுத்தத்திற்கு அதன் உணர்வைத் திருப்பித் தருகிறது.</value></data>
   <data name="Pad_Touchpad_ClickHapticsEnabled" xml:space="preserve"><value>கிளிக் ஹாப்டிக்ஸை இயக்கு</value></data>
   <data name="Pad_Touchpad_ClickHapticsEnabled_Tooltip" xml:space="preserve"><value>இந்தப் பேட் அழுத்தப்படும்போது ஒரு கிளிக்கையும், விடப்படும்போது ஒரு கிளிக்கையும் இயக்கும். இயல்பாக ஆஃப்.</value></data>
   <data name="Pad_Touchpad_ClickHapticsIntensity" xml:space="preserve"><value>கிளிக் தீவிரம்</value></data>
-  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>ஒவ்வொரு கிளிக்கின் வலிமை. 100% என்றால் Steam Controller 2026 தனது சொந்தக் கிளிக்கைப் போலவே வலுவாகக் கிளிக் செய்யும். DualSense அல்லது DualShock 4-இல், கிளிக் மோட்டார்களை கேம் அதிர்வுடன் பகிர்ந்துகொள்ளும், இரண்டில் வலிமையானதே இயங்கும்.</value></data>
+  <data name="Pad_Touchpad_ClickHapticsIntensity_Tooltip" xml:space="preserve"><value>ஒவ்வொரு கிளிக்கின் வலிமை. 100% என்றால் Steam Controller 2026 தனது சொந்தக் கிளிக்கைப் போலவே வலுவாகக் கிளிக் செய்யும். DualSense அல்லது DualShock 4-இல், கிளிக் மோட்டார்களைக் கேம் அதிர்வுடன் பகிர்ந்துகொள்ளும், இரண்டில் வலிமையானதே இயங்கும்.</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Header" xml:space="preserve"><value>செயற்கை அழுத்தம்</value></data>
   <data name="Pad_SyntheticPressure_FoldHint" xml:space="preserve"><value>தொடுதலை முழுவதுமாகத் தெரிவிக்கும் பேடுகளுக்கான அழுத்தம்</value></data>
   <data name="Pad_Touchpad_SyntheticPressure_Subtitle" xml:space="preserve"><value>தொடுதலை முழு அழுத்தமாகத் தெரிவிக்கும் பேடுகளில் (DualShock 4, DualSense, Steam Controller 2015) DualShock 2 / DualShock 3 அழுத்தப் பொத்தான்களை உருவகப்படுத்தும். இயக்கத்தில் இருக்கும்போது, இந்தச் சாதனத்தின் அழுத்த மேப்பிங் மூலங்கள், தொடுதல் இல்லாததை 0% என்றும், ஓய்வான தொடுதலைத் தொடு அழுத்த நிலை என்றும், பேட் கிளிக்கை 100% என்றும் படிக்கும்.</value></data>
@@ -3263,9 +3263,9 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>முடுக்கம்</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>வீதத்தைச் சார்ந்த கெயின். 0 = ஆஃப் (நேரியல் அளவுமாற்றம்). அதிக மதிப்புகள் மெதுவான அசைவுகளை மாற்றமின்றி அனுப்பி, வேகமான அசைவுகளைப் பெருக்கும். துல்லியமான குறிவைப்பையும் விரைவான திருப்பங்களையும் இணைக்கப் பயன்படும்.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>வெளியீட்டு வளைவு</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>துலங்கலை மறுவடிவமைக்கும். நேரியல் = மாற்றமின்றி. தீவிரமானது = x² (மெதுவானது மெதுவாகவே இருக்கும், வேகமானது பெருகும்). தளர்வானது = √x (மெதுவானது பெருகும், வேகமானது நிறைவடையும்). அகலம் / மிக அகலம் (ExtraWide) ஆகியவை தீவிரமானதற்கும் நிறைவடைந்ததற்கும் இடையில் இருக்கும். முடுக்கத்துடன் சேர்ந்து செயல்படும்.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>துலங்கலை மறுவடிவமைக்கும். நேரியல் = மாற்றமின்றி. தீவிரமானது = x² (மெதுவானது மெதுவாகவே இருக்கும், வேகமானது பெருகும்). தளர்வானது = √x (மெதுவானது பெருகும், வேகமானது நிறைவடையும்). அகலம் / மிக அகலம் ஆகியவை தீவிரமானதற்கும் நிறைவடைந்ததற்கும் இடையில் இருக்கும். முடுக்கத்துடன் சேர்ந்து செயல்படும்.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>அலகுகள்</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>உணர்திறன் அலகின் காட்சி. பெருக்கி என்பது உள் × அளவுகோல் (1 = அடிப்படை). திரைத் திருப்பத்துக்கான டிகிரிகள் (DegPerScreenTurn) என்பது Steam பாணி: ஒரு முழுத் திரைத் திருப்பத்துக்கு இயற்பியல் கட்டுப்படுத்தி சுழல வேண்டிய டிகிரிகள்.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>உணர்திறன் அலகின் காட்சி. பெருக்கி என்பது உள் × அளவுகோல் (1 = அடிப்படை). திரைத் திருப்பத்துக்கான டிகிரிகள் என்பது Steam பாணி: ஒரு முழுத் திரைத் திருப்பத்துக்கு இயற்பியல் கட்டுப்படுத்தி சுழல வேண்டிய டிகிரிகள்.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>எளிய குறிவைப்பு வரம்பு</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>இந்தச் செயல்படுத்தும் ஸ்டிக்கின் விலகலுக்கு (0–100%) கீழே கைரோ வெளியீடு பூஜ்ஜியமாக்கப்படும். 0 = எப்போதும் ஆன். Steam-இன் "குறிவைக்கும்போது கைரோ செயல்படும்" உணர்வு. பயனர் அந்த ஸ்டிக்கை வரம்பைத் தாண்டித் தள்ளும்போது மட்டுமே கைரோ செயல்படும்.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>கைரோ</value></data>
@@ -3517,7 +3517,7 @@
   <data name="Mapping_Preview_Waits_Format" xml:space="preserve"><value>{0} பிடித்திருக்கும்போது நகரும்.</value></data>
   <data name="Devices_MouseDpi" xml:space="preserve"><value>சுட்டி DPI</value></data>
   <data name="Devices_MouseDpi_Tooltip" xml:space="preserve"><value>இந்தச் சுட்டி நகரும் ஒவ்வொரு அங்குலத்துக்கும் தெரிவிக்கும் எண்ணிக்கைகள், அதன் தயாரிப்பாளரின் மென்பொருள் அமைத்தபடி.</value></data>
-  <data name="Devices_MouseDpi_Note" xml:space="preserve"><value>DPI அமைக்கப்பட்டால், சுட்டிப் பயணம் தன் பயணத்தை சென்டிமீட்டரிலும் காட்டும். 0 என்றால் அமைக்கப்படவில்லை.</value></data>
+  <data name="Devices_MouseDpi_Note" xml:space="preserve"><value>DPI அமைக்கப்பட்டால், சுட்டிப் பயணம் தன் பயணத்தைச் சென்டிமீட்டரிலும் காட்டும். 0 என்றால் அமைக்கப்படவில்லை.</value></data>
   <data name="Mapping_IrPointerX" xml:space="preserve"><value>IR சுட்டிக்குறி X</value></data>
   <data name="Mapping_IrPointerY" xml:space="preserve"><value>IR சுட்டிக்குறி Y</value></data>
   <data name="Mapping_JoyConIrBrightness" xml:space="preserve"><value>IR ஒளிர்வு</value></data>
@@ -4451,7 +4451,7 @@ PadForge-ஆல் PadForge.exe அருகில் உள்ள crash.log இ
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>தொகுப்புக்கான ஒலிக் கோப்புகளைத் தேர்ந்தெடு</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>மேக்ரோ</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>இந்தக் கலம் தூண்டும் மேக்ரோ. கலம் தூண்டப்பட்டிருக்கும்போது மேக்ரோவின் சொந்தத் தூண்டல் பயன்முறை பொருந்தும்.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>இந்தக் கலம் திறக்கும் மெனு. இந்த மெனு மூடும், தேர்ந்தெடுத்த மெனு அதன் திறக்கும் உள்ளீடு அழுத்தப்பட்டது போலத் திறக்கும். தேர்ந்தெடுத்த மெனு அதன் சொந்த அமைப்புகளின்படி மூடும். அதன் அடுக்கு செயலில் இல்லாதபோது, கலம் எதுவும் செய்யாது.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>இந்தக் கலம் திறக்கும் மெனு. இந்த மெனு மூடும், தேர்ந்தெடுத்த மெனு அதன் திறக்கும் உள்ளீடு அழுத்தப்பட்டது போலத் திறக்கும். தேர்ந்தெடுத்த மெனு அதன் சொந்த அமைப்புகளின்படி மூடும். அதன் அடுக்கு செயலில் இல்லாதபோது, கலம் எதுவும் செய்யாது. ஆரவழி வளையம், தொடு கட்டம் அல்லது ஹாட்பார், இந்த ஸ்லாட்டில் உள்ள ஒரு சாதனத்தால் அதைச் செலுத்த முடியும்போது மட்டுமே திறக்கும்.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>இந்தக் கலத்தின் ஐகானைத் தேர்ந்தெடுக்கவும்: ஓர் ஈமோஜி, ஐகான் தொகுப்பிலிருந்து ஓர் உருப்படி, அல்லது ஒரு படக் கோப்பு.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>ஐகான் இல்லை</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>ஓர் ஐகானைத் தேர்ந்தெடு</value></data>
@@ -4635,7 +4635,7 @@ PadForge-ஆல் PadForge.exe அருகில் உள்ள crash.log இ
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>MCP C# SDK கட்டமைக்கப்பட்டுள்ள Microsoft.Extensions.AI.Abstractions, Logging.Abstractions மற்றும் DependencyInjection.Abstractions, Microsoft வழங்கியது.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>தொலை விளையாட்டு மேற்கோள்கள்</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>தொலை விளையாட்டு படத்தையும் ஒலியையும் எப்படி அனுப்புகிறது, உள்ளீட்டை எப்படிப் பெறுகிறது, எப்படி இணைகிறது என்பது இவற்றிலிருந்து படிக்கப்பட்டது: Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) மற்றும் அதன் nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause), ZeroTier (MPL-2.0). ஆவணமாக மட்டும், எந்தக் குறியீடும் சேர்க்கப்படவில்லை.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>தொலை விளையாட்டு படத்தையும் ஒலியையும் எப்படி அனுப்புகிறது, உள்ளீட்டை எப்படிப் பெறுகிறது, எப்படி இணைகிறது என்பது இவற்றிலிருந்து படிக்கப்பட்டது: Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) மற்றும் அதன் nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause), ZeroTier (MPL-2.0). ஆவணமாக மட்டும், எந்தக் குறியீடும் சேர்க்கப்படவில்லை.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner மேற்கோள்கள்</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>RivaTuner Statistics Server வழியாகக் காட்டப்படும் மேலடுக்குகள், RivaTuner SDK-இன் RTSSSharedMemory.h (உரிமம் வெளியிடப்படவில்லை) அமைப்பில் எழுதப்பட்டவை, CapFrameX (MIT) மற்றும் RTSSSharedMemoryNET (LGPL-3.0) அதை எழுதுவது போலவும், Handheld Companion மற்றும் steam-deck-tools (CC BY-NC-SA 4.0) அதை இயக்குவது போலவும். ஆவணமாக மட்டும், எந்தக் குறியீடும் சேர்க்கப்படவில்லை.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>நிரல் கையொப்பமிட்டவர் மேற்கோள்கள்</value></data>
@@ -4912,7 +4912,7 @@ PadForge-ஆல் PadForge.exe அருகில் உள்ள crash.log இ
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>{0} அடுக்குக்கு மாறு</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>இந்த ஸ்லாட்டைத் தேர்ந்தெடுத்த ஷிஃப்ட் அடுக்குக்கு மாற்றும். மற்றொரு மாற்றம், தாழ்ப்பாள் அல்லது சுழற்சிச் செயல்படுத்தி, அல்லது சுயவிவர மாற்றம் நிகழும் வரை அடுக்கு செயலில் இருக்கும். அடிப்படை என்பது அடிப்படை அடுக்குக்குத் திரும்பும். அதே பொத்தான் ஒவ்வொரு அடுக்கிலும் வெவ்வேறு விதமாக மாற வேண்டுமென்றால், மேலே இந்த மேக்ரோவை ஓர் அடுக்குக்கு மட்டும் என வரையறுக்கவும்.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>மெனுவைத் திற: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>இந்த ஸ்லாட்டின் மெனுக்களில் ஒன்றை, அதன் திறக்கும் உள்ளீடு அழுத்தப்பட்டது போலத் திறக்கும். இந்த ஸ்லாட்டில் திறந்திருந்த மெனு மூடும், புதிய மெனு அதன் சொந்த அமைப்புகளின்படி மூடும். அதன் அடுக்கு செயலில் இல்லாதபோது, எதுவும் நடக்காது.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>இந்த ஸ்லாட்டின் மெனுக்களில் ஒன்றை, அதன் திறக்கும் உள்ளீடு அழுத்தப்பட்டது போலத் திறக்கும். இந்த ஸ்லாட்டில் திறந்திருந்த மெனு மூடும், புதிய மெனு அதன் சொந்த அமைப்புகளின்படி மூடும். அதன் அடுக்கு செயலில் இல்லாதபோது, எதுவும் நடக்காது. ஆரவழி வளையம், தொடு கட்டம் அல்லது ஹாட்பார், இந்த ஸ்லாட்டில் உள்ள ஒரு சாதனத்தால் அதைச் செலுத்த முடியும்போது மட்டுமே திறக்கும்.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide பொத்தான் LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Guide அல்லது Home பொத்தானின் ஒளிர்வு</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>ஒளிரும் Guide அல்லது Home பொத்தானின் ஒளிர்வு. Xbox One மற்றும் அதற்குப் பிந்தைய கட்டுப்படுத்திகள் இதை USB வழியாக ஏற்கும். 2015 Steam Controller இதை எந்த இணைப்பிலும் ஏற்கும், எல்லா Steam Controller-களும் ஒரே ஒளிர்வைப் பகிரும். Switch Pro Controller-களும் வலது Joy-Con-களும் (தனியாக, இணைசேர்ந்து, அல்லது சார்ஜிங் கிரிப்பில்) இதை எந்த இணைப்பிலும் ஏற்கும்.</value></data>
@@ -4993,7 +4993,7 @@ PadForge-ஆல் PadForge.exe அருகில் உள்ள crash.log இ
   <data name="Settings_WhatIsSent" xml:space="preserve"><value>அனுப்பப்படுவது என்ன</value></data>
   <data name="Settings_EnableCommunityConfigs" xml:space="preserve"><value>சமூக உள்ளமைவுகளை இயக்கு</value></data>
   <data name="Settings_ShowLegacyConfigs" xml:space="preserve"><value>மரபு Workshop உள்ளமைவுகளைக் காட்டு</value></data>
-  <data name="Settings_ShowLegacyConfigsTooltip" xml:space="preserve"><value>சில பழைய உள்ளமைவுகளுக்கு Steam-இன் CDN-இல் பதிவிறக்கக்கூடிய கோப்பு இல்லை. PadForge அவற்றை மரபு என்ற அடையாளக் குறியுடன் பட்டியலிடும், நீங்கள் அதற்குக் குழுசேர்ந்ததும் Steam வைத்திருக்கும் நகலைப் படிக்கும். அதுவரை, உள்ளமைவை Steam Workshop-இல் திறக்க அது வழங்கும்.</value></data>
+  <data name="Settings_ShowLegacyConfigsTooltip" xml:space="preserve"><value>சில பழைய உள்ளமைவுகளுக்கு Steam-இன் CDN-இல் பதிவிறக்கக்கூடிய கோப்பு இல்லை. PadForge அவற்றை “பழையது” என்ற அடையாளக் குறியுடன் பட்டியலிடும், நீங்கள் அதற்குக் குழுசேர்ந்ததும் Steam வைத்திருக்கும் நகலைப் படிக்கும். அதுவரை, உள்ளமைவை Steam Workshop-இல் திறக்க அது வழங்கும்.</value></data>
   <data name="Settings_ClearWorkshopCache" xml:space="preserve"><value>தற்காலிகமாகச் சேமித்த உள்ளமைவுகளை அழி</value></data>
   <data name="Settings_CheckWorkshopUpdates" xml:space="preserve"><value>இறக்குமதி செய்த சுயவிவரங்களுக்குப் புதுப்பிப்புகளைச் சரிபார்</value></data>
   <data name="Status_WorkshopCacheCleared" xml:space="preserve"><value>Workshop தற்காலிகச் சேமிப்பு அழிக்கப்பட்டது</value></data>
@@ -5046,7 +5046,7 @@ PadForge-ஆல் PadForge.exe அருகில் உள்ள crash.log இ
   <data name="Workshop_ErrorTitle" xml:space="preserve"><value>Steam-ஐ அணுக முடியவில்லை</value></data>
   <data name="Workshop_ErrorBody" xml:space="preserve"><value>Steam-ஐ அணுக முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்க்கவும். நீங்கள் ஏற்கெனவே இறக்குமதி செய்த சுயவிவரங்கள் தொடர்ந்து வேலை செய்யும்: அவை இந்த PC-யிலேயே உள்ளன.</value></data>
   <data name="Workshop_Retry" xml:space="preserve"><value>மீண்டும் முயல்</value></data>
-  <data name="Workshop_LegacyBody" xml:space="preserve"><value>இந்த உள்ளமைவுக்குப் பதிவிறக்க கோப்பு எதையும் Steam பட்டியலிடவில்லை, இதன் நகலும் உங்கள் Steam கோப்புறையில் இல்லை. Steam-இல் இதற்குக் குழுசேர்ந்தால், PadForge அதை அங்கிருந்து படிக்கும்.</value></data>
+  <data name="Workshop_LegacyBody" xml:space="preserve"><value>இந்த உள்ளமைவுக்குப் பதிவிறக்கக் கோப்பு எதையும் Steam பட்டியலிடவில்லை, இதன் நகலும் உங்கள் Steam கோப்புறையில் இல்லை. Steam-இல் இதற்குக் குழுசேர்ந்தால், PadForge அதை அங்கிருந்து படிக்கும்.</value></data>
   <data name="Workshop_LegacyOpenButton" xml:space="preserve"><value>Steam Workshop-இல் திற</value></data>
   <data name="Workshop_LegacyTag" xml:space="preserve"><value>பழையது</value></data>
   <data name="Workshop_DefaultProfileName" xml:space="preserve"><value>Workshop சுயவிவரம்</value></data>
@@ -5583,7 +5583,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Settings_BatteryNotifyTestLabel" xml:space="preserve"><value>அறிவிப்பைச் சரிபார்</value></data>
   <data name="Settings_BatteryNotifyRepeat" xml:space="preserve"><value>அறிவிப்பை மீண்டும் காட்டும் இடைவெளி</value></data>
   <data name="Settings_BatteryNotifyFull" xml:space="preserve"><value>முழுமையாக சார்ஜ் ஆனதும் அறிவி</value></data>
-  <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>கட்டுப்படுத்தியையும் அதிரச் செய், அறிவிப்பை இத்தனை நேரத்துக்கு ஒருமுறை மீண்டும் காட்டு, முழுவதும் சார்ஜ் ஆனதும் அறிவி</value></data>
+  <data name="Settings_More_BatteryAlerts" xml:space="preserve"><value>கட்டுப்படுத்தியையும் அதிரச் செய், அறிவிப்பை மீண்டும் காட்டும் இடைவெளி, முழுமையாக சார்ஜ் ஆனதும் அறிவி</value></data>
   <data name="Battery_FullTitle" xml:space="preserve"><value>கட்டுப்படுத்தி முழுமையாக சார்ஜ் ஆனது</value></data>
   <data name="Battery_FullText_Format" xml:space="preserve"><value>{0}: முழுமையாக சார்ஜ் ஆனது</value></data>
   <data name="Settings_AssignOffer" xml:space="preserve"><value>ஒதுக்கீட்டுப் பரிந்துரைகள்</value></data>
@@ -6078,7 +6078,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Ds3Pair_FaultDevice" xml:space="preserve"><value>இணைசேர்ப்பு நின்றது: கட்டுப்படுத்தி அல்லது புளூடூத் ரேடியோவைப் படிப்பதோ எழுதுவதோ தோல்வியடைந்தது. விவரங்கள் கண்டறிதல் பதிவில் உள்ளன.</value></data>
   <data name="Ds3Pair_FaultOther" xml:space="preserve"><value>PadForge எதிர்பார்க்காத ஒரு பிழையில் இணைசேர்ப்பு நின்றது. விவரங்கள் கண்டறிதல் பதிவில் உள்ளன.</value></data>
   <data name="KeyboardScreens_Status_ArxNoLibrary" xml:space="preserve"><value>Logitech Gaming Software 8.52 அல்லது புதியது தேவை</value></data>
-  <data name="KeyboardScreens_Status_ArxLoadFailed" xml:space="preserve"><value>அதன் நூலகம் கண்டறியப்பட்டது, ஆனால் அதைப் பயன்படுத்த முடியவில்லை, காரணத்தை கண்டறிதல் பதிவு சொல்கிறது</value></data>
+  <data name="KeyboardScreens_Status_ArxLoadFailed" xml:space="preserve"><value>அதன் நூலகம் கண்டறியப்பட்டது, ஆனால் அதைப் பயன்படுத்த முடியவில்லை, காரணத்தைக் கண்டறிதல் பதிவு சொல்கிறது</value></data>
   <data name="KeyboardScreens_Status_ArxNotRunning" xml:space="preserve"><value>Logitech Gaming Software-ஐத் தொடங்கவும்</value></data>
   <data name="KeyboardScreens_Status_ArxWaiting" xml:space="preserve"><value>Arx Control உள்ள தொலைபேசிக்காகக் காத்திருக்கிறது</value></data>
   <data name="KeyboardScreens_Status_ArxOnPhone" xml:space="preserve"><value>தொலைபேசியில்</value></data>
@@ -6112,7 +6112,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="KeyboardScreen_Hint_PlayTime" xml:space="preserve"><value>செயலிலுள்ள சுயவிவரம் மாறியதிலிருந்து கடந்த மணி, நிமிடங்களைத் திரை காட்டும். ஒரு விளையாட்டின் நிரலுடன் இணைக்கப்பட்ட சுயவிவரம் அந்த விளையாட்டு தொடங்கும்போது செயலுக்கு வரும், எனவே எண்ணிக்கை அந்த அமர்வுக்குரியது. இயல்புநிலை சுயவிவரத்தில் இயந்திரம் தொடங்கியதிலிருந்து எண்ணும்.</value></data>
   <data name="KeyboardScreen_Hint_Picture" xml:space="preserve"><value>திரை நீங்கள் தேர்ந்தெடுக்கும் படத்தை அதன் சொந்த அளவில் காட்டும். திரையை விடப் பெரிய படத்தில் திரையின் அளவுள்ள ஒரு சாளரம் காட்டப்படும், இதை "விசைப்பலகைத் திரைப் படத்தை நகர்த்து" மேக்ரோ நகர்த்தும். S.T.R.I.K.E. 7-இல் திரையின் குறுக்கே விரலை இழுத்தும் நகர்த்தலாம்.</value></data>
   <data name="KeyboardScreen_Hint_Stopwatch" xml:space="preserve"><value>திரை ஸ்டாப்வாட்சைக் காட்டும். அதை ஸ்டாப்வாட்ச் மேக்ரோ தொடங்கும், இடைநிறுத்தும், மீட்டமைக்கும். ஒவ்வொரு திரையும் ஒரே ஸ்டாப்வாட்சைக் காட்டும்.</value></data>
-  <data name="KeyboardScreen_Hint_Lightbar" xml:space="preserve"><value>இந்தத் திரை உள்ளீடு தரும் மிகக் குறைந்த ஸ்லாட்டிலுள்ள DualShock 4 அல்லது DualSense-இன் லைட்பாரின் நிறத்தை திரை காட்டும். எந்த ஸ்லாட்டுக்கும் உள்ளீடு தராவிட்டால், அனைத்திலும் மிகக் குறைந்த ஸ்லாட்டின் நிறத்தைக் காட்டும். ஒற்றை நிறத் திரை அதன் ஒளிர்வைப் புள்ளி வடிவமாகக் காட்டும். லைட்பாருக்கு நிறம் வரும் வரை PadForge எதையும் காட்டாது.</value></data>
+  <data name="KeyboardScreen_Hint_Lightbar" xml:space="preserve"><value>இந்தத் திரை உள்ளீடு தரும் மிகக் குறைந்த ஸ்லாட்டிலுள்ள DualShock 4 அல்லது DualSense-இன் லைட்பாரின் நிறத்தைத் திரை காட்டும். எந்த ஸ்லாட்டுக்கும் உள்ளீடு தராவிட்டால், அனைத்திலும் மிகக் குறைந்த ஸ்லாட்டின் நிறத்தைக் காட்டும். ஒற்றை நிறத் திரை அதன் ஒளிர்வைப் புள்ளி வடிவமாகக் காட்டும். லைட்பாருக்கு நிறம் வரும் வரை PadForge எதையும் காட்டாது.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices" xml:space="preserve"><value>இணைக்கப்படாத மேப் செய்யப்பட்ட சாதனங்களை, சாதனங்கள் பக்கம் காட்டும் பெயர்களால் திரை பட்டியலிடும், எதுவும் விடுபடாதபோது அனைத்தும் இணைந்தன என்று காட்டும்.</value></data>
   <data name="KeyboardScreen_PictureFilter" xml:space="preserve"><value>படங்கள் (*.png, *.jpg, *.bmp, *.gif)|*.png;*.jpg;*.jpeg;*.bmp;*.gif|அனைத்துக் கோப்புகள் (*.*)|*.*</value></data>
   <data name="KeyboardScreen_Pan_Label" xml:space="preserve"><value>நகர்த்து</value></data>
@@ -6206,7 +6206,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Status_FalconDriverNotBound" xml:space="preserve"><value>இயக்கி நிறுவப்பட்டுள்ளது, ஆனால் Falcon அதற்கு மாறவில்லை. Falcon-ஐத் துண்டித்து மீண்டும் இணைக்கவும்.</value></data>
   <data name="Pad_Falcon_Header" xml:space="preserve"><value>Novint Falcon</value></data>
   <data name="Pad_More_Falcon" xml:space="preserve"><value>உதை, குலுக்கம், தாங்கல், முன்சுமை, ஈர்ப்பு</value></data>
-  <data name="Pad_Falcon_Description" xml:space="preserve"><value>கைப்பிடி இருக்கும் இடத்தையும் விளையாட்டு இயக்குவதையும் கொண்டு, Falcon-இன் கைப்பிடியின் ஒவ்வொரு விசையையும் PadForge வினாடிக்கு சுமார் ஆயிரம் முறை கணக்கிடுகிறது. இந்த அமைப்புகள் இந்த ஸ்லாட்டுக்குரியவை.</value></data>
+  <data name="Pad_Falcon_Description" xml:space="preserve"><value>கைப்பிடி இருக்கும் இடத்தையும் விளையாட்டு இயக்குவதையும் கொண்டு, Falcon-இன் கைப்பிடியின் ஒவ்வொரு விசையையும் PadForge வினாடிக்குச் சுமார் ஆயிரம் முறை கணக்கிடுகிறது. இந்த அமைப்புகள் இந்த ஸ்லாட்டுக்குரியவை.</value></data>
   <data name="Pad_Falcon_ResetAll" xml:space="preserve"><value>Novint Falcon-ஐ மீட்டமை</value></data>
   <data name="Pad_Falcon_Feel" xml:space="preserve"><value>உணர்வு</value></data>
   <data name="Pad_Falcon_Feel_Tooltip" xml:space="preserve"><value>ஜாய்ஸ்டிக்: கைப்பிடியின் நிலையே ஸ்டிக், ஒரு ஸ்பிரிங் அதை மையத்துக்கு இழுக்கிறது. குறிபார்த்தல்: கைப்பிடியின் அசைவு ஸ்டிக்கை நகர்த்துகிறது, விளிம்பிலுள்ள சுவரில் கைப்பிடியை அழுத்திப் பிடித்தால் தொடர்ந்து திரும்பும்.</value></data>
@@ -6251,7 +6251,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Dashboard_GameTelemetryFullSpeed" xml:space="preserve"><value>முழு வேகம் (km/h)</value></data>
   <data name="Dashboard_GameTelemetryFullSpeed_Tooltip" xml:space="preserve"><value>வேக அச்சை முழுவதும் நகர்த்தும் வேகம்.</value></data>
   <data name="Dashboard_GameTelemetryFormats" xml:space="preserve"><value>தனிப்பயன் வடிவங்கள்…</value></data>
-  <data name="Dashboard_GameTelemetryFormats_Tooltip" xml:space="preserve"><value>PadForge அறியாத கேமின் பாக்கெட்டுகளை புலம் புலமாக விவரிக்கிறது.</value></data>
+  <data name="Dashboard_GameTelemetryFormats_Tooltip" xml:space="preserve"><value>PadForge அறியாத கேமின் பாக்கெட்டுகளைப் புலம் புலமாக விவரிக்கிறது.</value></data>
   <data name="Dashboard_GameTelemetryFooter" xml:space="preserve"><value>ஒவ்வொரு கேமிலும் டெலிமெட்ரி வெளியீட்டை இயக்கி, இந்த PC-யையும் போர்ட்டையும் குறிப்பிடுங்கள். F1, Codemasters கேம்கள், EA SPORTS WRC ஆகியவை மாற்றாவிட்டால் 20777-ஐப் பயன்படுத்தும். Project CARS 2, Automobilista 2 எப்போதும் 5606-ஐயும், டிரக் சிமுலேட்டர்களுக்கான MrHokss-இன் செருகுநிரல் 49001-ஐயும் பயன்படுத்தும். Assetto Corsa, ACC-க்கு போர்ட் தேவையில்லை.</value></data>
   <data name="TwitchChat_AnyCommand" xml:space="preserve"><value>ஏதேனும் கட்டளை</value></data>
   <data name="Dashboard_TwitchChat" xml:space="preserve"><value>Twitch அரட்டை</value></data>
@@ -6328,7 +6328,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Telemetry_Formats_Key" xml:space="preserve"><value>தேவையான கீ</value></data>
   <data name="Telemetry_Formats_Key_Tooltip" xml:space="preserve"><value>இந்த கீ உள்ள JSON பாக்கெட்டுகள் மட்டுமே இந்த வடிவத்தில் படிக்கப்படும். காலியாக விட்டால் எந்த பாக்கெட்டும் படிக்கப்படும், தானாகக் கண்டறி இந்த வடிவத்தைத் தவிர்க்கும், எனவே பெயரால் தேர்ந்தெடுங்கள்.</value></data>
   <data name="Telemetry_Formats_ByteOrder" xml:space="preserve"><value>பைட் வரிசை</value></data>
-  <data name="Telemetry_Formats_ByteOrder_Tooltip" xml:space="preserve"><value>PC-யில் கேம்கள் கிட்டத்தட்ட எப்போதும் செய்வது போல, Little-Endian ஒவ்வொரு எண்ணின் குறைந்த முக்கியத்துவ பைட்டை முதலில் வைக்கும். Big-Endian அதிக முக்கியத்துவ பைட்டை முதலில் வைக்கும்.</value></data>
+  <data name="Telemetry_Formats_ByteOrder_Tooltip" xml:space="preserve"><value>PC-யில் கேம்கள் கிட்டத்தட்ட எப்போதும் செய்வது போல, Little-Endian ஒவ்வொரு எண்ணின் குறைந்த முக்கியத்துவ பைட்டை முதலில் வைக்கும். பிக்-எண்டியன் அதிக முக்கியத்துவ பைட்டை முதலில் வைக்கும்.</value></data>
   <data name="Telemetry_Formats_LittleEndian" xml:space="preserve"><value>Little-Endian</value></data>
   <data name="Telemetry_Formats_BigEndian" xml:space="preserve"><value>பிக்-எண்டியன்</value></data>
   <data name="Telemetry_Formats_GearValues" xml:space="preserve"><value>கியர் மதிப்புகள்</value></data>
@@ -6469,7 +6469,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="KeyboardScreen_Hint_ProfilePicture_Overlay" xml:space="preserve"><value>மேலடுக்கு செயலிலுள்ள சுயவிவரத்தின் சொந்தப் படத்தைக் காட்டும், படம் இல்லையெனில் அதன் பெயரைக் காட்டும். ஒவ்வொரு சுயவிவரமும் தனக்கெனப் படத்தை வைத்திருக்கும்.</value></data>
   <data name="KeyboardScreen_Hint_Clock_Overlay" xml:space="preserve"><value>மேலடுக்கு நாளின் நேரத்தைக் காட்டும்.</value></data>
   <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>செயலிலுள்ள சுயவிவரம் மாறியதிலிருந்து கடந்த மணி, நிமிடங்களை மேலடுக்கு காட்டும். ஒரு விளையாட்டின் நிரலுடன் இணைக்கப்பட்ட சுயவிவரம் அந்த விளையாட்டு தொடங்கும்போது செயலுக்கு வரும், எனவே எண்ணிக்கை அந்த அமர்வுக்குரியது. இயல்புநிலை சுயவிவரத்தில் இயந்திரம் தொடங்கியதிலிருந்து எண்ணும்.</value></data>
-  <data name="KeyboardScreen_Hint_Picture_Overlay" xml:space="preserve"><value>மேலடுக்கு நீங்கள் தேர்ந்தெடுக்கும் படத்தைக் காட்டும்; அதன் விகிதம் மாறாமல், தனது சாளரத்தை நிரப்பும்படி அளவு மாற்றப்படும். 100 சதவீதத்துக்கு மேல் பெரிதாக்கினால், வரைபடத்துக்காக படத்தின் ஒரு பகுதியை மட்டும் காட்டும். விசைப்பலகைத் திரைப் படத்தை நகர்த்து மேக்ரோ அந்தப் பகுதியை நகர்த்தும்; PadForge முன்னால் இருக்கும்போது இடது சுட்டி பொத்தானால் இழுப்பதும் அதையே செய்யும்.</value></data>
+  <data name="KeyboardScreen_Hint_Picture_Overlay" xml:space="preserve"><value>மேலடுக்கு நீங்கள் தேர்ந்தெடுக்கும் படத்தைக் காட்டும்; அதன் விகிதம் மாறாமல், தனது சாளரத்தை நிரப்பும்படி அளவு மாற்றப்படும். 100 சதவீதத்துக்கு மேல் பெரிதாக்கினால், வரைபடத்துக்காகப் படத்தின் ஒரு பகுதியை மட்டும் காட்டும். விசைப்பலகைத் திரைப் படத்தை நகர்த்து மேக்ரோ அந்தப் பகுதியை நகர்த்தும்; PadForge முன்னால் இருக்கும்போது இடது சுட்டி பொத்தானால் இழுப்பதும் அதையே செய்யும்.</value></data>
   <data name="KeyboardScreen_Hint_Stopwatch_Overlay" xml:space="preserve"><value>மேலடுக்கு ஸ்டாப்வாட்சைக் காட்டும். அதை ஸ்டாப்வாட்ச் மேக்ரோ தொடங்கும், இடைநிறுத்தும், மீட்டமைக்கும். ஒவ்வொரு விசைப்பலகைத் திரையும் காட்டுவது இதே ஸ்டாப்வாட்ச்தான்.</value></data>
   <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>மேலடுக்கு இங்கே நீங்கள் தேர்ந்தெடுக்கும் ஸ்லாட்டிலோ, நிறம் உள்ள மிகக் குறைந்த ஸ்லாட்டிலோ உள்ள DualShock 4 அல்லது DualSense-இன் லைட்பாரின் நிறத்தைக் காட்டும். லைட்பாருக்கு நிறம் வரும் வரை அது எதையும் காட்டாது.</value></data>
   <data name="KeyboardScreen_Hint_OfflineDevices_Overlay" xml:space="preserve"><value>இணைக்கப்படாத மேப் செய்யப்பட்ட சாதனங்களை, சாதனங்கள் பக்கம் காட்டும் பெயர்களால் மேலடுக்கு பட்டியலிடும், எதுவும் விடுபடாதபோது அனைத்தும் இணைந்தன என்று காட்டும்.</value></data>
@@ -6565,7 +6565,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Import_Tr_UnknownOutput" xml:space="preserve"><value>இந்த வெளியீட்டை PadForge அறியவில்லை: {0}</value></data>
   <data name="Import_Tr_UnknownCommand" xml:space="preserve"><value>PadForge-இல் அப்படி ஒரு கட்டளை இல்லை: {0}</value></data>
   <data name="Import_Tr_NoSuchPadButton" xml:space="preserve"><value>மெய்நிகர் கண்ட்ரோலரில் அப்படி ஒரு பொத்தான் இல்லை: {0}</value></data>
-  <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD தனது குறுக்குக்கோடுகளை கட்டமைப்பில் அல்ல, தனது சொந்த அமைப்புகளில் வைத்திருக்கும். உங்களுடையதை குறுக்குக்கோடு பக்கத்தில் அமைக்கவும்.</value></data>
+  <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD தனது குறுக்குக்கோடுகளைக் கட்டமைப்பில் அல்ல, தனது சொந்த அமைப்புகளில் வைத்திருக்கும். உங்களுடையதை குறுக்குக்கோடு பக்கத்தில் அமைக்கவும்.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>ஸ்டிக் நடுக்கமும் அதிர்வும் இறக்குமதியாகவில்லை.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>அனலாக் விசை இயக்கப் புள்ளிகள் இறக்குமதியாகவில்லை.</value></data>
   <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD இந்தக் கண்ட்ரோலரை அடாப்டர் வழியாக மற்றொரு சாதனத்துக்கு அனுப்பியது. PadForge அதை இந்தக் கணினியில் இயக்குகிறது, தொலை இணைப்பு அதை PadForge இயங்கும் மற்றொரு கணினிக்கு அனுப்புகிறது.</value></data>
@@ -6574,7 +6574,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>இந்தச் சுயவிவரம் குறிப்பிடும் சிறப்புச் செயல், அதன் Profiles கோப்புறைக்கு அருகிலுள்ள Actions.xml இல் இல்லை: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>இந்த அமைப்பு இறக்குமதியாகவில்லை: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD இந்த உள்ளீடுகள் Windows-ஐ அடைவதைத் தடுத்தது. சாதனங்கள் பக்கத்தில் {0} க்கு மேப் செய்யப்பட்ட உள்ளீடுகளைத் தடு என்பதை இயக்குங்கள். இது இந்தச் சுயவிவரம் மேப் செய்தவற்றைத் தடுக்கும்.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>ஸ்டிக் மீண்டும் மையத்துக்கு வரும்போது அல்லது அடுக்கு முடியும்போது உறுதிசெய்யும். reWASD-இன் பயன்படுத்து பொத்தான் பயன்படுத்தப்படுவதில்லை.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>நீங்கள் விடுவிக்கும்போது அல்லது அடுக்கு முடியும்போது உறுதிசெய்யும். reWASD-இன் பயன்படுத்து பொத்தான் பயன்படுத்தப்படுவதில்லை.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>இந்தக் கோப்பு இரண்டு கண்ட்ரோலர்களைத் தனித்தனியாக வைத்திருக்கிறது. PadForge-இல், அந்த ஸ்லாட்டில் உள்ள எந்தக் கண்ட்ரோலரும் இந்த மேப்பிங்குகளைச் செயல்படுத்தும்.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>நகர்வு வேகம் அல்லது ஃபிளிக் இறக்குமதியாகவில்லை.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>இவை இறக்குமதியாகவில்லை. இயக்கம் &amp; தொடுதல் பிரிவில் அமைக்கவும்.</value></data>
@@ -6762,7 +6762,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>இந்த ஸ்லாட்டுக்கு ஒதுக்கிய சாதனத்தின் ஏதேனும் ஓர் உள்ளீடு, டச்பேட் சைகை அல்லது மெனு கலம் உட்பட, அல்லது ஒன்றாகப் பிடித்த இரண்டு. விசைப்பலகையின் ஒரு கட்டுப்பாடும் அதையே பயன்படுத்தாவிட்டால், அதே உள்ளீடு விசைப்பலகையை மூடும். காலியாக இருந்தால் அதற்கெனச் சொந்தமான எந்த உள்ளீடும் அதைத் திறக்காது.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>திறக்கும் உள்ளீட்டை மீட்டமை</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>உரைப் பெட்டிகளுக்குத் திற</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows பயன்பாடுகளிலும் உலாவிகளிலும், பொத்தான் இல்லாமல். விளையாட்டுகள் தங்கள் உரைப் பெட்டிகளைத் தாமே வரைவதால், விளையாட்டில் இது மேலுள்ள உள்ளீட்டால் திறக்கும்; அடுக்கு மெனுவைத் திறந்தே வைத்திருக்கும் இயக்கத்தில் இருந்தால் அதன் அடுக்கால் திறக்கும்.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windows பயன்பாடுகளிலும் உலாவிகளிலும், பொத்தான் இல்லாமல். விளையாட்டுகள் தங்கள் உரைப் பெட்டிகளைத் தாமே வரைவதால், அந்தப் பெட்டிகள் விசைப்பலகையைத் திறக்காது.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>டி-பேட்</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>முகப் பொத்தான்கள்</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>விசைப்பலகைக் கட்டுப்பாடுகள்</value></data>
@@ -6885,7 +6885,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Extras_Automation_State_SkillOlder" xml:space="preserve"><value>சேர்க்கப்பட்டது. அதன் PadForge திறன் இந்த PadForge-ஐவிடப் பழையது.</value></data>
   <data name="Extras_Automation_State_SkillMissing" xml:space="preserve"><value>சேர்க்கப்பட்டது, அதன் PadForge திறன் இல்லாமல்.</value></data>
   <data name="Extras_Automation_State_SkillNewer" xml:space="preserve"><value>சேர்க்கப்பட்டது. அதன் PadForge திறன் புதிய PadForge-இலிருந்து வந்தது.</value></data>
-  <data name="Extras_Automation_State_UploadOnly" xml:space="preserve"><value>இது திறன்களை பதிவேற்றமாக மட்டுமே ஏற்கும்.</value></data>
+  <data name="Extras_Automation_State_UploadOnly" xml:space="preserve"><value>இது திறன்களைப் பதிவேற்றமாக மட்டுமே ஏற்கும்.</value></data>
   <data name="Extras_Automation_State_OffNote" xml:space="preserve"><value>சேர்க்கப்பட்ட உதவியாளர்கள் தானியக்கம் இயக்கப்பட்டதும் PadForge-ஐ அடைவார்கள்.</value></data>
   <data name="Extras_Automation_State_Adding" xml:space="preserve"><value>சேர்க்கிறது…</value></data>
   <data name="Extras_Automation_State_Removing" xml:space="preserve"><value>அகற்றுகிறது…</value></data>
@@ -7213,7 +7213,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Web_ChatGpt_KeyHelperEnded" xml:space="preserve"><value>விசை வைக்கப்படவில்லை: விசையைக் குறியாக்கும் முன்பே PadForge-இன் இணைய உதவி நிரல் முடிந்துவிட்டது. மீண்டும் ஒட்டுங்கள்.</value></data>
   <data name="Web_ChatGpt_KeyNotEncrypted" xml:space="preserve"><value>விசை வைக்கப்படவில்லை: Windows-ஆல் உங்களுக்காக அதைக் குறியாக்க முடியவில்லை. மீண்டும் ஒட்டுங்கள்.</value></data>
   <data name="Answer_Label" xml:space="preserve"><value>வேறொரு சாதனத்திலிருந்து பதிலளி</value></data>
-  <data name="Answer_Hint" xml:space="preserve"><value>இந்த PC-யை விட்டுத் தொலைவில் இருக்கும்போது, PadForge-இன் கேள்விகளுக்கு தொலைபேசியிலிருந்து அல்லது வேறொரு PC-யிலிருந்து பதிலளியுங்கள்.</value></data>
+  <data name="Answer_Hint" xml:space="preserve"><value>இந்த PC-யை விட்டுத் தொலைவில் இருக்கும்போது, PadForge-இன் கேள்விகளுக்குத் தொலைபேசியிலிருந்து அல்லது வேறொரு PC-யிலிருந்து பதிலளியுங்கள்.</value></data>
   <data name="Answer_Where" xml:space="preserve"><value>இந்த நெட்வொர்க்கில் மட்டுமே, இணையக் கட்டுப்படுத்தியின் முகவரி வழியாகச் செயல்படும்.</value></data>
   <data name="Answer_Pair" xml:space="preserve"><value>சாதனத்தை இணை…</value></data>
   <data name="Answer_Device_Paired_Format" xml:space="preserve"><value>இணைக்கப்பட்டது {0}.</value></data>
@@ -7257,8 +7257,8 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Settings_PollingPickHowHide" xml:space="preserve"><value>எப்படித் தேர்ந்தெடுக்கப்பட்டது என்பதை மறை</value></data>
   <data name="Settings_PollingPickAgain" xml:space="preserve"><value>மீண்டும் தேர்ந்தெடு</value></data>
   <data name="Settings_PollingPickNow" xml:space="preserve"><value>இந்த PC-க்குத் தேர்ந்தெடு</value></data>
-  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge இந்த PC-யில் தன் சொந்தச் சுற்றுகளில் {1}-ஐ அளந்தது: எழுப்பலுடன் சேர்த்து ஒவ்வொன்றும் {2} மைக்ரோவினாடிகள், {0} லாஜிக்கல் ப்ராசஸர்களில். {3} நிலை வரை, இந்தச் சுற்றுகள் முழுச் செயலியில் அதிகபட்சம் {4} மட்டுமே எடுக்கும் வேகமான நிலையை அது தேர்ந்தெடுக்கிறது.</value></data>
-  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge இந்த PC-யில் தன் சொந்தச் சுற்றுகளில் {1}-ஐ அளந்தது: எழுப்பலுடன் சேர்த்து ஒவ்வொன்றும் {2} மைக்ரோவினாடிகள், {0} லாஜிக்கல் ப்ராசஸரில். {3} நிலை வரை, இந்தச் சுற்றுகள் முழுச் செயலியில் அதிகபட்சம் {4} மட்டுமே எடுக்கும் வேகமான நிலையை அது தேர்ந்தெடுக்கிறது.</value></data>
+  <data name="Settings_PollingPickHow_Format" xml:space="preserve"><value>PadForge இந்த PC-யில் தன் சொந்தச் சுற்றுகளில் {1}-ஐ அளந்தது: எழுப்பலுடன் சேர்த்து ஒவ்வொன்றும் {2} மைக்ரோவினாடிகள், {0} லாஜிக்கல் ப்ராசஸர்களில். {3} நிலை வரை, இந்தச் சுற்றுகள் முழுச் செயலியில் அதிகபட்சம் {4} மட்டுமே எடுக்கும் மிக வேகமான நிலையை அது தேர்ந்தெடுக்கிறது.</value></data>
+  <data name="Settings_PollingPickHow_One_Format" xml:space="preserve"><value>PadForge இந்த PC-யில் தன் சொந்தச் சுற்றுகளில் {1}-ஐ அளந்தது: எழுப்பலுடன் சேர்த்து ஒவ்வொன்றும் {2} மைக்ரோவினாடிகள், {0} லாஜிக்கல் ப்ராசஸரில். {3} நிலை வரை, இந்தச் சுற்றுகள் முழுச் செயலியில் அதிகபட்சம் {4} மட்டுமே எடுக்கும் மிக வேகமான நிலையை அது தேர்ந்தெடுக்கிறது.</value></data>
   <data name="Settings_PollingPickRate" xml:space="preserve"><value>வீதம்</value></data>
   <data name="Settings_PollingPickProcessor" xml:space="preserve"><value>செயலி</value></data>
   <data name="Settings_PollingPickAtStart" xml:space="preserve"><value>இன்ஜின் தொடங்கும்போது இந்த PC-யின் நேரம் அளக்கப்படும்.</value></data>
@@ -7385,7 +7385,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>ஒவ்வொரு திசையும் தள்ளியிருக்கும் வரை இயக்கத்தில் வைக்கப்படும் (Steam-இன் அனலாக் எமுலேஷன் அதைத் துடிப்புகளாக இயக்கி நிறுத்தும், எவ்வளவு தூரம் தள்ளுகிறோமோ அவ்வளவு நீளமாக)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>அனலாக் அளவீடு இல்லாத உள்ளீட்டில் மென் அழுத்தச் செயல்படுத்தி (Steam அதை ஒருபோதும் தூண்டாது)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD-இல், கோப்பு {0}-ஐ மேப்பிங் நீக்கம் இல்லாமல் மேப் செய்வதால் அது இன்னும் Windows-ஐ அடைகிறது. மேப் செய்யப்பட்ட உள்ளீடுகளைத் தடு என்பது இயக்கத்தில் இருந்தால், PadForge அதைத் தடுக்கும்.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>அதன் துணை மெனுக்கள் தனி மெனுக்களாக மாறின. ஒவ்வொன்றின் ஸ்லாட்டிலும் ஸ்டிக்கை வைத்து விடுவிக்கும்போது அது திறக்கும்.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>அதன் துணை மெனுக்கள் தனி மெனுக்களாக மாறின. ஒவ்வொன்றின் ஸ்லாட்டிலும் வைத்து விடுவிக்கும்போது அது திறக்கும்.</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows ஒரு வட்ட ஸ்டிக்கின் {0}-ஐத் தள்ளும் கோணத்தைக் கொண்டு வடிவமைக்கிறது. PadForge-இன் ஸ்டிக் அட்டை நேர்த் தள்ளலை ஒரே மாதிரியாகவும் மூலைவிட்டத் தள்ளலை வேறுவிதமாகவும் இயக்கும்.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows கைரோ டெட்ஜோனை ஒவ்வொரு அச்சிலும் இயக்கத்தின் கோணத்துக்கு ஏற்ப அளவிடுகிறது. PadForge ஒவ்வொரு அச்சிலிருந்தும் முழு டெட்ஜோனையும் நீக்கும், எனவே நேர் இயக்கம் ஒரே மாதிரியாகவும், மெதுவான மூலைவிட்ட இயக்கம் தாமதமாகவும் தொடங்கும்.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>அடுக்குகள் {0}-ஐ வெவ்வேறு விதமாக அமைப்பதால், ஒவ்வொன்றும் தனக்கான அமைப்பை வைத்திருக்கும். வளைவு மிக அருகிலுள்ள அடுக்கு வளைவாக மாற்றப்பட்டது.</value></data>
@@ -7396,8 +7396,8 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Import_Tr_DsxEdited" xml:space="preserve"><value>இதைப் போன்ற பிணைப்பை DSX எழுதுவதில்லை, எனவே இந்தக் கோப்பு DSX-க்கு வெளியே மாற்றப்பட்டுள்ளது.</value></data>
   <data name="Import_Tr_DsxPreset" xml:space="preserve"><value>DSX ஒரு குறுக்குவழி மூலம் இந்த முன்னமைவுக்கு மாறுகிறது. அதன் மேக்ரோ கட்டுப்படுத்தியின் மேக்ரோக்கள் &amp; மெனுக்கள் பிரிவில் உள்ளது, ஒரு பொத்தானுடன் பிணைக்கத் தயாராக உள்ளது.</value></data>
   <data name="Import_Tr_DsxModeName" xml:space="preserve"><value>வெளியிடப்பட்ட எந்த DSX சுயவிவரமும் {0}-ஐப் பயன்படுத்துவதில்லை, எனவே அது என்ன செய்கிறது என்பதை PadForge அறிய முடியாது.</value></data>
-  <data name="Import_Tr_DsxPassthrough" xml:space="preserve"><value>DSX-இன் பாஸ்த்ரூ சுவிட்ச் இயக்கத்தில் இருக்கும்போது இதை கேம் அமைக்க DSX அனுமதிக்கிறது, எனவே PadForge-உம் இதை கேமுக்கே விட்டுவிடுகிறது.</value></data>
-  <data name="Import_Tr_DsxNoData" xml:space="preserve"><value>Native Mode இயக்கத்தில் Send Data to Device அணைக்கப்பட்டிருந்தால், DSX தனது சொந்தமாக எதையும் கட்டுப்படுத்திக்கு அனுப்புவதில்லை, எனவே PadForge-உம் இதை கேமுக்கே விட்டுவிடுகிறது.</value></data>
+  <data name="Import_Tr_DsxPassthrough" xml:space="preserve"><value>DSX-இன் பாஸ்த்ரூ சுவிட்ச் இயக்கத்தில் இருக்கும்போது இதைக் கேம் அமைக்க DSX அனுமதிக்கிறது, எனவே PadForge-உம் இதைக் கேமுக்கே விட்டுவிடுகிறது.</value></data>
+  <data name="Import_Tr_DsxNoData" xml:space="preserve"><value>Native Mode இயக்கத்தில் Send Data to Device அணைக்கப்பட்டிருந்தால், DSX தனது சொந்தமாக எதையும் கட்டுப்படுத்திக்கு அனுப்புவதில்லை, எனவே PadForge-உம் இதைக் கேமுக்கே விட்டுவிடுகிறது.</value></data>
   <data name="Import_Tr_DsxTurbo" xml:space="preserve"><value>DSX-இன் டர்போ ஒவ்வொரு அழுத்தத்தையும் எப்படி நேரப்படுத்துகிறது என்பதை DSX வெளியிடுவதில்லை, எனவே PadForge அழுத்தங்களுக்கு இடையே {0} மி.வி காத்திருக்கிறது.</value></data>
   <data name="Import_Tr_DsxKeyName" xml:space="preserve"><value>வெளியிடப்பட்ட எந்த DSX சுயவிவரமும் தனிப்பயன் விசையைக் காட்டுவதில்லை, எனவே PadForge {0}-ஐ Windows விசைப் பெயர்களாகப் படிக்கிறது.</value></data>
   <data name="Import_Tr_DsxMotionAxes" xml:space="preserve"><value>DSX-இன் இயக்க அச்சுகள் எந்தத் திசையில் திரும்புகின்றன என்பதை DSX வெளியிடுவதில்லை. PadForge X-ஐ பிட்ச் ஆகவும், Y-ஐ யா ஆகவும், Z-ஐ ரோல் ஆகவும் படிக்கிறது, இவை DualSense-இன் சொந்த அச்சுகள்.</value></data>

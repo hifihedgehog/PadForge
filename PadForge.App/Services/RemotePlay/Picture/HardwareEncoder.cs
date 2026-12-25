@@ -36,6 +36,11 @@ namespace PadForge.Services.RemotePlay.Picture
         /// <summary>Why it can go on no longer, or null.</summary>
         string Fault { get; }
 
+        /// <summary>Whether its end is over, once it was let go of. The graphics
+        /// card counts an encoder until then. One on the processor takes no place
+        /// there.</summary>
+        bool Gone => true;
+
         /// <summary>The NV12 texture the next picture is drawn into, or 0
         /// while the encoder takes none.</summary>
         nint Next(long now);
@@ -86,16 +91,18 @@ namespace PadForge.Services.RemotePlay.Picture
         /// <summary>How coarse each picture becomes, for an encoder that is told
         /// so (<see cref="ModeOf"/>). Null for one that keeps the rate by
         /// itself.</summary>
-        private readonly PictureQp _qp;
+        private PictureQp _qp;
         /// <summary>What the pictures inside such an encoder were given.</summary>
         private readonly (int Qp, double Share, bool Fresh)[] _given = new (int, double, bool)[PictureFeed.Places];
         /// <summary>When it began to open, until its first picture is out. And
         /// how long opening took.</summary>
         private long _began = Stopwatch.GetTimestamp();
         private TimeSpan _opening;
+        private volatile bool _gone;
 
         public EncoderPlan Plan { get; }
         public string Fault => _feed?.Fault;
+        public bool Gone => _gone;
 
         /// <summary>Opens the encoder of the device's own card, which takes 50
         /// to 150 ms.</summary>
@@ -106,7 +113,6 @@ namespace PadForge.Services.RemotePlay.Picture
         public HardwareEncoder(StreamGpu gpu, EncoderPlan plan, int rate, EncodedPicture output)
         {
             (_gpu, Plan, _out) = (gpu, plan, output);
-            if (ModeOf(plan.Codec, gpu.Card) == EachPictureItsOwn) _qp = new PictureQp(plan.Width * plan.Height, PictureQp.CoarsestHevc);
             try
             {
                 _activate = FindHardwareEncoder(gpu.Luid, plan.Codec);
@@ -132,9 +138,7 @@ namespace PadForge.Services.RemotePlay.Picture
 
                 _codec = Com.Query(_transform, IID_ICodecAPI);
                 if (_codec == 0) throw new NotSupportedException("the encoder has no ICodecAPI");
-                _rate = _told = Math.Clamp(rate, LeastRate, plan.MostRate);
-                SetProperties();
-                TakeTypes(_transform, _outStream, _inStream, plan, _qp == null ? _rate : 0);
+                SetUp(rate);
                 for (int i = 0; i < _textures.Length; i++)
                     _textures[i] = gpu.Texture(plan.Width, plan.Height, StreamGpu.FormatNv12, StreamGpu.ShaderDraws | StreamGpu.EncoderReads);
 
@@ -173,7 +177,16 @@ namespace PadForge.Services.RemotePlay.Picture
         internal static uint ModeOf(PictureCodec codec, (uint Maker, uint Model, Version Driver) card)
             => codec == PictureCodec.Hevc && card.Maker == StreamGpu.Intel && card.Driver < new Version(32, 0, 101, 5762) ? EachPictureItsOwn : ConstantRate;
 
-        /// <summary>The properties go in before the types.</summary>
+        /// <summary>Tells the encoder how it works, and then what goes in and
+        /// what comes out. The properties go in before the types.</summary>
+        private void SetUp(int rate)
+        {
+            if (ModeOf(Plan.Codec, _gpu.Card) == EachPictureItsOwn) _qp = new PictureQp(Plan.Width * Plan.Height, PictureQp.CoarsestHevc);
+            _rate = _told = Math.Clamp(rate, LeastRate, Plan.MostRate);
+            SetProperties();
+            TakeTypes(_transform, _outStream, _inStream, Plan, _qp == null ? _rate : 0);
+        }
+
         private void SetProperties()
         {
             const uint NoClock = uint.MaxValue, FinestQp = 20;
@@ -212,15 +225,14 @@ namespace PadForge.Services.RemotePlay.Picture
                 (refused.Count > 0 ? ", refused: " + string.Join(", ", refused) : string.Empty));
         }
 
-        /// <summary>Gives an encoder its types. Naming the colors is new for
-        /// encoders, and so are the constrained profiles. One that refuses either
-        /// does so here, and is asked without it.</summary>
+        /// <summary>Gives an encoder its types. The constrained profiles are new
+        /// for encoders. One that refuses them does so here, and is asked for the
+        /// plain one.</summary>
         internal static void TakeTypes(nint transform, uint output, uint input, EncoderPlan plan, int rate)
         {
             int hr = 0;
             foreach (uint profile in Profiles(plan))
-                foreach (bool colors in (ReadOnlySpan<bool>)[true, false])
-                    if ((hr = SetTypes(transform, output, input, plan, profile, rate, colors)) >= 0) return;
+                if ((hr = SetTypes(transform, output, input, plan, profile, rate)) >= 0) return;
             Com.Check(hr, "SetOutputType and SetInputType");
         }
 
@@ -402,7 +414,11 @@ namespace PadForge.Services.RemotePlay.Picture
 
         /// <summary>Closes it on a thread of its own. NVIDIA's takes five
         /// seconds now and then when a picture is on its way out.</summary>
-        public void Dispose() => new Thread(Close) { IsBackground = true, Name = "Remote Play encoder closes" }.Start();
+        public void Dispose() => new Thread(() =>
+        {
+            Close();
+            _gone = true;
+        }) { IsBackground = true, Name = "Remote Play encoder closes" }.Start();
 
         private void Close()
         {

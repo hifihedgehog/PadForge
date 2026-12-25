@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.Reflection;
 using System.Threading;
 using PadForge.Common.Input;
 using PadForge.Engine;
@@ -28,7 +30,7 @@ namespace PadForge.Tests
         private const int Slot = 2;
 
         /// <summary>SDL's gamepad button order (SourceCoercion).</summary>
-        private const int TypeButton = 0, CloseButton = 1, LeftShoulder = 4, Start = 7, StickClick = 9, Guide = 10;
+        private const int TypeButton = 0, CloseButton = 1, LeftShoulder = 4, RightShoulder = 5, Start = 7, StickClick = 9, Guide = 10;
 
         /// <summary>A ring's four cells: straight up is the first, and they
         /// run clockwise.</summary>
@@ -94,6 +96,8 @@ namespace PadForge.Tests
             /// <summary>The D-pad, in hundredths of a degree, or -1.</summary>
             public int Hat = -1;
             public (float X, float Y)? Finger;
+            /// <summary>The touchpad's own click.</summary>
+            public bool Click;
             public readonly HashSet<int> Buttons = new();
 
             public CustomInputState State()
@@ -107,7 +111,8 @@ namespace PadForge.Tests
                 s.Axis[4] = Raw(Y);
                 s.Povs[0] = Hat;
                 foreach (int b in Buttons) s.Buttons[b] = true;
-                s.Touchpads = new[] { new TouchpadInputState(2) };
+                s.Touchpads = new[] { new TouchpadInputState(2) { Clicked = Click } };
+                s.Buttons[16] |= Click;
                 if (Finger is { } f)
                 {
                     s.Touchpads[0].FingerDown[0] = true;
@@ -200,6 +205,16 @@ namespace PadForge.Tests
 
         private static void Layer(string mask) => InputManager.ApplyMacroLayerSwitch(Slot, mask);
 
+        /// <summary>Step 2 for one controller.</summary>
+        private void Tick(Pad pad)
+        {
+            if (!pad.Read) return;
+            var raw = pad.State();
+            var seen = _im.OnScreenKeyboardFilter(pad.Ud, raw);
+            pad.Ud.InputState = seen;
+            _im.UpdateMenuContexts(pad.Ud, seen, raw);
+        }
+
         /// <summary>Polls. In each, Step 2 reads every controller, and then the
         /// keyboard ticks.</summary>
         private void Poll(int times = 1)
@@ -207,14 +222,7 @@ namespace PadForge.Tests
             for (int i = 0; i < times; i++)
             {
                 _now += 5;
-                foreach (var pad in _pads)
-                {
-                    if (!pad.Read) continue;
-                    var raw = pad.State();
-                    var seen = _im.OnScreenKeyboardFilter(pad.Ud, raw);
-                    pad.Ud.InputState = seen;
-                    _im.UpdateMenuContexts(pad.Ud, seen, raw);
-                }
+                foreach (var pad in _pads) Tick(pad);
                 _im.TickOnScreenKeyboard();
             }
         }
@@ -243,8 +251,13 @@ namespace PadForge.Tests
         /// <summary>Lets the hold of a hotbar's stick run out. The bar reads
         /// its stick as Steam's D-pad mode does, which holds each change for
         /// 1/120 s on the system's clock (BoundedReads.Engaged). The polls here
-        /// follow each other faster than that.</summary>
-        private static void PassStickHold() => Thread.Sleep(15);
+        /// follow each other faster than that. A single sleep may end early, by
+        /// up to a tick of the system's clock.</summary>
+        private static void PassStickHold()
+        {
+            var sw = Stopwatch.StartNew();
+            while (sw.ElapsedMilliseconds < 10) Thread.Sleep(1);
+        }
 
         /// <summary>The D-pad pressed for a poll and let go.</summary>
         private void Tap(Pad pad, int hat)
@@ -256,24 +269,24 @@ namespace PadForge.Tests
         }
 
         /// <summary>One act of Opens With, by its press.</summary>
-        private void Act(Pad pad, KeyboardOpenPress press = KeyboardOpenPress.Press)
+        private void Act(Pad pad, KeyboardOpenPress press = KeyboardOpenPress.Press, int button = LeftShoulder)
         {
             void Taps(int count)
             {
                 for (int i = 0; i < count; i++)
                 {
-                    pad.Buttons.Add(LeftShoulder);
+                    pad.Buttons.Add(button);
                     Poll(4);
-                    pad.Buttons.Remove(LeftShoulder);
+                    pad.Buttons.Remove(button);
                     Poll(4);
                 }
             }
             switch (press)
             {
                 case KeyboardOpenPress.Hold:
-                    pad.Buttons.Add(LeftShoulder);
+                    pad.Buttons.Add(button);
                     Poll(110);      // 550 ms, past the 500 ms hold time
-                    pad.Buttons.Remove(LeftShoulder);
+                    pad.Buttons.Remove(button);
                     Poll();
                     break;
                 case KeyboardOpenPress.DoublePress: Taps(2); break;
@@ -911,6 +924,533 @@ namespace PadForge.Tests
             ShowsNothing();
         }
 
+        // ── A menu's own act takes the place of the menus linked with it ──
+
+        /// <summary>Ring 1 opens ring 2, and then its own Opens With or its
+        /// layer opens it again. That closes ring 2, on one stick or on two,
+        /// and the next push is ring 1's alone.</summary>
+        [Theory]
+        [InlineData(false, false, "Gamepad RightStick")]
+        [InlineData(false, true, "Gamepad RightStick")]
+        [InlineData(true, false, "Gamepad RightStick")]
+        [InlineData(true, true, "Gamepad RightStick")]
+        [InlineData(false, false, "Gamepad LeftStick")]
+        public void ARingItsOwnActOpensAgain_ClosesTheRingItOpened(bool byLayer, bool targetFirst, string host)
+        {
+            var pad = AddPad();
+            if (targetFirst) Ring(2, host: host);
+            var first = Ring(1);
+            if (byLayer) (first.LayerMask, first.LayerHoldsOpen) = ("L1", true);
+            else OpensWith(first);
+            Opens(first, Right, 2);
+            if (!targetFirst) Ring(2, host: host);
+            void Open()
+            {
+                if (!byLayer)
+                {
+                    Act(pad);
+                    return;
+                }
+                Layer("Base");
+                Poll();
+                Layer("L1");
+                Poll();
+            }
+
+            Poll();
+            Open();
+            Shows(1);
+            Flick(pad, Right);
+            Shows(2);
+            Poll();     // reads Opens With anew, which started over as the cell closed the ring
+            Open();
+            Shows(1);
+            Poll(20);
+            Flick(pad, Up);
+            Assert.Equal((true, false), (Fired(1, Up), Fired(2, Up)));
+            Shows(1);
+        }
+
+        /// <summary>The push that steers ring 2 goes with it. Held on, it picks
+        /// nothing in ring 1, on the controller that pushes and on the one whose
+        /// button opened ring 1.</summary>
+        [Theory]
+        [InlineData(false, "one controller")]
+        [InlineData(true, "one controller")]
+        [InlineData(false, "the pusher read first")]
+        [InlineData(false, "the pusher read last")]
+        public void APushHeldWhenTheHolderOpensAgain_PicksNothingInIt(bool targetFirst, string controllers)
+        {
+            var pusher = AddPad();
+            var presser = controllers == "one controller" ? pusher : AddPad();
+            if (controllers == "the pusher read last") _pads.Reverse();
+            if (targetFirst) Ring(2);
+            var first = Ring(1);
+            OpensWith(first);
+            Opens(first, Right, 2);
+            if (!targetFirst) Ring(2);
+            Poll();
+            Act(presser);
+            Flick(pusher, Right);
+            Shows(2);
+            Poll(20);
+            Push(pusher, Up);
+            Poll();
+            Shows(2, Up);
+
+            Act(presser);
+            Shows(1);
+            Poll(3);
+            Shows(1);
+            LetGo(pusher);
+            Poll();
+            Shows(1);
+            Assert.Equal((false, false), (Fired(1, Up), Fired(2, Up)));
+            Flick(pusher, Left);
+            Assert.Equal((true, false), (Fired(1, Left), Fired(2, Left)));
+        }
+
+        /// <summary>A click held then waits too. It ends in ring 1 and fires
+        /// nothing there, and the next click is ring 1's own.</summary>
+        [Fact]
+        public void AClickHeldWhenTheHolderOpensAgain_FiresNothingInIt()
+        {
+            var pad = AddPad();
+            var first = Ring(1, MenuFireType.ClickRelease);
+            OpensWith(first);
+            Opens(first, Right, 2);
+            Ring(2, MenuFireType.ClickRelease);
+            void Click()
+            {
+                pad.Buttons.Add(StickClick);
+                Poll();
+                pad.Buttons.Remove(StickClick);
+                Poll();
+            }
+            Poll();
+            Act(pad);
+            Push(pad, Right);
+            Poll();
+            Click();
+            Shows(2);
+            LetGo(pad);
+            Poll(20);
+            pad.Buttons.Add(StickClick);
+            Poll();
+            Act(pad);
+            Shows(1);
+            Push(pad, Up);
+            Poll();
+            Shows(1, Up);
+            pad.Buttons.Remove(StickClick);
+            Poll();
+            Assert.False(Fired(1, Up));
+            Click();
+            Assert.True(Fired(1, Up));
+        }
+
+        /// <summary>A bar with a button of its own for Show or Hide opens in the
+        /// place of its ring too. The Fire held then was the ring's direction,
+        /// so it fires nothing in the bar.</summary>
+        [Fact]
+        public void AHotbarShownAgain_ClosesTheRingItOpened_AndWhatIsHeldWaits()
+        {
+            var pad = AddPad();
+            var bar = Hotbar(1);
+            OpensWith(bar);
+            Opens(bar, 1, 2);
+            Ring(2, host: "Gamepad DPad");
+            Poll();
+            Act(pad);
+            Shows(1, 1);
+            Tap(pad, 0);
+            Shows(2);
+            pad.Hat = 0;
+            Poll(10);
+            Shows(2, Up);
+
+            Act(pad);
+            Shows(1, 1);
+            Assert.False(Fired(1, 1));
+            pad.Hat = -1;
+            Poll(2);
+            Shows(1, 1);
+            Assert.Equal((false, false), (Fired(1, 1), Fired(2, Up)));
+            Tap(pad, 0);
+            Shows(2);
+        }
+
+        /// <summary>Show or Hide on the bar's own D-pad does the same to a ring
+        /// on a stick.</summary>
+        [Fact]
+        public void AHotbarShownByItsDPad_ClosesTheRingItOpenedOnAStick()
+        {
+            var pad = AddPad();
+            Opens(Hotbar(1), 1, 2);
+            Ring(2);
+            Poll();
+            Tap(pad, 18000);
+            Tap(pad, 0);
+            Shows(2);
+            Push(pad, Up);
+            Poll();
+            Shows(2, Up);
+            Tap(pad, 18000);
+            Shows(1, 1);
+            LetGo(pad);
+            Poll();
+            Assert.False(Fired(2, Up));
+            Shows(1, 1);
+        }
+
+        /// <summary>Each controller has its own bar. One that a controller
+        /// showed for itself stays up there while the other controller shows a
+        /// bar linked with it.</summary>
+        [Fact]
+        public void ABarOfTheOtherController_StaysWhenALinkedOneIsShown()
+        {
+            var a = AddPad();
+            var b = AddPad();
+            Opens(Hotbar(1), 1, 2);
+            OpensWith(Hotbar(2));
+            Poll();
+            Act(a);
+            Shows(2, 1);
+            Tap(b, 18000);
+            Shows(2, 1);
+            Tap(a, 9000);
+            Shows(2, 2);
+            Act(a);
+            Poll();
+            Shows(1, 1);
+        }
+
+        /// <summary>Two Stay Open rings of one layer, the first one's cell
+        /// opening the second: the layer opens the first alone, wherever it
+        /// stands in the list.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void TwoLinkedRingsOneLayerHoldsOpen_AreOpenOneAtATime(bool targetFirst)
+        {
+            var pad = AddPad();
+            MenuDefinitionEntry Held(int id)
+            {
+                var def = Ring(id);
+                (def.LayerMask, def.LayerHoldsOpen) = ("L1", true);
+                return def;
+            }
+            if (targetFirst) Held(2);
+            Opens(Held(1), Right, 2);
+            if (!targetFirst) Held(2);
+            Poll();
+            Layer("L1");
+            Poll(2);
+            Shows(1);
+            Flick(pad, Up);
+            Assert.Equal((true, false), (Fired(1, Up), Fired(2, Up)));
+            Flick(pad, Right);
+            Shows(2);
+            Flick(pad, Down);
+            Assert.Equal((false, true), (Fired(1, Down), Fired(2, Down)));
+            Shows(2);
+            Layer("Base");
+            Poll();
+            ShowsNothing();
+            Layer("L1");
+            Poll();
+            Shows(1);
+        }
+
+        /// <summary>Two linked menus with one Opens With: a press opens the first
+        /// alone, and closes whichever of them is open.</summary>
+        [Theory]
+        [InlineData(false, false)]
+        [InlineData(false, true)]
+        [InlineData(true, false)]
+        [InlineData(true, true)]
+        public void TwoLinkedMenusWithOneOpensWith_AreOpenOneAtATime(bool bar, bool targetFirst)
+        {
+            var pad = AddPad();
+            void Target() => OpensWith(bar ? Hotbar(2) : Ring(2));
+            if (targetFirst) Target();
+            var first = Ring(1);
+            OpensWith(first);
+            Opens(first, Right, 2);
+            if (!targetFirst) Target();
+            Poll();
+            Act(pad);
+            Shows(1);
+            // Nothing is open behind it. The bar's middle cell is number 1, as
+            // the ring's upper one is.
+            Flick(pad, Up);
+            Tap(pad, 0);
+            Assert.Equal((true, false), (Fired(1, Up), Fired(2, Up)));
+            Shows(1);
+            Act(pad);
+            ShowsNothing();
+
+            Act(pad);
+            Flick(pad, Right);
+            Poll();
+            Shows(2, bar ? 1 : -1);
+            Assert.False(Fired(2, Right));
+            Act(pad);
+            Shows(1);
+        }
+
+        /// <summary>A ring that closes with its layer fires the cell under the
+        /// stick (On Touch Release), also when the next layer opens a ring that
+        /// is linked with it. The push then picks nothing in that one.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void ARingThatLeavesWithItsLayer_StillFires_WhenALinkedOneOpens(bool leavingFirst)
+        {
+            var pad = AddPad();
+            _set.ShiftActivators.Add(new ShiftActivator
+            {
+                LayerMask = "L2", LayerName = "Two", Descriptor = "Gamepad Paddle3", Mode = "Hold",
+            });
+            void Leaving() => Ring(2).LayerMask = "L2";
+            if (leavingFirst) Leaving();
+            var next = Ring(1);
+            (next.LayerMask, next.LayerHoldsOpen) = ("L1", true);
+            Opens(next, Right, 2);
+            if (!leavingFirst) Leaving();
+            Layer("L2");
+            Poll();
+            Push(pad, Up);
+            Poll();
+            Shows(2, Up);
+
+            Layer("L1");
+            Poll();
+            Assert.True(Fired(2, Up));
+            Shows(1);
+            LetGo(pad);
+            Poll();
+            Assert.False(Fired(1, Up));
+            Shows(1);
+            Flick(pad, Left);
+            Assert.True(Fired(1, Left));
+        }
+
+        /// <summary>The first of two linked rings has an act to itself only
+        /// where that act opens it too. Everywhere else the act opens the
+        /// second, in the first one's place.</summary>
+        [Theory]
+        [InlineData("another layer holds the first", KeyboardOpenPress.Press)]
+        [InlineData("the first opens by a push", KeyboardOpenPress.Press)]
+        [InlineData("the first left with its controller", KeyboardOpenPress.Press)]
+        [InlineData("the first runs on the other controller", KeyboardOpenPress.Press)]
+        [InlineData("the first runs on the other controller", KeyboardOpenPress.Hold)]
+        [InlineData("the first runs on the other controller", KeyboardOpenPress.SinglePress)]
+        [InlineData("the first ran on this controller before", KeyboardOpenPress.Press)]
+        [InlineData("a layer holds the first", KeyboardOpenPress.Press)]
+        [InlineData("the first is outside its layer", KeyboardOpenPress.Press)]
+        public void TheSecondOfTwoLinkedRings_OpensByItsAct_WhereThatOpensNoOther(string because, KeyboardOpenPress press)
+        {
+            var a = AddPad();
+            var b = AddPad();
+            var first = Ring(1, host: "Gamepad LeftStick");
+            Opens(first, Right, 2);
+            var second = Ring(2);
+            bool byLayer = because is "another layer holds the first" or "the first opens by a push"
+                or "the first left with its controller";
+            if (byLayer) (second.LayerMask, second.LayerHoldsOpen) = ("L1", true);
+            else
+            {
+                OpensWith(first, press);
+                OpensWith(second, press);
+            }
+            switch (because)
+            {
+                case "another layer holds the first":
+                    (first.LayerMask, first.LayerHoldsOpen) = ("L2", true);
+                    break;
+                case "the first opens by a push":
+                case "the first is outside its layer":
+                    first.LayerMask = "L1";
+                    break;
+                case "the first left with its controller":
+                    (first.LayerMask, first.LayerHoldsOpen) = ("L1", true);
+                    first.DeviceGuid = a.Ud.InstanceGuidString;
+                    Poll();
+                    a.Read = false;
+                    Poll(60);       // 300 ms, past the 250 a read stays good
+                    break;
+                case "the first runs on the other controller":
+                    first.DeviceGuid = a.Ud.InstanceGuidString;
+                    break;
+                case "the first ran on this controller before":
+                    Poll();
+                    first.DeviceGuid = a.Ud.InstanceGuidString;
+                    Poll(60);
+                    break;
+                case "a layer holds the first":
+                    (first.LayerMask, first.LayerHoldsOpen) = ("L1", true);
+                    Layer("L1");
+                    Poll();
+                    Shows(1);
+                    break;
+            }
+            Poll();
+            if (byLayer)
+            {
+                Layer("L1");
+                Poll();
+            }
+            else Act(b, press);
+            Shows(2);
+            Flick(b, Up);
+            Assert.True(Fired(2, Up));
+        }
+
+        /// <summary>Opens With may be two inputs, and two controllers may hold
+        /// one each. A hotbar and a ring set to one controller hear no other,
+        /// so such a press opens the second of two linked menus. A first ring of
+        /// any controller hears both inputs and opens alone, and so does each
+        /// first menu where one controller holds both.</summary>
+        [Theory]
+        [InlineData("a hotbar", KeyboardOpenPress.Press)]
+        [InlineData("a ring of one controller", KeyboardOpenPress.Press)]
+        [InlineData("a ring of one controller", KeyboardOpenPress.Hold)]
+        [InlineData("a ring of one controller", KeyboardOpenPress.ShortPress)]
+        [InlineData("a ring of one controller", KeyboardOpenPress.Release)]
+        [InlineData("a ring of one controller", KeyboardOpenPress.DoublePress)]
+        [InlineData("a ring of one controller", KeyboardOpenPress.TriplePress)]
+        [InlineData("a ring of one controller", KeyboardOpenPress.SinglePress)]
+        [InlineData("a ring of any controller", KeyboardOpenPress.Press)]
+        [InlineData("a ring of any controller", KeyboardOpenPress.Hold)]
+        [InlineData("a ring of any controller", KeyboardOpenPress.DoublePress)]
+        public void TwoInputsHeldOnTwoControllers_OpenTheSecondMenu_WhereTheFirstHearsOne(string holder, KeyboardOpenPress press)
+        {
+            var a = AddPad();
+            var b = AddPad();
+            bool bar = holder == "a hotbar", any = holder == "a ring of any controller";
+            var first = bar ? Hotbar(1) : Ring(1, host: "Gamepad LeftStick");
+            if (!bar && !any) first.DeviceGuid = b.Ud.InstanceGuidString;
+            Opens(first, Right, 2);
+            foreach (var def in new[] { first, Ring(2) })
+            {
+                KeyboardMenuDefaults.SetOpenInput(def, new KeyboardInput("Button 4", AndDescriptor: "Button 5"));
+                def.OpenPress = press;
+            }
+            Poll();
+            a.Buttons.Add(LeftShoulder);
+            Poll();
+            Act(b, press, RightShoulder);
+            Shows(any ? 1 : 2);
+            Act(b, press, RightShoulder);
+            ShowsNothing();
+
+            a.Buttons.Clear();
+            b.Buttons.Add(LeftShoulder);
+            Poll();
+            Act(b, press, RightShoulder);
+            Shows(1, bar ? 1 : -1);
+        }
+
+        /// <summary>Two controllers may share one act of a single input too: a
+        /// press each of a double or a triple one, or a hold that one begins and
+        /// the other ends. The first ring is set to one of them and hears its
+        /// part alone, so the second ring opens.</summary>
+        [Theory]
+        [InlineData(KeyboardOpenPress.DoublePress)]
+        [InlineData(KeyboardOpenPress.TriplePress)]
+        [InlineData(KeyboardOpenPress.Hold)]
+        public void AnActTwoControllersShare_OpensTheSecondRing_WhereTheFirstHearsOne(KeyboardOpenPress press)
+        {
+            var a = AddPad();
+            var b = AddPad();
+            var first = Ring(1, host: "Gamepad LeftStick");
+            first.DeviceGuid = b.Ud.InstanceGuidString;
+            Opens(first, Right, 2);
+            OpensWith(first, press);
+            OpensWith(Ring(2), press);
+            Poll();
+            if (press == KeyboardOpenPress.Hold)
+            {
+                b.Buttons.Add(LeftShoulder);
+                Poll(20);
+                a.Buttons.Add(LeftShoulder);
+                Poll(20);
+                b.Buttons.Clear();
+                Poll(70);       // 550 ms in all, past the 500 ms hold time
+            }
+            else
+            {
+                foreach (var pad in press == KeyboardOpenPress.DoublePress ? new[] { a, b } : new[] { b, a, b })
+                    Act(pad);
+            }
+            Shows(2);
+        }
+
+        /// <summary>Two Stay Open rings of one layer, on two sticks, that lead to
+        /// one third ring and not to each other: both are open.</summary>
+        [Fact]
+        public void TwoRingsThatLeadToOneThird_AreBothOpen()
+        {
+            var pad = AddPad();
+            foreach (var def in new[] { Ring(1), Ring(2, host: "Gamepad LeftStick") })
+            {
+                (def.LayerMask, def.LayerHoldsOpen) = ("L1", true);
+                Opens(def, Right, 3);
+            }
+            Ring(3, host: "Gamepad DPad");
+            Poll();
+            Layer("L1");
+            Poll();
+            Flick(pad, Up);
+            Assert.True(Fired(1, Up));
+            pad.LeftY = -1;
+            Poll();
+            pad.LeftY = 0;
+            Poll();
+            Assert.True(Fired(2, Up));
+        }
+
+        /// <summary>With no linked menu open, a ring opens as one without Open
+        /// Menu does: a click held from before counts where it ends.</summary>
+        [Fact]
+        public void ARingThatTakesNobodysPlace_OpensAsAnyOther()
+        {
+            var pad = AddPad();
+            var first = Ring(1, MenuFireType.ClickRelease);
+            OpensWith(first);
+            Opens(first, Right, 2);
+            Ring(2);
+            Poll();
+            pad.Buttons.Add(StickClick);
+            Act(pad);
+            Shows(1);
+            Push(pad, Up);
+            Poll();
+            pad.Buttons.Remove(StickClick);
+            Poll();
+            Assert.True(Fired(1, Up));
+        }
+
+        /// <summary>Show or Hide does nothing outside the bar's layer, so the
+        /// ring its cell opens stays.</summary>
+        [Fact]
+        public void AHotbarsShowOutsideItsLayer_ClosesNothing()
+        {
+            var pad = AddPad();
+            var bar = Hotbar(1);
+            bar.LayerMask = "L1";
+            OpensWith(bar);
+            Opens(bar, 1, 2);
+            Ring(2);
+            Poll();
+            Run(Macro(OpenMenuStep(2)));
+            Poll();
+            Shows(2);
+            Act(pad);
+            Shows(2);
+        }
+
         // ── When nothing opens ───────────────────────────────────
 
         [Theory]
@@ -1477,10 +2017,11 @@ namespace PadForge.Tests
             var bar = Hotbar(1);
             bar.HostDescriptor = "Gamepad RightStick";
             bar.EngageDeadzonePercent = 61;
+            var open = Macro(OpenMenuStep(1));
             Poll();
             Push(pad, Up);
             Poll();
-            Run(Macro(OpenMenuStep(1)));
+            Run(open);
             foreach (int cell in new[] { Up, Right, Down, Left })
             {
                 Push(pad, cell);
@@ -1496,6 +2037,290 @@ namespace PadForge.Tests
             Push(pad, Right);
             Poll();
             Shows(1, 2);
+        }
+
+        /// <summary>Show or Hide set in Opens With while the bar runs is no part
+        /// of the push on its stick, so it hides the bar under that push.</summary>
+        [Fact]
+        public void ShowOrHideSetInOpensWith_ActsUnderAPushThatWaits()
+        {
+            var pad = AddPad();
+            var bar = Hotbar(1);
+            (bar.HostDescriptor, bar.EngageDeadzonePercent) = ("Gamepad RightStick", 61);
+            var open = Macro(OpenMenuStep(1));
+            Poll();
+            OpensWith(bar);
+            Poll();
+            Push(pad, Up);
+            Poll();
+            Run(open);
+            Poll();
+            Shows(1, 1);
+            pad.Buttons.Add(LeftShoulder);
+            Poll();
+            ShowsNothing();
+        }
+
+        /// <summary>An input picked in the editor while the bar runs counts from
+        /// the next poll, and the host's direction no longer does.</summary>
+        [Theory]
+        [InlineData("show")]
+        [InlineData("previous")]
+        [InlineData("next")]
+        [InlineData("fire")]
+        public void AHotbarsInputChangedInTheEditor_CountsFromTheNextPoll(string control)
+        {
+            var pad = AddPad();
+            var bar = Hotbar(1);
+            Poll();
+            Tap(pad, 18000);
+            Shows(1, 1);
+            int before;
+            switch (control)
+            {
+                case "show": (bar.HotbarShowDescriptor, before) = ("Button 7", 18000); break;
+                case "previous": (bar.HotbarPreviousDescriptor, before) = ("Button 7", 27000); break;
+                case "next": (bar.HotbarNextDescriptor, before) = ("Button 7", 9000); break;
+                default: (bar.HotbarFireDescriptor, before) = ("Button 7", 0); break;
+            }
+            Tap(pad, before);
+            Shows(1, 1);
+            pad.Buttons.Add(Start);
+            Poll();
+            Assert.Equal(control == "fire", Fired(1, 1));
+            if (control is "show" or "fire") ShowsNothing();
+            else Shows(1, control == "next" ? 2 : 0);
+        }
+
+        /// <summary>So does another Engage Deadzone, which the directions of a
+        /// stick take.</summary>
+        [Fact]
+        public void AHotbarsDeadzoneChangedInTheEditor_CountsFromTheNextPoll()
+        {
+            var pad = AddPad();
+            var bar = Hotbar(1);
+            (bar.HostDescriptor, bar.EngageDeadzonePercent) = ("Gamepad RightStick", 61);
+            Poll();
+            Push(pad, Down, 0.4);
+            Poll();
+            ShowsNothing();
+            bar.EngageDeadzonePercent = 25;
+            PassStickHold();
+            Poll();
+            Shows(1, 1);
+        }
+
+        /// <summary>On a touchpad the click is the push. The finger that slides
+        /// over the center to the other side with it down steps nothing in a bar
+        /// that opened under it.</summary>
+        [Fact]
+        public void ATouchpadHotbarOpenedUnderAClick_WaitsForTheWholeClick()
+        {
+            var pad = AddPad();
+            Hotbar(1).HostDescriptor = "Touchpad 0";
+            var open = Macro(OpenMenuStep(1));
+            Poll();
+            (pad.Finger, pad.Click) = ((0.9f, 0.5f), true);
+            Poll();
+            Run(open);
+            Poll();
+            Shows(1, 1);
+            foreach (float x in new[] { 0.5f, 0.1f })
+            {
+                PassStickHold();
+                pad.Finger = (x, 0.5f);
+                Poll();
+                Shows(1, 1);
+            }
+            PassStickHold();
+            (pad.Finger, pad.Click) = (null, false);
+            Poll();
+            PassStickHold();
+            (pad.Finger, pad.Click) = ((0.9f, 0.5f), true);
+            Poll();
+            Shows(1, 2);
+        }
+
+        /// <summary>A bar follows the push on its stick, and the click of its
+        /// touchpad, for Open Menu alone. Where nothing opens a menu it reads
+        /// neither, and it shows, steps and fires the same.</summary>
+        [Theory]
+        [InlineData("Gamepad RightStick", false)]
+        [InlineData("Gamepad RightStick", true)]
+        [InlineData("Touchpad 0", false)]
+        [InlineData("Touchpad 0", true)]
+        public void AHotbarFollowsItsPush_OnlyWhereSomethingOpensAMenu(string host, bool opens)
+        {
+            var pad = AddPad();
+            Hotbar(1).HostDescriptor = host;
+            _im.OpenMenuInUseForTest = opens;
+            void Press(int cell)
+            {
+                PassStickHold();
+                if (host == "Touchpad 0")
+                {
+                    pad.Finger = cell switch { Up => (0.5f, 0.1f), Right => (0.9f, 0.5f), _ => (0.5f, 0.9f) };
+                    pad.Click = true;
+                }
+                else Push(pad, cell);
+                Poll();
+            }
+            void Release()
+            {
+                PassStickHold();
+                (pad.Finger, pad.Click) = (null, false);
+                LetGo(pad);
+                Poll();
+            }
+
+            Poll();
+            Press(Down);
+            Shows(1, 1);
+            Assert.Equal(opens, _im.MenuContexts[(Slot, pad.Ud.InstanceGuid, 1)].Push.On);
+            Release();
+            Press(Right);
+            Shows(1, 2);
+            Release();
+            Press(Up);
+            Assert.True(Fired(1, 2));
+            ShowsNothing();
+        }
+
+        /// <summary>The runtime reads for Open Menu from the moment a cell or a
+        /// macro step names a menu. The whole process shares that, so the test
+        /// leaves it on.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void AMenuNamed_TurnsTheReadsForOpenMenuOn(bool step)
+        {
+            var inUse = typeof(MenuLinks).GetField("s_inUse", BindingFlags.NonPublic | BindingFlags.Static);
+            inUse.SetValue(null, false);
+            try
+            {
+                if (step) OpenMenuStep(2);
+                else Opens(Ring(1), Right, 2);
+                Assert.True(MenuLinks.InUse);
+            }
+            finally
+            {
+                inUse.SetValue(null, true);
+            }
+        }
+
+        /// <summary>A hidden bar on a stick costs the poll the memory that reading
+        /// its four controls takes, and none of its own. The list of the slots a
+        /// device feeds is made anew four times a second, which may fall into
+        /// one of the three windows.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void AHiddenHotbar_AllocatesNothingOfItsOwn(bool opens)
+        {
+            var pad = AddPad();
+            var bar = Hotbar(1);
+            bar.HostDescriptor = "Gamepad RightStick";
+            _im.OpenMenuInUseForTest = opens;
+            var rest = pad.State();
+            Poll();
+            var controls = Enum.GetValues<HotbarControl>()
+                .Select(c => new MappingSource { Descriptor = MenuHotbar.ControlDescriptor(bar, c) }).ToArray();
+            void Read()
+            {
+                foreach (var control in controls)
+                    SourceCoercion.EvaluateForButtonTarget(rest, control, 50, Slot, pad.Ud.InstanceGuidString);
+            }
+            long reads = AllocationWindow.Clean(Read, 200).Min();
+            Assert.Contains(reads, AllocationWindow.Clean(() => _im.UpdateMenuContexts(pad.Ud, rest), 200));
+        }
+
+        /// <summary>A mouse's buttons have the numbers of the face buttons. They
+        /// steer no menu there, and the controller beside it does.</summary>
+        [Theory]
+        [InlineData(MenuKind.Radial)]
+        [InlineData(MenuKind.Grid)]
+        public void AMousesButtons_SteerNoMenuOnTheFaceButtons(MenuKind kind)
+        {
+            var mouse = AddPad();
+            (mouse.Ud.CapType, mouse.Ud.CapPovCount, mouse.Ud.HasTouchpad) = (InputDeviceType.Mouse, 0, false);
+            var pad = AddPad();
+            Ring(1, MenuFireType.Click, "Gamepad Diamond").Kind = kind;
+            int cell = kind == MenuKind.Radial ? Down : 0;
+            Poll();
+            mouse.Buttons.Add(0);
+            Poll();
+            ShowsNothing();
+            Assert.False(Fired(1, cell));
+            mouse.Buttons.Clear();
+            Poll();
+            pad.Buttons.Add(0);
+            Poll();
+            Shows(1, cell);
+            Assert.True(Fired(1, cell));
+        }
+
+        /// <summary>In-Menu Sensitivity moves the edge at which a push begins, and
+        /// the one at which it ends goes along, so noise there does not close
+        /// the ring.</summary>
+        [Fact]
+        public void NoiseAtTheEdge_DoesNotCloseARingWithInMenuSensitivity()
+        {
+            var pad = AddPad();
+            Ring(1).SensitivityPercent = 200;
+            Poll();
+            Run(Macro(OpenMenuStep(1)));
+            Poll();
+            for (int i = 0; i < 20; i++)
+            {
+                Push(pad, Up, i % 2 == 0 ? 0.1255 : 0.1245);
+                Poll();
+                Shows(1, Up);
+            }
+            LetGo(pad);
+            Poll();
+            Assert.True(Fired(1, Up));
+            ShowsNothing();
+        }
+
+        /// <summary>A finger that lifts with the click still down ends the click
+        /// too, as on a menu the finger opened, so the cell fires.</summary>
+        [Fact]
+        public void OnATouchpad_ALiftedFingerTakesItsClickAlong()
+        {
+            var pad = AddPad();
+            Grid(1, MenuFireType.ClickRelease, "Touchpad 0").ClickDescriptor = "Button 7";
+            Poll();
+            Run(Macro(OpenMenuStep(1)));
+            Poll();
+            pad.Finger = (0.1f, 0.1f);
+            Poll();
+            pad.Buttons.Add(Start);
+            Poll();
+            Shows(1, 0);
+            Assert.False(Fired(1, 0));
+            pad.Finger = null;
+            Poll();
+            Assert.True(Fired(1, 0));
+            ShowsNothing();
+        }
+
+        /// <summary>Another Steer With picked in the editor ends the push on the
+        /// old one, which fires nothing. The menu stays open.</summary>
+        [Fact]
+        public void SteerWithChanged_WhileAnOpenMenuHoldsTheMenu_FiresNothing()
+        {
+            var pad = AddPad();
+            var ring = Ring(1);
+            Poll();
+            Run(Macro(OpenMenuStep(1)));
+            Poll();
+            Push(pad, Up);
+            Poll();
+            Shows(1, Up);
+            ring.HostDescriptor = "Gamepad LeftStick";
+            Poll(2);
+            Assert.False(Fired(1, Up));
+            Shows(1);
         }
 
         // ── The On-Screen Keyboard ───────────────────────────────
@@ -1671,6 +2496,33 @@ namespace PadForge.Tests
             Shows(2);
         }
 
+        /// <summary>The menu opens before the new layer's Stay Open ring has had
+        /// a poll in it. That ring stays closed until the layer ends.</summary>
+        [Fact]
+        public void ASwitchLayerStepFirst_KeepsTheLayersStayOpenRingClosed()
+        {
+            var pad = AddPad();
+            var held = Ring(1);
+            (held.LayerMask, held.LayerHoldsOpen) = ("L1", true);
+            Ring(2);
+            Poll();
+            Run(Macro(new MacroAction { Type = MacroActionType.SwitchLayer, SwitchLayerMask = "L1" }, OpenMenuStep(2)));
+            Poll();
+            Shows(2);
+            Flick(pad, Up);
+            Assert.Equal((false, true), (Fired(1, Up), Fired(2, Up)));
+            ShowsNothing();
+            Poll(40);
+            ShowsNothing();
+            Layer("Base");
+            Poll();
+            Layer("L1");
+            Poll();
+            Shows(1);
+        }
+
+        /// <summary>Each controller has its turn as the one used, so neither
+        /// passes only because the runtime names it first.</summary>
         [Fact]
         public void AHotbarFromAMacro_ShowsOnEachController_AndTheFirstOneUsedKeepsIt()
         {
@@ -1678,19 +2530,84 @@ namespace PadForge.Tests
             var b = AddPad();
             Hotbar(1);
             Poll();
+            foreach (var (used, other) in new[] { (b, a), (a, b) })
+            {
+                Run(Macro(OpenMenuStep(1)));
+                Poll();
+                Shows(1, 1);
+
+                Tap(used, 9000);
+                Shows(1, 2);
+                Tap(other, 0);
+                Assert.False(Fired(1, 1));
+                Shows(1, 2);
+                used.Hat = 0;
+                Poll();
+                Assert.True(Fired(1, 2));
+                ShowsNothing();
+                used.Hat = -1;
+                Poll(20);
+            }
+        }
+
+        /// <summary>A keyboard on the slot can neither step a bar nor close it,
+        /// so it gets none, and nothing stays on screen once the controller is
+        /// gone.</summary>
+        [Fact]
+        public void AHotbarFromAMacro_GoesWithTheControllerThatCanSteerIt()
+        {
+            var keys = AddPad();
+            (keys.Ud.CapType, keys.Ud.CapPovCount, keys.Ud.HasTouchpad) = (InputDeviceType.Keyboard, 0, false);
+            var pad = AddPad();
+            Hotbar(1);
+            Poll();
             Run(Macro(OpenMenuStep(1)));
             Poll();
             Shows(1, 1);
-
-            Tap(b, 9000);
-            Shows(1, 2);
-            Tap(a, 0);
-            Assert.False(Fired(1, 1));
-            Shows(1, 2);
-            b.Hat = 0;
+            pad.Read = false;
+            _im.PurgeMenuContextsForDevice(pad.Ud.InstanceGuid);
             Poll();
-            Assert.True(Fired(1, 2));
             ShowsNothing();
+        }
+
+        /// <summary>A menu pinned to a controller reads it whatever its type and
+        /// its count of hats say, so an Open Menu opens it there.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void AMenuPinnedToAController_OpensOnIt(bool bar)
+        {
+            var pad = AddPad();
+            pad.Ud.CapPovCount = 0;
+            pad.Ud.ForceRawJoystickMode = bar;
+            (bar ? Hotbar(1) : Ring(1, host: "Gamepad DPad")).DeviceGuid = pad.Ud.InstanceGuidString;
+            Poll();
+            Run(Macro(OpenMenuStep(1)));
+            Poll();
+            Shows(1, bar ? 1 : -1);
+        }
+
+        /// <summary>A Double Press half done before a macro opens the keyboard
+        /// does not close it with one more press.</summary>
+        [Fact]
+        public void AHalfDoublePress_DoesNotCloseTheKeyboardAMacroOpens()
+        {
+            var pad = AddPad();
+            Keyboard(2, "Gamepad ButtonGuide").OpenPress = KeyboardOpenPress.DoublePress;
+            Poll();
+            void Press()
+            {
+                pad.Buttons.Add(Guide);
+                Poll();
+                pad.Buttons.Clear();
+                Poll();
+            }
+            Press();
+            Run(Macro(OpenMenuStep(2)));
+            Poll();
+            Assert.True(KeyboardIsOpen);
+            Press();
+            Assert.True(KeyboardIsOpen);
         }
 
         /// <summary>Two macros, or a cell and a macro, can each open a menu in
@@ -1839,6 +2756,225 @@ namespace PadForge.Tests
             ShowsNothing();
         }
 
+        /// <summary>The end of one controller's push closes the ring only where
+        /// an Open Menu holds it. The other controller's own push goes
+        /// on.</summary>
+        [Fact]
+        public void APushOfItsOwn_OutlivesTheOtherControllersPush()
+        {
+            var a = AddPad();
+            var b = AddPad();
+            Opens(Ring(1, host: "Gamepad LeftStick"), Right, 2);
+            Ring(2);
+            Poll();
+            Push(a, Up);
+            Poll();
+            b.LeftX = 1;
+            Poll();
+            b.LeftX = 0;
+            Poll();
+            Shows(2);
+            Flick(b, Down);
+            Assert.True(Fired(2, Down));
+            Poll();
+            Shows(2, Up);
+            LetGo(a);
+            Poll();
+            Assert.True(Fired(2, Up));
+            ShowsNothing();
+        }
+
+        /// <summary>A ring pushed open on one controller, whichever of the two,
+        /// closes with that push, although a macro opened it meanwhile.</summary>
+        [Fact]
+        public void AMacroThatOpensARingPushedOpen_HoldsItOpenNowhere()
+        {
+            var a = AddPad();
+            var b = AddPad();
+            Ring(1);
+            Poll();
+            foreach (var pad in new[] { a, b })
+            {
+                Push(pad, Up);
+                Poll();
+                Run(Macro(OpenMenuStep(1)));
+                Poll();
+                LetGo(pad);
+                Poll();
+                Assert.True(Fired(1, Up));
+                ShowsNothing();
+                Poll(40);
+            }
+        }
+
+        [Fact]
+        public void AMenuOpenOnTheOtherController_ClosesToo_AndFiresNothing()
+        {
+            var a = AddPad();
+            var b = AddPad();
+            Opens(Ring(1, host: "Gamepad LeftStick"), Right, 2);
+            Ring(2);
+            Ring(3, host: "Gamepad DPad");
+            Poll();
+            b.Hat = 0;
+            Poll();
+            Shows(3, Up);
+            a.LeftX = 1;
+            Poll();
+            a.LeftX = 0;
+            Poll();
+            Shows(2);
+            b.Hat = -1;
+            Poll();
+            Assert.False(Fired(3, Up));
+            Shows(2);
+        }
+
+        /// <summary>The controller read second fires the cell. The ring is on
+        /// screen for it at once and in the next poll too, though the other
+        /// controller reads the ring first.</summary>
+        [Fact]
+        public void TheControllerThatFired_ShowsTheMenuAtOnce_AndKeepsIt()
+        {
+            AddPad();
+            var second = AddPad();
+            Ring(2);
+            Opens(Ring(1, host: "Gamepad LeftStick"), Right, 2);
+            Poll();
+            second.LeftX = 1;
+            Poll();
+            second.LeftX = 0;
+            for (int i = 0; i < 2; i++)
+            {
+                Poll();
+                Shows(2);
+                Assert.Equal(second.Ud.InstanceGuid, _im.ActiveMenuOverlay.Device);
+            }
+        }
+
+        /// <summary>A macro opens a menu on both controllers, and the one that
+        /// does not have the picture is used. The picture goes over to it with
+        /// no gap between the two controllers' turns.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void TheOtherControllerUsed_TakesThePicture_WithNoGap(bool bar)
+        {
+            AddPad();
+            AddPad();
+            if (bar) Hotbar(1);
+            else Ring(1);
+            Poll();
+            Run(Macro(OpenMenuStep(1)));
+            Poll();
+            if (_pads[0].Ud.InstanceGuid == _im.ActiveMenuOverlay.Device) _pads.Reverse();
+            var used = _pads[0];
+            if (bar) used.Hat = 9000;
+            else Push(used, Up);
+            for (int i = 0; i < 3; i++)
+            {
+                _now += 5;
+                foreach (var pad in _pads)
+                {
+                    Tick(pad);
+                    Assert.NotNull(_im.ActiveMenuOverlay);
+                }
+            }
+            Assert.Equal(used.Ud.InstanceGuid, _im.ActiveMenuOverlay.Device);
+            Shows(1, bar ? 2 : Up);
+        }
+
+        /// <summary>Of three controllers that have the menu open, the picture
+        /// goes to the one that is used and not to the one that comes
+        /// first.</summary>
+        [Fact]
+        public void OfThreeControllers_TheOneUsedTakesThePicture()
+        {
+            for (int i = 0; i < 3; i++) AddPad();
+            Ring(1);
+            Poll();
+            Run(Macro(OpenMenuStep(1)));
+            Poll();
+            Pad Of(Guid device) => _pads.Find(p => p.Ud.InstanceGuid == device);
+            var owner = Of(_im.ActiveMenuOverlay.Device);
+            // The later one of the other two, in the order the runtime walks.
+            var used = Of(_im.MenuContexts.Keys.Select(k => k.Device).Last(d => d != owner.Ud.InstanceGuid));
+            Push(used, Up);
+            _now += 5;
+            Tick(used);
+            Tick(owner);
+            Assert.Equal(used.Ud.InstanceGuid, _im.ActiveMenuOverlay.Device);
+            Shows(1, Up);
+        }
+
+        /// <summary>A controller that left with the ring open gets no picture of
+        /// it when it closes on the other one.</summary>
+        [Fact]
+        public void ARingThatCloses_LeavesTheScreen_ThoughItIsOpenOnAControllerThatLeft()
+        {
+            var gone = AddPad();
+            var pad = AddPad();
+            OpensWith(Ring(1));
+            Poll();
+            Act(pad);
+            Shows(1);
+            gone.Read = false;
+            Poll(60);       // 300 ms, past the 250 a read stays good
+            Act(pad);
+            ShowsNothing();
+        }
+
+        /// <summary>Nor does it count as open there, so it takes the place of
+        /// the ring that is open now.</summary>
+        [Fact]
+        public void ARingOpenOnAControllerThatLeft_StillTakesTheOtherOnesPlace()
+        {
+            var gone = AddPad();
+            var pad = AddPad();
+            var first = Ring(1);
+            (first.LayerMask, first.LayerHoldsOpen) = ("L1", true);
+            Opens(first, Right, 2);
+            Ring(2, host: "Gamepad LeftStick");
+            Layer("L1");
+            Poll();
+            Shows(1);
+            gone.Read = false;
+            Poll(60);       // 300 ms, past the 250 a read stays good
+            Layer("Base");
+            Poll();
+            pad.LeftY = -1;
+            Poll();
+            Shows(2, Up);
+            Layer("L1");
+            Poll();
+            Shows(1);
+            pad.LeftY = 0;
+            Poll();
+            Assert.False(Fired(2, Up));
+        }
+
+        /// <summary>A push waits for the ring whose cell opens the target only
+        /// where that ring runs. On a controller it never ran on, or runs on no
+        /// longer, the target opens by its own stick.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void ATarget_OpensByItsStick_OnAControllerTheHolderIsNotOn(bool wasOnIt)
+        {
+            var a = AddPad();
+            var b = AddPad();
+            var holder = Ring(1);
+            Opens(holder, Right, 2);
+            Ring(2);
+            if (!wasOnIt) holder.DeviceGuid = a.Ud.InstanceGuidString;
+            Poll();
+            holder.DeviceGuid = a.Ud.InstanceGuidString;
+            Poll(60);       // 300 ms, past the 250 a read stays good
+            Push(b, Up);
+            Poll();
+            Shows(2, Up);
+        }
+
         /// <summary>A controller without the touchpad a menu is steered with
         /// does not hold that menu open once the one that has it is
         /// gone.</summary>
@@ -1879,6 +3015,83 @@ namespace PadForge.Tests
             ShowsNothing();
         }
 
+        /// <summary>The picture of the layer's ring stays the first controller's
+        /// for 250 ms after it closed, so a ring open on the one that joins
+        /// would show only after that.</summary>
+        [Fact]
+        public void AControllerThatJoins_FindsTheLayersMenuClosed()
+        {
+            var a = AddPad();
+            var b = AddPad();
+            b.Read = false;
+            var held = Ring(1);
+            (held.LayerMask, held.LayerHoldsOpen) = ("L1", true);
+            Ring(2);
+            Layer("L1");
+            Poll();
+            Shows(1);
+            Run(Macro(OpenMenuStep(2)));
+            Poll();
+            Shows(2);
+            b.Read = true;
+            Poll(60);
+            Shows(2);
+            Flick(a, Up);
+            Poll();
+            ShowsNothing();
+        }
+
+        /// <summary>One layer, or one Opens With, opens two linked rings, and
+        /// the second is the one that is open. A controller that joins follows
+        /// it there and closes nothing.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void AControllerThatJoins_FollowsTheSecondOfTwoLinkedRings(bool byLayer)
+        {
+            var a = AddPad();
+            var b = AddPad();
+            b.Read = false;
+            var first = Ring(1);
+            Opens(first, Right, 2);
+            foreach (var def in new[] { first, Ring(2) })
+                if (byLayer) (def.LayerMask, def.LayerHoldsOpen) = ("L1", true);
+                else OpensWith(def);
+            Layer("L1");
+            Poll();
+            if (!byLayer) Act(a);
+            Shows(1);
+            Flick(a, Right);
+            Shows(2);
+            b.Read = true;
+            Poll(2);
+            Shows(2);
+            Flick(b, Up);
+            Assert.Equal((false, true), (Fired(1, Up), Fired(2, Up)));
+            Shows(2);
+        }
+
+        /// <summary>The picture of the controller that left stays in its field
+        /// and is too old for the window. The one that comes later opens
+        /// nothing.</summary>
+        [Fact]
+        public void AControllerThatComesAfterTheFirstOneLeft_FindsNothingOpen()
+        {
+            var a = AddPad();
+            var b = AddPad();
+            b.Read = false;
+            Ring(1);
+            Poll();
+            Run(Macro(OpenMenuStep(1)));
+            Poll();
+            Shows(1);
+            a.Read = false;
+            Poll(60);       // 300 ms, past the 250 a read stays good
+            b.Read = true;
+            Poll();
+            Assert.NotEqual(b.Ud.InstanceGuid, _im.ActiveMenuOverlay?.Device);
+        }
+
         /// <summary>A controller that joined while the menu waits for its
         /// first input waits too, so its resting center opens nothing once the
         /// other controller is gone.</summary>
@@ -1910,8 +3123,10 @@ namespace PadForge.Tests
 
         /// <summary>One menu is on screen at a time, and the first keeps it.
         /// An Open Menu takes the picture of its own slot's menu alone.</summary>
-        [Fact]
-        public void AnotherSlotsMenu_KeepsTheScreen_UntilItCloses()
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void AnotherSlotsMenu_KeepsTheScreen_UntilItCloses(bool opensAgain)
         {
             const int otherSlot = Slot + 1;
             var pad = AddPad();
@@ -1923,17 +3138,22 @@ namespace PadForge.Tests
                 HostDescriptor = "Gamepad RightStick", FireType = MenuFireType.TouchRelease, EngageDeadzonePercent = 25,
             });
             SettingsManager.SlotMappingSets[otherSlot] = otherSet;
-            Opens(Ring(1), Right, 2);
+            var first = Ring(1);
+            Opens(first, Right, 2);
+            if (opensAgain) OpensWith(first);
             Ring(2);
             Poll();
             Push(other, Down);
             Poll();
             Assert.Equal(otherSlot, _im.ActiveMenuOverlay.Slot);
+            if (opensAgain) Act(pad);
             Flick(pad, Right);
+            Poll();
+            if (opensAgain) Act(pad);
             Assert.Equal((otherSlot, Down), (_im.ActiveMenuOverlay.Slot, _im.ActiveMenuOverlay.HoveredIndex));
             LetGo(other);
             Poll(2);
-            Shows(2);
+            Shows(opensAgain ? 1 : 2);
         }
     }
 }

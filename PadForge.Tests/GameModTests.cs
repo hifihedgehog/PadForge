@@ -725,7 +725,7 @@ namespace PadForge.Tests
             string code = Source("PadForge.App", "Common", "Input", "UserEffectsDispatcher.cs");
             int capture = code.IndexOf("var modHold = GameModEffects.ForSlot(_padIndex);", StringComparison.Ordinal);
             int overrides = code.IndexOf("var overrides = GetActiveOverrides(_padIndex);", StringComparison.Ordinal);
-            int decision = code.IndexOf("bool assertLightbar = ShouldAssertLightbar(", StringComparison.Ordinal);
+            int decision = code.IndexOf("bool assertLightbar = !sharedBar && ShouldAssertLightbar(", StringComparison.Ordinal);
             int fill = code.IndexOf("var modFill = FillFromModHold(devOverrides, modHold, isDs5);", StringComparison.Ordinal);
             int impulse = code.IndexOf("SlotImpulseTriggerForDeviceProvider?.Invoke(_padIndex, ud.InstanceGuid)", StringComparison.Ordinal);
             Assert.True(overrides > 0 && capture > overrides && decision > capture && fill > decision && impulse > fill);

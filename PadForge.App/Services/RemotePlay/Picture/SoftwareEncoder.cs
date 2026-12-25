@@ -61,8 +61,7 @@ namespace PadForge.Services.RemotePlay.Picture
                 Com.Check(Tell(_codec, PictureQpNow, (ulong)_first), "AVEncVideoEncodeQP");
                 // eAVEncH264VProfile: high, main and baseline, of which it uses only what the constrained ones allow.
                 uint profile = plan.Profile switch { "640c" or "6400" => 100, "4d00" => 77, _ => 66 };
-                if (SetTypes(_transform, 0, 0, plan, profile, plan.MostRate, colors: true) < 0)
-                    Com.Check(SetTypes(_transform, 0, 0, plan, profile, plan.MostRate, colors: false), "SetOutputType and SetInputType");
+                Com.Check(SetTypes(_transform, 0, 0, plan, profile, plan.MostRate), "SetOutputType and SetInputType");
                 Com.Check(MFCreateMemoryBuffer(OutputOf(_transform).Size, out _into), "MFCreateMemoryBuffer");
                 _outcome = Sample(_into, 0, plan.Fps);
                 _texture = gpu.Texture(plan.Width, plan.Height, StreamGpu.FormatNv12, StreamGpu.ShaderDraws);

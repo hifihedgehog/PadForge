@@ -697,6 +697,8 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Moli</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Moli</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Seti le lanu autū o le lightbar ma le auala e mulimuli ai i le leo, i le masini taʻalo moni ua tofia. E faʻaaogā seti a le tagata faʻaaogā pe a leai se taʻaloga o loʻo faʻagaoioia le lightbar.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>A seti i le Numera o le tagata taʻalo, e faʻaali e le masini taʻalo aʻo nofo fua le tagata taʻalo o lona masini taʻalo faʻafoliga: o le lanu Sony o le tagata taʻalo i le lightbar (1 lanumoana, 2 mumu, 3 lanumeamata, 4 piniki) ma moli o le tagata taʻalo e fetaui i ai i se DualSense. E tutusa le numera e faʻaali e masini uma i le masini taʻalo faʻafoliga e tasi. O soʻo se isi faiga e seti iinei e suitulaga i le lanu o le tagata taʻalo, ma o le Tape e tape atoa ai se moli.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Pulea le moli o lenei masini</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Pulega o le moli</value></data>
   <data name="Pad_Lighting_RouteDirect" xml:space="preserve"><value>E alu saʻo atu lanu i {0}.</value></data>
@@ -1598,7 +1600,7 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="Pad_ResetWheel" xml:space="preserve"><value>Toe setiina le foeuli</value></data>
   <data name="Pad_Centering_Subtitle" xml:space="preserve"><value>E toe aumai le foeuli i le ogatotonu, e pei o se spring masani pe pei o le foeuli o se taavale.</value></data>
   <data name="Pad_Centering_Mode" xml:space="preserve"><value>Faiga</value></data>
-  <data name="Pad_Centering_Mode_Tooltip" xml:space="preserve"><value>O le Spring e toso le foeuli i le ogatotonu i le malosi e tasi. O le Vehicle e fuafua le torque e tuʻuina mai e le foeuli o se taavale i lona saoasaoa, mai se faʻataʻitaʻiga o paʻu.</value></data>
+  <data name="Pad_Centering_Mode_Tooltip" xml:space="preserve"><value>O le Spring e toso le foeuli i le ogatotonu i le malosi e tasi. O le Taʻavale e fuafua le torque e tuʻuina mai e le foeuli o se taavale i lona saoasaoa, mai se faʻataʻitaʻiga o paʻu.</value></data>
   <data name="Pad_Centering_Mode_Vehicle" xml:space="preserve"><value>Taʻavale</value></data>
   <data name="Pad_Centering_Vehicle" xml:space="preserve"><value>Taʻavale</value></data>
   <data name="Pad_Centering_Vehicle_Tooltip" xml:space="preserve"><value>Le taavale e faʻataʻitaʻi e le foeuli lona foeuli. O taʻitasi o se faʻataʻitaʻiga taavale ua lomia.</value></data>
@@ -1623,9 +1625,9 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="Pad_Centering_Grip_Wet" xml:space="preserve"><value>Susū</value></data>
   <data name="Pad_Centering_Grip_Snow" xml:space="preserve"><value>Kiona</value></data>
   <data name="Pad_Centering_Grip_Ice" xml:space="preserve"><value>Aisa</value></data>
-  <data name="Pad_Centering_FixedSpeed_Tooltip" xml:space="preserve"><value>Le saoasaoa e manatu e tietie ai le taavale pe a Fixed le Speed, ma a o leai se taʻaloga e auina mai.</value></data>
+  <data name="Pad_Centering_FixedSpeed_Tooltip" xml:space="preserve"><value>Le saoasaoa e manatu e tietie ai le taavale pe a Fixed le Saoasaoa, ma a o leai se taʻaloga e auina mai.</value></data>
   <data name="Pad_Centering_WheelTorque_Tooltip" xml:space="preserve"><value>O le torque aupito tele e tuʻuina mai e lenei foeuli. E faʻatumu e PadForge pe a lomia e lē na faia le foeuli. O se numera e sili atu nai lo le numera lava a le foeuli e vaivai ai malosi uma.</value></data>
-  <data name="Pad_Centering_Status_TorqueUnset" xml:space="preserve"><value>E leʻi setiina le Wheel Torque mo lenei foeuli, o lea ua taofi maualalo ai ona malosi. Tusi i lalo o le More.</value></data>
+  <data name="Pad_Centering_Status_TorqueUnset" xml:space="preserve"><value>E leʻi setiina le Wheel Torque mo lenei foeuli, o lea ua taofi maualalo ai ona malosi. Tusi i lalo o Isi mea.</value></data>
   <data name="Pad_Centering_Status_HeldBack" xml:space="preserve"><value>Na amata ona sasau e le foeuli e ia lava, o lea ua taofiofi ai le malosi. Faʻagaoioi le Release Test.</value></data>
   <data name="Pad_Centering_Status_Stopped" xml:space="preserve"><value>Ua tape le malosi ona sa sasau pea le foeuli pe tamoe ese mai le ogatotonu. Faʻagaoioi le Release Test.</value></data>
   <data name="Pad_Centering_ReleaseTest_Desc" xml:space="preserve"><value>E fua lenei foeuli ma seti le damping ina ia toe foʻi mai e aunoa ma le sasau ese atu</value></data>
@@ -1681,7 +1683,7 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="Macro_Sound_Preview" xml:space="preserve"><value>Faʻalogo muamua</value></data>
   <data name="Macro_Sound_Volume_Label" xml:space="preserve"><value>Leo</value></data>
   <data name="Macro_Sound_Loop" xml:space="preserve"><value>Taamilo seʻia taofi</value></data>
-  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>Toe fai le leo seʻia faʻagaoioia se gaioiga Taofi leo, po o macro A o ʻuʻu / Until Released, seʻia tuʻu le trigger</value></data>
+  <data name="Macro_Sound_Loop_Tooltip" xml:space="preserve"><value>Toe fai le leo seʻia faʻagaoioia se gaioiga Taofi leo, po o macro A o ʻuʻu / Seʻia tuʻu, seʻia tuʻu le trigger</value></data>
   <data name="Pad_Audio_Mirror" xml:space="preserve"><value>Kopi le leo o le PC i le sipika a le controller</value></data>
   <data name="Pad_Audio_Engage_Label" xml:space="preserve"><value>Taina le leo kopi</value></data>
   <data name="Pad_ResetMirrorEngageMode" xml:space="preserve"><value>Toe setiina le faiga faʻagaoioi</value></data>
@@ -2358,9 +2360,9 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="Status_VcRedistUnsigned" xml:space="preserve"><value>E leʻi sainia e Microsoft le Visual C++ Redistributable na sii mai.</value></data>
   <data name="Status_MidiRuntimeHashMismatch" xml:space="preserve"><value>E le tutusa le MIDI runtime na sii mai ma lona SHA-256 ua faʻasalalauina.</value></data>
   <data name="Status_NoMidiRuntimeToRemove" xml:space="preserve"><value>E leai se Windows MIDI Services runtime ua faʻapipiʻi.</value></data>
-  <data name="Status_VcRuntimeHeld" xml:space="preserve"><value>O loʻo tatala pea e se polokalame le Visual C++ runtime tuai, o lea na le mafai ai e Windows ona sui. Tapuni isi polokalame ma toe filifili le Install.</value></data>
+  <data name="Status_VcRuntimeHeld" xml:space="preserve"><value>O loʻo tatala pea e se polokalame le Visual C++ runtime tuai, o lea na le mafai ai e Windows ona sui. Tapuni isi polokalame ma toe filifili le Faʻapipiʻi.</value></data>
   <data name="Status_VcRuntimeStillOld_Format" xml:space="preserve"><value>O loʻo tuai pea le Visual C++ runtime nai lo {0} ina ua uma ona galue lona polokalame faʻapipiʻi.</value></data>
-  <data name="Status_VcRedistStillRunning" xml:space="preserve"><value>O loʻo galue pea le polokalame faʻapipiʻi o le Visual C++ Redistributable. Toe filifili le Install pe a uma.</value></data>
+  <data name="Status_VcRedistStillRunning" xml:space="preserve"><value>O loʻo galue pea le polokalame faʻapipiʻi o le Visual C++ Redistributable. Toe filifili le Faʻapipiʻi pe a uma.</value></data>
   <data name="Status_NoOwnedSteamVRToRemove" xml:space="preserve"><value>E leai se faʻapipiʻiga a PadForge lava ia o SteamVR e aveese.</value></data>
   <data name="Status_SteamVRNotRemoved_Format" xml:space="preserve"><value>E leʻi aveese atoa SteamVR: o loʻo iai pea {0}. Tapuni soʻo se mea o loʻo faʻaaogā SteamVR ma toe taumafai.</value></data>
   <data name="Status_SteamCmdTimedOut" xml:space="preserve"><value>E leʻi uma steamcmd i totonu o minute e 60.</value></data>
@@ -2483,7 +2485,7 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>filifili PadForge i le lau V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>i le lau V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>e leai se lau na maua</value></data>
-  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, o loʻo faʻatali mo se lanu o le lightbar</value></data>
+  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, e leai se lanu o le lightbar</value></data>
   <data name="KeyboardScreens_Status_NoPicture_Format" xml:space="preserve"><value>{0}, e leai se ata ua filifilia</value></data>
   <data name="KeyboardScreens_LgsShared_Format" xml:space="preserve"><value>A o galue le Logitech Gaming Software, e faʻaali e lau uma o lenei ituaiga le ata ua seti mo {0}.</value></data>
   <data name="DeviceType_KeyboardScreenKeys" xml:space="preserve"><value>Lau o le keyboard</value></data>
@@ -2495,7 +2497,7 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="KeyboardScreenKey_G19Up" xml:space="preserve"><value>Lau i luga</value></data>
   <data name="KeyboardScreenKey_G19Down" xml:space="preserve"><value>Lau i lalo</value></data>
   <data name="KeyboardScreen_Hint_ProfileName" xml:space="preserve"><value>E faʻaali e le lau le igoa o le profile o loʻo galue ma mulimuli i suiga uma o profile.</value></data>
-  <data name="KeyboardScreen_Hint_ProfileNumber" xml:space="preserve"><value>E faʻaali e le lau le tulaga o le profile o loʻo galue i le lisi o profile. O le profile Default o le 0.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileNumber" xml:space="preserve"><value>E faʻaali e le lau le tulaga o le profile o loʻo galue i le lisi o profile. O le profile Masani o le 0.</value></data>
   <data name="KeyboardScreen_Hint_ProfilePicture" xml:space="preserve"><value>E faʻaali e le lau le ata lava o le profile o loʻo galue, po o lona igoa pe a leai sona ata. E taofi e profile taʻitasi lona lava ata.</value></data>
   <data name="KeyboardScreen_Hint_Clock" xml:space="preserve"><value>E faʻaali e le lau le taimi o le aso.</value></data>
   <data name="KeyboardScreen_PictureFilter" xml:space="preserve"><value>Ata (*.png, *.jpg, *.bmp, *.gif)|*.png;*.jpg;*.jpeg;*.bmp;*.gif|Faila uma (*.*)|*.*</value></data>
@@ -2581,10 +2583,10 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>O oe, ou moderator po o isi tagata matamata se toʻalua</value></data>
   <data name="TwitchChat_Pause" xml:space="preserve"><value>Taofi</value></data>
   <data name="TwitchChat_Resume" xml:space="preserve"><value>Toe Faʻaauau</value></data>
-  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Taofi le poloaiga o loʻo taina, faʻamamā le laina ma lē amanaʻia poloaiga o le talanoaga seʻia e toe faʻaauau.</value></data>
-  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Taofi le poloaiga o loʻo taina. E amata le isi i le laina.</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Taofi le poloaiga o loʻo galue, faʻamamā le laina ma lē amanaʻia poloaiga o le talanoaga seʻia e toe faʻaauau.</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Taofi le poloaiga o loʻo galue. E amata le isi i le laina.</value></data>
   <data name="TwitchChat_ClearLine" xml:space="preserve"><value>Faʻamamā le Laina</value></data>
-  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Lafoaʻi poloaiga o loʻo faʻatali i le laina. E faʻauma le poloaiga o loʻo taina.</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Lafoaʻi poloaiga o loʻo faʻatali i le laina. E faʻauma le poloaiga o loʻo galue.</value></data>
   <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>Faʻaiʻu le pule naʻo ia na ave e se tagata matamata i le !claim.</value></data>
   <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>Tusi le igoa o lau channel.</value></data>
   <data name="TwitchChat_Status_Connecting_Format" xml:space="preserve"><value>O loʻo fesoʻotaʻi i le talanoaga a {0}…</value></data>
@@ -2593,8 +2595,8 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="TwitchChat_Status_NoChat_Format" xml:space="preserve"><value>E leai se talanoaga a Twitch mo {0}. Siaki le igoa o le channel.</value></data>
   <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>Ua taofi.</value></data>
   <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>Faʻaopoopo lenei tuatusi i le OBS o se browser source.</value></data>
-  <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>E manaʻomia e le ata le Controller Web ma lona tuatusi HTTP masani. Ki le Tuʻuina Atu foʻi le HTTP Masani i le itulau Controller Web, i lalo o le More. Ua lava le Naʻo Lenei PC mo le OBS i lenei PC.</value></data>
-  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>E fesuisuiaʻi tagata matamata i le !claim ma faʻasolo se poloaiga i le !skip. E faʻatali i le laina poloaiga fou e 20, ma e taina se poloaiga e le sili atu i le 10 sekone.</value></data>
+  <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>E manaʻomia e le ata le Controller Web ma lona tuatusi HTTP masani. Ki le Tuʻuina Atu foʻi le HTTP Masani i le itulau Controller Web, i lalo o Isi mea. Ua lava le Naʻo Lenei PC mo le OBS i lenei PC.</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>E fesuisuiaʻi tagata matamata i le !claim ma faʻasolo se poloaiga i le !skip. E faʻatali i le laina poloaiga fou e 20, ma e galue se poloaiga e le sili atu i le 10 sekone.</value></data>
   <data name="TwitchChat_ManageButton" xml:space="preserve"><value>Pulea Poloaiga o le Talanoaga</value></data>
   <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>Poloaiga o le Talanoaga</value></data>
   <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>O upu taʻitasi o se faʻamau i le laina Talanoaga i Twitch. E taina e se tagata matamata ma se faʻailoga faʻateʻia.</value></data>
@@ -2665,7 +2667,7 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="MacroAction_TriggerEffect_HoldDuration" xml:space="preserve"><value>Mo se taimi ua seti</value></data>
   <data name="MacroAction_TriggerEffect_HoldStopped" xml:space="preserve"><value>Seʻia taofi</value></data>
   <data name="MacroAction_TriggerEffect_Duration" xml:space="preserve"><value>Taimi</value></data>
-  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>E taina i DualSense, DualSense Edge ma Flydigi Apex uma i lenei slot. O le aafiaga trigger a le taaloga lava ia ma le aafiaga a se mod taaloga e muamua, ma e toe foʻi le seti a le kata Adaptive Triggers pe a uma le aafiaga. O sone e amata mai le 0 pe a malolo seʻia oʻo i le 9 pe a toso atoa. O Bow, Galloping ma Machine e lē o ni aafiaga aloaʻia a DualSense, ma e ono aveʻesea e se faʻafouga firmware. O controller Xbox ua ki ai le Translate Adaptive Trigger Vibrations e lagona aafiaga gatete o se gatete o le trigger.</value></data>
+  <data name="MacroAction_TriggerEffect_Hint" xml:space="preserve"><value>E taina i DualSense, DualSense Edge ma Flydigi Apex uma i lenei slot. O le aafiaga trigger a le taaloga lava ia ma le aafiaga a se mod taaloga e muamua, ma e toe foʻi le seti a le kata Adaptive Triggers pe a uma le aafiaga. O sone e amata mai le 0 pe a malolo seʻia oʻo i le 9 pe a toso atoa. O ʻAufana, Galloping ma Masini e lē o ni aafiaga aloaʻia a DualSense, ma e ono aveʻesea e se faʻafouga firmware. O controller Xbox ua ki ai le Translate Adaptive Trigger Vibrations e lagona aafiaga gatete o se gatete o le trigger.</value></data>
   <data name="MacroAction_Type_SetKeyColors" xml:space="preserve"><value>Seti Lanu o Ki</value></data>
   <data name="MacroAction_Type_ClearKeyColors" xml:space="preserve"><value>Faʻamamā Lanu o Ki</value></data>
   <data name="MacroAction_SetKeyColors_Tooltip" xml:space="preserve"><value>Faʻamumu ki i se lanu i luga o keyboard ma isi masini e faʻamumu e lenei masini taʻalo faʻafoliga: tumau, mou malie, pe faitau i lalo ki e tasi i le taimi.</value></data>
@@ -2697,10 +2699,10 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="ScreenOverlay_Empty" xml:space="preserve"><value>E leʻi i ai se mea e faʻaali. Filifili le mea e faʻaali i le itulau Screen Overlay, i lalo o le Faʻaopoopo.</value></data>
   <data name="KeyboardScreen_Hint_Off_Overlay" xml:space="preserve"><value>E leai se mea e faʻaali e le overlay.</value></data>
   <data name="KeyboardScreen_Hint_ProfileName_Overlay" xml:space="preserve"><value>E faʻaali e le overlay le igoa o le profile o loʻo galue ma mulimuli i suiga uma o profile.</value></data>
-  <data name="KeyboardScreen_Hint_ProfileNumber_Overlay" xml:space="preserve"><value>E faʻaali e le overlay le tulaga o le profile o loʻo galue i le lisi o profile. O le Default profile o le 0.</value></data>
+  <data name="KeyboardScreen_Hint_ProfileNumber_Overlay" xml:space="preserve"><value>E faʻaali e le overlay le tulaga o le profile o loʻo galue i le lisi o profile. O le profile Masani o le 0.</value></data>
   <data name="KeyboardScreen_Hint_ProfilePicture_Overlay" xml:space="preserve"><value>E faʻaali e le overlay le ata lava o le profile o loʻo galue, po o lona igoa pe a leai sana ata. E teu e profile taʻitasi lana lava ata.</value></data>
   <data name="KeyboardScreen_Hint_Clock_Overlay" xml:space="preserve"><value>E faʻaali e le overlay le taimi o le aso.</value></data>
-  <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>E faʻaali e le overlay itula ma minute talu ona sui mai le profile o loʻo galue. O se profile e fesoʻotaʻi ma le polokalame a se taʻaloga e sui mai pe a amata le taʻaloga, o lea o le faitau o lena taimi taʻalo. I lalo o le Default profile e faitau mai le amataga o le enisini.</value></data>
+  <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>E faʻaali e le overlay itula ma minute talu ona sui mai le profile o loʻo galue. O se profile e fesoʻotaʻi ma le polokalame a se taʻaloga e sui mai pe a amata le taʻaloga, o lea o le faitau o lena taimi taʻalo. I lalo o le profile Masani e faitau mai le amataga o le enisini.</value></data>
   <data name="KeyboardScreen_Hint_Picture_Overlay" xml:space="preserve"><value>E faʻaali e le overlay se ata e te filifilia, e faʻatumu ai lona faamalama ma tausia ona fua. I luga aʻe o le 100 pasene zoom e faʻaali ai se vaega o le ata, mo se faʻafanua. E gaioi lena vaega e le macro Pan Keyboard Screen Picture, faʻapea foi le toso ma le faʻamau agavale o le mouse a o i luma PadForge.</value></data>
   <data name="KeyboardScreen_Hint_Stopwatch_Overlay" xml:space="preserve"><value>E faʻaali e le overlay le stopwatch, lea e amata, taofi ma toe seti e le macro Stopwatch. O le stopwatch lava lea e tasi e faʻaali e lau keyboard uma.</value></data>
   <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>E faʻaali e le overlay le lanu o le lightbar i le DualShock 4 po o le DualSense i le slot e te filifilia iinei, po o le slot aupito maualalo e iai se lanu. Seʻia oʻo se lanu i se lightbar, e leai se mea e faʻaali.</value></data>
@@ -3049,7 +3051,7 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="Voice_EnableLabel" xml:space="preserve"><value>Faʻaola Macro leo</value></data>
   <data name="Voice_EnableTooltip" xml:space="preserve"><value>Faʻaola le faʻalogo. A o ola, o fuaitau uma ua resitalaina o se faʻamau e galue pe a e fai atu. O loʻo i totonu o PadForge le model e iloa ai upu ma e galue atoa e aunoa ma le initaneti.</value></data>
   <data name="Voice_MoreHint" xml:space="preserve"><value>Faʻalogo ola pe tape, mode, mautinoa</value></data>
-  <data name="Voice_ListeningOff" xml:space="preserve"><value>Ua tape le faʻalogo. Faʻaola i lalo o More.</value></data>
+  <data name="Voice_ListeningOff" xml:space="preserve"><value>Ua tape le faʻalogo. Faʻaola i lalo o Isi mea.</value></data>
   <data name="Voice_HeardFired_Format" xml:space="preserve"><value>Na faʻalogoina {0} i le {1}</value></data>
   <data name="Handheld_StartOver" xml:space="preserve"><value>Toe Amata</value></data>
   <data name="Telemetry_Formats_LittleEndian" xml:space="preserve"><value>Little-Endian</value></data>
@@ -3470,7 +3472,7 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="Automation_Consent_StartedByUnknown" xml:space="preserve"><value>Na amataina e se polokalame na le mafai e PadForge ona iloa.</value></data>
   <data name="Automation_Ask_SetsTo_Format" xml:space="preserve"><value>Seti {0} i le {1}</value></data>
   <data name="Automation_Ask_Network" xml:space="preserve"><value>Faʻalogo i le fesoʻotaʻiga, ina ia mafai e isi masini ona oʻo atu i lenei PC.</value></data>
-  <data name="Automation_Ask_HeadTrackingUdp" xml:space="preserve"><value>le faʻaofiga UDP a le Head Tracking</value></data>
+  <data name="Automation_Ask_HeadTrackingUdp" xml:space="preserve"><value>le faʻaofiga UDP a le Mulimuli i le ulu</value></data>
   <data name="Automation_Ask_ProfileTurnsOn_Format" xml:space="preserve"><value>E faʻaola e le profile “{0}” {1}</value></data>
   <data name="Automation_Ask_Drivers" xml:space="preserve"><value>Sui se driver poʻo HidHide, lea e faʻalagolago i ai isi polokalame ma taʻaloga.</value></data>
   <data name="Automation_Ask_File_Format" xml:space="preserve"><value>Faila: {0}</value></data>
@@ -3502,7 +3504,7 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>ma isi e {0}</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} o le {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Afai e leai se tali i le {0}, o le a faitaulia o le leai.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>E galue ma OpenTrack ma soʻo se tracker e lafo lona output UDP pe tusi i le FreeTrack 2.0 shared memory, ma se runtime OpenXR i lenei masini e mafai ona faʻagaoioi se session i tua.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>E galue ma OpenTrack ma soʻo se tracker e lafo le output UDP a OpenTrack pe tusi i le FreeTrack 2.0 shared memory, ma se runtime OpenXR i lenei masini e mafai ona faʻagaoioi se session i tua.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Faitau Logitech G-Keys</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>E faitau G-keys e ala i le Logitech G-key SDK. E manaʻomia le Logitech Gaming Software 8.55 pe fou atu o loʻo galue. I lena software, toso le poloaiga G-key i luga o ki taʻitasi i le profile PadForge. Faʻamautu lena profile, a leai e oʻo atu ki i le PadForge naʻo le taimi o loʻo i luma ai lona faʻamalama. E tatau foʻi ona aveʻese se mouse G600 poʻo G300 mai le on-board memory mode.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>E leai se Logitech G-key SDK i lenei masini. E faʻapipiʻi faʻatasi ma le Logitech Gaming Software 8.55 pe fou atu.</value></data>
@@ -3540,7 +3542,7 @@ E leʻi mafai e PadForge ona tusi faʻamatalaga i le crash.log i tafatafa o PadF
   <data name="Dashboard_RemoteLinkFooter" xml:space="preserve"><value>E mafai e se PC ua pair ona faʻagaoioi le output gamepad a lenei PC, ma seʻi vagana ua e faʻatapulaʻaina, lona keyboard, mouse, ma macro foʻi.</value></data>
   <data name="Dashboard_RemoteLinkConnect" xml:space="preserve"><value>Fesoʻotaʻi i le Tuatusi</value></data>
   <data name="Dashboard_RemoteLinkConnectButton" xml:space="preserve"><value>Pair / Fesoʻotaʻi</value></data>
-  <data name="Settings_ControllerDatabaseDesc" xml:space="preserve"><value>E sii mai e le Update Now le faʻamaumauga o masini taʻalo a le nuʻu (SDL_GameControllerDB) mai GitHub, po o le tuatusi ua seti i lalo o le More, ma teu ai i le faila o faʻatulagaga faʻafanua e le o i ai i lenei lomiga o PadForge. E faʻaaogā loa i le taimi lava lena. Mai se isi tuatusi e teu ai naʻo faʻafanua fou. E faʻaaogā muamua se faʻafanua fou naʻo mo se masini e taʻua e SDL o se gamepad pe leai se ituaiga patino, e leai se isi mea e faitau o se gamepad, e le o tofia ma e le o i le Force Raw Joystick Mode. A faʻaaogā loa, e tumau pea ona faʻaaogā pe a uma ona tofia le masini. E aveese e le toe setiina faʻafanua na sii mai ma toe seti le Download From i le faila a le nuʻu, lea e sii mai e le isi Update Now. E tumau au lava laina, i lalo o le More.</value></data>
+  <data name="Settings_ControllerDatabaseDesc" xml:space="preserve"><value>E sii mai e le Update Now le faʻamaumauga o masini taʻalo a le nuʻu (SDL_GameControllerDB) mai GitHub, po o le tuatusi ua seti i lalo o le Isi mea, ma teu ai i le faila o faʻatulagaga faʻafanua e le o i ai i lenei lomiga o PadForge. E faʻaaogā loa i le taimi lava lena. Mai se isi tuatusi e teu ai naʻo faʻafanua fou. E faʻaaogā muamua se faʻafanua fou naʻo mo se masini e taʻua e SDL o se gamepad pe leai se ituaiga patino, e leai se isi mea e faitau o se gamepad, e le o tofia ma e le o i le Force Raw Joystick Mode. A faʻaaogā loa, e tumau pea ona faʻaaogā pe a uma ona tofia le masini. E aveese e le toe setiina faʻafanua na sii mai ma toe seti le Download From i le faila a le nuʻu, lea e sii mai e le isi Update Now. E tumau au lava laina, i lalo o le Isi mea.</value></data>
   <data name="Settings_ControllerDatabaseUpdating" xml:space="preserve"><value>O loʻo faʻafou…</value></data>
   <data name="Update_Checking" xml:space="preserve"><value>O loʻo siaki mo faʻafouga…</value></data>
   <data name="Update_UpToDate_Format" xml:space="preserve"><value>Ua faʻafou le PadForge {0}.</value></data>
@@ -3594,7 +3596,7 @@ O loʻo i lenei pusa faila se kopi o le lomiga muamua: {1}</value></data>
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ma DependencyInjection.Abstractions, lea ua fausia ai le MCP C# SDK, saunia e Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Punaoa mo le Taʻalo Mamao</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>O le auala e auina atu ai e le Taʻalo Mamao le ata ma le leo, talia ai faʻatonuga a le tagata taʻalo, ma fesoʻotaʻi ai, na faitau mai Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ma lona nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) ma ZeroTier (MPL-2.0). Na o faʻamatalaga, e leai se code e aofia ai.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>O le auala e auina atu ai e le Taʻalo Mamao le ata ma le leo, talia ai faʻatonuga a le tagata taʻalo, ma fesoʻotaʻi ai, na faitau mai Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ma lona nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) ma ZeroTier (MPL-2.0). Na o faʻamatalaga, e leai se code e aofia ai.</value></data>
   <data name="Dashboard_DeviceDisconnectedOverlay" xml:space="preserve"><value>Overlay o le Motusia o se Masini</value></data>
   <data name="Dashboard_DeviceConnectedOverlay" xml:space="preserve"><value>Overlay o le Fesoʻotaʻi o se Masini</value></data>
   <data name="Dashboard_UnmappedDeviceOverlay" xml:space="preserve"><value>Overlay o se Masini e leʻi Tofia</value></data>
@@ -3690,7 +3692,7 @@ O loʻo i lenei pusa faila se kopi o le lomiga muamua: {1}</value></data>
   <data name="ScreenOverlay_Blank_NoLightbar" xml:space="preserve"><value>E leai se lanu o le lightbar o le DualShock 4 po o le DualSense e faʻaali.</value></data>
   <data name="MacroAction_ToggleMagnifier" xml:space="preserve"><value>Ki pe Tape le Faʻalautele</value></data>
   <data name="MacroAction_Type_MagnifierWhileHeld" xml:space="preserve"><value>Faʻalautele (A o Taofi)</value></data>
-  <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Faʻaali le magnifier a o ʻuʻu lenei macro, mo le faʻatatau. Seti i le itulau Magnifier.</value></data>
+  <data name="MacroAction_MagnifierWhileHeld_Tooltip" xml:space="preserve"><value>Faʻaali le magnifier a o ʻuʻu lenei macro, mo le faʻatatau. Seti i le itulau Tioata Faʻalautele.</value></data>
   <data name="MacroAction_ToggleTouchController_Tooltip" xml:space="preserve"><value>Ki pe tape le Touch Controller i le profile o loʻo faʻaaogā. Seti i le itulau Touch Controller.</value></data>
   <data name="MacroAction_ShowTouchControllerPad_Tooltip" xml:space="preserve"><value>Faʻaali se pad i le Touch Controller ma ki: le pad o se igoa, le isi pad po o le pad muamua.</value></data>
   <data name="MacroAction_TouchControllerWhileHeld_Tooltip" xml:space="preserve"><value>Faʻaali le pad o le Touch Controller a o ʻuʻu lenei macro. Seti i le itulau Touch Controller.</value></data>
@@ -3719,21 +3721,22 @@ O loʻo i lenei pusa faila se kopi o le lomiga muamua: {1}</value></data>
   <data name="Import_Tr_UnknownOutput" xml:space="preserve"><value>E le iloa e PadForge lenei output: {0}</value></data>
   <data name="Import_Tr_UnknownCommand" xml:space="preserve"><value>E leai se poloaiga faʻapea a PadForge: {0}</value></data>
   <data name="Import_Tr_NoSuchPadButton" xml:space="preserve"><value>E leai se faʻamau faʻapea i le masini taʻalo faʻafoliga: {0}</value></data>
-  <data name="Import_Tr_MacroCannotPress" xml:space="preserve"><value>E le mafai e se macro ona oomi {0}. E mafai e se laina i lalo o Mappings.</value></data>
+  <data name="Import_Tr_MacroCannotPress" xml:space="preserve"><value>E le mafai e se macro ona oomi {0}. E mafai e se laina i lalo o Faʻafesoʻotaʻiga.</value></data>
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>E teu e reWASD ona crosshair i ona lava faʻatulagaga, ae le o le config. Seti au i le itulau Crosshair.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>E leʻi aumaia le jitter ma le lulu o le stick.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>Na auina atu e reWASD lenei masini taʻalo i se isi masini e ala i se adapter. E taʻalo PadForge i lenei PC, ma e auina atu e le Fesoʻotaʻiga Mamao i se isi PC o loʻo galue ai PadForge.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>Na auina atu e reWASD lenei masini taʻalo i se isi masini e ala i se adapter. E faʻaaogā e PadForge i lenei PC, ma e auina atu e le Fesoʻotaʻiga Mamao i se isi PC o loʻo galue ai PadForge.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>E faitau e PadForge ni stick se lua, ae o lenei e taʻua ai se lona tolu.</value></data>
-  <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>E leʻi aumaia le faʻataʻitaʻiga o le foeuli. Faʻafanua le foeuli i lalo o Mappings.</value></data>
+  <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>E leʻi aumaia le faʻataʻitaʻiga o le foeuli. Faʻafanua le foeuli i lalo o Faʻafesoʻotaʻiga.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>O loʻo taʻua e lenei profile se gaioiga faapitoa e le o i le Actions.xml i tafatafa o lona pusa faila Profiles: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>E leʻi aumaia lenei faʻatulagaga: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>Na taofi e reWASD nei input mai le oʻo atu i Windows. Ki le Consume Mapped Inputs mo {0} i le itulau Masini, lea e taofi ai mea e faʻafanua e lenei profile.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>I le reWASD, e oʻo pea {0} i Windows ona e faʻafanua e le faila e aunoa ma se unmap. A ki le Consume Mapped Inputs, e taofi e PadForge.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Ua avea ona sub-menu ma menu tutoʻatasi. E tatala menu taʻitasi pe a e tuʻu le stick i lona slot.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Ua avea ona sub-menu ma menu tutoʻatasi. E tatala menu taʻitasi pe a e tuʻu i lona slot.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>E faʻataunuʻu le filifiliga pe a e tuʻu, po o le taimi e uma ai le layer. E lē faʻaaogāina le faʻamau Apply a le reWASD.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>E vavae ese e lenei faila masini taʻalo e lua. I PadForge, e faʻagaoioi e soʻo se masini taʻalo i le slot nei faʻafanua.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>E leʻi aumaia le saoasaoa o le gaioi po o le flick.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>E leʻi aumaia nei mea. Seti i lalo o le Gaioiga ma Paʻi.</value></data>
-  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>E leai se mea i lenei faila e tatala ai lenei layer. I lalo o Mappings, kiliki taumatau le layer ma filifili Configure Activator.</value></data>
+  <data name="Import_Tr_LayerNoInput" xml:space="preserve"><value>E leai se mea i lenei faila e tatala ai lenei layer. I lalo o Faʻafesoʻotaʻiga, kiliki taumatau le layer ma filifili Configure Activator.</value></data>
   <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>Na tuʻu e DS4Windows le faʻasino i le mea e faʻasino i ai le stick. I PadForge e gaioi le faʻasino e le stick.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>E teu e DSX lenei mea o le {0} ma e le faʻasalalau le uiga o ona numera.</value></data>
   <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>E leai se iunite e tuʻuina mai e DSX mo lenei mea, o lea e faʻaaogā ai e PadForge lana lava iunite.</value></data>
@@ -3836,7 +3839,7 @@ O loʻo i lenei pusa faila se kopi o le lomiga muamua: {1}</value></data>
   <data name="Extras_Automation_OpenSettings" xml:space="preserve"><value>Tatala Lona Faila Faʻatulagaga</value></data>
   <data name="Extras_Automation_ZipSaved_Format" xml:space="preserve"><value>Ua faʻasaoina. I {0}, faʻaopoopo {1} i lalo o {2}.</value></data>
   <data name="Extras_Automation_NoSettingsFile_Format" xml:space="preserve"><value>E leai se faila faʻatulagaga a {0}. E faia e le Faʻaopoopo se tasi.</value></data>
-  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>E le maua e PadForge i lenei PC se polokalame fesoasoani e faʻamatala e lona tagata na faia se faʻatulagaga i Windows. E aoga Copy Settings i lalo o More mo soʻo se isi.</value></data>
+  <data name="Extras_Automation_NoAssistants" xml:space="preserve"><value>E le maua e PadForge i lenei PC se polokalame fesoasoani e faʻamatala e lona tagata na faia se faʻatulagaga i Windows. E aoga Copy Settings i lalo o Isi mea mo soʻo se isi.</value></data>
   <data name="Extras_Automation_CheckFailed_Format" xml:space="preserve"><value>Na le mafai e PadForge ona siaki polokalame fesoasoani: {0}</value></data>
   <data name="Extras_Automation_State_NotAdded" xml:space="preserve"><value>E leʻi faʻaopoopoina.</value></data>
   <data name="Extras_Automation_State_Added" xml:space="preserve"><value>Ua faʻaopoopoina.</value></data>
@@ -3968,7 +3971,7 @@ O loʻo i lenei pusa faila se kopi o le lomiga muamua: {1}</value></data>
   <data name="SdlMappingDialog_NoController_Format" xml:space="preserve"><value>E suia ai le auala e faitau ai {0}. E le o i ai i se masini taʻalo, o lea e leai ni laina e suia.</value></data>
   <data name="SdlMappingDialog_Shortcuts_Format" xml:space="preserve"><value>O ala puʻupuʻu o le profile e faitau {0} e tumau i faʻaulu na seti i ai.</value></data>
   <data name="SdlMappingDialog_Note" xml:space="preserve"><value>E teu le laina o lau mea i PadForge.xml ma e sili i isi puna uma mo lenei masini. E toe faʻafoʻi e le Aveʻese Laʻu Mea le laina tuai ma laina tuai.</value></data>
-  <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>E teu laina o au mea i PadForge.xml ma e sili mo a latou masini i isi puna uma. E aveʻese e le Clear, i lalo o le More a le laina Faʻamaumauga o Controller.</value></data>
+  <data name="SdlMappingDialog_AddNote" xml:space="preserve"><value>E teu laina o au mea i PadForge.xml ma e sili mo a latou masini i isi puna uma. E aveʻese e le Faʻamama, i lalo o Isi mea a le laina Faʻamaumauga o Controller.</value></data>
   <data name="SdlMappingDialog_AddWindows_Format" xml:space="preserve"><value>{0:N0} laina mo Windows.</value></data>
   <data name="SdlMappingDialog_AddWindows_One_Format" xml:space="preserve"><value>Laina mo Windows: {0:N0}.</value></data>
   <data name="SdlMappingDialog_AddAll_Format" xml:space="preserve"><value>O le a faʻaopoopo uma le {0:N0}. E teu e PadForge e oʻo atu i le {1:N0} au laina.</value></data>
@@ -4034,7 +4037,7 @@ O loʻo i lenei pusa faila se kopi o le lomiga muamua: {1}</value></data>
   <data name="Web_Accept_Stop" xml:space="preserve"><value>Taofi le Taliaina</value></data>
   <data name="Web_Accept_Until_Format" xml:space="preserve"><value>O loʻo talia seʻia oʻo i le {0}.</value></data>
   <data name="Web_Accept_Off" xml:space="preserve"><value>E le o talia. E tatala e le Amata ona Talia mo minute e 5.</value></data>
-  <data name="Web_Accept_Hint" xml:space="preserve"><value>Faʻaopoopo le tuatusi i le fesoasoani ma ulufale. E faʻaali e ulufale taʻitasi lona lava code e 6 numera i lona itulau ulufale ma i luga o le kata fesili a PadForge. Faʻataga pe a tutusa code e lua. I isi taimi e teʻena ai se ulufale ma e leai se mea e fesili atu ia te oe.</value></data>
+  <data name="Web_Accept_Hint" xml:space="preserve"><value>Faʻaopoopo le tuatusi i le fesoasoani ma ulufale. E faʻaali e ulufale taʻitasi lona lava code e 6 numera i lona itulau ulufale ma i luga o le kata fesili a PadForge. Faʻataga naʻo pe afai e tutusa code e lua. I isi taimi e teʻena ai se ulufale ma e leai se mea e fesili atu ia te oe.</value></data>
   <data name="Web_Allowed_Label" xml:space="preserve"><value>Ua Faʻatagaina i luga o le Upega</value></data>
   <data name="Web_Allowed_None" xml:space="preserve"><value>E leʻi i ai.</value></data>
   <data name="Web_Allowed_ReturnsTo_Format" xml:space="preserve"><value>Na toe foʻi lona ulufale i {0}.</value></data>
@@ -4046,14 +4049,14 @@ O loʻo i lenei pusa faila se kopi o le lomiga muamua: {1}</value></data>
   <data name="Web_Ask_Title_Format" xml:space="preserve"><value>Faʻataga {0} e galue ma PadForge mai le upega?</value></data>
   <data name="Web_Ask_ReturnsTo_Format" xml:space="preserve"><value>E toe foʻi lona ulufale i {0}.</value></data>
   <data name="Web_Ask_CallsItself_Format" xml:space="preserve"><value>E taʻua e ia o ia lava o {0}.</value></data>
-  <data name="Web_Ask_CodeLead" xml:space="preserve"><value>Faʻataga pe a faʻaali e lona itulau ulufale lenei code:</value></data>
-  <data name="Web_Ask_CodeOnCard" xml:space="preserve"><value>E faʻaali lona code e 6 numera i le kata fesili a PadForge. Faʻataga pe a faʻaali e lona itulau ulufale le code lava lea.</value></data>
+  <data name="Web_Ask_CodeLead" xml:space="preserve"><value>Faʻataga naʻo pe afai e faʻaali e lona itulau ulufale lenei code:</value></data>
+  <data name="Web_Ask_CodeOnCard" xml:space="preserve"><value>E faʻaali lona code e 6 numera i le kata fesili a PadForge. Faʻataga naʻo pe afai e faʻaali e lona itulau ulufale le code lava lea.</value></data>
   <data name="Web_Ask_Through_Format" xml:space="preserve"><value>E galue i le {0}, e ala i le {1}.</value></data>
   <data name="Web_Ask_LocalWarning" xml:space="preserve"><value>E toe foʻi lona ulufale i lenei PC, ma e mafai e soʻo se polokalame iinei ona faʻapea o lana tuatusi lena.</value></data>
   <data name="Web_SignIn_Title" xml:space="preserve"><value>Ulufale i PadForge</value></data>
   <data name="Web_SignIn_Asks_Format" xml:space="preserve"><value>E fesili {0} e galue ma PadForge i lau PC.</value></data>
   <data name="Web_SignIn_CallsItself_Format" xml:space="preserve"><value>E taʻua e ia o ia lava o {0}.</value></data>
-  <data name="Web_SignIn_Code" xml:space="preserve"><value>I lau PC, e fesili le kata fesili a PadForge e uiga i lenei ulufale. Faʻataga iina pe a faʻaali e le kata lenei code:</value></data>
+  <data name="Web_SignIn_Code" xml:space="preserve"><value>I lau PC, e fesili le kata fesili a PadForge e uiga i lenei ulufale. Faʻataga iina naʻo pe afai e faʻaali e le kata lenei code:</value></data>
   <data name="Web_SignIn_Moves" xml:space="preserve"><value>E alu pea lenei itulau pe a e tali i le PC.</value></data>
   <data name="Web_SignIn_LocalWarning" xml:space="preserve"><value>E toe foʻi lenei ulufale i se polokalame i lau PC, ma e mafai e soʻo se polokalame iina ona faʻapea o lana tuatusi lena.</value></data>
   <data name="Web_SignIn_NotAccepting" xml:space="preserve"><value>E le o talia e PadForge se fesoasoani upega fou i le taimi nei. I lau PC, tatala PadForge, alu i Faʻaopoopo, Automation, ma i lalo o le Fesoasoani i luga o le Upega Tafaʻilagi oomi le Amata ona Talia. Ona toe ulufale lea.</value></data>
@@ -4313,13 +4316,14 @@ O loʻo i lenei pusa faila se kopi o le lomiga muamua: {1}</value></data>
   <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Ua taofi le enisini. E faʻaali le pad pe a amata.</value></data>
   <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>le lau autu</value></data>
   <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>lau {0}</value></data>
-  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>E leʻi i ai ni pad. E fai e le Pad Fou se pad mai se pad amata ma tatala ai Arrange i luga o le lau.</value></data>
+  <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>E leʻi i ai ni pad. E fai e le Pad Fou se pad mai se pad amata ma tatala ai le Faʻatulaga i luga o le lau.</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Pad Fou</value></data>
   <data name="Extras_TouchController_PadShown" xml:space="preserve"><value>Pad e Faʻaali</value></data>
   <data name="Extras_TouchController_PadShownNote" xml:space="preserve"><value>E taʻitasi profile ma lana lava. O se pad e fai i le Pad Fou e avea ma pad e faʻaali.</value></data>
   <data name="Extras_TouchController_PadNone" xml:space="preserve"><value>Leai</value></data>
   <data name="Extras_TouchController_PadGone" xml:space="preserve"><value>Pad ua Aveʻese</value></data>
   <data name="Extras_TouchController_PadName" xml:space="preserve"><value>Igoa o le Pad</value></data>
+  <data name="Extras_TouchController_Arrange" xml:space="preserve"><value>Faʻatulaga</value></data>
   <data name="Extras_TouchController_CopyName_Format" xml:space="preserve"><value>Kopi o {0}</value></data>
   <data name="Extras_TouchController_RemoveTitle" xml:space="preserve"><value>Aveʻese le Pad</value></data>
   <data name="Extras_TouchController_RemoveMessage_Format" xml:space="preserve"><value>Aveʻese “{0}”? E faʻaali e nei profile: {1}. Ona leai ai lea o se pad latou te faʻaalia.</value></data>
@@ -4329,7 +4333,7 @@ O loʻo i lenei pusa faila se kopi o le lomiga muamua: {1}</value></data>
   <data name="Extras_TouchController_NewSticks" xml:space="preserve"><value>Stick Fou</value></data>
   <data name="Extras_TouchController_Dpad_Eight" xml:space="preserve"><value>Itu e Valu</value></data>
   <data name="Extras_TouchController_Dpad_Four" xml:space="preserve"><value>Itu e Fā</value></data>
-  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>E tuʻuina atu e le Pad Fou ma Arrange nei tau i stick ma D-pad fou. O se control ua uma ona tuʻu e tausia lana lava, lea e suia e Arrange.</value></data>
+  <data name="Extras_TouchController_NewNote" xml:space="preserve"><value>E tuʻuina atu e le Pad Fou ma le Faʻatulaga nei tau i stick ma D-pad fou. O se control ua uma ona tuʻu e tausia lana lava, lea e suia e le Faʻatulaga.</value></data>
   <data name="Extras_TouchController_Card_Display" xml:space="preserve"><value>Lau</value></data>
   <data name="Extras_TouchController_HideFromRecordings" xml:space="preserve"><value>Natia mai Puʻega</value></data>
   <data name="Extras_Note_TouchController" xml:space="preserve"><value>O le pad o le laina Touch Controller i [Masini], e faʻafesoʻotaʻi e pei o soʻo se controller.</value></data>
@@ -4368,22 +4372,24 @@ E te manaʻo e aveʻese e PadForge i latou nei? E manaʻomia ai le faʻatagaga a
   <data name="About_FlydigiVaderRefsDesc" xml:space="preserve"><value>O le gaioiga a Vader 3 ma Vader 3 Pro i le fork SDL, mai le vader-3-pro-gyro a fishchev (e leai se laisene ua faʻasalalauina) ma faʻamatalaga a openflydigi (MIT). Na o faʻamatalaga, e leai se code e aofia ai.</value></data>
   <data name="About_SteamControllerRefsDesc" xml:space="preserve"><value>Tick haptic o le swipe, le malosi o le tick ma le click o le touchpad ma le pad e taina ai poloaiga haptic taʻitasi, bits o faʻamau o le lipoti 0x42, le poloaiga e tape ai, ma le relay o le dongle, na faitau mai libvirtualgamepad (MIT), OpenPuck (AGPL-3.0), sc2-research (MIT), sc26re (AGPL-3.0-or-later), steam_controller_tools (GPL-2.0), ma SteamlessController (MIT). Na o faʻamatalaga, e leai se code GPL poʻo AGPL e aofia ai.</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Tatala mo pusa tusitusi</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>I polokalame Windows ma browser, e aunoa ma se faʻamau. E tusia e taʻaloga a latou lava pusa tusitusi, ma e lē tatala ai le keyboard.</value></data>
   <data name="Extras_More_RemotePlay" xml:space="preserve"><value>Masini taʻalo faʻafoliga, leo, port</value></data>
   <data name="Devices_ConsumeTooltip" xml:space="preserve"><value>E taofia naʻo input ua e tofia ina ia lē oʻo atu i isi polokalame. O isi mea uma e oʻo atu pea.</value></data>
   <data name="Devices_WarnConsumeMouse" xml:space="preserve"><value>Afai e te tofia input e tāua mo le faʻaaogāina o le PC (mo se faʻataʻitaʻiga, kiliki agavale/taumatau, gaioiga X/Y), e ono lē mafai ona e toe pulea lau PC. Faʻaauau naʻo pe afai e i ai sau isi masini input e mafai ona faʻaaogā. O se taʻaloga e faitau saʻo le mouse e maua pea ana faʻaoga. E mafai ona aveʻese se mouse USB mai Windows e ala i le {0}.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>E lē mafai e lenei fesoʻotaʻiga initaneti ona faia ni fesoʻotaʻiga tuʻusaʻo (e foliga mai o se hotspot telefoni poʻo se NAT a le kamupani o fesoʻotaʻiga). Ona ui atu lea o le fesoʻotaʻiga i se relay, ma e faʻateleina ai le faʻatuai. E mafai ona ʻalofia lena mea i se VPN e pei o ZeroTier, poʻo se initaneti broadband i le fale.</value></data>
   <data name="Import_BlockMacro_Format" xml:space="preserve"><value>Poloka {0}</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Tausi le lanu a le taʻaloga</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>O le umi e tausia ai e lenei masini le moli na seti e se taʻaloga, e faitau mai le mea mulimuli na auina mai e le taʻaloga, e aofia ai ma le gatete. Ona toe foʻi mai lea o le lanu o le tagata taʻalo. O le “Seʻia tapuni le taʻaloga” e tausia ai seʻia tapuni le polokalame a le taʻaloga. Afai e lē iloa e PadForge po o le fea lea polokalame, e tausia le moli mo le 15 sekone.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>O le umi e tausia ai e lenei masini le moli na seti e se taʻaloga, e faitau mai le mea mulimuli na auina mai e le taʻaloga, e aofia ai ma le gatete. Ona toe foʻi mai lea o le lanu o le tagata taʻalo. O le “Seʻia tapuni le taʻaloga” e tausia ai aʻo galue pea le polokalame a le taʻaloga, ma e lē itiiti ifo i le 15 sekone talu ona auina mai le mea mulimuli a le taʻaloga. Afai e lē iloa e PadForge po o le fea lea polokalame, e tumau le moli mo na sekone e 15.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Seʻia tapuni le taʻaloga</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>O le menu e tatala e lenei sela. E tapuni lenei menu, ae tatala le menu ua filifilia e pei ua ʻoʻomi lana Tatala i. E tapuni le menu ua filifilia e tusa ma ona lava seti. A o lē galue lona layer, e leai se mea e fai e le sela.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>O le menu e tatala e lenei sela. E tapuni lenei menu, ae tatala le menu ua filifilia e pei ua ʻoʻomi lana Tatala i. E tapuni le menu ua filifilia e tusa ma ona lava seti. A o lē galue lona layer, e leai se mea e fai e le sela. E naʻo le taimi e iai se masini i lenei slot e mafai ona foeuli ai le menu e tatala ai se Radial Ring, Touch Grid po o se Hotbar.</value></data>
   <data name="Macro_OpenMenuName" xml:space="preserve"><value>Menu</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Tatala le menu: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>E tatala se tasi o menu o lenei slot e pei ua ʻoʻomi lana Tatala i. E tapuni le menu sa tatala i lenei slot, ma e tapuni le menu fou e tusa ma ona lava seti. A o lē galue lona layer, e leai se mea e tupu.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>E tatala se tasi o menu o lenei slot e pei ua ʻoʻomi lana Tatala i. E tapuni le menu sa tatala i lenei slot, ma e tapuni le menu fou e tusa ma ona lava seti. A o lē galue lona layer, e leai se mea e tupu. E naʻo le taimi e iai se masini i lenei slot e mafai ona foeuli ai le menu e tatala ai se Radial Ring, Touch Grid po o se Hotbar.</value></data>
   <data name="Menu_OpensWith_Caption" xml:space="preserve"><value>Soʻo se input i se masini ua tofia i lenei slot, e aofia ai se gesture o le touchpad po o se sela o se menu, po o ni input se lua e uu faʻatasi. O le Opens On e filifili ai le auala e tatala ma tapuni ai le menu i lona ʻoʻomiga, ma o le Steer With e naʻo le faʻagaoioia lea o le filifiliga. A gaogao le Tatala i, e taʻu mai e le laina i lalo ifo le mea e tatala ai le menu.</value></data>
   <data name="Menu_Host_SteerWith_OpenerTip" xml:space="preserve"><value>O le input e foeuli ai lenei menu, e faitau mai masini taʻalo moni ua tofia i le slot. A taʻu mai e le laina i lalo o le Tatala i, e tatala foʻi e lea input le menu: o se stick pe a tulei i tua atu o le Engage Deadzone, o se touchpad pe a paʻi i ai.</value></data>
   <data name="Menu_CustomAxis_Tip" xml:space="preserve"><value>Puʻe soʻo se axis se lua e foeuli ai le menu, e tulei taʻitasi i tua atu o le Engage Deadzone. A taʻu mai e le laina i lalo o le Tatala i, e tatala foʻi e lea tuleiga le menu. O le auala lea e faʻaaogā ai menu e joystick, foeuli, ma isi masini e lē o ni gamepad.</value></data>
   <data name="Menu_Deadzone_Tip" xml:space="preserve"><value>Mo stick, o le mamao e tulei ai aʻo leʻi faʻailogaina sela o le mama, ma aʻo leʻi tatala le menu pe afai o le tuleiga e tatala ai. I menu Radial, o le vaega ogatotonu foʻi lea mo stick ma touchpad: i totonu o lea vaega, e filifilia le sela ogatotonu pe a iai se tasi.</value></data>
+  <data name="Menu_Keyboard_OpensWith" xml:space="preserve"><value>Tatala i</value></data>
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Soʻo se input i se masini ua tofia i lenei slot, e aofia ai se gesture o le touchpad po o se sela o se menu, po o ni input se lua e uu faʻatasi. O le input lava lea e tasi e tapuni ai le keyboard, seʻi vagana ua faʻaaogā foʻi e se pule o le keyboard. A gaogao, e leai se input a le keyboard lava ia e tatala ai.</value></data>
   <data name="Pad_RumbleAudio_MinimumOutput" xml:space="preserve"><value>Malosi aupito maualalo</value></data>
   <data name="Pad_RumbleAudio_MinimumOutput_Tooltip" xml:space="preserve"><value>E amata leo taʻitasi i lenei malosi i le taimi lava e maua ai e lona afi soʻo se gatete. Siʻitia seʻia lulu le shaker i le gatete vaivai. E leai se leo e taina i se malosi e sili atu i tulaga o le malosi na e setiina, o lea e tumau ai le gatete atoa e pei ona iai. O le 0% ua tape.</value></data>

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Threading;
 
 namespace PadForge.Common.Input.Peripherals
@@ -32,8 +33,14 @@ namespace PadForge.Common.Input.Peripherals
         private GameQuiet _quiet;
         private GameQuiet _playerQuiet;
 
+        /// <summary>When the game last set its player lights, or 0 before any
+        /// write and when they are gone. A write that comes while they are
+        /// being dropped is another time, so it stands.</summary>
+        private long _playersAt;
+
         /// <summary>The holds of the slot's devices (#629), a set of
         /// <see cref="GameColorHold"/>.</summary>
+        internal int Holds => Volatile.Read(ref _holds);
         private int _holds = GameColorHold.DefaultSet;
 
         /// <summary>Which program the game is, for a hold past the
@@ -44,8 +51,14 @@ namespace PadForge.Common.Input.Peripherals
         /// and read by ArmWatch, each under s_watchLock.</summary>
         internal GameLightState Reported;
 
-        /// <summary>Whether the game is known and still runs.</summary>
-        internal bool GameRuns => _program.Runs;
+        /// <summary>The same for <see cref="PlayersFresh"/>.</summary>
+        internal bool ReportedPlayersFresh;
+
+        /// <summary>Whether the game is known and still runs. The answer costs
+        /// the watch's lock, and each frame of a game asks for it, so it is
+        /// asked for with a hold past the default alone, without which no
+        /// program is ever noted.</summary>
+        internal bool GameRuns => GameColorHold.OutlastsDefault(Volatile.Read(ref _holds)) && _program.Runs;
 
         /// <summary>A trusted frame of any kind, before the color it may
         /// carry goes to <see cref="Capture"/>. The game is still there, so
@@ -71,9 +84,10 @@ namespace PadForge.Common.Input.Peripherals
             {
                 bool starts = GameColorHold.AnyOver(holds, _playerQuiet, now, GameRuns);
                 _playerQuiet.Wrote(now);
-                if (starts) GameLightbarCapture.ArmWatch();
+                long before = Interlocked.Exchange(ref _playersAt, Math.Max(now, 1));
+                if (starts || before == 0 || now - before >= GameLightbarCapture.GraceMs) GameLightbarCapture.ArmWatch();
             }
-            return new GameFrame(whose, ran, now);
+            return new GameFrame(whose, ran, now, this);
         }
 
         /// <summary>A trusted frame's lightbar write. True when what a device
@@ -98,7 +112,7 @@ namespace PadForge.Common.Input.Peripherals
         public void Clear()
         {
             Interlocked.Exchange(ref _lightbar, 0);
-            _playerQuiet.Forget();
+            Interlocked.Exchange(ref _playersAt, 0);
         }
 
         /// <summary>The controller is gone, and with it the question which
@@ -116,7 +130,9 @@ namespace PadForge.Common.Input.Peripherals
             long packed = Volatile.Read(ref _lightbar);
             if (packed != 0 && GameColorHold.AllOver(was, _quiet, now, runs))
                 Interlocked.CompareExchange(ref _lightbar, 0, packed);
-            if (GameColorHold.AllOver(was, _playerQuiet, now, runs)) _playerQuiet.Forget();
+            long players = Volatile.Read(ref _playersAt);
+            if (players != 0 && GameColorHold.AllOver(was, _playerQuiet, now, runs))
+                Interlocked.CompareExchange(ref _playersAt, 0, players);
             Volatile.Write(ref _holds, set);
             if (!GameColorHold.OutlastsDefault(set)) _program.Forget();
             return true;
@@ -136,20 +152,34 @@ namespace PadForge.Common.Input.Peripherals
         private bool Looks(int holds, long packed, long now)
             => GameColorHold.OutlastsDefault(holds)
             && ((packed != 0 && !GameColorHold.Over(GameColorHold.UntilGameCloses, _quiet, now, gameRuns: false))
-                || !GameColorHold.Over(GameColorHold.UntilGameCloses, _playerQuiet, now, gameRuns: false))
+                || (Volatile.Read(ref _playersAt) != 0
+                    && !GameColorHold.Over(GameColorHold.UntilGameCloses, _playerQuiet, now, gameRuns: false)))
             && _program.LooksOn;
 
+        /// <summary>Whether the game set its player lights within the grace
+        /// window and a device still keeps them. A DualSense whose Player LEDs
+        /// are not at Player Number shows them for that window
+        /// alone.</summary>
+        internal bool PlayersFresh(long now)
+        {
+            long at = Volatile.Read(ref _playersAt);
+            return at != 0 && now - at < GameLightbarCapture.GraceMs
+                && !GameColorHold.AllOver(Volatile.Read(ref _holds), _playerQuiet, now, GameRuns);
+        }
+
         /// <summary>When the watcher is next due with no new frame: at the
-        /// end of the grace window while the color is fresh, at the end of
-        /// the next hold, at the next look for a game not yet found, and
-        /// never with nothing held or with the game's close alone to wait
-        /// for. A frame that comes first moves it later, never
+        /// end of the grace window while the color or the player lights are
+        /// fresh, at the end of the next hold, at the next look for a game not
+        /// yet found, and never with nothing held or with the game's close
+        /// alone to wait for. A frame that comes first moves it later, never
         /// sooner.</summary>
         public long NextChangeAt(long now)
         {
             bool runs = GameRuns;
             int holds = Volatile.Read(ref _holds);
-            long next = GameColorHold.NextEnd(holds, _playerQuiet, now, runs);
+            long players = Volatile.Read(ref _playersAt);
+            long next = players == 0 ? long.MaxValue : GameColorHold.NextEnd(holds, _playerQuiet, now, runs);
+            if (PlayersFresh(now)) next = Math.Min(next, players + GameLightbarCapture.GraceMs);
             long packed = Volatile.Read(ref _lightbar);
             if (Looks(holds, packed, now)) next = Math.Min(next, now + GameProgramWatch.LookMs);
             if (packed == 0 || GameColorHold.AllOver(holds, _quiet, now, runs)) return next;
@@ -164,7 +194,8 @@ namespace PadForge.Common.Input.Peripherals
         {
             bool runs = GameRuns;
             int holds = Volatile.Read(ref _holds);
-            int players = GameColorHold.LeftCount(holds, _playerQuiet, now, runs);
+            int players = Volatile.Read(ref _playersAt) == 0
+                ? 0 : GameColorHold.LeftCount(holds, _playerQuiet, now, runs);
             long packed = Volatile.Read(ref _lightbar);
             int colors = packed == 0 ? 0 : GameColorHold.LeftCount(holds, _quiet, now, runs);
             if (colors == 0) return new GameLightState(GameLightbarPhase.None, 0, players);
@@ -233,11 +264,11 @@ namespace PadForge.Common.Input.Peripherals
     /// (<see cref="UserEffectsDispatcher.RequestPeripheralRefresh"/>) on the
     /// output reader thread. The end of the grace window and the end of each
     /// hold ask for the slot's Sony pads too
-    /// (<see cref="UserEffectsDispatcher.RequestFullRefresh"/>), whose player
+    /// (<see cref="UserEffectsDispatcher.RequestLightRefresh"/>), whose player
     /// color comes back by itself then, from a watcher that looks when one is
-    /// due and sleeps while no slot holds a game's light. The watcher looked
-    /// every 250 ms while any controller was registered, a game or
-    /// not.</para>
+    /// due and sleeps while no slot holds a game's light. The game's player
+    /// lights have a grace window of their own
+    /// (<see cref="UserEffectsDispatcher.RequestPlayerLightRefresh"/>).</para>
     /// </summary>
     internal static class GameLightbarCapture
     {
@@ -249,18 +280,13 @@ namespace PadForge.Common.Input.Peripherals
         /// game's last valid frame.</summary>
         internal const long LapseMs = GameColorHold.DefaultSeconds * 1000L;
 
-        private static int s_looks;
-
-        /// <summary>The watcher's looks so far, for the tests.</summary>
-        internal static int Looks => Volatile.Read(ref s_looks);
-
         private static readonly GameLightbar[] s_bySlot = new GameLightbar[InputManager.MaxPads];
         private static readonly object s_watchLock = new();
         private static Timer s_watch;
         private static int s_watchBusy;
 
-        /// <summary>A controller took this slot: created there, or moved
-        /// there by a reorder.</summary>
+        /// <summary>A new controller took this slot. A reorder's go through
+        /// <see cref="Move"/>.</summary>
         public static void Publish(int padIndex, GameLightbar source)
         {
             if ((uint)padIndex >= (uint)s_bySlot.Length || source == null) return;
@@ -268,8 +294,8 @@ namespace PadForge.Common.Input.Peripherals
             ArmWatch();
         }
 
-        /// <summary>A controller left this slot. A controller that already
-        /// took its place in a swap keeps it.</summary>
+        /// <summary>A controller left this slot for good. One that already
+        /// took its place keeps it.</summary>
         public static void Withdraw(int padIndex, GameLightbar source)
         {
             if ((uint)padIndex >= (uint)s_bySlot.Length || source == null) return;
@@ -294,6 +320,41 @@ namespace PadForge.Common.Input.Peripherals
             source.Stop();
         }
 
+        /// <summary>The controllers of a reorder take their colors along. A
+        /// slot that one leaves and none takes shows no game's color. Called
+        /// under the lock of the games' records
+        /// (<see cref="UserEffectsDispatcher.MoveGameRecords"/>), whose holder
+        /// arms the watcher once it has let go.</summary>
+        internal static void Move(IReadOnlyList<UserEffectsDispatcher.GameMove> moves)
+        {
+            foreach (var move in moves)
+                if (move.Light != null && (uint)move.To < (uint)s_bySlot.Length)
+                    Volatile.Write(ref s_bySlot[move.To], move.Light);
+            foreach (var move in moves)
+                if (move.Light != null && (uint)move.From < (uint)s_bySlot.Length)
+                    Interlocked.CompareExchange(ref s_bySlot[move.From], null, move.Light);
+        }
+
+        /// <summary>The slot a controller's frame belongs to. It was read when
+        /// the frame came, and a reorder may have moved the controller since.
+        /// A controller that no slot shows counts at the slot it had, or
+        /// nowhere, -1, when another one is there now.</summary>
+        internal static int SlotOf(GameLightbar source, int had)
+        {
+            if (source == null || (uint)had >= (uint)s_bySlot.Length) return had;
+            var there = Volatile.Read(ref s_bySlot[had]);
+            if (there == source) return had;
+            for (int pad = 0; pad < s_bySlot.Length; pad++)
+                if (Volatile.Read(ref s_bySlot[pad]) == source) return pad;
+            return there == null ? had : -1;
+        }
+
+        /// <summary>Whether the slot shows another controller's color than
+        /// <paramref name="own"/>. Never for a caller without one.</summary>
+        internal static bool HasAnother(int padIndex, GameLightbar own)
+            => own != null && (uint)padIndex < (uint)s_bySlot.Length
+                && Volatile.Read(ref s_bySlot[padIndex]) is { } there && there != own;
+
         /// <summary>The slot's devices changed, so the next color is a fresh
         /// claim, the DualSense mirror's rule for an assignment change.</summary>
         public static void Forget(int padIndex)
@@ -315,12 +376,17 @@ namespace PadForge.Common.Input.Peripherals
 
         /// <summary>The holds the slot's devices use, from the pass that read
         /// their settings. The controller keeps them when it moves to another
-        /// slot, whose first pass tells it the ones there.</summary>
-        internal static void SetHolds(int padIndex, int set)
+        /// slot, whose first pass tells it the ones there. Returns the ones
+        /// they take the place of, which are the same when nothing changed and
+        /// on a slot without a controller.</summary>
+        internal static int SetHolds(int padIndex, int set)
         {
-            if ((uint)padIndex >= (uint)s_bySlot.Length) return;
+            if ((uint)padIndex >= (uint)s_bySlot.Length) return set;
             var source = Volatile.Read(ref s_bySlot[padIndex]);
-            if (source != null && source.SetHolds(set, Environment.TickCount64)) ArmWatch();
+            if (source == null) return set;
+            int before = source.Holds;
+            if (source.SetHolds(set, Environment.TickCount64)) ArmWatch();
+            return before;
         }
 
         /// <summary>Whether the slot's game is known and still runs.</summary>
@@ -346,7 +412,7 @@ namespace PadForge.Common.Input.Peripherals
             {
                 var source = Volatile.Read(ref s_bySlot[pad]);
                 if (source == null) continue;
-                if (source.State(now) != source.Reported) return 1;
+                if (source.State(now) != source.Reported || source.PlayersFresh(now) != source.ReportedPlayersFresh) return 1;
                 next = Math.Min(next, source.NextChangeAt(now));
             }
             return next == long.MaxValue ? Timeout.Infinite : (int)Math.Clamp(next - now, 1, int.MaxValue);
@@ -375,14 +441,13 @@ namespace PadForge.Common.Input.Peripherals
             // Timer callbacks overlap when one runs long. What each
             // controller last reported belongs to one pass at a time.
             if (Interlocked.Exchange(ref s_watchBusy, 1) != 0) return;
-            Interlocked.Increment(ref s_looks);
             try
             {
                 long now = Environment.TickCount64;
                 // The reports are written under the lock ArmWatch reads them
                 // under, and the refreshes go out after it is let go. A bit
                 // per slot, InputManager.MaxPads of them.
-                int refresh = 0;
+                int refresh = 0, players = 0;
                 lock (s_watchLock)
                 {
                     for (int pad = 0; pad < s_bySlot.Length; pad++)
@@ -390,6 +455,9 @@ namespace PadForge.Common.Input.Peripherals
                         var source = Volatile.Read(ref s_bySlot[pad]);
                         if (source == null) continue;
                         source.LookForGame(now);
+                        bool playersFresh = source.PlayersFresh(now);
+                        if (source.ReportedPlayersFresh && !playersFresh) players |= 1 << pad;
+                        source.ReportedPlayersFresh = playersFresh;
                         var state = source.State(now);
                         var was = source.Reported;
                         if (state == was) continue;
@@ -406,7 +474,8 @@ namespace PadForge.Common.Input.Peripherals
                     }
                 }
                 for (int pad = 0; pad < s_bySlot.Length; pad++)
-                    if ((refresh & (1 << pad)) != 0) UserEffectsDispatcher.RequestFullRefresh(pad);
+                    if ((refresh & (1 << pad)) != 0) UserEffectsDispatcher.RequestLightRefresh(pad);
+                    else if ((players & (1 << pad)) != 0) UserEffectsDispatcher.RequestPlayerLightRefresh(pad);
             }
             catch
             {

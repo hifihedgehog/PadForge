@@ -194,7 +194,7 @@ namespace PadForge.Tests
             Until(() =>
             {
                 rig.Next();
-                return rig.Opened == 3;
+                return rig.Opened >= 3; // this thread may sleep past the third
             }, "the output is not tried again");
             Assert.True(clock.Elapsed > TimeSpan.FromSeconds(1.9));
         }

@@ -857,8 +857,8 @@ namespace PadForge.Tests
 
         /// <summary>When the user stops a phone, its pad leaves the PC at once,
         /// before its page has answered, and the page is told it was ended. What
-        /// the page still sends before it reads that does not cut the
-        /// line.</summary>
+        /// the page still sends before it reads that does nothing, and does not
+        /// cut the line.</summary>
         [Fact]
         public async Task AStoppedPad_LeavesAtOnce_AndItsPageIsTold()
         {
@@ -879,6 +879,31 @@ namespace PadForge.Tests
                 await Task.Delay(10);
             }
             Assert.Equal("ended", await Closed(page));
+            Assert.False(device.GetCurrentState().Buttons[0]);
+        }
+
+        /// <summary>A page that is told the end and never closes its side is cut.
+        /// PadForge gives it two seconds.</summary>
+        [Fact]
+        public async Task AStoppedPadWhosePageNeverCloses_IsCut()
+        {
+            using (var server = new WebControllerServer(_ => new Lease(), () => new LoopbackListener())) Assert.Equal(TimeSpan.FromSeconds(2), server.PadFarewell);
+            using var run = new Run(ServedPages.Play, farewell: TimeSpan.FromMilliseconds(50));
+            var (line, key) = run.AllowedPhone();
+            run.Sessions.Leave(line);
+            using var page = await run.Open("/play/pad?id=" + run.Sessions.Store.Devices.Single().Id, key);
+            await Hear(page);
+            run.Sessions.StopAll();
+            // It reads nothing and talks on until its line is gone.
+            using var stop = new CancellationTokenSource(Soon);
+            await Assert.ThrowsAsync<WebSocketException>(async () =>
+            {
+                while (true)
+                {
+                    await Say(page, "{}");
+                    await Task.Delay(10, stop.Token);
+                }
+            });
         }
 
         /// <summary>Only a pad Remote Play let in is one of its pads. A web
@@ -925,7 +950,9 @@ namespace PadForge.Tests
 
         /// <summary>A server on a free loopback port that takes itself for the
         /// HTTPS one, with Remote Play on. Its PC has two displays, and the
-        /// viewers that come to them are only listed.</summary>
+        /// viewers that come to them are only listed. A pad's page that is told
+        /// the end has as long to close as these tests wait for
+        /// anything.</summary>
         private sealed class Run : IDisposable
         {
             private static readonly RemotePlayDisplay[] s_displays = { new(@"\\.\DISPLAY1", 2560, 1600, true), new(@"\\.\DISPLAY2", 1920, 1080, false) };
@@ -939,7 +966,7 @@ namespace PadForge.Tests
             public readonly string Main, Plain;
             public readonly int Port;
 
-            public Run(ServedPages pages, bool plain = false, PadForge.Common.Input.TouchOutput touches = null, RemotePlayDesktop desktop = null)
+            public Run(ServedPages pages, bool plain = false, PadForge.Common.Input.TouchOutput touches = null, RemotePlayDesktop desktop = null, TimeSpan? farewell = null)
             {
                 var rng = new Random();
                 var play = new RemotePlayWeb(Sessions, new RemotePlayHost(Sessions, () => s_displays, (display, viewer) => Watched.Enqueue((display, viewer)),
@@ -947,7 +974,7 @@ namespace PadForge.Tests
                 for (int attempt = 0; attempt < 10; attempt++)
                 {
                     int port = Port = 20000 + rng.Next(20000);
-                    Server = new WebControllerServer(_ => new Lease(), () => new LoopbackListener()) { Play = play };
+                    Server = new WebControllerServer(_ => new Lease(), () => new LoopbackListener()) { Play = play, PadFarewell = farewell ?? Soon };
                     Server.DeviceConnected += Connected.Enqueue;
                     Server.DeviceDisconnected += Disconnected.Enqueue;
                     Server.SetPlainAccessCode(Code);

@@ -3,8 +3,11 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Threading;
+using Microsoft.Win32.SafeHandles;
 using PadForge.Common.Input;
 using PadForge.Common.Input.Peripherals;
 using Xunit;
@@ -90,13 +93,14 @@ namespace PadForge.Tests
             return program;
         }
 
-        /// <summary>A launcher and the game it started, both running until
-        /// they are ended.</summary>
-        private (Process Launcher, Process Game) Launch()
+        /// <summary>A launcher and the game it started, by itself or through
+        /// a program between the two, all running until they are
+        /// ended.</summary>
+        private (Process Launcher, Process Game) Launch(bool through = false)
         {
             string exe = PluginLauncherTests.ProbeExe;
             Assert.True(File.Exists(exe), "the helper was not built beside the tests: " + exe);
-            var launcher = Process.Start(new ProcessStartInfo(exe, "launch 120000")
+            var launcher = Process.Start(new ProcessStartInfo(exe, (through ? "relay" : "launch") + " 120000")
             {
                 UseShellExecute = false,
                 CreateNoWindow = true,
@@ -104,11 +108,16 @@ namespace PadForge.Tests
             });
             Assert.NotNull(launcher);
             _programs.Add(launcher);
+            // The game comes last, behind the program that started it.
             string line = launcher.StandardOutput.ReadLine();
-            Assert.True(int.TryParse(line, out int id), "the launcher names its game: " + line);
-            var game = Process.GetProcessById(id);
-            _programs.Add(game);
-            return (launcher, game);
+            string[] started = line?.Split(' ') ?? [];
+            Assert.Equal(through ? 2 : 1, started.Length);
+            foreach (string id in started)
+            {
+                Assert.True(int.TryParse(id, out int number), "the launcher names what it started: " + line);
+                _programs.Add(Process.GetProcessById(number));
+            }
+            return (launcher, _programs[^1]);
         }
 
         private static void End(Process program)
@@ -126,10 +135,45 @@ namespace PadForge.Tests
             return Environment.TickCount64;
         }
 
-        private static T Of<T>(GameProgramWatch watch, string field)
-            => (T)typeof(GameProgramWatch).GetField(field, BindingFlags.NonPublic | BindingFlags.Instance).GetValue(watch);
+        /// <summary>Ends a program beside the game, and waits until the watch
+        /// has let go of it or has taken its exit for the game's.</summary>
+        private void EndBeside(Process program)
+        {
+            int known = Known;
+            End(program);
+            Assert.True(SpinWait.SpinUntil(() => Known < known || !_watch.Runs, Bound), "the exit is heard");
+        }
+
+        private static T Of<T>(object of, string field)
+            => (T)of.GetType().GetField(field, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance).GetValue(of);
 
         private int Known => Of<ICollection>(_watch, "_programs").Count;
+
+        /// <summary>The handles a watch holds, one for each program it
+        /// knows.</summary>
+        private static SafeWaitHandle[] Held(GameProgramWatch watch)
+            => Of<IEnumerable>(watch, "_programs").Cast<object>()
+                .Select(program => Of<WaitHandle>(program, "Exit").SafeWaitHandle).ToArray();
+
+        /// <summary>The thread pool's wait keeps a handle open as the watch
+        /// does, so one is closed only when both have let go of
+        /// it.</summary>
+        private static void AreClosed(SafeWaitHandle[] handles)
+            => Assert.All(handles, handle => Assert.True(SpinWait.SpinUntil(() => handle.IsClosed, Bound), "the handle is closed"));
+
+        /// <summary>How many handles this process has on a program, the
+        /// test's own among them.</summary>
+        private static int HandlesOn(Process program)
+        {
+            IntPtr own = program.Handle;
+            int count = 0;
+            for (int handle = 4; handle < 0x40000; handle += 4)
+                if (CompareObjectHandles(handle, own)) count++;
+            return count;
+        }
+
+        [DllImport("kernelbase.dll")]
+        private static extern bool CompareObjectHandles(IntPtr first, IntPtr second);
 
         /// <summary>Waits until the watch has looked at the window in front
         /// again and is done with it.</summary>
@@ -271,21 +315,103 @@ namespace PadForge.Tests
             Assert.Equal(0, _closes);
         }
 
+        /// <summary>A browser that was open for longer than a second of the
+        /// output is closed, and the game is in front again before the
+        /// browser's process ends. That exit comes right after the last output
+        /// and is still not the game's.</summary>
+        [Fact]
+        public void ABrowserThatEndsBehindTheGame_ClosesNothing()
+        {
+            var game = Run();
+            var browser = Run();
+            long last = Environment.TickCount64 + 20_000;
+            Output(game, 100, last - 5000);
+            Output(browser, GameProgramWatch.LauncherSamples + 1, last - 1000);
+            Output(game, 1, last);
+
+            EndBeside(browser);
+            Assert.True(_watch.Runs);
+            Assert.Equal(0, _closes);
+
+            CloseGame(game);
+            Assert.False(_watch.Runs);
+        }
+
+        /// <summary>A game in front for more than a second of the output has
+        /// closed when it exits as the output stops, also beside a program
+        /// that was in front for longer.</summary>
+        [Fact]
+        public void AGameInFrontForLessThanAnotherProgram_HasClosed_WhenTheOutputStopsWithIt()
+        {
+            var other = Run();
+            var game = Run();
+            long last = Environment.TickCount64 + 20_000;
+            Output(other, 10, last - 2000);
+            Output(game, GameProgramWatch.LauncherSamples + 2, last);
+            CloseGame(game);
+            Assert.False(_watch.Runs);
+            Assert.Equal(1, _closes);
+        }
+
+        /// <summary>Eight programs are counted, so a long game does not hold
+        /// every window someone switches to: the ninth is not counted, and no
+        /// handle on it stays open.</summary>
+        [Fact]
+        public void EightProgramsAreCounted_AndTheNinthIsLetGo()
+        {
+            long at = Environment.TickCount64;
+            var first = Run();
+            int own = HandlesOn(first);
+            Output(first, 1, at);
+            Assert.Equal(own + 1, HandlesOn(first));
+            for (int i = 1; i < GameProgramWatch.MostPrograms; i++) Output(Run(), 1, at += GameProgramWatch.SampleMs);
+            Assert.Equal(GameProgramWatch.MostPrograms, Known);
+
+            var ninth = Run();
+            own = HandlesOn(ninth);
+            int asked = _asked;
+            Output(ninth, 1, at + GameProgramWatch.SampleMs);
+            Assert.Equal(asked + 1, _asked);
+            Assert.Equal(GameProgramWatch.MostPrograms, Known);
+            Assert.Equal(own, HandlesOn(ninth));
+        }
+
+        /// <summary>A Store app's window is its frame host's, which is in
+        /// front beside a game and never counts, so the app is found through
+        /// the core window in the frame.</summary>
+        [Fact]
+        public void AStoreGameInItsFrame_IsTheGameAndNotTheFrame()
+        {
+            IntPtr frame = 10, core = 11, desktopGame = 20;
+            IntPtr CoreWindowIn(IntPtr window) => window == frame ? core : IntPtr.Zero;
+            uint ProcessOf(IntPtr window) => (uint)window * 100;
+            Assert.Equal(1100u, GameProgramWatch.InFront(frame, CoreWindowIn, ProcessOf));
+            Assert.Equal(2000u, GameProgramWatch.InFront(desktopGame, CoreWindowIn, ProcessOf));
+            Assert.Equal(0u, GameProgramWatch.InFront(IntPtr.Zero, _ => frame, _ => 1));
+
+            Assert.Contains("=> FindWindowExW(window, IntPtr.Zero, \"Windows.UI.Core.CoreWindow\", null);",
+                ExtrasPageTests.RepoText("PadForge.App", "Common", "Input", "GameProgramWatch.cs"));
+        }
+
         // ── Launchers ──
 
         /// <summary>The first color comes with the launcher in front. The game
-        /// it started takes its place, so the launcher's exit means nothing
-        /// and the game's ends it.</summary>
+        /// it started, by itself or through another program, takes its place,
+        /// so the launcher's exit means nothing and the game's ends
+        /// it.</summary>
         [Theory]
-        [InlineData(1)]
-        [InlineData(GameProgramWatch.LauncherSamples)]
-        public void TheGameALauncherStarted_TakesItsPlace(int looks)
+        [InlineData(1, false)]
+        [InlineData(GameProgramWatch.LauncherSamples, false)]
+        [InlineData(GameProgramWatch.LauncherSamples, true)]
+        public void TheGameALauncherStarted_TakesItsPlace(int looks, bool through)
         {
-            var (launcher, game) = Launch();
+            var (launcher, game) = Launch(through);
             long now = Environment.TickCount64;
             Output(launcher, looks, now);
+            var held = Held(_watch);
             Output(game, 1, now + GameProgramWatch.SampleMs);
             Assert.Equal(1, Known);
+            AreClosed(held);
 
             End(launcher);
             Assert.False(_heard.Wait(300));
@@ -304,7 +430,8 @@ namespace PadForge.Tests
         public void ALauncherThatExitsBehindItsGame_ClosesNothing(int looks)
         {
             var (launcher, game) = Launch();
-            Output(launcher, looks, Environment.TickCount64);
+            long now = Environment.TickCount64;
+            Output(launcher, looks, now);
             _front = (uint)game.Id;
             int asked = _asked;
             End(launcher);
@@ -313,8 +440,150 @@ namespace PadForge.Tests
             Assert.Equal(1, Known);
             Assert.Equal(0, _closes);
 
+            // The game's own output counts for it at once, however short ago
+            // the launcher's last look was.
+            asked = _asked;
+            Assert.Equal(GameOutput.TheGame, _watch.NoteOutput(now + 10, setsLight: false));
+            Assert.Equal(asked + 1, _asked);
+
             CloseGame(game);
             Assert.Equal(1, _closes);
+        }
+
+        /// <summary>The game was in front before the launcher that started it,
+        /// by itself or through another program. The launcher's exit hands its
+        /// output on to the game it left behind and closes nothing.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void ALauncherSeenAfterItsGame_ClosesNothingWhenItExits(bool through)
+        {
+            var (launcher, game) = Launch(through);
+            long last = Environment.TickCount64 + 20_000;
+            Output(game, 1, last - GameProgramWatch.SampleMs);
+            Output(launcher, 1, last);
+            Assert.Equal(2, Known);
+
+            EndBeside(launcher);
+            Assert.True(_watch.Runs);
+            Assert.Equal(1, Known);
+            Assert.Equal(0, _closes);
+
+            CloseGame(game);
+            Assert.False(_watch.Runs);
+        }
+
+        /// <summary>A launcher started another one, and both were in front
+        /// while output came. The game behind the two takes the place of
+        /// both.</summary>
+        [Fact]
+        public void TheGameBehindTwoLaunchers_TakesThePlaceOfBoth()
+        {
+            var (first, game) = Launch(through: true);
+            var second = _programs[^2];
+            long now = Environment.TickCount64;
+            Output(second, 1, now);
+            Output(first, 2, now + 2 * GameProgramWatch.SampleMs);
+            Assert.Equal(2, Known);
+            Output(game, 1, now + 3 * GameProgramWatch.SampleMs);
+            Assert.Equal(1, Known);
+
+            CloseGame(game);
+            Assert.False(_watch.Runs);
+        }
+
+        /// <summary>The way up from a game goes through each program that
+        /// started the next. One that is gone still counts and is the last,
+        /// for Windows keeps its id with the game. A younger program is one
+        /// that was given such an id later, and it started nothing here,
+        /// whether it runs or has closed. Four are looked up at most.</summary>
+        [Fact]
+        public void TheProgramsBehindAGame_AreTheOnesThatStartedIt()
+        {
+            static GameProgramWatch.Start[] Starters(uint by, params (uint Id, uint By, long At)[] running)
+                => GameProgramWatch.Starters(new GameProgramWatch.Start(by, 100),
+                    id => running.Where(p => p.Id == id).Select(p => new GameProgramWatch.Start(p.By, p.At)).SingleOrDefault());
+            static uint[] Behind(uint by, params (uint Id, uint By, long At)[] running)
+                => Starters(by, running).Select(started => started.By).ToArray();
+
+            Assert.Equal(new uint[] { 2, 1 }, Behind(2, (2, 1, 90), (1, 0, 80)));
+            Assert.Equal(new uint[] { 2, 1 }, Behind(2, (2, 1, 90)));
+            Assert.Equal(new uint[] { 2 }, Behind(2, (2, 1, 90), (1, 0, 95)));
+            Assert.Equal(new uint[] { 2 }, Behind(2, (2, 0, 100)));
+            Assert.Empty(Behind(2, (2, 1, 110), (1, 0, 80)));
+            Assert.Empty(Behind(0));
+            Assert.Equal(new uint[] { 9, 8, 7, 6 }, Behind(9, (9, 8, 90), (8, 7, 80), (7, 6, 70), (6, 5, 60), (5, 0, 50)));
+
+            // 2 started the game, and 1, which is gone, started 2.
+            var behind = Starters(2, (2, 1, 90));
+            Assert.True(GameProgramWatch.IsBehind(2, 90, behind));
+            Assert.True(GameProgramWatch.IsBehind(1, 80, behind));
+            Assert.False(GameProgramWatch.IsBehind(2, 110, behind), "younger than the game");
+            Assert.False(GameProgramWatch.IsBehind(1, 95, behind), "younger than 2");
+        }
+
+        /// <summary>A program closes that has the id of an earlier one, and
+        /// that earlier one had started the other program here. The other
+        /// program does not take the closed one's place, neither when it was in
+        /// front before nor when it comes to the front now.</summary>
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void AnIdThatWindowsGaveOutAgain_NamesNoLauncher(bool before)
+        {
+            var (closing, other) = Launch();
+            long last = Environment.TickCount64 + 20_000;
+            if (before) Output(other, 1, last - GameProgramWatch.SampleMs);
+            Output(closing, 1, last);
+            // As if it had been given its id after the other one's start.
+            object known = Of<IEnumerable>(_watch, "_programs").Cast<object>().Single(p => Of<uint>(p, "Id") == closing.Id);
+            known.GetType().GetField("StartedAt").SetValue(known, long.MaxValue);
+
+            _front = (uint)other.Id;
+            CloseGame(closing);
+            Assert.False(_watch.Runs);
+            Assert.Equal(1, _closes);
+        }
+
+        /// <summary>A launcher was in front at the last output and exits. The
+        /// game it had started before stands in its place, so it has closed
+        /// when it exits as the output stops, also beside a program counted as
+        /// much.</summary>
+        [Fact]
+        public void AGameThatTookItsLaunchersPlace_HasClosed_WhenTheOutputStopsWithIt()
+        {
+            var other = Run();
+            var (launcher, game) = Launch();
+            long last = Environment.TickCount64 + 20_000;
+            Output(other, 2, last - 1000);
+            Output(game, 1, last - GameProgramWatch.SampleMs);
+            Output(launcher, 1, last);
+            EndBeside(launcher);
+            Assert.Equal(2, Known);
+
+            CloseGame(game);
+            Assert.False(_watch.Runs);
+            Assert.Equal(1, _closes);
+        }
+
+        /// <summary>A browser was in front at the last output, and then the
+        /// watcher's look finds the game a launcher has started. The browser
+        /// closes nothing when it ends behind that game.</summary>
+        [Fact]
+        public void ABrowserThatEndsBehindALaunchersGame_ClosesNothing()
+        {
+            var (launcher, game) = Launch();
+            var browser = Run();
+            long last = Environment.TickCount64 + 20_000;
+            Output(launcher, 2, last - GameProgramWatch.SampleMs);
+            Output(browser, 1, last);
+            _front = (uint)game.Id;
+            _watch.Look(last + GameProgramWatch.LookMs);
+            Assert.Equal(2, Known);
+
+            EndBeside(browser);
+            Assert.True(_watch.Runs);
+            Assert.Equal(0, _closes);
         }
 
         /// <summary>The launcher is gone before the game has a window. The
@@ -440,20 +709,42 @@ namespace PadForge.Tests
             Assert.Equal(asked, _asked);
         }
 
-        /// <summary>Once the controller is gone nothing is watched and no exit
-        /// is reported.</summary>
+        /// <summary>Once the controller is gone nothing is watched, no handle
+        /// on a program stays open and no exit is reported.</summary>
         [Fact]
         public void AStoppedWatch_LetsGoOfEveryProgram()
         {
             var game = Run();
             Output(game, 1, Environment.TickCount64);
+            var held = Held(_watch);
+            Assert.Single(held);
             _watch.Stop();
             Assert.Equal(0, Known);
             Assert.False(_watch.Runs);
+            AreClosed(held);
             _watch.NoteOutput(Environment.TickCount64 + 5000, setsLight: true);
             Assert.False(_watch.Runs);
             End(game);
             Assert.False(_heard.Wait(300));
+        }
+
+        /// <summary>A watch that starts over lets go of every program too, and
+        /// the next output asks at once which one is in front.</summary>
+        [Fact]
+        public void AWatchThatStartsOver_LetsGoOfEveryProgram()
+        {
+            var game = Run();
+            long now = Environment.TickCount64;
+            Output(Run(), 1, now);
+            Output(game, 1, now + GameProgramWatch.SampleMs);
+            var held = Held(_watch);
+            Assert.Equal(2, held.Length);
+            _watch.Forget();
+            Assert.Equal(0, Known);
+            AreClosed(held);
+
+            Output(game, 1, now + GameProgramWatch.SampleMs + 1);
+            Assert.Equal(1, Known);
         }
 
         // ── With the lights ──
@@ -491,6 +782,44 @@ namespace PadForge.Tests
             Assert.Null(Last(bar, Environment.TickCount64, Close));
         }
 
+        /// <summary>The game says nothing for a minute and then rumbles. It ran
+        /// all the while, so its color is still there.</summary>
+        [Fact]
+        public void TheNextOutputOfARunningGame_LeavesItsColor()
+        {
+            var bar = new GameLightbar();
+            long now = Environment.TickCount64, wrote = now - 60_000;
+            bar.SetHolds(GameColorHold.SetOf(Close), wrote);
+            _front = (uint)Run().Id;
+            Color(bar, wrote);
+            var frame = bar.NoteFrame(now);
+            Assert.Equal((GameOutput.TheGame, true), (frame.Whose, frame.GameRan));
+            Assert.Equal(0x112233, Last(bar, now, Close));
+        }
+
+        /// <summary>The game matters to a length past fifteen seconds alone. It
+        /// is let go when no device has one any more, and when the controller
+        /// is gone.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void AShorterChoice_OrTheControllersEnd_LetsGoOfTheGame(bool controllerEnds)
+        {
+            var bar = new GameLightbar();
+            long now = Environment.TickCount64;
+            bar.SetHolds(GameColorHold.SetOf(Close), now);
+            _front = (uint)Run().Id;
+            Color(bar, now);
+            Assert.True(bar.GameRuns);
+            var held = Held(Of<GameProgramWatch>(bar, "_program"));
+            Assert.Single(held);
+
+            if (controllerEnds) GameLightbarCapture.WithdrawEverywhere(bar);
+            else bar.SetHolds(GameColorHold.DefaultSet, now);
+            Assert.False(bar.GameRuns);
+            AreClosed(held);
+        }
+
         /// <summary>The watcher itself looks once a second while the color
         /// stands without a known game, and stops with it.</summary>
         [Fact]
@@ -502,9 +831,10 @@ namespace PadForge.Tests
             long began = Environment.TickCount64;
             Color(bar, began);
             GameLightbarCapture.NotifyChanged(3);
-            Assert.True(SpinWait.SpinUntil(() => Volatile.Read(ref _asked) >= 4, Bound), "it looks without any output");
-            // The first question came with the color, and one more at the end
-            // of the color's first 1.5 seconds.
+            Assert.True(SpinWait.SpinUntil(() => Volatile.Read(ref _asked) >= 5, Bound), "it looks without any output");
+            // The first question came with the color and one more at the end of
+            // the color's first 1.5 seconds. The watcher's first tick asks as
+            // well where it comes late. The rest are a second apart.
             Assert.InRange(Environment.TickCount64 - began, 2 * GameProgramWatch.LookMs, long.MaxValue);
             Assert.False(bar.GameRuns);
 
@@ -572,6 +902,26 @@ namespace PadForge.Tests
             Assert.Null(Last(bar, later, 900));
             Assert.Equal(new GameLightState(GameLightbarPhase.None, 0, 1), bar.State(later));
             Assert.True(bar.GameRuns, "and it is known");
+        }
+
+        /// <summary>The same the other way around: the closed game's player
+        /// lights do not stand beside the next game's color.</summary>
+        [Fact]
+        public void AnotherGamesFirstColor_EndsTheClosedOnesPlayerLights()
+        {
+            var bar = new GameLightbar();
+            bar.SetHolds(GameColorHold.SetOf(900), 1);
+            var game = Run();
+            _front = (uint)game.Id;
+            bar.NoteFrame(Environment.TickCount64, setsPlayerLights: true);
+            End(game);
+            Assert.True(SpinWait.SpinUntil(() => !bar.GameRuns, Bound), "the exit is heard");
+            long later = Environment.TickCount64 + 10_000;
+            Assert.Equal(1, bar.State(later).PlayerHolds);
+
+            _front = (uint)Run().Id;
+            Color(bar, later);
+            Assert.Equal(new GameLightState(GameLightbarPhase.Fresh, 1, 0), bar.State(later));
         }
     }
 }

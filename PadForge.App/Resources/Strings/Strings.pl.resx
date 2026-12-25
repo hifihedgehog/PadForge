@@ -1070,7 +1070,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>i jeszcze: {0}</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} z {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Brak odpowiedzi w ciągu {0} oznacza odmowę.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Działa z OpenTrack i każdym trackerem, który wysyła dane wyjściowe przez UDP lub zapisuje pamięć współdzieloną FreeTrack 2.0, a także ze środowiskiem uruchomieniowym OpenXR na tym komputerze, które potrafi prowadzić sesję w tle.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Działa z OpenTrack i każdym trackerem, który wysyła takie same dane wyjściowe UDP jak OpenTrack lub zapisuje pamięć współdzieloną FreeTrack 2.0, a także ze środowiskiem uruchomieniowym OpenXR na tym komputerze, które potrafi prowadzić sesję w tle.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Odczytuj klawisze G firmy Logitech</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Odczytuje klawisze G przez Logitech G-key SDK. Wymaga uruchomionego programu Logitech Gaming Software 8.55 lub nowszego. W tym programie przeciągnij polecenie „G-key” na każdy klawisz w profilu PadForge. Ustaw ten profil jako trwały, bo inaczej klawisze docierają do programu PadForge tylko wtedy, gdy jego okno jest na pierwszym planie. Mysz G600 lub G300 musi też mieć wyłączony tryb pamięci wbudowanej.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>Na tym komputerze nie ma Logitech G-key SDK. Instaluje się on razem z programem Logitech Gaming Software 8.55 lub nowszym.</value></data>
@@ -1223,7 +1223,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge działa dalej po kliknięciu przycisku Zamknij lub naciśnięciu Alt+F4. Aby zakończyć program, użyj polecenia Zakończ w menu zasobnika systemowego.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Po zminimalizowaniu okna PadForge pozostaje w obszarze powiadomień zamiast na pasku zadań.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Program PadForge uruchamia się w zasobniku systemowym albo zminimalizowany na pasku zadań, gdy opcja Minimalizuj do zasobnika systemowego jest wyłączona. Program działa i mapuje jak zwykle.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Uruchamiaj PadForge automatycznie po zalogowaniu się do systemu Windows. Gdy to jest włączone, PadForge uruchamia się też bez monitu systemu Windows ze skrótu, skryptu lub innego programu.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Uruchamiaj PadForge automatycznie po zalogowaniu się do systemu Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge działa z folderu {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge nie mógł utworzyć blokady, która pozwala działać tylko jednej kopii, więc się nie uruchomił.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Zawsze pokazuj w zasobniku systemowym</value></data>
@@ -2071,8 +2071,8 @@ Kopia poprzedniej wersji znajduje się w tym folderze: {1}</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Podświetlenie</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Podświetlenie</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Ustaw kolor podstawowy paska świetlnego i jego reakcję na dźwięk na przypisanym fizycznym kontrolerze. Zapisy z gry zawsze mają pierwszeństwo. Ustawienia użytkownika działają, gdy żadna gra nie steruje paskiem świetlnym.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>W trybie Numer gracza pad w spoczynku pokazuje tożsamość gracza swojego wirtualnego kontrolera: kolor gracza Sony na pasku świetlnym (1 niebieski, 2 czerwony, 3 zielony, 4 różowy) i odpowiadające mu diody gracza na kontrolerze DualSense. Każde urządzenie na tym samym wirtualnym kontrolerze pokazuje ten sam numer. Gra przejmuje kontrolę, gdy tylko zapisuje podświetlenie. Każdy inny tryb ustawiony tutaj zastępuje kolor gracza, a opcja Wyłączone całkowicie gasi światło.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Ustaw kolor podstawowy paska świetlnego i jego reakcję na dźwięk na przypisanym fizycznym kontrolerze. Ustawienia użytkownika działają, gdy żadna gra nie steruje paskiem świetlnym.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>W trybie Numer gracza pad w spoczynku pokazuje tożsamość gracza swojego wirtualnego kontrolera: kolor gracza Sony na pasku świetlnym (1 niebieski, 2 czerwony, 3 zielony, 4 różowy) i odpowiadające mu diody gracza na kontrolerze DualSense. Każde urządzenie na tym samym wirtualnym kontrolerze pokazuje ten sam numer. Każdy inny tryb ustawiony tutaj zastępuje kolor gracza, a opcja Wyłączone całkowicie gasi światło.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Ten wirtualny kontroler podświetla urządzenie w tych samych trybach, jakie ma pasek świetlny DualSense, ustawianych tutaj tylko dla tego kontrolera. Na wirtualnym kontrolerze PlayStation gra, która zapisuje pasek świetlny, przejmuje kontrolę tak samo jak na DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Steruj podświetleniem tego urządzenia</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Sterowanie podświetleniem</value></data>
@@ -2125,7 +2125,7 @@ Kopia poprzedniej wersji znajduje się w tym folderze: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>podkładki pod mysz, słuchawki i stojaki na słuchawki</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Gry przejmują kontrolę, gdy tylko zapisują podświetlenie.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Zachowaj kolor z gry</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Jak długo to urządzenie zachowuje podświetlenie ustawione przez grę, licząc od ostatnich danych dowolnego rodzaju wysłanych przez grę, w tym samych wibracji. Potem wraca kolor gracza. „Do zamknięcia gry” zachowuje podświetlenie, aż program gry zakończy działanie. Jeśli PadForge nie potrafi stwierdzić, który to program, zachowuje je przez 15 sekund.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Jak długo to urządzenie zachowuje podświetlenie ustawione przez grę, licząc od ostatnich danych dowolnego rodzaju wysłanych przez grę, w tym samych wibracji. Potem wraca kolor gracza. „Do zamknięcia gry” zachowuje podświetlenie tak długo, jak działa program gry, i co najmniej przez 15 sekund od ostatnich danych wysłanych przez grę. Jeśli PadForge nie potrafi stwierdzić, który to program, podświetlenie pozostaje przez te 15 sekund.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Do zamknięcia gry</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Wpisz sześciocyfrowy kolor szesnastkowy (RRGGBB lub #RRGGBB) i naciśnij Enter albo kliknij poza polem, aby zastosować.</value></data>
@@ -3263,9 +3263,9 @@ Kopia poprzedniej wersji znajduje się w tym folderze: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Przyspieszenie</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Wzmocnienie zależne od prędkości. 0 = wyłączone (skalowanie liniowe). Wyższe wartości przepuszczają wolne ruchy bez zmian, a wzmacniają szybkie. Przydatne do łączenia precyzyjnego celowania z szybkimi obrotami.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Krzywa wyjściowa</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Zmienia kształt reakcji. Liniowa = bez zmian. Agresywna = x² (wolne ruchy pozostają wolne, szybkie są wzmacniane). Łagodna = √x (wolne ruchy są wzmacniane, szybkie się nasycają). Szeroka i Bardzo szeroka (Wide / ExtraWide) leżą między agresywną a nasyconą. Łączy się z Przyspieszeniem.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Zmienia kształt reakcji. Liniowa = bez zmian. Agresywna = x² (wolne ruchy pozostają wolne, szybkie są wzmacniane). Łagodna = √x (wolne ruchy są wzmacniane, szybkie się nasycają). Szeroka i Bardzo szeroka leżą między agresywną a nasyconą. Łączy się z Przyspieszeniem.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Jednostki</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Sposób wyświetlania jednostek czułości. Mnożnik to wewnętrzna skala × (1 = wartość bazowa). DegPerScreenTurn to jednostka w stylu Steam: stopnie fizycznego obrotu kontrolera na jeden pełny obrót ekranu.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Sposób wyświetlania jednostek czułości. Mnożnik to wewnętrzna skala × (1 = wartość bazowa). Stopnie na obrót ekranu to jednostka w stylu Steam: stopnie fizycznego obrotu kontrolera na jeden pełny obrót ekranu.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Próg łatwego celowania</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Wychylenie drążka aktywacji (0–100%), poniżej którego wyjście żyroskopu jest zerowane. 0 = zawsze włączone. Odpowiada to znanemu ze Steam trybowi „żyroskop aktywny podczas celowania”. Żyroskop działa tylko wtedy, gdy użytkownik wychyli ten drążek poza próg.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Żyroskop</value></data>
@@ -3337,7 +3337,7 @@ Kopia poprzedniej wersji znajduje się w tym folderze: {1}</value></data>
   <data name="Settings_GyroEngageStickDirection_YNeg" xml:space="preserve"><value>W dół (Y-)</value></data>
   <data name="Settings_GyroEngageStickDirection_YPos" xml:space="preserve"><value>W górę (Y+)</value></data>
   <data name="Pad_Gyro_Engage_Header" xml:space="preserve"><value>Aktywacja</value></data>
-  <data name="Pad_GyroEngage_FoldHint" xml:space="preserve"><value>Drążek aktywacji, Kierunek aktywacji, Włączenie żyroskopu, Wyśrodkowanie, Próg łatwego celowania</value></data>
+  <data name="Pad_GyroEngage_FoldHint" xml:space="preserve"><value>Przycisk aktywacji celowania, Tryb aktywacji, Włączenie żyroskopu, Wyśrodkowanie, Próg łatwego celowania</value></data>
   <data name="Pad_Gyro_Engage_Subtitle" xml:space="preserve"><value>Opcjonalne bramki ograniczające, kiedy żyroskop jest aktywny. Można osobno skonfigurować wychylenie drążka aktywacji i przycisk aktywacji celowania. Żyroskop działa tylko wtedy, gdy aktywna jest każda skonfigurowana bramka.</value></data>
   <data name="Pad_Gyro_Space_Local" xml:space="preserve"><value>Lokalna</value></data>
   <data name="Pad_Gyro_Space_Player" xml:space="preserve"><value>Gracza</value></data>
@@ -3377,9 +3377,9 @@ Kopia poprzedniej wersji znajduje się w tym folderze: {1}</value></data>
   <data name="Pad_GyroActivation_Layer" xml:space="preserve"><value>Warstwa</value></data>
   <data name="Pad_GyroActivation_Layer_Tooltip" xml:space="preserve"><value>Warstwa, której ustawienie włączenia żyroskopu pokazują i zmieniają poniższe wiersze.</value></data>
   <data name="Pad_GyroActivation" xml:space="preserve"><value>Włączenie żyroskopu</value></data>
-  <data name="Pad_GyroActivation_Tooltip" xml:space="preserve"><value>Kiedy żyroskop działa na tej warstwie, oprócz przycisku aktywacji. Warstwa Shift ustawiona na Tak samo jak Base podąża za warstwą Base.</value></data>
+  <data name="Pad_GyroActivation_Tooltip" xml:space="preserve"><value>Kiedy żyroskop działa na tej warstwie, oprócz przycisku aktywacji. Warstwa Shift ustawiona na Tak samo jak w warstwie bazowej podąża za warstwą bazową.</value></data>
   <data name="Pad_GyroActivation_Always" xml:space="preserve"><value>Zawsze włączony</value></data>
-  <data name="Pad_GyroActivation_SameAsBase" xml:space="preserve"><value>Tak samo jak Base</value></data>
+  <data name="Pad_GyroActivation_SameAsBase" xml:space="preserve"><value>Tak samo jak w warstwie bazowej</value></data>
   <data name="Pad_GyroActivation_Hold" xml:space="preserve"><value>Podczas przytrzymania</value></data>
   <data name="Pad_GyroActivation_Release" xml:space="preserve"><value>Gdy nie przytrzymano</value></data>
   <data name="Pad_GyroActivation_Toggle" xml:space="preserve"><value>Przełączanie przy każdym naciśnięciu</value></data>
@@ -4085,7 +4085,7 @@ PadForge nie mógł zapisać szczegółów w pliku crash.log obok pliku PadForge
   <data name="Pad_Shift_BaseTabLabel" xml:space="preserve"><value>Bazowa</value></data>
   <data name="Pad_Shift_DialogTitle" xml:space="preserve"><value>Warstwa Shift</value></data>
   <data name="Pad_Shift_BaseConfigTitle" xml:space="preserve"><value>Konfiguruj warstwę bazową</value></data>
-  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Nazwa, ikona i kolor warstwy bazowej na wysuwanym panelu warstw Shift i w wierszu warstw.</value></data>
+  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Nazwa, ikona i kolor warstwy bazowej na wysuwanym okienku warstwy Shift i w wierszu warstw.</value></data>
   <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Nazwa, ikona i kolor warstwy bazowej na wysuwanym okienku warstwy Shift i w wierszu warstw oraz czas, przez jaki okienko je pokazuje.</value></data>
   <data name="Pad_Shift_LayerName" xml:space="preserve"><value>Nazwa warstwy</value></data>
   <data name="Pad_Shift_NameLabel" xml:space="preserve"><value>Nazwa</value></data>
@@ -4451,7 +4451,7 @@ PadForge nie mógł zapisać szczegółów w pliku crash.log obok pliku PadForge
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Wybierz pliki dźwiękowe do pakietu</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Makro uruchamiane przez tę komórkę. Gdy komórka jest aktywna, obowiązuje własny tryb wyzwalania makra.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menu otwierane przez tę komórkę. To menu się zamyka, a wybrane menu otwiera się tak, jakby naciśnięto jego „Otwierane przez”. Wybrane menu zamyka się zgodnie z własnymi ustawieniami. Dopóki jego warstwa nie jest aktywna, komórka nic nie robi.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menu otwierane przez tę komórkę. To menu się zamyka, a wybrane menu otwiera się tak, jakby naciśnięto jego „Otwierane przez”. Wybrane menu zamyka się zgodnie z własnymi ustawieniami. Dopóki jego warstwa nie jest aktywna, komórka nic nie robi. Menu w stylu „Pierścień promieniowy”, „Siatka dotykowa” lub „Pasek umiejętności” otwiera się tylko wtedy, gdy może nim sterować urządzenie przypisane do tego slotu.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Wybierz ikonę tej komórki: emoji, pozycję z pakietu ikon albo plik obrazu.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Bez ikony</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Wybierz ikonę</value></data>
@@ -4635,7 +4635,7 @@ PadForge nie mógł zapisać szczegółów w pliku crash.log obok pliku PadForge
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions i DependencyInjection.Abstractions, na których zbudowany jest MCP C# SDK, autorstwa Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Materiały źródłowe Gry zdalnej</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Sposób, w jaki Gra zdalna przesyła obraz i dźwięk, przyjmuje sterowanie i nawiązuje połączenie, odczytany z Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) i jego nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) i ZeroTier (MPL-2.0). Tylko jako dokumentacja, żaden kod nie jest rozpowszechniany.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Sposób, w jaki Gra zdalna przesyła obraz i dźwięk, przyjmuje sterowanie i nawiązuje połączenie, odczytany z Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) i jego nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) i ZeroTier (MPL-2.0). Tylko jako dokumentacja, żaden kod nie jest rozpowszechniany.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Materiały źródłowe RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Nakładki wyświetlane przez RivaTuner Statistics Server, zapisywane w układzie pliku RTSSSharedMemory.h z RivaTuner SDK (brak opublikowanej licencji), tak jak zapisują je CapFrameX (MIT) i RTSSSharedMemoryNET (LGPL-3.0) oraz tak jak obsługują je Handheld Companion i steam-deck-tools (CC BY-NC-SA 4.0). Tylko jako dokumentacja, żaden kod nie jest rozpowszechniany.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Materiały źródłowe sygnatariuszy programów</value></data>
@@ -4912,7 +4912,7 @@ PadForge nie mógł zapisać szczegółów w pliku crash.log obok pliku PadForge
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Przełącz na warstwę {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Przełącza ten slot na wybraną warstwę Shift. Warstwa pozostaje aktywna do kolejnego przełączenia, do użycia aktywatora Zatrzask lub Cykl albo do przełączenia profilu. Bazowa wraca do warstwy bazowej. Przypisz to makro powyżej do konkretnej warstwy, aby ten sam przycisk przełączał inaczej na każdej warstwie.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Otwórz menu: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Otwiera jedno z menu tego slotu tak, jakby naciśnięto jego „Otwierane przez”. Menu otwarte dotąd w tym slocie się zamyka, a nowe zamyka się zgodnie z własnymi ustawieniami. Dopóki jego warstwa nie jest aktywna, nic się nie dzieje.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Otwiera jedno z menu tego slotu tak, jakby naciśnięto jego „Otwierane przez”. Menu otwarte dotąd w tym slocie się zamyka, a nowe zamyka się zgodnie z własnymi ustawieniami. Dopóki jego warstwa nie jest aktywna, nic się nie dzieje. Menu w stylu „Pierścień promieniowy”, „Siatka dotykowa” lub „Pasek umiejętności” otwiera się tylko wtedy, gdy może nim sterować urządzenie przypisane do tego slotu.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Dioda LED przycisku Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Blask przycisku Guide lub Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Jasność świecącego przycisku Guide lub Home. Kontrolery Xbox One i nowsze przyjmują to ustawienie przez USB. Steam Controller z 2015 r. przyjmuje je przy każdym połączeniu, a wszystkie kontrolery Steam Controller mają wspólną jasność. Kontrolery Switch Pro i prawe Joy-Cony (osobno, w parze lub w uchwycie ładującym) przyjmują je przy każdym połączeniu.</value></data>
@@ -6266,11 +6266,11 @@ Czy PadForge ma je teraz odinstalować? Wymaga to uprawnień administratora i mo
   <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>Ty, Twoi moderatorzy lub dwie inne osoby</value></data>
   <data name="TwitchChat_Pause" xml:space="preserve"><value>Wstrzymaj</value></data>
   <data name="TwitchChat_Resume" xml:space="preserve"><value>Wznów</value></data>
-  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Zatrzymuje odtwarzane polecenie, czyści kolejkę i ignoruje polecenia z czatu do czasu wznowienia.</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Zatrzymuje wykonywane polecenie, czyści kolejkę i ignoruje polecenia z czatu do czasu wznowienia.</value></data>
   <data name="TwitchChat_Skip" xml:space="preserve"><value>Pomiń</value></data>
-  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Zatrzymuje odtwarzane polecenie. Rozpoczyna się następne w kolejce.</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Zatrzymuje wykonywane polecenie. Rozpoczyna się następne w kolejce.</value></data>
   <data name="TwitchChat_ClearLine" xml:space="preserve"><value>Wyczyść kolejkę</value></data>
-  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Usuwa polecenia czekające w kolejce. Odtwarzane polecenie kończy się normalnie.</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Usuwa polecenia czekające w kolejce. Wykonywane polecenie kończy się normalnie.</value></data>
   <data name="TwitchChat_EndClaim" xml:space="preserve"><value>Zakończ przejęcie</value></data>
   <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>Kończy wyłączną kontrolę, którą widz przejął poleceniem !claim.</value></data>
   <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>Wpisz nazwę swojego kanału.</value></data>
@@ -6568,13 +6568,13 @@ Czy PadForge ma je teraz odinstalować? Wymaga to uprawnień administratora i mo
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD przechowuje swoje celowniki we własnych ustawieniach, a nie w konfiguracji. Skonfiguruj własny na stronie Celownik.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Drżenie i potrząsanie drążka nie zostały przeniesione.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Analogowe punkty aktywacji klawiszy nie zostały przeniesione.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD wysyłał ten kontroler na inne urządzenie przez adapter. PadForge odtwarza go na tym komputerze, a Łącze zdalne wysyła go na inny komputer z PadForge.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD wysyłał ten kontroler na inne urządzenie przez adapter. PadForge używa go na tym komputerze, a Łącze zdalne wysyła go na inny komputer z PadForge.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge odczytuje dwa drążki, a tu wskazano trzeci.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Emulacja kierownicy nie została przeniesiona. Zmapuj kierownicę w sekcji Mapowania.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Ten profil wskazuje akcję specjalną, której brakuje w pliku Actions.xml obok folderu Profiles: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>To ustawienie nie zostało przeniesione: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD blokował dotarcie tych wejść do Windows. Włącz Przechwytuj zmapowane wejścia dla {0} na stronie Urządzenia, co zablokuje te wejścia, które mapuje ten profil.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Zatwierdza, gdy drążek wraca na środek lub kończy się warstwa. Przycisk Zastosuj z reWASD nie jest używany.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Zatwierdza, gdy puścisz element sterujący lub gdy kończy się warstwa. Przycisk Zastosuj z reWASD nie jest używany.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Ten plik rozdziela dwa kontrolery. W PadForge każdy kontroler przypisany do slotu uruchamia te mapowania.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Prędkość ruchu lub szybki ruch nie zostały przeniesione.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Te ustawienia nie zostały przeniesione. Ustaw je w sekcji Ruch i dotyk.</value></data>
@@ -6762,7 +6762,7 @@ Czy PadForge ma je teraz odinstalować? Wymaga to uprawnień administratora i mo
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Dowolne wejście na urządzeniu przypisanym do tego slotu, w tym gest panelu dotykowego lub komórka menu, albo dwa przytrzymane razem. To samo wejście zamyka klawiaturę, chyba że używa go też jakiś element sterowania klawiaturą. Puste pole oznacza, że nie otwiera jej żadne własne wejście.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Resetuj „Otwierane przez”</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Otwórz dla pól tekstowych</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>W aplikacjach Windows i przeglądarkach, bez przycisku. Gry rysują własne pola tekstowe, więc w grze klawiatura otwiera się wejściem powyżej albo swoją warstwą, gdy włączono „Warstwa utrzymuje menu otwarte”.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>W aplikacjach Windows i przeglądarkach, bez przycisku. Gry rysują własne pola tekstowe, które nie otwierają klawiatury.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Krzyżak</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Przyciski czołowe</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Sterowanie klawiaturą</value></data>
@@ -7385,7 +7385,7 @@ Czy PadForge ma je teraz odinstalować? Wymaga to uprawnień administratora i mo
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>każdy kierunek jest przytrzymany, dopóki jest wciśnięty (emulacja analogowa w Steam włącza go i wyłącza impulsami, tym dłuższymi, im dalej wychylono)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>aktywator lekkiego naciśnięcia na wejściu bez odczytu analogowego (Steam nigdy go nie uruchamia)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>W reWASD {0} nadal dociera do Windows, bo plik mapuje go bez odmapowania. Gdy Przechwytuj zmapowane wejścia jest włączone, PadForge go blokuje.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Jego podmenu stały się osobnymi menu. Każde otwiera się, gdy puścisz drążek na jego slocie.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Jego podmenu stały się osobnymi menu. Każde otwiera się, gdy puścisz element sterujący na jego slocie.</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows kształtuje {0} drążka radialnego według kąta wychylenia. Karta Drążki w PadForge traktuje wychylenie na wprost tak samo, a ukośne inaczej.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows skaluje martwą strefę żyroskopu na każdej osi według kąta ruchu. PadForge odejmuje całą martwą strefę od każdej osi, więc ruch na wprost działa tak samo, a wolny ruch ukośny zaczyna działać później.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Warstwy inaczej stroją {0}, więc każda zachowuje własne strojenie, a krzywa została przeniesiona jako najbliższa krzywa potęgowa.</value></data>

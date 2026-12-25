@@ -1,5 +1,7 @@
+using System.Buffers.Binary;
 using System.Runtime.InteropServices;
 using PadForge.Engine;
+using PadForge.Engine.RemotePlay.Link;
 using PadForge.Engine.RemotePlay.Media;
 using PadForge.Services.RemotePlay.Picture;
 using static PadForge.Common.Input.ScreenColor.ScreenDxgi;
@@ -41,28 +43,44 @@ namespace PadForge.Services.RemotePlay.Watch
         /// <summary>D3D11_VIDEO_DECODER_BUFFER_TYPE.</summary>
         private const uint PictureParameters = 0, Matrix = 4, SliceControl = 5, Stream = 6;
 
+        /// <summary>The most usual stream: 1080 lines, which are coded as 1088, from
+        /// an encoder that keeps one picture.</summary>
+        internal static readonly (int Width, int Height, int Surfaces) Usual = (1920, 1088, 3);
+
         private readonly StreamGpu _gpu;
+        private readonly Action<int, int, int> _open;
         private readonly HevcStream _stream = new();
         private nint _video, _context, _decoder;
         private (int Width, int Height) _size;
         /// <summary>One texture with a slice for each surface, or one texture for
         /// each. A view stands for a surface.</summary>
         private nint[] _textures = [], _views = [];
+        /// <summary>The log has what is open now.</summary>
+        private bool _said;
 
-        public HevcDecoder(StreamGpu gpu)
+        /// <summary>Opens the card's decoder for <see cref="Usual"/>, so that the
+        /// first picture finds it open. A stream of another size opens it
+        /// again.</summary>
+        /// <param name="open">Opens it for a size with so many surfaces, in a
+        /// test.</param>
+        public HevcDecoder(StreamGpu gpu, Action<int, int, int> open = null)
         {
-            _gpu = gpu;
+            (_gpu, _open) = (gpu, open ?? Open);
             _video = Query(gpu.Device, IID_ID3D11VideoDevice);
             _context = Query(gpu.Context, IID_ID3D11VideoContext);
-            if (_video != 0 && _context != 0) return;
-            Dispose();
-            throw new NotSupportedException("the graphics card decodes no video");
+            if (_video == 0 || _context == 0)
+            {
+                Dispose();
+                throw new NotSupportedException("the graphics card decodes no video");
+            }
+            try { _open(Usual.Width, Usual.Height, Usual.Surfaces); }
+            catch (Exception) { LetGo(); } // the stream's own size may open all the same, and says why when it does not
         }
 
-        /// <summary>The largest picture in HEVC that the card decodes, both as it
-        /// is and turned by 90 degrees. Nothing when it decodes
-        /// none.</summary>
-        public static (int Width, int Height) Most(StreamGpu gpu)
+        /// <summary>The largest picture in HEVC that the card decodes, and whether it
+        /// takes that turned by 90 degrees too. Nothing when it decodes none, and
+        /// nothing for a driver that crashes at it (<see cref="Fails"/>).</summary>
+        public static LinkCodec Most(StreamGpu gpu)
         {
             nint video = Fails(gpu.Card) ? 0 : Query(gpu.Device, IID_ID3D11VideoDevice);
             if (video == 0) return default;
@@ -70,11 +88,17 @@ namespace PadForge.Services.RemotePlay.Watch
             {
                 if (Knows(video))
                     foreach (var (width, height) in (ReadOnlySpan<(int, int)>)[(8192, 8192), (8192, 4352), (7680, 4320), (4096, 4096), (4096, 2304), (3840, 2160), (2560, 1600), (1920, 1200), (1920, 1088)])
-                        if (Configs(video, width, height) > 0 && Configs(video, height, width) > 0) return (width, height);
+                        if (Configs(video, width, height) > 0) return new(PictureCodec.Hevc, width, height) { AsIs = Configs(video, height, width) == 0 };
                 return default;
             }
             finally { Release(ref video); }
         }
+
+        /// <summary>For the log.</summary>
+        /// <param name="most">What <see cref="Most"/> says of the card.</param>
+        internal static string Takes((uint Maker, uint Model, Version Driver) card, LinkCodec most)
+            => most.Width > 0 ? $"the graphics card takes HEVC up to {most.Width}x{most.Height}"
+                : Fails(card) ? $"the graphics card's driver {card.Driver} crashes at HEVC, so it gets none" : "the graphics card takes no HEVC";
 
         /// <summary>Drivers whose decoder crashed (Chromium's
         /// gpu/config/gpu_driver_bug_list.json: 328, 353, 354, 420 and
@@ -119,30 +143,49 @@ namespace PadForge.Services.RemotePlay.Watch
             return ((delegate* unmanaged[Stdcall]<nint, DecoderDesc*, uint*, int>)Slot(video, 14))(video, &desc, &count) < 0 ? 0 : count; // GetVideoDecoderConfigCount
         }
 
+        /// <summary>How the card decodes that size (D3D11_VIDEO_DECODER_CONFIG),
+        /// or null when it has no way that fits. It has to take the slices as they
+        /// are, and it need not be able to decrypt them.</summary>
+        internal static byte[] Choose(nint video, int width, int height)
+        {
+            var desc = DescOf(width, height);
+            byte* next = stackalloc byte[ConfigSize];
+            byte[] found = null;
+            for (uint i = 0, count = Configs(video, width, height); i < count; i++)
+            {
+                if (((delegate* unmanaged[Stdcall]<nint, DecoderDesc*, uint, byte*, int>)Slot(video, 15))(video, &desc, i, next) < 0 || *(uint*)(next + Slices) != 1) continue; // GetVideoDecoderConfig
+                bool plain = *(Guid*)next == NotEncrypted;
+                if (found == null || plain) found = new ReadOnlySpan<byte>(next, ConfigSize).ToArray();
+                if (plain) break;
+            }
+            return found;
+        }
+
+        /// <summary>How many surfaces the decoder gets, and whether each one is a
+        /// texture of its own.</summary>
+        /// <param name="config">What <see cref="Choose"/> found.</param>
+        /// <param name="surfaces">As many as the stream needs. The driver may need
+        /// more.</param>
+        internal static (int Count, bool Own) RoomFor(ReadOnlySpan<byte> config, int surfaces, (uint Maker, uint Model, Version Driver) card)
+        {
+            const int OwnTextures = 1 << 14;
+            bool own = (BinaryPrimitives.ReadUInt16LittleEndian(config[Special..]) & OwnTextures) != 0 || BreaksInOneTexture(card);
+            return (Math.Max(surfaces, BinaryPrimitives.ReadUInt16LittleEndian(config[LeastSurfaces..])), own);
+        }
+
         private void Open(int width, int height, int surfaces)
         {
             if (MediaFoundation.OffLimitsForTest) throw new InvalidOperationException("no graphics card encodes or decodes here");
-            const int Room = 128, OwnTextures = 1 << 14;
+            const int Room = 128;
             LetGo();
             var desc = DescOf(width, height);
-            byte* config = stackalloc byte[ConfigSize], next = stackalloc byte[ConfigSize];
-            bool found = false;
-            // It has to take the slices as they are, and it need not be able to decrypt them.
-            for (uint i = 0, count = Configs(_video, width, height); i < count; i++)
-            {
-                if (((delegate* unmanaged[Stdcall]<nint, DecoderDesc*, uint, byte*, int>)Slot(_video, 15))(_video, &desc, i, next) < 0 || *(uint*)(next + Slices) != 1) continue; // GetVideoDecoderConfig
-                bool plain = *(Guid*)next == NotEncrypted;
-                if (!found || plain) new ReadOnlySpan<byte>(next, ConfigSize).CopyTo(new Span<byte>(config, ConfigSize));
-                found = true;
-                if (plain) break;
-            }
-            if (!found) throw new NotSupportedException($"the graphics card has no HEVC decoder for {width}x{height}");
+            byte[] config = Choose(_video, width, height) ?? throw new NotSupportedException($"the graphics card has no HEVC decoder for {width}x{height}");
             nint made;
-            Check(((delegate* unmanaged[Stdcall]<nint, DecoderDesc*, byte*, nint*, int>)Slot(_video, 3))(_video, &desc, config, &made), $"CreateVideoDecoder {width}x{height}");
+            fixed (byte* way = config)
+                Check(((delegate* unmanaged[Stdcall]<nint, DecoderDesc*, byte*, nint*, int>)Slot(_video, 3))(_video, &desc, way, &made), $"CreateVideoDecoder {width}x{height}");
             _decoder = made;
 
-            surfaces = Math.Max(surfaces, *(ushort*)(config + LeastSurfaces));
-            bool own = (*(ushort*)(config + Special) & OwnTextures) != 0 || BreaksInOneTexture(_gpu.Card);
+            (surfaces, bool own) = RoomFor(config, surfaces, _gpu.Card);
             (_textures, _views) = (new nint[own ? surfaces : 1], new nint[surfaces]);
             for (int i = 0; i < _textures.Length; i++)
                 _textures[i] = _gpu.Texture((width + Room - 1) / Room * Room, (height + Room - 1) / Room * Room, StreamGpu.FormatNv12, StreamGpu.DecoderDraws, slices: own ? 1 : surfaces);
@@ -152,8 +195,7 @@ namespace PadForge.Services.RemotePlay.Watch
                 Check(((delegate* unmanaged[Stdcall]<nint, nint, ViewDesc*, nint*, int>)Slot(_video, 7))(_video, _textures[own ? i : 0], &view, &made), "CreateVideoDecoderOutputView");
                 _views[i] = made;
             }
-            _size = (width, height);
-            SdlDiagLog.WriteLine($"REMOTE PLAY decoder: HEVC on the graphics card, {width}x{height}, {surfaces} surfaces{(own ? " in textures of their own" : string.Empty)}");
+            (_size, _said) = ((width, height), false);
         }
 
         /// <summary>D3D11_VIDEO_DECODER_OUTPUT_VIEW_DESC, for one slice of a
@@ -165,7 +207,13 @@ namespace PadForge.Services.RemotePlay.Watch
         {
             if (!_stream.Read(bytes)) return false;
             var sequence = _stream.Sequence;
-            if (_decoder == 0 || _size != (sequence.Width, sequence.Height) || _views.Length < _stream.Surfaces) Open(sequence.Width, sequence.Height, _stream.Surfaces);
+            if (_decoder == 0 || _size != (sequence.Width, sequence.Height) || _views.Length < _stream.Surfaces) _open(sequence.Width, sequence.Height, _stream.Surfaces);
+            bool own = _textures.Length > 1;
+            if (!_said)
+            {
+                _said = true;
+                SdlDiagLog.WriteLine($"REMOTE PLAY decoder: HEVC on the graphics card, {_size.Width}x{_size.Height}, {_views.Length} surfaces{(own ? " in textures of their own" : string.Empty)}");
+            }
             int surface = _stream.Parameters.Surface, ended;
             Begin(_views[surface]);
             try { Submit(bytes); }
@@ -174,7 +222,6 @@ namespace PadForge.Services.RemotePlay.Watch
 
             var (x, y, width, height) = sequence.Shown;
             into.Fit(_gpu, width, height, sequence.Colors);
-            bool own = _textures.Length > 1;
             _gpu.Copy(_textures[own ? surface : 0], own ? 0 : (uint)surface, x, y, width, height, into.Texture);
             return true;
         }
@@ -208,38 +255,46 @@ namespace PadForge.Services.RemotePlay.Watch
         /// buffer, how long it is, and whether it goes on in another one, which
         /// it never does here.</summary>
         [StructLayout(LayoutKind.Sequential, Pack = 1)]
-        private struct Slice { public int At, Bytes; public ushort Cut; }
+        internal struct Slice { public int At, Bytes; public ushort Cut; }
+
+        /// <summary>Puts a picture's slices into the stream buffer, each one
+        /// behind a start code. The buffer's data end on a multiple of 128 bytes,
+        /// and what fills them up counts as the last slice's.</summary>
+        /// <param name="slices">Where they lie in the picture.</param>
+        /// <param name="places">Gets where they lie in the buffer.</param>
+        /// <returns>The bytes in all.</returns>
+        internal static int Lay(ReadOnlySpan<byte> bytes, List<(int Start, int Length)> slices, Span<byte> room, Span<Slice> places)
+        {
+            const int Round = 128;
+            ReadOnlySpan<byte> startCode = [0, 0, 1];
+            int at = 0;
+            for (int i = 0; i < slices.Count; i++)
+            {
+                var (start, length) = slices[i];
+                startCode.CopyTo(room[at..]);
+                bytes.Slice(start, length).CopyTo(room[(at + 3)..]);
+                places[i] = new Slice { At = at, Bytes = length + 3 };
+                at += length + 3;
+            }
+            int fill = Math.Min((Round - at % Round) % Round, room.Length - at);
+            room.Slice(at, fill).Clear();
+            places[^1].Bytes += fill;
+            return at + fill;
+        }
 
         private void Submit(ReadOnlySpan<byte> bytes)
         {
-            const int Round = 128;
             var buffers = stackalloc BufferDesc[4];
             uint count = 0;
             buffers[count++] = Give(PictureParameters, MemoryMarshal.AsBytes(new ReadOnlySpan<HevcParameters>(in _stream.Parameters)));
             if (_stream.Lists is { } lists) buffers[count++] = Give(Matrix, lists);
 
             var slices = new Slice[_stream.Slices.Count];
-            int at = 0;
+            int all;
             var room = Take(Stream);
-            try
-            {
-                for (int i = 0; i < slices.Length; i++)
-                {
-                    var (start, length) = _stream.Slices[i];
-                    ReadOnlySpan<byte> startCode = [0, 0, 1];
-                    startCode.CopyTo(room[at..]);
-                    bytes.Slice(start, length).CopyTo(room[(at + 3)..]);
-                    slices[i] = new Slice { At = at, Bytes = length + 3 };
-                    at += length + 3;
-                }
-                // It ends on a multiple of 128 bytes, and what fills it up counts as the last slice's.
-                int fill = Math.Min((Round - at % Round) % Round, room.Length - at);
-                room.Slice(at, fill).Clear();
-                slices[^1].Bytes += fill;
-                at += fill;
-            }
+            try { all = Lay(bytes, _stream.Slices, room, slices); }
             finally { Done(Stream); }
-            buffers[count++] = new BufferDesc { Kind = Stream, Bytes = at };
+            buffers[count++] = new BufferDesc { Kind = Stream, Bytes = all };
             buffers[count++] = Give(SliceControl, MemoryMarshal.AsBytes<Slice>(slices));
             Check(((delegate* unmanaged[Stdcall]<nint, nint, uint, BufferDesc*, int>)Slot(_context, 11))(_context, _decoder, count, buffers), "SubmitDecoderBuffers");
         }

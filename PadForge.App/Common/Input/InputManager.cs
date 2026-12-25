@@ -2249,9 +2249,10 @@ namespace PadForge.Common.Input
             // sends them itself, so the wait is bounded.
             FlushPendingInput(lockWaitMs: FlushWaitMs);
 
-            // Every Sony pad PadForge left off its headset gets the headset
-            // back (#546), with no dispatcher left to write after it and
-            // before the devices close.
+            // Every Sony pad that still shakes is stopped, and every one
+            // PadForge left off its headset gets the headset back (#546),
+            // with no dispatcher left to write after it and before the
+            // devices close.
             UserEffectsDispatcher.ReleaseAudioRoutes();
 
             // Reset initializing flags so post-stop reads return false.
@@ -2801,9 +2802,9 @@ namespace PadForge.Common.Input
             // A Bliss-Box port's stop is its worker's to send (#469), and a
             // dying process may not outlive that, so wait a moment for it.
             try { BlissBoxRuntime.StopMotorsNow(250); } catch { }
-            // A Sony pad PadForge left on its speaker would keep it after
-            // the process dies (#546). The release waits at most 250 ms for
-            // a write in progress.
+            // A Sony pad that shakes would go on after the process dies, and
+            // one PadForge left on its speaker would keep it (#546). The
+            // release waits at most 250 ms for a write in progress.
             try { UserEffectsDispatcher.ReleaseAudioRoutes(); } catch { }
             // A Flydigi Apex 4 or 5 holds a trigger effect until it is told
             // to drop it, and an Apex 6 Pro's motors stay on the stream

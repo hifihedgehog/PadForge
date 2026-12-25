@@ -339,8 +339,9 @@ namespace PadForge.Common.Input
             bool macroOverrideActive = macroOverrideIntensity > 0f;
             bool inputReactiveActive = cfg != null && cfg.InputReactiveMode != InputReactiveMode.Off;
 
-            // The floor is armed while no game has ever written the
-            // lightbar this session (see the stand-down comment below).
+            // The floor is armed until a game writes the lightbar, and
+            // again once the device's hold on the game's color is over
+            // (see the stand-down comment below).
             bool floorArmed = playerNumber > 0 && !overrides.LightbarEverExternal;
 
             // A deliberate LIGHTBAR choice that PadForge must author: a
@@ -805,6 +806,24 @@ namespace PadForge.Common.Input
             { "btTag",           NextBtSeqTag() },
             { "validFlag0",      (byte)(EnableHeadphoneVolume & 0xFF) },
             { "headphoneVolume", HeadphoneVolumeFull },
+        };
+
+        /// <summary>A report that stops the motors alone, with every other valid
+        /// flag clear: the bits of rumble PadForge authors
+        /// (<see cref="ResolveRumble"/>) over two motors at zero, as in the frame
+        /// that ends a rumble. PadForge sends it to a pad that still shakes when
+        /// no slot drives it any more
+        /// (UserEffectsDispatcher.StopOrphanedMotors).</summary>
+        /// <param name="triggers">Turns both trigger effects off as well, whose
+        /// blocks are zero here. A game on another PC left them.</param>
+        internal static Dictionary<string, object> MotorStopFields(bool triggers = false) => new()
+        {
+            { "btTag",      NextBtSeqTag() },
+            { "validFlag0", (byte)(HapticsSelect | LegacyRumbleEmulation
+                | (triggers ? EnableRightTrigger | EnableLeftTrigger : 0)) },
+            { "rightMotor", (byte)0 },
+            { "leftMotor",  (byte)0 },
+            { "validFlag2", EnableImprovedRumbleEmulation },
         };
 
         // Linear interpolation between two RGB colors. t is clamped

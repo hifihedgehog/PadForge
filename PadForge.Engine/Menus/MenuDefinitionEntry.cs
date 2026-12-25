@@ -107,7 +107,17 @@ namespace PadForge.Engine.Menus
         /// a name, so a rename needs no retag. A number the slot no longer
         /// declares is an inert no-op, as a stale macro name is. Schema
         /// append-only: absent in older files = 0.</summary>
-        [XmlAttribute] public int OpenMenuId { get; set; }
+        [XmlAttribute]
+        public int OpenMenuId
+        {
+            get => _openMenuId;
+            set
+            {
+                MenuLinks.Named(value);
+                _openMenuId = value;
+            }
+        }
+        private int _openMenuId;
         public bool ShouldSerializeOpenMenuId() => OpenMenuId > 0;
 
         /// <summary>Cell icon reference. Three forms, resolved by the
@@ -290,8 +300,11 @@ namespace PadForge.Engine.Menus
 
         /// <summary>Opens With: an input that opens the menu and closes it
         /// on the next press, in the descriptor form a keyboard control
-        /// takes. A hotbar's Show or Hide. Empty: no input opens it. A
-        /// keyboard menu writes it empty too, as it always has.</summary>
+        /// takes. A hotbar's Show or Hide. Empty: the menu has no such input
+        /// of its own. A push on its Steer With opens a ring or a grid then,
+        /// a hotbar shows by the Show or Hide saved before or by its host's
+        /// own direction, and an Open Menu can open any menu. A keyboard menu
+        /// writes it empty too, as it always has.</summary>
         [XmlAttribute] public string OpenDescriptor { get; set; } = "";
         public bool ShouldSerializeOpenDescriptor() => Kind == MenuKind.Keyboard || !string.IsNullOrEmpty(OpenDescriptor);
 

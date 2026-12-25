@@ -309,6 +309,35 @@ namespace PadForge.Common.Input
         // Bluetooth volumes reach only PadForge's own stream.
         private static readonly System.Collections.Concurrent.ConcurrentDictionary<Guid, (string Path, HMProfile Profile)> s_headphoneLowered = new();
 
+        // Sony pads whose motors turn, by the last frame that landed on each,
+        // and the slot that sent it. The firmware holds a rumble until a report
+        // ends it (#434), so a pad would shake on once nobody writes it any
+        // more. StopOrphanedMotors stops the pads no slot drives, and
+        // ReleaseAudioRoutes all of them. An entry changes under s_writeGate
+        // alone, in place, so the frames of a rumble allocate nothing here.
+        // A pad that a peer's game left running comes in with slot -1
+        // (MovePeerEffects).
+        private sealed class ShakingPad
+        {
+            public int Slot;
+            public string Path;
+            public HMProfile Profile;
+            public IReadOnlyDictionary<string, object> Frame;
+        }
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<Guid, ShakingPad> s_shaking = new();
+
+        // The sequence of the last look for pads that no slot drives. A frame
+        // captured before it can land after it, and its pass then looks again.
+        private static long s_motorLookSeq;
+
+        // What a peer's effect frames left running on a Sony pad of this PC, its
+        // motors and a DualSense's trigger effects, and the peer that sent the
+        // last of them. The firmware holds both until a report ends them, and a
+        // peer that crashes or drops off the network ends nothing. The pad moves
+        // to s_shaking once no connected peer holds it (LetGoOfPeerMarks).
+        private readonly record struct PeerEffects(string Path, ushort ProductId, string Peer, bool Motors, bool Right, bool Left);
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<Guid, PeerEffects> s_peerEffects = new();
+
         // What a peer's effect frames left on a DualSense of this PC, an output
         // path off the headset or a Headphone Volume below full, and the peer
         // that last asserted either. The firmware holds both until something
@@ -582,15 +611,49 @@ namespace PadForge.Common.Input
             else s_headphoneLowered.TryRemove(device, out _);
         }
 
-        /// <summary>Owner side: reads what a peer's DualSense effect body
-        /// asserts: valid_flag0 bit 7 with the path in bits 4-5 of byte 7,
-        /// valid_flag0 bit 4 with the Headphone Volume in byte 4, valid_flag0 bit 5
-        /// with the Speaker Volume in byte 5, and valid_flag1 bit 7 with the
-        /// pre-gain in byte 37. What it leaves alone stays as the last frame set
-        /// it.</summary>
+        /// <summary>Whether a frame is a DualSense's. Only its report has a third
+        /// byte of valid flags.</summary>
+        private static bool IsDs5Frame(IReadOnlyDictionary<string, object> fields) => fields.ContainsKey("validFlag2");
+
+        /// <summary>Lists or clears a pad in <see cref="s_shaking"/> from a frame
+        /// that landed, and returns whether the frame shakes it. A DualSense
+        /// frame that selects no rumble ends the pad's. A DualShock 4 keeps its
+        /// motors as they are when a frame's flag leaves them out. On another PC
+        /// it takes the bytes of every frame, since the flags are SDL's there
+        /// (<see cref="PlayStationEffectWriter.SonyEffectBodyOffset"/>).</summary>
+        private static bool NoteDeliveredMotors(Guid device, int slot, string path, HMProfile profile,
+            IReadOnlyDictionary<string, object> fields)
+        {
+            byte flag0 = (byte)fields["validFlag0"];
+            bool ds5 = IsDs5Frame(fields);
+            bool sets = ds5
+                ? (flag0 & 0x03) != 0 || ((byte)fields["validFlag2"] & 0x04) != 0
+                : (flag0 & 0x01) != 0 || RemoteLinkOutputRouter.IsPeerPath(path);
+            if (!sets && !ds5) return false;
+            if (!sets || ((byte)fields["rightMotor"] | (byte)fields["leftMotor"]) == 0)
+            {
+                s_shaking.TryRemove(device, out _);
+                return false;
+            }
+            bool listed = s_shaking.TryGetValue(device, out var pad);
+            pad ??= new ShakingPad();
+            (pad.Slot, pad.Path, pad.Profile, pad.Frame) = (slot, path, profile, fields);
+            if (!listed) s_shaking[device] = pad;
+            return true;
+        }
+
+        /// <summary>Owner side: notes what a peer's effect body leaves running on
+        /// a Sony pad (<see cref="NotePeerEffects"/>), and reads what a
+        /// DualSense's asserts of the pad's sound: valid_flag0 bit 7 with the path
+        /// in bits 4-5 of byte 7, valid_flag0 bit 4 with the Headphone Volume in
+        /// byte 4, valid_flag0 bit 5 with the Speaker Volume in byte 5, and
+        /// valid_flag1 bit 7 with the pre-gain in byte 37. What it leaves alone
+        /// stays as the last frame set it.</summary>
         internal static void NotePeerEffectBody(Guid device, string path, ushort productId, byte[] body, string peer)
         {
-            if (productId is not (PidStandard or PidEdge) || body == null || body.Length < 8) return;
+            if (body == null || body.Length < 8) return;
+            NotePeerEffects(device, path, productId, body, peer);
+            if (productId is not (PidStandard or PidEdge)) return;
             bool assertsPath = (body[0] & 0x80) != 0, assertsLevel = (body[0] & 0x10) != 0;
             bool assertsSpeaker = (body[0] & 0x20) != 0, assertsControl2 = (body[1] & 0x80) != 0 && body.Length > 37;
             if (!assertsPath && !assertsLevel && !assertsSpeaker && !assertsControl2) return;
@@ -613,12 +676,40 @@ namespace PadForge.Common.Input
             }
         }
 
+        /// <summary>Lists or clears a pad in <see cref="s_peerEffects"/> by one
+        /// body. A DualSense's starts at valid_flag0. A frame of it that selects
+        /// no rumble ends the pad's, and a trigger whose bit is clear keeps its
+        /// effect, whose first byte is 0x00 or 0x05 for none. A DualShock 4's
+        /// starts at the motors and sets them every time
+        /// (<see cref="PlayStationEffectWriter.SonyEffectBodyOffset"/>).</summary>
+        private static void NotePeerEffects(Guid device, string path, ushort productId, byte[] body, string peer)
+        {
+            bool ds5 = productId is PidStandard or PidEdge;
+            if (!ds5 && productId is not (Ds4Pid_V1 or Ds4Pid_V2 or Ds4Pid_Adapter)) return;
+            bool listed = s_peerEffects.TryGetValue(device, out var was);
+            bool motors = ds5
+                ? ((body[0] & 0x03) != 0 || (body.Length > 38 && (body[38] & 0x04) != 0)) && (body[2] | body[3]) != 0
+                : (body[0] | body[1]) != 0;
+            bool right = was.Right, left = was.Left;
+            if (ds5 && body.Length >= 32)
+            {
+                if ((body[0] & 0x04) != 0) right = body[10] is not (0x00 or 0x05);
+                if ((body[0] & 0x08) != 0) left = body[21] is not (0x00 or 0x05);
+            }
+            var now = new PeerEffects(path, productId, peer, motors, right, left);
+            if (motors || right || left)
+            {
+                if (now != was) s_peerEffects[device] = now;
+            }
+            else if (listed) s_peerEffects.TryRemove(device, out _);
+        }
+
         /// <summary>A peer's last session dropped. Runs after
         /// <see cref="RemoteLinkOutputRouter.ReleasePeer"/>, on the thread pool,
         /// since the link server calls it and the pads take a write.</summary>
         internal static void NotePeerDropped(string peer)
         {
-            if (s_peerAudioMarks.IsEmpty && s_peerAudioWords.IsEmpty) return;
+            if (s_peerAudioMarks.IsEmpty && s_peerAudioWords.IsEmpty && s_peerEffects.IsEmpty) return;
             System.Threading.ThreadPool.QueueUserWorkItem(static _ =>
             {
                 try { LetGoOfPeerMarks(); } catch { }
@@ -635,7 +726,7 @@ namespace PadForge.Common.Input
         {
             if (RemoteLinkOutputRouter.PeerKeepsDevice(null, peer)) return;
             NotePeerEffectBody(device, path, productId, body, peer);
-            if (!s_peerAudioWords.ContainsKey((device, peer))) return;
+            if (!s_peerAudioWords.ContainsKey((device, peer)) && !s_peerEffects.ContainsKey(device)) return;
             System.Threading.ThreadPool.QueueUserWorkItem(static _ =>
             {
                 try { LetGoOfPeerMarks(); } catch { }
@@ -647,24 +738,31 @@ namespace PadForge.Common.Input
         {
             foreach (var said in s_peerAudioWords.Keys)
                 if (said.Device == device) s_peerAudioWords.TryRemove(said, out _);
-            if (!s_peerAudioMarks.ContainsKey(device)) return;
+            if (!s_peerAudioMarks.ContainsKey(device) && !s_peerEffects.ContainsKey(device)) return;
             System.Threading.ThreadPool.QueueUserWorkItem(_ =>
             {
                 try { LetGoOfPeerMarks(device); } catch { }
             });
         }
 
-        /// <summary>Settles the pads a peer that left said something of
-        /// (<see cref="SettlePeerWords"/>), or hands what peers left on
-        /// <paramref name="unshared"/> to the lists this PC's own routes use. After
-        /// that the two usual writers take over: a slot that holds the pad
-        /// forgets what it wrote and asserts its own path and level again, an
-        /// Automatic slot gives the headset back to a listed pad, and with no
-        /// slot <see cref="SweepOrphanedRoutes"/> writes the headset path and
-        /// full volume. A remote-fed sink still draining holds the pad until the
-        /// worker takes it down and sweeps.</summary>
+        /// <summary>Ends what a peer that left, or any peer on
+        /// <paramref name="unshared"/>, left running on a pad
+        /// (<see cref="StopOrphanedMotors"/>). Then settles the pads a peer that
+        /// left said something of (<see cref="SettlePeerWords"/>), or hands what
+        /// peers left on <paramref name="unshared"/> to the lists this PC's own
+        /// routes use. After that the two usual writers take over: a slot that
+        /// holds the pad forgets what it wrote and asserts its own path and level
+        /// again, an Automatic slot gives the headset back to a listed pad, and
+        /// with no slot <see cref="SweepOrphanedRoutes"/> writes the headset path
+        /// and full volume. A remote-fed sink still draining holds the pad until
+        /// the worker takes it down and sweeps.</summary>
         internal static void LetGoOfPeerMarks(Guid? unshared = null)
         {
+            bool stops = false;
+            foreach (var (device, effects) in s_peerEffects)
+                if (unshared is Guid gone ? device == gone : !RemoteLinkOutputRouter.PeerKeepsDevice(effects.Path, effects.Peer))
+                    stops |= MovePeerEffects(device, effects);
+            if (stops) StopOrphanedMotors();
             List<Guid> moved = null;
             if (unshared is Guid only)
             {
@@ -802,6 +900,28 @@ namespace PadForge.Common.Input
             if (mark.Lowered) s_headphoneLowered[device] = (mark.Path, mark.Profile);
         }
 
+        /// <summary>Moves a pad to <see cref="s_shaking"/> with what its stop has
+        /// to repeat. False when a newer frame of a peer has said something
+        /// else.</summary>
+        private static bool MovePeerEffects(Guid device, PeerEffects effects)
+        {
+            if (!s_peerEffects.TryRemove(new KeyValuePair<Guid, PeerEffects>(device, effects))) return false;
+            s_shaking[device] = new ShakingPad
+            {
+                Slot = -1,
+                Path = effects.Path,
+                Profile = ResolveSonyProfile(effects.ProductId, PlayStationEffectWriter.IsBluetoothPath(effects.Path)),
+                Frame = effects.ProductId is PidStandard or PidEdge
+                    ? Ds5EffectSynthesizer.MotorStopFields(triggers: true)
+                    : new Dictionary<string, object>
+                    {
+                        { "btReserved", AudioPassthroughService.Ds4AudioMode(device) },
+                        { "lightbar",   new byte[3] },
+                    },
+            };
+            return true;
+        }
+
         /// <summary>Puts one pad back on its headset and at full Headphone
         /// Volume. Called under s_writeGate. True when nothing is left to put
         /// back.</summary>
@@ -824,13 +944,14 @@ namespace PadForge.Common.Input
             return done;
         }
 
-        /// <summary>Puts every pad PadForge left off the headset back on it,
-        /// and every DualSense it left at a lowered Headphone Volume back at
-        /// full. duaLib releases a pad when it closes too (duaLibUtils.cpp
-        /// letGo, from scePadClose and scePadTerminate), but it turns a
-        /// DualShock 4's route off (AudioOutput::Disabled), which would leave
-        /// Windows audio to the pad nowhere to play, and leaves a DualSense's
-        /// audio path where it was. Here a DualSense takes
+        /// <summary>Stops every pad that shakes, for a slot or for a peer's game,
+        /// puts every pad PadForge left off the headset back on it, and every
+        /// DualSense it left at a lowered Headphone Volume back at full. duaLib
+        /// releases a pad when it closes too (duaLibUtils.cpp letGo, from
+        /// scePadClose and scePadTerminate), but it turns a DualShock 4's route
+        /// off (AudioOutput::Disabled), which would leave Windows audio to the
+        /// pad nowhere to play, and leaves a DualSense's audio path where it was.
+        /// Here a DualSense takes
         /// <see cref="Ds5EffectSynthesizer.HeadsetPathFields"/> and a
         /// DualShock 4 takes USB route 0. Runs when the engine stops and when
         /// the outputs are quiesced on an abnormal exit, and waits at most
@@ -854,8 +975,10 @@ namespace PadForge.Common.Input
                 RemoteLinkOutputRouter.ReleaseDevice(mark.Value.Path);
                 MovePeerMark(mark.Key, mark.Value);
             }
+            foreach (var (device, effects) in s_peerEffects) MovePeerEffects(device, effects);
             // A peer whose frames asserted nothing has no mark and can still
             // hold the lease on a pad this PC's frames listed.
+            foreach (var entry in s_shaking) RemoteLinkOutputRouter.ReleaseDevice(entry.Value.Path);
             foreach (var entry in s_routedOffHeadset) RemoteLinkOutputRouter.ReleaseDevice(entry.Value.Path);
             foreach (var entry in s_headphoneLowered) RemoteLinkOutputRouter.ReleaseDevice(entry.Value.Path);
             s_peerAudioWords.Clear();
@@ -882,9 +1005,11 @@ namespace PadForge.Common.Input
                 // Read under the gate: a frame inside its write lists its pad
                 // before it lets go of the gate. A write that outlasts the wait
                 // puts its own pad back when it lands.
-                if (s_routedOffHeadset.IsEmpty && s_headphoneLowered.IsEmpty) return;
+                if (s_shaking.IsEmpty && s_routedOffHeadset.IsEmpty && s_headphoneLowered.IsEmpty) return;
                 // A frame captured before the release that lands after it is
                 // dropped as stale.
+                foreach (var entry in s_shaking)
+                    s_lastWriteSeq.AddOrUpdate(entry.Value.Path, seq, (_, last) => Math.Max(last, seq));
                 foreach (var entry in s_routedOffHeadset)
                     s_lastWriteSeq.AddOrUpdate(entry.Value.Path, seq, (_, last) => Math.Max(last, seq));
                 foreach (var entry in s_headphoneLowered)
@@ -897,10 +1022,11 @@ namespace PadForge.Common.Input
             }
         }
 
-        /// <summary>Puts every pad on the two lists back. Called under
-        /// s_writeGate.</summary>
+        /// <summary>Stops every pad that shakes and puts every pad on the two
+        /// audio lists back. Called under s_writeGate.</summary>
         private static void LetGoOfEveryListedPad()
         {
+            foreach (var pad in s_shaking) StopMotors(pad.Key, pad.Value);
             foreach (var device in s_routedOffHeadset.Keys.Union(s_headphoneLowered.Keys))
                 LetGoOfPad(device);
         }
@@ -1084,6 +1210,102 @@ namespace PadForge.Common.Input
                 }
             }
             return false;
+        }
+
+        /// <summary>Stops each pad that shakes although no slot drives it any
+        /// more: its slot went in the middle of a rumble, the pad left the slot,
+        /// or the peer whose game it played is gone. A pad that another slot
+        /// drives now gets a pass of that slot instead, which says what its
+        /// motors do. After a peer that pass says everything again, since the
+        /// slot wrote the pad before the peer did and leaves out what has not
+        /// changed for it. An offline pad takes no report and only leaves the
+        /// list. The decision and its sequence are taken under the capture lock,
+        /// so a slot that maps the pad afterwards captures a newer frame, and
+        /// that frame wins. A pad that did not take its stop stays listed for the
+        /// next look and the engine's stop. Runs in a pass that finds a device
+        /// gone from its slot, on the thread pool when a dispatcher is disposed
+        /// or a peer has left, and after a frame that landed too late for the
+        /// last look.</summary>
+        private static void StopOrphanedMotors()
+        {
+            var devices = SettingsManager.UserDevices;
+            var settings = SettingsManager.UserSettings;
+            if (devices == null || settings == null) return;
+            List<(Guid Device, bool Offline)> orphans = null;
+            int writers = 0;
+            long seq;
+            // Devices before settings, the canonical order.
+            lock (devices.SyncRoot)
+            {
+                seq = System.Threading.Interlocked.Increment(ref s_dispatchSeq);
+                System.Threading.Interlocked.Exchange(ref s_motorLookSeq, seq);
+                foreach (var pad in s_shaking)
+                {
+                    int writer = WriterOf(settings, pad.Key);
+                    if (writer < 0) (orphans ??= new()).Add((pad.Key, WentOffline(pad.Key)));
+                    else if (writer != pad.Value.Slot)
+                    {
+                        writers |= 1 << writer;
+                        if (pad.Value.Slot < 0 && _instances.TryGetValue(writer, out var owner))
+                            owner._failedDeliveries[pad.Key] = seq;
+                    }
+                }
+            }
+            for (int slot = 0; writers != 0; slot++, writers >>= 1)
+                if ((writers & 1) != 0 && _instances.TryGetValue(slot, out var next)) next.QueueDispatch();
+            if (orphans == null) return;
+            lock (s_writeGate)
+            {
+                foreach (var (device, offline) in orphans)
+                {
+                    if (!s_shaking.TryGetValue(device, out var pad)) continue;
+                    // A slot that took the pad since wrote a newer frame.
+                    if (s_lastWriteSeq.TryGetValue(pad.Path, out long last) && last > seq) continue;
+                    s_lastWriteSeq[pad.Path] = seq;
+                    if (offline) s_shaking.TryRemove(device, out _);
+                    else StopMotors(device, pad);
+                }
+            }
+
+            bool WentOffline(Guid device)
+            {
+                foreach (var ud in devices.Items)
+                    if (ud != null && ud.InstanceGuid == device) return !ud.IsOnline;
+                return false;
+            }
+        }
+
+        /// <summary>The slot that writes a pad, the lowest with a live dispatcher
+        /// among those it is mapped to (<see cref="ResolveOwnersAndGroup"/>), or
+        /// -1.</summary>
+        private static int WriterOf(SettingsCollection settings, Guid device)
+        {
+            int writer = -1;
+            lock (settings.SyncRoot)
+            {
+                foreach (var row in settings.Items)
+                    if (row != null && row.InstanceGuid == device && row.MapTo >= 0
+                        && (writer < 0 || row.MapTo < writer) && HasLiveDispatcher(row.MapTo))
+                        writer = row.MapTo;
+            }
+            return writer;
+        }
+
+        /// <summary>Stops one pad's motors, gives back the triggers of a
+        /// DualSense that a peer left, and takes the pad off
+        /// <see cref="s_shaking"/> once it has the report. Called under
+        /// s_writeGate.</summary>
+        private static void StopMotors(Guid device, ShakingPad pad)
+        {
+            bool written = false;
+            try
+            {
+                written = PlayStationEffectWriter.Write(pad.Path, pad.Profile, IsDs5Frame(pad.Frame)
+                    ? Ds5EffectSynthesizer.MotorStopFields(triggers: pad.Slot < 0)
+                    : Ds4EffectSynthesizer.MotorStopFields(pad.Frame));
+            }
+            catch { }
+            if (written) s_shaking.TryRemove(device, out _);
         }
 
         // Devices seen offline since their last dispatch, so the return
@@ -1456,7 +1678,8 @@ namespace PadForge.Common.Input
         /// device is skipped by the guid filter rather than removed, so its
         /// entry lingers and the re-add returns false, silently skipping the
         /// seed block that emits the mandatory stop/disengage frame.</para></summary>
-        private void OnAssignmentSetObserved(System.Collections.Generic.List<Guid> guids, DeviceCollection devices)
+        /// <returns>Whether a device left the slot.</returns>
+        private bool OnAssignmentSetObserved(System.Collections.Generic.List<Guid> guids, DeviceCollection devices)
         {
             // Devices that left keep no ownership seed, so a later
             // re-assignment reseeds and emits its stop frame. These maps
@@ -1474,10 +1697,12 @@ namespace PadForge.Common.Input
                 // dispatcher sees after a quiet first look still counts.
                 bool firstLook = !_assignmentSeen;
                 _assignmentSeen = true;
-                if (!AssignmentSetChanged(guids, _lastAssignedGuids)) return;
+                if (!AssignmentSetChanged(guids, _lastAssignedGuids)) return false;
+                bool left = false;
                 foreach (var g in _lastAssignedGuids)
                 {
                     if (guids.Contains(g)) continue;
+                    left = true;
                     // A mouse or keyboard that left the slot (#494) is no
                     // longer lit from it. Leaf call, no lock taken.
                     Common.Input.Peripherals.PeripheralOutputs.ReleaseLighting(g, _padIndex);
@@ -1499,16 +1724,25 @@ namespace PadForge.Common.Input
                     RearmAudioAsserts(g);
                 }
                 // A new assignment starts with no external lighting claim.
-                // Keep the established devices-before-external lock order.
+                // Keep the established devices-before-external lock order. A
+                // dispatcher that a reorder built finds what its controller's
+                // game has set at its first look and keeps it, and one whose
+                // controller has moved away finds the next game's.
+                bool moved;
                 lock (s_externalStateLock)
-                    s_externalState.Remove(_padIndex);
+                {
+                    moved = _controllerMoved;
+                    if (!moved && !(firstLook && _ownsRecord)) s_externalState.Remove(_padIndex);
+                    _ownsRecord = true;
+                }
                 // The same rule for the slot's mice and keyboards (#494), but
-                // not on a new dispatcher's first look: a reorder rebuilds it
-                // after moving its controller's game color here.
-                if (!firstLook) Common.Input.Peripherals.GameLightbarCapture.Forget(_padIndex);
+                // not on any new dispatcher's first look: their color is its
+                // controller's own and came here with it.
+                if (!firstLook && !moved) Common.Input.Peripherals.GameLightbarCapture.Forget(_padIndex);
 
                 _lastAssignedGuids.Clear();
                 foreach (var g in guids) _lastAssignedGuids.Add(g);
+                return left;
             }
         }
         private static readonly Dictionary<int, ExternalSubsystemState> s_externalState = new();
@@ -1517,6 +1751,51 @@ namespace PadForge.Common.Input
         /// <summary>Whether this dispatcher has looked at its slot's devices
         /// yet. devices.SyncRoot only.</summary>
         private bool _assignmentSeen;
+
+        /// <summary>Whether the slot's record is of this dispatcher's own
+        /// controller. A new controller's is not until the first look, which
+        /// removes what the one before it left. s_externalStateLock
+        /// only.</summary>
+        private bool _ownsRecord;
+
+        /// <summary>Whether a reorder has taken this dispatcher's controller
+        /// to another slot (<see cref="MoveGameRecords"/>). What the record
+        /// here holds from then on is the next controller's.
+        /// s_externalStateLock only.</summary>
+        private bool _controllerMoved;
+
+        /// <summary>One controller's move to another slot.</summary>
+        /// <param name="Left">Its dispatcher on the slot it leaves, or
+        /// null.</param>
+        /// <param name="Light">Its game's light, or null for a controller no
+        /// game can light.</param>
+        internal readonly record struct GameMove(UserEffectsDispatcher Left,
+            Common.Input.Peripherals.GameLightbar Light, int From, int To);
+
+        /// <summary>A reorder's controllers take what their games set to their
+        /// new slots (#629): the record for the Sony pads and the light for
+        /// the mice and keyboards. All of them move in one step under the lock
+        /// a report enters a record under, so each report finds either the old
+        /// order or the new one. A controller that brings no record leaves its
+        /// new slot without one.</summary>
+        internal static void MoveGameRecords(IReadOnlyList<GameMove> moves)
+        {
+            lock (s_externalStateLock)
+            {
+                var records = new ExternalSubsystemState?[moves.Count];
+                for (int i = 0; i < moves.Count; i++)
+                {
+                    if (s_externalState.Remove(moves[i].From, out var st) && moves[i].Left?._ownsRecord == true)
+                        records[i] = st;
+                    if (moves[i].Left != null) moves[i].Left._controllerMoved = true;
+                }
+                for (int i = 0; i < moves.Count; i++)
+                    if (records[i] is { } st) s_externalState[moves[i].To] = st;
+                    else s_externalState.Remove(moves[i].To);
+                Common.Input.Peripherals.GameLightbarCapture.Move(moves);
+            }
+            Common.Input.Peripherals.GameLightbarCapture.ArmWatch();
+        }
 
         /// <summary>Captured external-write overrides that this dispatch
         /// frame should honor. Null fields mean "PadForge owns this
@@ -1567,6 +1846,10 @@ namespace PadForge.Common.Input
             public GameQuiet LightbarQuiet;
             public GameQuiet PlayerIndicatorQuiet;
 
+            /// <summary>When the player row was last written
+            /// externally.</summary>
+            public long PlayerIndicatorTick;
+
             /// <summary>The last player-indicator byte an external writer
             /// set, retained past the grace window the way
             /// <see cref="LastLightbarRgb"/> is, for the frame that has to
@@ -1601,6 +1884,9 @@ namespace PadForge.Common.Input
         /// mirror those bytes (per subsystem, independently) so PadForge
         /// keeps animating subsystems the writer didn't touch while
         /// preserving the writer's intent for the ones it did.</para></summary>
+        /// <param name="padIndex">The slot the frame's controller had when it
+        /// came. After a reorder it is entered at the slot that controller has
+        /// now.</param>
         /// <param name="frame">Whose the frame is (#629). The game's keeps
         /// the lights it set, another game's first light ends those of the
         /// one that closed, and output beside a closed game renews
@@ -1616,9 +1902,12 @@ namespace PadForge.Common.Input
             string rumbleTransition = null;
             bool triggerChanged = false;
             bool lightChanged = false;
+            bool effectDue = false;
 
             lock (s_externalStateLock)
             {
+                padIndex = Common.Input.Peripherals.GameLightbarCapture.SlotOf(frame.Source, padIndex);
+                if (padIndex < 0) return;
                 bool known = s_externalState.TryGetValue(padIndex, out var st);
                 if (frame.Whose == GameOutput.AnotherGame) st.ForgetLights();
                 else if (frame.Whose == GameOutput.TheGame)
@@ -1680,6 +1969,7 @@ namespace PadForge.Common.Input
                 // payload[10..20].
                 if ((vf0 & 0x04) != 0)
                 {
+                    effectDue |= now - st.RightTrigTick >= ExternalSubsystemGraceMs;
                     st.RightTrigTick = now;
                     triggerChanged |= st.RightTrig == null
                         || !effectPayload.Slice(10, 11).SequenceEqual(st.RightTrig);
@@ -1690,6 +1980,7 @@ namespace PadForge.Common.Input
                 // payload[21..31].
                 if ((vf0 & 0x08) != 0)
                 {
+                    effectDue |= now - st.LeftTrigTick >= ExternalSubsystemGraceMs;
                     st.LeftTrigTick = now;
                     triggerChanged |= st.LeftTrig == null
                         || !effectPayload.Slice(21, 11).SequenceEqual(st.LeftTrig);
@@ -1699,9 +1990,11 @@ namespace PadForge.Common.Input
                 // validFlag1 bit 0: mic LED. Single byte at payload[8].
                 if ((vf1 & 0x01) != 0)
                 {
+                    effectDue |= now - st.MicLedTick >= ExternalSubsystemGraceMs || st.MicLed != effectPayload[8];
                     st.MicLedTick = now;
                     st.MicLed = effectPayload[8];
                 }
+                effectDue |= triggerChanged;
                 // validFlag1 bit 2: lightbar RGB. 3 bytes at payload[44..46].
                 // The same color again after a silence as long as the
                 // shortest hold may have to return to a pad that let it go.
@@ -1774,9 +2067,12 @@ namespace PadForge.Common.Input
                 NotifyModEffectsChanged(padIndex);
             if (!_instances.TryGetValue(padIndex, out var inst) || inst == null) return;
             // A pad the pass-through lane does not write takes the game's
-            // lights from this record, and a slot without an animation runs
-            // no pass to bring them.
-            if (lightChanged && inst._mirrorsLights) RequestFullRefresh(padIndex);
+            // lights from this record, a DualSense its trigger effects and
+            // mute light too, and a slot without an animation runs no pass to
+            // bring them. The same effect again counts once PadForge's own may
+            // have come back.
+            if ((lightChanged && inst._mirrorsLights) || (effectDue && inst._feedsRemoteDualSense))
+                RequestFullRefresh(padIndex);
             // A writer asleep on a settled Screen Color has a game's write to
             // take at its next tick.
             inst.Unpark();
@@ -1786,6 +2082,32 @@ namespace PadForge.Common.Input
         /// the game's lights from the mirror alone: a DualShock 4, or a pad on
         /// another PC.</summary>
         private volatile bool _mirrorsLights;
+
+        /// <summary>Whether one of those is a DualSense, which plays a game's
+        /// trigger effects and shows its mute light too.</summary>
+        private volatile bool _feedsRemoteDualSense;
+
+        /// <summary>Whether such a DualSense was sent a game's trigger effect,
+        /// and whether that game is over. The pad holds the effect until a
+        /// report ends it, and the pass-through lane, which gives the triggers
+        /// of a pad on this PC back, does not write it. The next full pass
+        /// that mirrors no effect does. Passes change both under the device
+        /// lock.</summary>
+        private volatile bool _remoteTriggers, _remoteTriggersOver;
+
+        /// <summary>Whether the last full pass met a Sony pad online on the
+        /// slot, which shows a game's lights.</summary>
+        private volatile bool _hasSonyPad;
+
+        /// <summary>The slots, a bit each, that write the DualSenses this one
+        /// shares, by the last full pass. The pass-through lane brings this
+        /// slot's game to those pads all the same.</summary>
+        private volatile int _sharedOwners;
+
+        /// <summary>Whether the last full pass wrote a DualSense whose Player
+        /// LEDs are not at Player Number, so that its own row returns when the
+        /// grace window of a game's player lights is over.</summary>
+        private volatile bool _hasOwnPlayerRow;
 
         private const int MirrorLogPerSecond = 200;
 
@@ -1894,10 +2216,14 @@ namespace PadForge.Common.Input
         }
 
         /// <summary>How long every external subsystem must sit untouched
-        /// before the writer is treated as gone and the identity floor
-        /// re-arms. Same fifteen seconds the effect lane uses to release the
-        /// adaptive triggers, and the same number DualSenseY-v2 uses to
-        /// decide a driving app has stopped talking (source/udp.cpp:326).</summary>
+        /// before the writer is treated as gone. Its record goes then, except
+        /// a light that a device still holds (#629): the player color comes
+        /// back when that device's own hold is over
+        /// (<see cref="WithinHold"/>), and the default hold is as long
+        /// (<see cref="GameColorHold.DefaultSeconds"/>). Same fifteen seconds
+        /// the effect lane uses to release the adaptive triggers, and the same
+        /// number DualSenseY-v2 uses to decide a driving app has stopped
+        /// talking (source/udp.cpp:326).</summary>
         private const long ExternalClaimLapseMs = 15_000;
 
         /// <summary>Whether every external claim on this slot has gone quiet
@@ -1967,18 +2293,27 @@ namespace PadForge.Common.Input
 
         /// <summary>The slot's virtual controller goes, so no later pass ends
         /// the game's hold on the slot's controllers: one last pass gives them
-        /// their own lights back (#629). The game's whole record goes first,
-        /// since a pass within the grace window would send its last rumble
-        /// again. A dispatcher another one has replaced leaves the slot
-        /// alone.</summary>
-        internal void HandBackGameLights()
+        /// their own lights back (#629), and a DualSense on another PC its
+        /// triggers. The game's whole record goes first, since a pass within
+        /// the grace window would send its last rumble again. It goes under
+        /// the device lock, so a pass that has read it has also said whether
+        /// it sends a trigger effect. A dispatcher another one has replaced
+        /// leaves the slot alone, and so does one whose slot a reorder has
+        /// given to another controller already.</summary>
+        /// <param name="own">The light of the controller that goes, or null
+        /// when the caller has none.</param>
+        internal void HandBackGameLights(Common.Input.Peripherals.GameLightbar own = null)
         {
             if (!_instances.TryGetValue(_padIndex, out var live) || live != this) return;
+            lock (SettingsManager.UserDevices?.SyncRoot ?? new object())
             lock (s_externalStateLock)
             {
-                if (!s_externalState.TryGetValue(_padIndex, out var st)
-                    || (st.LightbarTick == 0 && st.PlayerIndTick == 0)) return;
+                if (Common.Input.Peripherals.GameLightbarCapture.HasAnother(_padIndex, own)) return;
+                bool lights = s_externalState.TryGetValue(_padIndex, out var st)
+                    && (st.LightbarTick != 0 || st.PlayerIndTick != 0);
+                if (!lights && !_remoteTriggers) return;
                 s_externalState.Remove(_padIndex);
+                _remoteTriggersOver = _remoteTriggers;
             }
             ApplyOnce();
         }
@@ -2008,7 +2343,8 @@ namespace PadForge.Common.Input
 
         /// <summary>The color this dispatcher last put on each DualSense's
         /// bar and when, or -1 for a bar that lost it: the pad came back or a
-        /// frame to it failed.</summary>
+        /// frame to it failed. A later color of a game on another slot that
+        /// shares the pad stands here too (<see cref="TakeSharedLights"/>).</summary>
         private readonly System.Collections.Concurrent.ConcurrentDictionary<Guid, (int Rgb, long At)> _barPainted = new();
 
         /// <summary>Whether a DualSense shows something else than the color
@@ -2026,6 +2362,69 @@ namespace PadForge.Common.Input
             if (fields.TryGetValue("validFlag1", out var flags) && flags is byte vf1 && (vf1 & 0x04) != 0
                 && fields.TryGetValue("lightbar", out var bar) && bar is byte[] { Length: >= 3 } rgb)
                 _barPainted[device] = ((rgb[0] << 16) | (rgb[1] << 8) | rgb[2], Environment.TickCount64);
+        }
+
+        /// <summary>The lights of the games on other slots that share a
+        /// DualSense this one writes (#629). Their pass-through lanes forward
+        /// them to the pad, so the lights of the game that wrote last stand on
+        /// it, and this pass, the only other writer, keeps to them for as long
+        /// as the pad does: the time chosen for it on that game's slot while
+        /// it shows the player color here, and the default while this slot
+        /// lights it in another way.</summary>
+        /// <param name="slots">The other slots that share a pad with this one,
+        /// a bit each.</param>
+        /// <param name="ov">The pad's overrides, which take each light that is
+        /// newer than the one they have.</param>
+        /// <returns>Whether one of those lanes has the bar now, so that this
+        /// pass leaves it alone.</returns>
+        private bool TakeSharedLights(Guid device, DeviceSlotConfig cfg, int slots, ref ExternalSubsystemOverrides ov)
+        {
+            bool driven = false;
+            long now = Environment.TickCount64;
+            for (int slot = 0; slots != 0; slot++, slots >>= 1)
+            {
+                if ((slots & 1) == 0) continue;
+                var theirs = GetActiveOverrides(slot);
+                if ((!theirs.LightbarEverExternal && !theirs.PlayerIndicatorEverExternal)
+                    || !DualSensePassthroughDispatcher.IsPassthroughTarget(slot, device)) continue;
+                int seconds = GameColorHold.DefaultSeconds;
+                if (GameColorHold.KeepsColor(cfg))
+                {
+                    DeviceSlotConfig there = null;
+                    if (SlotPerDeviceConfigsProvider?.Invoke(slot)?.TryGetValue(device, out there) != true
+                        && _instances.TryGetValue(slot, out var other))
+                        there = other._config;
+                    seconds = GameColorHold.SecondsFor(there);
+                }
+                if (theirs.LightbarEverExternal)
+                {
+                    var last = theirs.LastLightbarRgb;
+                    var bar = (Rgb: (last[0] << 16) | (last[1] << 8) | last[2], At: theirs.LightbarTick);
+                    _barPainted.AddOrUpdate(device, bar, (_, painted) => painted.At < bar.At ? bar : painted);
+                }
+                bool gameRuns = GameColorHold.OutlastsDefault(GameColorHold.SetOf(seconds))
+                    && Common.Input.Peripherals.GameLightbarCapture.GameRuns(slot);
+                theirs = WithinHold(theirs, seconds, now, gameRuns, out bool over);
+                driven |= !ShouldAssertLightbar(slot, device, theirs.LightbarRgb != null, isDs5: true, over);
+                if (theirs.LightbarEverExternal && (!ov.LightbarEverExternal || theirs.LightbarTick > ov.LightbarTick))
+                {
+                    ov.LightbarEverExternal = true;
+                    ov.LightbarTick = theirs.LightbarTick;
+                    ov.LightbarQuiet = theirs.LightbarQuiet;
+                    ov.LightbarRgb = theirs.LightbarRgb;
+                    ov.LastLightbarRgb = theirs.LastLightbarRgb;
+                }
+                if (theirs.PlayerIndicatorEverExternal
+                    && (!ov.PlayerIndicatorEverExternal || theirs.PlayerIndicatorTick > ov.PlayerIndicatorTick))
+                {
+                    ov.PlayerIndicatorEverExternal = true;
+                    ov.PlayerIndicatorTick = theirs.PlayerIndicatorTick;
+                    ov.PlayerIndicatorQuiet = theirs.PlayerIndicatorQuiet;
+                    ov.PlayerIndicator = theirs.PlayerIndicator;
+                    ov.LastPlayerIndicator = theirs.LastPlayerIndicator;
+                }
+            }
+            return driven;
         }
 
         private static ExternalSubsystemOverrides GetActiveOverrides(int padIndex)
@@ -2066,6 +2465,7 @@ namespace PadForge.Common.Input
                 if (now - st.PlayerIndTick < ExternalSubsystemGraceMs)
                     ov.PlayerIndicator = st.PlayerInd;
                 ov.PlayerIndicatorEverExternal = st.PlayerIndTick != 0;
+                ov.PlayerIndicatorTick = st.PlayerIndTick;
                 ov.PlayerIndicatorQuiet = st.PlayerIndQuiet;
                 if (st.PlayerIndTick != 0)
                     ov.LastPlayerIndicator = st.PlayerInd;
@@ -2081,6 +2481,17 @@ namespace PadForge.Common.Input
         /// for tests of the mirror's capture and grace rules.</summary>
         internal static ExternalSubsystemOverrides PeekExternalOverrides(int padIndex)
             => GetActiveOverrides(padIndex);
+
+        /// <summary>When a slot's game last wrote, if it has set a trigger
+        /// effect that a pass still brings to the slot's DualSenses, or
+        /// 0.</summary>
+        internal static long MirroredTriggersAt(int padIndex)
+        {
+            lock (s_externalStateLock)
+                return s_externalState.TryGetValue(padIndex, out var st)
+                    && Environment.TickCount64 - Math.Max(st.RightTrigTick, st.LeftTrigTick) < ExternalSubsystemGraceMs
+                    ? st.Newest : 0;
+        }
 
         private DeviceState GetOrCreateDeviceState(Guid deviceGuid)
             => _deviceStates.GetOrAdd(deviceGuid, _ => new DeviceState());
@@ -2102,10 +2513,14 @@ namespace PadForge.Common.Input
         // with no rumble writer at all.
         private static readonly System.Collections.Concurrent.ConcurrentDictionary<int, UserEffectsDispatcher> _instances = new();
 
-        public UserEffectsDispatcher(int padIndex, DeviceSlotConfig config, bool startTimer = true)
+        /// <param name="ownsRecord">Whether what games have set on the slot is
+        /// this dispatcher's controller's: true for one that a reorder has
+        /// moved here with its record.</param>
+        public UserEffectsDispatcher(int padIndex, DeviceSlotConfig config, bool startTimer = true, bool ownsRecord = false)
         {
             _padIndex = padIndex;
             _config = config;
+            _ownsRecord = ownsRecord;
             _instances.TryGetValue(padIndex, out var previous);
             try
             {
@@ -2279,8 +2694,9 @@ namespace PadForge.Common.Input
         private int _peripheralRefreshState;
         private long _peripheralRefreshAt;
 
-        /// <summary>1 while the next refresh owes the slot's pads a pass
-        /// too.</summary>
+        /// <summary>1 while the slot's pads are owed a pass too. The next tick
+        /// of a running timer makes it, the next refresh otherwise, and any
+        /// full pass that begins first takes it over.</summary>
         private int _refreshPads;
 
         /// <summary>Asks a slot's dispatcher for a pass over its lit
@@ -2304,15 +2720,89 @@ namespace PadForge.Common.Input
 
         /// <summary>The same for a light the slot's Sony pads show as well: a
         /// hold on a game's light has ended, or a pad the pass-through lane
-        /// does not write has a new one to take (#629). The refresh that runs
-        /// next is a full pass.</summary>
+        /// does not write has a new one to take (#629). While the slot's timer
+        /// runs, its next tick makes the pass, so a game that changes its
+        /// light with every frame adds none to the timer's. Otherwise the
+        /// refresh that runs next is a full pass.</summary>
         internal static void RequestFullRefresh(int padIndex)
         {
             if (!_instances.TryGetValue(padIndex, out var d) || d == null || d._disposed) return;
-            // A full fence, so the refresh that is ending now either takes
-            // the request or is seen as over.
+            // A full fence, so the refresh or the timer that is ending now
+            // either takes the request or is seen as over.
             System.Threading.Interlocked.Exchange(ref d._refreshPads, 1);
-            d.QueueRefresh();
+            if (System.Threading.Volatile.Read(ref d._animTickActive)) d.Unpark();
+            else d.QueueRefresh();
+        }
+
+        /// <summary>The same when the grace window of a game's light or a hold
+        /// on it is over. A Sony pad on the slot takes a full pass, which ends
+        /// the rest of a silent game's claim too, its trigger programs
+        /// included. Without one that pass would only take the programs from
+        /// the pads that go on playing them
+        /// (<see cref="TryGetInboundTriggerEffects(int, Span{byte}, Span{byte})"/>),
+        /// so the lit peripherals alone are refreshed. A Flydigi pad lets go of
+        /// its effect in the full pass, so it counts as a Sony pad here. A
+        /// DualSense that another slot writes takes its lights back in a pass
+        /// of that slot.</summary>
+        internal static void RequestLightRefresh(int padIndex)
+        {
+            if (!_instances.TryGetValue(padIndex, out var d) || d == null) return;
+            if (d._hasSonyPad || SlotHasFlydigi(padIndex)) RequestFullRefresh(padIndex);
+            else RequestPeripheralRefresh(padIndex);
+            int owners = d._sharedOwners;
+            for (int slot = 0; owners != 0; slot++, owners >>= 1)
+                if ((owners & 1) != 0) RequestFullRefresh(slot);
+        }
+
+        /// <summary>The same when only the grace window of a game's player
+        /// lights is over. A DualSense at Player Number keeps them, and no
+        /// other device shows any, so a slot takes a pass only for a DualSense
+        /// that has a row of its own to show.</summary>
+        internal static void RequestPlayerLightRefresh(int padIndex)
+        {
+            if (!_instances.TryGetValue(padIndex, out var d) || d == null) return;
+            int writers = d._sharedOwners | (1 << padIndex);
+            for (int slot = 0; writers != 0; slot++, writers >>= 1)
+                if ((writers & 1) != 0 && _instances.TryGetValue(slot, out var writer) && writer._hasOwnPlayerRow)
+                    RequestFullRefresh(slot);
+        }
+
+        /// <summary>The pass-through lane hands the triggers back, because the
+        /// game has been silent for so long that it counts as gone. A
+        /// DualSense on another PC gets a pass of its slot for it when it has
+        /// a game's trigger effect.</summary>
+        internal static void ReleaseRemoteTriggers(int padIndex)
+        {
+            if (!_instances.TryGetValue(padIndex, out var d) || d == null || !d._remoteTriggers) return;
+            d._remoteTriggersOver = true;
+            RequestFullRefresh(padIndex);
+        }
+
+        /// <summary>The holds of the slot's devices. A DualSense that another
+        /// slot writes may show that slot's own lighting, under which it keeps
+        /// a game's lights for the default time, so the default is in the set
+        /// then whatever the choices here are.</summary>
+        private int HoldsOf(DeviceSlotConfig anchor, IReadOnlyDictionary<Guid, DeviceSlotConfig> configs)
+            => GameColorHold.SetOf(anchor, configs) | (_sharedOwners != 0 ? GameColorHold.DefaultSet : 0);
+
+        /// <summary>Hands the holds of the slot's devices to the watcher and
+        /// returns them. Passes of one slot may run side by side, and the one
+        /// that read older settings may store last, so a store that changed
+        /// something is held against the settings once more.</summary>
+        /// <param name="before">The holds that stood there.</param>
+        private int StoreHolds(DeviceSlotConfig anchor, IReadOnlyDictionary<Guid, DeviceSlotConfig> configs, out int before)
+        {
+            int holds = HoldsOf(anchor, configs);
+            before = Common.Input.Peripherals.GameLightbarCapture.SetHolds(_padIndex, holds);
+            int replaced = before;
+            while (replaced != holds)
+            {
+                int read = HoldsOf(_config ?? anchor, SlotPerDeviceConfigsProvider?.Invoke(_padIndex));
+                if (read == holds) break;
+                holds = read;
+                replaced = Common.Input.Peripherals.GameLightbarCapture.SetHolds(_padIndex, holds);
+            }
+            return holds;
         }
 
         /// <summary><see cref="RequestFullRefresh"/> for every slot.</summary>
@@ -2347,9 +2837,11 @@ namespace PadForge.Common.Input
                 {
                     long wait = AnimTickMs - (Environment.TickCount64 - _peripheralRefreshAt);
                     if (wait > 0) System.Threading.Thread.Sleep((int)Math.Min(wait, AnimTickMs));
-                    // Requests from here on owe one more pass.
+                    // Requests from here on owe one more pass. The pads' is
+                    // left to a timer that runs.
                     System.Threading.Volatile.Write(ref _peripheralRefreshState, 1);
-                    bool pads = System.Threading.Interlocked.Exchange(ref _refreshPads, 0) != 0;
+                    bool pads = System.Threading.Volatile.Read(ref _refreshPads) != 0
+                        && !System.Threading.Volatile.Read(ref _animTickActive);
                     _peripheralRefreshAt = Environment.TickCount64;
                     DispatchSnapshot(peripheralsOnly: !pads);
                     if (System.Threading.Interlocked.CompareExchange(ref _peripheralRefreshState, 0, 1) == 1)
@@ -2426,22 +2918,28 @@ namespace PadForge.Common.Input
                 }
             }
             // A deleted slot takes its dispatcher with it, and no other slot
-            // may dispatch soon, so the pads it left off their headsets or at
-            // a lowered Headphone Volume are swept from here (#546). Off this
-            // thread: the sweep may write.
-            if (!s_routedOffHeadset.IsEmpty || !s_headphoneLowered.IsEmpty)
+            // may dispatch soon, so the pads it left shaking are stopped from
+            // here, and those it left off their headsets or at a lowered
+            // Headphone Volume are swept (#546). Off this thread: both may
+            // write.
+            if (!s_shaking.IsEmpty || !s_routedOffHeadset.IsEmpty || !s_headphoneLowered.IsEmpty)
                 System.Threading.ThreadPool.QueueUserWorkItem(static _ =>
                 {
-                    try { SweepOrphanedRoutes(); } catch { }
+                    try
+                    {
+                        StopOrphanedMotors();
+                        SweepOrphanedRoutes();
+                    }
+                    catch { }
                 });
         }
 
         /// <summary>Whether a live dispatcher lights this slot. A slot left
         /// without one, its virtual controller gone, lights nothing, so the
         /// peripheral link pass drops its claims (#494). The release waits for
-        /// that pass rather than happening here, because a reorder disposes a
-        /// slot's dispatcher and registers its replacement a moment later, and
-        /// releasing in between would hand every device back and take it
+        /// that pass rather than happening here, because a slot whose
+        /// controller is made again has its next dispatcher a moment later,
+        /// and releasing in between would hand every device back and take it
         /// again.</summary>
         internal static bool HasLiveDispatcher(int padIndex)
             => _instances.TryGetValue(padIndex, out var d) && d != null && !d._disposed;
@@ -2729,6 +3227,11 @@ namespace PadForge.Common.Input
             try { _animTimer?.Dispose(); } catch { }
             _animTimer = null;
             _lastDispatchedPeak = -1f;
+            // A request that still found the timer running left its pass to a
+            // tick that does not come. Behind a full fence, it either shows
+            // here or has seen the timer gone.
+            System.Threading.Interlocked.MemoryBarrier();
+            if (System.Threading.Volatile.Read(ref _refreshPads) != 0 && !_disposed) QueueRefresh();
         }
 
         private float _lastDispatchedPeak = -1f;
@@ -3186,6 +3689,8 @@ namespace PadForge.Common.Input
             var cfg = _config;
             if (_disposed || cfg == null) return;
             long wakesAtTick = System.Threading.Interlocked.Read(ref _wakes);
+            // The pads wait for a light from this tick, whatever it would skip.
+            bool owed = System.Threading.Volatile.Read(ref _refreshPads) != 0;
             _lastTickAt = ScreenColor.ScreenColorSource.NowMs;
             _lastTickStamp = System.Diagnostics.Stopwatch.GetTimestamp();
 
@@ -3268,15 +3773,15 @@ namespace PadForge.Common.Input
             // hands off cleanly) and stop the timer. Sticky holds don't
             // keep the timer running. RGB and intensity are constant. A
             // running key color repaints the lit peripherals and writes no
-            // Sony report.
+            // Sony report, unless the pads wait for a light.
             if (!anyAnimated && !anyReactiveRunning && !anyInputReactiveOverlay && !outputNeedsDispatch)
             {
-                if (_lastTickOverrideActive)
+                if (_lastTickOverrideActive || owed)
                 {
                     DispatchSnapshot();
                 }
+                else if (keyColorsPaint) DispatchSnapshot(peripheralsOnly: true);
                 _lastTickOverrideActive = false;
-                if (keyColorsPaint) DispatchSnapshot(peripheralsOnly: true);
                 StopAnimTimerIfStillIdle();
                 return;
             }
@@ -3332,7 +3837,7 @@ namespace PadForge.Common.Input
             // last pass wrote, so that pass is repeated without its writes
             // when nothing else on the slot moves.
             if (!anyAudioMode && !anyOtherTimeDrivenMode && !anyReactiveRunning && !anyInputReactiveOverlay
-                && !outputNeedsDispatch && !keyColorsPaint && !_flydigiHoldsExternal
+                && !outputNeedsDispatch && !owed && !keyColorsPaint && !_flydigiHoldsExternal
                 && !ModChangedRecently(System.Threading.Volatile.Read(ref _modChangedMs), Environment.TickCount64)
                 && RepeatsSettledPass(cfg, perDeviceCfgs, out var repeated))
             {
@@ -3378,10 +3883,11 @@ namespace PadForge.Common.Input
                     : cfg.LightbarMode == LightbarMode.AudioPulseRainbow;
                 // A flat peak can skip only when no other demand needs a
                 // fresh snapshot. Another device's time animation, reactive
-                // overlays, rumble and speaker routing still need dispatch.
+                // overlays, rumble, speaker routing and a light the pads wait
+                // for still need dispatch.
                 if (!zeroCrossing && !rumbleChanged && delta < 0.004f && !anyAudioPulseRainbow
                     && !anyReactiveRunning && !anyInputReactiveOverlay
-                    && !anyTimeDrivenMode && !outputNeedsDispatch)
+                    && !anyTimeDrivenMode && !outputNeedsDispatch && !owed)
                 {
                     if (keyColorsPaint) DispatchSnapshot(peripheralsOnly: true);
                     return;
@@ -3737,6 +4243,9 @@ namespace PadForge.Common.Input
             // A pass from outside the tick wakes a writer asleep on a settled
             // Screen Color, so its next tick decides again.
             Unpark();
+            // This pass reads what games have written by now, so it is the one
+            // the pads were owed. A light that comes later asks again.
+            if (!peripheralsOnly) System.Threading.Interlocked.Exchange(ref _refreshPads, 0);
             // Only a Screen Color tick repeats a settled pass, so a slot with
             // no Screen Color config keeps no record of one. A Screen Color
             // pass lists its reads on this thread, and the list ends with the
@@ -3783,12 +4292,15 @@ namespace PadForge.Common.Input
             // Before reading the overrides: if nothing external has written
             // this slot for fifteen seconds, the claimant is gone. The
             // identity floor takes the bar and the pips back with it, or when
-            // the last of the devices' holds on them is over (#629).
-            int holds = GameColorHold.SetOf(cfg, perDeviceCfgs);
-            Common.Input.Peripherals.GameLightbarCapture.SetHolds(_padIndex, holds);
-            bool gameRuns = GameColorHold.OutlastsDefault(holds)
+            // the last of the devices' holds on them is over (#629). A light
+            // that was over for the holds before a change stays over. A pass
+            // for the lit peripherals reads nothing of the record and leaves
+            // it, since other pads still play a game's trigger programs.
+            int holds = StoreHolds(cfg, perDeviceCfgs, out int holdsBefore);
+            bool gameRuns = GameColorHold.OutlastsDefault(holds | holdsBefore)
                 && Common.Input.Peripherals.GameLightbarCapture.GameRuns(_padIndex);
-            ExpireLapsedExternalClaim(_padIndex, holds, gameRuns);
+            if (holdsBefore != holds) ExpireLapsedExternalClaim(_padIndex, holdsBefore, gameRuns);
+            if (!peripheralsOnly) ExpireLapsedExternalClaim(_padIndex, holds, gameRuns);
 
             int playerNumber = SettingsManager.SlotOrders.GetGlobalSlotNumber(_padIndex);
             // GetGlobalSlotNumber returns 0 for a slot that exists and is
@@ -3859,13 +4371,17 @@ namespace PadForge.Common.Input
                         owners, ref groupMask);
             }
             _groupSlotsMask = groupMask;
-            OnAssignmentSetObserved(guids, devices);
+            if (OnAssignmentSetObserved(guids, devices)) StopOrphanedMotors();
             SweepOrphanedRoutes();
             if (guids.Count == 0)
             {
                 _litPeripherals = 0;
                 _peripheralKinds = EmptyPeripheralKinds;
                 _mirrorsLights = false;
+                _feedsRemoteDualSense = false;
+                _hasSonyPad = false;
+                _hasOwnPlayerRow = false;
+                _sharedOwners = 0;
                 NoteFlydigiSlot(false, false);
                 return;
             }
@@ -3893,7 +4409,8 @@ namespace PadForge.Common.Input
             int litPeripherals = 0;
             Dictionary<Guid, bool> peripheralKinds = null;
             bool flydigiAny = false, flydigiHeld = false;
-            bool mirrorsLights = false;
+            bool mirrorsLights = false, feedsRemoteDualSense = false, hasSonyPad = false, hasOwnPlayerRow = false;
+            int sharedOwners = 0;
             var seen = settles ? new List<SeenDevice>(guids.Count) : null;
             var pads = settles ? new List<SettledPad>(2) : null;
             long passSeq;
@@ -3918,6 +4435,8 @@ namespace PadForge.Common.Input
                 // (#434).
                 var overrides = GetActiveOverrides(_padIndex);
                 if (settles && ExternalClaimStands(_padIndex)) t_unsettled = true;
+                bool gameTriggers = overrides.RightTriggerEffect != null || overrides.LeftTriggerEffect != null;
+                bool triggersBack = _remoteTriggersOver && !gameTriggers && !peripheralsOnly;
                 if (testTarget != Guid.Empty)
                 {
                     overrides.RumbleRight = null;
@@ -4189,6 +4708,7 @@ namespace PadForge.Common.Input
                     }
 
                     if (!isPs) continue;
+                    hasSonyPad = true;
 
                     // Single-writer ownership (owner facts, 2026-07-20):
                     // the lowest live-dispatcher slot among this device's
@@ -4200,6 +4720,7 @@ namespace PadForge.Common.Input
                     // reseeds the stop-frame state below.
                     if (owners.TryGetValue(ud.InstanceGuid, out int ownSlot) && ownSlot != _padIndex)
                     {
+                        if (isDs5 && !RemoteLinkOutputRouter.IsPeerPath(ud.DevicePath)) sharedOwners |= 1 << ownSlot;
                         _ownedLastDispatch.Remove(ud.InstanceGuid);
                         _failedDeliveries.TryRemove(ud.InstanceGuid, out _);
                         _usbRouteRetryAt.TryRemove(ud.InstanceGuid, out _);
@@ -4254,14 +4775,29 @@ namespace PadForge.Common.Input
                         && perDeviceCfgs.TryGetValue(ud.InstanceGuid, out var resolved))
                         devCfg = resolved;
                     devCfg ??= cfg;
+                    hasOwnPlayerRow |= isDs5 && devCfg.PlayerLedMode != PlayerLedMode.PlayerNumber;
                     // The game's lights last as long as this pad keeps them.
                     devOverrides = WithinHold(devOverrides, GameColorHold.SecondsFor(devCfg),
                         Environment.TickCount64, gameRuns, out bool barHoldOver);
+                    int sharing = groupMask & ~(1 << _padIndex);
+                    bool sharedBar = isDs5 && sharing != 0
+                        && TakeSharedLights(ud.InstanceGuid, devCfg, sharing, ref devOverrides);
 
                     string path = ud.DevicePath;
                     if (string.IsNullOrEmpty(path)) continue;
                     bool isBluetooth = PlayStationEffectWriter.IsBluetoothPath(path);
-                    mirrorsLights |= !isDs5 || RemoteLinkOutputRouter.IsPeerPath(path);
+                    bool onPeer = RemoteLinkOutputRouter.IsPeerPath(path);
+                    mirrorsLights |= !isDs5 || onPeer;
+                    feedsRemoteDualSense |= isDs5 && onPeer;
+                    if (isDs5 && onPeer)
+                    {
+                        // A game that sets an effect is not over.
+                        if (gameTriggers) (_remoteTriggers, _remoteTriggersOver) = (true, false);
+                        // The gate below writes the pad's own effect once
+                        // more, or none.
+                        else if (triggersBack)
+                            _prevPadForgeWantsRightTrig[ud.InstanceGuid] = _prevPadForgeWantsLeftTrig[ud.InstanceGuid] = true;
+                    }
 
                     // Resolve the HM profile whose extendedOutputReport spec
                     // describes this device's wire format. The synthesizer
@@ -4379,7 +4915,7 @@ namespace PadForge.Common.Input
                     // and the mic LED were unaffected because they gate
                     // through GateMirroredSubsystem, which is exactly why
                     // it presented as "only the lightbar is dead".
-                    bool assertLightbar = ShouldAssertLightbar(
+                    bool assertLightbar = !sharedBar && ShouldAssertLightbar(
                         _padIndex, ud.InstanceGuid, gameDrivenBar, isDs5, barHoldOver);
                     if (!assertLightbar) t_unsettled = true;
 
@@ -4880,6 +5416,7 @@ namespace PadForge.Common.Input
                         // the slot's mapped Sony pads on the next tick.
                     }
                 }
+                if (triggersBack) _remoteTriggers = _remoteTriggersOver = false;
             }
 
             _litPeripherals = litPeripherals;
@@ -4887,7 +5424,15 @@ namespace PadForge.Common.Input
             if (!peripheralsOnly)
             {
                 _mirrorsLights = mirrorsLights;
+                _feedsRemoteDualSense = feedsRemoteDualSense;
+                _hasSonyPad = hasSonyPad;
+                _hasOwnPlayerRow = hasOwnPlayerRow;
                 NoteFlydigiSlot(flydigiAny, flydigiHeld);
+                if (_sharedOwners != sharedOwners)
+                {
+                    _sharedOwners = sharedOwners;
+                    StoreHolds(cfg, perDeviceCfgs, out _);
+                }
             }
             var settled = !settles ? null : new SettledPass
             {
@@ -4916,7 +5461,7 @@ namespace PadForge.Common.Input
                 if (settles) PublishSettled(passSeq, t_unsettled ? null : settled);
                 return;
             }
-            bool deliveryStateChanged = false;
+            bool deliveryStateChanged = false, shakesUnseen = false;
             List<(Guid Device, long Seq, (int HeadphoneVolume, int OutputPath, bool Ds4MicArmed, int Ds4UsbRoute) Audio)> delivered = null;
             lock (s_writeGate)
             {
@@ -4983,6 +5528,12 @@ namespace PadForge.Common.Input
                             deliveryStateChanged = true;
                         }
                         NoteDeliveredHeadphoneVolume(w.Device, w.Path, w.Profile, w.Fields);
+                        // The slot went, or the pad left it, while this frame
+                        // was on its way, and the look for pads left shaking
+                        // may be over already.
+                        if (NoteDeliveredMotors(w.Device, _padIndex, w.Path, w.Profile, w.Fields)
+                            && (w.Seq < System.Threading.Interlocked.Read(ref s_motorLookSeq) || _disposed))
+                            shakesUnseen = true;
                         // The release ran during this write and could not wait
                         // for it, so it put back nothing, and never saw what the
                         // frame just listed.
@@ -5008,6 +5559,7 @@ namespace PadForge.Common.Input
                 foreach (var d in delivered)
                     CommitDeliveredAudio(d.Device, d.Seq, d.Audio);
             if (deliveryStateChanged) UpdateAnimTimer();
+            if (shakesUnseen) StopOrphanedMotors();
         }
     }
 }

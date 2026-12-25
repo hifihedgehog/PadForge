@@ -1023,7 +1023,7 @@
   <data name="Automation_Ask_Press_Format" xml:space="preserve"><value>Πάτημα του «{0}»</value></data>
   <data name="Automation_Ask_Show_Format" xml:space="preserve"><value>Το {0} θέλει να σας δείξει: {1}</value></data>
   <data name="Automation_Ask_ShowWhere_Format" xml:space="preserve"><value>Στο {0}.</value></data>
-  <data name="Automation_Ask_Consent_Format" xml:space="preserve"><value>Να επιτραπεί στο {0} να συνεργάζεται με το PadForge στο επίπεδο {1}?</value></data>
+  <data name="Automation_Ask_Consent_Format" xml:space="preserve"><value>Να επιτραπεί στο {0} να συνεργάζεται με το PadForge στο επίπεδο {1};</value></data>
   <data name="Automation_Consent_Running_Format" xml:space="preserve"><value>Το {0} εκτελεί το {1}</value></data>
   <data name="Automation_Consent_Started_Format" xml:space="preserve"><value>Ξεκίνησε από το {0}</value></data>
   <data name="Automation_Consent_Signed_Format" xml:space="preserve"><value>Υπογραφή από: {0}.</value></data>
@@ -1070,7 +1070,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>και άλλες {0}</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} από {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Αν δεν απαντήσετε σε {0}, θεωρείται άρνηση.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Λειτουργεί με το OpenTrack και με κάθε ανιχνευτή που στέλνει την έξοδό του μέσω UDP ή γράφει στην κοινόχρηστη μνήμη FreeTrack 2.0, καθώς και με ένα περιβάλλον εκτέλεσης OpenXR σε αυτόν τον υπολογιστή που μπορεί να εκτελεί μια συνεδρία στο παρασκήνιο.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Λειτουργεί με το OpenTrack και με κάθε ανιχνευτή που στέλνει την ίδια έξοδο UDP με το OpenTrack ή γράφει στην κοινόχρηστη μνήμη FreeTrack 2.0, καθώς και με ένα περιβάλλον εκτέλεσης OpenXR σε αυτόν τον υπολογιστή που μπορεί να εκτελεί μια συνεδρία στο παρασκήνιο.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Ανάγνωση πλήκτρων G της Logitech</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Διαβάζει τα πλήκτρα G μέσω του Logitech G-key SDK. Απαιτεί να εκτελείται το Logitech Gaming Software 8.55 ή νεότερο. Σε αυτό το λογισμικό, σύρετε την εντολή «G-key» σε κάθε πλήκτρο του προφίλ PadForge. Ορίστε αυτό το προφίλ ως μόνιμο, αλλιώς τα πλήκτρα φτάνουν στο PadForge μόνο όσο το παράθυρό του είναι σε πρώτο πλάνο. Ένα ποντίκι G600 ή G300 πρέπει επίσης να μην είναι σε λειτουργία ενσωματωμένης μνήμης.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>Το Logitech G-key SDK δεν υπάρχει σε αυτόν τον υπολογιστή. Εγκαθίσταται μαζί με το Logitech Gaming Software 8.55 ή νεότερο.</value></data>
@@ -1223,7 +1223,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Το PadForge συνεχίζει να εκτελείται όταν κάνετε κλικ στο «Κλείσιμο» ή πατάτε Alt+F4. Για τερματισμό, χρησιμοποιήστε την «Έξοδο» στο μενού της περιοχής ειδοποιήσεων.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Το PadForge παραμένει στην περιοχή ειδοποιήσεων όταν ελαχιστοποιείτε το παράθυρο, αντί για τη γραμμή εργασιών.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Το PadForge ξεκινά στην περιοχή ειδοποιήσεων ή ελαχιστοποιημένο στη γραμμή εργασιών όταν η «Ελαχιστοποίηση στην περιοχή ειδοποιήσεων» είναι απενεργοποιημένη. Το πρόγραμμα εκτελείται και αντιστοιχίζει κανονικά.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Αυτόματη εκκίνηση του PadForge όταν συνδέεστε στα Windows. Όσο αυτό είναι ενεργό, το PadForge ξεκινά και χωρίς την προτροπή των Windows από συντόμευση, σενάριο ή άλλο πρόγραμμα.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Αυτόματη εκκίνηση του PadForge όταν συνδέεστε στα Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>Το PadForge εκτελείται από {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>Το PadForge δεν μπόρεσε να δημιουργήσει το κλείδωμα που επιτρέπει μόνο ένα αντίγραφο σε εκτέλεση, γι αυτό δεν ξεκίνησε.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Εμφάνιση πάντα στην περιοχή ειδοποιήσεων</value></data>
@@ -1693,7 +1693,7 @@
   <data name="FlydigiScreen_Cut_One_Format" xml:space="preserve"><value>Το χειριστήριο δέχεται το πολύ {0} καρέ, οπότε το τελευταίο παραλείφθηκε.</value></data>
   <data name="FlydigiScreen_Note_Serial" xml:space="preserve"><value>Συνδέστε το χειριστήριο με καλώδιο. Επανεκκινείται από μόνο του περίπου 15 δευτερόλεπτα αφότου μπει η εικόνα.</value></data>
   <data name="FlydigiScreen_Note_Apex4" xml:space="preserve"><value>Συνδέστε το χειριστήριο με καλώδιο. Για την αποστολή, το PadForge το περνά σε λειτουργία Xbox και το μετακινεί από το πρόγραμμα οδήγησης Xbox των Windows στο WinUSB και μετά επαναφέρει και τα δύο.</value></data>
-  <data name="FlydigiScreen_Apex4Confirm" xml:space="preserve"><value>Το PadForge θα περάσει το χειριστήριο σε λειτουργία Xbox, θα το μετακινήσει στο WinUSB για την αποστολή, έπειτα θα το επιστρέψει στο πρόγραμμα οδήγησης Xbox των Windows και θα το περάσει ξανά σε λειτουργία DInput. Αποσυνδέστε πρώτα κάθε άλλο χειριστήριο Xbox 360. Να γίνει αποστολή τώρα?</value></data>
+  <data name="FlydigiScreen_Apex4Confirm" xml:space="preserve"><value>Το PadForge θα περάσει το χειριστήριο σε λειτουργία Xbox, θα το μετακινήσει στο WinUSB για την αποστολή, έπειτα θα το επιστρέψει στο πρόγραμμα οδήγησης Xbox των Windows και θα το περάσει ξανά σε λειτουργία DInput. Αποσυνδέστε πρώτα κάθε άλλο χειριστήριο Xbox 360. Να γίνει αποστολή τώρα;</value></data>
   <data name="FlydigiScreen_Step_Starting" xml:space="preserve"><value>Εκκίνηση…</value></data>
   <data name="FlydigiScreen_Step_Switching" xml:space="preserve"><value>Αλλαγή λειτουργίας του χειριστηρίου…</value></data>
   <data name="FlydigiScreen_Step_WaitingForPort" xml:space="preserve"><value>Αναμονή για τη θύρα της οθόνης…</value></data>
@@ -1722,7 +1722,7 @@
   <data name="FlydigiScreen_Fail_NotSwitchedBack" xml:space="preserve"><value>Η εικόνα στάλθηκε, αλλά το χειριστήριο δεν επανήλθε στη λειτουργία DInput. Επαναφέρετέ το με τον δικό του διακόπτη.</value></data>
   <data name="FlydigiScreen_Fail_SwitchNotSent" xml:space="preserve"><value>Το χειριστήριο δεν δέχτηκε την εντολή που το προετοιμάζει, γι' αυτό δεν στάλθηκε τίποτα. Ελέγξτε ότι είναι συνδεδεμένο και στείλτε ξανά.</value></data>
   <data name="FlydigiScreen_Fail_Fault" xml:space="preserve"><value>Η αποστολή σταμάτησε από ένα σφάλμα στο PadForge. Το αρχείο καταγραφής έχει τις λεπτομέρειες.</value></data>
-  <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Μια εικόνα εξακολουθεί να στέλνεται στο χειριστήριο. Να διακοπεί η αποστολή?</value></data>
+  <data name="FlydigiScreen_LeaveWhileSending" xml:space="preserve"><value>Μια εικόνα εξακολουθεί να στέλνεται στο χειριστήριο. Να διακοπεί η αποστολή;</value></data>
   <data name="FlydigiScreen_KeepSending" xml:space="preserve"><value>Συνέχιση αποστολής</value></data>
   <data name="BlissBoxPak_FileFilter" xml:space="preserve"><value>Αρχεία Controller Pak (*.mpk)|*.mpk|Όλα τα αρχεία (*.*)|*.*</value></data>
   <data name="BlissBoxPak_DefaultFileName_Format" xml:space="preserve"><value>Controller Pak θύρα {0}.mpk</value></data>
@@ -2071,8 +2071,8 @@
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Φωτισμός</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Φωτισμός</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Ορίστε το βασικό χρώμα της φωτεινής μπάρας και τη συμπεριφορά ως προς τον ήχο στο φυσικό χειριστήριο που έχει ανατεθεί. Οι εγγραφές του παιχνιδιού υπερισχύουν πάντα. Οι ρυθμίσεις του χρήστη ισχύουν όταν κανένα παιχνίδι δεν οδηγεί τη φωτεινή μπάρα.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Όταν είναι ρυθμισμένο σε «Αριθμός παίκτη», το χειριστήριο σε αδράνεια δείχνει την ταυτότητα παίκτη του εικονικού του χειριστηρίου: το χρώμα παίκτη της Sony στη φωτεινή μπάρα (1 μπλε, 2 κόκκινο, 3 πράσινο, 4 ροζ) και τις αντίστοιχες κουκκίδες παίκτη σε ένα DualSense. Κάθε συσκευή στο ίδιο εικονικό χειριστήριο δείχνει τον ίδιο αριθμό. Ένα παιχνίδι αναλαμβάνει κάθε φορά που γράφει φωτισμό. Οποιαδήποτε άλλη λειτουργία οριστεί εδώ αντικαθιστά το χρώμα παίκτη και το «Σβηστό» σβήνει εντελώς ένα φως.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Ορίστε το βασικό χρώμα της φωτεινής μπάρας και τη συμπεριφορά ως προς τον ήχο στο φυσικό χειριστήριο που έχει ανατεθεί. Οι ρυθμίσεις του χρήστη ισχύουν όταν κανένα παιχνίδι δεν οδηγεί τη φωτεινή μπάρα.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Όταν είναι ρυθμισμένο σε «Αριθμός παίκτη», το χειριστήριο σε αδράνεια δείχνει την ταυτότητα παίκτη του εικονικού του χειριστηρίου: το χρώμα παίκτη της Sony στη φωτεινή μπάρα (1 μπλε, 2 κόκκινο, 3 πράσινο, 4 ροζ) και τις αντίστοιχες κουκκίδες παίκτη σε ένα DualSense. Κάθε συσκευή στο ίδιο εικονικό χειριστήριο δείχνει τον ίδιο αριθμό. Οποιαδήποτε άλλη λειτουργία οριστεί εδώ αντικαθιστά το χρώμα παίκτη και το «Σβηστό» σβήνει εντελώς ένα φως.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Αυτό το εικονικό χειριστήριο φωτίζει τη συσκευή με τις ίδιες λειτουργίες που έχει η φωτεινή μπάρα ενός DualSense, οι οποίες ορίζονται εδώ μόνο για αυτό το χειριστήριο. Σε ένα εικονικό χειριστήριο PlayStation, ένα παιχνίδι που γράφει στη φωτεινή μπάρα αναλαμβάνει τον έλεγχο, όπως και σε ένα DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Έλεγχος του φωτισμού αυτής της συσκευής</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Έλεγχος φωτισμού</value></data>
@@ -2125,7 +2125,7 @@
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>mousepad, σετ κεφαλής και βάσεις για σετ κεφαλής</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Τα παιχνίδια αναλαμβάνουν κάθε φορά που γράφουν φωτισμό.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Διατήρηση χρώματος παιχνιδιού</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Πόσο διατηρεί αυτή η συσκευή τον φωτισμό που όρισε ένα παιχνίδι, μετρώντας από την τελευταία έξοδο οποιουδήποτε είδους από το παιχνίδι, συμπεριλαμβανομένης της δόνησης. Έπειτα επιστρέφει το χρώμα παίκτη. Το «Μέχρι να κλείσει το παιχνίδι» τον διατηρεί μέχρι να τερματιστεί το πρόγραμμα του παιχνιδιού. Αν το PadForge δεν μπορεί να καταλάβει ποιο πρόγραμμα είναι αυτό, τον διατηρεί για 15 δευτερόλεπτα.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Πόσο διατηρεί αυτή η συσκευή τον φωτισμό που όρισε ένα παιχνίδι, μετρώντας από την τελευταία έξοδο οποιουδήποτε είδους από το παιχνίδι, συμπεριλαμβανομένης της δόνησης. Έπειτα επιστρέφει το χρώμα παίκτη. Το «Μέχρι να κλείσει το παιχνίδι» τον διατηρεί για όσο εκτελείται το πρόγραμμα του παιχνιδιού και για τουλάχιστον 15 δευτερόλεπτα μετά την τελευταία έξοδο του παιχνιδιού. Αν το PadForge δεν μπορεί να καταλάβει ποιο πρόγραμμα είναι αυτό, ο φωτισμός παραμένει για αυτά τα 15 δευτερόλεπτα.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Μέχρι να κλείσει το παιχνίδι</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Εισαγάγετε ένα εξαψήφιο δεκαεξαδικό χρώμα (RRGGBB ή #RRGGBB) και πατήστε Enter ή κάντε κλικ αλλού για εφαρμογή.</value></data>
@@ -2307,7 +2307,7 @@
   <data name="Pad_ExtendedClone_Apply" xml:space="preserve"><value>Κλωνοποίηση</value></data>
   <data name="Pad_ExtendedClone_NoDevice" xml:space="preserve"><value>Επιλέξτε μια συσκευή αυτής της υποδοχής για κλωνοποίηση.</value></data>
   <data name="Pad_ExtendedClone_NoInputs" xml:space="preserve"><value>Η επιλεγμένη συσκευή δεν διαθέτει άξονες, κουμπιά ή POV για κλωνοποίηση.</value></data>
-  <data name="Pad_ExtendedClone_Confirm_Format" xml:space="preserve"><value>Κλωνοποίηση της συσκευής {0} σε αυτή την υποδοχή ως διέλευση 1:1? Η διάταξη γίνεται {1}, {2} και {3}, και οι γραμμές αυτής της συσκευής στην υποδοχή αντικαθίστανται με τις δικές της εισόδους.</value></data>
+  <data name="Pad_ExtendedClone_Confirm_Format" xml:space="preserve"><value>Κλωνοποίηση της συσκευής {0} σε αυτή την υποδοχή ως διέλευση 1:1; Η διάταξη γίνεται {1}, {2} και {3}, και οι γραμμές αυτής της συσκευής στην υποδοχή αντικαθίστανται με τις δικές της εισόδους.</value></data>
   <data name="Pad_ExtendedClone_Overflow_Format" xml:space="preserve"><value>Αυτή η συσκευή έχει περισσότερες εισόδους από όσες χωρά ένα Εκτεταμένο χειριστήριο. Αντιστοιχίστηκαν {0} από {1}, {2} από {3} και {4} από {5}. Οι υπόλοιπες έμειναν χωρίς αντιστοίχιση.</value></data>
   <data name="ManageProfiles_Title" xml:space="preserve"><value>Προεπιλογές χειριστηρίου</value></data>
   <data name="ManageProfiles_Description" xml:space="preserve"><value>Προσθέστε μια προεπιλογή για ένα χειριστήριο που το PadForge δεν περιλαμβάνει, από αρχείο ή από το ίδιο το χειριστήριο.</value></data>
@@ -3263,9 +3263,9 @@
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Επιτάχυνση</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Ενίσχυση που εξαρτάται από τον ρυθμό. 0 = ανενεργή (γραμμική κλιμάκωση). Οι μεγαλύτερες τιμές αφήνουν τις αργές κινήσεις αμετάβλητες και ενισχύουν τις γρήγορες. Χρήσιμη για τον συνδυασμό στόχευσης ακριβείας με γρήγορες στροφές.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Καμπύλη εξόδου</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Αναδιαμορφώνει την απόκριση. Γραμμική = αμετάβλητη. Επιθετική = x² (οι αργές κινήσεις μένουν αργές, οι γρήγορες ενισχύονται). Χαλαρή = √x (οι αργές ενισχύονται, οι γρήγορες φτάνουν σε κορεσμό). Η Ευρεία και η Πολύ ευρεία (ExtraWide) βρίσκονται ανάμεσα στην επιθετική και την κορεσμένη. Συνδυάζεται με την Επιτάχυνση.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Αναδιαμορφώνει την απόκριση. Γραμμική = αμετάβλητη. Επιθετική = x² (οι αργές κινήσεις μένουν αργές, οι γρήγορες ενισχύονται). Χαλαρή = √x (οι αργές ενισχύονται, οι γρήγορες φτάνουν σε κορεσμό). Η Ευρεία και η Πολύ ευρεία βρίσκονται ανάμεσα στην επιθετική και την κορεσμένη. Συνδυάζεται με την Επιτάχυνση.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Μονάδες</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Εμφάνιση μονάδων ευαισθησίας. Ο «Πολλαπλασιαστής» είναι η εσωτερική κλίμακα × (1 = βάση). Οι «Μοίρες ανά στροφή οθόνης» (DegPerScreenTurn) ακολουθούν το στιλ του Steam: μοίρες φυσικής περιστροφής του χειριστηρίου για μία πλήρη στροφή της οθόνης.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Εμφάνιση μονάδων ευαισθησίας. Ο «Πολλαπλασιαστής» είναι η εσωτερική κλίμακα × (1 = βάση). Οι «Μοίρες ανά στροφή οθόνης» ακολουθούν το στιλ του Steam: μοίρες φυσικής περιστροφής του χειριστηρίου για μία πλήρη στροφή της οθόνης.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Κατώφλι εύκολης στόχευσης</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Απόκλιση του μοχλού ενεργοποίησης (0–100%) κάτω από την οποία η έξοδος του γυροσκοπίου μηδενίζεται. 0 = πάντα ενεργό. Η αίσθηση «γυροσκόπιο ενεργό κατά τη στόχευση» του Steam. Το γυροσκόπιο λειτουργεί μόνο όταν ο χρήστης σπρώξει αυτόν τον μοχλό πέρα από το κατώφλι.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Γυροσκόπιο</value></data>
@@ -4085,8 +4085,8 @@
   <data name="Pad_Shift_BaseTabLabel" xml:space="preserve"><value>Βασικό</value></data>
   <data name="Pad_Shift_DialogTitle" xml:space="preserve"><value>Επίπεδο shift</value></data>
   <data name="Pad_Shift_BaseConfigTitle" xml:space="preserve"><value>Ρύθμιση Βασικού</value></data>
-  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Το όνομα, το εικονίδιο και το χρώμα του Βασικού επιπέδου στο αναδυόμενο παράθυρο επιπέδων shift και στη σειρά των επιπέδων.</value></data>
-  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Το όνομα, το εικονίδιο και το χρώμα του Βασικού επιπέδου στο αναδυόμενο παράθυρο επιπέδων shift και στη σειρά των επιπέδων, καθώς και πόση ώρα τα εμφανίζει το αναδυόμενο πλαίσιο.</value></data>
+  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Το όνομα, το εικονίδιο και το χρώμα του Βασικού επιπέδου στο αναδυόμενο πλαίσιο επιπέδου shift και στη σειρά των επιπέδων.</value></data>
+  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Το όνομα, το εικονίδιο και το χρώμα του Βασικού επιπέδου στο αναδυόμενο πλαίσιο επιπέδου shift και στη σειρά των επιπέδων, καθώς και πόση ώρα τα εμφανίζει το αναδυόμενο πλαίσιο.</value></data>
   <data name="Pad_Shift_LayerName" xml:space="preserve"><value>Όνομα επιπέδου</value></data>
   <data name="Pad_Shift_NameLabel" xml:space="preserve"><value>Όνομα</value></data>
   <data name="Pad_Shift_HeldWith" xml:space="preserve"><value>Κρατιέται με</value></data>
@@ -4451,7 +4451,7 @@
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Επιλογή αρχείων ήχου για το πακέτο</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Μακροεντολή</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Η μακροεντολή που ενεργοποιεί αυτό το κελί. Όσο το κελί είναι ενεργοποιημένο, ισχύει η λειτουργία εναύσματος της ίδιας της μακροεντολής.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Το μενού που ανοίγει αυτό το κελί. Αυτό το μενού κλείνει και το επιλεγμένο μενού ανοίγει σαν να είχε πατηθεί το «Ανοίγει με» του. Το επιλεγμένο μενού κλείνει σύμφωνα με τις δικές του ρυθμίσεις. Όσο το επίπεδό του δεν είναι ενεργό, το κελί δεν κάνει τίποτα.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Το μενού που ανοίγει αυτό το κελί. Αυτό το μενού κλείνει και το επιλεγμένο μενού ανοίγει σαν να είχε πατηθεί το «Ανοίγει με» του. Το επιλεγμένο μενού κλείνει σύμφωνα με τις δικές του ρυθμίσεις. Όσο το επίπεδό του δεν είναι ενεργό, το κελί δεν κάνει τίποτα. Ένας «Ακτινικός δακτύλιος», ένα «Πλέγμα αφής» ή μια «Γραμμή ενεργειών» ανοίγει μόνο όταν μια συσκευή σε αυτή την υποδοχή μπορεί να κατευθύνει το μενού.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Επιλέξτε το εικονίδιο αυτού του κελιού: ένα emoji, μια καταχώριση από πακέτο εικονιδίων ή ένα αρχείο εικόνας.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Χωρίς εικονίδιο</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Επιλογή εικονιδίου</value></data>
@@ -4635,7 +4635,7 @@
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Τα Microsoft.Extensions.AI.Abstractions, Logging.Abstractions και DependencyInjection.Abstractions, πάνω στα οποία βασίζεται το MCP C# SDK, από τη Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Αναφορές για το Απομακρυσμένο παιχνίδι</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ο τρόπος με τον οποίο το Απομακρυσμένο παιχνίδι στέλνει την εικόνα και τον ήχο, δέχεται είσοδο και συνδέεται, όπως διαβάστηκε από τα Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) και το nICEr του (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) και ZeroTier (MPL-2.0). Μόνο ως τεκμηρίωση, δεν διανέμεται κώδικας.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Ο τρόπος με τον οποίο το Απομακρυσμένο παιχνίδι στέλνει την εικόνα και τον ήχο, δέχεται είσοδο και συνδέεται, όπως διαβάστηκε από τα Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) και το nICEr του (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) και ZeroTier (MPL-2.0). Μόνο ως τεκμηρίωση, δεν διανέμεται κώδικας.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Αναφορές για το RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Οι επικαλύψεις που εμφανίζονται μέσω του RivaTuner Statistics Server, γραμμένες στη διάταξη του RTSSSharedMemory.h του RivaTuner SDK (χωρίς δημοσιευμένη άδεια), όπως τη γράφουν τα CapFrameX (MIT) και RTSSSharedMemoryNET (LGPL-3.0) και όπως τη χειρίζονται τα Handheld Companion και steam-deck-tools (CC BY-NC-SA 4.0). Μόνο ως τεκμηρίωση, δεν διανέμεται κώδικας.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Αναφορές για τον υπογράφοντα προγραμμάτων</value></data>
@@ -4912,7 +4912,7 @@
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Αλλαγή στο επίπεδο {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Μεταφέρει αυτή την υποδοχή στο επιλεγμένο επίπεδο shift. Το επίπεδο μένει ενεργό μέχρι να γίνει άλλη αλλαγή, να χρησιμοποιηθεί ενεργοποιητής «Κλείδωμα» ή «Κυκλική εναλλαγή» ή να αλλάξει το προφίλ. Το «Βασικό» επιστρέφει στο βασικό επίπεδο. Περιορίστε αυτή τη μακροεντολή σε ένα επίπεδο παραπάνω, ώστε το ίδιο κουμπί να μεταφέρει σε διαφορετικό επίπεδο ανάλογα με το επίπεδο.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Άνοιγμα μενού: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Ανοίγει ένα από τα μενού αυτής της υποδοχής σαν να είχε πατηθεί το «Ανοίγει με» του. Το μενού που ήταν ανοιχτό σε αυτή την υποδοχή κλείνει και το νέο κλείνει σύμφωνα με τις δικές του ρυθμίσεις. Όσο το επίπεδό του δεν είναι ενεργό, δεν συμβαίνει τίποτα.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Ανοίγει ένα από τα μενού αυτής της υποδοχής σαν να είχε πατηθεί το «Ανοίγει με» του. Το μενού που ήταν ανοιχτό σε αυτή την υποδοχή κλείνει και το νέο κλείνει σύμφωνα με τις δικές του ρυθμίσεις. Όσο το επίπεδό του δεν είναι ενεργό, δεν συμβαίνει τίποτα. Ένας «Ακτινικός δακτύλιος», ένα «Πλέγμα αφής» ή μια «Γραμμή ενεργειών» ανοίγει μόνο όταν μια συσκευή σε αυτή την υποδοχή μπορεί να κατευθύνει το μενού.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED κουμπιού Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Η λάμψη του κουμπιού Guide ή Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Φωτεινότητα του φωτιζόμενου κουμπιού Guide ή Home. Τα χειριστήρια Xbox One και τα νεότερα τη δέχονται μέσω USB. Το Steam Controller του 2015 τη δέχεται σε οποιαδήποτε σύνδεση, και όλα τα Steam Controller μοιράζονται μία φωτεινότητα. Τα Switch Pro Controller και τα δεξιά Joy-Con (μόνα τους, σε ζεύγος ή στη λαβή φόρτισης) τη δέχονται σε οποιαδήποτε σύνδεση.</value></data>
@@ -6568,13 +6568,13 @@
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>Το reWASD φυλάσσει τα σταυρονήματά του στις δικές του ρυθμίσεις και όχι στη ρύθμιση παραμέτρων. Ορίστε τα δικά σας στη σελίδα Σταυρόνημα.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Το τρέμουλο και ο κραδασμός του μοχλού δεν μεταφέρθηκαν.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Τα αναλογικά σημεία ενεργοποίησης πλήκτρων δεν μεταφέρθηκαν.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>Το reWASD έστελνε αυτό το χειριστήριο σε άλλη συσκευή μέσω προσαρμογέα. Το PadForge το αναπαράγει σε αυτόν τον υπολογιστή και η Απομακρυσμένη σύνδεση το στέλνει σε άλλον υπολογιστή που εκτελεί το PadForge.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>Το reWASD έστελνε αυτό το χειριστήριο σε άλλη συσκευή μέσω προσαρμογέα. Το PadForge το χρησιμοποιεί σε αυτόν τον υπολογιστή και η Απομακρυσμένη σύνδεση το στέλνει σε άλλον υπολογιστή που εκτελεί το PadForge.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>Το PadForge διαβάζει δύο μοχλούς, και εδώ αναφέρεται τρίτος.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Η εξομοίωση τιμονιού δεν μεταφέρθηκε. Αντιστοιχίστε το τιμόνι στην ενότητα Αντιστοιχίσεις.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Αυτό το προφίλ αναφέρει μια ειδική ενέργεια που λείπει από το Actions.xml δίπλα στον φάκελο Profiles: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Αυτή η ρύθμιση δεν μεταφέρθηκε: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>Το reWASD εμπόδιζε αυτές τις εισόδους να φτάνουν στα Windows. Ενεργοποιήστε την Κατακράτηση αντιστοιχισμένων εισόδων για τη συσκευή {0} στη σελίδα Συσκευές, ώστε να σταματούν αυτές που αντιστοιχίζει το προφίλ.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Επιβεβαιώνεται όταν ο μοχλός επανέρχεται στο κέντρο ή τελειώνει το επίπεδο. Το κουμπί Εφαρμογή του reWASD δεν χρησιμοποιείται.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Επιβεβαιώνεται όταν αφήνετε την είσοδο κατεύθυνσης ή όταν τελειώνει το επίπεδο. Το κουμπί Εφαρμογή του reWASD δεν χρησιμοποιείται.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Αυτό το αρχείο κρατά δύο χειριστήρια χωριστά. Στο PadForge, οποιοδήποτε χειριστήριο στη θέση ενεργοποιεί αυτές τις αντιστοιχίσεις.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Η ταχύτητα κίνησης ή το απότομο τίναγμα δεν μεταφέρθηκε.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Αυτά δεν μεταφέρθηκαν. Ορίστε τα στην ενότητα Κίνηση και αφή.</value></data>
@@ -6762,7 +6762,7 @@
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Οποιαδήποτε είσοδος σε συσκευή που έχει ανατεθεί σε αυτήν τη θέση, συμπεριλαμβανομένων μιας χειρονομίας επιφάνειας αφής ή ενός κελιού μενού, ή δύο μαζί. Η ίδια είσοδος κλείνει το πληκτρολόγιο, εκτός αν τη χρησιμοποιεί και κάποιο χειριστήριο του πληκτρολογίου. Αν μείνει κενό, καμία δική του είσοδος δεν το ανοίγει.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Επαναφορά του «Ανοίγει με»</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Άνοιγμα για πλαίσια κειμένου</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Σε εφαρμογές και προγράμματα περιήγησης των Windows, χωρίς κουμπί. Τα παιχνίδια σχεδιάζουν δικά τους πλαίσια κειμένου, οπότε σε παιχνίδι ανοίγει με την παραπάνω είσοδο ή με το επίπεδό του, όταν είναι ενεργό το «Το επίπεδο κρατά το μενού ανοιχτό».</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Σε εφαρμογές και προγράμματα περιήγησης των Windows, χωρίς κουμπί. Τα παιχνίδια σχεδιάζουν δικά τους πλαίσια κειμένου, τα οποία δεν ανοίγουν το πληκτρολόγιο.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Κουμπιά προσώπου</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Χειριστήρια πληκτρολογίου</value></data>
@@ -7048,7 +7048,7 @@
   <data name="ControllerDatabase_DownloadFromRule" xml:space="preserve"><value>Το PadForge δέχεται διεύθυνση έως 2.048 χαρακτήρων που ξεκινά με https:// και ονομάζει κεντρικό υπολογιστή, στην προεπιλεγμένη θύρα, χωρίς όνομα χρήστη, κωδικό ή τμήμα μετά το #.</value></data>
   <data name="Web_Reach_Label" xml:space="preserve"><value>Πρόσβαση στο PadForge από τον ιστό</value></data>
   <data name="Web_Reach_Hint" xml:space="preserve"><value>Ένας βοηθός που εκτελείται σε ιστότοπο φτάνει το PadForge μέσω ενός προγράμματος σήραγγας σε αυτόν τον υπολογιστή. Η ενεργοποίηση σας ρωτά πρώτα.</value></data>
-  <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>Πρόσβαση στο PadForge από τον ιστό?</value></data>
+  <data name="Web_Reach_Ask_Title" xml:space="preserve"><value>Πρόσβαση στο PadForge από τον ιστό;</value></data>
   <data name="Web_Reach_Ask_Body" xml:space="preserve"><value>Το PadForge ξεκινά έναν βοηθητικό που εκτελείται με τα ίδια δικαιώματα με το PadForge και ακούει μόνο σε αυτόν τον υπολογιστή, και το πρόγραμμα σήραγγας που διαλέγετε του δίνει δημόσια διεύθυνση. Ένας βοηθός του ιστού μπαίνει μόνο αφού επιτρέψετε τη σύνδεσή του στην κάρτα ερωτήσεων του PadForge, και λειτουργεί στο παραπάνω επίπεδο.</value></data>
   <data name="Web_Reach_Ask_Confirm" xml:space="preserve"><value>Ενεργοποίηση</value></data>
   <data name="Web_Header" xml:space="preserve"><value>Βοηθοί στον ιστό</value></data>
@@ -7089,7 +7089,7 @@
   <data name="Web_Allowed_WhenNew_Format" xml:space="preserve"><value>Επιτράπηκε {0}, δεν έχει χρησιμοποιηθεί ακόμη.</value></data>
   <data name="Web_Allowed_Revoke" xml:space="preserve"><value>Ανάκληση</value></data>
   <data name="Web_Footnote" xml:space="preserve"><value>Το PadForge κατεβάζει πρόγραμμα σήραγγας μόνο για το ChatGPT Secure MCP Tunnel. Ένας βοηθός του ιστού λειτουργεί στο παραπάνω επίπεδο.</value></data>
-  <data name="Web_Ask_Title_Format" xml:space="preserve"><value>Να επιτραπεί στο {0} να συνεργάζεται με το PadForge από τον ιστό?</value></data>
+  <data name="Web_Ask_Title_Format" xml:space="preserve"><value>Να επιτραπεί στο {0} να συνεργάζεται με το PadForge από τον ιστό;</value></data>
   <data name="Web_Ask_ReturnsTo_Format" xml:space="preserve"><value>Η σύνδεσή του επιστρέφει στο {0}.</value></data>
   <data name="Web_Ask_CallsItself_Format" xml:space="preserve"><value>Αποκαλεί τον εαυτό του {0}.</value></data>
   <data name="Web_Ask_CodeLead" xml:space="preserve"><value>Επιλέξτε «Να επιτραπεί» μόνο αν η σελίδα σύνδεσής του δείχνει αυτόν τον κωδικό:</value></data>
@@ -7144,7 +7144,7 @@
   <data name="Net_Asks_Format" xml:space="preserve"><value>Το {0} ρωτά, σε αυτό το δίκτυο από {1}, με το κλειδί που φτιάξατε στις {2}.</value></data>
   <data name="Net_Reach_Label" xml:space="preserve"><value>Πρόσβαση στο PadForge από αυτό το δίκτυο</value></data>
   <data name="Net_Reach_Hint" xml:space="preserve"><value>Ένας βοηθός σε άλλον υπολογιστή αυτού του δικτύου φτάνει το PadForge με κλειδί που φτιάχνετε εδώ, χωρίς πρόγραμμα σήραγγας ή εξωτερικό λογαριασμό. Η ενεργοποίηση σας ρωτά πρώτα.</value></data>
-  <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Πρόσβαση στο PadForge από αυτό το δίκτυο?</value></data>
+  <data name="Net_Reach_Ask_Title" xml:space="preserve"><value>Πρόσβαση στο PadForge από αυτό το δίκτυο;</value></data>
   <data name="Net_Reach_Ask_Body" xml:space="preserve"><value>Ο βοηθητικός του PadForge εκτελείται με τα ίδια δικαιώματα με το PadForge και ακούει στις διευθύνσεις δικτύου αυτού του υπολογιστή. Το PadForge αφήνει τη θύρα του να περνά μόνο σε ιδιωτικά δίκτυα. Ένας βοηθός σε άλλον υπολογιστή μπαίνει μόνο με κλειδί που φτιάχνετε εδώ. Οι κλήσεις και το κλειδί τους διασχίζουν το δίκτυο χωρίς κρυπτογράφηση.</value></data>
   <data name="Net_Port_Label" xml:space="preserve"><value>Θύρα</value></data>
   <data name="Net_Port_Change" xml:space="preserve"><value>Αλλαγή…</value></data>
@@ -7385,7 +7385,7 @@
   <data name="Workshop_Tr_DpadPulseHeld" xml:space="preserve"><value>κάθε κατεύθυνση παραμένει ενεργή όσο πιέζεται (η αναλογική εξομοίωση του Steam την ενεργοποιεί και την απενεργοποιεί παλμικά, με μεγαλύτερους παλμούς όσο πιο πολύ πιέζεται)</value></data>
   <data name="Workshop_Tr_SoftPressNoAnalog" xml:space="preserve"><value>ενεργοποιητής ελαφρού πατήματος σε είσοδο χωρίς αναλογική ανάγνωση (το Steam δεν τον ενεργοποιεί ποτέ)</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Στο reWASD, το {0} εξακολουθεί να φτάνει στα Windows επειδή το αρχείο το αντιστοιχίζει χωρίς αποαντιστοίχιση. Με ενεργή την Κατακράτηση αντιστοιχισμένων εισόδων, το PadForge το κατακρατά.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Τα υπομενού του έγιναν ξεχωριστά μενού. Το καθένα ανοίγει όταν αφήνετε τον μοχλό πάνω στη θέση του.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Τα υπομενού του έγιναν ξεχωριστά μενού. Το καθένα ανοίγει όταν αφήνετε την είσοδο κατεύθυνσης πάνω στη θέση του.</value></data>
   <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>Το DS4Windows διαμορφώνει το {0} ενός ακτινικού μοχλού με βάση τη γωνία της ώθησης. Η κάρτα μοχλού του PadForge αντιμετωπίζει μια ευθεία ώθηση με τον ίδιο τρόπο και μια διαγώνια διαφορετικά.</value></data>
   <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>Το DS4Windows κλιμακώνει τη νεκρή ζώνη του γυροσκοπίου σε κάθε άξονα με βάση τη γωνία της κίνησης. Το PadForge αφαιρεί ολόκληρη τη νεκρή ζώνη από κάθε άξονα, οπότε μια ευθεία κίνηση συμπεριφέρεται με τον ίδιο τρόπο και μια αργή διαγώνια ξεκινά αργότερα.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Τα επίπεδα ρυθμίζουν διαφορετικά το {0}, γι' αυτό κάθε επίπεδο κρατά τη δική του ρύθμιση και η καμπύλη μεταφέρεται ως η πλησιέστερη καμπύλη δύναμης.</value></data>

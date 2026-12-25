@@ -224,11 +224,11 @@
   <data name="Status_UninstallingMidi" xml:space="preserve"><value>Po çinstalohet runtime-i i Windows MIDI Services…</value></data>
   <data name="Status_MidiNotRunning_Format" xml:space="preserve"><value>{0} nuk mund të niset sepse MIDI nuk është në punë. Shih Windows MIDI Services te Cilësimet, nën Drajverët.</value></data>
   <data name="Status_MidiCreateFailed_Format" xml:space="preserve"><value>{0} nuk mund të niset sepse Windows MIDI Services nuk krijoi portën e tij.</value></data>
-  <data name="Status_MidiPortNotPicked_Format" xml:space="preserve"><value>{0} nuk ka portë dalëse. Zgjidh një te faqja e tij.</value></data>
-  <data name="Status_MidiPortNotConnected_Format" xml:space="preserve"><value>Porta dalëse “{1}” e {0} nuk është e lidhur. Slot-i niset sapo porta të kthehet.</value></data>
-  <data name="Status_MidiPortInUse_Format" xml:space="preserve"><value>Porta dalëse “{1}” e {0} është tashmë në përdorim.</value></data>
-  <data name="Status_MidiPortShared_Format" xml:space="preserve"><value>{0} dhe {2} janë caktuar në të njëjtën portë dalëse “{1}.” Zgjidh një portë tjetër për njërin prej tyre.</value></data>
-  <data name="Status_MidiPortDidNotOpen_Format" xml:space="preserve"><value>Porta dalëse “{1}” e {0} nuk u hap.</value></data>
+  <data name="Status_MidiPortNotPicked_Format" xml:space="preserve"><value>{0} nuk ka portë daljeje. Zgjidh një te faqja e tij.</value></data>
+  <data name="Status_MidiPortNotConnected_Format" xml:space="preserve"><value>Porta e daljes “{1}” e {0} nuk është e lidhur. Slot-i niset sapo porta të kthehet.</value></data>
+  <data name="Status_MidiPortInUse_Format" xml:space="preserve"><value>Porta e daljes “{1}” e {0} është tashmë në përdorim.</value></data>
+  <data name="Status_MidiPortShared_Format" xml:space="preserve"><value>{0} dhe {2} janë caktuar në të njëjtën portë daljeje “{1}.” Zgjidh një portë tjetër për njërin prej tyre.</value></data>
+  <data name="Status_MidiPortDidNotOpen_Format" xml:space="preserve"><value>Porta e daljes “{1}” e {0} nuk u hap.</value></data>
   <data name="Status_MidiReleaseTimedOut" xml:space="preserve"><value>Shërbimi Windows MIDI nuk u përgjigj, ndaj runtime-i nuk u çinstalua. Zgjidh Çinstalo përsëri pas pak.</value></data>
   <data name="Status_MidiReleaseTimedOutDriver" xml:space="preserve"><value>Një drajver MIDI nuk u përgjigj, ndaj runtime-i nuk u çinstalua. Zgjidh Çinstalo përsëri kur MIDI të jetë në punë.</value></data>
   <data name="Status_DownloadingInstallingMidi" xml:space="preserve"><value>Po shkarkohet dhe instalohet runtime-i i Windows MIDI Services, dhe më parë Visual C++ Redistributable i Microsoft nëse e kërkon ky PC…</value></data>
@@ -900,7 +900,7 @@
   <data name="Automation_Asked_Held" xml:space="preserve"><value>Dalja e tastierës dhe e mausit që ai ushqen mbahet larg nga një dritare që punon si administrator</value></data>
   <data name="Automation_Ask_RunsProgram" xml:space="preserve"><value>Bën që PadForge të nisë një program.</value></data>
   <data name="Automation_Ask_OpensPlace" xml:space="preserve"><value>Hap një skedar, një dosje ose një faqe uebi.</value></data>
-  <data name="Automation_Ask_SendsInput" xml:space="preserve"><value>Bën që PadForge t'i dërgojë Windows tastë ose hyrje mausi.</value></data>
+  <data name="Automation_Ask_SendsInput" xml:space="preserve"><value>Bën që PadForge t'i dërgojë Windows taste ose hyrje mausi.</value></data>
   <data name="Automation_Ask_ImportsProfile" xml:space="preserve"><value>Importon një profil nga jashtë PadForge.</value></data>
   <data name="Automation_Ask_Always" xml:space="preserve"><value>PadForge të pyet para se një program ta bëjë këtë.</value></data>
   <data name="Search_Group_Dialogs" xml:space="preserve"><value>Dialogët</value></data>
@@ -1010,7 +1010,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>dhe {0} të tjera</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} nga {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Mungesa e përgjigjes për {0} llogaritet si jo.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Funksionon me OpenTrack dhe çdo gjurmues që dërgon daljen e vet UDP ose shkruan memorie të përbashkët FreeTrack 2.0, dhe me një runtime OpenXR në këtë kompjuter që mund të ekzekutojë një seancë në sfond.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Funksionon me OpenTrack dhe çdo gjurmues që dërgon të njëjtën dalje UDP si OpenTrack ose shkruan memorie të përbashkët FreeTrack 2.0, dhe me një runtime OpenXR në këtë kompjuter që mund të ekzekutojë një seancë në sfond.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Lexo G-keys të Logitech</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Lexon G-keys përmes Logitech G-key SDK. Kërkon që Logitech Gaming Software 8.55 ose më i ri të jetë në punë. Në atë softuer, tërhiq komandën G-key mbi çdo tast në profilin PadForge. Bëje atë profil të përhershëm, përndryshe tastet arrijnë te PadForge vetëm kur dritarja e tij është përpara. Një maus G600 ose G300 duhet gjithashtu të jetë jashtë modalitetit të memories së brendshme.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>Nuk ka Logitech G-key SDK në këtë kompjuter. Instalohet me Logitech Gaming Software 8.55 ose më të ri.</value></data>
@@ -1105,12 +1105,12 @@
   <data name="Settings_ThemeProfileNote_Format" xml:space="preserve"><value>Profili “{0}” po mban pamjen e lojës së tij. Tema jote kthehet kur aktivizohet një profil tjetër.</value></data>
   <data name="Settings_ThemeFileFilter" xml:space="preserve"><value>Tema PadForge (*.pftheme)|*.pftheme</value></data>
   <data name="Settings_InputEngine" xml:space="preserve"><value>Motori i hyrjes</value></data>
-  <data name="Settings_InputEngineDesc" xml:space="preserve"><value>Konfiguro sjelljen e sondazhit dhe përpunimin në sfond.</value></data>
+  <data name="Settings_InputEngineDesc" xml:space="preserve"><value>Konfiguro sjelljen e leximit dhe përpunimin në sfond.</value></data>
   <data name="Settings_HardwareSupport" xml:space="preserve"><value>Mbështetja e harduerit</value></data>
   <data name="Settings_AutoStart" xml:space="preserve"><value>Nise motorin automatikisht gjatë hapjes</value></data>
-  <data name="Settings_BackgroundPolling" xml:space="preserve"><value>Vazhdo sondazhin kur dritarja humb fokusin</value></data>
+  <data name="Settings_BackgroundPolling" xml:space="preserve"><value>Vazhdo leximin kur dritarja humb fokusin</value></data>
   <data name="Settings_PollingRate" xml:space="preserve"><value>Frekuenca e leximit (përveç nëse e mbivendos një profil)</value></data>
-  <data name="Settings_PollingRateTooltip_Format" xml:space="preserve"><value>Motori lexon çdo pajisje dhe përditëson kontrolluesit virtualë kaq herë në sekondë, nga 60 deri në 10000. Një frekuencë më e lartë përdor më shumë kohë procesori. Në këtë kompjuter, Windows e zgjon motorin më së shumti {0} herë në sekondë, ndaj një frekuencë më e lartë kryen disa kalime në çdo zgjim. Ndërsa është aktiv një profil me shpejtësinë e vet të sondazhit, zbatohet ajo shpejtësi. Kjo vlerë kthehet kur profili çaktivizohet.</value></data>
+  <data name="Settings_PollingRateTooltip_Format" xml:space="preserve"><value>Motori lexon çdo pajisje dhe përditëson kontrolluesit virtualë kaq herë në sekondë, nga 60 deri në 10000. Një frekuencë më e lartë përdor më shumë kohë procesori. Në këtë kompjuter, Windows e zgjon motorin më së shumti {0} herë në sekondë, ndaj një frekuencë më e lartë kryen disa kalime në çdo zgjim. Ndërsa është aktiv një profil me frekuencën e vet të leximit, zbatohet ajo frekuencë. Kjo vlerë kthehet kur profili çaktivizohet.</value></data>
   <data name="Settings_HideDevices" xml:space="preserve"><value>Fshih pajisjet nga lojërat</value></data>
   <data name="Settings_HideDevicesTooltip" xml:space="preserve"><value>Çelësi kryesor për fshehjen e pajisjeve me HidHide dhe për grepat e hyrjes në nivel të ulët. Kur është çaktivizuar, asnjë pajisje nuk fshihet, pavarësisht cilësimeve për secilën pajisje.</value></data>
   <data name="Settings_KeepCloaksBetweenLaunches" xml:space="preserve"><value>Mbaji pajisjet të fshehura mes hapjeve</value></data>
@@ -1122,7 +1122,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>Mbaje PadForge në punë kur klikon Mbyll ose shtyp Alt+F4. Përdor Dil te menyja e tabakasë së sistemit për të dalë.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Mbaje PadForge në zonën e njoftimeve kur minimizon dritaren, në vend të shiritit të detyrave.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>Nis PadForge në tabakanë e sistemit, ose të minimizuar në shiritin e detyrave kur Minimizo në tabakanë e sistemit është joaktiv. Ai punon dhe hartëzon si zakonisht.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Nise PadForge automatikisht kur hyn në Windows. Sa kohë është aktive, PadForge niset edhe pa pyetjen e Windows nga një shkurtore, një skript ose një program tjetër.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Nise PadForge automatikisht kur hyn në Windows.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge punon nga {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge nuk mundi të krijonte kyçin që e mban në një kopje të vetme në punë, ndaj nuk u nis.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Shfaq gjithmonë në tabakanë e sistemit</value></data>
@@ -1421,7 +1421,7 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <data name="About_GestureSign" xml:space="preserve"><value>GestureSign</value></data>
   <data name="About_GestureSignDesc" xml:space="preserve"><value>Qasje vlerësimi me margjinë këndore që punon krahas përputhësit të reve pikash për forma me një gisht. Zbaton idenë e vlerësimit nga PointPatternAnalyzer i GestureSign në C# origjinal. Vetëm dokumentacion.</value></data>
   <data name="About_License" xml:space="preserve"><value>Licenca</value></data>
-  <data name="About_LicenseText" xml:space="preserve"><value>Ky softuer licencohet nën CC BY-NC-SA 4.0 (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International). Gamepad-Asset-Pack nga AL2009man (MIT) ofron asetet 2D të kontrolluesve. GestureSign nga TransposonY (GPL-2.0) u lexua si dokumentacion për AngularMarginRecognizer dhe asnjë kod i tij nuk dërgohet. Handheld Companion (CC BY-NC-SA 4.0) ofron modelet 3D të Xbox 360 dhe Steam Deck që PadForge i përshtat. HelixToolkit, HidHide, HIDMaestro, Windows MIDI Services dhe WPF UI licencohen nën Licencën MIT. OpenXInput dërgon vetëm një mohim të markës nga upstream dhe rishpërndahet siç është nën të njëjtat kushte. $Q Recognizer nga Magrofuoco, Vatavu, Anthony dhe Wobbrock (BSD 3-Clause) është reference për ShapeRecognizer të touchpad-it, një rizbatim në C#. SDL3 licencohet nën Licencën zlib. x360ce (LGPL-3.0-or-later) është baza e kodit origjinal nga e cila u fork PadForge. Zergatul.Obs.InputOverlay nga Igor Budzhak (MIT) ofron grafikën e mausit.</value></data>
+  <data name="About_LicenseText" xml:space="preserve"><value>Ky softuer licencohet nën CC BY-NC-SA 4.0 (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International). Gamepad-Asset-Pack nga AL2009man (MIT) ofron asetet 2D të kontrolluesve. GestureSign nga TransposonY (GPL-2.0) u lexua si dokumentacion për AngularMarginRecognizer dhe asnjë kod i tij nuk përfshihet. Handheld Companion (CC BY-NC-SA 4.0) ofron modelet 3D të Xbox 360 dhe Steam Deck që PadForge i përshtat. HelixToolkit, HidHide, HIDMaestro, Windows MIDI Services dhe WPF UI licencohen nën Licencën MIT. OpenXInput përmban vetëm një mohim të markës nga upstream dhe rishpërndahet siç është nën të njëjtat kushte. $Q Recognizer nga Magrofuoco, Vatavu, Anthony dhe Wobbrock (BSD 3-Clause) është referenca për ShapeRecognizer të touchpad-it, një rizbatim në C#. SDL3 licencohet nën Licencën zlib. x360ce (LGPL-3.0-or-later) është baza e kodit origjinal nga e cila u degëzua PadForge. Zergatul.Obs.InputOverlay nga Igor Budzhak (MIT) ofron grafikën e mausit.</value></data>
   <data name="About_License_Mit" xml:space="preserve"><value>MIT</value></data>
   <data name="About_License_MitSdkLoader" xml:space="preserve"><value>MIT (ngarkuesi i SDK-së)</value></data>
   <data name="About_License_Apache2" xml:space="preserve"><value>Apache-2.0</value></data>
@@ -1942,8 +1942,8 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Ndriçimi</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Ndriçimi</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Cakton ngjyrën bazë të shiritit të dritës dhe sjelljen e audios në kontrolluesin fizik të caktuar. Shkrimet e lojës fitojnë gjithmonë. Cilësimet e përdoruesit zbatohen kur asnjë lojë nuk e drejton shiritin e dritës.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Kur është caktuar Numri i lojtarit, pad-i në pushim tregon identitetin e lojtarit të kontrolluesit të tij virtual: ngjyrën e lojtarit Sony në shiritin e dritës (1 blu, 2 e kuqe, 3 jeshile, 4 rozë) dhe pikat përkatëse të lojtarit në një DualSense. Çdo pajisje në të njëjtin kontrollues virtual tregon të njëjtin numër. Një lojë merr kontrollin sa herë që shkruan ndriçim. Çdo mënyrë tjetër e caktuar këtu zëvendëson ngjyrën e lojtarit, dhe Fikur e bën dritën krejt të errët.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Cakton ngjyrën bazë të shiritit të dritës dhe sjelljen e audios në kontrolluesin fizik të caktuar. Cilësimet e përdoruesit zbatohen kur asnjë lojë nuk e drejton shiritin e dritës.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Kur është caktuar Numri i lojtarit, pad-i në pushim tregon identitetin e lojtarit të kontrolluesit të tij virtual: ngjyrën e lojtarit Sony në shiritin e dritës (1 blu, 2 e kuqe, 3 jeshile, 4 rozë) dhe pikat përkatëse të lojtarit në një DualSense. Çdo pajisje në të njëjtin kontrollues virtual tregon të njëjtin numër. Çdo mënyrë tjetër e caktuar këtu zëvendëson ngjyrën e lojtarit, dhe Fikur e bën dritën krejt të errët.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>Ky kontrollues virtual ndriçon pajisjen me të njëjtat mënyra që ka një shirit drite DualSense, të caktuara këtu për këtë kontrollues vetëm. Në një kontrollues virtual PlayStation, një lojë që shkruan shiritin e dritës e merr kontrollin siç ndodh në një DualSense.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Kontrollo ndriçimin e kësaj pajisjeje</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Kontrolli i ndriçimit</value></data>
@@ -1996,7 +1996,7 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>tapete mausi, kufje dhe mbajtëse kufjesh</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Lojërat marrin kontrollin sa herë që shkruajnë ndriçim.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Mbaj ngjyrën e lojës</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Sa gjatë e mban kjo pajisje ndriçimin që caktoi një lojë, duke filluar nga dalja e fundit e çdo lloji nga loja, përfshirë dridhjen. Pastaj kthehet ngjyra e lojtarit. „Derisa të mbyllet loja“ e mban derisa të përfundojë programi i lojës. Nëse PadForge nuk mund të dallojë se cili është ai program, e mban për 15 sekonda.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Sa gjatë e mban kjo pajisje ndriçimin që caktoi një lojë, duke filluar nga dalja e fundit e çdo lloji nga loja, përfshirë dridhjen. Pastaj kthehet ngjyra e lojtarit. „Derisa të mbyllet loja“ e mban për aq kohë sa punon programi i lojës, dhe për të paktën 15 sekonda pas daljes së fundit të lojës. Nëse PadForge nuk mund të dallojë se cili është ai program, ndriçimi mbetet për ato 15 sekonda.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Derisa të mbyllet loja</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Futni një ngjyrë hex gjashtëshifrore (RRGGBB ose #RRGGBB) dhe shtypni Enter ose klikoni jashtë për ta zbatuar.</value></data>
@@ -2125,7 +2125,7 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <data name="Pad_Lighting_KeyColors_Others" xml:space="preserve"><value>Dritat e tjera</value></data>
   <data name="Pad_Lighting_KeyColors_Others_Tooltip" xml:space="preserve"><value>Çfarë shfaqin dritat pa ngjyrë të vetën në këtë shtresë.</value></data>
   <data name="Pad_Lighting_KeyColors_Others_BaseLayer_Format" xml:space="preserve"><value>Ngjyrat e shtresës {0}</value></data>
-  <data name="Pad_Lighting_KeyColors_Others_Mode" xml:space="preserve"><value>Njëlloj si Lightbar</value></data>
+  <data name="Pad_Lighting_KeyColors_Others_Mode" xml:space="preserve"><value>Njëlloj si shiriti i dritës</value></data>
   <data name="Pad_Lighting_KeyColors_Others_Off" xml:space="preserve"><value>Fikur</value></data>
   <data name="Pad_Lighting_KeyColors_Others_Color" xml:space="preserve"><value>Një ngjyrë</value></data>
   <data name="Pad_Lighting_KeyColors_PickHint" xml:space="preserve"><value>Shtypni tastet për të zgjedhur dritat e tyre dhe shtypni përsëri një tast të zgjedhur për ta pastruar. Ctrl+Tab vazhdon më tej.</value></data>
@@ -2188,7 +2188,7 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <data name="ManageProfiles_Delete" xml:space="preserve"><value>Fshi</value></data>
   <data name="ManageProfiles_ExportTitle" xml:space="preserve"><value>Eksporto JSON të paravendosjes</value></data>
   <data name="ManageProfiles_DeleteTitle" xml:space="preserve"><value>Të fshihet paravendosja?</value></data>
-  <data name="ManageProfiles_DeleteConfirm_Format" xml:space="preserve"><value>Çdo kontrollues që përdor {0} kthehet te hyrja Custom. Kjo nuk mund të zhbëhet.</value></data>
+  <data name="ManageProfiles_DeleteConfirm_Format" xml:space="preserve"><value>Çdo kontrollues që përdor {0} kthehet te hyrja „E personalizuar“. Kjo nuk mund të zhbëhet.</value></data>
   <data name="ManageProfiles_StatusExported_Format" xml:space="preserve"><value>U eksportua te {0}</value></data>
   <data name="ManageProfiles_StatusExportFailed_Format" xml:space="preserve"><value>Eksportimi dështoi: {0}</value></data>
   <data name="ManageProfiles_StatusDeleted_Format" xml:space="preserve"><value>U fshi "{0}."</value></data>
@@ -3134,9 +3134,9 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Përshpejtimi</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Përforcim në varësi të shpejtësisë. 0 = joaktiv (shkallëzim linear). Vlerat më të larta i lënë lëvizjet e ngadalta të pandryshuara dhe amplifikojnë të shpejtat. E dobishme për të kombinuar synimin e saktë me kthesat e shpejta.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Kurba e daljes</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Riformëson përgjigjen. Lineare = kalim i drejtpërdrejtë. Agresive = x² (e ngadalta mbetet e ngadaltë, e shpejta amplifikohet). E çlirët = √x (e ngadalta amplifikohet, e shpejta ngopet). Wide / ExtraWide qëndrojnë mes agresives dhe të ngopurës. Kombinohet me Përshpejtimin.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Riformëson përgjigjen. Lineare = kalim i drejtpërdrejtë. Agresive = x² (e ngadalta mbetet e ngadaltë, e shpejta amplifikohet). E çlirët = √x (e ngadalta amplifikohet, e shpejta ngopet). E gjerë / Shumë e gjerë qëndrojnë mes agresives dhe të ngopurës. Kombinohet me Përshpejtimin.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Njësitë</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Shfaqja e njësisë së ndjeshmërisë. Shumëzuesi është shkalla e brendshme × (1 = bazë). DegPerScreenTurn është në stilin Steam: gradë rrotullimi fizik të kontrolluesit për një kthesë të plotë të ekranit.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Shfaqja e njësisë së ndjeshmërisë. Shumëzuesi është shkalla e brendshme × (1 = bazë). „Gradë për kthesë ekrani“ është në stilin Steam: gradë rrotullimi fizik të kontrolluesit për një kthesë të plotë të ekranit.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Pragu i synimit të lehtë</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Devijimi i levës së aktivizimit (0–100%) nën të cilin dalja e xhirës zerohet. 0 = gjithmonë aktive. Ndjesia «xhira aktive gjatë synimit» e Steam. Xhira lëshohet vetëm kur përdoruesi e shtyn atë levë përtej pragut.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Xhira</value></data>
@@ -3367,13 +3367,13 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <data name="Mapping_MouseScroll_Description" xml:space="preserve"><value>Një shtytje për çdo çast, kthim në pushim menjëherë.</value></data>
   <data name="Mapping_MouseTravelSteer_HeldStay" xml:space="preserve"><value>Gjatë mbajtjes dhe qëndrimi</value></data>
   <data name="Mapping_MouseSpeedSensitivity" xml:space="preserve"><value>Ndjeshmëri</value></data>
-  <data name="Mapping_MouseSpeedSensitivity_Tooltip" xml:space="preserve"><value>Sa nga leva e jep një shpejtësi. Në 1.00 leva arrin devijimin e plotë në 16,000 njësi në sekondë, në çdo shpejtësi sondazhi dhe raportimi të mausit.</value></data>
+  <data name="Mapping_MouseSpeedSensitivity_Tooltip" xml:space="preserve"><value>Sa nga leva e jep një shpejtësi. Në 1.00 leva arrin devijimin e plotë në 16,000 njësi në sekondë, në çdo frekuencë leximi dhe raportimi të mausit.</value></data>
   <data name="Mapping_MouseBackToCenter" xml:space="preserve"><value>Kthim në qendër</value></data>
   <data name="Mapping_MouseBackToCenter_Tooltip" xml:space="preserve"><value>Pasi mausi ngadalëson ose ndalon, leva kthehet jo më shpejt se kaq. 0 e lë të kthehet me mausin.</value></data>
   <data name="Mapping_MousePositionAnchor" xml:space="preserve"><value>Nis ku nisi drejtimi</value></data>
   <data name="Mapping_MousePositionAnchor_Tooltip" xml:space="preserve"><value>Me Hyrjen e drejtimit, leva mat nga vendi ku ishte treguesi kur nisi drejtimi, siç nis një levë në ekranin e telefonit aty ku zbret gishti. Joaktiv, mat nga qendra e monitorit të treguesit.</value></data>
   <data name="Mapping_AxisRelative" xml:space="preserve"><value>Ky bosht lëviz relativisht</value></data>
-  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>Për një trackball ose një spinner që raporton sa u rrotullua. Aktiv, boshti mban një pozicion si Lëvizja e mausit dhe merr cilësimet e lëvizjes. SDL e lexon një kontrollues të përgjithshëm përmes DirectInput, që e lexon çdo bosht si pozicion, ndaj ky çelës thotë cilët boshte lëvizin kështu.</value></data>
+  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>Për një trackball ose një spinner që raporton sa u rrotullua. Kur është aktiv, boshti mban një pozicion si Lëvizja e mausit dhe merr cilësimet e lëvizjes. SDL e lexon një kontrollues të përgjithshëm përmes DirectInput, që e lexon çdo bosht si pozicion, ndaj ky çelës thotë cilët boshte lëvizin kështu.</value></data>
   <data name="Mapping_MouseTravelCounts_Centimeters" xml:space="preserve"><value>{0}, {1} cm</value></data>
   <data name="Mapping_Preview" xml:space="preserve"><value>Shikim paraprak</value></data>
   <data name="Mapping_Preview_Tooltip" xml:space="preserve"><value>Tregon si e ndjek kjo familje mausin tënd. Asgjë nuk hartëzohet derisa ta zgjedhësh.</value></data>
@@ -3388,7 +3388,7 @@ Një kopje e versionit të mëparshëm ndodhet në këtë dosje: {1}</value></da
   <data name="Mapping_Preview_Waits_Format" xml:space="preserve"><value>Lëviz ndërsa mbahet {0}.</value></data>
   <data name="Devices_MouseDpi" xml:space="preserve"><value>DPI e mausit</value></data>
   <data name="Devices_MouseDpi_Tooltip" xml:space="preserve"><value>Njësitë që raporton ky maus për çdo inç që lëviz, siç i cakton softueri i prodhuesit të tij.</value></data>
-  <data name="Devices_MouseDpi_Note" xml:space="preserve"><value>Me DPI të caktuar, Mouse Travel e shfaq lëvizjen edhe në centimetra. 0 do të thotë i pacaktuar.</value></data>
+  <data name="Devices_MouseDpi_Note" xml:space="preserve"><value>Me DPI të caktuar, Lëvizja e mausit e shfaq lëvizjen edhe në centimetra. 0 do të thotë i pacaktuar.</value></data>
   <data name="Mapping_IrPointerX" xml:space="preserve"><value>Treguesi IR X</value></data>
   <data name="Mapping_IrPointerY" xml:space="preserve"><value>Treguesi IR Y</value></data>
   <data name="Mapping_JoyConIrBrightness" xml:space="preserve"><value>Shkëlqimi IR</value></data>
@@ -4079,7 +4079,7 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="Settings_FlickOnEngage_Tooltip" xml:space="preserve"><value>Kur shtresa që strehon Flick Stick aktivizohet me levën tashmë të devijuar, flick-u zhvillohet menjëherë. Joaktiv e mban kamerën të qetë dhe ndjek rrotullimin nga këndi aktual i levës.</value></data>
   <data name="Pad_Steering_LockFeedback" xml:space="preserve"><value>Reagimi i kyçjes së drejtimit</value></data>
   <data name="Pad_LockFeedback_FoldHint" xml:space="preserve"><value>Një sinjal kur drejtimi arrin kyçjen e plotë</value></data>
-  <data name="Pad_Steering_LockFeedback_Subtitle" xml:space="preserve"><value>Kur një levë në një mënyrë drejtimi, një hyrje Përkulje lëvizjeje ose një hyrje Lëvizja e mausit arrin kyçjen e plotë, luaj një sinjal (dridhje, këmbëz ose shirit drite) që ta ndiesh kufirin. Të gjitha joaktive si parazgjedhje.</value></data>
+  <data name="Pad_Steering_LockFeedback_Subtitle" xml:space="preserve"><value>Kur një levë në një mënyrë drejtimi, një hyrje Pjerrje e lëvizjes ose një hyrje Lëvizja e mausit arrin kyçjen e plotë, luaj një sinjal (dridhje, këmbëz ose shirit drite) që ta ndiesh kufirin. Të gjitha joaktive si parazgjedhje.</value></data>
   <data name="Pad_Steering_Lock_Rumble" xml:space="preserve"><value>Puls dridhjeje në kyçje</value></data>
   <data name="Pad_Steering_Lock_TriggerVib" xml:space="preserve"><value>Dridhje e këmbëzës në kyçje</value></data>
   <data name="Pad_Steering_Lock_Lightbar" xml:space="preserve"><value>Puls i shiritit të dritës në kyçje</value></data>
@@ -4294,7 +4294,7 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Zgjidh skedarët e tingujve për paketën</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Makroja që aktivizon kjo qelizë. Mënyra e nxitësit të vetë makros zbatohet kur qeliza aktivizohet.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menyja që hap kjo qelizë. Kjo meny mbyllet dhe menyja e zgjedhur hapet sikur të ishte shtypur „Hapet me“ e saj. Menyja e zgjedhur mbyllet sipas cilësimeve të veta. Ndërsa shtresa e saj nuk është aktive, qeliza nuk bën asgjë.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menyja që hap kjo qelizë. Kjo meny mbyllet dhe menyja e zgjedhur hapet sikur të ishte shtypur „Hapet me“ e saj. Menyja e zgjedhur mbyllet sipas cilësimeve të veta. Ndërsa shtresa e saj nuk është aktive, qeliza nuk bën asgjë. Një meny „Unazë radiale“, „Rrjetë prekjeje“ ose „Hotbar“ hapet vetëm kur një pajisje në këtë slot mund ta drejtojë.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Zgjidh ikonën e kësaj qelize: një emoji, një hyrje nga një paketë ikonash ose një skedar imazhi.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Pa ikonë</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Zgjidh një ikonë</value></data>
@@ -4330,7 +4330,7 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
     <value>Identiteti i çiftimit</value>
   </data>
   <data name="RemoteLink_IdentityDescription" xml:space="preserve">
-    <value>Si ruhet identiteti i çiftimit të këtij PC. Zgjidh një mënyrë portabël për t'i bartur çiftimet në një memorie USB mes makinave.</value>
+    <value>Si ruhet identiteti i çiftimit të këtij PC. Zgjidh një mënyrë portabël për t'i bartur çiftimet në një memorie USB mes kompjuterëve.</value>
   </data>
   <data name="Common_Reset" xml:space="preserve">
     <value>Rivendos</value>
@@ -4361,7 +4361,7 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
     <value>Identiteti yt udhëton në këtë disk pa kërkesë. Kushdo që e mban diskun mund ta përdorë, prandaj ruaje të sigurt.</value>
   </data>
   <data name="RemoteLink_IdentityHintSecure" xml:space="preserve">
-    <value>I kyçur te ky PC (funksionon për çdo llogari Windows në të). Nuk mund të zhvendoset te një makinë tjetër.</value>
+    <value>I kyçur te ky PC (funksionon për çdo llogari Windows në të). Nuk mund të zhvendoset te një kompjuter tjetër.</value>
   </data>
   <data name="RemoteLink_DefaultPeerName" xml:space="preserve">
     <value>PC i çiftuar</value>
@@ -4475,7 +4475,7 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions dhe DependencyInjection.Abstractions, mbi të cilat është ndërtuar MCP C# SDK, nga Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Referencat e Luajtjes në distancë</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Mënyra si Luajtja në distancë dërgon figurën dhe zërin, merr hyrjet dhe lidhet, lexuar nga Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) dhe nICEr i tij (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) dhe ZeroTier (MPL-2.0). Vetëm dokumentim, nuk përfshihet kod.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Mënyra si Luajtja në distancë dërgon figurën dhe zërin, merr hyrjet dhe lidhet, lexuar nga Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) dhe nICEr i tij (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) dhe ZeroTier (MPL-2.0). Vetëm dokumentim, nuk përfshihet kod.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>Referencat e RivaTuner</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Mbivendosjet e shfaqura përmes RivaTuner Statistics Server, të shkruara në strukturën e RTSSSharedMemory.h të RivaTuner SDK (pa licencë të publikuar), siç e shkruajnë CapFrameX (MIT) dhe RTSSSharedMemoryNET (LGPL-3.0), dhe siç e përdorin Handheld Companion dhe steam-deck-tools (CC BY-NC-SA 4.0). Vetëm dokumentim, nuk përfshihet kod.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Referencat e nënshkruesve të programeve</value></data>
@@ -4750,9 +4750,9 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="Macro_Dreamcast_Repeat" xml:space="preserve"><value>Numri i përsëritjeve</value></data>
   <data name="MacroAction_SetChromaColor_Format" xml:space="preserve"><value>Chroma {0} për {1} ms</value></data>
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Kalo te shtresa {0}</value></data>
-  <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>E çon këtë slot te shtresa e zgjedhur e ndërrimit. Shtresa mbetet e angazhuar deri te një ndërrim tjetër, një aktivizues Latch ose Cycle, ose një ndërrim profili. Base kthen te shtresa bazë.</value></data>
+  <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>E çon këtë slot te shtresa e zgjedhur e ndërrimit. Shtresa mbetet e angazhuar deri te një ndërrim tjetër, një aktivizues Kyçje ose Cikël, ose një ndërrim profili. Baza kthen te shtresa bazë.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Hap menynë: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Hap një nga menytë e këtij sloti sikur të ishte shtypur „Hapet me“ e saj. Menyja që ishte e hapur në këtë slot mbyllet, dhe e reja mbyllet sipas cilësimeve të veta. Ndërsa shtresa e saj nuk është aktive, nuk ndodh asgjë.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Hap një nga menytë e këtij sloti sikur të ishte shtypur „Hapet me“ e saj. Menyja që ishte e hapur në këtë slot mbyllet, dhe e reja mbyllet sipas cilësimeve të veta. Ndërsa shtresa e saj nuk është aktive, nuk ndodh asgjë. Një meny „Unazë radiale“, „Rrjetë prekjeje“ ose „Hotbar“ hapet vetëm kur një pajisje në këtë slot mund ta drejtojë.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>LED i butonit Guide</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Ndriçimi i butonit Guide ose Home</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Shkëlqimi i butonit Guide ose Home që ndriçon. Kontrolluesit Xbox One e më vonë e pranojnë përmes USB.</value></data>
@@ -4833,7 +4833,7 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="Settings_WhatIsSent" xml:space="preserve"><value>Çfarë dërgohet</value></data>
   <data name="Settings_EnableCommunityConfigs" xml:space="preserve"><value>Aktivizo konfigurimet e komunitetit</value></data>
   <data name="Settings_ShowLegacyConfigs" xml:space="preserve"><value>Shfaq konfigurimet e vjetra të Workshop</value></data>
-  <data name="Settings_ShowLegacyConfigsTooltip" xml:space="preserve"><value>Disa konfigurime më të vjetra nuk kanë skedar të shkarkueshëm në CDN-në e Steam. PadForge i liston me shenjën „Legacy“ dhe lexon kopjen që Steam ruan pasi të abonoheni. Deri atëherë, ofron ta hapë konfigurimin në Steam Workshop.</value></data>
+  <data name="Settings_ShowLegacyConfigsTooltip" xml:space="preserve"><value>Disa konfigurime më të vjetra nuk kanë skedar të shkarkueshëm në CDN-në e Steam. PadForge i liston me shenjën „E vjetër“ dhe lexon kopjen që Steam ruan pasi të abonoheni. Deri atëherë, ofron ta hapë konfigurimin në Steam Workshop.</value></data>
   <data name="Settings_ClearWorkshopCache" xml:space="preserve"><value>Pastro konfigurimet e ruajtura</value></data>
   <data name="Settings_CheckWorkshopUpdates" xml:space="preserve"><value>Kontrollo profilet e importuara për përditësime</value></data>
   <data name="Status_WorkshopCacheCleared" xml:space="preserve"><value>Cache-i i Workshop u pastrua</value></data>
@@ -5021,7 +5021,7 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="Macro_DoublePress" xml:space="preserve"><value>Në shtypje të dyfishtë</value></data>
   <data name="Macro_DoublePress_Tooltip" xml:space="preserve"><value>Aktivizohet kur aktivizuesi shtypet dy herë brenda dritares së shtypjes.</value></data>
   <data name="Macro_SinglePress" xml:space="preserve"><value>Në shtypje të vetme</value></data>
-  <data name="Macro_SinglePress_Tooltip" xml:space="preserve"><value>Niset kur një shtypje nuk ndiqet nga një shtypje e dytë brenda dritares së shtypjes, ndaj mund ta ndajë butonin me „Shtypje e dyfishtë“ ose „Shtypje e trefishtë“. „Në shtypje“ niset menjëherë.</value></data>
+  <data name="Macro_SinglePress_Tooltip" xml:space="preserve"><value>Niset kur një shtypje nuk ndiqet nga një shtypje e dytë brenda dritares së shtypjes, ndaj mund ta ndajë butonin me „Shtypje e dyfishtë“ ose „Shtypje e trefishtë“. „Gjatë shtypjes“ niset menjëherë.</value></data>
   <data name="Macro_TriplePress" xml:space="preserve"><value>Në shtypje të trefishtë</value></data>
   <data name="Macro_TriplePress_Tooltip" xml:space="preserve"><value>Aktivizohet kur aktivizuesi shtypet tri herë brenda dritares së shtypjes.</value></data>
   <data name="Macro_Toggle" xml:space="preserve"><value>Ndërro</value></data>
@@ -5088,7 +5088,7 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="Macro_CycleWrap_Label" xml:space="preserve"><value>Përsërit nga fillimi</value></data>
   <data name="MacroAction_ToggleKey_Format" xml:space="preserve"><value>Ndërro tastet {0}</value></data>
   <data name="MacroAction_Type_GyroRecenter" xml:space="preserve"><value>Rivendos qendrën e xhiros</value></data>
-  <data name="MacroAction_GyroRecenter_Tooltip" xml:space="preserve"><value>Në shtypje, zeroon referencat e akumuluara të shënjestrimit me xhiro të kontrolluesit. Historiku i zbutjes pastrohet, pozicioni neutral i „Përkulje lëvizjeje“ rimerret, vlerësimi i gravitetit rinis nga pozicioni aktual i kontrolluesit, dhe kthimi që ndërtuan rreshtat „Anim lëvizjeje“, „Kthim lëvizjeje“ dhe „Rrotullim lëvizjeje“ zhbëhet.</value></data>
+  <data name="MacroAction_GyroRecenter_Tooltip" xml:space="preserve"><value>Në shtypje, zeroon referencat e akumuluara të shënjestrimit me xhiro të kontrolluesit. Historiku i zbutjes pastrohet, pozicioni neutral i „Pjerrje e lëvizjes“ rimerret, vlerësimi i gravitetit rinis nga pozicioni aktual i kontrolluesit, dhe kthimi që ndërtuan rreshtat „Anim lëvizjeje“, „Kthim lëvizjeje“ dhe „Rrotullim lëvizjeje“ zhbëhet.</value></data>
   <data name="MacroAction_Type_CenterMouseSteering" xml:space="preserve"><value>Qendëro drejtimin me maus</value></data>
   <data name="MacroAction_CenterMouseSteering_Tooltip" xml:space="preserve"><value>E kthen në qendër timonin e çdo hyrjeje Lëvizja e mausit në këtë kontrollues virtual.</value></data>
   <data name="Mapping_AnyDevice" xml:space="preserve"><value>(Çdo pajisje)</value></data>
@@ -5132,7 +5132,7 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="Menu_Binding_None" xml:space="preserve"><value>Asnjë</value></data>
   <data name="Menu_Binding_Key" xml:space="preserve"><value>Tast tastiere</value></data>
   <data name="Menu_Binding_Button" xml:space="preserve"><value>Buton kontrolluesi</value></data>
-  <data name="Menu_Style_Tip" xml:space="preserve"><value>„Unazë radiale“ zgjedh një qelizë sipas drejtimit, si një rrotë armësh. „Rrjetë me prekje“ zgjedh një qelizë sipas pozicionit: ku ndodhet gishti në pad ose ku drejtohet leva.</value></data>
+  <data name="Menu_Style_Tip" xml:space="preserve"><value>„Unazë radiale“ zgjedh një qelizë sipas drejtimit, si një rrotë armësh. „Rrjetë prekjeje“ zgjedh një qelizë sipas pozicionit: ku ndodhet gishti në pad ose ku drejtohet leva. Hotbar shfaq një rresht qelizash, lëviz përgjatë tij dhe aktivizon qelizën e zgjedhur, secili veprim me kontrollin e vet.</value></data>
   <data name="Menu_HostInput_Tip" xml:space="preserve"><value>Hyrja, katër drejtimet e së cilës mbushin kontrollet e zbrazëta të këtij shiriti, e lexuar nga kontrolluesit fizikë të caktuar për slotin. Poshtë e shfaq ose e fsheh shiritin, majtas dhe djathtas lëvizin përgjatë tij, dhe lart e shkrep qelizën e zgjedhur. Një levë ose një gisht në touchpad llogaritet kur kalon „Zonë e vdekur e aktivizimit“, touchpadi vetëm kur klikohet. „Boshte të personalizuara“ nuk mbushin asnjë.</value></data>
   <data name="Menu_HostHalf_Tip" xml:space="preserve"><value>Kufizon këtë meny në njërën gjysmë të trackpad-it, që dy meny të ndajnë të njëjtin pad.</value></data>
   <data name="Menu_FireMode_Tip" xml:space="preserve"><value>Kur e nis qeliza e theksuar caktimin e saj. Çdo zgjedhje shpjegohet më poshtë.</value></data>
@@ -5189,7 +5189,7 @@ PadForge nuk mundi t'i shkruante detajet në crash.log pranë PadForge.exe. Për
   <data name="Pad_RumbleAudio_Header" xml:space="preserve"><value>Bass Shakers</value></data>
   <data name="Pad_RumbleAudio_Subtitle" xml:space="preserve"><value>Luan dridhjen e lojës si tone të ulëta në bass shaker ose në subwoofer.</value></data>
   <data name="Pad_More_BassShakers" xml:space="preserve"><value>Pajisja e daljes, kanalet, përforcimi, dalja minimale, kurba e përgjigjes, një tone për çdo motor</value></data>
-  <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Funksionon me kontrolluesit virtualë Xbox, DualShock 3, DualShock 4 / DualSense dhe Nintendo Switch Pro, si dhe me kontrolluesit virtualë Extended me force feedback, si timonët e garave. Funksionon edhe me Steam Deck Controller (Composite), SInput Gamepad dhe Joypad-OS Steam Input Gamepad. Reagimi i lojës dhe „Testo dridhjen“ luhen përmes daljes audio. Dridhja e makrove mbetet në kontrollues.</value></data>
+  <data name="Pad_RumbleAudio_Card_Desc" xml:space="preserve"><value>Funksionon me kontrolluesit virtualë Xbox, DualShock 3, DualShock 4 / DualSense dhe Nintendo Switch Pro, si dhe me kontrolluesit virtualë „E zgjeruar“ me force feedback, si timonët e garave. Funksionon edhe me Steam Deck Controller (Composite), SInput Gamepad dhe Joypad-OS Steam Input Gamepad. Reagimi i lojës dhe „Testo dridhjen“ luhen përmes daljes audio. Dridhja e makrove mbetet në kontrollues.</value></data>
   <data name="Pad_RumbleAudio_ResetCard_Tooltip" xml:space="preserve"><value>Rivendos dridhjen në audio</value></data>
   <data name="Pad_RumbleAudio_Enable" xml:space="preserve"><value>Dërgo dridhjen te një dalje audio</value></data>
   <data name="Pad_RumbleAudio_Enable_Tooltip" xml:space="preserve"><value>Luan dridhjen e lojës dhe force feedback që merr ky kontrollues virtual si tone me frekuencë të ulët në daljen audio të zgjedhur. Fikja i ruan të gjitha cilësimet.</value></data>
@@ -5404,7 +5404,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Macro_PressureScaledRate" xml:space="preserve"><value>Ritëm i shkallëzuar me presion</value></data>
   <data name="Macro_PressureScaledRate_Tooltip" xml:space="preserve"><value>Ritmi i përsëritjes ndjek sa fort shtypet burimi analog i zgjedhur. Një shtypje e lehtë përsëritet me Intervalin e ngadaltë, një shtypje e plotë me Intervalin më sipër, dhe çdo gjë mes tyre përzihet butësisht.</value></data>
   <data name="Macro_SlowInterval_Label" xml:space="preserve"><value>Intervali i ngadaltë</value></data>
-  <data name="Macro_SlowInterval_Tooltip" xml:space="preserve"><value>Periudha e përsëritjes te shtypja më e lehtë. Rreshti Interval më sipër është periudha e shtypjes së plotë.</value></data>
+  <data name="Macro_SlowInterval_Tooltip" xml:space="preserve"><value>Periudha e përsëritjes te shtypja më e lehtë. Rreshti Intervali më sipër është periudha e shtypjes së plotë.</value></data>
   <data name="Macro_TurboRateCurve_Label" xml:space="preserve"><value>Kurba e ritmit</value></data>
   <data name="Macro_PressureTurboHint" xml:space="preserve"><value>Zgjidhni burimin analog që ndjek ritmi: një këmbëz, një bosht presioni i DualShock 3 (Bosht 6-15), ose leva që aktivizon ky makro. Kur burimi është boshti i vetë këmbëzës, presioni ndjek drejtimin e këmbëzës, kështu një levë lexon 0 në qendër dhe 1 në shtytjen e plotë në të dyja drejtimet.</value></data>
   <data name="MacroAction_PressureSuffix" xml:space="preserve"><value>(presion)</value></data>
@@ -5590,7 +5590,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Menu_Fire_ClickRelease_LayerHold_Desc" xml:space="preserve"><value>Aktivizohet një herë kur lëshohet Hyrja e klikimit. Nëse sipërfaqja lëshohet në të njëjtin çast, aktivizon përzgjedhjen e mëparshme.</value></data>
   <data name="Menu_Fire_TouchRelease_LayerHold_Desc" xml:space="preserve"><value>Aktivizohet një herë kur ngrini gishtin ose e ktheni levën brenda Zonës së vdekur të angazhimit, ndërsa menyja mbetet e hapur. Largimi nga shtresa gjithashtu përfundon një përzgjedhje që ende drejtohet.</value></data>
   <data name="Menu_Fire_Always_LayerHold_Desc" xml:space="preserve"><value>Mban lidhjen ndërsa qeliza e saj është e theksuar. Qendra radiale mund të aktivizohet menjëherë kur hapet shtresa.</value></data>
-  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>Shtypjet e drejtimit kalojnë nëpër qeliza dhe aktivizojnë çdo qelizë të zgjedhur rishtazi. Kjo sjellje hotbar nuk përdor Modalitetin e aktivizimit ose Hyrjen e klikimit.</value></data>
+  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>Shtypjet e drejtimit kalojnë nëpër qeliza dhe aktivizojnë çdo qelizë të zgjedhur rishtazi, pa përdorur „Mënyra e aktivizimit“ ose „Hyrja e klikut“. Stili Hotbar kalon nëpër qeliza pa i aktivizuar dhe i aktivizon me kontrollin e vet „Aktivizo“.</value></data>
   <data name="Settings_FlydigiEnhanced" xml:space="preserve"><value>Protokolli i zgjeruar Flydigi</value></data>
   <data name="Settings_FlydigiEnhancedTooltip" xml:space="preserve"><value>Aktivizon butona shtesë dhe sensorë lëvizjeje në kontrolluesit e mbështetur Flydigi.</value></data>
   <data name="Flydigi_ServiceWarning_Format" xml:space="preserve"><value>Softueri Flydigi është në punë: {0}. Ai flet me kontrolluesin përmes ndërfaqes që përdor PadForge. Nëse ky kontrollues shkëputet dhe rilidhet, ndale atë softuer ndërsa përdor PadForge.</value></data>
@@ -5598,7 +5598,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
     <value>Lejo ndryshimet në caktimet në distancë</value>
   </data>
   <data name="RemoteLink_AssignmentPermissionDescription" xml:space="preserve">
-    <value>I lejon këtij kolegu t'i caktojë pajisjet e tij të ndara te kontrolluesit virtualë ekzistues të këtij kompjuteri. Fikja e kësaj i ruan caktimet ekzistuese.</value>
+    <value>I lejon kompjuterit të çiftuar t'i caktojë pajisjet e tij të ndara te kontrolluesit virtualë ekzistues të këtij kompjuteri. Fikja e kësaj i ruan caktimet ekzistuese.</value>
   </data>
   <data name="RemoteLink_AssignDevices" xml:space="preserve">
     <value>Cakto pajisjet e ndara</value>
@@ -5896,7 +5896,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>zgjidhni PadForge në ekranin V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>në ekranin V.E.N.O.M.</value></data>
   <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>nuk u gjet asnjë ekran</value></data>
-  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, në pritje të një ngjyre të shiritit të dritës</value></data>
+  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, pa ngjyrë të shiritit të dritës</value></data>
   <data name="KeyboardScreens_Status_NoPicture_Format" xml:space="preserve"><value>{0}, nuk është zgjedhur asnjë imazh</value></data>
   <data name="KeyboardScreens_LgsShared_Format" xml:space="preserve"><value>Gjatë punës së Logitech Gaming Software, çdo ekran i këtij lloji shfaq imazhin e caktuar për {0}.</value></data>
   <data name="DeviceType_KeyboardScreenKeys" xml:space="preserve"><value>Ekran tastiere</value></data>
@@ -6071,11 +6071,11 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>Ju, moderatorët tuaj ose dy shikues të tjerë</value></data>
   <data name="TwitchChat_Pause" xml:space="preserve"><value>Pusho</value></data>
   <data name="TwitchChat_Resume" xml:space="preserve"><value>Vazhdo</value></data>
-  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Ndalon komandën që po luhet, pastron radhën dhe injoron komandat e bisedës derisa të vazhdoni.</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Ndalon komandën që po ekzekutohet, pastron radhën dhe injoron komandat e bisedës derisa të vazhdoni.</value></data>
   <data name="TwitchChat_Skip" xml:space="preserve"><value>Kapërce</value></data>
-  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Ndalon komandën që po luhet. Fillon e radhës.</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Ndalon komandën që po ekzekutohet. Fillon e radhës.</value></data>
   <data name="TwitchChat_ClearLine" xml:space="preserve"><value>Pastro rreshtin</value></data>
-  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Heq komandat që presin në radhë. Ajo që po luhet përfundon.</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Heq komandat që presin në radhë. Ajo që po ekzekutohet përfundon.</value></data>
   <data name="TwitchChat_EndClaim" xml:space="preserve"><value>Përfundo pretendimin</value></data>
   <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>Përfundon kontrollin e vetëm që një shikues e mori me !claim.</value></data>
   <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>Shkruani emrin e kanalit tuaj.</value></data>
@@ -6086,7 +6086,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>Në pauzë.</value></data>
   <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>Shtoni këtë adresë në OBS si burim shfletuesi.</value></data>
   <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>Imazhi kërkon Kontrolluesin në web dhe adresën e tij të thjeshtë HTTP. Aktivizoni Shërbe edhe HTTP të thjeshtë te faqja Kontrolluesi në web, nën Më shumë. Vetëm ky PC mjafton për OBS në këtë PC.</value></data>
-  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Shikuesit ndërrojnë radhën me !claim dhe kapërcejnë një komandë me !skip. 20 komandat më të reja presin në radhë, dhe një komandë luhet më së shumti 10 sekonda.</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Shikuesit ndërrojnë radhën me !claim dhe kapërcejnë një komandë me !skip. 20 komandat më të reja presin në radhë, dhe një komandë zgjat më së shumti 10 sekonda.</value></data>
   <data name="TwitchChat_ManageButton" xml:space="preserve"><value>Menaxho komandat e bisedës</value></data>
   <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>Komandat e bisedës</value></data>
   <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>Çdo fjalë është një buton në rreshtin Biseda Twitch. Një shikues e shkruan me një pikëçuditëse.</value></data>
@@ -6258,11 +6258,11 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Pad_Lighting_KeyColors_OtherGroup" xml:space="preserve"><value>Të tjera</value></data>
   <data name="Pad_Lighting_KeyColors_LightOrder_Format" xml:space="preserve"><value>{0}, numri {1}</value></data>
   <data name="Dashboard_ScreenOverlay" xml:space="preserve"><value>Mbivendosja e ekranit</value></data>
-  <data name="Dashboard_ScreenOverlayDescription" xml:space="preserve"><value>Një imazh, një kohëmatës, ora ose ngjyra e një lightbar-i mbi dritaret e tjera, pa nevojë për ekran tastiere.</value></data>
+  <data name="Dashboard_ScreenOverlayDescription" xml:space="preserve"><value>Një imazh, një kohëmatës, ora ose ngjyra e një shiriti drite mbi dritaret e tjera, pa nevojë për ekran tastiere.</value></data>
   <data name="Dashboard_EnableScreenOverlay" xml:space="preserve"><value>Aktivizo mbivendosjen e ekranit</value></data>
   <data name="Dashboard_ScreenOverlayChoose" xml:space="preserve"><value>Zgjidh çfarë shfaq…</value></data>
   <data name="Dashboard_ScreenOverlayWindowTitle" xml:space="preserve"><value>Mbivendosja e ekranit PadForge</value></data>
-  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Ende nuk ka çfarë të shfaqet. Zgjidhni çfarë shfaq te faqja Mbivendosja e ekranit, nën Extras.</value></data>
+  <data name="ScreenOverlay_Empty" xml:space="preserve"><value>Ende nuk ka çfarë të shfaqet. Zgjidhni çfarë shfaq te faqja Mbivendosja e ekranit, nën Shtesa.</value></data>
   <data name="Macro_EveryCrosshair" xml:space="preserve"><value>Çdo shënjestër</value></data>
   <data name="Macro_Crosshair" xml:space="preserve"><value>Shënjestra</value></data>
   <data name="MacroAction_ToggleScreenOverlay" xml:space="preserve"><value>Ndërro mbivendosjen e ekranit</value></data>
@@ -6275,7 +6275,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="KeyboardScreen_Hint_PlayTime_Overlay" xml:space="preserve"><value>Mbivendosja shfaq orët dhe minutat që nga ndërrimi i profilit aktiv. Një profil i lidhur me programin e një loje ndërrohet kur loja nis, ndaj numërimi është ai i sesionit. Nën profilin e parazgjedhur numërohet nga nisja e motorit.</value></data>
   <data name="KeyboardScreen_Hint_Picture_Overlay" xml:space="preserve"><value>Mbivendosja shfaq një imazh që zgjidhni, të shkallëzuar që të mbushë dritaren e vet me proporcionet e ruajtura. Mbi zmadhimin 100 për qind shfaq një pjesë të imazhit, për një hartë. Makroja Lëviz imazhin e ekranit të tastierës e lëviz atë pjesë, dhe po ashtu tërheqja me butonin e majtë të mausit ndërsa PadForge është përpara.</value></data>
   <data name="KeyboardScreen_Hint_Stopwatch_Overlay" xml:space="preserve"><value>Mbivendosja shfaq kronometrin, që makroja Kronometër e nis, e ndalon përkohësisht dhe e rivendos. Është i njëjti kronometër që shfaq çdo ekran tastiere.</value></data>
-  <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>Mbivendosja shfaq ngjyrën e lightbar-it të DualShock 4 ose DualSense në slotin që zgjidhni këtu, ose në slotin më të ulët me ngjyrë. Derisa një ngjyrë të arrijë një lightbar, nuk shfaq asgjë.</value></data>
+  <data name="KeyboardScreen_Hint_Lightbar_Overlay" xml:space="preserve"><value>Mbivendosja shfaq ngjyrën e shiritit të dritës të DualShock 4 ose DualSense në slotin që zgjidhni këtu, ose në slotin më të ulët me ngjyrë. Derisa një ngjyrë të arrijë një shirit drite, nuk shfaq asgjë.</value></data>
   <data name="Pad_LightingControl_FoldHint" xml:space="preserve"><value>Kontrollo ndriçimin e kësaj pajisjeje, Mbajtja e ndriçimit</value></data>
   <data name="Devices_Group_Connected" xml:space="preserve"><value>Të lidhura</value></data>
   <data name="Devices_Group_NotConnected" xml:space="preserve"><value>Të palidhura</value></data>
@@ -6324,18 +6324,18 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Import_Tr_UnknownCommand" xml:space="preserve"><value>PadForge nuk ka një komandë të tillë: {0}</value></data>
   <data name="Import_Tr_NoSuchPadButton" xml:space="preserve"><value>Kontrolluesi virtual nuk ka një buton të tillë: {0}</value></data>
   <data name="Import_Tr_MacroCannotPress" xml:space="preserve"><value>Një makro nuk mund të shtypë {0}. Një rresht te Hartëzimet mundet.</value></data>
-  <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD i mban shënjestrat e tij në cilësimet e veta, jo në konfigurim. Vendosni tuajat te faqja Crosshair.</value></data>
+  <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD i mban shënjestrat e tij në cilësimet e veta, jo në konfigurim. Vendosni tuajat te faqja Shënjestra.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Dridhja dhe tronditja e levës nuk u transferuan.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Pikat e aktivizimit të tasteve analoge nuk u transferuan.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD e dërgoi këtë kontrollues te një pajisje tjetër përmes një përshtatësi. PadForge e luan në këtë PC, dhe Lidhja në distancë e dërgon te një PC tjetër që ekzekuton PadForge.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD e dërgoi këtë kontrollues te një pajisje tjetër përmes një përshtatësi. PadForge e përdor në këtë PC, dhe Lidhja në distancë e dërgon te një PC tjetër që ekzekuton PadForge.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge lexon dy leva, dhe kjo emërton një të tretë.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Emulimi i timonit nuk u transferua. Hartëzoni timonin te Hartëzimet.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>Ky profil emërton një veprim të veçantë që mungon në Actions.xml pranë dosjes së tij Profiles: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>Ky cilësim nuk u transferua: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD i ndaloi këto hyrje të arrinin Windows. Aktivizoni Konsumo hyrjet e hartëzuara për {0} te faqja Pajisjet, që ndalon ato që hartëzon ky profil.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>Në reWASD, {0} arrin ende Windows sepse skedari e hartëzon pa çhartëzim. Me Konsumo hyrjet e hartëzuara aktiv, PadForge e ndalon.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Nënmenytë e saj u bënë meny më vete. Secila hapet kur e lëshoni levën te sloti i saj.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Konfirmon kur leva rikthehet në qendër ose shtresa mbaron. Butoni Apply i reWASD nuk përdoret.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Nënmenytë e saj u bënë meny më vete. Secila hapet kur e lëshoni komandën te sloti i saj.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Konfirmon kur e lëshoni komandën ose kur shtresa mbaron. Butoni Apply i reWASD nuk përdoret.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>Ky skedar i mban dy kontrollues të ndarë. Në PadForge, çdo kontrollues në slot i aktivizon këto hartëzime.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Shpejtësia e lëvizjes ose flick nuk u transferua.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Këto nuk u transferuan. Caktojini te Lëvizja dhe prekja.</value></data>
@@ -6347,8 +6347,8 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>DS4Windows e vendoste kursorin aty ku tregon leva. Në PadForge leva e lëviz kursorin.</value></data>
   <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>{0} e lexon levën para rrotullimit të saj. DS4Windows e lexonte pas.</value></data>
   <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>{0} e lexon këndin e levës para zonave dhe kurbës së saj. DS4Windows e lexonte pas.</value></data>
-  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows e formëson {0} të një leve radiale sipas këndit të shtytjes. Karta e levës e PadForge e luan njësoj një shtytje të drejtë dhe ndryshe një shtytje diagonale.</value></data>
-  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows e shkallëzon zonën e vdekur të xhiros në çdo bosht sipas këndit të lëvizjes. PadForge e heq zonën e vdekur të plotë nga çdo bosht, ndaj një lëvizje e drejtë luhet njësoj dhe një diagonale e ngadaltë fillon më vonë.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows e formëson {0} të një leve radiale sipas këndit të shtytjes. Karta e levës e PadForge e trajton njësoj një shtytje të drejtë dhe ndryshe një shtytje diagonale.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows e shkallëzon zonën e vdekur të xhiros në çdo bosht sipas këndit të lëvizjes. PadForge e heq zonën e vdekur të plotë nga çdo bosht, ndaj një lëvizje e drejtë funksionon njësoj dhe një diagonale e ngadaltë fillon më vonë.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Shtresat e akordojnë {0} ndryshe, ndaj secila e mban akordimin e vet, dhe kurba kalon si kurba e fuqisë më e afërt.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX e ruan këtë si {0} dhe nuk publikon çfarë përfaqësojnë numrat e tij.</value></data>
   <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX nuk jep njësi për këtë, ndaj PadForge përdor të vetën.</value></data>
@@ -6609,7 +6609,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Çdo hyrje në një pajisje të caktuar për këtë slot, përfshirë një gjest të touchpad-it ose një qelizë menyje, ose dy të mbajtura së bashku. E njëjta hyrje e mbyll tastierën, përveç nëse një kontroll i tastierës e përdor edhe atë. Bosh do të thotë se asnjë hyrje e vet nuk e hap.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Rivendos hapjen me</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Hape për kutitë e tekstit</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Në aplikacionet dhe shfletuesit e Windows, pa buton. Lojërat vizatojnë kutitë e tyre të tekstit, ndaj në lojë hapet me hyrjen e mësipërme, ose me shtresën e saj kur „Shtresa e mban menynë të hapur“ është aktive.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Në aplikacionet dhe shfletuesit e Windows, pa buton. Lojërat vizatojnë kutitë e tyre të tekstit, të cilat nuk e hapin tastierën.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>D-Pad</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Butonat kryesorë</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Kontrollet e tastierës</value></data>
@@ -6701,7 +6701,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="KeyboardScreen_LightbarSlot_Lowest" xml:space="preserve"><value>Vendi më i ulët me ngjyrë</value></data>
   <data name="KeyboardScreen_Zoom_Label" xml:space="preserve"><value>Zmadhimi</value></data>
   <data name="ScreenOverlay_Blank_NoPicture" xml:space="preserve"><value>Nuk është zgjedhur imazh.</value></data>
-  <data name="ScreenOverlay_Blank_NoLightbar" xml:space="preserve"><value>Nuk ka ngjyrë lightbar-i DualShock 4 ose DualSense për të shfaqur.</value></data>
+  <data name="ScreenOverlay_Blank_NoLightbar" xml:space="preserve"><value>Nuk ka ngjyrë të shiritit të dritës të një DualShock 4 ose DualSense për të shfaqur.</value></data>
   <data name="Macro_KeyboardScreen_Overlay" xml:space="preserve"><value>Mbivendosja</value></data>
   <data name="Macro_KeyboardScreen_EveryOverlay" xml:space="preserve"><value>Çdo mbivendosje</value></data>
   <data name="MacroAction_ToggleScreenOverlay_Format" xml:space="preserve"><value>Ndërro mbivendosjen e ekranit {0}</value></data>
@@ -6753,7 +6753,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Extras_Automation_Copied" xml:space="preserve"><value>U kopjua.</value></data>
   <data name="Extras_Automation_NotCopied" xml:space="preserve"><value>Nuk u kopjua. Windows nuk e la PadForge të përdorë clipboard-in.</value></data>
   <data name="Extras_Automation_Message_Format" xml:space="preserve"><value>Lidhu me PadForge, hartëzuesin e kontrolluesve në PC-në time. Është një server MCP lokal që punon përmes stdio: komanda është {0}, me argumentin --mcp. Si cilësime JSON: {1} Pasi të lidhesh, thirr fillimisht mjetin e tij status, pastaj më pyet çfarë dua të konfigurojë, për shembull: „Më trego ku t’i hartëzoj këmbëzat e kontrolluesit tim.“</value></data>
-  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>Automatizimi i PadForge është i fikur tani: aktivizojeni fillimisht në PadForge, te Extras, Automatizimi.</value></data>
+  <data name="Extras_Automation_Message_Off" xml:space="preserve"><value>Automatizimi i PadForge është i fikur tani: aktivizojeni fillimisht në PadForge, te Shtesa, Automatizimi.</value></data>
   <data name="Extras_Automation_Card_Allowed" xml:space="preserve"><value>Programet e lejuara</value></data>
   <data name="Extras_Automation_AllowedHint" xml:space="preserve"><value>Një program që do nivelin Lexo ose më shumë pyet një herë, kur lidhet për herë të parë, dhe merr nivelin që kërkon, deri te niveli i mësipërm. Një asistent që shton më sipër lejohet me këtë.</value></data>
   <data name="Automation_Allowed_Line_Format" xml:space="preserve"><value>{0}. {1}. {2}</value></data>
@@ -7006,9 +7006,9 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Net_Add_Level" xml:space="preserve"><value>Niveli</value></data>
   <data name="Net_Add_Make" xml:space="preserve"><value>Bëj çelësin</value></data>
   <data name="Net_Add_NoName" xml:space="preserve"><value>Jepini një emër.</value></data>
-  <data name="Net_Add_Full_Format" xml:space="preserve"><value>PadForge mban më së shumti {0} çelësa rrjeti. Shfuqizoni një më parë.</value></data>
+  <data name="Net_Add_Full_Format" xml:space="preserve"><value>PadForge mban më së shumti {0} çelësa rrjeti. Revokoni një më parë.</value></data>
   <data name="Net_Key_Title_Format" xml:space="preserve"><value>Çelësi për {0}</value></data>
-  <data name="Net_Key_Subtitle" xml:space="preserve"><value>Shfaqet vetëm një herë. PadForge mban vetëm hash-in e tij, ndaj kopjojeni tani. Shfuqizimi te Asistentë në këtë rrjet e përfundon.</value></data>
+  <data name="Net_Key_Subtitle" xml:space="preserve"><value>Shfaqet vetëm një herë. PadForge mban vetëm hash-in e tij, ndaj kopjojeni tani. Revokoje te Asistentë në këtë rrjet e përfundon.</value></data>
   <data name="Net_Key_Label" xml:space="preserve"><value>Çelësi</value></data>
   <data name="Net_Key_For" xml:space="preserve"><value>Për</value></data>
   <data name="Net_Key_Other" xml:space="preserve"><value>Çdo host tjetër</value></data>
@@ -7070,7 +7070,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Answer_Pair_NotHidden" xml:space="preserve"><value>Windows nuk e fshehu këtë dritare nga kapja e ekranit, ndaj nuk shfaq kod.</value></data>
   <data name="Answer_Pair_CodeClosed_Format" xml:space="preserve"><value>Kodi i shkruar mbyllet pas pesë përpjekjesh të gabuara. Kodi QR punon ende deri më {0}.</value></data>
   <data name="Answer_Pair_Ended_Expired" xml:space="preserve"><value>Kodi skadoi. Çifto një pajisje e bën një të ri.</value></data>
-  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge mban më së shumti {0} çelës rrjeti. Shfuqizojeni më parë.</value></data>
+  <data name="Net_Add_Full_One_Format" xml:space="preserve"><value>PadForge mban më së shumti {0} çelës rrjeti. Revokojeni më parë.</value></data>
   <data name="Plugins_Kit_NotSaved" xml:space="preserve"><value>PadForge nuk mundi ta ruante paketën e shtojcave.</value></data>
   <data name="Extras_Automation_ExportFileName_Format" xml:space="preserve"><value>PadForge Veprimtaria {0}.txt</value></data>
   <data name="Pad_Audio_Packages_DefaultFileName_Format" xml:space="preserve"><value>Tingujt{0}</value></data>
@@ -7208,12 +7208,12 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Watch_Card_Title" xml:space="preserve"><value>Shiko një PC tjetër</value></data>
   <data name="Watch_Card_Line" xml:space="preserve"><value>Shiko dhe dëgjo këtu një PC të çiftuar, dhe luaj në të me kontrolluesit e tu.</value></data>
   <data name="Watch_Card_None" xml:space="preserve"><value>PC-të e çiftuara me PadForge 7 ose më të ri renditen këtu ndërsa janë të lidhura. Çifto një te faqja [Lidhja në distancë].</value></data>
-  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Një lojë në ekran të plotë ekskluziv fsheh “{0}”, ekrani: {1}. Ekzekutoje lojën në dritare ose pa kornizë.</value></data>
-  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Nuk është zgjedhur asnjë pad. Zgjidh një te Pads ose krijo një me Pad i ri.</value></data>
-  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Padi i zgjedhur nuk ekziston më. Zgjidhni një tjetër te Padët.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Një lojë në ekran të plotë ekskluziv fsheh “{0}” në {1}. Ekzekutoje lojën në dritare ose pa kornizë.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Nuk është zgjedhur asnjë pad. Zgjidh një te Pad-et ose krijo një me Pad i ri.</value></data>
+  <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Padi i zgjedhur nuk ekziston më. Zgjidhni një tjetër te Pad-et.</value></data>
   <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Motori është ndalur. Padi shfaqet kur të niset.</value></data>
-  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>ekrani kryesor</value></data>
-  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>ekrani {0}</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>ekranin kryesor</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>ekranin {0}</value></data>
   <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Pad-et</value></data>
   <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Ende pa pad. Pad i ri krijon një nga një model fillestar dhe hap Rregullo në ekran.</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Pad i ri</value></data>

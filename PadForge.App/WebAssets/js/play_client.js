@@ -345,7 +345,7 @@
     var starts = 0, again = null;
     var most = null;         // what the PC may send here at most
     var less = null;         // what this device gets instead, once it could not keep up
-    var hevc = false;        // this browser decodes it, until it fails at it
+    var hevc = false;        // this browser decodes it. Once it has failed at it, the page stays with H.264
     var picture = PlayPicture($("picture"), {
         offer: function (sdp, turn) {
             if (!/ H264\/90000/i.test(sdp)) { giveUp("noBrowser"); return; }

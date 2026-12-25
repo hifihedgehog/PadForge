@@ -3,6 +3,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Reflection;
 using System.Runtime.ExceptionServices;
 using System.Runtime.InteropServices;
 using System.Text.Json;
@@ -212,11 +213,18 @@ namespace PadForge.Tests
         {
             public volatile bool Gone;
             public PictureCodec Codec => codec;
+            /// <summary>What the other PC had been told of this PC's codecs when this
+            /// one was opened.</summary>
+            public readonly LinkCodec[] Said = pc.Watch.Codecs;
 
             public bool Decode(ReadOnlySpan<byte> bytes, WatchPicture into)
             {
                 const uint Staging = 3, ProcessorWrites = 0x10000;
-                if (codec == PictureCodec.Hevc && pc.HevcBreaks) throw new InvalidOperationException("SubmitDecoderBuffers 0x80004005");
+                if (codec == PictureCodec.Hevc && pc.HevcBreaks is { } breaks)
+                {
+                    breaks();
+                    throw new InvalidOperationException("SubmitDecoderBuffers 0x80004005");
+                }
                 pc.Decodes = true;
                 pc.MayDecode.Wait();
                 Thread.Sleep(pc.Takes);
@@ -246,8 +254,9 @@ namespace PadForge.Tests
             public readonly ManualResetEventSlim MayDecode = new(true);
             /// <summary>The made-up decoder has been given a picture.</summary>
             public volatile bool Decodes;
-            /// <summary>The made-up decoder fails from now on in HEVC.</summary>
-            public volatile bool HevcBreaks;
+            /// <summary>The made-up decoder fails from now on in HEVC, and does this
+            /// before that.</summary>
+            public volatile Action HevcBreaks;
             /// <summary>How many milliseconds the made-up decoder takes for a
             /// picture, and the size of it.</summary>
             public int Takes;
@@ -282,7 +291,7 @@ namespace PadForge.Tests
             /// <param name="hevc">The largest picture in HEVC that the graphics
             /// card decodes. Nothing for one that decodes none.</param>
             public ThisPc(Func<StreamGpu> open, Func<long> card = null, DecoderMaker decoder = null, SpeakerMaker speak = null, long mostWait = long.MaxValue,
-                bool linked = true, string answer = null, (int Width, int Height) hevc = default)
+                bool linked = true, string answer = null, LinkCodec hevc = default)
             {
                 Pc here = new(_wire), there = new(_wire);
                 (here.Other, there.Other) = (there, here);
@@ -523,23 +532,43 @@ namespace PadForge.Tests
         [Fact]
         public void HevcThatFails_GoesOnInH264() => OnSta(() =>
         {
-            LinkCodec h264 = default(LinkStreamWish).Codecs[0], hevc = new(PictureCodec.Hevc, 4096, 2304);
+            LinkCodec h264 = default(LinkStreamWish).Codecs[0], hevc = new(PictureCodec.Hevc, 4096, 2304) { AsIs = true };
             using var card = new Card();
-            using var pc = new ThisPc(card.Gpu.Share, hevc: (4096, 2304));
+            using var pc = new ThisPc(card.Gpu.Share, hevc: hevc);
             LinkStreamWish[] Wishes() => pc.There.Heard.Select(said => LinkStreamWish.Read(JsonDocument.Parse(said).RootElement)).OfType<LinkStreamWish>().ToArray();
             pc.See(1);
             pc.See(2);
-            Assert.Equal([PictureCodec.Hevc], pc.Decoders.Select(d => d.Codec));
+            Assert.Equal([(PictureCodec.Hevc, false), (PictureCodec.H264, true)], pc.Decoders.Select(d => (d.Codec, d.Gone))); // the second was open in case of H.264
             Assert.Equal(new[] { hevc, h264 }, Assert.Single(Wishes()).Codecs);
 
-            pc.HevcBreaks = true;
+            pc.HevcBreaks = () => { };
             pc.See(3);
             Assert.Equal((3, true), pc.Decoded.Last());
-            Assert.Equal([PictureCodec.Hevc, PictureCodec.H264], pc.Decoders.Select(d => d.Codec));
+            Assert.Equal([PictureCodec.Hevc, PictureCodec.H264, PictureCodec.H264], pc.Decoders.Select(d => d.Codec));
             Assert.Equal(h264, Assert.Single(Wishes()[1].Codecs));
             pc.See(4);
             Assert.Equal((4, false), pc.Decoded.Last());
             Assert.Equal((2, 1, 0), (Wishes().Length, pc.There.Asks, pc.Fails.Count));
+        });
+
+        /// <summary>HEVC fails in the middle of a watch, and the watch is not due for
+        /// a while. The other PC is asked for H.264 before the decoder for that opens
+        /// here, which can take a tenth of a second, and gets its picture ready
+        /// meanwhile.</summary>
+        [Fact]
+        public void HevcThatFails_IsSaidBeforeTheNextDecoderOpens() => OnSta(() =>
+        {
+            using var card = new Card();
+            using var pc = new ThisPc(card.Gpu.Share, hevc: new(PictureCodec.Hevc, 4096, 2304));
+            pc.See(1);
+            pc.HevcBreaks = () => typeof(WatchPlayer).GetField("_nextTick", BindingFlags.Instance | BindingFlags.NonPublic)
+                .SetValue(pc.Player, MediaClock.Now + 3600 * MediaClock.Second); // the picture's thread calls this
+            Until(() =>
+            {
+                pc.There.Send(2);
+                return pc.Decoders.Count == 3;
+            }, "no decoder was opened for H.264");
+            Assert.Equal([2, 2, 1], pc.Decoders.Select(d => d.Said.Length));
         });
 
         /// <summary>The user makes the window wider, or wants no black beside the

@@ -444,7 +444,7 @@
   <data name="Extras_Group_Programs" xml:space="preserve"><value>Koos teiste programmidega</value></data>
   <data name="Extras_Tile_WebController" xml:space="preserve"><value>Kasutage telefoni või tahvelarvutit kontrollerina.</value></data>
   <data name="Extras_Tile_RemotePlay" xml:space="preserve"><value>Mängige selle arvuti mänge telefonis, tahvelarvutis või teises arvutis.</value></data>
-  <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Vaadake ringi peajälgija või VR-peakomplektiga.</value></data>
+  <data name="Extras_Tile_HeadTracking" xml:space="preserve"><value>Vaadake ringi peajälgijaga või VR-peakomplektiga.</value></data>
   <data name="Extras_Tile_GameTelemetry" xml:space="preserve"><value>Vastendage sõidumängude kiirus, pedaalid ja käigud.</value></data>
   <data name="Extras_Tile_TwitchChat" xml:space="preserve"><value>Laske vaatajatel vestluses tippides nuppe vajutada.</value></data>
   <data name="Extras_Tile_RemoteLink" xml:space="preserve"><value>Juhtige virtuaalseid kontrollereid teises arvutis.</value></data>
@@ -464,7 +464,7 @@
   <data name="Extras_More_GameMods" xml:space="preserve"><value>Port, DSX.exe asendaja</value></data>
   <data name="Extras_More_GameTelemetry" xml:space="preserve"><value>Pordid, Täiskiirus, Kohandatud vormingud</value></data>
   <data name="Extras_More_Automation" xml:space="preserve"><value>Muud assistendid, assistendid veebis ja selles võrgus</value></data>
-  <data name="Extras_PageLine_HeadTracking" xml:space="preserve"><value>Vaadake ringi peajälgija või VR-peakomplektiga, hoides mõlemad pöidlad nuppudel.</value></data>
+  <data name="Extras_PageLine_HeadTracking" xml:space="preserve"><value>Vaadake ringi peajälgijaga või VR-peakomplektiga, hoides mõlemad pöidlad nuppudel.</value></data>
   <data name="Extras_PageLine_GameTelemetry" xml:space="preserve"><value>Vastendage sõidumängu saadetav kiirus, pedaalid ja käigud nagu iga muu sisend.</value></data>
   <data name="Extras_PageLine_MotionServer" xml:space="preserve"><value>Saatke kontrolleri liikumisandmed emulaatoritele, mis loevad DSU liikumisallikat.</value></data>
   <data name="Extras_PageLine_GameMods" xml:space="preserve"><value>Võtke DSX-i jaoks tehtud mängumodidelt vastu päästiku- ja valgusefekte.</value></data>
@@ -648,9 +648,9 @@
   <data name="Extras_Magnifier_Footer" xml:space="preserve"><value>Luup ja prožektor on nähtavad aknas ja ääristeta režiimis mängude kohal ning klõpsud liiguvad neist läbi. Täisekraani režiim suurendab kogu töölauda Windowsi enda täisekraani suurendiga. Makro saab suurendit näidata või peita või näidata seda ainult hoidmise ajal.</value></data>
   <data name="Extras_TouchController_Description" xml:space="preserve"><value>Teie ehitatud pult puuteekraanil mängu kohal. Selle juhtelemendid vastendatakse nagu iga kontrolleri omad.</value></data>
   <data name="Extras_TouchController_Show" xml:space="preserve"><value>Näita puutekontrollerit</value></data>
-  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>Näidatakse „{0}“ ekraanil {1}.</value></data>
-  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>„{0}“ on ekraanil {1} peidetud. Haarde puudutus toob selle tagasi.</value></data>
-  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>Paigutatakse „{0}“ ekraanil {1}.</value></data>
+  <data name="Extras_TouchController_Status_Showing_Format" xml:space="preserve"><value>Näidatakse „{0}“ {1}.</value></data>
+  <data name="Extras_TouchController_Status_Hidden_Format" xml:space="preserve"><value>„{0}“ on {1} peidetud. Haarde puudutus toob selle tagasi.</value></data>
+  <data name="Extras_TouchController_Status_Arranging_Format" xml:space="preserve"><value>Paigutatakse „{0}“ {1}.</value></data>
   <data name="Extras_Automation_Title" xml:space="preserve"><value>Automatiseerimine</value></data>
   <data name="Extras_Automation_Switch" xml:space="preserve"><value>Luba välised programmid</value></data>
   <data name="Extras_Automation_Card_Level" xml:space="preserve"><value>Mida programmid tohivad teha</value></data>
@@ -1010,7 +1010,7 @@
   <data name="Automation_Request_MoreDetail_Format" xml:space="preserve"><value>ja veel {0}</value></data>
   <data name="Automation_Request_Position_Format" xml:space="preserve"><value>{0} / {1}</value></data>
   <data name="Automation_Request_TimeLeft_Format" xml:space="preserve"><value>Vastuse puudumine {0} jooksul loetakse eituseks.</value></data>
-  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Töötab programmiga OpenTrack ja iga jälgijaga, mis saadab oma väljundi UDP kaudu või kirjutab FreeTrack 2.0 ühismällu, ning selles arvutis oleva OpenXR-i käituskeskkonnaga, mis suudab seanssi taustal käitada.</value></data>
+  <data name="Dashboard_HeadTrackingFooter" xml:space="preserve"><value>Töötab programmiga OpenTrack ja iga jälgijaga, mis saadab andmeid programmi OpenTrack UDP-vormingus või kirjutab FreeTrack 2.0 ühismällu, ning selles arvutis oleva OpenXR-i käituskeskkonnaga, mis suudab seanssi taustal käitada.</value></data>
   <data name="Settings_GKeys" xml:space="preserve"><value>Loe Logitechi G-klahve</value></data>
   <data name="Settings_GKeysTooltip" xml:space="preserve"><value>Loeb G-klahve Logitechi G-key SDK kaudu. Vajab töötavat Logitech Gaming Software'i versiooni 8.55 või uuemat. Lohistage selles tarkvaras käsk „G-key“ PadForge'i profiilis igale klahvile. Muutke see profiil püsivaks, muidu jõuavad klahvid PadForge'i ainult siis, kui selle aken on esiplaanil. G600- või G300-hiir peab olema ka sisemälu režiimist väljas.</value></data>
   <data name="Settings_GKeysStatus_NoSdk" xml:space="preserve"><value>Selles arvutis pole Logitechi G-key SDK-d. See installitakse koos Logitech Gaming Software'i versiooniga 8.55 või uuemaga.</value></data>
@@ -1052,7 +1052,7 @@
   <data name="Dashboard_RemoteLinkPairButton" xml:space="preserve"><value>Seo</value></data>
   <data name="RemoteLink_Connect" xml:space="preserve"><value>Ühenda</value></data>
   <data name="RemoteLink_Connected" xml:space="preserve"><value>Ühendatud</value></data>
-  <data name="RemoteLink_PairTitle" xml:space="preserve"><value>Kas seda teise arvutiga?</value></data>
+  <data name="RemoteLink_PairTitle" xml:space="preserve"><value>Kas siduda teise arvutiga?</value></data>
   <data name="RemoteLink_PairPrompt" xml:space="preserve"><value>Veenduge, et mõlemal ekraanil on sama kood.</value></data>
   <data name="RemoteLink_Pair" xml:space="preserve"><value>Seo</value></data>
   <data name="RemoteLink_Reject" xml:space="preserve"><value>Keeldu</value></data>
@@ -1122,7 +1122,7 @@
   <data name="Settings_CloseToTrayTip" xml:space="preserve"><value>PadForge jääb tööle, kui klõpsate nuppu Sulge või vajutate Alt+F4. Väljumiseks kasutage teavitusala menüüs käsku Välju.</value></data>
   <data name="Settings_MinimizeToTrayTip" xml:space="preserve"><value>Akna minimeerimisel jääb PadForge tegumiriba asemel teavitusalale.</value></data>
   <data name="Settings_StartMinimizedTip" xml:space="preserve"><value>PadForge käivitub teavitusalal või minimeerituna tegumiribal, kui Minimeeri teavitusalale on välja lülitatud. Programm töötab ja vastendab tavapäraselt.</value></data>
-  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Käivita PadForge automaatselt, kui logite Windowsi sisse. Kui see on sees, käivitub PadForge ka ilma Windowsi viipata otsetee, skripti või muu programmi kaudu.</value></data>
+  <data name="Settings_StartAtLoginTip" xml:space="preserve"><value>Käivita PadForge automaatselt, kui logite Windowsi sisse.</value></data>
   <data name="ExeFolder_RunsFrom_Format" xml:space="preserve"><value>PadForge töötab asukohast {0}.</value></data>
   <data name="Start_NoLock" xml:space="preserve"><value>PadForge ei saanud luua lukku, mis lubab töötada ainult ühel koopial, seega ta ei käivitunud.</value></data>
   <data name="Settings_AlwaysShowTrayIcon" xml:space="preserve"><value>Kuva alati teavitusalal</value></data>
@@ -1346,11 +1346,11 @@ Eelmise versiooni koopia on selles kaustas: {1}</value></data>
   <data name="Review_NotRecorded" xml:space="preserve"><value>salvestamata</value></data>
   <data name="Review_PartSize_Format" xml:space="preserve"><value>{0} tekstina, {1} zipis</value></data>
   <data name="Review_Sizes_Format" xml:space="preserve"><value>{0} tekstina, {1} zipis, mida jagate. Salvestis peatub, kui zip jõuab suuruseni {2} või kui on kulunud {3}.</value></data>
-  <data name="Review_Scrub_Format" xml:space="preserve"><value>Puhastuskontroll: PadForge asendas {0} väärtust {1} hulgast. Ühtegi selle arvuti nime, seerianumbrit ega aadressi pole osades, mille te alles hoiate.</value></data>
-  <data name="Review_ScrubValues_Format" xml:space="preserve"><value>{0}</value></data>
-  <data name="Review_ScrubOneValue" xml:space="preserve"><value>1</value></data>
-  <data name="Review_ScrubKinds_Format" xml:space="preserve"><value>{0}</value></data>
-  <data name="Review_ScrubOneKind" xml:space="preserve"><value>1</value></data>
+  <data name="Review_Scrub_Format" xml:space="preserve"><value>Puhastuskontroll: PadForge asendas {0} {1}. Ühtegi selle arvuti nime, seerianumbrit ega aadressi pole osades, mille te alles hoiate.</value></data>
+  <data name="Review_ScrubValues_Format" xml:space="preserve"><value>{0} väärtust</value></data>
+  <data name="Review_ScrubOneValue" xml:space="preserve"><value>1 väärtuse</value></data>
+  <data name="Review_ScrubKinds_Format" xml:space="preserve"><value>{0} eraandmete liigist</value></data>
+  <data name="Review_ScrubOneKind" xml:space="preserve"><value>1 eraandmete liigist</value></data>
   <data name="Review_Scrub_Found_Format" xml:space="preserve"><value>Puhastuskontroll: osades, mille te alles hoiate, on veel selle arvuti enda väärtusi: {0}. Lülitage need osad välja või kustutage salvestis. Nupp Salvesta jääb seni välja lülitatuks.</value></data>
   <data name="Review_Scrub_FoundOne" xml:space="preserve"><value>Puhastuskontroll: osades, mille te alles hoiate, on veel üks selle arvuti enda väärtus. Lülitage need osad välja või kustutage salvestis. Nupp Salvesta jääb seni välja lülitatuks.</value></data>
   <data name="Review_Empty" xml:space="preserve"><value>Salvestamise ajal ei juhtunud selle osaga midagi.</value></data>
@@ -1937,8 +1937,8 @@ Eelmise versiooni koopia on selles kaustas: {1}</value></data>
   <!-- Lighting tab (DS4 / DualSense / DualSense Edge) -->
   <data name="Pad_Lighting" xml:space="preserve"><value>Valgustus</value></data>
   <data name="Pad_Lighting_Header" xml:space="preserve"><value>Valgustus</value></data>
-  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Määrake määratud füüsilise kontrolleri valgusriba põhivärv ja helipõhine käitumine. Mängu kirjutatud väärtused on alati ülimuslikud. Kasutaja sätted kehtivad, kui ükski mäng valgusriba ei juhi.</value></data>
-  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Kui valitud on Mängija number, näitab mängupult jõudeolekus oma virtuaalse kontrolleri mängijatunnust: Sony mängijavärvi valgusribal (1 sinine, 2 punane, 3 roheline, 4 roosa) ja DualSense'il vastavaid mängijatulesid. Kõik sama virtuaalse kontrolleri seadmed näitavad sama numbrit. Mäng võtab juhtimise üle alati, kui ta valgustust kirjutab. Mis tahes muu siin valitud režiim asendab mängijavärvi ja Väljas kustutab tule täielikult.</value></data>
+  <data name="Pad_Lighting_Subtitle" xml:space="preserve"><value>Määrake määratud füüsilise kontrolleri valgusriba põhivärv ja helipõhine käitumine. Kasutaja sätted kehtivad, kui ükski mäng valgusriba ei juhi.</value></data>
+  <data name="Pad_Lighting_PlayerIdle_Hint" xml:space="preserve"><value>Kui valitud on Mängija number, näitab mängupult jõudeolekus oma virtuaalse kontrolleri mängijatunnust: Sony mängijavärvi valgusribal (1 sinine, 2 punane, 3 roheline, 4 roosa) ja DualSense'il vastavaid mängijatulesid. Kõik sama virtuaalse kontrolleri seadmed näitavad sama numbrit. Mis tahes muu siin valitud režiim asendab mängijavärvi ja Väljas kustutab tule täielikult.</value></data>
   <data name="Pad_Lighting_PeripheralSubtitle" xml:space="preserve"><value>See virtuaalne kontroller valgustab seadet samade režiimidega, mis on DualSense'i valgusribal, ja need määratakse siin ainult selle kontrolleri jaoks. PlayStation-tüüpi virtuaalse kontrolleri puhul võtab valgusriba kirjutav mäng juhtimise üle samamoodi nagu DualSense'il.</value></data>
   <data name="Pad_Lighting_ControlDevice" xml:space="preserve"><value>Juhi selle seadme valgustust</value></data>
   <data name="Pad_Lighting_ControlCard" xml:space="preserve"><value>Valgustuse juhtimine</value></data>
@@ -1991,7 +1991,7 @@ Eelmise versiooni koopia on selles kaustas: {1}</value></data>
   <data name="Pad_Lighting_VendorRowExamples_Icue" xml:space="preserve"><value>hiirematid, peakomplektid ja peakomplektide alused</value></data>
   <data name="Pad_Lighting_GamesWin_Hint" xml:space="preserve"><value>Mängud võtavad juhtimise üle alati, kui nad valgustust kirjutavad.</value></data>
   <data name="Pad_Lighting_GameColorHold" xml:space="preserve"><value>Säilita mängu värv</value></data>
-  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Kui kaua see seade säilitab mängu määratud valgustuse, arvestades mängu viimasest mis tahes väljundist, kaasa arvatud vibratsioon. Seejärel naaseb mängija värv. „Kuni mängu sulgemiseni“ säilitab selle, kuni mängu programm lõpetab töö. Kui PadForge ei suuda kindlaks teha, milline programm see on, säilib valgustus 15 sekundit.</value></data>
+  <data name="Pad_Lighting_GameColorHold_Tooltip" xml:space="preserve"><value>Kui kaua see seade säilitab mängu määratud valgustuse, arvestades mängu viimasest mis tahes väljundist, kaasa arvatud vibratsioon. Seejärel naaseb mängija värv. „Kuni mängu sulgemiseni“ säilitab selle seni, kuni mängu programm töötab, ja vähemalt 15 sekundit pärast mängu viimast väljundit. Kui PadForge ei suuda kindlaks teha, milline programm see on, säilib valgustus need 15 sekundit.</value></data>
   <data name="Pad_Lighting_GameColorHold_GameCloses" xml:space="preserve"><value>Kuni mängu sulgemiseni</value></data>
   <data name="Pad_Lighting_Hex" xml:space="preserve"><value>Hex</value></data>
   <data name="Pad_Lighting_HexTooltip" xml:space="preserve"><value>Sisestage kuuekohaline kuueteistkümnendvärv (RRGGBB või #RRGGBB) ja rakendamiseks vajutage Enter või klõpsake mujale.</value></data>
@@ -2327,7 +2327,7 @@ Eelmise versiooni koopia on selles kaustas: {1}</value></data>
   <data name="Pad_List_GamesSee" xml:space="preserve"><value>Mängud näevad</value></data>
   <data name="Pad_List_NotConnected_Format" xml:space="preserve"><value>{0} pole ühendatud</value></data>
   <data name="Pad_List_ShowNotConnected_Tooltip" xml:space="preserve"><value>Näita veergu iga seadme kohta, mis pole ühendatud</value></data>
-  <data name="Pad_List_Cell_Tooltip" xml:space="preserve"><value>Klõpsa ja vajuta sellel seadmel sisendit, mis peab juhtima: {0}</value></data>
+  <data name="Pad_List_Cell_Tooltip" xml:space="preserve"><value>Klõpsake ja vajutage sellel seadmel sisendit, mis peab juhtima: {0}</value></data>
   <data name="Pad_List_Scroll" xml:space="preserve"><value>Keri seadmeid külgsuunas</value></data>
   <data name="Pad_Row_Device" xml:space="preserve"><value>Seade</value></data>
   <data name="Pad_Row_Mode" xml:space="preserve"><value>Režiim</value></data>
@@ -3129,9 +3129,9 @@ Eelmise versiooni koopia on selles kaustas: {1}</value></data>
   <data name="Settings_GyroAcceleration" xml:space="preserve"><value>Kiirendus</value></data>
   <data name="Settings_GyroAcceleration_Tooltip" xml:space="preserve"><value>Kiirusest sõltuv võimendus. 0 = väljas (lineaarne skaleerimine). Suuremad väärtused lasevad aeglased liigutused muutmata läbi ja võimendavad kiireid. Kasulik täpse sihtimise ja kiirete pöörete ühendamiseks.</value></data>
   <data name="Settings_GyroOutputCurve" xml:space="preserve"><value>Väljundkõver</value></data>
-  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Muudab reageerimise kuju. Lineaarne = muutmata. Agressiivne = x² (aeglane jääb aeglaseks, kiire võimendub). Lõdvestunud = √x (aeglane võimendub, kiire küllastub). Lai / Eriti lai (ExtraWide) jäävad agressiivse ja küllastunu vahele. Toimib koos kiirendusega.</value></data>
+  <data name="Settings_GyroOutputCurve_Tooltip" xml:space="preserve"><value>Muudab reageerimise kuju. Lineaarne = muutmata. Agressiivne = x² (aeglane jääb aeglaseks, kiire võimendub). Lõdvestunud = √x (aeglane võimendub, kiire küllastub). Lai / Eriti lai jäävad agressiivse ja küllastunu vahele. Toimib koos kiirendusega.</value></data>
   <data name="Settings_GyroSensitivityUnits" xml:space="preserve"><value>Ühikud</value></data>
-  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Tundlikkuse ühikute kuva. Kordaja on sisemine ×-skaala (1 = baas). DegPerScreenTurn on Steami stiilis: kontrolleri füüsilise pöörde kraadid ühe täieliku ekraanipöörde kohta.</value></data>
+  <data name="Settings_GyroSensitivityUnits_Tooltip" xml:space="preserve"><value>Tundlikkuse ühikute kuva. Kordaja on sisemine ×-skaala (1 = baas). „Kraadi ekraanipöörde kohta“ on Steami stiilis: kontrolleri füüsilise pöörde kraadid ühe täieliku ekraanipöörde kohta.</value></data>
   <data name="Settings_GyroEasyAimThreshold" xml:space="preserve"><value>Lihtsa sihtimise lävi</value></data>
   <data name="Settings_GyroEasyAimThreshold_Tooltip" xml:space="preserve"><value>Rakenduskangi kõrvalekalle (0–100%), millest väiksema korral güroskoobi väljund nullitakse. 0 = alati sees. Steami „güroskoop sihtimise ajal sees“ tunnetus. Güroskoop töötab ainult siis, kui kasutaja lükkab selle kangi lävest kaugemale.</value></data>
   <data name="Pad_Gyro" xml:space="preserve"><value>Güroskoop</value></data>
@@ -3243,9 +3243,9 @@ Eelmise versiooni koopia on selles kaustas: {1}</value></data>
   <data name="Pad_GyroActivation_Layer" xml:space="preserve"><value>Kiht</value></data>
   <data name="Pad_GyroActivation_Layer_Tooltip" xml:space="preserve"><value>Kiht, mille güroskoobi sisselülitamise sätet allolevad read näitavad ja muudavad.</value></data>
   <data name="Pad_GyroActivation" xml:space="preserve"><value>Güroskoop sees</value></data>
-  <data name="Pad_GyroActivation_Tooltip" xml:space="preserve"><value>Millal güroskoop sellel kihil töötab, lisaks rakendusnupule. Kiht, mille valik on Sama mis alus, järgib alust.</value></data>
+  <data name="Pad_GyroActivation_Tooltip" xml:space="preserve"><value>Millal güroskoop sellel kihil töötab, lisaks rakendusnupule. Kiht, mille valik on Sama mis põhikiht, järgib põhikihti.</value></data>
   <data name="Pad_GyroActivation_Always" xml:space="preserve"><value>Alati sees</value></data>
-  <data name="Pad_GyroActivation_SameAsBase" xml:space="preserve"><value>Sama mis alus</value></data>
+  <data name="Pad_GyroActivation_SameAsBase" xml:space="preserve"><value>Sama mis põhikiht</value></data>
   <data name="Pad_GyroActivation_Hold" xml:space="preserve"><value>Hoidmise ajal</value></data>
   <data name="Pad_GyroActivation_Release" xml:space="preserve"><value>Kui ei hoita</value></data>
   <data name="Pad_GyroActivation_Toggle" xml:space="preserve"><value>Lülita iga vajutusega</value></data>
@@ -3368,7 +3368,7 @@ Eelmise versiooni koopia on selles kaustas: {1}</value></data>
   <data name="Mapping_MousePositionAnchor" xml:space="preserve"><value>Alusta roolimise algusest</value></data>
   <data name="Mapping_MousePositionAnchor_Tooltip" xml:space="preserve"><value>Roolimise nupu korral mõõdetakse juhtkangi sealt, kus kursor oli roolimise alguses, nagu telefoni ekraani juhtkang algab sealt, kuhu sõrm puutub. Väljas mõõdetakse kursori monitori keskelt.</value></data>
   <data name="Mapping_AxisRelative" xml:space="preserve"><value>See telg liigub suhteliselt</value></data>
-  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>Hiirepalli või pöördketta jaoks, mis teatab, kui kaugele see pöörati. Sees hoiab telg asendit nagu Hiire liikumine ja kasutab liikumissätteid. SDL loeb üldist kontrollerit DirectInput-i kaudu, mis loeb iga telje asendina, seega see lüliti ütleb, millised teljed nii liiguvad.</value></data>
+  <data name="Mapping_AxisRelative_Tooltip" xml:space="preserve"><value>Hiirepalli või pöördketta jaoks, mis teatab, kui kaugele see pöörati. Sisselülitatuna hoiab telg asendit nagu Hiire liikumine ja kasutab liikumissätteid. SDL loeb üldist kontrollerit DirectInput-i kaudu, mis loeb iga telje asendina, seega see lüliti ütleb, millised teljed nii liiguvad.</value></data>
   <data name="Mapping_MouseTravelCounts_Centimeters" xml:space="preserve"><value>{0}, {1} cm</value></data>
   <data name="Mapping_Preview" xml:space="preserve"><value>Eelvaade</value></data>
   <data name="Mapping_Preview_Tooltip" xml:space="preserve"><value>Näitab, kuidas see rühm järgib teie enda hiirt. Midagi ei vastendata, kuni te seda ei vali.</value></data>
@@ -3964,8 +3964,8 @@ PadForge ei saanud üksikasju faili crash.log kirjutada kausta, kus asub PadForg
   <data name="Pad_Shift_BaseTabLabel" xml:space="preserve"><value>Põhikiht</value></data>
   <data name="Pad_Shift_DialogTitle" xml:space="preserve"><value>Shift-kiht</value></data>
   <data name="Pad_Shift_BaseConfigTitle" xml:space="preserve"><value>Seadista põhikiht</value></data>
-  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Põhikihi nimi, ikoon ja värv Shift-kihi väljalennul ja kihtide reas.</value></data>
-  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Põhikihi nimi, ikoon ja värv Shift-kihi väljalennul ja kihtide reas ning see, kui kaua hüpikpaan neid näitab.</value></data>
+  <data name="Pad_Shift_BaseSubtitle" xml:space="preserve"><value>Põhikihi nimi, ikoon ja värv Shift-kihi hüpikpaanil ja kihtide reas.</value></data>
+  <data name="Pad_Shift_BaseSubtitle_Flyout" xml:space="preserve"><value>Põhikihi nimi, ikoon ja värv Shift-kihi hüpikpaanil ja kihtide reas ning see, kui kaua hüpikpaan neid näitab.</value></data>
   <data name="Pad_Shift_LayerName" xml:space="preserve"><value>Kihi nimi</value></data>
   <data name="Pad_Shift_NameLabel" xml:space="preserve"><value>Nimi</value></data>
   <data name="Pad_Shift_HeldWith" xml:space="preserve"><value>Hoitakse sisendiga</value></data>
@@ -4041,7 +4041,7 @@ PadForge ei saanud üksikasju faili crash.log kirjutada kausta, kus asub PadForg
 
   <data name="Pad_Wheel_RotationRange" xml:space="preserve"><value>Pöördenurga vahemik</value></data>
   <data name="Pad_Wheel_SetRotationRange" xml:space="preserve"><value>Määra pöördenurga vahemik</value></data>
-  <data name="Pad_Wheel_SetRotationRangeTooltip" xml:space="preserve"><value>Eemalda see märge, et jätta vahemik rooli ja selle enda tarkvara otsustada. PadForge ei saada siis roolile ühtegi vahemikku.</value></data>
+  <data name="Pad_Wheel_SetRotationRangeTooltip" xml:space="preserve"><value>Eemaldage see märge, et jätta vahemik rooli ja selle enda tarkvara otsustada. PadForge ei saada siis roolile ühtegi vahemikku.</value></data>
   <data name="Pad_Wheel_Autocenter" xml:space="preserve"><value>Automaatse tsentreerimise tugevus</value></data>
   <data name="Pad_Wheel_RpmLeds" xml:space="preserve"><value>Käiguvahetuse pöörete LED-id</value></data>
   <data name="Pad_Steering_Header" xml:space="preserve"><value>Roolimine</value></data>
@@ -4330,7 +4330,7 @@ PadForge ei saanud üksikasju faili crash.log kirjutada kausta, kus asub PadForg
   <data name="Pad_Audio_Packages_PickSounds" xml:space="preserve"><value>Valige paketi helifailid</value></data>
   <data name="Menu_Binding_Macro" xml:space="preserve"><value>Makro</value></data>
   <data name="Menu_MacroPicker_Tip" xml:space="preserve"><value>Makro, mille see lahter käivitab. Lahtri käivitamisel kehtib makro enda käivitusrežiim.</value></data>
-  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menüü, mille see lahter avab. See menüü sulgub ja valitud menüü avaneb, nagu oleks vajutatud selle Avamise sisendit. Valitud menüü sulgub oma sätete järgi. Kuni selle kiht pole aktiivne, ei tee lahter midagi.</value></data>
+  <data name="Menu_OpenMenuPicker_Tip" xml:space="preserve"><value>Menüü, mille see lahter avab. See menüü sulgub ja valitud menüü avaneb, nagu oleks vajutatud selle Avamise sisendit. Valitud menüü sulgub oma sätete järgi. Kuni selle kiht pole aktiivne, ei tee lahter midagi. Radiaalne ring, Puuteruudustik või Kiirriba avaneb ainult siis, kui mõni selle pesa seade saab seda juhtida.</value></data>
   <data name="Menu_ChooseIcon_Tip" xml:space="preserve"><value>Valige selle lahtri ikoon: emotikon, ikoonipaketi kirje või pildifail.</value></data>
   <data name="Menu_Icon_None" xml:space="preserve"><value>Ikoon puudub</value></data>
   <data name="Menu_Icon_PickTitle" xml:space="preserve"><value>Vali ikoon</value></data>
@@ -4511,7 +4511,7 @@ PadForge ei saanud üksikasju faili crash.log kirjutada kausta, kus asub PadForg
   <data name="About_MsExtensions" xml:space="preserve"><value>Microsoft.Extensions Abstractions</value></data>
   <data name="About_MsExtensionsDesc" xml:space="preserve"><value>Microsoft.Extensions.AI.Abstractions, Logging.Abstractions ja DependencyInjection.Abstractions, millele MCP C# SDK tugineb, autor Microsoft.</value></data>
   <data name="About_RemotePlayRefs" xml:space="preserve"><value>Kaugmängu viited</value></data>
-  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Kuidas Kaugmäng saadab pilti ja heli, võtab vastu sisendit ja loob ühenduse, loetud projektidest Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ja selle nICEr (BSD-3-Clause), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) ja ZeroTier (MPL-2.0). Ainult dokumentatsioon, koodi ei levitata.</value></data>
+  <data name="About_RemotePlayRefsDesc" xml:space="preserve"><value>Kuidas Kaugmäng saadab pilti ja heli, võtab vastu sisendit ja loob ühenduse, loetud projektidest Android (Apache-2.0), BoringSSL (Apache-2.0), Chromium (BSD-3-Clause), displayrecorder (MIT), FFmpeg (LGPL-2.1-or-later), Firefox (MPL-2.0) ja selle nICEr (BSD-3-Clause), Intel Media Driver (MIT), libdatachannel (MPL-2.0), libinput (MIT), libjuice (MPL-2.0), libpeer (MIT), libsrtp (BSD-3-Clause), libwebrtc (BSD-3-Clause), Mesa (MIT), Moonlight (GPL-3.0), noVNC (MPL-2.0), OBS Studio (GPL-2.0-or-later), Pion Interceptor (MIT), QEMU (GPL-2.0), Selkies (MPL-2.0), SharpSRTP (MIT), spice-gtk (LGPL-2.1-or-later), Sunshine (GPL-3.0), WebKit (BSD-2-Clause) ja ZeroTier (MPL-2.0). Ainult dokumentatsioon, koodi ei levitata.</value></data>
   <data name="About_RivaTunerRefs" xml:space="preserve"><value>RivaTuner viited</value></data>
   <data name="About_RivaTunerRefsDesc" xml:space="preserve"><value>Programmi RivaTuner Statistics Server kaudu kuvatavad ülekatted, kirjutatud RivaTuner SDK faili RTSSSharedMemory.h paigutuses (litsentsi pole avaldatud), nii nagu neid kirjutavad CapFrameX (MIT) ja RTSSSharedMemoryNET (LGPL-3.0) ning nii nagu neid juhivad Handheld Companion ja steam-deck-tools (CC BY-NC-SA 4.0). Ainult dokumentatsioon, koodi ei levitata.</value></data>
   <data name="About_SignerRefs" xml:space="preserve"><value>Programmi allkirjastaja viited</value></data>
@@ -4788,7 +4788,7 @@ PadForge ei saanud üksikasju faili crash.log kirjutada kausta, kus asub PadForg
   <data name="MacroAction_SwitchLayer_Format" xml:space="preserve"><value>Lülitu kihile {0}</value></data>
   <data name="Macro_SwitchLayer_Hint" xml:space="preserve"><value>Viib selle pesa valitud Shift-kihile. Kiht jääb aktiivseks kuni järgmise vahetuse, lukustus- või tsükliaktivaatori või profiili vahetamiseni. Valik Põhikiht viib tagasi põhikihti. Määrake see makro ülal mõnele kihile, et sama nupp viiks igas kihis erinevasse kohta.</value></data>
   <data name="MacroAction_OpenMenu_Format" xml:space="preserve"><value>Ava menüü: {0}</value></data>
-  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Avab ühe selle pesa menüü, nagu oleks vajutatud selle Avamise sisendit. Selles pesas avatud olnud menüü sulgub ja uus sulgub oma sätete järgi. Kuni selle kiht pole aktiivne, ei juhtu midagi.</value></data>
+  <data name="Macro_OpenMenu_Hint" xml:space="preserve"><value>Avab ühe selle pesa menüü, nagu oleks vajutatud selle Avamise sisendit. Selles pesas avatud olnud menüü sulgub ja uus sulgub oma sätete järgi. Kuni selle kiht pole aktiivne, ei juhtu midagi. Radiaalne ring, Puuteruudustik või Kiirriba avaneb ainult siis, kui mõni selle pesa seade saab seda juhtida.</value></data>
   <data name="Pad_Lighting_GuideLed" xml:space="preserve"><value>Guide-nupu LED</value></data>
   <data name="Pad_GuideLed_FoldHint" xml:space="preserve"><value>Guide- või Home-nupu hõõgus</value></data>
   <data name="Pad_Lighting_GuideLed_Subtitle" xml:space="preserve"><value>Helendava Guide- või Home-nupu heledus. Xbox One ja uuemad kontrollerid aktsepteerivad seda USB kaudu. 2015. aasta Steam Controller aktsepteerib seda iga ühenduse kaudu ja kõigil Steam Controlleritel on ühine heledus. Switch Pro kontrollerid ja parempoolsed Joy-Con-kontrollerid (eraldi, paaris või laadimishoidikus) aktsepteerivad seda iga ühenduse kaudu.</value></data>
@@ -5168,7 +5168,7 @@ PadForge ei saanud üksikasju faili crash.log kirjutada kausta, kus asub PadForg
   <data name="Menu_Binding_None" xml:space="preserve"><value>Puudub</value></data>
   <data name="Menu_Binding_Key" xml:space="preserve"><value>Klaviatuuri klahv</value></data>
   <data name="Menu_Binding_Button" xml:space="preserve"><value>Kontrolleri nupp</value></data>
-  <data name="Menu_Style_Tip" xml:space="preserve"><value>Radiaalne ring valib lahtri suuna järgi, nagu relvaratas. Puuteruudustik valib lahtri asukoha järgi: kus sõrm plaadil asub või kuhu kang osutab.</value></data>
+  <data name="Menu_Style_Tip" xml:space="preserve"><value>Radiaalne ring valib lahtri suuna järgi, nagu relvaratas. Puuteruudustik valib lahtri asukoha järgi: kus sõrm plaadil asub või kuhu kang osutab. Kiirriba näitab lahtrite rida, liigub mööda seda ja käivitab valitud lahtri, iga toiming oma juhtelemendiga.</value></data>
   <data name="Menu_HostInput_Tip" xml:space="preserve"><value>Sisend, mille neli suunda täidavad selle riba tühjad juhtelemendid, loetakse pesale määratud füüsilistest kontrolleritest. Alla näitab või peidab riba, vasakule ja paremale liigutakse mööda riba ning üles käivitab valitud lahtri. Kang või puuteplaadil sõrm loetakse arvesse, kui see on rakendumise surnud tsoonist kaugemal, puuteplaadil aga ainult klõpsamise ajal. Kohandatud teljed ei täida ühtegi.</value></data>
   <data name="Menu_HostHalf_Tip" xml:space="preserve"><value>Piira see menüü puuteplaadi ühe poolega, et kaks menüüd saaksid plaati jagada.</value></data>
   <data name="Menu_FireMode_Tip" xml:space="preserve"><value>Millal esiletõstetud lahter oma sidumise käivitab. Iga valik on allpool selgitatud.</value></data>
@@ -5623,7 +5623,7 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Menu_Fire_ClickRelease_LayerHold_Desc" xml:space="preserve"><value>Käivitub üks kord klõpsusisendi vabastamisel. Kui pind vabaneb samal hetkel, käivitatakse eelmine valik.</value></data>
   <data name="Menu_Fire_TouchRelease_LayerHold_Desc" xml:space="preserve"><value>Käivitub üks kord, kui tõstate sõrme või viite kangi tagasi rakendumise surnud tsooni sisse, kusjuures menüü jääb avatuks. Kihist lahkumine kinnitab ka veel juhitava valiku.</value></data>
   <data name="Menu_Fire_Always_LayerHold_Desc" xml:space="preserve"><value>Hoiab sidumist, kuni selle lahter on esile tõstetud. Radiaalne keskosa võib käivituda kohe, kui kiht avaneb.</value></data>
-  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>Suunavajutused liiguvad lahtrite vahel ja käivitavad iga uue valitud lahtri. See kiirriba käitumine ei kasuta käivitusrežiimi ega klõpsusisendit.</value></data>
+  <data name="Menu_Fire_ButtonPairGrid_Desc" xml:space="preserve"><value>Suunavajutused liiguvad lahtrite vahel ja käivitavad iga uue valitud lahtri, kasutamata käivitusrežiimi ega klõpsusisendit. Stiil Kiirriba liigub lahtrite vahel käivitamata ja käivitab oma juhtelemendiga Käivita.</value></data>
   <data name="Settings_FlydigiEnhanced" xml:space="preserve"><value>Flydigi täiustatud protokoll</value></data>
   <data name="Settings_FlydigiEnhancedTooltip" xml:space="preserve"><value>Lubab toetatud Flydigi kontrolleritel lisanupud ja liikumisandurid.</value></data>
   <data name="Flydigi_ServiceWarning_Format" xml:space="preserve"><value>Flydigi tarkvara töötab: {0}. See suhtleb kontrolleriga liidese kaudu, mida PadForge kasutab. Kui see kontroller kaob ja ühendub uuesti, peatage see tarkvara PadForge kasutamise ajaks.</value></data>
@@ -5921,15 +5921,15 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="KeyboardScreens_Status_ArxNotRunning" xml:space="preserve"><value>käivita Logitech Gaming Software</value></data>
   <data name="KeyboardScreens_Status_ArxWaiting" xml:space="preserve"><value>ootab telefoni rakendusega Arx Control</value></data>
   <data name="KeyboardScreens_Status_ArxOnPhone" xml:space="preserve"><value>telefonis</value></data>
-  <data name="KeyboardScreens_Status_Strike7NoLibrary" xml:space="preserve"><value>vajab faili Strike7API.dll, seega laadi see alla või vali koopia</value></data>
+  <data name="KeyboardScreens_Status_Strike7NoLibrary" xml:space="preserve"><value>vajab faili Strike7API.dll, seega laadige see alla või valige koopia</value></data>
   <data name="KeyboardScreens_Status_Strike7Changed" xml:space="preserve"><value>allalaaditud Strike7API.dll on muutunud, seega laadi see uuesti alla</value></data>
   <data name="KeyboardScreens_Status_Strike7NeedsRuntime" xml:space="preserve"><value>vajab Microsofti Visual C++ 2008 käituskeskkonda</value></data>
   <data name="KeyboardScreens_Status_Strike7LoadFailed" xml:space="preserve"><value>Strike7API.dll ei laadunud</value></data>
-  <data name="KeyboardScreens_Status_Strike7NotRunning" xml:space="preserve"><value>käivita S.T.R.I.K.E. 7 tarkvara</value></data>
-  <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>vali V.E.N.O.M. ekraanil PadForge</value></data>
+  <data name="KeyboardScreens_Status_Strike7NotRunning" xml:space="preserve"><value>käivitage S.T.R.I.K.E. 7 tarkvara</value></data>
+  <data name="KeyboardScreens_Status_Strike7Waiting" xml:space="preserve"><value>valige V.E.N.O.M. ekraanil PadForge</value></data>
   <data name="KeyboardScreens_Status_Strike7Showing" xml:space="preserve"><value>V.E.N.O.M. ekraanil</value></data>
   <data name="KeyboardScreens_Status_NotFound" xml:space="preserve"><value>ekraani ei leitud</value></data>
-  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, ootab valgusriba värvi</value></data>
+  <data name="KeyboardScreens_Status_NoLightbar_Format" xml:space="preserve"><value>{0}, valgusriba värvi pole</value></data>
   <data name="KeyboardScreens_Status_NoPicture_Format" xml:space="preserve"><value>{0}, pilti pole valitud</value></data>
   <data name="KeyboardScreens_LgsShared_Format" xml:space="preserve"><value>Kui Logitech Gaming Software töötab, näitab iga seda liiki ekraan seadme {0} jaoks määratud pilti.</value></data>
   <data name="DeviceType_KeyboardScreenKeys" xml:space="preserve"><value>Klaviatuuri ekraan</value></data>
@@ -6007,16 +6007,16 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Falcon_Status_Arm64" xml:space="preserve"><value>Force Dimensioni teek töötab ainult PadForge'i x64-versioonis.</value></data>
   <data name="Falcon_Status_LoadFailed" xml:space="preserve"><value>Leiti dhd64.dll, kuid seda ei õnnestunud laadida.</value></data>
   <data name="Falcon_Status_NotLibrary" xml:space="preserve"><value>See dhd64.dll ei ole Force Dimensioni teek, mida PadForge ootab.</value></data>
-  <data name="Falcon_Status_NoSdk" xml:space="preserve"><value>Selles arvutis pole Force Dimension SDK-d. Hangi see Force Dimensioni allalaadimislehelt või vali selle dhd64.dll.</value></data>
+  <data name="Falcon_Status_NoSdk" xml:space="preserve"><value>Selles arvutis pole Force Dimension SDK-d. Hankige see Force Dimensioni allalaadimislehelt või valige selle dhd64.dll.</value></data>
   <data name="Falcon_Status_Home" xml:space="preserve"><value>tõmba käepide lõpuni välja ja suru siis lõpuni sisse, et seade oma asendi tuvastaks</value></data>
   <data name="Falcon_Status_Rate_Format" xml:space="preserve"><value>töötab sagedusel {0:0.0} kHz</value></data>
   <data name="Falcon_Status_Open" xml:space="preserve"><value>avatud</value></data>
-  <data name="Falcon_Status_InUse" xml:space="preserve"><value>Falcon on avatud mõnes teises programmis, näiteks FalconJoyForce'is või Force Dimensioni enda tööriistades. Sulge see seal.</value></data>
-  <data name="Falcon_Status_OtherDriver_Format" xml:space="preserve"><value>Falcon kasutab teist draiverit ({0}), mistõttu Force Dimensioni teek ei saa seda avada. Uuenda seadmehalduris Falconi draiver kaustast drivers\usb Force Dimensioni SDK kaustas.</value></data>
-  <data name="Falcon_Status_OwnDriverNotOpen_Format" xml:space="preserve"><value>Falcon kasutab Force Dimensioni draiverit ja Force Dimensioni teek ei saanud seda avada: {0}. Kontrolli selle toidet ja USB-kaablit.</value></data>
+  <data name="Falcon_Status_InUse" xml:space="preserve"><value>Falcon on avatud mõnes teises programmis, näiteks FalconJoyForce'is või Force Dimensioni enda tööriistades. Sulgege see seal.</value></data>
+  <data name="Falcon_Status_OtherDriver_Format" xml:space="preserve"><value>Falcon kasutab teist draiverit ({0}), mistõttu Force Dimensioni teek ei saa seda avada. Uuendage seadmehalduris Falconi draiver kaustast drivers\usb Force Dimensioni SDK kaustas.</value></data>
+  <data name="Falcon_Status_OwnDriverNotOpen_Format" xml:space="preserve"><value>Falcon kasutab Force Dimensioni draiverit ja Force Dimensioni teek ei saanud seda avada: {0}. Kontrollige selle toidet ja USB-kaablit.</value></data>
   <data name="Falcon_Status_NoDriver" xml:space="preserve"><value>Falcon on ühendatud, kuid ilma draiverita. Nupp Installi Falcon-draiver annab sellele Force Dimensioni draiveri.</value></data>
-  <data name="Falcon_Status_NoDriverNoPackage" xml:space="preserve"><value>Falcon on ühendatud, kuid ilma draiverita, ja SDK kaustas pole draiveripaketti, mida talle anda. Installi Force Dimensioni SDK uuesti.</value></data>
-  <data name="Falcon_Status_NotFound" xml:space="preserve"><value>Falconit ei leitud. Ühenda selle toide ja USB-kaabel.</value></data>
+  <data name="Falcon_Status_NoDriverNoPackage" xml:space="preserve"><value>Falcon on ühendatud, kuid ilma draiverita, ja SDK kaustas pole draiveripaketti, mida talle anda. Installige Force Dimensioni SDK uuesti.</value></data>
+  <data name="Falcon_Status_NotFound" xml:space="preserve"><value>Falconit ei leitud. Ühendage selle toide ja USB-kaabel.</value></data>
   <data name="Falcon_PickLibrary" xml:space="preserve"><value>Vali dhd64.dll…</value></data>
   <data name="Falcon_PickLibrary_Tooltip" xml:space="preserve"><value>Laadib selle Force Dimensioni teegi koopia mis tahes teise asemel. Teisel koopial avatud Falcon suletakse ja avatakse uuesti sellel. SDK installitud koopiad leitakse ka ilma selleta.</value></data>
   <data name="Falcon_LibraryFilter" xml:space="preserve"><value>dhd64.dll|dhd64.dll|Teegid (*.dll)|*.dll</value></data>
@@ -6024,13 +6024,13 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Falcon_InstallDriver" xml:space="preserve"><value>Installi Falcon-draiver</value></data>
   <data name="Falcon_InstallDriver_Tooltip" xml:space="preserve"><value>Installib Force Dimensioni draiveri SDK kaustast Falconile, millel seda pole. Windows võib enne küsida, kas Force Dimensionit usaldada.</value></data>
   <data name="Falcon_OpenDownload" xml:space="preserve"><value>Hangi Force Dimensioni SDK</value></data>
-  <data name="Falcon_OpenDownload_Tooltip" xml:space="preserve"><value>Avab Force Dimensioni SDK allalaadimislehe sinu brauseris. PadForge laadib sinu installitud SDK ega sisalda sellest midagi.</value></data>
+  <data name="Falcon_OpenDownload_Tooltip" xml:space="preserve"><value>Avab Force Dimensioni SDK allalaadimislehe teie brauseris. PadForge laadib teie installitud SDK ega sisalda sellest midagi.</value></data>
   <data name="Falcon_Reach_Format" xml:space="preserve"><value>Ulatus: {0:0} mm vasakule-paremale, {1:0} mm üles-alla, {2:0} mm sisse-välja.</value></data>
-  <data name="Falcon_Calibrate_NotOpen" xml:space="preserve"><value>Kalibreerimiseks peab see Falcon olema avatud. Lülita sätetes sisse Juhi seadet Novint Falcon ja ühenda Falcon.</value></data>
+  <data name="Falcon_Calibrate_NotOpen" xml:space="preserve"><value>Kalibreerimiseks peab see Falcon olema avatud. Lülitage sätetes sisse Juhi seadet Novint Falcon ja ühendage Falcon.</value></data>
   <data name="Falcon_Calibrate_Running" xml:space="preserve"><value>Liiguta käepidet ulatuse igasse servasse…</value></data>
   <data name="Falcon_Calibrate_Done_Format" xml:space="preserve"><value>Kalibreeritud. {0}</value></data>
   <data name="Falcon_Calibrate_Partial_Format" xml:space="preserve"><value>Mõned teljed ei liikunud piisavalt kaugele ja säilitavad vana ulatuse. {0}</value></data>
-  <data name="Falcon_Calibrate_TooSmall" xml:space="preserve"><value>Käepide ei liikunud piisavalt kaugele, mistõttu ulatus jääb samaks. Liiguta seda mõõtmise ajal igasse servasse.</value></data>
+  <data name="Falcon_Calibrate_TooSmall" xml:space="preserve"><value>Käepide ei liikunud piisavalt kaugele, mistõttu ulatus jääb samaks. Liigutage seda mõõtmise ajal igasse servasse.</value></data>
   <data name="Falcon_Calibrate_Closed" xml:space="preserve"><value>Falcon suleti enne mõõtmise lõppu.</value></data>
   <data name="Settings_Falcon_Title" xml:space="preserve"><value>Novint Falcon</value></data>
   <data name="Settings_Falcon_Desc" xml:space="preserve"><value>Mängib mänge Novint Falconiga Force Dimensioni SDK kaudu, mille installite Force Dimensioni lehelt. Käepide on kang, haarde neli nuppu on nupud ja PadForge annab mängu vibratsiooni ja efektid käepidemele edasi jõuna. Falconi tunnetuse määrab kaart Novint Falcon iga kontrolleri jaotises Värin ja haptika.</value></data>
@@ -6038,11 +6038,11 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Settings_FalconTooltip" xml:space="preserve"><value>Avab iga Falconi Force Dimensioni dhd64.dll kaudu. Avatud Falcon kuulub ainult PadForge'ile, nii et FalconJoyForce ja Force Dimensioni tööriistad ei saa seda avada, kui see on sisse lülitatud. Väljalülitatuna sulgeb PadForge kõik Falconid.</value></data>
   <data name="Status_FalconLibraryPicked_Format" xml:space="preserve"><value>Falconi teegiks on määratud {0}. PadForge laadib selle mõne sekundi jooksul ja teisel koopial avatud Falcon avatakse uuesti sellel.</value></data>
   <data name="Status_InstallingFalconDriver" xml:space="preserve"><value>Installitakse Force Dimensioni Falcon-draiverit…</value></data>
-  <data name="Status_FalconDriverPackageMissing_Format" xml:space="preserve"><value>Force Dimensioni Falcon-draiveripakett või selle kataloog puudub: {0}. Installi Force Dimensioni SDK uuesti.</value></data>
+  <data name="Status_FalconDriverPackageMissing_Format" xml:space="preserve"><value>Force Dimensioni Falcon-draiveripakett või selle kataloog puudub: {0}. Installige Force Dimensioni SDK uuesti.</value></data>
   <data name="Status_FalconNotPluggedIn" xml:space="preserve"><value>Ühtegi Falconit pole ühendatud.</value></data>
   <data name="Status_FalconOnAnotherDriver_Format" xml:space="preserve"><value>Falcon kasutab teist draiverit ({0}), mistõttu PadForge jätab selle rahule. Seadmehalduris saab selle Force Dimensioni draiveriks muuta.</value></data>
-  <data name="Status_FalconDriverDeclined" xml:space="preserve"><value>Windows ei installinud Force Dimensioni draiverit. Kui Windows küsib, kas Force Dimensionit usaldada, vali Installi.</value></data>
-  <data name="Status_FalconDriverNotBound" xml:space="preserve"><value>Draiver on installitud, kuid Falcon pole sellele üle läinud. Eemalda Falcon ja ühenda see uuesti.</value></data>
+  <data name="Status_FalconDriverDeclined" xml:space="preserve"><value>Windows ei installinud Force Dimensioni draiverit. Kui Windows küsib, kas Force Dimensionit usaldada, valige Installi.</value></data>
+  <data name="Status_FalconDriverNotBound" xml:space="preserve"><value>Draiver on installitud, kuid Falcon pole sellele üle läinud. Eemaldage Falcon ja ühendage see uuesti.</value></data>
   <data name="Pad_Falcon_Header" xml:space="preserve"><value>Novint Falcon</value></data>
   <data name="Pad_More_Falcon" xml:space="preserve"><value>Tagasilöök, raputus, toestus, eelpinge, raskus</value></data>
   <data name="Pad_Falcon_Description" xml:space="preserve"><value>PadForge arvutab Falconi käepidemele mõjuvad jõud umbes tuhat korda sekundis, lähtudes käepideme asukohast ja sellest, mida mäng esitab. Need sätted kuuluvad sellele pesale.</value></data>
@@ -6054,7 +6054,7 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Pad_Falcon_Spring" xml:space="preserve"><value>Tsentreeriv vedru</value></data>
   <data name="Pad_Falcon_ResetSpring" xml:space="preserve"><value>Lähtesta tsentreeriv vedru</value></data>
   <data name="Pad_Falcon_KickButton" xml:space="preserve"><value>Tagasilöögi nupp</value></data>
-  <data name="Pad_Falcon_KickButton_Tooltip" xml:space="preserve"><value>Kuni see haardenupp on all ja veel veerand sekundit pärast seda annab mängu vibratsioon käepidemele tagasilöögi sinu poole. Muul ajal vibratsioon raputab käepidet.</value></data>
+  <data name="Pad_Falcon_KickButton_Tooltip" xml:space="preserve"><value>Kuni see haardenupp on all ja veel veerand sekundit pärast seda annab mängu vibratsioon käepidemele tagasilöögi teie poole. Muul ajal vibratsioon raputab käepidet.</value></data>
   <data name="Pad_Falcon_Button1" xml:space="preserve"><value>Nupp 1</value></data>
   <data name="Pad_Falcon_Button2" xml:space="preserve"><value>Nupp 2</value></data>
   <data name="Pad_Falcon_Button3" xml:space="preserve"><value>Nupp 3</value></data>
@@ -6075,11 +6075,11 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Pad_Falcon_NewtonsUnit" xml:space="preserve"><value>N</value></data>
   <data name="Pad_Falcon_ResetForceCap" xml:space="preserve"><value>Lähtesta jõupiir</value></data>
   <data name="Falcon_Calibrate" xml:space="preserve"><value>Kalibreeri ulatus</value></data>
-  <data name="Falcon_Calibrate_Tooltip" xml:space="preserve"><value>Mõõdab, kui kaugele käepide liigub. Liiguta seda ulatuse igasse serva neli sekundit, kui mõõtmine kestab. Jõud on selle ajal välja lülitatud.</value></data>
+  <data name="Falcon_Calibrate_Tooltip" xml:space="preserve"><value>Mõõdab, kui kaugele käepide liigub. Liigutage seda ulatuse igasse serva neli sekundit, kui mõõtmine kestab. Jõud on selle ajal välja lülitatud.</value></data>
   <data name="DeviceType_GameTelemetry" xml:space="preserve"><value>Mängu telemeetria</value></data>
   <data name="DeviceType_TwitchChat" xml:space="preserve"><value>Twitch'i vestlus</value></data>
   <data name="Dashboard_GameTelemetry" xml:space="preserve"><value>Mängu telemeetria</value></data>
-  <data name="Dashboard_GameTelemetryDescription" xml:space="preserve"><value>Toob võidusõidumängude saadetava telemeetria ja Assetto Corsa ühismälu seadmete lehe reale Mängu telemeetria. Vastenda selle kiirust, pedaale ja käike nagu mis tahes sisendit, käivita nendega makrosid või testi neid kohandatud avaldises. Kuulamise ajal loevad rooli käiguvahetuse pöörete LED-id mängu andmeid samuti siit.</value></data>
+  <data name="Dashboard_GameTelemetryDescription" xml:space="preserve"><value>Toob võidusõidumängude saadetava telemeetria ja Assetto Corsa ühismälu seadmete lehe reale Mängu telemeetria. Vastendage selle kiirust, pedaale ja käike nagu mis tahes sisendit, käivitage nendega makrosid või testige neid kohandatud avaldises. Kuulamise ajal loevad rooli käiguvahetuse pöörete LED-id mängu andmeid samuti siit.</value></data>
   <data name="Dashboard_EnableGameTelemetry" xml:space="preserve"><value>Kuula mängu telemeetriat</value></data>
   <data name="Dashboard_GameTelemetryGame" xml:space="preserve"><value>Mäng</value></data>
   <data name="Dashboard_GameTelemetryGame_Tooltip" xml:space="preserve"><value>Automaattuvastus tunneb mängu ära selle pakettide järgi. Project CARS 2 ja Automobilista 2 või veokisimulaatorite valimine määrab ka pordi, kuhu need mängud alati saadavad.</value></data>
@@ -6090,7 +6090,7 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Dashboard_GameTelemetryFullSpeed_Tooltip" xml:space="preserve"><value>Kiirus, mis viib kiiruse telje lõpuni.</value></data>
   <data name="Dashboard_GameTelemetryFormats" xml:space="preserve"><value>Kohandatud vormingud…</value></data>
   <data name="Dashboard_GameTelemetryFormats_Tooltip" xml:space="preserve"><value>Kirjeldab väljade kaupa pakette mängust, mida PadForge ei tunne.</value></data>
-  <data name="Dashboard_GameTelemetryFooter" xml:space="preserve"><value>Lülita igas mängus telemeetria väljund sisse ja suuna see sellele arvutile ja pordile. F1, Codemasters'i mängud ja EA SPORTS WRC kasutavad vaikimisi porti 20777, Project CARS 2 ja Automobilista 2 alati porti 5606 ning MrHokss'i veokisimulaatorite plugin porti 49001. Assetto Corsa ja ACC ei vaja porti.</value></data>
+  <data name="Dashboard_GameTelemetryFooter" xml:space="preserve"><value>Lülitage igas mängus telemeetria väljund sisse ja suunake see sellele arvutile ja pordile. F1, Codemasters'i mängud ja EA SPORTS WRC kasutavad vaikimisi porti 20777, Project CARS 2 ja Automobilista 2 alati porti 5606 ning MrHokss'i veokisimulaatorite pistikprogramm porti 49001. Assetto Corsa ja ACC ei vaja porti.</value></data>
   <data name="TwitchChat_AnyCommand" xml:space="preserve"><value>Mis tahes käsk</value></data>
   <data name="Dashboard_TwitchChat" xml:space="preserve"><value>Twitch'i vestlus</value></data>
   <data name="Dashboard_TwitchChatDescription" xml:space="preserve"><value>Laske oma voogu vaatavatel inimestel mängida, tippides selle vestlusse. PadForge loeb vestlust sisse logimata ega postita sinna kunagi.</value></data>
@@ -6104,11 +6104,11 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="TwitchChat_Approval_Viewers" xml:space="preserve"><value>Teie, teie moderaatorid või kaks teist vaatajat</value></data>
   <data name="TwitchChat_Pause" xml:space="preserve"><value>Paus</value></data>
   <data name="TwitchChat_Resume" xml:space="preserve"><value>Jätka</value></data>
-  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Peatab käsu mängimise, tühjendab järjekorra ja eirab vestluskäske, kuni jätkate.</value></data>
+  <data name="TwitchChat_Pause_Tooltip" xml:space="preserve"><value>Peatab käsu täitmise, tühjendab järjekorra ja eirab vestluskäske, kuni jätkate.</value></data>
   <data name="TwitchChat_Skip" xml:space="preserve"><value>Jäta vahele</value></data>
-  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Peatab käsu mängimise. Järjekorras järgmine algab.</value></data>
+  <data name="TwitchChat_Skip_Tooltip" xml:space="preserve"><value>Peatab käsu täitmise. Järjekorras järgmine algab.</value></data>
   <data name="TwitchChat_ClearLine" xml:space="preserve"><value>Tühjenda rida</value></data>
-  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Loobub järjekorras ootavatest käskudest. Mängitav lõpetab.</value></data>
+  <data name="TwitchChat_ClearLine_Tooltip" xml:space="preserve"><value>Loobub järjekorras ootavatest käskudest. Täidetav käsk viiakse lõpuni.</value></data>
   <data name="TwitchChat_EndClaim" xml:space="preserve"><value>Lõpeta nõue</value></data>
   <data name="TwitchChat_EndClaim_Tooltip" xml:space="preserve"><value>Lõpetab ainujuhtimise, mille vaataja käsuga !claim võttis.</value></data>
   <data name="TwitchChat_Status_NoChannel" xml:space="preserve"><value>Sisestage oma kanali nimi.</value></data>
@@ -6119,7 +6119,7 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="TwitchChat_Status_Paused" xml:space="preserve"><value>Peatatud.</value></data>
   <data name="Dashboard_TwitchChatDisplay" xml:space="preserve"><value>Lisage see aadress brauseriallikana rakendusse OBS.</value></data>
   <data name="Dashboard_TwitchChatDisplayOff" xml:space="preserve"><value>Pilt vajab Veebikontrollerit ja selle tavalist HTTP aadressi. Lülitage Veebikontrolleri lehel jaotises Rohkem sisse Paku ka tavalist HTTP-d. Ainult see arvuti piisab OBS jaoks sellel arvutil.</value></data>
-  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Vaatajad vahetavad käsuga !claim järjekorda ja jätavad käsu vahele käsuga !skip. Uusimad 20 käsku ootavad järjekorras ja käsk mängib kuni 10 sekundit.</value></data>
+  <data name="Dashboard_TwitchChatFooter" xml:space="preserve"><value>Vaatajad vahetavad käsuga !claim järjekorda ja jätavad käsu vahele käsuga !skip. Uusimad 20 käsku ootavad järjekorras ja käsk kestab kuni 10 sekundit.</value></data>
   <data name="TwitchChat_ManageButton" xml:space="preserve"><value>Halda vestluskäske</value></data>
   <data name="TwitchChat_DialogTitle" xml:space="preserve"><value>Vestluskäsud</value></data>
   <data name="TwitchChat_DialogSubtitle" xml:space="preserve"><value>Iga sõna on Twitch'i vestluse rea nupp. Vaataja tipib selle hüüumärgiga.</value></data>
@@ -6217,7 +6217,7 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="MacroAction_Type_TriggerEffect" xml:space="preserve"><value>Adaptiivse päästiku efekt</value></data>
   <data name="MacroAction_Type_TriggerEffectStop" xml:space="preserve"><value>Peata adaptiivse päästiku efekt</value></data>
   <data name="MacroAction_TriggerEffect_Tooltip" xml:space="preserve"><value>Esitab DualSense'i adaptiivse päästiku efekti selle pesa päästikutel. Efektid on needsamad, mida DSX-i mängumodid saadavad.</value></data>
-  <data name="MacroAction_TriggerEffectStop_Tooltip" xml:space="preserve"><value>Lõpetab adaptiivse päästiku efekti, mida makro hoiab valitud päästikul. Kasuta seda koos efektiga, mis kestab peatamiseni.</value></data>
+  <data name="MacroAction_TriggerEffectStop_Tooltip" xml:space="preserve"><value>Lõpetab adaptiivse päästiku efekti, mida makro hoiab valitud päästikul. Kasutage seda koos efektiga, mis kestab peatamiseni.</value></data>
   <data name="MacroAction_TriggerEffect_Side" xml:space="preserve"><value>Päästik</value></data>
   <data name="MacroAction_TriggerEffect_SideRight" xml:space="preserve"><value>Parem (R2)</value></data>
   <data name="MacroAction_TriggerEffect_SideLeft" xml:space="preserve"><value>Vasak (L2)</value></data>
@@ -6361,15 +6361,15 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Import_Tr_Crosshair" xml:space="preserve"><value>reWASD hoiab oma sihikuid oma sätetes, mitte konfiguratsioonis. Seadistage oma sihik lehel Sihik.</value></data>
   <data name="Import_Tr_JitterShaking" xml:space="preserve"><value>Kangi värin ja värisemine ei tulnud kaasa.</value></data>
   <data name="Import_Tr_AnalogActuation" xml:space="preserve"><value>Analoogklahvide rakendumispunktid ei tulnud kaasa.</value></data>
-  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD saatis selle kontrolleri adapteri kaudu teisele seadmele. PadForge mängib seda selles arvutis ja Kaugühendus saadab selle teise arvutisse, kus töötab PadForge.</value></data>
+  <data name="Import_Tr_RemoteTarget" xml:space="preserve"><value>reWASD saatis selle kontrolleri adapteri kaudu teisele seadmele. PadForge käitab seda selles arvutis ja Kaugühendus saadab selle teise arvutisse, kus töötab PadForge.</value></data>
   <data name="Import_Tr_ThirdStick" xml:space="preserve"><value>PadForge loeb kahte kangi ja see nimetab kolmandat.</value></data>
   <data name="Import_Tr_SteeringWheel" xml:space="preserve"><value>Rooli emulatsioon ei tulnud kaasa. Vastendage rool jaotises Vastendused.</value></data>
   <data name="Import_Tr_ActionNotFound" xml:space="preserve"><value>See profiil nimetab eritoimingu, mida pole failis Actions.xml profiilide kausta kõrval: {0}</value></data>
   <data name="Import_Tr_ControllerSetting" xml:space="preserve"><value>See säte ei tulnud kaasa: {0}</value></data>
   <data name="Import_Tr_ConsumeKeys" xml:space="preserve"><value>reWASD takistas nende sisendite jõudmist Windowsi. Lülitage lehel Seadmed seadme {0} jaoks sisse Neela vastendatud sisendid, mis peatab need, mida see profiil vastendab.</value></data>
   <data name="Import_Tr_MappedKeyHeldBack" xml:space="preserve"><value>reWASD puhul jõuab {0} endiselt Windowsi, sest fail vastendab selle ilma tühistamiseta. Kui Neela vastendatud sisendid on sees, hoiab PadForge selle tagasi.</value></data>
-  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Selle alammenüüd muutusid eraldi menüüdeks. Igaüks avaneb, kui lasete kangi selle pesa peal lahti.</value></data>
-  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Kinnitab, kui kang naaseb keskele või kiht lõpeb. reWASD nuppu Apply ei kasutata.</value></data>
+  <data name="Import_Tr_RadialSubMenus" xml:space="preserve"><value>Selle alammenüüd muutusid eraldi menüüdeks. Igaüks avaneb, kui lasete selle pesa peal lahti.</value></data>
+  <data name="Import_Tr_RadialMenu" xml:space="preserve"><value>Kinnitab, kui lasete lahti või kui kiht lõpeb. reWASD nuppu Apply ei kasutata.</value></data>
   <data name="Import_Tr_SharedControllers" xml:space="preserve"><value>See fail hoiab kaht kontrollerit lahus. PadForge'is käivitab neid vastendusi mis tahes kontroller pesas.</value></data>
   <data name="Import_Tr_MoveSpeed" xml:space="preserve"><value>Liikumiskiirus või Flick ei tulnud kaasa.</value></data>
   <data name="Import_Tr_TouchpadShape" xml:space="preserve"><value>Need ei tulnud kaasa. Seadistage need jaotises Liikumine ja puude.</value></data>
@@ -6381,8 +6381,8 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Import_Tr_AbsoluteMouse" xml:space="preserve"><value>DS4Windows paigutas osuti sinna, kuhu kang osutab. PadForge'is liigutab kang osutit hoopis.</value></data>
   <data name="Import_Tr_StickBeforeRotation" xml:space="preserve"><value>{0} loeb kangi enne selle pööret. DS4Windows luges seda pärast.</value></data>
   <data name="Import_Tr_StickBeforeCurve" xml:space="preserve"><value>{0} loeb kangi nurka enne selle tsoone ja kõverat. DS4Windows luges seda pärast.</value></data>
-  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows kujundab radiaalse kangi {0} tõuke nurga järgi. PadForge'i kangikaart mängib otsest tõuget ühtmoodi ja diagonaalset teisiti.</value></data>
-  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows skaleerib güroskoobi surnud tsooni igal teljel liikumise nurga järgi. PadForge võtab kogu surnud tsooni igalt teljelt maha, seega otsene liikumine mängib ühtmoodi ja aeglane diagonaalne algab hiljem.</value></data>
+  <data name="Import_Tr_StickByAngle" xml:space="preserve"><value>DS4Windows kujundab radiaalse kangi {0} tõuke nurga järgi. PadForge'i kangikaart käsitleb otsest tõuget ühtmoodi ja diagonaalset teisiti.</value></data>
+  <data name="Import_Tr_GyroByAngle" xml:space="preserve"><value>DS4Windows skaleerib güroskoobi surnud tsooni igal teljel liikumise nurga järgi. PadForge võtab kogu surnud tsooni igalt teljelt maha, seega otsene liikumine toimib ühtmoodi ja aeglane diagonaalne algab hiljem.</value></data>
   <data name="Import_Tr_CurveOnRows" xml:space="preserve"><value>Kihid häälestavad {0} erinevalt, seega hoiab igaüks oma häälestust ja kõver tuleb kaasa lähima astmekõverana.</value></data>
   <data name="Import_Tr_DsxNumber" xml:space="preserve"><value>DSX salvestab selle kui {0} ega avalda, mida selle numbrid tähendavad.</value></data>
   <data name="Import_Tr_DsxUnit" xml:space="preserve"><value>DSX ei anna selle jaoks ühikut, seega kasutab PadForge oma.</value></data>
@@ -6642,7 +6642,7 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Menu_Keyboard_OpensWith_Caption" xml:space="preserve"><value>Mis tahes sisend sellele pesale määratud seadmel, kaasa arvatud puuteplaadi žest või menüülahter, või kaks koos hoitud sisendit. Sama sisend sulgeb klaviatuuri, kui seda ei kasuta ka mõni klaviatuuri juhtelement. Tühi tähendab, et ükski klaviatuuri enda sisend seda ei ava.</value></data>
   <data name="Menu_Reset_OpensWith" xml:space="preserve"><value>Lähtesta avamise sisend</value></data>
   <data name="Menu_OpenOnTextFocus" xml:space="preserve"><value>Ava tekstikastide jaoks</value></data>
-  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windowsi rakendustes ja brauserites, ilma nuputa. Mängud joonistavad oma tekstikaste, seega avaneb see mängus ülaltoodud sisendiga või oma kihiga, kui Kiht hoiab menüü avatuna on sees.</value></data>
+  <data name="Menu_OpenOnTextFocus_Caption" xml:space="preserve"><value>Windowsi rakendustes ja brauserites, ilma nuputa. Mängud joonistavad oma tekstikaste, mis klaviatuuri ei ava.</value></data>
   <data name="Menu_Host_DPad" xml:space="preserve"><value>Juhtristik</value></data>
   <data name="Menu_Host_FaceButtons" xml:space="preserve"><value>Põhinupud</value></data>
   <data name="Menu_Keyboard_Controls" xml:space="preserve"><value>Klaviatuuri juhtelemendid</value></data>
@@ -7240,12 +7240,12 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Watch_Card_Title" xml:space="preserve"><value>Vaata teist arvutit</value></data>
   <data name="Watch_Card_Line" xml:space="preserve"><value>Vaadake ja kuulake siin seotud arvutit ning mängige seal oma kontrolleritega.</value></data>
   <data name="Watch_Card_None" xml:space="preserve"><value>Siin loetletakse seotud arvutid, milles on PadForge 7 või uuem, sel ajal kui need on ühendatud. Siduge arvuti lehel [Kaugühendus].</value></data>
-  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Ainult täisekraanil töötav mäng peidab puldi „{0}” kuval {1}. Käivitage mäng aknas või ääristeta režiimis.</value></data>
-  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Pulti pole valitud. Valige üks jaotises Pads või looge pult nupuga Uus pult.</value></data>
+  <data name="Extras_TouchController_Status_Exclusive_Format" xml:space="preserve"><value>Ainult täisekraanil töötav mäng peidab puldi „{0}” {1}. Käivitage mäng aknas või ääristeta režiimis.</value></data>
+  <data name="Extras_TouchController_Status_NoPad" xml:space="preserve"><value>Pulti pole valitud. Valige üks jaotises Pultid või looge pult nupuga Uus pult.</value></data>
   <data name="Extras_TouchController_Status_PadMissing" xml:space="preserve"><value>Valitud pulti enam pole. Valige jaotises Pultid mõni teine.</value></data>
   <data name="Extras_TouchController_Status_EngineStopped" xml:space="preserve"><value>Mootor on peatatud. Pult ilmub, kui mootor käivitub.</value></data>
-  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>põhiekraan</value></data>
-  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>ekraan {0}</value></data>
+  <data name="Extras_TouchController_PrimaryDisplay" xml:space="preserve"><value>põhiekraanil</value></data>
+  <data name="Extras_TouchController_Display_Format" xml:space="preserve"><value>ekraanil {0}</value></data>
   <data name="Extras_TouchController_Card_Pads" xml:space="preserve"><value>Pultid</value></data>
   <data name="Extras_TouchController_NoPads" xml:space="preserve"><value>Pulte veel pole. Nupp Uus pult loob puldi valmismalli põhjal ja avab ekraanil vaate Paiguta.</value></data>
   <data name="Extras_TouchController_NewPad" xml:space="preserve"><value>Uus pult</value></data>

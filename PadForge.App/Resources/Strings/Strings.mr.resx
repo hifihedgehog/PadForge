@@ -5456,6 +5456,7 @@ PadForge ने ते आता अनइन्स्टॉल करावे�
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>रॅम्प जिथे कमाल गाठतो तो दाब. यावर आणि त्यावरील दर पूर्ण दाबाचा अंतराल असतो.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>कोडद्वारे जोडत आहे…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>पीअरपर्यंत थेट पोहोचता आले नाही. VPN वर पत्त्याद्वारे कनेक्ट करा वापरून पाहा.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>कोडची मुदत संपली.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>या PC चा कोड</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>समोरच्या व्यक्तीसोबत कोड अदलाबदल करा: त्यांचा कोड अधिक अंतर्गत पत्त्याद्वारे कनेक्ट करा मध्ये पेस्ट करा आणि ते तुमचा पेस्ट करतात, मग दोघेही पेअर / कनेक्ट करा क्लिक करा. यामुळे इंटरनेटवर थेट मार्ग उघडतो, VPN ची गरज नाही. रिमोट लिंक चालू असताना कोड ताजा होत राहतो.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>हे नेटवर्क थेट कनेक्शन करू शकत नाही (ते मोबाइल हॉटस्पॉट किंवा कॅरिअर-ग्रेड NAT दिसते). अशा वेळी लिंक रिलेद्वारे चालते, ज्यामुळे विलंब वाढतो. ZeroTier सारखा VPN किंवा घरचे ब्रॉडबँड हे टाळू शकते.</value></data>

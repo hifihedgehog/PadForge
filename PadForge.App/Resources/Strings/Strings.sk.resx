@@ -5571,6 +5571,7 @@ Chcete, aby ich PadForge teraz odinštaloval? Vyžaduje to oprávnenia správcu 
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Tlak, pri ktorom rampa dosiahne maximum. Pri tejto hodnote a nad ňou je rýchlosť rovná Intervalu pri úplnom stlačení.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Pripája sa pomocou kódu…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Partnera sa nepodarilo kontaktovať priamo. Skúste pripojenie cez adresu pomocou VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Platnosť kódu vypršala.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Kód tohto počítača</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Vymeňte si kódy s druhou osobou: vložte jej kód do poľa Pripojiť cez adresu v časti Viac, kým ona vloží váš, a potom obaja kliknite na Spárovať / pripojiť. Tým sa otvorí priama cesta cez internet bez potreby VPN. Kód sa obnovuje, kým beží Vzdialené prepojenie.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Táto sieť nedokáže vytvárať priame pripojenia (vyzerá ako mobilný hotspot alebo NAT na úrovni operátora). Prepojenie potom vedie cez prenosový server, čo pridáva oneskorenie. Predísť sa tomu dá pomocou VPN, napríklad ZeroTier, alebo domáceho širokopásmového pripojenia.</value></data>

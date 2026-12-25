@@ -3505,6 +3505,7 @@ Karuyag mo ba nga i-uninstall ini han PadForge yana? Kinahanglan hini hin elevat
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Presyon kon diin naabot an ramp ha pinakahitaas. Dinhi ngan ha ibabaw hini, an rate amo an Interval han bug-os nga pindot.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Nagkokonek pinaagi han code…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Diri maabot direkta an peer. Sulayi an Ikonek pinaagi han adres gamit an VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Natapos na an code.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Code hini nga PC</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Pagbaylo hin code kaupod an usa nga tawo: ibutang an ira ha Ikonek pinaagi han adres, ha ilarom han Dugang pa, samtang ibutang nira an imo, katapos pareho kamo mag-click han I-pair / Ikonek. Nagbubukas ini hin direkta nga dalan ha internet, waray VPN nga kinahanglan. Nababag-o an code samtang nadalagan an Remote Link.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Ini nga network diri makahimo hin direkta nga koneksyon (baga hin mobile hotspot o carrier-grade NAT). Tungod hini, naagi an link ha usa nga relay, nga nagdudugang hin delay. Malilikyan ito han VPN sugad han ZeroTier, o han broadband ha balay.</value></data>

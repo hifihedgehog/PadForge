@@ -5516,6 +5516,7 @@ Voulez-vous que PadForge les désinstalle maintenant ? Cette opération nécessi
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Pression où la rampe atteint son maximum. Au-delà, la cadence est celle de l'intervalle d'appui complet.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Connexion par code…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Impossible de joindre le pair directement. Essayez Connexion par adresse via un VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Le code a expiré.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Code de ce PC</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Échangez les codes avec l'autre personne : collez le sien dans Se connecter par adresse, sous Plus, pendant qu'elle colle le vôtre, puis cliquez tous les deux sur Appairer / Connecter. Cela ouvre un chemin direct via internet, sans VPN. Le code se rafraîchit tant que Remote Link fonctionne.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Ce réseau ne permet pas les connexions directes (cela ressemble à un point d'accès mobile ou à un NAT opérateur). La liaison passe alors par un relais, ce qui ajoute du délai. Un VPN comme ZeroTier, ou une box internet, permet de l'éviter.</value></data>

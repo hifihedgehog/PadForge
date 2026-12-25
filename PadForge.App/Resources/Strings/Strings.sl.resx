@@ -5571,6 +5571,7 @@ Ali želite, da jih PadForge zdaj odstrani? To zahteva skrbniške pravice in lah
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Pritisk, pri katerem rampa doseže vrh. Pri njem in nad njim je hitrost enaka intervalu pri polnem pritisku.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Povezovanje s kodo …</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Drugega računalnika ni bilo mogoče doseči neposredno. Poskusite povezavo prek naslova prek omrežja VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Koda je potekla.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Koda tega računalnika</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Izmenjajte si kodi z drugo osebo: njeno prilepite v polje Poveži prek naslova, pod Več, ona pa vašo, nato oba kliknete Seznani / poveži. Tako se odpre neposredna pot prek interneta, VPN ni potreben. Koda se osvežuje, dokler deluje Oddaljena povezava.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>To omrežje ne more vzpostaviti neposrednih povezav (videti je kot mobilna dostopna točka ali NAT na ravni operaterja). Povezava zato poteka prek posredniškega strežnika, kar poveča zakasnitev. Temu se lahko izognete z VPN, kot je ZeroTier, ali z domačim širokopasovnim omrežjem.</value></data>

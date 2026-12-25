@@ -5355,6 +5355,7 @@ Wil jy hê PadForge moet dit nou deïnstalleer? Dit vereis verhoogde regte en ka
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Druk waar die ramp sy hoogste punt bereik. Op en bo hierdie punt is die tempo die volledrukinterval.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Verbind tans per kode…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Kon nie die portuur direk bereik nie. Probeer Koppel via adres oor 'n VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Die kode het verval.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Hierdie rekenaar se kode</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Ruil kodes met die ander persoon: plak hulle s'n in Koppel via adres, onder Meer, terwyl hulle joune plak, dan klik julle albei Paar / Koppel. Dit open 'n direkte pad oor die internet, geen VPN nodig nie. Die kode verfris terwyl Afstandskakel loop.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Hierdie netwerk kan nie direkte verbindings maak nie (dit lyk na 'n mobiele hotspot of carrier-grade NAT). Die skakel loop dan deur 'n aflosbediener, wat vertraging byvoeg. 'n VPN soos ZeroTier, of huisbreëband, kan dit vermy.</value></data>

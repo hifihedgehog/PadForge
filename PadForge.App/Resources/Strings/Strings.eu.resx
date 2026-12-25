@@ -5454,6 +5454,7 @@ PadForge-k orain desinstalatzea nahi duzu? Horrek administratzaile-baimenak beha
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Arrapala goiera iristen den presioa. Hemendik gora, maiztasuna sakatze osoko Tartea da.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Kodearekin konektatzen…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Ezin izan da parekidea zuzenean lortu. Saiatu Konektatu helbidearen bidez VPN baten gainean.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Kodea iraungi da.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>PC honen kodea</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Trukatu kodeak beste pertsonarekin: itsatsi berea «Konektatu helbidearen bidez» koadroan, Gehiago atalean, berak zurea itsasten duen bitartean, eta gero biek Parekatu / Konektatu sakatu. Horrek zuzeneko bide bat irekitzen du internet zeharka, eta ez da VPN-rik behar. Kodea eguneratu egiten da Urruneko lotura martxan dagoen bitartean.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Sare honek ezin ditu zuzeneko konexioak egin (mugikorreko sare-puntu bat edo operadorearen mailako NAT bat dirudi). Orduan lotura errele baten bidez doa, eta horrek atzerapena gehitzen du. ZeroTier bezalako VPN batek edo etxeko banda zabalak hori saihets dezake.</value></data>

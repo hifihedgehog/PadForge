@@ -5571,6 +5571,7 @@ PadForge இப்போதே அவற்றை நிறுவல் நீ�
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>ரேம்ப் உச்சத்தை எட்டும் அழுத்தம். இதிலும் இதற்கு மேலும், வீதம் முழு அழுத்த இடைவெளியாக இருக்கும்.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>குறியீடு மூலம் இணைக்கிறது…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>பியரை நேரடியாக அணுக முடியவில்லை. VPN வழியாக முகவரி மூலம் இணை என்பதை முயலவும்.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>குறியீட்டின் நேரம் முடிந்தது.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>இந்த PC-யின் குறியீடு</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>மற்றவருடன் குறியீடுகளைப் பரிமாறிக்கொள்ளுங்கள்: அவர் உங்களுடையதை ஒட்டும்போது, நீங்கள் அவருடையதை மேலும் என்பதன் கீழ் உள்ள முகவரி மூலம் இணை என்பதில் ஒட்டுங்கள், பிறகு இருவரும் இணைசேர் / இணை என்பதைக் கிளிக் செய்யுங்கள். இது இணையம் வழியாக ஒரு நேரடிப் பாதையைத் திறக்கும், VPN தேவையில்லை. தொலை இணைப்பு இயங்கும்போது குறியீடு புதுப்பிக்கப்படும்.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>இந்த நெட்வொர்க்கால் நேரடி இணைப்புகளை உருவாக்க முடியாது (இது மொபைல் ஹாட்ஸ்பாட் அல்லது கேரியர்-கிரேடு NAT போலத் தெரிகிறது). அப்போது இணைப்பு ஒரு ரிலே சேவையகம் வழியாக இயங்கும், அது தாமதத்தைக் கூட்டும். ZeroTier போன்ற VPN அல்லது வீட்டு பிராட்பேண்ட் மூலம் இதைத் தவிர்க்கலாம்.</value></data>

@@ -5422,6 +5422,7 @@ PadForge-ը չկարողացավ մանրամասները գրել PadForge.exe-
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Ճնշումը, որտեղ աճը հասնում է առավելագույնին։ Սրանից սկսած արագությունը լրիվ սեղմման Միջակայքն է։</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Կապակցվում է կոդով…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Չհաջողվեց անմիջապես հասնել գործընկերոջը։ Փորձեք «Միանալ հասցեով» VPN-ի միջոցով։</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Կոդի ժամկետը լրացավ։</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Այս համակարգչի կոդը</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Փոխանակեք կոդերը մյուս անձի հետ՝ նրանցը տեղադրեք Միանալ հասցեով դաշտում, Ավելին բաժնում, մինչ նրանք տեղադրում են ձերը, ապա երկուսդ սեղմեք Զուգակցել / Միանալ։ Դա բացում է ուղիղ ուղի ինտերնետով, VPN պետք չէ։ Կոդը թարմացվում է, քանի դեռ Հեռակա կապը աշխատում է։</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Այս ցանցը չի կարող ուղիղ կապեր ստեղծել (կարծես շարժական թեժ կետ կամ օպերատորի մակարդակի NAT է)։ Այդ դեպքում կապն անցնում է միջանկյալ սերվերով, ինչն ավելացնում է ուշացում։ VPN-ը, օրինակ ZeroTier-ը, կամ տնային լայնաշերտ կապը թույլ է տալիս խուսափել դրանից։</value></data>

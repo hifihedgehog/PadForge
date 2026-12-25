@@ -5434,6 +5434,7 @@ PadForge አሁን እንዲያራግፋቸው ይፈልጋሉ? ይህ የአስ
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>መወጣጫው ጫፍ የሚደርስበት ግፊት። በዚህና ከዚህ በላይ ፍጥነቱ የሙሉ መጫን «ክፍተት» ነው።</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>በኮድ በመገናኘት ላይ…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>አቻውን በቀጥታ መድረስ አልተቻለም። በVPN ላይ «በአድራሻ አገናኝ» ይሞክሩ።</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>ኮዱ ጊዜው አልፎበታል።</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>የዚህ ኮምፒውተር ኮድ</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>ከሌላው ሰው ጋር ኮዶችን ይለዋወጡ: እነሱ የእርስዎን ሲለጥፉ እርስዎ የእነሱን በተጨማሪ ስር ባለው «በአድራሻ አገናኝ» ውስጥ ይለጥፉ፣ ከዚያ ሁለታችሁም «አጣምር / አገናኝ» ጠቅ ያድርጉ። ይህ በኢንተርኔት ላይ ቀጥተኛ መንገድ ይከፍታል፣ VPN አያስፈልግም። የርቀት ትስስር እየሠራ ሳለ ኮዱ ይታደሳል።</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>ይህ አውታረ መረብ ቀጥተኛ ግንኙነቶችን መፍጠር አይችልም (የሞባይል ሆትስፖት ወይም የአገልግሎት አቅራቢ ደረጃ NAT ይመስላል)። ስለዚህ ግንኙነቱ በሪሌይ በኩል ያልፋል፣ ይህም መዘግየትን ይጨምራል። እንደ ZeroTier ያለ VPN ወይም የቤት ብሮድባንድ ይህን ሊያስቀር ይችላል።</value></data>

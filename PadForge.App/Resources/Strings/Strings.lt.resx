@@ -5445,6 +5445,7 @@ Ar norite, kad „PadForge“ jas dabar pašalintų? Tam reikia administratoriau
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Spaudimas, ties kuriuo didėjimas pasiekia viršų. Esant šiam ar didesniam spaudimui, dažnis atitinka visiško paspaudimo „Intervalas“.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Jungiamasi pagal kodą…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Nepavyko tiesiogiai pasiekti partnerio. Pabandykite prisijungti adresu per VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Kodo galiojimas baigėsi.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Šio kompiuterio kodas</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Apsikeiskite kodais su kitu asmeniu: įklijuokite jo kodą į „Prisijungti adresu“ skiltyje „Daugiau“, o jis tuo metu įklijuoja jūsiškį, tada abu spustelėkite „Susieti / prisijungti“. Taip atveriamas tiesioginis kelias internetu be VPN. Kodas atnaujinamas, kol veikia nuotolinis ryšys.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Šis tinklas negali užmegzti tiesioginių ryšių (panašu į mobiliojo ryšio prieigos tašką arba operatoriaus lygio NAT). Tada ryšys eina per tarpinį perdavimo serverį, todėl padidėja delsa. To išvengti gali padėti VPN, pavyzdžiui, „ZeroTier“, arba namų plačiajuostis ryšys.</value></data>

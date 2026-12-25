@@ -5449,6 +5449,7 @@ PadForge က ၎င်းတို့ကို ယခုပင် ဖြုတ�
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>မြှင့်တက်မှု အမြင့်ဆုံးရောက်သည့် ဖိအား။ ဤအဆင့်နှင့် အထက်တွင် နှုန်းသည် အပြည့်နှိပ်ချိန် “ကြားကာလ” ဖြစ်သည်။</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>ကုဒ်ဖြင့် ချိတ်ဆက်နေသည်…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>တစ်ဖက်စက်ကို တိုက်ရိုက် မရောက်နိုင်ပါ။ VPN မှတစ်ဆင့် “လိပ်စာဖြင့် ချိတ်ဆက်ရန်” ကို စမ်းကြည့်ပါ။</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>ကုဒ် သက်တမ်းကုန်သွားသည်။</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>ဤ PC ၏ ကုဒ်</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>တစ်ဖက်လူနှင့် ကုဒ်ချင်းလဲပါ: ၎င်းတို့က သင့်ကုဒ်ကို ကူးထည့်နေစဉ် သင်က ၎င်းတို့၏ကုဒ်ကို နောက်ထပ် အောက်ရှိ “လိပ်စာဖြင့် ချိတ်ဆက်ရန်” ထဲ ကူးထည့်ပြီး နှစ်ဦးစလုံး “တွဲချိတ် / ချိတ်ဆက်” ကို နှိပ်ပါ။ ၎င်းက အင်တာနက်ဖြတ်၍ တိုက်ရိုက်လမ်းကြောင်းကို ဖွင့်ပေးပြီး VPN မလိုအပ်ပါ။ အဝေးချိတ်ဆက်မှု လည်ပတ်နေစဉ် ကုဒ်သည် ပြန်လည်ဆန်းသစ်သည်။</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>ဤကွန်ရက်သည် တိုက်ရိုက်ချိတ်ဆက်မှုများ မပြုလုပ်နိုင်ပါ (မိုဘိုင်းဟော့စပေါ့ သို့မဟုတ် carrier-grade NAT ဖြစ်ပုံရသည်)။ ထိုအခါ ချိတ်ဆက်မှုသည် ကြားခံဆာဗာမှတစ်ဆင့် သွားပြီး နှောင့်နှေးမှု ပိုများစေသည်။ ZeroTier ကဲ့သို့ VPN သို့မဟုတ် အိမ်ဘရော့ဘန်းဖြင့် ၎င်းကို ရှောင်နိုင်သည်။</value></data>

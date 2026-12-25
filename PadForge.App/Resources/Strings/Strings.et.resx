@@ -5451,6 +5451,7 @@ Kas soovite, et PadForge need nüüd desinstalliks? Selleks on vaja kõrgendatud
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Surve, mille juures ramp saavutab maksimumi. Selle juures ja sellest ülalpool on kiirus täisvajutuse intervall.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Ühendamine koodi abil…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Partneriga ei õnnestunud otse ühendust saada. Proovige VPN-i kaudu ühendamist aadressi järgi.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Kood aegus.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Selle arvuti kood</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Vahetage teise inimesega koode: kleepige tema kood jaotises Rohkem olevasse kasti Ühenda aadressi järgi, samal ajal kui tema kleebib teie oma, seejärel klõpsake mõlemad Seo / Ühenda. See avab otsetee üle interneti, VPN-i pole vaja. Kood uueneb, kuni kaugühendus töötab.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>See võrk ei saa otseühendusi luua (see näib olevat mobiilne kuumkoht või operaatoritaseme NAT). Ühendus käib siis läbi vahendusserveri, mis lisab viivitust. VPN, näiteks ZeroTier, või kodune lairibavõrk aitab seda vältida.</value></data>

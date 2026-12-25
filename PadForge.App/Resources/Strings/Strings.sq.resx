@@ -5418,6 +5418,7 @@ Doni që PadForge t'i çinstalojë tani? Kjo kërkon privilegje administratori d
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Presioni ku rritja arrin kulmin. Në këtë vlerë e sipër, ritmi është Intervali i shtypjes së plotë.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Po lidhet me kod…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Nuk u arrit dot pika tjetër drejtpërdrejt. Provoni Lidhu me adresë përmes një VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Kodi skadoi.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Kodi i këtij kompjuteri</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Shkëmbeni kodet me personin tjetër: ngjitni kodin e tij te Lidhu me adresë, nën Më shumë, ndërsa ai ngjit tuajin, pastaj të dy klikoni Çifto / Lidhu. Kjo hap një rrugë të drejtpërdrejtë nëpër internet, pa nevojë për VPN. Kodi rifreskohet ndërsa Lidhja në distancë është aktive.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Ky rrjet nuk mund të bëjë lidhje të drejtpërdrejta (duket si hotspot celular ose NAT i nivelit të operatorit). Lidhja atëherë kalon përmes një releje, gjë që shton vonesë. Një VPN si ZeroTier, ose interneti i shtëpisë, mund ta shmangë këtë.</value></data>

@@ -5571,6 +5571,7 @@ Vil du at PadForge skal avinstallere dem nå? Dette krever administratorrettighe
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Trykket der rampen når toppen. Ved og over dette er hastigheten Intervall for fullt trykk.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Kobler til med kode…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Fikk ikke direkte kontakt med motparten. Prøv Koble til med adresse over et VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Koden gikk ut.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Koden til denne PC-en</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Bytt koder med den andre personen: lim inn koden deres i Koble til med adresse, under Mer, mens de limer inn din, og klikk deretter Sammenkoble / koble til begge to. Det åpner en direkte forbindelse over internett, uten behov for VPN. Koden fornyes mens Fjernkobling kjører.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Dette nettverket kan ikke opprette direkte forbindelser (det ser ut som et mobilt tilgangspunkt eller NAT på operatørnivå). Koblingen går da gjennom et relé, som gir økt forsinkelse. Et VPN som ZeroTier, eller bredbånd hjemme, kan unngå det.</value></data>

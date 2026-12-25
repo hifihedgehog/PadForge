@@ -2899,6 +2899,7 @@ Gusto mo daw na i-uninstall na ini kan PadForge ngunyan? Kaipuhan ini nin elevat
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Presyon kun sain umaabot sa pinakahalangkaw an ramp. Sa ibabaw asin pantay kaini, an rate iyo an Interval kan bilog na pindot.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Nagkokonektar paagi sa code…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Dai direktang naabot an peer. Probaran an Magkonektar paagi sa address paagi sa VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Nag-expire an code.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Code kan PC na ini</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Magsaliwan nin code sa ibang tawo: idikit an code ninda sa Magkonektar paagi sa address, sa More, mantang idinidikit ninda an saimo, dangan pareho kamong mag-click sa I-pair / Magkonektar. Nagbubukas ini nin direktang dalan sa internet, dai kaipuhan an VPN. Nagre-refresh an code mantang nagdadalagan an Remote Link.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Dai makagibo nin direktang koneksyon an network na ini (garo mobile hotspot o carrier-grade NAT ini). Kaya nag-aagi an link sa sarong relay, na nagdudugang nin delay. Malilikayan iyan paagi sa VPN arog kan ZeroTier, o sa broadband sa harong.</value></data>

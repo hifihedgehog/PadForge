@@ -5510,6 +5510,7 @@ Deseja que o PadForge os desinstale agora? Isso exige elevação e pode levar um
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Pressão onde a rampa atinge o máximo. Daí em diante, a frequência é a do intervalo de aperto completo.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Conectando por código…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Não foi possível alcançar o par diretamente. Tente Conectar por endereço via VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>O código expirou.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Código deste PC</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Troque códigos com a outra pessoa: cole o dela em Conectar por Endereço, em Mais, enquanto ela cola o seu, então ambos clicam em Parear / Conectar. Isso abre um caminho direto pela internet, sem VPN. O código é atualizado enquanto o Remote Link está ativo.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Esta rede não permite conexões diretas (parece um ponto de acesso móvel ou NAT de operadora). A conexão então passa por um servidor de retransmissão, o que adiciona atraso. Uma VPN como o ZeroTier, ou a banda larga doméstica, pode evitar isso.</value></data>

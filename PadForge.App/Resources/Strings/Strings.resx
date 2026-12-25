@@ -5592,6 +5592,7 @@ Would you like PadForge to uninstall them now? This requires elevation and may t
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Pressure where the ramp tops out. At and above this, the rate is the full-press Interval.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Connecting by code…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Couldn’t reach the peer directly. Try Connect by Address over a VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>The code ran out.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>This PC’s Code</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Swap codes with the other person: paste theirs into Connect by Address, under More, while they paste yours, then you both click Pair / Connect. That opens a direct path across the internet, no VPN needed. The code refreshes while Remote Link runs.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>This network can’t make direct connections (it looks like a mobile hotspot or carrier-grade NAT). The link then runs through a relay, which adds delay. A VPN like ZeroTier, or home broadband, can avoid that.</value></data>

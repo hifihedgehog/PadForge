@@ -5571,6 +5571,7 @@ Szeretné, hogy a PadForge most eltávolítsa őket? Ehhez rendszergazdai jogosu
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Az a nyomás, ahol a rámpa eléri a csúcsát. Ezen az értéken és fölötte a gyakoriság a teljes lenyomáshoz tartozó Időköz.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Csatlakozás kóddal…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Nem sikerült közvetlenül elérni a partnert. Próbálja a cím alapján történő csatlakozást VPN-en keresztül.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>A kód lejárt.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>A számítógép kódja</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Cseréljen kódot a másik személlyel: illessze be az övét a Csatlakozás cím alapján mezőbe a Továbbiak alatt, ő pedig az Önét, majd mindketten kattintsanak a Párosítás / csatlakozás gombra. Így közvetlen útvonal nyílik az interneten keresztül, VPN nélkül. A kód frissül, amíg a Távoli kapcsolat fut.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Ez a hálózat nem tud közvetlen kapcsolatokat létrehozni (mobil hotspotnak vagy szolgáltatói szintű NAT-nak tűnik). A kapcsolat ilyenkor egy közvetítő kiszolgálón halad át, ami növeli a késleltetést. Ezt egy VPN (például ZeroTier) vagy otthoni szélessávú internet elkerülheti.</value></data>

@@ -5592,6 +5592,7 @@ DaH tIjomHa' PadForge 'e' DaneH'a'? chaw' tIn poQ, 'ej loQ mImlaH.</value></data
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Surmen'e' jenchoHghach Dorbogh. mI'vamDaq pagh DungDaq, 'uy naQ poH lo' Do.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>ngoq lo'taHvIS rarlI'…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>latlh De'wI' pIQ ghoSlaHbe' PadForge. VPN lo'taHvIS, “SIr'o' Daq lo'meH yIrar” yIwaH.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>rInpu' ngoq.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>De'wI'vam ngoq</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>latlh ghot ngoq yItam: latlh DuHmey bIngDaq, “SIr'o' Daq lo'meH yIrar” DaqDaq ngoqDaj yIlan, ngoqlIj lantaHvIS ghaH. ghIq nel / rar yI'uy, 'ej ghaH 'uy je. 'Internetvo' pIQbogh He poSmoH. VPN poQlu'be'. Remote Link QaptaHvIS ngoq chu'moHlu'taH.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>pIQ rarlaHbe' SIr'o'vam (De'wI'Hom SIr'o' pagh SIr'o' ngevwI' NAT rur). vaj latlh De'wI' rarmeH, ngeHqa'wI' lo'lu', 'ej mImmeH poH chel ngeHqa'wI'. mImmeH poHvetlh botlaH ZeroTier rurbogh VPN juH SIr'o' ghap.</value></data>

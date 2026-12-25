@@ -3207,6 +3207,7 @@ Ungathanda ukuba i-PadForge izisuse ngoku? Oku kufuna imvume yomlawuli kwaye kun
   <data name="MacroAction_PressureSuffix" xml:space="preserve"><value>(uxinzelelo)</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Kuqhagamshelwa ngekhowudi…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Ayikwazanga ukufikelela kwelinye icala ngqo. Zama “Qhagamshela ngedilesi” nge-VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Ikhowudi iphelelwe lixesha.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Ikhowudi yale PC</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Ibhetri yesilawuli iphantsi</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Isilawuli</value></data>

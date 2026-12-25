@@ -5571,6 +5571,7 @@ PadForge не можеше да ги запише деталите во crash.lo
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Притисок каде што рампата го достигнува врвот. На и над ова, брзината е „Интервал“ за целосен притисок.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Поврзување преку код…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Не може директно да се стигне до другиот компјутер. Обидете се со поврзување преку адреса преку VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Кодот истече.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Код на овој компјутер</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Разменете кодови со другата личност: залепете го нејзиниот во Поврзи се преку адреса, под Повеќе, додека таа го залепува вашиот, а потоа и двајцата кликнете „Спари / Поврзи“. Тоа отвора директна патека преку интернет, без потреба од VPN. Кодот се освежува додека работи Далечинската врска.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Оваа мрежа не може да остварува директни врски (изгледа како мобилна жариштна точка или NAT на ниво на оператор). Тогаш врската оди преку реле, што додава задоцнување. VPN како ZeroTier или домашен широкопојасен интернет може да го избегнат тоа.</value></data>

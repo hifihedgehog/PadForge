@@ -5538,6 +5538,7 @@ Vuoi che PadForge li disinstalli ora? L'operazione richiede privilegi elevati e 
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Pressione a cui la rampa raggiunge il massimo. Da lì in su, la frequenza è quella dell'intervallo a pressione completa.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Connessione tramite codice…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Impossibile raggiungere il peer direttamente. Prova Connetti tramite indirizzo con una VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Il codice è scaduto.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Codice di questo PC</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Scambia i codici con l'altra persona: incolla il suo in Connetti tramite indirizzo, sotto Altro, mentre lei incolla il tuo, poi cliccate entrambi su Abbina / Connetti. Questo apre un percorso diretto via internet, senza VPN. Il codice si aggiorna mentre Remote Link è attivo.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Questa rete non consente connessioni dirette (sembra un hotspot mobile o un NAT dell'operatore). Il collegamento passa quindi da un relay, che aggiunge ritardo. Una VPN come ZeroTier, o una rete fissa domestica, può evitarlo.</value></data>

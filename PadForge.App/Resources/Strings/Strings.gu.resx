@@ -5452,6 +5452,7 @@ PadForge વિગતો PadForge.exe ની બાજુમાં crash.log મ
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>રૅમ્પ જ્યાં ટોચે પહોંચે તે દબાણ. આ અને તેનાથી ઉપર, દર પૂરા દબાણનો અંતરાલ છે.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>કોડ દ્વારા કનેક્ટ થઈ રહ્યું છે…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>પીયર સુધી સીધા પહોંચી શકાયું નહીં. VPN પર “સરનામાથી જોડાઓ” અજમાવી જુઓ.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>કોડની મુદત પૂરી થઈ.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>આ PC નો કોડ</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>બીજી વ્યક્તિ સાથે કોડની અદલાબદલી કરો: તેમનો કોડ વધુ હેઠળ સરનામાથી જોડાઓ માં પેસ્ટ કરો જ્યારે તેઓ તમારો પેસ્ટ કરે, પછી બંને પેર / કનેક્ટ કરો ક્લિક કરો. તેનાથી ઇન્ટરનેટ પર સીધો માર્ગ ખુલે છે, VPN ની જરૂર નથી. રિમોટ લિંક ચાલે ત્યાં સુધી કોડ તાજો થતો રહે છે.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>આ નેટવર્ક સીધા કનેક્શન બનાવી શકતું નથી (તે મોબાઇલ હોટસ્પોટ કે કેરિયર-ગ્રેડ NAT જેવું લાગે છે). ત્યારે લિંક રિલે મારફતે ચાલે છે, જેનાથી વિલંબ વધે છે. ZeroTier જેવું VPN, અથવા ઘરનું બ્રૉડબૅન્ડ, તે ટાળી શકે છે.</value></data>

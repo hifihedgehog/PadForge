@@ -5425,6 +5425,7 @@ PadForge-ը չկրցաւ մանրամասնութիւնները գրել crash.l
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Ճնշումը, ուր աճը կը հասնի իր գագաթին։ Անոր վրայ եւ անկէ վեր արագութիւնը լման սեղմումի ընդմիջումն է։</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Կը միանայ ծածկագիրով…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Կարելի չեղաւ ուղղակի հասնիլ միւս կողմին։ Փորձեցէք «Միանալ հասցէով» VPN-ի վրայով։</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Ծածկագիրին ժամկէտը լրացաւ։</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Այս համակարգիչին ծածկագիրը</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Ծածկագիրները փոխանակեցէք միւս անձին հետ՝ անոր ծածկագիրը փակցուցէք Աւելին բաժինին տակի «Միանալ հասցէով» դաշտին մէջ, մինչ ան կը փակցնէ ձերը, ապա երկուքդ ալ սեղմեցէք «Զուգաւորել / միանալ»։ Ասիկա համացանցին վրայով ուղղակի ուղի կը բանայ՝ առանց VPN-ի։ Ծածկագիրը կը թարմանայ, մինչ Հեռակայ կապը կ'աշխատի։</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Այս ցանցը չի կրնար ուղղակի կապեր հաստատել (կը նմանի բջջային հեռախօսի ցանցի մը կամ մատակարարի մակարդակի NAT-ի)։ Այդ պարագային կապը կ՚անցնի միջնորդ սպասարկիչէ մը, որ ուշացում կ՚աւելցնէ։ VPN մը, օրինակ՝ ZeroTier, կամ տան լայնաշերտ կապը կրնայ ատիկա կանխել։</value></data>

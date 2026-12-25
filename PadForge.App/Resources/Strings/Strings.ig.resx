@@ -3102,6 +3102,7 @@ PadForge enweghị ike ide nkọwa ya na crash.log n'akụkụ PadForge.exe. Iji
   <data name="About_MouseArt" xml:space="preserve"><value>Zergatul.Obs.InputOverlay</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Na-ejikọ site na koodu…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Enweghị ike iru peer ahụ ozugbo. Nwaa Jikọọ site na adreesị n'elu VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Koodu ahụ agwụla.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Koodu PC a</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Batrị controller adịla ala</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Controller</value></data>

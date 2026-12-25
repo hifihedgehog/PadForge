@@ -3900,6 +3900,7 @@ Yu wantem PadForge i tekemaot olgeta naoia? Hemia i nidim raet blong admin mo i 
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Presa we ramp i kasem antap. Long hem mo antap long hem, spid hem i Taem bitwin blong ful pres.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Stap konek wetem kod…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>I no save kasem narafala PC stret. Traem Konek wetem adres tru long wan VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Kod i finis.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Kod blong PC ia</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Jenisim kod wetem narafala man: pestem kod blong hem long Konek wetem adres, andanit long Moa, taem hem i pestem kod blong yu, mo yutufala i klikim Joenem / Konek. Hemia i openem wan stret rod tru long intanet, i no nidim VPN. Kod i jenis taem Remote Link i ron.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Netwok ia i no save mekem stret konekson (i luk olsem wan hotspot blong mobael o NAT blong kampani blong fon). Konekson ia i pas tru long wan relay server, we i mekem i slo moa. Wan VPN olsem ZeroTier, o intanet blong haos, i save blokem samting ia.</value></data>

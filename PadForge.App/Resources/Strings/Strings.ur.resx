@@ -5571,6 +5571,7 @@ PadForge تفصیلات PadForge.exe کے ساتھ crash.log میں نہیں ل�
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>وہ دباؤ جہاں ریمپ اپنی انتہا کو پہنچتا ہے۔ اس پر اور اس سے اوپر شرح پورے دباؤ والا "وقفہ" ہوتی ہے۔</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>کوڈ کے ذریعے منسلک ہو رہا ہے…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>پیئر تک براہ راست رسائی نہیں ہو سکی۔ VPN پر "پتے کے ذریعے منسلک کریں" آزمائیں۔</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>کوڈ کی مدت ختم ہو گئی۔</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>اس PC کا کوڈ</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>دوسرے شخص کے ساتھ کوڈ کا تبادلہ کریں: ان کا کوڈ مزید کے تحت "پتے کے ذریعے منسلک کریں" میں پیسٹ کریں جبکہ وہ آپ کا پیسٹ کریں، پھر آپ دونوں "جوڑا بنائیں / منسلک کریں" پر کلک کریں۔ اس سے انٹرنیٹ پر براہ راست راستہ کھل جاتا ہے، VPN کی ضرورت نہیں۔ ریموٹ لنک چلنے کے دوران کوڈ تازہ ہوتا رہتا ہے۔</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>یہ نیٹ ورک براہ راست کنکشن نہیں بنا سکتا (یہ موبائل ہاٹ اسپاٹ یا کیریئر گریڈ NAT لگتا ہے)۔ ایسی صورت میں لنک ایک ریلے کے ذریعے چلتا ہے، جس سے تاخیر بڑھتی ہے۔ ZeroTier جیسا VPN، یا گھر کا براڈ بینڈ، اس سے بچا سکتا ہے۔</value></data>

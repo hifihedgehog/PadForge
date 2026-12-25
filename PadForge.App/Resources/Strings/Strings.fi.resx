@@ -5571,6 +5571,7 @@ Haluatko, että PadForge poistaa niiden asennuksen nyt? Tämä vaatii järjestel
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Paine, jossa ramppi saavuttaa huippunsa. Tässä ja tätä suuremmalla paineella nopeus on täyden painalluksen Väli-arvo.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Yhdistetään koodilla…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Vertaiseen ei saatu suoraa yhteyttä. Kokeile yhdistämistä osoitteella VPN:n kautta.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Koodi vanheni.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Tämän tietokoneen koodi</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Vaihda koodeja toisen henkilön kanssa: liitä hänen koodinsa kohtaan Yhdistä osoitteella, kohdassa Lisää, samalla kun hän liittää sinun koodisi, ja valitkaa sitten kumpikin Muodosta pari / yhdistä. Näin avautuu suora yhteys internetin yli ilman VPN:ää. Koodi päivittyy Etälinkin ollessa käynnissä.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Tämä verkko ei pysty muodostamaan suoria yhteyksiä (se näyttää mobiilitukiasemalta tai operaattoritason NAT-verkolta). Tällöin yhteys kulkee välityspalvelimen kautta, mikä lisää viivettä. Sen voi välttää VPN-verkolla, kuten ZeroTier, tai kotilaajakaistalla.</value></data>

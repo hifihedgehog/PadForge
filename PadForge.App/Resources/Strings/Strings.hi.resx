@@ -5571,6 +5571,7 @@ PadForge विवरण PadForge.exe के बगल में crash.log म�
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>वह दबाव जहाँ रैंप अपने शिखर पर पहुँचता है। इस पर और इससे ऊपर दर पूरा दबाने वाला “अंतराल” होती है।</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>कोड से कनेक्ट हो रहा है…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>पीयर तक सीधे नहीं पहुँचा जा सका। VPN पर “पते से कनेक्ट करें” आज़माएँ।</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>कोड की अवधि समाप्त हो गई।</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>इस PC का कोड</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>दूसरे व्यक्ति के साथ कोड की अदला-बदली करें: उनका कोड और के अंदर, पते से कनेक्ट करें में चिपकाएँ और वे आपका चिपकाएँ, फिर आप दोनों “पेयर करें / कनेक्ट करें” पर क्लिक करें। इससे इंटरनेट के आर-पार सीधा रास्ता खुल जाता है, VPN की ज़रूरत नहीं। रिमोट लिंक चलने के दौरान कोड बदलता रहता है।</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>यह नेटवर्क सीधे कनेक्शन नहीं बना सकता (यह मोबाइल हॉटस्पॉट या कैरियर-ग्रेड NAT जैसा लगता है)। तब लिंक एक रिले के ज़रिए चलता है, जिससे विलंब बढ़ता है। ZeroTier जैसा VPN या घर का ब्रॉडबैंड इससे बचा सकता है।</value></data>

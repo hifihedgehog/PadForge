@@ -5457,6 +5457,7 @@ Hoffech chi i PadForge eu dadosod nawr? Mae hyn angen caniatâd gweinyddwr ac ef
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Y pwysau lle mae'r ramp yn cyrraedd ei uchaf. Ar hyn ac uwchlaw, y gyfradd yw Cyfwng y gwasgiad llawn.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Yn cysylltu drwy god…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Methu cyrraedd y cymar yn uniongyrchol. Rhowch gynnig ar Cysylltu drwy Gyfeiriad dros VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Daeth y cod i ben.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Cod y PC Hwn</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Cyfnewidiwch godau â'r person arall: gludwch eu cod nhw i'r maes Cysylltu drwy Gyfeiriad, o dan Mwy, tra byddant yn gludo'ch un chi, yna mae'r ddau ohonoch yn clicio Paru / Cysylltu. Mae hynny'n agor llwybr uniongyrchol ar draws y rhyngrwyd, heb angen VPN. Mae'r cod yn adnewyddu tra bydd Dolen Bell yn rhedeg.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Ni all y rhwydwaith hwn wneud cysylltiadau uniongyrchol (mae'n edrych fel man problemus symudol neu NAT gradd cludwr). Yna mae'r ddolen yn rhedeg drwy weinydd cyfnewid, sy'n ychwanegu oedi. Gall VPN fel ZeroTier, neu fand eang cartref, osgoi hynny.</value></data>

@@ -5455,6 +5455,7 @@ Vols que PadForge els desinstal·li ara? Cal elevar els permisos i pot trigar un
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Pressió on la rampa arriba al màxim. A partir d'aquí, la freqüència és l'Interval de pulsació completa.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>S'està connectant amb el codi…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>No s'ha pogut arribar directament a l'altre equip. Prova de connectar per adreça a través d'una VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>El codi ha caducat.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Codi d'aquest PC</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Intercanvia els codis amb l'altra persona: enganxa el seu a Connecta per adreça, sota Més, mentre ella enganxa el teu, i després feu clic tots dos a Aparella / Connecta. Així s'obre un camí directe per internet, sense necessitat de VPN. El codi s'actualitza mentre l'Enllaç remot està en funcionament.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Aquesta xarxa no pot establir connexions directes (sembla un punt d'accés mòbil o un NAT d'operador). Llavors l'enllaç passa per un servidor de retransmissió, que afegeix retard. Una VPN com ZeroTier, o una connexió de banda ampla domèstica, ho pot evitar.</value></data>

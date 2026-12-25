@@ -5441,6 +5441,7 @@ PadForge ບໍ່ສາມາດຂຽນລາຍລະອຽດໄວ້ໃ�
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>ແຮງກົດທີ່ການໄລ່ລະດັບຂຶ້ນເຖິງສູງສຸດ ຕັ້ງແຕ່ຄ່ານີ້ຂຶ້ນໄປ ອັດຕາຈະເປັນ “ໄລຍະຫ່າງ” ຂອງການກົດເຕັມ</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>ກຳລັງເຊື່ອມຕໍ່ດ້ວຍລະຫັດ…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>ເຊື່ອມຕໍ່ຫາອີກຝ່າຍໂດຍກົງບໍ່ໄດ້ ລອງ “ເຊື່ອມຕໍ່ດ້ວຍທີ່ຢູ່” ຜ່ານ VPN</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>ລະຫັດໝົດອາຍຸແລ້ວ.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>ລະຫັດຂອງ PC ນີ້</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>ແລກລະຫັດກັບອີກຝ່າຍ: ວາງລະຫັດຂອງເຂົາໃສ່ “ເຊື່ອມຕໍ່ດ້ວຍທີ່ຢູ່” ພາຍໃຕ້ ເພີ່ມເຕີມ ໃນຂະນະທີ່ເຂົາວາງລະຫັດຂອງທ່ານ ແລ້ວທັງສອງຄລິກ “ຈັບຄູ່ / ເຊື່ອມຕໍ່”. ວິທີນີ້ເປີດເສັ້ນທາງໂດຍກົງຜ່ານອິນເຕີເນັດ ໂດຍບໍ່ຕ້ອງໃຊ້ VPN. ລະຫັດຈະປ່ຽນໃໝ່ໃນຂະນະທີ່ການເຊື່ອມຕໍ່ທາງໄກກຳລັງເຮັດວຽກ.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>ເຄືອຂ່າຍນີ້ເຊື່ອມຕໍ່ໂດຍກົງບໍ່ໄດ້ (ເບິ່ງຄືເປັນຮັອດສະປອດມືຖື ຫຼື NAT ລະດັບຜູ້ໃຫ້ບໍລິການ). ດັ່ງນັ້ນການເຊື່ອມຕໍ່ຈຶ່ງຜ່ານເຊີບເວີຣີເລ, ເຊິ່ງເພີ່ມຄວາມໜ່ວງ. VPN ເຊັ່ນ ZeroTier ຫຼື ອິນເຕີເນັດບ້ານ ສາມາດຫຼີກເວັ້ນສິ່ງນັ້ນໄດ້.</value></data>

@@ -5000,6 +5000,7 @@ PadForge pa t ka ekri detay yo nan crash.log bò kote PadForge.exe. Pou rapòte 
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Presyon kote ranp lan rive nan maksimòm. Nan nivo sa a ak pi wo, ritm lan se Entèval peze nèt la.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Ap konekte ak kòd…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Pa t kapab rive jwenn lòt PC a dirèkteman. Eseye Konekte ak adrès atravè yon VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Kòd la ekspire.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Kòd PC sa a</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Echanje kòd ak lòt moun nan: kole pa l nan Konekte ak adrès, anba Plis, pandan l ap kole pa w la, epi nou toude klike sou Asosye / Konekte. Sa louvri yon chemen dirèk atravè entènèt, san bezwen VPN. Kòd la rafrechi pandan Remote Link ap mache.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Rezo sa a pa ka fè koneksyon dirèk (li sanble yon pwen aksè mobil oswa yon NAT operatè). Lè sa a, koneksyon an pase nan yon sèvè relè, ki ajoute reta. Yon VPN tankou ZeroTier, oswa entènèt kay ou, ka evite sa.</value></data>

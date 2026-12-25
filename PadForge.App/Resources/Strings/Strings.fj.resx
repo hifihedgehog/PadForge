@@ -1581,6 +1581,7 @@ E sega ni rawa ni vola na PadForge na kena ivakamacala ena crash.log e yasana na
   <data name="About_Ds5Bridge" xml:space="preserve"><value>DS5_Bridge</value></data>
   <data name="About_QrCodeGen" xml:space="preserve"><value>QR-Code-generator</value></data>
   <data name="About_MouseArt" xml:space="preserve"><value>Zergatul.Obs.InputOverlay</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Sa oti na code.</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Controller</value></data>
   <data name="Voice_ModeLabel" xml:space="preserve"><value>Vakarorogo</value></data>
   <data name="Voice_ModeAlways" xml:space="preserve"><value>Ena veigauna kece</value></data>

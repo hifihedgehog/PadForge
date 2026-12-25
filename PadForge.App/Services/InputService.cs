@@ -14304,7 +14304,8 @@ namespace PadForge.Services
             {
                 if (code.IsExpired(DateTimeOffset.UtcNow))
                 {
-                    _ = _dispatcher.BeginInvoke(() => _mainVm.Dashboard.RemoteLinkStatus = Strings.Instance.RemoteLink_StatusConnectFailed);
+                    _ = _dispatcher.BeginInvoke(() => _mainVm.Dashboard.RemoteLinkStatus =
+                        string.Format(Strings.Instance.RemoteLink_StatusConnectFailed, Strings.Instance.RemoteLink_CodeRanOut));
                     return;
                 }
                 var raw = new List<System.Net.IPEndPoint>();

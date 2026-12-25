@@ -5571,6 +5571,7 @@ PadForge نتوانست جزئیات را در crash.log کنار PadForge.exe �
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>فشاری که شیب در آن به اوج می‌رسد. در این مقدار و بالاتر از آن، نرخ برابر «بازه» فشار کامل است.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>در حال اتصال با کد…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>دسترسی مستقیم به همتا ممکن نشد. «اتصال با نشانی» را از طریق VPN امتحان کنید.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>کد منقضی شد.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>کد این رایانه</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>کدها را با طرف مقابل مبادله کنید: کد او را در «اتصال با نشانی» زیر بیشتر جای‌گذاری کنید و او هم کد شما را، سپس هر دو روی «جفت کردن / اتصال» کلیک کنید. این کار مسیری مستقیم از طریق اینترنت باز می‌کند و به VPN نیازی نیست. تا وقتی پیوند از راه دور در حال اجراست، کد به‌روز می‌شود.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>این شبکه نمی‌تواند اتصال مستقیم برقرار کند (به نظر می‌رسد هات‌اسپات موبایل یا NAT در سطح اپراتور باشد). در این حالت پیوند از طریق یک سرور واسط برقرار می‌شود که تأخیر را بیشتر می‌کند. یک VPN مانند ZeroTier یا اینترنت پرسرعت خانگی می‌تواند از این کار جلوگیری کند.</value></data>

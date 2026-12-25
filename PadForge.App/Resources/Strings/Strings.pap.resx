@@ -4133,6 +4133,7 @@ Bo ke pa PadForge desinstalá nan awor? Esaki ta rekerí permiso di atministrad�
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Preshon kaminda e rampa ta yega su máksimo. Na i riba esaki, e ritmo ta e Intervalo di primi kompleto.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Ta konektá ku kódigo…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>No por a alkansá e otro PC direktamente. Purba Konektá via adrès ku un VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>E kódigo a vense.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Kódigo di e PC aki</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Kambia kódigo ku e otro persona: pega esun di dje den Konektá via adrès, bou di Mas, miéntras e ta pega esun di bo, despues boso tur dos ta primi Pair / Connect. Esei ta habri un kaminda direkto via internet, sin mester di VPN. E kódigo ta renobá miéntras Remote Link ta kore.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>E red aki no por traha konekshon direkto (e ta parse un hotspot mobil òf NAT di proveedor). E konekshon ta pasa anto via un relay, ku ta agregá atraso. Un VPN manera ZeroTier, òf internet di kas, por evitá esei.</value></data>

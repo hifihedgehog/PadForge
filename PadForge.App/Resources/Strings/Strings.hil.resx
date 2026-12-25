@@ -3640,6 +3640,7 @@ Gusto mo bala nga i-uninstall sang PadForge ini subong? Kinahanglan sini ang per
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Presyon kon diin nagaabot sa pinakaibabaw ang ramp. Sa sini kag sa ibabaw sini, ang rate amo ang Interval sang bug-os nga pindot.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Nagakonekta paagi sa code…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Indi maabot sing direkta ang peer. Sulayi ang Mag-connect paagi sa address paagi sa VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Natapos na ang code.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Code sang sini nga PC</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Magbaylo sang code sa isa pa ka tawo: i-paste ang ila code sa Mag-connect paagi sa address, sa idalom sang More, samtang ginapaste nila ang imo, dayon pareho kamo nga mag-click sang I-pair / Mag-connect. Nagabukas ini sang direkta nga dalan sa internet, wala kinahanglan nga VPN. Nagabag-o ang code samtang nagadalagan ang Remote Link.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Indi makahimo ini nga network sang direkta nga koneksyon (daw mobile hotspot ini ukon carrier grade NAT). Nagaagi dayon ang koneksyon sa relay, nga nagadugang sang delay. Malikawan ini paagi sa VPN pareho sang ZeroTier, ukon sa broadband sa balay.</value></data>

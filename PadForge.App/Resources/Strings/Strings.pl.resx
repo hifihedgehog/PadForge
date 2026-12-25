@@ -5571,6 +5571,7 @@ Czy PadForge ma je teraz odinstalować? Wymaga to uprawnień administratora i mo
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Nacisk, przy którym rampa osiąga maksimum. Od tej wartości wzwyż tempo odpowiada Interwałowi pełnego naciśnięcia.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Łączenie za pomocą kodu…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Nie udało się połączyć bezpośrednio ze zdalnym komputerem. Spróbuj opcji Połącz przez adres, korzystając z VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Kod wygasł.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Kod tego komputera</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Wymień się kodami z drugą osobą: wklej jej kod w polu Połącz przez adres, pod Więcej, a ona niech wklei kod z tego komputera, po czym oboje kliknijcie Sparuj / Połącz. Otwiera to bezpośrednią ścieżkę przez internet, bez potrzeby użycia VPN. Kod odświeża się, gdy Łącze zdalne działa.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Ta sieć nie pozwala na połączenia bezpośrednie (wygląda na hotspot mobilny lub NAT klasy operatorskiej). Połączenie biegnie wtedy przez serwer pośredniczący, co zwiększa opóźnienie. Pozwala tego uniknąć VPN, na przykład ZeroTier, lub domowe łącze szerokopasmowe.</value></data>

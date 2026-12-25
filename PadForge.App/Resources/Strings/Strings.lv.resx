@@ -5571,6 +5571,7 @@ Vai vēlaties, lai PadForge tos tagad atinstalē? Tam nepieciešamas paaugstinā
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Spiediens, pie kura pāreja sasniedz maksimumu. Pie šīs vērtības un virs tās ātrums atbilst pilnas nospiešanas intervālam.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Notiek savienošanās ar kodu…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Nevarēja tieši sasniegt otru datoru. Mēģiniet savienoties pēc adreses, izmantojot VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Kodam beidzies termiņš.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Šī datora kods</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Apmainieties ar kodiem ar otru personu: ielīmējiet tās kodu laukā Savienoties pēc adreses sadaļā Vairāk, kamēr tā ielīmē jūsējo, pēc tam abi noklikšķiniet uz Savienot pārī / savienoties. Tas atver tiešu ceļu caur internetu bez VPN. Kods atjaunojas, kamēr darbojas Attālais savienojums.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Šajā tīklā nevar izveidot tiešus savienojumus (tas izskatās pēc mobilā tīklāja vai operatora līmeņa NAT). Tad savienojums notiek caur releju, kas rada aizkavi. No tā var izvairīties ar VPN, piemēram, ZeroTier, vai mājas platjoslas internetu.</value></data>

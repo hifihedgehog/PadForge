@@ -4568,6 +4568,7 @@ Gusto ba nimo nga i-uninstall kini sa PadForge karon? Kinahanglan kini og elevat
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Presyon diin moabot sa kinatumyan ang ramp. Niini ug ibabaw niini, ang rate mao ang Interval sa bug-os nga pislit.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Nagkonektar pinaagi sa code…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Dili maabot direkta ang peer. Sulayi ang “Kumonekta pinaagi sa address” gamit ang VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Nahurot na ang oras sa code.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Code niini nga PC</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Pagbinayloay og code sa pikas nga tawo: idikit ang ila sa Kumonekta pinaagi sa address, ubos sa Dugang pa, samtang idikit nila ang imo, dayon pareho kamong mo-click sa I-pair / Konektar. Kini moabli og direktang agianan latas sa internet, walay VPN nga kinahanglan. Ang code mag-refresh samtang nagdagan ang Remote Link.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Kini nga network dili makahimo og direktang koneksyon (morag mobile hotspot o carrier-grade NAT kini). Busa moagi ang koneksyon sa usa ka relay, nga makadugang og paglangan. Malikayan kana pinaagi sa VPN sama sa ZeroTier, o sa broadband sa balay.</value></data>

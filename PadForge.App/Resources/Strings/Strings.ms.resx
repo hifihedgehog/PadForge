@@ -5457,6 +5457,7 @@ Adakah anda mahu PadForge menyahpasangnya sekarang? Ini memerlukan peninggian ke
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Tekanan di mana tanjakan mencapai puncak. Pada dan melebihi ini, kadar ialah Sela tekanan penuh.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Menyambung melalui kod…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Tidak dapat mencapai rakan secara terus. Cuba Sambung melalui Alamat menerusi VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Kod telah tamat tempoh.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Kod PC Ini</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Tukar kod dengan orang lain: tampal kod mereka ke dalam Sambung melalui Alamat, di bawah Lagi, sementara mereka menampal kod anda, kemudian kedua-duanya klik Gandingkan / Sambung. Itu membuka laluan terus merentasi internet, tanpa memerlukan VPN. Kod disegarkan semasa Pautan Jauh berjalan.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Rangkaian ini tidak dapat membuat sambungan terus (nampaknya tompok panas mudah alih atau NAT gred pembawa). Pautan kemudiannya melalui geganti, yang menambah kelewatan. VPN seperti ZeroTier, atau jalur lebar rumah, boleh mengelakkannya.</value></data>

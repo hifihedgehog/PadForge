@@ -5443,6 +5443,7 @@ PadForge نەیتوانی وردەکارییەکان لە crash.log لە تەن�
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>ئەو پەستانەی بەرزبوونەوەکە تێیدا دەگاتە لووتکە. لەم ئاستە و سەرووتر، ڕێژەکە ماوەی داگرتنی تەواوە.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>پەیوەندیکردن بە کۆد…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>نەتوانرا ڕاستەوخۆ بگاتە لایەنەکەی تر. پەیوەستبوون بە ناونیشان لە ڕێگەی VPN تاقی بکەرەوە.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>کۆدەکە بەسەرچوو.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>کۆدی ئەم کۆمپیوتەرە</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>کۆدەکان لەگەڵ کەسەکەی تر ئاڵوگۆڕ بکەن: کۆدەکەی ئەو لە «پەیوەستبوون بە ناونیشان»، لە ژێر زیاتر، دابنێ لەکاتێکدا ئەو کۆدەکەی تۆ دادەنێت، پاشان هەردووکتان کلیک لە «جووتکردن / پەیوەستبوون» بکەن. ئەمە ڕێگەیەکی ڕاستەوخۆ بە ناو ئینتەرنێتدا دەکاتەوە، پێویستی بە VPN نییە. کۆدەکە نوێ دەبێتەوە لەکاتێکدا بەستەری دوور کار دەکات.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>ئەم تۆڕە ناتوانێت پەیوەندیی ڕاستەوخۆ دروست بکات (وا دیارە هۆتسپۆتی مۆبایل یان NAT ی ئاستی کۆمپانیای پەیوەندی بێت). ئەو کاتە بەستەرەکە بە ڕیلەیەکدا تێدەپەڕێت، کە دواکەوتن زیاد دەکات. VPN ێکی وەک ZeroTier، یان ئینتەرنێتی ماڵەوە، دەتوانێت ڕێگە لەوە بگرێت.</value></data>

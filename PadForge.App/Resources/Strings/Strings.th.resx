@@ -5571,6 +5571,7 @@ PadForge เขียนรายละเอียดลงใน crash.log ข
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>แรงกดที่แรมป์ถึงจุดสูงสุด ตั้งแต่ค่านี้ขึ้นไป อัตราจะเป็นช่วงเวลาเมื่อกดสุด</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>กำลังเชื่อมต่อด้วยรหัส…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>ติดต่อเพียร์โดยตรงไม่ได้ ลองใช้ “เชื่อมต่อด้วยที่อยู่” ผ่าน VPN</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>รหัสหมดอายุแล้ว</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>รหัสของพีซีเครื่องนี้</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>แลกรหัสกับอีกฝ่าย: วางรหัสของอีกฝ่ายลงใน เชื่อมต่อด้วยที่อยู่ ใต้เพิ่มเติม ขณะที่อีกฝ่ายวางรหัสของคุณ แล้วทั้งสองฝ่ายคลิก จับคู่ / เชื่อมต่อ วิธีนี้จะเปิดเส้นทางตรงผ่านอินเทอร์เน็ต โดยไม่ต้องใช้ VPN รหัสจะรีเฟรชขณะที่ลิงก์ระยะไกลทำงาน</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>เครือข่ายนี้สร้างการเชื่อมต่อโดยตรงไม่ได้ (ดูเหมือนเป็นฮอตสปอตมือถือหรือ NAT ระดับผู้ให้บริการ) ลิงก์จึงทำงานผ่านรีเลย์ ซึ่งเพิ่มความหน่วง VPN เช่น ZeroTier หรือบรอดแบนด์ที่บ้านช่วยเลี่ยงปัญหานี้ได้</value></data>

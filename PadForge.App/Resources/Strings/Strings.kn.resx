@@ -5449,6 +5449,7 @@ PadForge ಅವುಗಳನ್ನು ಈಗ ಅನ್‌ಇನ್‌ಸ್ಟಾ
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>ರ್ಯಾಂಪ್ ಗರಿಷ್ಠ ತಲುಪುವ ಒತ್ತಡ. ಇದರಲ್ಲಿ ಮತ್ತು ಇದಕ್ಕಿಂತ ಮೇಲೆ ದರ ಪೂರ್ಣ-ಒತ್ತುವಿಕೆಯ ಅಂತರ.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>ಕೋಡ್ ಮೂಲಕ ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>ಪೀರ್ ಅನ್ನು ನೇರವಾಗಿ ತಲುಪಲಾಗಲಿಲ್ಲ. VPN ಮೇಲೆ ವಿಳಾಸದ ಮೂಲಕ ಸಂಪರ್ಕಿಸಿ ಪ್ರಯತ್ನಿಸಿ.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>ಕೋಡ್ ಅವಧಿ ಮುಗಿಯಿತು.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>ಈ PC ಯ ಕೋಡ್</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>ಇನ್ನೊಬ್ಬರೊಂದಿಗೆ ಕೋಡ್‌ಗಳನ್ನು ವಿನಿಮಯ ಮಾಡಿ: ಅವರು ನಿಮ್ಮದನ್ನು ಅಂಟಿಸುವಾಗ ನೀವು ಅವರದನ್ನು ಇನ್ನಷ್ಟು ಅಡಿಯಲ್ಲಿರುವ ವಿಳಾಸದ ಮೂಲಕ ಸಂಪರ್ಕಿಸಿ ಪೆಟ್ಟಿಗೆಗೆ ಅಂಟಿಸಿ, ನಂತರ ಇಬ್ಬರೂ ಜೋಡಿಸಿ / ಸಂಪರ್ಕಿಸಿ ಕ್ಲಿಕ್ ಮಾಡಿ. ಇದು ಇಂಟರ್ನೆಟ್ ಮೂಲಕ ನೇರ ಮಾರ್ಗ ತೆರೆಯುತ್ತದೆ, VPN ಬೇಕಿಲ್ಲ. ರಿಮೋಟ್ ಲಿಂಕ್ ನಡೆಯುವಾಗ ಕೋಡ್ ನವೀಕರಿಸಲ್ಪಡುತ್ತದೆ.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>ಈ ನೆಟ್‌ವರ್ಕ್ ನೇರ ಸಂಪರ್ಕ ಮಾಡಲಾಗದು (ಇದು ಮೊಬೈಲ್ ಹಾಟ್‌ಸ್ಪಾಟ್ ಅಥವಾ ಕ್ಯಾರಿಯರ್-ಗ್ರೇಡ್ NAT ಎಂದು ತೋರುತ್ತದೆ). ಆಗ ಲಿಂಕ್ ರಿಲೇ ಮೂಲಕ ನಡೆಯುತ್ತದೆ, ಅದು ವಿಳಂಬವನ್ನು ಹೆಚ್ಚಿಸುತ್ತದೆ. ZeroTier ನಂತಹ VPN ಅಥವಾ ಮನೆಯ ಬ್ರಾಡ್‌ಬ್ಯಾಂಡ್ ಇದನ್ನು ತಪ್ಪಿಸಬಹುದು.</value></data>

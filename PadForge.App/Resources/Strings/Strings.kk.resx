@@ -5456,6 +5456,7 @@ PadForge оларды қазір жойсын ба? Ол үшін әкімші �
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Өсу шыңына жететін қысым. Осы мәнде және одан жоғары жиілік толық басудағы Аралық болады.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Код арқылы қосылуда…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Екінші жаққа тікелей жету мүмкін болмады. VPN арқылы Мекенжай бойынша қосылуды көріңіз.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Кодтың мерзімі өтті.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Осы компьютердің коды</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Екінші адаммен кодтарды алмасыңыз: оның кодын Қосымша астындағы Мекенжай арқылы қосылу жолына қойыңыз, ол сіздікін қойсын, содан кейін екеуіңіз де Жұптастыру / Қосылу түймесін басыңыз. Бұл интернет арқылы тікелей жол ашады, VPN қажет емес. Код Қашықтан байланыс жұмыс істеп тұрғанда жаңарады.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Бұл желі тікелей қосылымдар жасай алмайды (ұялы байланыс хотспоты немесе carrier-grade NAT сияқты). Ондай жағдайда байланыс аралық сервер арқылы өтеді, бұл кідіріс қосады. ZeroTier сияқты VPN немесе үйдегі кең жолақты желі мұны болдырмауы мүмкін.</value></data>

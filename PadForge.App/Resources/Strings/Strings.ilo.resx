@@ -3277,6 +3277,7 @@ Saan a nabaelan ti PadForge nga isurat dagiti detalye iti crash.log iti abay ti 
   <data name="About_MouseArt" xml:space="preserve"><value>Zergatul.Obs.InputOverlay</value></data>
   <data name="Macro_SlowInterval_Label" xml:space="preserve"><value>Nabannayat nga interval</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Agkonkonekta babaen ti code…</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Nagpatingga ti kodigo.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Code daytoy a PC</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Nababa ti baterya ti controller</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Controller</value></data>

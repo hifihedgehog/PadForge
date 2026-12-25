@@ -5571,6 +5571,7 @@ PadForge কি এখনই সেগুলো আনইনস্টল কর�
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>যে চাপে ক্রমবৃদ্ধি সর্বোচ্চে পৌঁছায়। এই মান ও তার উপরে হার হয় পুরো চাপের “ব্যবধান”।</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>কোড দিয়ে সংযুক্ত হচ্ছে…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>পিয়ারের কাছে সরাসরি পৌঁছানো যায়নি। একটি VPN-এর মাধ্যমে “ঠিকানা দিয়ে সংযুক্ত হোন” চেষ্টা করুন।</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>কোডের মেয়াদ শেষ।</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>এই পিসির কোড</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>অন্য ব্যক্তির সঙ্গে কোড বিনিময় করুন: তাঁর কোড আরও বিভাগের নিচে থাকা “ঠিকানা দিয়ে সংযুক্ত হোন”-এ পেস্ট করুন, আর তিনি আপনারটি পেস্ট করুন, তারপর দুজনেই “পেয়ার করুন / সংযোগ করুন”-এ ক্লিক করুন। এতে ইন্টারনেটের মধ্য দিয়ে একটি সরাসরি পথ খোলে, VPN লাগে না। রিমোট লিংক চলার সময় কোডটি নতুন হতে থাকে।</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>এই নেটওয়ার্ক সরাসরি সংযোগ করতে পারে না (এটি মোবাইল হটস্পট বা ক্যারিয়ার-গ্রেড NAT বলে মনে হচ্ছে)। তখন লিংকটি একটি রিলের মাধ্যমে চলে, যা বিলম্ব বাড়ায়। ZeroTier-এর মতো একটি VPN বা বাসার ব্রডব্যান্ড তা এড়াতে পারে।</value></data>

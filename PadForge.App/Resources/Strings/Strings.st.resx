@@ -2848,6 +2848,7 @@ PadForge ha e a kgona ho ngola dintlha ho crash.log pela PadForge.exe. Ho tlaleh
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Kgatello moo ramp e fihlang hodimo ka ho fetisisa. Ho yona le ka hodimo ho yona, lebelo ke Interval ya ho tobetsa ka botlalo.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>E hokahana ka khoutu…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Ha e a kgona ho fihlela peer ka kotloloho. Leka Hokela ka aterese ka VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Nako ya khoutu e fedile.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Khoutu ya PC ena</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Fapanyetsanang dikhoutu le motho e mong: kgomaretsa ya hae ho Hokela ka aterese, tlasa Tse ding, ha a ntse a kgomaretsa ya hao, ebe le tobetsa Hokahanya / Hokela ka bobedi. Seo se bula tsela e tobileng ho pholletsa le inthanete, ho sa hlokehe VPN. Khoutu e a ntjhafala ha Remote Link e ntse e sebetsa.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Netweke ena e ke ke ya etsa dikgokahano tse tobileng (e bonahala e le hotspot ya fono kapa NAT ya mofani wa netweke). Kahoo kgokahano e feta ka server e mahareng, e leng se eketsang tieho. VPN jwalo ka ZeroTier, kapa broadband ya lapeng, e ka qoba seo.</value></data>

@@ -5571,6 +5571,7 @@ Apakah Anda ingin PadForge menghapus instalannya sekarang? Tindakan ini memerluk
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Tekanan tempat ramp mencapai puncak. Pada nilai ini dan di atasnya, laju adalah Interval tekanan penuh.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Menyambungkan dengan kode…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Tidak dapat menjangkau peer secara langsung. Coba Sambungkan lewat alamat melalui VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Kode telah habis.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Kode PC ini</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Tukar kode dengan orang di PC lain: tempel kode mereka ke Sambungkan lewat alamat, di bawah Lainnya, sementara mereka menempel kode Anda, lalu Anda berdua mengeklik Sandingkan / Sambungkan. Itu membuka jalur langsung melalui internet, tanpa perlu VPN. Kode diperbarui selama Tautan Jarak Jauh berjalan.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Jaringan ini tidak dapat membuat sambungan langsung (tampaknya hotspot seluler atau NAT tingkat operator). Sambungan kemudian berjalan lewat relay, yang menambah penundaan. VPN seperti ZeroTier, atau broadband rumah, dapat menghindarinya.</value></data>

@@ -5516,6 +5516,7 @@ PadForge 无法把详细信息写入 PadForge.exe 旁边的 crash.log。要报�
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>斜坡达到最大值的按压力度。达到及超过此值时使用全力按下的间隔。</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>正在通过代码连接…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>无法直接连接对方。请尝试通过 VPN 使用“通过地址连接”。</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>代码已过期。</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>此电脑的代码</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>与对方交换代码：在“更多”下把对方的代码粘贴到“通过地址连接”，对方也粘贴你的代码，然后双方都点击“配对 / 连接”。这会通过互联网打开一条直连通道，无需 VPN。代码会在 Remote Link 运行时刷新。</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>此网络无法建立直接连接（看起来是移动热点或运营商级 NAT）。此时连接会经由中继服务器，从而增加延迟。使用 ZeroTier 等 VPN 或家庭宽带可以避免这种情况。</value></data>

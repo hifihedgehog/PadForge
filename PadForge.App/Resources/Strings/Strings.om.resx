@@ -2595,6 +2595,7 @@ PadForge amma akka isaan haqu barbaaddaa? Kun hayyama bulchaa barbaada, yeroo mu
   <data name="MacroAction_PressureSuffix" xml:space="preserve"><value>(dhiibbaa)</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Koodiin walqunnamaa jira…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Hiriyaa sana kallattiin qaqqabuun hin danda'amne. VPN irratti Teessoon walqunnamsiisi yaali.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Yeroon koodii sanaa darbeera.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Koodii PC kanaa</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Koodii nama isa kaan waliin wal jijjiiri: kan isaa Teessoon walqunnamsiisi keessatti, Dabalata jalatti, maxxansi, innis kan kee maxxansa, achiis lamaan keessanuu Walqabsiisi / Walqunnamsiisi cuqaasaa. Kun karaa kallattii interneetii irra ni bana, VPN hin barbaachisu. Koodiin yeroo Walqunnamtii fagoo hojjetu ni haaromfama.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Neetworkiin kun walqunnamtii kallattii uumuu hin danda'u (hotspot mobaayilaa ykn NAT dhiyeessaa tajaajilaa fakkaata). Kanaaf walqunnamtiin sarvarii gidduu jiru keessa darba, kunis turtii dabala. VPN akka ZeroTier, ykn interneetiin manaa, kana hambisuu danda'a.</value></data>

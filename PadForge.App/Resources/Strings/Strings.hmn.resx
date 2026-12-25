@@ -3155,6 +3155,7 @@ Koj puas xav kom PadForge tshem lawv tawm tam sim no? Qhov no yuav tsum tau kev 
   <data name="MacroAction_PressureSuffix" xml:space="preserve"><value>(lub zog nias)</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Tab tom txuas los ntawm code…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Mus txog tsis tau lwm lub PC ncaj qha. Sim Txuas los ntawm qhov chaw nyob hla VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Tus code tas sijhawm lawm.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Code ntawm lub PC no</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Sib pauv code nrog lwm tus: muab lawv li code tso rau hauv Txuas los ntawm qhov chaw nyob, hauv Ntxiv, thaum lawv muab koj li tso, ces neb ob leeg nias Pair / Txuas. Qhov ntawd qhib ib txoj kev ncaj qha hla internet, tsis tas siv VPN. Code hloov tshiab thaum Remote Link khiav.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Lub network no ua tsis tau kev txuas ncaj qha (zoo li nws yog mobile hotspot lossis NAT ntawm lub tuam txhab xov tooj). Kev txuas thiaj hla ib lub server nyob nruab nrab, uas ua rau ncua sijhawm ntxiv. Ib lub VPN xws li ZeroTier, lossis broadband hauv tsev, zam tau qhov ntawd.</value></data>

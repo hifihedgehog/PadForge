@@ -5571,6 +5571,7 @@ PadForge 無法把詳細資料寫入 PadForge.exe 旁的 crash.log。要回報�
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>漸變到頂時的壓力。達到或高於此值時，速率為完全按下的「間隔」。</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>正在以代碼連線…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>無法直接連接對方。請嘗試經 VPN 使用「以位址連線」。</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>代碼已過期。</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>這部電腦的代碼</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>與對方交換代碼：把對方的代碼貼到「更多」下的「以位址連線」，對方亦貼上你的代碼，然後雙方都按一下「配對 / 連線」。這樣便會在互聯網上開通一條直接路徑，無需 VPN。遠端連線執行期間，代碼會自動更新。</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>此網絡無法建立直接連線（看來是流動熱點或電訊商級 NAT）。連線會改經中繼伺服器傳送，因而增加延遲。使用 ZeroTier 等 VPN 或家居寬頻即可避免。</value></data>

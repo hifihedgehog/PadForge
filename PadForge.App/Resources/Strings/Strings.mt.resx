@@ -5427,6 +5427,7 @@ Trid li PadForge jiddiżinstallahom issa? Dan jeħtieġ permessi ta' amministrat
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Il-pressjoni fejn ir-rampa tilħaq il-massimu. F'dan il-livell u 'l fuq, ir-rata hija l-Intervall tal-għafsa sħiħa.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Qed jitqabbad bil-kodiċi…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Il-peer ma setax jintlaħaq direttament. Ipprova Qabbad bl-indirizz fuq VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Il-kodiċi skada.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Il-kodiċi ta' dan il-PC</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Ibdel il-kodiċijiet mal-persuna l-oħra: waħħal tagħhom f'Qabbad bl-indirizz, taħt Aktar, waqt li huma jwaħħlu tiegħek, imbagħad it-tnejn tikklikkjaw Ippeara / Qabbad. Dan jiftaħ mogħdija diretta mal-internet, mingħajr bżonn ta' VPN. Il-kodiċi jiġġedded waqt li Remote Link ikun għaddej.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Dan in-netwerk ma jistax jagħmel konnessjonijiet diretti (jidher qisu hotspot mobbli jew NAT tal-operatur). Il-link imbagħad jgħaddi minn relay, li jżid id-dewmien. VPN bħal ZeroTier, jew il-broadband tad-dar, jistgħu jevitaw dan.</value></data>

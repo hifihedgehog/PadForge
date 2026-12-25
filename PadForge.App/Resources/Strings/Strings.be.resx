@@ -5571,6 +5571,7 @@ PadForge не змог запісаць падрабязнасці ў crash.log 
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Ціск, на якім нарастанне дасягае піка. На гэтым значэнні і вышэй частата роўная інтэрвалу поўнага націску.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Злучэнне па кодзе…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Не ўдалося напрамую злучыцца з другім ПК. Паспрабуйце «Злучыцца па адрасе» праз VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Час кода скончыўся.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Код гэтага ПК</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Абменяйцеся кодамі з другім чалавекам: уставіце яго код у поле «Падключыцца па адрасе» пад «Больш», а ён хай уставіць ваш, потым вы абодва націскаеце «Спалучыць / Падключыцца». Так адкрываецца прамы шлях праз інтэрнэт, VPN не патрэбны. Код абнаўляецца, пакуль працуе Аддаленая сувязь.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Праз гэтую сетку нельга ўсталяваць прамыя злучэнні (падобна на мабільную кропку доступу або NAT аператара). Тады сувязь ідзе праз рэтранслятар, што дадае затрымку. Гэтага можна пазбегнуць з дапамогай VPN, напрыклад ZeroTier, або хатняга шырокапалоснага інтэрнэту.</value></data>

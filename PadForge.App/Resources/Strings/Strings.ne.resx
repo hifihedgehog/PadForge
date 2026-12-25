@@ -5571,6 +5571,7 @@ PadForge ले तिनलाई अहिले अनइन्स्टल �
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>क्रमिक वृद्धि अधिकतममा पुग्ने दबाब। यो वा यसभन्दा माथि दर पूर्ण थिचाइको "अन्तराल" हुन्छ।</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>कोडद्वारा जडान हुँदैछ…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>पियरसम्म सीधै पुग्न सकिएन। VPN मार्फत "ठेगानाबाट जोड्नुहोस्" प्रयास गर्नुहोस्।</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>कोडको समय सकियो।</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>यो PC को कोड</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>अर्को व्यक्तिसँग कोड साटासाट गर्नुहोस्: उहाँले तपाईंको कोड टाँस्दा तपाईं उहाँको कोड थप अन्तर्गतको “ठेगानाबाट जोड्नुहोस्” मा टाँस्नुहोस्, त्यसपछि दुवैले “जोडा बनाउनुहोस् / जोड्नुहोस्” क्लिक गर्नुहोस्। यसले इन्टरनेटमार्फत सीधा मार्ग खोल्छ, VPN चाहिँदैन। रिमोट लिङ्क चलिरहँदा कोड ताजा हुँदै रहन्छ।</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>यो नेटवर्कले सीधा जडान बनाउन सक्दैन (यो मोबाइल हटस्पट वा क्यारियर-ग्रेड NAT जस्तो देखिन्छ)। त्यसैले लिङ्क रिले सर्भर हुँदै चल्छ, जसले ढिलाइ थप्छ। ZeroTier जस्तो VPN वा घरको ब्रोडब्यान्डले यसबाट जोगाउन सक्छ।</value></data>

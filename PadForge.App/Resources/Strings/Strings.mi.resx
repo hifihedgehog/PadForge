@@ -3145,6 +3145,7 @@ Kāore i taea e PadForge te tuhi i ngā taipitopito ki crash.log i te taha o Pad
   <data name="Macro_PressureEnd_Label" xml:space="preserve"><value>Mutunga rōnaki</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>E hono ana mā te waehere…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Kāore i taea te toro tōtika ki te hoa. Whakamātauria a Tūhono mā te wāhitau mā tētahi VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Kua pau te wā o te waehere.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Te waehere o tēnei PC</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Whakawhitihia ngā waehere me tērā atu tangata: whakapiria tōna ki Tūhono mā te wāhitau, i raro i Ētahi atu, i a ia e whakapiri ana i tōu, kātahi ka pāwhiri kōrua i Hono / Tūhono. Ka whakatuwhera tēnei i tētahi ara tōtika puta noa i te ipurangi, kāore he VPN e hiahiatia. Ka whakahou te waehere i te wā e rere ana a Hono mamao.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Kāore e taea e tēnei whatunga te hanga hononga tōtika (te āhua nei he hotspot pūkoro, he NAT kaiwhakarato rānei). Nō reira ka haere te hononga mā tētahi tūmau takawaenga, ka whakaroa ake ai. Ka taea tēnā te karo mā tētahi VPN pērā i a ZeroTier, mā te ipurangi whānui rānei o te kāinga.</value></data>

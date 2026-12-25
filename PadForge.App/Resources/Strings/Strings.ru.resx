@@ -5571,6 +5571,7 @@ PadForge не смог записать подробности в crash.log ря
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Сила нажатия, на которой нарастание достигает максимума. На этом уровне и выше действует интервал полного нажатия.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Подключение по коду…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Не удалось связаться с узлом напрямую. Попробуйте «Подключиться по адресу» через VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Срок действия кода истек.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Код этого ПК</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Обменяйтесь кодами с другим человеком: вставьте его код в «Подключение по адресу» в разделе «Дополнительно», а он пусть вставит ваш, затем оба нажмите «Сопрячь / подключиться». Это открывает прямой путь через интернет, VPN не нужен. Код обновляется, пока работает Удаленная связь.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>В этой сети прямые подключения невозможны (похоже на мобильную точку доступа или NAT на стороне оператора). Тогда связь идет через ретранслятор, а это добавляет задержку. Избежать этого можно с помощью VPN, например ZeroTier, или домашнего широкополосного интернета.</value></data>

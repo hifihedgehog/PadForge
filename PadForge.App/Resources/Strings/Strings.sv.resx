@@ -5571,6 +5571,7 @@ Vill du att PadForge avinstallerar dem nu? Detta kräver förhöjd behörighet o
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Det tryck där rampen når toppen. Vid och över det är takten Intervall för fullt tryck.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Ansluter med kod…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Kunde inte nå motparten direkt. Prova Anslut via adress över en VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Koden löpte ut.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Den här datorns kod</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Byt koder med den andra personen: klistra in deras kod i Anslut via adress, under Mer, medan de klistrar in din, och klicka sedan båda på Parkoppla / anslut. Det öppnar en direkt väg över internet, utan att någon VPN behövs. Koden förnyas medan Fjärrlänk körs.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Det här nätverket kan inte upprätta direkta anslutningar (det ser ut som en mobil surfzon eller NAT på operatörsnivå). Länken går då via en reläserver, vilket ger mer fördröjning. En VPN som ZeroTier, eller ett bredband i hemmet, kan undvika det.</value></data>

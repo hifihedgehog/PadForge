@@ -5571,6 +5571,7 @@ Vil du have, at PadForge afinstallerer dem nu? Det kræver administratorrettighe
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Det tryk, hvor rampen når toppen. Ved og over dette er hastigheden Interval for fuldt tryk.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Forbinder med kode…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Kunne ikke nå modparten direkte. Prøv at oprette forbindelse via adresse over et VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Koden udløb.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Denne pc's kode</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Udveksl koder med den anden person: indsæt deres i Opret forbindelse via adresse under Mere, mens de indsætter din, og klik derefter begge på Par / Forbind. Det åbner en direkte vej over internettet uden behov for VPN. Koden fornyes, mens Fjernlink kører.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Dette netværk kan ikke oprette direkte forbindelser (det ligner et mobilt hotspot eller carrier-grade NAT). Forbindelsen går så gennem et relæ, hvilket giver forsinkelse. Et VPN som ZeroTier eller bredbånd derhjemme kan undgå det.</value></data>

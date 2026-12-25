@@ -3416,6 +3416,7 @@ Ka tum chaahe ki PadForge unke abhi uninstall kare? Iske liye elevation chahi au
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Pressure jahan ramp sab se upar pahunche hai. Iske barabar ya upar, rate pura dabaae wala Interval hai.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Code se connect hoe raha hai…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Peer tak seedha nai pahunche sakis. VPN pe Address se connect karo ke try karo.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Code khatam hoe gais.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Ii PC ke code</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Dusra aadmi ke saath code badlo: unke wala Aur ke neeche Address se connect karo me paste karo, jab uu tumhar wala paste kare, phir tum dono Pair / Connect click karo. Isse internet ke paar ek seedha raasta khule hai, koi VPN nai chahi. Remote Link chale tak code naya hoe rahe hai.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Ii network seedha connection nai banaae sake (ii mobile hotspot ya carrier grade NAT jaisa lage hai). Tab link ek relay se jaawe hai, jisse deri badhe hai. ZeroTier jaisa VPN, ya ghar ke broadband, isse bachae sake hai.</value></data>

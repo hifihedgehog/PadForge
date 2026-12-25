@@ -2900,6 +2900,7 @@ PadForge kunan chaykunata desinstalananta munankichu? Kayqa elevaciónta munan, 
   <data name="About_MouseArt" xml:space="preserve"><value>Zergatul.Obs.InputOverlay</value></data>
   <data name="MacroAction_PressureSuffix" xml:space="preserve"><value>(presión)</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Códigowan tinkichkan…</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Códigoqa tukukurqan.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Kay PC-pa códigon</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Controlpa baterían pisiña</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Control</value></data>

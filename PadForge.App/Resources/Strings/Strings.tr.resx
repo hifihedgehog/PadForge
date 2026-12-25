@@ -5571,6 +5571,7 @@ PadForge bunları şimdi kaldırsın mı? Bu işlem yönetici izni gerektirir ve
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Rampanın en yükseğe ulaştığı basınç. Bu değerde ve üzerinde hız, tam basış Aralığıdır.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Kodla bağlanılıyor…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Eşe doğrudan ulaşılamadı. Bir VPN üzerinden Adresle bağlan seçeneğini deneyin.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Kodun süresi doldu.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Bu bilgisayarın kodu</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Karşı tarafla kodlarınızı değiş tokuş edin: o sizin kodunuzu yapıştırırken siz de onun kodunu Daha fazla altındaki Adresle bağlan kutusuna yapıştırın, ardından ikiniz de Eşleştir / Bağlan'a tıklayın. Bu, VPN gerekmeden internet üzerinden doğrudan bir yol açar. Kod, Uzak Bağlantı çalışırken yenilenir.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Bu ağ doğrudan bağlantı kuramıyor (mobil erişim noktası veya operatör düzeyinde NAT gibi görünüyor). Bağlantı bu durumda bir aktarma sunucusu üzerinden kurulur ve bu gecikme ekler. ZeroTier gibi bir VPN veya ev interneti bunu önleyebilir.</value></data>

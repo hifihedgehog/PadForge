@@ -5448,6 +5448,7 @@ PadForge ഇവ ഇപ്പോൾ അൺഇൻസ്റ്റാൾ ചെയ�
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>റാമ്പ് ഉയർന്ന പരിധിയിൽ എത്തുന്ന മർദ്ദം. ഇതിലോ ഇതിന് മുകളിലോ നിരക്ക് പൂർണ-അമർത്തൽ ഇടവേളയാണ്.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>കോഡ് വഴി കണക്റ്റ് ചെയ്യുന്നു…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>പിയറിനെ നേരിട്ട് ബന്ധപ്പെടാൻ കഴിഞ്ഞില്ല. ഒരു VPN വഴി വിലാസം ഉപയോഗിച്ച് കണക്റ്റ് ചെയ്യാൻ ശ്രമിക്കുക.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>കോഡിന്റെ സമയം കഴിഞ്ഞു.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>ഈ PC-യുടെ കോഡ്</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>മറ്റേയാളുമായി കോഡുകൾ കൈമാറുക: അവരുടേത് കൂടുതൽ എന്നതിന് കീഴിലെ വിലാസം ഉപയോഗിച്ച് കണക്റ്റ് ചെയ്യുക എന്നതിൽ ഒട്ടിക്കുക, അവർ നിങ്ങളുടേത് ഒട്ടിക്കുമ്പോൾ തന്നെ, പിന്നെ രണ്ടുപേരും ജോടിയാക്കുക / കണക്റ്റ് ചെയ്യുക ക്ലിക്ക് ചെയ്യുക. ഇത് VPN ഇല്ലാതെ ഇന്റർനെറ്റിലൂടെ ഒരു നേരിട്ടുള്ള പാത തുറക്കുന്നു. റിമോട്ട് ലിങ്ക് പ്രവർത്തിക്കുമ്പോൾ കോഡ് പുതുക്കപ്പെടുന്നു.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>ഈ നെറ്റ്വർക്കിന് നേരിട്ടുള്ള കണക്ഷനുകൾ ഉണ്ടാക്കാൻ കഴിയില്ല (ഇത് ഒരു മൊബൈൽ ഹോട്ട്സ്പോട്ട് അല്ലെങ്കിൽ കാരിയർ-ഗ്രേഡ് NAT പോലെ തോന്നുന്നു). അപ്പോൾ ലിങ്ക് ഒരു റിലേ വഴി പ്രവർത്തിക്കും, അത് കാലതാമസം കൂട്ടുന്നു. ZeroTier പോലെയുള്ള ഒരു VPN, അല്ലെങ്കിൽ വീട്ടിലെ ബ്രോഡ്ബാൻഡ്, അത് ഒഴിവാക്കിയേക്കാം.</value></data>

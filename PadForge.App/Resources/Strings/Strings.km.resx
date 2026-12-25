@@ -5454,6 +5454,7 @@ PadForge មិនអាចសរសេរព័ត៌មានលម្អិ�
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>សម្ពាធដែលជម្រាលឡើងដល់កំពូល។ ចាប់ពីនេះឡើងទៅ អត្រាគឺ «ចន្លោះពេល» នៃការចុចពេញ។</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>កំពុងភ្ជាប់តាមកូដ…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>មិនអាចទៅដល់ដៃគូដោយផ្ទាល់បានទេ។ សាកល្បង «ភ្ជាប់តាមអាសយដ្ឋាន» តាម VPN។</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>កូដបានផុតកំណត់។</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>កូដរបស់ PC នេះ</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>ប្ដូរកូដជាមួយអ្នកម្ខាងទៀត៖ បិទភ្ជាប់កូដរបស់គេទៅក្នុង «ភ្ជាប់តាមអាសយដ្ឋាន» នៅក្រោម ច្រើនទៀត ខណៈគេបិទភ្ជាប់កូដរបស់អ្នក រួចអ្នកទាំងពីរចុច «ផ្គូផ្គង / ភ្ជាប់»។ ការនេះបើកផ្លូវផ្ទាល់តាមអ៊ីនធឺណិត ដោយមិនចាំបាច់មាន VPN។ កូដនឹងផ្លាស់ប្ដូរថ្មី ខណៈតំណពីចម្ងាយកំពុងដំណើរការ។</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>បណ្ដាញនេះមិនអាចធ្វើការតភ្ជាប់ផ្ទាល់បានទេ (វាហាក់ដូចជាហតស្ប៉តទូរស័ព្ទ ឬ NAT កម្រិតក្រុមហ៊ុនបណ្ដាញ)។ ដូច្នេះ តំណឆ្លងកាត់ម៉ាស៊ីនមេបញ្ជូនបន្ត ដែលបន្ថែមការពន្យារពេល។ VPN ដូចជា ZeroTier ឬអ៊ីនធឺណិតនៅផ្ទះ អាចជៀសវាងបញ្ហានេះបាន។</value></data>

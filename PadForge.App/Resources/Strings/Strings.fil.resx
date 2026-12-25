@@ -5280,6 +5280,7 @@ Gusto mo bang i-uninstall na ang mga ito ng PadForge ngayon? Nangangailangan ito
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Pressure kung saan umaabot sa tuktok ang ramp. Sa at higit pa rito, ang rate ay ang Interval ng buong pindot.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Kumokonekta gamit ang code…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Hindi direktang maabot ang peer. Subukan ang Kumonekta Gamit ang Address sa pamamagitan ng VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Nag-expire ang code.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Code ng PC na Ito</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Magpalitan ng code sa kabilang tao: i-paste ang code nila sa Kumonekta Gamit ang Address, sa ilalim ng Higit pa, habang ipine-paste nila ang sa iyo, saka kayong dalawa ay mag-click ng I-pair / Kumonekta. Magbubukas ito ng direktang daan sa internet, hindi kailangan ng VPN. Nagre-refresh ang code habang tumatakbo ang Remote Link.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Hindi makagawa ng direktang koneksyon ang network na ito (mukhang mobile hotspot o carrier-grade NAT). Kaya dumadaan ang link sa isang relay, na nagdaragdag ng delay. Maiiwasan iyon gamit ang VPN gaya ng ZeroTier, o home broadband.</value></data>

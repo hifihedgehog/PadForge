@@ -3172,6 +3172,7 @@ PadForge kò lè kọ àwọn àlàyé sínú crash.log lẹ́gbẹ̀ẹ́ PadFo
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Ìtẹ̀ níbi tí ìgòkè ti dé òkè. Ní ibẹ̀ àti lókè rẹ̀, ìyára ni Àlàfo títẹ̀ kíkún.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Ń sopọ̀ nípasẹ̀ kóòdù…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>A kò lè dé ọ̀dọ̀ ẹlẹgbẹ́ náà tààrà. Gbìyànjú Sopọ̀ nípasẹ̀ àdírẹ́sì lórí VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Àkókò kóòdù náà ti tán.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Kóòdù PC yìí</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Pàṣípààrọ̀ kóòdù pẹ̀lú ẹni kejì: lẹ kóòdù wọn sínú Sopọ̀ nípasẹ̀ àdírẹ́sì, lábẹ́ Síi, nígbà tí wọ́n ń lẹ tìrẹ, lẹ́yìn náà ẹ̀yin méjèèjì tẹ So pọ̀ / Sopọ̀. Èyí ń ṣí ọ̀nà tààrà kọjá íńtánẹ́ẹ̀tì, kò nílò VPN. Kóòdù náà ń sọ ara rẹ̀ dọ̀tun nígbà tí Remote Link bá ń ṣiṣẹ́.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Nẹ́tíwọ̀ọ̀kì yìí kò lè ṣe ìsopọ̀ tààrà (ó dà bí hotspot alágbèéká tàbí NAT ti ilé iṣẹ́ ìbánisọ̀rọ̀). Nítorí náà ìsopọ̀ náà ń gba inú olupin agbedeméjì kọjá, èyí tí ó ń fi ìdádúró kún un. VPN bíi ZeroTier, tàbí broadband ilé, lè yẹra fún ìyẹn.</value></data>

@@ -3643,6 +3643,7 @@ Yu laik PadForge i rausim ol nau? Dispela i nidim pawa bilong admin na em i ken 
   <data name="MacroAction_PressureSuffix" xml:space="preserve"><value>(pres)</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Konektim wantaim kod…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>I no inap kisim narapela PC stret. Traim “Konek long adres” long VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Taim bilong kod i pinis.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Kod bilong dispela PC</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Senisim kod wantaim narapela man: putim kod bilong em long “Konek long adres”, aninit long Moa, na em i putim kod bilong yu, na bihain yupela tupela i klikim “Pairim / Konektim”. Dispela i opim rot stret long intanet, yu no nidim VPN. Kod i kamap nupela taim “Konek longwe” i ran.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Dispela netwok i no inap mekim konek stret (em i luk olsem mobail hotspot o NAT bilong kampani). Olsem na konek i go long wanpela relay seva namel, na dispela i mekim wet i longpela moa. VPN olsem ZeroTier, o broadband bilong haus, inap abrusim dispela.</value></data>

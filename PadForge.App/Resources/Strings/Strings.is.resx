@@ -5571,6 +5571,7 @@ Viltu að PadForge fjarlægi þá núna? Þetta krefst stjórnandaréttinda og g
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Þrýstingur þar sem rampurinn nær hámarki. Við þetta og yfir því er hraðinn „Bil“ fullrar ýtingar.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Tengist með kóða…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Ekki náðist beint í jafningjann. Prófaðu „Tengjast með vistfangi“ um VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Kóðinn rann út.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Kóði þessarar tölvu</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Skiptist á kóðum við hinn aðilann: límdu kóðann hans í „Tengjast með vistfangi“ undir Meira á meðan hann límir þinn, og smellið svo bæði á „Para / tengjast“. Það opnar beina leið yfir internetið, án VPN. Kóðinn endurnýjast á meðan Fjartenging er í gangi.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Þetta net getur ekki myndað beinar tengingar (það virðist vera heitur reitur í farsíma eða NAT hjá fjarskiptafyrirtæki). Tengingin fer þá um endurvarpsþjón, sem eykur töfina. VPN eins og ZeroTier, eða heimilistenging, getur komið í veg fyrir það.</value></data>

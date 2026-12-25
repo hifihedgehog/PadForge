@@ -5438,6 +5438,7 @@ PadForge විසින් ඒවා දැන් අස්ථාපනය ක�
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>රෑම්ප් එක උපරිමයට ළඟා වන පීඩනය. මෙහිදී සහ මීට ඉහළින්, වේගය සම්පූර්ණ එබීමේ "පරතරය" වේ.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>කේතය මඟින් සම්බන්ධ වෙමින්…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>අනෙක් පරිගණකයට සෘජුව ළඟා විය නොහැකි විය. VPN එකක් හරහා "ලිපිනයෙන් සම්බන්ධ වන්න" උත්සාහ කරන්න.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>කේතය කල් ඉකුත් විය.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>මෙම පරිගණකයේ කේතය</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>අනෙක් පුද්ගලයා සමඟ කේත හුවමාරු කරගන්න: ඔවුන් ඔබේ කේතය අලවන අතරතුර ඔබ ඔවුන්ගේ කේතය තවත් යටතේ ඇති "ලිපිනයෙන් සම්බන්ධ වන්න" වෙත අලවන්න, පසුව දෙදෙනාම "යුගල කරන්න / සම්බන්ධ වන්න" ක්ලික් කරන්න. එමඟින් අන්තර්ජාලය හරහා සෘජු මාර්ගයක් විවෘත වේ, VPN අවශ්‍ය නොවේ. දුරස්ථ සබැඳිය ක්‍රියාත්මක වන අතරතුර කේතය යාවත්කාලීන වේ.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>මෙම ජාලයට සෘජු සම්බන්ධතා ඇති කළ නොහැක (එය ජංගම හොට්ස්පොට් එකක් හෝ වාහක මට්ටමේ NAT එකක් ලෙස පෙනේ). එවිට සබැඳිය රිලේ සේවාදායකයක් හරහා ක්‍රියා කරන අතර, එය ප්‍රමාදයක් එක් කරයි. ZeroTier වැනි VPN එකකින් හෝ නිවසේ බ්‍රෝඩ්බෑන්ඩ් සම්බන්ධතාවකින් එය වළක්වා ගත හැක.</value></data>

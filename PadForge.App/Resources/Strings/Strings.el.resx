@@ -5571,6 +5571,7 @@
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Η πίεση όπου η ράμπα φτάνει στο μέγιστο. Από αυτήν και πάνω, ο ρυθμός είναι το «Διάστημα» του πλήρους πατήματος.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Σύνδεση μέσω κωδικού…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Δεν ήταν δυνατή η απευθείας επικοινωνία με τον άλλον υπολογιστή. Δοκιμάστε τη «Σύνδεση μέσω διεύθυνσης» μέσω VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Ο κωδικός έληξε.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Κωδικός αυτού του υπολογιστή</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Ανταλλάξτε κωδικούς με τον άλλον χρήστη: επικολλήστε τον δικό του στο «Σύνδεση μέσω διεύθυνσης», στα Περισσότερα, ενώ εκείνος επικολλά τον δικό σας, και έπειτα κάντε και οι δύο κλικ στη «Σύζευξη / Σύνδεση». Έτσι ανοίγει μια απευθείας διαδρομή μέσω του διαδικτύου, χωρίς να χρειάζεται VPN. Ο κωδικός ανανεώνεται όσο εκτελείται η Απομακρυσμένη σύνδεση.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Αυτό το δίκτυο δεν μπορεί να κάνει απευθείας συνδέσεις (μοιάζει με σημείο πρόσβασης κινητού ή NAT επιπέδου παρόχου). Η σύνδεση τότε περνά από διακομιστή αναμετάδοσης, κάτι που προσθέτει καθυστέρηση. Ένα VPN όπως το ZeroTier, ή μια οικιακή ευρυζωνική σύνδεση, μπορεί να το αποφύγει αυτό.</value></data>

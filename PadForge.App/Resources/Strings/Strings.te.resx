@@ -5571,6 +5571,7 @@ PadForge వాటిని ఇప్పుడు అన్ఇన్స్టా
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>రాంప్ గరిష్ఠానికి చేరే ఒత్తిడి. దీని వద్ద మరియు దీని పైన, రేటు పూర్తి నొక్కుడు విరామం అవుతుంది.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>కోడ్ ద్వారా కనెక్ట్ అవుతోంది…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>పీర్ను నేరుగా చేరుకోలేకపోయాం. VPN మీదుగా చిరునామా ద్వారా కనెక్ట్ చేయడం ప్రయత్నించండి.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>కోడ్ గడువు ముగిసింది.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>ఈ PC కోడ్</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>అవతలి వ్యక్తితో కోడ్లు మార్చుకోండి: వారి కోడ్‌ను మరిన్ని కింద ఉన్న చిరునామా ద్వారా కనెక్ట్‌లో అతికించండి, వారు మీ కోడ్‌ను అతికిస్తారు, ఆపై ఇద్దరూ జత చేయి / కనెక్ట్ చేయి క్లిక్ చేయండి. ఇది ఇంటర్నెట్ అంతటా ప్రత్యక్ష మార్గాన్ని తెరుస్తుంది, VPN అవసరం లేదు. రిమోట్ లింక్ నడుస్తున్నంతసేపు కోడ్ రిఫ్రెష్ అవుతుంది.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>ఈ నెట్వర్క్ ప్రత్యక్ష కనెక్షన్లు చేయలేదు (ఇది మొబైల్ హాట్స్పాట్ లేదా క్యారియర్-గ్రేడ్ NAT లాగా ఉంది). అప్పుడు లింక్ ఒక రిలే ద్వారా నడుస్తుంది, దానివల్ల ఆలస్యం పెరుగుతుంది. ZeroTier వంటి VPN, లేదా ఇంటి బ్రాడ్బ్యాండ్, దీన్ని నివారించగలవు.</value></data>

@@ -5571,6 +5571,7 @@ Doriți ca PadForge să le dezinstaleze acum? Este nevoie de drepturi de adminis
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Presiunea la care rampa atinge maximul. La această valoare și peste ea, rata este Intervalul pentru apăsare completă.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Se conectează prin cod…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Partenerul nu a putut fi accesat direct. Încercați conectarea după adresă printr-un VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Codul a expirat.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Codul acestui PC</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Schimbați codurile cu cealaltă persoană: lipiți codul ei în Conectare după adresă, la Mai multe, în timp ce ea îl lipește pe al dvs., apoi faceți amândoi clic pe Asociere / Conectare. Astfel se deschide o cale directă prin internet, fără VPN. Codul se reîmprospătează cât timp rulează Legătura la distanță.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Această rețea nu poate realiza conexiuni directe (pare un hotspot mobil sau un NAT de operator). Conexiunea trece atunci printr-un releu, ceea ce adaugă întârziere. Un VPN precum ZeroTier sau banda largă de acasă poate evita acest lucru.</value></data>

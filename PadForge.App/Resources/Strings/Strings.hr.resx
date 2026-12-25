@@ -5459,6 +5459,7 @@ PadForge nije mogao zapisati pojedinosti u crash.log pokraj PadForge.exe. Za pri
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Pritisak na kojem rampa doseže vrh. Na toj razini i iznad nje brzina je Interval punog pritiska.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Povezivanje pomoću kôda…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Nije moguće izravno doći do drugog računala. Pokušajte Poveži se putem adrese preko VPN-a.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Kôd je istekao.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Kôd ovog računala</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Razmijenite kôdove s drugom osobom: zalijepite njezin kôd u Poveži putem adrese, pod Više, dok ona lijepi vaš, a zatim oboje kliknite Upari / Poveži. Time se otvara izravna veza preko interneta, bez potrebe za VPN-om. Kôd se osvježava dok Udaljena veza radi.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Ova mreža ne može uspostaviti izravne veze (izgleda kao mobilna pristupna točka ili NAT na razini operatera). Veza tada ide preko relejnog poslužitelja, što povećava kašnjenje. VPN kao što je ZeroTier ili kućni širokopojasni internet mogu to izbjeći.</value></data>

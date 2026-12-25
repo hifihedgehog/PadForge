@@ -318,6 +318,21 @@ namespace PadForge.Tests
             });
         }
 
+        /// <summary>A code whose time is up is not called, and the line under
+        /// the field says why.</summary>
+        [Fact]
+        public void ACodeThatRanOut_SaysSo()
+        {
+            Run((vm, service, link, self, until) =>
+            {
+                string code = LinkCode.EncodeSelfContained(new IPEndPoint(IPAddress.Loopback, 27500), null, new byte[32], DateTimeOffset.UtcNow.AddMinutes(-5));
+                vm.Dashboard.RemoteLinkStatus = "";
+                Call(service, "OnConnectToPeerRequested", code);
+                Assert.True(until(() => vm.Dashboard.RemoteLinkStatus != ""));
+                Assert.Equal(string.Format(Strings.Instance.RemoteLink_StatusConnectFailed, Strings.Instance.RemoteLink_CodeRanOut), vm.Dashboard.RemoteLinkStatus);
+            });
+        }
+
         /// <summary>A relay on loopback, which hands each datagram to the client it
         /// names. PadForge reaches a relay by a name, and the test host finds none,
         /// so a client gets its connection here, past the lookup and the

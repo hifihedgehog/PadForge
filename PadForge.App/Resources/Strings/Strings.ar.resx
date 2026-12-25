@@ -5458,6 +5458,7 @@
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>الضغط الذي يبلغ عنده التصاعد أقصاه. عنده وفوقه يكون المعدل هو «الفاصل الزمني» للضغطة الكاملة.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>جارٍ الاتصال بالرمز…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>تعذر الوصول إلى النظير مباشرة. جرّب «الاتصال بالعنوان» عبر VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>انتهت صلاحية الرمز.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>رمز هذا الكمبيوتر</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>تبادل الرمزين مع الشخص الآخر: الصق رمزه في «الاتصال بالعنوان» تحت «المزيد» وهو يلصق رمزك، ثم انقرا كلاكما «إقران / اتصال». يفتح ذلك مسارا مباشرا عبر الإنترنت دون حاجة إلى VPN. يتجدد الرمز ما دام الربط عن بعد يعمل.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>هذه الشبكة لا تستطيع إنشاء اتصالات مباشرة (يبدو أنها نقطة اتصال محمولة أو NAT على مستوى مزود الخدمة). يمر الربط عندئذ عبر خادم ترحيل، مما يضيف تأخيرا. يمكن تجنب ذلك باستخدام VPN مثل ZeroTier أو إنترنت منزلي واسع النطاق.</value></data>

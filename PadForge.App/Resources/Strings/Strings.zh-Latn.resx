@@ -5444,6 +5444,7 @@ Yào ràng PadForge xiànzài xièzài tāmen ma? Cǐ cāozuò xūyào tíshēng
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Xiépō dádào zuìdà zhí de ànyā lìdù. Dádào jí gāoyú cǐ zhí shí, sùlǜ wéi quánlì ànxià de jiàngé.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Zhèngzài tōngguò dàimǎ liánjiē…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Wúfǎ zhíjiē liánjiē duìfāng. Qǐng chángshì zài VPN shang shǐyòng “Tōngguò dìzhǐ liánjiē”.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Cǐ mǎ yǐ guòqī.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Cǐ diànnǎo de dàimǎ</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Yǔ duìfāng jiāohuàn dàimǎ: bǎ duìfāng de dàimǎ zhàntiē dào Gèngduō xià de “Tōngguò dìzhǐ liánjiē”, duìfāng yě zhàntiē nǐ de dàimǎ, ránhòu shuāngfāng dōu diǎnjī “Pèiduì / liánjiē”. Zhè huì tōngguò hùliánwǎng dǎkāi yī tiáo zhílián tōngdào, wúxū VPN. Dàimǎ huì zài Remote Link yùnxíng qījiān shuāxīn.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Cǐ wǎngluò wúfǎ jiànlì zhíjiē liánjiē (kàn qǐlái shì yídòng rèdiǎn huò yùnyíngshāng jí NAT). Cǐ shí liánjiē huì jīngyóu zhōngjì fúwùqì, cóng'ér zēngjiā yánchí. Shǐyòng ZeroTier děng VPN huò jiātíng kuāndài kěyǐ bìmiǎn zhè zhǒng qíngkuàng.</value></data>

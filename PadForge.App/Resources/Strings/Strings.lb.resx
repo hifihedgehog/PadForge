@@ -5437,6 +5437,7 @@ Soll PadForge se elo desinstalléieren? Dat brauch Administratorrechter a ka e M
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Drock, bei deem d'Ramp hiren Héichpunkt erreecht. Vun do un gëllt d'Intervall fir vollen Drock.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Verbindung iwwer Code…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>De Peer war net direkt z'erreechen. Probéiert „Iwwer eng Adress verbannen“ iwwer e VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>De Code ass ofgelaf.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Code vun dësem PC</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Tauscht Coden mat der anerer Persoun: setzt hire Code ënner Méi an „Iwwer eng Adress verbannen“ an, wärend si Ären asetzt, dann klickt Dir allen zwee op „Koppelen / Verbannen“. Dat mécht en direkte Wee iwwer den Internet op, ouni VPN. De Code gëtt aktualiséiert, soulaang Remote Link leeft.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Dëst Netzwierk kann keng direkt Verbindunge maachen (et gesäit aus wéi e mobillen Hotspot oder Carrier-Grade-NAT). D'Verbindung leeft dann iwwer e Relais, an dat mécht méi Verspéidung. E VPN wéi ZeroTier oder e Breetband-Uschloss doheem kann dat verhënneren.</value></data>

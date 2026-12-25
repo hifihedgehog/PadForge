@@ -4099,6 +4099,7 @@ Bu kre pa PadForge dizinstala-s gosi? Isu ta pidi permison di administrador i e 
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Preson undi ki rampa ta txiga na máximu. Na es i riba di es, taxa é Intervalu di toki kompletu.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Ta konekta ku kódigu…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Ka foi posível txiga diretamenti na otu PC. Tenta Konekta pa enderesu atravez di un VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Kódigu kaba.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Kódigu di es PC</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Troka kódigu ku otu pesoa: kola di sel na Konekta pa enderesu, na Más, timenti el ta kola di bo, dipos nhos dos klika Emparelha / Konekta. Isu ta abri un kaminhu diretu pa internet, sen meste VPN. Kódigu ta atualiza timenti Remote Link sta ta roda.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Es redi ka pode fazi konekson diretu (e ta parse un hotspot móvel o NAT di operador). Purisu ligason ta pasa pa un relay, ki ta aumenta atrazu. Un VPN suma ZeroTier, o banda larga di kaza, pode evita kel-la.</value></data>

@@ -5592,6 +5592,7 @@ Dangara PadForge hain sí? Sen aníra maeth orchal a lû dithen.</value></data>
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Nistad ir i pend meth. Mi hen a or hen, i lagor i Lû nistad pant.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Iannad gu têw…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Ú polin raetha i garf nediad egel. Devo Ianno adh sad na VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>I têw telant.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Têw i garf nediad hen</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Anno têw na i pen egel: tegil în mi Ianno adh sad, nu Am, ir tegil têw lín, a le a hon nisto Ialtho / Ianno. Hen edra râd na i raew, ú baura VPN. I têw ola sain lo Remote Link nor.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Hen raew ú pol ianna thar (nev sui raew cair o NAT taer). Sí i iannad mena ah pethron mi enedh, i goianna hebiad. VPN sui ZeroTier, egor raew bar, pol posta hen.</value></data>

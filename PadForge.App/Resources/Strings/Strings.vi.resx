@@ -5571,6 +5571,7 @@ Bạn có muốn PadForge gỡ cài đặt chúng ngay bây giờ không? Việc
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Lực nhấn tại đó dốc đạt đỉnh. Từ mức này trở lên, tốc độ là Khoảng thời gian khi nhấn hết.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Đang kết nối bằng mã…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Không kết nối trực tiếp được đến máy ngang hàng. Hãy thử Kết nối bằng địa chỉ qua VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Mã đã hết hạn.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Mã của PC này</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Hãy trao đổi mã với người kia: dán mã của họ vào Kết nối bằng địa chỉ, trong mục Thêm, trong khi họ dán mã của bạn, rồi cả hai cùng nhấp Ghép đôi / Kết nối. Thao tác đó mở một đường trực tiếp qua internet, không cần VPN. Mã được làm mới trong lúc Liên kết từ xa đang chạy.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Mạng này không tạo được kết nối trực tiếp (có vẻ là điểm phát sóng di động hoặc NAT cấp nhà mạng). Khi đó liên kết chạy qua máy chủ chuyển tiếp, làm tăng độ trễ. Một VPN như ZeroTier, hoặc mạng băng thông rộng tại nhà, có thể tránh được điều đó.</value></data>

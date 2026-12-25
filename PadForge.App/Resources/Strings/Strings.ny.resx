@@ -2872,6 +2872,7 @@ Kodi mukufuna kuti PadForge iwachotse tsopano? Izi zimafuna chilolezo cha woyang
   <data name="About_MouseArt" xml:space="preserve"><value>Zergatul.Obs.InputOverlay</value></data>
   <data name="MacroAction_PressureSuffix" xml:space="preserve"><value>(kukanikiza)</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Ikulumikiza ndi khodi…</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Khodi yatha nthawi.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Khodi ya kompyuta iyi</value></data>
   <data name="Battery_LowTitle" xml:space="preserve"><value>Batire ya kontrola yatsala pang'ono kutha</value></data>
   <data name="Battery_UnnamedController" xml:space="preserve"><value>Kontrola</value></data>

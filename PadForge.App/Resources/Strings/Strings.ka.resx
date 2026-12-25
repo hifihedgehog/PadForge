@@ -5455,6 +5455,7 @@ PadForge-მა დეტალები ვერ ჩაწერა crash.log-
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>დაჭერის ძალა, სადაც აწევა მაქსიმუმს აღწევს. ამისა და უფრო მეტზე სიხშირე სრული დაჭერის ინტერვალია.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>კოდით დაკავშირება…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>პირდაპირ ვერ მივაღწიეთ მეორე მხარეს. სცადეთ დაკავშირება მისამართით VPN-ის გავლით.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>კოდს ვადა გაუვიდა.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>ამ კომპიუტერის კოდი</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>გაცვალეთ კოდები მეორე პირთან: ჩასვით მისი კოდი ველში „დაკავშირება მისამართით“, „მეტის“ ქვეშ, სანამ ის თქვენსას ჩასვამს, შემდეგ ორივემ დააჭირეთ „დაწყვილება / დაკავშირებას“. ეს პირდაპირ გზას ხსნის ინტერნეტში, VPN საჭირო არ არის. კოდი განახლდება, სანამ დისტანციური კავშირი მუშაობს.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>ამ ქსელს პირდაპირი კავშირების დამყარება არ შეუძლია (როგორც ჩანს, ეს მობილური ჰოტსპოტია ან carrier-grade NAT). ასეთ დროს კავშირი რელეს გავლით მუშაობს, რაც დაყოვნებას ამატებს. ამის თავიდან აცილება შესაძლებელია VPN-ით, მაგალითად ZeroTier-ით, ან სახლის ფართოზოლოვანი ინტერნეტით.</value></data>

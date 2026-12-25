@@ -4354,6 +4354,7 @@ Ungathanda ukuthi i-PadForge ibasuse manje? Lokhu kudinga amalungelo omphathi fu
   <data name="MacroAction_PressureSuffix" xml:space="preserve"><value>(ingcindezi)</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Kuxhunywa ngekhodi…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Ayikwazanga ukufinyelela kwenye i-PC ngqo. Zama okuthi Xhuma ngekheli nge-VPN.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Isikhathi sekhodi siphelile.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Ikhodi yale PC</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Shintshanani ngamakhodi nomunye umuntu: namathisela eyakhe kokuthi Xhuma ngekheli, ngaphansi kokuthi Okuningi, ngenkathi yena enamathisela eyakho, bese nobabili nichofoza okuthi Bhangqa / Xhuma. Lokho kuvula indlela eqondile nge-inthanethi, akudingeki i-VPN. Ikhodi iyavuselelwa ngenkathi Isixhumanisi sakude sisebenza.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Le nethiwekhi ayikwazi ukwenza ukuxhumana okuqondile (ibukeka njenge-hotspot yeselula noma i-NAT yenkampani yenethiwekhi). Ukuxhumana kube sekudlula kuseva emaphakathi, okwengeza ukubambezeleka. I-VPN efana ne-ZeroTier, noma i-broadband yasekhaya, ingakugwema lokho.</value></data>

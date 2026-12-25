@@ -5456,6 +5456,7 @@ PadForge одоо тэдгээрийг устгах уу? Үүнд админи�
   <data name="Macro_PressureEnd_Tooltip" xml:space="preserve"><value>Өсөлт дээд цэгтээ хүрэх даралт. Үүнээс дээш хурд нь бүрэн дарах үеийн Интервал байна.</value></data>
   <data name="RemoteLink_StatusConnectingCode" xml:space="preserve"><value>Кодоор холбогдож байна…</value></data>
   <data name="RemoteLink_StatusPunchFailed" xml:space="preserve"><value>Нөгөө талтай шууд холбогдож чадсангүй. VPN-ээр дамжуулан хаягаар холбогдохыг оролдоно уу.</value></data>
+  <data name="RemoteLink_CodeRanOut" xml:space="preserve"><value>Кодын хугацаа дууссан.</value></data>
   <data name="Dashboard_RemoteLinkMyCode" xml:space="preserve"><value>Энэ компьютерийн код</value></data>
   <data name="Dashboard_RemoteLinkMyCode_Hint" xml:space="preserve"><value>Нөгөө хүнтэй кодоо солилцоно уу: тэд таны кодыг оруулах зуур та тэдний кодыг Бусад доторх Хаягаар холбогдох талбарт буулгаад, хоёулаа Хослуулах / Холбогдох дээр дарна. Ингэснээр интернэтээр шууд зам нээгдэх тул VPN хэрэггүй. Алсын холболт ажиллаж байх үед код шинэчлэгдэнэ.</value></data>
   <data name="RemoteLink_NatSymmetric" xml:space="preserve"><value>Энэ сүлжээ шууд холболт хийх боломжгүй (мобайл хотспот эсвэл операторын түвшний NAT бололтой). Ийм үед холболт дамжуулагч серверээр дамждаг тул саатал нэмэгдэнэ. ZeroTier зэрэг VPN эсвэл гэрийн өргөн зурвасын интернэт ашиглавал үүнээс зайлсхийж болно.</value></data>

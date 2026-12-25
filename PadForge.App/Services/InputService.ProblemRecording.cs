@@ -31,12 +31,14 @@ namespace PadForge.Services
         internal event Action<RecorderResult> ProblemRecordingAsked;
 
         /// <summary>Adds Remote Link's private values to a problem
-        /// recording's list of what this PC could give away: this PC's key
-        /// and fingerprint, and each paired PC's key, name and host. A key is
+        /// recording's list of what this PC could give away: its codes that
+        /// others can still use, its key and fingerprint, and each paired PC's
+        /// key, name and host. A key is
         /// listed as base64, the form the settings file holds, and as hex,
         /// the form the diagnostics lines write.</summary>
         internal void CollectPrivateValues(List<(PrivateKind Kind, string Value)> into)
         {
+            foreach (var code in _myCodes) into.Add((PrivateKind.PairingCode, code.Text));
             var identity = _remoteLinkIdentity;
             if (identity != null)
             {

@@ -180,7 +180,7 @@ namespace PadForge.Services
         // #294 internet lane: presence loop + arming state. All null/inert when
         // the lane never starts (STUN unanswered, DHT blocked).
         private System.Threading.Timer _remoteLinkInternetTimer;
-        private PadForge.Engine.RemoteLink.Dht.UdpKrpcTransport _dhtTransport;
+        private PadForge.Engine.RemoteLink.Dht.IKrpcTransport _dhtTransport;
         private PadForge.Engine.RemoteLink.Dht.RemoteLinkInternetService _internetService;
         private System.Threading.CancellationTokenSource _internetCts;
         // #294 code rendezvous: this PC's current code (the host polls the DHT
@@ -191,8 +191,30 @@ namespace PadForge.Services
         // A rendezvous poll takes ~14 s against the live DHT while the timer
         // fires every 5 s, so overlapping polls would pile up.
         private int _rdvPolling;
-        private volatile string _myCodeForRendezvous;
-        private System.Threading.CancellationTokenSource _codeRelayCts;
+        /// <summary>A code of this PC that others can still use, with the listener
+        /// that answers it on the relay.</summary>
+        private sealed record OwnCode(string Text, System.Net.IPEndPoint Public, System.Net.IPEndPoint Lan,
+            DateTimeOffset Until, byte[] RelayKey, System.Threading.CancellationTokenSource Listener)
+        {
+            internal bool HasAddress => Public != null || Lan != null;
+        }
+        /// <summary>The codes others can still use. The one on the page comes last.
+        /// Changed under the lock, read without it.</summary>
+        private volatile OwnCode[] _myCodes = Array.Empty<OwnCode>();
+        private readonly object _myCodesLock = new();
+        /// <summary>How long a code is good. Its stamp spares a caller the minute of
+        /// trying that a dead address takes, and ends a code that was passed on.</summary>
+        private static readonly TimeSpan CodeLife = TimeSpan.FromHours(24);
+        /// <summary>What is left of a code when the next one takes its place, so one
+        /// that was just copied works that long at least.</summary>
+        private static readonly TimeSpan CodeRest = TimeSpan.FromHours(6);
+        /// <summary>Test seams: the clock of the codes, this PC's address in its own
+        /// network, the DHT's socket, and the wait before the DHT's names are asked
+        /// for again.</summary>
+        internal Func<DateTimeOffset> CodeClock = () => DateTimeOffset.UtcNow;
+        internal Func<int, System.Net.IPEndPoint> LanAddress = LocalLanEndpoint;
+        internal Func<PadForge.Engine.RemoteLink.Dht.IKrpcTransport> OpenDht = () => new PadForge.Engine.RemoteLink.Dht.UdpKrpcTransport();
+        internal TimeSpan NamesWait = TimeSpan.FromSeconds(15);
         private System.Threading.CancellationTokenSource _identityRelayCts;
         private string _lastHandledCall;
         private readonly List<(RemotePeerDeviceInfo info, ISdlInputDevice source, UserDevice ud, RemoteDeltaAccumulator acc, byte slot)> _remoteLinkExposed = new();
@@ -13423,6 +13445,7 @@ namespace PadForge.Services
                 if (s == null) return;
                 // BuildExposedDevices rebuilds the stream snapshot too, so a new device starts streaming.
                 try { s.PushDeviceList(BuildExposedDevices()); } catch { }
+                try { KeepMyCodeGood(identity, s); } catch { }
                 // Connect/disconnect doesn't always raise a discovery change; refresh on the UI thread.
                 var fps = s.ConnectedFingerprints();
                 _dispatcher.BeginInvoke(() => _mainVm.Settings.UpdatePeerOnlineStatus(fps));
@@ -13440,7 +13463,9 @@ namespace PadForge.Services
         /// <summary>#294: mint + show this PC's connection code, arm the punch
         /// responder, and start the DHT presence loop so paired peers auto-find
         /// us after a move. Best-effort and fully background: any failure leaves
-        /// the LAN + Connect-by-Address paths working.</summary>
+        /// the LAN + Connect-by-Address paths working. PadForge can start before
+        /// the network does, so the STUN keepalive brings the address later and
+        /// the lane waits for the DHT's names.</summary>
         private void StartRemoteLinkInternetLane(PeerIdentity identity)
         {
             _remoteLinkIdentity = identity;
@@ -13456,7 +13481,7 @@ namespace PadForge.Services
                     if (server == null) return;
 
                     // 1. Learn our public endpoint (reuses the bound UDP socket).
-                    var stun = await server.ProbePublicEndpointAsync(ct).ConfigureAwait(false);
+                    await server.ProbePublicEndpointAsync(ct).ConfigureAwait(false);
                     // The probe returns NORMALLY when the token trips mid-flight:
                     // it breaks its server loop instead of throwing. A lane stopped
                     // or restarted during STUN therefore went right on to publish
@@ -13465,71 +13490,16 @@ namespace PadForge.Services
                     // while both the token and the server field still say so, the
                     // same ReferenceEquals gate the frame lanes use.
                     if (ct.IsCancellationRequested || !ReferenceEquals(_linkServer, server)) return;
-                    var pub = stun?.PublicEndpoint;
-                    var priv = LocalLanEndpoint(server.Port);
-                    PadForge.Engine.SdlDiagLog.WriteLine(
-                        $"RLInternet STUN: public={(pub?.ToString() ?? "NONE (no server answered / UDP blocked)")} " +
-                        $"hardNat={stun?.IsHardNat} private={(priv?.ToString() ?? "none")}");
 
-                    // Surface an actionable network verdict. A mobile hotspot /
-                    // CGNAT is endpoint-dependent (symmetric) NAT: no direct
-                    // punch can traverse it, so say so plainly instead of
-                    // letting a connect attempt fail generically later.
-                    string natWarning =
-                        pub == null ? Strings.Instance.RemoteLink_NatNoPublic
-                        : (stun != null && stun.IsHardNat) ? Strings.Instance.RemoteLink_NatSymmetric
-                        : "";
-                    _ = _dispatcher.BeginInvoke(() => _mainVm.Dashboard.RemoteLinkNatWarning = natWarning);
-
-                    // 2. Mint + publish this PC's shareable self-contained code,
-                    // carrying our NAT profile so a peer knows to predict ports
-                    // if we are behind a symmetric CGNAT.
-                    // Session-scale, not an hour. The keepalive pins this
-                    // mapping for as long as the link runs, and the code is only
-                    // reissued when the address MOVES, so a one-hour stamp left
-                    // the shown code dead on any session that outlived it while
-                    // the addresses it carries were still good. The code is a
-                    // locator, and pairing still goes through the short
-                    // authentication string, so nothing is unlocked by the
-                    // longer window.
-                    var expiry = DateTimeOffset.UtcNow.AddHours(24);
-                    string code = PadForge.Engine.RemoteLink.LinkCode.EncodeSelfContained(pub, priv, identity.Fingerprint, expiry, server.Nat);
-                    _ = _dispatcher.BeginInvoke(() => _mainVm.Dashboard.RemoteLinkMyCode = code);
+                    // 2. Mint + publish this PC's shareable self-contained code.
+                    MintMyCode(identity, server);
 
                     // 2b. Hold the NAT mapping open so the port in that code
                     // stays valid. MEASURED: a Verizon CGNAT mapping is gone
                     // after 40 s idle, so a code minted at startup was dead
                     // before anyone could paste it. Re-mint if it ever moves.
-                    server.PublicEndpointChanged += moved =>
-                    {
-                        try
-                        {
-                            var freshPriv = LocalLanEndpoint(server.Port);
-                            string fresh = PadForge.Engine.RemoteLink.LinkCode.EncodeSelfContained(
-                                moved, freshPriv, identity.Fingerprint,
-                                DateTimeOffset.UtcNow.AddHours(24), server.Nat); // same session-scale window as the first mint
-                            _ = _dispatcher.BeginInvoke(() => _mainVm.Dashboard.RemoteLinkMyCode = fresh);
-                            // The code changed, so the derived relay identity
-                            // changed: listen on the new one.
-                            _myCodeForRendezvous = fresh;
-                            StartCodeRelayListener(fresh, server);
-                        }
-                        catch { }
-                    };
+                    server.PublicEndpointChanged += _ => FollowPublicEndpoint(identity, server, ct);
                     server.StartNatKeepalive();
-
-                    // Host half of the code rendezvous: poll OUR OWN code slot
-                    // so a caller's announcement reaches us and we punch back.
-                    _myCodeForRendezvous = code;
-
-                    // Host half of the CODE-DERIVED RELAY lane (#294). Listen on
-                    // the relay as the identity our own code addresses, so a
-                    // caller reaches us with NO lookup at all. This is what makes
-                    // the internet path deterministic: the DHT-assisted lane
-                    // needed the two machines' DHT views to converge, and across
-                    // different ISPs they need not, which is why the punch-then-
-                    // relay attempt still failed in the field.
-                    StartCodeRelayListener(code, server);
 
                     // STABLE identity listener: where a PAIRED peer reconnects
                     // to after either side restarts. The code listener moves
@@ -13541,65 +13511,169 @@ namespace PadForge.Services
                     // (Two-way model: both people paste the other's code and
                     // click Connect, so both actively punch. No passive arming.)
 
-                    // 3. DHT presence loop for pair-once-connect-anytime.
-                    var transport = new PadForge.Engine.RemoteLink.Dht.UdpKrpcTransport();
-                    var boot = await PadForge.Engine.RemoteLink.Dht.UdpKrpcTransport.ResolveBootstrapAsync(ct).ConfigureAwait(false);
+                    // 3. DHT presence loop for pair-once-connect-anytime. No name
+                    // is found before the network is up, so they are asked for
+                    // again until one is.
+                    List<System.Net.IPEndPoint> boot;
+                    var wait = NamesWait;
+                    while (true)
+                    {
+                        boot = await PadForge.Engine.RemoteLink.Dht.UdpKrpcTransport.ResolveBootstrapAsync(ct).ConfigureAwait(false);
+                        // The network has come up since the code was made.
+                        if (_myCodes is [.., { HasAddress: false }] && LanAddress(server.Port) != null)
+                        {
+                            await server.ProbePublicEndpointAsync(ct).ConfigureAwait(false);
+                            MintMyCode(identity, server);
+                        }
+                        if (boot.Count > 0) break;
+                        // With the public address known the network is up and
+                        // refuses these names, so the wait grows to eight minutes.
+                        if (server.PublicEndpoint != null && wait < TimeSpan.FromMinutes(5)) wait *= 2;
+                        await Task.Delay(wait, ct).ConfigureAwait(false);
+                    }
                     // Bootstrap DNS also returns normally on a canceled token, since
                     // it skips unresolvable hosts and swallows the cancel, so
                     // re-check before the socket lands in the field the teardown
-                    // disposes. A losing lane closes its OWN transport instead of
-                    // stamping it over the newer lane's.
-                    if (ct.IsCancellationRequested || !ReferenceEquals(_linkServer, server))
-                    {
-                        try { transport.Dispose(); } catch { }
-                        return;
-                    }
-                    _dhtTransport = transport;
+                    // disposes. A losing lane must not stamp its own transport
+                    // over the newer lane's.
+                    if (ct.IsCancellationRequested || !ReferenceEquals(_linkServer, server)) return;
+                    _dhtTransport = OpenDht();
                     PadForge.Engine.SdlDiagLog.WriteLine($"RLInternet DHT: {boot.Count} bootstrap nodes resolved");
-                    if (boot.Count > 0)
-                    {
-                        var store = new PadForge.Engine.RemoteLink.Dht.DhtPresenceStore(_dhtTransport, boot);
-                        _dhtStore = store;
-                        // Host half of the code rendezvous: poll every 5 s so a
-                        // caller is answered promptly.
-                        _rdvPollTimer?.Dispose();
-                        _rdvPollTimer = new System.Threading.Timer(
-                            _ => _ = PollCodeRendezvousAsync(), null, 4000, 5000);
-                        var presence = new PadForge.Engine.RemoteLink.Dht.PresenceService(store);
-                        _internetService = new PadForge.Engine.RemoteLink.Dht.RemoteLinkInternetService(
-                            presence, identity.PublicKey, identity.ExportPrivateKey(),
-                            // Read the endpoints at PUBLICATION time, not the pair the
-                            // startup probe saw: the keepalive updates PublicEndpoint
-                            // whenever the mapping moves, and a laptop that changes
-                            // networks gets a new LAN address. Capturing them advertised
-                            // dead candidates for the rest of the session, even after the
-                            // shown code had been re-minted. A null private endpoint makes
-                            // the helper re-resolve the LAN address, the same live read
-                            // PublishCodeCallRequestAsync does.
-                            localCandidates: () => CurrentLocalCandidates(server.Port, server.PublicEndpoint, null),
-                            connectByPunch: async (peerKey, endpoints, nonce, asInitiator, ict) =>
-                            {
-                                var s = _linkServer;
-                                if (s == null) return false;
-                                return await s.ConnectByPunchAsync(endpoints, nonce, asInitiator, BuildExposedDevices(), punchTimeout: null, ict).ConfigureAwait(false);
-                            },
-                            localNat: () => _linkServer?.Nat,
-                            log: msg => PadForge.Engine.SdlDiagLog.WriteLine("RLInternet " + msg),
-                            connectByIdentityRelay: async (peerKey, cap, ict) =>
-                            {
-                                var s = _linkServer;
-                                if (s == null) return false;
-                                return await s.ConnectByIdentityRelayAsync(peerKey, cap, BuildExposedDevices(),
-                                    timeout: TimeSpan.FromSeconds(25), ct: ict).ConfigureAwait(false);
-                            },
-                            answerPunchFrom: list => _linkServer?.SetKnownPunchPeers(list));
+                    var store = new PadForge.Engine.RemoteLink.Dht.DhtPresenceStore(_dhtTransport, boot);
+                    _dhtStore = store;
+                    // Host half of the code rendezvous: poll every 5 s so a
+                    // caller is answered promptly.
+                    _rdvPollTimer?.Dispose();
+                    _rdvPollTimer = new System.Threading.Timer(
+                        _ => _ = PollCodeRendezvousAsync(), null, 4000, 5000);
+                    var presence = new PadForge.Engine.RemoteLink.Dht.PresenceService(store);
+                    _internetService = new PadForge.Engine.RemoteLink.Dht.RemoteLinkInternetService(
+                        presence, identity.PublicKey, identity.ExportPrivateKey(),
+                        // Read the endpoints at PUBLICATION time, not the pair the
+                        // startup probe saw: the keepalive updates PublicEndpoint
+                        // whenever the mapping moves, and a laptop that changes
+                        // networks gets a new LAN address. Capturing them advertised
+                        // dead candidates for the rest of the session, even after the
+                        // shown code had been re-minted. A null private endpoint makes
+                        // the helper re-resolve the LAN address, the same live read
+                        // PublishCodeCallRequestAsync does.
+                        localCandidates: () => CurrentLocalCandidates(server.Port, server.PublicEndpoint, null),
+                        connectByPunch: async (peerKey, endpoints, nonce, asInitiator, ict) =>
+                        {
+                            var s = _linkServer;
+                            if (s == null) return false;
+                            return await s.ConnectByPunchAsync(endpoints, nonce, asInitiator, BuildExposedDevices(), punchTimeout: null, ict).ConfigureAwait(false);
+                        },
+                        localNat: () => _linkServer?.Nat,
+                        log: msg => PadForge.Engine.SdlDiagLog.WriteLine("RLInternet " + msg),
+                        connectByIdentityRelay: async (peerKey, cap, ict) =>
+                        {
+                            var s = _linkServer;
+                            if (s == null) return false;
+                            return await s.ConnectByIdentityRelayAsync(peerKey, cap, BuildExposedDevices(),
+                                timeout: TimeSpan.FromSeconds(25), ct: ict).ConfigureAwait(false);
+                        },
+                        answerPunchFrom: list => _linkServer?.SetKnownPunchPeers(list));
 
-                        _remoteLinkInternetTimer?.Dispose();
-                        _remoteLinkInternetTimer = new System.Threading.Timer(_ => _ = InternetMaintainTick(), null, 3000, 60_000);
-                    }
+                    _remoteLinkInternetTimer?.Dispose();
+                    _remoteLinkInternetTimer = new System.Threading.Timer(_ => _ = InternetMaintainTick(), null, 3000, 60_000);
                 }
+                catch (OperationCanceledException) { } // Remote Link was turned off
                 catch (Exception ex) { PadForge.Engine.SdlDiagLog.WriteLine("RLInternet start failed: " + ex.Message); }
             }, ct);
+        }
+
+        /// <summary>The keepalive has learned this PC's public address, a new one or
+        /// the first. After a start without a network the kind of NAT is still
+        /// unknown, so the probe runs once more. It waits until the keepalive, which
+        /// raised this, has let go of the STUN gate.</summary>
+        private async void FollowPublicEndpoint(PeerIdentity identity, LinkServer server, System.Threading.CancellationToken ct)
+        {
+            try
+            {
+                if (server.Nat == null) await server.ProbePublicEndpointAsync(ct).ConfigureAwait(false);
+                MintMyCode(identity, server);
+            }
+            catch { }
+        }
+
+        /// <summary>Makes This PC's Code from the addresses known now, shows it
+        /// with the verdict on the network, and answers it on the relay. The lane,
+        /// the keepalive and the sync timer call this, each on its own thread.</summary>
+        private void MintMyCode(PeerIdentity identity, LinkServer server)
+        {
+            lock (_myCodesLock)
+            {
+                // StopRemoteLink cancels first and ends the codes under this lock.
+                if (_internetCts is not { IsCancellationRequested: false } || !ReferenceEquals(_linkServer, server)) return;
+                var shown = _myCodes.LastOrDefault();
+                var pub = server.PublicEndpoint;
+                // A PC that has just woken up has no network yet. The address from
+                // before stays in the code then, as the public one does.
+                var priv = LanAddress(server.Port) ?? shown?.Lan;
+                var now = CodeClock();
+                // Two of the callers can learn the same thing at once.
+                if (shown != null && Equals(shown.Public, pub) && Equals(shown.Lan, priv) && now < shown.Until - CodeRest) return;
+                PadForge.Engine.SdlDiagLog.WriteLine(
+                    $"RLInternet STUN: public={(pub?.ToString() ?? "NONE (no server answered / UDP blocked)")} " +
+                    $"hardNat={server.IsHardNat} private={(priv?.ToString() ?? "none")}");
+
+                // Surface an actionable network verdict. A mobile hotspot /
+                // CGNAT is endpoint-dependent (symmetric) NAT: no direct
+                // punch can traverse it, so say so plainly instead of
+                // letting a connect attempt fail generically later.
+                string natWarning =
+                    pub == null ? Strings.Instance.RemoteLink_NatNoPublic
+                    : server.IsHardNat ? Strings.Instance.RemoteLink_NatSymmetric
+                    : "";
+
+                // The code carries our NAT profile so a peer knows to predict
+                // ports if we are behind a symmetric CGNAT. It is a locator, and
+                // pairing still goes through the short authentication string.
+                var until = now + CodeLife;
+                string code = PadForge.Engine.RemoteLink.LinkCode.EncodeSelfContained(pub, priv, identity.Fingerprint, until, server.Nat);
+                _ = _dispatcher.BeginInvoke(() =>
+                {
+                    _mainVm.Dashboard.RemoteLinkNatWarning = natWarning;
+                    _mainVm.Dashboard.RemoteLinkMyCode = code;
+                });
+
+                // Host half of the CODE-DERIVED RELAY lane (#294). Listen on
+                // the relay as the identity our own code addresses, so a
+                // caller reaches us with NO lookup at all. This is what makes
+                // the internet path deterministic: the DHT-assisted lane
+                // needed the two machines' DHT views to converge, and across
+                // different ISPs they need not, which is why the punch-then-
+                // relay attempt still failed in the field.
+                var rdv = PadForge.Engine.RemoteLink.Dht.CodeRendezvous.DeriveRelay(code);
+                // The stamp counts in minutes, so an address that comes back within
+                // one gives the code from before, which is answered already.
+                var again = _myCodes.FirstOrDefault(c => c.Text == code);
+                _myCodes = [.. _myCodes.Where(c => c != again),
+                    again ?? new OwnCode(code, pub, priv, until, rdv?.PublicKey, StartCodeRelayListener(rdv, server))];
+            }
+        }
+
+        /// <summary>Renews This PC's Code before its time is up, so the one on
+        /// the page always works. The one before it is answered until its own time
+        /// is up. An older one ends, and so does one without an address once there
+        /// is one with an address. A code whose relay carries the session of a
+        /// linked PC waits for the end of that session. The sync timer calls this
+        /// every 2 s.</summary>
+        internal void KeepMyCodeGood(PeerIdentity identity, LinkServer server)
+        {
+            var now = CodeClock();
+            if (_myCodes is [.., var shown] && now >= shown.Until - CodeRest) MintMyCode(identity, server);
+            if (_myCodes.Length < 2) return;
+            OwnCode[] over;
+            lock (_myCodesLock)
+            {
+                var codes = _myCodes;
+                over = codes.SkipLast(1).Where((c, i) => (i < codes.Length - 2 || now >= c.Until || (codes[^1].HasAddress && !c.HasAddress))
+                    && !server.ListenRelayInUse(c.RelayKey)).ToArray();
+                if (over.Length > 0) _myCodes = codes.Except(over).ToArray();
+            }
+            foreach (var code in over) EndCodeRelayListener(code);
         }
 
         private async Task InternetMaintainTick()
@@ -13710,16 +13784,15 @@ namespace PadForge.Services
         /// connects to the relay AS the identity its connection code addresses
         /// and waits there. A caller derives the same key from the code it
         /// dialed, so no lookup, no DHT convergence, and no NAT traversal is
-        /// involved on this lane. Restarted whenever the code changes.</summary>
-        private void StartCodeRelayListener(string code, LinkServer server)
+        /// involved on this lane. Each code has a listener of its own, which the
+        /// returned source ends.</summary>
+        private static System.Threading.CancellationTokenSource StartCodeRelayListener(
+            PadForge.Engine.RemoteLink.Dht.CodeRendezvous.RelayRendezvous rdv, LinkServer server)
         {
+            var cts = new System.Threading.CancellationTokenSource();
             try
             {
-                var rdv = PadForge.Engine.RemoteLink.Dht.CodeRendezvous.DeriveRelay(code);
-                if (rdv == null || server == null) return;
-                try { _codeRelayCts?.Cancel(); _codeRelayCts?.Dispose(); } catch { }
-                var cts = new System.Threading.CancellationTokenSource();
-                _codeRelayCts = cts;
+                if (rdv == null || server == null) return cts;
                 _ = Task.Run(async () =>
                 {
                     // Reconnect if the relay drops, so a host left running all
@@ -13735,6 +13808,12 @@ namespace PadForge.Services
                 });
             }
             catch (Exception ex) { PadForge.Engine.SdlDiagLog.WriteLine("RELAY listen arm failed: " + ex.Message); }
+            return cts;
+        }
+
+        private static void EndCodeRelayListener(OwnCode code)
+        {
+            try { code.Listener.Cancel(); code.Listener.Dispose(); } catch { }
         }
 
         /// <summary>Host half of the code rendezvous (#294): poll the slot OUR
@@ -13750,7 +13829,7 @@ namespace PadForge.Services
                 var store = _dhtStore;
                 var server = _linkServer;
                 var identity = _remoteLinkIdentity;
-                string myCode = _myCodeForRendezvous;
+                string myCode = _myCodes is [.., var shown] ? shown.Text : null;
                 if (store == null || server == null || identity == null || string.IsNullOrEmpty(myCode)) return;
 
                 var slot = PadForge.Engine.RemoteLink.Dht.CodeRendezvous.DeriveSlot(myCode);
@@ -14000,15 +14079,14 @@ namespace PadForge.Services
             _rdvPollTimer?.Dispose();
             _rdvPollTimer = null;
             _dhtStore = null;
-            _myCodeForRendezvous = null;
-            try { _codeRelayCts?.Cancel(); _codeRelayCts?.Dispose(); } catch { }
-            _codeRelayCts = null;
+            OwnCode[] codes;
+            lock (_myCodesLock) { codes = _myCodes; _myCodes = Array.Empty<OwnCode>(); }
             try { _identityRelayCts?.Cancel(); _identityRelayCts?.Dispose(); } catch { }
             _identityRelayCts = null;
             _lastHandledCall = null;
             try { _internetService?.Dispose(); } catch { }
             _internetService = null;
-            try { _dhtTransport?.Dispose(); } catch { }
+            try { (_dhtTransport as IDisposable)?.Dispose(); } catch { }
             _dhtTransport = null;
             _dispatcher.BeginInvoke(() =>
             {
@@ -14044,6 +14122,10 @@ namespace PadForge.Services
             if (_linkServer == null) return;
             _linkServer.Dispose();
             _linkServer = null;
+            // After the server, which has told the end of each session itself. A
+            // listener that ends drops the sessions on its relay on a thread of
+            // its own, and their end would be told after the link is gone.
+            foreach (var code in codes) EndCodeRelayListener(code);
             _mainVm.Dashboard.RemoteLinkStatus = Strings.Instance.Common_Stopped;
             // Same belt as StopDsuServer: Dispose's "Stopped" status lambda
             // may have captured a still-live field (#175 phase 2 item 2).

@@ -89,7 +89,9 @@ namespace PadForge.Engine.RemoteLink
         // a real two-machine connect could never survive. They are separate
         // connections with separate identities, and each live connection
         // remembers which one carries it.
-        private IrohRelayClient _relayListen;   // host identity, from the code
+        // Host identities, from the codes, by public key. A code that was renewed
+        // is still good for a while, and each code has an identity of its own.
+        private readonly System.Collections.Concurrent.ConcurrentDictionary<string, IrohRelayClient> _relayListen = new();
         private IrohRelayClient _relayIdentity; // STABLE identity, for reconnect
         private IrohRelayClient _relayDial;     // ephemeral, for outgoing calls
         private readonly SemaphoreSlim _relayListenGate = new(1, 1);
@@ -238,7 +240,9 @@ namespace PadForge.Engine.RemoteLink
 
         /// <summary>Raised when the STUN keepalive observes a DIFFERENT public
         /// endpoint, so the host can re-mint and re-show this PC's connection
-        /// code (a stale code points at a dead port and can never be punched).</summary>
+        /// code (a stale code points at a dead port and can never be punched).
+        /// The first answer after none counts too, as on a PC that started
+        /// before its network.</summary>
         public event Action<IPEndPoint> PublicEndpointChanged;
 
         /// <summary>
@@ -316,9 +320,9 @@ namespace PadForge.Engine.RemoteLink
                     if (!IsRunning || !ReferenceEquals(_udp, sock)) return;
                     var prev = PublicEndpoint;
                     PublicEndpoint = ep;
-                    if (prev != null && !prev.Equals(ep))
+                    if (!ep.Equals(prev))
                     {
-                        SdlDiagLog.WriteLine($"STUN keepalive: public endpoint MOVED {prev} -> {ep} (re-minting code)");
+                        SdlDiagLog.WriteLine($"STUN keepalive: public endpoint MOVED {prev?.ToString() ?? "(none)"} -> {ep} (re-minting code)");
                         PublicEndpointChanged?.Invoke(ep);
                     }
                     // Liveness heartbeat once a minute: proves the mapping is
@@ -546,10 +550,9 @@ namespace PadForge.Engine.RemoteLink
             // instead of the clean "not running" answer they test for.
             _tcp = null;
             _udp = null;
-            try { _relayListen?.Dispose(); } catch { }
+            foreach (var pair in _relayListen) EndListenRelay(pair.Value);
             try { _relayIdentity?.Dispose(); } catch { }
             try { _relayDial?.Dispose(); } catch { }
-            _relayListen = null;
             _relayIdentity = null;
             _relayDial = null;
             _cts?.Dispose();
@@ -1154,25 +1157,39 @@ namespace PadForge.Engine.RemoteLink
             await _relayListenGate.WaitAsync(ct).ConfigureAwait(false);
             try
             {
-                var wantKey = PeerCrypto.DeriveEd25519PublicKey(identitySeed);
-                var live = _relayListen;
-                if (live is { IsConnected: true }
-                    && live.PublicKey.AsSpan().SequenceEqual(wantKey)
-                    && (relayHost == null || string.Equals(live.RelayHost, relayHost, StringComparison.OrdinalIgnoreCase)))
-                    return live.RelayHost;
-                DropConnectionsOnRelay(live);
-                try { live?.Dispose(); } catch { }
-                _relayListen = null;
+                string key = Convert.ToHexString(PeerCrypto.DeriveEd25519PublicKey(identitySeed));
+                if (_relayListen.TryGetValue(key, out var live))
+                {
+                    if (live.IsConnected && (relayHost == null || string.Equals(live.RelayHost, relayHost, StringComparison.OrdinalIgnoreCase)))
+                        return live.RelayHost;
+                    EndListenRelay(live);
+                }
                 var client = new IrohRelayClient(identitySeed);
                 client.DatagramReceived += OnRelayDatagram;
                 var host = await client.ConnectAsync(relayHost, ct).ConfigureAwait(false);
                 if (host == null) { client.Dispose(); return null; }
-                _relayListen = client;
-                SdlDiagLog.WriteLine($"RELAY listen-connected: {host} as {Convert.ToHexString(client.PublicKey).Substring(0, 16)}");
+                _relayListen[key] = client;
+                SdlDiagLog.WriteLine($"RELAY listen-connected: {host} as {key.Substring(0, 16)}");
                 return host;
             }
             catch { return null; }
             finally { _relayListenGate.Release(); }
+        }
+
+        /// <summary>Ends the listening client of one code, with the sessions on it.</summary>
+        private void EndListenRelay(IrohRelayClient client)
+        {
+            if (!_relayListen.TryRemove(KeyValuePair.Create(Convert.ToHexString(client.PublicKey), client))) return;
+            DropConnectionsOnRelay(client);
+            try { client.Dispose(); } catch { }
+        }
+
+        /// <summary>Whether the session of a linked PC runs over the listening
+        /// client of the code with this relay key.</summary>
+        internal bool ListenRelayInUse(byte[] relayKey)
+        {
+            if (relayKey == null || !_relayListen.TryGetValue(Convert.ToHexString(relayKey), out var client)) return false;
+            lock (_lock) return _connections.Any(c => ReferenceEquals(c.RelayClient, client));
         }
 
         /// <summary>Ensures the OUTGOING relay connection (ephemeral identity),
@@ -1213,13 +1230,14 @@ namespace PadForge.Engine.RemoteLink
         ///
         /// Runs until canceled, handling one caller at a time. Each accepted
         /// call runs the UNMODIFIED handshake, exactly like every other lane.
+        /// The cancel ends the code's relay connection. Two codes can be
+        /// listened on at a time.
         /// </summary>
         public async Task ListenOnCodeRelayAsync(Dht.CodeRendezvous.RelayRendezvous rdv, CancellationToken ct)
         {
             if (rdv == null) return;
             var host = await EnsureListenRelayAsync(rdv.Host, rdv.PrivateKey, ct).ConfigureAwait(false);
-            var relay = _relayListen;
-            if (host == null || relay == null) return;
+            if (host == null || !_relayListen.TryGetValue(Convert.ToHexString(rdv.PublicKey), out var relay)) return;
             SdlDiagLog.WriteLine($"RELAY listen: on {host} as {Convert.ToHexString(rdv.PublicKey)} chan={rdv.Channel:X8}");
 
             // Return when the relay socket drops. The wait below is on a HELLO
@@ -1263,21 +1281,22 @@ namespace PadForge.Engine.RemoteLink
                 // the token itself.
                 _ = Task.Run(async () =>
                 {
-                    try { await AcceptCodeRelayCallAsync(rdv, callerKey, ct).ConfigureAwait(false); }
+                    try { await AcceptCodeRelayCallAsync(rdv, relay, callerKey, ct).ConfigureAwait(false); }
                     catch (Exception ex) { SdlDiagLog.WriteLine($"RELAY listen: call failed {ex.GetType().Name} {ex.Message}"); }
                     finally { _relayInFlight.TryRemove(callerHex, out _); }
                 });
             }
             }
-            finally { relay.Disconnected -= onDropped; }
+            finally
+            {
+                relay.Disconnected -= onDropped;
+                if (ct.IsCancellationRequested) EndListenRelay(relay);
+            }
         }
 
         private async Task AcceptCodeRelayCallAsync(
-            Dht.CodeRendezvous.RelayRendezvous rdv, byte[] callerKey, CancellationToken ct)
+            Dht.CodeRendezvous.RelayRendezvous rdv, IrohRelayClient relay, byte[] callerKey, CancellationToken ct)
         {
-            var relay = _relayListen;
-            if (relay == null) return;
-
             // The host answers the HELLO so the caller knows it is present,
             // then both run the handshake on the code-derived channel. Roles
             // come from the two relay keys, which both sides know by now.
@@ -1785,10 +1804,10 @@ namespace PadForge.Engine.RemoteLink
 
         private IrohRelayClient FirstLiveRelay()
         {
-            var candidates = new[] { _relayIdentity, _relayListen, _relayDial };
-            foreach (var r in candidates)
-                if (r is { IsConnected: true }) return r;
-            return null;
+            if (_relayIdentity is { IsConnected: true } own) return own;
+            foreach (var pair in _relayListen)
+                if (pair.Value.IsConnected) return pair.Value;
+            return _relayDial is { IsConnected: true } dial ? dial : null;
         }
 
         /// <summary>Drops every session riding a relay client that is about to

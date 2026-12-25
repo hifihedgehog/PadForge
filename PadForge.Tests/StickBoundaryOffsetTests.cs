@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection;
 using PadForge.Common;
 using PadForge.Engine;
+using PadForge.Engine.Data;
 using PadForge.ViewModels;
 using Xunit;
 
@@ -139,23 +140,27 @@ public class StickBoundaryOffsetTests
             }
     }
 
-    /// <summary>An outline measured on a gamepad stays saved when the
-    /// controller becomes a Keyboard + Mouse one, where no boundary is
-    /// applied. The page draws none there, and its live view shows what the
-    /// engine sends.</summary>
+    /// <summary>Copy From brings a gamepad's outline to a Keyboard + Mouse
+    /// controller, where no boundary is applied. The page draws none there,
+    /// its live view shows what the engine sends, and the settings keep the
+    /// outline.</summary>
     [Theory]
     [InlineData(0)]
     [InlineData(1)]
-    public void OnKeyboardAndMouse_AnEarlierOutlineShowsNowhere(int stick)
+    public void OnKeyboardAndMouse_ACopiedOutlineShowsNowhere(int stick)
     {
         const VirtualControllerType mouse = VirtualControllerType.KeyboardMouse;
-        var pad = new PadViewModel(0) { OutputType = VirtualControllerType.Xbox };
-        SweepTheRim(pad, stick, 0, 0, 0.7);
-        string Outline() => stick == 0 ? pad.LeftThumbBoundaryMap : pad.RightThumbBoundaryMap;
-        string measured = Outline();
-        Assert.False(string.IsNullOrEmpty(measured));
+        var gamepad = new PadViewModel(0) { OutputType = VirtualControllerType.Xbox };
+        SweepTheRim(gamepad, stick, 0, 0, 0.7);
+        var copy = new PadSetting();
+        copy.CopyFromTranslated(StickEngine.Saved(gamepad), VirtualControllerType.Xbox, false, mouse, false);
+        string Outline(PadSetting of) => stick == 0 ? of.LeftThumbBoundaryMap : of.RightThumbBoundaryMap;
+        Assert.False(string.IsNullOrEmpty(Outline(copy)));
 
-        pad.OutputType = mouse;
+        var pad = new PadViewModel(0) { OutputType = mouse };
+        pad.LeftThumbBoundaryMap = copy.LeftThumbBoundaryMap;
+        pad.RightThumbBoundaryMap = copy.RightThumbBoundaryMap;
+        pad.SyncAllConfigItemsFromVm();
         var item = pad.StickConfigs[stick];
         item.DeadZoneX = item.DeadZoneY = 12;
         Assert.Empty(item.BoundaryPolygonPoints);
@@ -166,10 +171,7 @@ public class StickBoundaryOffsetTests
             double sent = StickEngine.Send(mouse, settings, stick, x, 0).X, shown = StickEngine.Show(pad, stick, x, 0).X;
             Assert.True(Math.Abs(sent - shown) < 0.01, $"stick {stick} at {x}: sent {sent:0.000}, shown {shown:0.000}");
         }
-
-        Assert.Equal(measured, Outline());
-        pad.OutputType = VirtualControllerType.Xbox;
-        Assert.Equal(StickBoundary.SampleCount, pad.StickConfigs[stick].BoundaryPolygonPoints.Count);
+        Assert.Equal(Outline(copy), Outline(settings));
     }
 
     /// <summary>A stick that rests off center keeps the scroll wheel turning

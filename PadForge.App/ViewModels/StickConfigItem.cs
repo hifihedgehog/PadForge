@@ -884,8 +884,8 @@ namespace PadForge.ViewModels
         {
             // Convex outline so the radar overlay and the circularity readout
             // reflect the same wedge-free boundary the warp uses. A stick the
-            // warp does not cover shows none: an outline measured on another
-            // controller type stays saved for that type.
+            // warp does not cover shows none, also with a map that Copy From
+            // brought along from a gamepad's stick.
             var data = SupportsBoundaryCalibration ? StickBoundary.Convexify(StickBoundary.Parse(_boundaryMap)) : null;
             BoundaryPolygonPoints = StickBoundary.PlotPolygon(data, IsYDownPositive);
             BoundaryCircularityText = data == null

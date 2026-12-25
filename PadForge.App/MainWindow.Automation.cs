@@ -369,12 +369,17 @@ namespace PadForge
         }
 
         /// <summary>Home's engine button: stops a running engine and starts
-        /// a stopped one.</summary>
+        /// a stopped one. A press while the engine still stops starts it once
+        /// the stop is through. InputService.Start does nothing before
+        /// that.</summary>
         private void ToggleEngine()
         {
             if (_viewModel.IsEngineRunning) StopEngine();
+            else if (_engineStopTask is { IsCompleted: false }) _startAfterStop = true;
             else StartEngine();
         }
+
+        private bool _startAfterStop;
 
         /// <summary>Starts the engine and draws the sidebar's controllers
         /// again.</summary>
@@ -400,9 +405,13 @@ namespace PadForge
             // completes. The task is kept so a removal of
             // HIDMaestro can wait out a teardown still in flight.
             ShowEngineStopping();
+            _startAfterStop = false;
             _engineStopTask = System.Threading.Tasks.Task.Run(() => _inputService.Stop());
-            _engineStopTask.ContinueWith(_ => RebuildControllerSection(),
-                System.Threading.Tasks.TaskScheduler.FromCurrentSynchronizationContext());
+            _engineStopTask.ContinueWith(_ =>
+            {
+                if (_startAfterStop && !_shutdownStarted) StartEngine();
+                else RebuildControllerSection();
+            }, System.Threading.Tasks.TaskScheduler.FromCurrentSynchronizationContext());
         }
 
         /// <summary>The engine's state as the state line gives it. A stop

@@ -9454,6 +9454,7 @@ namespace PadForge
             bool stopEngine = _viewModel.IsEngineRunning;
             if (stopEngine) ShowEngineStopping();
             var pendingStop = _engineStopTask;
+            _startAfterStop = false;
 
             HIDMaestro.HMUninstallReport report = null;
             await RunDriverOperationAsync(Strings.Instance.Status_RemovingHIDMaestro, () =>
@@ -9508,6 +9509,7 @@ namespace PadForge
             bool stopEngine = _viewModel.IsEngineRunning;
             if (stopEngine) ShowEngineStopping();
             var pendingStop = _engineStopTask;
+            _startAfterStop = false;
 
             BthPS3Removal.Report report = null;
             await RunDriverOperationAsync(Strings.Instance.Status_RemovingBthPS3, () =>

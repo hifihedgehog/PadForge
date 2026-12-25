@@ -200,6 +200,33 @@ namespace PadForge.Tests
                 FenceSource.Body(automation, "private void StopEngine()"), StringComparison.Ordinal);
         }
 
+        /// <summary>A press of Home's engine button while the engine still
+        /// stops was dropped: InputService.Start does nothing until the
+        /// engine is gone. The press starts it at the end of that stop, unless
+        /// PadForge closes or a driver's removal, which leaves the engine
+        /// stopped, waits for the same stop.</summary>
+        [Fact]
+        public void APressWhileTheEngineStops_StartsItAfterTheStop()
+        {
+            string automation = OffLimitsSource.Read("PadForge.App/MainWindow.Automation.cs");
+            string toggle = FenceSource.Body(automation, "private void ToggleEngine()");
+            int stop = toggle.IndexOf("if (_viewModel.IsEngineRunning) StopEngine();", StringComparison.Ordinal);
+            int wait = toggle.IndexOf("else if (_engineStopTask is { IsCompleted: false }) _startAfterStop = true;", StringComparison.Ordinal);
+            int start = toggle.IndexOf("else StartEngine();", StringComparison.Ordinal);
+            Assert.True(stop >= 0 && wait > stop && start > wait, $"stop {stop}, wait {wait}, start {start}");
+
+            string stopping = FenceSource.Body(automation, "private void StopEngine()");
+            int cleared = stopping.IndexOf("_startAfterStop = false;", StringComparison.Ordinal);
+            int run = stopping.IndexOf("_engineStopTask = ", StringComparison.Ordinal);
+            int after = stopping.IndexOf("if (_startAfterStop && !_shutdownStarted) StartEngine();", StringComparison.Ordinal);
+            Assert.True(cleared >= 0 && run > cleared && after > run, $"cleared {cleared}, run {run}, after {after}");
+
+            string main = OffLimitsSource.Read("PadForge.App/MainWindow.xaml.cs");
+            foreach (string removal in new[] { "UninstallHIDMaestroAsync", "UninstallBthPS3Async" })
+                Assert.Matches(@"var pendingStop = _engineStopTask;\s+_startAfterStop = false;",
+                    FenceSource.Body(main, "private async Task " + removal + "()"));
+        }
+
         /// <summary>The HIDMaestro row of the Drivers card reads the driver
         /// store, or on the USB/IP backend the host controller, and never
         /// constructs an HIDMaestro context: a context's warm-up stages the

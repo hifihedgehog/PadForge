@@ -8,10 +8,11 @@ namespace PadForge.Common.Input.Peripherals
     /// The EVision keyboards, Sonix-made boards sold under many names, lit
     /// as OpenRGB's EVisionKeyboardController lights them (#557): the
     /// collection on interface 1 and usage page 0xFF1C of each registered
-    /// product (EVisionKeyboardControllerDetect.cpp:69-81,
-    /// EVisionV2KeyboardControllerDetect.cpp:89-90). Two protocols.
+    /// product (EVisionKeyboardControllerDetect.cpp:70-83 and
+    /// EVisionV2KeyboardControllerDetect.cpp:113-116 at a4d6ce27, the other
+    /// lines at 252dbed4). Two protocols.
     ///
-    /// <para>The first generation (13 products) is the Cherry's protocol
+    /// <para>The first generation (14 products) is the Cherry's protocol
     /// with its own command numbers: OpenRGB has no direct mode for it
     /// (@direct :x:, RGBController_EVisionKeyboard.cpp:23-32) and lights it
     /// in its Custom mode 0x14, the mode report once and then the colors in
@@ -27,8 +28,11 @@ namespace PadForge.Common.Input.Peripherals
     /// OpenRGB's first-generation code adds signed chars
     /// (EVisionKeyboardController.cpp:122-136).</para>
     ///
-    /// <para>The second generation, the BYGG CSB ICL01 (320F:5041) and the
-    /// Endorfy Omnis, takes colors as they come. A session reads the
+    /// <para>The second generation, the BYGG CSB ICL01 (320F:5041), the
+    /// Endorfy Omnis, the 75% boards of 320F:5055, one of them the Ronin
+    /// Hive Rainy, and the KeebMonkey WK870, takes colors as they come. Each
+    /// of the four has a grid and key values of its own
+    /// (EVisionV2KeyboardController.cpp:99-120 at a4d6ce27). A session reads the
     /// capabilities report, whose byte 5 is the size of the color frame in
     /// keys (EVisionV2KeyboardController.cpp:51-86), and sends each picture
     /// as dynamic colors, command 0x12, each LED's color at the place its
@@ -63,6 +67,13 @@ namespace PadForge.Common.Input.Peripherals
         internal const string FamilyName = "EVisionKeyboardController";
         internal const string V2Detector = "DetectEVisionV2Keyboards";
         internal const string EndorfyDetector = "DetectEndorfyKeyboards";
+
+        /// <summary>The second generation's products with a layout of their
+        /// own, RONIN_HIVE_RAINY_PID and KEEBMONKEY_WK870_PID
+        /// (EVisionV2KeyboardControllerDetect.cpp:33-34 and 44-55 at
+        /// a4d6ce27).</summary>
+        internal const ushort SeventyFivePercent = 0x5055;
+        internal const ushort Wk870 = 0x50F6;
 
         /// <summary>The first generation's Custom mode, brightness and color
         /// command (EVisionKeyboardController.h:19-62,
@@ -117,9 +128,14 @@ namespace PadForge.Common.Input.Peripherals
             string product = $"evision:{registration.VendorId:X4}:{registration.ProductId:X4}";
             if (registration.Detector is V2Detector or EndorfyDetector)
             {
-                bool endorfy = registration.Detector == EndorfyDetector;
-                var layout = endorfy ? MatrixKeyboardLayouts.Endorfy : MatrixKeyboardLayouts.EVisionV2;
-                byte[] values = endorfy ? MatrixKeyboardLayouts.EndorfyValues : MatrixKeyboardLayouts.EVisionV2Values;
+                var (layout, values) = registration.Detector == EndorfyDetector
+                    ? (MatrixKeyboardLayouts.Endorfy, MatrixKeyboardLayouts.EndorfyValues)
+                    : registration.ProductId switch
+                    {
+                        SeventyFivePercent => (MatrixKeyboardLayouts.EVisionV275, MatrixKeyboardLayouts.EVisionV275Values),
+                        Wk870 => (MatrixKeyboardLayouts.EVisionV2Wk870, MatrixKeyboardLayouts.EVisionV2Wk870Values),
+                        _ => (MatrixKeyboardLayouts.EVisionV2, MatrixKeyboardLayouts.EVisionV2Values),
+                    };
                 return new HidLightingModel
                 {
                     Family = this,

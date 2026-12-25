@@ -73,8 +73,8 @@ namespace PadForge.Tests
         [Fact]
         public void TheDeviceList_IsOpenRgbs()
         {
-            // corsair_v2_device_list_data (CorsairPeripheralV2Devices.cpp at 6b681e3c).
-            Assert.Equal(36, CorsairLights.V2Devices.Length);
+            // corsair_v2_device_list_data (CorsairPeripheralV2Devices.cpp at a4d6ce27).
+            Assert.Equal(37, CorsairLights.V2Devices.Length);
             Assert.Equal("k55_rgb_pro_device", CorsairLights.V2Devices[0].Name);
             Assert.Equal("mm700_3xl_device", CorsairLights.V2Devices[^1].Name);
             var k100 = CorsairPeripheralV2Lighting.DeviceOf(0x1B7C);
@@ -91,6 +91,10 @@ namespace PadForge.Tests
             var proV2 = CorsairPeripheralV2Lighting.DeviceOf(0x1BB3);
             Assert.Equal((0x5F, 1025, 1), (proV2.LightCtrlReg, proV2.PacketSize, proV2.PictureHandle));
             Assert.Equal((0x5F, 1025, 1), (k100.LightCtrlReg, k100.PacketSize, k100.PictureHandle));
+            // The K70 PRO OPX White (OpenRGB 672e0667): the K70 RGB PRO's keys, in reports of 1025.
+            var opx = CorsairPeripheralV2Lighting.DeviceOf(0x1BD4);
+            Assert.Equal(("k70_pro_opx_white_device", "corsair_k70_pro_layout", 7, 21), (opx.Name, opx.Layout, opx.Rows, opx.Cols));
+            Assert.Equal((0x5F, 1025, 1), (opx.LightCtrlReg, opx.PacketSize, opx.PictureHandle));
             var pro = CorsairPeripheralV2Lighting.DeviceOf(0x1BC4);
             Assert.Equal((0x5F, 129, 1), (pro.LightCtrlReg, pro.PacketSize, pro.PictureHandle));
             foreach (ushort mini in new ushort[] { 0x1BB6, 0x1BD3 })
@@ -99,7 +103,7 @@ namespace PadForge.Tests
                 Assert.Equal(("corsair_k70_pro_mini_wireless_layout", 5, 14), (device.Layout, device.Rows, device.Cols));
                 Assert.Equal((0x5F, 1025, 1), (device.LightCtrlReg, device.PacketSize, device.PictureHandle));
             }
-            Assert.All(CorsairLights.V2Devices.Where(d => d.ProductId is not (0x1BAF or 0x1BB3 or 0x1B7C or 0x1BC4 or 0x1BB6 or 0x1BD3)),
+            Assert.All(CorsairLights.V2Devices.Where(d => d.ProductId is not (0x1BAF or 0x1BB3 or 0x1B7C or 0x1BC4 or 0x1BB6 or 0x1BD3 or 0x1BD4)),
                 d => Assert.Equal((0x5F, 65, 1), (d.LightCtrlReg, d.PacketSize, d.PictureHandle)));
             // The devices only SignalRGB's plugin lists paint on handle 0, as the plugin
             // opens it (Corsair_Bragi_Device.js:1705-1706 and 2458) and ckb-next does (bragi_proto.h:70).
@@ -123,7 +127,7 @@ namespace PadForge.Tests
         {
             var family = Family();
             var registrations = OpenRgbRegistrations.Of(CorsairPeripheralV2Lighting.OpenRgbFamily).ToList();
-            Assert.Equal(41, registrations.Count);
+            Assert.Equal(42, registrations.Count);
             foreach (var r in registrations)
             {
                 var model = family.Match(Collection((ushort)r.ProductId));
@@ -434,25 +438,26 @@ namespace PadForge.Tests
             Assert.Equal(left.X + left.Width, right.X);
         }
 
-        /// <summary>The K70 RGB PRO's ID only SignalRGB's plugin lists, 1BD4, takes OpenRGB's
-        /// K70 RGB PRO table and the plugin's rule for its reports: the collection's write length
-        /// (Corsair_Bragi_Device.js at 95031635, lines 1862-1864 and 2446-2474). OpenRGB's 129 for
-        /// the K70 RGB PRO (634b62fe) is no length of the plugin's, so a collection of 65 takes 65
-        /// and one of 129 takes 129.</summary>
+        /// <summary>The K70 RGB PRO V2 and the K70 PRO OPX keep resource 22 with the K100s and
+        /// the K65 Mini (CorsairPeripheralV2Controller.cpp:114-127 at a4d6ce27, OpenRGB 034e3941
+        /// and 672e0667): no transaction is tried on the resource, so a keyboard that answers one
+        /// with an error still paints there, in reports of 1025 bytes on handle 1. OpenRGB lists
+        /// both by their own IDs, so neither is asked as a dongle.</summary>
         [Theory]
-        [InlineData(65)]
-        [InlineData(129)]
-        public void TheK70RgbProsPluginId_WritesAtItsCollectionsLength(int length)
+        [InlineData(0x1BB3, "Corsair K70 RGB PRO V2")]
+        [InlineData(0x1BD4, "Corsair K70 PRO OPX White")]
+        public void TheK70RgbProV2AndTheK70ProOpx_StayOnResource22(int product, string name)
         {
-            var model = Family().Match(Collection(0x1BD4));
-            Assert.Equal("Corsair K70 RGB PRO", model.Name);
-            var answers = Device(0x1BD4, pidByCmd: cmd => cmd == 0x09 ? 0xFFFFu : 0x1BD4u);
-            var io = new FakeCorsairChannel { OutputReportLength = length, InputReportLength = length, Answer = answers.Answer };
+            var model = Family().Match(Collection((ushort)product));
+            Assert.Equal(name, model.Name);
+            var io = Device((ushort)product, startError: 0x05);
             var session = Assert.IsType<CorsairPeripheralV2Lighting.Session>(model.Begin(io, io.Wait));
-            Assert.Equal(0, session.Device.PictureHandle);
+            Assert.Equal(CorsairPeripheralV2Lighting.LightCtrl2, session.LightCtrl);
+            Assert.True(session.Triplets);
+            Assert.DoesNotContain(io.Log, l => l.StartsWith("out 00 08 0D") || l.StartsWith("out 00 09"));
             io.Outputs.Clear();
             Assert.Equal(HidLightingPaint.Sent, session.Paint(io, io.Wait, session.Map.Lights, new int[session.Map.Lights.Count]));
-            Assert.All(io.Outputs, f => Assert.Equal(length, f.Length));
+            Assert.All(io.Outputs, f => Assert.Equal(1025, f.Length));
         }
 
         [Fact]

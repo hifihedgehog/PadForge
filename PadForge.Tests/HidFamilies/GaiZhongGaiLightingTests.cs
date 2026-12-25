@@ -25,7 +25,7 @@ namespace PadForge.Tests
         [Fact]
         public void TheTables_AreOpenRgbsAtThePinnedCommit()
         {
-            Assert.Equal("252dbed47ffdca6e8d47eec5800e28180091f09b", GaiZhongGaiLayouts.OpenRgbCommit);
+            Assert.Equal("a4d6ce27d8c031390cefa133e18d0257e3b898f2", GaiZhongGaiLayouts.OpenRgbCommit);
             // RGBController_GaiZhongGai.cpp:21-70 with led_names_general and
             // led_names_42key (lines 85-233).
             Assert.Equal(68, GaiZhongGaiLayouts.Pro68.Length);

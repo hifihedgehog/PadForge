@@ -238,6 +238,7 @@ namespace PadForge.Tests
             (0x0B05, 0x194B, "g-helper TUFK3"),
             (0x0B05, 0x1B30, "g-helper TUFK3GenII"),
             (0x0B05, 0x1C60, "g-helper TUFK3GenIIMiku"),
+            (0x0B05, 0x1C5E, "g-helper TUFK3GenIIMikuTG"),
             (0x0B05, 0x1910, "g-helper TUFM3"),
             (0x0B05, 0x1A9B, "g-helper TUFM3GenII"),
             (0x0B05, 0x1898, "g-helper TUFM5"),

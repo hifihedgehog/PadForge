@@ -11,21 +11,21 @@ namespace PadForge.Common.Input.Peripherals
     /// 1038:1122 and 1038:113A), the light bar ("ALC", 1038:1161) and the
     /// GE68HX's light bar with its logo ("KLC light bar", 1038:114B). The
     /// collections are OpenRGB's registrations
-    /// (MSILaptopControllerDetect.cpp:330-333) with feature reports of
+    /// (MSILaptopControllerDetect.cpp:474-477) with feature reports of
     /// <see cref="PacketSize"/> bytes. Which device a collection is comes
     /// from its product ID, and which lights it has from the laptop: OpenRGB
     /// lights a device only on a laptop of its model table, found by the
     /// DMI manufacturer and product name (GetMSILaptopModelDMI, lines
-    /// 274-288 and 290-314), and so does this family
+    /// 418-432 and 434-472), and so does this family
     /// (<see cref="HidFamilyDmi"/>).
     ///
     /// <para>The colors go out as OpenRGB's Direct mode sends them, its only
     /// mode (RGBController_MSILaptop.cpp:37-41): the keyboard and the light
-    /// bar take one 525-byte feature report of LED IDs and colors, and the
-    /// GE68HX's light bar takes its colors 30 at a time and then a commit
-    /// report (SetLEDs, MSILaptopController.cpp:62-147). OpenRGB marks the
-    /// mode as one that saves nothing ("@save :x:",
-    /// RGBController_MSILaptop.cpp:18).</para>
+    /// bar take their LED IDs and colors <see cref="LedsPerReport"/> at a time,
+    /// each in a 525-byte feature report, and the GE68HX's light bar takes its
+    /// colors 30 at a time and then a commit report (SetLEDs,
+    /// MSILaptopController.cpp:63-155 at a4d6ce27). OpenRGB marks the mode as one that
+    /// saves nothing ("@save :x:", RGBController_MSILaptop.cpp:18).</para>
     ///
     /// <para>Hand-back. Nothing goes out: no reference reads the
     /// controller's state or returns it to its own effect. The keyboard
@@ -48,7 +48,7 @@ namespace PadForge.Common.Input.Peripherals
 
         /// <summary>The device a collection is, by its product ID
         /// (msi_laptop_device, MSILaptopController.h:17-23, picked in
-        /// DetectMSILaptop, MSILaptopControllerDetect.cpp:299-314).</summary>
+        /// DetectMSILaptop, MSILaptopControllerDetect.cpp:443-458).</summary>
         internal enum DeviceKind
         {
             Keyboard,
@@ -67,11 +67,11 @@ namespace PadForge.Common.Input.Peripherals
         internal const ushort Ge68hxLightBarPid = 0x114B;
 
         /// <summary>MSI_LAPTOP_PACKET_SIZE, every feature report's length
-        /// with the report ID (MSILaptopController.cpp:18 and 68).</summary>
+        /// with the report ID (MSILaptopController.cpp:18 and 69).</summary>
         internal const int PacketSize = 525;
 
-        /// <summary>The commit report's length (MSILaptopController.cpp:69
-        /// and 113).</summary>
+        /// <summary>The commit report's length (MSILaptopController.cpp:70
+        /// and 114).</summary>
         internal const int CommitSize = 65;
 
         /// <summary>MSI_LAPTOP_PAYLOAD_OFFSET (MSILaptopController.cpp:19).</summary>
@@ -84,8 +84,15 @@ namespace PadForge.Common.Input.Peripherals
         internal const byte LightBarPacket = 0x06;
 
         /// <summary>The most LEDs one report of the GE68HX's light bar
-        /// carries (MSILaptopController.cpp:78-81).</summary>
+        /// carries (MSILaptopController.cpp:78-82).</summary>
         internal const int LedsPerBarReport = 30;
+
+        /// <summary>MSI_LAPTOP_LEDS_PER_PACKET, the most LEDs one report of a
+        /// keyboard or a light bar carries (MSILaptopController.cpp:20): the
+        /// 1038:113A controller's firmware ignores the entries past about the
+        /// hundredth slot of a report, and the colors of one report stay when
+        /// the next one comes (lines 118-122).</summary>
+        internal const int LedsPerReport = 64;
 
         /// <summary>The shortest time between two pictures. The mode saves
         /// nothing and no reference bounds the rate, so the bound is
@@ -151,6 +158,8 @@ namespace PadForge.Common.Input.Peripherals
             if (registrations.Count == 0) return null;
             var laptop = Laptop();
             if (laptop == null) return null;
+            // A laptop with no light bar in the table (the Stealth 14Studio) has no light there.
+            if (kind != DeviceKind.Keyboard && laptop.BarLeds.Length == 0) return null;
             lock (_models)
             {
                 if (!_models.TryGetValue((collection.ProductId, laptop), out var model))
@@ -232,34 +241,42 @@ namespace PadForge.Common.Input.Peripherals
         //  The frames
         // ─────────────────────────────────────────────
 
-        /// <summary>The keyboard's or the light bar's one report: the report
-        /// ID 0, MSI_LAPTOP_COMMAND, the packet ID in byte 3, then four bytes
-        /// per LED from byte 5, its ID and its color, and 0xFF in every
-        /// slot no LED takes (SetLEDs, MSILaptopController.cpp:117-145).</summary>
-        internal static byte[] SlotFrame(DeviceKind kind, IReadOnlyList<LightInfo> lights, IReadOnlyList<int> colors)
+        /// <summary>The keyboard's or the light bar's reports, one per
+        /// <see cref="LedsPerReport"/> LEDs: the report ID 0,
+        /// MSI_LAPTOP_COMMAND, the packet ID in byte 3, then four bytes per
+        /// LED from byte 5, its ID and its color, and 0xFF in every slot no
+        /// LED takes (SetLEDs, MSILaptopController.cpp:123-153).</summary>
+        internal static List<byte[]> SlotFrames(DeviceKind kind, IReadOnlyList<LightInfo> lights, IReadOnlyList<int> colors)
         {
-            var frame = new byte[PacketSize];
-            frame[1] = Command;
-            frame[3] = kind == DeviceKind.Keyboard ? KeyboardPacket : LightBarPacket;
-            for (int i = 0; i < (PacketSize - PayloadOffset) / 4; i++)
-                frame[PayloadOffset + i * 4] = 0xFF;
+            var frames = new List<byte[]>();
             int count = Math.Min(lights?.Count ?? 0, colors?.Count ?? 0);
-            for (int n = 0; n < count; n++)
+            int start = 0;
+            do
             {
-                int at = PayloadOffset + n * 4;
-                if (at + 3 >= PacketSize) break;
-                frame[at] = (byte)lights[n].Address;
-                frame[at + 1] = (byte)(colors[n] >> 16);
-                frame[at + 2] = (byte)(colors[n] >> 8);
-                frame[at + 3] = (byte)colors[n];
-            }
-            return frame;
+                var frame = new byte[PacketSize];
+                frame[1] = Command;
+                frame[3] = kind == DeviceKind.Keyboard ? KeyboardPacket : LightBarPacket;
+                for (int i = 0; i < (PacketSize - PayloadOffset) / 4; i++)
+                    frame[PayloadOffset + i * 4] = 0xFF;
+                for (int slot = 0; slot < LedsPerReport && start + slot < count; slot++)
+                {
+                    int n = start + slot;
+                    int at = PayloadOffset + slot * 4;
+                    frame[at] = (byte)lights[n].Address;
+                    frame[at + 1] = (byte)(colors[n] >> 16);
+                    frame[at + 2] = (byte)(colors[n] >> 8);
+                    frame[at + 3] = (byte)colors[n];
+                }
+                frames.Add(frame);
+                start += LedsPerReport;
+            } while (start < count);
+            return frames;
         }
 
         /// <summary>The GE68HX light bar's reports: per 30 LEDs a feature
         /// report of 0E, the LED count in byte 3, and 12 bytes per LED from
         /// byte 5, its color, six zeros, 01 and 00 and its zone ID
-        /// (MSILaptopController.cpp:74-105).</summary>
+        /// (MSILaptopController.cpp:75-106).</summary>
         internal static List<byte[]> BarFrames(IReadOnlyList<LightInfo> lights, IReadOnlyList<int> colors)
         {
             var frames = new List<byte[]>();
@@ -287,7 +304,7 @@ namespace PadForge.Common.Input.Peripherals
         }
 
         /// <summary>The commit output report after the light bar's colors
-        /// (MSILaptopController.cpp:107-113).</summary>
+        /// (MSILaptopController.cpp:108-114).</summary>
         internal static byte[] CommitFrame()
         {
             var frame = new byte[CommitSize];
@@ -309,11 +326,10 @@ namespace PadForge.Common.Input.Peripherals
             public override HidLightingPaint Paint(IHidReportChannel io, Action<int> wait,
                 IReadOnlyList<LightInfo> lights, IReadOnlyList<int> colors)
             {
-                if (_kind != DeviceKind.KeyboardLightBar)
-                    return io.SetFeature(SlotFrame(_kind, lights, colors)) ? HidLightingPaint.Sent : HidLightingPaint.Failed;
-                foreach (var frame in BarFrames(lights, colors))
+                bool bar = _kind == DeviceKind.KeyboardLightBar;
+                foreach (var frame in bar ? BarFrames(lights, colors) : SlotFrames(_kind, lights, colors))
                     if (!io.SetFeature(frame)) return HidLightingPaint.Failed;
-                return io.WriteOutput(CommitFrame()) ? HidLightingPaint.Sent : HidLightingPaint.Failed;
+                return !bar || io.WriteOutput(CommitFrame()) ? HidLightingPaint.Sent : HidLightingPaint.Failed;
             }
 
             public override bool HandBack(IHidReportChannel io, Action<int> wait) => true;

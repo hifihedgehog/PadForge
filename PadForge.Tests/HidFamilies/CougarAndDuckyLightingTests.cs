@@ -46,7 +46,7 @@ namespace PadForge.Tests
             foreach (var family in new[] { CougarLighting.OpenRgbFamily, DuckyKeyboardLighting.OpenRgbFamily })
             {
                 var registrations = OpenRgbRegistrations.Of(family).ToList();
-                Assert.Equal(2, registrations.Count);
+                Assert.Equal(family == DuckyKeyboardLighting.OpenRgbFamily ? 3 : 2, registrations.Count);
                 foreach (var r in registrations)
                 {
                     var model = HidLightingFamilies.Match(Collection(r));
@@ -130,6 +130,120 @@ namespace PadForge.Tests
             Assert.Equal(0xFF, frames[8][64]);
             Assert.Equal(0xFF, frames[1][64]);
             Assert.Equal(0x00, frames[1][0x18]);
+        }
+
+        // ── Ducky One Series ──
+
+        /// <summary>led_names and the two grids (RGBController_DuckyOneSeries.cpp:54-207
+        /// at a4d6ce27): the 107 keys both layouts have, the US backslash and the
+        /// EU's two, each at its number on the wire, and none of the ten unused
+        /// numbers.</summary>
+        [Fact]
+        public void TheOneSeries_HasTheKeysOfBothLayouts()
+        {
+            var map = Model(DuckyKeyboardLighting.OpenRgbFamily, 0x0245).Map;
+            Assert.Equal("ducky:04D9:0245", map.Product);
+            Assert.Equal(110, map.Lights.Count);
+            Assert.All(map.Lights, l => Assert.True(l.HasPosition));
+            Assert.Empty(map.Lights.Select(l => l.Address).Intersect(new[] { 53, 55, 65, 88, 89, 100, 101, 115, 116, 117 }));
+            LightInfo At(int number) => map.Lights.Single(l => l.Address == number);
+            Assert.Equal((0x29, 0f, 0f), (At(96).Usage, At(96).X, At(96).Y));
+            Assert.Equal((0x31, 14f, 2f), (At(51).Usage, At(51).X, At(51).Y));
+            Assert.Equal((0x64, 1f, 4f), (At(118).Usage, At(118).X, At(118).Y));
+            Assert.Equal((12f, 3f), (At(119).X, At(119).Y));
+            Assert.Equal((LightLabel.ProfileKey, 1), (At(110).Label, At(110).LabelNumber));
+        }
+
+        private static FakeReportChannel OneSeries(bool answers = true)
+        {
+            var io = new FakeReportChannel { OutputReportLength = 65, InputReportLength = 65 };
+            io.Input = () => answers ? new byte[65] : null;
+            return io;
+        }
+
+        private static List<byte[]> Outs(FakeReportChannel io) => io.Calls.Where(c => c.Kind == "out").Select(c => c.Bytes).ToList();
+
+        [Fact]
+        public void AOneSeriesSession_OpensEntersPaintMode_PaintsAndGoesBackToTheProfile()
+        {
+            var io = OneSeries();
+            var waits = new List<int>();
+            var model = Model(DuckyKeyboardLighting.OpenRgbFamily, 0x0245);
+            var session = model.Begin(io, waits.Add);
+            // RunInitSequence (DuckyOneSeriesController.cpp:1170-1261 at a4d6ce27).
+            var expected = new[]
+            {
+                R(65, 0x00, 0x42, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x01, 0x01),
+                R(65, 0x00, 0x40, 0x63),
+                R(65, 0x00, 0x41, 0x01),
+                R(65, 0x00, 0x52, 0x00),
+                R(65, 0x00, 0x52, 0x01, 0x01),
+                R(65, 0x00, 0x52, 0x29, 0x01),
+                R(65, 0x00, 0x52, 0x28),
+            };
+            Assert.Equal(expected.Select(Hex), Outs(io).Select(Hex));
+            Assert.Equal(Enumerable.Repeat(10, 7), waits);
+            // One answer read for each frame.
+            Assert.Equal(7, io.Calls.Count(c => c.Kind == "in"));
+            Same(R(65, 0x00, 0x41, 0x00), Assert.Single(session.CrashFrames));
+
+            // One color: paint mode (lines 365-398 and 770-808), then one fill (lines 810-823).
+            io.Calls.Clear();
+            waits.Clear();
+            Assert.Equal(HidLightingPaint.Sent, session.Paint(io, waits.Add, model.Map.Lights, Enumerable.Repeat(0x112233, 110).ToArray()));
+            expected = new[]
+            {
+                R(65, 0x00, 0x41, 0x01),
+                R(65, 0x00, 0x51, 0x28, 0x00, 0x00, 0xFE),
+                R(65, 0x00, 0x41, 0x02),
+                R(65, 0x00, 0xC0, 0xF0, 0x00, 0x00, 0x01),
+                R(65, 0x00, 0xC0, 0x00, 0x00, 0x00, 0x11, 0x22, 0x33),
+            };
+            Assert.Equal(expected.Select(Hex), Outs(io).Select(Hex));
+            Assert.Equal(new[] { 10, 20, 20 }, waits);
+
+            // More colors: 107 keys fifteen to a frame (lines 825-857), then
+            // the three keys only one layout has, 5 ms after each.
+            io.Calls.Clear();
+            waits.Clear();
+            var colors = model.Map.Lights.Select(l => l.Address).ToArray();
+            Assert.Equal(HidLightingPaint.Sent, session.Paint(io, waits.Add, model.Map.Lights, colors));
+            var outs = Outs(io);
+            Assert.Equal(9, outs.Count);
+            Assert.Equal(Enumerable.Repeat(5, 9), waits);
+            Assert.Equal("00 C0 01 0F 00 00 00 00 00 01 00 00 01 02 00 00 02", Hex(outs[0].Take(17).ToArray()));
+            Assert.Equal(new byte[] { 15, 15, 15, 15, 15, 15, 15, 2, 3 }, outs.Select(f => f[3]));
+            Same(R(65, 0x00, 0xC0, 0x01, 0x03, 0x00, 51, 0x00, 0x00, 51, 118, 0x00, 0x00, 118, 119, 0x00, 0x00, 119), outs[8]);
+            var painted = outs.SelectMany(f => Enumerable.Range(0, f[3]).Select(i => (Key: f[5 + i * 4], Blue: f[8 + i * 4]))).ToList();
+            Assert.Equal(110, painted.Select(p => p.Key).Distinct().Count());
+            Assert.All(painted, p => Assert.Equal(p.Key, p.Blue));
+
+            // LeaveAllModes (lines 319-331), once.
+            io.Calls.Clear();
+            Assert.True(session.HandBack(io, NoWait));
+            Same(R(65, 0x00, 0x41, 0x00), Assert.Single(Outs(io)));
+            Assert.Empty(session.CrashFrames);
+            Assert.True(session.HandBack(io, NoWait));
+            Assert.Single(Outs(io));
+            Assert.DoesNotContain(Outs(io), f => f[1] == 0x50);
+        }
+
+        /// <summary>A keyboard that does not answer is lit all the same, as
+        /// OpenRGB's calls drop the answers, and only the first read waits.</summary>
+        [Fact]
+        public void AOneSeriesThatDoesNotAnswer_CostsOneWait()
+        {
+            var io = OneSeries(answers: false);
+            var model = Model(DuckyKeyboardLighting.OpenRgbFamily, 0x0245);
+            var session = model.Begin(io, NoWait);
+            Assert.NotNull(session);
+            Assert.Equal(100, io.LongestReadMs);
+            io.LongestReadMs = 0;
+            Assert.Equal(HidLightingPaint.Sent, session.Paint(io, NoWait, model.Map.Lights, new int[110]));
+            Assert.Equal(0, io.LongestReadMs);
+            io.FailReads = true;
+            Assert.Equal(HidLightingPaint.Failed, session.Paint(io, NoWait, model.Map.Lights, new int[110]));
+            Assert.Null(model.Begin(io, NoWait));
         }
 
         // ── Cougar 700K EVO ──

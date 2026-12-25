@@ -7,9 +7,9 @@ namespace PadForge.Common.Input.Peripherals.HidFamilies
     /// qmk-plugins (GPL-2.0) and the QMK folder signal-plugins once held.</summary>
     internal static partial class PluginQmkTables
     {
-        internal const string QmkPluginsCommit = "d476c65e8acb0ed1034b5343ecca368c6724aa2c";
+        internal const string QmkPluginsCommit = "2fcb5ebb9207c475f431b97f4d974944fec86eb0";
         internal const string KeychronFirmwareCommit = "57e682caa0a821e6de1b589e6f983f266151ab02";
-        internal const string QmkFirmwareCommit = "261e936c14c7b732a2fd6c9bd2a5ac4f405a987f";
+        internal const string QmkFirmwareCommit = "6edd6171afbf32db7149817868f47aadf6259ebe";
 
         internal static readonly PluginQmkBoard[] Boards =
         {
@@ -50,6 +50,7 @@ namespace PadForge.Common.Input.Peripherals.HidFamilies
             new("Keychron C2 Pro QMK Keyboard", "Keychron/C Series/Pro/Keychron_C2_Pro_QMK_ANSI_Keyboard.js", 0x3434, new ushort[] { 0x0526 }, Qmk_Keychron_C2_Pro_QMK_ANSI_Keyboard_fw_keychron_c2_pro_v2_ansi_rgb, Firmware: "keyboards/keychron/c2_pro_v2/ansi/rgb"),
             new("Keychron C3 Pro QMK Keyboard", "Keychron/C Series/Pro/Keychron_C3_Pro_QMK_ANSI_Keyboard.js", 0x3434, new ushort[] { 0x0433 }, Qmk_Keychron_C3_Pro_QMK_ANSI_Keyboard_fw_keychron_c3_pro_ansi_rgb, Firmware: "keyboards/keychron/c3_pro/ansi/rgb"),
             new("Keychron / Donkey J2 ANSI QMK Keyboard", "Keychron/J Series/Keychron_J2_QMK_ANSI_Keyboard.js", 0x362D, new ushort[] { 0x1509 }, Qmk_Keychron_J2_QMK_ANSI_Keyboard),
+            new("Keychron / Donkey J5 Wireless ANSI QMK Keyboard", "Keychron/J Series/Keychron_J5_QMK_ANSI_Keyboard.js", 0x362D, new ushort[] { 0x1506 }, Qmk_Keychron_J5_QMK_ANSI_Keyboard),
             new("Keychron K10 HE ANSI QMK Keyboard", "Keychron/K Series/HE/Keychron_K10_HE_QMK_ANSI_Keyboard.js", 0x3434, new ushort[] { 0x0EA0 }, Qmk_Keychron_K10_HE_QMK_ANSI_Keyboard_fw_keychron_k10_he_ansi, Firmware: "keyboards/keychron/k10_he/ansi"),
             new("Keychron K10 HE ISO QMK Keyboard", "Keychron/K Series/HE/Keychron_K10_HE_QMK_ISO_Keyboard.js", 0x3434, new ushort[] { 0x0EA1 }, Qmk_Keychron_K10_HE_QMK_ISO_Keyboard_fw_keychron_k10_he_iso, Firmware: "keyboards/keychron/k10_he/iso"),
             new("Keychron K2 HE ANSI QMK Keyboard", "Keychron/K Series/HE/Keychron_K2_HE_QMK_ANSI_Keyboard.js", 0x3434, new ushort[] { 0x0E20 }, Qmk_Keychron_K2_HE_QMK_ANSI_Keyboard_fw_keychron_k2_he_ansi, Firmware: "keyboards/keychron/k2_he/ansi"),
@@ -215,9 +216,9 @@ namespace PadForge.Common.Input.Peripherals.HidFamilies
             new("YMDK YMD09 QMK Keyboard", "YMDK/YMDK_YMD09_QMK_Keyboard.js", 0x594D, new ushort[] { 0x4409 }, Qmk_YMDK_YMD09_QMK_Keyboard_fw_ymdk_ymd09, Firmware: "keyboards/ymdk/ymd09"),
             new("AL68_Keyboard", "Yunzii/Yunzii_AL68_QMK_ANSI_Keyboard.js", 0x4D4B, new ushort[] { 0x304E }, Qmk_Yunzii_AL68_QMK_ANSI_Keyboard),
             new("Yunzii AL80 QMK Keyboard", "Yunzii/Yunzii_AL80_QMK_ANSI_Keyboard.js", 0x28E9, new ushort[] { 0x30AF }, Qmk_Yunzii_AL80_QMK_ANSI_Keyboard),
+            new("Yunzii B75 ProMax", "Yunzii/Yunzii_B75_ProMax_QMK_ANSI_Keyboard.js", 0x28E9, new ushort[] { 0x31C8 }, Qmk_Yunzii_B75_ProMax_QMK_ANSI_Keyboard),
             new("B87 Keyboard", "Yunzii/Yunzii_B87_QMK_ANSI_Keyboard.js", 0x28E9, new ushort[] { 0x30AD }, Qmk_Yunzii_B87_QMK_ANSI_Keyboard),
             new("IF99 Keyboard", "Yunzii/Yunzii_IF99_QMK_ANSI_Keyboard.js", 0x28E9, new ushort[] { 0x3101 }, Qmk_Yunzii_IF99_QMK_ANSI_Keyboard),
-            new("MK25047", "Yunzii/Yunzii_MK25047_QMK_ANSI_Keyboard.js", 0x28E9, new ushort[] { 0x31C8 }, Qmk_Yunzii_MK25047_QMK_ANSI_Keyboard),
             new("YUNZII X98 QMK Keyboard", "Yunzii/Yunzii_X98_QMK_ANSI_Keyboard.js", 0xFFFE, new ushort[] { 0x00A8 }, Qmk_Yunzii_X98_QMK_ANSI_Keyboard),
             new("nerdytec CYKEY QMK ANSI Keyboard", "nerdytec/nerdytec_CYKEY_QMK_ANSI_Keyboard.js", 0x16D0, new ushort[] { 0x12AF }, Qmk_nerdytec_CYKEY_QMK_ANSI_Keyboard),
             new("nerdytec CYKEY QMK ISO Keyboard", "nerdytec/nerdytec_CYKEY_QMK_ISO_Keyboard.js", 0x16D0, new ushort[] { 0x12B0 }, Qmk_nerdytec_CYKEY_QMK_ISO_Keyboard),
@@ -639,6 +640,14 @@ namespace PadForge.Common.Input.Peripherals.HidFamilies
             new byte[] { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 0, 1, 2, 6, 9, 10, 11, 12, 13, 14 },
             new byte[] { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5 },
             new ushort[] { 41, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 76, 53, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 45, 46, 42, 74, 43, 20, 26, 8, 21, 23, 28, 24, 12, 18, 19, 47, 48, 49, 77, 57, 4, 22, 7, 9, 10, 11, 13, 14, 15, 51, 52, 40, 75, 225, 29, 27, 6, 25, 5, 17, 16, 54, 55, 56, 229, 82, 78, 224, 227, 226, 44, 230, 0, 228, 80, 81, 79 });
+
+        private static PluginKeyTable Qmk_Keychron_J5_QMK_ANSI_Keyboard() => new(
+            "Keychron/J Series/Keychron_J5_QMK_ANSI_Keyboard.js",
+            Names(107, (16, "MediaStop"), (99, "Fn")),
+            new[] { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106 },
+            new byte[] { 0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 17, 18, 19, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 18, 19, 20, 0, 1, 2, 6, 10, 11, 12, 13, 14, 15, 16, 17, 19 },
+            new byte[] { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5 },
+            new ushort[] { 41, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 0, 0, 0, 53, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 45, 46, 42, 73, 74, 75, 83, 84, 85, 86, 43, 20, 26, 8, 21, 23, 28, 24, 12, 18, 19, 47, 48, 49, 76, 77, 78, 95, 96, 97, 87, 57, 4, 22, 7, 9, 10, 11, 13, 14, 15, 51, 52, 40, 92, 93, 94, 225, 29, 27, 6, 25, 5, 17, 16, 54, 55, 56, 229, 82, 89, 90, 91, 88, 224, 227, 226, 44, 230, 0, 101, 228, 80, 81, 79, 98, 99 });
 
         private static PluginKeyTable Qmk_Keychron_K10_HE_QMK_ANSI_Keyboard_fw_keychron_k10_he_ansi() => new(
             "Keychron/K Series/HE/Keychron_K10_HE_QMK_ANSI_Keyboard.js",
@@ -1960,6 +1969,14 @@ namespace PadForge.Common.Input.Peripherals.HidFamilies
             new byte[] { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5 },
             new ushort[] { 41, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 76, 0, 53, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 45, 46, 42, 75, 43, 20, 26, 8, 21, 23, 28, 24, 12, 18, 19, 47, 48, 49, 78, 57, 4, 22, 7, 9, 10, 11, 13, 14, 15, 51, 52, 40, 225, 29, 27, 6, 25, 5, 17, 16, 54, 55, 56, 229, 82, 224, 227, 226, 44, 0, 228, 80, 81, 79 });
 
+        private static PluginKeyTable Qmk_Yunzii_B75_ProMax_QMK_ANSI_Keyboard() => new(
+            "Yunzii/Yunzii_B75_ProMax_QMK_ANSI_Keyboard.js",
+            Names(83, (78, "Fn")),
+            new[] { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82 },
+            new byte[] { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 },
+            new byte[] { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5 },
+            new ushort[] { 41, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 53, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 45, 46, 42, 76, 43, 20, 26, 8, 21, 23, 28, 24, 12, 18, 19, 47, 48, 49, 77, 57, 4, 22, 7, 9, 10, 11, 13, 14, 15, 51, 52, 0, 40, 75, 225, 100, 29, 27, 6, 25, 5, 17, 16, 54, 55, 56, 229, 82, 78, 224, 227, 226, 44, 230, 0, 228, 80, 81, 79 });
+
         private static PluginKeyTable Qmk_Yunzii_B87_QMK_ANSI_Keyboard() => new(
             "Yunzii/Yunzii_B87_QMK_ANSI_Keyboard.js",
             Names(90, (0, "Underglow"), (1, "Underglow"), (2, "Underglow"), (85, "Fn")),
@@ -1975,14 +1992,6 @@ namespace PadForge.Common.Input.Peripherals.HidFamilies
             new byte[] { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 0, 1, 2, 6, 9, 10, 11, 12, 13, 14, 15, 16 },
             new byte[] { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5 },
             new ushort[] { 41, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 76, 0, 0, 0, 0, 0, 0, 53, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 45, 46, 42, 83, 84, 85, 86, 43, 20, 26, 8, 21, 23, 28, 24, 12, 18, 19, 47, 48, 49, 95, 96, 97, 87, 57, 4, 22, 7, 9, 10, 11, 13, 14, 15, 51, 52, 40, 92, 93, 94, 225, 29, 27, 6, 25, 5, 17, 16, 54, 55, 56, 229, 82, 89, 90, 91, 88, 224, 227, 226, 44, 230, 0, 228, 80, 81, 79, 98, 99 });
-
-        private static PluginKeyTable Qmk_Yunzii_MK25047_QMK_ANSI_Keyboard() => new(
-            "Yunzii/Yunzii_MK25047_QMK_ANSI_Keyboard.js",
-            Names(83, (78, "Fn")),
-            new[] { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82 },
-            new byte[] { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 },
-            new byte[] { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5 },
-            new ushort[] { 41, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 53, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 45, 46, 42, 76, 43, 20, 26, 8, 21, 23, 28, 24, 12, 18, 19, 47, 48, 49, 77, 57, 4, 22, 7, 9, 10, 11, 13, 14, 15, 51, 52, 0, 40, 75, 225, 100, 29, 27, 6, 25, 5, 17, 16, 54, 55, 56, 229, 82, 78, 224, 227, 226, 44, 230, 0, 228, 80, 81, 79 });
 
         private static PluginKeyTable Qmk_Yunzii_X98_QMK_ANSI_Keyboard() => new(
             "Yunzii/Yunzii_X98_QMK_ANSI_Keyboard.js",

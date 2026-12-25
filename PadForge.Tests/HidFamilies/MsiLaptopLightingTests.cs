@@ -10,9 +10,9 @@ namespace PadForge.Tests.LaptopFamilies
 {
     /// <summary>MSI laptops' SteelSeries controllers against OpenRGB's
     /// MSILaptopController (#557): the model table read by DMI name
-    /// (MSILaptopControllerDetect.cpp:222-288), the lights
+    /// (MSILaptopControllerDetect.cpp:334-432), the lights
     /// (RGBController_MSILaptop.cpp:53-134) and SetLEDs' frames
-    /// (MSILaptopController.cpp:62-147).</summary>
+    /// (MSILaptopController.cpp:63-155).</summary>
     public class MsiLaptopLightingTests
     {
         private const string Msi = "Micro-Star International Co., Ltd.";
@@ -41,6 +41,22 @@ namespace PadForge.Tests.LaptopFamilies
                     Assert.Equal(0, model.HoldMs);
                 }
             }
+        }
+
+        /// <summary>The Stealth 14Studio A13VF's row has a keyboard on 1038:113A and no light bar
+        /// (MSILaptopControllerDetect.cpp:400-415), so its light bar IDs have no lights and
+        /// no model.</summary>
+        [Fact]
+        public void TheStealth14Studio_HasItsKeyboard_AndNoLightBar()
+        {
+            var family = Family("Stealth 14Studio A13VF");
+            var registrations = OpenRgbRegistrations.Of(MsiLaptopLighting.OpenRgbFamily).ToList();
+            var keyboard = family.Match(Of(registrations.Single(r => r.ProductId == 0x113A)));
+            Assert.Equal("MSI GE68HX Keyboard (Stealth 14Studio A13VF)", keyboard.Name);
+            Assert.Equal(83, keyboard.Map.Lights.Count);
+            Assert.Equal((ushort)0x29, keyboard.Map.Lights.Single(l => l.HasPosition && l.X == 0 && l.Y == 0).Usage);
+            Assert.Null(family.Match(Of(registrations.Single(r => r.ProductId == 0x114B))));
+            Assert.Null(family.Match(Of(registrations.Single(r => r.ProductId == 0x1161))));
         }
 
         [Fact]
@@ -146,7 +162,7 @@ namespace PadForge.Tests.LaptopFamilies
                 new LightInfo(0x04, LightKind.Key, 4, LightKeySource.Generated),
                 new LightInfo(0x29, LightKind.Key, 0x29, LightKeySource.Generated),
             };
-            var frame = MsiLaptopLighting.SlotFrame(MsiLaptopLighting.DeviceKind.Keyboard, lights, new[] { 0x112233, 0x445566 });
+            var frame = Assert.Single(MsiLaptopLighting.SlotFrames(MsiLaptopLighting.DeviceKind.Keyboard, lights, new[] { 0x112233, 0x445566 }));
             Assert.Equal(525, frame.Length);
             Assert.Equal("00 0C 00 66 00 04 11 22 33 29 44 55 66 FF 00 00 00 FF", Hex(frame, 18));
             for (int slot = 2; slot < 130; slot++)
@@ -154,8 +170,30 @@ namespace PadForge.Tests.LaptopFamilies
                 Assert.Equal(0xFF, frame[5 + slot * 4]);
                 Assert.Equal(0, frame[6 + slot * 4] | frame[7 + slot * 4] | frame[8 + slot * 4]);
             }
-            var bar = MsiLaptopLighting.SlotFrame(MsiLaptopLighting.DeviceKind.LightBar, lights.Take(1).ToList(), new[] { 0xABCDEF });
+            var bar = Assert.Single(MsiLaptopLighting.SlotFrames(MsiLaptopLighting.DeviceKind.LightBar, lights.Take(1).ToList(), new[] { 0xABCDEF }));
             Assert.Equal("00 0C 00 06 00 04 AB CD EF FF", Hex(bar, 10));
+        }
+
+        /// <summary>A keyboard's 102 LEDs go in reports of 64 and 38, since the 1038:113A
+        /// firmware ignores a report's entries past about its hundredth slot
+        /// (MSI_LAPTOP_LEDS_PER_PACKET, MSILaptopController.cpp:20 and 118-153).</summary>
+        [Fact]
+        public void TheKeyboardsReports_CarrySixtyFourLedsEach()
+        {
+            var lights = MsiLaptopLighting.Lights(MsiLaptopLighting.DeviceKind.Keyboard, MsiLaptopLighting.Models[0]);
+            var colors = Colors(102, n => 0x010203 * (n + 1));
+            var frames = MsiLaptopLighting.SlotFrames(MsiLaptopLighting.DeviceKind.Keyboard, lights, colors);
+            Assert.Equal(2, frames.Count);
+            for (int n = 0; n < 102; n++)
+            {
+                var frame = frames[n / 64];
+                int at = 5 + n % 64 * 4;
+                Assert.Equal(lights[n].Address, frame[at]);
+                Assert.Equal(colors[n], frame[at + 1] << 16 | frame[at + 2] << 8 | frame[at + 3]);
+            }
+            Assert.All(frames, f => Assert.Equal("00 0C 00 66 00", Hex(f, 5)));
+            Assert.All(Enumerable.Range(64, 66), slot => Assert.Equal(0xFF, frames[0][5 + slot * 4]));
+            Assert.All(Enumerable.Range(38, 92), slot => Assert.Equal(0xFF, frames[1][5 + slot * 4]));
         }
 
         /// <summary>The GE68HX light bar: 53 LEDs go in reports of 30 and 23,
@@ -185,7 +223,7 @@ namespace PadForge.Tests.LaptopFamilies
         }
 
         [Fact]
-        public void TheSession_SendsOneReport_AndHandsBackNothing()
+        public void TheSession_SendsTheReports_AndHandsBackNothing()
         {
             var laptop = MsiLaptopLighting.Models[0];
             var lights = MsiLaptopLighting.Lights(MsiLaptopLighting.DeviceKind.Keyboard, laptop);
@@ -194,11 +232,11 @@ namespace PadForge.Tests.LaptopFamilies
             var session = new MsiLaptopLighting.Session(MsiLaptopLighting.DeviceKind.Keyboard);
             Assert.True(session.Feature);
             Assert.Equal(HidLightingPaint.Sent, session.Paint(io, io.Wait, lights, colors));
-            Assert.Equal(new[] { MsiLaptopLighting.SlotFrame(MsiLaptopLighting.DeviceKind.Keyboard, lights, colors) }, io.Sent("F"));
+            Assert.Equal(MsiLaptopLighting.SlotFrames(MsiLaptopLighting.DeviceKind.Keyboard, lights, colors), io.Sent("F"));
             Assert.True(session.HandBack(io, io.Wait));
             Assert.Empty(session.CrashFrames);
-            Assert.Single(io.Log);
-            Assert.Equal(HidLightingPaint.Failed, session.Paint(new LoggingHidChannel { FailWrites = true }, io.Wait, lights, colors));
+            Assert.Equal(2, io.Log.Count);
+            Assert.Equal(HidLightingPaint.Failed, session.Paint(new LoggingHidChannel { FailAfter = 1 }, io.Wait, lights, colors));
             var bar = new MsiLaptopLighting.Session(MsiLaptopLighting.DeviceKind.KeyboardLightBar);
             var ge = MsiLaptopLighting.Lights(MsiLaptopLighting.DeviceKind.KeyboardLightBar, Ge68hx());
             Assert.Equal(HidLightingPaint.Failed, bar.Paint(new LoggingHidChannel { FailAfter = 2 }, io.Wait, ge, Colors(53, n => n)));
@@ -210,13 +248,15 @@ namespace PadForge.Tests.LaptopFamilies
         public void TheModelTable_IsOpenRgbs()
         {
             var models = MsiLaptopLighting.Models;
-            // The Raider A18 HX A7VHG came with OpenRGB b1a684c6 (MSILaptopControllerDetect.cpp).
-            Assert.Equal(new[] { "Raider A18 HX A9WJG", "Raider A18 HX A7VHG", "Raider 18 HX AI A2XWIG", "Raider GE68HX 13VF" },
+            // The Raider A18 HX A7VHG came with OpenRGB b1a684c6, and the Stealth 14Studio A13VF
+            // by a4d6ce27 (MSILaptopControllerDetect.cpp:334-416).
+            Assert.Equal(new[] { "Raider A18 HX A9WJG", "Raider A18 HX A7VHG", "Raider 18 HX AI A2XWIG", "Raider GE68HX 13VF", "Stealth 14Studio A13VF" },
                 models.Select(m => m.Product));
             Assert.All(models, m => Assert.Equal(Msi, m.Manufacturer));
-            Assert.All(models, m => Assert.Equal(6 * 23, m.Grid.Length));
-            Assert.Equal(new[] { 3, 3, 3, 52 }, models.Select(m => m.BarLength));
-            Assert.Equal(new[] { 4, 4, 4, 53 }, models.Select(m => m.BarLeds.Length));
+            Assert.Equal(new[] { (6, 23), (6, 23), (6, 23), (6, 23), (7, 16) }, models.Select(m => (m.GridHeight, m.GridWidth)));
+            Assert.All(models, m => Assert.Equal(m.GridHeight * m.GridWidth, m.Grid.Length));
+            Assert.Equal(new[] { 3, 3, 3, 52, 0 }, models.Select(m => m.BarLength));
+            Assert.Equal(new[] { 4, 4, 4, 53, 0 }, models.Select(m => m.BarLeds.Length));
             Assert.True(VendorPrograms.SteelSeriesGG.Owns("SteelSeriesGGClient"));
             Assert.Contains(VendorPrograms.SteelSeriesGG, VendorPrograms.All);
         }

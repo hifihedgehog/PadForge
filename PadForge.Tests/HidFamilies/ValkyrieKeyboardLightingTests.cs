@@ -23,7 +23,7 @@ namespace PadForge.Tests
         [Fact]
         public void TheTables_AreOpenRgbsAtThePinnedCommit()
         {
-            Assert.Equal("252dbed47ffdca6e8d47eec5800e28180091f09b", ValkyrieLayouts.OpenRgbCommit);
+            Assert.Equal("a4d6ce27d8c031390cefa133e18d0257e3b898f2", ValkyrieLayouts.OpenRgbCommit);
             // ValkyrieKeyboardController.h:55-74 and
             // RGBController_ValkyrieKeyboard.cpp:19-33 and 55-261.
             Assert.Equal(98, ValkyrieLayouts.Pro.Length);

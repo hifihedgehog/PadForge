@@ -117,7 +117,7 @@ namespace PadForge.Tests
         [Fact]
         public void TheTables_AreOpenRgbsAtThePinnedCommit()
         {
-            Assert.Equal("252dbed47ffdca6e8d47eec5800e28180091f09b", CorsairLights.OpenRgbCommit);
+            Assert.Equal("a4d6ce27d8c031390cefa133e18d0257e3b898f2", CorsairLights.OpenRgbCommit);
             // CorsairPeripheralController.cpp:19-26: 113 numbers, Escape 0x00
             // first, then 0x10 and 114 for the two ISO keys.
             Assert.Equal(113, CorsairLights.Keys.Length);

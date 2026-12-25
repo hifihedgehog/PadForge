@@ -8,8 +8,8 @@ namespace PadForge.Common.Input.Peripherals.HidFamilies
     internal sealed record MatrixLayout(int Rows, int Cols, int Count, short[] Grid, string[] Names);
 
     /// <summary>
-    /// The grids of OpenRGB's Cherry, EVision and Das Keyboard families,
-    /// generated into MatrixKeyboardLayouts.g.cs by
+    /// The grids of OpenRGB's Cherry, EVision, Das Keyboard, Ducky One Series
+    /// and Marsback families, generated into MatrixKeyboardLayouts.g.cs by
     /// tools/gen_openrgb_matrix_layouts.py, and the lights each one has.
     /// </summary>
     internal static partial class MatrixKeyboardLayouts

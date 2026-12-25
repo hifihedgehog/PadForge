@@ -12,6 +12,17 @@ namespace PadForge.Common.Input.Peripherals
     /// interface 2 (RoyuanKeyboardControllerDetect.cpp:125-130 at 6b681e3c).
     /// Each takes one color for the whole board.
     ///
+    /// <para>The Akko 5075B Plus has the K86's product ID and collection, so
+    /// OpenRGB tells the two apart by the product string: one that holds
+    /// "Akko" is the 5075B Plus, any other the K86
+    /// (RoyuanKeyboardControllerDetect.cpp:127-168 at a4d6ce27). The model of
+    /// the collection is the K86's, and a session that reads "Akko" speaks as
+    /// the 5075B Plus and names it. The 5075B Plus takes the 3068B Plus's
+    /// reports and spacing with the two color options swapped, 08 for a set
+    /// color and 07 for the rainbow, which its Static mode takes too, and it
+    /// ignores mode 00, so its Off is Static at brightness 0
+    /// (RoyuanKeyboardController.cpp:116-136, 367-370 and 411-419).</para>
+    ///
     /// <para>The Dukharo VN66 has the Akko's product ID and profile. OpenRGB
     /// makes no controller of its interface 0, whose product string holds
     /// "Dukharo" or "VN66", and lights it through the vendor collection
@@ -153,6 +164,7 @@ namespace PadForge.Common.Input.Peripherals
         internal const string FamilyName = "RoyuanKeyboardController";
         internal const string AkkoDetector = "DetectRoyuanAkkoKeyboardControllers";
         internal const string SkyloongDetector = "DetectRoyuanGK68HEProKeyboardControllers";
+        internal const string Akko5075BDetector = "DetectRoyuan5075BPlusKeyboardControllers";
 
         /// <summary>ROYUAN_REPORT_LENGTH and the report ID (RoyuanKeyboardController.h:9).</summary>
         internal const int ReportLength = 65;
@@ -167,6 +179,14 @@ namespace PadForge.Common.Input.Peripherals
         /// since d91bff77 (lines 54-55 at 6b681e3c).</summary>
         internal const byte AkkoStatic = 0x01;
         internal const byte AkkoColorSingle = 0x07;
+
+        /// <summary>ROYUAN_AKKO_5075B_PLUS_COLOR_SINGLE (RoyuanKeyboardController.h:61
+        /// at a4d6ce27).</summary>
+        internal const byte Akko5075BColorSingle = 0x08;
+
+        /// <summary>The 5075B Plus's name, its profile's fallback_name
+        /// (RoyuanKeyboardController.cpp:133 at a4d6ce27).</summary>
+        internal const string Akko5075BName = "Akko 5075B Plus";
         internal const byte SkyloongDirect = 0x15;
         internal const byte EpomakerAlwaysOn = 0x01;
         internal const byte EpomakerDazzleOff = 0x07;
@@ -186,9 +206,14 @@ namespace PadForge.Common.Input.Peripherals
         internal enum Board
         {
             Akko,
+            Akko5075B,
             Skyloong,
             Legacy,
         }
+
+        /// <summary>paced_writes, which the 5075B Plus's profile takes from the
+        /// 3068B Plus's (RoyuanKeyboardController.cpp:72 and 125 at a4d6ce27).</summary>
+        internal static bool IsPaced(Board board) => board is Board.Akko or Board.Akko5075B;
 
         public string Name => "Royuan";
 
@@ -207,6 +232,8 @@ namespace PadForge.Common.Input.Peripherals
                 _ => Board.Legacy,
             };
             bool akkoFirst = board == Board.Akko && registration.Interface == 0;
+            bool mayBe5075B = false;
+            foreach (var other in registrations) mayBe5075B |= other.Detector == Akko5075BDetector;
             lock (_models)
             {
                 var key = (collection.ProductId, registration.Name);
@@ -221,9 +248,12 @@ namespace PadForge.Common.Input.Peripherals
                     },
                     HoldMs = board switch { Board.Akko => AkkoPreSetMs, Board.Legacy => SinowealthLighting.StoredHoldMs, _ => 0 },
                     RepaintMs = board switch { Board.Akko => AkkoPostSetMs, Board.Legacy => SinowealthLighting.StoredRepaintMs, _ => RepaintMs },
-                    Begin = (io, wait) => akkoFirst && IsDukharoVn66(io?.ProductString)
-                        ? null
-                        : Session.Begin(io, wait, board, board == Board.Akko ? this : null),
+                    Begin = (io, wait) =>
+                    {
+                        if (akkoFirst && IsDukharoVn66(io?.ProductString)) return null;
+                        var asked = mayBe5075B && IsAkko(io?.ProductString) ? Board.Akko5075B : board;
+                        return Session.Begin(io, wait, asked, IsPaced(asked) ? this : null);
+                    },
                 };
                 _models[key] = model;
                 return model;
@@ -234,6 +264,11 @@ namespace PadForge.Common.Input.Peripherals
         /// (RoyuanKeyboardControllerDetect.cpp:33, 47 and 56).</summary>
         internal static bool IsDukharoVn66(string product)
             => product != null && (product.Contains("Dukharo", StringComparison.Ordinal) || product.Contains("VN66", StringComparison.Ordinal));
+
+        /// <summary>The product string OpenRGB takes for an Akko 5075B Plus on the
+        /// K86's product ID (RoyuanKeyboardControllerDetect.cpp:134 and 147 at
+        /// a4d6ce27).</summary>
+        internal static bool IsAkko(string product) => product != null && product.Contains("Akko", StringComparison.Ordinal);
 
         /// <summary>CalculateChecksum (RoyuanKeyboardController.cpp:249-271).</summary>
         internal static byte Checksum(byte[] report, int from, int count, bool onesComplement)
@@ -263,10 +298,10 @@ namespace PadForge.Common.Input.Peripherals
             return report;
         }
 
-        /// <summary>A picture's SET_LEDPARAM for the Akko and the Epomaker.</summary>
-        internal static byte[] Picture(Board board, int rgb) => board == Board.Akko
+        /// <summary>A picture's SET_LEDPARAM for the Akkos and the Epomaker.</summary>
+        internal static byte[] Picture(Board board, int rgb) => IsPaced(board)
             // Static: speed 0 reversed from 4, brightness at its most, option single.
-            ? LedParams(board, AkkoStatic, 4 - 0, 4, AkkoColorSingle, rgb)
+            ? LedParams(board, AkkoStatic, 4 - 0, 4, board == Board.Akko5075B ? Akko5075BColorSingle : AkkoColorSingle, rgb)
             // Always On: speed 0, brightness 4, dazzle off.
             : LedParams(board, EpomakerAlwaysOn, 0, 4, EpomakerDazzleOff, rgb);
 
@@ -325,13 +360,17 @@ namespace PadForge.Common.Input.Peripherals
         /// (lines 50-96). The brightness is at most 4. Both send option 0x07
         /// for their Static mode whatever was read, the solid option of their
         /// profiles (solid_option_overrides_static, lines 67-68, 91-92 and
-        /// 346-353, the Akko's since d91bff77).</summary>
+        /// 346-353, the Akko's since d91bff77). The 5075B Plus keeps the option
+        /// read, and Off, mode 00 or brightness 0, goes back as Static at
+        /// brightness 0 (lines 129, 367-370 and 411-419 at a4d6ce27).</summary>
         internal static byte[] RestoreReport(Board board, byte[] state)
         {
             byte brightness = Math.Min(state[2], (byte)4);
-            byte speed = state[1] <= 4 ? state[1] : (byte)(board == Board.Akko ? 4 : 2);
-            byte option = board != Board.Legacy && state[0] == AkkoStatic ? AkkoColorSingle : state[3];
+            byte speed = state[1] <= 4 ? state[1] : (byte)(IsPaced(board) ? 4 : 2);
+            byte option = board is Board.Akko or Board.Skyloong && state[0] == AkkoStatic ? AkkoColorSingle : state[3];
             int rgb = state[4] << 16 | state[5] << 8 | state[6];
+            if (board == Board.Akko5075B && (state[0] == 0 || brightness == 0))
+                return LedParams(board, AkkoStatic, speed, 0, option, rgb);
             return LedParams(board, state[0], speed, brightness, option, rgb);
         }
 
@@ -352,6 +391,12 @@ namespace PadForge.Common.Input.Peripherals
             }
 
             public override bool Feature => true;
+
+            /// <summary>The 5075B Plus's name and spacing, where the model of its
+            /// product ID is the K86's.</summary>
+            public override string DeviceName => _board == Board.Akko5075B ? Akko5075BName : null;
+            public override int? HoldMs => _board == Board.Akko5075B ? AkkoPreSetMs : null;
+            public override int? RepaintMs => _board == Board.Akko5075B ? AkkoPostSetMs : null;
 
             public override byte[][] CrashFrames => _crash;
 

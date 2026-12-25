@@ -26,12 +26,14 @@ namespace PadForge.Tests
         {
             // RoyuanKeyboardControllerDetect.cpp:125-130 at 6b681e3c: the Akko's vendor
             // collection on interface 1, page FFFF, is a registration of its own (d91bff77).
+            // The Akko 5075B Plus is registered on the K86's collection (lines 171-178 at
+            // a4d6ce27), whose model is the K86's until a session reads the product string.
             var registrations = OpenRgbRegistrations.Of(R.FamilyName).ToList();
-            Assert.Equal(6, registrations.Count);
+            Assert.Equal(7, registrations.Count);
             foreach (var r in registrations)
             {
                 var collection = Vendor((ushort)r.ProductId, r.Interface, r.UsagePage < 0 ? (ushort)0xFF00 : (ushort)r.UsagePage);
-                Assert.Equal(r.Name, R.Instance.Match(collection).Name);
+                Assert.Equal(r.Detector == R.Akko5075BDetector ? "Attack Shark K86 (USB Cable)" : r.Name, R.Instance.Match(collection).Name);
                 Assert.Null(R.Instance.Match(collection with { FeatureReportLength = 9 }));
             }
         }
@@ -126,6 +128,48 @@ namespace PadForge.Tests
             rig.Log.Clear();
             rig.Release(backend);
             Assert.Equal(restore, Hex(Assert.Single(rig.Log.Of('F')), 9));
+        }
+
+        /// <summary>The Akko 5075B Plus has the Attack Shark K86's product ID and is told apart by
+        /// "Akko" in its product string (RoyuanKeyboardControllerDetect.cpp:127-168 at a4d6ce27).
+        /// Its reports are the 3068B Plus's with the color options swapped, 08 for a set color,
+        /// spaced as that keyboard's are, and the state it read goes back at the end with the
+        /// option as read. Off, brightness 0, goes back as Static at brightness 0
+        /// (RoyuanKeyboardController.cpp:116-136 and 411-419).</summary>
+        [Fact]
+        public void TheAkko5075BPlus_IsToldFromTheK86_ByItsProductString()
+        {
+            var answer = Answer();
+            long now = 0;
+            var family = new R(() => now);
+            var model = family.Match(Vendor(0x4015, 2));
+            Assert.Equal("Attack Shark K86 (USB Cable)", model.Name);
+            var io = new FakeReportChannel { Path = null, FeatureReportLength = 65, ProductString = "Akko 5075B Plus", Feature = _ => answer };
+            var session = model.Begin(io, _ => { });
+            Assert.Equal("Akko 5075B Plus", session.DeviceName);
+            Assert.Equal((R.AkkoPreSetMs, R.AkkoPostSetMs), (session.HoldMs, session.RepaintMs));
+            Assert.Equal("00 07 05 02 03 13 0A 0B 0C", Hex(Assert.Single(session.CrashFrames), 9));
+            // 500 ms after the read, as OpenRGB spaces it.
+            Assert.Equal(HidLightingPaint.Later, session.Paint(io, _ => { }, model.Map.Lights, new[] { 0x102030 }));
+            now += R.AkkoPreSetMs;
+            Assert.Equal(HidLightingPaint.Sent, session.Paint(io, _ => { }, model.Map.Lights, new[] { 0x102030 }));
+            // 0x07+1+4+4+8+0x60 = 0x78, ones' complement 0x87.
+            Assert.Equal("00 07 01 04 04 08 10 20 30 87", Hex(io.Calls.Last().Bytes, 10));
+
+            // Static keeps the option read, rainbow here, and both forms of Off are Static at 0.
+            Assert.Equal("00 07 01 02 03 07 0A 0B 0C", Hex(R.RestoreReport(R.Board.Akko5075B, new byte[] { 1, 2, 3, 7, 0x0A, 0x0B, 0x0C }), 9));
+            Assert.Equal("00 07 01 02 00 08 0A 0B 0C", Hex(R.RestoreReport(R.Board.Akko5075B, new byte[] { 5, 2, 0, 8, 0x0A, 0x0B, 0x0C }), 9));
+            Assert.Equal("00 07 01 02 00 08 0A 0B 0C", Hex(R.RestoreReport(R.Board.Akko5075B, new byte[] { 0, 2, 3, 8, 0x0A, 0x0B, 0x0C }), 9));
+
+            // The K86 is asked nothing and keeps its own report and the model's hold.
+            var shark = new FakeReportChannel { Path = null, FeatureReportLength = 65, ProductString = "Attack Shark K86", Feature = _ => answer };
+            var k86 = model.Begin(shark, _ => { });
+            Assert.Empty(shark.Calls);
+            Assert.Null(k86.DeviceName);
+            Assert.Null(k86.HoldMs);
+            Assert.Equal(HidLightingPaint.Sent, k86.Paint(shark, _ => { }, model.Map.Lights, new[] { 0x102030 }));
+            Assert.Equal("00 07 01 00 04 07 10 20 30 0C", Hex(shark.Calls.Last().Bytes, 10));
+            Assert.Empty(k86.CrashFrames);
         }
 
         /// <summary>The Dukharo VN66 shares the Akko's product ID. OpenRGB makes no

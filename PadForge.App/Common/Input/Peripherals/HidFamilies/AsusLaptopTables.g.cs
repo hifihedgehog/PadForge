@@ -6,7 +6,7 @@ namespace PadForge.Common.Input.Peripherals.HidFamilies
     internal static class AsusLaptopTables
     {
         internal const string AsusctlCommit = "321b1114a0ac3782d67aa39201682effb749f4d9";
-        internal const string GHelperCommit = "f4b1435fecdee4b6bf4e9c0efa1d25944a8237b6";
+        internal const string GHelperCommit = "ddece35f5cb3b19b46ad88db1e06d3db036f511f";
 
         /// <summary>aura_support.ron in file order. asusctl walks it from the end.</summary>
         internal static readonly AsusLaptopBoard[] Boards =

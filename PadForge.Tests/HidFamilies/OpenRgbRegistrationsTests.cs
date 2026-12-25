@@ -66,10 +66,11 @@ namespace PadForge.Tests
                                                                     r.Interface, r.UsagePage, r.Usage, r.Bus, r.EnabledByDefault ? 1 : 0);
 
             var families = OpenRgbRegistrations.All.Select(r => r.Family).Distinct().ToList();
-            // The 54 families of the issue's table and the 45 peripheral families, the Corsair
-            // Void's among them since OpenRGB added it after c6fc8016, and the Lighting Node's
-            // LT100 and LS100 alone (SOME_PRODUCTS, which the dump applies too).
-            Assert.Equal(99, families.Count);
+            // The 54 families of the issue's table and the 47 peripheral families, the Corsair
+            // Void's among them since OpenRGB added it after c6fc8016, the Fractal Design Scape's
+            // and the Marsback M1's since a4d6ce27, and the Lighting Node's LT100 and LS100 alone
+            // (SOME_PRODUCTS, which the dump applies too).
+            Assert.Equal(101, families.Count);
             foreach (var family in families)
             {
                 var mine = OpenRgbRegistrations.Of(family).Where(r => !r.FromSettings).Select(Key).OrderBy(x => x, StringComparer.Ordinal);
@@ -96,7 +97,9 @@ namespace PadForge.Tests
         /// added registrations the inventory did not count: the K70 PRO MINI WIRELESS's two
         /// (3035206c), six Cooler Master MK721, CK721 and CK721 LINE lines (e4af57cd), the
         /// Roccat Kone XTD (e2e64625) and the Akko and Dukharo VN66 vendor collection
-        /// (d91bff77). Wooting's 11
+        /// (d91bff77). Ten more came with a4d6ce27: the XG32VQ, the ROG Omni Receiver, the
+        /// CK351, the K70 PRO OPX White, the Ducky One Series, two EVision boards, the WK870,
+        /// the Kova White and the Akko 5075B Plus. Wooting's 11
         /// REGISTER_WOOTING_DETECTOR lines make three detectors each
         /// (WootingKeyboardControllerDetect.cpp:182-185).
         /// </summary>
@@ -107,26 +110,26 @@ namespace PadForge.Tests
             {
                 ["A4TechController"] = 6, ["AOCKeyboardController"] = 2, ["AcerNitroHidKeyboardController"] = 1,
                 ["AlienwareController"] = 2, ["AlienwareKeyboardController"] = 2, ["AnnePro2Controller"] = 5,
-                ["AsusAuraCoreController"] = 5, ["AsusAuraUSBController"] = 101, ["AsusLegacyUSBController"] = 3,
+                ["AsusAuraCoreController"] = 5, ["AsusAuraUSBController"] = 103, ["AsusLegacyUSBController"] = 3,
                 ["AsusTUFLaptopController"] = 2, ["CherryKeyboardController"] = 25, ["ClevoKeyboardController"] = 2,
-                ["CoolerMasterController"] = 38, ["CorsairPeripheralController"] = 38, ["CorsairPeripheralV2Controller"] = 41,
-                ["CougarController"] = 2, ["DarkProject"] = 1, ["DasKeyboardController"] = 3, ["DuckyKeyboardController"] = 2,
-                ["DygmaRaiseController"] = 1, ["EVGAUSBController"] = 7, ["EVisionKeyboardController"] = 15,
+                ["CoolerMasterController"] = 38, ["CorsairPeripheralController"] = 38, ["CorsairPeripheralV2Controller"] = 42,
+                ["CougarController"] = 2, ["DarkProject"] = 1, ["DasKeyboardController"] = 3, ["DuckyKeyboardController"] = 3,
+                ["DygmaRaiseController"] = 1, ["EVGAUSBController"] = 7, ["EVisionKeyboardController"] = 18,
                 ["FnaticStreakController"] = 3, ["GaiZongGaiKeyboardController"] = 9, ["GigabyteAorusLaptopController"] = 6,
                 ["HPOmenLaptopController"] = 1, ["HYTEKeyboardController"] = 1, ["HyperXKeyboardController"] = 20,
                 ["IonicoController"] = 2, ["KeychronKeyboardController"] = 1, ["LenovoControllers"] = 24,
                 ["LightSaltController"] = 1, ["MNTKeyboardController"] = 2, ["MSI3ZoneController"] = 1,
                 ["MSIKeyboardController"] = 4, ["MSILaptopController"] = 4, ["MSIVigorController"] = 1,
                 ["MintakaKeyboardController"] = 1, ["MountainKeyboardController"] = 3, ["OKSController"] = 1,
-                ["QMKController"] = 5, ["RedSquareKeyroxController"] = 2, ["RoccatController"] = 29,
-                ["RoyuanKeyboardController"] = 6, ["SayoDeviceController"] = 1, ["SinowealthController"] = 13,
+                ["QMKController"] = 5, ["RedSquareKeyroxController"] = 2, ["RoccatController"] = 30,
+                ["RoyuanKeyboardController"] = 7, ["SayoDeviceController"] = 1, ["SinowealthController"] = 13,
                 ["SkyloongController"] = 1, ["ThermaltakePoseidonZRGBController"] = 1, ["ValkyrieKeyboardController"] = 2,
                 ["WinbondGamingKeyboardController"] = 1, ["WitmodKeyboardController"] = 1, ["WootingKeyboardController"] = 13,
                 ["XPGSummonerKeyboardController"] = 1, ["ZETKeyboardController"] = 1,
             };
             var windowsBuild = new Dictionary<string, int>
             {
-                ["AsusTUFLaptopController"] = 1, ["CoolerMasterController"] = 43, ["HyperXKeyboardController"] = 13,
+                ["AsusTUFLaptopController"] = 1, ["CoolerMasterController"] = 44, ["HyperXKeyboardController"] = 13,
                 ["SinowealthController"] = 11, ["QMKController"] = 7,
             };
             Assert.Equal(54, inventory.Count);
@@ -137,8 +140,8 @@ namespace PadForge.Tests
                 Assert.True(windowsBuild.GetValueOrDefault(family, count) == lines, $"{family}: {lines} lines");
                 Assert.Equal(family == "WootingKeyboardController" ? 2 + 3 * 11 : lines, rows.Count);
             }
-            Assert.Equal(485, OpenRgbRegistrations.All.Count(r => inventory.ContainsKey(r.Family)));
-            Assert.Equal(589, OpenRgbRegistrations.All.Length);
+            Assert.Equal(495, OpenRgbRegistrations.All.Count(r => inventory.ContainsKey(r.Family)));
+            Assert.Equal(604, OpenRgbRegistrations.All.Length);
             Assert.DoesNotContain(OpenRgbRegistrations.All, r => r.Family is "HIDLampArrayController" or "LogitechController"
                                                                or "RazerController" or "SteelSeriesController");
         }

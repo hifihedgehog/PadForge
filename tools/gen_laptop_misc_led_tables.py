@@ -205,7 +205,8 @@ def msi_laptop(rd, commit):
     for m in models:
         for idx in (2, 7):
             name = last_id(m[idx])
-            if name not in order:
+            # A laptop with no light bar has nullptr there.
+            if name != "nullptr" and name not in order:
                 order.append(name)
         map_name = last_id(m[6])
         if map_name not in order:
@@ -238,7 +239,8 @@ def msi_laptop(rd, commit):
         height = ev.integer(m[4])
         width = ev.integer(m[5])
         grid = pascal(last_id(m[6]))
-        alc = pascal(last_id(m[7]))
+        alc = last_id(m[7])
+        alc = "System.Array.Empty<(string, byte)>()" if alc == "nullptr" else pascal(alc)
         bar = ev.integer(m[9])
         w.raw("            new(%s, %s, %s, %d, %d, %s, %s, %d)," % (cs_string(vendor), cs_string(product), klc, height, width, grid, alc, bar))
     w.raw("        };")

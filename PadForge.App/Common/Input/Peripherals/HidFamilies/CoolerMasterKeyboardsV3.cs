@@ -14,6 +14,13 @@ namespace PadForge.Common.Input.Peripherals
     /// instead" (RGBController_CMKeyboardController.cpp:26). The plugin names no
     /// other V3 product.
     ///
+    /// <para>The CK351, a full-size keyboard, takes the same commands since OpenRGB
+    /// a4d6ce27 with its own places and numbers (<see cref="V3Shape"/>,
+    /// CMKeyboardV3Controller.cpp:37-52): Custom is its effect 06, and an effect is
+    /// nine bytes with no color index (lines 127-154 and 364-376). Its lights are
+    /// OpenRGB's layout, whose one edit puts the ISO key at LED 75
+    /// (CMKeyboardDevices.cpp:252-266 and 714-729).</para>
+    ///
     /// <para>The lights. OpenRGB's layout places the keys of a 60% board and
     /// moves the rest in with swaps, and a swap only takes a place a key holds,
     /// so its KeyboardLayoutManager builds no Up, Down, Left or Right Arrow and no
@@ -75,6 +82,10 @@ namespace PadForge.Common.Input.Peripherals
         internal const ushort Mk721 = 0x016F;
         internal const ushort Mk721Dongle = 0x01C3;
 
+        /// <summary>COOLERMASTER_KEYBOARD_CK351_PID (CMKeyboardDevices.h:91 at
+        /// a4d6ce27).</summary>
+        internal const ushort Ck351 = 0x014F;
+
         /// <summary>The write and payload sizes, the dongle's wait and the read's
         /// bound (CMKeyboardV3Controller.h:18-23), and the wired wait,
         /// CM_KEYBOARD_TIMEOUT_SHORT (CMKeyboardAbstractController.h:30).</summary>
@@ -92,13 +103,25 @@ namespace PadForge.Common.Input.Peripherals
         /// <summary>The commands and the Custom effect (lines 31-44).</summary>
         internal const byte V3WriteRegister = 0x01, V3ReadRegister = 0x02, V3WriteCustomRgb = 0x0A, V3Custom = 0x04;
 
+        /// <summary>Where a V3 keyboard keeps its effects and how many LEDs a picture
+        /// has (CMKeyboardV3Controller.cpp:37-52 at a4d6ce27): a profile's size, the
+        /// active profile's register, an effect's size, the effect register past a
+        /// profile's start, Custom's number and the LED count.</summary>
+        internal sealed record V3Shape(int ProfileSize, int ProfileRegister, int EffectSize, int EffectModeRegister, byte Custom, int LedCount);
+
+        internal static readonly V3Shape V3Common = new(V3ProfileSize, V3ProfileRegister, V3EffectSize, V3EffectModeRegister, V3Custom, V3LedCount);
+
+        /// <summary>The CK351's (CMKeyboardV3Controller.h:30-34 and
+        /// CM_KB_CK351_CUSTOM, line 73).</summary>
+        internal static readonly V3Shape V3Ck351 = new(0x91, 0x244, 9, 0x90, 0x06, 105);
+
         /// <summary>The most reports a session reads away before its profile read.
         /// OpenRGB reads until none waits (line 122), so the bound is PadForge's.</summary>
         internal const int V3MaxClearReads = 64;
 
         /// <summary>The keyboards DetectCoolerMasterV3Keyboards makes a controller
-        /// for (CoolerMasterControllerDetect.cpp:231-263).</summary>
-        internal static readonly ushort[] V3Keyboards = { Ck721, Ck721Dongle, Ck721Line, Ck721LineDongle, Mk721, Mk721Dongle };
+        /// for (CoolerMasterControllerDetect.cpp:231-264 at a4d6ce27).</summary>
+        internal static readonly ushort[] V3Keyboards = { Ck351, Ck721, Ck721Dongle, Ck721Line, Ck721LineDongle, Mk721, Mk721Dongle };
 
         internal static bool IsV3Dongle(ushort productId) => productId is Ck721Dongle or Ck721LineDongle or Mk721Dongle;
 
@@ -108,16 +131,18 @@ namespace PadForge.Common.Input.Peripherals
             var lights = V3KeyboardLights(productId);
             if (lights == null) return null;
             bool dongle = IsV3Dongle(productId);
-            return NewModel(name, productId, lights, (io, wait) => BeginV3Keyboard(io, wait, dongle),
+            var shape = productId == Ck351 ? V3Ck351 : V3Common;
+            return NewModel(name, productId, lights, (io, wait) => BeginV3Keyboard(io, wait, dongle, shape),
                 repaintMs: LenovoLegionLighting.RepaintMs, holdMs: LenovoLegionLighting.HoldMs);
         }
 
         /// <summary>The plugin's keys, then each light of OpenRGB's layout at a value
-        /// the plugin leaves out. Null for a product with no layout.</summary>
+        /// the plugin leaves out. The CK351's are OpenRGB's layout, since the plugin
+        /// lists the CK721 alone. Null for a product with no layout.</summary>
         internal static IReadOnlyList<LightInfo> V3KeyboardLights(ushort productId)
         {
             var openRgb = KeyboardLights(productId, KeyboardLayout.AnsiQwerty);
-            if (openRgb == null) return null;
+            if (openRgb == null || productId == Ck351) return openRgb;
             var lights = new List<LightInfo>(PluginKeyNames.Lights(PluginKeyTables.Ck721));
             var taken = new HashSet<int>();
             foreach (var light in lights) taken.Add(light.Address);
@@ -158,7 +183,8 @@ namespace PadForge.Common.Input.Peripherals
         }
 
         /// <summary>The active profile's read (line 126).</summary>
-        internal static byte[] V3ProfileQuery(bool dongle) => V3ByteQuery(dongle, V3ProfileRegister);
+        internal static byte[] V3ProfileQuery(bool dongle, V3Shape shape = null)
+            => V3ByteQuery(dongle, (shape ?? V3Common).ProfileRegister);
 
         /// <summary>A read of one byte at a register, as the active profile's read
         /// makes it (line 126).</summary>
@@ -166,8 +192,10 @@ namespace PadForge.Common.Input.Peripherals
             => V3Frames(dongle, V3ReadRegister, new byte[] { (byte)address, (byte)(address >> 8), 0x01, 0x00 })[0];
 
         /// <summary>The effects cm_keyboard_v3_effect names, Static to Water Ripple
-        /// and Off (CMKeyboardV3Controller.h:38-57).</summary>
-        internal static bool IsV3Effect(byte effect) => effect <= 0x0F || effect == 0x13;
+        /// and Off, 13 (CMKeyboardV3Controller.h:38-57), and those of
+        /// cm_keyboard_ck351_effect, 00 to Off at 0F (lines 65-83 at a4d6ce27).</summary>
+        internal static bool IsV3Effect(byte effect, V3Shape shape = null)
+            => effect <= 0x0F || effect == 0x13 && shape != V3Ck351;
 
         /// <summary>The byte in an answer to <see cref="V3ByteQuery"/>, as hidapi hands
         /// it over, or null for no read's answer (lines 128-129).</summary>
@@ -184,38 +212,43 @@ namespace PadForge.Common.Input.Peripherals
             return V3ByteOf(Read(io, V3ReadMs));
         }
 
-        /// <summary>The writes that give a profile back the effect and Custom's ten
+        /// <summary>The writes that give a profile back the effect and Custom's
         /// bytes read before the session wrote them: none without an effect read,
         /// and the effect alone when Custom's bytes did not all answer.</summary>
-        internal static byte[][] V3HandBack(bool dongle, int profile, byte? effect, byte[] custom)
+        internal static byte[][] V3HandBack(bool dongle, int profile, byte? effect, byte[] custom, V3Shape shape = null)
         {
-            if (effect is not byte mode || !IsV3Effect(mode)) return Array.Empty<byte[]>();
-            int start = profile * V3ProfileSize;
-            var frames = V3Register(dongle, start + V3EffectModeRegister, mode);
-            if (custom != null) frames.AddRange(V3Register(dongle, start + V3Custom * V3EffectSize, custom));
+            shape ??= V3Common;
+            if (effect is not byte mode || !IsV3Effect(mode, shape)) return Array.Empty<byte[]>();
+            int start = profile * shape.ProfileSize;
+            var frames = V3Register(dongle, start + shape.EffectModeRegister, mode);
+            if (custom != null) frames.AddRange(V3Register(dongle, start + shape.Custom * shape.EffectSize, custom));
             return frames.ToArray();
         }
 
         /// <summary>SetMode's writes for the Custom mode on a profile
-        /// (lines 303-326).</summary>
-        internal static List<byte[]> V3CustomMode(bool dongle, int profile)
+        /// (lines 303-326). An effect of nine bytes ends before the color index
+        /// (lines 371-374 at a4d6ce27).</summary>
+        internal static List<byte[]> V3CustomMode(bool dongle, int profile, V3Shape shape = null)
         {
-            int start = profile * V3ProfileSize;
-            var frames = V3Register(dongle, start + V3EffectModeRegister, V3Custom);
-            frames.AddRange(V3Register(dongle, start + V3Custom * V3EffectSize,
-                0xFF, 0xFF, 0x02 | 0x01 << 4, 0, 0, 0, 0, 0, 0, 0x06));
+            shape ??= V3Common;
+            int start = profile * shape.ProfileSize;
+            var frames = V3Register(dongle, start + shape.EffectModeRegister, shape.Custom);
+            var custom = new byte[] { 0xFF, 0xFF, 0x02 | 0x01 << 4, 0, 0, 0, 0, 0, 0, 0x06 };
+            frames.AddRange(V3Register(dongle, start + shape.Custom * shape.EffectSize, custom.AsSpan(0, shape.EffectSize).ToArray()));
             return frames;
         }
 
         /// <summary>SetLeds's reports (lines 66-99).</summary>
-        internal static List<byte[]> V3PictureFrames(bool dongle, IReadOnlyList<LightInfo> lights, IReadOnlyList<int> colors)
+        internal static List<byte[]> V3PictureFrames(bool dongle, IReadOnlyList<LightInfo> lights, IReadOnlyList<int> colors,
+            V3Shape shape = null)
         {
-            var map = ByAddress(lights, colors, V3LedCount);
-            const int length = V3LedCount * 4;
+            int count = (shape ?? V3Common).LedCount;
+            var map = ByAddress(lights, colors, count);
+            int length = count * 4;
             var data = new byte[4 + length];
-            data[2] = length & 0xFF;
-            data[3] = length >> 8;
-            for (int i = 0; i < V3LedCount; i++)
+            data[2] = (byte)length;
+            data[3] = (byte)(length >> 8);
+            for (int i = 0; i < count; i++)
             {
                 data[4 + i * 4] = R(map[i]);
                 data[5 + i * 4] = G(map[i]);
@@ -242,39 +275,41 @@ namespace PadForge.Common.Input.Peripherals
             return true;
         }
 
-        private static HidLightingSession BeginV3Keyboard(IHidReportChannel io, Action<int> wait, bool dongle)
+        private static HidLightingSession BeginV3Keyboard(IHidReportChannel io, Action<int> wait, bool dongle, V3Shape shape)
         {
             if (io == null) return null;
             var scratch = new byte[Math.Max(V3WiredWriteSize, io.InputReportLength)];
             for (int i = 0; i < V3MaxClearReads && io.ReadInput(scratch, 0) > 0; i++) { }
-            if (!V3Send(io, wait, new[] { V3ProfileQuery(dongle) }, dongle)) return null;
+            if (!V3Send(io, wait, new[] { V3ProfileQuery(dongle, shape) }, dongle)) return null;
             int profile = V3ProfileOf(Read(io, V3ReadMs)) ?? 0;
-            int start = profile * V3ProfileSize;
-            byte? effect = V3ReadByte(io, wait, dongle, start + V3EffectModeRegister);
+            int start = profile * shape.ProfileSize;
+            byte? effect = V3ReadByte(io, wait, dongle, start + shape.EffectModeRegister);
             byte[] custom = null;
             if (effect != null)
             {
-                custom = new byte[V3EffectSize];
-                for (int i = 0; i < V3EffectSize && custom != null; i++)
+                custom = new byte[shape.EffectSize];
+                for (int i = 0; i < shape.EffectSize && custom != null; i++)
                 {
-                    if (V3ReadByte(io, wait, dongle, start + V3Custom * V3EffectSize + i) is byte value) custom[i] = value;
+                    if (V3ReadByte(io, wait, dongle, start + shape.Custom * shape.EffectSize + i) is byte value) custom[i] = value;
                     else custom = null;
                 }
             }
-            if (!V3Send(io, wait, V3CustomMode(dongle, profile), dongle)) return null;
-            return new V3KeyboardSession(dongle, V3HandBack(dongle, profile, effect, custom));
+            if (!V3Send(io, wait, V3CustomMode(dongle, profile, shape), dongle)) return null;
+            return new V3KeyboardSession(dongle, shape, V3HandBack(dongle, profile, effect, custom, shape));
         }
 
         internal sealed class V3KeyboardSession : Session
         {
             private readonly bool _dongle;
+            private readonly V3Shape _shape;
             private Action<int> _wait;
 
             /// <summary>The Custom mode is written before the first picture, so the
             /// hand-back is owed from the start.</summary>
-            public V3KeyboardSession(bool dongle, byte[][] handBack)
+            public V3KeyboardSession(bool dongle, V3Shape shape, byte[][] handBack)
             {
                 _dongle = dongle;
+                _shape = shape;
                 SetHandBack(handBack);
                 Owe();
             }
@@ -291,7 +326,7 @@ namespace PadForge.Common.Input.Peripherals
 
             public override HidLightingPaint Paint(IHidReportChannel io, Action<int> wait,
                 IReadOnlyList<LightInfo> lights, IReadOnlyList<int> colors)
-                => V3Send(io, wait, V3PictureFrames(_dongle, lights, colors), _dongle)
+                => V3Send(io, wait, V3PictureFrames(_dongle, lights, colors, _shape), _dongle)
                     ? HidLightingPaint.Sent
                     : HidLightingPaint.Failed;
         }

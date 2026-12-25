@@ -64,8 +64,9 @@ namespace PadForge.Tests
         {
             var families = OpenRgbRegistrations.All.Select(r => r.Family).Distinct().ToList();
             // 98 with CorsairVoidController, which OpenRGB added after c6fc8016, and 99 with
-            // CorsairLightingNodeController's LT100 and LS100 (5.3.1).
-            Assert.Equal(99, families.Count);
+            // CorsairLightingNodeController's LT100 and LS100 (5.3.1). 101 with
+            // FractalDesignController and MarsbackM1Controller (7.0.0).
+            Assert.Equal(101, families.Count);
             Assert.DoesNotContain("RazerController", families);
             Assert.DoesNotContain("SteelSeriesController", families);
             Assert.DoesNotContain("LogitechController", families);
@@ -92,6 +93,11 @@ namespace PadForge.Tests
             ["Glorious Model D / D-"] = "two collections (SinowealthMouseLightingTests)",
             ["Everest GT-100 RGB"] = "two collections (SinowealthMouseLightingTests)",
             ["Genesis Xenon 200"] = "two collections (SinowealthMouseLightingTests)",
+            // OpenRGB turns the receiver's Windows lighting on and drives its LampArray
+            // collection (AsusROGOmniReceiverDetect.cpp). PadForge lights the keyboard and the
+            // mouse behind it on the receiver's own collections, FF00 and FF01
+            // (PluginDeviceLighting.AsusOmni).
+            ["ASUS ROG Omni Receiver"] = "its keyboard and mouse are lit on the receiver's own collections",
         };
 
         /// <summary>The report lengths the families ask of a collection: some
@@ -243,6 +249,7 @@ namespace PadForge.Tests
             "EVisionKeyboardController EVision Keyboard 0C45:652F",
             "EVisionKeyboardController EVision Keyboard 0C45:7672",
             "EVisionKeyboardController EVision Keyboard 0C45:7698",
+            "EVisionKeyboardController EVision Keyboard 0C45:8513",
             "EVisionKeyboardController EVision Keyboard 0C45:8520",
             "EVisionKeyboardController EVision Keyboard 320F:5000",
             "EVisionKeyboardController EVision Keyboard 320F:502A",

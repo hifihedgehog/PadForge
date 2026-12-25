@@ -33,9 +33,10 @@ SteelSeriesController, which PadForge lights its own way.
 
 Every other folder of OpenRGB's Controllers has a decision here: a family
 PadForge lights another way (LIT_ANOTHER_WAY), one no Windows build compiles
-(NOT_ON_WINDOWS), or one #557's coverage table left out at OpenRGB c6fc8016
-(DECIDED_IN_557: parts inside a PC, lights on the network, code for Linux or
-testing, and the rest of that table's rows). A ported family of which only some
+(NOT_ON_WINDOWS), a part inside a PC added since (INSIDE_A_PC), or one #557's
+coverage table left out at OpenRGB c6fc8016 (DECIDED_IN_557: parts inside a PC,
+lights on the network, code for Linux or testing, and the rest of that table's
+rows). A ported family of which only some
 products are lit names them in SOME_PRODUCTS. The folders are read from git at
 the clone's commit, so an empty folder left on disk counts for nothing. The run
 stops on a folder with no decision, so a family OpenRGB adds is named at
@@ -78,21 +79,23 @@ FAMILIES = [
 ]
 
 # OpenRGB's other families for lit peripherals and laptop lights, each its own
-# folder at the pinned commit: mice, mousepads, microphones, speakers and a
-# headset stand, a keypad, gamepads, desk lights and toys, monitors and their
-# light bars, and a laptop light bar. The families for parts inside a PC
-# (motherboards, graphics cards, memory, coolers, fans, cases) and for lights
-# on the network are not peripherals and are not listed.
+# folder at the pinned commit: mice, mousepads, microphones, speakers, a
+# headset and a headset stand, a keyboard, a keypad, gamepads, desk lights and
+# toys, monitors and their light bars, and a laptop light bar. The families for
+# parts inside a PC (motherboards, graphics cards, memory, coolers, fans,
+# cases) and for lights on the network are not peripherals and are not listed.
 PERIPHERAL_FAMILIES = [
     "AOCMouseController", "AOCMousematController", "AlienwareMonitorController", "AresonController",
     "AsusMonitorController", "BlinkyTapeController", "ClevoLightbarController", "CorsairLightingNodeController",
     "CorsairVoidController", "CreativeController",
-    "DreamCheekyController", "EdifierHaloController", "GameSirController", "GigabyteAorusMouseController",
+    "DreamCheekyController", "EdifierHaloController", "FractalDesignController", "GameSirController",
+    "GigabyteAorusMouseController",
     "HYTEMousematController", "HoltekController", "HyperXMicrophoneController", "HyperXMicrophoneV2Controller",
     "HyperXMouseController", "HyperXMousematController", "InstantMouseController", "LGMonitorController",
     "LaviewTechnologyController", "LegoDimensionsToypadBaseController", "LexipMouseController",
     "LuxaforController", "MSIClutchController", "MSIMonitorController", "MSIOptixController",
-    "MadCatzCyborgController", "N5312AController", "NZXTMouseController", "PatriotViperMouseController",
+    "MadCatzCyborgController", "MarsbackM1Controller", "N5312AController", "NZXTMouseController",
+    "PatriotViperMouseController",
     "RedragonController", "RobobloqLightStripController", "SkydimoHIDController", "SkydimoSerialController",
     "StreamDeckController", "TecknetController", "ThingMController", "ThrustmasterSolController",
     "TrustController", "TurtleBeachKP7Controller", "ViewSonicController", "WushiController",
@@ -118,6 +121,13 @@ NOT_ON_WINDOWS = {
     # Added after c6fc8016: every file carries _Linux, and it lights through the
     # kernel's /sys/class/leds (RetroidAYNController_Linux.cpp).
     "RetroidAYNController": "Linux only",
+}
+
+# The families for parts inside a PC that OpenRGB added after c6fc8016, each
+# with the part. #557 lights peripherals and laptops alone.
+INSIDE_A_PC = {
+    "MSIFunctionLEDSuperIOController": "an MSI motherboard's lights, behind its Super-IO chip",
+    "MSIMysticLightSMBusController": "an MSI motherboard's lights, on its SMBus",
 }
 
 # Ported families of which only some products are lit, each with the
@@ -514,11 +524,12 @@ def main():
     folders = subprocess.run(["git", "-C", root, "ls-tree", "--name-only", "HEAD", "Controllers/"],
                              capture_output=True, text=True, check=True).stdout.split()
     folders = [f.split("/", 1)[1] for f in folders if "/" in f]
-    decided = set(ALL_FAMILIES) | set(LIT_ANOTHER_WAY) | set(NOT_ON_WINDOWS) | set(DECIDED_IN_557)
+    decided = (set(ALL_FAMILIES) | set(LIT_ANOTHER_WAY) | set(NOT_ON_WINDOWS) | set(INSIDE_A_PC)
+               | set(DECIDED_IN_557))
     new = [f for f in folders if f not in decided]
     if new:
         sys.exit("OpenRGB families with no decision: " + ", ".join(new)
-                 + ". Port each, or add it to LIT_ANOTHER_WAY or NOT_ON_WINDOWS with its reason.")
+                 + ". Port each, or add it to LIT_ANOTHER_WAY, NOT_ON_WINDOWS or INSIDE_A_PC with its reason.")
     gone = sorted(decided - set(folders))
     if gone:
         sys.exit("families OpenRGB no longer has: " + ", ".join(gone) + ". Take them out of the lists.")

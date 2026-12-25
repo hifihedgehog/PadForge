@@ -30,8 +30,8 @@ namespace PadForge.Common.Input.Peripherals
     /// device's lighting register and packet size (lines 103-104), and the
     /// lighting resource: a transaction is opened on resource 22, and one the
     /// device refuses is opened on resource 1 instead, then closed (lines
-    /// 114-138), except on the K100s, the K70 PRO MINI WIRELESS and the K65 Mini,
-    /// which stay on 22. Then
+    /// 114-140 at a4d6ce27), except on the K100s, the K70 PRO MINI WIRELESS, the
+    /// K70 RGB PRO V2, the K65 Mini and the K70 PRO OPX, which stay on 22. Then
     /// software render mode, 01 03 00 02, a read of the lighting register
     /// (CorsairPeripheralV2HardwareController.cpp:15-19,
     /// CorsairPeripheralV2SoftwareController.cpp:15-19), and the board
@@ -161,10 +161,11 @@ namespace PadForge.Common.Input.Peripherals
         /// <summary>CORSAIR_K57_RGB_WIRED_PID (CorsairPeripheralV2Devices.h:74).</summary>
         internal const ushort K57Wired = 0x1B6E;
 
-        /// <summary>The K100s, the K70 PRO MINI WIRELESS and the K65 Mini, whose
-        /// lighting stays on resource 22 (CorsairPeripheralV2Controller.cpp:114-125 at
-        /// 6b681e3c).</summary>
-        internal static bool KeepsResource22(uint productId) => productId is 0x1B7C or 0x1BC5 or 0x1B7D or 0x1BB6 or 0x1BD3 or 0x1BAF;
+        /// <summary>The K100s, the K70 PRO MINI WIRELESS, the K70 RGB PRO V2, the K65 Mini
+        /// and the K70 PRO OPX, whose lighting stays on resource 22
+        /// (CorsairPeripheralV2Controller.cpp:114-127 at a4d6ce27).</summary>
+        internal static bool KeepsResource22(uint productId)
+            => productId is 0x1B7C or 0x1BC5 or 0x1B7D or 0x1BB6 or 0x1BD3 or 0x1BB3 or 0x1BAF or 0x1BD4;
 
         /// <summary>CORSAIR_V2_PACKET_SIZE, the packet size before a device is known
         /// (CorsairPeripheralV2Controller.h:30, the member's default).</summary>
@@ -244,8 +245,7 @@ namespace PadForge.Common.Input.Peripherals
         /// frames are this family's, opening the lighting endpoint and writing
         /// to it, and a mouse takes its colors as blocks of reds, greens and
         /// blues, as the plugin's ledSpacing says and this family's mice do. A
-        /// keyboard takes triplets at the plugin's LED numbers. The K70 Pro's third
-        /// ID takes OpenRGB's K70 Pro, as the plugin lists them together. An ID
+        /// keyboard takes triplets at the plugin's LED numbers. An ID
         /// of OpenRGB's list, or one <see cref="OtherIds"/> gives to a device of
         /// that list, is left out: that device's table lights it, and a second
         /// table here for the same keyboard was one nothing chose while the
@@ -260,14 +260,9 @@ namespace PadForge.Common.Input.Peripherals
             .Append(CorsairLights.K60RgbProDevice with { Name = "Corsair K60 PRO", ProductId = 0x1B83, Monochrome = true, PictureHandle = 0 })
             .ToArray());
 
-        /// <summary>The K70 Pro's ID OpenRGB does not list takes its table, as the
-        /// plugin lists them together.</summary>
+        /// <summary>One device of the plugin's list, with its own lights.</summary>
         private static CorsairV2Device PluginDevice(PluginCorsairDevice row)
         {
-            // The plugin's 65 and its collection's length, not OpenRGB's 129 for the
-            // K70 RGB PRO (634b62fe): a collection that takes more raises it in Begin.
-            if (row.Product == 0x1BD4)
-                return CorsairLights.K70RgbProDevice with { Name = "Corsair K70 RGB PRO", ProductId = 0x1BD4, PictureHandle = 0, PacketSize = CorsairLights.PacketLength };
             var table = row.Table();
             var lights = table.Usages != null
                 ? PluginKeyNames.Lights(table)

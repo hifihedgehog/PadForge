@@ -19,13 +19,14 @@ namespace PadForge.Tests
             => EVisionKeyboardLighting.Instance.Match(CherryKeyboardLightingTests.CollectionOf(
                 OpenRgbRegistrations.Of("EVisionKeyboardController").Single(r => r.Name == name)));
 
-        /// <summary>EVisionKeyboardControllerDetect.cpp:69-81 and
-        /// EVisionV2KeyboardControllerDetect.cpp:89-90: 15 products.</summary>
+        /// <summary>EVisionKeyboardControllerDetect.cpp:70-83 and
+        /// EVisionV2KeyboardControllerDetect.cpp:113-116 at a4d6ce27: 18
+        /// products.</summary>
         [Fact]
         public void EveryRegistration_IsAModel()
         {
             var registrations = OpenRgbRegistrations.Of("EVisionKeyboardController").ToList();
-            Assert.Equal(15, registrations.Count);
+            Assert.Equal(18, registrations.Count);
             foreach (var r in registrations)
             {
                 var collection = CherryKeyboardLightingTests.CollectionOf(r);
@@ -64,6 +65,19 @@ namespace PadForge.Tests
             Assert.Equal((ushort)0x29, endorfy.Lights[0].Usage);
             Assert.True(v2.KeyCount >= 100);
             Assert.True(endorfy.KeyCount >= 100);
+            // led_evisionv2_75, 79 LEDs on 6 by 14, and led_evisionv2_wk870, 82
+            // on 6 by 17 (RGBController_EVisionV2Keyboard.cpp:43-61, 64-148 and
+            // 378-464 at a4d6ce27).
+            var small = ModelNamed("EVision Keyboard 320F:5055").Map;
+            Assert.Equal(79, small.Lights.Count);
+            Assert.All(small.Lights, l => Assert.True(l.HasPosition));
+            Assert.Equal((ushort)0x4C, small.Lights[13].Usage); // Delete, at the end of the first row
+            Assert.Equal((13f, 5f), (small.Lights[78].X, small.Lights[78].Y));
+            var wk870 = ModelNamed("KeebMonkey WK870").Map;
+            Assert.Equal(82, wk870.Lights.Count);
+            Assert.All(wk870.Lights, l => Assert.True(l.HasPosition));
+            Assert.Equal((ushort)0x4F, wk870.Lights[81].Usage);
+            Assert.Equal((16f, 5f), (wk870.Lights[81].X, wk870.Lights[81].Y));
         }
 
         /// <summary>SendKeyboardModeEx for the Custom mode
@@ -164,6 +178,27 @@ namespace PadForge.Tests
             session.Paint(io, _ => { }, model.Map.Lights, colors);
             var first = io.Calls.Where(c => c.Kind == "out").Skip(1).First().Bytes;
             Assert.Equal("0D 0E 0F", Hex(first.Skip(8 + 6).Take(3)));
+        }
+
+        /// <summary>The 75% boards' and the WK870's key values
+        /// (EVisionV2KeyboardController.cpp:51-74 at a4d6ce27): LED 1 sits at key
+        /// 8 on both, and the last LED at key 125.</summary>
+        [Theory]
+        [InlineData("EVision Keyboard 320F:5055", 79)]
+        [InlineData("KeebMonkey WK870", 82)]
+        public void TheSmallerBoards_UseTheirOwnKeyValues(string name, int leds)
+        {
+            var io = Keyboard();
+            var model = ModelNamed(name);
+            var session = model.Begin(io, _ => { });
+            var colors = new int[leds];
+            colors[1] = 0x0D0E0F;
+            colors[leds - 1] = 0x010203;
+            Assert.Equal(HidLightingPaint.Sent, session.Paint(io, _ => { }, model.Map.Lights, colors));
+            var picture = io.Calls.Where(c => c.Kind == "out").Skip(1).SelectMany(c => c.Bytes.Skip(8)).ToArray();
+            Assert.Equal("0D 0E 0F", Hex(picture.Skip(8 * 3).Take(3)));
+            Assert.Equal("01 02 03", Hex(picture.Skip(125 * 3).Take(3)));
+            Assert.Equal(6, picture.Count(b => b != 0));
         }
 
         [Fact]

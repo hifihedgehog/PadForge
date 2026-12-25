@@ -391,7 +391,7 @@ def products_in(text):
 # folder signal-plugins kept until 935142ad, which all speak one protocol.
 # ---------------------------------------------------------------------------
 
-QMK_MAIN = "d476c65e8acb0ed1034b5343ecca368c6724aa2c"
+QMK_MAIN = "2fcb5ebb9207c475f431b97f4d974944fec86eb0"
 
 # The branches, best first. A product takes the first plugin that names it, so
 # main outranks the staging branches, and the boards awaiting testing come last.
@@ -1094,7 +1094,7 @@ def lists_of(board, text, suffix):
 KEYCHRON_FIRMWARE = ("57e682caa0a821e6de1b589e6f983f266151ab02", "666862cb8123b64a6b96718d739c6203ad99031f",
                      "4a8143cce9c2ab32a1384c352c3db324149abddd", "618127a725a1773e85f13455602cf6f72ab4de17")
 KEYCHRON_FOLDERS = ("keyboards/keychron", "keyboards/lemokey")
-QMK_FIRMWARE = "261e936c14c7b732a2fd6c9bd2a5ac4f405a987f"
+QMK_FIRMWARE = "6edd6171afbf32db7149817868f47aadf6259ebe"
 QMK_FOLDERS = ("keyboards",)
 
 KEYCODE_USAGES = {

@@ -6,8 +6,8 @@ namespace PadForge.Common.Input.Peripherals
 {
     /// <summary>
     /// OpenRGB's AlienwareMonitorController family (#557): the Alienware
-    /// AW3423DWF (187C:100E) and AW3225QF (187C:1013) monitors. Both detectors
-    /// register the vendor and product ID alone
+    /// AW3423DWF (187C:100E), AW3225QF (187C:1013) and AW3226Q (187C:1020)
+    /// monitors. The first two detectors register the vendor and product ID alone
     /// (AlienwareAW3423DWFControllerDetect.cpp:47,
     /// AlienwareMonitorControllerDetect.cpp:47), so every collection of the
     /// monitor answers, and OpenRGB opens a controller on each. Only a
@@ -15,7 +15,9 @@ namespace PadForge.Common.Input.Peripherals
     /// them (hid_write of 193 and 65 bytes, AlienwareAW3423DWFController.cpp:27
     /// and AlienwareMonitorController.cpp:83), so PadForge lists that one, as
     /// <see cref="AsusAuraUsbLighting.Carries"/> does for a registration
-    /// that names no usage page.
+    /// that names no usage page. The AW3226Q's names usage page FFDA and usage
+    /// 00DA (AlienwareAW3226QControllerDetect.cpp:48 at a4d6ce27, as every line
+    /// of the AW3226Q's files here).
     ///
     /// <para>The lights. Three, each OpenRGB's zone of one LED with the LED's
     /// value its address: the logo (01), the number on the back (02) and the
@@ -24,7 +26,8 @@ namespace PadForge.Common.Input.Peripherals
     /// the same three: the Alienware logo, the number graphic and the power
     /// button (AW3423DWF User's Guide, "AlienFX Lighting"). PadForge's kinds:
     /// the logo a logo light, the power button's light a status light, the
-    /// number an other light.</para>
+    /// number an other light. The AW3226Q has the logo and the power button
+    /// (RGBController_AlienwareAW3226Q.cpp:54-89).</para>
     ///
     /// <para>A picture is OpenRGB's Direct mode, its only mode. Three equal
     /// colors go out as one write to the target 0B, "ALL". Three different
@@ -48,6 +51,15 @@ namespace PadForge.Common.Input.Peripherals
     /// hid_get_input_report (<see cref="IHidInputReportReader"/>), which
     /// the shared channel makes as HidD_GetInputReport. A channel that
     /// cannot make it gets no session, and nothing is written.</para>
+    ///
+    /// <para>The AW3226Q. A color is one 193-byte output report, report ID 0:
+    /// 40 C6 with 0A at data byte 6, 6E at 8 and 82 at 10, then the command
+    /// 51 87 D0 04, the lights, red, green, blue and 64 at data byte 64 and a
+    /// checksum after it, 6E XOR the nine command bytes, followed by 200 ms
+    /// (SendColor and ComputeChecksum, AlienwareAW3226QController.cpp:73-129).
+    /// It takes no login and rejects one (lines 19-24). Two equal colors go
+    /// out as one report to both lights, their values OR-ed, else one each
+    /// (DeviceUpdateLEDs, RGBController_AlienwareAW3226Q.cpp:91-142).</para>
     ///
     /// <para>What the writes store. OpenRGB marks both controllers as ones
     /// that save nothing ("@save :x:", RGBController_AlienwareAW3423DWF.cpp:18
@@ -75,6 +87,10 @@ namespace PadForge.Common.Input.Peripherals
         internal const ushort VendorId = 0x187C;
         internal const ushort Aw3423Dwf = 0x100E;
         internal const ushort Aw2724Dm = 0x1010;
+
+        /// <summary>The detector of the AW3226Q
+        /// (AlienwareAW3226QControllerDetect.cpp:48 at a4d6ce27).</summary>
+        internal const string Aw3226QDetector = "DetectAlienwareAW3226QControllers";
 
         /// <summary>The AW3225QF's report with its ID (packet[65],
         /// AlienwareMonitorController.cpp:61).</summary>
@@ -126,9 +142,12 @@ namespace PadForge.Common.Input.Peripherals
             if (registrations.Count == 0) return null;
             var registration = registrations[0];
             bool dwf = registration.Detector == "DetectAlienwareAW3423DWFControllers";
-            if (collection.OutputReportLength < (dwf ? DwfReportSize : QfReportSize)) return null;
+            bool aw3226Q = registration.Detector == Aw3226QDetector;
+            if (collection.OutputReportLength < (dwf || aw3226Q ? DwfReportSize : QfReportSize)) return null;
             string name = productId == Aw2724Dm ? "Alienware AW2724DM" : registration.Name;
-            return _models.Get(name, () => Model(name, productId, dwf));
+            if (aw3226Q)
+                return _models.Get(name, () => Model(name, productId, Aw3226QLights(), (io, wait) => io == null ? null : new Aw3226QSession()));
+            return _models.Get(name, () => Model(name, productId, Lights(), dwf ? BeginDwf : BeginQf));
         }
 
         /// <summary>The logo, the number and the power button, each at its
@@ -140,17 +159,26 @@ namespace PadForge.Common.Input.Peripherals
             new LightInfo(LedValues[2], LightKind.Status, 0, LightKeySource.None),
         };
 
-        private static HidLightingModel Model(string name, ushort productId, bool dwf) => new()
+        /// <summary>The AW3226Q's logo and power button, each at its LED value
+        /// (AlienwareAW3226QController.h:20-21).</summary>
+        internal static IReadOnlyList<LightInfo> Aw3226QLights() => new[]
+        {
+            new LightInfo(LedValues[0], LightKind.Logo, 0, LightKeySource.None),
+            new LightInfo(LedValues[2], LightKind.Status, 0, LightKeySource.None),
+        };
+
+        private static HidLightingModel Model(string name, ushort productId, IReadOnlyList<LightInfo> lights,
+            Func<IHidReportChannel, Action<int>, HidLightingSession> begin) => new()
         {
             Family = Instance,
             Name = name,
-            Map = new LightMap(Lights())
+            Map = new LightMap(lights)
             {
                 Product = $"alienware:{VendorId:X4}:{productId:X4}",
             },
             Programs = new[] { VendorPrograms.AlienwareCommandCenter },
             RepaintMs = RepaintMs,
-            Begin = dwf ? BeginDwf : BeginQf,
+            Begin = begin,
         };
 
         // ─────────────────────────────────────────────
@@ -356,6 +384,51 @@ namespace PadForge.Common.Input.Peripherals
                     Array.Copy(buffer, 1, response, 0, DwfResponseLength);
                     if (!io.WriteOutput(DwfLoginKey(GenerateKey(response)))) return HidLightingPaint.Failed;
                     if (!io.WriteOutput(DwfColorFrame(led, rgb))) return HidLightingPaint.Failed;
+                    wait(DwfWaitMs);
+                }
+                return HidLightingPaint.Sent;
+            }
+
+            /// <summary>Nothing to send: see the class comment.</summary>
+            public override bool HandBack(IHidReportChannel io, Action<int> wait) => true;
+        }
+
+        // ─────────────────────────────────────────────
+        //  AW3226Q
+        // ─────────────────────────────────────────────
+
+        /// <summary>SendColor's report (AlienwareAW3226QController.cpp:73-114),
+        /// its checksum by ComputeChecksum (lines 119-129).</summary>
+        internal static byte[] Aw3226QColorFrame(byte leds, int rgb)
+        {
+            var report = DwfReport((0, 0x40), (1, 0xC6), (6, 0x0A), (8, 0x6E), (10, 0x82),
+                (64, 0x51), (65, 0x87), (66, 0xD0), (67, 0x04),
+                (68, leds), (69, (byte)(rgb >> 16)), (70, (byte)(rgb >> 8)), (71, (byte)rgb), (72, 0x64));
+            byte checksum = 0x6E;
+            for (int i = 64; i <= 72; i++) checksum ^= report[1 + i];
+            report[1 + 73] = checksum;
+            return report;
+        }
+
+        internal sealed class Aw3226QSession : HidLightingSession
+        {
+            public override bool Feature => false;
+
+            /// <summary>Nothing undoes a picture: see the class comment.</summary>
+            public override byte[][] CrashFrames => Array.Empty<byte[]>();
+
+            public override HidLightingPaint Paint(IHidReportChannel io, Action<int> wait,
+                IReadOnlyList<LightInfo> lights, IReadOnlyList<int> colors)
+            {
+                if (io == null) return HidLightingPaint.Failed;
+                int count = Math.Min(lights?.Count ?? 0, colors?.Count ?? 0);
+                for (int i = 0; i < count; )
+                {
+                    // Each write costs 200 ms, so lights of one color share it.
+                    byte leds = (byte)lights[i].Address;
+                    int rgb = colors[i] & 0xFFFFFF;
+                    for (i++; i < count && (colors[i] & 0xFFFFFF) == rgb; i++) leds |= (byte)lights[i].Address;
+                    if (!io.WriteOutput(Aw3226QColorFrame(leds, rgb))) return HidLightingPaint.Failed;
                     wait(DwfWaitMs);
                 }
                 return HidLightingPaint.Sent;

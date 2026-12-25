@@ -35,7 +35,7 @@ namespace PadForge.Tests
         [Fact]
         public void TheTables_AreOpenRgbsAtThePinnedCommit()
         {
-            Assert.Equal("252dbed47ffdca6e8d47eec5800e28180091f09b", QmkTables.OpenRgbCommit);
+            Assert.Equal("a4d6ce27d8c031390cefa133e18d0257e3b898f2", QmkTables.OpenRgbCommit);
             // QMKKeycodes.cpp:16-151: KC_NO "", KC_TRANSPARENT "Key: Right Fn",
             // KC_A "Key: A", and the Space Cadet shifts 216 and 217.
             Assert.Equal("", Q.KeyName(0x0000));

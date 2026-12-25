@@ -170,6 +170,11 @@ namespace PadForge.Common.Input.Peripherals
             // (RGBController_SkyloongGK104Pro.cpp:99-100), both one key.
             ["Key: Left Space"] = 0x2C,
             ["Key: Right Space"] = 0x2C,
+            // The Marsback M1 has a LED on either side of the one under its
+            // space bar (RGBController_MarsbackM1.cpp:43-53 and 94), and its
+            // grid places both between the two Alt keys.
+            ["Space Left LED"] = 0x2C,
+            ["Space Right LED"] = 0x2C,
             ["Key: Right Alt"] = 0xE6,
             ["Key: Right Windows"] = 0xE7,
             ["Key: Menu"] = 0x65,

@@ -7,9 +7,9 @@ using static PadForge.Tests.LaptopFamilies.LaptopFamilyTest;
 namespace PadForge.Tests.LaptopFamilies
 {
     /// <summary>The Acer Nitro controller against OpenRGB's
-    /// AcerNitroHidKeyboardController (#557): SetLEDs' reports
-    /// (AcerNitroHidKeyboardController.cpp:40-60) for the keyboard's zones
-    /// and the laptop's light.</summary>
+    /// AcerNitroHidKeyboardController (#557): GetTargets' reads and SetLEDs' reports
+    /// (AcerNitroHidKeyboardController.cpp:41-142 at a4d6ce27) for the keyboard's zones
+    /// and the laptop's lights.</summary>
     public class AcerNitroLightingTests
     {
         [Fact]
@@ -55,6 +55,83 @@ namespace PadForge.Tests.LaptopFamilies
             Assert.Empty(session.CrashFrames);
             Assert.Equal(HidLightingPaint.Failed,
                 session.Paint(new LoggingHidChannel { FailAfter = 4 }, io.Wait, AcerNitroLighting.Lights(), colors));
+        }
+
+        private static HidLightingModel Model()
+            => AcerNitroLighting.Instance.Match(CollectionOf(Assert.Single(OpenRgbRegistrations.Of(AcerNitroLighting.OpenRgbFamily)), feature: 11));
+
+        /// <summary>Report A1 names the devices, A2 selects one and A3 answers its ID, its
+        /// top speed at 3, its zones at 4 and its modes from 5 (GetTargets,
+        /// AcerNitroHidKeyboardController.cpp:41-107). A keyboard of ten zones comes before the
+        /// logo, device 83, though the controller names the logo first
+        /// (AcerHidKeyboardControllerDetect.cpp:47-86), and a zone past the eighth is a bit of
+        /// the report's last byte (lines 125-139).</summary>
+        [Fact]
+        public void TheControllersOwnDevices_GiveTheLights()
+        {
+            var io = new LoggingHidChannel { FeatureReportLength = 11 };
+            io.Answers.Enqueue(Bytes("A1 02 83 22 00"));
+            io.Answers.Enqueue(Bytes("A3 83 00 05 01 00 00 00 00"));
+            io.Answers.Enqueue(Bytes("A3 22 00 09 0A 02 00 00 00"));
+            var session = Model().Begin(io, io.Wait);
+            Assert.Equal(new[] { "G A1", "F A2 83", "G A3", "F A2 22", "G A3" }, io.Lines());
+            var lights = session.Map.Lights;
+            Assert.Equal("acer:0CF2:5130", session.Map.Product);
+            Assert.Equal(11, lights.Count);
+            Assert.All(lights.Take(10), l => Assert.Equal(LightKind.Zone, l.Kind));
+            Assert.Equal(Enumerable.Range(1, 10), lights.Take(10).Select(l => l.Zone));
+            Assert.Equal(LightKind.Logo, lights[10].Kind);
+            Assert.Equal(11, lights.Select(l => l.Address).Distinct().Count());
+            io.Log.Clear();
+            Assert.Equal(HidLightingPaint.Sent, session.Paint(io, io.Wait, lights, Colors(11, n => 0x010101 * (n + 1))));
+            var lines = io.Lines();
+            Assert.Equal("F A4 22 02 64 00 01 01 01 01 01 00", lines[0]);
+            Assert.Equal("F A4 22 02 64 00 01 08 08 08 80 00", lines[7]);
+            Assert.Equal("F A4 22 02 64 00 01 0A 0A 0A 00 02", lines[9]);
+            Assert.Equal("F A4 83 02 64 00 01 0B 0B 0B 01 00", lines[10]);
+        }
+
+        /// <summary>The first controllers' pair, named or not, keeps its addresses: the
+        /// keyboard's zones 0 to 3 and the light at 0x100.</summary>
+        [Fact]
+        public void TheFirstControllersDevices_KeepTheirLights()
+        {
+            var asked = new LoggingHidChannel { FeatureReportLength = 11 };
+            asked.Answers.Enqueue(Bytes("A1 02 65 21 00"));
+            asked.Answers.Enqueue(Bytes("A3 65 00 05 01 13 00 00 00"));
+            asked.Answers.Enqueue(Bytes("A3 21 00 09 04 DB 07 00 00"));
+            var named = Model().Begin(asked, asked.Wait);
+            Assert.Equal(AcerNitroLighting.Lights(), named.Map.Lights);
+            Assert.Equal(new[] { 0, 1, 2, 3, AcerNitroLighting.LedAddress }, named.Map.Lights.Select(l => l.Address));
+            // A controller that does not know report A1 keeps the model's lights.
+            var silent = new LoggingHidChannel { FeatureReportLength = 11 };
+            Assert.Null(Model().Begin(silent, silent.Wait).Map);
+        }
+
+        /// <summary>A device that takes no static color has no light, one that answers for
+        /// another ID or names no zones or more than sixteen is left out, and a controller
+        /// whose devices take no color at all gets no session.</summary>
+        [Fact]
+        public void ADeviceWithoutAStaticColor_HasNoLight()
+        {
+            var io = new LoggingHidChannel { FeatureReportLength = 11 };
+            io.Answers.Enqueue(Bytes("A1 03 21 65 83"));
+            io.Answers.Enqueue(Bytes("A3 21 00 09 04 08 00 00 00"));
+            io.Answers.Enqueue(Bytes("A3 65 00 05 01 02 00 00 00"));
+            io.Answers.Enqueue(Bytes("A3 65 00 05 01 02 00 00 00"));
+            var light = Assert.Single(Model().Begin(io, io.Wait).Map.Lights);
+            Assert.Equal(AcerNitroLighting.LedAddress, light.Address);
+            var none = new LoggingHidChannel { FeatureReportLength = 11 };
+            none.Answers.Enqueue(Bytes("A1 01 21 00 00"));
+            none.Answers.Enqueue(Bytes("A3 21 00 09 04 08 00 00 00"));
+            Assert.Null(Model().Begin(none, none.Wait));
+            foreach (string zones in new[] { "00", "11" })
+            {
+                var odd = new LoggingHidChannel { FeatureReportLength = 11 };
+                odd.Answers.Enqueue(Bytes("A1 01 21 00 00"));
+                odd.Answers.Enqueue(Bytes("A3 21 00 09 " + zones + " 02 00 00 00"));
+                Assert.Null(Model().Begin(odd, odd.Wait).Map);
+            }
         }
     }
 

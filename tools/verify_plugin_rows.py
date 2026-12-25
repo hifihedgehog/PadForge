@@ -30,6 +30,7 @@ EXPLAINED = {
     "Thermal Take/ThermalTake_Argent_Mouse_Bungee.js": "the plugin colors the slot it names Null",
     "Thermal Take/Thermaltake_Dasher_RGB_Mousepad.js": "each of the plugin's reports carries the first light's color, each here its own",
     "_Random-Brands/Meletrix_Zoom98_QMK_Keyboard.js": "the plugin lists LED 17 twice and so sends one black LED past the last",
+    "Keychron/J Series/Keychron_J5_QMK_ANSI_Keyboard.js": "the plugin lists LED 19 twice, for the knob, which has none, and the backtick, and so sends one black LED past the last",
     "Sonix/SONIX_Keyboard_Controller_2.js|DP-KD-87A-000102-GMS": "the plugin's TKL list of LEDs is nested one level too deep, so it sends no colors",
     "DesignedByGG/GG_QMK_ISO_Keyboard_TKL_AZERTY_French.js": "the plugin's places run a key off its names from F12 to the right shift",
     "Keychron/K Series/Max/Keychron_K10_v2_QMK_ANSI_Keyboard.js": "the plugin puts / at the right shift's place",

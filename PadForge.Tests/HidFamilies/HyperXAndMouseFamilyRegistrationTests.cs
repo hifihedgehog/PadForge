@@ -27,7 +27,8 @@ namespace PadForge.Tests
             new object[] { "RedragonController", 12 },
             new object[] { "AresonController", 8 },
             new object[] { "InstantMouseController", 4 },
-            new object[] { "HoltekController", 2 },
+            // The Motospeed V70 came with OpenRGB a4d6ce27.
+            new object[] { "HoltekController", 3 },
         };
 
         private static IHidLightingFamily FamilyOf(string folder) => folder switch

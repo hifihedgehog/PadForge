@@ -21,7 +21,7 @@ namespace PadForge.Tests
         [Fact]
         public void TheTables_AreOpenRgbsAtThePinnedCommit()
         {
-            Assert.Equal("252dbed47ffdca6e8d47eec5800e28180091f09b", AnnePro2KeyroxLayouts.OpenRgbCommit);
+            Assert.Equal("a4d6ce27d8c031390cefa133e18d0257e3b898f2", AnnePro2KeyroxLayouts.OpenRgbCommit);
             // RGBController_AnnePro2.cpp:19-24 and 47-111.
             Assert.Equal(61, AnnePro2KeyroxLayouts.AnnePro2.Length);
             Assert.Equal(new AnneKeyroxLed("Key: Right Control", 60, 4, 12), AnnePro2KeyroxLayouts.AnnePro2[60]);

@@ -103,9 +103,9 @@ namespace PadForge.Tests
         public void EveryRegistration_IsMatchedByOpenRgbsRules()
         {
             var registrations = OpenRgbRegistrations.Of(CoolerMasterLighting.OpenRgbFamily).ToList();
-            // CoolerMasterControllerDetect.cpp:423-491 at 6b681e3c, MM531 commented out
-            // at line 462.
-            Assert.Equal(43, registrations.Count);
+            // CoolerMasterControllerDetect.cpp at a4d6ce27, which added the CK351 (line 440)
+            // and keeps MM531 commented out.
+            Assert.Equal(44, registrations.Count);
             Assert.DoesNotContain(registrations, r => r.Name == "Cooler Master MM531");
             foreach (var r in registrations)
             {
@@ -318,6 +318,69 @@ namespace PadForge.Tests
             Assert.Empty(CoolerMasterLighting.V3HandBack(false, 1, 0xEE, null));
             Assert.Empty(CoolerMasterLighting.V3HandBack(false, 1, null, new byte[10]));
             Assert.Single(CoolerMasterLighting.V3HandBack(false, 1, 0x01, null));
+        }
+
+        /// <summary>The CK351 is a V3 keyboard with its own places (CMKeyboardV3Controller.cpp:37-44
+        /// at a4d6ce27): its active profile is register 0244, a profile takes 0x91 bytes and its
+        /// effect register is 0x90 past its start. Custom is effect 06 (lines 127-154), nine
+        /// bytes at 6 times 9 past the start with no color index (lines 364-376), and a picture is
+        /// 105 LEDs (lines 98-115). The hand-back writes the effect and Custom's nine bytes back.</summary>
+        [Fact]
+        public void TheCk351_IsAV3KeyboardWithItsOwnPlaces()
+        {
+            var model = ModelOf(0x014F);
+            var lights = model.Map.Lights;
+            Assert.Equal(105, lights.Count);
+            Assert.Equal(Enumerable.Range(0, 105), lights.Select(l => l.Address).OrderBy(a => a));
+            Assert.Equal(0, lights.Single(l => l.Usage == 0x29).Address);
+            Assert.Equal(75, lights.Single(l => l.Usage == 0x64).Address);
+            Assert.Equal(LenovoLegionLighting.HoldMs, model.HoldMs);
+            Assert.Equal(LenovoLegionLighting.RepaintMs, model.RepaintMs);
+
+            var device = new CoolerMasterDevice();
+            // Profile 1 starts at 0x91: its effect register is 0x121, holding 0F, Off, and
+            // Custom's bytes start at 0xC7.
+            device.Answer = report =>
+            {
+                if (report[1] != 0x02) return null;
+                int address = report[3] | report[4] << 8;
+                byte value = address switch
+                {
+                    0x244 => 0x01,
+                    0x121 => 0x0F,
+                    >= 0xC7 and < 0xD0 => (byte)(0x40 + address - 0xC7),
+                    _ => 0xEE,
+                };
+                return new byte[] { 0x02, 0x81, report[3], report[4], 0x01, 0x00, value };
+            };
+            var session = model.Begin(device.Channel, NoWait);
+            Assert.NotNull(session);
+            Assert.Equal(new[] { 0x244, 0x121 }.Concat(Enumerable.Range(0xC7, 9)),
+                device.Outs.Where(f => f[1] == 0x02).Select(f => f[3] | f[4] << 8));
+            Same(new[]
+            {
+                V3(65, 0x01, 0x81, 0x21, 0x01, 0x01, 0x00, 0x06),
+                V3(65, 0x01, 0x81, 0xC7, 0x00, 0x09, 0x00, 0xFF, 0xFF, 0x12, 0, 0, 0, 0, 0, 0),
+            }, device.Outs.Where(f => f[1] == 0x01).ToList());
+            Same(new[]
+            {
+                V3(65, 0x01, 0x81, 0x21, 0x01, 0x01, 0x00, 0x0F),
+                V3(65, 0x01, 0x81, 0xC7, 0x00, 0x09, 0x00, 0x40, 0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47, 0x48),
+            }, session.CrashFrames);
+
+            device.Clear();
+            var colors = lights.Select(l => l.Address == 0 ? 0x112233 : l.Address == 104 ? 0x445566 : 0).ToList();
+            Assert.Equal(HidLightingPaint.Sent, session.Paint(device.Channel, NoWait, lights, colors));
+            // 424 bytes, 62 to a frame: seven frames, and the length 420 is 01A4.
+            var frames = device.Outs;
+            Assert.Equal(7, frames.Count);
+            Assert.Equal("00 0A 87 00 00 A4 01 11 22 33 FF", Hex(frames[0].Take(11).ToArray()));
+            // LED 104 is bytes 420 to 423 of the data: 420 - 6 * 62 = 48 into the last frame.
+            Assert.Equal("44 55 66 FF", Hex(frames[6].Skip(3 + 48).Take(4).ToArray()));
+
+            // 13 is Off on the other V3 keyboards and no effect here.
+            Assert.Empty(CoolerMasterLighting.V3HandBack(false, 1, 0x13, null, CoolerMasterLighting.V3Ck351));
+            Assert.Single(CoolerMasterLighting.V3HandBack(false, 1, 0x13, null));
         }
 
         // ── The keyboards OpenRGB's V2 detector leaves out ──

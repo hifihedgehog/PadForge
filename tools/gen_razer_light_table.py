@@ -64,7 +64,7 @@ import razer_key_sources as key_sources  # noqa: E402
 
 PROJ_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUTPUT = os.path.join(PROJ_ROOT, "PadForge.App", "Common", "Input", "Peripherals", "RazerLightTable.g.cs")
-PIN = "252dbed4"
+PIN = "a4d6ce27"
 DEVICES_CPP = "Controllers/RazerController/RazerDevices.cpp"
 DEVICES_H = "Controllers/RazerController/RazerDevices.h"
 

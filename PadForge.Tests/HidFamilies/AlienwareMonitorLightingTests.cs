@@ -96,6 +96,43 @@ namespace PadForge.Tests.MonitorFamilies
             Assert.Empty(session.CrashFrames);
         }
 
+        /// <summary>The AW3226Q (AlienwareAW3226QController.cpp:73-129 and
+        /// RGBController_AlienwareAW3226Q.cpp:54-142 at a4d6ce27): the logo and the
+        /// power button, one report with both when they share a color, else one
+        /// each, 200 ms after each, and no login. The checksum is 6E XOR the
+        /// nine bytes of the command.</summary>
+        [Fact]
+        public void TheAw3226Q_TakesAMaskOfItsTwoLights()
+        {
+            var registration = Registration("Alienware AW3226Q");
+            Assert.Equal((0x1020, 0xFFDA, 0xDA), (registration.ProductId, registration.UsagePage, registration.Usage));
+            var model = AlienwareMonitorLighting.Instance.Match(MonitorTest.CollectionOf(registration, output: 193));
+            Assert.Null(AlienwareMonitorLighting.Instance.Match(MonitorTest.CollectionOf(registration, output: 192)));
+            Assert.Equal("Alienware AW3226Q", model.Name);
+            Assert.Equal(new[] { 0x01, 0x08 }, model.Map.Lights.Select(l => l.Address));
+            Assert.Equal(new[] { LightKind.Logo, LightKind.Status }, model.Map.Lights.Select(l => l.Kind));
+
+            var io = new MonitorChannel { OutputReportLength = 193 };
+            var session = model.Begin(io, io.Wait);
+            Assert.Empty(io.Log);
+            Assert.Equal(HidLightingPaint.Sent, session.Paint(io, io.Wait, model.Map.Lights, new[] { 0x112233, 0x112233 }));
+            Assert.Equal("O W200", io.Kinds());
+            var expected = new byte[193];
+            MonitorTest.Bytes("00 40 C6 00 00 00 00 0A 00 6E 00 82").CopyTo(expected, 0);
+            // 6E 51 87 D0 04 09 11 22 33 64 XORed: 01.
+            MonitorTest.Bytes("51 87 D0 04 09 11 22 33 64 01").CopyTo(expected, 0x41);
+            Assert.Equal(MonitorTest.Hex(expected), MonitorTest.Hex(io.Sent("O")[0]));
+
+            io = new MonitorChannel { OutputReportLength = 193 };
+            Assert.Equal(HidLightingPaint.Sent, session.Paint(io, io.Wait, model.Map.Lights, new[] { 0xFF0000, 0x0000FF }));
+            Assert.Equal("O W200 O W200", io.Kinds());
+            Assert.Equal(new[] { "01 FF 00 00 64", "08 00 00 FF 64" }, io.Sent("O").Select(f => MonitorTest.Hex(f, 0x45, 5)));
+            Assert.True(session.HandBack(io, io.Wait));
+            Assert.Empty(session.CrashFrames);
+            Assert.Equal(HidLightingPaint.Failed,
+                session.Paint(new MonitorChannel { FailAfter = 0 }, _ => { }, model.Map.Lights, new[] { 1, 2 }));
+        }
+
         /// <summary>GenerateKey (AlienwareAW3423DWFController.cpp:93-158),
         /// worked by hand: the OEM key folds to CA FE 7D 7E 48 74 33 F4.
         /// Bytes 0 and 15 with odd parity take bytes 0 to 7 with byte

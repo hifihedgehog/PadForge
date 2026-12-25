@@ -83,11 +83,14 @@ namespace PadForge.Tests
         {
             var family = new AsusAuraUsbLighting();
             var rows = OpenRgbRegistrations.Of(AsusAuraUsbLighting.OpenRgbFamily).ToList();
-            Assert.Equal(101, rows.Count);
+            Assert.Equal(103, rows.Count);
             foreach (var r in rows)
             {
                 var collection = CollectionOf(r);
                 var model = family.Match(collection);
+                // OpenRGB turns on the Omni receiver's lamp collection. The keyboard and the
+                // mouse behind it are lit on the receiver's own collections.
+                if (r.Detector == "DetectAsusROGOmniReceiver") { Assert.Null(model); continue; }
                 Assert.True(model != null, r.Name + " " + r.Source);
                 var first = OpenRgbRegistrations.Match(AsusAuraUsbLighting.OpenRgbFamily, collection)[0];
                 Assert.Equal(first.Name, model.Name);
@@ -509,8 +512,8 @@ namespace PadForge.Tests
 
         /// <summary>The monitors: 03 02 A1 80, the register and the value, red,
         /// blue and green at three registers from 16 (0 on the XG279Q), the
-        /// PG32UQ and XG32VC opening with 20 and 30, and A0 01 to apply
-        /// (AsusAuraMonitorController.cpp:53-123).</summary>
+        /// PG32UQ, XG32VC and XG32VQ opening with 20 and 30, and A0 01 to apply
+        /// (AsusAuraMonitorController.cpp:53-123, line 57 at a4d6ce27).</summary>
         [Fact]
         public void MonitorFrames_AreItsRegisters()
         {
@@ -524,6 +527,8 @@ namespace PadForge.Tests
             Assert.Equal("03 02 A1 80 12 22 00 00", Hex(pg[4]));
             Assert.Equal("03 02 A1 80 16 77 00 00", Hex(pg[8]));
             Assert.Equal("03 02 A1 80 A0 01 00 00", Hex(pg[11]));
+            foreach (int same in new[] { 0x1968, 0x186E })
+                Assert.Equal(pg.Select(Hex), AsusAuraUsbLighting.MonitorFrames(same, colors).Select(Hex));
             var xg = AsusAuraUsbLighting.MonitorFrames(0x1919, colors);
             Assert.Equal(10, xg.Count);
             Assert.Equal("03 02 A1 80 00 11 00 00", Hex(xg[0]));
@@ -542,8 +547,39 @@ namespace PadForge.Tests
             return a;
         }
 
-        /// <summary>A mainboard's channels from its config table
-        /// (AsusAuraMainboardController.cpp:15-58): its own LEDs on effect
+        /// <summary>A controller that answers a question once, after it: the
+        /// firmware string to EC 82, the config table to EC B0, and to EC B1 the
+        /// type of the effect channel EC 31 selected, 0 past the last
+        /// (AsusAuraMainboardController.cpp:199-203 at a4d6ce27).</summary>
+        private static FakeReportChannel Board(byte[] version, byte[] table, params byte[] types)
+        {
+            var io = new FakeReportChannel { OutputReportLength = 65, InputReportLength = 65 };
+            int answered = 0;
+            byte selected = 0;
+            io.Input = () =>
+            {
+                var outs = Outs(io);
+                if (outs.Count == answered) return null;
+                answered = outs.Count;
+                var asked = outs[^1];
+                if (outs.Count > 1 && outs[^2][1] == 0x31) selected = outs[^2][2];
+                return asked[1] switch
+                {
+                    0x82 => version,
+                    0xB0 => table,
+                    0xB1 when types.Length > 0 => Answer(0x31, (2, selected), (3, selected < types.Length ? types[selected] : (byte)0)),
+                    _ => null,
+                };
+            };
+            return io;
+        }
+
+        private static List<AsusAuraUsbLighting.AuraChannel> Channels(byte[] config, string firmware, bool mainboard)
+            => AsusAuraUsbLighting.AuraChannels(config, firmware, mainboard, null, out _);
+
+        /// <summary>The channels of a mainboard that describes no effect
+        /// channel, from its config table (AsusAuraMainboardController.cpp:75-123
+        /// at a4d6ce27): its own LEDs on effect
         /// channel 0 and direct channel 4, then each header on the next effect
         /// channel, and on AULA3-AR32 firmware the board's effect channel
         /// after the headers.</summary>
@@ -554,22 +590,64 @@ namespace PadForge.Tests
             config[0x02] = 3;
             config[0x1B] = 6;
             config[0x1D] = 2;
-            var channels = AsusAuraUsbLighting.AuraChannels(config, "AULA3-6K75", mainboard: true);
+            var channels = Channels(config, "AULA3-6K75", mainboard: true);
             Assert.Equal(new AsusAuraUsbLighting.AuraChannel(0, 4, 6, 2, false), channels[0]);
             Assert.Equal(new AsusAuraUsbLighting.AuraChannel(1, 0, 1, 0, true), channels[1]);
             Assert.Equal(new AsusAuraUsbLighting.AuraChannel(3, 2, 1, 0, true), channels[3]);
-            var ar32 = AsusAuraUsbLighting.AuraChannels(config, "AULA3-AR32-0207", mainboard: true);
+            var ar32 = Channels(config, "AULA3-AR32-0207", mainboard: true);
             Assert.Equal(new AsusAuraUsbLighting.AuraChannel(3, 4, 6, 2, false), ar32[0]);
             Assert.Equal(new AsusAuraUsbLighting.AuraChannel(0, 0, 1, 0, true), ar32[1]);
             // More headers than LEDs: no 12 V headers (lines 21-24).
             config[0x1D] = 9;
-            Assert.Equal(0, AsusAuraUsbLighting.AuraChannels(config, null, true)[0].Headers);
-            var addressable = AsusAuraUsbLighting.AuraChannels(config, null, mainboard: false);
+            Assert.Equal(0, Channels(config, null, true)[0].Headers);
+            var addressable = Channels(config, null, mainboard: false);
             Assert.Equal(3, addressable.Count);
             Assert.All(addressable, c => Assert.True(c.Addressable));
             var map = AsusAuraUsbLighting.AuraUsbMap(0x18F3, channels);
             Assert.Equal(9, map.Lights.Count);
             Assert.Equal(Enumerable.Range(1, 9), map.Lights.Select(l => l.Zone));
+        }
+
+        /// <summary>A mainboard that describes its effect channels is driven by
+        /// what it says (AsusAuraMainboardController.cpp:30-73 at a4d6ce27, whose
+        /// example is AULA3-AR32-0304: channels 0 to 2 its own LEDs and 12 V
+        /// headers, 3 to 5 the addressable headers). A description that lacks a
+        /// header, or the board's own LEDs, is not used (lines 57-63).</summary>
+        [Fact]
+        public void AMainboardThatDescribesItsChannels_IsDrivenByThem()
+        {
+            var config = new byte[60];
+            config[0x02] = 3;
+            config[0x1B] = 6;
+            var described = new byte[] { 0x10, 0x11, 0x12, 0x20, 0x21, 0x22 }
+                .Select((type, i) => new AsusAuraUsbLighting.AuraEffectChannel((byte)i, type)).ToList();
+            var channels = AsusAuraUsbLighting.AuraChannels(config, "AULA3-AR32-0304", true, described, out var effects);
+            Assert.Equal(new byte[] { 0, 3, 4, 5 }, channels.Select(c => c.EffectChannel));
+            Assert.Equal(new byte[] { 0, 1, 2, 3, 4, 5 }, effects);
+            // Without the third header's channel: OpenRGB's numbering for that firmware.
+            channels = AsusAuraUsbLighting.AuraChannels(config, "AULA3-AR32-0304", true, described.Take(5).ToList(), out effects);
+            Assert.Equal(new byte[] { 3, 0, 1, 2 }, channels.Select(c => c.EffectChannel));
+            Assert.Equal(new byte[] { 3, 0, 1, 2 }, effects);
+            // Without one for the board's own LEDs, and with none described at all.
+            channels = AsusAuraUsbLighting.AuraChannels(config, "AULA3-6K75", true, described.Skip(3).ToList(), out _);
+            Assert.Equal(new byte[] { 0, 1, 2, 3 }, channels.Select(c => c.EffectChannel));
+            channels = AsusAuraUsbLighting.AuraChannels(config, "AULA3-6K75", true, new List<AsusAuraUsbLighting.AuraEffectChannel>(), out _);
+            Assert.Equal(new byte[] { 0, 1, 2, 3 }, channels.Select(c => c.EffectChannel));
+        }
+
+        /// <summary>The session asks for each effect channel until one of type 0,
+        /// and after SetGen1 and 50 ms puts every one into Direct mode
+        /// (AsusAuraMainboardController.cpp:132-214 at a4d6ce27).</summary>
+        [Fact]
+        public void AMainboardsSession_AsksForItsEffectChannels()
+        {
+            var io = Board(Answer(0x02, (2, (byte)'A')), Answer(0x30, (4 + 0x02, 1), (4 + 0x1B, 2)), 0x10, 0x20);
+            var waits = new List<int>();
+            var session = AsusAuraUsbLighting.BeginAuraUsb(io, waits.Add, 0x18F3, mainboard: true);
+            Assert.Equal(new[] { 50 }, waits);
+            Assert.Equal(new[] { "EC 82 00", "EC B0 00", "EC 31 00", "EC B1 00", "EC 31 01", "EC B1 00", "EC 31 02", "EC B1 00", "EC 52 53", "EC 35 00", "EC 35 01" },
+                Outs(io).Select(f => Hex(f.Take(3).ToArray())));
+            Assert.Equal(3, session.Map.Lights.Count);
         }
 
         /// <summary>SendDirect (AsusAuraUSBController.cpp:148-212): EC 40, the
@@ -595,8 +673,8 @@ namespace PadForge.Tests
         [Fact]
         public void AMainboardHeaderGivenACount_LightsLedByLed_AndGoesBackWithout()
         {
-            var io = Channel(Answer(0x02, (2, (byte)'A')), Answer(0x30, (4 + 0x02, 2), (4 + 0x1B, 2)));
-            var session = AsusAuraUsbLighting.BeginAuraUsb(io, 0x18F3, mainboard: true);
+            var io = Board(Answer(0x02, (2, (byte)'A')), Answer(0x30, (4 + 0x02, 2), (4 + 0x1B, 2)));
+            var session = AsusAuraUsbLighting.BeginAuraUsb(io, _ => { }, 0x18F3, mainboard: true);
             Assert.Equal(new[] { 1, 2, 3, 4 }, session.Map.Lights.Select(l => l.Zone));
             Assert.Equal(new[] { new LightStrip(1, 500, 0), new LightStrip(2, 500, 0) }, session.Map.Strips);
             io.Calls.Clear();
@@ -643,8 +721,8 @@ namespace PadForge.Tests
         [Fact]
         public void AnAddressableHeaderGivenACount_TakesItsDirectEffect_AndEveryLed()
         {
-            var io = Channel(Answer(0x02, (2, (byte)'A')), Answer(0x30, (4 + 0x02, 1)));
-            var session = AsusAuraUsbLighting.BeginAuraUsb(io, 0x1867, mainboard: false);
+            var io = Board(Answer(0x02, (2, (byte)'A')), Answer(0x30, (4 + 0x02, 1)));
+            var session = AsusAuraUsbLighting.BeginAuraUsb(io, _ => { }, 0x1867, mainboard: false);
             io.Calls.Clear();
             Assert.True(session.SizeStrips(io, _ => { }, new[] { 900 }));
             Assert.Equal(500, session.Map.Lights.Count);
@@ -664,22 +742,27 @@ namespace PadForge.Tests
             Assert.Equal(4, outs[14][3]);
         }
 
-        /// <summary>The session reads EC 82 and EC B0, and a mainboard then
-        /// takes SetGen1 and Direct mode on its own LEDs
-        /// (AsusAuraMainboardController.cpp:64-86 and 160-188). A header
-        /// takes OpenRGB's Static effect once per color: EC 35 then EC 36 with
-        /// its bit after the board's LEDs (lines 111-153 and 190-225).</summary>
+        /// <summary>The session reads EC 82 and EC B0, and asks a mainboard for
+        /// its effect channels, which this one does not describe. The
+        /// mainboard then takes SetGen1 and Direct mode on its own LEDs' and
+        /// its header's channel (AsusAuraMainboardController.cpp:117-170 at
+        /// a4d6ce27). A header takes OpenRGB's Static effect once per color: EC
+        /// 35 then EC 36 with its bit after the board's LEDs (lines 239-281 and
+        /// 318-353).</summary>
         [Fact]
         public void AMainboardSession_ReadsItsTable_AndLightsItsHeadersStatic()
         {
-            var io = Channel(Answer(0x02, (2, (byte)'A'), (3, (byte)'U')), Answer(0x30, (4 + 0x02, 1), (4 + 0x1B, 2)));
-            var session = AsusAuraUsbLighting.BeginAuraUsb(io, 0x18F3, mainboard: true);
+            var io = Board(Answer(0x02, (2, (byte)'A'), (3, (byte)'U')), Answer(0x30, (4 + 0x02, 1), (4 + 0x1B, 2)));
+            var session = AsusAuraUsbLighting.BeginAuraUsb(io, _ => { }, 0x18F3, mainboard: true);
             var outs = Outs(io);
-            Assert.Equal(4, outs.Count);
+            Assert.Equal(7, outs.Count);
             Starts("EC 82", outs[0], 65);
             Starts("EC B0", outs[1], 65);
-            Starts("EC 52 53 00 01", outs[2], 65);
-            Starts("EC 35 00 00 00 FF", outs[3], 65);
+            Starts("EC 31 00", outs[2], 65);
+            Starts("EC B1", outs[3], 65);
+            Starts("EC 52 53 00 01", outs[4], 65);
+            Starts("EC 35 00 00 00 FF", outs[5], 65);
+            Starts("EC 35 01 00 00 FF", outs[6], 65);
             Assert.Equal(3, session.Map.Lights.Count);
             io.Calls.Clear();
             Assert.Equal(HidLightingPaint.Sent, session.Paint(io, _ => { }, session.Map.Lights, new[] { 0x010203, 0x040506, 0x0A0B0C }));
@@ -700,15 +783,15 @@ namespace PadForge.Tests
         [Fact]
         public void AnAddressableSession_LightsEachHeaderStatic()
         {
-            var io = Channel(Answer(0x02), Answer(0x30, (4 + 0x02, 2)));
-            var session = AsusAuraUsbLighting.BeginAuraUsb(io, 0x1889, mainboard: false);
+            var io = Board(Answer(0x02), Answer(0x30, (4 + 0x02, 2)));
+            var session = AsusAuraUsbLighting.BeginAuraUsb(io, _ => { }, 0x1889, mainboard: false);
             Assert.Equal(2, Outs(io).Count);
             io.Calls.Clear();
             session.Paint(io, _ => { }, session.Map.Lights, new[] { 0x112233, 0x445566 });
             var outs = Outs(io);
             Starts("EC 3B 00 00 01 11 22 33", outs[0], 65);
             Starts("EC 3B 01 00 01 44 55 66", outs[1], 65);
-            Assert.Null(AsusAuraUsbLighting.BeginAuraUsb(Channel(Answer(0x02), Answer(0x31)), 0x1889, false));
+            Assert.Null(AsusAuraUsbLighting.BeginAuraUsb(Board(Answer(0x02), Answer(0x31)), _ => { }, 0x1889, false));
         }
 
         // ── Coolers and the Ally ──

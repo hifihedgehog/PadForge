@@ -1,4 +1,4 @@
-openrgb	252dbed47ffdca6e8d47eec5800e28180091f09b
+openrgb	a4d6ce27d8c031390cefa133e18d0257e3b898f2
 A4TechController	Hid	Bloody B820R	2522	64016	2	65362	528	-1	1
 A4TechController	Hid	Bloody W60 Pro	2522	14314	2	65331	1321	-1	1
 A4TechController	Hid	Bloody W70 Max	2522	31215	2	65331	1304	-1	1
@@ -60,6 +60,7 @@ AsusAuraUSBController	Hid	ASUS ROG Strix XG279Q	2821	6425	-1	65440	1	-1	1
 AsusAuraUSBController	Hid	ASUS ROG Strix XG27W	2821	6451	-1	65440	1	-1	1
 AsusAuraUSBController	Hid	ASUS ROG Strix XG32VC	2821	6504	-1	65440	1	-1	1
 AsusAuraUSBController	Hid	ASUS ROG PG32UQ	2821	6585	-1	65440	1	-1	1
+AsusAuraUSBController	Hid	ASUS ROG Strix XG32VQ	2821	6254	-1	65440	1	-1	1
 AsusAuraUSBController	Hid	ASUS ROG Gladius II Core	2821	6365	0	65281	-1	-1	1
 AsusAuraUSBController	Hid	ASUS ROG Gladius II	2821	6213	2	65281	-1	-1	1
 AsusAuraUSBController	Hid	ASUS ROG Gladius II Origin	2821	6263	2	65281	-1	-1	1
@@ -122,6 +123,7 @@ AsusAuraUSBController	Hid	ASUS Aura Motherboard	2821	7149	-1	-1	-1	-1	1
 AsusAuraUSBController	Hid	ASUS ROG AURA Terminal	2821	6281	-1	-1	-1	-1	1
 AsusAuraUSBController	Hid	ASUS ROG Ally	2821	6846	2	65329	118	-1	1
 AsusAuraUSBController	Hid	ASUS ROG Ally X	2821	6988	2	65329	118	-1	1
+AsusAuraUSBController	Hid	ASUS ROG Omni Receiver	2821	6862	-1	89	1	-1	1
 AsusAuraUSBController	Hid	ASUS ROG Strix LC	2821	34718	-1	255	1	-1	1
 AsusLegacyUSBController	Hid	ASUS Cerberus Mech	6493	8263	1	65281	1	-1	1
 AsusLegacyUSBController	Hid	ASUS Sagaris GK1100	2821	6197	1	65282	2	-1	1
@@ -170,6 +172,7 @@ CoolerMasterController	Hid	Cooler Master MK721	9494	367	3	65280	2	-1	1
 CoolerMasterController	Hid	Cooler Master MK721	9494	451	3	65290	1	-1	1
 CoolerMasterController	Hid	Cooler Master MK730	9494	143	1	65280	1	-1	1
 CoolerMasterController	Hid	Cooler Master MK750	9494	103	1	65280	1	-1	1
+CoolerMasterController	Hid	Cooler Master CK351	9494	335	3	65280	2	-1	1
 CoolerMasterController	Hid	Cooler Master CK530	9494	159	1	65280	1	-1	1
 CoolerMasterController	Hid	Cooler Master CK530 V2	9494	327	1	65280	1	-1	1
 CoolerMasterController	Hid	Cooler Master CK550 V2	9494	325	1	65280	1	-1	1
@@ -249,6 +252,7 @@ CorsairPeripheralV2Controller	Hid	Corsair K70 PRO MINI WIRELESS Black	6940	7094	
 CorsairPeripheralV2Controller	Hid	Corsair K70 PRO MINI WIRELESS White	6940	7123	1	65346	-1	-1	1
 CorsairPeripheralV2Controller	Hid	Corsair K70 RGB PRO	6940	7108	1	65346	-1	-1	1
 CorsairPeripheralV2Controller	Hid	Corsair K70 RGB PRO V2	6940	7091	1	65346	-1	-1	1
+CorsairPeripheralV2Controller	Hid	Corsair K70 PRO OPX White	6940	7124	1	65346	-1	-1	1
 CorsairPeripheralV2Controller	Hid	Corsair K70 RGB TKL	6940	7027	1	65346	-1	-1	1
 CorsairPeripheralV2Controller	Hid	Corsair K70 RGB TKL Champion Series	6940	7097	1	65346	-1	-1	1
 CorsairPeripheralV2Controller	Hid	Corsair K95 RGB PLATINUM XT	6940	7049	1	65346	-1	-1	1
@@ -284,6 +288,7 @@ DasKeyboardController	Hid	Das Keyboard 5Q RGB	9456	8224	1	-1	-1	-1	1
 DasKeyboardController	Hid	Das Keyboard 5QS RGB	9456	8346	1	-1	-1	-1	1
 DuckyKeyboardController	Hid	Ducky Shine 7/Ducky One 2 RGB	1241	840	1	-1	-1	-1	1
 DuckyKeyboardController	Hid	Ducky One 2 RGB TKL	1241	854	1	-1	-1	-1	1
+DuckyKeyboardController	Hid	Ducky One Series RGB	1241	581	1	65280	-1	-1	1
 DygmaRaiseController	Device	Dygma Raise	-1	-1	-1	-1	-1	-1	1
 EVGAUSBController	Hid	EVGA Z15 Keyboard	14402	9742	1	8	75	-1	1
 EVGAUSBController	Hid	EVGA Z15 Keyboard	14402	9736	1	8	75	-1	1
@@ -298,6 +303,7 @@ EVisionKeyboardController	Hid	EVision Keyboard 0C45:5204	3141	20996	1	65308	-1	-
 EVisionKeyboardController	Hid	EVision Keyboard 0C45:652F	3141	25903	1	65308	-1	-1	1
 EVisionKeyboardController	Hid	EVision Keyboard 0C45:7672	3141	30322	1	65308	-1	-1	1
 EVisionKeyboardController	Hid	EVision Keyboard 0C45:7698	3141	30360	1	65308	-1	-1	1
+EVisionKeyboardController	Hid	EVision Keyboard 0C45:8513	3141	34067	1	65308	-1	-1	1
 EVisionKeyboardController	Hid	EVision Keyboard 0C45:8520	3141	34080	1	65308	-1	-1	1
 EVisionKeyboardController	Hid	EVision Keyboard 320F:5000	12815	20480	1	65308	-1	-1	1
 EVisionKeyboardController	Hid	EVision Keyboard 320F:502A	12815	20522	1	65308	-1	-1	1
@@ -307,6 +313,8 @@ EVisionKeyboardController	Hid	EVision Keyboard 320F:5064	12815	20580	1	65308	-1	
 EVisionKeyboardController	Hid	EVision Keyboard 320F:5084	12815	20612	1	65308	-1	-1	1
 EVisionKeyboardController	Hid	EVision Keyboard 320F:5041	12815	20545	1	65308	-1	-1	1
 EVisionKeyboardController	Hid	Endorfy Omnis	12953	18	1	65308	-1	-1	1
+EVisionKeyboardController	Hid	EVision Keyboard 320F:5055	12815	20565	1	65308	-1	-1	1
+EVisionKeyboardController	Hid	KeebMonkey WK870	12815	20726	1	65308	-1	-1	1
 FnaticStreakController	Hid	Fnatic Streak	12046	257	1	-1	-1	-1	1
 FnaticStreakController	Hid	Fnatic miniStreak	12046	258	1	-1	-1	-1	1
 FnaticStreakController	Hid	Fnatic Streak65	12046	261	1	-1	-1	-1	1
@@ -418,6 +426,7 @@ RoccatController	Hid	Roccat Kone Pro Air (Wired)	7805	11410	1	65299	1	-1	1
 RoccatController	Hid	Roccat Kone XP	7805	11403	3	65281	1	-1	1
 RoccatController	Hid	Roccat Kone XTD	7805	11810	0	11	0	-1	1
 RoccatController	Hid	Roccat Kova	7805	11502	0	11	0	-1	1
+RoccatController	Hid	Roccat Kova White	7805	11503	0	11	0	-1	1
 RoccatController	Hid	Roccat Sense Aimo Mid	7805	13370	0	65281	1	-1	1
 RoccatController	Hid	Roccat Sense Aimo XXL	7805	13371	0	65281	1	-1	1
 RoccatController	Hid	Roccat Elo 7.1	7805	14900	3	12	1	-1	1
@@ -427,6 +436,7 @@ RoyuanKeyboardController	Hid	Skyloong GK68HE Pro	12625	20521	2	-1	-1	-1	1
 RoyuanKeyboardController	Hid	Epomaker TH80 Pro (USB Cable)	12625	16400	2	-1	-1	-1	1
 RoyuanKeyboardController	Hid	Epomaker TH80 Pro (USB Dongle)	12625	16401	2	-1	-1	-1	1
 RoyuanKeyboardController	Hid	Attack Shark K86 (USB Cable)	12625	16405	2	-1	-1	-1	1
+RoyuanKeyboardController	Hid	Akko 5075B Plus (USB Cable)	12625	16405	2	-1	-1	-1	1
 SayoDeviceController	Hid	SayoDevice E1	32905	7	-1	65297	2	-1	1
 SinowealthController	Hid	Glorious Model O / O-	9610	54	-1	65280	-1	-1	1
 SinowealthController	Hid	Glorious Model D / D-	9610	51	-1	65280	-1	-1	1
@@ -484,6 +494,7 @@ XPGSummonerKeyboardController	Hid	XPG Summoner Gaming Keyboard	4703	37912	2	6528
 ZETKeyboardController	Hid	ZET Blade Optical	11944	8485	1	65280	-1	-1	1
 AOCMouseController	Hid	AOC GM500	14648	4473	1	65305	65305	-1	1
 AOCMousematController	Hid	AOC AGON AMM700	14648	4450	1	65305	65305	-1	1
+AlienwareMonitorController	Hid	Alienware AW3226Q	6268	4128	-1	65498	218	-1	1
 AlienwareMonitorController	Hid	Alienware AW3423DWF	6268	4110	-1	-1	-1	-1	1
 AlienwareMonitorController	Hid	Alienware AW3225QF	6268	4115	-1	-1	-1	-1	1
 AresonController	Hid	ZET GAMING Edge Air Pro (Wireless)	9639	64063	1	65282	2	-1	1
@@ -513,12 +524,15 @@ CreativeController	Device	Creative SoundBlaster AE-5	-1	-1	-1	-1	-1	-1	1
 CreativeController	Hid	Creative SoundBlasterX G6	1054	12886	4	-1	-1	-1	1
 DreamCheekyController	Hid	Dream Cheeky Webmail Notifier	7476	4	-1	-1	-1	-1	1
 EdifierHaloController	Hid	Edifier Halo Pixelbar	11673	41222	4	65300	1	-1	1
+FractalDesignController	Hid	Fractal Design Scape	14012	1	-1	65280	1	-1	1
+FractalDesignController	Hid	Fractal Design Scape (Wired)	14012	8193	-1	65280	1	-1	1
 GameSirController	Hid	GameSir Nova 2 Lite	13623	4111	2	65402	1	-1	1
 GameSirController	Hid	GameSir Nova 2 Lite (Wireless)	13623	4248	2	65402	1	-1	1
 GigabyteAorusMouseController	Hid	Gigabyte Aorus M2	4164	31296	3	65281	1	-1	1
 HYTEMousematController	UsbSerial	HYTE CNVS	13314	2816	-1	-1	-1	-1	1
 HYTEMousematController	UsbSerial	HYTE CNVS	13314	2817	-1	-1	-1	-1	1
 HoltekController	Hid	Holtek USB Gaming Mouse	1241	41072	1	65280	2	-1	1
+HoltekController	Hid	Motospeed V70	1241	41448	2	65280	65280	-1	1
 HoltekController	HidWrapped	Holtek Mousemat	1241	41466	2	65280	65280	-1	1
 HyperXMicrophoneController	HidWrapped	HyperX Quadcast S	2385	5919	0	-1	-1	-1	1
 HyperXMicrophoneController	HidWrapped	HyperX Quadcast S	1008	3979	0	-1	-1	-1	1
@@ -557,6 +571,7 @@ MSIClutchController	Hid	MSI Clutch GM11 controller	3504	3345	2	65280	65280	-1	1
 MSIMonitorController	Hid	MSI Monitor (Gaming Controller)	5218	16292	0	1	0	-1	1
 MSIOptixController	Hid	MSI Optix controller	5218	16292	0	65280	1	-1	1
 MadCatzCyborgController	Hid	MadCatz Cyborg Gaming Light	1699	3525	-1	-1	-1	-1	1
+MarsbackM1Controller	Hid	Marsback M1	12758	110	2	-1	-1	-1	1
 N5312AController	Hid	N5312A USB Optical Mouse	20051	21510	1	65281	1	-1	1
 NZXTMouseController	Hid	NZXT Lift	7793	8448	0	65482	1	-1	1
 PatriotViperMouseController	Hid	Patriot Viper V550	3141	32280	2	65304	1	-1	1

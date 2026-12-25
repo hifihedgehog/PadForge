@@ -19,7 +19,7 @@ namespace PadForge.Common.Input.Peripherals
     /// RGBController_AsusAuraHeadsetStand.cpp:120-158).</para>
     ///
     /// <para>Monitors. Feature report 03 of eight bytes, 02 A1 80, then a
-    /// register and a value: the PG32UQ and XG32VC first take 20 and 30, each
+    /// register and a value: the PG32UQ, XG32VC and XG32VQ first take 20 and 30, each
     /// LED takes its red, blue and green at three registers from 16, or from
     /// 0 on the XG279Q, and A0 01 applies them
     /// (AsusAuraMonitorController.cpp:53-123, RGBController_AsusAuraMonitor.cpp:77-91).</para>
@@ -28,12 +28,16 @@ namespace PadForge.Common.Input.Peripherals
     /// Strix LC III. The session reads the firmware string (EC 82) and the
     /// config table (EC B0) as the controller does when it is made
     /// (AsusAuraUSBController.cpp:17-25 and 70-146), and its map from
-    /// them (AsusAuraMainboardController.cpp:15-58,
-    /// AsusAuraAddressableController.cpp:15-24): the mainboard's own LEDs
-    /// first, then one light per addressable header. A mainboard then takes
-    /// SetGen1 (EC 52 53 00 01, AsusAuraMainboardController.cpp:64-86), and
-    /// its own LEDs go into Direct mode (EC 35 with the effect channel and
-    /// FF, lines 160-188) and take EC 40 frames of twenty LEDs, the last one
+    /// them (AsusAuraMainboardController.cpp:18-126 at a4d6ce27, as every line
+    /// of that file here, AsusAuraAddressableController.cpp:15-24): the
+    /// mainboard's own LEDs first, then one light per addressable header. A
+    /// mainboard also says which of its effect channels drives its own LEDs
+    /// and which each header (EC 31 with the channel, EC B1, lines 172-214).
+    /// Where it does not, the numbering is OpenRGB's by firmware (lines
+    /// 75-115). It then takes SetGen1 (EC 52 53 00 01, lines 132-161), and
+    /// every effect channel goes into Direct mode (EC 35 with the channel and
+    /// FF, lines 163-169 and 288-316). Its own LEDs take EC 40 frames of
+    /// twenty LEDs, the last one
     /// marked with 80 (AsusAuraUSBController.cpp:148-212). OpenRGB sizes an
     /// addressable header only when the user says how many LEDs it has, and
     /// lights none until then (RGBController_AsusAuraUSB.cpp:233-270 and
@@ -42,7 +46,7 @@ namespace PadForge.Common.Input.Peripherals
     /// header's color changes: EC 3B on an addressable controller
     /// (AsusAuraAddressableController.cpp:60-96), and EC 35 then EC 36 with
     /// the header's bit in the mask on a mainboard
-    /// (AsusAuraMainboardController.cpp:111-153 and 190-225). A header given a
+    /// (AsusAuraMainboardController.cpp:239-281 and 318-353). A header given a
     /// count in the Lighting group lights LED by LED as OpenRGB's sized zone
     /// does: its Direct effect once, and then EC 40 frames with that many
     /// colors (RGBController_AsusAuraUSB.cpp:311-366,
@@ -181,9 +185,11 @@ namespace PadForge.Common.Input.Peripherals
         //  Monitors
         // ─────────────────────────────────────────────
 
-        /// <summary>The monitor PIDs that take the two opening registers
-        /// (AsusAuraMonitorController.h:19-25).</summary>
-        internal const int Pg32uq = 0x19B9, Xg32vc = 0x1968, Xg279q = 0x1919;
+        /// <summary>The monitor PIDs that take the two opening registers, and
+        /// the XG279Q, whose LEDs start at register 0
+        /// (AsusAuraMonitorController.h:19-26 and
+        /// AsusAuraMonitorController.cpp:53-61 at a4d6ce27).</summary>
+        internal const int Pg32uq = 0x19B9, Xg32vc = 0x1968, Xg32vq = 0x186E, Xg279q = 0x1919;
 
         internal const int MonitorLength = 8, MonitorLeds = 3;
 
@@ -207,7 +213,7 @@ namespace PadForge.Common.Input.Peripherals
         internal static List<byte[]> MonitorFrames(int productId, IReadOnlyList<int> colors)
         {
             var frames = new List<byte[]>();
-            if (productId == Pg32uq || productId == Xg32vc)
+            if (productId is Pg32uq or Xg32vc or Xg32vq)
             {
                 frames.Add(MonitorFrame(0x20, 0x00));
                 frames.Add(MonitorFrame(0x30, 0x00));
@@ -275,14 +281,43 @@ namespace PadForge.Common.Input.Peripherals
         internal readonly record struct AuraChannel(byte EffectChannel, byte DirectChannel, byte Leds, byte Headers,
                                                     bool Addressable);
 
-        /// <summary>The channels a config table and firmware string give: on
-        /// a mainboard its own LEDs first, where it has any, with their
-        /// effect channel numbered from the header count on AULA3-AR32
-        /// firmware, then each header
-        /// (AsusAuraMainboardController.cpp:15-58), and on an addressable
-        /// controller each header alone (AsusAuraAddressableController.cpp:15-24).</summary>
-        internal static List<AuraChannel> AuraChannels(byte[] config, string firmware, bool mainboard)
+        /// <summary>An effect channel a mainboard describes: its number and its
+        /// type, whose high four bits say what it drives, the board's own LEDs
+        /// and 12 V headers (10) or an addressable header (20), and whose low
+        /// four are the header's number (AsusAuraMainboardController.h:32-38 at
+        /// a4d6ce27).</summary>
+        internal readonly record struct AuraEffectChannel(byte Channel, byte Type)
         {
+            public bool Fixed => (Type & 0xF0) == 0x10;
+            public int Header => (Type & 0xF0) == 0x20 ? Type & 0x0F : -1;
+        }
+
+        /// <summary>AURA_MAINBOARD_MAX_EFFECT_CHANNELS
+        /// (AsusAuraMainboardController.h:30 at a4d6ce27).</summary>
+        internal const int AuraMaxEffectChannels = 16;
+
+        /// <summary>The waits of the controller at a4d6ce27: for a report that
+        /// is dropped before a question (AsusAuraUSBController.cpp,
+        /// ClearReadBuffer), for an answer (AURA_READ_TIMEOUT_MS,
+        /// AsusAuraUSBController.h), and for the reply to SetGen1 and the
+        /// switch after it (AsusAuraMainboardController.cpp:156-161).</summary>
+        internal const int AuraStaleMs = 10, AuraAnswerMs = 500, AuraGen1ReplyMs = 100, AuraGen1Ms = 50;
+
+        /// <summary>The channels a config table, a firmware string and the
+        /// effect channels a mainboard described give: on a mainboard its own
+        /// LEDs first, where it has any, then each header
+        /// (AsusAuraMainboardController.cpp:18-126 at a4d6ce27), and on an
+        /// addressable controller each header alone
+        /// (AsusAuraAddressableController.cpp:15-24). The effect channels are
+        /// the described ones where the board described one for its own LEDs and
+        /// one for every header, else numbered from 0, the board's own LEDs
+        /// first and on AULA3-AR32 firmware last. <paramref name="effects"/> is
+        /// every effect channel a mainboard's session puts into Direct
+        /// mode.</summary>
+        internal static List<AuraChannel> AuraChannels(byte[] config, string firmware, bool mainboard,
+            IReadOnlyList<AuraEffectChannel> described, out List<byte> effects)
+        {
+            effects = new List<byte>();
             var channels = new List<AuraChannel>();
             byte headers = config[0x02];
             if (!mainboard)
@@ -292,19 +327,31 @@ namespace PadForge.Common.Input.Peripherals
             }
             byte boardLeds = config[0x1B];
             byte rgbHeaders = config[0x1D];
-            byte effect = 0;
             if (boardLeds < rgbHeaders) rgbHeaders = 0;
+
+            int board = -1;
+            var header = new int[headers];
+            Array.Fill(header, -1);
+            foreach (var channel in described ?? Array.Empty<AuraEffectChannel>())
+            {
+                if (channel.Fixed && board < 0) board = channel.Channel;
+                if (channel.Header >= 0 && channel.Header < headers) header[channel.Header] = channel.Channel;
+            }
+            bool use = described is { Count: > 0 } && (boardLeds == 0 || board >= 0) && Array.TrueForAll(header, c => c >= 0);
+
+            byte effect = 0;
             if (boardLeds > 0)
             {
                 bool fromZero = firmware != null && firmware.StartsWith("AULA3-AR32", StringComparison.Ordinal);
-                channels.Add(new AuraChannel(fromZero ? headers : effect, 0x04, boardLeds, rgbHeaders, false));
+                channels.Add(new AuraChannel(use ? (byte)board : fromZero ? headers : effect, 0x04, boardLeds, rgbHeaders, false));
                 if (!fromZero) effect++;
             }
             for (int i = 0; i < headers; i++)
-            {
-                channels.Add(new AuraChannel(effect, (byte)i, 0x01, 0, true));
-                effect++;
-            }
+                channels.Add(new AuraChannel(use ? (byte)header[i] : effect++, (byte)i, 0x01, 0, true));
+            if (use)
+                foreach (var channel in described) effects.Add(channel.Channel);
+            else
+                foreach (var channel in channels) effects.Add(channel.EffectChannel);
             return channels;
         }
 
@@ -341,38 +388,71 @@ namespace PadForge.Common.Input.Peripherals
         private HidLightingModel AuraUsb(string name, int productId, bool mainboard)
             => Model(name, productId,
                 new LightMap(Array.Empty<LightInfo>()) { Product = ProductKey(productId) },
-                (io, wait) => BeginAuraUsb(io, productId, mainboard));
+                (io, wait) => BeginAuraUsb(io, wait, productId, mainboard));
 
         /// <summary>GetFirmwareVersion and GetConfigTable
         /// (AsusAuraUSBController.cpp:70-146): a reply 02 carries the
-        /// firmware string, a reply 30 the config table from byte 4. Then
-        /// SetGen1 on a mainboard, and Direct mode on its own LEDs, the
-        /// SetMode OpenRGB's first update sends for each channel with LEDs
-        /// (RGBController_AsusAuraUSB.cpp:311-366). Null when the config
-        /// table did not come.</summary>
-        internal static HidLightingSession BeginAuraUsb(IHidReportChannel io, int productId, bool mainboard)
+        /// firmware string, a reply 30 the config table from byte 4. Then, on a
+        /// mainboard, the effect channels it describes, SetGen1, and Direct mode
+        /// on every one of them (AsusAuraMainboardController.cpp:35-73 and
+        /// 132-170 at a4d6ce27). The reports that wait are dropped before each
+        /// question. Null when the config table did not come.</summary>
+        internal static HidLightingSession BeginAuraUsb(IHidReportChannel io, Action<int> wait, int productId, bool mainboard)
         {
             if (io == null) return null;
+            DropWaitingReports(io);
             var version = Ask(io, Frame(PacketSize, AuraReport, AuraFirmware));
             string firmware = version != null && version[1] == 0x02
                 ? Encoding.ASCII.GetString(version, 2, 16).TrimEnd('\0')
                 : null;
+            DropWaitingReports(io);
             var table = Ask(io, Frame(PacketSize, AuraReport, AuraConfig));
             if (table == null || table[1] != 0x30) return null;
             var config = new byte[60];
             Array.Copy(table, 4, config, 0, 60);
-            var channels = AuraChannels(config, firmware, mainboard);
+            var channels = AuraChannels(config, firmware, mainboard, mainboard ? DescribedChannels(io) : null, out var effects);
             if (mainboard)
             {
                 if (!io.WriteOutput(Frame(PacketSize, AuraReport, 0x52, 0x53, 0x00, 0x01))) return null;
-                foreach (var channel in channels)
-                    if (!channel.Addressable && !io.WriteOutput(MainboardEffectFrame(channel.EffectChannel, AuraModeDirect)))
-                        return null;
+                if (io.ReadInput(new byte[Math.Max(PacketSize, io.InputReportLength)], AuraGen1ReplyMs) < 0) return null;
+                wait(AuraGen1Ms);
+                foreach (byte effect in effects)
+                    if (!io.WriteOutput(MainboardEffectFrame(effect, AuraModeDirect))) return null;
             }
             return new AuraUsbSession(AuraUsbMap(productId, channels), channels, mainboard);
         }
 
-        /// <summary>SendEffect of a mainboard (AsusAuraMainboardController.cpp:160-188),
+        /// <summary>ClearReadBuffer (AsusAuraUSBController.cpp at a4d6ce27), so
+        /// the next read takes the answer to the question about to go
+        /// out.</summary>
+        private static void DropWaitingReports(IHidReportChannel io)
+        {
+            var report = new byte[Math.Max(PacketSize, io.InputReportLength)];
+            for (int i = 0; i < 64 && io.ReadInput(report, AuraStaleMs) > 0; i++) { }
+        }
+
+        /// <summary>ReadChannelInfo (AsusAuraMainboardController.cpp:172-214 at
+        /// a4d6ce27): each effect channel from 0, selected and then asked for,
+        /// until one that does not answer as the one asked for or whose type is
+        /// 0.</summary>
+        internal static List<AuraEffectChannel> DescribedChannels(IHidReportChannel io)
+        {
+            var described = new List<AuraEffectChannel>();
+            for (byte channel = 0; channel < AuraMaxEffectChannels; channel++)
+            {
+                DropWaitingReports(io);
+                if (!io.WriteOutput(Frame(PacketSize, AuraReport, 0x31, channel))
+                    || !io.WriteOutput(Frame(PacketSize, AuraReport, 0xB1))) break;
+                var report = new byte[Math.Max(PacketSize, io.InputReportLength)];
+                if (io.ReadInput(report, AuraAnswerMs) <= 0) break;
+                var answer = AsHidapiRead(report);
+                if (answer[1] != 0x31 || answer[2] != channel || answer[3] == 0x00) break;
+                described.Add(new AuraEffectChannel(channel, answer[3]));
+            }
+            return described;
+        }
+
+        /// <summary>SendEffect of a mainboard (AsusAuraMainboardController.cpp:288-316 at a4d6ce27),
         /// with no shutdown effect.</summary>
         internal static byte[] MainboardEffectFrame(byte effectChannel, byte mode)
             => Frame(PacketSize, AuraReport, MainboardEffect, effectChannel, 0x00, 0x00, mode);
@@ -386,7 +466,7 @@ namespace PadForge.Common.Input.Peripherals
             return frame;
         }
 
-        /// <summary>SendColor of a mainboard (AsusAuraMainboardController.cpp:190-225):
+        /// <summary>SendColor of a mainboard (AsusAuraMainboardController.cpp:318-353 at a4d6ce27):
         /// the mask of LEDs from <paramref name="start"/>, high byte first, and
         /// the colors at their places.</summary>
         internal static byte[] MainboardColorFrame(int start, int count, int rgb)
@@ -510,7 +590,7 @@ namespace PadForge.Common.Input.Peripherals
             /// <summary>OpenRGB's Direct mode on one header channel: SetMode of
             /// an addressable controller, with no color of its own, or of a
             /// mainboard, which sends only the effect for it
-            /// (AsusAuraMainboardController.cpp:111-127).</summary>
+            /// (AsusAuraMainboardController.cpp:239-256 at a4d6ce27).</summary>
             private bool SendDirectEffect(IHidReportChannel io, int index, AuraChannel channel)
                 => io.WriteOutput(_mainboard
                     ? MainboardEffectFrame(channel.EffectChannel, AuraModeDirect)
@@ -519,7 +599,7 @@ namespace PadForge.Common.Input.Peripherals
             /// <summary>OpenRGB's Static mode on one header channel: SetMode
             /// of an addressable controller, or of a mainboard, whose color
             /// frame starts at the LEDs of the channels before it
-            /// (AsusAuraMainboardController.cpp:111-153).</summary>
+            /// (AsusAuraMainboardController.cpp:239-281 at a4d6ce27).</summary>
             private bool SendStatic(IHidReportChannel io, int index, AuraChannel channel, int rgb)
             {
                 if (!_mainboard) return io.WriteOutput(AddressableEffectFrame((byte)index, AuraModeStatic, rgb));

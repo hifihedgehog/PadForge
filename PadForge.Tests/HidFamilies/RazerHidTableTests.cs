@@ -101,7 +101,7 @@ namespace PadForge.Tests
     }
     /// <summary>The registrations of the Razer devices OpenRGB lights
     /// through controllers of their own (#557), read from
-    /// RazerControllerDetect.cpp at 252dbed4 into RazerHidTable.</summary>
+    /// RazerControllerDetect.cpp at a4d6ce27 into RazerHidTable.</summary>
     public class RazerHidRegistrationTests
     {
         /// <summary>The families, by OpenRGB's detector function.</summary>
@@ -116,7 +116,7 @@ namespace PadForge.Tests
             _ => null,
         };
 
-        /// <summary>RazerControllerDetect.cpp:430-445, 465, 466 and 484:
+        /// <summary>RazerControllerDetect.cpp:430-445, 465, 466 and 485:
         /// seventeen lines, Kraken Kitty Edition and Kitty Black Edition
         /// (434-435) left to the Razer worker, whose detector is
         /// DetectRazerControllers.</summary>
@@ -131,9 +131,9 @@ namespace PadForge.Tests
                 "RazerControllerDetect.cpp:438", "RazerControllerDetect.cpp:439", "RazerControllerDetect.cpp:440",
                 "RazerControllerDetect.cpp:441", "RazerControllerDetect.cpp:442", "RazerControllerDetect.cpp:443",
                 "RazerControllerDetect.cpp:444", "RazerControllerDetect.cpp:445", "RazerControllerDetect.cpp:465",
-                "RazerControllerDetect.cpp:466", "RazerControllerDetect.cpp:484",
+                "RazerControllerDetect.cpp:466", "RazerControllerDetect.cpp:485",
             }, lines);
-            Assert.Equal("252dbed47ffdca6e8d47eec5800e28180091f09b", RazerHidTable.OpenRgbCommit);
+            Assert.Equal("a4d6ce27d8c031390cefa133e18d0257e3b898f2", RazerHidTable.OpenRgbCommit);
             Assert.All(RazerHidTable.Registrations, r => Assert.Equal(0x1532, r.VendorId));
             // The registration generator leaves the folder out, so no other
             // family's table holds these.
@@ -212,7 +212,7 @@ namespace PadForge.Tests
         }
 
         /// <summary>The razer_device entries the generator read, against
-        /// RazerDevices.cpp at 252dbed4.</summary>
+        /// RazerDevices.cpp at a4d6ce27.</summary>
         [Fact]
         public void TheDeviceEntries_AreOpenRgbs()
         {

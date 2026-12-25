@@ -541,12 +541,12 @@ namespace PadForge.Tests
         }
 
         [Fact]
-        public void TheK70Pros_ThirdId_IsTheK70Pro()
+        public void TheK70ProOpx_HasTheK70ProsKeys()
         {
-            var third = CorsairPeripheralV2Lighting.DeviceOf(0x1BD4);
+            var opx = CorsairPeripheralV2Lighting.DeviceOf(0x1BD4);
             var first = CorsairPeripheralV2Lighting.DeviceOf(0x1BC4);
-            Assert.Equal(first.Layout, third.Layout);
-            Assert.Equal(first.Zones, third.Zones);
+            Assert.Equal(first.Layout, opx.Layout);
+            Assert.Equal(first.Zones, opx.Zones);
         }
 
         [Fact]

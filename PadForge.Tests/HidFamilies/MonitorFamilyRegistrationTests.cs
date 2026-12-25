@@ -16,7 +16,7 @@ namespace PadForge.Tests.MonitorFamilies
     {
         public static IEnumerable<object[]> Families() => new[]
         {
-            new object[] { "AlienwareMonitorController", 2 },
+            new object[] { "AlienwareMonitorController", 3 },
             new object[] { "AsusMonitorController", 7 },
             new object[] { "LGMonitorController", 1 },
             new object[] { "MSIMonitorController", 1 },

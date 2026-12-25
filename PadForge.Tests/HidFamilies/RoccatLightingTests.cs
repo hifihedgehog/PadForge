@@ -45,7 +45,7 @@ namespace PadForge.Tests
         public void EveryRegistration_IsLit()
         {
             var registrations = OpenRgbRegistrations.Of("RoccatController").ToList();
-            Assert.Equal(29, registrations.Count);
+            Assert.Equal(30, registrations.Count);
             int vulcans = 0;
             foreach (var r in registrations)
             {

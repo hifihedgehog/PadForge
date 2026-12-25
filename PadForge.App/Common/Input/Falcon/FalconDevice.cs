@@ -153,6 +153,7 @@ namespace PadForge.Common.Input.Falcon
         private double _gameOverall;
         private bool _gameDirectional, _gameCondition;
         private uint _gameType, _gamePeriod;
+        private WaveStart _gameWaveStart;
         private short _gameMagnitude;
         private ushort _gameDirection;
         private byte _gameGain;
@@ -215,7 +216,7 @@ namespace PadForge.Common.Input.Falcon
             bool same = _gameValid && left == _gameLeft && right == _gameRight && overall == _gameOverall
                 && v.HasDirectionalData == _gameDirectional && v.HasConditionData == _gameCondition
                 && v.EffectType == _gameType && v.SignedMagnitude == _gameMagnitude && v.Direction == _gameDirection
-                && v.Period == _gamePeriod && v.DeviceGain == _gameGain && count == _gameAxes.Length;
+                && v.Period == _gamePeriod && v.WaveStart == _gameWaveStart && v.DeviceGain == _gameGain && count == _gameAxes.Length;
             for (int i = 0; same && i < count; i++)
                 same = SameAxis(v.ConditionAxes[i], _gameAxes[i]);
             if (same) return _game;
@@ -229,6 +230,7 @@ namespace PadForge.Common.Input.Falcon
             _gameMagnitude = v.SignedMagnitude;
             _gameDirection = v.Direction;
             _gamePeriod = v.Period;
+            _gameWaveStart = v.WaveStart;
             _gameGain = v.DeviceGain;
             _gameAxes = count == 0 ? Array.Empty<ConditionAxisData>() : v.ConditionAxes.AsSpan(0, count).ToArray();
             _game = FalconGameForce.From(v, left, right, overall);
@@ -375,6 +377,9 @@ namespace PadForge.Common.Input.Falcon
             // resets the writes' count.
             int readFailures = 0, writeFailures = 0;
             var clock = Stopwatch.StartNew();
+            // The force model's time goes on from this tick, which a wave's
+            // start is told in.
+            double startedAt = Environment.TickCount64;
             double last = clock.Elapsed.TotalMilliseconds;
             double nextRate = last + 1000;
             double calibrationEnd = 0;
@@ -461,7 +466,7 @@ namespace PadForge.Common.Input.Falcon
                     else
                     {
                         output = controller.Step(new FalconSample(x, y, z, buttons), reach, set,
-                            handoff.Game, handoff.Assigned, dt, now);
+                            handoff.Game, handoff.Assigned, dt, startedAt + now);
                     }
 
                     // dhdSetForce answers -1 for a failed write, and 0 or

@@ -127,13 +127,14 @@ namespace PadForge.Common.Input.Falcon
         /// the handle) turning clockwise, as SDL and HID PID define it.</summary>
         public double DirectionRad { get; }
         public uint PeriodMs { get; }
+        public WaveStart WaveStart { get; }
         /// <summary>Condition axes, X then Y, with the game's device gain
         /// in <see cref="ConditionGain"/>. Null without a condition.</summary>
         public ConditionAxisData[] Axes { get; }
         public double ConditionGain { get; }
 
         public FalconGameForce(double heavy, double light, bool hasEffect, uint effectType, double magnitude,
-            double directionRad, uint periodMs, ConditionAxisData[] axes, double conditionGain)
+            double directionRad, uint periodMs, ConditionAxisData[] axes, double conditionGain, WaveStart waveStart = default)
         {
             Heavy = Math.Clamp(heavy, 0, 1);
             Light = Math.Clamp(light, 0, 1);
@@ -142,6 +143,7 @@ namespace PadForge.Common.Input.Falcon
             Magnitude = Math.Clamp(magnitude, -1, 1);
             DirectionRad = directionRad;
             PeriodMs = periodMs;
+            WaveStart = waveStart;
             Axes = axes;
             ConditionGain = Math.Clamp(conditionGain, 0, 1);
         }
@@ -176,7 +178,7 @@ namespace PadForge.Common.Input.Falcon
             double gain = v.DeviceGain / 255.0;
             return new FalconGameForce(heavy, light, has, has ? v.EffectType : 0,
                 v.SignedMagnitude / 10000.0 * gain,
-                v.Direction / 32767.0 * 2.0 * Math.PI, v.Period, axes, gain);
+                v.Direction / 32767.0 * 2.0 * Math.PI, v.Period, axes, gain, v.WaveStart);
         }
     }
 }

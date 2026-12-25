@@ -339,7 +339,7 @@ namespace PadForge.Tests
         {
             var frame = Now(Wave(0xFFFF, delay: 0xFFFF));
             Assert.True(frame.HasDirectionalData);
-            Assert.Equal(default, frame.WaveStart);
+            Assert.Equal(0, frame.WaveStart.Phase);
         }
 
         /// <summary>The SideWinder's phase is one byte for the whole
@@ -356,32 +356,37 @@ namespace PadForge.Tests
             Assert.Equal((12000, 100), (device.Writes[0].periodic.phase, device.Writes[0].periodic.period));
         }
 
-        /// <summary>A wave without a phase is sampled by the clock, as it
-        /// always was, and nothing of it changes when it starts again.</summary>
-        [Fact]
-        public void AWaveWithoutAPhasePlaysAsBefore()
+        /// <summary>A wave without a phase begins at the beginning of its
+        /// cycle, after its delay. It was sampled by the PC's clock and began
+        /// anywhere, so a bump of half a cycle could pull to the other
+        /// side.</summary>
+        [Theory]
+        [InlineData(0)]
+        [InlineData(30000)]
+        public void AWaveWithoutAPhaseBeginsAtItsBeginning(int delay)
         {
-            var frame = Now(Wave(0, 100));
-            for (int i = 0; i < 50; i++)
-            {
-                short level;
-                long tick;
-                do
-                {
-                    tick = Environment.TickCount64;
-                    level = OnAWheel(frame);
-                }
-                while (tick != Environment.TickCount64);
-                Assert.Equal((short)(ForceFeedbackState.ComputeWheelSteeringPeak(frame, 100)
-                    * Math.Sin(tick % 100 / 100.0 * 2.0 * Math.PI)), level);
-                Thread.Sleep(3);
-            }
+            Assert.InRange(OnAWheel(After(Wave(0, delay: delay), delay + 5000)), Peak - 1300, Peak + 1300);
+            Assert.InRange(OnAWheel(After(Wave(0, delay: delay), delay + 15000)), -Peak - 1300, -Peak + 1300);
+        }
 
+        /// <summary>A device that runs the wave itself hears of it once. A
+        /// wave that starts again changes nothing it is told, alone and
+        /// beside a spring.</summary>
+        [Fact]
+        public void ADeviceThatRunsTheWaveIsToldItOnce()
+        {
             using var device = new HapticEffectFixture();
-            device.Apply(frame);
-            Assert.Equal(0, device.Writes[0].periodic.phase);
             device.Apply(Now(Wave(0, 100)));
+            Assert.Equal(0, device.Writes[0].periodic.phase);
+            device.Apply(After(Wave(0, 100), 1000));
             Assert.Single(device.Writes);
+
+            Vibration Beside(int ms) => After(Playing(Spring, SetEffect(Spring, block: 2), Wave(0, 100)), ms);
+            using var both = new HapticEffectFixture();
+            both.Apply(Beside(0));
+            Assert.Equal(2, both.Writes.Count);
+            both.Apply(Beside(1000));
+            Assert.Equal(2, both.Writes.Count);
         }
     }
 }

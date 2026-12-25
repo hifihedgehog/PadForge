@@ -743,8 +743,8 @@ namespace PadForge.Engine
         /// <summary>Instantaneous -1..+1 multiplier for a periodic effect type at the
         /// current time, so a native wheel reproduces the waveform by sampling it each
         /// frame. Returns 1.0 for constant/ramp or a missing period (steady magnitude).
-        /// A wave with a phase begins there and runs from its own start
-        /// (hid-lg4ff.c lg4ff_update_state). One without runs by the clock.</summary>
+        /// The wave runs from its own start and begins at its phase
+        /// (hid-lg4ff.c lg4ff_update_state).</summary>
         private static double PeriodicWaveform(uint effectType, uint periodMs, WaveStart start)
         {
             if (periodMs == 0 || effectType < FfbEffectTypes.Square || effectType > FfbEffectTypes.SawDown)
@@ -1841,8 +1841,9 @@ namespace PadForge.Engine
     /// device that runs the wave itself takes the phase, and a wave that is
     /// sampled here needs both.</summary>
     /// <param name="Phase">In hundredths of a degree, 0 to 35999.</param>
-    /// <param name="At">Environment.TickCount64 at the beginning, or 0 for a
-    /// wave without a phase, which is sampled by the clock.</param>
+    /// <param name="At">Environment.TickCount64 at the beginning, or 0 where
+    /// nothing tells it, as in a linked PC's frame. The wave then runs by the
+    /// clock.</param>
     public readonly record struct WaveStart(ushort Phase, long At);
 
     /// <summary>The condition effects a game plays at once, the steering axis

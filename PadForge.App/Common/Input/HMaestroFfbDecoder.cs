@@ -365,7 +365,7 @@ namespace PadForge.Common.Input
                     double mag = Math.Abs(strength) * (es.Gain / 255.0);
                     if (mag == 0) continue;
                     short level = (short)(Math.Clamp(strength, -10000, 10000) * es.Gain / 255);
-                    var wave = es.Phase == 0 ? default : new WaveStart(es.Phase, playsFrom);
+                    var wave = ForceFeedbackState.IsPeriodicEffect((uint)es.Type) ? new WaveStart(es.Phase, playsFrom) : default;
 
                     if (mag > dominantMag)
                     {

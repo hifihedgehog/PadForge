@@ -295,6 +295,35 @@ namespace PadForge.Tests
             Assert.Same(FalconGameForce.Silent, FalconGameForce.From(null, 1, 1, 1));
         }
 
+        /// <summary>A wave on the handle begins when the game starts it and at
+        /// its phase, as on a wheel. It ran by the haptic thread's own clock.
+        /// The wave takes twenty seconds, so a busy PC does not move it into
+        /// its other half.</summary>
+        [Theory]
+        [InlineData(0, 0, -1)]
+        [InlineData(0, 15000, 1)]
+        [InlineData(18000, 0, 1)]
+        public void AWave_RunsFromItsStartAndItsPhase(ushort phase, int ms, int side)
+        {
+            var link = new ScriptedFalcon();
+            var falcon = new FalconDevice(link, 0, 0, 24);
+            try
+            {
+                // From the east, the first half of a square wave pushes left.
+                falcon.Publish(new PadSetting(), new Vibration
+                {
+                    HasDirectionalData = true, EffectType = FfbEffectTypes.Square, SignedMagnitude = 10000,
+                    Direction = 8192, Period = 20000, WaveStart = new WaveStart(phase, Environment.TickCount64 - ms),
+                }, 0, 0);
+                Assert.True(SpinWait.SpinUntil(() => Math.Abs(link.LastForce.Item2) > 1, 3000), "nothing pushed the handle");
+                Assert.Equal(side, Math.Sign(link.LastForce.Item2));
+            }
+            finally
+            {
+                falcon.Dispose();
+            }
+        }
+
         // ── The controller: unassigned, the fade, the caps ──
 
         private static readonly FalconReach Reach = FalconReach.Default;

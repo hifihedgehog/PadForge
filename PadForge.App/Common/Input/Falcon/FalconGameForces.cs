@@ -300,7 +300,7 @@ namespace PadForge.Common.Input.Falcon
             double wave = game.EffectType switch
             {
                 FfbEffectTypes.Const or FfbEffectTypes.Ramp => 1.0,
-                _ => Waveform(game.EffectType, game.PeriodMs, nowMs),
+                _ => Waveform(game.EffectType, game.PeriodMs, nowMs, game.WaveStart),
             };
             double mag = game.Magnitude * wave * fullN;
             // Toward is where it comes from turned half around.
@@ -338,11 +338,11 @@ namespace PadForge.Common.Input.Falcon
         /// <summary>A periodic effect's -1 to 1 multiplier now, the shapes
         /// <c>ForceFeedbackState.PeriodicWaveformAtPhase</c> samples for a
         /// wheel.</summary>
-        public static double Waveform(uint type, uint periodMs, double nowMs)
+        public static double Waveform(uint type, uint periodMs, double nowMs, WaveStart start = default)
         {
             if (periodMs == 0) return 1.0;
-            double phase = (nowMs % periodMs) / periodMs;
-            if (phase < 0) phase += 1.0;
+            double phase = ((nowMs - start.At) % periodMs) / periodMs + start.Phase / 36000.0;
+            phase -= Math.Floor(phase);
             return type switch
             {
                 FfbEffectTypes.Square => phase < 0.5 ? 1.0 : -1.0,

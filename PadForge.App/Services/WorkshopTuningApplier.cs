@@ -433,10 +433,10 @@ namespace PadForge.Services
         /// Gyro Acceleration card.</para>
         ///
         /// <para>The gyro mouse lane runs both accelerations back to back
-        /// (ApplyGyroAcceleration with the card's value, then
-        /// ApplyPerSourceAccel with the stamp), so an import stacked invisibly
-        /// on whatever the user set. Worse, ApplyPerSourceAccel hard-caps its
-        /// result at full-scale because it is shared with deflection lanes,
+        /// (ApplyGyroAcceleration with the card's value, then with the
+        /// stamp), so an import stacked invisibly on whatever the user set.
+        /// Worse, the stamp went through ApplyPerSourceAccel, which hard-caps
+        /// its result at full-scale because it is shared with deflection lanes,
         /// while the gyro lane is a RATE output whose own comment says that
         /// clamp is deliberately dropped ("a fast spin past the curve's
         /// reference rate must stay a fast spin"). So the imported value was

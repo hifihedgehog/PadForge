@@ -1267,7 +1267,8 @@ namespace PadForge.Engine.Common.Mapping
         /// acceleration): v scales by 1 + accel * |v|, then re-clamps to
         /// the bipolar range. The touchpad-feel formula, shared by the
         /// touchpad relative lane and the gyro lanes (translator T4: gyro
-        /// mouse groups stamp ParamAccel too). 0 (default) = off. A
+        /// mouse groups stamp ParamAccel too), but for the gyro's mouse lane:
+        /// it has no full scale to end at. 0 (default) = off. A
         /// unipolar caller's value stays in [0, 1] since the clamp is
         /// symmetric.</summary>
         internal static float ApplyPerSourceAccel(MappingSource src, float v)
@@ -6038,7 +6039,9 @@ namespace PadForge.Engine.Common.Mapping
                 float v = tunedRate * GyroScale;
                 v = ApplyOutputCurve(v, tuning.OutputCurve);
                 v = ApplyGyroAcceleration(v, tuning.Acceleration);
-                v = ApplyPerSourceAccel(src, v);
+                // The row's own on the same curve. ApplyPerSourceAccel would
+                // bring the clamp back.
+                v = ApplyGyroAcceleration(v, (float)src.ParamAccel);
                 v = ApplyCurveRangeShaping(v, src);
 
                 float counts = v * GyroCountsPerUnitAxis

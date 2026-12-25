@@ -94,6 +94,24 @@ namespace PadForge.Tests
             Assert.True(CountsX(2000f) > CountsX(500f) * 3f);
         }
 
+        /// <summary>A row's own Acceleration has no ceiling here either: a
+        /// faster turn goes on gaining, as with the card's. It held the
+        /// pointer at the pace of 500 deg/s, from 310 deg/s on at 1. A stick
+        /// row keeps its end, since a stick has one.</summary>
+        [Fact]
+        public void ARowsAcceleration_KeepsGainingPastTheOldCeiling()
+        {
+            var src = YawSource();
+            src.ParamAccel = 1.0;
+            foreach (float rate in new[] { 100f, 300f, 500f, 1000f })
+            {
+                float counts = SourceCoercion.ReadGyroMouseCounts(
+                    StateWithYaw(rate), src, slotIndex: -1, deviceGuid: "", dtSeconds: NominalDt, forX: true).X;
+                Assert.Equal(CountsX(rate) * (1f + rate / 500f), counts, 2);
+            }
+            Assert.Equal(1f, Math.Abs(SourceCoercion.EvaluateForBipolarAxisTarget(StateWithYaw(1000f), src, -1)), 3);
+        }
+
         [Fact]
         public void MotionIsLinearInRotationRate_AwayFromTheTremorBand()
         {

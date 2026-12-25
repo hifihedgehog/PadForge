@@ -110,7 +110,7 @@ Tunes cursor speed and feel when a touchpad finger is mapped to mouse X/Y on a K
 
 | Knob | Default | Effect |
 |---|---|---|
-| Mouse Sensitivity X | 1.00 | Multiplier on horizontal touchpad → mouse delta, 0.05–10. 1.0 is the calibrated baseline (a full horizontal pad sweep moves the cursor ~1920 pixels). Below 1.0 = slower cursor, above 1.0 = faster. |
+| Mouse Sensitivity X | 1.00 | Multiplier on horizontal touchpad → mouse delta, 0.05–10. At 1.0 a sweep across the whole pad sends 960 mouse counts. Below 1.0 the cursor is slower, above 1.0 faster. |
 | Mouse Sensitivity Y | 1.00 | Same for vertical motion. |
 | Invert Mouse X | off | Finger right moves the cursor left. |
 | Invert Mouse Y | off | Finger down moves the cursor up. |
@@ -118,8 +118,8 @@ Tunes cursor speed and feel when a touchpad finger is mapped to mouse X/Y on a K
 | Momentum | off | The cursor keeps traveling after you lift your finger and coasts to a stop, like a trackball. Flicking across the pad covers ground a finger-length swipe cannot. |
 | Response | Simple | How finger speed becomes cursor speed. `Simple` is a flat gain plus the Acceleration knob below. `Trackpad` is the pointer-acceleration curve ported from libinput's touchpad profile, and it also moves the cursor slower than the finger at low speed, which is where a laptop trackpad's fine positioning comes from. |
 | Speed Threshold | 130 | Trackpad response only. Finger speed in mm/s where the cursor starts speeding up, 20–600. Lower accelerates sooner. libinput's own default and its single exposed tunable. |
-| Pad Width | 69 | Trackpad response only. Physical width of this touchpad in mm, 20–150. Decides whether slow movement can reach the fine-control range at all, so set it near the real size of the pad. |
-| Acceleration | 0.00 | Simple response only. Fast drags cover more screen than slow ones over the same distance, 0–5. 0 keeps the cursor speed flat. |
+| Pad Width | 69 | Trackpad response only. Physical width of this touchpad in mm, 20–150. PadForge counts finger speed in mm/s with it. A lower width reads the same movement as slower. |
+| Acceleration | 0.00 | Simple response only. Fast drags cover more screen than slow ones over the same distance, 0–5. 0 keeps the cursor speed flat. The effect is small: at 5, a quick flick goes about an eighth further. |
 | Momentum Glide | 0.90 | How far the cursor coasts, 0.80–1.00. At 1.00 nothing slows the coast: the cursor keeps its speed until you touch the pad again, like a spun trackball. Time-based, so the glide lasts the same at any polling rate. Editable only while Momentum is on. |
 | Fling Boost | 1.00 | Scales how fast a fling launches without changing drag speed, 0.1–5. The sensitivity sliders scale dragging and coasting together, so this is the knob that makes a flick travel further on its own. 1.00 launches at exactly the speed the finger was moving. Momentum only. |
 | Fling Threshold | 0.29 | How fast the finger must be moving at lift-off for the cursor to coast, in pad widths per second, 0–2. Below it the cursor stops dead. The default is the Steam Controller driver's own minimum lift velocity, which is what shipped before this knob existed. Momentum only. |
@@ -134,7 +134,9 @@ The same coasting is available on a stick, but only on the **Keyboard + Mouse** 
 
 The Speed Threshold and Pad Width rows appear only in `Trackpad` response, the Acceleration row only in `Simple`. They are competing models of the same thing, so the card never shows both at once.
 
-Two plain limitations. First, at the default 69 mm Pad Width (libinput's assumed size for a pad that reports no physical dimensions) a DualShock 4 pad cannot report motion slow enough to reach the curve's fine-control half, so it only ever accelerates. Lowering Pad Width below roughly 54 mm brings the fine-control range within reach. No manufacturer publishes the pad's true size, so this is a calibration you make by feel. Second, the Simple-mode Acceleration slider is the value Steam Workshop imports used to write invisibly: Steam's mouse acceleration landed in the mapping data with no card showing it, so an imported pad felt accelerated with nothing on screen to turn off. It is now a visible knob.
+In `Trackpad` response the cursor slows down below a finger speed of about 6 mm/s, keeps one pace from there to Speed Threshold, and speeds up above it. A pad reports where the finger is and not how wide the pad is, so PadForge uses Pad Width to count in millimeters. The default of 69 mm is the size libinput assumes for a pad that reports none, and no manufacturer publishes the true one, so set it by feel. A lower width gives slow, fine movement more room and makes the cursor speed up later. A higher one does the opposite.
+
+A Steam Workshop layout that sets mouse acceleration on a pad fills the Acceleration slider when it stands at 0, so you can see it and turn it off.
 
 Bind **Touchpad 1 Finger 1 X** to KBM Mouse X (and **Touchpad 1 Finger 1 Y** to Mouse Y) to use the surface as a trackpad. Finger entries stay 1-based in the picker, so the first contact is Finger 1. The KBM virtual controller produces real Windows mouse input. The cursor moves in whatever app has focus, games and desktop apps alike.
 
@@ -241,7 +243,7 @@ Every toggle here is off by default. Flip the ones you want. Gating is three lev
 
 **Tier 2: multi-finger.** Two-finger swipes (with angular-tolerance gate to distinguish from pinch / spread). Pinch / spread (relative-distance threshold). Rotate (degrees-of-rotation threshold). Three / four / five-finger gestures on devices that support multi-touch deep enough. Windows PTP carries all five.
 
-**Tier 3: shape templates.** Five built-in shapes (Circle, Square, Triangle, Z, Checkmark). Circle ships with separate clockwise and counter-clockwise bindings so the two directions can drive different mappings. The matcher is scale and position invariant, so a small square in the corner matches the same shape as a large one in the center. Orientation still counts. A square tilted into a diamond, or a Z drawn upside down, reads as a different shape. An adjustable threshold tunes strictness. Lower means fewer false positives, higher means more matches.
+**Tier 3: shape templates.** Five built-in shapes (Circle, Square, Triangle, Z, Checkmark). Circle ships with separate clockwise and counter-clockwise bindings so the two directions can drive different mappings. The matcher is scale and position invariant, so a small square in the corner matches the same shape as a large one in the center. Orientation still counts. A square tilted into a diamond, or a Z drawn upside down, reads as a different shape. **Shape Match Threshold** (0.1 to 10, 3 by default) sets how clean a drawing has to be, with one finger as with several. Lower means fewer false matches, higher means more matches. Before PadForge 7.0.0 it hardly mattered for one finger, so a value below 3 from an older version can turn down a drawing that counted before.
 
 Each gesture appears as an entry in the mapping picker. Bind **Swipe Up** to a button to fire on swipe, **Two-Finger Pinch / Spread Axis** to an analog axis to read the continuous pinch magnitude, and so on. On a multi-pad device each entry carries its pad number, for example **Touchpad 1: Swipe Up**.
 
@@ -266,6 +268,8 @@ The same physical touchpad assigned to two slots carries two independent gesture
 Practical consequence: if you assign a DualSense to slot 0 with 4-way swipes on and to slot 1 with 4-way swipes off, a horizontal swipe fires **Swipe Right** only on slot 0's mapping rows. Slot 1's toggle truly disables 4-way for slot 1. It does not inherit slot 0's behavior. The same per-slot scoping applies to every Stick / D-Pad / Mouse setting on this card.
 
 Laptop trackpads (Windows Precision Touchpads on the [Devices](devices.md) page) arrive as a system touchpad with no controller behind them, so they carry no touchpad-click button. **Touchpad Click** is left out of their picker entries and their auto-map. DualSense, DualShock 4, web touchpad, and overlay devices report a click of their own and expose it.
+
+While a [Remote Play](remote-play.md) window on this PC has your keyboard and mouse, a laptop trackpad moves the other PC's pointer and drives nothing on this card. A trackpad that only PadForge reads, with **Use Only in PadForge** on, keeps driving it.
 
 ---
 
@@ -292,4 +296,4 @@ Shape matching runs two gesture recognizers on every single-finger shape and kee
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

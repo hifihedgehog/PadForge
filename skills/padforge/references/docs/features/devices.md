@@ -418,6 +418,12 @@ A phone that opens the web controller's [Web Menus](../guides/web-controller.md#
 
 ---
 
+## Remote Play devices
+
+A phone, tablet or computer that plays through [Remote Play](remote-play.md) shows up as a row typed **Gamepad**, named **Remote Play:** and the device's name, as in **Remote Play: Sam (iPhone)**. The row carries the pad on its screen or the controller connected to it, whichever plays. A computer that shows the picture alone has no row until you show the pad there or press a button on its controller. What the device does with touch, mouse and keyboard goes to Windows and is not on the row. When a device plays with the pad on its screen or a controller connected to it, PadForge adds an Xbox 360 controller for it, unless one of your virtual controllers uses it already or **Automatic Virtual Controller** is off on the Remote Play page.
+
+---
+
 ## Touch Controller
 
 With **Show Touch Controller** on, on the Touch Controller page of [Extras](dashboard.md#touch-controller), a row named **Touch Controller** and typed **Gamepad** carries the pad drawn on the touch screen. Every pad you build plays through this one row, so one assignment and one mapping serve them all. The row is online while **Show Touch Controller** is on, a pad is chosen and the engine runs, even with the pad hidden to its grip, and it stays listed when it goes offline. PadForge feeds it, so it has no hiding rows, no Force Raw Joystick Mode and no **Submit Device Mapping**. See [Touch Controller](touch-controller.md).
@@ -510,13 +516,15 @@ You can whitelist more apps in [Settings](settings.md) so they can still see hid
 
 ### Consume Mapped Inputs (Hooks)
 
-Suppresses only the keys, mouse buttons, mouse movement and wheel turns [mapped](mappings.md) to a virtual controller output. Unmapped keys still type. Movement is held one axis at a time, so the pointer still moves along an axis no mapping reads, and a wheel is held one direction at a time. Movement and wheel turns are held for the mapped mouse alone, so a second mouse still moves the pointer. The pointer moves again while a PadForge window is in front, while the engine is stopped, and while a mapping reads **Mouse Position X** or **Mouse Position Y**. No driver needed. Windows low-level input hooks handle it. The switch shows only for keyboards and mice.
+Keeps only the inputs you [mapped](mappings.md) to a virtual controller away from other programs: keys, mouse buttons, the mouse's movement and its wheel. Everything else passes through, so unmapped keys still type. No driver needed. Windows low-level input hooks handle it. The switch shows only for keyboards and mice.
 
-A game that reads the mouse through Raw Input still gets its movement, wheel and buttons. **Use Only in PadForge** takes a USB mouse away from such a game.
+A mouse whose movement you mapped no longer moves the pointer. With one axis mapped, the pointer still moves along the other. A wheel is held back in the direction you mapped. While a window of PadForge's is in front, movement and wheel go to Windows, so you can turn the switch off with that mouse. The pointer also moves while the engine is stopped, and while a mapping reads **Mouse Position X** or **Mouse Position Y**. A controller that is switched off holds nothing back for its mappings.
+
+A game that reads the mouse directly still gets its movement, wheel and clicks. A USB mouse can be taken away from Windows with [Use Only in PadForge](#use-only-in-padforge). A consumed key reaches no program.
 
 A mapped Numpad Enter is consumed like any other key. Earlier builds let it through to other programs, and consuming the main Enter key swallowed Numpad Enter as well.
 
-Windows' low-level hooks do not say which keyboard or mouse sent an event. Consuming a key consumes it on every keyboard connected to this PC, and a consumed key reads as pressed on every keyboard's row, whichever keyboard pressed it. Mouse buttons work the same way across mice.
+Windows' low-level hooks do not say which keyboard or mouse sent an event. Consuming a key consumes it on every keyboard connected to this PC, and a consumed key reads as pressed on every keyboard's row, whichever keyboard pressed it. Mouse buttons work the same way across mice. Movement and the wheel are held back on the mapped mouse alone. When another mouse moves at the same moment, both move the pointer.
 
 An Up, Down or modifier key counts as mapped on the keyboard or mouse it was picked or recorded from.
 
@@ -532,7 +540,7 @@ Keys and clicks PadForge itself sends, from a Keyboard + Mouse controller or a m
 | USB mouse | The same, and Windows stops moving the pointer with it. | The same, for the mouse. |
 | Precision touchpad | HidHide hides the touchpad from Windows while the engine runs, and PadForge reads it. Windows gets it back when the engine stops or PadForge closes. See [Touchpad](touchpad.md#precision-touchpads-read-by-padforge-alone). | HidHide installed, **Hide Devices from Games** on in [Settings](settings.md), and the engine running. |
 
-The row keeps its ID, so its controllers, mappings and macros carry over. A switched row shows neither **Hide from Games (HidHide)** nor **Consume Mapped Inputs (Hooks)**, since Windows no longer sees the device as a keyboard or mouse. In their place the card shows **Restore the Windows Driver**, or **Give Back to Windows** for a touchpad. A **Hide from Games (HidHide)** switch left on for a touchpad by an earlier build does not take it.
+The row keeps its ID, so its controllers, mappings and macros carry over. What the device sends also stays part of **All Keyboards (Merged)** or **All Mice (Merged)**. A switched row shows neither **Hide from Games (HidHide)** nor **Consume Mapped Inputs (Hooks)**, since Windows no longer sees the device as a keyboard or mouse. In their place the card shows **Restore the Windows Driver**, or **Give Back to Windows** for a touchpad. A **Hide from Games (HidHide)** switch left on for a touchpad by an earlier build does not take it.
 
 The switch confirms first. The confirmation says what Windows loses. It names what else shares the same USB connection and leaves Windows with the device: a mouse on a shared receiver, media keys, power and sleep keys, a game controller or the maker's own interface. It repeats the warning about losing your only keyboard or mouse.
 
@@ -554,6 +562,7 @@ Hardware status: the switch, the Keep prompt and the restore have run on one key
 | Racing wheel or flight stick | Hide from Games |
 | Keyboard with a few keys mapped | Consume Mapped Inputs |
 | Mouse with side buttons mapped | Consume Mapped Inputs |
+| Mouse that moves a stick | Consume Mapped Inputs, or Use Only in PadForge where a game reads the mouse directly |
 | Keep a USB keyboard or mouse from Windows entirely | Use Only in PadForge |
 | Keep a precision touchpad from Windows while PadForge runs | Use Only in PadForge |
 
@@ -576,7 +585,7 @@ PadForge shows a confirmation flyout when you turn on hiding for a keyboard, mou
 - **HidHide on a keyboard or mouse.** HidHide cannot take a keyboard or mouse from Windows, and the flyout says so: typing still works, or the pointer still moves, in every program, games included. It names **Use Only in PadForge**, which takes a USB keyboard or mouse from Windows.
 - **HidHide on a Consumer Control device (media keys).** The media collection sits on a physical keyboard, and PadForge hides every HID collection of that keyboard with it, as HidHide's own client does. You get the keyboard message.
 - **Consume on keyboard.** Mapped keys stop working in other apps while PadForge runs. On "All Keyboards (Merged)" that covers every connected keyboard.
-- **Consume on mouse.** Mapped buttons (possibly left / right click), movement and wheel turns are suppressed. With both axes mapped, the pointer stops. On "All Mice (Merged)" that covers every connected mouse.
+- **Consume on mouse.** Mapped buttons (possibly left / right click), movement and wheel turns are suppressed. With both axes mapped, the pointer stops. On "All Mice (Merged)" that covers every connected mouse. A game that reads the mouse directly still gets it, and the flyout names **Use Only in PadForge** for a USB mouse.
 
 Click **Cancel** to back out or **Proceed** to confirm. The **Use Only in PadForge** confirmation warns that if this is your only keyboard or mouse, you lose the ability to use your system, since that switch does take the device from Windows.
 
@@ -651,7 +660,7 @@ By default, PadForge uses SDL3's gamepad layer for known gamepads. SDL3 translat
 ### How to turn it on
 
 1. Select the device's row
-2. In the panel, open **Details** (the switch shows for gamepad-type devices only. It is hidden for sources with no Windows HID path: web controller clients, the touchpad overlay, the Touch Controller, MIDI devices, NFC readers, microphones, the Hidden Buttons, System Motion, Head Tracker, VR Controller, Logitech G-Keys, keyboard screen, and Novint Falcon rows, and pads reaching this PC over Remote Link. A device that already has Force Raw Joystick Mode on shows the switch whatever its type or source, so you can turn it off.)
+2. In the panel, open **Details** (the switch shows for gamepad-type devices only. It is hidden for sources with no Windows HID path: web controller clients, Remote Play devices, the touchpad overlay, the Touch Controller, MIDI devices, NFC readers, microphones, the Hidden Buttons, System Motion, Head Tracker, VR Controller, Logitech G-Keys, keyboard screen, and Novint Falcon rows, and pads reaching this PC over Remote Link. A device that already has Force Raw Joystick Mode on shows the switch whatever its type or source, so you can turn it off.)
 3. Turn on **Force Raw Joystick Mode (Bypass Gamepad Remapping)**
 4. Saved right away. Persists across restarts.
 
@@ -760,7 +769,7 @@ Sets how much physical travel (1-100%) maps to full output, with one slider per 
 ### HidHide switch grayed out or missing
 
 - **Grayed out**: HidHide is not installed. Install it from [Driver Management](driver-management.md).
-- **Missing**: the device has no Windows HID path to hide (web controller clients, the touchpad overlay, the Touch Controller, MIDI devices, NFC readers, microphones, the Hidden Buttons, System Motion, Head Tracker, VR Controller, Logitech G-Keys, keyboard screen, Novint Falcon, Game Telemetry, Twitch Chat, Lighting and Haptics rows, pads reaching this PC over Remote Link), or it is a merged row such as "All Keyboards (Merged)", which stands for many devices and has no HID instance of its own. HidHide cannot cloak either kind, so the switch is left out instead of shown disabled. An analog keyboard row has no switch either, since hiding its analog interface would hide it from the vendor's own software, which a Razer keyboard needs before it reports at all.
+- **Missing**: the device has no Windows HID path to hide (web controller clients, Remote Play devices, the touchpad overlay, the Touch Controller, MIDI devices, NFC readers, microphones, the Hidden Buttons, System Motion, Head Tracker, VR Controller, Logitech G-Keys, keyboard screen, Novint Falcon, Game Telemetry, Twitch Chat, Lighting and Haptics rows, pads reaching this PC over Remote Link), or it is a merged row such as "All Keyboards (Merged)", which stands for many devices and has no HID instance of its own. HidHide cannot cloak either kind, so the switch is left out instead of shown disabled. An analog keyboard row has no switch either, since hiding its analog interface would hide it from the vendor's own software, which a Razer keyboard needs before it reports at all.
 - **Also missing**: a USB keyboard or mouse switched with **Use Only in PadForge**, and a precision touchpad row. Their card holds **Restore the Windows Driver**, **Give Back to Windows** or **Use Only in PadForge** instead. See [Use Only in PadForge](#use-only-in-padforge).
 
 ---
@@ -787,4 +796,4 @@ Sets how much physical travel (1-100%) maps to full output, with one slider per 
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

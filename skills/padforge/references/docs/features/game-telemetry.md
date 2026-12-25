@@ -7,12 +7,12 @@ Most driving games can send their telemetry to other programs. Forza, F1, the Co
 
 <figure class="pf-video">
 <video controls playsinline preload="none" width="1920" height="1080"
-       poster="/assets/video/padforge-tutorial-game-telemetry-poster.jpg"
-       aria-label="Video: game telemetry at the redline, recorded live in PadForge 5.2.1">
-<source src="https://padforge.org/assets/video/padforge-tutorial-game-telemetry.mp4" type="video/mp4">
-<track kind="captions" srclang="en" label="English" src="https://padforge.org/assets/video/padforge-tutorial-game-telemetry.vtt" default>
+       poster="/assets/video/padforge-tutorial-game-telemetry-poster.jpg?v=2"
+       aria-label="Video: game telemetry at the redline, recorded live in PadForge 6.1.0">
+<source src="https://padforge.org/assets/video/padforge-tutorial-game-telemetry.mp4?v=2" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="https://padforge.org/assets/video/padforge-tutorial-game-telemetry.vtt?v=2" default>
 </video>
-<figcaption>Listen for Game Telemetry, the Game Telemetry row, and a Custom Expression macro that vibrates the right trigger when a = RPM (% of Max) passes 95, recorded live in PadForge 5.2.1 in 1 minute 17 seconds. PadForge 6 has since rebuilt the interface, so the screens differ from the steps on this page. No game sent telemetry during the take. The narration is a generated voice, with English captions. <a href="https://padforge.org/assets/video/padforge-tutorial-game-telemetry-transcript.txt">Read the transcript</a>.</figcaption>
+<figcaption>Listen for Game Telemetry turned on under Extras, its port under More, the Game Telemetry row on the Devices page, and a Custom Expression macro with a on RPM (% of Max) and the formula a > 95 that plays Vibration on the right trigger, recorded live in PadForge 6.1.0 in 1 minute 29 seconds. No game sent telemetry during the take. The narration is a generated voice, with English captions. The Sonic the Hedgehog theme's picture: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA's own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA. <a href="https://padforge.org/assets/video/padforge-tutorial-game-telemetry-transcript.txt?v=2">Read the transcript</a>.</figcaption>
 </figure>
 
 ---
@@ -208,4 +208,4 @@ See the technical page, [Game Telemetry Internals](https://padforge.org/docs/ref
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

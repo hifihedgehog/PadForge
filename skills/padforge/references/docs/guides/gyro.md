@@ -12,12 +12,12 @@ The card's face holds **Motion Passthrough**, **Calibration**, **Horizontal Sens
 
 <figure class="pf-video">
 <video controls playsinline preload="none" width="1920" height="1080"
-       poster="/assets/video/padforge-tutorial-gyro-and-flick-stick-poster.jpg"
-       aria-label="Video: gyro aim, the aim button and Flick Stick, recorded live in PadForge 5.2.1">
-<source src="https://padforge.org/assets/video/padforge-tutorial-gyro-and-flick-stick.mp4" type="video/mp4">
-<track kind="captions" srclang="en" label="English" src="https://padforge.org/assets/video/padforge-tutorial-gyro-and-flick-stick.vtt" default>
+       poster="/assets/video/padforge-tutorial-gyro-and-flick-stick-poster.jpg?v=2"
+       aria-label="Video: gyro aim, the aim button and Flick Stick, recorded live in PadForge 6.1.0">
+<source src="https://padforge.org/assets/video/padforge-tutorial-gyro-and-flick-stick.mp4?v=2" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="https://padforge.org/assets/video/padforge-tutorial-gyro-and-flick-stick.vtt?v=2" default>
 </video>
-<figcaption>Calibrate Gyro, the left trigger as the aim button, then Flick Stick on Mouse X and Gyro Pitch on Mouse Y of a Keyboard + Mouse controller, recorded live in PadForge 5.2.1 in 1 minute 31 seconds. PadForge 6 has since rebuilt the interface, so the screens differ from the steps on this page. The DualSense sat on the desk, so nothing turns or aims on screen. The narration is a generated voice, with English captions. <a href="https://padforge.org/assets/video/padforge-tutorial-gyro-and-flick-stick-transcript.txt">Read the transcript</a>.</figcaption>
+<figcaption>Calibrate Gyro and the two sensitivities on the Gyro card, the left trigger as the aim button, then Flick Stick on Mouse X and Gyro Pitch on Mouse Y of a Keyboard + Mouse controller, and Flick Time, recorded live in PadForge 6.1.0 in 1 minute 33 seconds. The DualSense sat still, so nothing turns or aims on screen. The narration is a generated voice, with English captions. The Sonic the Hedgehog theme's picture: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA's own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA. <a href="https://padforge.org/assets/video/padforge-tutorial-gyro-and-flick-stick-transcript.txt?v=2">Read the transcript</a>.</figcaption>
 </figure>
 
 ---
@@ -87,7 +87,7 @@ In the Upright and Wii Wheel holds the yaw lane reads a pad axis that points up.
 
 Pick **Tuned** to route the rest of the Gyro card's tuning through the motion the virtual controller reports: deadzone, horizontal and vertical sensitivity, smoothing, response curve, invert, and the reference-frame projection. The [engage gates](#engage-gates) come with it, so a slot with Easy Aim or an Aim Engage button set reports zero motion while the gate is closed. Useful when you want PadForge's curve and smoothing to land in a game that exposes only raw motion.
 
-The virtual controllers that carry motion to the game are PlayStation slots (DualShock 3, DualShock 4, DualSense), Nintendo slots on the two Switch Pro presets and the Switch 2 Pro: Full preset, and Extended slots on the Valve profiles that send native frames, every one but the plain Steam Deck Controller. The plain Switch 2 Pro and plain Steam Deck Controller presets carry no motion in their reports, and both DualShock 3 presets carry the accelerometer and the yaw gyro only. Xbox, MIDI, Keyboard + Mouse, and every other Extended profile have no motion channel. DSU still broadcasts the motion rows of slots 1 to 4 while DSU is on, whatever the preset.
+The virtual controllers that carry motion to the game are PlayStation slots (DualShock 3, DualShock 4, DualSense), Nintendo slots on the two Switch Pro presets and the Switch 2 Pro: Full preset, and Extended slots on the SInput Gamepad and on the Valve profiles that send native frames, every one but the plain Steam Deck Controller. The plain Switch 2 Pro and plain Steam Deck Controller presets carry no motion in their reports, and both DualShock 3 presets carry the accelerometer and the yaw gyro only. Xbox, MIDI, Keyboard + Mouse, and every other Extended profile have no motion channel. DSU still broadcasts the motion rows of slots 1 to 4 while DSU is on, whatever the preset.
 
 On those slots a controller with no motion sensor can send motion too. The [Motion Pitch, Yaw and Roll](../features/mappings.md#motion-pitch-yaw-and-roll) rows in the Mappings section turn a stick, a trigger, or buttons into the virtual controller's motion.
 
@@ -101,7 +101,7 @@ Calibration drift correction always applies, Raw or Tuned. The choice only gates
 
 The **Motion Steering** line tunes the **Motion Lean** input: tilt the whole controller like a wheel to drive a steering axis. **Lean Inner Deadzone** and **Lean Outer Deadzone** (0° to 179°) and **Controller Orientation** (Forward, Left, Right, Backward) live here, and the line ends with the two deadzones.
 
-Motion Lean is a normal input. Pick it from the input dropdown in the mapping table and bind it to a stick axis. Full tuning and starting values are on [Steering](https://padforge.org/docs/guides/steering/).
+Motion Lean is a normal input. Pick it from the input dropdown in the mapping table and bind it to a stick axis. It is smoothed and needs about four seconds for most of a quick tilt, while **Gyro Tilt X** follows at once on a controller with a gyroscope. Full tuning and starting values are on [Steering](https://padforge.org/docs/guides/steering/).
 
 ---
 
@@ -256,6 +256,10 @@ Above the threshold the gyro signal passes through. Below it the gyro output goe
 
 The threshold reads the stick's raw deflection, before the stick's own deadzone. So you can set the gyro-engage threshold lower than the stick deadzone. A tiny stick nudge the game itself ignores still arms the gyro.
 
+A virtual controller without that stick (Keyboard + Mouse, MIDI, or an Extended controller with fewer sticks) goes by the stick of the gamepad you hold. When no assigned gamepad has the stick either, the gate stays open.
+
+The stick is read after the mappings, so a gyro mapped to the same stick counts as deflection too and holds its own gate open until the turn slows down. For a clean stop, set **Engage Stick** to the other stick, or use the **Aim Engage Button**.
+
 ### Engage Stick / Engage Direction
 
 Two dropdowns under the Easy Aim threshold pick what deflection arms the gyro.
@@ -317,7 +321,7 @@ Toggle state resets to off on a profile switch or app restart. It isn't saved be
 | Gyro On | When the gyro works on that layer. Base offers **Always On** (the default), **While Held**, **While Not Held** and **Toggle on Each Press**. A shift layer adds **Same as Base**, its default, which follows Base. |
 | Gyro On Buttons | Shown for While Held, While Not Held and Toggle on Each Press. A list of buttons, each with a check box. The checked buttons are read on any controller of the slot. |
 | Needs | Shown with Gyro On Buttons. **Any Button** (the default) turns the gyro on with one checked button held, **Every Button** only with all of them held. |
-| Re-Center When Gyro Turns On | Off by default. Takes the controller's pose as the resting point each time the gyro turns on, the way the [Gyro Recenter](macros.md#gyro-recenter) macro action does. |
+| Re-Center When Gyro Turns On | Off by default. Takes the controller's pose as the resting point of Gyro Lean and Gyro Tilt each time the gyro turns on. The center of Motion Lean and the turn of the Motion Pitch, Yaw and Roll rows stay. The [Gyro Recenter](macros.md#gyro-recenter) macro action resets those too. |
 
 The engaged layer's Gyro On applies, else Base's. A layer on Always On, or with no button checked, keeps the gyro on. Each layer keeps its own Toggle state. **While Not Held** is Steam's ratchet: hold the button to lift the gyro, the way you lift a mouse to bring it back to the middle of the pad.
 
@@ -331,7 +335,7 @@ A [Steam Workshop import](https://padforge.org/docs/guides/steam-workshop-import
 
 Two actions in the [macro editor](macros.md) drive gyro directly.
 
-- **Set Gyro Engaged** sets the slot's engage state, with a Toggle / On / Off mode. It OR-combines with the Aim Engage button at the evaluator, so either source can engage and both must release to disengage. Gyro On applies on top of both. Details on [Set Gyro Engaged](macros.md#set-gyro-engaged).
+- **Set Gyro Engaged** sets the slot's engage state, with a Toggle / On / Off mode. It OR-combines with the Aim Engage button at the evaluator, so either source can engage and both must release to disengage. Without an Aim Engage Button the gyro counts as engaged all the time, so the action changes nothing. Gyro On applies on top of both. Details on [Set Gyro Engaged](macros.md#set-gyro-engaged).
 - **Gyro Recenter** (new in 4.1.0) zeroes the pad's accumulated gyro aim references on press. Smoothing history clears, the Motion Lean neutral re-captures, the gravity estimate re-seeds from the controller's current pose, and the turn the [Motion Pitch, Yaw and Roll](../features/mappings.md#motion-pitch-yaw-and-roll) rows built levels. Details on [Gyro Recenter](macros.md#gyro-recenter).
 
 ---
@@ -410,7 +414,7 @@ Every mapping row whose source is a Gyro axis carries its own **Sensitivity** di
 
 Use the per-row dial when one mapping needs to feel different from the rest. A camera bind at 1.0× alongside a steering bind at 0.3× lets you keep the camera fast while taming the wheel.
 
-Since 4.1.0, rows with a continuous source also carry an **Acceleration** control (0–5). Fast motion on that row's input is amplified, slow motion passes through unchanged, and 0 keeps the response flat. On a gyro row it applies after this card's Acceleration, so the two compose. Steam Workshop imports carry Steam's mouse acceleration here on stick-hosted rows.
+Since 4.1.0, rows with a continuous source also carry an **Acceleration** control (0–5). Fast motion on that row's input is amplified, slow motion passes through unchanged, and 0 keeps the response flat. On a gyro row it applies after this card's Acceleration, so the two compose. On a **Mouse X** or **Mouse Y** row any value above 0 also caps the pointer at the speed of a 500°/s turn at 1.0×, where a row at 0 has no cap. Steam Workshop imports carry Steam's mouse acceleration here on stick-hosted rows.
 
 ---
 
@@ -516,4 +520,4 @@ Starting values only. Tune against the live rate readout and in-game feel.
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

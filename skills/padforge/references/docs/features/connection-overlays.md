@@ -29,13 +29,15 @@ A device is mapped when it is assigned to a virtual controller that exists and i
 
 Under **Unmapped Device Overlay**, **Device Kinds** picks the kinds it names, by the Devices page's groups: **Gamepad**, **Joystick**, **Wheel**, **Keyboard**, **Mouse** and **Other**. A new settings file starts with Gamepad, Joystick and Wheel. With no kind picked, it names no device.
 
+One note has no row here: **Watching this PC: Sam (iPhone)**, when a device starts to watch through [Remote Play](remote-play.md). No switch turns it off.
+
 Every setting on the page is saved in the profile, so each game's profile keeps its own. A settings file from before the **Controllers On or Off** row turns it on only if one of the other overlays was on.
 
 ## Duration and Output
 
 | Setting | What it does | Default |
 |---|---|---|
-| **Duration** | How long the profile, controller and device overlays stay, 1 to 10 seconds. A disconnect stays twice as long. The Shift Layer Flyout stays as long as its layer sets. | 2 seconds |
+| **Duration** | How long the profile, controller and device overlays stay, 1 to 10 seconds. A disconnect stays twice as long, and so does Remote Play's note. The Shift Layer Flyout stays as long as its layer sets. | 2 seconds |
 | **Output** | Where the overlays show: **PadForge’s Window**, **RivaTuner** or **Both**. | PadForge’s Window |
 
 The Menu Overlay always shows in PadForge's window, whatever **Output** says. **Reset All** on the card puts both back to their defaults. A change of PadForge's language keeps the **Output** choice.
@@ -54,7 +56,7 @@ The Menu Overlay always shows in PadForge's window, whatever **Output** says. **
 
 A connect names each virtual controller as the interface does, such as **Virtual Controller 2**, several joined as the language joins a list. Unused devices of different kinds that connect together show the plain controller icon. The **Controllers On or Off** overlay reads **Virtual Controllers Enabled** or **Virtual Controllers Disabled** for the Duration.
 
-A device is named as the Devices page names it. The overlays count each device that a person plugs in or that a plugin, a script, an assistant, the Test Controller or a replay adds. The Unmapped Device Overlay leaves out a device hidden with **Hide from List**. Other rows PadForge or an extra feeds, such as Twitch Chat, voice phrases, Game Telemetry, the Web Controller and Remote Link, raise no overlay, and neither do PadForge's own virtual controllers.
+A device is named as the Devices page names it. The overlays count each device that a person plugs in or that a plugin, a script, an assistant, the Test Controller or a replay adds. The Unmapped Device Overlay leaves out a device hidden with **Hide from List**. Other rows PadForge or an extra feeds, such as Twitch Chat, voice phrases, Game Telemetry, the Web Controller, Remote Play and Remote Link, raise no overlay, and neither do PadForge's own virtual controllers.
 
 ### When an overlay shows
 
@@ -85,7 +87,7 @@ With **RivaTuner** or **Both**, PadForge hands its lines to RivaTuner Statistics
 - A shift layer set to stay is read back from RivaTuner once a second and written again when RivaTuner lacks it, so the line shows once RivaTuner starts and again after RivaTuner restarts.
 - RivaTuner takes text in the PC's system code page. A letter outside it, such as a Japanese name on a PC set to English, shows as a question mark.
 
-With **RivaTuner** alone, PadForge's window stays hidden, and each overlay keeps its time, so the device overlays still take turns.
+With **RivaTuner** alone, PadForge's window stays hidden, and each overlay keeps its time, so the device overlays still take turns. Remote Play's note is the one exception. It shows in PadForge's window too, except over a game in exclusive fullscreen.
 
 The RivaTuner output was checked live with RivaTuner 7.3.7 drawing over the desktop. No game in exclusive fullscreen was run with it, and no RivaTuner whose shared memory is older than 2.21.
 
@@ -103,4 +105,4 @@ An expression that reads a connection stays false until PadForge has listed the 
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

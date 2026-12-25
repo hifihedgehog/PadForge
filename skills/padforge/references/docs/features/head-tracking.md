@@ -15,7 +15,7 @@ Open **Extras** in the sidebar and click the **Head Tracking** tile. Under **Sou
 
 The page's own switch, **Head Tracking**, is on while any of the three is on. Turned off, it remembers which were on, and turned on again it brings those back. The first time, it turns on UDP and FreeTrack, and the headset input waits to be chosen, since it opens an OpenXR session. The reset beside it turns all three off. The tile's switch in the Extras catalog is the same switch.
 
-<!-- SCREENSHOT: extras-head-tracking -->
+<!-- SCREENSHOT: dashboard-head-tracking -->
 ![The Head Tracking page in Extras: its switch, the status line with Set Neutral, Sources and Range](https://padforge.org/docs/images/dashboard-head-tracking.png)
 
 | Control | Where | Default | Range | Notes |
@@ -133,4 +133,4 @@ Nothing here has run against a live OpenTrack yet. The wire formats come from Op
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

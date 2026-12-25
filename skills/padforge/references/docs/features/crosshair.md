@@ -22,7 +22,7 @@ Each crosshair has a card. Its head names it, **Crosshair 1**, **Crosshair 2** a
 |---|---|
 | **Running** | The crosshair is on the screen. |
 | **Stopped** | The crosshair is off, or the engine is not running. |
-| **No picture to show** | A **Picture** crosshair whose file is missing or cannot be read. |
+| **No picture to show** | A **Picture** crosshair whose file is missing, cannot be read or is too large. |
 | **Off its display** | The offset puts all of the crosshair outside its display. |
 
 The status follows a display that is plugged in or out, or that changes its resolution: a crosshair that a change pushes off its display, or brings back onto it, says so.
@@ -78,7 +78,7 @@ The crosshair marks the display's center rounded to a whole pixel, plus the offs
 
 | Row | What it does |
 |---|---|
-| **Picture** | The file's name, or *No picture chosen*, and **Browse…** to choose one. PNG, GIF, BMP, ICO, TIFF, JPEG and WebP are listed, and any other picture Windows reads works too. Transparency is kept. An icon or TIFF that holds several pictures shows its largest. A chosen picture starts at its own size. |
+| **Picture** | The file's name, or *No picture chosen*, and **Browse…** to choose one. PNG, GIF, BMP, ICO, TIFF, JPEG and WebP are listed, and any other picture Windows reads works too. Transparency is kept. An icon or TIFF that holds several pictures shows its largest. A chosen picture starts at its own size. The file may have 64 MB. A picture of more than 64 million pixels is made smaller to fit 8,000 by 8,000, and one of more than 256 million is not read. |
 | **Size** | Width and height in pixels, 1 to 8000 each. **Picture’s Own Size** sets them back to the picture's. The row's reset does the same, or sets 64 by 64 with no picture. |
 | **Keep Proportions** | On by default: width and height move together in the picture's own proportions. Off, the picture stretches to both. |
 
@@ -129,4 +129,4 @@ See the technical page, [Crosshair and Magnifier Internals](https://padforge.org
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

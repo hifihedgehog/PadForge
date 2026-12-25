@@ -67,7 +67,9 @@ Consent tells you which program is asking. It is no barrier against software alr
 
 ### The question card
 
-The card sits at the bottom right of the screen PadForge's window is on, above other windows. It takes no focus, so it never pulls you out of a game, and it never raises PadForge's window. Its buttons ignore clicks and keys that PadForge itself sends while a program drives it. To answer from the keyboard, use the same question in **Waiting for You** on the Automation page. An answer in either place ends the question in both.
+The card sits at the bottom right of the screen PadForge's window is on, above other windows. It takes no focus, so it never pulls you out of a game, and it never raises PadForge's window. Its buttons ignore clicks and keys that PadForge itself sends while a program drives it, and while a device of [Remote Play](remote-play.md) is a controller here or may control this PC. To answer from the keyboard, use the same question in **Waiting for You** on the Automation page. An answer in either place ends the question in both.
+
+A device that asks to watch this PC through Remote Play comes up on the same card. Its question is listed on the Remote Play page.
 
 The card shows one question at a time, with **1 of 3** while more wait, and the time left: **No answer in 1:45 counts as no.** A program may have three questions waiting, and all programs ten. It hides while a PadForge dialog is open and comes back with the time it had left.
 
@@ -84,13 +86,13 @@ At **Change Settings**, a program may change what you can change on the pages, w
 | **Listens on the network, so other devices can reach this PC.** | Turning on an extra that listens on the network. Head Tracking's switch asks only when it would start its UDP input. A profile switch that would turn such an extra on. Turning on **Switch Profiles by Game**, or adding a game to a profile's list while it is on, when a profile it could put in force holds such an extra, **Default** included, whether the extra is on or off now. Turning an extra off, or on when it is on already, never asks. |
 | **Changes a driver or HidHide, which other programs and games rely on.** | Driver installs and removals, and HidHide. |
 | **Changes which programs can read the device, through Use Only in PadForge.** | **Use Only in PadForge**. |
-| **PadForge asks you before a program does this.** | A button behind a confirm, such as a profile's **Delete**, **Clear All** and **Save Current Setup Here**, and a layer tab's **Paste Rows into Layer** and **Clear Layer Rows**. **Save Current Setup Here** names each extra that listens on the network it would put into the profile, and **Paste Rows into Layer** names each key the rows would press on a keyboard and mouse controller. |
+| **PadForge asks you before a program does this.** | A button behind a confirm, such as a profile's **Delete**, **Clear All** and **Save Current Setup Here**, and a layer tab's **Paste Rows into Layer** and **Clear Layer Rows**. **Watch** on the Remote Link and Remote Play pages, which opens the screen of [another PC](remote-play.md#in-padforges-own-window) in a window here, and that window's **Ask Again**, **Try Again** and **Watch Again**. **Save Current Setup Here** names each extra that listens on the network it would put into the profile, and **Paste Rows into Layer** names each key the rows would press on a keyboard and mouse controller. |
 
 For a setting, the card names the setting and the value it would take. For an extra that listens on the network, it names the profile that turns the extra on, as in **The profile “Racing” turns on Web Controller**. If what the change would do grows while the card waits, PadForge refuses it, and the program has to ask again.
 
 ### What only you can do
 
-Some controls no program can reach at any level: the whole Automation page, its approvals and the windows it opens, the question card, the Plugins page's own controls, the web and network switches and their cards, **Answer From Another Device** and its pairing window, the address the controller database downloads from, access codes such as the Web Controller's, the review of a problem recording and **What to Record**, the path of the settings file, and the connected mark in the title bar. A program that tries is refused, and **Activity** shows **Only you can change this**.
+Some controls no program can reach at any level: the whole Automation page, its approvals and the windows it opens, the question card, the Plugins page's own controls, the web and network switches and their cards, **Answer From Another Device** and its pairing window, the address the controller database downloads from, access codes such as the Web Controller's, what gives a device of Remote Play its rights (the answer to its question, **Resume**, **Stop and Block** and the whole **Devices** card), the click that gives your keyboard and mouse to a PC you watch, the review of a problem recording and **What to Record**, the path of the settings file, and the connected mark in the title bar. A program that tries is refused, and **Activity** shows **Only you can change this**.
 
 ---
 
@@ -106,7 +108,7 @@ This card lists each program you allowed, while it lists one. A row gives the pr
 
 ### A program's reach
 
-Each row has **Reach**: **All of PadForge**, the default, or **Only Its Own Devices and These**, which holds the program to the devices it added and the ones you tick in **Pick Devices…**. A program held this way drives and changes those devices alone. It may hold their controls and set their inputs, and change or press only what belongs to one of them, and every action of the **Commands** level is refused, such as switching profiles or stopping the engine. It still reads every device, keyboards and mice included. The row says so: **Drives its own devices and Xbox Wireless Controller. It still reads every device.** A call outside the reach is refused, and **Activity** shows **Outside the reach you set for it**. A change of reach applies to an open connection at once and lets go of holds outside it.
+Each row has **Reach**: **All of PadForge**, the default, or **Only Its Own Devices and These**, which holds the program to the devices it added and the ones you check in **Pick Devices…**. A program held this way drives and changes those devices alone. It may hold their controls and set their inputs, and change or press only what belongs to one of them, and every action of the **Commands** level is refused, such as switching profiles or stopping the engine. It still reads every device, keyboards and mice included. The row says so: **Drives its own devices and Xbox Wireless Controller. It still reads every device.** A call outside the reach is refused, and **Activity** shows **Outside the reach you set for it**. A change of reach applies to an open connection at once and lets go of holds outside it.
 
 A program on this PC can still send the one-line commands of the [command line](../reference/command-line.md) through `PadForge.Control`, as every program can, and its row says that too: **Commands from the command line still reach PadForge, as they do for every program.**
 
@@ -137,7 +139,9 @@ The first time output is held during a program's session, **Activity** shows one
 
 ## The connected mark
 
-While any program other than a plugin is connected, a small mark in the title bar, between the profile switcher and the window buttons, shows how many. It shows a globe while one of them came from the web, and a network sign while one is an [assistant on this network](assistants.md#assistants-on-this-network). Hover it to see who is connected, and click it to open Automation. It is hidden on Home and on the Automation page, where a card already names who is connected.
+While any program other than a plugin is connected, a small mark in the title bar, between the profile switcher and the window buttons, shows how many. It shows a globe while one of them came from the web, and a network sign while one is an [assistant on this network](assistants.md#assistants-on-this-network). Hover it to see who is connected, and click it to open Automation. It is hidden on the Automation page and on Home, where a card already names who is connected. Home's [first page](dashboard.md#before-the-first-controller) has no such card, so the mark shows there.
+
+Devices that watch this PC through Remote Play have a mark of their own beside it. See [See who is watching](remote-play.md#see-who-is-watching).
 
 ---
 
@@ -164,4 +168,4 @@ No program needs administrator rights to connect. A launcher, a script or an ass
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

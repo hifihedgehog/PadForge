@@ -5,16 +5,16 @@
 
 Open the address PadForge shows on its **Web Controller** page from a phone, tablet, or another networked device. The tab shows up on the [Devices](../features/devices.md) page as a real input device, ready to assign to any [slot](../features/controller-slots.md).
 
-Useful for an extra controller, a phone as a second pad, or touchscreen play on a tablet. Each page takes the colors of PadForge's [theme](https://padforge.org/docs/features/themes/) when it loads, and never the theme's picture. A page already open keeps its colors until it loads again.
+Useful for an extra controller, a phone as a second pad, or touchscreen play on a tablet. To see the PC's screen on the phone as well, use [Remote Play](../features/remote-play.md). Each page takes the colors of PadForge's [theme](https://padforge.org/docs/features/themes/) when it loads, and never the theme's picture. A page already open keeps its colors until it loads again.
 
 <figure class="pf-video">
 <video controls playsinline preload="none" width="1920" height="1080"
-       poster="/assets/video/padforge-tutorial-web-controller-poster.jpg"
-       aria-label="Video: a browser as a controller, recorded live in PadForge 5.2.1">
-<source src="https://padforge.org/assets/video/padforge-tutorial-web-controller.mp4" type="video/mp4">
-<track kind="captions" srclang="en" label="English" src="https://padforge.org/assets/video/padforge-tutorial-web-controller.vtt" default>
+       poster="/assets/video/padforge-tutorial-web-controller-poster.jpg?v=2"
+       aria-label="Video: a browser as a controller, recorded live in PadForge 6.1.0">
+<source src="https://padforge.org/assets/video/padforge-tutorial-web-controller.mp4?v=2" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="https://padforge.org/assets/video/padforge-tutorial-web-controller.vtt?v=2" default>
 </video>
-<figcaption>The server turned on, its address opened in a browser on the same PC, PadForge's certificate accepted once, the Xbox 360 layout assigned to a virtual controller and its stick dragged, recorded live in PadForge 5.2.1 in 1 minute 19 seconds. PadForge 6 has since rebuilt the interface, so the screens differ from the steps on this page. The narration is a generated voice, with English captions. <a href="https://padforge.org/assets/video/padforge-tutorial-web-controller-transcript.txt">Read the transcript</a>.</figcaption>
+<figcaption>The server turned on from its Extras page, its address opened in a browser on the same PC, PadForge's certificate accepted once, the Xbox Series layout given to a virtual controller under Used By and its stick dragged, recorded live in PadForge 6.1.0 in 1 minute 24 seconds. No phone took part, and no game ran during the take. The narration is a generated voice, with English captions. The Sonic the Hedgehog theme's picture: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA's own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA. <a href="https://padforge.org/assets/video/padforge-tutorial-web-controller-transcript.txt?v=2">Read the transcript</a>.</figcaption>
 </figure>
 
 ---
@@ -27,7 +27,7 @@ Useful for an extra controller, a phone as a second pad, or touchscreen play on 
 
 1. Open **Extras** in the sidebar and click the **Web Controller** tile, in the **More Ways to Play** group.
 2. Turn on **Enable Web Controller Server** at the top of the page, or the switch on the tile.
-3. The **Connect a Phone** card shows a QR code, three steps and the address, for example `https://192.168.1.100:8080`, with **Copy Address** beside it. When the certificate cannot be bound the address starts with `http://` instead, and a line under it says why. While the server does not serve, the address's place says why, such as a port in use.
+3. The **Connect a Phone** card shows a QR code, three steps and the address, for example `https://192.168.1.100:8080`, with **Copy Address** beside it. It is the PC's address in your home network, also while a VPN is on, and it changes by itself when the PC moves to another network. When the certificate cannot be bound the address starts with `http://` instead, and a line under it says why. While the server does not serve, the address's place says why, such as a port in use.
 4. The **Phones** card beside it names each phone connected now. With none it reads *No phones connected.*
 
 While the server is on, [Home](../features/dashboard.md) shows a Web Controller tile whose **Show QR** button opens this page.
@@ -68,17 +68,18 @@ The web controller is built into PadForge. Nothing extra to install. The phone o
 
 | Requirement | Details |
 |-------------|---------|
-| **Port** | TCP 8080 (default), set as **Web Controller Port** on the Web Controller page, under **More**. 1024 to 65535. |
-| **Firewall** | Every time the server starts, PadForge rewrites its "PadForge Web Controller" inbound rule to allow the port in use. The [plain HTTP address](#plain-http-address) gets a rule of its own, "PadForge Web Controller (HTTP)", which PadForge removes when that address stops or is set to This PC Only. Third-party firewalls may need a manual TCP allow rule for each port. |
-| **Max clients** | 16 browser tabs at once |
+| **Port** | TCP 8080 (default), set as **Web Controller Port** on the Web Controller page, under **More**. 1024 to 65535. [Remote Play](../features/remote-play.md) uses the same port and has the setting on its page too. While Remote Play is on, a profile switch leaves the port in use as it is, and the profile keeps its own for later. |
+| **Firewall** | Every time the server starts, PadForge rewrites its "PadForge Web Controller" inbound rule to allow the port in use. The [plain HTTP address](#plain-http-address) gets a rule of its own, "PadForge Web Controller (HTTP)", which PadForge removes when that address stops or is set to This PC Only. Remote Play's picture goes out on UDP at the main port's number and has a third rule, "PadForge Remote Play". Third-party firewalls may need a manual TCP allow rule for each port. |
+| **Max clients** | 16 browser tabs at once, the controllers of Remote Play included |
 
 **Can't reach the URL?**
 
 - Confirm both devices share the same Wi-Fi network
+- Scan the QR code again if the PC moved to another network, since its address changed
 - Confirm the firewall allows port 8080
 - Try a different port if 8080 is already in use. While the switch is on and the engine runs, PadForge checks the port again every 3 seconds and starts the controller once the other program lets it go
 
-Stopping PadForge stops the server.
+Stopping PadForge stops the server. The switch stops the Web Controller's pages alone: while Remote Play is on, its page stays at the same address.
 
 ---
 
@@ -119,7 +120,7 @@ The layouts whose hardware has lighting draw it on the controller itself, where 
 | **DualSense**, **DualSense Edge** | The lightbar around the touchpad, plus the player indicator row beneath it |
 | Everything else | Nothing. An Xbox pad and a Switch Pro have no lightbar, so none is drawn |
 
-Both follow whatever the slot is doing, so a game that drives the lightbar drives it here too, and the indicator row lights the same symmetric pattern a DualSense shows: one LED in the middle for player one, the outer pair for player two, outward from there.
+The lightbar follows the phone's own **Lighting** card. A color that a game sets does not reach the phone. The indicator row shows the controller's number in the symmetric pattern of a DualSense: one LED in the middle for player one, the outer pair for player two, outward from there. Another **Player Pattern** does not reach it.
 
 A web DualShock 4 or DualSense is configurable from the controller page's **Lights & Sound** section exactly like a physical one (see [Lighting](../features/lighting.md)). Pick a color, a mode, or an animation and the phone shows it. Animated modes run the same engine the hardware pads use rather than a still approximation of it.
 
@@ -164,7 +165,7 @@ A control keeps its shape on any screen. Its size is measured against the screen
 
 A pad can be played held sideways or upright. It keeps one arrangement for each way of holding the screen. The first edit made on a screen held the other way gives the pad its own arrangement for it, and **Auto-fit**, shown while the pad has both, gives that arrangement up and fits the other one again. A pad saved before PadForge 6.0.0 has no screen shape stored, and the page works one out from its round controls.
 
-Saved pads live in PadForge's own settings file beside the executable, machine-wide rather than inside a profile, and each one gets its own tile under **More Layouts** on the home page. A saved pad shows up on the [Devices](../features/devices.md) page under its own name, and its shape follows its widgets: a pad built from two buttons and a stick offers exactly that in the mapping picker.
+Saved pads live in PadForge's own settings file beside the executable, machine-wide rather than inside a profile, and each one gets its own tile under **More Layouts** on the home page. PadForge keeps 64 pads at most. Past that the builder says **No room for another pad. Delete one first**. A saved pad shows up on the [Devices](../features/devices.md) page under its own name, and its shape follows its widgets: a pad built from two buttons and a stick offers exactly that in the mapping picker.
 
 ![The custom controller builder](https://padforge.org/docs/images/web-custom.png)
 
@@ -201,9 +202,9 @@ Pick **Web Menus** on the home page and the phone shows a slot's [Touch Grid men
 
 1. Open **Web Menus** on the phone. It shows up on the [Devices](../features/devices.md) page as **Web Menus 1**.
 2. Assign it to the slot whose menus you want, the same way as any controller. Until then the page says **Not on a slot**. The phone has no buttons or sticks of its own, so assigning it beside the slot's controller adds nothing but its tiles.
-3. In that controller's **Macros & Menus** section, select each Touch Grid menu the phone should show and turn on **Show on Web Controller**, under the menu's **More** fold. The switch appears on Touch Grid menus, and on a Radial Ring menu only while it is still on from the menu's time as a Touch Grid, so it can be turned off. Until one is on, the page says **No menus to show**.
+3. In that controller's **Macros & Menus** section, select each Touch Grid menu the phone should show and turn on **Show on Web Controller**, under the menu's **More** fold. The switch appears on Touch Grid menus, and on a Radial Ring menu only while it is still on from the menu's time as a Touch Grid, so it can be turned off. Until one is on, the page says **No menus to show** and where the switch is.
 
-Each marked menu is one page, and a tab strip across the top switches between them. A phone assigned to several slots shows the pages of every slot, and each tab then names its slot.
+Each marked menu is one page, and a tab strip across the top switches between them. A tile set to [Open Menu](#what-a-tap-does) switches pages too. A phone assigned to several slots shows the pages of every slot, and each tab then names its slot by the number PadForge shows for it.
 
 ### What a tap does
 
@@ -213,7 +214,9 @@ A tile held through a profile switch stops firing until it is tapped again, so t
 
 A tile whose cell names a **Toggle** macro lights while that macro is on, whether the tile turned it on or the macro's own trigger did.
 
-The PC's menu overlay stays hidden for phone taps. A tap presses a cell without hovering it, so nothing appears over the game.
+A tile whose cell has the [Open Menu](menus.md#open-menu-cells) action turns the phone to the other menu's page as you touch it, when that menu is one of the phone's pages. Nothing opens on the PC then. Any other menu of the slot opens on the PC, where the slot's controllers steer it. A tile can bring up the [On-Screen Keyboard](https://padforge.org/docs/features/on-screen-keyboard/) this way.
+
+The PC's menu overlay stays hidden for phone taps. A tap presses a cell without hovering it, so nothing appears over the game unless the tile opens a menu on the PC.
 
 ### Which menus show
 
@@ -223,7 +226,7 @@ A menu appears on the phone when all of these hold:
 - Its device scope is any device, or this phone.
 - Its **Layer** is **Any Layer** or **Base**, or it names the shift layer that is active right now. The pages follow the layer as it changes.
 
-A tile shows its cell's icon and, when the menu's **Show Labels** is on, its label. An emoji icon draws in color on the phone. Icon package entries and image files draw as pictures, fetched by an opaque token, so the page never learns a file's path. The grid takes the overlay's shape: 4 cells make 2 × 2, 12 make 4 × 3.
+A tile shows its cell's icon and, when the menu's **Show Labels** is on, its name, or what the cell does where it has neither a name nor an icon. An emoji icon draws in color on the phone. Icon package entries and image files draw as pictures, fetched by an opaque token, so the page never learns a file's path. The grid takes the overlay's shape: 4 cells make 2 × 2, 12 make 4 × 3.
 
 ### Profiles from the phone
 
@@ -240,7 +243,7 @@ The page can read the phone's own gyroscope and accelerometer and stream them to
 
 Browsers only hand out sensor readings over a secure connection. PadForge binds a self-signed certificate and serves the controller over **HTTPS** whenever that binding succeeds, which needs PadForge running elevated. If the binding fails it falls back to plain HTTP, and everything except the phone sensors and Browser Gamepad's keep-the-screen-on request still works. The **Connect a Phone** card then says why under the address. When another program's certificate holds the port, choosing another port brings HTTPS back.
 
-Because the certificate is self-signed, the phone shows a one-time warning the first time it connects. Accept it and the connection is remembered.
+Because the certificate is self-signed, the phone shows a warning the first time it connects. Accept it and the browser remembers that for a while, Chrome for a week. [The warning in your browser](../features/remote-play.md#the-warning-in-your-browser) has the steps for each browser.
 
 Motion is off until you ask for it. When the page is served over HTTPS and the browser exposes the sensors, a **Motion** button appears in the bottom right corner of any gamepad layout. It turns ember while motion is sent. Tap it to start streaming and tap it again to stop. Browsers that ask permission for the sensors, Safari on iOS among them, ask on that tap, so there the button is required, not optional. The Touchpad page has no motion button.
 
@@ -251,6 +254,8 @@ The **QR code** on the Connect a Phone card gets the phone to the right address 
 ## Plain HTTP address
 
 Some browsers refuse PadForge's self-signed certificate outright, and a tunnel or reverse proxy that reaches the PC from outside brings a certificate of its own. For both, the Web Controller page can serve a second address over plain HTTP, on its own port, beside the main one. The main address does not change.
+
+A tunnel or proxy belongs on the plain address. The main one asks for no code, so it refuses a page of another website that tries to save a pad or play through your browser. A proxy in front of it counts as another website, unless it passes on the browser's `Host` or sends it as `X-Forwarded-Host`.
 
 Turn on **Also Serve Plain HTTP** on the Web Controller page, under **More**. The plain address uses port `8081` unless you set another as **Plain HTTP Port**, and it cannot share the main address's port. While the server runs, the **Plain HTTP Address** row under it shows the address with **Copy Address** and its own QR code, or why the address is not served.
 
@@ -281,6 +286,8 @@ Browsers expose the motion sensors only over HTTPS, so a layout opened on the pl
 
 Plain HTTP is unencrypted. Anyone who can watch the network sees the input and the access code. Across the internet, use a tunnel or proxy that adds HTTPS.
 
+[Remote Play](../features/remote-play.md) opens on the plain address too, at `/play?code=` and the access code, while the Web Controller is on. A browser gets no key there to be recognized by, so PadForge asks about the device each time, and **New Code** ends its picture. A tunnel or proxy carries that page and not the picture, which goes straight from the PC to the device.
+
 The [Browser Gamepad](#browser-gamepad-a-controller-paired-to-the-phone) page's request to keep the screen on needs HTTPS as well, and a browser that blocks cookies loads the first page and nothing after it.
 
 ## Touch controls
@@ -305,7 +312,7 @@ The web controller stays connected for instant input. Updates send the moment yo
 
 **Latency:** a Wi-Fi hop costs more than a wired controller does. Fine for casual, puzzle, and platform games. Fast competitive play may feel a touch less responsive.
 
-**Reconnection:** each browser tab keeps a persistent pad ID. A brief disconnect (phone screen lock) does not change the device identity or slot assignment. No reassignment needed.
+**Reconnection:** each browser tab keeps a persistent pad ID. A brief disconnect (phone screen lock) does not change the device identity or slot assignment. No reassignment needed. Of the web controllers that are offline and that you never named, set up or assigned, PadForge keeps the 64 seen last on the Devices page.
 
 ---
 
@@ -339,6 +346,7 @@ The refresh works around an iOS Safari bug. On iOS, the connection fails on the 
 ## Related pages
 
 - [Home](../features/dashboard.md): the Web Controller tile while the server is on.
+- [Remote Play](../features/remote-play.md): the PC's picture and sound in the same browser, with a controller over it.
 - [Devices](../features/devices.md): see the web controller's row and assign it to a slot.
 - [Twitch Chat](../features/twitch-chat.md): the controller picture for an OBS browser source.
 - [Controller Slots](../features/controller-slots.md): create a virtual controller for the web controller to feed.
@@ -347,4 +355,4 @@ The refresh works around an iOS Safari bug. On iOS, the connection fails on the 
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

@@ -9,12 +9,12 @@ Each slot has its own macro list. Open a controller, go to its **Macros & Menus*
 
 <figure class="pf-video">
 <video controls playsinline preload="none" width="1920" height="1080"
-       poster="/assets/video/padforge-tutorial-macros-poster.jpg"
-       aria-label="Video: a chord macro and a Text Block macro, recorded live in PadForge 5.2.1">
-<source src="https://padforge.org/assets/video/padforge-tutorial-macros.mp4" type="video/mp4">
-<track kind="captions" srclang="en" label="English" src="https://padforge.org/assets/video/padforge-tutorial-macros.vtt" default>
+       poster="/assets/video/padforge-tutorial-macros-poster.jpg?v=2"
+       aria-label="Video: a chord macro and a Text Block macro, recorded live in PadForge 6.1.0">
+<source src="https://padforge.org/assets/video/padforge-tutorial-macros.mp4?v=2" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="https://padforge.org/assets/video/padforge-tutorial-macros.vtt?v=2" default>
 </video>
-<figcaption>A chord macro, both shoulder buttons sending Ctrl+Shift+Esc, and a Text Block macro on D-pad up that types a message, recorded live in PadForge 5.2.1 in 1 minute 11 seconds. PadForge 6 has since rebuilt the interface, so the screens differ from the steps on this page. Neither macro was fired during the take. The narration is a generated voice, with English captions. <a href="https://padforge.org/assets/video/padforge-tutorial-macros-transcript.txt">Read the transcript</a>.</figcaption>
+<figcaption>A chord macro, both shoulder buttons sending Ctrl+Shift+Esc, and a Text Block macro on D-pad up that types a message, made in the Macros & Menus section and recorded live in PadForge 6.1.0 in 1 minute 26 seconds. Neither macro was fired during the take. The narration is a generated voice, with English captions. The Sonic the Hedgehog theme's picture: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA's own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA. <a href="https://padforge.org/assets/video/padforge-tutorial-macros-transcript.txt?v=2">Read the transcript</a>.</figcaption>
 </figure>
 
 ---
@@ -69,10 +69,13 @@ An Assigned Devices trigger does not have to name a specific device. Entries pic
 ### Record a trigger
 
 1. Click the record icon (tooltip **Record Trigger**).
-2. Hold the buttons you want.
-3. Push a stick or pull a trigger past the threshold to add an axis input.
-4. Tap a D-pad direction to add a hat input.
-5. Click the icon again (tooltip **Stop**) when the inputs you want are listed. Recording also stops on its own 5 seconds after it starts.
+2. Push a stick or pull a trigger past the threshold if the combination needs one. It stays once it is listed.
+3. Hold the buttons and the D-pad direction you want, all at the same time.
+4. Recording stops 5 seconds after it starts, or when you click the icon again (tooltip **Stop**). That click is not recorded, even from a mouse assigned to the slot.
+
+Buttons and D-pad directions count as you held them together, however unevenly you let go. The first press after all of them are up starts a new combination.
+
+On **Assigned Devices**, recording also hears a MIDI device: its notes, its pedals, faders and knobs, and an endless encoder's steps. All but the notes stay once they are listed.
 
 ### Trigger input types
 
@@ -80,7 +83,7 @@ An Assigned Devices trigger does not have to name a specific device. Entries pic
 |---|---|
 | Button | Pressed buttons go into the combo. LB + A means both held. |
 | Axis | Fires when the stick or trigger crosses the threshold. Each **Assigned Devices** axis entry has its own **Invert**, **Half**, **Bidirectional**, and **Deadzone** options, the same set the merge-mapping editor uses on axis-to-button sources. **Half** by itself picks one side of center (Invert flips which side). **Half** plus **Bidirectional** fires past the deadzone on either side. This lets you bind separate macros to left-stick-left and left-stick-right, or one macro to "deflected past N percent in any direction". |
-| D-pad / POV hat | Fires when the hat matches the recorded direction. The match is a 45-degree sector centered on that direction, so an 8-way D-pad's diagonal does not count as Up. |
+| D-pad / POV hat | Fires when the hat matches the recorded direction. On **Assigned Devices** the match is a 45-degree sector centered on that direction, so an 8-way D-pad's diagonal does not count as Up. On the **Virtual Controller** a diagonal counts as both of its directions. |
 | Analog keyboard key | Fires when the key is pressed past its entry's **Deadzone**, 50% unless you set it. Each key entry has its own, so two macros on one key can be a soft press and a full press. See [Analog Keyboards](https://padforge.org/docs/features/analog-keyboards/). |
 
 A mixed example: LB + Right Stick X (Positive) + D-pad Up. All three must hold for the macro to fire.
@@ -93,7 +96,7 @@ When the trigger has a **Virtual Controller** axis, a **Threshold** slider appea
 - **Any** measures a stick's push from the middle in either direction, as a percent of that half.
 - A trigger is measured from rest whatever the direction, so 50 percent fires at a half pull.
 
-**Assigned Devices** axis entries do not use this slider. Each one carries its own per-entry **Invert**, **Half**, **Bidirectional**, and **Deadzone** controls instead.
+**Assigned Devices** axis entries do not use this slider. Each one carries its own per-entry **Invert**, **Half**, **Bidirectional**, and **Deadzone** controls instead. A stick you pick from **Add from List** comes with **Half** on, as a recorded one does, and counts from half of its way right or down. **Invert** takes the other side. A trigger comes with the whole pull.
 
 ### Gesture triggers
 
@@ -242,7 +245,7 @@ Click **Add Action** to add a Button Press step, then pick its kind from the **T
 | **Lightbar & LEDs** | Set Lightbar Color, Clear Lightbar Override, Set Lightbar Mode, Cycle Lightbar Modes, Set Guide LED Brightness, Set Chroma Color, Set Key Colors, Clear Key Colors, Show Dreamcast Screen, Show Keyboard Screen, Keyboard Screen Mode, Stopwatch, Pan Keyboard Screen Picture |
 | **Sound & Volume** | Play Sound, Stop Sounds, System Volume, App Volume, Raise Headphone Volume, Lower Headphone Volume |
 | **Motion & Pointer** | Set Gyro Engaged, Gyro Recenter, Set Pointer Mode, Cycle Pointer Modes |
-| **Layers & Overlays** | Switch Layer, Toggle Touchpad Overlay, Toggle Screen Overlay, Toggle Crosshair, Toggle Magnifier, Magnifier (While Held), Toggle Touch Controller, Show Touch Controller Pad, Touch Controller (While Held) |
+| **Layers & Overlays** | Switch Layer, Open Menu, Toggle Touchpad Overlay, Toggle Screen Overlay, Toggle Crosshair, Toggle Magnifier, Magnifier (While Held), Toggle Touch Controller, Show Touch Controller Pad, Touch Controller (While Held) |
 | **System & Apps** | Profile Shortcut, Problem Recording, Run Program, Voice Listen (While Held), Disconnect Controller |
 
 ### Button Press / Button Release
@@ -323,6 +326,19 @@ A stick example: trigger the macro on the left stick's Y axis with **Half** and 
 
 Each fire performs the next tap in the **Steps** list and advances. With **Wrap** on, the list restarts after the last step. With it off, firing stops at the end. Imported Steam configs use it for their cycle bindings.
 
+**Steps** is a line of text. A comma stands between two steps, a plus sign between the parts of one step. `K:49,K:50,W:1+M:0` taps the 1 key on the first fire and the 2 key on the second. The third scrolls up one notch and clicks the left button.
+
+| Part | What it does |
+|---|---|
+| `K:49` | Taps a key by its Windows virtual-key number. 48 to 57 are the digits, 65 to 90 the letters. |
+| `M:0` | Clicks a mouse button: 0 left, 1 right, 2 middle, 3 X1, 4 X2. |
+| `W:1` | Scrolls up by that many notches. `W:-1` scrolls down. |
+| `H:1` | Scrolls right by that many notches. `H:-1` scrolls left. |
+| `B:4096` | Presses controller buttons by their XInput number: 4096 is A, 8192 B, 16384 X, 32768 Y. |
+| `A:6:32767` | Moves an axis. 1 and 2 are the left stick's X and Y, 3 and 4 the right stick's, 5 and 6 the left and right trigger. The second number is the position, up to 32767. |
+
+A key and a click go down and up at once. Buttons and axes are held for 50 ms. On an Extended or a Nintendo controller the `B` and `A` parts do nothing.
+
 ### Profile Shortcut
 
 Does what a [profile shortcut](profiles.md) does. The **Profile Shortcut** list picks **Specific Profile**, **Next Profile**, **Previous Profile**, **Show or Hide PadForge** or **Turn Virtual Controllers On or Off**. Specific Profile adds a box for the profile's name, matched without regard to case. A name no profile has does nothing. The action runs once and the macro moves on.
@@ -370,6 +386,8 @@ Adds a signed percent on top of what the mapping already wrote to the axis, ever
 ### Set Axis (Latched)
 
 Holds the axis at the value until released, surviving Combo Breaks. Firing another latched step on the same axis replaces the value, so latched steps separated by Combo Breaks build a press-by-press ladder: walk on the first press, jog on the second, sprint on the third. **Release Axis Latches** returns the axis to physical control.
+
+On **On Short Press**, and on **On Single Press** when the button is already up, the value ends with the sequence, because no release follows that could end it. The same axis is let go in the other macros of the controller too. Use **On Press** for a ladder.
 
 ### Release Axis Latches
 
@@ -422,7 +440,7 @@ Same as System Volume, but it drives one app in the Windows audio mixer.
 
 ### Raise Headphone Volume / Lower Headphone Volume
 
-Step the hardware volume of the controller's headset jack by 10 percentage points per fire, clamped to 0 and 100. It writes to every device on the slot, and the value is the same **Headphone Volume** the **Audio** card in the **Lights & Sound** section carries (see [Controller Audio](https://padforge.org/docs/features/controller-audio/)), so the change sticks the way any Audio-tab edit does.
+Step the hardware volume of the controller's headset jack by 10 percentage points per fire, clamped to 0 and 100. It writes to every device on the slot, and the value is the same **Headphone Volume** the **Audio** card in the **Lights & Sound** section carries (see [Controller Audio](https://padforge.org/docs/features/controller-audio/)), so the change stays the way any edit on that card does.
 
 The write goes to the pad, so the level holds with no app in the loop.
 
@@ -432,16 +450,17 @@ Play a sound file through the slot's audio output. A Sony pad or Wii Remote play
 
 - **Sound File.** The file to play (.wav, .mp3, .m4a, .aac, .wma, or .flac).
 - **Volume.** Scales the file against the slot's master volume.
-- **Loop Until Stopped.** Repeat until a **Stop Sounds** action runs, or until the trigger's release ends a run that repeats until release (the **Until Release** repeat mode, or the Turbo and Toggle fire modes). One-shots play to the end.
+- **Loop Until Stopped.** The sound repeats until a **Stop Sounds** action runs or its macro lets go of it. A **While Held** macro lets go at the release, and so do the repeat mode **Until Release** and the Turbo and Toggle fire modes. An **Always** macro lets go when its layer closes. An **On Press** macro that runs once does not let go, so give it a **Stop Sounds**. Turning the macro off ends the loop as well. One-shots play to the end.
 
 **Stop Sounds** ends every macro sound on the slot. Pair it with a looping Play Sound to stop it from another macro. See [Controller Audio](https://padforge.org/docs/features/controller-audio/) for how sounds route to the selected controller, the **Output Path** setting, and sound packages.
 
 ### Mouse Move
 
-Map an axis to cursor movement. Updates every frame.
+Moves the pointer with an axis, faster the further you push it.
 
-- **Sensitivity** (1 to 100). Pixels per frame at full deflection. 10 to 15 is a good start.
+- **Sensitivity** (1 to 100). Each step of it is about 1,000 pixels a second at full deflection, at every polling rate. Start with 1 to 3. The default of 10 crosses a 1920-pixel screen in a fifth of a second.
 - With the Virtual Controller source, X axes move horizontally and Y axes move vertically. With the Assigned Devices source the picked device axis always moves the cursor horizontally.
+- A stick moves the cursor both ways. A trigger moves it one way, from a standstill at rest to full speed at the full pull.
 - Sub-pixel accumulation keeps the cursor smooth at low sensitivity.
 
 ### Mouse Button Press / Mouse Button Release
@@ -454,10 +473,10 @@ Each fire latches or unlatches a mouse button. A latched button stays held until
 
 ### Mouse Scroll
 
-Map an axis to scroll wheel movement. Updates every frame.
+Turns the scroll wheel with an axis, faster the further you push it.
 
-- **Sensitivity.** Scroll units per frame at full deflection. 3 to 5 is a good start.
-- Stick Y scrolls in both directions. Triggers scroll one way.
+- **Sensitivity** (1 to 100). Each step of it is 1,000 wheel notches a second at full deflection, at every polling rate. Set it to 1 and push gently. For slower scrolling, map the stick to the **Scroll** row of a Keyboard + Mouse controller. Full deflection turns the wheel at about 33 notches a second there.
+- A stick scrolls both ways. A trigger scrolls one way.
 
 ### Mouse Wheel Tick
 
@@ -516,14 +535,14 @@ Two hold modes:
 - **Reactive (Fade).** Run at full brightness, then fade to black over the Fade window. Good for damage flashes and kill confirms.
 - **Sticky (Hold).** Hold the color at full brightness until a **Clear Lightbar Override** action or a fresh override replaces it. Good for armed / disarmed markers.
 
-It takes effect on DualShock 4, DualSense, and DualSense Edge lightbars, the PS Move sphere, and the mice, keyboards and vendor rows the slot lights from their [Lighting](../features/lighting.md#mice-keyboards-and-vendor-rows) tabs.
+It takes effect on DualShock 4, DualSense, and DualSense Edge lightbars, the PS Move sphere, and the mice, keyboards and vendor rows the slot lights through its [Lighting](../features/lighting.md#mice-keyboards-and-vendor-rows) card.
 
 ### Set Chroma Color
 
 <!-- SCREENSHOT: macro-set-chroma-color -->
 ![The Set Chroma Color action editor with its Duration and color](https://padforge.org/docs/images/macro-set-chroma-color.png)
 
-Paints one color for the action's **Duration** on the Razer mice, keyboards and keypads assigned to the macro's virtual controller. The color wins over every virtual controller's [Lighting](../features/lighting.md) settings, whether or not a device's **Control This Device’s Lighting** is on. While Razer Synapse runs, the color goes through Synapse, which lights each kind of device all at once, so it also lands on every other Razer device of the same kind, and with the **Razer Chroma** row assigned to that virtual controller it paints every Razer device. While Synapse is closed, it paints the assigned Razer devices PadForge lights on its own. When the action ends, each device goes back to the color a Lighting tab or a vendor row sets, or to its own lighting. On a virtual controller with no Razer device and no Razer Chroma row assigned, the action paints nothing.
+Paints one color for the action's **Duration** on the Razer mice, keyboards and keypads assigned to the macro's virtual controller. The color wins over every virtual controller's [Lighting](../features/lighting.md) settings, whether or not a device's **Control This Device’s Lighting** is on. While Razer Synapse runs, the color goes through Synapse, which lights each kind of device all at once, so it also lands on every other Razer device of the same kind, and with the **Razer Chroma** row assigned to that virtual controller it paints every Razer device. While Synapse is closed, it paints the assigned Razer devices PadForge lights on its own. When the action ends, each device goes back to the color a Lighting card or a vendor row sets, or to its own lighting. On a virtual controller with no Razer device and no Razer Chroma row assigned, the action paints nothing.
 
 To hold the color for as long as the trigger is held, use **While Held** with **Until Release** and a long **Duration**. When two macros paint at once, the one lower in the list wins, so put a full-press macro below its soft-press twin. When macros on two virtual controllers paint the same kind of Razer device, the smaller player number wins.
 
@@ -671,6 +690,20 @@ Jumps the slot to a chosen [shift layer](shift-layers.md) in one fire. The dropd
 - Renaming a layer updates the action. An action that names a deleted layer does nothing.
 - Scope the macro to a layer with the **Layer** dropdown to make one button jump somewhere different on each layer. The activator dialog's **Only While in Layer** setting does the same for activators without a macro.
 
+### Open Menu
+
+Opens one of the slot's [menus](menus.md). Pick it under **Menu**. A new step starts on **None** and opens nothing.
+
+<!-- SCREENSHOT: macro-open-menu -->
+![A macro's Open Menu step with the list of the controller's menus open](https://padforge.org/docs/images/macro-open-menu.png)
+
+- The menu opens as if its **Opens With** had been pressed, and any other menu open on the slot closes without firing. The table under [Open Menu cells](menus.md#open-menu-cells) says what closes the new one.
+- The action only opens. A menu that is open already stays as it is.
+- After a **Switch Layer** action, it can open a menu of the new layer.
+- A **Hotbar** shows on every controller that can use it, and the first one you use keeps it.
+- Nothing opens when the menu was removed, is switched off or is on a layer that is not active, or when no connected controller on the slot has the stick, touchpad or buttons it is steered with. A **Keyboard** menu needs no controller, but a slot fed by a [Remote Link](remote-link.md) peer whose devices are restricted cannot open one.
+- Renaming the menu updates the action. A copy of the macro on another controller opens the menu of the same **Style** and name there. Where that controller has none, **Menu** reads, for example, **Menu 3 (no such menu)** and the action opens nothing.
+
 ### Set Gyro Engaged
 
 Drives the slot's macro gyro-engage bit, OR-combined with the [Gyro](gyro.md) card's **Aim Engage Button** at the evaluator. Three modes:
@@ -682,6 +715,8 @@ Drives the slot's macro gyro-engage bit, OR-combined with the [Gyro](gyro.md) ca
 | **Off** | Forces the bit false. |
 
 Per slot, volatile (resets on profile switch and app restart). Lets a macro hold gyro on for one trigger pull then release it without rebinding the engage button. Combines with the Aim Engage button via OR. Either source can engage. Both must release to disengage.
+
+Without an **Aim Engage Button** the gyro counts as engaged all the time, so this action changes nothing. To turn the gyro on from macros alone, set the **Aim Engage Button** to an input you never press.
 
 ### Gyro Recenter
 
@@ -754,8 +789,8 @@ Quick melee combo:
 
 Stick-to-mouse aiming (Always mode):
 
-1. Mouse Move: Right Stick X, sensitivity 15
-2. Mouse Move: Right Stick Y, sensitivity 15
+1. Mouse Move: Right Stick X, sensitivity 2
+2. Mouse Move: Right Stick Y, sensitivity 2
 
 ---
 
@@ -767,12 +802,12 @@ Stick-to-mouse aiming (Always mode):
 |---|---|
 | **Once** | Runs one time. |
 | **Fixed Count** | Runs N times in a row. |
-| **Until Release** | Loops while the trigger is held and stops on release. Unavailable with **On Short Press**. |
+| **Until Release** | Loops while the trigger is held and stops on release. Unavailable with **On Short Press** and **On Release**. |
 | **Until Next Press** | Loops until the trigger is pressed again. The press that started the run does not count, and releasing it changes nothing. The press that ends the run does nothing else, and the macro cannot start again until the trigger is released. A closed layer also ends the run. |
 
 Fixed Count, Until Release and Until Next Press all have a **Delay** in milliseconds between runs.
 
-In the Toggle and Turbo fire modes, the Repeat section hides. Those modes repeat until release on their own, and their pacing is the inline **Interval** field beside the fire mode. On Short Press keeps the section but disables **Until Release**, because the trigger is already released when the macro fires and an until-release loop can never run. **Fixed Count** still works there.
+In the Toggle and Turbo fire modes, the Repeat section hides. Those modes repeat until release on their own, and their pacing is the inline **Interval** field beside the fire mode. On Short Press and On Release keep the section but disable **Until Release**, because the trigger is already released when such a macro fires. **Fixed Count** still works there.
 
 Turbo fire: While Held plus Until Release, Button Press A (50 ms), repeat delay 50 ms. A presses every 100 ms (about 10 times a second) while held.
 
@@ -787,11 +822,11 @@ On by default. The trigger's inputs are stripped before the game sees them, so t
 | On (default) | Macro output only. LB + RB are hidden. |
 | Off | The trigger buttons and the macro output, both. |
 
-A keyboard key or mouse button that alone triggers a macro is also eaten before Windows delivers it, when the device has **Consume Mapped Inputs (Hooks)** on and the macro keeps this option on. A trigger of several inputs is left alone, because the hook cannot tell a chord from its first key. A consumed key is eaten on every keyboard.
+A keyboard key, a mouse button or a wheel turn that alone triggers a macro is also eaten before Windows delivers it, when the device has **Consume Mapped Inputs (Hooks)** on and the macro keeps this option on. A trigger of several inputs is left alone, because the hook cannot tell a chord from its first key. A consumed key is eaten on every keyboard. A macro that the mouse's movement triggers leaves the pointer alone. One with no actions holds the movement back, and an import makes such a macro for movement that its file unmaps.
 
 On a macro with a **Layer**, the trigger key is eaten only while that layer is engaged.
 
-Consume works for virtual controller buttons, raw device buttons, and touchpad or gyro style inputs. Assigned Devices button entries are stripped at the source, before mapping. Axis-threshold, POV, and gesture entries are not consumed, and an Assigned Devices combo that includes an axis entry consumes nothing. Always and Custom Expression macros ignore the trigger entry list, so they never consume an Assigned Devices entry left over from another mode.
+Consume works for the virtual controller's buttons and D-pad, raw device buttons, and touchpad or gyro style inputs. Assigned Devices button entries are stripped at the source, before mapping. Axis-threshold and gesture entries are not consumed, nor is a D-pad direction of **Assigned Devices**, and an Assigned Devices combo that includes an axis entry consumes nothing. Always and Custom Expression macros ignore the trigger entry list, so they never consume an Assigned Devices entry left over from another mode.
 
 ---
 
@@ -799,7 +834,7 @@ Consume works for virtual controller buttons, raw device buttons, and touchpad o
 
 | Type | Actions | Behavior |
 |---|---|---|
-| Sequential | Button Press / Release, Key Press / Release, Mouse Button Press / Release, Mouse Wheel Tick, Nudge Cursor, Move Mouse to Position, Delay, Set Axis, Switch Layer, and every other action not in the next two rows | One at a time, top to bottom. |
+| Sequential | Button Press / Release, Key Press / Release, Mouse Button Press / Release, Mouse Wheel Tick, Nudge Cursor, Move Mouse to Position, Delay, Set Axis, Switch Layer, Open Menu, and every other action not in the next two rows | One at a time, top to bottom. |
 | Continuous | System Volume, App Volume, Mouse Move, Mouse Scroll, Repeat Key While Held, Repeat Button While Held, Repeat Axis While Held, Voice Listen (While Held), Magnifier (While Held), Touch Controller (While Held) | Every frame, all in parallel. |
 | Latched | Toggle Button, Toggle Key, Toggle Mouse Button, Toggle Axis, Toggle Wheel Scroll, Set Axis (Latched) | Fire in sequence, then the latched output persists until the next fire or a release. |
 
@@ -820,8 +855,8 @@ Always mode means there is no trigger combo. The Volume Limit prevents an accide
 
 - Fire mode: Always
 - Actions:
-  1. Mouse Move: Right Stick X, sensitivity 15
-  2. Mouse Move: Right Stick Y, sensitivity 15
+  1. Mouse Move: Right Stick X, sensitivity 2
+  2. Mouse Move: Right Stick Y, sensitivity 2
 
 Lower sensitivity gives you precision. Higher gives you speed. Pair this with the bumper recipe below for full mouse control.
 
@@ -890,7 +925,7 @@ An Extended slot carries up to 128 buttons, set in its **Buttons** field with **
 - Delays under 10 ms may not register in some games. Start at 50 ms and work down.
 - Test in the actual game. Timing needs change per title.
 - Mixing button and axis inputs in one trigger cuts down on accidental fires.
-- Mouse sensitivity 10 to 15 for cursor work. 3 to 5 for scrolling.
+- Start Mouse Move at a sensitivity of 1 to 3 and Mouse Scroll at 1.
 - Macros save per profile. Different games can have different macro lists through [Profiles](profiles.md).
 
 ---
@@ -899,7 +934,7 @@ An Extended slot carries up to 128 buttons, set in its **Buttons** field with **
 
 - Macro lightbar overrides do not override what the game writes at the packet level. A game that drives the lightbar each frame wins.
 - Macro rumble takes the stronger of the macro and game strength, so a game holding a motor at full strength masks a weaker macro pulse.
-- **Consume Trigger Buttons (Hide from Game)** strips button-shaped inputs only. An axis-threshold, POV, or gesture trigger stays visible to the game even with Consume on.
+- **Consume Trigger Buttons (Hide from Game)** strips button-shaped inputs and the virtual controller's D-pad only. An axis-threshold or gesture trigger, or a D-pad direction of **Assigned Devices**, stays visible to the game even with Consume on.
 
 ---
 
@@ -910,7 +945,7 @@ An Extended slot carries up to 128 buttons, set in its **Buttons** field with **
 - [Controller Audio](https://padforge.org/docs/features/controller-audio/): the Play Sound action, how sounds route to the selected controller, and sound packages.
 - [Devices](../features/devices.md): pick the physical device for Assigned Devices triggers.
 - [Shift Layers](shift-layers.md): the layers the macro **Layer** dropdown scopes to and the Switch Layer action jumps to.
-- [Menus](menus.md): a menu cell can name a macro and fire it.
+- [Menus](menus.md): a menu cell can name a macro and fire it, and the Open Menu action opens a menu.
 - [Force Feedback](../features/force-feedback.md): rumble and vibration settings the macro layers over.
 - [Profiles](profiles.md): Macros save per profile, so each game can have its own set.
 - [Steam Workshop Config Import](https://padforge.org/docs/guides/steam-workshop-import/): imported community configs arrive with cursor-warp, autofire, toggle, and long-press macros pre-built.
@@ -918,4 +953,4 @@ An Extended slot carries up to 128 buttons, set in its **Buttons** field with **
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

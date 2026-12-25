@@ -72,10 +72,10 @@ A pad keeps an arrangement for a screen held sideways, one for a screen held upr
 - **Grid** snaps moves and sizes to a grid that runs through the screen's middle. It is on when Arrange opens.
 - A stick and a D-pad stay square, and a button drawn nearly round becomes round.
 - Controls stay whole on the screen.
+- While no text box has the keyboard, the arrow keys move the selected control a grid step (a unit with Grid off), Shift with an arrow resizes it, Delete removes it, and Page Down and Page Up select the next or the previous control. A tap on the pad takes the keys from the name and label boxes. Escape is not **Cancel**, so a key pressed while typing a name never throws the arrangement away. While **Add**'s list is open, its keys stay in the list.
 
 <!-- SCREENSHOT: touch-controller-arrange (Arrange over the screen with a new Full Gamepad) -->
 ![Arrange over the screen: a new Full Gamepad's controls and the panel of its tools](https://padforge.org/docs/images/touch-controller-arrange.png)
-- While no text box has the keyboard, the arrow keys move the selected control a grid step (a unit with Grid off), Shift with an arrow resizes it, Delete removes it, and Page Down and Page Up select the next or the previous control. A tap on the pad takes the keys from the name and label boxes. Escape is not **Cancel**, so a key pressed while typing a name never throws the arrangement away. While **Add**'s list is open, its keys stay in the list.
 
 The panel opens where it covers the least of the pad, and its grip drags it out of the way. It fades and lets touches through while you drag a control. It holds:
 
@@ -188,4 +188,4 @@ See also: [Touch Controller Internals](https://padforge.org/docs/reference/touch
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

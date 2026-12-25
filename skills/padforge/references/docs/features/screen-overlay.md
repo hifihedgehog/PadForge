@@ -48,7 +48,7 @@ A new overlay takes the lowest free number, and an overlay keeps its number when
 | **Lightbar Color** | The color of the lightbar on the DualShock 4 or DualSense in the slot chosen in the **Slot** box, or with **Lowest Slot with a Color**, the lowest slot that has one. This is the default. |
 | **Offline Devices** | The mapped devices that are not connected, by the names the Devices page shows, or **All connected** when none is missing. See [Connection Overlays](connection-overlays.md#offline-devices-on-a-screen). |
 
-Text is white on a black field, as large as the window holds, on as many lines as the words need. A picture scales up or down until it touches the window's edges, with its proportions and its transparency kept, so the parts of a PNG with no color show what is underneath. A lightbar color fills the window. Until a color has reached a lightbar, a **Lightbar Color** overlay shows nothing.
+Text is white on a black field, as large as the window holds, on as many lines as the words need. A text longer than 1,000 characters is cut there with an ellipsis. A picture scales up or down until it touches the window's edges, with its proportions and its transparency kept, so the parts of a PNG with no color show what is underneath. A lightbar color fills the window. Until a color has reached a lightbar, a **Lightbar Color** overlay shows nothing.
 
 A **Chosen Picture** has a **Zoom** box, 100% by default and up to 2000%. Above 100% the window shows part of the picture, for a map, and **Pan X** and **Pan Y** set which part, in the picture's pixels. The Pan Keyboard Screen Picture macro moves it too, and so does dragging with the left mouse button while PadForge is in front. The pan stops at the picture's edges.
 
@@ -77,7 +77,7 @@ A macro on any slot reaches the overlays, whether or not their windows are up, a
 | Action | On an overlay |
 |---|---|
 | **Toggle Screen Overlay** | Turns the named overlay on or off. With **Every Overlay**, any that is on turns them all off, and none on turns them all on. The window comes up at once, so a macro that turns an overlay on and then shows a picture has the picture up in the same press. Listed under **Layers & Overlays**. |
-| **Show Keyboard Screen** | With **Screen** set to **Screen Overlay**: up to eight pictures, a frame time of at least a tenth of a second and a repeat count. Each picture keeps its own shape, up to 800 pixels on its longer side. The pictures play over the overlay's mode, which returns when they end. A repeat count of 0 keeps them until the next Show Keyboard Screen or Keyboard Screen Mode macro. |
+| **Show Keyboard Screen** | With **Screen** set to **Screen Overlay**: up to eight pictures, a frame time of at least a tenth of a second and a repeat count. Each picture keeps its own shape, up to 800 pixels on its longer side. A larger one is scaled down as you add it, and one written into a profile file by hand is skipped. The pictures play over the overlay's mode, which returns when they end. A repeat count of 0 keeps them until the next Show Keyboard Screen or Keyboard Screen Mode macro. |
 | **Keyboard Screen Mode** | With **Screen** set to **Screen Overlay**: switches what the overlay shows and keeps it as its setting. It also ends pictures held by a repeat count of 0. |
 | **Pan Keyboard Screen Picture** | Moves a zoomed **Chosen Picture** left, right, up or down by its step, 16 pixels by default. A macro that names one overlay moves that overlay alone. **Every Overlay** also moves the keyboard screens that feed the macro's slot. |
 | **Stopwatch** | Starts, pauses or resets the one stopwatch every overlay and keyboard screen shows. |
@@ -100,4 +100,4 @@ See the technical page, [Keyboard Screens Internals](https://padforge.org/docs/r
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

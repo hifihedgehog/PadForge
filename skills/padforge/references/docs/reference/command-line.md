@@ -162,4 +162,4 @@ See also: [External Control Internals](https://padforge.org/docs/reference/exter
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

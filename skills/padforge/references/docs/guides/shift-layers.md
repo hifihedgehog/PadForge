@@ -11,12 +11,12 @@ Each slot has its own layers. Open a controller, switch its **Mappings** section
 
 <figure class="pf-video">
 <video controls playsinline preload="none" width="1920" height="1080"
-       poster="/assets/video/padforge-tutorial-shift-layers-and-menus-poster.jpg"
-       aria-label="Video: a shift layer and a radial menu, recorded live in PadForge 5.2.1">
-<source src="https://padforge.org/assets/video/padforge-tutorial-shift-layers-and-menus.mp4" type="video/mp4">
-<track kind="captions" srclang="en" label="English" src="https://padforge.org/assets/video/padforge-tutorial-shift-layers-and-menus.vtt" default>
+       poster="/assets/video/padforge-tutorial-shift-layers-and-menus-poster.jpg?v=2"
+       aria-label="Video: a shift layer and a radial menu, recorded live in PadForge 6.1.0">
+<source src="https://padforge.org/assets/video/padforge-tutorial-shift-layers-and-menus.mp4?v=2" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="https://padforge.org/assets/video/padforge-tutorial-shift-layers-and-menus.vtt?v=2" default>
 </video>
-<figcaption>A Pit Stop shift layer held on the left shoulder, then a four-cell radial menu on the right stick whose first cell, Map, presses Back, recorded live in PadForge 5.2.1 in 1 minute 18 seconds. PadForge 6 has since rebuilt the interface, so the screens differ from the steps on this page. The narration is a generated voice, with English captions. <a href="https://padforge.org/assets/video/padforge-tutorial-shift-layers-and-menus-transcript.txt">Read the transcript</a>.</figcaption>
+<figcaption>A Pit Stop shift layer held on the left shoulder that falls through to Base, then a four-cell radial menu on the right stick whose first cell, Map, presses Back, recorded live in PadForge 6.1.0 in 1 minute 28 seconds. Neither the layer nor the menu was used during the take. The narration is a generated voice, with English captions. The Sonic the Hedgehog theme's picture: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA's own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA. <a href="https://padforge.org/assets/video/padforge-tutorial-shift-layers-and-menus-transcript.txt?v=2">Read the transcript</a>.</figcaption>
 </figure>
 
 ---
@@ -55,7 +55,7 @@ Each slot has its own layers. Open a controller, switch its **Mappings** section
 | Icon | The square button before the **Name** box shows the layer's icon and opens a picker (tooltip: **Pick an emoji or an image to show on the flyout when this layer is engaged.**). **Emoji** lists the emoji by category. **Images** shows the pictures in every added [icon package](menus.md#icon-packages), and its **Browse Files…** takes an image file or a `.pficons` package. **Reset to Default (⇧)** puts the default back. The icon appears on the flyout when the layer engages. Defaults to ⇧. |
 | **Held With** | The input that engages the layer, picked across every device on the slot, with **Record** and **Clear**. It can live on a different physical controller than the slot it shifts. The label follows the mode: **Held With** for Hold, **Pressed With** for Toggle, Latch and Sticky, **Next Layer With** for Cycle. Optional for **Cycle** and **No Button**, so you can wire a queue up incrementally. |
 | **And With** | The chord's second input, with its own device picker, shown for **Chord (A + B)**. A Cycle layer shows **Previous Layer With** here instead. |
-| **Axis Threshold** | How far the axis has to go, shown for **Axis Past Threshold**. 0.05 to 1.0 of full deflection, 0.5 by default. |
+| **Axis Threshold** | How far the axis has to go, shown for **Axis Past Threshold**. 0.05 to 1.0 of its way, 0.5 by default. A stick counts from its middle, and a trigger, a pedal or a throttle from the end it rests at. |
 | **Unmapped Controls** | **Do Nothing** (the default) replaces Base: controls this layer does not map stay off. **Fall Through to Base** overlays: they keep their Base mappings. |
 | **Mode** | Under More. Hold, Toggle, Latch, Cycle, Sticky (One-Shot), or No Button. See [Modes](#modes). |
 | **Activator Kind** | Under More. Button, Chord (A + B), or Axis Past Threshold. See [Activator kinds](#activator-kinds). A Cycle layer takes a button. |
@@ -78,7 +78,9 @@ Each slot has its own layers. Open a controller, switch its **Mappings** section
 |---|---|
 | **Button** | One button (or POV direction) is pressed. Default. |
 | **Chord (A + B)** | Two inputs are held at once. The second input has its own device picker, so chords can cross devices (left bumper on the wheel plus button 1 on the H-pattern shifter). |
-| **Axis Past Threshold** | An analog axis crosses the threshold. Default threshold is 0.5 of full deflection. Useful for clutch travel, paddle pulls, throttle past idle. |
+| **Axis Past Threshold** | An analog axis goes past the threshold. A stick counts either way from its middle, and a trigger, a pedal or a throttle from the end it rests at. Useful for clutch travel, paddle pulls, throttle past idle. |
+
+> **Note:** PadForge reads where a pedal or a throttle rests when you click **Save** in the layer's window, so let go of the pedal and set the throttle to idle first. A layer saved before PadForge 7.0.0 can be on while nobody touches its pedal. Save it again that way.
 
 ---
 
@@ -128,11 +130,11 @@ A three-way example on one button, all three activators bound to the same input:
 
 | Activator | Mode | Only While in Layer | Result |
 |---|---|---|---|
-| Combat | Latch | Base | From Base, the button opens Combat. |
-| Vehicle | Latch | Combat | From Combat, the same button opens Vehicle. |
+| Combat | Latch with **Fire on Release** | Base | From Base, the button opens Combat. |
+| Vehicle | Latch with **Fire on Release** | Combat | From Combat, the same button opens Vehicle. |
 | Switch Layer macro to Base, scoped to Vehicle | (macro) | | From Vehicle, the same button returns to Base. |
 
-Without the condition, both Latch activators would fire on every press.
+Without the condition, both Latch activators would fire on every press. Without **Fire on Release**, a layer that opens on the press counts at once for the next activator and for the macro, so one press from Base would run through Combat and Vehicle and end on Base again.
 
 ---
 
@@ -144,8 +146,8 @@ Each shift-layer chip carries the layer's color as a dot. The selected chip is t
 
 Right-click a chip for per-layer operations:
 
-- **Configure Activator…** Reopens the Shift Layer window above, or **Configure Base** on the Base chip.
-- **Rename Layer…** Edits the display name without breaking the link between each row and its layer.
+- **Configure Activator…** Reopens the Shift Layer window above, or **Configure Base** on the Base chip. A new **Name** given there goes to the layer of the same name on your other controllers too, except on a controller that already has a layer called that. That one keeps both.
+- **Rename Layer…** Edits the display name on this controller, without breaking the link between each row and its layer.
 - **Copy Layer Rows.** Copies every row on this layer to an in-app clipboard that lasts until PadForge closes.
 - **Paste Rows into Layer.** Replaces this layer's rows with the copied ones, re-tagging them to it. Rows already on the destination layer are removed first.
 - **Clear Layer Rows.** Removes every row on this layer. The layer itself stays.
@@ -191,7 +193,7 @@ Layers carry more than button rows:
 - **Flick stick.** A [flick stick](../features/stick-deadzones.md#flick-stick) row hosted on a layer arms when the layer engages and goes quiet when it drops, with no half-finished turn left running.
 - **Macros.** Every [macro](macros.md) has a **Layer** picker. **Any Layer** fires regardless of the engaged layer. A named layer's macros fire only while that layer is engaged. Base macros fire on Base and while an engaged layer inherits from Base, exactly like a Base mapping row. A macro can also change the layer: the [Switch Layer](macros.md#switch-layer) action jumps the slot to any layer or back to Base and holds it there the way a Latch does.
 - **Key colors.** The **Key Colors** card in the **Lights & Sound** section keeps its own colors for each layer. A shift layer shows its colors over the Base layer's, light by light, and **Other Lights** says what the lights without a color on that layer show: the Base layer's colors, **Same as Lightbar**, **Off** or **One Color**. See [Lighting](../features/lighting.md).
-- **Consumed keys.** With **Consume Mapped Inputs (Hooks)** on for a keyboard or mouse, a key or mouse button that only a layer's rows read is eaten only while the engine evaluates those rows, and a macro on a layer eats its trigger key only while that layer is engaged. On Base, where nothing reads the key, it types normally.
+- **Consumed keys.** With **Consume Mapped Inputs (Hooks)** on for a keyboard or mouse, a key, a mouse button, a movement or a wheel turn that only a layer's rows read is eaten only while the engine evaluates those rows, and a macro on a layer eats its trigger key only while that layer is engaged. On Base, where nothing reads the key, it types normally.
 - **Menus.** An on-screen [menu](menus.md) set to a named **Layer** (menus imported from a Steam action layer arrive that way) engages only while that layer is engaged, and the layer ending commits an On Touch Release menu's hovered cell.
 
 ---
@@ -250,4 +252,4 @@ Engagement state does not survive a restart. Toggle's on/off flag, Sticky's one-
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

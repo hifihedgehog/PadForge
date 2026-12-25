@@ -41,120 +41,122 @@ Arabic, Central Kurdish, Persian and Urdu lay the interface out right to left. C
 
 | Language | Own name | Tag | Strings |
 |---|---|---|---|
-| Afrikaans | Afrikaans | `af` | 6783 of 6924 |
-| Albanian | Shqip | `sq` | 6882 of 6924 |
-| Amharic | አማርኛ | `am` | 6856 of 6924 |
-| Arabic | العربية | `ar` | 6910 of 6924, right to left |
-| Armenian | Հայերեն | `hy` | 6857 of 6924 |
-| Basque | Euskara | `eu` | 6891 of 6924 |
+| Afrikaans | Afrikaans | `af` | 6804 of 6945 |
+| Albanian | Shqip | `sq` | 6903 of 6945 |
+| Amharic | አማርኛ | `am` | 6877 of 6945 |
+| Arabic | العربية | `ar` | 6931 of 6945, right to left |
+| Armenian | Հայերեն | `hy` | 6878 of 6945 |
+| Basque | Euskara | `eu` | 6912 of 6945 |
 | Belarusian | Беларуская | `be` | all |
 | Bengali | বাংলা | `bn` | all |
-| Bikol | Bikol | `bik` | 5712 of 6924 |
-| Bislama | Bislama | `bi` | 6123 of 6924 |
+| Bikol | Bikol | `bik` | 5738 of 6945 |
+| Bislama | Bislama | `bi` | 6146 of 6945 |
 | Bulgarian | Български | `bg` | all |
-| Burmese | မြန်မာ | `my` | 6877 of 6924 |
+| Burmese | မြန်မာ | `my` | 6898 of 6945 |
 | Cantonese (Traditional) | 廣東話（繁體） | `zh-HK` | all |
-| Cape Verdean Creole | Kabuverdianu | `kea` | 6324 of 6924 |
+| Cape Verdean Creole | Kabuverdianu | `kea` | 6351 of 6945 |
 | Catalan | Català | `ca` | all |
-| Cebuano | Cebuano | `ceb` | 6647 of 6924 |
-| Central Kurdish | کوردیی ناوەندی | `ckb` | 6879 of 6924, right to left |
-| Chichewa | Chichewa | `ny` | 5193 of 6924 |
-| Chinese (Pinyin) | Hànyǔ Pīnyīn | `zh-Latn` | 6902 of 6924 |
+| Cebuano | Cebuano | `ceb` | 6668 of 6945 |
+| Central Kurdish | کوردیی ناوەندی | `ckb` | 6900 of 6945, right to left |
+| Chichewa | Chichewa | `ny` | 5225 of 6945 |
+| Chinese (Pinyin) | Hànyǔ Pīnyīn | `zh-Latn` | 6923 of 6945 |
 | Chinese (Simplified) | 中文（简体） | `zh-Hans` | all |
 | Chinese (Traditional) | 中文（繁體） | `zh-Hant` | all |
-| Chuukese | Fosun Chuuk | `chk` | 1761 of 6924 |
-| Croatian | Hrvatski | `hr` | 6902 of 6924 |
+| Chuukese | Fosun Chuuk | `chk` | 1795 of 6945 |
+| Croatian | Hrvatski | `hr` | 6924 of 6945 |
 | Czech | Čeština | `cs` | all |
 | Danish | Dansk | `da` | all |
 | Dutch | Nederlands | `nl` | all |
 | English (United Kingdom) | English (United Kingdom) | `en-GB` | all |
 | English (United States) | English (United States) | `en-US` | all |
-| Estonian | Eesti | `et` | 6914 of 6924 |
-| Fiji Hindi | Fiji Hindi | `hif` | 6270 of 6924 |
-| Fijian | Vosa Vakaviti | `fj` | 3209 of 6924 |
+| Estonian | Eesti | `et` | 6935 of 6945 |
+| Fiji Hindi | Fiji Hindi | `hif` | 6294 of 6945 |
+| Fijian | Vosa Vakaviti | `fj` | 3243 of 6945 |
 | Finnish | Suomi | `fi` | all |
 | French | Français | `fr` | all |
 | Galactic Basic (Aurebesh) | Galactic Basic | `en-Qaaa` | all |
-| Georgian | ქართული | `ka` | 6893 of 6924 |
+| Georgian | ქართული | `ka` | 6914 of 6945 |
 | German | Deutsch | `de` | all |
 | Greek | Ελληνικά | `el` | all |
-| Guarani | Avañeʼẽ | `gn` | 3381 of 6924 |
-| Gujarati | ગુજરાતી | `gu` | 6917 of 6924 |
-| Haitian Creole | Kreyòl ayisyen | `ht` | 6877 of 6924 |
-| Hawaiian | ʻŌlelo Hawaiʻi | `haw` | 3248 of 6924 |
-| Hiligaynon | Hiligaynon | `hil` | 6273 of 6924 |
+| Guarani | Avañeʼẽ | `gn` | 3420 of 6945 |
+| Gujarati | ગુજરાતી | `gu` | 6938 of 6945 |
+| Haitian Creole | Kreyòl ayisyen | `ht` | 6898 of 6945 |
+| Hawaiian | ʻŌlelo Hawaiʻi | `haw` | 3285 of 6945 |
+| Hiligaynon | Hiligaynon | `hil` | 6299 of 6945 |
 | Hindi | हिन्दी | `hi` | all |
-| Hmong | Hmoob | `hmn` | 5388 of 6924 |
+| Hmong | Hmoob | `hmn` | 5416 of 6945 |
 | Hungarian | Magyar | `hu` | all |
 | Icelandic | Íslenska | `is` | all |
-| Igbo | Igbo | `ig` | 5119 of 6924 |
-| Ilocano | Ilokano | `ilo` | 5583 of 6924 |
+| Igbo | Igbo | `ig` | 5142 of 6945 |
+| Ilocano | Ilokano | `ilo` | 5612 of 6945 |
 | Indonesian | Bahasa Indonesia | `id` | all |
 | Italian | Italiano | `it` | all |
 | Japanese | 日本語 | `ja` | all |
-| Kannada | ಕನ್ನಡ | `kn` | 6898 of 6924 |
-| Kazakh | Қазақша | `kk` | 6899 of 6924 |
-| Khmer | ភាសាខ្មែរ | `km` | 6897 of 6924 |
-| Kinyarwanda | Ikinyarwanda | `rw` | 4373 of 6924 |
+| Kannada | ಕನ್ನಡ | `kn` | 6919 of 6945 |
+| Kazakh | Қазақша | `kk` | 6920 of 6945 |
+| Khmer | ភាសាខ្មែរ | `km` | 6918 of 6945 |
+| Kinyarwanda | Ikinyarwanda | `rw` | 4409 of 6945 |
 | Klingon | tlhIngan Hol | `tlh` | all |
 | Korean | 한국어 | `ko` | all |
-| Lao | ລາວ | `lo` | 6861 of 6924 |
+| Lao | ລາວ | `lo` | 6882 of 6945 |
 | Latvian | Latviešu | `lv` | all |
-| Lingala | Lingála | `ln` | 6171 of 6924 |
-| Lithuanian | Lietuvių | `lt` | 6880 of 6924 |
-| Luganda | Luganda | `lg` | 2878 of 6924 |
-| Luxembourgish | Lëtzebuergesch | `lb` | 6876 of 6924 |
+| Lingala | Lingála | `ln` | 6198 of 6945 |
+| Lithuanian | Lietuvių | `lt` | 6901 of 6945 |
+| Luganda | Luganda | `lg` | 2915 of 6945 |
+| Luxembourgish | Lëtzebuergesch | `lb` | 6898 of 6945 |
 | Macedonian | Македонски | `mk` | all |
-| Malagasy | Malagasy | `mg` | 5983 of 6924 |
-| Malay | Bahasa Melayu | `ms` | 6922 of 6924 |
-| Malayalam | മലയാളം | `ml` | 6905 of 6924 |
-| Maltese | Malti | `mt` | 6852 of 6924 |
-| Marathi | मराठी | `mr` | 6908 of 6924 |
-| Mongolian | Монгол | `mn` | 6895 of 6924 |
-| Māori | Te Reo Māori | `mi` | 4987 of 6924 |
+| Malagasy | Malagasy | `mg` | 6010 of 6945 |
+| Malay | Bahasa Melayu | `ms` | 6943 of 6945 |
+| Malayalam | മലയാളം | `ml` | 6926 of 6945 |
+| Maltese | Malti | `mt` | 6873 of 6945 |
+| Marathi | मराठी | `mr` | 6929 of 6945 |
+| Mongolian | Монгол | `mn` | 6916 of 6945 |
+| Māori | Te Reo Māori | `mi` | 5016 of 6945 |
 | Nepali | नेपाली | `ne` | all |
-| Northern Sotho | Sepedi | `nso` | 3895 of 6924 |
+| Northern Sotho | Sepedi | `nso` | 3932 of 6945 |
 | Norwegian | Norsk | `no` | all |
-| Oromo | Afaan Oromoo | `om` | 4405 of 6924 |
-| Papiamento | Papiamentu | `pap` | 6319 of 6924 |
+| Oromo | Afaan Oromoo | `om` | 4436 of 6945 |
+| Papiamento | Papiamentu | `pap` | 6345 of 6945 |
 | Persian | فارسی | `fa` | all, right to left |
 | Polish | Polski | `pl` | all |
 | Portuguese (Brazil) | Português (Brasil) | `pt-BR` | all |
-| Portuguese (Portugal) | Português (Portugal) | `pt-PT` | 6892 of 6924 |
-| Quechua (Bolivia) | Qhichwa (Bolivia) | `quh` | 5013 of 6924 |
+| Portuguese (Portugal) | Português (Portugal) | `pt-PT` | 6913 of 6945 |
+| Quechua (Bolivia) | Qhichwa (Bolivia) | `quh` | 5043 of 6945 |
 | Romanian | Română | `ro` | all |
 | Russian | Русский | `ru` | all |
-| Samoan | Gagana Sāmoa | `sm` | 4120 of 6924 |
+| Samoan | Gagana Sāmoa | `sm` | 4154 of 6945 |
 | Serbian | Српски | `sr` | all |
-| Sesotho | Sesotho | `st` | 5176 of 6924 |
-| Shona | ChiShona | `sn` | 4276 of 6924 |
+| Sesotho | Sesotho | `st` | 5204 of 6945 |
+| Shona | ChiShona | `sn` | 4310 of 6945 |
 | Sindarin (Elvish) | Eglathrin | `sjn` | all |
-| Sinhala | සිංහල | `si` | 6882 of 6924 |
+| Sinhala | සිංහල | `si` | 6903 of 6945 |
 | Slovak | Slovenčina | `sk` | all |
 | Slovenian | Slovenščina | `sl` | all |
 | Spanish | Español | `es` | all |
-| Swahili | Kiswahili | `sw` | 6885 of 6924 |
+| Swahili | Kiswahili | `sw` | 6906 of 6945 |
 | Swedish | Svenska | `sv` | all |
-| Tagalog | Tagalog | `fil` | 6728 of 6924 |
+| Tagalog | Tagalog | `fil` | 6749 of 6945 |
 | Tamil | தமிழ் | `ta` | all |
 | Telugu | తెలుగు | `te` | all |
 | Thai | ไทย | `th` | all |
-| Tok Pisin | Tok Pisin | `tpi` | 5765 of 6924 |
-| Tongan | Lea faka-Tonga | `to` | 3097 of 6924 |
-| Tswana | Setswana | `tn` | 4465 of 6924 |
+| Tok Pisin | Tok Pisin | `tpi` | 5789 of 6945 |
+| Tongan | Lea faka-Tonga | `to` | 3132 of 6945 |
+| Tswana | Setswana | `tn` | 4503 of 6945 |
 | Turkish | Türkçe | `tr` | all |
-| Twi | Twi | `tw` | 2466 of 6924 |
-| Ukrainian | Українська | `uk` | 6897 of 6924 |
+| Twi | Twi | `tw` | 2498 of 6945 |
+| Ukrainian | Українська | `uk` | 6918 of 6945 |
 | Urdu | اردو | `ur` | all, right to left |
 | Vietnamese | Tiếng Việt | `vi` | all |
-| Waray | Winaray | `war` | 5963 of 6924 |
-| Welsh | Cymraeg | `cy` | 6914 of 6924 |
-| Western Armenian | Արեւմտահայերէն | `hyw` | 6855 of 6924 |
-| Xhosa | IsiXhosa | `xh` | 5141 of 6924 |
-| Yoruba | Èdè Yorùbá | `yo` | 5272 of 6924 |
-| Zulu | IsiZulu | `zu` | 6297 of 6924 |
+| Waray | Winaray | `war` | 5990 of 6945 |
+| Welsh | Cymraeg | `cy` | 6935 of 6945 |
+| Western Armenian | Արեւմտահայերէն | `hyw` | 6876 of 6945 |
+| Xhosa | IsiXhosa | `xh` | 5174 of 6945 |
+| Yoruba | Èdè Yorùbá | `yo` | 5300 of 6945 |
+| Zulu | IsiZulu | `zu` | 6322 of 6945 |
 
 `tools/l10n/check_translation.py` in PadForge's source checks a translation against the rules every file in the tree passes: placeholders, line breaks, digits, the names that stay in Latin letters, and decimal numbers written with a period.
+
+Numbers are written with a point in every language, such as 0.5. A comma typed or pasted into a box for a decimal number becomes that point, so the decimal key of a German, French or Polish number pad works there too.
 
 > Profile Shortcuts dropdowns keep their picked value when you switch language. See [Profiles](../guides/profiles.md).
 
@@ -194,6 +196,8 @@ Keeps PadForge running when you click the window's close button or press Alt+F4.
 ### Always Show in System Tray
 
 Keeps the tray icon visible while the window is open, so **Show PadForge** and **Exit** in its menu are always one click away. Off by default. Pair it with **Close to System Tray** to quit from the tray without closing the window first.
+
+While a device watches this PC through [Remote Play](remote-play.md), the tray icon has a red dot, its tip names the device, and its menu has **Stop Remote Play**.
 
 ### Start Minimized
 
@@ -244,15 +248,19 @@ Keeps the engine running when PadForge is not the foreground window.
 
 ### Polling Rate
 
-The row is labeled **Polling Rate (Unless a Profile Overrides It)**: a number box in Hz, from 60 to 10000. Default: **1000 Hz**. It is how many times a second the engine reads every device and updates the virtual controllers.
+The row is labeled **Polling Rate (Unless a Profile Overrides It)**. It is how many times a second the engine reads every device and updates the virtual controllers.
 
-A higher rate uses more processor time. Most users should leave the default. Lower it when the processor is busy or the machine runs on battery.
+The list holds eight levels, each with its rate and the time between two passes: **Power saver** 125 Hz, **Light** 250 Hz, **Balanced** 500 Hz, **Responsive** 1000 Hz, **Fast** 2000 Hz, **Faster** 4000 Hz, **Fastest** 8000 Hz and **Maximum** 10,000 Hz. **Custom rate** at the end opens a box for any whole rate from 60 to 10000 Hz.
 
-The box's tooltip gives this PC's wake rate: "On this PC, Windows wakes the engine at most *N* times a second, so a higher rate runs several passes at each wake." *N* is read from Windows' finest timer period, so it is 2000 on a PC whose timer reaches half a millisecond and 1000 on one that reaches one millisecond. A rate above *N* runs its passes in groups at each wake.
+With no rate saved, PadForge times its own passes when the engine starts and picks the fastest level up to **Responsive** that takes at most 0.5% of the whole processor. That level carries the tag **Picked for this PC**. The line under the row names it, with **How it was picked** and **Pick again**. A rate you pick yourself stays. See [Input Precision](https://padforge.org/docs/features/input-precision/#polling-rate).
 
-While the active profile sets its own polling rate, that rate applies instead, and a note beside the box reads "Overridden while profile “*name*” is active: *rate* Hz". A profile's dialog offers 10000, 8000, 4000, 2000, 1000, 500, 250, 125 and 60 Hz. See [Profiles](../guides/profiles.md).
+A higher rate uses more processor time. Most users should leave the picked level. Lower it when the processor is busy or the machine runs on battery.
 
-A settings file from PadForge 5 stored a polling interval of 1 to 16 ms. PadForge 6 reads it as the matching rate, to the nearest hertz: 1 ms becomes 1000 Hz and 16 ms becomes 63 Hz.
+The list's tooltip gives this PC's wake rate: "On this PC, Windows wakes the engine at most *N* times a second, so a higher rate runs several passes at each wake." *N* is read from Windows' finest timer period, so it is 2000 on a PC whose timer reaches half a millisecond and 1000 on one that reaches one millisecond. A rate above *N* runs its passes in groups at each wake.
+
+While the active profile sets its own polling rate, that rate applies instead, and a note beside the list reads "Overridden while profile “*name*” is active: *rate* Hz". A profile's dialog offers the same levels and a custom rate. See [Profiles](../guides/profiles.md#polling-rate-override).
+
+A settings file from PadForge 5 stored a polling interval of 1 to 16 ms. PadForge reads it as the matching rate, to the nearest hertz: 1 ms becomes 1000 Hz and 16 ms becomes 63 Hz.
 
 ### Inactivity Timeout
 
@@ -380,7 +388,7 @@ PadForge blocks four driver uninstalls until you clear what still depends on the
 - **SteamVR** stays locked while any VR controller exists. Delete those controllers or switch them to another type first.
 - **BthPS3** waits while a PlayStation controller is connected over Bluetooth. Turn the controller off, then try again. Its drivers stay while DsHidMini is installed, since DsHidMini needs them.
 
-The HidHide, MIDI and SteamVR guards read the controllers you have saved rather than what the engine is currently running, so they hold with the engine stopped, which is when most people go tidying up drivers. Switching a controller's type releases the old type's driver and locks the new one straight away.
+The HidHide, MIDI and SteamVR guards read the controllers you have saved rather than what the engine is currently running, so they hold with the engine stopped, which is when most people go tidying up drivers. Switching a controller's type releases the old type's driver and locks the new one right away.
 
 ### The SteamVR row
 
@@ -575,4 +583,4 @@ Opens the folder that holds `diagnostics.log` in Explorer. It sits beside **Keep
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

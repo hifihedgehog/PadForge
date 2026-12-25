@@ -20,6 +20,7 @@ The pages people read, by what they cover, each on the web and as this skill car
 - Importing profiles from other programs: https://padforge.org/docs/guides/profile-import/, `references/docs/guides/profile-import.md`
 - A phone as a controller: https://padforge.org/docs/guides/web-controller/, `references/docs/guides/web-controller.md`
 - Remote Link: https://padforge.org/docs/guides/remote-link/, `references/docs/guides/remote-link.md`
+- Remote Play: the PC's screen and sound on a phone, a tablet or another PC: https://padforge.org/docs/features/remote-play/, `references/docs/features/remote-play.md`
 - Game telemetry: https://padforge.org/docs/features/game-telemetry/, `references/docs/features/game-telemetry.md`
 - Game mods: https://padforge.org/docs/features/game-mods/, `references/docs/features/game-mods.md`
 - Head tracking: https://padforge.org/docs/features/head-tracking/, `references/docs/features/head-tracking.md`

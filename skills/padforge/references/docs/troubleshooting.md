@@ -9,12 +9,12 @@ Related pages: [Installation](https://padforge.org/docs/start/installation/), [S
 
 <figure class="pf-video">
 <video controls playsinline preload="none" width="1920" height="1080"
-       poster="/assets/video/padforge-tutorial-double-input-and-no-controller-poster.jpg"
-       aria-label="Video: fixing double input, or a game that sees no controller, recorded live in PadForge 5.2.0">
-<source src="https://padforge.org/assets/video/padforge-tutorial-double-input-and-no-controller.mp4" type="video/mp4">
-<track kind="captions" srclang="en" label="English" src="https://padforge.org/assets/video/padforge-tutorial-double-input-and-no-controller.vtt" default>
+       poster="/assets/video/padforge-tutorial-double-input-and-no-controller-poster.jpg?v=2"
+       aria-label="Video: fixing double input, or a game that sees no controller, recorded live in PadForge 6.1.0">
+<source src="https://padforge.org/assets/video/padforge-tutorial-double-input-and-no-controller.mp4?v=2" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="https://padforge.org/assets/video/padforge-tutorial-double-input-and-no-controller.vtt?v=2" default>
 </video>
-<figcaption>Double input, a game that sees no controller, and an empty Devices page, recorded live in PadForge 5.2.0 in 1 minute 20 seconds, before PadForge 6 rebuilt the interface. The narration is a generated voice, with English captions. <a href="https://padforge.org/assets/video/padforge-tutorial-double-input-and-no-controller-transcript.txt">Read the transcript</a>.</figcaption>
+<figcaption>HidHide's row and its options in Settings, Hide from Games turned on for a DualSense, then Home's engine and controller reading Forging, recorded live in PadForge 6.1.0 in 1 minute 30 seconds. No game ran during the take. The narration is a generated voice, with English captions. The Sonic the Hedgehog theme's picture: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA's own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA. <a href="https://padforge.org/assets/video/padforge-tutorial-double-input-and-no-controller-transcript.txt?v=2">Read the transcript</a>.</figcaption>
 </figure>
 
 ---
@@ -41,19 +41,20 @@ Related pages: [Installation](https://padforge.org/docs/start/installation/), [S
 1. A DualShock 3 pairs over WinUSB. PadForge signs its own WinUSB driver package for the pad with a certificate it makes on the PC, and every x64 PC pairs through that package. An ARM64 Surface Pro with Memory integrity on refused it for its signature, with the certificate trusted.
 2. When Windows refuses the package for its signature, PadForge binds the pad to Windows' own WinUSB driver instead and carries on from there. It does not offer its package again until PadForge restarts. A Navigation controller takes the same path.
 3. If Windows' own WinUSB driver does not take the pad either, the pairing dialog reads "Windows refused PadForge’s USB driver on this PC, and Windows’ own WinUSB driver did not take the controller either." Start a [Q&A discussion](https://github.com/hifihedgehog/PadForge/discussions/new?category=q-a) with the file from **Save a Snapshot…** ([Logs and diagnostics](#logs-and-diagnostics)).
-4. On a Surface Pro with Memory integrity on, PadForge 6.1 pairs a DualShock 3 by USB and connects it over Bluetooth through BthPS3. The fallback follows Microsoft's procedure for binding WinUSB to a device with no driver package of its own.
+4. On a Surface Pro with Memory integrity on, a DualShock 3 has paired by USB this way and then connected over Bluetooth through BthPS3. The fallback follows Microsoft's procedure for binding WinUSB to a device with no driver package of its own.
 5. **Uninstall** on the **BthPS3 Bluetooth** row in [Settings](features/settings.md), under **Drivers**, lists each pad left on Windows' driver as "Controller on Windows’ WinUSB driver" and puts it back on its own driver.
 
 ---
 
 ## DualShock 3 Pairing Stops on a Held Bluetooth Device
 
-**Pairing a DualShock 3, a PlayStation Move or a Navigation controller stops with a message that Windows could not reload its Bluetooth driver.**
+**Pairing a DualShock 3, a PlayStation Move or a Navigation controller stops with a message that Windows could not reload its Bluetooth driver, or that Windows did not restart Bluetooth.**
 
 1. Pairing restarts the Bluetooth radio, which removes every Bluetooth device under it. A program that keeps one of those devices open stops Windows from loading its Bluetooth enumerator again, and no Bluetooth controller can appear. PadForge restarts Windows' audio services and has Windows find the devices again before it gives up ([DualShock 3](https://padforge.org/docs/devices/dualshock-3/#when-windows-bluetooth-enumerator-is-stuck)).
 2. "Windows could not reload its Bluetooth driver, because a removed Bluetooth device is still held open by: *names*. Quit or restart each one, then try again." Quit or restart each program or service the message names, then click **Pair** again.
 3. "Windows could not reload its Bluetooth driver, because a program still holds a removed Bluetooth device open. Quit programs that play sound or use Bluetooth, then try again." Quit programs that play sound or use Bluetooth, then click **Pair** again.
-4. If pairing keeps stopping, start a [Q&A discussion](https://github.com/hifihedgehog/PadForge/discussions/new?category=q-a) with the file from **Save a Snapshot…** ([Logs and diagnostics](#logs-and-diagnostics)).
+4. "Windows did not restart Bluetooth, so the pairing is not finished. Close other programs that use Bluetooth, then click Pair again." Windows refused twice to restart the radio, because a program or a driver was using it. Close programs that use Bluetooth, then click **Pair** again.
+5. If pairing keeps stopping, start a [Q&A discussion](https://github.com/hifihedgehog/PadForge/discussions/new?category=q-a) with the file from **Save a Snapshot…** ([Logs and diagnostics](#logs-and-diagnostics)).
 
 ---
 
@@ -155,7 +156,8 @@ The game is reading both the physical controller and PadForge's virtual controll
 3. Game feedback and **Test Rumble** play through the audio output. Macro rumble stays on the controller by design. Test Rumble on the Force Feedback card is therefore a valid audio-path check, as are the per-voice **Test** buttons and **Frequency Sweep** on the Bass Shakers card.
 4. Set **Master Gain** above zero and enable at least one voice with its own gain above zero.
 5. Run **Frequency Sweep** (20 to 120 Hz over eight seconds) and note where the shaker responds strongest, then set the voice frequencies there.
-6. Bluetooth audio devices add noticeable latency. Use a wired output if the thump lags the game.
+6. Strong rumble shakes and weak rumble does nothing? Raise **Minimum Output** until the shaker moves. **Test** beside it plays the weakest rumble, so no game has to run.
+7. Bluetooth audio devices add noticeable latency. Use a wired output if the thump lags the game.
 
 ---
 
@@ -248,11 +250,11 @@ Where Windows MIDI Services does not run (Windows 10, Windows 11 before 24H2, Le
 
 **A macro keeps firing after the trigger is released, or runs with no trigger at all.**
 
-1. A macro set to **Always** fires every frame while the slot is active. No trigger required. That is its design.
+1. A macro set to **Always** runs over and over with no trigger. That is its design.
 2. A macro set to **Toggle** latches: the first press turns the actions on, and holds and repeats stay active until the second press. Tap the trigger again to release it.
 3. Turn off the macro's **Enabled** switch to stop it.
 4. Delete the macro if it is no longer needed.
-5. Turn the controller off (the state pill on its Home card) to stop all its macros.
+5. Turning the controller off does not stop its macros while another controller is in use. Turn off the macros themselves.
 
 ---
 
@@ -298,7 +300,7 @@ Where Windows MIDI Services does not run (Windows 10, Windows 11 before 24H2, Le
 
 **PadForge uses significant CPU, causing fan noise or slowdowns.**
 
-1. Lower the **Polling Rate (Unless a Profile Overrides It)** on the **Input Engine** card in [Settings](features/settings.md). It is in passes a second, 60 to 10000, and 1000 by default. Try 250 or 125 for casual use. A profile with its own polling rate overrides this value while it is active.
+1. Lower the **Polling Rate (Unless a Profile Overrides It)** on the **Input Engine** card in [Settings](features/settings.md). It is in passes a second, and PadForge picks at most 1000 by itself. Try **Light** (250 Hz) or **Power saver** (125 Hz) for casual use. A profile with its own polling rate overrides this value while it is active.
 2. Disable **"Continue Polling When Window Loses Focus"** if PadForge is only needed during gameplay.
 3. Delete virtual controllers you do not use.
 4. Turn off **Audio Rumble** on controllers that do not need it. It runs WASAPI capture and real-time DSP.
@@ -326,7 +328,7 @@ Where Windows MIDI Services does not run (Windows 10, Windows 11 before 24H2, Le
 1. Those two rows read only a controller's own motion sensor. A note under the row names the problem when it holds anything else.
 2. Bind the stick to the [Motion Pitch, Yaw and Roll](features/mappings.md#motion-pitch-yaw-and-roll) rows instead: Motion Pitch from the stick's Y axis, Motion Yaw or Motion Roll from its X axis.
 3. Remove the stick and button sources from the Motion Gyro row.
-4. The rows need a slot that carries motion: PlayStation, Nintendo, or Extended on a Valve profile. On the plain Switch 2 Pro and plain Steam Deck presets only the DSU server receives the motion.
+4. The rows need a slot that carries motion: PlayStation, Nintendo, or Extended on a Valve profile or the SInput Gamepad. On the plain Switch 2 Pro and plain Steam Deck presets only the DSU server receives the motion.
 
 ---
 
@@ -335,7 +337,7 @@ Where Windows MIDI Services does not run (Windows 10, Windows 11 before 24H2, Le
 **The browser shows "Disconnected" or cannot reach the web controller URL.**
 
 1. On the Extras page, open **Web Controller** and turn it on. Its status should read "Running on" followed by the address.
-2. Both devices must be on the same Wi-Fi or LAN network.
+2. Both devices must be on the same Wi-Fi or LAN network. When the PC moves to another network the address changes, so scan the QR code again.
 3. PadForge creates a firewall rule automatically.
 4. "Port 8080 in use" means another app occupies that port. Change the port under **More** on the Web Controller page in Extras.
 5. "Access denied for port 8080 (run as admin)" means Windows reserved it or another service holds it. Change the web controller port to a free one.
@@ -364,10 +366,10 @@ iOS Safari kills WebSocket connections when the page loses focus. The web contro
 **A second PC runs Remote Link but does not show on this PC's Remote Link page, which says "No unpaired PCs nearby."**
 
 1. Turn on **Remote Link** on both PCs, from its page in Extras. A PC only announces itself while it is on.
-2. Both PCs must be on the same local network. Discovery is a same-subnet broadcast, so a separate guest network, VLAN, or Wi-Fi band hides them from each other.
+2. Both PCs must be on the same local network. PadForge looks on every network a PC is in, by cable and by Wi-Fi, but a broadcast stays inside its own subnet. So a guest network or a VLAN hides the PCs from each other, and so does a router that keeps its Wi-Fi devices apart.
 3. Some networks block broadcast. Under **More**, open **Connect by Address**, enter the other PC's address and port, and click **Pair / Connect**.
 4. Allow PadForge through the firewall on each PC. For per-port rules, open UDP 27501 for discovery and TCP 27500 (or your changed listening port) for the connection.
-5. For play across the internet, swap connection codes. Copy **This PC’s Code** on the Remote Link page, have the other person paste it into their **Connect by Address** box while you paste theirs, then you both click **Pair / Connect**. That opens a direct path with no VPN and no port forwarding. Broadcast discovery does not cross the internet, so the code is how the two PCs find each other. If PadForge warns that the network cannot make direct connections (a mobile hotspot or carrier-grade NAT), fall back to a VPN like Tailscale and connect by address.
+5. For play across the internet, swap connection codes. Copy **This PC’s Code** on the Remote Link page, have the other person paste it into their **Connect by Address** box while you paste theirs, then you both click **Pair / Connect**. That opens a direct path with no VPN and no port forwarding. Broadcast discovery does not cross the internet, so the code is how the two PCs find each other. If PadForge warns that the network cannot make direct connections (a mobile hotspot or carrier-grade NAT), the link runs through a relay, which adds delay. To avoid that, join both PCs to one ZeroTier network and connect by address, or use home broadband.
 
 ---
 
@@ -378,7 +380,9 @@ iOS Safari kills WebSocket connections when the page loses focus. The web contro
 1. Check that the two codes match before confirming. A mismatch means the PCs did not reach each other directly. Cancel and retry.
 2. Confirm on both PCs. Pairing needs both sides to accept.
 3. A failed handshake creates no device and shares nothing. Start pairing again from one side.
-4. A PC you revoked cannot reconnect until you pair it again.
+4. A PC that answered no while yours ran an older version can still stand in your **Paired PCs**. Select **Revoke** beside it and pair again.
+5. A PC you revoked cannot reconnect until you pair it again.
+6. **Connect failed: The code ran out.** means that the code is more than 24 hours old. Ask for the one the other PC shows now.
 
 ---
 
@@ -515,7 +519,7 @@ SDL3's gamepad mapping does not match the device's HID report layout (common wit
 1. Mouse buttons map like any other input. In the controller's Mappings section, click the control on the picture, or **Record** on an open row of the list, and press the mouse button.
 2. Mouse axes show relative deltas, not absolute positions. Fast movements produce larger values.
 3. When recording a mouse axis mapping, move the mouse in the desired direction. Detection is instant.
-4. PadForge does not consume mouse or keyboard inputs on its own. Turn on **Consume Mapped Inputs (Hooks)** if mapped keys or buttons should not also reach other programs (a warning appears first). **Hide from Games (HidHide)** does not stop Windows from reading a keyboard or mouse.
+4. PadForge does not consume mouse or keyboard inputs on its own. Turn on **Consume Mapped Inputs (Hooks)** if the inputs you mapped should not also reach other programs (a warning appears first). A mouse whose movement you mapped then no longer moves the pointer. **Hide from Games (HidHide)** does not stop Windows from reading a keyboard or mouse.
 5. To take a USB keyboard or mouse away from Windows entirely, use **Use Only in PadForge** in the device's **Settings** card on the [Devices](features/devices.md) page. See the next entry.
 
 ---
@@ -612,7 +616,7 @@ SDL3's gamepad mapping does not match the device's HID report layout (common wit
 **A Custom Expression macro is set up but the formula never crosses 0.5.**
 
 1. Read the status line under the formula box. A ⚠ line names each letter the formula uses with no variable row behind it. Those letters read as 0.
-2. Each variable needs a recorded input. Click **Record** on a variable row and press the input. A variable with nothing recorded reads as 0.
+2. Each variable needs an input. Click the record icon on a variable's row and press the input. A variable with nothing recorded reads as 0.
 3. The macro fires on the **rising edge** (0 → over 0.5). It does not refire until the value drops below 0.5 and rises past it again.
 4. Buttons and POV directions read as 0 or 1. Triggers read 0 at rest up to 1 fully pressed. A stick axis reads 0.5 at rest and moves toward 0 or 1 as you push it, so a resting stick showing 0.5 is normal, not a binding failure.
 5. Verify the formula syntax. The status line shows **✓ valid** for a formula that parses, and **✗** followed by the parse error for one that does not.
@@ -691,7 +695,7 @@ SDL3's gamepad mapping does not match the device's HID report layout (common wit
 **A Switch 2 Pro Controller or a Joy-Con 2 on Bluetooth stops for a moment, or leaves the Devices page.**
 
 1. A pad whose link drops keeps its place, with its sticks and buttons at rest. Windows connects the link again by itself. Within 12 seconds input resumes, or the pad leaves the list. A pad PadForge turns off itself (Idle Disconnect or a power-off) leaves at once, unless it keeps reporting for more than 2 seconds after the shutdown.
-2. A Joy-Con 2 clone such as the Mobapad M12-S drops its link about every 30 seconds. PadForge 6.0.0 is expected to show that as a short gap where earlier builds lost the pad for good. No clone has run this build, so that remains unconfirmed.
+2. A Joy-Con 2 clone such as the Mobapad M12-S drops its link about every 30 seconds. Since 6.0.0 PadForge should show that as a short gap, where earlier builds lost the pad for good. Nobody has confirmed it on a clone.
 3. To see what happened, turn on **Keep a Diagnostics Log** in [Settings](features/settings.md), or click **Save a Snapshot…** right after the drop. The lines come from SDL's input category and read `SDL [7/3]` before the text:
     - `BLE GATT session: MaintainConnection hr=0x...` when the pad connects. A value other than `0x00000000` is an error code from Windows, and the link is then not held.
     - `BLE Switch2 Windows pairing: paired` or `not paired`.
@@ -793,9 +797,10 @@ SDL3's gamepad mapping does not match the device's HID report layout (common wit
 1. Deleting `PadForge.exe` leaves HIDMaestro, the driver behind PadForge's virtual controllers, on the PC. Before you delete PadForge, find the **HIDMaestro** row of the **Drivers** card in **Settings** and select **Uninstall**. It shows what HIDMaestro left, then stops the engine and removes HIDMaestro's virtual controllers, driver, certificate, registry keys and files ([Driver Management](features/driver-management.md#uninstall)).
 2. Uninstall HidHide, SteamVR, BthPS3 Bluetooth and the Windows MIDI Services runtime from their rows on the same page if they are installed, and turn off **Start at Login**, which removes the `PadForge` task from Task Scheduler.
 3. If you used Automation, open it from **Extras**. Select **Remove** on each row of the **Assistants** card that reads "Added.", which takes PadForge's entry and its skill out of that program. Under the **Scripts** card's **More**, select **Remove All**, which takes the script libraries out of Documents and out of each Python's user site. Under the **Assistants** card's **More**, turn off **Reach PadForge From This Network**, which removes the firewall rule **PadForge Assistants on This Network** and its address reservation ([Assistants](features/assistants.md), [Scripts](features/scripts.md)).
-4. Close PadForge and delete its folder ([Installation](https://padforge.org/docs/start/installation/#uninstalling)).
-5. Already deleted PadForge? Download `HIDMaestro-v2.4.3.zip` (`HIDMaestro-v2.4.3-arm64.zip` on Windows on ARM), or the same files of a later version, from the [HIDMaestro releases](https://github.com/hifihedgehog/HIDMaestro/releases/latest) and extract it. In a terminal opened as administrator, change to its `HIDMaestroUninstall` folder and run `.\HIDMaestroUninstall.exe`. Add `--include-usbip` to also remove usbip-win2 that an older PadForge set up with usbip-win2's own installer, its USB root hub filter included. Taking the filter off restarts every USB 3 root hub, so USB devices disconnect for a moment. Then uninstall HidHide (on an x64 PC) and the Windows MIDI Services runtime in Windows under **Settings → Apps → Installed apps**, delete the SteamVR folder PadForge installed (`C:\SteamVR` unless you picked another), and delete the `PadForge` task in Task Scheduler and `C:\ProgramData\PadForge`. PadForge's entry and skill in an assistant program, the script libraries and the firewall rule **PadForge Assistants on This Network** stay until you remove them by hand. BthPS3 and a DualShock 3 left on Windows' WinUSB driver come off from the **BthPS3 Bluetooth** row, so run PadForge once more for them.
-6. Each item the removal keeps is listed with the reason. A USB persona's device record waits for the next restart, and a removal run after it takes the record. A program that still uses HIDMaestro blocks the removal until you close it.
+4. PadForge's firewall rules and its certificate for the web pages stay in Windows. Open **Windows Defender Firewall with Advanced Security**, select **Inbound Rules** and delete each rule whose name starts with "PadForge": "PadForge Web Controller" and "PadForge Remote Play" where those pages ran, "PadForge Head Tracking" and "PadForge Game Telemetry" where those listened. The certificate is "PadForge Web Controller" in the computer's **Personal** store, which `certlm.msc` opens.
+5. Close PadForge and delete its folder ([Installation](https://padforge.org/docs/start/installation/#uninstalling)).
+6. Already deleted PadForge? Download `HIDMaestro-v2.4.3.zip` (`HIDMaestro-v2.4.3-arm64.zip` on Windows on ARM), or the same files of a later version, from the [HIDMaestro releases](https://github.com/hifihedgehog/HIDMaestro/releases/latest) and extract it. In a terminal opened as administrator, change to its `HIDMaestroUninstall` folder and run `.\HIDMaestroUninstall.exe`. Add `--include-usbip` to also remove usbip-win2 that an older PadForge set up with usbip-win2's own installer, its USB root hub filter included. Taking the filter off restarts every USB 3 root hub, so USB devices disconnect for a moment. Then uninstall HidHide (on an x64 PC) and the Windows MIDI Services runtime in Windows under **Settings → Apps → Installed apps**, delete the SteamVR folder PadForge installed (`C:\SteamVR` unless you picked another), and delete the `PadForge` task in Task Scheduler and `C:\ProgramData\PadForge`. PadForge's entry and skill in an assistant program, the script libraries and PadForge's firewall rules stay until you remove them by hand. BthPS3 and a DualShock 3 left on Windows' WinUSB driver come off from the **BthPS3 Bluetooth** row, so run PadForge once more for them.
+7. Each item the removal keeps is listed with the reason. A USB persona's device record waits for the next restart, and a removal run after it takes the record. A program that still uses HIDMaestro blocks the removal until you close it.
 
 ---
 
@@ -860,6 +865,10 @@ If PadForge has not crashed there is no `crash.log`, and that is normal.
 | DSU port in use | Close the other program, and the server starts within 3 seconds, or change the port |
 | Web controller disconnected | Same network, check firewall, change the port on the Web Controller page |
 | iOS Safari drops the web controller | Keep Safari in the foreground or install the page as a PWA |
+| Remote Play opens and shows no picture | Allow UDP on the web port in your firewall, leave a guest Wi-Fi, turn off a VPN. See [Remote Play](features/remote-play.md#troubleshooting) |
+| Remote Play takes no touch, mouse or keys | Turn on **Control This PC** for the device on the Remote Play page. See [Touches, clicks or keys do nothing on the PC](features/remote-play.md#touches-clicks-or-keys-do-nothing-on-the-pc) |
+| Your keyboard and mouse do nothing on your own PC while you watch another one | Press **Ctrl+Alt+Shift+Z** |
+| The PC is silent while a device watches it | Turn off **Mute This PC While Streaming** under **More** on the Remote Play page |
 | Remote Link PC not appearing | Same network, enable on both, allow firewall, or connect by address |
 | Remote Link pairing fails | Codes must match on both screens, then retry the handshake |
 | Remote Link device missing after pairing | Check the pairing is active, assign the shared device to a controller |
@@ -881,7 +890,7 @@ If PadForge has not crashed there is no `crash.log`, and that is normal.
 | Steam conflict | Disable Steam Input or close Steam |
 | Macro doesn't fire | All triggers simultaneous, check threshold, mode, and Layer |
 | Mouse macro not working | Check axis source, adjust sensitivity |
-| Macro won't stop | A Toggle macro releases on the second press. Otherwise disable the macro or turn the controller off |
+| Macro won't stop | A Toggle macro releases on the second press. Otherwise turn off the macro's **Enabled** switch |
 | Keyboard+Mouse not working | Check the controller's type, add mappings |
 | Mouse buttons not registering | Record the button on a mapping row |
 | Stick drift after deadzone | Calibrate Center on the Sticks card |
@@ -926,4 +935,4 @@ If PadForge has not crashed there is no `crash.log`, and that is normal.
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

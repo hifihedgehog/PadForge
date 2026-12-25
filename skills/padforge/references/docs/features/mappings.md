@@ -29,7 +29,7 @@ An open row lists its sources one line each, under a head that names the columns
 
 A line under each source holds what that source can be tuned by, and only what applies: the mode's own settings, the [Axis-to-Button Deadzone](#axis-to-button-deadzone), **Flip Output**, **Acceleration** and **Sensitivity**, then the [source shaping](#source-shaping) rows. Under the sources sit **Add Source** and, on a stick axis with one direction mapped, **+ Opposite Direction**. The row's output comes last: **Combine** once there is something to combine (see [Combine modes](#combine-modes)), **Do Not Inherit** on an inheriting shift layer, and the live **Value**.
 
-The row's **Clear** empties its first source: the input, **Invert**, **Half** and **Bidirectional**, the deadzone back to 50%, the device, and **Mode** back to Direct with its keys emptied. Added sources, the combine mode, the custom formula, and the source's dials and shaping stay until you remove them or run **Clear All**.
+The row's **Clear** empties its first source: the input, **Invert**, **Half**, **Bidirectional**, **Moves Relatively** and **Flip Output**, the deadzone back to 50%, the device, and **Mode** back to Direct with its keys emptied. Added sources, the combine mode, the custom formula, and the source's dials and shaping stay until you remove them or run **Clear All**.
 
 > **Tip:** The Value bar reflects deadzone, center offset, max range, and combine math in real time. What you see is what the game gets, apart from the SOCD rule and Keep Controller Awake, which act in the last step before the output is sent.
 
@@ -150,7 +150,7 @@ When an added source that is a button, a D-pad direction, or a touchpad click fe
 
 Toggling **Invert** on the source flips the badge, so it always matches what the press does at runtime. Axis and slider sources carry their own sign and get no badge. Trigger rows get no badge either.
 
-On a stick-axis row where only the positive direction is mapped from a button-class source, a **+ Opposite Direction** button appears beside **Add Source**. One click adds a mirrored second source with **Invert** on, covering the negative direction. The button disappears once the row has a second source.
+On a stick-axis row where only the positive direction is mapped from a button-class source, a **+ Opposite Direction** button appears beside **Add Source**. One click adds a mirrored second source with **Invert** on, covering the negative direction. The button disappears once the row has a second source. A button, a D-pad direction or a touchpad click you record on a line that already holds one keeps that line's direction.
 
 ---
 
@@ -182,7 +182,7 @@ The most common multi-source row: the physical stick for coarse movement, gyro f
 3. The **Combine** picker appears under the sources and auto-selects **Strongest**: whichever source pushes harder wins, so the stick takes over the moment you push it and gyro handles fine aim the rest of the time.
 4. Repeat on **Right Stick Y** with **Gyro Pitch** or **Gyro Tilt Y**.
 
-**Combined** adds the two instead, clipping at full deflection when both push the same way, and **Average** halves both. See the [gyro guide's rate-versus-tilt section](../guides/gyro.md#rate-versus-tilt) for which gyro source fits which feel.
+**Combined** adds the two instead, clipping at full deflection when both push the same way, and **Average** halves both. On **Mouse X** and **Mouse Y** a turning gyro, a touchpad finger and a flick stick count in **Average** and in a formula like any other source, and **Strongest** and **Combined** add them to the stick. See the [gyro guide's rate-versus-tilt section](../guides/gyro.md#rate-versus-tilt) for which gyro source fits which feel.
 
 ### Stick Trim
 
@@ -230,8 +230,10 @@ Under the formula box, a status line checks the formula as you type. The row's *
 
 - **✓ valid**, followed by a "refs" list naming the source each variable reads ("refs: a (DualSense · A)").
 - **✓ empty (evaluates to 0)** while the box is empty.
-- ✗ and the parse error, which names the problem and its position.
+- ✗ and the parse error, which names the problem and its position. A function with too few or too many values gets one as well.
 - ⚠ when the formula uses a variable with no source yet ("c has no source (treated as 0)").
+
+A formula can be as long as you like, but it can nest at most 64 brackets inside each other and build at most 1,000 steps on top of each other, such as a sum of that many parts. Past either limit the status line shows ✗.
 
 ### Starter recipes
 
@@ -269,6 +271,8 @@ The **Mode** dropdown on each source line picks how PadForge evaluates that sour
 | **Incremental** | Ramps an accumulator via the Up / Down inputs you pick. Configurable rate (units per second), sticky-vs-snap behavior (hold value when both released, or snap back to floor), and clamp range (Min / Max). |
 | **Invert On Hold** | A row modifier. While the modifier button you pick is held, the row's combined output flips: a stick axis changes sign and a trigger reads as its opposite. Button rows ignore it. The modifier reads the controller you picked or recorded it from, the one named under it. An **(Any Device)** modifier counts from any device on the slot that has that input. On a row whose only other source is a Direct, Toggle or Rapid Trigger source set to **(Any Device)**, it flips only the input of the controller it is pressed on. A modifier whose controller is not connected counts as released. It adds no value of its own, so the first source's **Mode** offers it only once the row has another source to flip. |
 | **Ramp** | A time-based axis envelope. An Up key attacks the output toward +1 and a Down key toward -1, each over the **Attack** time. Releasing eases back to center over the **Release** time when **Autocenter** is on, or holds the last position when it is off. **Reverse** scales how fast it returns when you press the opposite key. Stick-axis and trigger targets. On a trigger the Up key drives the pull and the Down key reads as released. Button targets get nothing from a Ramp source. |
+
+The positive side of a stick's Y axis points down, and so does that of **Mouse Y**, **Scroll** and **Motion Pitch**. A source that you set to Incremental or Ramp on such a row starts with **Invert** checked, so its Up key goes up. The box stays on the source's line. A row from before PadForge 7.0.0 keeps its setting: check **Invert** there if its Up key goes down.
 
 Direct, Toggle and Rapid Trigger sources read the descriptor you assigned. Incremental sources ignore the descriptor and read the Up / Down buttons you configure. Invert On Hold sources ignore the descriptor and read only the modifier button. Ramp sources ignore the descriptor too: they read the Up and Down keys you record to drive the envelope. An Up or Down key can be any on/off input: a button, a hat direction, a stick ring, a touchpad finger ring, a touchpad gesture, a mouse gesture, a menu cell, a MIDI note, CC or encoder detent, or **IR Offscreen** (**Gun Offscreen** on a GunCon 2). Each key reads the controller you picked or recorded it from, the one named under it, so Up can be a button on one controller and Down a button on another, and either key keeps working while the other's controller is off. A key from the **(Any Device)** group reads every controller on the slot that has it. A key saved by an earlier version stored no controller, and it takes the one its picker shows. While the list has no entries for the controller its source was saved on, the picker shows no selection and the key keeps reading that controller. A gesture holds the key for as long as it stays fired. A tap or swipe stays fired for the touchpad's **Cooldown** (100 ms unless you change it), so each one moves the value one step. A long press or a radial zone stays fired while your finger stays and for the Cooldown after you lift, and a touch spot only while your finger stays. A MIDI CC counts as held from 64, where a sustain pedal turns on, and an encoder detent holds the key for 24 ms, so each detent moves the value one step. A stick ring (**Left Stick Ring**, **Right Stick Ring**) holds the key while the stick is pushed at least halfway out, and a touchpad finger ring (**Touchpad 1 Finger 1 Ring**) while the finger rests at least halfway from the pad's center to its edge. Pick a ring from the list, because Record sees the movement behind one as an axis, and an axis is no key. The Up and Down pickers list only inputs that read as a key, so a stick axis, a trigger, a slider, a motion axis or pitch bend is not in them. One saved as a key by an earlier version reads nothing, and its picker shows no selection until you pick a key. The per-row **Record** button records the input itself for Direct, Toggle and Rapid Trigger, and a kind's own inputs in sequence for the others (Up, then Down, or the modifier alone).
 
@@ -390,6 +394,7 @@ When a source feeds a discrete output (button, D-pad direction, keyboard key, MI
 - Each source has its own slider (1–100%) on the line under it, with an editable text field and a reset button.
 - The default is **50%**. The source must pass the halfway point to fire.
 - The slider applies only when the source is a continuous input, such as an axis, slider, gyro, pointer, or pressure read, a stick or touchpad ring, Motion Shake or Motion Lean, MIDI pitch bend, or inbound rumble, and the target is a discrete output. Otherwise the source's line hides it. Axis-to-axis mappings (sticks, triggers, mouse movement, MIDI CCs) are not affected. Use the [Stick Deadzones](stick-deadzones.md) and [Trigger Deadzones](trigger-deadzones.md) cards in the **Sticks & Triggers** section for those, or a source's own [shaping rows](#source-shaping).
+- **ZL** and **ZR** of a Nintendo controller fire at the first touch of a trigger while their slider stands at 50%, and so do the trigger buttons of an Extended controller. For half a pull, set 49% or 51%.
 - A trigger row in [Rapid Trigger](#rapid-trigger) mode shows the slider too, since that mode turns the trigger into a press. There it is the actuation point.
 - A higher value (80%) means a firmer push before the button fires. A lower value (20%) makes it more sensitive.
 - Values persist per source and ride along with Copy, Paste, and Copy From operations.
@@ -430,7 +435,7 @@ The **SOCD** (Simultaneous Opposite Cardinal Directions) card sits under the pic
 
 - Build the pair list with **Add Pair**. Each pair is tracked on its own, and each has a remove button.
 - Xbox and PlayStation slots pick each pair from the 15 named buttons: the four face buttons, shoulders, Back / Start / Guide (Share / Options / PS on PlayStation, Select / Start / PS on a DualShock 3 preset), stick clicks, and the four D-pad directions.
-- Nintendo slots, and Extended slots on a Valve profile, pick from the same lettered buttons the mapping grid shows. Other Extended slots type raw button indices, 0–127. Index 0 is Button 1 in the mapping grid.
+- Nintendo slots, and Extended slots on a Valve profile or the SInput Gamepad, pick from the same lettered buttons the mapping grid shows. Other Extended slots type raw button indices, 0–127. Index 0 is Button 1 in the mapping grid.
 - The rule applies to the slot's final combined output right before it is submitted, so physical presses, mapped sources, and macro presses are all cleaned.
 - The card's Reset All turns the mode off and removes every pair.
 
@@ -561,13 +566,13 @@ Pads with a motion sensor add whole-sensor, tilt, and shake sources to the picke
 
 **Motion Gyro** and **Motion Accelerometer**, with their Left Joy-Con and Nunchuk forms, appear only in the Motion Gyro and Motion Accelerometer rows' pickers, and those two rows list nothing else. Each row reads only the sensor its name says. A stick or a button saved on the Motion Gyro or Motion Accelerometer row reads nothing, and the row shows a note. So does a Motion source saved on any other row. On these two rows the modifier picker still offers the full list, and the Up and Down key pickers the slot's keys. To drive motion from a stick or a button, use the [Motion Pitch, Yaw and Roll](#motion-pitch-yaw-and-roll) rows.
 
-Auto-mapping fills the **Motion Gyro** and **Motion Accelerometer** rows for pads that report a sensor, on PlayStation and Nintendo slots and on Extended slots running a Valve profile. A motion row you empty switches that channel off, and auto-mapping leaves it empty even when another device arrives. Pick **Motion Gyro** or **Motion Accelerometer** in the row's source dropdown to turn it back on. A slot saved before its first device arrived still gets its motion rows when the device comes. Copy, Paste, and Copy From carry a switched-off motion row, or one marked **Do Not Inherit**, as it is, but drop one whose inputs all belonged to devices the target slot lacks, so auto-mapping fills it there. See [Gyro](../guides/gyro.md) for calibration and tuning, and [DSU Motion Server](https://padforge.org/docs/reference/dsu-motion-server/) for broadcasting the feed to emulators.
+Auto-mapping fills the **Motion Gyro** and **Motion Accelerometer** rows for pads that report a sensor, on PlayStation and Nintendo slots and on Extended slots running a Valve profile or the SInput Gamepad. A motion row you empty switches that channel off, and auto-mapping leaves it empty even when another device arrives. A device you take off one of these two rows stays off it until you assign the device to the controller again. One that you took off in an older version comes back once, at the first start of PadForge 7.0.0. Pick **Motion Gyro** or **Motion Accelerometer** in the row's source dropdown to turn it back on. A slot saved before its first device arrived still gets its motion rows when the device comes. Copy, Paste, and Copy From carry a switched-off motion row, or one marked **Do Not Inherit**, as it is, but drop one whose inputs all belonged to devices the target slot lacks, so auto-mapping fills it there. See [Gyro](../guides/gyro.md) for calibration and tuning, and [DSU Motion Server](https://padforge.org/docs/reference/dsu-motion-server/) for broadcasting the feed to emulators.
 
 ---
 
 ## Motion Pitch, Yaw and Roll
 
-These three rows give the virtual controller motion from any input: a stick, a trigger, a button, a key. Push the stick and the game sees the controller turn or lean. The rows sit under Motion Gyro and Motion Accelerometer on every slot that carries motion to the game: PlayStation, Nintendo, and Extended on a Valve profile.
+These three rows give the virtual controller motion from any input: a stick, a trigger, a button, a key. Push the stick and the game sees the controller turn or lean. The rows sit under Motion Gyro and Motion Accelerometer on every slot that carries motion to the game: PlayStation, Nintendo, and Extended on a Valve profile or the SInput Gamepad.
 
 <!-- SCREENSHOT: mapping-motion-rows -->
 ![The Motion Roll row open in the mapping grid of a PlayStation slot](https://padforge.org/docs/images/mapping-motion-rows.png)
@@ -608,7 +613,7 @@ The **Nintendo Switch 2 Pro Controller** and **Steam Deck Controller** presets h
 
 ## Button pressure
 
-A DualShock 3 measures how hard twelve of its buttons are pressed: the four face buttons, the four D-pad directions, L1, R1, L2 and R2. Both DualShock 3 presets on a PlayStation slot send that pressure. **DualShock 3 (SIXAXIS): Full** sends it the way the pad reports it to Sony's sixaxis driver and DsHidMini's SXS mode, the form PCSX2 reads pressure from through its SDL input source and RPCS3 through its DualShock 3 handler. HIDMaestro added that preset in version 1.10.0. The plain **DualShock 3 (SIXAXIS)** preset sends it in the pad's own USB report from HIDMaestro 2.4.1. PadForge 6.1.0 carries HIDMaestro 2.4.2, so both presets send pressure. PadForge 6.0.0 and 6.0.1 carried HIDMaestro 2.3.0, where the plain preset sends none. Each preset's grid adds ten rows after **L2** and **R2**: **✕ Pressure**, **○ Pressure**, **◻ Pressure**, **△ Pressure**, **L1 Pressure**, **R1 Pressure**, and one for each D-pad direction. L2 and R2 need no pressure rows, because the L2 and R2 rows are their pressure.
+A DualShock 3 measures how hard twelve of its buttons are pressed: the four face buttons, the four D-pad directions, L1, R1, L2 and R2. Both DualShock 3 presets on a PlayStation slot send that pressure. **DualShock 3 (SIXAXIS): Full** sends it the way the pad reports it to Sony's sixaxis driver and DsHidMini's SXS mode, the form PCSX2 reads pressure from through its SDL input source and RPCS3 through its DualShock 3 handler. HIDMaestro added that preset in version 1.10.0. The plain **DualShock 3 (SIXAXIS)** preset sends it in the pad's own USB report from HIDMaestro 2.4.1. PadForge carries 2.4.2 or newer since 6.1.0, so both presets send pressure. PadForge 6.0.0 and 6.0.1 carried HIDMaestro 2.3.0, where the plain preset sends none. Each preset's grid adds ten rows after **L2** and **R2**: **✕ Pressure**, **○ Pressure**, **◻ Pressure**, **△ Pressure**, **L1 Pressure**, **R1 Pressure**, and one for each D-pad direction. L2 and R2 need no pressure rows, because the L2 and R2 rows are their pressure.
 
 A pressure row reads its source the way the L2 row does: released is no pressure, a full press is full pressure. The button's own row still decides whether the button is pressed, and its pressure goes out only while it is. A turbo, a macro that consumes the press, SOCD cleaning, or a shift layer that releases the button releases its pressure with it. A pressed button whose pressure row is empty, or reads nothing, goes out fully pressed, so a key, a macro, or a pad without pressure sensors presses it all the way. Any press past released goes out as at least the lightest pressure, 1 of 255, so a very light press never turns into a full one.
 
@@ -696,9 +701,9 @@ Sticks and triggers share a pool of 8 axes. Example: 2 sticks (4 axes) + 2 trigg
 
 ### Valve profiles carry lettered rows
 
-Five Extended profiles name their buttons instead of numbering them: **Steam Deck Controller**, **Steam Controller (Wired)**, **Steam Controller (2026)**, and the Composite variants of the first two. Their rows read **A**, **B**, **X**, **Y**, **L1** / **R1**, **View**, **Menu**, **Steam**, **Quick Access**, **L3** / **R3**, **Left Pad Click** / **Right Pad Click**, and the rear buttons by their printed names: **R4** / **L4** / **R5** / **L5** on the Deck and the 2026 pad, **Left Grip** / **Right Grip** on the 2015 Steam Controller, which has no rear paddles. The 2015 pad also has no Quick Access, and its **Right Pad Click** row doubles as R3. The wired and composite Steam Controller profiles say **Back** and **Start** where the Deck and the 2026 pad say View and Menu, matching each controller's own labels. Every other Extended profile keeps "Button 1", "Button 2", and so on.
+Five Extended profiles name their buttons instead of numbering them: **Steam Deck Controller**, **Steam Controller (Wired)**, **Steam Controller (2026)**, and the Composite variants of the first two. Their rows read **A**, **B**, **X**, **Y**, **L1** / **R1**, **View**, **Menu**, **Steam**, **Quick Access**, **L3** / **R3**, **Left Pad Click** / **Right Pad Click**, and the rear buttons by their printed names: **R4** / **L4** / **R5** / **L5** on the Deck and the 2026 pad, **Left Grip** / **Right Grip** on the 2015 Steam Controller, which has no rear paddles. The 2015 pad also has no Quick Access, and its **Right Pad Click** row doubles as R3. The wired and composite Steam Controller profiles say **Back** and **Start** where the Deck and the 2026 pad say View and Menu, matching each controller's own labels. The **SInput Gamepad** names its buttons as well: **A**, **B**, **X**, **Y**, **Left Shoulder** / **Right Shoulder**, **Left Stick Button** / **Right Stick Button**, **Back**, **Start**, **Guide**, **Share**, the rear buttons **L4** / **R4** / **L5** / **R5**, and both pad clicks. Every other Extended profile keeps "Button 1", "Button 2", and so on.
 
-They fall into three wire families, one per controller generation, and each family has its own raw index space. None is shared. Switching a slot from one to another does two things:
+The Valve profiles fall into three wire families, one per controller generation, and the SInput Gamepad is a fourth. Each family has its own raw index space, and none is shared. Switching a slot from one to another does two things:
 
 - **Translates.** Rows already bound move to the index that means the same control on the new wire, on every shift layer, and the slot's SOCD pairs and each row's own deadzone move with them. Where two controls of the old wire are one control of the new one, as the Deck's R3 and Right Pad Click are the 2015 Steam Controller's Right Pad Click, the first of the two rows that has a binding keeps it. Without it, Steam sat on raw button 10, which is the left grip on the 2015 Steam Controller, and a left pad click sat on raw button 16, past the end of that 14-button wire.
 - **Fills what the new wire adds.** Translation moves what exists. It cannot bind a control the outgoing wire never had, so auto-mapping fills those rows in. The 2026 pad's D-pad is four discrete buttons at indices 18-21 and the Deck's wire stops at 17.
@@ -723,6 +728,7 @@ The clone replaces that device's existing rows on the slot with its own inputs. 
 ## Troubleshooting
 
 - **An axis moves the wrong direction.** Turn on **Invert** on that source. If **Half** is on and Invert is picking the side, use **Flip Output**.
+- **The gyro turns a Nintendo, Extended or VR stick the wrong way after an update.** Before PadForge 7.0.0 these sticks turned the opposite way from an Xbox or PlayStation one, and now they all turn the same way. If you turned on **Invert** for that, turn it off.
 - **A stick mapped to a trigger rests half pressed.** Turn on **Half** so one side of the stick drives the pull and center reads as released.
 - **Recording keeps catching the wrong input.** Use the [source dropdown](#2-source-dropdown) to pick the exact input by hand.
 - **Buttons or axes are missing or numbered wrong.** Try Force Raw Joystick Mode on the [Devices](devices.md) page to bypass gamepad remapping.
@@ -731,7 +737,7 @@ The clone replaces that device's existing rows on the slot with its own inputs. 
 - **Two sources on the same row fight each other.** Switch the row to **Either** (buttons) or **Strongest** (axes), or pick **Custom** and write a rule that resolves the conflict.
 - **Opposite directions register together and the game rejects the input.** Add the pair to the [SOCD card](#socd-cleaning) and pick a rule.
 - **A stick on the Motion Gyro row moves nothing.** That row reads only a controller's own gyro. Bind the stick to [Motion Pitch, Yaw and Roll](#motion-pitch-yaw-and-roll) and remove it from the Motion Gyro row.
-- **A custom formula's status line starts with ✗.** The message names the problem and the position of the bad token. Common causes: a stray operator, a missing close paren, `=` used for equality instead of `==`.
+- **A custom formula's status line starts with ✗.** The message names the problem and the position of the bad token. Common causes: a stray operator, a missing close paren, a function with too few or too many values, `=` used for equality instead of `==`.
 
 ---
 
@@ -751,4 +757,4 @@ The clone replaces that device's existing rows on the slot with its own inputs. 
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

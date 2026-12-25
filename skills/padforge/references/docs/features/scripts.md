@@ -669,4 +669,4 @@ See also: [Automation](automation.md), [Plugins](plugins.md), [Command Line](../
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

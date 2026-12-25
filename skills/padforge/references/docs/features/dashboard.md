@@ -3,7 +3,7 @@
 
 *PadForge's first page. The engine, a card for each virtual controller, and the extras that are on.*
 
-<!-- SCREENSHOT: home -->
+<!-- SCREENSHOT: dashboard -->
 ![Home showing the engine card, the controller cards and Extras in Use](https://padforge.org/docs/images/dashboard.png)
 
 ---
@@ -22,7 +22,7 @@ Home is the top entry of the sidebar. Top to bottom it shows:
 
 While no virtual controller exists, Home shows its [first page](#before-the-first-controller) in place of all of them.
 
-The on/off switches of the extras ride the active [profile](../guides/profiles.md), in two shapes. The Motion Server, Game Mods, Game Telemetry, Web Controller, Touchpad Overlay, Screen Overlay, Crosshair and Magnifier settings, the Touch Controller switch and the pad it shows, the DSX.exe stand-in switch, the Overlays page's seven switches, its Device Kinds and its Duration and Output, the Motion Server, Game Mods, Game Telemetry and Web Controller ports, the touchpad overlay's opacity and place, and Game Telemetry's game, forward port and Full Speed are stored in every profile and follow it on each switch. The custom telemetry formats are one list for every profile. The head-tracking UDP and FreeTrack switches are stored as opinions: a profile records one only when you change the switch while that profile is active, a profile with no opinion leaves the switch alone on a profile switch, and the global setting stands until some profile has one. Remote Link and Auto-Reconnect stay global, since a link between two PCs is not a per-game setting. Enable OpenXR Headset Input stays global too, and so do the Web Controller's plain HTTP settings and access code. The Twitch Chat switch, channel and **Who Approves !claim** are global as well, so a profile switch never opens or closes the chat connection. The plain address runs only while the Web Controller runs, so a profile that turns the Web Controller off closes both of its ports.
+The on/off switches of the extras ride the active [profile](../guides/profiles.md), in two shapes. The Motion Server, Game Mods, Game Telemetry, Web Controller, Touchpad Overlay, Screen Overlay, Crosshair and Magnifier settings, the Touch Controller switch and the pad it shows, the DSX.exe stand-in switch, the Overlays page's seven switches, its Device Kinds and its Duration and Output, the Motion Server, Game Mods, Game Telemetry and Web Controller ports, the touchpad overlay's opacity and place, and Game Telemetry's game, forward port and Full Speed are stored in every profile and follow it on each switch. The custom telemetry formats are one list for every profile. The head-tracking UDP and FreeTrack switches are stored as opinions: a profile records one only when you change the switch while that profile is active, a profile with no opinion leaves the switch alone on a profile switch, and the global setting stands until some profile has one. Remote Link and Auto-Reconnect stay global, since a link between two PCs is not a per-game setting. Remote Play stays global as well, with its switch, its devices and its pause. While it is on, a profile switch leaves the Web Controller's port where it is, so a phone keeps the address it knows. Enable OpenXR Headset Input stays global too, and so do the Web Controller's plain HTTP settings and access code. The Twitch Chat switch, channel and **Who Approves !claim** are global as well, so a profile switch never opens or closes the chat connection. The plain address runs only while the Web Controller runs, so a profile that turns the Web Controller off closes both of its ports. While Remote Play is on, the main one stays open for it.
 
 Driver install status is on the driver cards of the [Settings](settings.md) page. See [Driver Management](driver-management.md).
 
@@ -46,7 +46,7 @@ Under a [theme](https://padforge.org/docs/features/themes/) with a picture, the 
 | State | Look |
 |-------|------|
 | **Forging** | Ember flame in a ring that glows and breathes. The card's edge turns ember and a warm wash comes in from the flame's side. |
-| **Idle** | Gold flame. The engine started, but no enabled controller has a connected device (a mapped device that is offline does not count once its grace period ends) and no paired PC is connected over Remote Link, so there is nothing to process. |
+| **Idle** | Gold flame. The engine started, but no enabled controller has a connected device (a mapped device that is offline does not count once its grace period ends) and no paired PC is connected over Remote Link, so there is nothing to process. With a macro that can turn a controller on again, the engine goes on reading and stays at **Forging**. |
 | **Stopping** | Gold flame, flashing while it winds down. |
 | **Stopped** | Hollow flame outline in steel. |
 
@@ -71,7 +71,7 @@ The heading **Controllers** carries the number of controllers. At its right, **C
 
 ### Detailed card
 
-<!-- SCREENSHOT: home-slot-card -->
+<!-- SCREENSHOT: dashboard-slot-card -->
 ![A controller card on Home with its type tile, state pill, picture and Driven by list](https://padforge.org/docs/images/dashboard-slot-card.png)
 
 | Part | Location | Description |
@@ -133,7 +133,7 @@ Home goes back to this page when the last controller is deleted.
 
 ## Extras in Use
 
-Under the cards, **Extras in Use** lists each extra that is on as a tile: its symbol, its name, "On." with its live status, and a button that opens the extra's page. The Web Controller's tile adds **Show QR**, which opens its page too. A line under the tiles says how many more extras there are, for example "9 more in Extras. An extra is off until you turn it on.", with Extras as a link.
+Under the cards, **Extras in Use** lists each extra that is on as a tile: its symbol, its name, "On." with its live status, and a button that opens the extra's page. The tiles of the Web Controller and of Remote Play add **Show QR**, which opens the extra's page too. A line under the tiles says how many more extras there are, for example "9 more in Extras. An extra is off until you turn it on.", with Extras as a link.
 
 While no extra is on, the heading reads **Extras** and the section holds one line, "Optional features. Each one stays out of the way until you turn it on.", and an **Open Extras** button.
 
@@ -141,14 +141,14 @@ While no extra is on, the heading reads **Extras** and the section holds one lin
 
 ## Extras
 
-![The Extras catalog: the tiles in four groups, each with its switch and its status line](https://padforge.org/docs/images/extras-catalog.png)
+![The Extras page with sixteen tiles in four groups, Remote Play among them](https://padforge.org/docs/images/extras-catalog.png)
 
 **Extras** is its own sidebar entry, after Profiles. Its catalog holds sixteen tiles in four groups, with a count such as "3 of 16 on" in its head. Each tile has a switch at its corner that turns the extra on or off without leaving the catalog. A click anywhere else on the tile opens the extra's page.
 
 | Group | Extra | Tile line | Full page |
 |-------|-------|-----------|-----------|
 | More Ways to Play | Web Controller | Use a phone or tablet as a controller. | [Web Controller](../guides/web-controller.md) |
-| More Ways to Play | Remote Play | Play this PC’s games on a phone, tablet or another PC. | [Remote Play](#remote-play) |
+| More Ways to Play | Remote Play | Play this PC’s games on a phone, tablet or another PC. | [Remote Play](remote-play.md) |
 | More Ways to Play | Head Tracking | Look around with a head tracker or VR headset. | [Head Tracking](head-tracking.md) |
 | More Ways to Play | Game Telemetry | Map speed, pedals and gears from driving games. | [Game Telemetry](game-telemetry.md) |
 | More Ways to Play | Twitch Chat | Let viewers press buttons by typing in chat. | [Twitch Chat](twitch-chat.md) |
@@ -172,7 +172,7 @@ The page's switch is **Enable Web Controller Server**. **Connect a Phone** shows
 
 ### Remote Play
 
-The page's switch is **Enable Remote Play**. A phone, a tablet or another PC then shows this PC's screen, plays its sound and plays from there. **Connect a Phone, Tablet or PC** shows the QR code and the address with **Copy Address**, under **Same Network** or **ZeroTier**. A device that is not remembered brings up a card on this PC, and nothing is shown to it until you press **Allow**. **Let It Control This PC Too** on that card gives it touch, mouse and keyboard, and **Remember for This Device** saves the answer. **Watching Now** lists who watches, each with **Stop** and **Stop and Block**. **Devices** holds the remembered devices, each with **Control This PC** and **Permission to Watch**. **Pause** ends every session and refuses every device until its time is up, and **Stop All** ends the sessions of now. **More** holds **Automatic Virtual Controller**, **Mute This PC While Streaming** and **Web Controller Port**, which Remote Play shares: TCP for the page, UDP for the picture.
+The page's switch is **Enable Remote Play**. The status card says whether a device can watch and who does, with **Pause**, **Resume** and **Stop All**. **Waiting for You** holds the devices that ask, while one does, and **Watching Now** the ones that watch, each with **Stop** and **Stop and Block**. **Connect a Phone, Tablet or PC** shows the QR code and the address with **Copy Address**. While this PC is in a ZeroTier network, you pick **Same Network** or **ZeroTier** there. **Watch Another PC** lists the paired PCs you can see and play from here, each with **Watch**. **Devices** lists the ones you allowed or turned away for good, each with **Control This PC**, its permission and **Remove**. **More** holds **Automatic Virtual Controller**, **Mute This PC While Streaming** and **Web Controller Port**, the same setting as on the Web Controller's page. See [Remote Play](remote-play.md).
 
 ### Head Tracking
 
@@ -184,11 +184,11 @@ The page's switch is **Listen for Game Telemetry**. It listens only while the en
 
 ### Twitch Chat
 
-The page's switch is **Read Twitch Chat**. It reads only while the engine runs. The settings are **Channel**, **Who Approves !claim** (**Only You**, **You and Your Moderators**, or **You, Your Moderators or Two Other Viewers**) and **Words Viewers Can Type** with **Manage Chat Commands**. **While You Are Live** holds **Pause** / **Resume**, **Skip**, **Clear Line** and **End Claim**, with the line "Viewers take turns with !claim and skip a command with !skip. The newest 20 commands wait in line, and a command plays for at most 10 seconds." **Picture for Your Broadcast** gives the address to add to OBS while the Web Controller's plain HTTP address runs. See [Twitch Chat](twitch-chat.md).
+The page's switch is **Read Twitch Chat**. It reads only while the engine runs. The settings are **Channel**, **Who Approves !claim** (**Only You**, **You and Your Moderators**, or **You, Your Moderators or Two Other Viewers**) and **Words Viewers Can Type** with **Manage Chat Commands**. **While You Are Live** holds **Pause** / **Resume**, **Skip**, **Clear Line** and **End Claim**, with the line "Viewers take turns with !claim and skip a command with !skip. The newest 20 commands wait in line, and a command runs for at most 10 seconds." **Picture for Your Broadcast** gives the address to add to OBS while the Web Controller's plain HTTP address runs. See [Twitch Chat](twitch-chat.md).
 
 ### Remote Link
 
-The page's switch is **Enable Remote Link Server**. **Paired PCs** lists your pairings, each with **Pair / Connect**, **Assign Shared Devices**, **Rename**, **Revoke** and **Allow Remote Assignment Changes**, plus **Revoke All**. **Pair Another PC** lists unpaired PCs nearby and shows **This PC’s Code** with **Copy**. **More** holds **Auto-Reconnect**, **Remote Link Port** (default `27500`), **Pairing Identity** (Secure: This PC Only, Portable: Password Protected, Portable: No Password) and **Connect by Address**. See [Remote Link](../guides/remote-link.md).
+The page's switch is **Enable Remote Link Server**. **Paired PCs** lists your pairings, each with **Pair / Connect**, **Watch**, **Assign Shared Devices**, **Rename**, **Revoke** and **Allow Remote Assignment Changes**, plus **Revoke All**. **Pair Another PC** lists unpaired PCs nearby and shows **This PC’s Code** with **Copy**. **More** holds **Auto-Reconnect**, **Remote Link Port** (default `27500`), **Pairing Identity** (Secure: This PC Only, Portable: Password Protected, Portable: No Password) and **Connect by Address**. See [Remote Link](../guides/remote-link.md).
 
 ### Motion Server
 
@@ -214,7 +214,7 @@ The on-screen indicators PadForge shows while you play. Turning one off never ch
 
 The page's own switch, **Overlays**, is on while any of the seven is on. Turned off, it remembers which were on, and turned on again it brings those back. **Reset All** on the card puts every row back to its default.
 
-The **Duration and Output** card sets how long the profile, controller and device overlays stay, 1 to 10 seconds (2 by default, a disconnect twice as long), and where they show: **PadForge’s Window**, **RivaTuner** or **Both**. RivaTuner Statistics Server draws the overlays inside a game, exclusive fullscreen included. The Menu Overlay always shows in PadForge’s window. Every setting on the page is saved in the profile.
+The **Duration and Output** card sets how long the profile, controller and device overlays stay, 1 to 10 seconds (2 by default), and where they show: **PadForge’s Window**, **RivaTuner** or **Both**. RivaTuner Statistics Server draws the overlays inside a game, exclusive fullscreen included. The Menu Overlay always shows in PadForge’s window. A disconnect, and the note that a device watches this PC, stay twice as long. Every setting on the page is saved in the profile.
 
 ### Touchpad Overlay
 
@@ -250,9 +250,9 @@ A transparent window above other programs that shows a picture, a timer, the tim
 - [Devices](devices.md): view physical controllers and assign them to controllers.
 - [Settings](settings.md): engine options, appearance, drivers.
 - [Profiles](../guides/profiles.md): per-app profile switching.
-- [Web Controller](../guides/web-controller.md), [Remote Link](../guides/remote-link.md), [Head Tracking](head-tracking.md), [Game Telemetry](game-telemetry.md), [Twitch Chat](twitch-chat.md), [Game Mods](game-mods.md), [DSU Motion Server](https://padforge.org/docs/reference/dsu-motion-server/), [Screen Overlay](screen-overlay.md), [Crosshair](crosshair.md), [Magnifier](magnifier.md): the extras.
+- [Web Controller](../guides/web-controller.md), [Remote Play](remote-play.md), [Remote Link](../guides/remote-link.md), [Head Tracking](head-tracking.md), [Game Telemetry](game-telemetry.md), [Twitch Chat](twitch-chat.md), [Game Mods](game-mods.md), [DSU Motion Server](https://padforge.org/docs/reference/dsu-motion-server/), [Screen Overlay](screen-overlay.md), [Crosshair](crosshair.md), [Magnifier](magnifier.md): the extras.
 - [Menus](../guides/menus.md): the radial and touch menus the Menu Overlay draws.
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

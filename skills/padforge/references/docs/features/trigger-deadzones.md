@@ -254,4 +254,4 @@ Stick Trim shows only on trigger outputs.
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

@@ -10,12 +10,12 @@ Profiles can switch on their own when a game gains focus, from a controller-butt
 
 <figure class="pf-video">
 <video controls playsinline preload="none" width="1920" height="1080"
-       poster="/assets/video/padforge-tutorial-profile-per-game-poster.jpg"
-       aria-label="Video: one profile per game, recorded live in PadForge 5.2.0">
-<source src="https://padforge.org/assets/video/padforge-tutorial-profile-per-game.mp4" type="video/mp4">
-<track kind="captions" srclang="en" label="English" src="https://padforge.org/assets/video/padforge-tutorial-profile-per-game.vtt" default>
+       poster="/assets/video/padforge-tutorial-profile-per-game-poster.jpg?v=2"
+       aria-label="Video: one profile per game, recorded live in PadForge 6.1.0">
+<source src="https://padforge.org/assets/video/padforge-tutorial-profile-per-game.mp4?v=2" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="https://padforge.org/assets/video/padforge-tutorial-profile-per-game.vtt?v=2" default>
 </video>
-<figcaption>Save As, a linked program and auto-switch, recorded live in PadForge 5.2.0 in 1 minute 1 second. The Profiles page has been rebuilt since, so the buttons sit in other places today. Character Map stands in for a game, and a panel covers the file dialog, which lists the recording PC's own folders. The narration is a generated voice, with English captions. <a href="https://padforge.org/assets/video/padforge-tutorial-profile-per-game-transcript.txt">Read the transcript</a>.</figcaption>
+<figcaption>Save As from the active profile's More menu, Character Map added with Add a Running Game, then Switch Profiles by Game loading the profile while Character Map is in front, recorded live in PadForge 6.1.0 in 1 minute 1 second. Character Map, started for the take, stands in for a game. The narration is a generated voice, with English captions. The Sonic the Hedgehog theme's picture: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA's own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA. <a href="https://padforge.org/assets/video/padforge-tutorial-profile-per-game-transcript.txt?v=2">Read the transcript</a>.</figcaption>
 </figure>
 
 ---
@@ -29,14 +29,14 @@ Profiles can switch on their own when a game gains focus, from a controller-butt
 | Deadzones | Per-axis [Stick Deadzones](../features/stick-deadzones.md) and per-trigger [Trigger Deadzones](../features/trigger-deadzones.md). |
 | SOCD cleaning | Per-slot Simultaneous Opposite Cardinal Directions (SOCD) mode and button pairs, applied to the slot's final combined output. |
 | Force feedback | Per-slot [Force Feedback](../features/force-feedback.md) settings. |
-| Bass Shakers | Per-slot Rumble to Audio routing. Output device, gain, speaker placement, and the tone tuning for each of the four rumble voices. |
+| Bass Shakers | Per-slot [Bass Shakers](https://padforge.org/docs/features/bass-shakers/) routing. Output device, gain, minimum output, response curve, speaker placement, and the tone tuning for each of the four rumble voices. |
 | Impulse triggers | Per-slot [Impulse Triggers](https://padforge.org/docs/features/impulse-triggers/) gain, swap, Constant Trigger Force, and Audio Bass Trigger Rumble. |
 | Adaptive triggers | DualSense [Adaptive Triggers](https://padforge.org/docs/features/adaptive-triggers/) modes and curves. |
-| Lighting | [Lighting](../features/lighting.md) modes for DualSense and DualShock 4 lightbars, plus Guide Button LED brightness for Xbox One and later controllers, Steam Controllers, Switch Pro Controllers, and right Joy-Cons. |
+| Lighting | [Lighting](../features/lighting.md) modes for DualSense and DualShock 4 lightbars, whether they keep the game's color, plus Guide Button LED brightness for Xbox One and later controllers, Steam Controllers, Switch Pro Controllers, and right Joy-Cons. |
 | Gyro | Per-pad-per-slot [Gyro](gyro.md) tuning. Reference frame, sensitivity, smoothing, real-world calibration, Aim Engage button. |
 | Flick Stick | Per-pad-per-slot [Flick Stick](../features/stick-deadzones.md#flick-stick) tuning. Dots per 360°, Flick Time, Flick Threshold, Snap Angle, Snap Strength, Front Angle Deadzone, Sweep Smoothing. |
 | Macros | All [Macros](macros.md). Triggers, actions, repeat modes. |
-| Menus | Per-slot radial and touch [Menus](menus.md): cells, host input, fire mode, and overlay placement. |
+| Menus | Per-slot [Menus](menus.md), the On-Screen Keyboard among them: cells, the inputs that open and steer them, fire mode, and overlay placement. |
 | Touchpad outputs and gestures | Per-slot [Touchpad](../features/touchpad.md) toggles (Stick / D-Pad, Mouse, absolute pointer, swipe haptics, click haptics, gesture detection) plus custom shape templates recorded with the recorder dialog. Different games can carry different gesture catalogs. |
 | Crosshairs, Magnifier and Screen Overlays | The [Crosshair](../features/crosshair.md), [Magnifier](../features/magnifier.md) and [Screen Overlay](../features/screen-overlay.md) settings from Extras. |
 | Overlays | Every setting on the **Overlays** page under Extras: which overlays show, the Unmapped Device Overlay's **Device Kinds**, **Duration** and **Output**. Each game's profile keeps its own. See [Connection Overlays](../features/connection-overlays.md). |
@@ -54,6 +54,8 @@ A profile switch changes all of these at once. Its macro list replaces the curre
 Set Default to your general layout, like a standard Xbox pad for platformers. Make game-specific profiles only where you want something different.
 
 > **Important.** Changes you make on any page (Home, a controller's page, Extras, etc.) save into the profile that is loaded right now.
+
+[Remote Play](../features/remote-play.md) belongs to the PC, and no profile changes its switch, its devices or a pause. A profile does hold a **Web Controller Port**, the port Remote Play uses too. While Remote Play is on, a profile switch leaves the port in use as it is, so a device that is watching keeps its picture. The profile keeps its own port for the next switch to it while Remote Play is off.
 
 ---
 
@@ -192,7 +194,7 @@ its target every cycle, so a new rate takes effect on the next tick.
 
 ## Share and back up profiles
 
-Export writes a profile to a `.pfprofile` file. That file is one archive holding the profile plus any sound packages its macros use, so a profile with custom macro sounds travels complete. A profile's [game look](https://padforge.org/docs/features/themes/#a-steam-profiles-game-look) travels as its game and colors, without its picture. Send it to someone else, or keep it as a backup.
+Export writes a profile to a `.pfprofile` file. That file is one archive holding the profile plus any sound packages its macros use and any icon packages its menus and layers use, so a profile with sounds and icons of its own travels complete. A profile's [game look](https://padforge.org/docs/features/themes/#a-steam-profiles-game-look) travels as its game and colors, without its picture. Send it to someone else, or keep it as a backup.
 
 1. Open the profile card's **More** menu.
 2. Click **Export…**.
@@ -204,9 +206,11 @@ Import reads a `.pfprofile` back in.
 
 1. Click **Get Profiles** and open **Import a File**, or click the drop tile after the last card.
 2. Click **Import…** and pick the `.pfprofile` file.
-3. The profile joins the cards, and any bundled sound packages install alongside it. If the name already exists, PadForge adds a number.
+3. The profile joins the cards, and any bundled sound and icon packages install alongside it. If the name already exists, PadForge adds a number.
 
 Import does not activate the profile. Load it, or let auto-switch pick it up.
+
+A package may unpack to 512 MB, and all packages of one file together to ten times the file's size, with room for 2 GB in any case. PadForge skips a package past that, and the profile still comes in.
 
 The same tab reads reWASD `.rewasd` configs, DS4Windows profile `.xml` files and DSX `.dsx` profiles. Those open a preview of what came across first, and **Import** there adds a new profile. See [Import from reWASD, DS4Windows and DSX](profile-import.md).
 
@@ -247,16 +251,17 @@ Record a controller button combo and have it switch profiles, show or hide the w
 1. Open the **Profiles** page. Click **Add Shortcut** on the **Shortcuts** card.
 2. A shortcut reads as a sentence: the mode, **when**, the buttons, **on**, the device. Pick a mode from the first dropdown.
 3. For **Specific Profile**, pick the target profile from the dropdown that appears after it.
-4. Pick a device after **on**. One specific controller, or **Any Connected Device** to fire from any pad.
-5. Click the record button and press your combo within 5 seconds. The seconds count down while it records.
+4. Pick a device after **on**. One specific controller, or **Any Connected Device**. A shortcut you record on a gamepad then fires from every gamepad.
+5. Click the record button and press your combo within 5 seconds. The seconds count down while it records. Click the button again to stop sooner. That click is not part of the combo.
 
 Each button of the combo shows as a key. The clear button empties the combo, and **Delete** at the row's end removes the shortcut. **Reset All** on the card puts each shortcut's mode, profile, and device back to their defaults and keeps the recorded buttons.
 
 ### Recording details
 
-- Buttons. Press one or more at the same time to make a combo.
-- Axes. Triggers and sticks count as inputs, with direction (left-stick-left can be Previous, left-stick-right can be Next).
-- Cross-device combos. Buttons from different controllers can combine into one shortcut.
+- Buttons and the D-pad. Press one or more at the same time to make a combo. What you held together counts, however unevenly you let go.
+- Axes. Triggers and sticks count as inputs, with direction (left-stick-left can be Previous, left-stick-right can be Next). A trigger recorded with a light pull fires from a light pull, and one recorded with a full pull from 60% of its way. A wheel's pedal fires from 60% of its way at the earliest.
+- Cross-device combos. With **Any Connected Device**, buttons from different controllers can combine into one shortcut. One recorded across two gamepads fires from those two.
+- Other devices. With **Any Connected Device**, a keyboard's shortcut fires from every keyboard and a mouse's from every mouse. A shortcut of any other device, such as a button box, fires from every one of the same model.
 
 ---
 
@@ -449,4 +454,4 @@ The **Overlays** page under Extras carries a **Profile Switch Overlay** switch, 
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

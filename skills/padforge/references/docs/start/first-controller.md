@@ -9,12 +9,12 @@ You need PadForge installed and running. If it is not,
 
 <figure class="pf-video">
 <video controls playsinline preload="none" width="1920" height="1080"
-       poster="/assets/video/padforge-tutorial-first-controller-poster.jpg"
-       aria-label="Video: your first virtual controller, recorded live in PadForge 5.2.0">
-<source src="https://padforge.org/assets/video/padforge-tutorial-first-controller.mp4" type="video/mp4">
-<track kind="captions" srclang="en" label="English" src="https://padforge.org/assets/video/padforge-tutorial-first-controller.vtt" default>
+       poster="/assets/video/padforge-tutorial-first-controller-poster.jpg?v=2"
+       aria-label="Video: your first virtual controller, recorded live in PadForge 6.1.0">
+<source src="https://padforge.org/assets/video/padforge-tutorial-first-controller.mp4?v=2" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="https://padforge.org/assets/video/padforge-tutorial-first-controller.vtt?v=2" default>
 </video>
-<figcaption>The install and the same steps in 1 minute 40 seconds, recorded live in PadForge 5.2.0, before PadForge 6 rebuilt the interface, so the screens differ from the steps below. The narration is a generated voice, with English captions. <a href="https://padforge.org/assets/video/padforge-tutorial-first-controller-transcript.txt">Read the transcript</a>.</figcaption>
+<figcaption>Home's first page and its Xbox tile with a DualSense connected, the controller PadForge makes and its List, then the DualSense taken off under Used By and dragged back onto the controller, and HidHide's row in Settings, recorded live in PadForge 6.1.0 in 1 minute 44 seconds. The download is told in the narration, not shown, and no driver installed during the take. The narration is a generated voice, with English captions. The Sonic the Hedgehog theme's picture: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA's own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA. <a href="https://padforge.org/assets/video/padforge-tutorial-first-controller-transcript.txt?v=2">Read the transcript</a>.</figcaption>
 </figure>
 
 ---
@@ -98,4 +98,4 @@ do not need it.
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

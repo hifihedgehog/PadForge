@@ -207,7 +207,7 @@ A change that asks can be answered from a phone or another PC on the same networ
 
 **Pair a Device…** opens a window with a QR code for five minutes. Windows hides that window from screen capture, so a program that reads the screen cannot pair itself, and the window shows no code when Windows will not hide it. Scan the code with the device's camera app, and its page opens already paired. On a device without a camera, open the address the window gives and type the six-digit code. A code works once. Five wrong tries close the typed code, and the QR code still works until the five minutes end.
 
-The page is served by PadForge itself at the [Web Controller](../guides/web-controller.md)'s HTTPS address, with the Web Controller's self-signed certificate, on this network only, so the device shows the same one-time certificate warning. While the Web Controller is off, PadForge serves this page alone at that address. The page lists each question waiting, with the words the card shows and its request number, and **Allow** and **Don’t Allow**. An answer names its request and counts once: a replay, or an answer for another request, is refused. A web sign-in and a request to show you a place are answered on this PC only.
+The page is served by PadForge itself at the [Web Controller](../guides/web-controller.md)'s HTTPS address, with the Web Controller's self-signed certificate, on this network only, so the device shows the same certificate warning. While the Web Controller and [Remote Play](remote-play.md) are both off, PadForge serves this page alone at that address. The page lists each question waiting, with the words the card shows and its request number, and **Allow** and **Don’t Allow**. An answer names its request and counts once: a replay, or an answer for another request, is refused. A web sign-in and a request to show you a place are answered on this PC only.
 
 The device keeps its key in a secure cookie for 400 days, and PadForge keeps only the key's hash. PadForge keeps up to eight devices. The row lists each, with when it was paired and last answered, and **Remove**.
 
@@ -220,4 +220,4 @@ The device keeps its key in a secure cookie for 400 days, and PadForge keeps onl
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

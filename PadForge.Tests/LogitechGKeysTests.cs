@@ -536,10 +536,12 @@ namespace PadForge.Tests
         /// mode." A G600 owner who followed every step the hint and the
         /// tooltip gave still saw "Connected, no key seen yet", with nothing
         /// naming the mode. The model numbers are not translated, so they
-        /// anchor the check in every locale. The English text and the
-        /// README name the mode as Logitech Gaming Software's own toggle
-        /// does, On-Board Memory mode (Logitech support article
-        /// 360023411353), the name the Lighting group uses for it too.</para>
+        /// anchor the check in every locale. The English text names the
+        /// mode as Logitech Gaming Software's own toggle does, On-Board
+        /// Memory mode (Logitech support article 360023411353), the name the
+        /// Lighting group uses for it too. DirectPathSeamTests holds that
+        /// name. The setup itself stands on the documentation's Logitech
+        /// G-keys page since the README was cut down for 7.0.0.</para>
         /// </summary>
         [Fact]
         public void TheSetupTextNamesTheOnBoardModeRuleInEveryLocale()
@@ -554,16 +556,6 @@ namespace PadForge.Tests
                                 $"{locale}: {key} does not name the G600 and G300 on-board memory mode rule");
                 }
             }
-
-            string readme = RepoFile("README.md");
-            int section = readme.IndexOf("### Logitech G-keys", StringComparison.Ordinal);
-            Assert.True(section >= 0, "README has no Logitech G-keys section");
-            int end = readme.IndexOf("\n###", section + 1, StringComparison.Ordinal);
-            string body = end > section ? readme.Substring(section, end - section) : readme.Substring(section);
-            Assert.True(body.Contains("on-board memory mode", StringComparison.Ordinal),
-                        "README's Logitech G-keys section does not name on-board memory mode");
-            Assert.False(body.Contains("on-board mode", StringComparison.Ordinal),
-                         "README's Logitech G-keys section still names the mode a second way");
         }
 
 

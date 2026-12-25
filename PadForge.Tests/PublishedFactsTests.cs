@@ -145,6 +145,11 @@ namespace PadForge.Tests
         /// Xbox One S: Full profile deploys without a captured descriptor.
         /// The sentences now say how many profiles can and cannot be
         /// deployed, which is what this test counts.</para>
+        ///
+        /// <para>The README was cut down for 7.0.0. It gives the catalog
+        /// size in its numbers line and under Community, where the profiles
+        /// that cannot be deployed stand too. BUILD.md gives all four
+        /// counts.</para>
         /// </summary>
         [Fact]
         public void EveryProfileCountMatchesTheBundledCatalog()
@@ -188,7 +193,7 @@ namespace PadForge.Tests
             }
 
             // Positive control: the patterns still find the sentences.
-            Assert.True(counts.Count >= 9, $"found only {counts.Count} counts:\n" + string.Join("\n", counts.Select(c => c.Where)));
+            Assert.True(counts.Count >= 8, $"found only {counts.Count} counts:\n" + string.Join("\n", counts.Select(c => c.Where)));
             var wrong = counts.Where(c => c.Said != c.Is).ToList();
             Assert.True(wrong.Count == 0, "counts that differ from the bundled catalog:\n"
                 + string.Join("\n", wrong.Select(c => $"{c.Where} (should be {c.Is})")));
@@ -1653,10 +1658,10 @@ namespace PadForge.Tests
             var row = ReadmeLines().Where(l => l.StartsWith("| Flight stick / wheel / HOTAS virtual output (DirectInput) |", StringComparison.Ordinal)).ToList();
             // Positive control: the row is still there to be checked.
             Assert.True(row.Count == 1, $"README has {row.Count} DirectInput comparison rows, not one");
-            var said = Regex.Match(row[0], @"\| ✅ (\d+) [A-Za-z]+ profiles \+ Custom \|");
+            var said = Regex.Match(row[0], @"\| (\d+) [A-Za-z]+ profiles \+ Custom \|");
             Assert.True(said.Success, "the DirectInput comparison row gives no profile count: " + row[0]);
             Assert.Equal(extended, int.Parse(said.Groups[1].Value));
-            Assert.Contains($"✅ {extended} Extended profiles + Custom", row[0]);
+            Assert.Contains($"| {extended} Extended profiles + Custom |", row[0]);
         }
 
         /// <summary>

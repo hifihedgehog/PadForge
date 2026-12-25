@@ -37,6 +37,8 @@ The controller page's Copy / Paste / Copy From operations carry every per-device
 - **[Devices](devices.md).** **Use It** on the row of a connected game controller nothing uses, or **New Controller** under **Used By** in a device's panel.
 - **Home's first page.** "More types: Nintendo, Extended, MIDI and VR", while no controller exists. Its three tiles make an Xbox, PlayStation or Keyboard + Mouse controller at once.
 
+A device that starts to watch this PC through [Remote Play](remote-play.md) with a controller nothing uses gets an Xbox Series X|S controller of its own, with no dialog. **Automatic Virtual Controller**, under **More** on the Remote Play page, turns that off.
+
 ![Add a Controller](https://padforge.org/docs/images/add-controller-popup.png)
 
 The dialog reads "Pick what games should see. The controller is added as soon as you click." Top to bottom:
@@ -115,6 +117,10 @@ Joy-Cons, the NSO retro pads, and the GameCube adapter are not in this category.
 
 A customizable virtual joystick. Up to 8 axes, 128 buttons, 4 POV hats. The **Preset** picker picks the Custom entry or one of the 102 HIDMaestro profiles it lists for Extended, and the Extended card under the picture sets how many of each the device exposes with **Customize** (HOTAS, wheels, third-party gamepads, and Valve's controllers). The DirectInput device name Windows reports comes from the active profile. A schematic view shows the live HID layout, except on the Valve profiles, which draw the pad itself.
 
+With **Customize** on, the **Product String**, **VID** and **PID** on the card replace the preset's own, and Windows gets a plain report with the sticks, triggers, POVs and buttons you set. A game that knows a product by its IDs may expect that product's own report and misread this one. The Valve presets and the SInput preset keep their own report.
+
+Picking another preset resets the counts to its own. **Customize** stays on, and a name or an ID you set stays as well. Click **Reset All** on the card after the change, or turn **Customize** off, and the controller goes out under the new preset's name and IDs.
+
 Sim titles (DCS World, MSFS, X-Plane, iRacing) read DirectInput best. Extended slots also deliver [force feedback](force-feedback.md) to sim titles that support it.
 
 ![Extended (HIDMaestro) controller: the Preset picker in the header and the Extended card below, with its product string, VID, PID and counts](https://padforge.org/docs/images/pad-extended-configbar.png)
@@ -131,7 +137,7 @@ Five profiles in the Extended picker are Valve pads. Pick one and the slot takes
 | **Steam Controller (Composite)** | Valve `28DE:1102` on a USB persona, product string "Wired Controller", three interfaces from a real unit's dump | The same 2015 frame |
 | **Steam Controller (2026)** | Valve `28DE:1302` on a USB persona, one HID interface carrying the mouse, keyboard, and controller state as separate report ids | The 2026 pad's native 54-byte report |
 
-A composite persona rides the real USB stack, so Steam and SDL see Valve hardware and run their own handshake against it. On the bench, live Steam claimed the Steam Controller (Composite) persona: it opened the device, reserved an XInput slot, took the input stream, and loaded its Steam Controller configuration. Stock SDL3 claims it as a Steam Controller with two touchpads, a gyro, and an accelerometer. What Steam does with the persona's motion data and haptics has not been checked on a live session.
+A composite persona rides the real USB stack, so Steam and SDL see Valve hardware and run their own handshake against it. On the bench, live Steam claimed the Steam Controller (Composite) persona: it opened the device, reserved an XInput slot, took the input stream, and loaded its Steam Controller configuration. Stock SDL3 claims it as a Steam Controller with two touchpads, a gyro, and an accelerometer. What Steam does with the persona's motion data and haptics has not been checked on a live session. PadForge plays the trackpad ticks and clicks a program sends to the Steam Deck Controller (Composite) on the main motors of the slot's controller, and each one ends by itself.
 
 ![Extended slot on the Steam Controller (2026) profile, the 2026 pad's own body in the preview](https://padforge.org/docs/images/pad-extended-steam-controller.png)
 
@@ -152,6 +158,18 @@ Every profile carries Left Stick X / Y, Right Stick X / Y, Left Trigger, Right T
 Assign a Steam Deck, a Steam Controller, or any other gamepad and the slot auto-maps it: the face buttons, bumpers, sticks, triggers, View / Menu, Steam, and Quick Access from the pad's buttons, the rear buttons from SDL's four paddle positions (the two grips on the 2015 wire), the D-Pad from the device's hat, each trackpad from the device's matching touchpad (a one-pad device lands on the left pad), the pad clicks from the click buttons the device advertises, gyro and accelerometer from the device's sensors, and the stick and grip touch sensors from the ones the pad has. A Steam Deck lists its two stick tops and a 2026 Steam Controller its stick tops and grips under the pad's own name in the source picker. Over the preview, a row of capsules shows each sensor the slot's pad carries: a capsule lights while its output is on, and a click on it records its row.
 
 Switching one Valve profile to another moves every binding to the same control on the new pad, drops bindings for controls the new pad lacks, and auto-maps the controls the old pad never had, such as the 2026 pad's D-Pad buttons after a Steam Deck. A profile restored at launch changes nothing. The same rule covers the two Nintendo presets.
+
+#### Presets for a controller PadForge does not ship
+
+Of HIDMaestro's 344 profiles, 97 cannot be deployed yet, because nobody has captured their HID descriptors. They are in no **Preset** list. If you own one of those controllers, or any other that PadForge does not list, you can make its preset yourself:
+
+1. Connect the controller, and open an **Extended** controller or add one.
+2. On **Mappings**, in the **Picture** view, click **Controller Presets…** on the **Extended Controller** card under the picture.
+3. Under **Import from a Connected Device**, pick the controller and click **Import**.
+
+The Extended controller you came from now uses the new preset. It is in the **Preset** list of every other Extended controller too, with "(User Generated)" after its name, and PadForge keeps it in `PadForge.xml`. The import reads the controller's HID descriptor. It does not record what you press.
+
+The same window saves a preset as a JSON file with **Export…**, takes a file that somebody sent you with **Import from File…**, and removes a preset with **Delete**. Every controller that used a deleted preset goes back to **Custom**. To get a preset into HIDMaestro for everybody, attach its file to a [profile contribution](https://github.com/hifihedgehog/HIDMaestro/issues/new?template=profile-contribution.yml) on GitHub.
 
 ### Keyboard+Mouse
 
@@ -181,12 +199,12 @@ Xbox, PlayStation, Nintendo, and Extended slots get the same card for button pai
 
 <figure class="pf-video">
 <video controls playsinline preload="none" width="1920" height="1080"
-       poster="/assets/video/padforge-tutorial-padforge-as-a-midi-device-poster.jpg"
-       aria-label="Video: a controller as a MIDI device, recorded live in PadForge 5.2.2">
-<source src="https://padforge.org/assets/video/padforge-tutorial-padforge-as-a-midi-device.mp4" type="video/mp4">
-<track kind="captions" srclang="en" label="English" src="https://padforge.org/assets/video/padforge-tutorial-padforge-as-a-midi-device.vtt" default>
+       poster="/assets/video/padforge-tutorial-padforge-as-a-midi-device-poster.jpg?v=2"
+       aria-label="Video: a controller as a MIDI device, recorded live in PadForge 6.1.0">
+<source src="https://padforge.org/assets/video/padforge-tutorial-padforge-as-a-midi-device.mp4?v=2" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="https://padforge.org/assets/video/padforge-tutorial-padforge-as-a-midi-device.vtt?v=2" default>
 </video>
-<figcaption>A MIDI virtual controller fed by a DualSense: its channel, CC and note settings, the CC bars and note keys, and the Windows MIDI Services card, recorded live in PadForge 5.2.2 in 59 seconds. PadForge 6 has since rebuilt the interface, so the screens differ from the steps on this page. No music app was connected during the take. The narration is a generated voice, with English captions. <a href="https://padforge.org/assets/video/padforge-tutorial-padforge-as-a-midi-device-transcript.txt">Read the transcript</a>.</figcaption>
+<figcaption>A MIDI controller made from Add a Controller with a DualSense driving it: the MIDI Output card and its More, the CC sliders and note keys, and the Windows MIDI Services row in Settings, recorded live in PadForge 6.1.0 in 1 minute 8 seconds. No music app was connected during the take. The narration is a generated voice, with English captions. The Sonic the Hedgehog theme's picture: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA's own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA. <a href="https://padforge.org/assets/video/padforge-tutorial-padforge-as-a-midi-device-transcript.txt?v=2">Read the transcript</a>.</figcaption>
 </figure>
 
 Backed by Windows MIDI Services. Axes send Control Change (CC) messages. Buttons send Note On / Note Off. The **MIDI Output** card under the picture sets the channel, and under its **More** the CC count, note count, starting CC and note numbers, and velocity. Changes reach a running slot on its next poll, on the same port, so a DAW listening to it stays connected. A sustain pedal or other on/off controller (CC 64 to 69) that PadForge left on is turned off on its old channel and CC number when either changes, and when the slot stops. Creates a system-wide virtual MIDI device with no third-party loopback software needed. Turn any gamepad into a MIDI controller for DAWs (Ableton Live, FL Studio, Reaper), VJ software, or stage lighting.
@@ -230,7 +248,7 @@ A click on the rest of the pill opens the controller's page. Drag a device's row
 
 Click a type chip, on a sidebar pill or a Home card, and the type bar opens with the controller's current type lit: beside the pill, or under the card. Click another type to change the controller. Clicking the current type changes nothing. MIDI and VR carry the same requirements as when you add them, and say why when they cannot be picked.
 
-A type change re-runs auto-mapping for the controller's devices, moves the controller to the end of its type group, resets the Preset to the new type's default and returns the stick and trigger dead zone settings to their defaults. A Preset is not remembered per type. A [profile](../guides/profiles.md) keeps one.
+A type change re-runs auto-mapping for the controller's devices, moves the controller to the end of its type group, resets the Preset to the new type's default and returns the stick and trigger dead zone settings to their defaults. Everything else you set on a device stays: its rumble, trigger routing, sensitivity curves, gyro, touchpad and steering. A Preset is not remembered per type. A [profile](../guides/profiles.md) keeps one.
 
 ---
 
@@ -337,7 +355,7 @@ The order sets the controller number. **Controller 1** is whichever comes first.
 
 Reordering two controllers of the same type does not disconnect the game, as long as both use the same Preset. The swap is instant and the game keeps seeing both controllers.
 
-- **Same Preset on both moved controllers.** No rebuild. The game notices nothing.
+- **Same Preset on both moved controllers.** No rebuild. The game notices nothing, and rumble that is running moves with its controller.
 - **Different Presets.** Only the positions whose Preset changed rebuild and reconnect at their new spot. Controllers that kept their Preset stay connected.
 - **Disabled or no-device controllers.** Invisible to games. Moving them changes nothing until a device comes back.
 
@@ -435,4 +453,4 @@ Each pairing of a device and a controller has its own mappings, deadzones and se
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

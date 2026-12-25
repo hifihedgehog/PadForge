@@ -97,7 +97,7 @@ After a crash in native code, PadForge copies Windows' own record of it (Applica
 
 ### What is replaced
 
-Before anything is written, PadForge replaces your user name, PC name, domain and folders, each device's serial number, Bluetooth address and instance path, network addresses and host names, access codes, keys and long tokens, Remote Link peers and pairing codes, email addresses, and the names you typed for devices, profiles, macros, layers, NFC tags, voice phrases and chat words. Each becomes a stand-in such as `<user 1>` or `<serial of D1>`, so a developer can still tell one from another.
+Before anything is written, PadForge replaces your user name, PC name, domain and folders, each device's serial number, Bluetooth address and instance path, network addresses and host names, access codes, keys and long tokens, Remote Link peers and pairing codes, the names and keys of the devices Remote Play knows, email addresses, and the names you typed for devices, profiles, macros, layers, NFC tags, voice phrases and chat words. Each becomes a stand-in such as `<user 1>` or `<serial of D1>`, so a developer can still tell one from another.
 
 ---
 
@@ -161,4 +161,4 @@ While PadForge is frozen, open Task Manager, go to **Details**, right-click the 
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

@@ -43,6 +43,7 @@ namespace PadForge.Services.Automation
             ("guides/profile-import/", "Importing profiles from other programs"),
             ("guides/web-controller/", "A phone as a controller"),
             ("guides/remote-link/", "Remote Link"),
+            ("features/remote-play/", "Remote Play: the PC's screen and sound on a phone, a tablet or another PC"),
             ("features/game-telemetry/", "Game telemetry"),
             ("features/game-mods/", "Game mods"),
             ("features/head-tracking/", "Head tracking"),

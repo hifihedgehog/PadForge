@@ -8,12 +8,12 @@
 
 <figure class="pf-video">
 <video controls playsinline preload="none" width="1920" height="1080"
-       poster="/assets/video/padforge-tutorial-dualsense-triggers-light-sound-poster.jpg"
-       aria-label="Video: a DualSense's adaptive triggers, lightbar and speaker, recorded live in PadForge 5.2.1">
-<source src="https://padforge.org/assets/video/padforge-tutorial-dualsense-triggers-light-sound.mp4" type="video/mp4">
-<track kind="captions" srclang="en" label="English" src="https://padforge.org/assets/video/padforge-tutorial-dualsense-triggers-light-sound.vtt" default>
+       poster="/assets/video/padforge-tutorial-dualsense-triggers-light-sound-poster.jpg?v=2"
+       aria-label="Video: a DualSense&#x27;s adaptive triggers, lightbar and speaker, recorded live in PadForge 6.1.0">
+<source src="https://padforge.org/assets/video/padforge-tutorial-dualsense-triggers-light-sound.mp4?v=2" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="https://padforge.org/assets/video/padforge-tutorial-dualsense-triggers-light-sound.vtt?v=2" default>
 </video>
-<figcaption>The left trigger set to Weapon, the lightbar to Rainbow Cycle, and the PC's sound mirrored to the DualSense speaker, recorded live in PadForge 5.2.1 in 57 seconds. PadForge 6 has since rebuilt the interface, so the screens differ from the steps on this page. The narration is a generated voice, with English captions. <a href="https://padforge.org/assets/video/padforge-tutorial-dualsense-triggers-light-sound-transcript.txt">Read the transcript</a>.</figcaption>
+<figcaption>The left trigger set to Weapon on the Adaptive Triggers card, the lightbar to Rainbow Cycle, and the PC's sound mirrored to the DualSense speaker, recorded live in PadForge 6.1.0 in 1 minute 7 seconds. No game ran during the take. The narration is a generated voice, with English captions. The Sonic the Hedgehog theme's picture: Sonic on Kronos Island, a frame of the Sonic Frontiers trailer from SEGA's own YouTube channel, CC BY 3.0, found on Wikimedia Commons. The Sonic the Hedgehog logo is a trademark of SEGA. <a href="https://padforge.org/assets/video/padforge-tutorial-dualsense-triggers-light-sound-transcript.txt?v=2">Read the transcript</a>.</figcaption>
 </figure>
 
 ---
@@ -52,9 +52,9 @@ The card is per pad per slot. Pick a different device under **Driven by** and th
 
 ### Priority chain
 
-A [web controller](../guides/web-controller.md) showing the DualShock 4 or DualSense layout gets this card too, and it behaves the same: the phone draws the pad's own lightbar in whatever color and mode you pick, animations included. The DualSense layout also carries its player indicator row.
+A [web controller](../guides/web-controller.md) showing the DualShock 4 or DualSense layout gets this card too, and it behaves the same: the phone draws the pad's own lightbar in whatever color and mode you pick, animations included. The DualSense layout also carries its player indicator row, which always shows the controller's number. A color that a game sets does not reach the phone.
 
-On a virtual DualSense, game writes always win at packet level. A virtual DualShock 4 does not forward the game's lightbar writes to the physical pad, so the settings on this card stay in charge there. Macro lightbar overrides beat user settings. The Input Reactive overlay layers on top of the base mode. User settings apply when nothing else is driving the lightbar. While the mode is Player Number and the overlay is off, a line at the foot of the mode rows reads *Games take over whenever they write lighting.*
+On a virtual DualSense, game writes always win at packet level. A virtual DualShock 4 does not forward the game's lightbar writes to the physical pad, so the settings on this card stay in charge there. Macro lightbar overrides beat user settings. The Input Reactive overlay layers on top of the base mode. User settings apply when nothing else is driving the lightbar. While the mode is Player Number and the overlay is off, a line at the foot of the mode rows reads *Games take over whenever they write lighting.* It shows for a device that a game's color reaches, as the [Keep the Game’s Color](#keep-the-games-color) row above it does.
 
 A [game mod made for DSX](game-mods.md) sets the lightbar on a DualSense or DualShock 4, and the player lights and mute light on a DualSense, below a game's own writes and above macro overrides and this card's settings. An orange line above the card names the program while it does. When the mod's effects end, this card's settings return.
 
@@ -66,7 +66,7 @@ A single dropdown selects the active base mode. Fifteen entries. Player Number i
 
 | Mode | What it does |
 |---|---|
-| Player Number (Default) | The lightbar idles showing the virtual controller's player identity. The Sony player color is 1 blue, 2 red, 3 green, 4 pink, with matching pips on a DualSense. A game that writes lighting through a virtual DualSense takes over. A DualSense keeps the game's last color until 15 seconds pass with no output from the game, and then the player color returns. A DualShock 4 shows the game's color only within 1.5 seconds of each game write. |
+| Player Number (Default) | The lightbar idles showing the virtual controller's player identity. The Sony player color is 1 blue, 2 red, 3 green, 4 pink, with matching pips on a DualSense. A game that writes lighting through a virtual DualSense takes over. A DualSense or DualShock 4 keeps the game's last color for as long as **Keep the Game’s Color** says, counted from the game's last output, and then the player color returns. |
 | Off | Paints the lightbar fully dark whenever no game is driving it. A deliberate hard-off with no idle color, and a game's color goes dark again once the game stops writing it. The Input Reactive overlay can still flash on the black base. |
 | Static Color | Solid color from the configured RGB. |
 | Breathing (Single Color Fades) | One color fades in and out at the configured period. |
@@ -83,6 +83,23 @@ A single dropdown selects the active base mode. Fifteen entries. Player Number i
 | Audio Bands: Three Colors, Crossfade at Boundaries | Same three colors with a configurable crossfade width at each threshold. |
 
 Sub-sections below the picker show only the controls the active mode needs (period, palette, audio bands, and so on).
+
+### Keep the Game’s Color
+
+How long a device keeps the lighting a game set, counted from the game's last output of any kind, rumble included. The row is on the Lighting card while the mode is Player Number and Input Reactive is off, for a DualSense, DualSense Edge or DualShock 4 on a DualSense virtual controller, and for a lit mouse, keyboard or lighting device on a DualShock 4 or DualSense virtual controller. Each device on each virtual controller has its own time.
+
+The choices are 1, 2, 5, 10, 15 and 30 seconds, 1, 2, 5, 10, 15, 30 and 60 minutes, and **Until the Game Closes**. 15 seconds is the default.
+
+<!-- SCREENSHOT: pad-lighting-game-color -->
+![The Lighting card of a DualSense with Keep the Game's Color under the mode](https://padforge.org/docs/images/pad-lighting-game-color.png)
+
+- The first silence of that length after the game's last color ends it, and only a new color starts another.
+- The game's player lights and their brightness last as long as its color, unless Player Pattern sets a pattern of its own. The game's trigger effects do not follow the choice. They end 15 seconds after its last output.
+- When a macro's or a game mod's color ends during that time, or the controller drops off Bluetooth and comes back, PadForge puts the game's color back. A controller that stays away longer than the **Inactivity Timeout** in Settings gets its own color, since its virtual controller has closed by then.
+- When the virtual controller is turned off or changes its type, the device gets its own lights back.
+- **Until the Game Closes** takes the program that is in front during most of the game's output for the game. If that is a launcher, the game it starts takes its place. When the game exits, the color ends once 15 seconds have passed since the game's last output. The same 15 seconds apply when PadForge cannot tell which program the game is.
+
+The choice is saved per profile. With **Switch Profiles by Game** on, an alt-tab can load another profile, so make the same choice in that one too.
 
 ---
 
@@ -101,7 +118,7 @@ The flash blends the overlay color over the base. At full flash the overlay colo
 
 Macro lightbar overrides still beat the overlay. On a virtual DualSense, game-driven writes still win at packet level.
 
-PadForge watches for button presses on the slot's combined output, including the DualSense touchpad click. Any button on any device mapped to the slot fires a pulse.
+PadForge watches for presses on what the virtual controller sends, whatever its type: buttons and the D-pad, the DualSense touchpad click, the keys and mouse buttons of a Keyboard + Mouse controller, and MIDI notes. Any button on any device mapped to it fires a pulse.
 
 ### Pulse Hold and Pulse Decay
 
@@ -197,7 +214,7 @@ Each dropdown on this line has a one-click reset button, and **Reset All** on th
 
 The DS4 lightbar sits above the touchpad as a single LED strip. The same RGB PadForge writes is the color of the touchpad-area light.
 
-DS4 supports all fifteen base modes (Player Number, Off, Static, Breathing, Rainbow, Color Cycle, the three Audio Pulse variants, the three Audio Bands variants, Battery, Screen Color, Strobe) and the Input Reactive overlay. In Player Number mode the DS4 lightbar idles on the player color. PadForge computes the DS4 lightbar colors with the same mode code it uses for the DualSense. The DS4 packet always carries the lightbar, so a game's color shows on a DS4 only within 1.5 seconds of each game write, and then the configured mode or the player color returns.
+DS4 supports all fifteen base modes (Player Number, Off, Static, Breathing, Rainbow, Color Cycle, the three Audio Pulse variants, the three Audio Bands variants, Battery, Screen Color, Strobe) and the Input Reactive overlay. In Player Number mode the DS4 lightbar idles on the player color. PadForge computes the DS4 lightbar colors with the same mode code it uses for the DualSense. The DS4 packet always carries the lightbar, so PadForge repeats the game's last color in it for as long as **Keep the Game’s Color** says. In every other mode the configured lighting returns 1.5 seconds after the game's last write.
 
 The DualSense-only fields (player-indicator row, mute LED, adaptive triggers) are dropped when the assigned device is a DS4. Those controls stay hidden on the card.
 
@@ -251,7 +268,7 @@ The card carries the same mode rows, with every base mode and the Input Reactive
 
 **Control This Device’s Lighting** is the switch on the **Lighting Control** line, in the card's tray below the mode rows, and is off by default, so assigning a keyboard for its keys never repaints it. Off, this virtual controller leaves the device alone. A vendor row, or another device of its kind lit through the same software, can still set its color, and a [Set Chroma Color](../guides/macros.md#set-chroma-color) macro on this virtual controller still paints a Razer device. The vendor rows and the rows of lit devices with no inputs have no such line, since lighting is all they carry.
 
-On a DualShock 4 or DualSense virtual controller, the game's lightbar wins for 1.5 seconds after each write. A device left at Player Number with the overlay off keeps the game's last color until 15 seconds pass with no output from the game, and then the player color returns. When two virtual controllers light one device, the one with the smaller player number sets its color.
+On a DualShock 4 or DualSense virtual controller, the game's lightbar wins for 1.5 seconds after each write. A device left at Player Number with the overlay off keeps the game's last color for as long as **Keep the Game’s Color** says, and then the player color returns. When two virtual controllers light one device, the one with the smaller player number sets its color.
 
 Battery mode reads a Logitech device's charge over HID++, whichever path lights it. Every other device and the vendor rows report no charge to PadForge, so Battery holds them at the Full Battery color.
 
@@ -315,7 +332,7 @@ Some keyboards describe their lights without saying which key sits over each one
 The window names the device and counts the key lights named so far, *Keys named: 52 of 104* for example.
 
 1. Click **Start**. PadForge lights the first key light without a name white and every other light dark, ahead of every virtual controller's colors. When every key light has a name, Start lights the first one.
-2. Press the key under the lit light. The light takes that key's name, and the next light without a name comes on. A key already named for another light moves to this one, since naming a key again corrects it.
+2. Press the key under the lit light. The light takes that key's name, and the next light without a name comes on. Ctrl, Shift and Alt name their light as you let go of them. A key already named for another light moves to this one, since naming a key again corrects it.
 3. When the last light without a name is named, the lights go back to the virtual controllers' colors.
 
 | Button | What it does |
@@ -358,14 +375,14 @@ While these run, PadForge leaves their devices to them, and the line above the L
 | OMEN Gaming Hub | HP Omen laptop keyboards |
 | Bazecor | The Dygma Raise |
 | MasterPlus | Cooler Master keyboards, mice, mousepads and controllers |
-| NGENUITY | HyperX keyboards |
-| Alienware Command Center | Dell G series laptops and Alienware keyboards |
+| NGENUITY | HyperX keyboards, mice, mousepads and microphones |
+| Alienware Command Center | Dell G series laptops, and Alienware laptops, keyboards, mice and monitors |
 | ROCCAT Swarm | Roccat keyboards, mice, mousepads and headsets |
-| Turtle Beach Swarm II | The Command Series KP7 keypad, the Vulcan II keyboards and the AIMO Pad Wide |
+| Turtle Beach Swarm II | The Command Series KP7 keypad, the Vulcan II keyboards, the AIMO Pad Wide, and the Kone XP Air with its Air Dock |
 | XPG Prime | The XPG Summoner |
 | Glorious CORE | The Glorious Model I, the Model O and Model D Wireless and the Model O Eternal |
 | AORUS ENGINE, RGB Fusion | The Gigabyte Aorus M2 |
-| NZXT CAM | The NZXT Lift |
+| NZXT CAM | The NZXT Lift and NZXT's Function keyboards |
 | Viper Gaming Mouse | The Patriot Viper V550 |
 | Skydimo | Skydimo's headset stand and light strips |
 | HYTE Nexus | The HYTE CNVS mousepad |
@@ -404,4 +421,4 @@ Some devices of the first table's makers are left to the program the same way wh
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

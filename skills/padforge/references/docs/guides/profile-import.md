@@ -98,8 +98,8 @@ Import adds a new profile and does not load it. Your active profile stays as it 
 | Shifts | [Shift layers](shift-layers.md) under the shift's own name. A shift's own button is a **Hold** or **Toggle** activator. Jumps that hold or toggle carry their delay, double-press window and release edge. Any other jump is a **Switch Layer** macro. |
 | Do Not Inherit | The layer stops reading Base for those controls. |
 | Unlock shifts | The layer hands the keyboard, the mouse or both back to Windows. |
-| Unmaps | Requests for **Consume Mapped Inputs (Hooks)** on the device. A key that no row reads gets an empty macro that holds it back. |
-| Radial menus | Radial [menus](menus.md) on the layer that opens them. A sub-menu's sectors join the main ring. |
+| Unmaps | Requests for **Consume Mapped Inputs (Hooks)** on the device. A key, a mouse movement or a wheel turn that no row reads gets an empty macro that holds it back. |
+| Radial menus | Radial [menus](menus.md) on the layer that opens them. A sub-menu becomes a menu of its own on the same layer, and the cell it hung on opens it when you let go there ([Open Menu](menus.md#open-menu-cells)). A button on reWASD's Back opens the main ring again, as a macro with the [Open Menu](macros.md#open-menu) action. |
 | Mouse regions | A **Limit Mouse Region** macro held while the button is down. |
 | Program and power commands | **Run Program**, named in the preview. |
 | Other commands | Toggle virtual controllers, toggle the window, disconnect, gyro on, off and toggle, gyro recenter, Win + Print Screen, Alt + F4. Crosshair commands 1 to 10 (types 101 to 110) become **Toggle Crosshair** on crosshairs 1 to 10, and the command for every crosshair (type 120) becomes **Toggle Crosshair** on **Every Crosshair** ([Crosshair](../features/crosshair.md)). |
@@ -153,14 +153,13 @@ The reasons below are condensed from the preview's text, which names the control
 | Status | Reason in the preview | What to do |
 |---|---|---|
 | Partial | reWASD stopped these inputs reaching Windows. Turn on Consume Mapped Inputs for the device on the Devices page, which stops the ones this profile maps. | Turn on **Consume Mapped Inputs (Hooks)** for the keyboard or mouse. |
-| Partial | In reWASD, a mapped key still reaches Windows because the file maps it without an unmap. With Consume Mapped Inputs on, PadForge holds it back. | Leave the switch off if the game needs that key too. |
+| Partial | In reWASD, a mapped input still reaches Windows because the file maps it without an unmap. With Consume Mapped Inputs on, PadForge holds it back. The line names the keys, buttons, movement and wheel turns. | Leave the switch off if the game needs those inputs too. |
 | Partial | reWASD hid this controller from games. Turn on Hide from Games for it on the Devices page. | Turn on **Hide from Games (HidHide)** for it on the Devices page. |
-| Partial | reWASD stopped mouse movement reaching Windows. PadForge holds back keys and mouse buttons but not movement. | The pointer still moves. |
 | Partial | This file keeps two controllers apart. In PadForge, any controller on the slot fires these mappings. | Use one controller per slot. |
-| Partial | reWASD sent this controller to another device through an adapter. | PadForge plays it on this PC. Remote Link sends it to another PC running PadForge. |
+| Partial | reWASD sent this controller to another device through an adapter. | PadForge uses it on this PC. Remote Link sends it to another PC running PadForge. |
 | Partial | Nothing in this file opens this layer. Under Mappings, right-click the layer and pick Configure Activator. | Give the layer a button with **Configure Activator…** in the layer's right-click menu, in the controller page's **Mappings** section. |
-| Partial | Its sub-menus became more slots on one ring. | None. Every action is still on the ring. |
-| Partial | Commits when the stick re-centers or the layer ends. reWASD’s Apply button is not used. | None. The line sits under the radial menu. |
+| Partial | Its sub-menus became menus of their own. Each opens when you let go on its slot. | None. Your next push, touch or press picks in the sub-menu. |
+| Partial | Commits when you let go or when the layer ends. reWASD’s Apply button is not used. | None. The line sits under the radial menu. |
 | Partial | reWASD keeps its crosshairs in its own settings, not in the config. Set yours up on the Crosshair page. | The button toggles a PadForge crosshair. Set its look on the **Crosshair** page under Extras. |
 | Partial | The movement speed or flick did not come across. | Set the speed on the slot. |
 | Partial | PadForge reads Gyro Left and Right from roll and Lean from yaw, reWASD's default. The file does not record whether reWASD's Preferences swapped them. | Swap the rows if your reWASD did. |
@@ -210,4 +209,4 @@ The reasons below are condensed from the preview's text, which names the control
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

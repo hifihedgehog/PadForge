@@ -54,7 +54,7 @@ After the first refusal PadForge offers no package of its own until it starts ag
 
 The clone Xbox 360 receivers and the Guitar Hero Live dongle have no route there, because Windows' own xusb22.inf does not name them. They stay without a driver, unread, and the automatic bind does not try them again until PadForge starts again. **Use Only in PadForge** on a keyboard or mouse has no route either, since the task that gives a taken keyboard or mouse back after a crash can only remove PadForge's package. On such a PC the switch fails.
 
-On a device whose entry offers **Restore the Windows Driver**, that button undoes such a bind. **Uninstall** on the **BthPS3 Bluetooth** row undoes it for a DualShock 3 or a Navigation controller. A controller PadForge binds on its own, such as the GameCube adapter, has no button that undoes it, as on PadForge's package. No controller has been run through this route on ARM64 yet.
+On a device whose entry offers **Restore the Windows Driver**, that button undoes such a bind. **Uninstall** on the **BthPS3 Bluetooth** row undoes it for a DualShock 3 or a Navigation controller. A controller PadForge binds on its own, such as the GameCube adapter, has no button that undoes it, as on PadForge's package. A DualShock 3 has run this way on an ARM64 Surface Pro with Memory integrity on, over USB and, once paired, over Bluetooth. No other controller has.
 
 ---
 
@@ -194,6 +194,7 @@ PadForge runs HidHide on its own. You do not need the HidHide Configuration Clie
 | Feature | Detail |
 |---|---|
 | **Per-device hiding** | Toggle **Hide from Games (HidHide)** for each device on the [Devices](devices.md) page. |
+| **For the whole PC** | A hidden controller is hidden from every program that is not on the whitelist, not from one game alone. |
 | **Automatic whitelist** | PadForge adds itself so it can still read hidden controllers, under the native path Windows records for its executable as well as its drive-letter path. The entry stays in the driver's whitelist between sessions. Harmless, and it keeps hidden controllers readable when **Keep Devices Cloaked Between Launches** is on. While PadForge cannot read or write the whitelist, it hides no new controllers, since a controller hidden then could be hidden from PadForge too. |
 | **Self-check** | After hiding a controller, PadForge opens it once itself, the way it reopens every device on each scan, and once more each time a hidden controller reconnects. If HidHide refuses, PadForge takes every entry back and says so in the message line, because a controller hidden from PadForge itself stops responding at the next scan. PadForge hides again as soon as HidHide's whitelist changes, which is when HidHide reconsiders a program it refused, or when HidHide's Inverse application cloak goes off. |
 | **Inverse application cloak** | This HidHide option turns the whitelist into a list of programs that cannot see hidden devices, so PadForge's own entry would hide every controller from PadForge. While it is on, PadForge keeps itself off the list, hides nothing, and says so in the message line. When it goes off, the line clears and PadForge hides again. |
@@ -432,4 +433,4 @@ The slot guards read your saved slots, not what the engine is running, so they h
 
 ---
 
-*Last updated for PadForge 6.1.0.*
+*Last updated for PadForge 7.0.0.*

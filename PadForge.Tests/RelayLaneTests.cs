@@ -128,6 +128,53 @@ namespace PadForge.Tests
             Assert.Equal(eps[0], call.Candidates[0]);
         }
 
+        /// <summary>This PC connects to the relay a call names, so it takes none
+        /// but those of PadForge's own list. The call goes on without one.</summary>
+        [Theory]
+        [InlineData("192.168.1.1:8080")]
+        [InlineData("relay.example.com")]
+        [InlineData("use1-1.relay.n0.iroh.link.example.com")]
+        public void Rendezvous_AnUnknownRelay_IsLeftOut(string host)
+        {
+            var slot = CodeRendezvous.DeriveSlot("PF1-GGGG-HHHH-JJJJ");
+            var eps = new[] { new IPEndPoint(IPAddress.Parse("203.0.113.9"), 27500) };
+            var now = DateTimeOffset.FromUnixTimeSeconds(1_754_900_200);
+            long seq = CodeRendezvous.SequenceFor(now);
+
+            var value = CodeRendezvous.EncodeRequest(slot, new byte[32], eps, now, seq, new byte[32], host);
+            Assert.True(CodeRendezvous.TryDecodeRequest(slot, value, seq, out var call));
+            Assert.Null(call.RelayHost);
+            Assert.Null(call.RelayKey);
+            Assert.Equal(eps[0], Assert.Single(call.Candidates));
+        }
+
+        /// <summary>The host sends probes to each address of a call. A record has
+        /// room for more than a hundred, and PadForge writes sixteen at
+        /// most.</summary>
+        [Theory]
+        [InlineData(16, true)]
+        [InlineData(17, false)]
+        public void Rendezvous_ACallNamesSixteenAddressesAtMost(int count, bool read)
+        {
+            var slot = CodeRendezvous.DeriveSlot("PF1-GGGG-HHHH-JJJJ");
+            const long seq = 1_754_900_200;
+
+            // The version, the time, the caller, the count, and the addresses.
+            var plain = new List<byte> { 1 };
+            plain.AddRange(new byte[8 + 8]);
+            plain.Add((byte)count);
+            for (int i = 0; i < count; i++)
+                plain.AddRange(new byte[] { 4, 192, 168, 1, (byte)i, 0x6B, 0x6C });
+            var aad = new List<byte> { 1 };
+            for (int shift = 56; shift >= 0; shift -= 8) aad.Add((byte)(seq >> shift));
+            aad.AddRange(slot.Target);
+            var value = new List<byte>(new byte[12]);
+            value.AddRange(PeerCrypto.Seal(slot.AeadKey, new byte[12], aad.ToArray(), plain.ToArray()));
+
+            Assert.Equal(read, CodeRendezvous.TryDecodeRequest(slot, value.ToArray(), seq, out var call));
+            Assert.Equal(read ? count : 0, call?.Candidates.Count ?? 0);
+        }
+
         [Fact]
         public void Rendezvous_WithoutRelayTail_DecodesWithNullRelay()
         {

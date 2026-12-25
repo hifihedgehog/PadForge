@@ -193,6 +193,10 @@ namespace PadForge.Engine.RemoteLink.Dht
                 => now - IssuedAt <= window && IssuedAt - now <= TimeSpan.FromMinutes(2);
         }
 
+        /// <summary>The most addresses a call request names. The host sends probes
+        /// to each of them.</summary>
+        private const int MaxCandidates = 16;
+
         /// <summary>Encrypts a call request into a BEP 44 value. The sequence is
         /// bound as associated data, so a record cannot be replayed under a
         /// different seq.</summary>
@@ -208,7 +212,7 @@ namespace PadForge.Engine.RemoteLink.Dht
                 plain.Add(callerFingerprint != null && i < callerFingerprint.Length ? callerFingerprint[i] : (byte)0);
 
             var list = candidates ?? Array.Empty<IPEndPoint>();
-            byte count = (byte)Math.Min(list.Count, 16);
+            byte count = (byte)Math.Min(list.Count, MaxCandidates);
             plain.Add(count);
             for (int i = 0; i < count; i++)
             {
@@ -261,6 +265,7 @@ namespace PadForge.Engine.RemoteLink.Dht
                 long stamp = BinaryPrimitives.ReadInt64BigEndian(plain.AsSpan(o)); o += 8;
                 var prefix = plain.AsSpan(o, PrefixLen).ToArray(); o += PrefixLen;
                 int count = plain[o++];
+                if (count > MaxCandidates) return false;
                 var eps = new List<IPEndPoint>(count);
                 for (int i = 0; i < count; i++)
                 {
@@ -278,8 +283,13 @@ namespace PadForge.Engine.RemoteLink.Dht
                     relayKey = plain.AsSpan(o, 32).ToArray(); o += 32;
                     int hlen = plain[o++];
                     if (hlen > 0 && o + hlen <= plain.Length)
-                        relayHost = System.Text.Encoding.ASCII.GetString(plain, o, hlen);
-                    else
+                    {
+                        // This PC connects to the relay a caller names, so it has to
+                        // be one of those that every PadForge uses.
+                        string named = System.Text.Encoding.ASCII.GetString(plain, o, hlen);
+                        relayHost = Array.Find(IrohRelayClient.DefaultRelays, host => host == named);
+                    }
+                    if (relayHost == null)
                         relayKey = null;
                 }
                 request = new CallRequest
